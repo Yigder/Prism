@@ -185,6 +185,14 @@ class LockScreenActivity : ComponentActivity() {
      */
     private fun unlock(then: (() -> Unit)?) {
         afterUnlock = then
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
+            // Android 7.x has no requestDismissKeyguard: dismissing the keyguard from this window unlocks a swipe lock, and on
+            // a secure one Android asks for the code or fingerprint itself before what comes next is shown.
+            @Suppress("DEPRECATION")
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD)
+            done()
+            return
+        }
         asking = true
         keyguard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
             override fun onDismissSucceeded() { asking = false; done() }
