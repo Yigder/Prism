@@ -158,11 +158,18 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     }
 
     /** Whether Android lets Prism hand APKs to its installer ("Install unknown apps" for Prism). */
-    fun canInstall(): Boolean = context.packageManager.canRequestPackageInstalls()
+    fun canInstall(): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.packageManager.canRequestPackageInstalls()
+        // Android 7.x: one "Unknown sources" switch for every app, under Security.
+        else @Suppress("DEPRECATION") Settings.Secure.getInt(context.contentResolver, Settings.Secure.INSTALL_NON_MARKET_APPS, 0) == 1
 
     /** The system page where the listener allows Prism to install updates. */
     fun permissionIntent(): Intent =
-        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
+        } else {
+            Intent(Settings.ACTION_SECURITY_SETTINGS)
+        }
 
     /**
      * Downloads [update] and starts installing it. Asks for the install permission first if it's

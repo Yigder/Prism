@@ -9,7 +9,7 @@ A free YouTube Music app for Android phones and TVs.<br>
 Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.
 
 [![Latest release](https://img.shields.io/github/v/release/Yigder/Prism?label=download&color=7c4dff)](../../releases/latest)
-![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
+![Android 7.1+](https://img.shields.io/badge/Android-7.1%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20Prism-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/yigder)
 
@@ -31,7 +31,7 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 ## Install
 
-1. Download **[Prism.apk](../../releases/latest/download/Prism.apk)** on your phone (Android 8.0 or newer).
+1. Download **[Prism.apk](../../releases/latest/download/Prism.apk)** on your phone (Android 7.1 or newer).
 2. Open it. Android will ask you to allow installs from your browser or file manager.
 3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
 

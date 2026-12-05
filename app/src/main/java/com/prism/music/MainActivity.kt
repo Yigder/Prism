@@ -230,11 +230,16 @@ open class MainActivity : ComponentActivity() {
     private var pipEligible = false
     private var pipAspect = android.util.Rational(16, 9)
 
-    private val pipSupported by lazy { packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE) }
+    /** Phones get picture-in-picture from Android 8.0 (7.x only has it on TVs, without the parameters used here). */
+    private val pipSupported by lazy {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    }
 
     /** Settings → Controls & gestures → Picture-in-picture: "Only with its button" (#167) never floats the video by itself. */
     private val pipOnLeave: Boolean get() = container.settings.current.behavior.pip == com.prism.music.data.prefs.PipMode.AUTO
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
     private fun pipParams(): android.app.PictureInPictureParams = android.app.PictureInPictureParams.Builder()
         .setAspectRatio(pipAspect)
         .apply { if (Build.VERSION.SDK_INT >= 31) { setAutoEnterEnabled(pipEligible && pipOnLeave); setSeamlessResizeEnabled(true) } }
@@ -242,7 +247,7 @@ open class MainActivity : ComponentActivity() {
 
     /** The player says whether a music video is playing on it, and its shape ([width] × [height], 0 if unknown). */
     fun setPipEligible(eligible: Boolean, width: Int = 0, height: Int = 0) {
-        if (!pipSupported) return
+        if (!pipSupported || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         pipEligible = eligible
         // Android only takes ratios between 1:2.39 and 2.39:1.
         if (width > 0 && height > 0) pipAspect = android.util.Rational(width, height).let { r ->
@@ -257,7 +262,8 @@ open class MainActivity : ComponentActivity() {
     }
 
     /** Floats the music video now (the player's PiP button). False if Android or the listener's settings won't allow it. */
-    fun enterPip(): Boolean = pipSupported && runCatching { enterPictureInPictureMode(pipParams()) }.getOrDefault(false)
+    fun enterPip(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && pipSupported &&
+        runCatching { enterPictureInPictureMode(pipParams()) }.getOrDefault(false)
 
     /** A touch or key: the listener is here (desk mode's ambient screen waits, or goes). */
     override fun onUserInteraction() {

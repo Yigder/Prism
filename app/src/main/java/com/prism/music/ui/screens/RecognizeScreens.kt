@@ -249,7 +249,9 @@ fun RecognizedScreen(bottomPadding: Dp) {
         tr(R.string.recognized), bottomPadding, subtitle = tr(R.string.songs_prism_found_by_listening),
         actions = { RoundAction(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), glass = true) { nav.go(Routes.RECOGNIZE) } },
     ) {
-        if (widgets?.isRequestPinAppWidgetSupported == true && !placed) item("widget") {
+        // Pinning a widget from the app is Android 8.0+; on 7.x it's added from the launcher's widget list.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
+            widgets?.isRequestPinAppWidgetSupported == true && !placed) item("widget") {
             Row(
                 Modifier.fillMaxWidth().clickable {
                     placed = widgets.requestPinAppWidget(provider, null, null)
