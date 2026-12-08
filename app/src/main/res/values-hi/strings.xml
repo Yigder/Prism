@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">कार्ड मिनी प्लेयर पर एल्बम कवर थोड़ा बड़ा दिखता है।</string>
     <string name="larger_cover_keywords">मिनी प्लेयर बड़ा और बड़ा कवर आर्टवर्क एल्बम आर्ट कार्ड mini player cover</string>
     <string name="larger_cover_needs">कार्ड स्टाइल</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify लिंक से</string>
+    <string name="imp_link_info">किसी भी पब्लिक Spotify प्लेलिस्ट का लिंक पेस्ट करें। Prism सीधे Spotify से इसके गाने पढ़ता है और हर गाने को YouTube Music पर खोजता है — साइन-इन की ज़रूरत नहीं। प्लेलिस्ट इसी फ़ोन पर रहती है।</string>
+    <string name="imp_link_paste">पेस्ट करें</string>
+    <string name="imp_link_load">प्लेलिस्ट लोड करें</string>
+    <string name="imp_link_reading">प्लेलिस्ट पढ़ी जा रही है…</string>
+    <string name="imp_link_reading_count">प्लेलिस्ट पढ़ी जा रही है… %2$s में से %1$s गाने</string>
+    <string name="imp_link_truncated">केवल पहले %1$s गाने ही पढ़े जा सके।</string>
+    <string name="imp_link_already_here">इस प्लेलिस्ट के सभी गाने पहले से Prism में हैं।</string>
+    <string name="imp_link_bad">यह Spotify प्लेलिस्ट लिंक नहीं लगता।</string>
+    <string name="imp_link_private">यह प्लेलिस्ट नहीं खुल सकी। सुनिश्चित करें कि यह Spotify पर पब्लिक है।</string>
+    <string name="imp_link_empty">इस प्लेलिस्ट में कोई गाना नहीं मिला।</string>
+    <string name="imp_link_failed">यह प्लेलिस्ट लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="imp_link_tunemymusic">किसी अन्य सेवा से</string>
 </resources>

@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">Kart stilindeki mini oynatıcıda biraz daha büyük bir albüm kapağı.</string>
     <string name="larger_cover_keywords">mini oynatıcı mini player daha büyük büyütme kapak kapak resmi albüm kart cover</string>
     <string name="larger_cover_needs">Kart stili</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify bağlantısından</string>
+    <string name="imp_link_info">Herkese açık herhangi bir Spotify çalma listesinin bağlantısını yapıştırın. Prism şarkıları doğrudan Spotify\'dan okur ve YouTube Music\'te eşleştirir — giriş gerekmez. Çalma listesi bu telefonda saklanır.</string>
+    <string name="imp_link_paste">Yapıştır</string>
+    <string name="imp_link_load">Listeyi yükle</string>
+    <string name="imp_link_reading">Çalma listesi okunuyor…</string>
+    <string name="imp_link_reading_count">Çalma listesi okunuyor… %1$s / %2$s şarkı</string>
+    <string name="imp_link_truncated">Yalnızca ilk %1$s şarkı okunabildi.</string>
+    <string name="imp_link_already_here">Bu çalma listesindeki tüm şarkılar zaten Prism\'de.</string>
+    <string name="imp_link_bad">Bu bir Spotify çalma listesi bağlantısına benzemiyor.</string>
+    <string name="imp_link_private">Bu çalma listesi açılamadı. Spotify\'da herkese açık olduğundan emin olun.</string>
+    <string name="imp_link_empty">Bu çalma listesinde şarkı bulunamadı.</string>
+    <string name="imp_link_failed">Bu çalma listesi yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="imp_link_tunemymusic">Başka bir hizmetten</string>
 </resources>

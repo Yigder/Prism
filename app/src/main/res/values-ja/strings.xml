@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">「カード」スタイルのミニプレーヤーで、アルバムのジャケットが少し大きくなります。</string>
     <string name="larger_cover_keywords">ミニプレーヤー 大きい 大きく 拡大 ジャケット カバー アートワーク アルバムアート カード mini player cover</string>
     <string name="larger_cover_needs">カードスタイル</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify リンクから</string>
+    <string name="imp_link_info">公開されている Spotify プレイリストのリンクを貼り付けます。Prism が Spotify から曲リストを直接読み込み、YouTube Music で一致する曲を探します。サインインは不要で、プレイリストはこの端末に保存されます。</string>
+    <string name="imp_link_paste">貼り付け</string>
+    <string name="imp_link_load">プレイリストを読み込む</string>
+    <string name="imp_link_reading">プレイリストを読み込み中…</string>
+    <string name="imp_link_reading_count">プレイリストを読み込み中… %1$s / %2$s 曲</string>
+    <string name="imp_link_truncated">最初の %1$s 曲のみ読み込めました。</string>
+    <string name="imp_link_already_here">このプレイリストの曲はすべて Prism に追加済みです。</string>
+    <string name="imp_link_bad">Spotify プレイリストのリンクではないようです。</string>
+    <string name="imp_link_private">このプレイリストを開けませんでした。Spotify で公開設定になっているか確認してください。</string>
+    <string name="imp_link_empty">このプレイリストに曲が見つかりませんでした。</string>
+    <string name="imp_link_failed">このプレイリストを読み込めませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="imp_link_tunemymusic">別のサービスから</string>
 </resources>

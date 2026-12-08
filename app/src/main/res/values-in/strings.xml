@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">Sampul album sedikit lebih besar di pemutar mini bergaya Kartu.</string>
     <string name="larger_cover_keywords">pemutar mini mini player lebih besar perbesar sampul cover artwork gambar album kartu</string>
     <string name="larger_cover_needs">Gaya Kartu</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Dari tautan Spotify</string>
+    <string name="imp_link_info">Tempel tautan playlist Spotify publik mana pun. Prism membaca lagunya langsung dari Spotify dan mencocokkannya di YouTube Music — tanpa perlu masuk. Playlist tetap tersimpan di ponsel ini.</string>
+    <string name="imp_link_paste">Tempel</string>
+    <string name="imp_link_load">Muat playlist</string>
+    <string name="imp_link_reading">Membaca playlist…</string>
+    <string name="imp_link_reading_count">Membaca playlist… %1$s dari %2$s lagu</string>
+    <string name="imp_link_truncated">Hanya %1$s lagu pertama yang dapat dibaca.</string>
+    <string name="imp_link_already_here">Semua lagu di playlist ini sudah ada di Prism.</string>
+    <string name="imp_link_bad">Ini tidak tampak seperti tautan playlist Spotify.</string>
+    <string name="imp_link_private">Tidak dapat membuka playlist ini. Pastikan playlist bersifat publik di Spotify.</string>
+    <string name="imp_link_empty">Tidak ada lagu yang ditemukan di playlist ini.</string>
+    <string name="imp_link_failed">Tidak dapat memuat playlist ini. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="imp_link_tunemymusic">Dari layanan lain</string>
 </resources>

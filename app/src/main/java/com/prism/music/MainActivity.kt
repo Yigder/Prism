@@ -325,6 +325,12 @@ open class MainActivity : ComponentActivity() {
                 ?: Toast.makeText(this, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
             return Uri.parse("prism://looks")
         }
+        // A public Spotify playlist link shared to Prism: Import playlist loads it right away.
+        val spotifyLink = if (intent?.action == Intent.ACTION_SEND) com.prism.music.data.imports.SpotifyLink.findIn(intent.getStringExtra(Intent.EXTRA_TEXT)) else null
+        if (spotifyLink != null) {
+            container.imports.pendingLink.value = spotifyLink
+            return Uri.parse("prism://import")
+        }
         // An audio file opened with Prism from a file manager (1.8.5): it plays on its own, from the file, and the
         // player opens. The opener's read grant comes with the intent; nothing is copied. Prism's own files and providers
         // are never opened this way (another app could name them).
@@ -1399,6 +1405,8 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)
         // Bring your history's matching notification (1.8.1).
         uri.scheme == "prism" && uri.host == "bring" -> nav.go(Routes.BRING_HISTORY)
+        // A Spotify playlist link shared to Prism.
+        uri.scheme == "prism" && uri.host == "import" -> nav.go(Routes.IMPORT)
         // A Look shared to Prism: Appearance → Looks, which shows it first.
         uri.scheme == "prism" && uri.host == "looks" -> nav.go(Routes.settings(com.prism.music.ui.screens.SettingsSection.LOOKS.key))
         // The Quick Settings tile: straight to listening.

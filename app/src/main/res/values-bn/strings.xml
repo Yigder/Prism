@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">কার্ড মিনি প্লেয়ারে অ্যালবাম কভারটি একটু বড় দেখায়।</string>
     <string name="larger_cover_keywords">মিনি প্লেয়ার বড় আরও বড় কভার আর্টওয়ার্ক অ্যালবাম আর্ট কার্ড mini player cover</string>
     <string name="larger_cover_needs">কার্ড স্টাইল</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify লিংক থেকে</string>
+    <string name="imp_link_info">যেকোনো পাবলিক Spotify প্লেলিস্টের লিংক পেস্ট করুন। Prism সরাসরি Spotify থেকে গানগুলো পড়ে YouTube Music-এ মিলিয়ে নেয় — কোনো সাইন-ইনের প্রয়োজন নেই। প্লেলিস্টটি এই ফোনেই থাকবে।</string>
+    <string name="imp_link_paste">পেস্ট করুন</string>
+    <string name="imp_link_load">প্লেলিস্ট লোড করুন</string>
+    <string name="imp_link_reading">প্লেলিস্ট পড়া হচ্ছে…</string>
+    <string name="imp_link_reading_count">প্লেলিস্ট পড়া হচ্ছে… %2$sটির মধ্যে %1$sটি গান</string>
+    <string name="imp_link_truncated">শুধুমাত্র প্রথম %1$sটি গান পড়া গেছে।</string>
+    <string name="imp_link_already_here">এই প্লেলিস্টের সব গান ইতিমধ্যেই Prism-এ রয়েছে।</string>
+    <string name="imp_link_bad">এটি Spotify প্লেলিস্ট লিংক বলে মনে হচ্ছে না।</string>
+    <string name="imp_link_private">এই প্লেলিস্টটি খোলা যায়নি। Spotify-এ এটি পাবলিক করা আছে কিনা দেখুন।</string>
+    <string name="imp_link_empty">এই প্লেলিস্টে কোনো গান পাওয়া যায়নি।</string>
+    <string name="imp_link_failed">এই প্লেলিস্টটি লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="imp_link_tunemymusic">অন্য পরিষেবা থেকে</string>
 </resources>

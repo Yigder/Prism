@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">Ảnh bìa album lớn hơn một chút trên trình phát thu nhỏ kiểu Thẻ.</string>
     <string name="larger_cover_keywords">trình phát thu nhỏ mini player lớn hơn to hơn phóng to ảnh bìa album thẻ cover</string>
     <string name="larger_cover_needs">Kiểu Thẻ</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Từ liên kết Spotify</string>
+    <string name="imp_link_info">Dán liên kết của bất kỳ danh sách phát công khai nào trên Spotify. Prism đọc danh sách bài hát trực tiếp từ Spotify và tìm từng bài trên YouTube Music — không cần đăng nhập. Danh sách phát được lưu trên điện thoại này.</string>
+    <string name="imp_link_paste">Dán</string>
+    <string name="imp_link_load">Tải danh sách phát</string>
+    <string name="imp_link_reading">Đang đọc danh sách phát…</string>
+    <string name="imp_link_reading_count">Đang đọc danh sách phát… %1$s / %2$s bài hát</string>
+    <string name="imp_link_truncated">Chỉ đọc được %1$s bài hát đầu tiên.</string>
+    <string name="imp_link_already_here">Tất cả bài hát trong danh sách phát này đã có trong Prism.</string>
+    <string name="imp_link_bad">Đây không giống liên kết danh sách phát Spotify.</string>
+    <string name="imp_link_private">Không thể mở danh sách phát này. Hãy đảm bảo danh sách đang ở chế độ công khai trên Spotify.</string>
+    <string name="imp_link_empty">Không tìm thấy bài hát nào trong danh sách phát này.</string>
+    <string name="imp_link_failed">Không thể tải danh sách phát này. Kiểm tra kết nối rồi thử lại.</string>
+    <string name="imp_link_tunemymusic">Từ dịch vụ khác</string>
 </resources>

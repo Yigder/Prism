@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">کارڈ منی پلیئر پر البم کور تھوڑا بڑا دکھائی دیتا ہے۔</string>
     <string name="larger_cover_keywords">منی پلیئر بڑا مزید بڑا کور آرٹ ورک البم آرٹ کارڈ mini player cover</string>
     <string name="larger_cover_needs">کارڈ انداز</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify لنک سے</string>
+    <string name="imp_link_info">کسی بھی عوامی Spotify پلے لسٹ کا لنک پیسٹ کریں۔ Prism اس کے گانے براہ راست Spotify سے پڑھتا ہے اور ہر گانے کو YouTube Music پر ملاتا ہے — سائن ان کی ضرورت نہیں۔ پلے لسٹ اسی فون پر رہتی ہے۔</string>
+    <string name="imp_link_paste">پیسٹ کریں</string>
+    <string name="imp_link_load">پلے لسٹ لوڈ کریں</string>
+    <string name="imp_link_reading">پلے لسٹ پڑھی جا رہی ہے…</string>
+    <string name="imp_link_reading_count">پلے لسٹ پڑھی جا رہی ہے… %2$s میں سے %1$s گانے</string>
+    <string name="imp_link_truncated">صرف پہلے %1$s گانے پڑھے جا سکے۔</string>
+    <string name="imp_link_already_here">اس پلے لسٹ کے تمام گانے پہلے ہی Prism میں موجود ہیں۔</string>
+    <string name="imp_link_bad">یہ Spotify پلے لسٹ کا لنک نہیں لگتا۔</string>
+    <string name="imp_link_private">یہ پلے لسٹ کھولی نہیں جا سکی۔ یقینی بنائیں کہ یہ Spotify پر عوامی ہے۔</string>
+    <string name="imp_link_empty">اس پلے لسٹ میں کوئی گانا نہیں ملا۔</string>
+    <string name="imp_link_failed">یہ پلے لسٹ لوڈ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="imp_link_tunemymusic">کسی اور سروس سے</string>
 </resources>

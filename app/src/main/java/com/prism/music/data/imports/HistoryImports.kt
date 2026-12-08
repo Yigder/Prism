@@ -161,6 +161,17 @@ class HistoryImports(private val c: AppContainer) {
     val picked = MutableStateFlow<Picked?>(null)
     data class Picked(val source: ImportSource, val uris: List<Uri>)
 
+    /** A Spotify playlist link shared to Prism, waiting for Import playlist to load it; the page takes it off. */
+    val pendingLink = MutableStateFlow<String?>(null)
+
+    /** Persisted-query hashes shared with SpotifyWeb without building AppContainer's lazy `spotify`. */
+    private val spotifyCodeBook by lazy {
+        com.prism.music.data.spotify.SpotifyCodeBook(
+            c.app.getSharedPreferences(com.prism.music.data.spotify.SpotifyStore.PREFS, Context.MODE_PRIVATE),
+            c.http,
+        )
+    }
+
     private val _lastImports = MutableStateFlow(lastImportsNow())
     /** When each source was last brought in (a repeat import adds only what's new since). */
     val lastImports: StateFlow<Map<ImportSource, Long>> = _lastImports
@@ -341,6 +352,39 @@ class HistoryImports(private val c: AppContainer) {
             } finally {
                 reading.value = null
             }
+        }
+    }
+
+    /** Reads a public Spotify playlist from its link (no Spotify or YouTube Music sign-in needed). */
+    suspend fun fetchSpotifyLink(raw: String, onProgress: (Int, Int) -> Unit = { _, _ -> }): SpotifyLink.Outcome =
+        SpotifyLink.fetch(
+            rawInput = raw,
+            http = c.http,
+            codes = { spotifyCodeBook.codes("fetchPlaylist") },
+            refreshCodes = { spotifyCodeBook.refresh() },
+            onProgress = onProgress,
+        )
+
+    /** What bringing [playlist] would add (a new playlist, or new songs on one brought earlier). */
+    suspend fun previewPlaylistLink(playlist: LibraryPlaylist): LibraryNews = withContext(Dispatchers.IO) {
+        LibraryJob.load(jobFile).news(ParsedLibrary(playlists = listOf(playlist)))
+    }
+
+    /**
+     * Brings a playlist loaded from a public Spotify link into Prism's local library: records each track's duration
+     * for matching, queues the playlist in [LibraryJob], starts matching, and places any tracks already matched.
+     */
+    suspend fun bringPlaylistLink(loaded: SpotifyLink.Outcome.Loaded): LibraryNews = lock.withLock {
+        withContext(Dispatchers.IO) {
+            com.prism.music.data.spotify.SpotifyQueue.remember(c.db, loaded.tracks)
+            val news = addLibrary(
+                ParsedLibrary(playlists = listOf(loaded.playlist)),
+                LibraryJob.LibraryChoice(liked = false, playlists = true, albums = false, artists = false),
+            )
+            ImportMatchWorker.enqueue(c.app, _matchOnMobile.value)
+            runCatching { applyLibrary() }
+            AudioDiagnostics.log("imports", "spotify_link: ${loaded.playlist.name} (${loaded.tracks.size}) -> $news")
+            news
         }
     }
 

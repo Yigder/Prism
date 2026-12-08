@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">Ett lite större albumomslag i minispelaren med stilen Kort.</string>
     <string name="larger_cover_keywords">minispelare mini player större förstora omslag bild albumomslag kort cover</string>
     <string name="larger_cover_needs">Stilen Kort</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Från en Spotify-länk</string>
+    <string name="imp_link_info">Klistra in en länk till valfri offentlig Spotify-spellista. Prism läser låtarna direkt från Spotify och matchar dem på YouTube Music — ingen inloggning krävs. Spellistan stannar på den här telefonen.</string>
+    <string name="imp_link_paste">Klistra in</string>
+    <string name="imp_link_load">Läs in spellista</string>
+    <string name="imp_link_reading">Läser spellista…</string>
+    <string name="imp_link_reading_count">Läser spellista… %1$s av %2$s låtar</string>
+    <string name="imp_link_truncated">Endast de första %1$s låtarna kunde läsas.</string>
+    <string name="imp_link_already_here">Alla låtar i den här spellistan finns redan i Prism.</string>
+    <string name="imp_link_bad">Det där ser inte ut som en Spotify-spellistelänk.</string>
+    <string name="imp_link_private">Kunde inte öppna den här spellistan. Kontrollera att den är offentlig på Spotify.</string>
+    <string name="imp_link_empty">Inga låtar hittades i den här spellistan.</string>
+    <string name="imp_link_failed">Kunde inte läsa in den här spellistan. Kontrollera anslutningen och försök igen.</string>
+    <string name="imp_link_tunemymusic">Från en annan tjänst</string>
 </resources>

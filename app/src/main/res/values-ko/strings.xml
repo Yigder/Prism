@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">카드 스타일 미니 플레이어에서 앨범 커버를 조금 더 크게 보여줘요.</string>
     <string name="larger_cover_keywords">미니 플레이어 크게 더 큰 확대 커버 아트워크 앨범 아트 카드 mini player cover</string>
     <string name="larger_cover_needs">카드 스타일</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify 링크에서</string>
+    <string name="imp_link_info">공개 Spotify 플레이리스트 링크를 붙여넣으세요. Prism이 Spotify에서 곡 목록을 직접 읽어 YouTube Music에서 각 곡을 찾습니다. 로그인할 필요 없으며 플레이리스트는 이 기기에 저장됩니다.</string>
+    <string name="imp_link_paste">붙여넣기</string>
+    <string name="imp_link_load">플레이리스트 불러오기</string>
+    <string name="imp_link_reading">플레이리스트 읽는 중…</string>
+    <string name="imp_link_reading_count">플레이리스트 읽는 중… %1$s / %2$s곡</string>
+    <string name="imp_link_truncated">처음 %1$s곡만 읽을 수 있었습니다.</string>
+    <string name="imp_link_already_here">이 플레이리스트의 모든 곡이 이미 Prism에 있습니다.</string>
+    <string name="imp_link_bad">Spotify 플레이리스트 링크가 아닌 것 같습니다.</string>
+    <string name="imp_link_private">이 플레이리스트를 열 수 없습니다. Spotify에서 공개로 설정되어 있는지 확인하세요.</string>
+    <string name="imp_link_empty">이 플레이리스트에서 곡을 찾을 수 없습니다.</string>
+    <string name="imp_link_failed">이 플레이리스트를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="imp_link_tunemymusic">다른 서비스에서</string>
 </resources>

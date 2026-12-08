@@ -6094,4 +6094,18 @@
     <string name="larger_cover_info">O copertă de album puțin mai mare în mini playerul cu stilul Card.</string>
     <string name="larger_cover_keywords">mini player mai mare mărire copertă imagine album card cover</string>
     <string name="larger_cover_needs">Stilul Card</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Dintr-un link Spotify</string>
+    <string name="imp_link_info">Lipește linkul oricărui playlist public de pe Spotify. Prism citește melodiile direct de pe Spotify și le găsește pe YouTube Music — fără autentificare. Playlistul rămâne pe acest telefon.</string>
+    <string name="imp_link_paste">Lipește</string>
+    <string name="imp_link_load">Încarcă playlistul</string>
+    <string name="imp_link_reading">Se citește playlistul…</string>
+    <string name="imp_link_reading_count">Se citește playlistul… %1$s din %2$s melodii</string>
+    <string name="imp_link_truncated">Au putut fi citite doar primele %1$s melodii.</string>
+    <string name="imp_link_already_here">Toate melodiile din acest playlist sunt deja în Prism.</string>
+    <string name="imp_link_bad">Acesta nu pare un link de playlist Spotify.</string>
+    <string name="imp_link_private">Nu s-a putut deschide acest playlist. Asigură-te că este public pe Spotify.</string>
+    <string name="imp_link_empty">Nu s-au găsit melodii în acest playlist.</string>
+    <string name="imp_link_failed">Nu s-a putut încărca acest playlist. Verifică conexiunea și încearcă din nou.</string>
+    <string name="imp_link_tunemymusic">Din alt serviciu</string>
 </resources>

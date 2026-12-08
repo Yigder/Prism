@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">Bahagyang mas malaking album cover sa mini player na Card ang istilo.</string>
     <string name="larger_cover_keywords">mini player mas malaki palakihin larger bigger cover artwork album art card</string>
     <string name="larger_cover_needs">Istilong Card</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Mula sa link ng Spotify</string>
+    <string name="imp_link_info">I-paste ang link ng anumang pampublikong playlist sa Spotify. Direktang babasahin ng Prism ang mga kanta mula sa Spotify at ihahanap ang bawat isa sa YouTube Music — hindi kailangang mag-sign in. Mananatili ang playlist sa teleponong ito.</string>
+    <string name="imp_link_paste">I-paste</string>
+    <string name="imp_link_load">I-load ang playlist</string>
+    <string name="imp_link_reading">Binabasa ang playlist…</string>
+    <string name="imp_link_reading_count">Binabasa ang playlist… %1$s sa %2$s kanta</string>
+    <string name="imp_link_truncated">Ang unang %1$s kanta lang ang nabasa.</string>
+    <string name="imp_link_already_here">Nasa Prism na ang lahat ng kanta sa playlist na ito.</string>
+    <string name="imp_link_bad">Hindi mukhang link ng playlist sa Spotify iyan.</string>
+    <string name="imp_link_private">Hindi mabuksan ang playlist na ito. Siguraduhing pampubliko ito sa Spotify.</string>
+    <string name="imp_link_empty">Walang nakitang kanta sa playlist na ito.</string>
+    <string name="imp_link_failed">Hindi ma-load ang playlist na ito. Suriin ang iyong koneksyon at subukang muli.</string>
+    <string name="imp_link_tunemymusic">Mula sa ibang serbisyo</string>
 </resources>

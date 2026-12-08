@@ -6063,4 +6063,19 @@
     <string name="sleep_timer_minutes">Minutes</string>
     <string name="sleep_timer_increase">Increase</string>
     <string name="sleep_timer_decrease">Decrease</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_placeholder" translatable="false">https://open.spotify.com/playlist/…</string>
+    <string name="imp_link_group">From a Spotify link</string>
+    <string name="imp_link_info">Paste a link to any public Spotify playlist. Prism reads its songs straight from Spotify and matches each one on YouTube Music — no sign-in needed. The playlist stays on this phone.</string>
+    <string name="imp_link_paste">Paste</string>
+    <string name="imp_link_load">Load playlist</string>
+    <string name="imp_link_reading">Reading playlist…</string>
+    <string name="imp_link_reading_count">Reading playlist… %1$s of %2$s songs</string>
+    <string name="imp_link_truncated">Only the first %1$s songs could be read.</string>
+    <string name="imp_link_already_here">Every song in this playlist is already in Prism.</string>
+    <string name="imp_link_bad">That doesn\'t look like a Spotify playlist link.</string>
+    <string name="imp_link_private">Couldn\'t open this playlist. Make sure it\'s set to public on Spotify.</string>
+    <string name="imp_link_empty">No songs found in this playlist.</string>
+    <string name="imp_link_failed">Couldn\'t load this playlist. Check your connection and try again.</string>
+    <string name="imp_link_tunemymusic">From another service</string>
 </resources>
