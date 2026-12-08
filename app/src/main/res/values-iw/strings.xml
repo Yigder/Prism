@@ -6094,4 +6094,18 @@
     <string name="larger_cover_info">עטיפת אלבום קצת יותר גדולה במיני-נגן בסגנון „כרטיס”.</string>
     <string name="larger_cover_keywords">מיני-נגן מיני נגן גדול יותר הגדלה עטיפה תמונה אלבום כרטיס mini player cover</string>
     <string name="larger_cover_needs">סגנון „כרטיס”</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">מקישור Spotify</string>
+    <string name="imp_link_info">הדבק קישור לכל פלייליסט ציבורי ב-Spotify. ‏Prism קורא את השירים ישירות מ-Spotify ומתאים כל אחד ב-YouTube Music — ללא צורך בהתחברות. הפלייליסט נשמר בטלפון הזה.</string>
+    <string name="imp_link_paste">הדבקה</string>
+    <string name="imp_link_load">טעינת פלייליסט</string>
+    <string name="imp_link_reading">קורא פלייליסט…</string>
+    <string name="imp_link_reading_count">קורא פלייליסט… %1$s מתוך %2$s שירים</string>
+    <string name="imp_link_truncated">ניתן היה לקרוא רק את %1$s השירים הראשונים.</string>
+    <string name="imp_link_already_here">כל השירים בפלייליסט הזה כבר נמצאים ב-Prism.</string>
+    <string name="imp_link_bad">זה לא נראה כמו קישור לפלייליסט של Spotify.</string>
+    <string name="imp_link_private">לא ניתן לפתוח את הפלייליסט הזה. ודא שהוא מוגדר כציבורי ב-Spotify.</string>
+    <string name="imp_link_empty">לא נמצאו שירים בפלייליסט הזה.</string>
+    <string name="imp_link_failed">לא ניתן לטעון את הפלייליסט הזה. בדוק את החיבור ונסה שוב.</string>
+    <string name="imp_link_tunemymusic">משירות אחר</string>
 </resources>

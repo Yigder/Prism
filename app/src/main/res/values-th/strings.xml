@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">แสดงปกอัลบั้มใหญ่ขึ้นเล็กน้อยในมินิเพลเยอร์สไตล์การ์ด</string>
     <string name="larger_cover_keywords">มินิเพลเยอร์ ใหญ่ขึ้น ขยาย ปก ภาพปก ปกอัลบั้ม การ์ด mini player cover</string>
     <string name="larger_cover_needs">สไตล์การ์ด</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">จากลิงก์ Spotify</string>
+    <string name="imp_link_info">วางลิงก์เพลย์ลิสต์สาธารณะของ Spotify เพื่อนำเข้า Prism จะอ่านรายชื่อเพลงจาก Spotify โดยตรงและจับคู่แต่ละเพลงบน YouTube Music โดยไม่ต้องลงชื่อเข้าใช้ เพลย์ลิสต์จะเก็บไว้ในเครื่องนี้</string>
+    <string name="imp_link_paste">วาง</string>
+    <string name="imp_link_load">โหลดเพลย์ลิสต์</string>
+    <string name="imp_link_reading">กำลังอ่านเพลย์ลิสต์…</string>
+    <string name="imp_link_reading_count">กำลังอ่านเพลย์ลิสต์… %1$s จาก %2$s เพลง</string>
+    <string name="imp_link_truncated">อ่านได้เฉพาะ %1$s เพลงแรกเท่านั้น</string>
+    <string name="imp_link_already_here">เพลงทั้งหมดในเพลย์ลิสต์นี้อยู่ใน Prism แล้ว</string>
+    <string name="imp_link_bad">นี่ดูไม่เหมือนลิงก์เพลย์ลิสต์ของ Spotify</string>
+    <string name="imp_link_private">เปิดเพลย์ลิสต์นี้ไม่ได้ โปรดตรวจสอบว่าตั้งเป็นสาธารณะบน Spotify แล้ว</string>
+    <string name="imp_link_empty">ไม่พบเพลงในเพลย์ลิสต์นี้</string>
+    <string name="imp_link_failed">โหลดเพลย์ลิสต์นี้ไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="imp_link_tunemymusic">จากบริการอื่น</string>
 </resources>

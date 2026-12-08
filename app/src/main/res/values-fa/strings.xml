@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">کاور آلبوم در پخش‌کننده کوچک با سبک «کارت» کمی بزرگ‌تر نشان داده می‌شود.</string>
     <string name="larger_cover_keywords">پخش‌کننده کوچک مینی پلیر بزرگ‌تر بزرگ کاور جلد تصویر آلبوم کارت mini player cover</string>
     <string name="larger_cover_needs">سبک «کارت»</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">از لینک Spotify</string>
+    <string name="imp_link_info">لینک هر پلی‌لیست عمومی Spotify را جای‌گذاری کنید. Prism آهنگ‌های آن را مستقیماً از Spotify می‌خواند و هر کدام را در YouTube Music پیدا می‌کند — بدون نیاز به ورود. پلی‌لیست روی همین گوشی می‌ماند.</string>
+    <string name="imp_link_paste">جای‌گذاری</string>
+    <string name="imp_link_load">بارگیری پلی‌لیست</string>
+    <string name="imp_link_reading">در حال خواندن پلی‌لیست…</string>
+    <string name="imp_link_reading_count">در حال خواندن پلی‌لیست… %1$s از %2$s آهنگ</string>
+    <string name="imp_link_truncated">فقط %1$s آهنگ اول خوانده شد.</string>
+    <string name="imp_link_already_here">همه آهنگ‌های این پلی‌لیست از قبل در Prism هستند.</string>
+    <string name="imp_link_bad">این شبیه لینک پلی‌لیست Spotify نیست.</string>
+    <string name="imp_link_private">باز کردن این پلی‌لیست ممکن نشد. مطمئن شوید در Spotify عمومی است.</string>
+    <string name="imp_link_empty">آهنگی در این پلی‌لیست پیدا نشد.</string>
+    <string name="imp_link_failed">بارگیری این پلی‌لیست ممکن نشد. اتصال اینترنت را بررسی کرده و دوباره امتحان کنید.</string>
+    <string name="imp_link_tunemymusic">از سرویس دیگر</string>
 </resources>

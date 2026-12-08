@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">Kulit album yang sedikit lebih besar pada pemain mini bergaya Kad.</string>
     <string name="larger_cover_keywords">pemain mini mini player lebih besar besarkan kulit cover karya seni gambar album kad</string>
     <string name="larger_cover_needs">Gaya Kad</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Daripada pautan Spotify</string>
+    <string name="imp_link_info">Tampal pautan ke mana-mana senarai main Spotify awam. Prism membaca lagunya terus daripada Spotify dan memadankan setiap lagu di YouTube Music — tiada log masuk diperlukan. Senarai main kekal pada telefon ini.</string>
+    <string name="imp_link_paste">Tampal</string>
+    <string name="imp_link_load">Muatkan senarai main</string>
+    <string name="imp_link_reading">Membaca senarai main…</string>
+    <string name="imp_link_reading_count">Membaca senarai main… %1$s daripada %2$s lagu</string>
+    <string name="imp_link_truncated">Hanya %1$s lagu pertama yang dapat dibaca.</string>
+    <string name="imp_link_already_here">Semua lagu dalam senarai main ini sudah ada dalam Prism.</string>
+    <string name="imp_link_bad">Itu tidak kelihatan seperti pautan senarai main Spotify.</string>
+    <string name="imp_link_private">Tidak dapat membuka senarai main ini. Pastikan ia ditetapkan kepada awam di Spotify.</string>
+    <string name="imp_link_empty">Tiada lagu ditemui dalam senarai main ini.</string>
+    <string name="imp_link_failed">Tidak dapat memuatkan senarai main ini. Semak sambungan anda dan cuba lagi.</string>
+    <string name="imp_link_tunemymusic">Daripada perkhidmatan lain</string>
 </resources>

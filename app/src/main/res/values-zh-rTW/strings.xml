@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">在「卡片」樣式的迷你播放器上顯示稍大一些的專輯封面。</string>
     <string name="larger_cover_keywords">迷你播放器 更大 較大 放大 封面 封面圖片 專輯封面 卡片 mini player cover</string>
     <string name="larger_cover_needs">卡片樣式</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">透過 Spotify 連結</string>
+    <string name="imp_link_info">貼上任何公開 Spotify 播放清單的連結。Prism 會直接從 Spotify 讀取曲目並在 YouTube Music 中逐一比對，無需登入。播放清單會保留在這支手機上。</string>
+    <string name="imp_link_paste">貼上</string>
+    <string name="imp_link_load">載入播放清單</string>
+    <string name="imp_link_reading">正在讀取播放清單…</string>
+    <string name="imp_link_reading_count">正在讀取播放清單… %1$s / %2$s 首</string>
+    <string name="imp_link_truncated">僅能讀取前 %1$s 首歌曲。</string>
+    <string name="imp_link_already_here">此播放清單中的所有歌曲都已在 Prism 中。</string>
+    <string name="imp_link_bad">這看起來不是 Spotify 播放清單連結。</string>
+    <string name="imp_link_private">無法開啟此播放清單。請確認它已在 Spotify 中設為公開。</string>
+    <string name="imp_link_empty">此播放清單中找不到歌曲。</string>
+    <string name="imp_link_failed">無法載入此播放清單。請檢查連線並重試。</string>
+    <string name="imp_link_tunemymusic">從其他服務</string>
 </resources>

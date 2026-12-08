@@ -5914,4 +5914,18 @@
     <string name="larger_cover_info">在“卡片”样式的迷你播放器上显示稍大一些的专辑封面。</string>
     <string name="larger_cover_keywords">迷你播放器 更大 放大 大图 封面 插图 专辑封面 卡片 mini player cover</string>
     <string name="larger_cover_needs">卡片样式</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">通过 Spotify 链接</string>
+    <string name="imp_link_info">粘贴任意公开 Spotify 歌单的链接。Prism 会直接从 Spotify 读取曲目并在 YouTube Music 中逐一匹配，无需登录。歌单会保存在此手机上。</string>
+    <string name="imp_link_paste">粘贴</string>
+    <string name="imp_link_load">加载歌单</string>
+    <string name="imp_link_reading">正在读取歌单…</string>
+    <string name="imp_link_reading_count">正在读取歌单… %1$s / %2$s 首</string>
+    <string name="imp_link_truncated">仅读取到前 %1$s 首歌曲。</string>
+    <string name="imp_link_already_here">此歌单中的所有歌曲都已在 Prism 中。</string>
+    <string name="imp_link_bad">这看起来不是 Spotify 歌单链接。</string>
+    <string name="imp_link_private">无法打开此歌单。请确认它已在 Spotify 中设为公开。</string>
+    <string name="imp_link_empty">此歌单中未找到歌曲。</string>
+    <string name="imp_link_failed">无法加载此歌单。请检查网络后重试。</string>
+    <string name="imp_link_tunemymusic">从其他服务</string>
 </resources>

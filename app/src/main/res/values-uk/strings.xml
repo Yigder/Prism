@@ -6184,4 +6184,18 @@
     <string name="larger_cover_info">Трохи більша обкладинка альбому в мініплеєрі зі стилем «Картка».</string>
     <string name="larger_cover_keywords">мініплеєр міні плеєр більша збільшити обкладинка картинка альбом картка mini player cover</string>
     <string name="larger_cover_needs">Стиль «Картка»</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">За посиланням Spotify</string>
+    <string name="imp_link_info">Вставте посилання на будь-який публічний плейлист Spotify. Prism прочитає треки напряму зі Spotify та знайде кожен у YouTube Music — без входу в акаунт. Плейлист залишиться на цьому телефоні.</string>
+    <string name="imp_link_paste">Вставити</string>
+    <string name="imp_link_load">Завантажити плейлист</string>
+    <string name="imp_link_reading">Читання плейлиста…</string>
+    <string name="imp_link_reading_count">Читання плейлиста… %1$s із %2$s треків</string>
+    <string name="imp_link_truncated">Вдалося прочитати лише перші %1$s треків.</string>
+    <string name="imp_link_already_here">Усі треки цього плейлиста вже є в Prism.</string>
+    <string name="imp_link_bad">Це не схоже на посилання на плейлист Spotify.</string>
+    <string name="imp_link_private">Не вдалося відкрити цей плейлист. Переконайтеся, що він публічний у Spotify.</string>
+    <string name="imp_link_empty">У цьому плейлисті не знайдено треків.</string>
+    <string name="imp_link_failed">Не вдалося завантажити цей плейлист. Перевірте з\'єднання та спробуйте знову.</string>
+    <string name="imp_link_tunemymusic">З іншого сервісу</string>
 </resources>

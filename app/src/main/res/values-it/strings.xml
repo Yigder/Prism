@@ -6094,4 +6094,18 @@
     <string name="larger_cover_info">Una copertina dell’album un po’ più grande nel mini player in stile Scheda.</string>
     <string name="larger_cover_keywords">mini player più grande ingrandire copertina cover immagine album scheda</string>
     <string name="larger_cover_needs">Stile Scheda</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Da un link Spotify</string>
+    <string name="imp_link_info">Incolla il link di qualsiasi playlist pubblica di Spotify. Prism legge i brani direttamente da Spotify e trova ciascuno su YouTube Music, senza accedere. La playlist resta su questo telefono.</string>
+    <string name="imp_link_paste">Incolla</string>
+    <string name="imp_link_load">Carica playlist</string>
+    <string name="imp_link_reading">Lettura della playlist…</string>
+    <string name="imp_link_reading_count">Lettura della playlist… %1$s di %2$s brani</string>
+    <string name="imp_link_truncated">È stato possibile leggere solo i primi %1$s brani.</string>
+    <string name="imp_link_already_here">Tutti i brani di questa playlist sono già in Prism.</string>
+    <string name="imp_link_bad">Questo non sembra un link a una playlist di Spotify.</string>
+    <string name="imp_link_private">Impossibile aprire questa playlist. Assicurati che sia pubblica su Spotify.</string>
+    <string name="imp_link_empty">Nessun brano trovato in questa playlist.</string>
+    <string name="imp_link_failed">Impossibile caricare questa playlist. Controlla la connessione e riprova.</string>
+    <string name="imp_link_tunemymusic">Da un altro servizio</string>
 </resources>

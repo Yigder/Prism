@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">Kicsit nagyobb albumborító a Kártya stílusú minilejátszóban.</string>
     <string name="larger_cover_keywords">minilejátszó mini lejátszó nagyobb nagyítás borító borítókép albumborító kártya cover</string>
     <string name="larger_cover_needs">Kártya stílus</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Spotify-hivatkozásból</string>
+    <string name="imp_link_info">Illessz be egy nyilvános Spotify-lejátszási lista hivatkozását. A Prism közvetlenül a Spotify-ról olvassa ki a dalokat, és megkeresi őket a YouTube Musicon – bejelentkezés nélkül. A lista ezen a telefonon marad.</string>
+    <string name="imp_link_paste">Beillesztés</string>
+    <string name="imp_link_load">Lista betöltése</string>
+    <string name="imp_link_reading">Lejátszási lista olvasása…</string>
+    <string name="imp_link_reading_count">Lejátszási lista olvasása… %1$s / %2$s dal</string>
+    <string name="imp_link_truncated">Csak az első %1$s dalt sikerült beolvasni.</string>
+    <string name="imp_link_already_here">A lista minden dala már benne van a Prismben.</string>
+    <string name="imp_link_bad">Ez nem tűnik Spotify-lejátszási lista hivatkozásának.</string>
+    <string name="imp_link_private">Nem sikerült megnyitni a listát. Ellenőrizd, hogy nyilvános-e a Spotify-on.</string>
+    <string name="imp_link_empty">Nem találhatók dalok ebben a listában.</string>
+    <string name="imp_link_failed">Nem sikerült betölteni a listát. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="imp_link_tunemymusic">Másik szolgáltatásból</string>
 </resources>

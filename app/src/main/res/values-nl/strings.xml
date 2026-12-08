@@ -6004,4 +6004,18 @@
     <string name="larger_cover_info">Een iets grotere albumcover in de minispeler met de stijl Kaart.</string>
     <string name="larger_cover_keywords">minispeler mini player groter vergroten cover hoes albumhoes artwork kaart</string>
     <string name="larger_cover_needs">Stijl Kaart</string>
+    <!-- Import public Spotify playlist by link -->
+    <string name="imp_link_group">Via een Spotify-link</string>
+    <string name="imp_link_info">Plak een link naar een openbare Spotify-afspeellijst. Prism leest de nummers rechtstreeks van Spotify en zoekt ze op YouTube Music — inloggen is niet nodig. De afspeellijst blijft op deze telefoon.</string>
+    <string name="imp_link_paste">Plakken</string>
+    <string name="imp_link_load">Afspeellijst laden</string>
+    <string name="imp_link_reading">Afspeellijst lezen…</string>
+    <string name="imp_link_reading_count">Afspeellijst lezen… %1$s van %2$s nummers</string>
+    <string name="imp_link_truncated">Alleen de eerste %1$s nummers konden worden gelezen.</string>
+    <string name="imp_link_already_here">Alle nummers in deze afspeellijst staan al in Prism.</string>
+    <string name="imp_link_bad">Dit lijkt geen Spotify-afspeellijstlink te zijn.</string>
+    <string name="imp_link_private">Kan deze afspeellijst niet openen. Zorg dat deze op Spotify openbaar staat.</string>
+    <string name="imp_link_empty">Geen nummers gevonden in deze afspeellijst.</string>
+    <string name="imp_link_failed">Kan deze afspeellijst niet laden. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="imp_link_tunemymusic">Van een andere dienst</string>
 </resources>
