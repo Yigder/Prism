@@ -167,8 +167,18 @@ jobs:
         shell: bash
         env:
           SIGNING_MODE: ${{ inputs.signing }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
         run: |
           set -euo pipefail
+          if [[ -n "$LASTFM_API_KEY" && -n "$LASTFM_SECRET" ]]; then
+            echo 'Last.fm integration enabled (credentials supplied).'
+          elif [[ -n "$LASTFM_API_KEY" || -n "$LASTFM_SECRET" ]]; then
+            echo '::error::Configure both LASTFM_API_KEY and LASTFM_SECRET, or leave both unset.'
+            exit 1
+          else
+            echo '::notice::Last.fm is disabled: optional API credentials not configured.'
+          fi
           chmod +x gradlew
           args=()
           if [[ "$SIGNING_MODE" == test ]]; then
