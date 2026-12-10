@@ -1,0 +1,162 @@
+name: Build Prism Glass APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      signing:
+        description: 'Persistent release signing (requires secrets), or temporary test signing'
+        type: choice
+        options:
+          - release
+          - test
+        default: release
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Locate source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f prism-glass-source.zip ]]; then
+            mkdir -p "$RUNNER_TEMP/prism-glass-src"
+            unzip -q prism-glass-source.zip -d "$RUNNER_TEMP/prism-glass-src"
+            mapfile -d '' roots < <(find "$RUNNER_TEMP/prism-glass-src" -maxdepth 3 -type f -name gradlew -print0)
+            if [[ ${#roots[@]} -ne 1 ]]; then
+              echo '::error::Expected exactly one Gradle project in prism-glass-source.zip'
+              exit 1
+            fi
+            root=$(dirname "${roots[0]}")
+          elif [[ -f gradlew ]]; then
+            root="$GITHUB_WORKSPACE"
+          else
+            echo '::error::Upload prism-glass-source.zip or extract the full source into the repository root.'
+            exit 1
+          fi
+          test -f "$root/app/build.gradle.kts"
+          test -f "$root/settings.gradle.kts"
+          test -f "$root/gradle/wrapper/gradle-wrapper.jar"
+          echo "SOURCE_DIR=$root" >> "$GITHUB_ENV"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK 37
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          (set +o pipefail; yes | "$sdkmanager" --licenses >/dev/null)
+          "$sdkmanager" 'platforms;android-37' 'build-tools;36.0.0' 'platform-tools'
+
+      - name: Configure persistent signing
+        if: inputs.signing == 'release'
+        working-directory: ${{ env.SOURCE_DIR }}
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          for key in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!key}" ]]; then
+              echo "::error::Missing repository secret: $key"
+              exit 1
+            fi
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > prism-glass.jks
+          python3 - <<'PY'
+          import os
+          def escape(value):
+              out = []
+              for c in value:
+                  if c in '\\:=#! ':
+                      out.append('\\' + c)
+                  elif c == '\n':
+                      out.append('\\n')
+                  elif c == '\r':
+                      out.append('\\r')
+                  elif c == '\t':
+                      out.append('\\t')
+                  elif ord(c) > 126:
+                      for i in range(0, len(c.encode('utf-16-be')), 2):
+                          out.append('\\u%04x' % int.from_bytes(c.encode('utf-16-be')[i:i+2], 'big'))
+                  else:
+                      out.append(c)
+              return ''.join(out)
+          props = {
+              'storeFile': 'prism-glass.jks',
+              'storePassword': os.environ['KEYSTORE_PASSWORD'],
+              'keyAlias': os.environ['KEY_ALIAS'],
+              'keyPassword': os.environ['KEY_PASSWORD'],
+          }
+          with open('keystore.properties', 'w', encoding='ascii') as f:
+              for k, v in props.items():
+                  f.write(f'{k}={escape(v)}\n')
+          PY
+
+      - name: Assemble APK
+        working-directory: ${{ env.SOURCE_DIR }}
+        shell: bash
+        env:
+          SIGNING_MODE: ${{ inputs.signing }}
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          args=()
+          if [[ "$SIGNING_MODE" == test ]]; then
+            args+=(-PdebugSign)
+          fi
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace "${args[@]}"
+
+      - name: Verify and stage APK
+        working-directory: ${{ env.SOURCE_DIR }}
+        shell: bash
+        env:
+          SIGNING_MODE: ${{ inputs.signing }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/prism-glass-apk"
+          mapfile -d '' apks < <(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print0)
+          if [[ ${#apks[@]} -ne 1 ]]; then
+            echo '::error::Expected one release APK.'
+            exit 1
+          fi
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "${apks[0]}"
+          if [[ "$SIGNING_MODE" == test ]]; then
+            filename=Prism-Glass-test.apk
+          else
+            filename=Prism-Glass.apk
+          fi
+          cp "${apks[0]}" "$RUNNER_TEMP/prism-glass-apk/$filename"
+
+      - name: Clean signing files
+        if: always() && inputs.signing == 'release' && env.SOURCE_DIR != ''
+        shell: bash
+        run: rm -f "$SOURCE_DIR/prism-glass.jks" "$SOURCE_DIR/keystore.properties"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prism-Glass-${{ inputs.signing }}-APK
+          path: ${{ runner.temp }}/prism-glass-apk/*.apk
+          if-no-files-found: error
+          retention-days: 30
