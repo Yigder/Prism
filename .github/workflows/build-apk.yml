@@ -73,13 +73,45 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install Android SDK 37
+      - name: Install Android SDK 37.0
         shell: bash
         run: |
           set -euo pipefail
           sdkmanager="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
-          (set +o pipefail; yes | "$sdkmanager" --licenses >/dev/null)
-          "$sdkmanager" 'platforms;android-37' 'build-tools;36.0.0' 'platform-tools'
+          (set +o pipefail; yes 2>/dev/null | "$sdkmanager" --licenses >/dev/null)
+          "$sdkmanager" --install 'platforms;android-37.0' 'build-tools;36.0.0' 'platform-tools'
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+
+      - name: Select Android API 37.0 in Gradle
+        working-directory: ${{ env.SOURCE_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYSDK'
+          from pathlib import Path
+          import re
+          for filename in ('app/build.gradle.kts', 'baselineprofile/build.gradle.kts'):
+              path = Path(filename)
+              source = path.read_text(encoding='utf-8')
+              pattern = r'(?m)^([ \t]*)compileSdk[ \t]*=[ \t]*37[ \t]*$'
+              def replacement(match):
+                  indent = match.group(1)
+                  return '\n'.join(indent + line for line in (
+                      'compileSdk {',
+                      '    version = release(37) {',
+                      '        minorApiLevel = 0',
+                      '    }',
+                      '}',
+                  ))
+              updated, count = re.subn(pattern, replacement, source)
+              if count == 1:
+                  path.write_text(updated, encoding='utf-8')
+                  print(f'{filename}: selected API 37.0')
+              elif count == 0 and re.search(r'compileSdk\s*\{\s*version\s*=\s*release\(37\)\s*\{\s*minorApiLevel\s*=\s*0', source):
+                  print(f'{filename}: API 37.0 already selected')
+              else:
+                  raise SystemExit(f'Unexpected compileSdk configuration in {filename}; refusing to change it')
+          PYSDK
 
       - name: Configure persistent signing
         if: inputs.signing == 'release'
