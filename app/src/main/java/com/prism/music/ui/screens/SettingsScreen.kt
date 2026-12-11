@@ -194,7 +194,7 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     val nav = LocalNavigator.current
     val tabletWorkspace = LocalTabletSettingsWorkspace.current
     if (target != null) {
-        SettingsDestination(bottomPadding, target, showBack = !tabletWorkspace || target.licenses, onSearch = null)
+        SettingsDestination(bottomPadding, target, showBack = !tabletWorkspace, onSearch = null)
         return
     }
     // As a tab, the root is a root page and has nothing to go back to.

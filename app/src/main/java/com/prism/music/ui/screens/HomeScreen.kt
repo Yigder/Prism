@@ -456,7 +456,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         // (Your own sections load again too: they're keyed on [refreshes].)
         modifier = Modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current?.topRoom ?: 0.dp, bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
             // 1.8.8 (plan-tour.md D11): neither offer while a new install's First steps is still to come.
             item(key = "performance") { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
@@ -794,7 +794,7 @@ private fun HomeHeaderActions() {
         }
         // 1.8.8: with no Settings tab in the bar, this is where the coach's "Everything can look your way" points.
         val settingsMark = if (com.prism.music.data.prefs.NavTab.SETTINGS in settings.navTabs) null else com.prism.music.ui.tour.TourAnchor.SETTINGS_TAB
-        com.prism.music.ui.screens.ProfilePicture(
+        if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current == null) com.prism.music.ui.screens.ProfilePicture(
             Modifier.size(42.dp).then(settingsMark?.mark ?: Modifier).clickable(onClickLabel = tr(R.string.settings)) { nav.go(Routes.SETTINGS) }, description = tr(R.string.settings),
         )
     }

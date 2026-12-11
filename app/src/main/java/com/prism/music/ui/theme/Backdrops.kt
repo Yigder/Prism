@@ -305,7 +305,7 @@ fun StatusBarIcons(lightBar: Boolean) {
  * buttons turn to frosted glass over it, whichever background it has.
  */
 @Composable
-fun ScreenBackdrop(screen: BackdropScreen, content: @Composable BoxScope.() -> Unit) {
+fun ScreenBackdrop(screen: BackdropScreen, tabletScrollsUnderChrome: Boolean = false, content: @Composable BoxScope.() -> Unit) {
     val c = LocalContainer.current
     val s by c.settings.flow.collectAsState()
     // Ordinary browsing pages are deliberately neutral. Artwork collection and player
@@ -314,7 +314,7 @@ fun ScreenBackdrop(screen: BackdropScreen, content: @Composable BoxScope.() -> U
         if (LocalIsDark.current) Color(0xFF1C1C1E) else Color(0xFFF2F2F7)
     } else MaterialTheme.colorScheme.background
     RegisterGlassPageColor(background)
-    Box(Modifier.fillMaxSize().background(background).padding(start = LocalChromeStart.current)) {
+    Box(Modifier.fillMaxSize().background(background).padding(start = LocalChromeStart.current, top = if (tabletScrollsUnderChrome) 0.dp else LocalTabletBrowsingChrome.current?.topRoom ?: 0.dp)) {
         CompositionLocalProvider(LocalFrosted provides false, LocalPageBackdrop provides null, LocalChromeStart provides 0.dp) {
             content()
         }

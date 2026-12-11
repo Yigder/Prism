@@ -195,7 +195,7 @@ fun PrismAccountScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Uni
             .padding(bottom = bottomPadding + 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (!onboarding) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp)) {
+        if (!onboarding && !LocalTabletSettingsWorkspace.current) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp)) {
             com.prism.music.ui.components.RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { onDone() }
         }
         Column(Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {

@@ -238,8 +238,8 @@ fun SettingsPageScaffold(
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val nav = if (showBack && onBack == null) LocalNavigator.current else null
-    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val tabletDetail = com.prism.music.ui.screens.LocalTabletSettingsWorkspace.current
+    val statusTop = if (tabletDetail) 0.dp else WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val barHeight = if (tabletDetail && !showBack && onSearch == null && reset == null && menu.isEmpty() && preview == null) 0.dp else BAR
     val full = previewHeight.coerceIn(PreviewStripHeight, PreviewMaxHeight)
     // A group jumped to lands under the bar, or under the preview's strip.
@@ -321,7 +321,7 @@ fun SettingsPageScaffold(
         val barColor = scheme.surface
         if (barHeight > 0.dp) Box(
             Modifier.fillMaxWidth()
-                .drawBehind { if (pinned) drawRect(barColor) else if (!melts) drawRect(barColor.copy(alpha = 0.92f * bar)) }
+                .drawBehind { if (pinned) drawRect(barColor) else if (!melts && !tabletDetail) drawRect(barColor.copy(alpha = 0.92f * bar)) }
                 .statusBarsPadding().height(barHeight),
         ) {
             if (showBack) RoundAction(PrismIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) {

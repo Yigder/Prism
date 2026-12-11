@@ -25,22 +25,27 @@ import com.prism.music.ui.theme.LocalHazeState
 
 /** Header-only surface: one glass sample for a connected pair, never another opaque disc inside it. */
 @Composable
-internal fun CollectionHeaderCapsule(modifier: Modifier = Modifier, content: @Composable RowScope.(Color) -> Unit) {
+internal fun CollectionHeaderCapsule(modifier: Modifier = Modifier, controlSize: androidx.compose.ui.unit.Dp = 42.dp, content: @Composable RowScope.(Color) -> Unit) {
     val haze = LocalHeaderHaze.current
     val estimatedInk = LocalHeaderInk.current ?: MaterialTheme.colorScheme.onSurface
     val backdrop = if (estimatedInk == Color.White) Color(0xFF202020) else Color(0xFFF0F0F0)
     val shape = RoundedCornerShape(50)
     CompositionLocalProvider(LocalHazeState provides haze, com.prism.music.ui.theme.LocalGlassBackdrop provides backdrop) {
-        GlassSurface(modifier.height(42.dp), shape = shape, elevation = 1.dp, adaptive = true) {
+        GlassSurface(modifier.height(controlSize), shape = shape, elevation = 1.dp, adaptive = true) {
             val ink = MaterialTheme.colorScheme.onSurface
-            Row(Modifier.height(42.dp), verticalAlignment = Alignment.CenterVertically) { content(ink) }
+            Row(Modifier.height(controlSize), verticalAlignment = Alignment.CenterVertically) { content(ink) }
         }
     }
 }
 
 @Composable
 internal fun CollectionHeaderGlyph(icon: ImageVector, label: String, ink: Color, onClick: () -> Unit) {
-    Box(Modifier.size(42.dp).then(if (icon == com.prism.music.ui.theme.PrismIcons.More) Modifier.testTag("collectionHeaderMore") else Modifier).clip(CircleShape).clickable(onClickLabel = label, onClick = onClick), contentAlignment = Alignment.Center) {
+    CollectionSizedGlyph(icon, label, ink, 42.dp, onClick)
+}
+
+@Composable
+private fun CollectionSizedGlyph(icon: ImageVector, label: String, ink: Color, size: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    Box(Modifier.size(size).then(if (icon == com.prism.music.ui.theme.PrismIcons.More) Modifier.testTag("collectionHeaderMore") else Modifier).clip(CircleShape).clickable(onClickLabel = label, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, label, Modifier.size(22.dp).collectionForegroundMotion(), tint = ink)
     }
 }
@@ -57,13 +62,15 @@ internal val LocalCollectionControlHaze = androidx.compose.runtime.compositionLo
 
 @Composable
 internal fun CollectionGlassAction(icon: ImageVector, label: String, size: androidx.compose.ui.unit.Dp = 42.dp,
-    glyph: androidx.compose.ui.unit.Dp = 22.dp, enabled: Boolean = true, selectedColor: Color? = null, onClick: () -> Unit) {
+    glyph: androidx.compose.ui.unit.Dp = 22.dp, enabled: Boolean = true, selectedColor: Color? = null, touchSize: androidx.compose.ui.unit.Dp = size, onClick: () -> Unit) {
     val heroHaze = LocalCollectionControlHaze.current
     val settings = com.prism.music.ui.theme.LocalAppSettings.current
     val backdrop = com.prism.music.ui.theme.LocalGlassBackdrop.current ?: MaterialTheme.colorScheme.background
     val sample = com.prism.music.ui.theme.glassSamplesThePage(android.os.Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass)
     val flatHaze = dev.chrisbanes.haze.rememberHazeState()
-    Box(Modifier.size(size)) {
+    val largerTouch = touchSize > size
+    Box(Modifier.size(touchSize).then(if (largerTouch) Modifier.clickable(enabled = enabled, onClickLabel = label, onClick = onClick) else Modifier), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(size)) {
         // A flat playlist/collection row has only the known page color under the button.
         if (heroHaze == null && sample) Box(Modifier.matchParentSize().clip(CircleShape).hazeSource(flatHaze).background(backdrop))
         CompositionLocalProvider(LocalHazeState provides (if (sample) heroHaze ?: flatHaze else null)) {
@@ -71,10 +78,11 @@ internal fun CollectionGlassAction(icon: ImageVector, label: String, size: andro
                 val ink = MaterialTheme.colorScheme.onSurface
                 val neutral = if (ink == Color.White) Color(0xFF292929) else Color(0xFFF1F1F1)
                 val fg = selectedColor?.let { com.prism.music.ui.theme.readableOn(it, neutral) } ?: ink
-                Box(Modifier.fillMaxSize().clickable(enabled = enabled, onClickLabel = label, onClick = onClick), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().then(if (largerTouch) Modifier else Modifier.clickable(enabled = enabled, onClickLabel = label, onClick = onClick)), contentAlignment = Alignment.Center) {
                     Icon(icon, label, Modifier.size(glyph), tint = fg.copy(alpha = if (enabled) 1f else .38f))
                 }
             }
+        }
         }
     }
 }
@@ -82,4 +90,25 @@ internal fun CollectionGlassAction(icon: ImageVector, label: String, size: andro
 @Composable
 internal fun CollectionSideAction(icon: ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
     CollectionGlassAction(icon, label, enabled = enabled, onClick = onClick)
+}
+
+/** Bottom chrome belongs to the measured browsing pane. It uses the same page-only Haze source as the old header. */
+@Composable
+internal fun CollectionBottomActions(modifier: Modifier = Modifier, onBack: () -> Unit,
+    onShare: (() -> Unit)? = null, onMore: (() -> Unit)? = null) {
+    val background = com.prism.music.ui.components.LocalCollectionBackground.current ?: MaterialTheme.colorScheme.background
+    val ink = com.prism.music.ui.components.collectionInk(background)
+    CompositionLocalProvider(LocalHeaderInk provides ink) {
+        // Stable position during pane reflow; no full-width overlay or scrim.
+        Row(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CollectionHeaderCapsule(controlSize = 48.dp) { fg ->
+                CollectionSizedGlyph(com.prism.music.ui.theme.PrismIcons.ArrowBack, com.prism.music.tr(com.prism.music.R.string.back), fg, 48.dp, onBack)
+            }
+            Spacer(Modifier.weight(1f))
+            if (onShare != null || onMore != null) CollectionHeaderCapsule(controlSize = 48.dp) { fg ->
+                onShare?.let { CollectionSizedGlyph(com.prism.music.ui.theme.PrismIcons.Share, com.prism.music.tr(com.prism.music.R.string.share), fg, 48.dp, it) }
+                onMore?.let { CollectionSizedGlyph(com.prism.music.ui.theme.PrismIcons.More, com.prism.music.tr(com.prism.music.R.string.more), fg, 48.dp, it) }
+            }
+        }
+    }
 }

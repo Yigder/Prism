@@ -235,12 +235,13 @@ internal fun CollectionLoadingHero(item: com.prism.music.data.model.BrowseItem?,
         BoxWithConstraints(Modifier.fillMaxSize().then(Modifier.background(background))) {
             val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
             val window = com.prism.music.ui.theme.LocalWindowLayout.current
+            val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
             val wideHeader = wideCollection && viewport?.let { it.large && it.widthDp >= 480f } == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp)
             if (wideHeader) {
                 // Read the outer BoxWithConstraints scope before entering RowScope.
                 val coverSize = com.prism.music.ui.theme.AdaptivePlayerPolicy.collectionHeader(maxWidth.value).dp
-                androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 12.dp),
-                    verticalAlignment = androidx.compose.ui.Alignment.Top, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp), start = 24.dp, end = 24.dp, bottom = 12.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.Top, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
                     com.prism.music.ui.components.Artwork(item?.thumbnail, Modifier.size(coverSize).collectionArtworkMotion(destination = true), com.prism.music.ui.theme.LocalUi.current.shape(16.dp), size = 900, contentScale = ContentScale.Fit)
                     Column(Modifier.weight(1f).padding(horizontal = 20.dp)) {
                         androidx.compose.material3.Text(item?.title.orEmpty(), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
@@ -259,7 +260,7 @@ internal fun CollectionLoadingHero(item: com.prism.music.data.model.BrowseItem?,
                 CollectionArtwork(art, item?.thumbnail, hero, background, Modifier.fillMaxWidth().height(hero * 1.30f))
             }
             val statusTop = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-            val body = if (immersiveRatio != null) Modifier.padding(top = hero * .80f) else Modifier.statusBarsPadding().padding(top = if (side) statusTop + 104.dp else 64.dp)
+            val body = if (immersiveRatio != null) Modifier.padding(top = hero * (if (cinematic) .78f else .80f)) else Modifier.statusBarsPadding().padding(top = if (side) statusTop + 104.dp else maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp))
             Column(Modifier.width(paneWidth).then(body), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
                 if (immersiveRatio == null) {
                     com.prism.music.ui.components.Artwork(item?.thumbnail, Modifier.size(hero).collectionArtworkMotion(destination = true), com.prism.music.ui.theme.LocalUi.current.shape(16.dp), size = 900, contentScale = ContentScale.Fit)

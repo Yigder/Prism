@@ -40,6 +40,7 @@ internal fun LocalCollectionDetails(
     val bg = rememberCollectionBackground(palette, dark)
     val viewport = LocalCollectionViewport.current
     val window = LocalWindowLayout.current
+    val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
     val tablet = viewport?.large == true && AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp)
     val wideAlbum = tablet && !artist && (viewport?.widthDp ?: 0f) >= 480f
     val ratio = if (artist && tablet && viewport != null) AdaptivePlayerPolicy.cinematicHeight(viewport.widthDp, viewport.heightDp) / viewport.widthDp.coerceAtLeast(1f)
@@ -68,7 +69,7 @@ internal fun LocalCollectionDetails(
         val header: @Composable () -> Unit = {
             if (wideAlbum) {
                 val cover = AdaptivePlayerPolicy.collectionHeader(maxWidth.value).dp
-                Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 20.dp, end = 20.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp), start = 20.dp, end = 20.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Artwork(art, Modifier.size(cover).collectionArtworkMotion(destination = true), LocalUi.current.albumArt, size = 900, contentScale = androidx.compose.ui.layout.ContentScale.Fit)
                     Column(Modifier.weight(1f)) {
                         Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -99,10 +100,12 @@ internal fun LocalCollectionDetails(
         }
         content(header, list, if (sample) Modifier.hazeSource(haze).background(bg) else Modifier.background(bg))
         // One native header, pinned above the scrolling picture/content.
-        ScrollEdge({ solid }, statusTop + 94.dp, maxHeight) { m -> Box(m.background(bg)) }
+        if (tabletChrome == null) ScrollEdge({ solid }, statusTop + 94.dp, maxHeight) { m -> Box(m.background(bg)) }
         CompositionLocalProvider(LocalHeaderHaze provides haze.takeIf { sample }, LocalHeaderInk provides ink) {
             StatusBarIcons(lightBar = if (scrolled) collectionInk(bg) == Color.Black else !(transition?.darkTop ?: dark))
-            Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (tabletChrome != null) CollectionBottomActions(Modifier.align(Alignment.BottomCenter), onBack = onBack,
+                onShare = { sharing = true }, onMore = { menu = true })
+            else Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 CollectionBack(label = tr(R.string.back), onClick = onBack)
                 Text(title, Modifier.weight(1f).padding(horizontal = 12.dp).graphicsLayer { alpha = solid }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 CollectionHeaderCapsule { fg ->

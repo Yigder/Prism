@@ -1,5 +1,11 @@
 package com.prism.music
 
+import androidx.compose.runtime.mutableIntStateOf
+
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.foundation.layout.consumeWindowInsets
+
 import com.prism.music.ui.components.coveredByPlayer
 import com.prism.music.ui.components.quietGraphicsLayers
 import com.prism.music.ui.components.tabTint
@@ -590,27 +596,36 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             animationSpec = if (settings.reduceMotion) snap() else spring(dampingRatio = 1f, stiffness = Spring.StiffnessMediumLow), label = "tabletPin")
         val railWidth = com.prism.music.ui.theme.PrismMotionPolicy.width(RAIL_WIDTH.value, com.prism.music.ui.theme.LargePanePolicy.sidebarWidth(window.widthDp.toFloat()), sidebarProgress).dp
         val pinnedWidth = com.prism.music.ui.theme.PrismMotionPolicy.width(RAIL_WIDTH.value, railWidth.value, pinProgress).dp
+        val tabletSettingsNav = rememberNavController()
+        val tabletScope = androidx.compose.runtime.rememberCoroutineScope()
+        var tabletHandleJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+        var tabletHandleProgress by remember { mutableStateOf<Float?>(null) }
+        var tabletHandleGeneration by remember { mutableIntStateOf(0) }
         var tabletAccountOpen by rememberSaveable { mutableStateOf(false) }
-        var tabletAccountOrigin by rememberSaveable { mutableStateOf<String?>(null) }
-        val openTabletAccount: () -> Unit = {
-            if (!tabletAccountOpen) {
-                tabletAccountOrigin = navController.currentBackStackEntry?.id
-                tabletAccountOpen = true
-            }
-        }
+        var tabletSettingsRequest by rememberSaveable { mutableStateOf<String?>(null) }
+        val openTabletAccount: () -> Unit = { tabletAccountOpen = true }
         val closeTabletAccount: () -> Unit = {
-            val origin = tabletAccountOrigin
             tabletAccountOpen = false
-            tabletAccountOrigin = null
-            // Restore the exact entry, not merely a root tab with the same name.
-            if (origin != null && navController.currentBackStack.value.any { it.id == origin }) {
-                while (navController.currentBackStackEntry?.id != origin && navController.popBackStack()) { /* return to workspace */ }
-            }
+            tabletSettingsRequest = null
         }
+        SideEffect {
+            navigator.routeInterceptor = if (tabletLayout) { destination ->
+                if (isTabletSettingsRoute(destination) && !destination.contains("onboarding=true")) {
+                    tabletSettingsRequest = destination
+                    tabletAccountOpen = true
+                    true
+                } else false
+            } else null
+        }
+        // If a settings page is already on the main stack after a rotation, migrate it once.
         LaunchedEffect(tabletLayout, route) {
             if (tabletLayout && !tabletAccountOpen && (route == Routes.SETTINGS || route?.startsWith("settings/") == true)) {
-                tabletAccountOrigin = navController.currentBackStack.value.lastOrNull { e -> e.destination.route?.let { it != Routes.SETTINGS && !it.startsWith("settings/") } == true }?.id
-                tabletAccountOpen = true
+                val entry = navController.currentBackStackEntry
+                val destination = route?.let { pattern -> com.prism.music.ui.filledRoute(pattern) { entry?.arguments?.get(it)?.toString() } }
+                if (navController.previousBackStackEntry != null && destination != null && navController.popBackStack()) {
+                    tabletSettingsRequest = destination
+                    tabletAccountOpen = true
+                }
             }
         }
         var tabletPlayerExpanded by rememberSaveable { mutableStateOf(true) }
@@ -627,18 +642,23 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val accountSpring by tabletMotion.animateFloat(transitionSpec = { if (settings.reduceMotion) snap() else spring(dampingRatio = .88f, stiffness = Spring.StiffnessMediumLow) }, label = "account width") { if (it == "account") 1f else 0f }
         val rightSpring by tabletMotion.animateFloat(transitionSpec = { if (settings.reduceMotion) snap() else spring(dampingRatio = .86f, stiffness = Spring.StiffnessMediumLow) }, label = "right width") { if (it == "expanded" || it == "immersive") 1f else 0f }
         val immersiveSpring by tabletMotion.animateFloat(transitionSpec = { if (settings.reduceMotion) snap() else spring(dampingRatio = .9f, stiffness = Spring.StiffnessMediumLow) }, label = "immersive width") { if (it == "immersive") 1f else 0f }
-        val accountProgress = accountSpring.coerceIn(0f, 1f)
-        val rightProgress = rightSpring.coerceIn(0f, 1f)
+        val (accountProgress, rightProgress) = com.prism.music.ui.theme.AdaptivePlayerPolicy.sideProgress(accountSpring, rightSpring)
         val immersiveAnimated = immersiveSpring.coerceIn(0f, 1f)
         val tabletImmersiveBack = remember { androidx.compose.animation.core.Animatable(1f) }
         var tabletImmersiveTracking by remember { mutableStateOf(false) }
-        val immersiveProgress = if (tabletImmersiveTracking) tabletImmersiveBack.value else immersiveAnimated
-        val accountWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.accountWidth(window.widthDp.toFloat()).dp
-        val dockedWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.playerWidth((window.widthDp.dp - cutoutStart - cutoutEnd).value).dp
+        val immersiveProgress = tabletHandleProgress ?: if (tabletImmersiveTracking) tabletImmersiveBack.value else immersiveAnimated
+        val paneAvailable = (window.widthDp.dp - cutoutStart - cutoutEnd).coerceAtLeast(0.dp)
+        val dockedWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.playerWidth(paneAvailable.value).dp
+        val accountWidth = dockedWidth
+        val tabletHeaderMiniWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.compressedPlayerWidth(dockedWidth.value, accountProgress).dp
+        val tabletStatusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val tabletPaneTop = tabletStatusTop + 8.dp
+        val tabletShowMini = rightProgress <= .025f && tabletMode != "expanded"
         val tabletMiniAmount = if (tabletLayout && song != null) (1f - rightProgress).coerceIn(0f, 1f) else 0f
         val tabletRightWidth = dockedWidth * rightProgress
         val tabletPlayerCorner = lerp(26.dp, 22.dp, rightProgress) * (1f - immersiveProgress)
-        val railInset = if (tabletLayout) cutoutStart + (accountWidth + 8.dp) * accountProgress else if (useRail) cutoutStart + pinnedWidth else 0.dp
+        val paneInsets = com.prism.music.ui.theme.AdaptivePlayerPolicy.paneInsets(paneAvailable.value, accountProgress, rightProgress)
+        val railInset = if (tabletLayout) cutoutStart + (paneInsets.leading - 8f).dp else if (useRail) cutoutStart + pinnedWidth else 0.dp
         // Room the pages leave at the bottom for the bar, the mini player and the system's own bar.
         val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val activePrimary = navController.currentBackStack.value.mapNotNull { entry ->
@@ -670,10 +690,10 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val tabletPanelProgress = if (tabletPanelTracking) tabletPanelBack.value else tabletPanelAnimation.value
         val tabletPanelWidth = com.prism.music.ui.theme.LargePanePolicy.panelWidth(window.widthDp.toFloat()).dp
         val dockFraction = com.prism.music.ui.theme.LargePanePolicy.dockFraction(window.widthDp.toFloat(), railInset.value, tabletPanelWidth.value)
-        val tabletPanelInset = if (tabletLayout) cutoutEnd + tabletRightWidth + 12.dp * rightProgress else if (useRail) tabletPanelWidth * tabletPanelProgress * dockFraction else 0.dp
+        val tabletPanelInset = if (tabletLayout) cutoutEnd + (paneInsets.trailing - 8f).dp else if (useRail) tabletPanelWidth * tabletPanelProgress * dockFraction else 0.dp
         // Header reserves the SAME right slot in both presentations; browsing alone reflows.
-        val tabletHeaderWidth = (window.widthDp.dp - railInset - cutoutEnd - 24.dp).coerceAtLeast(0.dp)
-        val tabletTopRoom = if (!tabletLayout) 0.dp else com.prism.music.ui.theme.AdaptivePlayerPolicy.workspaceHeaderRoom(tabletHeaderWidth.value, dockedWidth.value, song != null, tabletMiniAmount).dp
+        val tabletHeaderWidth = (window.widthDp.dp - railInset - cutoutEnd - 16.dp).coerceAtLeast(0.dp)
+        val tabletTopRoom = if (!tabletLayout) 0.dp else com.prism.music.ui.theme.AdaptivePlayerPolicy.workspaceHeaderRoom(tabletHeaderWidth.value, tabletHeaderMiniWidth.value, song != null, tabletMiniAmount).dp
         val changeTabletPanel: (String) -> Unit = { kind ->
             if (kind != "none") retainedTabletPanel = kind
             tabletPanel = if (kind == tabletPanel) "none" else kind
@@ -696,7 +716,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Same motion and geometry as the visible chrome. Read the animated values only in the consuming page.
         val bottomPadding by remember(navInset, useRail, tabletLayout, settings.navStyle, settings.navBarSize, settings.miniPlayerStyle, song != null, inSession, compactProgress, searchProgress, miniProgress) {
             derivedStateOf {
-                navInset + (if (tabletLayout) 16.dp else if (!useRail && settings.navStyle == NavBarStyle.FLOATING) {
+                navInset + (if (tabletLayout) 64.dp else if (!useRail && settings.navStyle == NavBarStyle.FLOATING) {
                     PrismChromeGeometry.bounds(360f, compactProgress.value, searchProgress.value, miniProgress.value).height.dp + 16.dp
                 } else {
                     (if (useRail) 16.dp else navHeight(settings.navStyle, settings.navBarSize) + (if (settings.navStyle == NavBarStyle.DOCKED) 0.dp else 16.dp)) +
@@ -848,8 +868,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             LocalHazeState provides haze,
             com.prism.music.ui.theme.LocalRootAppearance provides rootAppearance,
             com.prism.music.ui.theme.LocalGlassPageRegistry provides glassPageRegistry,
-            com.prism.music.ui.theme.LocalChromeStart provides railInset,
-            com.prism.music.ui.screens.LocalTabletSettingsWorkspace provides (tabletLayout && tabletAccountOpen),
+            com.prism.music.ui.theme.LocalChromeStart provides (if (tabletLayout) 0.dp else railInset),
+            com.prism.music.ui.screens.LocalTabletSettingsWorkspace provides false,
             com.prism.music.ui.components.LocalCustomize provides { t, k -> customizing = t to k },
         ) {
             // While the full player is open it covers everything else, so TalkBack shouldn't reach the screen, tabs and
@@ -869,7 +889,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             val edgeInset = if (searchActive) (navInset - WindowInsets.ime.asPaddingValues().calculateBottomPadding()).coerceAtLeast(0.dp) else navInset
             val edgeBounds = if (useRail) Modifier.padding(start = railInset, end = tabletPanelInset) else Modifier
             val tabletEdgeHeight = com.prism.music.ui.theme.ScrollOpticsPolicy.bottomHeight(miniHeight(settings.miniPlayerStyle).value + 8f, edgeInset.value, inSession && route != Routes.TOGETHER).dp
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            val workspaceGround = if (dark) Color(0xFF101012) else Color(0xFFE5E5EA)
+            Box(Modifier.fillMaxSize().background(if (tabletLayout) workspaceGround else MaterialTheme.colorScheme.background)) {
                 Box(
                     Modifier.fillMaxSize().then(underPlayer).nestedScroll(barScroll)
                         .pointerInput(scrollDirection) {
@@ -882,7 +903,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             }
                         }
                         // The page is copied only when glass will sample it (#343), on the background behind it (1.8.7).
-                        .glassSource(haze, com.prism.music.ui.theme.glassSamplesThePage(Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass), rootAppearance.background.value)
+                        .glassSource(haze, com.prism.music.ui.theme.glassSamplesThePage(Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass), if (tabletLayout) workspaceGround else rootAppearance.background.value)
                         .then(if (settings.swipeTabs && !useRail && !searchChrome) swipeBetweenTabs(tabs, route, selectTab) else Modifier),
                 ) {
                   CompositionLocalProvider(com.prism.music.ui.components.LocalHiddenByPlayer provides hiddenByPlayer) {
@@ -926,8 +947,14 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         }
                         return slideOutHorizontally(tween(320)) { if (pop) -it * d else (-it * d * .15f).toInt() } + fadeOut(tween(240), targetAlpha = if (pop) 0f else 1f)
                     }
-                    SharedTransitionLayout(Modifier.fillMaxSize().padding(end = tabletPanelInset, top = tabletTopRoom).then(if (tabletLayout) Modifier.clipToBounds() else Modifier)) {
-                    CompositionLocalProvider(LocalCollectionTransition provides this.takeIf { motionOn }) {
+                    SharedTransitionLayout(Modifier.fillMaxSize().then(if (tabletLayout)
+                        Modifier.padding(start = railInset + 8.dp, end = tabletPanelInset + 8.dp, top = tabletPaneTop, bottom = navInset + 8.dp)
+                            .consumeWindowInsets(PaddingValues(top = tabletPaneTop, bottom = navInset + 8.dp))
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(MaterialTheme.colorScheme.background)
+                        else Modifier.padding(end = tabletPanelInset))) {
+                    CompositionLocalProvider(LocalCollectionTransition provides this.takeIf { motionOn },
+                        com.prism.music.ui.theme.LocalTabletBrowsingChrome provides if (tabletLayout) com.prism.music.ui.theme.TabletBrowsingChrome(tabletTopRoom) else null) {
                     NavHost(
                         navController, startDestination = start,
                         enterTransition = { if (motionOn && navigator.linked(initialState.id, targetState.id)) fadeIn(tween(360)) else entering(initialState.destination.route, targetState.destination.route, false) },
@@ -993,7 +1020,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         collectionComposable("mix/{id}", listOf(navArgument("id") { type = NavType.StringType })) {
                             Beside { CollectionScreen(CollectionType.MIX, it.arguments?.getString("id")!!, null, bottomPadding) }
                         }
-                        collectionComposable(Routes.HOME) { ScreenBackdrop(BackdropScreen.HOME) { HomeScreen(bottomPadding) } }
+                        collectionComposable(Routes.HOME) { ScreenBackdrop(BackdropScreen.HOME, tabletScrollsUnderChrome = true) { HomeScreen(bottomPadding) } }
                         collectionComposable(Routes.SEARCH) {
                             val visibility = com.prism.music.ui.LocalCollectionVisibility.current
                             if (visibility != null) {
@@ -1045,7 +1072,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         collectionComposable(Routes.GUIDE) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.tour.GuideScreen(bottomPadding, onFirstSteps = { com.prism.music.ui.tour.FirstSteps.start(context) { com.prism.music.ui.tour.FirstSteps.quickPick?.let { c.player.cue(it) } } }) } }
                         collectionComposable(Routes.guideTopic("{topic}")) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.tour.GuideTopicScreen(bottomPadding, it.arguments?.getString("topic")) } }
                         collectionComposable(Routes.TOGETHER) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.TogetherScreen(bottomPadding) } }
-                        collectionComposable(Routes.PODCASTS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.PodcastsScreen(bottomPadding) } }
+                        collectionComposable(Routes.PODCASTS) { ScreenBackdrop(BackdropScreen.LIBRARY, tabletScrollsUnderChrome = true) { com.prism.music.ui.screens.PodcastsScreen(bottomPadding) } }
                         collectionComposable(Routes.UPLOADS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.UploadsScreen(bottomPadding) } }
                         collectionComposable(Routes.SAVED) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.SavedWhilePlayingScreen(bottomPadding) } }
                         collectionComposable("podcast/{id}", listOf(navArgument("id") { type = NavType.StringType })) {
@@ -1129,10 +1156,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     }
                     }
                   }
-                    if (tabletLayout && !playerOpen && !selection.selecting) {
-                        com.prism.music.ui.theme.ChromeEdgeTint(rootAppearance.background, tabletTopRoom + 28.dp,
-                            Modifier.align(Alignment.TopCenter).then(edgeBounds), top = true)
-                    }
                     if (edgeEnabled) {
                         val edgeHeight = if (useRail) tabletEdgeHeight else com.prism.music.ui.theme.ChromeEdgeHeight(compactProgress, searchProgress, miniProgress, edgeInset, inSession && route != Routes.TOGETHER)
                         com.prism.music.ui.theme.ChromeEdgeTint(rootAppearance.background, edgeHeight, Modifier.align(Alignment.BottomCenter).then(edgeModifier).then(edgeBounds))
@@ -1143,18 +1166,15 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     com.prism.music.ui.theme.ChromeEdgeBlur(haze, edgeHeight, Modifier.align(Alignment.BottomCenter).then(edgeModifier).then(edgeBounds))
                 }
 
-                if (tabletLayout && !playerOpen && !selection.selecting && !settings.performanceMode && com.prism.music.ui.theme.glassSamplesThePage(Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass)) {
-                    com.prism.music.ui.theme.ChromeEdgeBlur(haze, tabletTopRoom + 28.dp, Modifier.align(Alignment.TopCenter).then(edgeBounds), top = true)
-                }
                 // The medium-window legacy rail remains available; expanded tablets have distinct chrome.
                 CompositionLocalProvider(com.prism.music.ui.components.LocalHiddenByPlayer provides hiddenByPlayer) {
                 if (tabletLayout) {
                     val topBarModifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().then(underPlayer)
-                        .padding(start = railInset, end = cutoutEnd).statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)
+                        .padding(start = railInset, end = cutoutEnd).statusBarsPadding().padding(horizontal = 8.dp, vertical = 8.dp)
                     com.prism.music.ui.theme.AdaptiveGlassContent(rootAppearance.background.value) {
                         Box(topBarModifier) {
-                            TabletWorkspaceHeader(playerWidth = dockedWidth, reservePlayer = song != null,
-                                showMini = tabletMiniAmount >= .975f && tabletMode != "expanded" && !selection.selecting && !playerOpen,
+                            TabletWorkspaceHeader(playerWidth = tabletHeaderMiniWidth, reservePlayer = song != null,
+                                showMini = tabletShowMini && !selection.selecting && !playerOpen,
                                 nav = {
                                     TabletWorkspaceNavigation(tabs, activePrimary.route, settings.reduceMotion,
                                         searchActive = searchActive, searchFraction = searchProgress.value, session = searchSession,
@@ -1163,7 +1183,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                         onMenu = { if (tabletAccountOpen) closeTabletAccount() else openTabletAccount() },
                                         onSelect = selectTab, onSearch = { activateSearch(false) }, onCloseSearch = closeSearch)
                                 }, mini = {
-                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = 52.dp, tabletDock = true) {
+                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = 52.dp, tabletDock = true, tabletCompressed = tabletAccountOpen) {
                                         if (tabletAccountOpen) closeTabletAccount()
                                         tabletPlayerExpanded = true
                                     }
@@ -1171,19 +1191,25 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         }
                     }
                     if (accountProgress > .001f) {
-                        GlassSurface(Modifier.align(Alignment.CenterStart).then(underPlayer).padding(start = cutoutStart + 8.dp, top = 8.dp, bottom = 8.dp).fillMaxHeight().width(accountWidth * accountProgress),
-                            shape = RoundedCornerShape(22.dp), adaptive = true, refract = false, elevation = 0.dp) {
-                            // Measure the contents at their final width so labels do not rewrap on every spring frame.
-                            Box(Modifier.fillMaxSize().clipToBounds()) {
-                                TabletProfileSidebar(Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(accountWidth).fillMaxHeight().statusBarsPadding().navigationBarsPadding(),
-                                    route = route, section = backStack?.arguments?.getString("section"), onClose = closeTabletAccount, onDestination = { navigator.go(it) })
-                            }
+                        // One independently rounded Settings pane, measured at the final width. The NavHost below
+                        // owns the settings stack; selecting a preference never replaces the browsing destination.
+                        Box(Modifier.align(Alignment.CenterStart).then(underPlayer)
+                            .padding(start = cutoutStart + 8.dp, top = tabletPaneTop, bottom = navInset + 8.dp)
+                            .fillMaxHeight().width(accountWidth * accountProgress).clip(RoundedCornerShape(22.dp))
+                            .background(if (dark) Color(0xFF1C1C1E) else Color(0xFFF2F2F7))) {
+                            TabletSettingsPane(tabletSettingsNav, Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
+                                .width(accountWidth).fillMaxHeight().consumeWindowInsets(PaddingValues(top = tabletPaneTop, bottom = navInset + 8.dp)),
+                                settings.reduceMotion, closeTabletAccount, requestedRoute = tabletSettingsRequest, onRequestHandled = { tabletSettingsRequest = null }, onExternal = { destination ->
+                                    closeTabletAccount(); navigator.go(destination)
+                                }, openPlayer = { closeTabletAccount(); tabletPlayerExpanded = true })
                         }
                     }
                     if (inSession && route != Routes.TOGETHER && !playerOpen) TogetherPill(together,
                         Modifier.align(Alignment.BottomCenter).padding(start = railInset, end = tabletPanelInset).navigationBarsPadding().padding(bottom = 8.dp)) { navigator.go(Routes.TOGETHER) }
-                    androidx.activity.compose.BackHandler(tabletAccountOpen && !playerOpen && !keyboardVisible) { closeTabletAccount() }
-                    androidx.activity.compose.PredictiveBackHandler(playerOpen && song != null) { events ->
+                    androidx.activity.compose.BackHandler(tabletAccountOpen && !playerOpen && !keyboardVisible) {
+                        if (tabletSettingsNav.previousBackStackEntry == null || !tabletSettingsNav.popBackStack()) closeTabletAccount()
+                    }
+                    androidx.activity.compose.PredictiveBackHandler(playerOpen && song != null && tabletHandleProgress == null) { events ->
                         tabletImmersiveBack.snapTo(immersiveAnimated)
                         val startProgress = tabletImmersiveBack.value
                         tabletImmersiveTracking = true
@@ -1350,8 +1376,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 AnimatedVisibility(
                     (playerOpen || (tabletLayout && (tabletMode == "expanded" || rightProgress > .025f))) && song != null,
                     modifier = if (tabletLayout) Modifier.align(Alignment.TopEnd)
-                        .padding(end = (cutoutEnd + 12.dp) * (1f-immersiveProgress),
-                            top = (WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp) * (1f-immersiveProgress),
+                        .padding(end = (cutoutEnd + 8.dp) * (1f-immersiveProgress),
+                            top = tabletPaneTop * (1f-immersiveProgress),
                             bottom = (navInset + 8.dp) * (1f-immersiveProgress))
                         .clip(RoundedCornerShape(tabletPlayerCorner))
                         .tabletPaneBounds(dockedWidth, rightProgress, immersiveProgress) else Modifier,
@@ -1366,19 +1392,37 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     val leaving = transition.targetState != androidx.compose.animation.EnterExitState.Visible
                     androidx.compose.runtime.SideEffect { playerCover.settled = settled && (!tabletLayout || immersiveProgress >= .999f); playerCover.leaving = leaving && (!tabletLayout || playerOpen) }
                     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { playerCover.settled = false; playerCover.leaving = false } }
-                    Box(Modifier.customizable(com.prism.music.ui.components.CustomizeTarget.PLAYER).then(if (tabletLayout) Modifier.clipToBounds() else Modifier)) {
+                    Box(Modifier.customizable(com.prism.music.ui.components.CustomizeTarget.PLAYER)) {
                         if (tabletLayout) {
                             val docked = immersiveProgress < .94f
                             val paneWindow = if (docked) window.copy(widthDp = dockedWidth.value.toInt().coerceAtMost(599), landscape = false, tabletop = false, hinge = null) else window
                             CompositionLocalProvider(com.prism.music.ui.theme.LocalWindowLayout provides paneWindow) {
-                                Column(Modifier.fillMaxSize()) {
-                                    if (!docked) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(end = 12.dp), horizontalArrangement = Arrangement.End) {
-                                        androidx.compose.material3.IconButton(onClick = { playerOpen = false }) { Icon(PrismIcons.FullscreenExit, "Restore docked player") }
+                                Box(Modifier.fillMaxSize()) {
+                                    tabletPlayerState.SaveableStateProvider("tablet-player") {
+                                        NowPlayingScreen(docked = docked, adaptivePane = true,
+                                            onImmersiveToggle = { tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null; playerOpen = !playerOpen },
+                                            onCollapse = { tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null; if (playerOpen) playerOpen = false else tabletPlayerExpanded = false })
                                     }
-                                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                                        tabletPlayerState.SaveableStateProvider("tablet-player") {
-                                            NowPlayingScreen(docked = docked, adaptivePane = true, onImmersiveToggle = { playerOpen = !playerOpen }, onCollapse = { if (playerOpen) playerOpen = false else tabletPlayerExpanded = false })
-                                        }
+                                    if (playerOpen || tabletHandleProgress != null) {
+                                        TabletImmersiveHandle(
+                                            Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+                                            enabled = playerOpen,
+                                            onStart = { tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = immersiveProgress },
+                                            onDelta = { delta -> tabletHandleProgress = ((tabletHandleProgress ?: immersiveProgress) - delta).coerceIn(0f, 1f) },
+                                            onFinish = { dismiss ->
+                                                val from = tabletHandleProgress ?: immersiveProgress
+                                                val generation = ++tabletHandleGeneration
+                                                tabletHandleJob?.cancel()
+                                                if (dismiss) playerOpen = false
+                                                tabletHandleJob = tabletScope.launch {
+                                                    try {
+                                                        androidx.compose.animation.core.animate(from, if (dismiss) 0f else 1f,
+                                                            animationSpec = if (settings.reduceMotion) snap() else spring(dampingRatio = .9f, stiffness = Spring.StiffnessMediumLow)) { value, _ ->
+                                                            tabletHandleProgress = value.coerceIn(0f, 1f)
+                                                        }
+                                                    } finally { if (generation == tabletHandleGeneration) tabletHandleProgress = null }
+                                                }
+                                            }, onExit = { tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null; playerOpen = false })
                                     }
                                 }
                             }

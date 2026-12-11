@@ -1,11 +1,19 @@
 package com.prism.music
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
@@ -39,6 +47,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,6 +56,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
+import com.prism.music.ui.LocalNavigator
+import com.prism.music.ui.Navigator
 import com.prism.music.ui.Routes
 import com.prism.music.ui.screens.ProfilePicture
 import com.prism.music.ui.screens.rememberVoiceSearch
@@ -261,5 +279,145 @@ private fun SidebarRow(title: String, icon: androidx.compose.ui.graphics.vector.
         .clickable(onClick = onClick).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, Modifier.size(19.dp), tint = ink); Spacer(Modifier.width(8.dp))
         Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = ink)
+    }
+}
+
+private const val TABLET_SETTINGS_ROOT = "tablet-settings-root"
+
+/** The settings pane owns its own navigation stack; auth and full-page music utilities keep their existing root routes. */
+internal fun isTabletSettingsRoute(route: String): Boolean {
+    val base = route.substringBefore('?')
+    return base == Routes.SETTINGS || base.startsWith("settings/") || base in setOf(
+        Routes.ACCOUNT, Routes.BACKGROUNDS, Routes.EQ, Routes.EXCLUSIONS, Routes.BRING_HISTORY,
+        Routes.IMPORT_REVIEW, Routes.PICK_ARTISTS, Routes.SUPPORTERS, Routes.GUIDE, Routes.DESIGN_GALLERY,
+    ) || base.startsWith("guide/")
+}
+
+@Composable
+internal fun TabletSettingsPane(
+    controller: NavHostController,
+    modifier: Modifier,
+    reduced: Boolean,
+    onClose: () -> Unit,
+    requestedRoute: String?,
+    onRequestHandled: () -> Unit,
+    onExternal: (String) -> Unit,
+    openPlayer: () -> Unit,
+) {
+    val external by rememberUpdatedState(onExternal)
+    val player by rememberUpdatedState(openPlayer)
+    val nav = remember(controller) { Navigator(controller, openPlayer = { player() }) }
+    SideEffect {
+        nav.routeInterceptor = { route ->
+            if (isTabletSettingsRoute(route)) false else { external(route); true }
+        }
+    }
+    val entry by controller.currentBackStackEntryAsState()
+    val route = entry?.destination?.route
+    LaunchedEffect(requestedRoute, route) {
+        if (requestedRoute != null && route != null) {
+            nav.go(requestedRoute)
+            onRequestHandled()
+        }
+    }
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    val dark = com.prism.music.ui.theme.LocalIsDark.current
+    val context = LocalContext.current
+    val c = LocalContainer.current
+    val background = if (dark) Color(0xFF1C1C1E) else Color(0xFFF2F2F7)
+    BoxWithConstraints(modifier) {
+        val paneWindow = window.copy(widthDp = maxWidth.value.toInt().coerceIn(1, 599), heightDp = maxHeight.value.toInt().coerceAtLeast(1), landscape = false, tabletop = false, hinge = null)
+        CompositionLocalProvider(
+            LocalNavigator provides nav,
+            com.prism.music.ui.theme.LocalWindowLayout provides paneWindow,
+            com.prism.music.ui.screens.LocalTabletSettingsWorkspace provides true,
+            com.prism.music.ui.theme.LocalTabletBrowsingChrome provides null,
+            com.prism.music.ui.theme.LocalChromeStart provides 0.dp,
+            com.prism.music.ui.theme.LocalRootAppearance provides null,
+            com.prism.music.ui.theme.LocalGlassPageRegistry provides null,
+            com.prism.music.ui.theme.LocalAdaptiveGlassDark provides dark,
+            com.prism.music.ui.theme.LocalGlassBackdrop provides background,
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                if (route != null && route != TABLET_SETTINGS_ROOT) Row(
+                    Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.size(48.dp).clickable(onClickLabel = "Back in settings") {
+                        if (controller.previousBackStackEntry == null || !controller.popBackStack()) onClose()
+                    }, contentAlignment = Alignment.Center) { Icon(PrismIcons.ArrowBack, "Back", Modifier.size(21.dp)) }
+                    Spacer(Modifier.weight(1f))
+                    Box(Modifier.size(48.dp).clickable(onClickLabel = "Close settings", onClick = onClose), contentAlignment = Alignment.Center) {
+                        Icon(PrismIcons.Close, "Close settings", Modifier.size(21.dp))
+                    }
+                }
+                NavHost(controller, startDestination = TABLET_SETTINGS_ROOT,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    enterTransition = { if (reduced) EnterTransition.None else slideInHorizontally(spring(dampingRatio = .90f, stiffness = Spring.StiffnessMediumLow)) { it } + fadeIn(tween(180)) },
+                    exitTransition = { if (reduced) ExitTransition.None else slideOutHorizontally(spring(dampingRatio = .90f, stiffness = Spring.StiffnessMediumLow)) { -it / 4 } + fadeOut(tween(150)) },
+                    popEnterTransition = { if (reduced) EnterTransition.None else slideInHorizontally(spring(dampingRatio = .90f, stiffness = Spring.StiffnessMediumLow)) { -it / 4 } + fadeIn(tween(180)) },
+                    popExitTransition = { if (reduced) ExitTransition.None else slideOutHorizontally(spring(dampingRatio = .90f, stiffness = Spring.StiffnessMediumLow)) { it } + fadeOut(tween(150)) },
+                ) {
+                    composable(TABLET_SETTINGS_ROOT) {
+                        TabletProfileSidebar(Modifier.fillMaxSize(), route = null, onClose = onClose, onDestination = nav::go)
+                    }
+                    composable(Routes.SETTINGS) { com.prism.music.ui.screens.SettingsScreen(8.dp) }
+                    composable("settings/{section}?find={find}", arguments = listOf(
+                        navArgument("section") { type = NavType.StringType },
+                        navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null },
+                    )) { e -> com.prism.music.ui.screens.SettingsScreen(8.dp, e.arguments?.getString("section"), e.arguments?.getString("find")) }
+                    composable(Routes.ACCOUNT + "?onboarding={onboarding}", arguments = listOf(navArgument("onboarding") { type = NavType.BoolType; defaultValue = false })) {
+                        com.prism.music.ui.screens.PrismAccountScreen(false, 8.dp) { controller.popBackStack() }
+                    }
+                    composable(Routes.BACKGROUNDS + "?player={player}", arguments = listOf(navArgument("player") { type = NavType.BoolType; defaultValue = false })) { e ->
+                        com.prism.music.ui.screens.BackgroundsScreen(8.dp, forPlayer = e.arguments?.getBoolean("player") == true)
+                    }
+                    composable(Routes.EQ) { com.prism.music.ui.screens.EqualizerScreen(8.dp) }
+                    composable(Routes.EXCLUSIONS) { com.prism.music.ui.screens.ExclusionsScreen(8.dp) }
+                    composable(Routes.BRING_HISTORY) { com.prism.music.ui.screens.BringHistoryScreen(8.dp) }
+                    composable(Routes.IMPORT_REVIEW) { com.prism.music.ui.screens.ImportReviewScreen(8.dp) }
+                    composable(Routes.PICK_ARTISTS + "?onboarding={onboarding}", arguments = listOf(navArgument("onboarding") { type = NavType.BoolType; defaultValue = false })) {
+                        com.prism.music.ui.screens.PickArtistsScreen(false, 8.dp) { controller.popBackStack() }
+                    }
+                    composable(Routes.SUPPORTERS) { com.prism.music.ui.screens.settings.SupportersScreen(8.dp, showBack = false) }
+                    composable(Routes.DESIGN_GALLERY) { com.prism.music.ui.components.DesignGallery(8.dp) }
+                    composable(Routes.GUIDE) {
+                        com.prism.music.ui.tour.GuideScreen(8.dp, onFirstSteps = { com.prism.music.ui.tour.FirstSteps.start(context) { com.prism.music.ui.tour.FirstSteps.quickPick?.let { c.player.cue(it) } } })
+                    }
+                    composable("guide/{topic}", arguments = listOf(navArgument("topic") { type = NavType.StringType })) { e ->
+                        com.prism.music.ui.tour.GuideTopicScreen(8.dp, e.arguments?.getString("topic"))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A small hit region, not a full-width gesture layer over Lyrics/Queue. The shell drives the actual pane progress. */
+@Composable
+internal fun TabletImmersiveHandle(modifier: Modifier, enabled: Boolean, onStart: () -> Unit,
+    onDelta: (Float) -> Unit, onFinish: (Boolean) -> Unit, onExit: () -> Unit) {
+    val start by rememberUpdatedState(onStart)
+    val delta by rememberUpdatedState(onDelta)
+    val finish by rememberUpdatedState(onFinish)
+    Box(modifier.size(width = 96.dp, height = 40.dp)
+        .clickable(enabled = enabled, onClickLabel = "Return to docked player", onClick = onExit)
+        .semantics { contentDescription = "Return to docked player" }
+        .pointerInput(enabled) {
+            if (!enabled) return@pointerInput
+            var distance = 0f
+            val travel = 300.dp.toPx()
+            detectVerticalDragGestures(
+                onDragStart = { distance = 0f; start() },
+                onDragCancel = { finish(false) },
+                onDragEnd = { finish(distance >= 96.dp.toPx()) },
+            ) { change, amount ->
+                change.consume()
+                val next = (distance + amount).coerceIn(0f, travel)
+                delta((next - distance) / travel)
+                distance = next
+            }
+        }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(38.dp, 4.dp).background(Color.White.copy(alpha = .84f), CircleShape))
     }
 }

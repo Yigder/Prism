@@ -209,7 +209,8 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
     val palette = androidx.compose.runtime.key(page.id, page.thumbnail) { rememberArtPalette(page.thumbnail) }
     val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
     val actualWindow = com.prism.music.ui.theme.LocalWindowLayout.current
-    val cinematic = viewport?.large == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(actualWindow.widthDp, actualWindow.heightDp)
+    val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
+    val cinematic = tabletChrome != null && viewport?.large == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(actualWindow.widthDp, actualWindow.heightDp)
     val cinematicRatio = if (cinematic && viewport != null) com.prism.music.ui.theme.AdaptivePlayerPolicy.cinematicHeight(viewport.widthDp, viewport.heightDp) / viewport.widthDp.coerceAtLeast(1f) else null
     val transition = rememberPrismaArtistArt(page.thumbnail, cinematicRatio ?: viewport?.artRatio(ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO) ?: ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO, viewport?.large == true)
     val dark = LocalIsDark.current
@@ -437,12 +438,13 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
             }
 
             // Content melts away under the bar into the page's own frost.
-            ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m -> Box(m.background(pageBackground)) }
+            if (tabletChrome == null) ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m -> Box(m.background(pageBackground)) }
             androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.components.LocalHeaderHaze provides headerHaze.takeIf { sampleHeader },
                 com.prism.music.ui.components.LocalHeaderInk provides if (solid < .5f && topDark) Color.White else if (solid < .5f) Color(0xFF1C1418) else MaterialTheme.colorScheme.onSurface) {
             ArtistTopBar(page, { solid }, hasMix = page.radioPlaylistId != null && !offline, favorite = favorite,
                 onMix = mix, onShare = { sharing = true }, onSignature = { showSignature = true }, onFavorite = toggleFavorite,
-                onColor = { pageColor = true }, onInfo = { showInfo = true }, shareable = !uploads, photoDark = topDark)
+                onColor = { pageColor = true }, onInfo = { showInfo = true }, shareable = !uploads, photoDark = topDark,
+                modifier = if (tabletChrome != null) Modifier.align(Alignment.BottomCenter) else Modifier)
             }
         }
 
@@ -502,7 +504,7 @@ private fun Hero(
         CollectionArtwork(transition, page.thumbnail, height, pageBackground, Modifier.matchParentSize().then(if (sampleControls) Modifier.hazeSource(controlHaze).background(pageBackground) else Modifier), scrollProgress = scrollProgress)
         androidx.compose.runtime.CompositionLocalProvider(LocalCollectionControlHaze provides controlHaze.takeIf { sampleControls }) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.height((if (cinematic) (height.value * .73f - titleHeight.value / 2f).coerceAtLeast(minTitleTop.value) else ArtistTransitionGeometry.titleTop(height.value, titleHeight.value, minTitleTop.value)).dp))
+            Spacer(Modifier.height((if (cinematic) (height.value * .82f - titleHeight.value / 2f).coerceAtLeast(minTitleTop.value) else ArtistTransitionGeometry.titleTop(height.value, titleHeight.value, minTitleTop.value)).dp))
             ArtistSignature(page.name, type, typeReady,
                 Modifier.fillMaxWidth().collectionForegroundMotion().padding(horizontal = 22.dp).onSizeChanged { with(density) { titleHeight = it.height.toDp() } },
                 onLongPress = onSignature)
@@ -556,6 +558,7 @@ internal fun ArtistTopBar(
     /** An uploaded artist has no page anyone else could open. */
     shareable: Boolean = true,
     photoDark: Boolean? = null,
+    modifier: Modifier = Modifier,
 ) {
     val nav = LocalNavigator.current
     val dark = LocalIsDark.current
@@ -577,7 +580,9 @@ internal fun ArtistTopBar(
             if (!c.covers.usePhoto(photoKey, uri)) android.widget.Toast.makeText(context, tr(R.string.couldn_t_use_that_picture), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
-    Box(Modifier.fillMaxWidth()) {
+    if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
+        CollectionBottomActions(modifier, onBack = { nav.back() }, onShare = onShare.takeIf { shareable }, onMore = { menu = true })
+    } else Box(modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp)) {
             Text(
                 page.name, Modifier.align(Alignment.Center).padding(horizontal = 112.dp).graphicsLayer { alpha = solid() },

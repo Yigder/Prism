@@ -168,6 +168,7 @@ fun ImmersivePlayer(
     onReportWrongLyrics: (() -> Unit)? = null,
     onSongOptions: () -> Unit,
     onCollapse: () -> Unit,
+    workspaceExit: (() -> Unit)? = null,
 ) {
     val view = LocalView.current
     val c = LocalContainer.current
@@ -221,12 +222,12 @@ fun ImmersivePlayer(
                 )
             }
             .pointerInput(Unit) { detectTapGestures(onTap = { button = !button }) }
-            .pointerInput(Unit) {
+            .then(if (workspaceExit != null) Modifier else Modifier.pointerInput(Unit) {
                 detectVerticalDragGestures(
                     onDragEnd = { if (drag > 220f) onCollapse(); drag = 0f },
                     onDragCancel = { drag = 0f },
                 ) { change, amount -> change.consume(); drag += amount }
-            }
+            })
             .pointerInput(Unit) {
                 val mark = 72.dp.toPx()
                 fun settle() { val from = swipe; scope.launch { animate(from, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { v, _ -> swipe = v } } }
@@ -362,7 +363,7 @@ fun ImmersivePlayer(
         }
         // "Keep controls on screen" (Reddit 1.7): the capsule stays; a tap still brings up the song's name.
         AnimatedVisibility(
-            button || menu || settings.immersiveControls, Modifier.align(Alignment.BottomCenter).padding(bottom = insets.calculateBottomPadding() + 26.dp),
+            button || menu || settings.immersiveControls || workspaceExit != null, Modifier.align(Alignment.BottomCenter).padding(bottom = insets.calculateBottomPadding() + 26.dp),
             enter = fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 2 }, exit = fadeOut(tween(300)),
         ) {
             Row(
@@ -385,6 +386,7 @@ fun ImmersivePlayer(
                     onPressing = { pressing = it },
                     onHeld = { haptics.gestureEnd(); onExit() },
                 )
+                if (workspaceExit != null) ImmersiveGlyph(PrismIcons.FullscreenExit, "Restore docked player", workspaceExit)
             }
         }
     }

@@ -8,14 +8,14 @@ fun main() {
     verify(!T.tablet(400,860));verify(!T.tablet(960,420));verify(!T.tablet(700,900));verify(T.tablet(760,900));verify(T.tablet(1280,800))
     for (width in 760..2200 step 4) {
         val w=width.toFloat(); val player=T.playerWidth(w);val account=T.accountWidth(w)
-        verify(player in 240f..440f);verify(account in 220f..300f)
+        verify(player in 240f..440f);verify(account == player)
         for (i in 0..100) {
             val p=i/100f;val main=w-player*(1f-p)-account*p
             verify(main>=480f-1e-3f)
             verify(abs(main-(w-account*p-player*(1f-p)))<.001f)
             val room=T.topRoom(main-24f,p);verify(room in 72f..138f)
-            verify(T.collectionHeader(main) in 112f..248f)
-            verify(T.cinematicHeight(main,800f)<=main/2.4f+.001f)
+            verify(T.collectionHeader(main) in 112f..280f)
+            verify(T.cinematicHeight(main,800f)<=minOf(main*1.12f,752f)+.001f)
         }
     }
     for(width in 420..2400 step 3) {

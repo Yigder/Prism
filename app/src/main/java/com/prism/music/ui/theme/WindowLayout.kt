@@ -81,3 +81,7 @@ fun rememberWindowLayout(): WindowLayout {
     fun artRatio(ratio: Float) = LargePanePolicy.heroRatio(widthDp, heightDp, ratio, large)
 }
 internal val LocalCollectionViewport = compositionLocalOf<CollectionViewport?> { null }
+
+/** Tablet browsing-only geometry. Not provided to the phone, player or settings destinations. */
+@Immutable internal data class TabletBrowsingChrome(val topRoom: androidx.compose.ui.unit.Dp)
+internal val LocalTabletBrowsingChrome = compositionLocalOf<TabletBrowsingChrome?> { null }

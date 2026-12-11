@@ -117,6 +117,7 @@ fun filledRoute(pattern: String, arg: (String) -> String?): String =
 class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val playMix: (PlaylistItem) -> Unit = {}) {
     internal val artworkLinks = androidx.compose.runtime.mutableStateMapOf<String, CollectionLink>()
     private var tappedArtwork: CollectionOrigin? = null
+    internal var routeInterceptor: ((String) -> Boolean)? = null
 
     internal fun withArtworkOrigin(item: BrowseItem, token: String, action: () -> Unit) {
         val route = collectionRoute(item)
@@ -164,6 +165,7 @@ class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val 
      * page it was opened from, and Back skipped it.
      */
     fun go(route: String) {
+        if (routeInterceptor?.invoke(route) == true) return
         if (currentRoute() == normalized(route)) return
         val origin = tappedArtwork?.takeIf { it.route == route && it.sourceEntry == nav.currentBackStackEntry?.id }
         nav.navigate(route)

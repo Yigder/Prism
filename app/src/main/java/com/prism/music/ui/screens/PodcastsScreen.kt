@@ -138,7 +138,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
         com.prism.music.ui.components.ScreenHeader(tr(R.string.podcasts))
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         val gutter = ((maxWidth - com.prism.music.ui.components.SUBPAGE_MAX_WIDTH) / 2).coerceAtLeast(0.dp)
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = gutter, end = gutter, bottom = bottomPadding + 28.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = gutter, end = gutter, top = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current?.topRoom ?: 0.dp, bottom = bottomPadding + 28.dp)) {
         item(key = "search") {
             com.prism.music.ui.components.SearchField(query, tr(R.string.search_shows_and_episodes), { query = it }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
         }

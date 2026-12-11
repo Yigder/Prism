@@ -797,7 +797,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
         }
     }
     val statusTop = if (docked) 0.dp else statusBarRoom().asPaddingValues().calculateTopPadding()
-    val dismissStrip = if (docked) 72.dp else DISMISS_STRIP
+    val dismissStrip = if (docked) 44.dp else DISMISS_STRIP
     // Collapsed into the header thumbnail, the sleeve keeps gentle corners whatever the setting.
     // A Full width cover meets the screen's edges, so it has square corners until it shrinks into the header.
     val artCorners = if (settings.coverSize == com.prism.music.data.prefs.CoverSize.FULL) 0.dp else settings.player.artCorners.dp
@@ -938,10 +938,11 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
     // A music video playing leaves it for the normal player, unless immersive's "Show the video" is on (#170).
     if (!docked && settings.immersivePlayer && (!videoMode || settings.view.immersiveVideo)) {
         // Back leaves immersive mode for the normal player, as it leaves a full-screen video; Back again closes it.
-        BackHandler { c.settings.setImmersivePlayer(false) }
+        BackHandler(enabled = !adaptivePane) { c.settings.setImmersivePlayer(false) }
         ImmersivePlayer(
             song, immersiveCanvas, canvasSaved, isPlaying, lyricsState, covered, video = videoMode,
-            onExit = { c.settings.setImmersivePlayer(false) },
+            onExit = if (adaptivePane) onCollapse else ({ c.settings.setImmersivePlayer(false) }),
+            workspaceExit = if (adaptivePane) onImmersiveToggle else null,
             onLyricsTiming = { showTiming = true },
             onLyricsSource = { showProviders = true },
             onSyncLyrics = { syncStartOnAdjust = false; showSyncLyrics = true },
@@ -1230,26 +1231,14 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
             onSingNeedsDownload = { showSing = true },
             onButton = onButton,
             workspace = adaptivePane,
+            onWorkspaceToggle = onImmersiveToggle,
         ) else
         Column(Modifier.fillMaxSize().then(if (docked) Modifier else Modifier.windowInsetsPadding(statusBarRoom()).navigationBarsPadding()).then(skipGesture), horizontalAlignment = Alignment.CenterHorizontally) {
             // ------------------------------------------------ Handle + caption
             Box(Modifier.fillMaxWidth().height(dismissStrip).then(dismissGesture).graphicsLayer { alpha = ctl() }.inked()) {
-                if (docked) {
-                    val ground = if (inkLight) Color(0xFFF2F2F7) else Color(0xFF1C1C1E)
-                    androidx.compose.runtime.CompositionLocalProvider(
-                        com.prism.music.ui.theme.LocalRootAppearance provides null,
-                        com.prism.music.ui.theme.LocalAdaptiveGlassDark provides !inkLight,
-                        com.prism.music.ui.components.LocalHeaderInk provides if (inkLight) Color.Black else Color.White,
-                    ) {
-                        MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(background = ground)) {
-                            Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                onImmersiveToggle?.let { toggle ->
-                                    com.prism.music.ui.components.RoundAction(PrismIcons.Fullscreen, "Immersive player", glass = true, onClick = toggle)
-                                } ?: Spacer(Modifier.size(42.dp))
-                                com.prism.music.ui.components.RoundAction(PrismIcons.ChevronDown, "Minimize player", glass = true, onClick = onCollapse)
-                            }
-                        }
-                    }
+                if (docked) Box(Modifier.align(Alignment.TopCenter).size(48.dp, 44.dp)
+                    .clickable(onClickLabel = "Minimize player", onClick = onCollapse), contentAlignment = Alignment.Center) {
+                    Icon(PrismIcons.ChevronUp, "Minimize player", Modifier.size(22.dp), tint = Color.White)
                 }
                 // Settings → Player → Show on the player → Handle at the top (Reddit, 1.7.9.1): off, the strip still
                 // takes the swipe down.
@@ -1300,14 +1289,14 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                     // #293: the title sits right above the controls, and the picture runs down to it.
                     val titleDrop = if (bleedRoomy) slack - groupTop else minOf(slack / 2, TITLE_DROP_MAX)
                     val bannerBottom = statusTop + dismissStrip + ART_BOX_TOP_PAD + groupTop + fullArt + ART_TITLE_GAP / 2 +
-                        if (bleedRoomy) titleDrop + ART_TITLE_GAP / 2 else 0.dp
+                        if (docked) headerHeight + ART_TITLE_GAP / 2 else if (bleedRoomy) titleDrop + ART_TITLE_GAP / 2 else 0.dp
                     if (!lyricsOpen && !queueOpen && !statsOpen && bannerBottom != heroHeight) SideEffect { heroHeight = bannerBottom }
                     val sleeveMaxWidth = maxWidth
                     fun artSize(): Dp = lerp(fullArt, THUMB_SIZE, p())
                     fun artWidthNow(): Dp = lerp(artWidth, THUMB_SIZE, p())
-                    fun artTop(): Dp = lerp(groupTop, 0.dp, p())
+                    fun artTop(): Dp = lerp(if (docked) groupTop + headerHeight + ART_TITLE_GAP else groupTop, 0.dp, p())
                     fun artStart(): Dp = lerp((maxWidth - artWidth) / 2, 0.dp, p())
-                    fun titleTop(): Dp = lerp(groupTop + fullArt + ART_TITLE_GAP + titleDrop, 0.dp, p())
+                    fun titleTop(): Dp = lerp(if (docked) groupTop else groupTop + fullArt + ART_TITLE_GAP + titleDrop, 0.dp, p())
                     fun titleStart(): Dp = lerp(0.dp, THUMB_SIZE + 12.dp, p())
 
                     // ---- Music video: spans the full screen width, filling the artwork slot.
@@ -1621,7 +1610,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                     // Settings → Controls & gestures → "Swipe up for the queue" (#200, #197): up on the controls opens the
                     // queue (from their right half) or the lyrics (left half); down closes whichever is open. One-handed,
                     // instead of reaching for the buttons or the top of the screen.
-                    val swipes = if (!settings.behavior.panelSwipes) Modifier else Modifier.pointerInput(panelPlayer) {
+                    val swipes = if (docked || !settings.behavior.panelSwipes) Modifier else Modifier.pointerInput(panelPlayer) {
                         var total = 0f
                         var fromRight = true
                         detectVerticalDragGestures(
@@ -1702,6 +1691,8 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                                         onVideoMode = { pc.setVideoMode(it) },
                                         episode = song.isEpisode,
                                         onButton = onButton,
+                                        onWorkspaceToggle = onImmersiveToggle,
+                                        workspaceImmersive = !docked,
                                     )
                                 }
                                 // The gaps the deck always had after each part (none after the last); Small keeps them tight.
@@ -1720,6 +1711,13 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                             if (!roomyCover && !tightDeck) Spacer(Modifier.height(14.dp))
                         }
                         Spacer(Modifier.height(if (smallDeck) 6.dp else deckGap))
+                    }
+                }
+                if (adaptivePane && onImmersiveToggle != null && (!deckShown || !settings.shows(PlayerPart.BUTTONS) ||
+                    com.prism.music.data.prefs.DeckPart.BUTTONS !in settings.player.deck ||
+                    (layout == com.prism.music.data.prefs.PlayerLayout.MINIMAL && !lyricsOpen && !queueOpen && !statsOpen))) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                        WorkspacePlayerToggle(immersive = !docked, onToggle = onImmersiveToggle)
                     }
                 }
                 // The controls away over the lyrics or the queue: a swipe up from the bottom edge brings them back (a tap
@@ -1742,7 +1740,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                 .pointerInput(Unit) { detectTapGestures(onTap = { canvasTouches.tryEmit(Unit) }) },
         )
         // #250 on Android 15 and later, where a window's navigation bar color isn't drawn: the band is the player's own.
-        if (drawsNavBand(android.os.Build.VERSION.SDK_INT, navBand)) PlayerNavBand(inkLight, Modifier.align(Alignment.BottomCenter))
+        if (!docked && drawsNavBand(android.os.Build.VERSION.SDK_INT, navBand)) PlayerNavBand(inkLight, Modifier.align(Alignment.BottomCenter))
     }
     }
 

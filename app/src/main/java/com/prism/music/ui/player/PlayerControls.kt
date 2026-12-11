@@ -1,5 +1,7 @@
 package com.prism.music.ui.player
 
+import androidx.compose.foundation.horizontalScroll
+
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.trp
@@ -983,10 +985,12 @@ fun PlayerActionRow(
     onVideoMode: (Boolean) -> Unit,
     episode: Boolean = false,
     onButton: (PlayerButton) -> Unit = {},
+    onWorkspaceToggle: (() -> Unit)? = null,
+    workspaceImmersive: Boolean = false,
 ) {
     val c = LocalContainer.current
     val pc = c.player
-    if (episode) { EpisodeActionRow(queueOpen, onToggleQueue); return }
+    if (episode) { EpisodeActionRow(queueOpen, onToggleQueue, onWorkspaceToggle, workspaceImmersive); return }
     val shuffle by pc.shuffle.collectAsState()
     val smart by c.queue.smartShuffle.collectAsState()
     val repeat by pc.repeatMode.collectAsState()
@@ -995,12 +999,13 @@ fun PlayerActionRow(
     // Settings → Player → "Song / Video switch" off: audio only, the Video button goes.
     val chosen = (settings.player.buttons + PlayerButton.QUEUE).distinct().filter { it != PlayerButton.VIDEO || settings.showVideoSwitch }
     // Six to a row still fits a small phone: the buttons narrow a little past four.
-    val preferredGlyph = when { chosen.size >= 6 -> 46.dp; chosen.size == 5 -> 50.dp; else -> 56.dp }
+    val count = chosen.size + if (onWorkspaceToggle != null) 1 else 0
+    val preferredGlyph = when { count >= 6 -> 46.dp; count == 5 -> 50.dp; else -> 56.dp }
     // In one glass capsule (1.7), or (1.7.8, #155) as separate buttons spread across the row, as Prism 1.6 had them.
     val pill = settings.view.buttonsPill
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val gap = if (pill) 4.dp * (chosen.size - 1).coerceAtLeast(0) + 10.dp else 0.dp
-        val glyph = minOf(preferredGlyph, ((maxWidth - gap) / chosen.size.coerceAtLeast(1)).coerceAtLeast(36.dp))
+        val gap = if (pill) 4.dp * (count - 1).coerceAtLeast(0) + 10.dp else 0.dp
+        val glyph = minOf(preferredGlyph, ((maxWidth - gap) / count.coerceAtLeast(1)).coerceAtLeast(36.dp))
         Row(
             if (pill) Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape).padding(5.dp)
             else Modifier.fillMaxWidth(),
@@ -1013,7 +1018,7 @@ fun PlayerActionRow(
                 },
                 label = "pill",
             ) { modes ->
-                if (modes) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (modes) Row(Modifier.then(if (onWorkspaceToggle != null) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (PlayerButton.LYRICS in chosen) BottomGlyph(PrismIcons.Lyrics, tr(R.string.lyrics), false, onToggleLyrics)
                     Pill {
                         PillSegment(
@@ -1030,11 +1035,13 @@ fun PlayerActionRow(
                     }
                     // #294: "Tidier queue": Back or pulling its title down closes it.
                     BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), true, onToggleQueue)
+                    if (onWorkspaceToggle != null) WorkspacePlayerToggle(workspaceImmersive, onWorkspaceToggle, glyph)
                 } else Row(
                     if (pill) Modifier else Modifier.fillMaxWidth(),
                     horizontalArrangement = if (pill) Arrangement.spacedBy(4.dp) else Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
                 ) {
                     for (b in chosen) PlayerButtonGlyph(b, glyph, lyricsOpen, videoMode, videoAvailable, videoLoading, onToggleLyrics, onToggleQueue, onVideoMode, onButton)
+                    if (onWorkspaceToggle != null) WorkspacePlayerToggle(workspaceImmersive, onWorkspaceToggle, glyph)
                 }
             }
         }
@@ -1137,7 +1144,7 @@ private fun PlayerButtonGlyph(
  * (1× → 1.25× → … → 2× → 0.75×), and the queue.
  */
 @Composable
-private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit) {
+private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit, onWorkspaceToggle: (() -> Unit)? = null, workspaceImmersive: Boolean = false) {
     val pc = LocalContainer.current.player
     val speed by pc.episodeSpeed.collectAsState()
     val haptics = rememberHaptics()
@@ -1160,6 +1167,7 @@ private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit) {
                 Text(label, color = Color.White, style = MaterialTheme.typography.labelLarge)
             }
             BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), queueOpen, onToggleQueue)
+            if (onWorkspaceToggle != null) WorkspacePlayerToggle(workspaceImmersive, onWorkspaceToggle)
         }
     }
 }
@@ -1756,4 +1764,11 @@ fun QualityLabel(modifier: Modifier = Modifier, selected: Boolean = false, onCli
             .background(Color.White.copy(alpha = if (selected) 0.14f else 0f))
             .clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 2.dp),
     )
+}
+
+/** Workspace presentation is separate from the player's saved immersive/lyrics settings. */
+@Composable
+internal fun WorkspacePlayerToggle(immersive: Boolean, onToggle: () -> Unit, width: Dp = 48.dp) {
+    BottomGlyph(if (immersive) PrismIcons.FullscreenExit else PrismIcons.Fullscreen,
+        if (immersive) "Restore docked player" else "Immersive player", false, onToggle, width = width)
 }

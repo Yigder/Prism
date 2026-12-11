@@ -78,6 +78,7 @@ fun MiniPlayer(
     chromeHeight: androidx.compose.ui.unit.Dp? = null,
     compactProgress: Float = if (compactNavigation) 1f else 0f,
     tabletDock: Boolean = false,
+    tabletCompressed: Boolean = false,
     onOpen: () -> Unit,
 ) {
     val pc = LocalContainer.current.player
@@ -253,7 +254,7 @@ fun MiniPlayer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Artwork(com.prism.music.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true }).testTag("miniCover").miniCover(ui.r(if (style == MiniPlayerStyle.SLIM) 9.dp else 10.dp)).graphicsLayer { alpha = if (flying) 0f else 1f } }, artShape, size = 226)
-            Spacer(Modifier.width(12.dp - 6.dp * morph))
+            Spacer(Modifier.width(if (tabletDock && tabletCompressed) 6.dp else 12.dp - 6.dp * morph))
             AnimatedContent(
                 s,
                 transitionSpec = { (slideInHorizontally { it / 3 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 3 } + fadeOut()) },
@@ -265,11 +266,16 @@ fun MiniPlayer(
                 // #328: as the version picked to play in its place, if any.
                 val song = com.prism.music.data.SongVersions.shownOf(playing)
                 Column {
-                    Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = marqueeTextStyle(song.title, MaterialTheme.typography.titleSmall))
-                    if (style != MiniPlayerStyle.SLIM || song.artistText.isNotBlank()) Text(
-                        song.artistText, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
-                    )
+                    if (tabletDock) {
+                        PlayerMarquee(song.title, MaterialTheme.typography.titleSmall, scheme.onSurface, !settings.reduceMotion)
+                        PlayerMarquee(song.artistText, MaterialTheme.typography.bodySmall, scheme.onSurfaceVariant, !settings.reduceMotion, delayMs = 5000)
+                    } else {
+                        Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = marqueeTextStyle(song.title, MaterialTheme.typography.titleSmall))
+                        if (style != MiniPlayerStyle.SLIM || song.artistText.isNotBlank()) Text(
+                            song.artistText, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
             if (!tabletDock && settings.miniPrevButton && morph < 1f) {
@@ -288,7 +294,7 @@ fun MiniPlayer(
                     Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
                 }
             }
-            if ((tabletDock || settings.miniSkipButtons) && morph < 1f) {
+            if ((if (tabletDock) !tabletCompressed else settings.miniSkipButtons) && morph < 1f) {
                 MiniMorphButton(morph, { haptics.click(); pc.next() }) { Icon(PrismIcons.Next, tr(R.string.widget_next)) }
             }
         }

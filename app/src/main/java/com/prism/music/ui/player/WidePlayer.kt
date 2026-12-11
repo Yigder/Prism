@@ -114,6 +114,7 @@ internal fun WidePlayerContent(
     /** The bottom row's buttons that open something over the player. */
     onButton: (com.prism.music.data.prefs.PlayerButton) -> Unit = {},
     workspace: Boolean = false,
+    onWorkspaceToggle: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -149,7 +150,9 @@ internal fun WidePlayerContent(
                 onVideoMode = { pc.setVideoMode(it) },
                 episode = song.isEpisode,
                 onButton = onButton,
-            )
+                onWorkspaceToggle = onWorkspaceToggle,
+                workspaceImmersive = workspace,
+            ) else if (onWorkspaceToggle != null) WorkspacePlayerToggle(immersive = workspace, onToggle = onWorkspaceToggle)
             if (!short && settings.showOutputDevice) {
                 Spacer(Modifier.height(10.dp))
                 androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {

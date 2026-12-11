@@ -858,6 +858,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // does on an iPad, instead of a header the width of the screen above them.
     val window = com.prism.music.ui.theme.LocalWindowLayout.current
     val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
+    val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
     val wideHeader = viewport?.let { it.large && it.widthDp >= 480f } == true &&
         com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp) &&
         type in setOf(CollectionType.ALBUM, CollectionType.PLAYLIST, CollectionType.MIX, CollectionType.PRISM)
@@ -977,7 +978,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 modifier = (if (sideBySide) Modifier.padding(start = sideWidth) else Modifier)
                     .then(if (sampleHeader) Modifier.hazeSource(headerHaze).background(collectionBackground) else Modifier)
                     .then(if (likedRefresh) Modifier.pullToRefresh(likesSyncing, pull, onRefresh = { c.library.syncInBackground() }) else Modifier),
-                contentPadding = PaddingValues(top = if (sideBySide) statusTop + 60.dp else 0.dp, bottom = bottomPadding + 24.dp),
+                contentPadding = PaddingValues(top = if (sideBySide) statusTop + 60.dp else if (tabletChrome != null && !wideHeader && !hero) tabletChrome.topRoom else 0.dp, bottom = bottomPadding + 24.dp),
             ) { with(com.prism.music.ui.components.CountingLazyListScope(this)) {
                 // Counted as it's built (D54): what's above the songs differs by page, and a song's row is found by its place.
                 if (!sideBySide) item("header") {
@@ -999,15 +1000,15 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         }
                     } else if (wideHeader) {
                         val coverSize = com.prism.music.ui.theme.AdaptivePlayerPolicy.collectionHeader(pageWidth.value).dp
-                        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 12.dp),
-                            verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp), start = 24.dp, end = 24.dp, bottom = 12.dp),
+                            verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Artwork(art, Modifier.size(coverSize).collectionArtworkMotion(destination = true).clickable(enabled = coverKey != null) { coverSheet = true },
                                 LocalUi.current.shape(16.dp), size = 900, contentScale = androidx.compose.ui.layout.ContentScale.Fit)
                             Column(Modifier.weight(1f)) {
                                 Text(shown.title, Modifier.fillMaxWidth().collectionForegroundMotion().padding(horizontal = 20.dp), style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
                                 HeaderDetails(shown, centred = false, privacy = privacy, saved = null, onSaved = if (localAlbum) toggleSavedHere else toggleSaved)
-                                playRow()
                                 about()
+                                playRow()
                             }
                         }
                     } else header()
@@ -1216,13 +1217,16 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             ) { songRows.of(playingRowId, playingAt) }
 
             // Content melts away under the bar into the page's own frost.
-            ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m ->
+            if (tabletChrome == null) ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m ->
                 Box(m.background(collectionBackground))
             }
             androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.components.LocalHeaderHaze provides headerHaze.takeIf { sampleHeader },
                 com.prism.music.ui.components.LocalHeaderInk provides if (solid < .5f && topDark) Color.White else if (solid < .5f) Color(0xFF1C1418) else MaterialTheme.colorScheme.onSurface) {
             com.prism.music.ui.theme.StatusBarIcons(lightBar = if (solid < .5f) !topDark else com.prism.music.ui.components.collectionInk(collectionBackground) == Color.Black)
-            CollectionTopBar(
+            if (tabletChrome != null) CollectionBottomActions(
+                Modifier.align(Alignment.BottomCenter), onBack = { nav.back() },
+                onShare = { sharing = true }, onMore = { pageMenu = true },
+            ) else CollectionTopBar(
                 title, { solid },
                 showMore = hasPrimarySave || emptyDownloads || primaryActionsOffscreen,
                 onShare = { sharing = true },
@@ -1426,7 +1430,24 @@ private fun rememberTellApart(items: List<com.prism.music.data.model.BrowseItem>
 /** Play and Shuffle side by side, as wide pills. */
 @Composable
 internal fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: () -> Unit, saved: Boolean? = null, onSaved: () -> Unit = {}, onMore: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
+            val playWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.compactCollectionPlay(maxWidth.value).dp
+                .coerceAtMost((maxWidth - 112.dp).coerceAtLeast(0.dp))
+            if (maxWidth >= 212.dp) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                CollectionGlassAction(PrismIcons.Shuffle, tr(R.string.shuffle), size = 40.dp, touchSize = 48.dp, enabled = enabled, onClick = onShuffle)
+                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.width(playWidth).testTag("collectionPlay"), onClick = onPlay)
+                CollectionGlassAction(if (saved == null) PrismIcons.More else if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd,
+                    if (saved == null) tr(R.string.more) else if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library),
+                    size = 40.dp, touchSize = 48.dp, onClick = if (saved == null) onMore else onSaved)
+            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                CollectionSideAction(PrismIcons.Shuffle, tr(R.string.shuffle), enabled, onShuffle)
+                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
+                CollectionSideAction(if (saved == null) PrismIcons.More else if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd,
+                    if (saved == null) tr(R.string.more) else if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library), onClick = if (saved == null) onMore else onSaved)
+            }
+        }
+    } else Row(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         CollectionSideAction(PrismIcons.Shuffle, tr(R.string.shuffle), enabled, onShuffle)
         Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
         if (saved != null) CollectionSideAction(if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd,
