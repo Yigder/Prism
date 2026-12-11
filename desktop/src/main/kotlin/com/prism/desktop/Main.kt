@@ -250,13 +250,26 @@ fun main() {
         }
     }
     val sing=remember(store,catalog,player,scope){DesktopKaraokeController(com.prism.desktop.audio.DesktopKaraoke(File(store.cacheDirectory(),"sing"),catalog),player,scope)}
-    LaunchedEffect(state.path){sing.trackChanged(state.path)}
+    val singState by sing.state.collectAsState()
+    var prepareNextSing by remember { mutableStateOf(store.flag("singPrepareNext", false)) }
+    val nextSingKey = state.queue.getOrNull(state.index + 1) ?: state.queue.firstOrNull()?.takeIf { repeat }
+    LaunchedEffect(state.path) { sing.trackChanged(state.path) }
+    LaunchedEffect(prepareNextSing, singState.enabled, singState.key, state.path, nextSingKey) {
+        val current = state.path
+        if (prepareNextSing && singState.enabled && singState.key == current && current != null && nextSingKey != null)
+            sing.prepareNext(current, nextSingKey)
+        else if (!prepareNextSing || nextSingKey == null) sing.clearUpcoming()
+    }
     val storageError by store.persistenceError.collectAsState()
     val spotify by produceState<DesktopSpotify?>(null,store,catalog) {
         value=withContext(Dispatchers.IO){runCatching{DesktopSpotify(com.prism.music.data.spotify.SpotifyStore(store.spotifyCredentialFile()),catalog)}.getOrNull()}
     }
     val settingsContent: @Composable () -> Unit = {
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Prepare the next track while Sing is active", Modifier.weight(1f))
+                            Switch(prepareNextSing, { prepareNextSing = it; store.set("singPrepareNext", it.toString()) })
+                        }
                         OutputDeviceSelector(store, player)
                         if (trayReady) Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Keep playing in the system tray when the window closes", Modifier.weight(1f))

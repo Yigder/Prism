@@ -21,7 +21,7 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
     data class State(val queue: List<String> = emptyList(), val index: Int = -1, val title:String="", val artist:String="",
         val art:ByteArray?=null,val position:Double=0.0,val duration:Double=0.0,val playing:Boolean=false,
         val ready:Boolean=false,val buffering:Boolean=false,val volume:Double=.8,val rate:Double=1.0,val pitch:Int=0,
-        val underruns:Long=0,val error:String?=null) { val path:String? get()=queue.getOrNull(index) }
+        val underruns:Long=0,val error:String?=null,val usingStems:Boolean=false) { val path:String? get()=queue.getOrNull(index) }
     private val mutable=MutableStateFlow(State());val state=mutable.asStateFlow()
     private val worker=Executors.newSingleThreadExecutor { Thread(it,"prism-pcm-worker").apply { isDaemon=true } }
     private val preloader=Executors.newSingleThreadExecutor { Thread(it,"prism-next-track").apply { isDaemon=true } }
@@ -114,27 +114,39 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
         images.execute { if(current(g)) catalog.artwork(url)?.let { art -> update(g) { if(it.path==key) it.copy(art=art) else it } } }
     }
     @Volatile private var stemPair:DesktopStemPair?=null
+    @Volatile private var nextStems: DesktopStemPair? = null
+    fun stageNextStems(currentKey: String, pair: DesktopStemPair): Boolean = synchronized(lock) {
+        val s = mutable.value
+        if (closed.get() || s.path != currentKey || nextCandidate(s.index)?.key != pair.key) return@synchronized false
+        nextStems = pair
+        true
+    }
+
+    fun clearNextStems() { nextStems = null }
     @Volatile private var vocalLevel=0f
     fun karaokeLevel(value:Float){if(value.isFinite())vocalLevel=value.coerceIn(0f,1f)}
     fun enableKaraoke(pair:DesktopStemPair,level:Float):Boolean=synchronized(lock){
         val s=mutable.value
         if(closed.get()||s.path!=pair.key)return@synchronized false
         karaokeLevel(level);stemPair=pair
-        load(s.queue,s.index,s.position,wantPlaying);true
+        nextStems = null
+        if (!s.usingStems) load(s.queue,s.index,s.position,wantPlaying)
+        true
     }
     fun disableKaraoke()=synchronized(lock){
+        nextStems = null
         val pair=stemPair;stemPair=null;val s=mutable.value
         if(pair!=null&&s.path==pair.key&&!closed.get())load(s.queue,s.index,s.position,wantPlaying)
     }
     private fun openTrack(key:String,start:Double,rate:Double,pitch:Int,settings:DspSettings):TrackPcm {
-        val stem=stemPair?.takeIf{it.key==key}
+        val stem=stemPair?.takeIf{it.key==key} ?: nextStems?.takeIf{it.key==key}
         return TrackPcm(key,start,rate,pitch,if(stem==null)source(key)else null,settings,stem){vocalLevel}
     }
     private fun source(key:String)=if(DesktopCatalog.isOnline(key))catalog.resolve(key) else File(key).also{require(it.isFile){"File missing"}}.absolutePath
-    private data class Candidate(val index:Int,val key:String,val rate:Double,val pitch:Int,val settings:DspSettings)
+    private data class Candidate(val index:Int,val key:String,val rate:Double,val pitch:Int,val settings:DspSettings,val preparedStems:DesktopStemPair?)
     private fun nextCandidate(index:Int):Candidate?=synchronized(lock){
         val q=mutable.value.queue;val i=if(index+1 in q.indices)index+1 else if(repeat&&q.isNotEmpty())0 else -1
-        q.getOrNull(i)?.let{Candidate(i,it,speed(it),pitch(it),dsp)}
+        q.getOrNull(i)?.let{Candidate(i,it,speed(it),pitch(it),dsp,nextStems?.takeIf { pair -> pair.key == it })}
     }
     /** Cancellable, bounded predecoder. The FFmpeg handle is exclusively transferred, never used concurrently. */
     private inner class NextTrack(val g:Long,val candidate:Candidate,val frames:Int) {
@@ -154,11 +166,11 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
         @Synchronized fun take():TrackPcm? {val result=prepared;prepared=null;abandoned=true;return result}
         fun cancel(){val track=take();runCatching{track?.close()}}
     }
-    private data class ClockSegment(val boundary:Long,val index:Int,val key:String,val start:Double,val rate:Double,val pitch:Int,val duration:Double,val title:String,val artist:String)
+    private data class ClockSegment(val boundary:Long,val index:Int,val key:String,val start:Double,val rate:Double,val pitch:Int,val duration:Double,val title:String,val artist:String,val usingStems:Boolean)
     private fun segment(track:TrackPcm,index:Int,boundary:Long,start:Double):ClockSegment {
         val song=catalog.song(track.key)
         return ClockSegment(boundary,index,track.key,start,track.rate,track.pitch,track.duration.takeIf{it>0}?:song?.durationSec?.toDouble()?:0.0,
-            song?.title?:track.title?.takeIf(String::isNotBlank)?:catalog.title(track.key),song?.artistText?:track.artist.orEmpty())
+            song?.title?:track.title?.takeIf(String::isNotBlank)?:catalog.title(track.key),song?.artistText?:track.artist.orEmpty(),track.stems != null)
     }
     private fun runTrack(g:Long,index:Int,key:String,start:Double,rate:Double,pitch:Int){
         var track:TrackPcm?=null;var next:NextTrack?=null
@@ -172,7 +184,7 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
                 var playingSegment=segment(track!!,index,0,start)
                 val upcoming=java.util.ArrayDeque<ClockSegment>()
                 var boundaryReserved=false
-                update(g){it.copy(title=playingSegment.title,artist=playingSegment.artist,duration=playingSegment.duration)}
+                update(g){it.copy(title=playingSegment.title,artist=playingSegment.artist,duration=playingSegment.duration,usingStems=playingSegment.usingStems)}
                 fun tick(force:Boolean=false){
                     if(!current(g))return
                     if (sink.stopped()) {
@@ -195,7 +207,7 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
                         playingSegment=upcoming.removeFirst();val seg=playingSegment
                         synchronized(lock){if(current(g)){
                             schedulingAhead=upcoming.isNotEmpty()||boundaryReserved
-                            mutable.value=mutable.value.copy(index=seg.index,title=seg.title,artist=seg.artist,art=null,duration=seg.duration,rate=seg.rate,pitch=seg.pitch,position=seg.start)
+                            mutable.value=mutable.value.copy(index=seg.index,title=seg.title,artist=seg.artist,art=null,duration=seg.duration,rate=seg.rate,pitch=seg.pitch,position=seg.start,usingStems=seg.usingStems)
                             requestArtwork(g,seg.key)
                         }}
                     }

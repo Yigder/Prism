@@ -2,7 +2,7 @@ package com.prism.desktop.audio
 
 /** One independent decoder/DSP/tempo stream. Ownership transfers from the preloader to the output producer. */
 internal class TrackPcm(val key: String, val start: Double, val rate: Double, val pitch: Int,
-                        source: String?, settings: DspSettings, stems: DesktopStemPair? = null, private val vocalLevel: () -> Float = {1f}) : AutoCloseable {
+                        source: String?, settings: DspSettings, val stems: DesktopStemPair? = null, private val vocalLevel: () -> Float = {1f}) : AutoCloseable {
     private val stemReader=stems?.open(start,vocalLevel())
     private val decoder=if(stemReader==null)FfmpegDecoder(requireNotNull(source),start)else null
     val duration=stemReader?.duration ?: requireNotNull(decoder).duration

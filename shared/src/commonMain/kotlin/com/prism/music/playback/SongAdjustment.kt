@@ -18,7 +18,7 @@ data class SongAdjustment(val speed: Float = 1f, val pitch: Int = 0) {
 }
 
 /** Actual source identity, not display title, queue occurrence, or download filename. */
-internal fun adjustmentKey(id: String, local: Boolean, upload: Boolean, episode: Boolean, live: Boolean): String? =
+fun adjustmentKey(id: String, local: Boolean, upload: Boolean, episode: Boolean, live: Boolean): String? =
     if (id.isBlank() || episode || live) null else when {
         local -> "local:$id"
         upload -> "upload:$id"
