@@ -9,30 +9,12 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v6
-      - name: Reassemble source
+      - name: Verify repository source
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $parts = @(Get-ChildItem -File -Filter 'prism-glass-source.zip.part*' | Where-Object Name -Match '^prism-glass-source\.zip\.part\d{3}$' | Sort-Object Name)
-          if ($parts.Count -gt 0) {
-            $zip = Join-Path $env:RUNNER_TEMP 'prism-glass-source.zip'
-            $output = [System.IO.File]::Create($zip)
-            try {
-              for ($i=0; $i -lt $parts.Count; $i++) {
-                $expected = 'prism-glass-source.zip.part{0:D3}' -f ($i+1)
-                if ($parts[$i].Name -ne $expected) { throw "Missing $expected" }
-                $input = [System.IO.File]::OpenRead($parts[$i].FullName)
-                try { $input.CopyTo($output) } finally { $input.Dispose() }
-              }
-            } finally { $output.Dispose() }
-            $root = Join-Path $env:RUNNER_TEMP 'prism-glass-source'
-            Expand-Archive -LiteralPath $zip -DestinationPath $root -Force
-          } elseif (Test-Path 'desktop/build.gradle.kts') { $root = $env:GITHUB_WORKSPACE }
-          elseif (Test-Path 'prism-glass-source.zip') {
-            $root = Join-Path $env:RUNNER_TEMP 'prism-glass-source'
-            Expand-Archive -LiteralPath 'prism-glass-source.zip' -DestinationPath $root -Force
-          } else { throw 'No source archive or extracted desktop project found' }
-          if (!(Test-Path (Join-Path $root 'desktop/build.gradle.kts'))) { throw 'Desktop project missing' }
+          $root = $env:GITHUB_WORKSPACE
+          if (!(Test-Path (Join-Path $root 'desktop/build.gradle.kts') -PathType Leaf)) { throw 'Desktop project missing' }
           "SOURCE_DIR=$root" >> $env:GITHUB_ENV
       - uses: actions/setup-java@v5
         with:

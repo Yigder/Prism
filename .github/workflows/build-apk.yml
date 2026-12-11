@@ -23,42 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Locate source
+      - name: Verify repository source
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          parts=(prism-glass-source.zip.part[0-9][0-9][0-9])
-          archive=""
-          if (( ${#parts[@]} > 0 )); then
-            for i in "${!parts[@]}"; do
-              printf -v expected 'prism-glass-source.zip.part%03d' "$((i + 1))"
-              if [[ "${parts[$i]}" != "$expected" ]]; then
-                echo "::error::Missing source archive part: $expected"
-                exit 1
-              fi
-            done
-            archive="$RUNNER_TEMP/prism-glass-source.zip"
-            cat -- "${parts[@]}" > "$archive"
-          elif [[ -f prism-glass-source.zip ]]; then
-            archive="$GITHUB_WORKSPACE/prism-glass-source.zip"
-          fi
-          if [[ -n "$archive" ]]; then
-            unzip -tq "$archive"
-            mkdir -p "$RUNNER_TEMP/prism-glass-src"
-            unzip -q "$archive" -d "$RUNNER_TEMP/prism-glass-src"
-            mapfile -d '' roots < <(find "$RUNNER_TEMP/prism-glass-src" -maxdepth 3 -type f -name gradlew -print0)
-            if [[ ${#roots[@]} -ne 1 ]]; then
-              echo '::error::Expected exactly one Gradle project in prism-glass-source.zip'
-              exit 1
-            fi
-            root=$(dirname "${roots[0]}")
-          elif [[ -f gradlew ]]; then
-            root="$GITHUB_WORKSPACE"
-          else
-            echo '::error::Upload all numbered prism-glass-source.zip parts, the full ZIP, or extract the source into the repository root.'
-            exit 1
-          fi
+          root="$GITHUB_WORKSPACE"
+          test -f "$root/gradlew"
           test -f "$root/app/build.gradle.kts"
           test -f "$root/settings.gradle.kts"
           test -f "$root/gradle/wrapper/gradle-wrapper.jar"
