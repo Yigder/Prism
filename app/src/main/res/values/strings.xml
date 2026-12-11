@@ -2591,6 +2591,12 @@
     <string name="immersive_mode_settings">Immersive mode settings</string>
     <string name="s_phone">%1$s\'s Phone</string>
     <string name="this_phone">This Phone</string>
+    <string name="playback_this_tablet">This Tablet</string>
+    <string name="playback_named_tablet">%1$s\'s Tablet</string>
+    <string name="playback_this_tablet_group">This tablet</string>
+    <string name="playback_tablet_speaker">Tablet speaker</string>
+    <string name="playback_tv_returns_to_tablet">The music comes back to this tablet</string>
+    <string name="playback_pick_this_tablet">The music pauses; pick this tablet to carry on here</string>
     <string name="from_the_album_2">From the album %1$s</string>
     <string name="picture_in_picture_is_off_for">Picture-in-picture is off for Prism in Android\'s settings</string>
     <string name="show_time_left">Show time left</string>

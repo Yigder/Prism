@@ -1272,7 +1272,7 @@ fun OutputCaption() {
     val settings by c.settings.flow.collectAsState()
     val preferred by c.player.preferredOutput.collectAsState()
     val profile by c.account.profile.collectAsState()
-    val phoneName = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
+    val phoneName = localPlaybackName(context, profile?.name ?: settings.accountName)
     var current by remember { mutableStateOf(currentOutput(context, preferred)) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(preferred, lifecycle) {
@@ -1388,8 +1388,8 @@ fun outputLabel(d: AudioDeviceInfo, phoneName: String): String = when (d.type) {
         ?: if (isBluetooth(d.type)) tr(R.string.bluetooth_device) else tr(R.string.usb_audio)
 }
 
-private fun outputIcon(d: AudioDeviceInfo): ImageVector = when {
-    d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PrismIcons.Phone
+private fun outputIcon(d: AudioDeviceInfo, context: Context): ImageVector = when {
+    d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> localPlaybackIcon(context)
     d.type == AudioDeviceInfo.TYPE_BLE_SPEAKER || d.type == AudioDeviceInfo.TYPE_HDMI || d.type == AudioDeviceInfo.TYPE_DOCK -> PrismIcons.Speaker
     isBluetooth(d.type) -> PrismIcons.Headphones
     d.type == AudioDeviceInfo.TYPE_USB_DEVICE || d.type == AudioDeviceInfo.TYPE_USB_HEADSET -> PrismIcons.Usb
@@ -1433,13 +1433,13 @@ fun OutputPickerSheet(phoneName: String, onDismiss: () -> Unit) {
         // No scroll of its own: the sheet already scrolls (a scroller inside a scroller is measured with no height
         // limit, and Compose crashes on it).
         Column(Modifier.padding(bottom = 24.dp)) {
-            OutputGroup(tr(R.string.this_phone_2)) {
+            OutputGroup(tr(if (isTabletPlaybackDevice(context)) R.string.playback_this_tablet_group else R.string.this_phone_2)) {
                 options.forEach { d ->
                     val selected = castingTo == null && current?.id == d.id
                     DeviceRow(
-                        outputIcon(d), outputLabel(d, phoneName),
+                        outputIcon(d, context), outputLabel(d, phoneName),
                         when {
-                            d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> tr(R.string.phone_speaker)
+                            d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> tr(if (isTabletPlaybackDevice(context)) R.string.playback_tablet_speaker else R.string.phone_speaker)
                             isBluetooth(d.type) -> tr(R.string.bluetooth)
                             d.type == AudioDeviceInfo.TYPE_USB_DEVICE || d.type == AudioDeviceInfo.TYPE_USB_HEADSET -> "USB"
                             else -> tr(R.string.wired)
@@ -1560,6 +1560,7 @@ private val speakerWords = listOf("speaker", "sonos", "receiver", "avr", "denon"
 /** Prism Connect in the output picker: speakers, TVs and receivers on this Wi-Fi (Google Cast, UPnP / DLNA), looked for while it's open. */
 @Composable
 private fun SpeakersAndTvs(castState: com.prism.music.connect.CastState, castingTo: String?) {
+    val tablet = isTabletPlaybackDevice(LocalContext.current)
     val cast = LocalContainer.current.cast
     val handoff = LocalContainer.current.handoff
     val renderers by cast.renderers.collectAsState()
@@ -1591,7 +1592,12 @@ private fun SpeakersAndTvs(castState: com.prism.music.connect.CastState, casting
             ) { if (!selected) cast.connect(r) }
         }
         // A Prism TV's music comes back to this phone, playing; a speaker's pauses.
-        if (castingTo != null) DeviceRow(PrismIcons.Close, tr(R.string.stop_casting), tr(if (cast.toPrismTv) R.string.tv_stop_comes_back else R.string.the_music_pauses_pick_this_phone)) {
+        if (castingTo != null) DeviceRow(PrismIcons.Close, tr(R.string.stop_casting), tr(when {
+            cast.toPrismTv && tablet -> R.string.playback_tv_returns_to_tablet
+            cast.toPrismTv -> R.string.tv_stop_comes_back
+            tablet -> R.string.playback_pick_this_tablet
+            else -> R.string.the_music_pauses_pick_this_phone
+        })) {
             cast.disconnect(keepPlaying = false)
         }
         if (shown.isEmpty()) {

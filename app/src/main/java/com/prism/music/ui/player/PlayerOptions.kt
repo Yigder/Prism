@@ -146,7 +146,7 @@ fun PlayerOptionsSheet(
     // Speakers and TVs, from the menu too (Reddit 1.7: "where's the cast button?").
     if (outputs) {
         val profile by c.account.profile.collectAsState()
-        val name = (profile?.name ?: c.settings.current.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
+        val name = localPlaybackName(context, profile?.name ?: c.settings.current.accountName)
         OutputPickerSheet(name) { outputs = false; onDismiss() }
         return
     }

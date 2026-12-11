@@ -343,6 +343,7 @@ object PrismIcons {
     val Headphones = drawn("Headphones")
     val Speaker = drawn("Speaker")
     val Phone = drawn("Phone")
+    val Tablet = drawn("Tablet")
     val Usb = drawn("Usb")
     val Cast = drawn("Cast")
     val Tv = drawn("Tv")

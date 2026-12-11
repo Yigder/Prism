@@ -62,6 +62,8 @@ import com.prism.music.ui.components.rememberFrost
 import com.prism.music.ui.components.tickWhileShown
 import com.prism.music.ui.player.currentOutput
 import com.prism.music.ui.player.outputLabel
+import com.prism.music.ui.player.localPlaybackName
+import com.prism.music.ui.player.localPlaybackIcon
 import com.prism.music.ui.player.rememberLyricClock
 import com.prism.music.ui.player.rememberLyricsLook
 import com.prism.music.ui.player.rememberLyricsState
@@ -406,7 +408,7 @@ private fun lockOutput(settings: AppSettings): LockOutput? {
     val preferred by c.player.preferredOutput.collectAsState()
     val profile by c.account.profile.collectAsState()
     val castState by c.cast.state.collectAsState()
-    val phoneName = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
+    val phoneName = localPlaybackName(context, profile?.name ?: settings.accountName)
     var current by remember { mutableStateOf<AudioDeviceInfo?>(null) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     if (settings.behavior.lockScreenOutput) {
@@ -419,12 +421,12 @@ private fun lockOutput(settings: AppSettings): LockOutput? {
         is com.prism.music.connect.CastState.Connecting -> return LockOutput(PrismIcons.Cast, tr(R.string.connecting_to, cs.renderer.name))
         else -> {}
     }
-    val device = current ?: return LockOutput(PrismIcons.Phone, phoneName)
-    return LockOutput(outputIconOf(device), outputLabel(device, phoneName))
+    val device = current ?: return LockOutput(localPlaybackIcon(context), phoneName)
+    return LockOutput(outputIconOf(device, context), outputLabel(device, phoneName))
 }
 
-private fun outputIconOf(d: AudioDeviceInfo) = when (d.type) {
-    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PrismIcons.Phone
+private fun outputIconOf(d: AudioDeviceInfo, context: Context) = when (d.type) {
+    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> localPlaybackIcon(context)
     AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_DOCK -> PrismIcons.Speaker
     AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_HEADSET -> PrismIcons.Usb
     else -> PrismIcons.Headphones

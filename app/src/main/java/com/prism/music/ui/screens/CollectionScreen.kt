@@ -1436,6 +1436,7 @@ internal fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: (
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
             val playWidth = com.prism.music.ui.theme.AdaptivePlayerPolicy.compactCollectionPlay(maxWidth.value).dp
                 .coerceAtMost((maxWidth - 112.dp).coerceAtLeast(0.dp))
+            val narrowPlayWidth = (maxWidth - 92.dp).coerceIn(48.dp, 100.dp)
             if (maxWidth >= 212.dp) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 CollectionGlassAction(PrismIcons.Shuffle, tr(R.string.shuffle), size = 40.dp, touchSize = 48.dp, enabled = enabled, onClick = onShuffle)
                 Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.width(playWidth).testTag("collectionPlay"), onClick = onPlay)
@@ -1444,7 +1445,7 @@ internal fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: (
                     size = 40.dp, touchSize = 48.dp, onClick = if (saved == null) onMore else onSaved)
             } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 CollectionSideAction(PrismIcons.Shuffle, tr(R.string.shuffle), enabled, onShuffle)
-                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.width((maxWidth - 92.dp).coerceIn(48.dp, 100.dp)).testTag("collectionPlay"), onClick = onPlay)
+                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.width(narrowPlayWidth).testTag("collectionPlay"), onClick = onPlay)
                 CollectionSideAction(if (saved == null) PrismIcons.More else if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd,
                     if (saved == null) tr(R.string.more) else if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library), onClick = if (saved == null) onMore else onSaved)
             }

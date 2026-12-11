@@ -899,7 +899,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, tab
         if (BestPartEditor.open) BestPartSheet { BestPartEditor.open = false }
         if (showOutputs) {
             val profile by c.account.profile.collectAsState()
-            val name = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
+            val name = localPlaybackName(context, profile?.name ?: settings.accountName)
             OutputPickerSheet(name) { showOutputs = false }
         }
         if (showPlaylists) com.prism.music.ui.components.PlaylistPicker(song) { showPlaylists = false }
