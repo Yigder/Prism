@@ -220,7 +220,15 @@ fun main() {
         store.list("rates",rates.map { (k,x)->"$x\t$k" });store.list("pitches",pitches.map{(k,x)->"$x\t$k"});player.adjustments(rates,pitches)
     } }
     fun setPanel(v:String){if(v!="none") retainedPanel=v;panel=v; if(v=="none"){immersive=false;adjustmentsOpen=false};store.set("panel",panel)}
-    fun toggleFavorite(path:String){favorites=if(path in favorites) favorites-path else favorites+path;store.list("favorites",favorites.toList())}
+    val lastFm by produceState<com.prism.music.data.lastfm.LastFm?>(null, store) {
+        value = withContext(Dispatchers.IO) {
+            com.prism.music.data.lastfm.LastFm(com.prism.music.data.lastfm.LastFmContext(store.lastFmCredentialFile()), okhttp3.OkHttpClient(), scope)
+        }
+    }
+    lastFm?.let { LastFmPlayback(it, player, catalog) }
+    fun toggleFavorite(path:String){
+        catalog.song(path)?.let { lastFm?.liked(it, path !in favorites) }
+        favorites=if(path in favorites) favorites-path else favorites+path;store.list("favorites",favorites.toList())}
     LaunchedEffect(Unit){
         player.selectOutput(store.get("audioOutputId"))
         player.volume(volume.toDouble());player.adjustments(rates,pitches);player.setRepeat(repeat)
@@ -271,6 +279,7 @@ fun main() {
                             Text("Prepare the next track while Sing is active", Modifier.weight(1f))
                             Switch(prepareNextSing, { prepareNextSing = it; store.set("singPrepareNext", it.toString()) })
                         }
+                        lastFm?.let { LastFmSettings(it) }
                         OutputDeviceSelector(store, player)
                         if (trayReady) Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Keep playing in the system tray when the window closes", Modifier.weight(1f))

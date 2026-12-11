@@ -16,6 +16,7 @@ internal class DesktopStore {
     private val dir=File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"), "PrismGlass")
     private val file=File(dir,"desktop.properties")
     fun libraryDatabaseFile(): File = File(dir,"library.sqlite3")
+    fun lastFmCredentialFile() = File(dir, "credentials/lastfm.dpapi")
     fun spotifyCredentialFile(): File = File(dir,"credentials/spotify.dpapi")
     fun lyricsDatabaseFile():File=File(dir,"lyrics.sqlite3")
     fun cacheDirectory() = File(dir, "cache").apply { mkdirs() }

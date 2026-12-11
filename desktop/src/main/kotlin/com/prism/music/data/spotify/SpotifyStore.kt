@@ -8,29 +8,7 @@ import java.util.Properties
 
 /** Windows counterpart to Android SpotifyStore. All account state is DPAPI-protected
  * for the current Windows user and is kept outside the general preferences/backup. */
-class SpotifyStore(private val file: File) {
-    private val lock = Any()
-    private val data = Properties().apply {
-        if (file.isFile) {
-            require(file.length() in 1L..1_048_576L) { "Invalid credential storage" }
-            val plain = Crypt32Util.cryptUnprotectData(file.readBytes())
-            try { plain.inputStream().use { load(it) } } finally { plain.fill(0) }
-        }
-    }
-    private fun edit(block: Properties.() -> Unit) = synchronized(lock) {
-        val next = Properties().apply { putAll(data); block() }
-        val plain = java.io.ByteArrayOutputStream().use { out -> next.store(out, null); out.toByteArray() }
-        val encrypted = try { Crypt32Util.cryptProtectData(plain) } finally { plain.fill(0) }
-        val parent = requireNotNull(file.absoluteFile.parentFile)
-        check(parent.isDirectory || parent.mkdirs() || parent.isDirectory)
-        val temp = Files.createTempFile(parent.toPath(), "spotify-auth-", ".tmp")
-        try {
-            Files.write(temp, encrypted)
-            try { Files.move(temp, file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE) }
-            catch (_: java.nio.file.AtomicMoveNotSupportedException) { Files.move(temp, file.toPath(), StandardCopyOption.REPLACE_EXISTING) }
-            data.clear(); data.putAll(next)
-        } finally { encrypted.fill(0); Files.deleteIfExists(temp) }
-    }
+class SpotifyStore(file: File) : com.prism.desktop.platform.DpapiProperties(file) {
     var clientId: String
         get() = synchronized(lock) { data.getProperty("client_id", "") }
         set(value) = edit { if (getProperty("client_id") != value.trim()) clear(); setProperty("client_id",value.trim()) }

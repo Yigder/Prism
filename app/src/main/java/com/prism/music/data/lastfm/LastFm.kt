@@ -1,11 +1,6 @@
 package com.prism.music.data.lastfm
 
-import com.prism.music.R
-import com.prism.music.tr
-import android.content.Context
-import com.prism.music.BuildConfig
 import com.prism.music.data.model.Song
-import com.prism.music.playback.AudioDiagnostics
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +31,7 @@ import java.security.MessageDigest
  * scrobbled. It's the listener's own account, connected by them, so this isn't telemetry. The API key and secret
  * are Prism's (local.properties: lastfm.apiKey, lastfm.secret); a build without them doesn't offer it.
  */
-class LastFm(private val context: Context, private val http: OkHttpClient, private val scope: CoroutineScope) {
+class LastFm(context: LastFmContext, private val http: OkHttpClient, private val scope: CoroutineScope) {
     /** The listener's choices (Settings → Recommendations & Replay → Last.fm). */
     data class Options(
         val scrobble: Boolean = true,
@@ -50,7 +45,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
 
     val available: Boolean get() = KEY.isNotBlank() && SECRET.isNotBlank()
 
-    private val prefs = context.getSharedPreferences("lastfm", Context.MODE_PRIVATE)
+    private val prefs = lastFmPreferences(context)
     private val json = Json { ignoreUnknownKeys = true }
 
     private val _user = MutableStateFlow(prefs.getString("user", null)?.takeIf { prefs.getString("session", null) != null })
@@ -78,6 +73,14 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     /** Last.fm's page that asks the listener to let Prism scrobble; it comes back to prismglass://lastfm?token=… */
     fun authUrl(): String = "https://www.last.fm/api/auth/?api_key=$KEY&cb=" + java.net.URLEncoder.encode("prismglass://lastfm", "UTF-8")
 
+    /** Desktop authorization uses a short-lived token and the listener's own browser. */
+    suspend fun desktopAuthorization(): Pair<String, String> {
+        val token = requireNotNull(call(mapOf("method" to "auth.getToken"), signed = false)["token"]?.jsonPrimitive?.contentOrNull)
+        val url = okhttp3.HttpUrl.Builder().scheme("https").host("www.last.fm").addPathSegments("api/auth/")
+            .addQueryParameter("api_key", KEY).addQueryParameter("token", token).build()
+        return token to url.toString()
+    }
+
     /** Swaps the token Last.fm sent back for a session. False when Last.fm refused it. */
     suspend fun finishSignIn(token: String): Boolean = runCatching {
         val res = call(mapOf("method" to "auth.getSession", "token" to token))
@@ -88,7 +91,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
         _user.value = name
         scope.launch { flush() }
         true
-    }.getOrElse { AudioDiagnostics.log("lastfm", "sign-in failed: $it"); false }
+    }.getOrElse { lastFmLog("sign-in failed: $it"); false }
 
     fun signOut() {
         prefs.edit().remove("session").remove("user").remove("queue").apply()
@@ -128,7 +131,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
         if (!available || _user.value == null || !_options.value.loveOnLike || song.isEpisode) return
         scope.launch {
             runCatching { call(mapOf("method" to if (liked) "track.love" else "track.unlove", "artist" to artistOf(song), "track" to song.title), signed = true) }
-                .onFailure { AudioDiagnostics.log("lastfm", "love failed: $it") }
+                .onFailure { lastFmLog("love failed: $it") }
         }
     }
 
@@ -180,7 +183,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
                 // Offline, or Last.fm busy for a while: kept for later. Turned down for good (its data, not the moment):
                 // dropped, or it would hold up every scrobble after it.
                 val forGood = failure is LastFmError && failure.code !in TRY_AGAIN && failure.code != ERROR_INVALID_SESSION
-                AudioDiagnostics.log("lastfm", if (forGood) "${batch.size} scrobbles refused, dropped: $failure" else "scrobbles kept for later: $failure")
+                lastFmLog(if (forGood) "${batch.size} scrobbles refused, dropped: $failure" else "scrobbles kept for later: $failure")
                 if (!forGood) return@withLock
             }
             synchronized(queueLock) { saveQueue(queue().drop(batch.size)) }
@@ -196,17 +199,17 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     suspend fun recentTracksPage(page: Int, perPage: Int = 200, from: Long? = null): String = withContext(Dispatchers.IO) {
         val name = _user.value ?: throw IOException("Last.fm isn't connected")
         val url = recentTracksUrl(name, page, perPage, from, KEY)
-        val req = Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(url).header("User-Agent", "Prism/${lastFmVersion}").build()
         http.newCall(req).execute().use { r ->
             val body = r.body.string()
-            if (!r.isSuccessful) throw IOException(tr(R.string.last_fm_answered_http, r.code))
+            if (!r.isSuccessful) throw IOException(lastFmHttpMessage(r.code))
             body
         }
     }
 
     // ---- The API
 
-    class LastFmError(val code: Int, message: String) : IOException(tr(R.string.last_fm, message, code))
+    class LastFmError(val code: Int, message: String) : IOException(lastFmErrorMessage(message, code))
 
     /** One request to Last.fm's API (POST, JSON answer). Signed calls carry the session and the signature. */
     private suspend fun call(params: Map<String, String>, signed: Boolean = true): JsonObject = withContext(Dispatchers.IO) {
@@ -219,9 +222,9 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
             add("api_sig", signature(all, SECRET))
             add("format", "json")
         }.build()
-        val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${lastFmVersion}").build()
         http.newCall(req).execute().use { r ->
-            val obj = runCatching { json.parseToJsonElement(r.body.string()).jsonObject }.getOrNull() ?: throw IOException(tr(R.string.last_fm_answered_http, r.code))
+            val obj = runCatching { json.parseToJsonElement(r.body.string()).jsonObject }.getOrNull() ?: throw IOException(lastFmHttpMessage(r.code))
             obj["error"]?.jsonPrimitive?.intOrNull?.let { code ->
                 // The listener took Prism's access back on Last.fm: signed out here too.
                 if (code == ERROR_INVALID_SESSION) signOut()
@@ -232,8 +235,8 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     }
 
     companion object {
-        private val KEY get() = BuildConfig.LASTFM_API_KEY
-        private val SECRET get() = BuildConfig.LASTFM_SECRET
+        private val KEY get() = lastFmApiKey
+        private val SECRET get() = lastFmSecret
         private const val API = "https://ws.audioscrobbler.com/2.0/"
         private const val BATCH = 50
         private const val MAX_QUEUE = 2_000
