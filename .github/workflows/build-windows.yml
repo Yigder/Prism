@@ -1,0 +1,93 @@
+name: Build Prism Glass Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reassemble source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $parts = @(Get-ChildItem -File -Filter 'prism-glass-source.zip.part*' | Where-Object Name -Match '^prism-glass-source\.zip\.part\d{3}$' | Sort-Object Name)
+          if ($parts.Count -gt 0) {
+            $zip = Join-Path $env:RUNNER_TEMP 'prism-glass-source.zip'
+            $output = [System.IO.File]::Create($zip)
+            try {
+              for ($i=0; $i -lt $parts.Count; $i++) {
+                $expected = 'prism-glass-source.zip.part{0:D3}' -f ($i+1)
+                if ($parts[$i].Name -ne $expected) { throw "Missing $expected" }
+                $input = [System.IO.File]::OpenRead($parts[$i].FullName)
+                try { $input.CopyTo($output) } finally { $input.Dispose() }
+              }
+            } finally { $output.Dispose() }
+            $root = Join-Path $env:RUNNER_TEMP 'prism-glass-source'
+            Expand-Archive -LiteralPath $zip -DestinationPath $root -Force
+          } elseif (Test-Path 'desktop/build.gradle.kts') { $root = $env:GITHUB_WORKSPACE }
+          elseif (Test-Path 'prism-glass-source.zip') {
+            $root = Join-Path $env:RUNNER_TEMP 'prism-glass-source'
+            Expand-Archive -LiteralPath 'prism-glass-source.zip' -DestinationPath $root -Force
+          } else { throw 'No source archive or extracted desktop project found' }
+          if (!(Test-Path (Join-Path $root 'desktop/build.gradle.kts'))) { throw 'Desktop project missing' }
+          "SOURCE_DIR=$root" >> $env:GITHUB_ENV
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.7.0'
+      - name: Build Windows x64 PCM bridge and run native tests
+        shell: pwsh
+        run: |
+          $desktop = Join-Path $env:SOURCE_DIR 'desktop'
+          $nativeBuild = Join-Path $env:RUNNER_TEMP 'prism-native-build'
+          cmake -S "$desktop/native" -B "$nativeBuild" -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build "$nativeBuild" --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir "$nativeBuild" -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --install "$nativeBuild" --config Release --prefix "$desktop/build/generated/prismNative"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path "$desktop/build/generated/prismNative/native/prism_audio.dll")) { throw 'Missing WASAPI bridge' }
+      - name: Compile desktop and run JVM/native integration tests
+        shell: pwsh
+        run: |
+          gradle -p "$env:SOURCE_DIR/desktop" test --no-daemon --stacktrace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package Windows installers and bundled runtime
+        shell: pwsh
+        run: |
+          gradle -p "$env:SOURCE_DIR/desktop" packageMsi packageExe createDistributable --no-daemon --stacktrace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Collect Windows installer and portable distribution
+        shell: pwsh
+        run: |
+          $dist = "$env:SOURCE_DIR/desktop/build/compose/binaries/main"
+          $out = Join-Path $env:RUNNER_TEMP 'windows-artifacts'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $installers = @(Get-ChildItem $dist -Recurse -File | Where-Object { $_.Extension -in '.msi','.exe' -and $_.Directory.Name -in 'msi','exe' })
+          if (!($installers | Where-Object Extension -eq '.msi')) { throw 'No MSI installer produced' }
+          if (!($installers | Where-Object Extension -eq '.exe')) { throw 'No EXE installer produced' }
+          $installers | Copy-Item -Destination $out
+          if (!(Test-Path "$dist/app")) { throw 'No portable application produced' }
+          if (!(Get-ChildItem "$dist/app" -Recurse -Filter jvm.dll -File)) { throw 'Bundled Windows JVM not found' }
+          Compress-Archive -Path "$dist/app/*" -DestinationPath "$out/Prism-Glass-Portable.zip" -Force
+          "WINDOWS_ARTIFACTS=$out" >> $env:GITHUB_ENV
+      - name: Preserve test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prism-Glass-Windows-validation
+          path: ${{ env.SOURCE_DIR }}/desktop/build/test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prism-Glass-Windows-x64
+          path: ${{ env.WINDOWS_ARTIFACTS }}
+          if-no-files-found: error
