@@ -125,20 +125,15 @@ Back up important data before installing experimental builds. Updates over an ex
 
 ## ⌘ Source & build
 
-The complete Android source is distributed in numbered ZIP parts at the repository root. Download all parts from the same revision before reassembling them.
+The complete source is tracked directly in this repository. Clone the repository; no source ZIP reassembly is required.
 
 ```sh
-cat prism-glass-source.zip.part* > prism-glass-source.zip
-unzip prism-glass-source.zip
-```
-
-From the extracted source, use the included Gradle wrapper:
-
-```sh
+git clone https://github.com/jared-dot/Prism-Glass.git
+cd Prism-Glass
 ./gradlew :app:assembleRelease
 ```
 
-The repository's manual GitHub Actions workflow also supports building from the split source archive. Release signing requires the appropriate signing configuration; private signing keys and service credentials are not included in the README package. The source archive contains the full upstream license, build files and available implementation reports.
+The Android Gradle project lives at the repository root. The Windows project is in `desktop/`. Both GitHub Actions workflows remain manually triggered. Release signing uses the existing repository secrets; optional Last.fm credentials are supplied through the existing Android workflow. Private signing keys and service credentials must not be committed. The upstream license and implementation reports remain included.
 
 ## ⚑ Work in progress
 

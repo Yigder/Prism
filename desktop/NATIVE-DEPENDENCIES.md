@@ -1,0 +1,7 @@
+# Native dependency and redistribution review (development source)
+
+- JavaCPP and JavaCV 1.5.12: Apache-2.0 project licensing; JavaCPP FFmpeg preset 7.1.1-1.5.12 contains FFmpeg binaries, whose effective licensing must be verified for the exact distributed build. https://github.com/bytedeco/javacpp-presets/tree/master/ffmpeg
+- miniaudio 0.11.26: upstream dual public-domain/MIT-0 license terms; CMake installs the upstream single-header source (including terms). https://github.com/mackron/miniaudio
+- Sonic release-0.2.0: upstream Apache-2.0; the C and header source and LICENSE when present are installed. https://github.com/waywardgeek/sonic
+- ONNX Runtime 1.22.0: MIT project license; runtime dependency present but neural playback integration is incomplete. https://github.com/microsoft/onnxruntime
+- The Prism Glass desktop and JNI additions retain the project GPL-3.0-or-later license and upstream credits. No compiled third-party binaries or model were added to this source archive. The CI obtains dependencies and builds the bridge. No completed third-party notice bundle, exact FFmpeg build/configuration review, or distribution compliance certification has been made. Before binary distribution retain all applicable notices and provide corresponding source and build instructions as required by each component's license. Do not assume model redistribution rights from ONNX Runtime's license.

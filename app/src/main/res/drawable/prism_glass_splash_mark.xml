@@ -1,0 +1,3 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="32dp">
+    <bitmap android:src="@drawable/prism_glass_monochrome" android:gravity="fill" android:tint="#FFFFFFFF" />
+</inset>

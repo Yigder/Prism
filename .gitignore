@@ -1,0 +1,20 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+.claude/settings.local.json
+keystore.properties
+CLAUDE.md
+
+# Local source-export archives (the repository now tracks extracted source)
+/prism-glass-source.zip
+/prism-glass-source.zip.part*
+/Prism-Glass-*.zip
