@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.model.*
+import com.prism.music.ui.theme.ShelfDensityPolicy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -195,20 +196,39 @@ internal class CatalogueSession(root: CatalogRoot) {
                             item(key="shelf:$index") {
                                 BoxWithConstraints(Modifier.fillMaxWidth().padding(top=12.dp,bottom=16.dp)) {
                                     val hero=shelf.startsRadios || (shelf.rows && shelf.title.contains("quick",ignoreCase=true))
-                                    val cardWidth=if(hero)(maxWidth*.32f).coerceIn(156.dp,280.dp) else (maxWidth/4.8f).coerceIn(130.dp,208.dp)
+                                    val allArtists=shelf.items.isNotEmpty() && shelf.items.all { it is ArtistItem }
+                                    val wide=hero || (shelf.items.isNotEmpty() && shelf.items.all { it is SongItem && it.song.isVideo })
+                                    val kind=if(wide)ShelfDensityPolicy.Kind.WIDE else if(allArtists)ShelfDensityPolicy.Kind.ARTIST else ShelfDensityPolicy.Kind.SQUARE
+                                    val shelfWidth=maxWidth.value
+                                    val cardWidth=ShelfDensityPolicy.shelf(shelfWidth,kind,shelf.items.size,androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
                                     Column {
                                         Text(shelf.title.ifBlank { if(hero)"Quick picks" else "More music" },fontSize=23.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.padding(bottom=12.dp))
                                         shelf.strapline?.takeIf { it.isNotBlank() }?.let { Text(it,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,modifier=Modifier.padding(bottom=8.dp)) }
-                                        LazyRow(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+                                        if(shelf.rows && !hero && shelf.items.isNotEmpty() && shelf.items.all { it is SongItem }) {
+                                            val songs=shelf.items.filterIsInstance<SongItem>().map { it.song }
+                                            val columns=songs.chunked(ShelfDensityPolicy.SONG_ROWS)
+                                            val width=ShelfDensityPolicy.shelf(shelfWidth,ShelfDensityPolicy.Kind.SONGS,columns.size,androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
+                                            LazyRow(horizontalArrangement=Arrangement.spacedBy(ShelfDensityPolicy.GAP.dp)) {
+                                                itemsIndexed(columns) { column, tracks ->
+                                                    Column(Modifier.width(width)) {
+                                                        tracks.forEachIndexed { row,song ->
+                                                            OnlineTrackRow(catalog,song,null,row<tracks.lastIndex,favorites,toggleFavorite,
+                                                                {play(songs,column*ShelfDensityPolicy.SONG_ROWS+row)},
+                                                                {catalog.rememberSongs(listOf(song)).firstOrNull()?.let(player::addNext)},key==queryKey)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        } else LazyRow(horizontalArrangement=Arrangement.spacedBy(ShelfDensityPolicy.GAP.dp)) {
                                             itemsIndexed(shelf.items,key={i,v->"$i:${v.id}"}) { _,v ->
                                                 Column(Modifier.width(cardWidth).clip(RoundedCornerShape(12.dp)).clickable(enabled=key==queryKey) { open(v) }) {
-                                                    if(hero) Box(Modifier.fillMaxWidth().aspectRatio(1.25f).clip(RoundedCornerShape(12.dp))) {
+                                                    if(wide) Box(Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(RoundedCornerShape(12.dp))) {
                                                         RemoteArtwork(catalog,v.thumbnail,Modifier.matchParentSize())
                                                         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=.85f)))))
                                                         Column(Modifier.align(Alignment.BottomStart).padding(14.dp).fillMaxWidth(.82f)) { Text(v.title,color=Color.White,fontSize=19.sp,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis);Text(v.subtitle,color=Color.White.copy(alpha=.8f),fontSize=13.sp,maxLines=1,overflow=TextOverflow.Ellipsis) }
                                                         Text("▶",color=Color.White,fontSize=18.sp,modifier=Modifier.align(Alignment.BottomEnd).padding(12.dp))
                                                     } else {
-                                                        RemoteArtwork(catalog,v.thumbnail,Modifier.fillMaxWidth().aspectRatio(1f));Text(v.title.ifBlank { "Untitled" },modifier=Modifier.padding(top=7.dp),fontSize=15.sp,maxLines=2,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.Medium);Text(v.subtitle,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,maxLines=2,overflow=TextOverflow.Ellipsis)
+                                                        RemoteArtwork(catalog,v.thumbnail,Modifier.fillMaxWidth().aspectRatio(1f),round=v is ArtistItem);Text(v.title.ifBlank { "Untitled" },modifier=Modifier.padding(top=7.dp),fontSize=15.sp,maxLines=2,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.Medium);Text(v.subtitle,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,maxLines=2,overflow=TextOverflow.Ellipsis)
                                                     }
                                                 }
                                             }
@@ -297,12 +317,12 @@ internal object DesktopArtworkTone {
     }
 }
 
-@Composable internal fun RemoteArtwork(catalog:DesktopCatalog,url:String?,modifier:Modifier) {
+@Composable internal fun RemoteArtwork(catalog:DesktopCatalog,url:String?,modifier:Modifier,round:Boolean=false) {
     val image by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,url) {
         value=null
         value=withContext(Dispatchers.IO) { catalog.artwork(url)?.let { runCatching { SkiaImage.makeFromEncoded(it).toComposeImageBitmap() }.getOrNull() } }
     }
-    Box(modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center) { image?.let { Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop) } ?: Text("♫",fontSize=25.sp,color=MaterialTheme.colorScheme.onSurfaceVariant) }
+    Box(modifier.clip(if(round) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center) { image?.let { Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop) } ?: Text("♫",fontSize=25.sp,color=MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
 @Composable internal fun LyricsPanel(catalog:DesktopCatalog,key:String?,position:Double,seek:(Double)->Unit) {

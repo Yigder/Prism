@@ -1,0 +1,2 @@
+PASS: 354055 density checks; pure geometry, not visual validation
+Passed 489072 complete tablet geometry assertions (pure Kotlin; not rendered UI tests)

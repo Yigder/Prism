@@ -23,7 +23,7 @@ fun main() {
             verify(slots.nav >= 0f && slots.mini >= 0f)
             verify(slots.stacked || abs(slots.nav+slots.mini+slots.gap-(w-g.leading-16f))<.002f)
             verify(T.contentInset(w-g.leading-g.trailing) in 16f..24f)
-            verify(T.bottomRoom(w-g.leading,mini,true,p/10f) in 72f..132f)
+            verify(T.bottomRoom(w-g.leading,mini,true,p/10f) in 80f..148f)
         }
     }
     for (w in 600..1000) {

@@ -504,6 +504,23 @@ private fun Color.compositeOverBlack(): Color = Color(red * alpha, green * alpha
 @Composable
 fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWidth: Dp = Dp.Unspecified) {
     val w = if (cardWidth == Dp.Unspecified) com.prism.music.ui.theme.LocalUi.current.cardWidth else cardWidth
+    if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
+        val distinct = items.distinctBy { it.id + it.title }
+        val inset = com.prism.music.ui.theme.tabletContentInset(20.dp)
+        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val kind = when {
+            distinct.isNotEmpty() && distinct.all { it is ArtistItem } -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST
+            distinct.isNotEmpty() && distinct.all { it is SongItem && it.song.isVideo } -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE
+            else -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE
+        }
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val width = com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value, kind, distinct.size, fontScale).width.dp
+            LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(com.prism.music.ui.theme.ShelfDensityPolicy.GAP.dp)) {
+                items(distinct, key = { it.id + it.title }) { item -> ItemCard(item, width = width) { onClick(item) } }
+            }
+        }
+        return
+    }
     LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         // Each once: a shelf listing one twice crashed the row ("Key was already used", #346's kind).
         items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->

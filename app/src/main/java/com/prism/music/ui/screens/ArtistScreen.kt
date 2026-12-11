@@ -653,13 +653,14 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit, ins
         Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
             TabletArtistHeading(tr(R.string.latest_release), origin.open)
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val artSize = (maxWidth * .43f).coerceIn(68.dp, 124.dp).coerceAtMost(maxWidth)
+                val artSize = (maxWidth * .52f).coerceIn(68.dp, 192.dp).coerceAtMost(maxWidth)
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = origin.open),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Artwork(item.thumbnail, Modifier.size(artSize).collectionArtworkMotion(sourceToken = origin.token), LocalUi.current.albumArt, size = 544)
                     Column(Modifier.weight(1f)) {
+                        year?.let { Text(it.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        Text(listOfNotNull(year?.toString(), kind, details).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                        Text(listOfNotNull(kind, details).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -702,18 +703,20 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
     val current by c.player.currentSong.collectAsState()
     val actual = com.prism.music.ui.theme.LocalWindowLayout.current
     val large = com.prism.music.ui.theme.LocalCollectionViewport.current?.large == true && com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
-    val perColumn = if (large) 3 else 4
+    val perColumn = 4
     val columns = remember(songs, perColumn) { songs.chunked(perColumn) }
     val state = rememberLazyListState()
     var menuFor by remember { mutableStateOf<Song?>(null) }
     androidx.compose.foundation.layout.BoxWithConstraints {
     // A column nearly the page's width, the next peeking in; on a wide window several fit side by side.
-    val width = (if (large && maxWidth >= 500.dp) (maxWidth - 56.dp) / 2 else maxWidth - inset * 2 - (if (columns.size > 1) 16.dp else 0.dp)).coerceIn(120.dp, 420.dp)
+    val width = if (large) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
+        com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SONGS, columns.size, androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
+    else (maxWidth - inset * 2 - (if (columns.size > 1) 16.dp else 0.dp)).coerceIn(120.dp, 420.dp)
     LazyRow(
         state = state,
         flingBehavior = rememberSnapFlingBehavior(state),
         contentPadding = PaddingValues(horizontal = inset),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (large) 12.dp else 16.dp),
     ) {
         items(columns.size) { col ->
             Column(Modifier.width(width)) {
@@ -765,11 +768,18 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
 private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, round: Boolean = false, open: (BrowseItem) -> Unit, dim: (BrowseItem) -> Boolean = { false }) {
     val ui = LocalUi.current
     val menu = rememberPlayMenu()
-    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->
+    val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
+    val inset = com.prism.music.ui.theme.tabletContentInset(20.dp)
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val distinct = items.distinctBy { it.id + it.title }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val kind = if (round) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST else if (aspect > 1f) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE else com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE
+    val cardWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value, kind, distinct.size, fontScale).width.dp else width
+    LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(if (tablet) 12.dp else 14.dp)) {
+        items(distinct, key = { it.id + it.title }) { item ->
             val origin = com.prism.music.ui.rememberArtworkOrigin(item) { open(item) }
             Column(
-                Modifier.width(width).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
+                Modifier.width(cardWidth).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
                     .combinedClickable(onClick = origin.open, onLongClick = item.playable()?.let { p -> { menu(p) } }),
                 horizontalAlignment = if (round) Alignment.CenterHorizontally else Alignment.Start,
             ) {
@@ -797,6 +807,7 @@ private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, roun
                 )
             }
         }
+    }
     }
 }
 

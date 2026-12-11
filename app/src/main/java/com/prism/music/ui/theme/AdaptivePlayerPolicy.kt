@@ -6,7 +6,7 @@ internal object AdaptivePlayerPolicy {
     fun accountWidth(width: Float) = playerWidth(width)
     const val OUTER_MARGIN = 8f
     const val PANE_GAP = 8f
-    const val CAPSULE_HEIGHT = 52f
+    const val CAPSULE_HEIGHT = 60f
     fun playerWidth(width: Float): Float {
         val w = width.coerceAtLeast(0f)
         return (w * .30f).coerceIn(240f, 440f).coerceAtMost((w - PANE_GAP - 240f).coerceAtLeast(0f))
@@ -48,7 +48,7 @@ internal object AdaptivePlayerPolicy {
         return HeaderSlots(if (stacked) w else w - mini - gap, mini, gap, stacked)
     }
     fun bottomRoom(width: Float, playerWidth: Float, reservePlayer: Boolean, mini: Float) =
-        72f + if (bottomSlots(width, playerWidth, reservePlayer).stacked) 60f * mini.coerceIn(0f, 1f) else 0f
+        80f + if (bottomSlots(width, playerWidth, reservePlayer).stacked) 68f * mini.coerceIn(0f, 1f) else 0f
     fun compactCollectionPlay(width: Float) = (width * .38f).coerceIn(100f, 140f)
     fun immersiveDragProgress(start: Float, dragPx: Float, travelPx: Float) =
         (start.coerceIn(0f, 1f) - dragPx.coerceAtLeast(0f) / travelPx.coerceAtLeast(1f)).coerceIn(0f, 1f)

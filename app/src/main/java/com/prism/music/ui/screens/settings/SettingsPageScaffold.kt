@@ -312,7 +312,7 @@ fun SettingsPageScaffold(
                 }
             }
         }
-        if (melts && barHeight > 0.dp) TopScrollEdge({ bar }, barHeight)
+        if (melts && !tabletDetail && barHeight > 0.dp) TopScrollEdge({ bar }, barHeight)
         if (preview != null) PinnedPreview(previewOffset, listState, full, statusTop + barHeight, side, pinned, preview)
         // On the ambient frost the content melts away under the bar; on a plain page the bar turns solid once scrolled
         // (fully, while the preview is pinned under it).

@@ -1,0 +1,160 @@
+{
+  "base_commit": "0f1271a01bf8f3f7a7e0040eb58d68cb8208ea28",
+  "branch": "main",
+  "deletions": [],
+  "renames": [],
+  "files": [
+    {
+      "path": "app/src/main/java/com/prism/music/MainActivity.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "186b3a95fd5055cf6611cc47a3fac4cb3843b225",
+      "sha256": "dbb5fb8a9f43142b715cda29eedcdca39e1ce93ca7d74b23692f1f035afc27bb",
+      "bytes": 148557
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/TabletWorkspace.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "58fbc0cef86c949d10a6809b121958a2cb861107",
+      "sha256": "f1dd855405a57cd8718805d55ee6405ed01afe0665e4ec5dbd43c3e201965920",
+      "bytes": 30752
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/components/Components.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "b9894a11267f08c76f2f7202c3827dbc5b256b1f",
+      "sha256": "ce1b836379afc65cbe099bc34e013eb4a56f1933d0b9753480e11fd749574164",
+      "bytes": 79537
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/player/MiniPlayer.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "7d7112685fcbac59ba310bdc669d71375a5f800b",
+      "sha256": "f91057aee75901cbee296f814b553c75a5de07f8f7b52fbdc8ea15fc5e2470e1",
+      "bytes": 21449
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/screens/ArtistScreen.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "b63ea21618f2ba02f6d1379f4ad2dceefcb398da",
+      "sha256": "08dbb3ec805b20138e45430e883a563cafd14f1f368e4e3faa59a9a7a711098b",
+      "bytes": 73041
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/screens/HomeScreen.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "cc7bbde52643589e0414b603d63e2a27e943705a",
+      "sha256": "e052fc3f4a2f0f81a5e6144db64d7024be616313799375aa7fbc5e794e5eb25b",
+      "bytes": 90958
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/screens/LibraryScreen.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "d632970a05eb69476920dd015d8cfddc695b54cd",
+      "sha256": "efd1d2ee072225ea39f5d7ef269aa1fd76b430005c1a8ef0a0c755b03c96b877",
+      "bytes": 104338
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/screens/SettingsScreen.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "7f8f38fa66becaaa2a805a832f08a13a9a8b4fad",
+      "sha256": "647598aacd3e05ff38788a2d047275925c85ffc154c90997a6bbe97c4e504255",
+      "bytes": 34921
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/screens/settings/SettingsPageScaffold.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "0a5cb9a9e5162e28416c2a82162ec86a3ca2f5f9",
+      "sha256": "a09f45909dd932548cffd1304cdea64e8ee3e25a80d9b09e05f33bf0207852d9",
+      "bytes": 26217
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/theme/AdaptivePlayerPolicy.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "47a9d8decda69a60250739bbc09dd74bf97954ad",
+      "sha256": "be00fcd91e46e65e881e8ff9da6f29bdd75246f427ddf0abbe555274c0c529f1",
+      "bytes": 4590
+    },
+    {
+      "path": "app/src/main/java/com/prism/music/ui/theme/ShelfDensityPolicy.kt",
+      "workstream": "Android tablet",
+      "status": "added",
+      "base_git_blob": null,
+      "sha256": "32a3d1c995a171c1bbb48cc0aadac0137221ebf4abb3bd7ee5e38a273edf207e",
+      "bytes": 1964
+    },
+    {
+      "path": "desktop/docs/FEATURE-PARITY.md",
+      "workstream": "Windows",
+      "status": "added",
+      "base_git_blob": null,
+      "sha256": "17b3a044a3115bd49d19862b7cf5b4358ab39b65bf74f178727c2607ae16b370",
+      "bytes": 4669
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/prism/desktop/CatalogPage.kt",
+      "workstream": "Windows",
+      "status": "modified",
+      "base_git_blob": "9999b829c351dfa5ca35da051b23f85817da45c8",
+      "sha256": "6f83c6d292592796d2a00bdbac75d801ab7f3dff405bb31dcd43388ec2929aa3",
+      "bytes": 26742
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/prism/desktop/LargePanePolicy.kt",
+      "workstream": "Windows",
+      "status": "modified",
+      "base_git_blob": "b7808d0c7936097e480756ab4407ddf332795607",
+      "sha256": "265e0278fbd126a3d9eccd5f6d4aa42f8ab5822f71d1adef91be06d3ce1bd6a6",
+      "bytes": 3552
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/prism/desktop/Main.kt",
+      "workstream": "Windows",
+      "status": "modified",
+      "base_git_blob": "0187f8762c037f41c70303296e4514d4cae05314",
+      "sha256": "f9a30360f1db124a8314f4242802712d691b031a8eeb1678ba307ecb73f4008a",
+      "bytes": 49025
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/prism/music/ui/theme/ShelfDensityPolicy.kt",
+      "workstream": "Windows",
+      "status": "added",
+      "base_git_blob": null,
+      "sha256": "32a3d1c995a171c1bbb48cc0aadac0137221ebf4abb3bd7ee5e38a273edf207e",
+      "bytes": 1964
+    },
+    {
+      "path": "desktop/tools/UnifiedDesktopWorkspaceRegression.kt",
+      "workstream": "Windows",
+      "status": "added",
+      "base_git_blob": null,
+      "sha256": "651c65064ad15b721e0c4896b2aa2c069cac18595714d153fd6b9881594beef8",
+      "bytes": 843
+    },
+    {
+      "path": "tools/prism-glass/TabletCompleteRefinementRegression.kt",
+      "workstream": "Android tablet",
+      "status": "modified",
+      "base_git_blob": "61e3e3642df142f60f80a0b40cbfe1452716d4a5",
+      "sha256": "2f6e1f41633e782403b7774ef696793f334303bfa6fe7ae2ff491710cd49f5d1",
+      "bytes": 1856
+    },
+    {
+      "path": "tools/prism-glass/UnifiedTabletDensityRegression.kt",
+      "workstream": "Android tablet",
+      "status": "added",
+      "base_git_blob": null,
+      "sha256": "171d90674b78f9788d527de0c8813368b546740eaeafc4d2efffd073d38ea6c5",
+      "bytes": 954
+    }
+  ]
+}

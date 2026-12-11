@@ -624,7 +624,9 @@ fun LibraryScreen(bottomPadding: Dp) {
                     }
                 }
             }
-            Box(Modifier.fillMaxSize()) {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            val gridWidth = (maxWidth - libraryInset * 2).value
+            val gridFontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
             // Select many (1.8.3): the songs shown on Songs or History are what "All" picks; another tab ends the picking.
             val pickList = remember(tab, shownSongs, fromAccountShown, accountHistory, phoneHistory) {
                 when (tab) {
@@ -646,6 +648,9 @@ fun LibraryScreen(bottomPadding: Dp) {
             LazyVerticalGrid(
                 when {
                     asList -> GridCells.Fixed(1)
+                    tabletLibrary -> GridCells.Fixed(com.prism.music.ui.theme.ShelfDensityPolicy.grid(gridWidth,
+                        if (tab == LibTab.ARTISTS) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST else com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE,
+                        gridFontScale, settings.library.columns.count))
                     settings.library.columns.count > 0 -> GridCells.Fixed(settings.library.columns.count)
                     else -> GridCells.Adaptive(160.dp)
                 },

@@ -110,7 +110,7 @@ internal fun Modifier.tabletPaneBounds(dockedWidth: Dp, dockProgress: Float, imm
     val maxW = constraints.maxWidth
     val maxH = constraints.maxHeight
     val w = (dockedWidth.roundToPx() + (maxW - dockedWidth.roundToPx()) * immersiveProgress.coerceIn(0f, 1f)).roundToInt().coerceIn(constraints.minWidth, maxW)
-    val visible = AdaptivePlayerPolicy.paneVisibleHeight(maxH.toFloat(), 52.dp.roundToPx().toFloat(), maxOf(dockProgress, immersiveProgress)).roundToInt().coerceIn(constraints.minHeight, maxH)
+    val visible = AdaptivePlayerPolicy.paneVisibleHeight(maxH.toFloat(), AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp.roundToPx().toFloat(), maxOf(dockProgress, immersiveProgress)).roundToInt().coerceIn(constraints.minHeight, maxH)
     val child = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = maxH, maxHeight = maxH))
     layout(w, visible) { child.placeRelative(0, 0) }
 }
@@ -156,8 +156,8 @@ internal fun TabletWorkspaceNavigation(
         }
     }
     fun submit() { session.submit(); focus.clearFocus(); keyboard?.hide() }
-    BoxWithConstraints(Modifier.fillMaxWidth().height(52.dp).testTag(NAV_TABS_TAG)) {
-        GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(26.dp), adaptive = true) {}
+    BoxWithConstraints(Modifier.fillMaxWidth().height(AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp).testTag(NAV_TABS_TAG)) {
+        GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), adaptive = true) {}
         val menuW = 48.dp.coerceAtMost(maxWidth / 3)
         val available = (maxWidth - menuW).coerceAtLeast(0.dp)
         val closedSearch = 48.dp.coerceAtMost(available)
@@ -183,8 +183,8 @@ internal fun TabletWorkspaceNavigation(
                 BoxWithConstraints(Modifier.width(mainW).fillMaxHeight()) {
                     val cell = maxWidth / main.size
                     if (cell >= 20.dp && fraction < .99f) {
-                        val w = PrismaLens.expandedWidth(cell.value, 52f, expansion).dp.coerceAtMost(maxWidth)
-                        val h = PrismaLens.expandedHeight(cell.value, 52f, expansion).dp
+                        val w = PrismaLens.expandedWidth(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp.coerceAtMost(maxWidth)
+                        val h = PrismaLens.expandedHeight(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp
                         val x = (cell * ((if (dragging) point else center) + .5f) - w / 2).coerceIn(0.dp, (maxWidth-w).coerceAtLeast(0.dp))
                         Box(Modifier.align(Alignment.CenterStart).offset(x = x).wrapContentSize(Alignment.CenterStart, unbounded = true).size(w,h)) {
                             GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), tint = Color.Transparent,
@@ -220,8 +220,12 @@ internal fun TabletWorkspaceNavigation(
                         main.forEachIndexed { index, tab ->
                             val active = if (pressed && enabled) index == PrismaLens.target(point, main.size) else index == actualTarget
                             Box(Modifier.weight(1f).fillMaxHeight().tabletCapsuleClick(tab.label, enabled = enabled) { onSelect(tab.route) }, contentAlignment = Alignment.Center) {
-                                if (cell >= 42.dp) Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.labelLarge, color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                                val ink = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Icon(if (active) tab.selectedIcon else tab.icon, contentDescription = null, modifier = Modifier.size(23.dp), tint = ink)
+                                    if (cell >= 42.dp) Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.labelSmall, color = ink)
+                                }
                             }
                         }
                     }
@@ -265,7 +269,6 @@ internal fun TabletProfileSidebar(modifier: Modifier, route: String?, section: S
     Column(modifier.padding(horizontal = 10.dp, vertical = 12.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Profile & settings", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Box(Modifier.size(44.dp).clickable(onClickLabel = "Close sidebar", onClick = onClose), contentAlignment = Alignment.Center) { Icon(PrismIcons.Close, "Close", Modifier.size(20.dp)) }
         }
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onDestination(Routes.ACCOUNT) }.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             ProfilePicture(Modifier.size(38.dp)); Spacer(Modifier.width(8.dp))
@@ -354,7 +357,7 @@ internal fun TabletSettingsPane(
             com.prism.music.ui.theme.LocalGlassBackdrop provides background,
         ) {
             Column(Modifier.fillMaxSize()) {
-                if (route != null && route != TABLET_SETTINGS_ROOT) Row(
+                if (route != null && route != TABLET_SETTINGS_ROOT && route != Routes.SETTINGS && !route.startsWith("settings/")) Row(
                     Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -362,9 +365,7 @@ internal fun TabletSettingsPane(
                         if (controller.previousBackStackEntry == null || !controller.popBackStack()) onClose()
                     }, contentAlignment = Alignment.Center) { Icon(PrismIcons.ArrowBack, "Back", Modifier.size(21.dp)) }
                     Spacer(Modifier.weight(1f))
-                    Box(Modifier.size(48.dp).clickable(onClickLabel = "Close settings", onClick = onClose), contentAlignment = Alignment.Center) {
-                        Icon(PrismIcons.Close, "Close settings", Modifier.size(21.dp))
-                    }
+
                 }
                 NavHost(controller, startDestination = TABLET_SETTINGS_ROOT,
                     modifier = Modifier.weight(1f).fillMaxWidth(),

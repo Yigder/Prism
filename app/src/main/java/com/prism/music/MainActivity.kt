@@ -666,7 +666,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val playerShift = if (tabletPortrait) 0.dp else sliding.playerShift.dp
         val tabletHeaderMiniWidth = if (tabletPortrait) {
             (paneAvailable * .34f).coerceIn(180.dp, 300.dp) * (1f - .25f * accountProgress)
-        } else if (tabletDockedLogical) lerp(dockedWidth, 52.dp, accountProgress)
+        } else if (tabletDockedLogical) dockedWidth
         else com.prism.music.ui.theme.AdaptivePlayerPolicy.compressedPlayerWidth(dockedWidth.value, accountProgress).dp
         val tabletStatusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         val tabletPaneTop = tabletStatusTop + 8.dp
@@ -709,7 +709,10 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val dockFraction = com.prism.music.ui.theme.LargePanePolicy.dockFraction(window.widthDp.toFloat(), railInset.value, tabletPanelWidth.value)
         val tabletPanelInset = if (tabletLayout) cutoutEnd + (if (tabletPortrait) 0.dp else sliding.trailing.dp) else if (useRail) tabletPanelWidth * tabletPanelProgress * dockFraction else 0.dp
         // Header reserves the SAME right slot in both presentations; browsing alone reflows.
-        val tabletHeaderWidth = (window.widthDp.dp - railInset - cutoutEnd - 16.dp).coerceAtLeast(0.dp)
+        val tabletPreview = tabletLayout && tabletAccountOpen && !playerOpen
+        val tabletChromeShift = if (tabletPortrait) accountWidth * accountProgress else sliding.leading.dp
+        val tabletChromeStart = cutoutStart + if (tabletDockedLogical || tabletPortrait) 0.dp else sliding.leading.dp
+        val tabletHeaderWidth = (window.widthDp.dp - tabletChromeStart - cutoutEnd - 32.dp).coerceAtLeast(0.dp)
         val tabletTopRoom = if (tabletLayout) 8.dp else 0.dp
         val tabletContentInset = com.prism.music.ui.theme.AdaptivePlayerPolicy.contentInset((window.widthDp.dp - railInset - tabletPanelInset - 16.dp).value).dp
         val tabletBottomRoom = com.prism.music.ui.theme.AdaptivePlayerPolicy.bottomRoom(tabletHeaderWidth.value, tabletHeaderMiniWidth.value, song != null, tabletMiniAmount).dp
@@ -972,6 +975,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             .offset(x = if (tabletPortrait) accountWidth * accountProgress else 0.dp)
                             .consumeWindowInsets(PaddingValues(top = tabletPaneTop, bottom = navInset + 8.dp))
                             .clip(RoundedCornerShape(22.dp))
+                            .coveredByPlayer(tabletPreview)
                             .background(MaterialTheme.colorScheme.background)
                         else Modifier.padding(end = tabletPanelInset))) {
                     CompositionLocalProvider(LocalCollectionTransition provides this.takeIf { motionOn },
@@ -1191,7 +1195,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 CompositionLocalProvider(com.prism.music.ui.components.LocalHiddenByPlayer provides hiddenByPlayer) {
                 if (tabletLayout) {
                     val bottomBarModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(underPlayer)
-                        .padding(start = railInset, end = cutoutEnd).navigationBarsPadding().imePadding().padding(horizontal = 8.dp, vertical = 10.dp)
+                        .padding(start = tabletChromeStart, end = cutoutEnd).navigationBarsPadding().imePadding().padding(horizontal = 16.dp, vertical = 10.dp)
+                        .offset(x = if (tabletDockedLogical || tabletPortrait) tabletChromeShift else 0.dp)
+                        .coveredByPlayer(tabletPreview)
                     com.prism.music.ui.theme.AdaptiveGlassContent(rootAppearance.background.value) {
                         if (!selection.selecting) Box(bottomBarModifier) {
                             TabletWorkspaceHeader(playerWidth = tabletHeaderMiniWidth, reservePlayer = song != null,
@@ -1204,13 +1210,22 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                         onMenu = { if (tabletAccountOpen) closeTabletAccount() else openTabletAccount() },
                                         onSelect = selectTab, onSearch = { activateSearch(false) }, onCloseSearch = closeSearch)
                                 }, mini = {
-                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = 52.dp, tabletDock = true, tabletCompressed = tabletAccountOpen, tabletCompression = accountProgress) {
+                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = com.prism.music.ui.theme.AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp, tabletDock = true, tabletCompressed = tabletAccountOpen, tabletCompression = accountProgress) {
                                         tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null
                                         if (tabletAccountOpen) closeTabletAccount()
                                         if (tabletPortrait) playerOpen = true else tabletPlayerExpanded = true
                                     }
                                 })
                         }
+                    }
+                    // The inactive preview is a sibling over browsing and chrome. The click is consumed
+                    // on release, so the gesture that restores focus cannot activate a child control.
+                    if (tabletPreview) {
+                        Box(Modifier.align(Alignment.CenterStart).fillMaxSize()
+                            .padding(start = cutoutStart + accountWidth * accountProgress + 8.dp,
+                                end = cutoutEnd + if (tabletDockedLogical) 52.dp else 0.dp)
+                            .clickable(interactionSource = null, indication = null,
+                                onClickLabel = "Restore browsing", onClick = closeTabletAccount))
                     }
                     if (accountProgress > .001f) {
                         // One independently rounded Settings pane, measured at the final width. The NavHost below

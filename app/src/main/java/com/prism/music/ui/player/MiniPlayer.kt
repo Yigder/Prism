@@ -124,13 +124,13 @@ fun MiniPlayer(
     // Card: the full-width piece of glass over the tab bar, its progress line along the bottom.
     val bar = style == MiniPlayerStyle.CARD
     val height = chromeHeight ?: if (compactNavigation) 64.dp else when (style) { MiniPlayerStyle.CARD -> 64.dp; MiniPlayerStyle.SLIM -> 54.dp; MiniPlayerStyle.PILL -> 56.dp }
-    val shape = when (style) {
+    val shape = if (tabletDock) RoundedCornerShape(50) else when (style) {
         MiniPlayerStyle.CARD -> ui.card
         MiniPlayerStyle.SLIM -> ui.shape(16.dp)
         MiniPlayerStyle.PILL -> RoundedCornerShape(50)
     }
     val morph = compactProgress.coerceIn(0f, 1f)
-    val artSize = if (tabletDock) 36.dp else miniArtSize(style, settings.view.miniLargeCover) - 4.dp * morph
+    val artSize = if (tabletDock) 40.dp else miniArtSize(style, settings.view.miniLargeCover) - 4.dp * morph
     val artShape = if (style == MiniPlayerStyle.PILL) ui.smallArt else if (bar) ui.smallArt else ui.shape(9.dp)
     // The shown song's length with its shown place (the chosen song's during a skip-blend, Q0), not the one fading out's.
     fun fraction() = (position.value.toFloat() / pc.shownDuration.coerceAtLeast(1)).coerceIn(0f, 1f)

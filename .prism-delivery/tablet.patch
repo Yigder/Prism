@@ -1,0 +1,492 @@
+diff --git a/app/src/main/java/com/prism/music/MainActivity.kt b/app/src/main/java/com/prism/music/MainActivity.kt
+index 186b3a9..0dba53c 100644
+--- a/app/src/main/java/com/prism/music/MainActivity.kt
++++ b/app/src/main/java/com/prism/music/MainActivity.kt
+@@ -666,7 +666,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+         val playerShift = if (tabletPortrait) 0.dp else sliding.playerShift.dp
+         val tabletHeaderMiniWidth = if (tabletPortrait) {
+             (paneAvailable * .34f).coerceIn(180.dp, 300.dp) * (1f - .25f * accountProgress)
+-        } else if (tabletDockedLogical) lerp(dockedWidth, 52.dp, accountProgress)
++        } else if (tabletDockedLogical) dockedWidth
+         else com.prism.music.ui.theme.AdaptivePlayerPolicy.compressedPlayerWidth(dockedWidth.value, accountProgress).dp
+         val tabletStatusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+         val tabletPaneTop = tabletStatusTop + 8.dp
+@@ -709,7 +709,10 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+         val dockFraction = com.prism.music.ui.theme.LargePanePolicy.dockFraction(window.widthDp.toFloat(), railInset.value, tabletPanelWidth.value)
+         val tabletPanelInset = if (tabletLayout) cutoutEnd + (if (tabletPortrait) 0.dp else sliding.trailing.dp) else if (useRail) tabletPanelWidth * tabletPanelProgress * dockFraction else 0.dp
+         // Header reserves the SAME right slot in both presentations; browsing alone reflows.
+-        val tabletHeaderWidth = (window.widthDp.dp - railInset - cutoutEnd - 16.dp).coerceAtLeast(0.dp)
++        val tabletPreview = tabletLayout && tabletAccountOpen && !playerOpen
++        val tabletChromeShift = if (tabletPortrait) accountWidth * accountProgress else sliding.leading.dp
++        val tabletChromeStart = cutoutStart + if (tabletDockedLogical || tabletPortrait) 0.dp else sliding.leading.dp
++        val tabletHeaderWidth = (window.widthDp.dp - tabletChromeStart - cutoutEnd - 32.dp).coerceAtLeast(0.dp)
+         val tabletTopRoom = if (tabletLayout) 8.dp else 0.dp
+         val tabletContentInset = com.prism.music.ui.theme.AdaptivePlayerPolicy.contentInset((window.widthDp.dp - railInset - tabletPanelInset - 16.dp).value).dp
+         val tabletBottomRoom = com.prism.music.ui.theme.AdaptivePlayerPolicy.bottomRoom(tabletHeaderWidth.value, tabletHeaderMiniWidth.value, song != null, tabletMiniAmount).dp
+@@ -972,6 +975,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+                             .offset(x = if (tabletPortrait) accountWidth * accountProgress else 0.dp)
+                             .consumeWindowInsets(PaddingValues(top = tabletPaneTop, bottom = navInset + 8.dp))
+                             .clip(RoundedCornerShape(22.dp))
++                            .coveredByPlayer(tabletPreview)
+                             .background(MaterialTheme.colorScheme.background)
+                         else Modifier.padding(end = tabletPanelInset))) {
+                     CompositionLocalProvider(LocalCollectionTransition provides this.takeIf { motionOn },
+@@ -1191,7 +1195,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+                 CompositionLocalProvider(com.prism.music.ui.components.LocalHiddenByPlayer provides hiddenByPlayer) {
+                 if (tabletLayout) {
+                     val bottomBarModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(underPlayer)
+-                        .padding(start = railInset, end = cutoutEnd).navigationBarsPadding().imePadding().padding(horizontal = 8.dp, vertical = 10.dp)
++                        .padding(start = tabletChromeStart, end = cutoutEnd).navigationBarsPadding().imePadding().padding(horizontal = 16.dp, vertical = 10.dp)
++                        .offset(x = if (tabletDockedLogical || tabletPortrait) tabletChromeShift else 0.dp)
++                        .coveredByPlayer(tabletPreview)
+                     com.prism.music.ui.theme.AdaptiveGlassContent(rootAppearance.background.value) {
+                         if (!selection.selecting) Box(bottomBarModifier) {
+                             TabletWorkspaceHeader(playerWidth = tabletHeaderMiniWidth, reservePlayer = song != null,
+@@ -1204,7 +1210,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+                                         onMenu = { if (tabletAccountOpen) closeTabletAccount() else openTabletAccount() },
+                                         onSelect = selectTab, onSearch = { activateSearch(false) }, onCloseSearch = closeSearch)
+                                 }, mini = {
+-                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = 52.dp, tabletDock = true, tabletCompressed = tabletAccountOpen, tabletCompression = accountProgress) {
++                                    MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = com.prism.music.ui.theme.AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp, tabletDock = true, tabletCompressed = tabletAccountOpen, tabletCompression = accountProgress) {
+                                         tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null
+                                         if (tabletAccountOpen) closeTabletAccount()
+                                         if (tabletPortrait) playerOpen = true else tabletPlayerExpanded = true
+@@ -1212,6 +1218,15 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+                                 })
+                         }
+                     }
++                    // The inactive preview is a sibling over browsing and chrome. The click is consumed
++                    // on release, so the gesture that restores focus cannot activate a child control.
++                    if (tabletPreview) {
++                        Box(Modifier.align(Alignment.CenterStart).fillMaxSize()
++                            .padding(start = cutoutStart + accountWidth * accountProgress + 8.dp,
++                                end = cutoutEnd + if (tabletDockedLogical) 52.dp else 0.dp)
++                            .clickable(interactionSource = null, indication = null,
++                                onClickLabel = "Restore browsing", onClick = closeTabletAccount))
++                    }
+                     if (accountProgress > .001f) {
+                         // One independently rounded Settings pane, measured at the final width. The NavHost below
+                         // owns the settings stack; selecting a preference never replaces the browsing destination.
+diff --git a/app/src/main/java/com/prism/music/TabletWorkspace.kt b/app/src/main/java/com/prism/music/TabletWorkspace.kt
+index 58fbc0c..7a00c05 100644
+--- a/app/src/main/java/com/prism/music/TabletWorkspace.kt
++++ b/app/src/main/java/com/prism/music/TabletWorkspace.kt
+@@ -110,7 +110,7 @@ internal fun Modifier.tabletPaneBounds(dockedWidth: Dp, dockProgress: Float, imm
+     val maxW = constraints.maxWidth
+     val maxH = constraints.maxHeight
+     val w = (dockedWidth.roundToPx() + (maxW - dockedWidth.roundToPx()) * immersiveProgress.coerceIn(0f, 1f)).roundToInt().coerceIn(constraints.minWidth, maxW)
+-    val visible = AdaptivePlayerPolicy.paneVisibleHeight(maxH.toFloat(), 52.dp.roundToPx().toFloat(), maxOf(dockProgress, immersiveProgress)).roundToInt().coerceIn(constraints.minHeight, maxH)
++    val visible = AdaptivePlayerPolicy.paneVisibleHeight(maxH.toFloat(), AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp.roundToPx().toFloat(), maxOf(dockProgress, immersiveProgress)).roundToInt().coerceIn(constraints.minHeight, maxH)
+     val child = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = maxH, maxHeight = maxH))
+     layout(w, visible) { child.placeRelative(0, 0) }
+ }
+@@ -156,8 +156,8 @@ internal fun TabletWorkspaceNavigation(
+         }
+     }
+     fun submit() { session.submit(); focus.clearFocus(); keyboard?.hide() }
+-    BoxWithConstraints(Modifier.fillMaxWidth().height(52.dp).testTag(NAV_TABS_TAG)) {
+-        GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(26.dp), adaptive = true) {}
++    BoxWithConstraints(Modifier.fillMaxWidth().height(AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp).testTag(NAV_TABS_TAG)) {
++        GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), adaptive = true) {}
+         val menuW = 48.dp.coerceAtMost(maxWidth / 3)
+         val available = (maxWidth - menuW).coerceAtLeast(0.dp)
+         val closedSearch = 48.dp.coerceAtMost(available)
+@@ -183,8 +183,8 @@ internal fun TabletWorkspaceNavigation(
+                 BoxWithConstraints(Modifier.width(mainW).fillMaxHeight()) {
+                     val cell = maxWidth / main.size
+                     if (cell >= 20.dp && fraction < .99f) {
+-                        val w = PrismaLens.expandedWidth(cell.value, 52f, expansion).dp.coerceAtMost(maxWidth)
+-                        val h = PrismaLens.expandedHeight(cell.value, 52f, expansion).dp
++                        val w = PrismaLens.expandedWidth(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp.coerceAtMost(maxWidth)
++                        val h = PrismaLens.expandedHeight(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp
+                         val x = (cell * ((if (dragging) point else center) + .5f) - w / 2).coerceIn(0.dp, (maxWidth-w).coerceAtLeast(0.dp))
+                         Box(Modifier.align(Alignment.CenterStart).offset(x = x).wrapContentSize(Alignment.CenterStart, unbounded = true).size(w,h)) {
+                             GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), tint = Color.Transparent,
+@@ -220,8 +220,12 @@ internal fun TabletWorkspaceNavigation(
+                         main.forEachIndexed { index, tab ->
+                             val active = if (pressed && enabled) index == PrismaLens.target(point, main.size) else index == actualTarget
+                             Box(Modifier.weight(1f).fillMaxHeight().tabletCapsuleClick(tab.label, enabled = enabled) { onSelect(tab.route) }, contentAlignment = Alignment.Center) {
+-                                if (cell >= 42.dp) Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
+-                                    style = MaterialTheme.typography.labelLarge, color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
++                                val ink = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
++                                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
++                                    Icon(if (active) tab.selectedIcon else tab.icon, contentDescription = null, modifier = Modifier.size(23.dp), tint = ink)
++                                    if (cell >= 42.dp) Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
++                                        style = MaterialTheme.typography.labelSmall, color = ink)
++                                }
+                             }
+                         }
+                     }
+@@ -265,7 +269,6 @@ internal fun TabletProfileSidebar(modifier: Modifier, route: String?, section: S
+     Column(modifier.padding(horizontal = 10.dp, vertical = 12.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+             Text("Profile & settings", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+-            Box(Modifier.size(44.dp).clickable(onClickLabel = "Close sidebar", onClick = onClose), contentAlignment = Alignment.Center) { Icon(PrismIcons.Close, "Close", Modifier.size(20.dp)) }
+         }
+         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onDestination(Routes.ACCOUNT) }.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+             ProfilePicture(Modifier.size(38.dp)); Spacer(Modifier.width(8.dp))
+@@ -354,7 +357,7 @@ internal fun TabletSettingsPane(
+             com.prism.music.ui.theme.LocalGlassBackdrop provides background,
+         ) {
+             Column(Modifier.fillMaxSize()) {
+-                if (route != null && route != TABLET_SETTINGS_ROOT) Row(
++                if (route != null && route != TABLET_SETTINGS_ROOT && route != Routes.SETTINGS && !route.startsWith("settings/")) Row(
+                     Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp),
+                     verticalAlignment = Alignment.CenterVertically,
+                 ) {
+@@ -362,9 +365,7 @@ internal fun TabletSettingsPane(
+                         if (controller.previousBackStackEntry == null || !controller.popBackStack()) onClose()
+                     }, contentAlignment = Alignment.Center) { Icon(PrismIcons.ArrowBack, "Back", Modifier.size(21.dp)) }
+                     Spacer(Modifier.weight(1f))
+-                    Box(Modifier.size(48.dp).clickable(onClickLabel = "Close settings", onClick = onClose), contentAlignment = Alignment.Center) {
+-                        Icon(PrismIcons.Close, "Close settings", Modifier.size(21.dp))
+-                    }
++
+                 }
+                 NavHost(controller, startDestination = TABLET_SETTINGS_ROOT,
+                     modifier = Modifier.weight(1f).fillMaxWidth(),
+diff --git a/app/src/main/java/com/prism/music/ui/components/Components.kt b/app/src/main/java/com/prism/music/ui/components/Components.kt
+index b9894a1..a546a87 100644
+--- a/app/src/main/java/com/prism/music/ui/components/Components.kt
++++ b/app/src/main/java/com/prism/music/ui/components/Components.kt
+@@ -504,6 +504,23 @@ private fun Color.compositeOverBlack(): Color = Color(red * alpha, green * alpha
+ @Composable
+ fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWidth: Dp = Dp.Unspecified) {
+     val w = if (cardWidth == Dp.Unspecified) com.prism.music.ui.theme.LocalUi.current.cardWidth else cardWidth
++    if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
++        val distinct = items.distinctBy { it.id + it.title }
++        val inset = com.prism.music.ui.theme.tabletContentInset(20.dp)
++        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
++        val kind = when {
++            distinct.isNotEmpty() && distinct.all { it is ArtistItem } -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST
++            distinct.isNotEmpty() && distinct.all { it is SongItem && it.song.isVideo } -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE
++            else -> com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE
++        }
++        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
++            val width = com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value, kind, distinct.size, fontScale).width.dp
++            LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(com.prism.music.ui.theme.ShelfDensityPolicy.GAP.dp)) {
++                items(distinct, key = { it.id + it.title }) { item -> ItemCard(item, width = width) { onClick(item) } }
++            }
++        }
++        return
++    }
+     LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+         // Each once: a shelf listing one twice crashed the row ("Key was already used", #346's kind).
+         items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->
+diff --git a/app/src/main/java/com/prism/music/ui/player/MiniPlayer.kt b/app/src/main/java/com/prism/music/ui/player/MiniPlayer.kt
+index 7d71126..d95a588 100644
+--- a/app/src/main/java/com/prism/music/ui/player/MiniPlayer.kt
++++ b/app/src/main/java/com/prism/music/ui/player/MiniPlayer.kt
+@@ -124,13 +124,13 @@ fun MiniPlayer(
+     // Card: the full-width piece of glass over the tab bar, its progress line along the bottom.
+     val bar = style == MiniPlayerStyle.CARD
+     val height = chromeHeight ?: if (compactNavigation) 64.dp else when (style) { MiniPlayerStyle.CARD -> 64.dp; MiniPlayerStyle.SLIM -> 54.dp; MiniPlayerStyle.PILL -> 56.dp }
+-    val shape = when (style) {
++    val shape = if (tabletDock) RoundedCornerShape(50) else when (style) {
+         MiniPlayerStyle.CARD -> ui.card
+         MiniPlayerStyle.SLIM -> ui.shape(16.dp)
+         MiniPlayerStyle.PILL -> RoundedCornerShape(50)
+     }
+     val morph = compactProgress.coerceIn(0f, 1f)
+-    val artSize = if (tabletDock) 36.dp else miniArtSize(style, settings.view.miniLargeCover) - 4.dp * morph
++    val artSize = if (tabletDock) 40.dp else miniArtSize(style, settings.view.miniLargeCover) - 4.dp * morph
+     val artShape = if (style == MiniPlayerStyle.PILL) ui.smallArt else if (bar) ui.smallArt else ui.shape(9.dp)
+     // The shown song's length with its shown place (the chosen song's during a skip-blend, Q0), not the one fading out's.
+     fun fraction() = (position.value.toFloat() / pc.shownDuration.coerceAtLeast(1)).coerceIn(0f, 1f)
+diff --git a/app/src/main/java/com/prism/music/ui/screens/ArtistScreen.kt b/app/src/main/java/com/prism/music/ui/screens/ArtistScreen.kt
+index b63ea21..2e46190 100644
+--- a/app/src/main/java/com/prism/music/ui/screens/ArtistScreen.kt
++++ b/app/src/main/java/com/prism/music/ui/screens/ArtistScreen.kt
+@@ -653,13 +653,14 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit, ins
+         Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
+             TabletArtistHeading(tr(R.string.latest_release), origin.open)
+             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+-                val artSize = (maxWidth * .43f).coerceIn(68.dp, 124.dp).coerceAtMost(maxWidth)
++                val artSize = (maxWidth * .52f).coerceIn(68.dp, 192.dp).coerceAtMost(maxWidth)
+                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = origin.open),
+                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                     Artwork(item.thumbnail, Modifier.size(artSize).collectionArtworkMotion(sourceToken = origin.token), LocalUi.current.albumArt, size = 544)
+                     Column(Modifier.weight(1f)) {
++                        year?.let { Text(it.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                         Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+-                        Text(listOfNotNull(year?.toString(), kind, details).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
++                        Text(listOfNotNull(kind, details).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                     }
+                 }
+@@ -702,18 +703,20 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
+     val current by c.player.currentSong.collectAsState()
+     val actual = com.prism.music.ui.theme.LocalWindowLayout.current
+     val large = com.prism.music.ui.theme.LocalCollectionViewport.current?.large == true && com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
+-    val perColumn = if (large) 3 else 4
++    val perColumn = 4
+     val columns = remember(songs, perColumn) { songs.chunked(perColumn) }
+     val state = rememberLazyListState()
+     var menuFor by remember { mutableStateOf<Song?>(null) }
+     androidx.compose.foundation.layout.BoxWithConstraints {
+     // A column nearly the page's width, the next peeking in; on a wide window several fit side by side.
+-    val width = (if (large && maxWidth >= 500.dp) (maxWidth - 56.dp) / 2 else maxWidth - inset * 2 - (if (columns.size > 1) 16.dp else 0.dp)).coerceIn(120.dp, 420.dp)
++    val width = if (large) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
++        com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SONGS, columns.size, androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
++    else (maxWidth - inset * 2 - (if (columns.size > 1) 16.dp else 0.dp)).coerceIn(120.dp, 420.dp)
+     LazyRow(
+         state = state,
+         flingBehavior = rememberSnapFlingBehavior(state),
+         contentPadding = PaddingValues(horizontal = inset),
+-        horizontalArrangement = Arrangement.spacedBy(16.dp),
++        horizontalArrangement = Arrangement.spacedBy(if (large) 12.dp else 16.dp),
+     ) {
+         items(columns.size) { col ->
+             Column(Modifier.width(width)) {
+@@ -765,11 +768,18 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
+ private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, round: Boolean = false, open: (BrowseItem) -> Unit, dim: (BrowseItem) -> Boolean = { false }) {
+     val ui = LocalUi.current
+     val menu = rememberPlayMenu()
+-    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+-        items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->
++    val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
++    val inset = com.prism.music.ui.theme.tabletContentInset(20.dp)
++    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
++    val distinct = items.distinctBy { it.id + it.title }
++    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
++    val kind = if (round) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST else if (aspect > 1f) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE else com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE
++    val cardWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value, kind, distinct.size, fontScale).width.dp else width
++    LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(if (tablet) 12.dp else 14.dp)) {
++        items(distinct, key = { it.id + it.title }) { item ->
+             val origin = com.prism.music.ui.rememberArtworkOrigin(item) { open(item) }
+             Column(
+-                Modifier.width(width).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
++                Modifier.width(cardWidth).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
+                     .combinedClickable(onClick = origin.open, onLongClick = item.playable()?.let { p -> { menu(p) } }),
+                 horizontalAlignment = if (round) Alignment.CenterHorizontally else Alignment.Start,
+             ) {
+@@ -798,6 +808,7 @@ private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, roun
+             }
+         }
+     }
++    }
+ }
+ 
+ /** "You and this artist" (1.8.2): from the plays on this phone. The top song plays when tapped. */
+diff --git a/app/src/main/java/com/prism/music/ui/screens/HomeScreen.kt b/app/src/main/java/com/prism/music/ui/screens/HomeScreen.kt
+index cc7bbde..44dff7a 100644
+--- a/app/src/main/java/com/prism/music/ui/screens/HomeScreen.kt
++++ b/app/src/main/java/com/prism/music/ui/screens/HomeScreen.kt
+@@ -978,17 +978,25 @@ internal fun SongSection(
+                     )
+                 },
+             )
++            val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
++            val inset = com.prism.music.ui.theme.tabletContentInset(4.dp)
++            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
++            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
++            val columnWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
++                com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SONGS, (songs.size + 3) / 4, fontScale).width.dp else 330.dp
+             LazyHorizontalGrid(
+                 GridCells.Fixed(songs.size.coerceIn(1, 4)), Modifier.height(64.dp * songs.size.coerceIn(1, 4)),
+                 state = grid,
+-                contentPadding = PaddingValues(horizontal = 4.dp),
++                contentPadding = PaddingValues(horizontal = inset),
++                horizontalArrangement = Arrangement.spacedBy(if (tablet) 12.dp else 0.dp),
+                 flingBehavior = if (snap) snapping else androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior(),
+             ) {
+                 items(songs.size) { i ->
+                     // The song playing is marked, as in a playlist (#242: Quick picks never showed it).
+-                    Box(Modifier.width(330.dp).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
++                    Box(Modifier.width(columnWidth).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
+                 }
+             }
++            }
+         }
+         SectionStyle.HERO -> HeroRow(songs.map { SongItem(it) }) { item -> start(indexOf(item)) }
+         SectionStyle.CAROUSEL -> ItemCarousel(songs.map { SongItem(it) }, { item -> start(indexOf(item)) })
+@@ -1174,10 +1182,16 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
+         if (item is SongItem || target == null) open(item)
+         else com.prism.music.ui.components.playPlayable(c, context, target, item.title, shuffle = false)
+     }
+-    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
++    val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
++    val inset = com.prism.music.ui.theme.tabletContentInset(16.dp)
++    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
++    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
++    val cardWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
++        com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE, items.take(10).size, fontScale).width.dp else 300.dp
++    LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+         items(items.take(10)) { item ->
+             Box(
+-                Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.shape(24.dp))
++                Modifier.width(cardWidth).aspectRatio(if (tablet) 16f / 9f else 1.25f).clip(ui.shape(24.dp))
+                     .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
+             ) {
+                 Artwork(LocalContainer.current.covers.art(item), Modifier.fillMaxSize(), RoundedCornerShape(0.dp), size = 900)
+@@ -1197,6 +1211,7 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
+             }
+         }
+     }
++    }
+ }
+ 
+ /**
+diff --git a/app/src/main/java/com/prism/music/ui/screens/LibraryScreen.kt b/app/src/main/java/com/prism/music/ui/screens/LibraryScreen.kt
+index d632970..c754696 100644
+--- a/app/src/main/java/com/prism/music/ui/screens/LibraryScreen.kt
++++ b/app/src/main/java/com/prism/music/ui/screens/LibraryScreen.kt
+@@ -624,7 +624,9 @@ fun LibraryScreen(bottomPadding: Dp) {
+                     }
+                 }
+             }
+-            Box(Modifier.fillMaxSize()) {
++            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
++            val gridWidth = (maxWidth - libraryInset * 2).value
++            val gridFontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+             // Select many (1.8.3): the songs shown on Songs or History are what "All" picks; another tab ends the picking.
+             val pickList = remember(tab, shownSongs, fromAccountShown, accountHistory, phoneHistory) {
+                 when (tab) {
+@@ -646,6 +648,9 @@ fun LibraryScreen(bottomPadding: Dp) {
+             LazyVerticalGrid(
+                 when {
+                     asList -> GridCells.Fixed(1)
++                    tabletLibrary -> GridCells.Fixed(com.prism.music.ui.theme.ShelfDensityPolicy.grid(gridWidth,
++                        if (tab == LibTab.ARTISTS) com.prism.music.ui.theme.ShelfDensityPolicy.Kind.ARTIST else com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SQUARE,
++                        gridFontScale, settings.library.columns.count))
+                     settings.library.columns.count > 0 -> GridCells.Fixed(settings.library.columns.count)
+                     else -> GridCells.Adaptive(160.dp)
+                 },
+diff --git a/app/src/main/java/com/prism/music/ui/screens/SettingsScreen.kt b/app/src/main/java/com/prism/music/ui/screens/SettingsScreen.kt
+index 7f8f38f..b62c3cf 100644
+--- a/app/src/main/java/com/prism/music/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/prism/music/ui/screens/SettingsScreen.kt
+@@ -194,13 +194,13 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
+     val nav = LocalNavigator.current
+     val tabletWorkspace = LocalTabletSettingsWorkspace.current
+     if (target != null) {
+-        SettingsDestination(bottomPadding, target, showBack = !tabletWorkspace, onSearch = null)
++        SettingsDestination(bottomPadding, target, showBack = true, onSearch = null)
+         return
+     }
+     // As a tab, the root is a root page and has nothing to go back to.
+     val showBack = NavTab.SETTINGS !in LocalAppSettings.current.navTabs
+     if (tabletWorkspace) {
+-        SettingsRoot(bottomPadding, showBack = false, categoriesInSidebar = true) { page, group -> nav.go(Routes.settings(page.key, group)) }
++        SettingsRoot(bottomPadding, showBack = true, categoriesInSidebar = true) { page, group -> nav.go(Routes.settings(page.key, group)) }
+         return
+     }
+     if (!com.prism.music.ui.theme.LocalWindowLayout.current.listDetail) {
+diff --git a/app/src/main/java/com/prism/music/ui/screens/settings/SettingsPageScaffold.kt b/app/src/main/java/com/prism/music/ui/screens/settings/SettingsPageScaffold.kt
+index 0a5cb9a..7599f4e 100644
+--- a/app/src/main/java/com/prism/music/ui/screens/settings/SettingsPageScaffold.kt
++++ b/app/src/main/java/com/prism/music/ui/screens/settings/SettingsPageScaffold.kt
+@@ -312,7 +312,7 @@ fun SettingsPageScaffold(
+                 }
+             }
+         }
+-        if (melts && barHeight > 0.dp) TopScrollEdge({ bar }, barHeight)
++        if (melts && !tabletDetail && barHeight > 0.dp) TopScrollEdge({ bar }, barHeight)
+         if (preview != null) PinnedPreview(previewOffset, listState, full, statusTop + barHeight, side, pinned, preview)
+         // On the ambient frost the content melts away under the bar; on a plain page the bar turns solid once scrolled
+         // (fully, while the preview is pinned under it).
+diff --git a/app/src/main/java/com/prism/music/ui/theme/AdaptivePlayerPolicy.kt b/app/src/main/java/com/prism/music/ui/theme/AdaptivePlayerPolicy.kt
+index 47a9d8d..71f8198 100644
+--- a/app/src/main/java/com/prism/music/ui/theme/AdaptivePlayerPolicy.kt
++++ b/app/src/main/java/com/prism/music/ui/theme/AdaptivePlayerPolicy.kt
+@@ -6,7 +6,7 @@ internal object AdaptivePlayerPolicy {
+     fun accountWidth(width: Float) = playerWidth(width)
+     const val OUTER_MARGIN = 8f
+     const val PANE_GAP = 8f
+-    const val CAPSULE_HEIGHT = 52f
++    const val CAPSULE_HEIGHT = 60f
+     fun playerWidth(width: Float): Float {
+         val w = width.coerceAtLeast(0f)
+         return (w * .30f).coerceIn(240f, 440f).coerceAtMost((w - PANE_GAP - 240f).coerceAtLeast(0f))
+@@ -48,7 +48,7 @@ internal object AdaptivePlayerPolicy {
+         return HeaderSlots(if (stacked) w else w - mini - gap, mini, gap, stacked)
+     }
+     fun bottomRoom(width: Float, playerWidth: Float, reservePlayer: Boolean, mini: Float) =
+-        72f + if (bottomSlots(width, playerWidth, reservePlayer).stacked) 60f * mini.coerceIn(0f, 1f) else 0f
++        80f + if (bottomSlots(width, playerWidth, reservePlayer).stacked) 68f * mini.coerceIn(0f, 1f) else 0f
+     fun compactCollectionPlay(width: Float) = (width * .38f).coerceIn(100f, 140f)
+     fun immersiveDragProgress(start: Float, dragPx: Float, travelPx: Float) =
+         (start.coerceIn(0f, 1f) - dragPx.coerceAtLeast(0f) / travelPx.coerceAtLeast(1f)).coerceIn(0f, 1f)
+diff --git a/app/src/main/java/com/prism/music/ui/theme/ShelfDensityPolicy.kt b/app/src/main/java/com/prism/music/ui/theme/ShelfDensityPolicy.kt
+new file mode 100644
+index 0000000..d18e397
+--- /dev/null
++++ b/app/src/main/java/com/prism/music/ui/theme/ShelfDensityPolicy.kt
+@@ -0,0 +1,37 @@
++package com.prism.music.ui.theme
++
++/** Portable, density-independent shelf geometry. Kept in each independent build root. */
++internal object ShelfDensityPolicy {
++    enum class Kind(val maxFull: Int, val minWidth: Float) {
++        SQUARE(6, 112f), ARTIST(7, 96f), WIDE(3, 196f), SONGS(3, 248f)
++    }
++    const val GAP = 12f
++    const val PEEK = .08f
++    const val SONG_ROWS = 4
++    data class Shelf(val full: Int, val width: Float, val peek: Float)
++
++    fun shelf(available: Float, kind: Kind, count: Int, fontScale: Float = 1f): Shelf {
++        val usable = available.takeIf { it.isFinite() }?.coerceAtLeast(1f) ?: 1f
++        val scale = fontScale.takeIf { it.isFinite() }?.coerceIn(1f, 2f) ?: 1f
++        val minimum = kind.minWidth * scale
++        val total = count.coerceAtLeast(1)
++        // Prefer fewer readable cards. With few entries, keep regular shelf sizes rather than enlarging a lone tile.
++        val capacity = (kind.maxFull downTo 1).firstOrNull { n ->
++            (usable - GAP * n) / (n + PEEK) >= minimum
++        } ?: 1
++        val full = minOf(capacity, total)
++        val overflow = total > full
++        val width = if (overflow) ((usable - GAP * full) / (full + PEEK)).coerceAtLeast(1f)
++            else ((usable - GAP * (capacity - 1)) / capacity).coerceAtLeast(1f)
++        // When even a single minimum-width item cannot fit, keep it completely visible.
++        if (full == 1 && width < minimum && overflow) return Shelf(1, usable, 0f)
++        return Shelf(full, width, if (overflow) PEEK else 0f)
++    }
++
++    fun grid(available: Float, kind: Kind, fontScale: Float = 1f, requested: Int = 0): Int {
++        val usable = available.takeIf { it.isFinite() }?.coerceAtLeast(1f) ?: 1f
++        val scale = fontScale.takeIf { it.isFinite() }?.coerceIn(1f, 2f) ?: 1f
++        val cap = if (requested > 0) minOf(kind.maxFull, requested) else kind.maxFull
++        return ((usable + GAP) / (kind.minWidth * scale + GAP)).toInt().coerceIn(1, cap)
++    }
++}
+diff --git a/tools/prism-glass/TabletCompleteRefinementRegression.kt b/tools/prism-glass/TabletCompleteRefinementRegression.kt
+index 61e3e36..df1a3ac 100644
+--- a/tools/prism-glass/TabletCompleteRefinementRegression.kt
++++ b/tools/prism-glass/TabletCompleteRefinementRegression.kt
+@@ -23,7 +23,7 @@ fun main() {
+             verify(slots.nav >= 0f && slots.mini >= 0f)
+             verify(slots.stacked || abs(slots.nav+slots.mini+slots.gap-(w-g.leading-16f))<.002f)
+             verify(T.contentInset(w-g.leading-g.trailing) in 16f..24f)
+-            verify(T.bottomRoom(w-g.leading,mini,true,p/10f) in 72f..132f)
++            verify(T.bottomRoom(w-g.leading,mini,true,p/10f) in 80f..148f)
+         }
+     }
+     for (w in 600..1000) {
+diff --git a/tools/prism-glass/UnifiedTabletDensityRegression.kt b/tools/prism-glass/UnifiedTabletDensityRegression.kt
+new file mode 100644
+index 0000000..d0a8897
+--- /dev/null
++++ b/tools/prism-glass/UnifiedTabletDensityRegression.kt
+@@ -0,0 +1,21 @@
++import com.prism.music.ui.theme.ShelfDensityPolicy as S
++import kotlin.math.abs
++
++fun main() {
++    var checks = 0
++    fun verify(ok: Boolean) { check(ok); checks++ }
++    for (kind in S.Kind.values()) {
++        verify(S.shelf(1440f, kind, 100).full == kind.maxFull)
++        for (w in 160..2200 step 8) for (count in 1..20) for (scale in listOf(1f, 1.3f, 2f)) {
++            val g = S.shelf(w.toFloat(), kind, count, scale)
++            verify(g.full in 1..minOf(count, kind.maxFull))
++            verify(g.width.isFinite() && g.width in 1f..w.toFloat())
++            verify(g.peek == 0f || g.peek in .05f.. .12f)
++            verify(count > g.full || g.peek == 0f)
++            if (g.peek > 0f) verify(abs(g.width * (g.full + g.peek) + S.GAP * g.full - w) < .01f)
++            verify(S.grid(w.toFloat(),kind,scale) in 1..kind.maxFull)
++        }
++    }
++    verify(S.SONG_ROWS == 4)
++    println("PASS: $checks density checks; pure geometry, not visual validation")
++}

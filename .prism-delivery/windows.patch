@@ -1,0 +1,468 @@
+diff --git a/desktop/docs/FEATURE-PARITY.md b/desktop/docs/FEATURE-PARITY.md
+new file mode 100644
+index 0000000..20938da
+--- /dev/null
++++ b/desktop/docs/FEATURE-PARITY.md
+@@ -0,0 +1,22 @@
++# Windows parity inventory — Build 7
++
++Baseline: `0f1271a01bf8f3f7a7e0040eb58d68cb8208ea28` (main). This is an incremental Windows workspace revision, not a completed Android port. Source inspection establishes the existing integration paths below; it does not prove that the Windows executable runs. Neither the Android engine nor its build root is modified by the Windows patch.
++
++| Area | Existing implementation / revision | Evidence and remaining work |
++|---|---|---|
++| Workspace, navigation, player, Settings | `Main.kt`, `LargePanePolicy.kt`: transient Settings, rounded panes, bottom navigation and mini-player, spring pane geometry, focus-first preview, dock and fullscreen | Source wired; geometry test passed; native visual validation, draggable lens, continuous artwork flight, full nested Settings and integrated Search morph outstanding |
++| Responsive shelves | `CatalogPage.kt`, `com/prism/music/ui/theme/ShelfDensityPolicy.kt`: square/circle/wide sizing and four-row song columns | Pure policy tests passed; complete artist composition, complete Library media grids and rendered matching outstanding |
++| Public catalog and streaming | `DesktopCatalog.kt`, `CatalogPage.kt`, `DesktopPlayerConnection.kt` | Existing public catalog, collection browsing, stream resolution and queue wiring preserved; provider/runtime verification outstanding |
++| Accounts and personalization | `platform/CatalogSettings.kt`, existing catalog | Full YTM sign-in/account switching, uploads, personalized library, provider integrations, Spotify/Canvas/video parity outstanding |
++| Local and offline media | `DesktopLibrary.kt`, `DesktopCatalog.kt`, `audio/FfmpegDecoder.kt` | Existing local import, playlists, favorites, history and offline download paths preserved; full playlist folders, smart lists, tags, local metadata and Replay parity outstanding |
++| Persistence / backup | `DesktopStore.kt`, `DesktopSession.kt`, `DesktopBackup.kt` | Existing settings/session/portable backup paths retained; migration and complete Android data compatibility not verified |
++| Lyrics / Queue | `DesktopLyrics.kt`, `CatalogPage.kt`, `Main.kt` | Existing line-timed lyrics and queue UI preserved; full provider stack, word timing, translation, romanization and gesture/motion parity outstanding |
++| Native audio | `DesktopPlayerConnection.kt`, `audio/FfmpegDecoder.kt`, `audio/TrackPcm.kt`, `audio/PcmOutput.kt`, `native/bridge.cpp` | Existing FFmpeg/JavaCPP, Sonic and miniaudio path preserved; portable C++ ring regression passed; WASAPI playback/seek/underrun/device recovery not tested |
++| Audio transitions | `DesktopPlayerConnection.kt` (`NextTrack`), `audio/PcmTransitions.kt` | Existing next-decoder preparation, PCM tail/mix and crossfade code preserved; gapless and transition timing not runtime-tested; original AutoMix/DJ/key and tempo match algorithms not established as integrated |
++| Audio adjustments | `DesktopPlayerConnection.kt`, `audio/PrismDspChain.kt` | Existing independent speed/pitch state, normalization, EQ and spatial processing retained; per-song and DSP runtime verification outstanding; advanced processor parity incomplete |
++| Neural Karaoke | Existing ONNX dependency and `com/prism/music/playback/sing` source | Copied algorithms/dependency do not establish real-time stem playback; full inference/cache/PCM integration remains outstanding |
++| Windows interaction and integration | `Main.kt` native Compose Window, `native/bridge.cpp` | Existing window state, file chooser and key handling retained; full mouse/keyboard accessibility, SMTC, media keys, DPAPI, output selection, DPI/multi-monitor and sleep/recovery unverified or outstanding |
++| Liquid Glass | Existing Haze `Glass` path in `Main.kt`, desktop material policies | Existing refraction and controls retained, optical mask applied at desktop glass boundary; actual shader/clipping diagnosis and physical equivalence unverified |
++| Distribution | `desktop/build.gradle.kts`, `.github/workflows/build-windows.yml` | Existing Windows x64 JavaCPP/FFmpeg classifiers and packaging retained; ONNX and `includeAllModules = true` remain. No installer measurements or size-reduction claim. Need separate measurements for MSI, EXE, installed tree and CI aggregate before trimming. |
++
++No Metrolist or FocalSonic source archive was included in the supplied references; their implementation was not independently audited here. No new upstream code, assets or licensing changes. Android and desktop compilation are blocked by Gradle distribution retrieval (`UnknownHostException: services.gradle.org`); no Windows runtime environment is available. Do not mark feature parity or release readiness complete.
+diff --git a/desktop/src/main/kotlin/com/prism/desktop/CatalogPage.kt b/desktop/src/main/kotlin/com/prism/desktop/CatalogPage.kt
+index 9999b82..bef87b6 100644
+--- a/desktop/src/main/kotlin/com/prism/desktop/CatalogPage.kt
++++ b/desktop/src/main/kotlin/com/prism/desktop/CatalogPage.kt
+@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import com.prism.music.data.innertube.SearchFilter
+ import com.prism.music.data.model.*
++import com.prism.music.ui.theme.ShelfDensityPolicy
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.delay
+@@ -195,20 +196,39 @@ internal class CatalogueSession(root: CatalogRoot) {
+                             item(key="shelf:$index") {
+                                 BoxWithConstraints(Modifier.fillMaxWidth().padding(top=12.dp,bottom=16.dp)) {
+                                     val hero=shelf.startsRadios || (shelf.rows && shelf.title.contains("quick",ignoreCase=true))
+-                                    val cardWidth=if(hero)(maxWidth*.32f).coerceIn(156.dp,280.dp) else (maxWidth/4.8f).coerceIn(130.dp,208.dp)
++                                    val allArtists=shelf.items.isNotEmpty() && shelf.items.all { it is ArtistItem }
++                                    val wide=hero || (shelf.items.isNotEmpty() && shelf.items.all { it is SongItem && it.song.isVideo })
++                                    val kind=if(wide)ShelfDensityPolicy.Kind.WIDE else if(allArtists)ShelfDensityPolicy.Kind.ARTIST else ShelfDensityPolicy.Kind.SQUARE
++                                    val shelfWidth=maxWidth.value
++                                    val cardWidth=ShelfDensityPolicy.shelf(shelfWidth,kind,shelf.items.size,androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
+                                     Column {
+                                         Text(shelf.title.ifBlank { if(hero)"Quick picks" else "More music" },fontSize=23.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.padding(bottom=12.dp))
+                                         shelf.strapline?.takeIf { it.isNotBlank() }?.let { Text(it,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,modifier=Modifier.padding(bottom=8.dp)) }
+-                                        LazyRow(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
++                                        if(shelf.rows && !hero && shelf.items.isNotEmpty() && shelf.items.all { it is SongItem }) {
++                                            val songs=shelf.items.filterIsInstance<SongItem>().map { it.song }
++                                            val columns=songs.chunked(ShelfDensityPolicy.SONG_ROWS)
++                                            val width=ShelfDensityPolicy.shelf(shelfWidth,ShelfDensityPolicy.Kind.SONGS,columns.size,androidx.compose.ui.platform.LocalDensity.current.fontScale).width.dp
++                                            LazyRow(horizontalArrangement=Arrangement.spacedBy(ShelfDensityPolicy.GAP.dp)) {
++                                                itemsIndexed(columns) { column, tracks ->
++                                                    Column(Modifier.width(width)) {
++                                                        tracks.forEachIndexed { row,song ->
++                                                            OnlineTrackRow(catalog,song,null,row<tracks.lastIndex,favorites,toggleFavorite,
++                                                                {play(songs,column*ShelfDensityPolicy.SONG_ROWS+row)},
++                                                                {catalog.rememberSongs(listOf(song)).firstOrNull()?.let(player::addNext)},key==queryKey)
++                                                        }
++                                                    }
++                                                }
++                                            }
++                                        } else LazyRow(horizontalArrangement=Arrangement.spacedBy(ShelfDensityPolicy.GAP.dp)) {
+                                             itemsIndexed(shelf.items,key={i,v->"$i:${v.id}"}) { _,v ->
+                                                 Column(Modifier.width(cardWidth).clip(RoundedCornerShape(12.dp)).clickable(enabled=key==queryKey) { open(v) }) {
+-                                                    if(hero) Box(Modifier.fillMaxWidth().aspectRatio(1.25f).clip(RoundedCornerShape(12.dp))) {
++                                                    if(wide) Box(Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(RoundedCornerShape(12.dp))) {
+                                                         RemoteArtwork(catalog,v.thumbnail,Modifier.matchParentSize())
+                                                         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=.85f)))))
+                                                         Column(Modifier.align(Alignment.BottomStart).padding(14.dp).fillMaxWidth(.82f)) { Text(v.title,color=Color.White,fontSize=19.sp,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis);Text(v.subtitle,color=Color.White.copy(alpha=.8f),fontSize=13.sp,maxLines=1,overflow=TextOverflow.Ellipsis) }
+                                                         Text("▶",color=Color.White,fontSize=18.sp,modifier=Modifier.align(Alignment.BottomEnd).padding(12.dp))
+                                                     } else {
+-                                                        RemoteArtwork(catalog,v.thumbnail,Modifier.fillMaxWidth().aspectRatio(1f));Text(v.title.ifBlank { "Untitled" },modifier=Modifier.padding(top=7.dp),fontSize=15.sp,maxLines=2,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.Medium);Text(v.subtitle,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,maxLines=2,overflow=TextOverflow.Ellipsis)
++                                                        RemoteArtwork(catalog,v.thumbnail,Modifier.fillMaxWidth().aspectRatio(1f),round=v is ArtistItem);Text(v.title.ifBlank { "Untitled" },modifier=Modifier.padding(top=7.dp),fontSize=15.sp,maxLines=2,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.Medium);Text(v.subtitle,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp,maxLines=2,overflow=TextOverflow.Ellipsis)
+                                                     }
+                                                 }
+                                             }
+@@ -297,12 +317,12 @@ internal object DesktopArtworkTone {
+     }
+ }
+ 
+-@Composable internal fun RemoteArtwork(catalog:DesktopCatalog,url:String?,modifier:Modifier) {
++@Composable internal fun RemoteArtwork(catalog:DesktopCatalog,url:String?,modifier:Modifier,round:Boolean=false) {
+     val image by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,url) {
+         value=null
+         value=withContext(Dispatchers.IO) { catalog.artwork(url)?.let { runCatching { SkiaImage.makeFromEncoded(it).toComposeImageBitmap() }.getOrNull() } }
+     }
+-    Box(modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center) { image?.let { Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop) } ?: Text("♫",fontSize=25.sp,color=MaterialTheme.colorScheme.onSurfaceVariant) }
++    Box(modifier.clip(if(round) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center) { image?.let { Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop) } ?: Text("♫",fontSize=25.sp,color=MaterialTheme.colorScheme.onSurfaceVariant) }
+ }
+ 
+ @Composable internal fun LyricsPanel(catalog:DesktopCatalog,key:String?,position:Double,seek:(Double)->Unit) {
+diff --git a/desktop/src/main/kotlin/com/prism/desktop/LargePanePolicy.kt b/desktop/src/main/kotlin/com/prism/desktop/LargePanePolicy.kt
+index b7808d0..d7f79a8 100644
+--- a/desktop/src/main/kotlin/com/prism/desktop/LargePanePolicy.kt
++++ b/desktop/src/main/kotlin/com/prism/desktop/LargePanePolicy.kt
+@@ -30,4 +30,20 @@ internal object LargePanePolicy {
+         if (wide) minOf(width * ratio, (height * .55f).coerceAtLeast(180f), 460f) else width * ratio
+     fun heroRatio(width: Float, height: Float, ratio: Float, wide: Boolean): Float =
+         if (wide) (heroHeight(width, height, ratio, true) / width.coerceAtLeast(1f)).coerceIn(.001f, ratio.coerceAtLeast(.001f)) else ratio
++    /** Transient leading pane plus trailing player peek; the player retains its full logical width. */
++    data class TabletShell(val left: Float, val leading: Float, val center: Float, val player: Float, val playerShift: Float, val dock: Float)
++    fun tabletShell(window: Float, settings: Float, player: Float, immersive: Float): TabletShell {
++        val w = window.coerceAtLeast(1f)
++        val a = settings.coerceIn(0f, 1f)
++        val p = player.coerceIn(0f, 1f)
++        val i = immersive.coerceIn(0f, 1f)
++        val dock = (w * .30f).coerceIn(240f, 440f).coerceAtMost(w)
++        val side = if (w < 680f) w * .80f else dock
++        val left = side * a
++        val leading = (side + 8f) * a
++        val shift = (dock - 52f).coerceAtLeast(0f) * a * p * (1f-i)
++        val trailing = ((dock + 8f) * p - shift).coerceAtLeast(0f) * (1f-i)
++        return TabletShell(left, leading, (w-leading-trailing).coerceAtLeast(1f), dock*(1f-i)+w*i, shift, dock)
++    }
++
+ }
+diff --git a/desktop/src/main/kotlin/com/prism/desktop/Main.kt b/desktop/src/main/kotlin/com/prism/desktop/Main.kt
+index 0187f87..f6a9de2 100644
+--- a/desktop/src/main/kotlin/com/prism/desktop/Main.kt
++++ b/desktop/src/main/kotlin/com/prism/desktop/Main.kt
+@@ -134,7 +134,7 @@ fun main() {
+     var favorites by remember { mutableStateOf(store.list("favorites").toSet()) }
+     var history by remember { mutableStateOf(store.list("history")) }
+     var query by remember { mutableStateOf("") }
+-    var expanded by remember { mutableStateOf(store.flag("sidebarExpanded",true)) }
++    var expanded by remember { mutableStateOf(false) }
+     var panel by remember { mutableStateOf(store.get("panel","now").takeIf { it in setOf("none","now","lyrics","queue") } ?: "now") }
+     var immersive by remember { mutableStateOf(false) }
+     var retainedPanel by remember { mutableStateOf(panel.takeIf { it in setOf("now","queue","lyrics") } ?: "now") }
+@@ -195,49 +195,8 @@ fun main() {
+             }
+         }
+     }
+-    val haze=rememberHazeState()
+-    val scheme=remember(bg){desktopColors(bg)}
+-    DesktopEnvironment(bg) {
+-        BoxWithConstraints(Modifier.fillMaxSize().background(if(dark) Color(0xFF101012) else Color(0xFFE8E8ED)).padding(8.dp)) {
+-            val available=maxWidth.value.coerceAtLeast(1f)
+-            val showSidebar=available>=480f
+-            val canExpand=available>=840f
+-            val canDock=available>=680f
+-            val layoutTarget=DesktopLayoutTarget(showSidebar && !immersive, canExpand && expanded, panel!="none" && canDock, immersive)
+-            fun expandPlayer(){setPanel("now");if(!canDock)immersive=true}
+-            val layout=updateTransition(layoutTarget,label="desktop layout")
+-            val progress by layout.animateFloat(transitionSpec={if(reduced) snap() else tween(300)},label="sidebar visibility"){if(it.sidebar)1f else 0f}
+-            val expansion by layout.animateFloat(transitionSpec={if(reduced) snap() else tween(300)},label="sidebar width"){if(it.expanded)1f else 0f}
+-            val panelProgress by layout.animateFloat(transitionSpec={if(reduced) snap() else tween(300)},label="player visibility"){if(it.player || it.immersive)1f else 0f}
+-            val immersiveProgress by layout.animateFloat(transitionSpec={if(reduced) snap() else tween(300)},label="immersive width"){if(it.immersive)1f else 0f}
+-            val sidebarActual=Motion.width(Motion.SIDEBAR_COLLAPSED_DP,sidebarWidth,expansion)
+-            val pane=LargePanePolicy.shell(available,sidebarActual,progress,panelWidth,panelProgress,immersiveProgress)
+-            val left=pane.left;val leftGap=pane.leftGap;val right=pane.right;val rightGap=pane.rightGap
+-            val mainWidth=pane.center;val visualPlayerWidth=pane.player
+-            val miniProgress=1f-panelProgress
+-            val rows=remember(library,favorites,history,page,query,playlists,activePlaylist,downloads){(when(page){Page.Downloads->downloads;Page.Playlists->playlists.firstOrNull { it.id==activePlaylist }?.tracks.orEmpty();Page.Library->library;Page.Favorites->favorites.toList();Page.History->history;else->emptyList()}).filter{catalog.title(it).contains(query,true)}}
+-            // Source is only the content page. All refractive surfaces are siblings, not sources.
+-            Box(Modifier.align(Alignment.CenterStart).offset(x=(left+leftGap).dp).width(mainWidth.dp).fillMaxHeight().clip(RoundedCornerShape(16.dp)).hazeSource(haze).background(bg)) {
+-                Column(Modifier.fillMaxSize().padding(start=20.dp,end=20.dp,top=(20f+64f*miniProgress).dp,bottom=16.dp)) {
+-                    if(page.catalogRoot==null || !showSidebar) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+-                        if(page.catalogRoot==null) Text(page.label,fontSize=32.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
+-                        if(!showSidebar) {
+-                            var navMenu by remember { mutableStateOf(false) }
+-                            Box { TextButton(onClick={navMenu=true}){Text("Navigate")};DropdownMenu(expanded=navMenu,onDismissRequest={navMenu=false}){Page.entries.forEach { dest -> DropdownMenuItem(text={Text(dest.label)},onClick={navMenu=false;onPage(dest);query=""}) }} }
+-                        }
+-                        if(page==Page.Playlists && activePlaylist!=null){TextButton(onClick={activePlaylist=null}){Text("‹ Playlists")}}
+-                        if(page==Page.Library){TextButton(onClick={pick(false)},enabled=!selectingFiles){Text("Add files")};TextButton(onClick={pick(true)},enabled=!selectingFiles){Text("Add folder")}}
+-                    }
+-                    if(page!=Page.Settings && page.catalogRoot==null && (page!=Page.Playlists || activePlaylist!=null)) {
+-                        OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().padding(vertical=8.dp),placeholder={Text("Search local music")},singleLine=true,shape=RoundedCornerShape(20.dp))
+-                        Row(verticalAlignment=Alignment.CenterVertically){ Text("${rows.size} tracks",color=secondary,modifier=Modifier.weight(1f)); TextButton(onClick={player.playQueue(rows,0)},enabled=rows.isNotEmpty()){Text("Play all")};TextButton(onClick={player.playQueue(rows.shuffled(),0)},enabled=rows.isNotEmpty()){Text("Shuffle")}}
+-                    }
+-                    message?.let { Text(it,color=secondary,modifier=Modifier.padding(vertical=5.dp)) }
+-                    if(page==Page.Playlists && activePlaylist==null) {
+-                        var name by remember {mutableStateOf("")}
+-                        Row(verticalAlignment=Alignment.CenterVertically){OutlinedTextField(name,{name=it},label={Text("New playlist")},modifier=Modifier.weight(1f));TextButton(onClick={playlists=desktopLibrary.create(name,emptyList());name=""},enabled=name.isNotBlank()){Text("Create")}}
+-                        LazyColumn {itemsIndexed(playlists,key={_,p->p.id}){i,p->Row(Modifier.fillMaxWidth().insetSeparator(i < playlists.lastIndex, scheme.background, 0.dp, 0.dp).padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically){Text(p.title,Modifier.weight(1f).clickable{activePlaylist=p.id});Text("${p.tracks.size} tracks");TextButton(onClick={playlists=desktopLibrary.remove(p.id)}){Text("Remove")}}}}
+-                    } else if(page.catalogRoot!=null) { catalogStateHolder.SaveableStateProvider(page.name) { val root=page.catalogRoot!!;CataloguePage(catalog,root,player,favorites,::toggleFavorite,reduced,submittedSidebarSearch,sidebarSearchSequence,catalogSessions.getValue(root)) } } else if(page==Page.Settings) Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
++    val settingsContent: @Composable () -> Unit = {
++        Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                         Text("Theme",fontWeight=FontWeight.SemiBold);Row { listOf("SYSTEM","LIGHT","DARK").forEach { mode->FilterChip(selected=theme==mode,onClick={theme=mode;store.set("theme_mode",mode)},label={Text(mode.lowercase().replaceFirstChar{it.uppercase()})},modifier=Modifier.padding(end=6.dp)) } }
+                         Text("Liquid Glass",fontWeight=FontWeight.SemiBold);Row { listOf("REGULAR","CLEAR").forEach { material->FilterChip(selected=kind==material,onClick={kind=material;store.set("glass_kind",material)},label={Text(material.lowercase().replaceFirstChar{it.uppercase()})},modifier=Modifier.padding(end=6.dp)) } }
+                         SettingSlider("Glass tint",tint,0f..2f,Defaults.TINT,{tint=it},{store.set("glass_frost",tint.toString())})
+@@ -264,7 +223,57 @@ fun main() {
+                         TextButton(onClick={eqText="";store.set("pcmEqProfile","")}){Text("Clear EQ profile")}
+                         TextButton(onClick={val picker=JFileChooser().apply{selectedFile=File("prism-glass-portable.zip")};if(picker.showSaveDialog(owner)==JFileChooser.APPROVE_OPTION)scope.launch {try{withContext(Dispatchers.IO){backup.export(picker.selectedFile,favorites,history,rates,pitches)};message="Portable backup exported."}catch(e:Exception){message="Backup export failed (${e.javaClass.simpleName})"}}}){Text("Export portable Prism backup")}
+                         Text("Windows development port · public YouTube Music and local audio. Account sign-in, Spotify and advanced Android DSP are not yet available.",color=secondary)
+-                    } else if(rows.isEmpty()) Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Text(if(query.isNotBlank()) "No matching tracks" else "Add local music to get started",color=secondary)}
++                    }
++    }
++    val haze=rememberHazeState()
++    val scheme=remember(bg){desktopColors(bg)}
++    DesktopEnvironment(bg) {
++        BoxWithConstraints(Modifier.fillMaxSize().background(if(dark) Color(0xFF101012) else Color(0xFFE8E8ED)).padding(8.dp)) {
++            val available=maxWidth.value.coerceAtLeast(1f)
++            val workspaceHeight=maxHeight.value
++            val canDock=available>=680f && maxHeight>=420.dp
++            val playerLogical=panel!="none" && state.path!=null
++            val immersiveTarget=immersive || (playerLogical && !canDock)
++            val layoutTarget=DesktopLayoutTarget(expanded && !immersiveTarget, expanded, playerLogical && canDock, immersiveTarget)
++            fun expandPlayer(){expanded=false;setPanel("now");if(!canDock)immersive=true}
++            val layout=updateTransition(layoutTarget,label="desktop layout")
++            val progress by layout.animateFloat(transitionSpec={if(reduced) snap() else spring(dampingRatio=.90f,stiffness=Spring.StiffnessMediumLow)},label="sidebar visibility"){if(it.sidebar)1f else 0f}
++            val panelProgress by layout.animateFloat(transitionSpec={if(reduced) snap() else spring(dampingRatio=.88f,stiffness=Spring.StiffnessMediumLow)},label="player visibility"){if(it.player || it.immersive)1f else 0f}
++            val immersiveProgress by layout.animateFloat(transitionSpec={if(reduced) snap() else spring(dampingRatio=.90f,stiffness=Spring.StiffnessMediumLow)},label="immersive width"){if(it.immersive)1f else 0f}
++            val pane=LargePanePolicy.tabletShell(available,progress,panelProgress,immersiveProgress)
++            val left=pane.left; val mainWidth=pane.center; val visualPlayerWidth=pane.player
++            val playerPeek=expanded && playerLogical && canDock && !immersiveTarget
++            val miniVisible=!playerLogical && state.path!=null && panelProgress<=.025f
++            val chromeWidth=if(playerLogical && canDock) available else (available-pane.leading).coerceAtLeast(1f)
++            val miniWidth=(pane.dock*(1f-.30f*progress.coerceIn(0f,1f))).coerceAtMost((chromeWidth-236f).coerceAtLeast(0f))
++            val reserve=if(playerLogical && canDock) pane.dock else if(state.path!=null) miniWidth else 0f
++            val navWidth=(chromeWidth-reserve-32f-(if(reserve>0f)8f else 0f)).coerceAtLeast(1f)
++            val preview=expanded && !immersiveTarget
++            val rows=remember(library,favorites,history,page,query,playlists,activePlaylist,downloads){(when(page){Page.Downloads->downloads;Page.Playlists->playlists.firstOrNull { it.id==activePlaylist }?.tracks.orEmpty();Page.Library->library;Page.Favorites->favorites.toList();Page.History->history;else->emptyList()}).filter{catalog.title(it).contains(query,true)}}
++            // Source is only the content page. All refractive surfaces are siblings, not sources.
++            Box(Modifier.align(Alignment.CenterStart).offset(x=pane.leading.dp).width(mainWidth.dp).fillMaxHeight().clip(RoundedCornerShape(16.dp)).hazeSource(haze).background(bg)) {
++                Column(Modifier.fillMaxSize().padding(start=20.dp,end=20.dp,top=20.dp,bottom=86.dp)) {
++                    if(page.catalogRoot==null) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
++                        if(page.catalogRoot==null) Text(page.label,fontSize=32.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
++                        var libraryMenu by remember { mutableStateOf(false) }
++                        Box { TextButton(onClick={libraryMenu=true}){Text("More")}; DropdownMenu(libraryMenu,{libraryMenu=false}) {
++                            listOf(Page.Library,Page.Playlists,Page.Favorites,Page.History,Page.Downloads).forEach { dest ->
++                                DropdownMenuItem(text={Text(dest.label)},onClick={libraryMenu=false;onPage(dest);query=""})
++                            }
++                        } }
++                        if(page==Page.Playlists && activePlaylist!=null){TextButton(onClick={activePlaylist=null}){Text("‹ Playlists")}}
++                        if(page==Page.Library){TextButton(onClick={pick(false)},enabled=!selectingFiles){Text("Add files")};TextButton(onClick={pick(true)},enabled=!selectingFiles){Text("Add folder")}}
++                    }
++                    if(page!=Page.Settings && page.catalogRoot==null && (page!=Page.Playlists || activePlaylist!=null)) {
++                        OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().padding(vertical=8.dp),placeholder={Text("Search local music")},singleLine=true,shape=RoundedCornerShape(20.dp))
++                        Row(verticalAlignment=Alignment.CenterVertically){ Text("${rows.size} tracks",color=secondary,modifier=Modifier.weight(1f)); TextButton(onClick={player.playQueue(rows,0)},enabled=rows.isNotEmpty()){Text("Play all")};TextButton(onClick={player.playQueue(rows.shuffled(),0)},enabled=rows.isNotEmpty()){Text("Shuffle")}}
++                    }
++                    message?.let { Text(it,color=secondary,modifier=Modifier.padding(vertical=5.dp)) }
++                    if(page==Page.Playlists && activePlaylist==null) {
++                        var name by remember {mutableStateOf("")}
++                        Row(verticalAlignment=Alignment.CenterVertically){OutlinedTextField(name,{name=it},label={Text("New playlist")},modifier=Modifier.weight(1f));TextButton(onClick={playlists=desktopLibrary.create(name,emptyList());name=""},enabled=name.isNotBlank()){Text("Create")}}
++                        LazyColumn {itemsIndexed(playlists,key={_,p->p.id}){i,p->Row(Modifier.fillMaxWidth().insetSeparator(i < playlists.lastIndex, scheme.background, 0.dp, 0.dp).padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically){Text(p.title,Modifier.weight(1f).clickable{activePlaylist=p.id});Text("${p.tracks.size} tracks");TextButton(onClick={playlists=desktopLibrary.remove(p.id)}){Text("Remove")}}}}
++                    } else if(page.catalogRoot!=null) { catalogStateHolder.SaveableStateProvider(page.name) { val root=page.catalogRoot!!;CataloguePage(catalog,root,player,favorites,::toggleFavorite,reduced,submittedSidebarSearch,sidebarSearchSequence,catalogSessions.getValue(root)) } } else if(rows.isEmpty()) Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Text(if(query.isNotBlank()) "No matching tracks" else "Add local music to get started",color=secondary)}
+                     else LazyColumn(Modifier.fillMaxSize()) {
+                         itemsIndexed(rows,key={i,path->"$i:$path"}){i,path->
+                             var rowMenu by remember(path){mutableStateOf(false)}
+@@ -286,40 +295,49 @@ fun main() {
+                     }
+                 }
+             }
+-            if(progress>.005f) {
+-                Glass(haze,a,Modifier.align(Alignment.CenterStart).fillMaxHeight().width(left.dp),16,structural=true) {
+-                    Column(Modifier.fillMaxSize().padding(horizontal=12.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+-                        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){TextButton(onClick={expanded=!expanded;store.set("sidebarExpanded",expanded.toString())}){Text(if(expanded&&canExpand) "‹" else "›",fontSize=24.sp)}}
+-                        val visibilitySpec=if(reduced) snap<Float>() else tween<Float>(Motion.PANEL_MS)
+-                        fun go(dest:Page) { onPage(dest);query="" }
+-                        if(expansion>.7f) {
+-                            OutlinedTextField(sidebarSearch,{sidebarSearch=it},singleLine=true,placeholder={Text("Search music")},modifier=Modifier.fillMaxWidth(),
+-                                trailingIcon={TextButton(onClick={if(sidebarSearch.isNotBlank()){submittedSidebarSearch=sidebarSearch.trim();sidebarSearchSequence++;go(Page.Search)}}){Text("⌕")}})
+-                        } else TextButton(onClick={go(Page.Search)}){Text("⌕",fontSize=21.sp)}
+-                        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+-                            val navRow: @Composable (Page) -> Unit = { dest ->
+-                                val selected=page==dest
+-                                val selection by animateFloatAsState(if(selected)1f else 0f,visibilitySpec,label="desktop sidebar selection")
+-                                Row(Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(14.dp)).background(scheme.onSurface.copy(alpha=.075f*selection)).clickable {go(dest)}.padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically){
+-                                    Text(dest.glyph,fontSize=21.sp,modifier=Modifier.width(34.dp),color=if(selected)scheme.primary else ink)
+-                                    Text(dest.label,modifier=Modifier.weight(1f).graphicsLayer{alpha=Motion.labelAlpha(expansion)},maxLines=1,fontSize=15.sp,fontWeight=if(selected)FontWeight.SemiBold else FontWeight.Normal,color=if(selected)scheme.primary else ink)
+-                                }
+-                            }
+-                            listOf(Page.Home,Page.Search,Page.Podcasts).forEach { navRow(it) }
+-                            if(expansion>.6f) TextButton(onClick={libraryExpanded=!libraryExpanded}){Text(if(libraryExpanded)"⌄  Library" else "›  Library")}
+-                            androidx.compose.animation.AnimatedVisibility(libraryExpanded || expansion<=.6f, enter=if(reduced) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.expandVertically()+androidx.compose.animation.fadeIn(), exit=if(reduced) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.shrinkVertically()+androidx.compose.animation.fadeOut()) {
+-                                Column { listOf(Page.Library,Page.Favorites,Page.History,Page.Downloads).forEach { navRow(it) } }
++            if (!immersiveTarget && immersiveProgress < .02f) {
++                Glass(haze,a,Modifier.align(Alignment.BottomStart).offset(x=(pane.leading+16f).dp,y=(-10).dp).width(navWidth.dp).height(60.dp),30) {
++                    Row(Modifier.fillMaxSize(),verticalAlignment=Alignment.CenterVertically) {
++                        DesktopControl("☰","Profile & settings",{expanded=!expanded},size=48)
++                        listOf(Page.Home,Page.Library,Page.Podcasts).forEach { dest ->
++                            val selected=page==dest || dest==Page.Library && page in listOf(Page.Playlists,Page.Favorites,Page.History,Page.Downloads)
++                            val selectedInk=if(selected) scheme.primary else ink
++                            Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(30.dp))
++                                .background(if(selected) ink.copy(alpha=.09f) else Color.Transparent).clickable { onPage(dest);query="" },
++                                horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
++                                Text(dest.glyph,color=selectedInk,fontSize=22.sp)
++                                Text(if(dest==Page.Library) "Library" else dest.label,color=selectedInk,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+                             }
+-                            if(expansion>.6f) TextButton(onClick={playlistSectionExpanded=!playlistSectionExpanded}){Text(if(playlistSectionExpanded)"⌄  Playlists" else "›  Playlists")}
+-                            androidx.compose.animation.AnimatedVisibility(playlistSectionExpanded || expansion<=.6f, enter=if(reduced) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.expandVertically()+androidx.compose.animation.fadeIn(), exit=if(reduced) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.shrinkVertically()+androidx.compose.animation.fadeOut()) {
+-                                Column { navRow(Page.Playlists);if(expansion>.6f) playlists.forEach { list -> Text(list.title,Modifier.fillMaxWidth().heightIn(min=42.dp).clickable{activePlaylist=list.id;go(Page.Playlists)}.padding(start=20.dp,top=10.dp,bottom=10.dp),maxLines=1,overflow=TextOverflow.Ellipsis) } }
++                        }
++                        DesktopControl("⌕","Search",{onPage(Page.Search);query=""},size=48)
++                    }
++                }
++                if(miniVisible && miniWidth>=104f) {
++                    Glass(haze,a,Modifier.align(Alignment.BottomStart)
++                        .offset(x=(pane.leading+16f+navWidth+8f).dp,y=(-10).dp).width(miniWidth.dp).height(60.dp),30) {
++                        Row(Modifier.fillMaxSize().padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
++                            Cover(state.art,Modifier.size(40.dp).clickable{expandPlayer()})
++                            Column(Modifier.weight(1f).clickable{expandPlayer()}) {
++                                Text(state.title.ifBlank{"Nothing playing"},maxLines=1,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.SemiBold)
++                                Text(state.artist,color=secondary,maxLines=1,overflow=TextOverflow.Ellipsis,fontSize=12.sp)
+                             }
++                            DesktopControl(if(state.playing)"pause" else "play",if(state.playing)"Pause" else "Play",{player.toggle()},state.path!=null,40)
++                            if(!expanded && miniWidth>=230f) DesktopControl("next","Next track",{player.next()},state.path!=null,40)
+                         }
+-                        TextButton(onClick={go(Page.Settings)},modifier=Modifier.fillMaxWidth()){Text(if(expansion>.6f)"Settings & appearance" else "⚙")}
+-                        if(expansion>.7f)Text("Prism Glass",color=secondary,fontSize=12.sp,modifier=Modifier.padding(8.dp))
+                     }
+                 }
+-                if(expansion>.95f && progress>.99f && !immersive) ResizeHandle(Modifier.align(Alignment.CenterStart).offset(x=left.dp),{delta->sidebarWidth=(sidebarWidth+delta).coerceIn(240f,300f)},{store.set("sidebarWidth",sidebarWidth.toString())})
++            }
++            // A sibling consumes the focus-restoring click; children never receive that pointer sequence.
++            if(preview) Box(Modifier.align(Alignment.CenterStart).offset(x=pane.leading.dp)
++                .width((available-pane.leading).coerceAtLeast(0f).dp).fillMaxHeight().clickable(interactionSource=null,indication=null,onClickLabel="Restore browsing",onClick={expanded=false}))
++            if(progress>.005f) {
++                Glass(haze,a,Modifier.align(Alignment.CenterStart).fillMaxHeight().width(left.dp),16,structural=true) {
++                    Column(Modifier.fillMaxSize().padding(horizontal=12.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
++                        Text("Profile & settings",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)
++                        Text("Prism Glass · Windows",color=secondary,fontSize=12.sp)
++                        Box(Modifier.weight(1f).fillMaxWidth()) { settingsContent() }
++                    }
++                }
+             }
+             if(panelProgress>.005f && visualPlayerWidth>1f) {
+                 val playerTone by produceState<Color?>(null,state.art) {
+@@ -331,13 +349,14 @@ fun main() {
+                     val playerSecondary=MaterialTheme.colorScheme.onSurfaceVariant
+                     var actions by remember { mutableStateOf(false) }
+                     var adjustmentsOpen by remember { mutableStateOf(false) }
+-                    Box(Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(visualPlayerWidth.dp).clip(RoundedCornerShape(16.dp)).background(playerBackground)) {
++                    Box(Modifier.align(Alignment.BottomEnd).offset(x=pane.playerShift.dp)
++                        .height((60f+(workspaceHeight-60f).coerceAtLeast(0f)*panelProgress.coerceIn(0f,1f)).dp)
++                        .width(visualPlayerWidth.dp).clip(RoundedCornerShape((16f*(1f-immersiveProgress.coerceIn(0f,1f))).dp)).background(playerBackground)) {
+                         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(playerBackground,playerBackground.copy(alpha=.92f),Color(0xFF18181B)))))
+                         Column(Modifier.fillMaxSize().padding(horizontal=16.dp,vertical=12.dp)) {
+-                            Row(Modifier.fillMaxWidth().height(44.dp),verticalAlignment=Alignment.CenterVertically) {
+-                                Text(when(retainedPanel){"lyrics"->"Lyrics";"queue"->"Up next";else->"Now Playing"},fontSize=15.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f),maxLines=1)
+-                                DesktopControl(if(immersive)"↙" else "↗",if(immersive)"Restore player" else "Immersive player",{immersive=!immersive})
+-                                DesktopControl("−","Minimize player",{setPanel("none")})
++                            if(!immersiveTarget) Box(Modifier.align(Alignment.CenterHorizontally).size(88.dp,36.dp)
++                                .clickable(onClickLabel="Minimize player",onClick={setPanel("none")}),contentAlignment=Alignment.Center) {
++                                Box(Modifier.size(38.dp,4.dp).background(playerInk.copy(alpha=.65f),RoundedCornerShape(50)))
+                             }
+                             @Composable fun playerTransport(modifier:Modifier=Modifier) {
+                                 Column(modifier,verticalArrangement=Arrangement.spacedBy(7.dp)) {
+@@ -351,7 +370,7 @@ fun main() {
+                                             DesktopControl("···","More playback actions",{actions=true})
+                                             DropdownMenu(actions,{actions=false}) {
+                                                 DropdownMenuItem(text={Text("Speed, pitch & track actions")},onClick={actions=false;adjustmentsOpen=true},enabled=state.path!=null)
+-                                                DropdownMenuItem(text={Text("Audio settings")},onClick={actions=false;onPage(Page.Settings);if(immersive)immersive=false})
++                                                DropdownMenuItem(text={Text("Audio settings")},onClick={actions=false;expanded=true;if(immersiveTarget){immersive=false;if(!canDock)setPanel("none")}})
+                                             }
+                                         }
+                                     }
+@@ -369,10 +388,13 @@ fun main() {
+                                         DesktopControl("≋","Lyrics",{setPanel(if(retainedPanel=="lyrics")"now" else "lyrics")},selected=retainedPanel=="lyrics")
+                                         DesktopControl("↻","Repeat",{repeat=!repeat;player.setRepeat(repeat);store.set("repeat",repeat.toString())},selected=repeat)
+                                         DesktopControl("☷","Queue",{setPanel(if(retainedPanel=="queue")"now" else "queue")},selected=retainedPanel=="queue")
++                                        DesktopControl(if(immersiveTarget)"↙" else "↗",if(immersiveTarget)"Exit fullscreen" else "Fullscreen player",{
++                                            if(immersiveTarget){immersive=false;if(!canDock)setPanel("none")}else{expanded=false;immersive=true}
++                                        })
+                                     }
+                                 }
+                             }
+-                            if(immersive && visualPlayerWidth>=780f && retainedPanel=="now") {
++                            if(immersiveTarget && visualPlayerWidth>=780f && retainedPanel=="now") {
+                                 Row(Modifier.weight(1f).fillMaxWidth().padding(horizontal=24.dp),horizontalArrangement=Arrangement.spacedBy(32.dp),verticalAlignment=Alignment.CenterVertically) {
+                                     BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(),contentAlignment=Alignment.Center) {Cover(state.art,Modifier.size(minOf(maxWidth,maxHeight,580.dp)))}
+                                     playerTransport(Modifier.weight(1f).verticalScroll(rememberScrollState()))
+@@ -391,19 +413,9 @@ fun main() {
+                         if(adjustmentsOpen) AlertDialog(onDismissRequest={adjustmentsOpen=false},title={Text("Track actions")},text={Column(Modifier.fillMaxWidth().heightIn(max=420.dp).verticalScroll(rememberScrollState())) {
+                             if(state.path!=null){var speedDraft by remember(state.path,state.rate){mutableFloatStateOf(state.rate.toFloat())};var pitchDraft by remember(state.path,state.pitch){mutableFloatStateOf(state.pitch.toFloat())};Text("Playback speed ${"%.2f".format(speedDraft)}×",modifier=Modifier.padding(top=12.dp));Slider(value=speedDraft.coerceIn(.5f,2f),onValueChange={speedDraft=it},onValueChangeFinished={saveAdjustment(speedDraft.toDouble(),pitchDraft.toInt())},valueRange=.5f..2f);Text("Pitch ${pitchDraft.toInt()} semitones");Slider(value=pitchDraft,onValueChange={pitchDraft=it},onValueChangeFinished={saveAdjustment(speedDraft.toDouble(),pitchDraft.toInt())},valueRange=-12f..12f,steps=23);TextButton(onClick={saveAdjustment(1.0,0)}){Text("Reset speed and pitch")}; if(state.path?.let(DesktopCatalog::isOnline)==true){ val key=state.path!!; TextButton(enabled=!downloading,onClick={if(key in downloads){catalog.removeDownload(key);downloads=catalog.downloaded()}else scope.launch{downloading=true;try{catalog.download(key);downloads=catalog.downloaded();message="Audio saved offline"}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){message="Download unavailable (${e.javaClass.simpleName})"}finally{downloading=false}}}){Text(if(downloading)"Downloading…" else if(key in downloads)"Remove download" else "Download")}}; if(playlists.isNotEmpty()){var choose by remember{mutableStateOf(false)};Box{TextButton(onClick={choose=true}){Text("Add to playlist")};DropdownMenu(choose,{choose=false}){playlists.forEach { p->DropdownMenuItem(text={Text(p.title)},onClick={state.path?.let{playlists=desktopLibrary.update(p.id,p.tracks+it)};choose=false})}}}}}
+                         }},confirmButton={TextButton(onClick={adjustmentsOpen=false}){Text("Done")}})
++                        if(playerPeek) Box(Modifier.matchParentSize().clickable(interactionSource=null,indication=null,onClickLabel="Restore player",onClick={expanded=false}))
+                     }
+                 }
+-                if(panelProgress>.99f && !immersive && immersiveProgress<.01f) ResizeHandle(Modifier.align(Alignment.CenterEnd).offset(x=(-visualPlayerWidth).dp),{delta->panelWidth=(panelWidth-delta).coerceIn(230f,420f)},{store.set("panelWidth",panelWidth.toString())})
+-            }
+-            if(miniProgress>.005f && !immersive) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(start=(left+leftGap+12).dp,end=(right+rightGap+12).dp,top=10.dp),contentAlignment=Alignment.Center) {
+-            Glass(haze,a,Modifier.widthIn(max=480.dp).fillMaxWidth().height(56.dp).graphicsLayer{alpha=miniProgress},28) {
+-                Row(Modifier.fillMaxSize().padding(horizontal=10.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+-                    Cover(state.art,Modifier.size(40.dp).clickable{expandPlayer()});Column(Modifier.weight(1f).clickable{expandPlayer()}){Text(state.title.ifBlank{"Nothing playing"},maxLines=1,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.SemiBold);Text(state.error?:if(state.buffering) "Buffering…" else state.artist,color=if(state.error!=null)scheme.error else secondary,maxLines=1,overflow=TextOverflow.Ellipsis,fontSize=12.sp)}
+-                    DesktopControl(if(state.playing)"pause" else "play",if(state.playing)"Pause" else "Play",{player.toggle()},state.path!=null,40)
+-                    DesktopControl("next","Next track",{player.next()},state.path!=null,40)
+-                    DesktopControl("↗","Expand player",{expandPlayer()},size=36)
+-                }
+-            }
+             }
+         }
+     }
+@@ -458,5 +470,5 @@ private fun timeText(s:Double):String {val n=s.takeIf{it.isFinite()&&it>=0}?.toL
+             Box(Modifier.matchParentSize().hazeBlur(input=input,style=panelStyle))
+             Box(Modifier.matchParentSize().clip(shape),propagateMinConstraints=false,content=content)
+         }
+-    } else Box(modifier.dropShadow(shape,Shadow(radius=GlassPolicy.SHADOW_RADIUS_DP.dp,color=Color.Black.copy(alpha=alpha),offset=DpOffset(0.dp,GlassPolicy.SHADOW_OFFSET_DP.dp))),propagateMinConstraints=true){Box(Modifier.matchParentSize().hazeGlass(input=input,style=style));Box(Modifier.matchParentSize().clip(shape),propagateMinConstraints=false,content=content)}
++    } else Box(modifier.dropShadow(shape,Shadow(radius=GlassPolicy.SHADOW_RADIUS_DP.dp,color=Color.Black.copy(alpha=alpha),offset=DpOffset(0.dp,GlassPolicy.SHADOW_OFFSET_DP.dp))),propagateMinConstraints=true){Box(Modifier.matchParentSize().clip(shape).hazeGlass(input=input,style=style));Box(Modifier.matchParentSize().clip(shape),propagateMinConstraints=false,content=content)}
+ }
+diff --git a/desktop/src/main/kotlin/com/prism/music/ui/theme/ShelfDensityPolicy.kt b/desktop/src/main/kotlin/com/prism/music/ui/theme/ShelfDensityPolicy.kt
+new file mode 100644
+index 0000000..d18e397
+--- /dev/null
++++ b/desktop/src/main/kotlin/com/prism/music/ui/theme/ShelfDensityPolicy.kt
+@@ -0,0 +1,37 @@
++package com.prism.music.ui.theme
++
++/** Portable, density-independent shelf geometry. Kept in each independent build root. */
++internal object ShelfDensityPolicy {
++    enum class Kind(val maxFull: Int, val minWidth: Float) {
++        SQUARE(6, 112f), ARTIST(7, 96f), WIDE(3, 196f), SONGS(3, 248f)
++    }
++    const val GAP = 12f
++    const val PEEK = .08f
++    const val SONG_ROWS = 4
++    data class Shelf(val full: Int, val width: Float, val peek: Float)
++
++    fun shelf(available: Float, kind: Kind, count: Int, fontScale: Float = 1f): Shelf {
++        val usable = available.takeIf { it.isFinite() }?.coerceAtLeast(1f) ?: 1f
++        val scale = fontScale.takeIf { it.isFinite() }?.coerceIn(1f, 2f) ?: 1f
++        val minimum = kind.minWidth * scale
++        val total = count.coerceAtLeast(1)
++        // Prefer fewer readable cards. With few entries, keep regular shelf sizes rather than enlarging a lone tile.
++        val capacity = (kind.maxFull downTo 1).firstOrNull { n ->
++            (usable - GAP * n) / (n + PEEK) >= minimum
++        } ?: 1
++        val full = minOf(capacity, total)
++        val overflow = total > full
++        val width = if (overflow) ((usable - GAP * full) / (full + PEEK)).coerceAtLeast(1f)
++            else ((usable - GAP * (capacity - 1)) / capacity).coerceAtLeast(1f)
++        // When even a single minimum-width item cannot fit, keep it completely visible.
++        if (full == 1 && width < minimum && overflow) return Shelf(1, usable, 0f)
++        return Shelf(full, width, if (overflow) PEEK else 0f)
++    }
++
++    fun grid(available: Float, kind: Kind, fontScale: Float = 1f, requested: Int = 0): Int {
++        val usable = available.takeIf { it.isFinite() }?.coerceAtLeast(1f) ?: 1f
++        val scale = fontScale.takeIf { it.isFinite() }?.coerceIn(1f, 2f) ?: 1f
++        val cap = if (requested > 0) minOf(kind.maxFull, requested) else kind.maxFull
++        return ((usable + GAP) / (kind.minWidth * scale + GAP)).toInt().coerceIn(1, cap)
++    }
++}
+diff --git a/desktop/tools/UnifiedDesktopWorkspaceRegression.kt b/desktop/tools/UnifiedDesktopWorkspaceRegression.kt
+new file mode 100644
+index 0000000..4f54e00
+--- /dev/null
++++ b/desktop/tools/UnifiedDesktopWorkspaceRegression.kt
+@@ -0,0 +1,20 @@
++import com.prism.desktop.LargePanePolicy as P
++import com.prism.music.ui.theme.ShelfDensityPolicy as S
++import kotlin.math.abs
++
++fun main() {
++    var checks = 0
++    fun verify(ok: Boolean) { check(ok); checks++ }
++    for (w in 360..2400 step 8) for (a in 0..10) for (p in 0..10) for (i in listOf(0f,.5f,1f)) {
++        val g=P.tabletShell(w.toFloat(),a/10f,p/10f,i)
++        verify(g.center >= 1f && g.center <= w)
++        verify(g.left >= 0f && g.playerShift >= 0f)
++        verify(g.player in 1f..w.toFloat())
++        verify(g.dock <= w)
++        if (i==1f) verify(abs(g.player-w)<.01f)
++        if (a==0) verify(g.playerShift==0f)
++        if (p==0) verify(g.playerShift==0f)
++    }
++    for (kind in S.Kind.values()) verify(S.shelf(1440f,kind,100).full==kind.maxFull)
++    println("PASS: $checks desktop geometry checks; not Windows UI validation")
++}

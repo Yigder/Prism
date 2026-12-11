@@ -978,16 +978,24 @@ internal fun SongSection(
                     )
                 },
             )
+            val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
+            val inset = com.prism.music.ui.theme.tabletContentInset(4.dp)
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val columnWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
+                com.prism.music.ui.theme.ShelfDensityPolicy.Kind.SONGS, (songs.size + 3) / 4, fontScale).width.dp else 330.dp
             LazyHorizontalGrid(
                 GridCells.Fixed(songs.size.coerceIn(1, 4)), Modifier.height(64.dp * songs.size.coerceIn(1, 4)),
                 state = grid,
-                contentPadding = PaddingValues(horizontal = 4.dp),
+                contentPadding = PaddingValues(horizontal = inset),
+                horizontalArrangement = Arrangement.spacedBy(if (tablet) 12.dp else 0.dp),
                 flingBehavior = if (snap) snapping else androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior(),
             ) {
                 items(songs.size) { i ->
                     // The song playing is marked, as in a playlist (#242: Quick picks never showed it).
-                    Box(Modifier.width(330.dp).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
+                    Box(Modifier.width(columnWidth).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
                 }
+            }
             }
         }
         SectionStyle.HERO -> HeroRow(songs.map { SongItem(it) }) { item -> start(indexOf(item)) }
@@ -1174,10 +1182,16 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
         if (item is SongItem || target == null) open(item)
         else com.prism.music.ui.components.playPlayable(c, context, target, item.title, shuffle = false)
     }
-    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    val tablet = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
+    val inset = com.prism.music.ui.theme.tabletContentInset(16.dp)
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val cardWidth = if (tablet) com.prism.music.ui.theme.ShelfDensityPolicy.shelf((maxWidth - inset * 2).value,
+        com.prism.music.ui.theme.ShelfDensityPolicy.Kind.WIDE, items.take(10).size, fontScale).width.dp else 300.dp
+    LazyRow(contentPadding = PaddingValues(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         items(items.take(10)) { item ->
             Box(
-                Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.shape(24.dp))
+                Modifier.width(cardWidth).aspectRatio(if (tablet) 16f / 9f else 1.25f).clip(ui.shape(24.dp))
                     .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
             ) {
                 Artwork(LocalContainer.current.covers.art(item), Modifier.fillMaxSize(), RoundedCornerShape(0.dp), size = 900)
@@ -1196,6 +1210,7 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
                 }
             }
         }
+    }
     }
 }
 

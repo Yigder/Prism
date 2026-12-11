@@ -30,4 +30,20 @@ internal object LargePanePolicy {
         if (wide) minOf(width * ratio, (height * .55f).coerceAtLeast(180f), 460f) else width * ratio
     fun heroRatio(width: Float, height: Float, ratio: Float, wide: Boolean): Float =
         if (wide) (heroHeight(width, height, ratio, true) / width.coerceAtLeast(1f)).coerceIn(.001f, ratio.coerceAtLeast(.001f)) else ratio
+    /** Transient leading pane plus trailing player peek; the player retains its full logical width. */
+    data class TabletShell(val left: Float, val leading: Float, val center: Float, val player: Float, val playerShift: Float, val dock: Float)
+    fun tabletShell(window: Float, settings: Float, player: Float, immersive: Float): TabletShell {
+        val w = window.coerceAtLeast(1f)
+        val a = settings.coerceIn(0f, 1f)
+        val p = player.coerceIn(0f, 1f)
+        val i = immersive.coerceIn(0f, 1f)
+        val dock = (w * .30f).coerceIn(240f, 440f).coerceAtMost(w)
+        val side = if (w < 680f) w * .80f else dock
+        val left = side * a
+        val leading = (side + 8f) * a
+        val shift = (dock - 52f).coerceAtLeast(0f) * a * p * (1f-i)
+        val trailing = ((dock + 8f) * p - shift).coerceAtLeast(0f) * (1f-i)
+        return TabletShell(left, leading, (w-leading-trailing).coerceAtLeast(1f), dock*(1f-i)+w*i, shift, dock)
+    }
+
 }

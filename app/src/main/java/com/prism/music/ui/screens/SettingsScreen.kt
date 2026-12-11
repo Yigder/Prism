@@ -194,13 +194,13 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     val nav = LocalNavigator.current
     val tabletWorkspace = LocalTabletSettingsWorkspace.current
     if (target != null) {
-        SettingsDestination(bottomPadding, target, showBack = !tabletWorkspace, onSearch = null)
+        SettingsDestination(bottomPadding, target, showBack = true, onSearch = null)
         return
     }
     // As a tab, the root is a root page and has nothing to go back to.
     val showBack = NavTab.SETTINGS !in LocalAppSettings.current.navTabs
     if (tabletWorkspace) {
-        SettingsRoot(bottomPadding, showBack = false, categoriesInSidebar = true) { page, group -> nav.go(Routes.settings(page.key, group)) }
+        SettingsRoot(bottomPadding, showBack = true, categoriesInSidebar = true) { page, group -> nav.go(Routes.settings(page.key, group)) }
         return
     }
     if (!com.prism.music.ui.theme.LocalWindowLayout.current.listDetail) {
