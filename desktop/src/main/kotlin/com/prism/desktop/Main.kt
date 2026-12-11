@@ -119,6 +119,7 @@ fun main() {
                     (windowState.position as? WindowPosition.Absolute)?.let { pos -> store.set("windowX",pos.x.value.toString());store.set("windowY",pos.y.value.toString()) }
                 }
             }
+            WindowsMediaControls(window, playback)
             val tray = remember(window) {
                 DesktopTray(playback, show = {
                     visible = true

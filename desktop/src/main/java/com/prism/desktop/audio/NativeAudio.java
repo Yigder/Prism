@@ -20,6 +20,10 @@ public final class NativeAudio {
             System.load(dll.toAbsolutePath().toString());
         } catch (IOException e) { throw new ExceptionInInitializerError(e); }
     }
+    public static native long mediaOpen(long hwnd);
+    public static native void mediaUpdate(long handle, String title, String artist, boolean playing, boolean active, boolean next, boolean previous);
+    public static native int mediaCommand(long handle);
+    public static native void mediaClose(long handle);
     public static native String[] devices();
     public static native long openSelected(String id);
     public static native boolean stopped(long handle);

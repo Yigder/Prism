@@ -62,6 +62,9 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
         if(s.error!=null || (!s.ready&&!s.buffering)) load(s.queue,s.index,if(s.duration>0&&s.position>=s.duration-.1)0.0 else s.position,true)
         else { wantPlaying=!wantPlaying; if(!wantPlaying) output?.pause(true); mutable.value=s.copy(playing=wantPlaying&&s.ready) }
     }}
+    fun requestPlaying(play: Boolean) = synchronized(lock) {
+        if (wantPlaying != play || (play && mutable.value.error != null)) toggle()
+    }
     fun next()=synchronized(lock){advance(1)}
     fun previous()=synchronized(lock){val s=mutable.value;if(s.position>3)load(s.queue,s.index,0.0,wantPlaying)else advance(-1)}
     fun seek(seconds:Double)=synchronized(lock){val s=mutable.value;if(s.path!=null&&seconds.isFinite())load(s.queue,s.index,seconds.coerceIn(0.0,s.duration.takeIf{it>0}?:seconds.coerceAtLeast(0.0)),wantPlaying)}
