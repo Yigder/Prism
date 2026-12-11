@@ -218,6 +218,17 @@ class UserLyricsStore(private val dir: File) {
         if (map.remove(songId) != null) persistLocked(map)
     }
 
+    /** Merge a portable backup without replacing lyrics edited on this device. */
+    fun mergeMissing(imported: Map<String, String>) = synchronized(lock) {
+        val current = loadLocked()
+        val merged = current.toMutableMap()
+        imported.forEach { (id, text) -> merged.putIfAbsent(id, text) }
+        if (merged.size != current.size) {
+            persistLocked(merged)
+            cache = merged
+        }
+    }
+
     fun all(): Map<String, String> = synchronized(lock) { loadLocked().toMap() }
 
     /** Clears the in-memory cache so the next read loads fresh from disk (e.g. after a restore). */
@@ -226,6 +237,16 @@ class UserLyricsStore(private val dir: File) {
     companion object {
         const val DIR = "user_lyrics"
         const val FILE_NAME = "synced.json"
+        const val BACKUP_ENTRY = "files/$DIR/$FILE_NAME"
+        const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
+
+        fun decodeBackup(text: String): Map<String, String> =
+            InnerTube.json.decodeFromString(MAP_SERIALIZER, text).also { values ->
+                require(values.all { (key, value) ->
+                    key.isNotBlank() && key.length <= 4096 && value.isNotBlank() && value.length <= 2_097_152
+                }) { "Invalid user lyrics in backup" }
+            }
+
         const val BAD_FILE_NAME = "$FILE_NAME.bad"
         private val MAP_SERIALIZER = MapSerializer(String.serializer(), String.serializer())
     }

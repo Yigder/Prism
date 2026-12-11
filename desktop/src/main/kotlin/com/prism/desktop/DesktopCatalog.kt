@@ -115,16 +115,12 @@ internal class DesktopCatalog(private val store: DesktopStore) {
             }
         }.getOrNull()
     }
-    suspend fun lyrics(key: String): DesktopLyrics = withContext(Dispatchers.IO) {
-        val song = song(key) ?: error("Online track metadata is unavailable")
-        val browse = music.next(song.id, queue = false).lyricsBrowseId ?: return@withContext DesktopLyrics(emptyList(), "No lyrics available for this track")
-        val synced = runCatching { music.syncedLyrics(browse) }.getOrNull()
-        if (!synced.isNullOrBlank()) {
-            val lines = DesktopLyrics.parse(synced)
-            if (lines.isNotEmpty()) return@withContext DesktopLyrics(lines, null)
-        }
-        DesktopLyrics(emptyList(), music.lyrics(browse) ?: "No lyrics available for this track")
-    }
+    private val lyricEngine by lazy { DesktopLyricsEngine(store,this,http,music) }
+    suspend fun lyrics(key:String,source:com.prism.music.data.prefs.LyricsSource?=null,force:Boolean=false)=lyricEngine.load(key,source,force)
+    suspend fun chooseLyrics(key:String,source:com.prism.music.data.prefs.LyricsSource?)=lyricEngine.choose(key,source)
+    suspend fun saveLyrics(key:String,text:String)=lyricEngine.save(key,text)
+    suspend fun deleteUserLyrics(key:String)=lyricEngine.deleteUser(key)
+    suspend fun searchLyricsAs(key:String,title:String,artist:String)=lyricEngine.setSearch(key,title,artist)
     companion object {
         fun isVideoId(id: String) = id.matches(Regex("[A-Za-z0-9_-]{11}"))
         fun isOnline(key: String) = key.startsWith("ytm:") && isVideoId(key.removePrefix("ytm:"))

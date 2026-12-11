@@ -17,6 +17,8 @@ internal class FfmpegDecoder(source: String, private val startSeconds: Double = 
     val duration: Double
     val title: String? get()=grabber.metadata["title"] ?: grabber.audioMetadata["title"]
     val artist: String? get()=grabber.metadata["artist"] ?: grabber.audioMetadata["artist"]
+    val lyrics: String? get() = (grabber.metadata.entries+grabber.audioMetadata.entries)
+        .firstOrNull{it.key.lowercase() in setOf("lyrics","lyric","unsyncedlyrics","syncedlyrics","uslt") && it.value.isNotBlank()}?.value
     private val rate=sampleRate
     init {
         try {

@@ -1,4 +1,5 @@
 plugins {
+    kotlin("multiplatform") version "2.4.21" apply false
     id("com.android.application") version "9.4.1" apply false
     // :baselineprofile (1.7.4): scripted journeys through Prism that write its baseline profile and time its frames.
     id("com.android.test") version "9.4.1" apply false

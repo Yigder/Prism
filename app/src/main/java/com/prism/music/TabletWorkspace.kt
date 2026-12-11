@@ -39,6 +39,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -106,7 +107,9 @@ internal fun TabletWorkspaceHeader(
 
 /** The player is measured at its stable full height. Only the outer visible window contracts;
  * this prevents invalid/negative intermediate constraints in the shared player internals. */
-internal fun Modifier.tabletPaneBounds(dockedWidth: Dp, dockProgress: Float, immersiveProgress: Float): Modifier = layout { measurable, constraints ->
+// The layer clips hit testing as well as drawing to the measured visible viewport,
+// even though the stable child is still measured at its full height.
+internal fun Modifier.tabletPaneBounds(dockedWidth: Dp, dockProgress: Float, immersiveProgress: Float): Modifier = clipToBounds().layout { measurable, constraints ->
     val maxW = constraints.maxWidth
     val maxH = constraints.maxHeight
     val w = (dockedWidth.roundToPx() + (maxW - dockedWidth.roundToPx()) * immersiveProgress.coerceIn(0f, 1f)).roundToInt().coerceIn(constraints.minWidth, maxW)
@@ -127,15 +130,18 @@ internal fun Modifier.tabletCapsuleClick(label: String, enabled: Boolean = true,
     else press.combinedClickable(interactionSource = source, indication = null, enabled = enabled, onClickLabel = label, onClick = onClick, onLongClick = onLongClick)
 }
 
-/** Single optical capsule. Its elastic selection lens is a sibling of the capsule, not another source. */
+/** One optical track: Search is its final equal-width cell and morphs in place. */
 @Composable
 internal fun TabletWorkspaceNavigation(
     tabs: List<Tab>, selected: String, reduced: Boolean,
-    searchActive: Boolean, searchFraction: Float, session: PrismSearchSession,
-    initialFocus: Boolean, initialVoice: Boolean, onActivated: () -> Unit,
-    onMenu: () -> Unit, onSelect: (String) -> Unit, onSearch: () -> Unit, onCloseSearch: () -> Unit,
+    searching: Boolean, searchActive: Boolean, searchFraction: Float, session: PrismSearchSession,
+    activationAllowed: Boolean, initialFocus: Boolean, initialVoice: Boolean, onActivated: () -> Unit,
+    onMenu: () -> Unit, onSelect: (String) -> Unit, onSearch: () -> Unit,
+    onOpenSearch: (Boolean) -> Unit, onCloseSearch: () -> Unit,
 ) {
     val main = tabs.filterNot { it.route == Routes.SEARCH }
+    val search = tabs.first { it.route == Routes.SEARCH }
+    val track = main + search
     val fraction = searchFraction.coerceIn(0f, 1f)
     val motion = if (reduced) snap<Float>() else spring<Float>(dampingRatio = .84f, stiffness = Spring.StiffnessMediumLow)
     val focusRequester = remember { FocusRequester() }
@@ -144,82 +150,102 @@ internal fun TabletWorkspaceNavigation(
     val context = LocalContext.current
     val voice = rememberVoiceSearch { session.query.value = it }
     LaunchedEffect(voice.message) { voice.message?.let { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_SHORT).show() } }
-    val readyForInput = fraction >= .65f
-    LaunchedEffect(searchActive, readyForInput, initialFocus, initialVoice) {
+    val routeReady = TabletSearchMorph.readyForRoute(fraction)
+    val inputReady = TabletSearchMorph.readyForInput(fraction)
+    val openSearch by rememberUpdatedState(onOpenSearch)
+    val activated by rememberUpdatedState(onActivated)
+    // First move the lens/field; then enter the existing Search destination and request IME.
+    // Pending activation is cancelled by Back/dismissal, not by IME visibility changes.
+    LaunchedEffect(searching, searchActive, routeReady, activationAllowed) {
+        if (searching && !searchActive && routeReady && activationAllowed) openSearch(false)
+    }
+    LaunchedEffect(searchActive, inputReady, initialFocus, initialVoice, activationAllowed) {
         if (!searchActive) {
             if (voice.listening) voice.toggle()
             session.focused.value = false
-        } else if (readyForInput && (initialFocus || initialVoice)) {
+        } else if (inputReady && activationAllowed && (initialFocus || initialVoice)) {
             withFrameNanos { }
             if (initialVoice) voice.toggle() else { runCatching { focusRequester.requestFocus() }; keyboard?.show() }
-            onActivated()
+            activated()
         }
     }
     fun submit() { session.submit(); focus.clearFocus(); keyboard?.hide() }
+    fun choose(route: String) { if (route == Routes.SEARCH) onSearch() else onSelect(route) }
+    val chooseCurrent by rememberUpdatedState<(String) -> Unit>({ choose(it) })
+    val enabled = !searching && TabletSearchMorph.closed(fraction)
+    val canDrag by rememberUpdatedState(enabled)
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val actualTarget = main.indexOfFirst { it.route == selected }.coerceAtLeast(0)
+    var pressed by remember { mutableStateOf(false) }
+    var dragging by remember { mutableStateOf(false) }
+    var point by remember { mutableFloatStateOf(actualTarget.toFloat()) }
+    val expansion by animateFloatAsState(if (pressed && enabled) 1f else 0f, motion, label = "tabletLensSwell")
+    val center by animateFloatAsState(if (pressed) point else actualTarget.toFloat(), if (dragging) snap() else motion, label = "tabletLensPosition")
+
     BoxWithConstraints(Modifier.fillMaxWidth().height(AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp).testTag(NAV_TABS_TAG)) {
         GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), adaptive = true) {}
         val menuW = 48.dp.coerceAtMost(maxWidth / 3)
-        val available = (maxWidth - menuW).coerceAtLeast(0.dp)
-        val closedSearch = 48.dp.coerceAtMost(available)
-        val searchW = lerp(closedSearch, available, fraction)
-        val mainW = (available - searchW).coerceAtLeast(0.dp)
         Row(Modifier.matchParentSize(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(menuW).fillMaxHeight().tabletCapsuleClick("Account and settings", onClick = onMenu), contentAlignment = Alignment.Center) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     repeat(3) { Box(Modifier.width(19.dp).height(2.dp).background(MaterialTheme.colorScheme.onSurface, CircleShape)) }
                 }
             }
-            if (main.isNotEmpty() && mainW > 1.dp) {
-                val actualTarget = main.indexOfFirst { it.route == selected }.coerceAtLeast(0)
-                var pressed by remember { mutableStateOf(false) }
-                var dragging by remember { mutableStateOf(false) }
-                var point by remember { mutableFloatStateOf(actualTarget.toFloat()) }
-                val enabled = fraction < .02f && !searchActive
-                val canDrag by rememberUpdatedState(enabled)
-                val select by rememberUpdatedState(onSelect)
-                val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                val expansion by animateFloatAsState(if (pressed && enabled) 1f else 0f, motion, label = "tabletLensSwell")
-                val center by animateFloatAsState(if (pressed) point else actualTarget.toFloat(), if (dragging) snap() else motion, label = "tabletLensPosition")
-                BoxWithConstraints(Modifier.width(mainW).fillMaxHeight()) {
-                    val cell = maxWidth / main.size
-                    if (cell >= 20.dp && fraction < .99f) {
-                        val w = PrismaLens.expandedWidth(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp.coerceAtMost(maxWidth)
-                        val h = PrismaLens.expandedHeight(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp
-                        val x = (cell * ((if (dragging) point else center) + .5f) - w / 2).coerceIn(0.dp, (maxWidth-w).coerceAtLeast(0.dp))
-                        Box(Modifier.align(Alignment.CenterStart).offset(x = x).wrapContentSize(Alignment.CenterStart, unbounded = true).size(w,h)) {
-                            GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), tint = Color.Transparent,
-                                adaptive = true, navigationLens = true, elevation = 0.dp, lensVisibility = 1f-fraction) {}
-                        }
+            BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
+                val available = maxWidth
+                val slots = TabletSearchMorph.slots(available.value, track.size, fraction)
+                val cell = slots.cell.dp
+                val mainW = slots.navigation.dp
+                val searchW = slots.search.dp
+                val lensVisibility = TabletSearchMorph.lensVisibility(fraction)
+                if (cell >= 20.dp && lensVisibility > .001f) {
+                    val normalW = PrismaLens.expandedWidth(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp.coerceAtMost(available)
+                    val h = PrismaLens.expandedHeight(cell.value, AdaptivePlayerPolicy.CAPSULE_HEIGHT, expansion).dp
+                    val index = TabletSearchMorph.lensIndex(if (dragging) point else center, track.lastIndex, fraction)
+                    val morph = TabletSearchMorph.field(fraction)
+                    val w = lerp(normalW, (searchW - 8.dp).coerceAtLeast(0.dp), morph).coerceAtMost(available)
+                    val trackCenter = cell * (index + .5f)
+                    val fieldCenter = mainW + searchW / 2
+                    val x = (lerp(trackCenter, fieldCenter, morph) - w / 2).coerceIn(0.dp, (available - w).coerceAtLeast(0.dp))
+                    Box(Modifier.align(Alignment.CenterStart).offset(x = x).wrapContentSize(Alignment.CenterStart, unbounded = true).size(w, h)) {
+                        GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(50), tint = Color.Transparent,
+                            adaptive = true, navigationLens = true, elevation = 0.dp, lensVisibility = lensVisibility) {}
                     }
-                    Row(Modifier.matchParentSize().pointerInput(main, rtl) {
-                        awaitEachGesture {
-                            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                            if (!canDrag) return@awaitEachGesture
-                            fun logical(x: Float) = if (rtl) size.width - x else x
-                            point = PrismaLens.target(PrismaLens.position(logical(down.position.x), size.width.toFloat(), main.size),main.size).toFloat()
-                            pressed = true
-                            var valid = true
-                            try {
-                                while (true) {
-                                    val event = awaitPointerEvent(PointerEventPass.Initial)
-                                    val ch = event.changes.firstOrNull { it.id == down.id } ?: break
-                                    if (!canDrag || event.changes.count { it.pressed } > 1) { valid = false; break }
-                                    val dx = ch.position.x - down.position.x
-                                    val dy = ch.position.y - down.position.y
-                                    if (!dragging && abs(dy) > viewConfiguration.touchSlop && abs(dy) > abs(dx)) { valid = false; break }
-                                    if (!dragging && abs(dx) > viewConfiguration.touchSlop && abs(dx) > abs(dy)) dragging = true
-                                    if (dragging) { point = PrismaLens.position(logical(ch.position.x),size.width.toFloat(),main.size); ch.consume() }
-                                    if (!ch.pressed) {
-                                        if (valid && dragging) select(main[PrismaLens.target(point,main.size)].route)
-                                        break
-                                    }
+                }
+                // Pointer detector exists only in the closed track. During search it cannot compete
+                // with field selection, IME interaction, or the neighbouring browsing/player pane.
+                val lensGesture = if (enabled) Modifier.pointerInput(track, rtl) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        if (!canDrag) return@awaitEachGesture
+                        fun logical(x: Float) = if (rtl) size.width - x else x
+                        point = PrismaLens.target(PrismaLens.position(logical(down.position.x), size.width.toFloat(), track.size), track.size).toFloat()
+                        pressed = true
+                        var valid = true
+                        try {
+                            while (true) {
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                val ch = event.changes.firstOrNull { it.id == down.id } ?: break
+                                if (!canDrag || event.changes.count { it.pressed } > 1) { valid = false; break }
+                                val dx = ch.position.x - down.position.x
+                                val dy = ch.position.y - down.position.y
+                                if (!dragging && abs(dy) > viewConfiguration.touchSlop && abs(dy) > abs(dx)) { valid = false; break }
+                                if (!dragging && abs(dx) > viewConfiguration.touchSlop && abs(dx) > abs(dy)) dragging = true
+                                if (dragging) { point = PrismaLens.position(logical(ch.position.x), size.width.toFloat(), track.size); ch.consume() }
+                                if (!ch.pressed) {
+                                    if (valid && dragging) chooseCurrent(track[PrismaLens.target(point, track.size)].route)
+                                    break
                                 }
-                            } finally { pressed = false; dragging = false }
-                        }
-                    }, verticalAlignment = Alignment.CenterVertically) {
+                            }
+                        } finally { pressed = false; dragging = false }
+                    }
+                } else Modifier
+                Row(Modifier.matchParentSize().then(lensGesture), verticalAlignment = Alignment.CenterVertically) {
+                    if (mainW > 1.dp) Row(Modifier.width(mainW).fillMaxHeight().clipToBounds()
+                        .graphicsLayer { alpha = TabletSearchMorph.navigationAlpha(fraction) }, verticalAlignment = Alignment.CenterVertically) {
                         main.forEachIndexed { index, tab ->
-                            val active = if (pressed && enabled) index == PrismaLens.target(point, main.size) else index == actualTarget
-                            Box(Modifier.weight(1f).fillMaxHeight().tabletCapsuleClick(tab.label, enabled = enabled) { onSelect(tab.route) }, contentAlignment = Alignment.Center) {
+                            val active = if (pressed && enabled) index == PrismaLens.target(point, track.size) else index == actualTarget && fraction < .30f
+                            Box(Modifier.weight(1f).fillMaxHeight().tabletCapsuleClick(tab.label, enabled = enabled) { choose(tab.route) }, contentAlignment = Alignment.Center) {
                                 val ink = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Icon(if (active) tab.selectedIcon else tab.icon, contentDescription = null, modifier = Modifier.size(23.dp), tint = ink)
@@ -229,32 +255,59 @@ internal fun TabletWorkspaceNavigation(
                             }
                         }
                     }
-                }
-            }
-            Row(Modifier.width(searchW).fillMaxHeight().clipToBounds(), verticalAlignment = Alignment.CenterVertically) {
-                if (searchActive && searchW >= 120.dp) {
-                    Icon(PrismIcons.Search, null, Modifier.padding(start = 8.dp).size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.weight(1f)) {
-                        if (session.query.value.isEmpty()) Text(if (voice.listening) "Listening…" else "Search music", maxLines = 1,
-                            overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        BasicTextField(value = session.query.value, onValueChange = { session.query.value = it }, singleLine = true,
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                            keyboardActions = KeyboardActions(onSearch = { submit() }),
-                            modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { session.focused.value = it.isFocused })
+                    Box(Modifier.width(searchW).fillMaxHeight().clipToBounds()) {
+                        val fieldAlpha = TabletSearchMorph.fieldAlpha(fraction)
+                        if (fieldAlpha > .001f && searchW >= 96.dp) {
+                            Row(Modifier.matchParentSize().graphicsLayer { alpha = fieldAlpha }, verticalAlignment = Alignment.CenterVertically) {
+                                Spacer(Modifier.width(36.dp))
+                                Box(Modifier.weight(1f)) {
+                                    if (session.query.value.isEmpty()) Text(if (voice.listening) "Listening…" else "Search music", maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    BasicTextField(value = session.query.value, onValueChange = { session.query.value = it }, singleLine = true,
+                                        enabled = searchActive && activationAllowed,
+                                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                                        keyboardActions = KeyboardActions(onSearch = { submit() }),
+                                        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { session.focused.value = it.isFocused })
+                                }
+                                if (searchW >= 210.dp && session.query.value.isNotEmpty()) Box(Modifier.size(40.dp).tabletCapsuleClick("Clear search", enabled = searchActive) { session.query.value = "" }, contentAlignment = Alignment.Center) {
+                                    Icon(PrismIcons.Close, "Clear search", Modifier.size(18.dp))
+                                }
+                                if (searchW >= 250.dp) Box(Modifier.size(42.dp).tabletCapsuleClick(if (voice.listening) "Cancel voice search" else "Voice search", enabled = searchActive) { focus.clearFocus(); keyboard?.hide(); voice.toggle() }, contentAlignment = Alignment.Center) {
+                                    Icon(if (voice.listening) PrismIcons.Close else PrismIcons.Mic, if (voice.listening) "Cancel voice search" else "Voice search", Modifier.size(20.dp))
+                                }
+                                Box(Modifier.width(48.dp.coerceAtMost(searchW)).fillMaxHeight().testTag("prism:tablet-close-search")
+                                    .tabletCapsuleClick("Close search", enabled = searching) { if (voice.listening) voice.toggle(); onCloseSearch() }, contentAlignment = Alignment.Center) {
+                                    Icon(PrismIcons.Close, "Close search", Modifier.size(23.dp))
+                                }
+                            }
+                        }
+                        val itemAlpha = TabletSearchMorph.searchItemAlpha(fraction)
+                        val itemSelected = if (pressed && enabled) PrismaLens.target(point, track.size) == track.lastIndex else searching
+                        val ink = if (itemSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                        if (itemAlpha > .001f) {
+                            Box(Modifier.align(Alignment.CenterEnd).width(cell.coerceAtMost(searchW)).fillMaxHeight()
+                                .graphicsLayer { alpha = itemAlpha }.testTag("prism:tablet-search-tab")
+                                .tabletCapsuleClick(search.label, enabled = enabled || searching && !searchActive) {
+                                    if (searching) onCloseSearch() else onSearch()
+                                }, contentAlignment = Alignment.Center) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Spacer(Modifier.size(23.dp))
+                                    if (cell >= 42.dp) Text(search.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.labelSmall, color = ink)
+                                }
+                            }
+                        }
+                        // One moving icon, rather than a second copy in the expanded field.
+                        val iconMotion = ((fraction - .30f) / .38f).coerceIn(0f, 1f)
+                        val iconSize = lerp(23.dp, 20.dp, iconMotion)
+                        val itemCenter = searchW - cell.coerceAtMost(searchW) / 2
+                        val iconX = lerp((itemCenter - 23.dp / 2).coerceAtLeast(0.dp), 8.dp, iconMotion)
+                        val iconY = lerp(if (cell >= 42.dp) (-8).dp else 0.dp, 0.dp, iconMotion)
+                        Icon(if (itemSelected && iconMotion < .5f) search.selectedIcon else search.icon, null,
+                            Modifier.align(Alignment.CenterStart).offset(x = iconX, y = iconY).size(iconSize),
+                            tint = androidx.compose.ui.graphics.lerp(ink, MaterialTheme.colorScheme.onSurface, iconMotion))
                     }
-                    if (searchW >= 210.dp && session.query.value.isNotEmpty()) Box(Modifier.size(40.dp).tabletCapsuleClick("Clear search") { session.query.value = "" }, contentAlignment = Alignment.Center) {
-                        Icon(PrismIcons.Close, "Clear search", Modifier.size(18.dp))
-                    }
-                    if (searchW >= 250.dp) Box(Modifier.size(42.dp).tabletCapsuleClick(if (voice.listening) "Cancel voice search" else "Voice search") { focus.clearFocus(); keyboard?.hide(); voice.toggle() }, contentAlignment = Alignment.Center) {
-                        Icon(if (voice.listening) PrismIcons.Close else PrismIcons.Mic, if (voice.listening) "Cancel voice search" else "Voice search", Modifier.size(20.dp))
-                    }
-                } else Spacer(Modifier.weight(1f))
-                Box(Modifier.width(closedSearch).fillMaxHeight().tabletCapsuleClick(if (searchActive) "Close search" else "Search") {
-                    if (searchActive) { if (voice.listening) voice.toggle(); onCloseSearch() } else onSearch()
-                }, contentAlignment = Alignment.Center) {
-                    Icon(if (searchActive) PrismIcons.Close else PrismIcons.Search, if (searchActive) "Close search" else "Search", Modifier.size(23.dp))
                 }
             }
         }

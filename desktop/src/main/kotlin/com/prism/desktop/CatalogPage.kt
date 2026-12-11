@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -325,21 +327,77 @@ internal object DesktopArtworkTone {
     Box(modifier.clip(if(round) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center) { image?.let { Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop) } ?: Text("♫",fontSize=25.sp,color=MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
-@Composable internal fun LyricsPanel(catalog:DesktopCatalog,key:String?,position:Double,seek:(Double)->Unit) {
+@Composable internal fun LyricsPanel(catalog:DesktopCatalog,key:String?,position:Double,seek:(Double)->Unit,reduced:Boolean=false) {
+    val scope=rememberCoroutineScope()
     var lyrics by remember(key) { mutableStateOf<DesktopLyrics?>(null) }
     var error by remember(key) { mutableStateOf<String?>(null) }
-    LaunchedEffect(key) {
-        if(key==null || !DesktopCatalog.isOnline(key)) { error="Online lyrics are available for supported YouTube Music tracks"; return@LaunchedEffect }
-        try { lyrics=catalog.lyrics(key) } catch(e:CancellationException) { throw e } catch(e:Exception) { error="Lyrics unavailable (${e.javaClass.simpleName})" }
+    var reload by remember(key) { mutableIntStateOf(0) }
+    var source by remember(key){mutableStateOf<com.prism.music.data.prefs.LyricsSource?>(null)}
+    var sourcesOpen by remember{mutableStateOf(false)}
+    var editing by remember(key){mutableStateOf(false)}
+    var searchAs by remember(key){mutableStateOf(false)}
+    var syncOpen by remember(key){mutableStateOf(false)}
+    var sync by remember(key){mutableStateOf<com.prism.music.data.lyrics.LyricsSyncSession?>(null)}
+    var editor by remember(key){mutableStateOf("")}
+    var title by remember(key){mutableStateOf("")};var artist by remember(key){mutableStateOf("")}
+    var busy by remember(key){mutableStateOf(false)}
+    var force by remember(key){mutableStateOf(false)}
+    var romanize by remember(key){mutableStateOf(false)}
+    fun roman(text:String):String {
+        if(!romanize)return text
+        return com.prism.music.data.lyrics.roman.Greek.romanize(com.prism.music.data.lyrics.roman.Cyrillic.romanize(com.prism.music.data.lyrics.roman.Hangul.romanize(text)))
     }
-    val data=lyrics
-    if(error!=null) Text(error.orEmpty(),color=MaterialTheme.colorScheme.onSurfaceVariant)
-    else if(data==null) CircularProgressIndicator()
-    else if(data.lines.isEmpty()) Text(data.plain.orEmpty())
-    else {
-        val list=rememberLazyListState()
-        val active=data.indexAt((position*1000).toLong())
-        LaunchedEffect(active) { if(active>=0) list.animateScrollToItem((active-1).coerceAtLeast(0)) }
-        LazyColumn(state=list,verticalArrangement=Arrangement.spacedBy(14.dp)) { itemsIndexed(data.lines) { i,line -> Text(line.text,Modifier.fillMaxWidth().clickable { seek(line.ms/1000.0) },fontSize=18.sp,fontWeight=FontWeight.SemiBold,color=if(i==active)MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant) } }
+    fun update(action:suspend(String)->Unit){val k=key?:return;if(busy)return;busy=true;scope.launch{try{action(k)}catch(e:CancellationException){throw e}catch(e:Exception){error="Lyrics operation failed (${e.javaClass.simpleName})"}finally{busy=false}}}
+    LaunchedEffect(key,reload,source) {
+        if(key==null) { error="Play a track to see its lyrics";return@LaunchedEffect }
+        error=null;lyrics=null
+        try { lyrics=catalog.lyrics(key,source,force) } catch(e:CancellationException) { throw e } catch(e:Exception) { error="Lyrics unavailable (${e.javaClass.simpleName})" } finally{force=false}
     }
+    Column(Modifier.fillMaxSize()) {
+        if(key!=null)Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+            Text(lyrics?.source?.label?:"Lyrics",Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
+            Box{DesktopControl("Â·Â·Â·","Lyrics options",{sourcesOpen=true},size=34);DropdownMenu(sourcesOpen,{sourcesOpen=false}){
+                DropdownMenuItem(text={Text("Automatic source")},onClick={sourcesOpen=false;update{catalog.chooseLyrics(it,null);source=null;reload++}})
+                com.prism.music.data.prefs.LyricsSource.entries.forEach{src->DropdownMenuItem(text={Text(src.label)},onClick={sourcesOpen=false;update{catalog.chooseLyrics(it,src);source=src;reload++}})}
+                DropdownMenuItem(text={Text("Refresh selected lyrics")},onClick={sourcesOpen=false;force=true;reload++})
+                DropdownMenuItem(text={Text("Search as different title / artist")},onClick={sourcesOpen=false;searchAs=true})
+                DropdownMenuItem(text={Text("Edit or paste your lyrics")},onClick={sourcesOpen=false;editor=lyrics?.plain?:lyrics?.lines?.filterNot{it.gap}?.joinToString("\n"){it.text}.orEmpty();editing=true})
+                DropdownMenuItem(text={Text("Sync lines to playback")},onClick={sourcesOpen=false;val text=lyrics?.plain?:lyrics?.lines?.filterNot{it.gap}?.joinToString("\n"){it.text}.orEmpty();if(text.isNotBlank()){sync=com.prism.music.data.lyrics.LyricsSyncSession.fromPlainText(text);syncOpen=true}},enabled=lyrics!=null)
+                DropdownMenuItem(text={Text(if(romanize)"Original script" else "Romanize Korean, Cyrillic and Greek")},onClick={sourcesOpen=false;romanize=!romanize})
+                DropdownMenuItem(text={Text("Remove your saved lyrics")},onClick={sourcesOpen=false;update{catalog.deleteUserLyrics(it);source=null;reload++}})
+            }}
+        }
+        val data=lyrics
+        if(error!=null)Column{Text(error.orEmpty(),color=MaterialTheme.colorScheme.onSurfaceVariant);if(key!=null)TextButton(onClick={reload++}){Text("Retry")}}
+        else if(data==null)CircularProgressIndicator()
+        else if(data.lines.isEmpty())Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){Text(roman(data.plain.orEmpty()),fontSize=18.sp)}
+        else {
+            val list=rememberLazyListState()
+            val ms=(position*1000).toLong();val active=data.indexAt(ms)
+            val ink=MaterialTheme.colorScheme.onSurface;val inactive=MaterialTheme.colorScheme.onSurfaceVariant
+            LaunchedEffect(active,reduced){if(active>=0){val target=(active-1).coerceAtLeast(0);if(reduced)list.scrollToItem(target)else list.animateScrollToItem(target)}}
+            LazyColumn(state=list,verticalArrangement=Arrangement.spacedBy(14.dp),modifier=Modifier.weight(1f)) {itemsIndexed(data.lines){i,line->
+                val highlight by androidx.compose.animation.animateColorAsState(if(i==active)ink else inactive,if(reduced)androidx.compose.animation.core.snap()else tween(180),label="lyric line ink")
+                fun styled(words:List<com.prism.music.data.lyrics.LyricWord>)=androidx.compose.ui.text.buildAnnotatedString {
+                    words.forEach{w->val fraction=if(w.endMs<=w.startMs)if(ms>=w.startMs)1f else 0f else ((ms-w.startMs).toFloat()/(w.endMs-w.startMs)).coerceIn(0f,1f)
+                        pushStyle(androidx.compose.ui.text.SpanStyle(color=lerp(inactive,ink,fraction)));append(roman(w.text));pop()}
+                }
+                val content=if(i==active&&line.words.isNotEmpty()&&!line.gap)styled(line.words)else androidx.compose.ui.text.AnnotatedString(if(line.gap)"â€¢â€¢â€¢"else roman(line.text))
+                val align=if(line.alignEnd)androidx.compose.ui.text.style.TextAlign.End else androidx.compose.ui.text.style.TextAlign.Start
+                Column(Modifier.fillMaxWidth().clickable{seek(line.ms/1000.0)}){
+                    Text(content,Modifier.fillMaxWidth(),fontSize=18.sp,fontWeight=FontWeight.SemiBold,color=highlight,textAlign=align)
+                    if(line.background.isNotEmpty())Text(if(i==active)styled(line.background)else androidx.compose.ui.text.AnnotatedString(roman(line.background.joinToString(""){it.text})),Modifier.fillMaxWidth(),fontSize=13.sp,color=highlight,textAlign=align)
+                }
+            }}
+        }
+    }
+    if(editing)AlertDialog(onDismissRequest={if(!busy)editing=false},title={Text("Your lyrics")},text={OutlinedTextField(editor,{editor=it},modifier=Modifier.fillMaxWidth().heightIn(min=160.dp,max=320.dp),label={Text("Plain, LRC or TTML lyrics")})},confirmButton={TextButton(onClick={update{lyrics=catalog.saveLyrics(it,editor);source=com.prism.music.data.prefs.LyricsSource.USER;editing=false;reload++}},enabled=editor.isNotBlank()&&!busy){Text("Save")}},dismissButton={TextButton(onClick={editing=false},enabled=!busy){Text("Cancel")}})
+    if(searchAs)AlertDialog(onDismissRequest={searchAs=false},title={Text("Search lyrics as")},text={Column{OutlinedTextField(title,{title=it},label={Text("Title (blank resets)")},singleLine=true);OutlinedTextField(artist,{artist=it},label={Text("Artist")},singleLine=true)}},confirmButton={TextButton(onClick={update{catalog.searchLyricsAs(it,title,artist);force=true;reload++;searchAs=false}}){Text("Search")}},dismissButton={TextButton(onClick={searchAs=false}){Text("Cancel")}})
+    if(syncOpen)sync?.let{session->AlertDialog(onDismissRequest={syncOpen=false},title={Text("Sync lyrics")},text={Column(Modifier.fillMaxWidth()){
+        Text("At each sung line, stamp the current playback position.")
+        Text("${session.cursor.coerceAtMost(session.lines.size)} / ${session.lines.size}")
+        Text(session.lines.getOrNull(session.cursor)?.text?:"All lines stamped")
+        Row{TextButton(onClick={sync=session.tap((position*1000).toLong())},enabled=session.cursor<session.lines.size){Text("Stamp")};TextButton(onClick={sync=session.undo()}){Text("Undo")}}
+        Row{TextButton(onClick={sync=session.nudgeAll(-100)}){Text("âˆ’100 ms")};TextButton(onClick={sync=session.nudgeAll(100)}){Text("+100 ms")}}
+    }},confirmButton={TextButton(onClick={update{lyrics=catalog.saveLyrics(it,session.toLrc());source=com.prism.music.data.prefs.LyricsSource.USER;syncOpen=false;reload++}},enabled=session.lines.any{it.timeMs!=null}&&!busy){Text("Save sync")}},dismissButton={TextButton(onClick={syncOpen=false}){Text("Cancel")}})}
 }

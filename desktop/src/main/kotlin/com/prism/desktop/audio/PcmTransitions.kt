@@ -47,6 +47,17 @@ internal fun mixEqualPower(outgoing: FloatArray, incoming: FloatArray, frames: I
         for (channel in 0..1) { val i = frame * 2 + channel; outgoing[i] = (outgoing[i] * a + incoming[i] * b).coerceIn(-1f, 1f) }
     }
 }
+/** Reuses the original Prism gain curves. The producer, not the realtime callback, mixes PCM. */
+internal fun mixCrossfade(outgoing: FloatArray,incoming: FloatArray,frames:Int,offset:Long,total:Long,curve:com.prism.music.data.prefs.CrossfadeCurve) {
+    if(curve==com.prism.music.data.prefs.CrossfadeCurve.EQUAL_POWER){mixEqualPower(outgoing,incoming,frames,offset,total);return}
+    require(frames in 0..minOf(outgoing.size,incoming.size)/2 && offset>=0 && total>0 && offset+frames<=total)
+    for(frame in 0 until frames){
+        val p=if(total==1L)1f else ((offset+frame).toDouble()/(total-1)).toFloat()
+        val (b,a)=curve.gains(p)
+        val i=frame*2;outgoing[i]=(outgoing[i]*a+incoming[i]*b).coerceIn(-1f,1f)
+        outgoing[i+1]=(outgoing[i+1]*a+incoming[i+1]*b).coerceIn(-1f,1f)
+    }
+}
 /** Convert the consumed output-frame clock into source seconds, independent of prebuffered frames. */
 internal fun sourcePosition(start: Double, frame: Long, boundary: Long, rate: Double, duration: Double, sampleRate: Int = 48000): Double {
     val seconds = start + (frame - boundary).coerceAtLeast(0L) * rate / sampleRate

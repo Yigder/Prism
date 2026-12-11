@@ -709,7 +709,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val dockFraction = com.prism.music.ui.theme.LargePanePolicy.dockFraction(window.widthDp.toFloat(), railInset.value, tabletPanelWidth.value)
         val tabletPanelInset = if (tabletLayout) cutoutEnd + (if (tabletPortrait) 0.dp else sliding.trailing.dp) else if (useRail) tabletPanelWidth * tabletPanelProgress * dockFraction else 0.dp
         // Header reserves the SAME right slot in both presentations; browsing alone reflows.
-        val tabletPreview = tabletLayout && tabletAccountOpen && !playerOpen
+        val tabletPreview = tabletLayout && tabletPortrait && tabletAccountOpen && !playerOpen
         val tabletChromeShift = if (tabletPortrait) accountWidth * accountProgress else sliding.leading.dp
         val tabletChromeStart = cutoutStart + if (tabletDockedLogical || tabletPortrait) 0.dp else sliding.leading.dp
         val tabletHeaderWidth = (window.widthDp.dp - tabletChromeStart - cutoutEnd - 32.dp).coerceAtLeast(0.dp)
@@ -731,8 +731,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val searchBack = remember { androidx.compose.animation.core.Animatable(1f) }
         var searchTracking by remember { mutableStateOf(false) }
         var searchRouteExit by remember { mutableStateOf<androidx.compose.runtime.State<Float>?>(null) }
-        val searchProgress = remember(searchAnimated, searchBack) { derivedStateOf {
-            if (searchTracking) searchBack.value else searchRouteExit?.value ?: searchAnimated.value
+        val searchProgress = remember(searchAnimated, searchBack, tabletLayout) { derivedStateOf {
+            if (searchTracking) searchBack.value else if (tabletLayout) searchAnimated.value else searchRouteExit?.value ?: searchAnimated.value
         } }
         val miniProgress = animateFloatAsState(if (chromeSong) 1f else 0f, chromeMotion, label = "chromeMini")
         // Same motion and geometry as the visible chrome. Read the animated values only in the consuming page.
@@ -765,7 +765,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             searchVoice = false; searchFocus = false
             if (searchActive) navController.popBackStack()
         }
-        androidx.activity.compose.PredictiveBackHandler(searchExpanded && !searchActive && !playerOpen && !keyboardVisible) { events ->
+        androidx.activity.compose.PredictiveBackHandler(!tabletLayout && searchExpanded && !searchActive && !playerOpen && !keyboardVisible) { events ->
             searchBack.snapTo(searchAnimated.value)
             val startProgress = searchBack.value
             searchTracking = true
@@ -847,6 +847,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val selectTab: (String) -> Unit = select@{ r ->
             if (r == Routes.SEARCH) {
                 if (searchActive) com.prism.music.ui.screens.SearchTabRetap.trigger()
+                else if (tabletLayout) { searchExpanded = !searchExpanded }
                 else if (useRail) activateSearch(false)
                 else if (searchExpanded) closeSearch() else searchExpanded = true
                 return@select
@@ -898,7 +899,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             // While the full player is open it covers everything else, so TalkBack shouldn't reach the screen, tabs and
             // mini player under it (they're only drawn, not hidden, to keep the player's slide smooth).
             val covered = playerOpen && song != null
-            val underPlayer = Modifier.coveredByPlayer(covered)
+            val underPlayer = Modifier.coveredByPlayer(covered && (!tabletLayout || tabletPortrait || immersiveProgress >= .98f))
             // "Hide it on the player" (Reddit, 1.7.9.1): the status bar goes as the player opens and comes back as it closes.
             LaunchedEffect(covered, settings.hideStatusBarPlayer) {
                 val bars = com.prism.music.ui.components.SystemBars
@@ -1204,11 +1205,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                 showMini = tabletShowMini && !selection.selecting && !playerOpen && !keyboardVisible,
                                 nav = {
                                     TabletWorkspaceNavigation(tabs, activePrimary.route, settings.reduceMotion,
-                                        searchActive = searchActive, searchFraction = searchProgress.value, session = searchSession,
-                                        initialFocus = searchFocus, initialVoice = searchVoice,
+                                        searching = searchChrome, searchActive = searchActive, searchFraction = searchProgress.value, session = searchSession,
+                                        activationAllowed = !searchTracking, initialFocus = searchFocus, initialVoice = searchVoice,
                                         onActivated = { searchFocus = false; searchVoice = false },
                                         onMenu = { if (tabletAccountOpen) closeTabletAccount() else openTabletAccount() },
-                                        onSelect = selectTab, onSearch = { activateSearch(false) }, onCloseSearch = closeSearch)
+                                        onSelect = selectTab, onSearch = { if (searchChrome) closeSearch() else searchExpanded = true },
+                                        onOpenSearch = { voice -> if (!searchTracking) activateSearch(voice) }, onCloseSearch = closeSearch)
                                 }, mini = {
                                     MiniPlayer(Modifier.fillMaxWidth(), chromeHeight = com.prism.music.ui.theme.AdaptivePlayerPolicy.CAPSULE_HEIGHT.dp, tabletDock = true, tabletCompressed = tabletAccountOpen, tabletCompression = accountProgress) {
                                         tabletHandleGeneration++; tabletHandleJob?.cancel(); tabletHandleProgress = null
@@ -1245,7 +1247,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     }
                     if (inSession && route != Routes.TOGETHER && !playerOpen) TogetherPill(together,
                         Modifier.align(Alignment.BottomCenter).padding(start = railInset, end = tabletPanelInset).navigationBarsPadding().padding(bottom = tabletBottomRoom + 8.dp)) { navigator.go(Routes.TOGETHER) }
-                    androidx.activity.compose.BackHandler(tabletAccountOpen && !playerOpen && !keyboardVisible) {
+                    androidx.activity.compose.BackHandler(tabletAccountOpen && !playerOpen && !keyboardVisible && !searchChrome) {
                         if (tabletSettingsNav.previousBackStackEntry == null || !tabletSettingsNav.popBackStack()) closeTabletAccount()
                     }
                     androidx.activity.compose.PredictiveBackHandler(playerOpen && song != null && tabletHandleProgress == null) { events ->
@@ -1413,7 +1415,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     }
                 }
                 AnimatedVisibility(
-                    (playerOpen || (tabletLayout && (if (tabletPortrait) immersiveProgress > .025f else tabletDockedLogical || rightProgress > .025f || immersiveProgress > .025f))) && song != null,
+                    (playerOpen || (tabletLayout && (if (tabletPortrait) immersiveProgress > .025f else rightProgress > .005f || immersiveProgress > .025f))) && song != null,
                     modifier = if (tabletLayout) Modifier.align(Alignment.BottomEnd)
                         .padding(end = (cutoutEnd + 8.dp) * (1f-immersiveProgress),
                             top = tabletPaneTop * (1f-immersiveProgress),
@@ -1479,6 +1481,28 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             }
                         } else NowPlayingScreen { playerOpen = false }
                     }
+                }
+                // Register after the adjacent panes so their internal Back handlers cannot steal Search's Back.
+                // The platform IME handles Back first while visible; dismissing it does not close the route.
+                androidx.activity.compose.PredictiveBackHandler(tabletLayout && searchChrome && !playerOpen && !keyboardVisible) { events ->
+                    searchBack.snapTo(searchAnimated.value.coerceIn(0f, 1f))
+                    val startProgress = searchBack.value
+                    searchTracking = true
+                    val settle = if (settings.reduceMotion) snap<Float>() else spring<Float>(dampingRatio = .84f, stiffness = Spring.StiffnessMediumLow)
+                    try {
+                        events.collect { event -> if (!settings.reduceMotion) searchBack.snapTo(startProgress * (1f - event.progress.coerceIn(0f, 1f))) }
+                        closeSearch()
+                        searchBack.animateTo(0f, settle)
+                        // Avoid handing back to the ordinary spring until it also reaches the endpoint.
+                        kotlinx.coroutines.withTimeoutOrNull(700) {
+                            while (searchAnimated.value > .015f) androidx.compose.runtime.withFrameNanos { }
+                        }
+                    } catch (cancel: kotlinx.coroutines.CancellationException) {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                            searchBack.animateTo(searchAnimated.value.coerceIn(0f, 1f), settle)
+                        }
+                        throw cancel
+                    } finally { searchTracking = false }
                 }
                 com.prism.music.ui.player.CoverFlightLayer(song?.let { com.prism.music.data.PlaylistCovers.artOf(it) })
                 com.prism.music.ui.player.CreditFlightLayer(song)

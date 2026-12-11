@@ -2,11 +2,12 @@ package com.prism.desktop.audio
 
 /** One independent decoder/DSP/tempo stream. Ownership transfers from the preloader to the output producer. */
 internal class TrackPcm(val key: String, val start: Double, val rate: Double, val pitch: Int,
-                        source: String, settings: DspSettings) : AutoCloseable {
-    private val decoder = FfmpegDecoder(source, start)
-    val duration = decoder.duration
-    val title get() = decoder.title
-    val artist get() = decoder.artist
+                        source: String?, settings: DspSettings, stems: DesktopStemPair? = null, private val vocalLevel: () -> Float = {1f}) : AutoCloseable {
+    private val stemReader=stems?.open(start,vocalLevel())
+    private val decoder=if(stemReader==null)FfmpegDecoder(requireNotNull(source),start)else null
+    val duration=stemReader?.duration ?: requireNotNull(decoder).duration
+    val title=stems?.title ?: decoder?.title
+    val artist=stems?.artist ?: decoder?.artist
     private val raw = FloatArray(FfmpegDecoder.MAX_FRAMES * 2)
     private val changed = FloatArray(4096 * 2)
     private val chain: PrismDspChain
@@ -15,7 +16,7 @@ internal class TrackPcm(val key: String, val start: Double, val rate: Double, va
         try {
             chain = PrismDspChain(key, start, settings)
             effect = if (rate == 1.0 && pitch == 0) null else SonicProcessor(rate, pitch)
-        } catch (t: Throwable) { decoder.close(); throw t }
+        } catch (t: Throwable) { decoder?.close();stemReader?.close();throw t }
     }
     private var inputEnded = false
     private var pending = raw
@@ -62,12 +63,12 @@ internal class TrackPcm(val key: String, val start: Double, val rate: Double, va
                 if (n > 0) { pending = changed; until = n; return true }
             }
             if (inputEnded) return false
-            val n = decoder.read(raw)
+            val n = stemReader?.read(raw,vocalLevel()) ?: requireNotNull(decoder).read(raw)
             if (n == 0) { inputEnded = true; effect?.drain(); continue }
             chain.process(raw, n, settings)
             if (effect == null) { pending = raw; until = n; return true }
             effect.queue(raw, n)
         }
     }
-    override fun close() { try { effect?.close() } finally { decoder.close() } }
+    override fun close() { try { effect?.close() } finally { try { decoder?.close() } finally { stemReader?.close() } } }
 }

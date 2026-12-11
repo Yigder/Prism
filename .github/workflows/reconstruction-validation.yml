@@ -1,0 +1,81 @@
+name: Prism reconstruction regressions
+on:
+  push:
+    branches: [windows-reconstruction]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install API 37.0 and select exact minor version
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          (set +o pipefail; yes 2>/dev/null | "$sdkmanager" --licenses >/dev/null)
+          "$sdkmanager" --install 'platforms;android-37.0' 'build-tools;36.0.0' 'platform-tools'
+          python3 - <<'PYSDK'
+          from pathlib import Path
+          import re
+          for filename in ('app/build.gradle.kts', 'baselineprofile/build.gradle.kts'):
+              p=Path(filename); source=p.read_text(encoding='utf-8')
+              pattern=r'(?m)^([ \t]*)compileSdk[ \t]*=[ \t]*37[ \t]*$'
+              updated,count=re.subn(pattern, lambda m: '\n'.join(m.group(1)+line for line in ('compileSdk {','    version = release(37) {','        minorApiLevel = 0','    }','}')),source)
+              if count==1:p.write_text(updated,encoding='utf-8')
+              elif count!=0 or not re.search(r'compileSdk\s*\{\s*version\s*=\s*release\(37\)\s*\{\s*minorApiLevel\s*=\s*0',source):raise SystemExit('Unexpected compileSdk declaration')
+          PYSDK
+      - name: Compile Android and run focused offline regression tests
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon --stacktrace --tests '*TabletSearchMorphTest' --tests '*LrcSingerLabelTest' --tests '*LyricsSyncTest' --tests '*EmbeddedLyricsTest' --tests '*Build7GlassDefaultsTest'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Prism-Android-reconstruction-regressions
+          path: app/build/test-results
+          if-no-files-found: ignore
+  windows-regression:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.7.0'
+      - name: Build native audio and run native tests
+        shell: pwsh
+        run: |
+          $nativeBuild = Join-Path $env:RUNNER_TEMP 'prism-native-validation'
+          cmake -S desktop/native -B "$nativeBuild" -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build "$nativeBuild" --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir "$nativeBuild" -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --install "$nativeBuild" --config Release --prefix "$PWD/desktop/build/generated/prismNative"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run desktop JVM and native integration tests
+        shell: pwsh
+        run: |
+          gradle -p desktop test --no-daemon --stacktrace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Prism-Windows-reconstruction-regressions
+          path: desktop/build/test-results
+          if-no-files-found: ignore

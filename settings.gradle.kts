@@ -18,3 +18,4 @@ dependencyResolutionManagement {
 rootProject.name = "Prism Glass"
 include(":app")
 include(":baselineprofile")
+include(":shared")

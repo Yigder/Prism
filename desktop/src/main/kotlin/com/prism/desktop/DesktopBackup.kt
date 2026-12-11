@@ -8,6 +8,8 @@ import com.prism.music.data.prefs.PrismPortablePolicy
 import com.prism.music.playback.SongAdjustment
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.*
+import com.prism.music.data.db.DesktopLyricDatabase
+import com.prism.music.data.lyrics.UserLyricsStore
 import java.io.File
 import java.nio.file.Files
 import java.sql.DriverManager
@@ -17,6 +19,7 @@ import java.util.zip.ZipOutputStream
 
 /** Bounded, non-destructive import of portable library information; no raw platform settings or credentials. */
 internal class DesktopBackup(private val store:DesktopStore, private val catalog:DesktopCatalog, private val library:DesktopLibrary) {
+    private val lyrics = DesktopLyricDatabase(store.lyricsDatabaseFile())
     private val json=Json { ignoreUnknownKeys=true; encodeDefaults=true }
     data class Imported(val favorites:Set<String>,val history:List<String>,val appearance:Map<String,String>,val rates:Map<String,Double>,val pitches:Map<String,Int>,val playlists:List<DesktopPlaylist>)
     private fun JsonObject.s(k:String)=this[k]?.jsonPrimitive?.contentOrNull
@@ -83,8 +86,11 @@ internal class DesktopBackup(private val store:DesktopStore, private val catalog
             for(i in 0 until list.length) {val node=list.item(i) as org.w3c.dom.Element;adjustments[node.getAttribute("name")]=node.textContent}
         }
         val rates=adjustments.filter { (k,v)->PrismPortablePolicy.songKey(k) && SongAdjustment.decode(v).encoded()==v }.mapValues { SongAdjustment.decode(it.value).speed.toDouble() }
+        val userLyrics = read(zip, UserLyricsStore.BACKUP_ENTRY, UserLyricsStore.MAX_BACKUP_BYTES)
+            ?.let { UserLyricsStore.decodeBackup(it) }.orEmpty()
         // Persist only once all selected entries have parsed successfully.
         catalog.rememberSongs(songs.values.toList());library.mergePlays(events.filter { it.songId in songs });val merged=library.merge(playlists)
+        if (userLyrics.isNotEmpty()) lyrics.mergeUserLyrics(userLyrics)
         val existing=runCatching { json.parseToJsonElement(store.get("portableAdjustments","{}" )).jsonObject }.getOrDefault(JsonObject(emptyMap()))
         store.set("portableAdjustments",JsonObject(existing+adjustments.filter { (k,v)->PrismPortablePolicy.songKey(k) && SongAdjustment.decode(v).encoded()==v }.mapValues { JsonPrimitive(it.value) }).toString())
         Imported(likes,history.entries.sortedByDescending { it.value }.map { "ytm:${it.key}" },appearance,rates,adjustments.filterKeys(PrismPortablePolicy::songKey).filterValues{SongAdjustment.decode(it).encoded()==it}.mapValues{SongAdjustment.decode(it.value).pitch},merged)
@@ -104,7 +110,14 @@ internal class DesktopBackup(private val store:DesktopStore, private val catalog
         val temp=File.createTempFile("prism-portable-",".zip",file.absoluteFile.parentFile)
         try { ZipOutputStream(temp.outputStream()).use { zip ->
             fun put(name:String,data:String){zip.putNextEntry(ZipEntry(name));zip.write(data.toByteArray());zip.closeEntry()}
-            put("prism-backup.json",manifest.toString());put("settings.json",settings.toString());put("portable/adjustments.json",adjustments.toString());put("files/library/prism.json",lib.toString());put("bring/history.json",buildJsonObject{put("songs",portableSongs);put("plays",json.encodeToJsonElement(ListSerializer(DesktopPlay.serializer()),plays))}.toString());put("bring/prefs.json","{}")
+            put("prism-backup.json",manifest.toString())
+            val userLyrics = buildJsonObject { lyrics.userLyrics().forEach { (id, text) -> put(id, text) } }
+            if (userLyrics.isNotEmpty()) {
+                val text = userLyrics.toString()
+                require(text.toByteArray().size <= UserLyricsStore.MAX_BACKUP_BYTES) { "User lyrics exceed portable backup size" }
+                put(UserLyricsStore.BACKUP_ENTRY, text)
+            }
+            put("settings.json",settings.toString());put("portable/adjustments.json",adjustments.toString());put("files/library/prism.json",lib.toString());put("bring/history.json",buildJsonObject{put("songs",portableSongs);put("plays",json.encodeToJsonElement(ListSerializer(DesktopPlay.serializer()),plays))}.toString());put("bring/prefs.json","{}")
         };Files.move(temp.toPath(),file.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING) } finally {temp.delete()}
     }
 }
