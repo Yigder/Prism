@@ -210,7 +210,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
     val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
     val actualWindow = com.prism.music.ui.theme.LocalWindowLayout.current
     val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
-    val cinematic = tabletChrome != null && viewport?.large == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(actualWindow.widthDp, actualWindow.heightDp)
+    val cinematic = tabletChrome != null && viewport?.large == true
     val cinematicRatio = if (cinematic && viewport != null) com.prism.music.ui.theme.AdaptivePlayerPolicy.cinematicHeight(viewport.widthDp, viewport.heightDp) / viewport.widthDp.coerceAtLeast(1f) else null
     val transition = rememberPrismaArtistArt(page.thumbnail, cinematicRatio ?: viewport?.artRatio(ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO) ?: ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO, viewport?.large == true)
     val dark = LocalIsDark.current
@@ -354,7 +354,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
     val appearance = com.prism.music.ui.theme.LocalAppSettings.current
     val sampleHeader = com.prism.music.ui.theme.glassSamplesThePage(android.os.Build.VERSION.SDK_INT, appearance.liquidGlass, appearance.frostedGlass)
     val featured = latestRelease(sections)?.takeIf { !offline || it.id in reachable }
-    val splitFeatured = viewport?.large == true && pageWidth >= (if (cinematic) 620.dp else 720.dp) && featured != null && sections.topSongs != null
+    val splitFeatured = viewport?.large == true && pageWidth >= (if (cinematic) 700.dp else 720.dp) && featured != null && sections.topSongs != null
     com.prism.music.ui.components.CollectionColors(palette, pageBackground, override = ownColor) {
         Box(Modifier.fillMaxSize().onSizeChanged { with(density) { pageHeight = it.height.toDp(); measuredPageWidth = it.width.toDp() } }) {
             Box(Modifier.fillMaxSize().background(pageBackground))
@@ -370,11 +370,12 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
                         onFavorite = toggleFavorite,
                         onSignature = { showSignature = true },
                         featured = {
-                            if (cinematic && splitFeatured) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                                Column(Modifier.weight(.33f)) { featured?.let { Spotlight(it, offline, onOpen = { open(it) }) } }
+                            if (cinematic && splitFeatured) Row(Modifier.fillMaxWidth().padding(horizontal = com.prism.music.ui.theme.tabletContentInset(20.dp)),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+                                Column(Modifier.weight(.33f)) { featured?.let { Spotlight(it, offline, onOpen = { open(it) }, insideSplit = true) } }
                                 Column(Modifier.weight(.67f)) {
-                                    sections.topSongs?.let { shelf -> AppleHeader(tr(R.string.top_songs_2), more(shelf)) }
-                                    TopSongsGrid(topSongs, tr(R.string.top_songs, page.name), ready)
+                                    sections.topSongs?.let { shelf -> TabletArtistHeading(tr(R.string.top_songs_2), more(shelf)) }
+                                    TopSongsGrid(topSongs, tr(R.string.top_songs, page.name), ready, inset = 0.dp)
                                 }
                             } else if (!splitFeatured) featured?.let { Spotlight(it, offline, onOpen = { open(it) }) }
                         },
@@ -444,7 +445,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
             ArtistTopBar(page, { solid }, hasMix = page.radioPlaylistId != null && !offline, favorite = favorite,
                 onMix = mix, onShare = { sharing = true }, onSignature = { showSignature = true }, onFavorite = toggleFavorite,
                 onColor = { pageColor = true }, onInfo = { showInfo = true }, shareable = !uploads, photoDark = topDark,
-                modifier = if (tabletChrome != null) Modifier.align(Alignment.BottomCenter) else Modifier)
+                modifier = if (tabletChrome != null) Modifier.align(Alignment.TopCenter) else Modifier)
             }
         }
 
@@ -581,7 +582,7 @@ internal fun ArtistTopBar(
         }
     }
     if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
-        CollectionBottomActions(modifier, onBack = { nav.back() }, onShare = onShare.takeIf { shareable }, onMore = { menu = true })
+        CollectionTabletHeaderActions(modifier, onBack = { nav.back() }, onShare = onShare.takeIf { shareable }, onMore = { menu = true })
     } else Box(modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp)) {
             Text(
@@ -630,7 +631,7 @@ private fun AppleHeader(title: String, onMore: (() -> Unit)?) {
 
 /** The latest release in a frosted card of its own, as Apple Music features it. */
 @Composable
-private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
+private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit, insideSplit: Boolean = false) {
     val c = LocalContainer.current
     // Track count and running time come from the release itself (offline, its kept copy or its songs on the phone).
     val release by produceState<List<Song>?>(null, item.id, offline) {
@@ -647,6 +648,25 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
     val year = yearOf(item).takeIf { it > 0 }
     val thisYear = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
     val origin = com.prism.music.ui.rememberArtworkOrigin(item, onOpen)
+    if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) {
+        val inset = if (insideSplit) 0.dp else com.prism.music.ui.theme.tabletContentInset(20.dp)
+        Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
+            TabletArtistHeading(tr(R.string.latest_release), origin.open)
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val artSize = (maxWidth * .43f).coerceIn(68.dp, 124.dp).coerceAtMost(maxWidth)
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = origin.open),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Artwork(item.thumbnail, Modifier.size(artSize).collectionArtworkMotion(sourceToken = origin.token), LocalUi.current.albumArt, size = 544)
+                    Column(Modifier.weight(1f)) {
+                        Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(listOfNotNull(year?.toString(), kind, details).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+        return
+    }
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp).fillMaxWidth().supportingCard().clickable(onClick = origin.open)) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Artwork(item.thumbnail, Modifier.size(112.dp).collectionArtworkMotion(sourceToken = origin.token), LocalUi.current.albumArt, size = 544)
@@ -665,25 +685,34 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
     }
 }
 
+@Composable
+private fun TabletArtistHeading(title: String, onMore: (() -> Unit)?) {
+    Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp)
+        .then(if (onMore != null) Modifier.clickable(onClick = onMore) else Modifier), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f), style = com.prism.music.ui.components.sectionTitleStyle(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (onMore != null) Icon(PrismIcons.ChevronRight, tr(R.string.see_all), Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
 /** Apple's Top Songs: columns of four that page sideways, the next column peeking in. */
 @Composable
-private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? = null) {
+private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? = null, inset: Dp = com.prism.music.ui.theme.tabletContentInset(20.dp)) {
     val c = LocalContainer.current
     val context = androidx.compose.ui.platform.LocalContext.current
     val current by c.player.currentSong.collectAsState()
     val actual = com.prism.music.ui.theme.LocalWindowLayout.current
-    val large = com.prism.music.ui.theme.LocalCollectionViewport.current?.large == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(actual.widthDp, actual.heightDp)
+    val large = com.prism.music.ui.theme.LocalCollectionViewport.current?.large == true && com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
     val perColumn = if (large) 3 else 4
     val columns = remember(songs, perColumn) { songs.chunked(perColumn) }
     val state = rememberLazyListState()
     var menuFor by remember { mutableStateOf<Song?>(null) }
     androidx.compose.foundation.layout.BoxWithConstraints {
     // A column nearly the page's width, the next peeking in; on a wide window several fit side by side.
-    val width = (if (large && maxWidth >= 500.dp) (maxWidth - 56.dp) / 2 else maxWidth - 20.dp - if (columns.size > 1) 36.dp else 20.dp).coerceIn(120.dp, 420.dp)
+    val width = (if (large && maxWidth >= 500.dp) (maxWidth - 56.dp) / 2 else maxWidth - inset * 2 - (if (columns.size > 1) 16.dp else 0.dp)).coerceIn(120.dp, 420.dp)
     LazyRow(
         state = state,
         flingBehavior = rememberSnapFlingBehavior(state),
-        contentPadding = PaddingValues(horizontal = 20.dp),
+        contentPadding = PaddingValues(horizontal = inset),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         items(columns.size) { col ->

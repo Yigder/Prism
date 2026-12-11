@@ -140,6 +140,8 @@ internal fun glassSnap(v: Float): Float = if (kotlin.math.abs(v - 1f) < 0.04f) 1
  *
  * @param onMedia true for glass sitting over artwork/video (uses lighter, clearer optics)
  */
+internal val LocalTabletOpticalMask = androidx.compose.runtime.compositionLocalOf { false }
+
 @Composable
 fun GlassSurface(
     modifier: Modifier = Modifier,
@@ -164,6 +166,7 @@ fun GlassSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val settings = LocalAppSettings.current
+    val tabletOpticalMask = LocalTabletOpticalMask.current
     val haze = LocalHazeState.current.takeUnless { inPage }
     val systemDark = LocalIsDark.current
     val adaptiveBackdrop = LocalGlassBackdrop.current ?: MaterialTheme.colorScheme.background
@@ -267,7 +270,10 @@ fun GlassSurface(
 
         if (adaptive) Box(surfaceModifier, propagateMinConstraints = true) {
             // Optical layer has no interactive descendants. Ripple redraws don't invalidate its content.
-            Box(Modifier.matchParentSize().hazeGlass(input = input, style = style))
+            Box(Modifier.matchParentSize()
+                // Mask only shader output, not the external shadow or the parent lens overshoot.
+                .then(if (tabletOpticalMask) Modifier.clip(shape) else Modifier)
+                .hazeGlass(input = input, style = style))
             Box(Modifier.clip(shape), propagateMinConstraints = true, content = contentWithInk)
         } else Box(surfaceModifier.hazeGlass(input = input, style = style).clip(shape), content = contentWithInk)
     } else if (glassPath(android.os.Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass, haze != null, refract) == GlassPath.FROSTED) {

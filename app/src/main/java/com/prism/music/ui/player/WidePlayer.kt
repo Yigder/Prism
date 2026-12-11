@@ -190,7 +190,7 @@ internal fun WidePlayerContent(
         BoxWithConstraints(Modifier.weight(if (window.shortLandscape) 0.5f else 0.46f).fillMaxHeight().padding(horizontal = 24.dp)) {
             val short = maxHeight < 520.dp
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().height(if (short) 18.dp else 28.dp).then(dismissGesture)) {
+                if (!workspace) Box(Modifier.fillMaxWidth().height(if (short) 18.dp else 28.dp).then(dismissGesture)) {
                     if (!workspace && com.prism.music.ui.theme.LocalAppSettings.current.player.handle) Box(
                         Modifier.align(Alignment.Center).size(38.dp, 5.dp).clip(RoundedCornerShape(3.dp))
                             .background(Color.White.copy(alpha = 0.6f)),

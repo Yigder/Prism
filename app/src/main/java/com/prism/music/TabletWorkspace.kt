@@ -13,6 +13,8 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -39,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
@@ -86,7 +89,7 @@ internal fun TabletWorkspaceHeader(
 ) {
     Layout(content = { Box { nav() }; Box { if (showMini) mini() } }, modifier = Modifier.fillMaxWidth()) { children, constraints ->
         val width = constraints.maxWidth
-        val slots = AdaptivePlayerPolicy.headerSlots(width.toDp().value, playerWidth.value, reservePlayer)
+        val slots = AdaptivePlayerPolicy.bottomSlots(width.toDp().value, playerWidth.value, reservePlayer)
         val nWidth = slots.nav.dp.roundToPx().coerceIn(0, width)
         val mWidth = slots.mini.dp.roundToPx().coerceIn(0, width)
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
@@ -110,6 +113,18 @@ internal fun Modifier.tabletPaneBounds(dockedWidth: Dp, dockProgress: Float, imm
     val visible = AdaptivePlayerPolicy.paneVisibleHeight(maxH.toFloat(), 52.dp.roundToPx().toFloat(), maxOf(dockProgress, immersiveProgress)).roundToInt().coerceIn(constraints.minHeight, maxH)
     val child = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = maxH, maxHeight = maxH))
     layout(w, visible) { child.placeRelative(0, 0) }
+}
+
+/** Press feedback is a separate rounded foreground, never a render-effect/ripple layer on the lens. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+internal fun Modifier.tabletCapsuleClick(label: String, enabled: Boolean = true, onLongClick: (() -> Unit)? = null, onClick: () -> Unit): Modifier {
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val down by source.collectIsPressedAsState()
+    val ink = MaterialTheme.colorScheme.onSurface
+    val press = this.background(ink.copy(alpha = if (down && enabled) .075f else 0f), RoundedCornerShape(50))
+    return if (onLongClick == null) press.clickable(interactionSource = source, indication = null, enabled = enabled, onClickLabel = label, onClick = onClick)
+    else press.combinedClickable(interactionSource = source, indication = null, enabled = enabled, onClickLabel = label, onClick = onClick, onLongClick = onLongClick)
 }
 
 /** Single optical capsule. Its elastic selection lens is a sibling of the capsule, not another source. */
@@ -143,13 +158,13 @@ internal fun TabletWorkspaceNavigation(
     fun submit() { session.submit(); focus.clearFocus(); keyboard?.hide() }
     BoxWithConstraints(Modifier.fillMaxWidth().height(52.dp).testTag(NAV_TABS_TAG)) {
         GlassSurface(Modifier.matchParentSize(), shape = RoundedCornerShape(26.dp), adaptive = true) {}
-        val menuW = 44.dp.coerceAtMost(maxWidth / 3)
+        val menuW = 48.dp.coerceAtMost(maxWidth / 3)
         val available = (maxWidth - menuW).coerceAtLeast(0.dp)
         val closedSearch = 48.dp.coerceAtMost(available)
         val searchW = lerp(closedSearch, available, fraction)
         val mainW = (available - searchW).coerceAtLeast(0.dp)
         Row(Modifier.matchParentSize(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.width(menuW).fillMaxHeight().clickable(onClickLabel = "Account and settings", onClick = onMenu), contentAlignment = Alignment.Center) {
+            Box(Modifier.width(menuW).fillMaxHeight().tabletCapsuleClick("Account and settings", onClick = onMenu), contentAlignment = Alignment.Center) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     repeat(3) { Box(Modifier.width(19.dp).height(2.dp).background(MaterialTheme.colorScheme.onSurface, CircleShape)) }
                 }
@@ -176,7 +191,7 @@ internal fun TabletWorkspaceNavigation(
                                 adaptive = true, navigationLens = true, elevation = 0.dp, lensVisibility = 1f-fraction) {}
                         }
                     }
-                    Row(Modifier.matchParentSize().clipToBounds().pointerInput(main, rtl) {
+                    Row(Modifier.matchParentSize().pointerInput(main, rtl) {
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                             if (!canDrag) return@awaitEachGesture
@@ -204,7 +219,7 @@ internal fun TabletWorkspaceNavigation(
                     }, verticalAlignment = Alignment.CenterVertically) {
                         main.forEachIndexed { index, tab ->
                             val active = if (pressed && enabled) index == PrismaLens.target(point, main.size) else index == actualTarget
-                            Box(Modifier.weight(1f).fillMaxHeight().clickable(enabled = enabled, onClickLabel = tab.label) { onSelect(tab.route) }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.weight(1f).fillMaxHeight().tabletCapsuleClick(tab.label, enabled = enabled) { onSelect(tab.route) }, contentAlignment = Alignment.Center) {
                                 if (cell >= 42.dp) Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     style = MaterialTheme.typography.labelLarge, color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                             }
@@ -225,14 +240,14 @@ internal fun TabletWorkspaceNavigation(
                             keyboardActions = KeyboardActions(onSearch = { submit() }),
                             modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { session.focused.value = it.isFocused })
                     }
-                    if (searchW >= 210.dp && session.query.value.isNotEmpty()) Box(Modifier.size(40.dp).clickable { session.query.value = "" }, contentAlignment = Alignment.Center) {
+                    if (searchW >= 210.dp && session.query.value.isNotEmpty()) Box(Modifier.size(40.dp).tabletCapsuleClick("Clear search") { session.query.value = "" }, contentAlignment = Alignment.Center) {
                         Icon(PrismIcons.Close, "Clear search", Modifier.size(18.dp))
                     }
-                    if (searchW >= 250.dp) Box(Modifier.size(42.dp).clickable { focus.clearFocus(); keyboard?.hide(); voice.toggle() }, contentAlignment = Alignment.Center) {
+                    if (searchW >= 250.dp) Box(Modifier.size(42.dp).tabletCapsuleClick(if (voice.listening) "Cancel voice search" else "Voice search") { focus.clearFocus(); keyboard?.hide(); voice.toggle() }, contentAlignment = Alignment.Center) {
                         Icon(if (voice.listening) PrismIcons.Close else PrismIcons.Mic, if (voice.listening) "Cancel voice search" else "Voice search", Modifier.size(20.dp))
                     }
                 } else Spacer(Modifier.weight(1f))
-                Box(Modifier.width(closedSearch).fillMaxHeight().clickable(onClickLabel = if (searchActive) "Close search" else "Search") {
+                Box(Modifier.width(closedSearch).fillMaxHeight().tabletCapsuleClick(if (searchActive) "Close search" else "Search") {
                     if (searchActive) { if (voice.listening) voice.toggle(); onCloseSearch() } else onSearch()
                 }, contentAlignment = Alignment.Center) {
                     Icon(if (searchActive) PrismIcons.Close else PrismIcons.Search, if (searchActive) "Close search" else "Search", Modifier.size(23.dp))
@@ -309,7 +324,7 @@ internal fun TabletSettingsPane(
     val nav = remember(controller) { Navigator(controller, openPlayer = { player() }) }
     SideEffect {
         nav.routeInterceptor = { route ->
-            if (isTabletSettingsRoute(route)) false else { external(route); true }
+            if (isTabletSettingsRoute(route) || route in setOf(Routes.REPLAY, Routes.TOGETHER)) false else { external(route); true }
         }
     }
     val entry by controller.currentBackStackEntryAsState()
@@ -372,6 +387,8 @@ internal fun TabletSettingsPane(
                     composable(Routes.BACKGROUNDS + "?player={player}", arguments = listOf(navArgument("player") { type = NavType.BoolType; defaultValue = false })) { e ->
                         com.prism.music.ui.screens.BackgroundsScreen(8.dp, forPlayer = e.arguments?.getBoolean("player") == true)
                     }
+                    composable(Routes.REPLAY) { com.prism.music.ui.screens.ReplayScreen(8.dp) }
+                    composable(Routes.TOGETHER) { com.prism.music.ui.screens.TogetherScreen(8.dp) }
                     composable(Routes.EQ) { com.prism.music.ui.screens.EqualizerScreen(8.dp) }
                     composable(Routes.EXCLUSIONS) { com.prism.music.ui.screens.ExclusionsScreen(8.dp) }
                     composable(Routes.BRING_HISTORY) { com.prism.music.ui.screens.BringHistoryScreen(8.dp) }
@@ -395,29 +412,37 @@ internal fun TabletSettingsPane(
 
 /** A small hit region, not a full-width gesture layer over Lyrics/Queue. The shell drives the actual pane progress. */
 @Composable
-internal fun TabletImmersiveHandle(modifier: Modifier, enabled: Boolean, onStart: () -> Unit,
+internal fun TabletDockedHandle(modifier: Modifier, enabled: Boolean, travelDp: Dp, onStart: () -> Unit,
     onDelta: (Float) -> Unit, onFinish: (Boolean) -> Unit, onExit: () -> Unit) {
     val start by rememberUpdatedState(onStart)
     val delta by rememberUpdatedState(onDelta)
     val finish by rememberUpdatedState(onFinish)
-    Box(modifier.size(width = 96.dp, height = 40.dp)
-        .clickable(enabled = enabled, onClickLabel = "Return to docked player", onClick = onExit)
-        .semantics { contentDescription = "Return to docked player" }
-        .pointerInput(enabled) {
+    // Pointer positions are converted to a stable root coordinate space because the handle itself moves.
+    val coordinates = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+    Box(modifier.onGloballyPositioned { coordinates[0] = it }.size(width = 96.dp, height = 40.dp)
+        .tabletCapsuleClick("Minimize player", enabled = enabled, onClick = onExit)
+        .semantics { contentDescription = "Minimize player" }
+        .pointerInput(enabled, travelDp) {
             if (!enabled) return@pointerInput
             var distance = 0f
-            val travel = 300.dp.toPx()
+            var rootY: Float? = null
+            val travel = travelDp.toPx().coerceAtLeast(1f)
+            val velocity = androidx.compose.ui.input.pointer.util.VelocityTracker()
             detectVerticalDragGestures(
-                onDragStart = { distance = 0f; start() },
+                onDragStart = { position -> distance = 0f; rootY = coordinates[0]?.takeIf { it.isAttached }?.localToRoot(position)?.y; velocity.resetTracking(); start() },
                 onDragCancel = { finish(false) },
-                onDragEnd = { finish(distance >= 96.dp.toPx()) },
+                onDragEnd = { finish(distance >= maxOf(72.dp.toPx(), travel * .23f) || (distance >= 24.dp.toPx() && velocity.calculateVelocity().y > 700.dp.toPx())) },
             ) { change, amount ->
+                val point = coordinates[0]?.takeIf { it.isAttached }?.localToRoot(change.position)
+                val movement = point?.y?.let { y -> rootY?.let { y - it } } ?: amount
+                rootY = point?.y
+                velocity.addPosition(change.uptimeMillis, point ?: change.position)
                 change.consume()
-                val next = (distance + amount).coerceIn(0f, travel)
+                val next = (distance + movement).coerceIn(0f, travel)
                 delta((next - distance) / travel)
                 distance = next
             }
         }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(38.dp, 4.dp).background(Color.White.copy(alpha = .84f), CircleShape))
+        Box(Modifier.size(38.dp, 4.dp).background(MaterialTheme.colorScheme.onSurface.copy(alpha = .65f), CircleShape))
     }
 }

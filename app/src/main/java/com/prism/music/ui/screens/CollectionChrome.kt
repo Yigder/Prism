@@ -1,6 +1,7 @@
 package com.prism.music.ui.screens
 
 import androidx.compose.foundation.background
+import com.prism.music.tabletCapsuleClick
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -45,7 +46,7 @@ internal fun CollectionHeaderGlyph(icon: ImageVector, label: String, ink: Color,
 
 @Composable
 private fun CollectionSizedGlyph(icon: ImageVector, label: String, ink: Color, size: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
-    Box(Modifier.size(size).then(if (icon == com.prism.music.ui.theme.PrismIcons.More) Modifier.testTag("collectionHeaderMore") else Modifier).clip(CircleShape).clickable(onClickLabel = label, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).then(if (icon == com.prism.music.ui.theme.PrismIcons.More) Modifier.testTag("collectionHeaderMore") else Modifier).clip(CircleShape).then(if (com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null) Modifier.tabletCapsuleClick(label, onClick = onClick) else Modifier.clickable(onClickLabel = label, onClick = onClick)), contentAlignment = Alignment.Center) {
         Icon(icon, label, Modifier.size(22.dp).collectionForegroundMotion(), tint = ink)
     }
 }
@@ -92,12 +93,12 @@ internal fun CollectionSideAction(icon: ImageVector, label: String, enabled: Boo
     CollectionGlassAction(icon, label, enabled = enabled, onClick = onClick)
 }
 
-/** Bottom chrome belongs to the measured browsing pane. It uses the same page-only Haze source as the old header. */
+/** Top chrome belongs to the measured browsing pane. It uses the same page-only Haze source as the old header. */
 @Composable
-internal fun CollectionBottomActions(modifier: Modifier = Modifier, onBack: () -> Unit,
+internal fun CollectionTabletHeaderActions(modifier: Modifier = Modifier, onBack: () -> Unit,
     onShare: (() -> Unit)? = null, onMore: (() -> Unit)? = null) {
     val background = com.prism.music.ui.components.LocalCollectionBackground.current ?: MaterialTheme.colorScheme.background
-    val ink = com.prism.music.ui.components.collectionInk(background)
+    val ink = LocalHeaderInk.current ?: com.prism.music.ui.components.collectionInk(background)
     CompositionLocalProvider(LocalHeaderInk provides ink) {
         // Stable position during pane reflow; no full-width overlay or scrim.
         Row(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {

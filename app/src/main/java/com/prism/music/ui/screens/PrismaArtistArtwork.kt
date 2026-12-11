@@ -236,7 +236,7 @@ internal fun CollectionLoadingHero(item: com.prism.music.data.model.BrowseItem?,
             val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
             val window = com.prism.music.ui.theme.LocalWindowLayout.current
             val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
-            val wideHeader = wideCollection && viewport?.let { it.large && it.widthDp >= 480f } == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp)
+            val wideHeader = wideCollection && viewport?.let { it.large && it.widthDp >= 480f } == true && tabletChrome != null
             if (wideHeader) {
                 // Read the outer BoxWithConstraints scope before entering RowScope.
                 val coverSize = com.prism.music.ui.theme.AdaptivePlayerPolicy.collectionHeader(maxWidth.value).dp
@@ -253,7 +253,7 @@ internal fun CollectionLoadingHero(item: com.prism.music.data.model.BrowseItem?,
             val side = viewport?.sideBySide == true && ratio != ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO
             val immersiveRatio = ratio.takeUnless { side }
             val paneWidth = if (side) com.prism.music.ui.theme.LargePanePolicy.collectionSideWidth(maxWidth.value).dp else maxWidth
-            val cinematic = ratio == ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO && viewport?.large == true && com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp)
+            val cinematic = ratio == ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO && viewport?.large == true && tabletChrome != null
             val hero = if (cinematic && viewport != null) com.prism.music.ui.theme.AdaptivePlayerPolicy.cinematicHeight(viewport.widthDp, viewport.heightDp).dp else if (immersiveRatio != null) viewport?.hero(immersiveRatio) ?: (maxWidth * immersiveRatio) else minOf(248.dp, (paneWidth - 48.dp).coerceAtLeast(1.dp))
             if (immersiveRatio != null) {
                 val art = rememberPrismaArtistArt(item?.thumbnail, if (cinematic) hero.value / maxWidth.value.coerceAtLeast(1f) else viewport?.artRatio(immersiveRatio) ?: immersiveRatio, viewport?.large == true)

@@ -13,6 +13,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import com.prism.music.tabletCapsuleClick
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -79,6 +80,7 @@ fun MiniPlayer(
     compactProgress: Float = if (compactNavigation) 1f else 0f,
     tabletDock: Boolean = false,
     tabletCompressed: Boolean = false,
+    tabletCompression: Float = if (tabletCompressed) 1f else 0f,
     onOpen: () -> Unit,
 ) {
     val pc = LocalContainer.current.player
@@ -253,12 +255,12 @@ fun MiniPlayer(
                 .padding(start = if (style == MiniPlayerStyle.PILL) 12.dp - 4.dp * morph else if (bar) (if (settings.view.miniLargeCover) 8.dp else 16.dp) else 8.dp, end = if (style == MiniPlayerStyle.PILL) 8.dp - 4.dp * morph else if (bar) 8.dp else 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Artwork(com.prism.music.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true }).testTag("miniCover").miniCover(ui.r(if (style == MiniPlayerStyle.SLIM) 9.dp else 10.dp)).graphicsLayer { alpha = if (flying) 0f else 1f } }, artShape, size = 226)
-            Spacer(Modifier.width(if (tabletDock && tabletCompressed) 6.dp else 12.dp - 6.dp * morph))
+            Artwork(com.prism.music.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).then(if (tabletDock) Modifier.tabletCapsuleClick("Open player", onLongClick = { haptics.click(); menu = true }, onClick = onOpen) else Modifier.combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true })).testTag("miniCover").miniCover(ui.r(if (style == MiniPlayerStyle.SLIM) 9.dp else 10.dp)).graphicsLayer { alpha = if (flying) 0f else 1f } }, artShape, size = 226)
+            Spacer(Modifier.width(if (tabletDock) 12.dp - 6.dp * tabletCompression.coerceIn(0f, 1f) else 12.dp - 6.dp * morph))
             AnimatedContent(
                 s,
                 transitionSpec = { (slideInHorizontally { it / 3 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 3 } + fadeOut()) },
-                modifier = with(CoverFlight) { Modifier.weight(1f).combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true }).creditBounds(s.id, MaterialTheme.typography.titleSmall,
+                modifier = with(CoverFlight) { Modifier.weight(1f).then(if (tabletDock) Modifier.tabletCapsuleClick("Open player", onLongClick = { haptics.click(); menu = true }, onClick = onOpen) else Modifier.combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true })).creditBounds(s.id, MaterialTheme.typography.titleSmall,
                     MaterialTheme.typography.bodySmall, scheme.onSurface, scheme.onSurfaceVariant, full = false)
                     .graphicsLayer { alpha = if (creditFlying(s.id)) 0f else 1f } },
                 label = "mini",
@@ -286,7 +288,7 @@ fun MiniPlayer(
                 if (!settings.miniSkipButtons) Spacer(Modifier.width(8.dp))
             } else if (style == MiniPlayerStyle.PILL) {
                 Box(
-                    Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape).clickable { haptics.click(); pc.togglePlay() },
+                    Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape).then(if (tabletDock) Modifier.tabletCapsuleClick(tr(R.string.play_pause)) { haptics.click(); pc.togglePlay() } else Modifier.clickable { haptics.click(); pc.togglePlay() }),
                     contentAlignment = Alignment.Center,
                 ) { Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(24.dp), tint = scheme.onSurface) }
             } else {
@@ -294,7 +296,13 @@ fun MiniPlayer(
                     Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
                 }
             }
-            if ((if (tabletDock) !tabletCompressed else settings.miniSkipButtons) && morph < 1f) {
+            if (tabletDock) {
+                val nextWidth = 48.dp * (1f - tabletCompression.coerceIn(0f, 1f))
+                if (nextWidth > 0.dp) Box(Modifier.width(nextWidth).height(48.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    .tabletCapsuleClick(tr(R.string.widget_next), enabled = tabletCompression < .05f) { haptics.click(); pc.next() }, contentAlignment = Alignment.Center) {
+                    if (nextWidth >= 24.dp) Icon(PrismIcons.Next, tr(R.string.widget_next), Modifier.size(24.dp), tint = scheme.onSurface)
+                }
+            } else if (settings.miniSkipButtons && morph < 1f) {
                 MiniMorphButton(morph, { haptics.click(); pc.next() }) { Icon(PrismIcons.Next, tr(R.string.widget_next)) }
             }
         }

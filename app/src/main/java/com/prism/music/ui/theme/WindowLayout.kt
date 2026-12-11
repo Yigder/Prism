@@ -83,5 +83,8 @@ fun rememberWindowLayout(): WindowLayout {
 internal val LocalCollectionViewport = compositionLocalOf<CollectionViewport?> { null }
 
 /** Tablet browsing-only geometry. Not provided to the phone, player or settings destinations. */
-@Immutable internal data class TabletBrowsingChrome(val topRoom: androidx.compose.ui.unit.Dp)
+@Immutable internal data class TabletBrowsingChrome(val topRoom: androidx.compose.ui.unit.Dp, val contentInset: androidx.compose.ui.unit.Dp = 20.dp)
 internal val LocalTabletBrowsingChrome = compositionLocalOf<TabletBrowsingChrome?> { null }
+
+@Composable
+internal fun tabletContentInset(fallback: androidx.compose.ui.unit.Dp) = LocalTabletBrowsingChrome.current?.contentInset ?: fallback

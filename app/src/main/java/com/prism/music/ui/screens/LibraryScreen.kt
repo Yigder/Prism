@@ -306,6 +306,9 @@ fun LibraryScreen(bottomPadding: Dp) {
     // ---- Sorting (each tab remembers its own, kept between visits)
     var songSort by remember { mutableStateOf(SongSort.entries.firstOrNull { it.name == c.library.sortOf("library:songs") } ?: SongSort.RECENT) }
     var songQuery by rememberSaveable { mutableStateOf("") }
+    val tabletLibrary = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current != null
+    var localSearchOpen by rememberSaveable { mutableStateOf(false) }
+    val libraryInset = com.prism.music.ui.theme.tabletContentInset(12.dp)
     // What's typed in each tab's search (#357), as the Songs tab has had since #184.
     var playlistQuery by rememberSaveable { mutableStateOf("") }
     var albumQuery by rememberSaveable { mutableStateOf("") }
@@ -524,6 +527,7 @@ fun LibraryScreen(bottomPadding: Dp) {
         com.prism.music.ui.components.ScreenHeader(tr(R.string.library)) {
             // All of the library at once, with filters (1.8.3).
             com.prism.music.ui.components.RoundAction(PrismIcons.Search, tr(R.string.search_your_library), Modifier.testTag("librarySearch")) { nav.go(Routes.librarySearch()) }
+            if (tabletLibrary) com.prism.music.ui.components.RoundAction(PrismIcons.Sort, "Filter current library tab") { localSearchOpen = !localSearchOpen }
             var libraryMenu by remember { mutableStateOf(false) }
             Box {
                 com.prism.music.ui.components.RoundAction(PrismIcons.More, tr(R.string.more), glass = true) { libraryMenu = true }
@@ -593,7 +597,8 @@ fun LibraryScreen(bottomPadding: Dp) {
             val playingRowId = com.prism.music.ui.components.LocatePlaying.rowId(shownSongs, playingAt, playingId)
             /** The search at the top of a tab; once typed in, it stays whatever's left of the list. */
             fun androidx.compose.foundation.lazy.grid.LazyGridScope.findField(query: String, hint: String, count: Int, onChange: (String) -> Unit) {
-                if (query.isEmpty() && count < LIBRARY_SEARCH_FROM) return
+                if (tabletLibrary && !localSearchOpen && query.isBlank()) return
+                if (!tabletLibrary && query.isEmpty() && count < LIBRARY_SEARCH_FROM) return
                 item(key = "find", span = { GridItemSpan(maxLineSpan) }) {
                     com.prism.music.ui.components.SearchField(query, hint, onChange, Modifier.padding(horizontal = if (asList) 16.dp else 4.dp, vertical = 4.dp))
                 }
@@ -646,7 +651,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                 },
                 Modifier.fillMaxSize(),
                 state = gridState,
-                contentPadding = PaddingValues(start = if (asList) 0.dp else 12.dp, end = if (asList) 0.dp else 12.dp, top = 4.dp, bottom = bottomPadding + 16.dp),
+                contentPadding = PaddingValues(start = if (asList) 0.dp else libraryInset, end = if (asList) 0.dp else libraryInset, top = 4.dp, bottom = bottomPadding + 16.dp),
             ) {
                 val empty = when (tab) {
                     LibTab.ALBUMS -> albums.isEmpty()
@@ -838,7 +843,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                         }
                         if (songsBase.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                com.prism.music.ui.components.SearchField(songQuery, if (songsFrom.isDefault) tr(R.string.search_liked_songs) else tr(R.string.search_these_songs), { q -> songQuery = q }, Modifier.weight(1f))
+                                if (!tabletLibrary || localSearchOpen || songQuery.isNotBlank()) com.prism.music.ui.components.SearchField(songQuery, if (songsFrom.isDefault) tr(R.string.search_liked_songs) else tr(R.string.search_these_songs), { q -> songQuery = q }, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
                                 // D54: the tab has no ⋯ menu, so it's a button here, only while the playing song is one of the songs shown.
                                 locate.go?.let { go ->
                                     Spacer(Modifier.width(8.dp))
@@ -903,7 +908,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                         // u/JaguarOld648 (1.8.8.5): shuffle what History lists (the search's songs, when searching).
                         if (pickList.isNotEmpty() || historyQuery.isNotEmpty()) item(key = "find", span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.fillMaxWidth().padding(horizontal = if (asList) 16.dp else 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                if (historyQuery.isNotEmpty() || historyCount >= LIBRARY_SEARCH_FROM) {
+                                if (historyQuery.isNotEmpty() || (if (tabletLibrary) localSearchOpen else historyCount >= LIBRARY_SEARCH_FROM)) {
                                     com.prism.music.ui.components.SearchField(historyQuery, tr(R.string.search_history), { historyQuery = it }, Modifier.weight(1f))
                                     Spacer(Modifier.width(8.dp))
                                 } else Spacer(Modifier.weight(1f))

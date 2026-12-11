@@ -330,7 +330,7 @@ internal fun shownSongKey(currentId: String?, blendToId: String?): String? = ble
  * the queue live inside the player; the sleeve collapses into a header for them.
  */
 @Composable
-fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onImmersiveToggle: (() -> Unit)? = null, onCollapse: () -> Unit) {
+fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, tabletPortrait: Boolean = false, onImmersiveToggle: (() -> Unit)? = null, onCollapse: () -> Unit) {
     val c = LocalContainer.current
     val pc = c.player
     val nav = LocalNavigator.current
@@ -797,7 +797,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
         }
     }
     val statusTop = if (docked) 0.dp else statusBarRoom().asPaddingValues().calculateTopPadding()
-    val dismissStrip = if (docked) 44.dp else DISMISS_STRIP
+    val dismissStrip = if (docked) 44.dp else if (adaptivePane && !tabletPortrait) 0.dp else DISMISS_STRIP
     // Collapsed into the header thumbnail, the sleeve keeps gentle corners whatever the setting.
     // A Full width cover meets the screen's edges, so it has square corners until it shrinks into the header.
     val artCorners = if (settings.coverSize == com.prism.music.data.prefs.CoverSize.FULL) 0.dp else settings.player.artCorners.dp
@@ -1108,9 +1108,9 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
             }
         }
         // Status-bar scrim (none on the White background, whose status bar has dark icons)
-        if (!inkLight) Box(Modifier.fillMaxWidth().height(statusTop + dismissStrip).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.32f), Color.Transparent))))
+        if (!inkLight && !adaptivePane) Box(Modifier.fillMaxWidth().height(statusTop + dismissStrip).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.32f), Color.Transparent))))
 
-        val dismissGesture = if (adaptivePane || docked) Modifier else Modifier.pointerInput(Unit) {
+        val dismissGesture = if ((adaptivePane && !tabletPortrait) || docked) Modifier else Modifier.pointerInput(Unit) {
             detectVerticalDragGestures(
                 onDragEnd = { if (dismiss.value > 220f) slideClosed() else scope.launch { dismiss.animateTo(0f, spring()) } },
                 onDragCancel = { if (!closing) scope.launch { dismiss.animateTo(0f) } },
@@ -1236,13 +1236,9 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
         Column(Modifier.fillMaxSize().then(if (docked) Modifier else Modifier.windowInsetsPadding(statusBarRoom()).navigationBarsPadding()).then(skipGesture), horizontalAlignment = Alignment.CenterHorizontally) {
             // ------------------------------------------------ Handle + caption
             Box(Modifier.fillMaxWidth().height(dismissStrip).then(dismissGesture).graphicsLayer { alpha = ctl() }.inked()) {
-                if (docked) Box(Modifier.align(Alignment.TopCenter).size(48.dp, 44.dp)
-                    .clickable(onClickLabel = "Minimize player", onClick = onCollapse), contentAlignment = Alignment.Center) {
-                    Icon(PrismIcons.ChevronUp, "Minimize player", Modifier.size(22.dp), tint = Color.White)
-                }
                 // Settings → Player → Show on the player → Handle at the top (Reddit, 1.7.9.1): off, the strip still
                 // takes the swipe down.
-                if (!adaptivePane && !docked && settings.player.handle) Box(
+                if ((!adaptivePane || tabletPortrait) && !docked && settings.player.handle) Box(
                     Modifier.align(Alignment.TopCenter).testTag("playerHandle")
                         .offset { IntOffset(0, lerp(6.dp, (DISMISS_STRIP - 5.dp) / 2, p()).roundToPx()) }
                         .size(36.dp, 4.dp)
@@ -1289,14 +1285,14 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                     // #293: the title sits right above the controls, and the picture runs down to it.
                     val titleDrop = if (bleedRoomy) slack - groupTop else minOf(slack / 2, TITLE_DROP_MAX)
                     val bannerBottom = statusTop + dismissStrip + ART_BOX_TOP_PAD + groupTop + fullArt + ART_TITLE_GAP / 2 +
-                        if (docked) headerHeight + ART_TITLE_GAP / 2 else if (bleedRoomy) titleDrop + ART_TITLE_GAP / 2 else 0.dp
+                        if (bleedRoomy) titleDrop + ART_TITLE_GAP / 2 else 0.dp
                     if (!lyricsOpen && !queueOpen && !statsOpen && bannerBottom != heroHeight) SideEffect { heroHeight = bannerBottom }
                     val sleeveMaxWidth = maxWidth
                     fun artSize(): Dp = lerp(fullArt, THUMB_SIZE, p())
                     fun artWidthNow(): Dp = lerp(artWidth, THUMB_SIZE, p())
-                    fun artTop(): Dp = lerp(if (docked) groupTop + headerHeight + ART_TITLE_GAP else groupTop, 0.dp, p())
+                    fun artTop(): Dp = lerp(groupTop, 0.dp, p())
                     fun artStart(): Dp = lerp((maxWidth - artWidth) / 2, 0.dp, p())
-                    fun titleTop(): Dp = lerp(if (docked) groupTop else groupTop + fullArt + ART_TITLE_GAP + titleDrop, 0.dp, p())
+                    fun titleTop(): Dp = lerp(groupTop + fullArt + ART_TITLE_GAP + titleDrop, 0.dp, p())
                     fun titleStart(): Dp = lerp(0.dp, THUMB_SIZE + 12.dp, p())
 
                     // ---- Music video: spans the full screen width, filling the artwork slot.
@@ -1740,7 +1736,7 @@ fun NowPlayingScreen(docked: Boolean = false, adaptivePane: Boolean = false, onI
                 .pointerInput(Unit) { detectTapGestures(onTap = { canvasTouches.tryEmit(Unit) }) },
         )
         // #250 on Android 15 and later, where a window's navigation bar color isn't drawn: the band is the player's own.
-        if (!docked && drawsNavBand(android.os.Build.VERSION.SDK_INT, navBand)) PlayerNavBand(inkLight, Modifier.align(Alignment.BottomCenter))
+        if (!docked && !adaptivePane && drawsNavBand(android.os.Build.VERSION.SDK_INT, navBand)) PlayerNavBand(inkLight, Modifier.align(Alignment.BottomCenter))
     }
     }
 

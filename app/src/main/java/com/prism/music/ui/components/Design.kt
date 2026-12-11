@@ -91,7 +91,7 @@ fun ScreenHeader(
 ) {
     val ui = LocalUi.current
     Row(
-        modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 14.dp, top = ui.gap(8.dp), bottom = ui.gap(8.dp)).heightIn(min = 48.dp),
+        modifier.fillMaxWidth().statusBarsPadding().padding(start = com.prism.music.ui.theme.tabletContentInset(20.dp), end = com.prism.music.ui.theme.tabletContentInset(14.dp), top = ui.gap(8.dp), bottom = ui.gap(8.dp)).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

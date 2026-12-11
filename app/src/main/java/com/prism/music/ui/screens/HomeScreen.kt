@@ -762,7 +762,7 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
     val settings = LocalAppSettings.current
     val ui = com.prism.music.ui.theme.LocalUi.current
     Row(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 14.dp, top = ui.gap(14.dp)),
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = com.prism.music.ui.theme.tabletContentInset(20.dp), end = com.prism.music.ui.theme.tabletContentInset(14.dp), top = ui.gap(14.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showGreeting) Column(Modifier.weight(1f)) {

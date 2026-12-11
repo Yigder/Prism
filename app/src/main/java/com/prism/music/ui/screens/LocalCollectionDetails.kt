@@ -41,7 +41,7 @@ internal fun LocalCollectionDetails(
     val viewport = LocalCollectionViewport.current
     val window = LocalWindowLayout.current
     val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
-    val tablet = viewport?.large == true && AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp)
+    val tablet = viewport?.large == true && tabletChrome != null
     val wideAlbum = tablet && !artist && (viewport?.widthDp ?: 0f) >= 480f
     val ratio = if (artist && tablet && viewport != null) AdaptivePlayerPolicy.cinematicHeight(viewport.widthDp, viewport.heightDp) / viewport.widthDp.coerceAtLeast(1f)
         else if (artist) ArtistTransitionGeometry.ARTIST_HEIGHT_RATIO else ArtistTransitionGeometry.ALBUM_HEIGHT_RATIO
@@ -103,7 +103,7 @@ internal fun LocalCollectionDetails(
         if (tabletChrome == null) ScrollEdge({ solid }, statusTop + 94.dp, maxHeight) { m -> Box(m.background(bg)) }
         CompositionLocalProvider(LocalHeaderHaze provides haze.takeIf { sample }, LocalHeaderInk provides ink) {
             StatusBarIcons(lightBar = if (scrolled) collectionInk(bg) == Color.Black else !(transition?.darkTop ?: dark))
-            if (tabletChrome != null) CollectionBottomActions(Modifier.align(Alignment.BottomCenter), onBack = onBack,
+            if (tabletChrome != null) CollectionTabletHeaderActions(Modifier.align(Alignment.TopCenter), onBack = onBack,
                 onShare = { sharing = true }, onMore = { menu = true })
             else Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 CollectionBack(label = tr(R.string.back), onClick = onBack)

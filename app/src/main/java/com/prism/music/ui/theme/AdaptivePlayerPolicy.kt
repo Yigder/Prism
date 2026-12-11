@@ -26,6 +26,29 @@ internal object AdaptivePlayerPolicy {
         val (a, p) = sideProgress(account, player)
         return PaneInsets(OUTER_MARGIN + pane * a, OUTER_MARGIN + pane * p)
     }
+    // Landscape Settings moves the workspace, not the logical player state. The trailing
+    // reservation shrinks only by the amount the actual docked pane moves offscreen.
+    data class SlidingWorkspace(val leading: Float, val trailing: Float, val playerShift: Float)
+    fun slidingWorkspace(width: Float, account: Float, player: Float): SlidingWorkspace {
+        val a = account.coerceIn(0f, 1f)
+        val p = player.coerceIn(0f, 1f)
+        val side = playerWidth(width)
+        val peek = minOf(52f, side)
+        val shift = (side + OUTER_MARGIN - peek).coerceAtLeast(0f) * a * p
+        return SlidingWorkspace((side + PANE_GAP) * a, ((side + PANE_GAP) * p - shift).coerceAtLeast(0f), shift)
+    }
+    fun contentInset(width: Float) = (width.coerceAtLeast(0f) * .025f).coerceIn(16f, 24f)
+    fun portraitSettingsWidth(width: Float) = width.coerceAtLeast(0f) * .80f
+    fun bottomSlots(width: Float, playerWidth: Float, reservePlayer: Boolean): HeaderSlots {
+        val w = width.coerceAtLeast(0f)
+        if (!reservePlayer) return HeaderSlots(w, 0f, 0f, false)
+        val gap = minOf(PANE_GAP, w)
+        val mini = playerWidth.coerceIn(0f, w)
+        val stacked = w - mini - gap < 280f
+        return HeaderSlots(if (stacked) w else w - mini - gap, mini, gap, stacked)
+    }
+    fun bottomRoom(width: Float, playerWidth: Float, reservePlayer: Boolean, mini: Float) =
+        72f + if (bottomSlots(width, playerWidth, reservePlayer).stacked) 60f * mini.coerceIn(0f, 1f) else 0f
     fun compactCollectionPlay(width: Float) = (width * .38f).coerceIn(100f, 140f)
     fun immersiveDragProgress(start: Float, dragPx: Float, travelPx: Float) =
         (start.coerceIn(0f, 1f) - dragPx.coerceAtLeast(0f) / travelPx.coerceAtLeast(1f)).coerceIn(0f, 1f)

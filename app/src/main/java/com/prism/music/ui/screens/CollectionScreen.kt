@@ -861,7 +861,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val viewport = com.prism.music.ui.theme.LocalCollectionViewport.current
     val tabletChrome = com.prism.music.ui.theme.LocalTabletBrowsingChrome.current
     val wideHeader = viewport?.let { it.large && it.widthDp >= 480f } == true &&
-        com.prism.music.ui.theme.AdaptivePlayerPolicy.tablet(window.widthDp, window.heightDp) &&
+        tabletChrome != null &&
         type in setOf(CollectionType.ALBUM, CollectionType.PLAYLIST, CollectionType.MIX, CollectionType.PRISM)
     val sideBySide = !wideHeader && (viewport?.sideBySide ?: (window.width == com.prism.music.ui.theme.WidthClass.EXPANDED && window.landscape))
     // I81: an empty Downloads page uses a compact header (and hides disabled Play/Shuffle and Search) so
@@ -979,7 +979,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 modifier = (if (sideBySide) Modifier.padding(start = sideWidth) else Modifier)
                     .then(if (sampleHeader) Modifier.hazeSource(headerHaze).background(collectionBackground) else Modifier)
                     .then(if (likedRefresh) Modifier.pullToRefresh(likesSyncing, pull, onRefresh = { c.library.syncInBackground() }) else Modifier),
-                contentPadding = PaddingValues(top = if (sideBySide) statusTop + 60.dp else if (tabletChrome != null && !wideHeader && !hero) tabletChrome.topRoom else 0.dp, bottom = bottomPadding + 24.dp),
+                contentPadding = PaddingValues(top = if (sideBySide) statusTop + 60.dp else if (tabletChrome != null && !wideHeader && !hero) 64.dp else 0.dp, bottom = bottomPadding + 24.dp),
             ) { with(com.prism.music.ui.components.CountingLazyListScope(this)) {
                 // Counted as it's built (D54): what's above the songs differs by page, and a song's row is found by its place.
                 if (!sideBySide) item("header") {
@@ -1001,7 +1001,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         }
                     } else if (wideHeader) {
                         val coverSize = com.prism.music.ui.theme.AdaptivePlayerPolicy.collectionHeader(pageWidth.value).dp
-                        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp), start = 24.dp, end = 24.dp, bottom = 12.dp),
+                        val headerInset = tabletChrome?.contentInset ?: 24.dp
+                        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = maxOf(64.dp, tabletChrome?.topRoom ?: 0.dp), start = headerInset, end = headerInset, bottom = 12.dp),
                             verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Artwork(art, Modifier.size(coverSize).collectionArtworkMotion(destination = true).clickable(enabled = coverKey != null) { coverSheet = true },
                                 LocalUi.current.shape(16.dp), size = 900, contentScale = androidx.compose.ui.layout.ContentScale.Fit)
@@ -1224,8 +1225,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.components.LocalHeaderHaze provides headerHaze.takeIf { sampleHeader },
                 com.prism.music.ui.components.LocalHeaderInk provides if (solid < .5f && topDark) Color.White else if (solid < .5f) Color(0xFF1C1418) else MaterialTheme.colorScheme.onSurface) {
             com.prism.music.ui.theme.StatusBarIcons(lightBar = if (solid < .5f) !topDark else com.prism.music.ui.components.collectionInk(collectionBackground) == Color.Black)
-            if (tabletChrome != null) CollectionBottomActions(
-                Modifier.align(Alignment.BottomCenter), onBack = { nav.back() },
+            if (tabletChrome != null) CollectionTabletHeaderActions(
+                Modifier.align(Alignment.TopCenter), onBack = { nav.back() },
                 onShare = { sharing = true }, onMore = { pageMenu = true },
             ) else CollectionTopBar(
                 title, { solid },
@@ -1443,7 +1444,7 @@ internal fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: (
                     size = 40.dp, touchSize = 48.dp, onClick = if (saved == null) onMore else onSaved)
             } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 CollectionSideAction(PrismIcons.Shuffle, tr(R.string.shuffle), enabled, onShuffle)
-                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
+                Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.width((maxWidth - 92.dp).coerceIn(48.dp, 100.dp)).testTag("collectionPlay"), onClick = onPlay)
                 CollectionSideAction(if (saved == null) PrismIcons.More else if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd,
                     if (saved == null) tr(R.string.more) else if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library), onClick = if (saved == null) onMore else onSaved)
             }

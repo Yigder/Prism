@@ -149,7 +149,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
             .padding(start = 8.dp, end = 8.dp, top = ui.gap(18.dp), bottom = ui.gap(2.dp))
             .clip(RoundedCornerShape(12.dp))
             .then(if (onMore != null) Modifier.clickable(onClickLabel = tr(R.string.see_all), onClick = onMore) else Modifier)
-            .padding(start = 12.dp, end = 4.dp, top = ui.gap(8.dp), bottom = ui.gap(8.dp)),
+            .padding(start = com.prism.music.ui.theme.tabletContentInset(20.dp) - 8.dp, end = com.prism.music.ui.theme.tabletContentInset(12.dp) - 8.dp, top = ui.gap(8.dp), bottom = ui.gap(8.dp)),
     ) {
         if (!strapline.isNullOrBlank()) Text(
             strapline, style = MaterialTheme.typography.labelMedium,
@@ -306,7 +306,7 @@ fun SongRowLayout(
             // The playing song says so to TalkBack too, not only in color and the bars.
             .then(if (playing) Modifier.semantics { stateDescription = tr(R.string.now_playing) } else Modifier)
             .then(if (albumTrack) Modifier.heightIn(min = 52.dp) else Modifier)
-            .padding(start = 16.dp, end = 4.dp, top = ui.gap(6.dp), bottom = ui.gap(6.dp)),
+            .padding(start = com.prism.music.ui.theme.tabletContentInset(16.dp), end = com.prism.music.ui.theme.tabletContentInset(4.dp), top = ui.gap(6.dp), bottom = ui.gap(6.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (index != null) {
@@ -619,7 +619,7 @@ fun SearchField(query: String, hint: String, onChange: (String) -> Unit, modifie
     Row(
         modifier.fillMaxWidth().height(48.dp).clip(CircleShape)
             .background(if (container != Color.Unspecified) container else glassFill(1.4f)).border(1.dp, glassEdge(), CircleShape)
-            .padding(start = 16.dp, end = 4.dp),
+            .padding(start = com.prism.music.ui.theme.tabletContentInset(16.dp), end = com.prism.music.ui.theme.tabletContentInset(4.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(PrismIcons.Search, null, Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
