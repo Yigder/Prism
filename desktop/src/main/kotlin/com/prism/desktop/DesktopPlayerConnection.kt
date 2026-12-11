@@ -44,6 +44,16 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
     private var repeat=false
     private var rates:Map<String,Double> = emptyMap()
     private var pitches:Map<String,Int> = emptyMap()
+    private var lastDeviceRecoveryNanos: Long? = null
+    @Volatile private var outputDevice = ""
+    fun selectOutput(id: String) = synchronized(lock) {
+        if (outputDevice != id) {
+            outputDevice = id
+            val s = mutable.value
+            if (s.path != null) load(s.queue, s.index, s.position, wantPlaying)
+        }
+    }
+
     private fun current(g:Long)=!closed.get() && generation==g
     private inline fun update(g:Long, change:(State)->State){ synchronized(lock){if(current(g)) mutable.value=change(mutable.value)} }
     fun playQueue(paths:List<String>,index:Int)=synchronized(lock){load(paths.toList(),index,0.0,true)}
@@ -155,7 +165,7 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
         try {
             track=openTrack(key,start,rate,pitch,dsp)
             if(!current(g))return
-            PcmOutput().use { sink ->
+            PcmOutput(outputDevice).use { sink ->
                 synchronized(lock){if(!current(g))return;output=sink;sink.volume(mutable.value.volume)}
                 val raw=FloatArray(4096*2);val incoming=FloatArray(4096*2)
                 var written=0L;var started=false;var eof=false;var lastTick=0L
@@ -165,6 +175,18 @@ internal class DesktopPlayerConnection(private val catalog: DesktopCatalog): Aut
                 update(g){it.copy(title=playingSegment.title,artist=playingSegment.artist,duration=playingSegment.duration)}
                 fun tick(force:Boolean=false){
                     if(!current(g))return
+                    if (sink.stopped()) {
+                        synchronized(lock) {
+                            if (current(g)) {
+                                val now = System.nanoTime()
+                                check(lastDeviceRecoveryNanos?.let { now - it > 2_000_000_000L } != false) { "Audio output repeatedly disconnected" }
+                                lastDeviceRecoveryNanos = now
+                                val s = mutable.value
+                                load(s.queue, s.index, s.position, wantPlaying)
+                            }
+                        }
+                        return
+                    }
                     val ready=started||sink.queued()>=4800||eof
                     if(ready)started=true
                     synchronized(lock){if(!current(g))return;sink.pause(!wantPlaying||!started)}

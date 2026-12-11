@@ -45,3 +45,4 @@ data/lyrics/LyricsSync.kt
 data/imports/MatchStatus.kt
 data/spotify/SpotifyApiLibrary.kt
 data/lyrics/Lyrics.kt
+data/lyrics/LyricsTranslator.kt

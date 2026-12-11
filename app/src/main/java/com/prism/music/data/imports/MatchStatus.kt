@@ -21,4 +21,3 @@ enum class MatchStatus {
         fun of(s: String?): MatchStatus = entries.firstOrNull { it.name == s } ?: PENDING
     }
 }
-

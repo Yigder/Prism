@@ -15,3 +15,7 @@ class LyricPreferences internal constructor(private val database:DesktopLyricDat
 }
 internal fun lyricsCacheVersion():Int=7
 internal fun lyricDiagnostic(message:()->String){ /* Do not emit track IDs or provider response content on desktop. */ }
+
+internal fun translationUnavailableMessage() = "Google Translate is temporarily unavailable"
+internal fun translationHttpMessage(code: Int) = "Translation returned HTTP $code"
+internal fun translationDiagnostic(message: String) = java.util.logging.Logger.getLogger("prism.translation").fine(message)

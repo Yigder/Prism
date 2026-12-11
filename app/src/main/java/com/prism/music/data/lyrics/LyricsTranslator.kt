@@ -1,8 +1,5 @@
 package com.prism.music.data.lyrics
 
-import com.prism.music.R
-import com.prism.music.tr
-import com.prism.music.playback.AudioDiagnostics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -41,7 +38,7 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
     }
 
     /** Both endpoints are resting after Google refused them; worth asking again from [retryAtMs] (wall clock). */
-    class Unavailable(val retryAtMs: Long) : IOException(tr(R.string.google_translate_isn_t_answering_right))
+    class Unavailable(val retryAtMs: Long) : IOException(translationUnavailableMessage())
 
     private val cache = object : LinkedHashMap<String, Translation>(32, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Translation>?) = size > 40
@@ -55,7 +52,7 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
         fun wake() { restingUntil = 0L }
         fun refused(now: Long, code: Int) {
             restingUntil = now + rest
-            AudioDiagnostics.log("translate", "$name refused (HTTP $code); resting ${rest / 1000} s")
+            translationDiagnostic("$name refused (HTTP $code); resting ${rest / 1000} s")
             rest = (rest * 2).coerceAtMost(MAX_REST_MS)
         }
         fun answered() { rest = FIRST_REST_MS }
@@ -67,7 +64,7 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
     /** Whether either endpoint is resting after a recent refusal. */
     fun hasResting(now: Long = System.currentTimeMillis()): Boolean = gtx.resting(now) || dict.resting(now)
 
-    private class Refused(val code: Int) : IOException(tr(R.string.translate_returned_http, code))
+    private class Refused(val code: Int) : IOException(translationHttpMessage(code))
 
     /** Whether [t] translated (nearly) every non-blank line in [wanted], so it's worth keeping. */
     private fun isUsable(wanted: List<IndexedValue<String>>, t: Translation): Boolean {

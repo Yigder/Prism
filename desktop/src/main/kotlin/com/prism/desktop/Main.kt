@@ -221,6 +221,7 @@ fun main() {
     fun setPanel(v:String){if(v!="none") retainedPanel=v;panel=v; if(v=="none"){immersive=false;adjustmentsOpen=false};store.set("panel",panel)}
     fun toggleFavorite(path:String){favorites=if(path in favorites) favorites-path else favorites+path;store.list("favorites",favorites.toList())}
     LaunchedEffect(Unit){
+        player.selectOutput(store.get("audioOutputId"))
         player.volume(volume.toDouble());player.adjustments(rates,pitches);player.setRepeat(repeat)
         DesktopSession.decode(store.get("playbackSession"))?.let { player.restoreQueue(it.queue,it.index,it.seconds) }
         var previous=store.get("playbackSession")
@@ -256,6 +257,7 @@ fun main() {
     }
     val settingsContent: @Composable () -> Unit = {
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        OutputDeviceSelector(store, player)
                         if (trayReady) Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Keep playing in the system tray when the window closes", Modifier.weight(1f))
                             Switch(closeToTray, onCloseToTray)
@@ -394,15 +396,15 @@ fun main() {
                     val labels = left >= 132f
                     Column(Modifier.fillMaxSize().padding(horizontal=8.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                            DesktopControl("â˜°",if(expanded)"Collapse sidebar" else "Expand sidebar",{expanded=!expanded;store.set("sidebarExpanded",expanded.toString())})
+                            DesktopControl("☰",if(expanded)"Collapse sidebar" else "Expand sidebar",{expanded=!expanded;store.set("sidebarExpanded",expanded.toString())})
                             if(labels) Text("Prism Glass",Modifier.weight(1f),fontWeight=FontWeight.SemiBold,maxLines=1)
                         }
                         if(labels) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
                             OutlinedTextField(sidebarSearch,{sidebarSearch=it},singleLine=true,placeholder={Text("Search")},shape=RoundedCornerShape(22.dp),modifier=Modifier.weight(1f).onPreviewKeyEvent { event ->
                                 if(event.type==KeyEventType.KeyDown && event.key==Key.Enter){submitSidebarSearch();true}else false
                             })
-                            DesktopControl("âŒ•","Search music",{submitSidebarSearch()},size=36)
-                        } else DesktopControl("âŒ•","Search music",{onPage(Page.Search);query=""})
+                            DesktopControl("⌕","Search music",{submitSidebarSearch()},size=36)
+                        } else DesktopControl("⌕","Search music",{onPage(Page.Search);query=""})
                         @Composable fun destination(dest:Page,title:String=dest.label,chosen:Boolean=page==dest,select:()->Unit={onPage(dest);query=""}) {
                             val selectedAmount by animateFloatAsState(if(chosen)1f else 0f,if(reduced)snap() else spring(dampingRatio=.84f,stiffness=Spring.StiffnessMediumLow),label="sidebar selection")
                             Row(Modifier.fillMaxWidth().heightIn(min=42.dp).clip(RoundedCornerShape(20.dp)).background(ink.copy(alpha=.10f*selectedAmount)).clickable(onClickLabel=title,onClick=select).padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -448,11 +450,11 @@ fun main() {
                     Cover(state.art,Modifier.size(if(narrow)38.dp else 48.dp).clickable(enabled=state.path!=null){expandPlayer()})
                     Column(Modifier.weight(1f).clickable(enabled=state.path!=null){expandPlayer()}){
                         Text(state.title.ifBlank{"Nothing playing"},fontSize=13.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
-                        Text(state.error?:if(state.buffering)"Bufferingâ€¦" else state.artist,fontSize=11.sp,color=secondary,maxLines=1,overflow=TextOverflow.Ellipsis)
+                        Text(state.error?:if(state.buffering)"Buffering…" else state.artist,fontSize=11.sp,color=secondary,maxLines=1,overflow=TextOverflow.Ellipsis)
                     }
                 }}
                 @Composable fun menu(){Box{
-                    DesktopControl("Â·Â·Â·","Playback options",{transportMenu=true},size=36)
+                    DesktopControl("···","Playback options",{transportMenu=true},size=36)
                     DropdownMenu(transportMenu,{transportMenu=false}){
                         DropdownMenuItem(text={Text("Now Playing")},onClick={transportMenu=false;openPanel("now")})
                         DropdownMenuItem(text={Text("Lyrics")},onClick={transportMenu=false;openPanel("lyrics")})
@@ -469,10 +471,10 @@ fun main() {
                     seekRow(Modifier.fillMaxWidth().height(32.dp))
                 } else Row(Modifier.fillMaxSize().padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
                     trackInfo(Modifier.weight(1f))
-                    Column(Modifier.weight(1.45f),horizontalAlignment=Alignment.CenterHorizontally){Row(verticalAlignment=Alignment.CenterVertically){DesktopControl("â‡„","Shuffle upcoming",{player.shuffleUpcoming()},state.queue.size>1,32);transportButtons();DesktopControl("â†»","Repeat queue",{repeat=!repeat;player.setRepeat(repeat);store.set("repeat",repeat.toString())},size=32,selected=repeat)};seekRow(Modifier.fillMaxWidth().height(24.dp))}
+                    Column(Modifier.weight(1.45f),horizontalAlignment=Alignment.CenterHorizontally){Row(verticalAlignment=Alignment.CenterVertically){DesktopControl("⇄","Shuffle upcoming",{player.shuffleUpcoming()},state.queue.size>1,32);transportButtons();DesktopControl("↻","Repeat queue",{repeat=!repeat;player.setRepeat(repeat);store.set("repeat",repeat.toString())},size=32,selected=repeat)};seekRow(Modifier.fillMaxWidth().height(24.dp))}
                     Row(Modifier.weight(1f),verticalAlignment=Alignment.CenterVertically){
-                        DesktopControl(if(state.path?.let{it in favorites}==true)"â™¥" else "â™¡","Favorite",{state.path?.let(::toggleFavorite)},state.path!=null,32)
-                        if(available>=1000f){DesktopControl("â‰‹","Lyrics",{openPanel("lyrics")},size=32,selected=panel=="lyrics");DesktopControl("â˜·","Queue",{openPanel("queue")},size=32,selected=panel=="queue");PlayerSlider(volume,{volume=it;player.volume(it.toDouble())},{store.set("volume",volume.toString())},0f..1f,Modifier.weight(1f))}else Spacer(Modifier.weight(1f))
+                        DesktopControl(if(state.path?.let{it in favorites}==true)"♥" else "♡","Favorite",{state.path?.let(::toggleFavorite)},state.path!=null,32)
+                        if(available>=1000f){DesktopControl("≋","Lyrics",{openPanel("lyrics")},size=32,selected=panel=="lyrics");DesktopControl("☷","Queue",{openPanel("queue")},size=32,selected=panel=="queue");PlayerSlider(volume,{volume=it;player.volume(it.toDouble())},{store.set("volume",volume.toString())},0f..1f,Modifier.weight(1f))}else Spacer(Modifier.weight(1f))
                         menu()
                     }
                 }

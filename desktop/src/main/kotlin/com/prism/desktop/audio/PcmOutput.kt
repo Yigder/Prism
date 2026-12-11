@@ -3,8 +3,9 @@ package com.prism.desktop.audio
 import kotlin.math.pow
 
 /** All handle operations synchronized with close; callback only reads ring/atomics. */
-internal class PcmOutput : AutoCloseable {
-    private var handle=NativeAudio.open().also { check(it!=0L){"WASAPI output unavailable"} }
+internal class PcmOutput(deviceId: String = "") : AutoCloseable {
+    private var handle=NativeAudio.openSelected(deviceId).also { check(it!=0L){"WASAPI output unavailable"} }
+    @Synchronized fun stopped() = handle != 0L && NativeAudio.stopped(handle)
     @Synchronized fun pause(value:Boolean){if(handle!=0L) NativeAudio.pause(handle,value)}
     @Synchronized fun volume(value:Double){if(handle!=0L) NativeAudio.volume(handle,value.toFloat())}
     @Synchronized fun queued()=if(handle!=0L) NativeAudio.queued(handle) else 0L

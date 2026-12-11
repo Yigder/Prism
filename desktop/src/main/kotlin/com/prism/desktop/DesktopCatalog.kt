@@ -115,6 +115,11 @@ internal class DesktopCatalog(private val store: DesktopStore) {
             }
         }.getOrNull()
     }
+    val translator by lazy { com.prism.music.data.lyrics.LyricsTranslator(http, java.io.File(store.cacheDirectory(), "translations")) }
+    var translateLyrics: Boolean
+        get() = store.flag("translateLyrics", false)
+        set(value) = store.set("translateLyrics", value.toString())
+
     private val lyricEngine by lazy { DesktopLyricsEngine(store,this,http,music) }
     suspend fun lyrics(key:String,source:com.prism.music.data.prefs.LyricsSource?=null,force:Boolean=false)=lyricEngine.load(key,source,force)
     suspend fun chooseLyrics(key:String,source:com.prism.music.data.prefs.LyricsSource?)=lyricEngine.choose(key,source)

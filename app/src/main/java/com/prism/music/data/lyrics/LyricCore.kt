@@ -109,4 +109,3 @@ internal fun List<LyricLine>.withLeadingGap(): List<LyricLine> {
     val first = firstOrNull { !it.isGap } ?: return this
     return if (first.timeMs > 3000 && firstOrNull()?.isGap != true) listOf(LyricLine(0, "", first.timeMs, isGap = true)) + this else this
 }
-

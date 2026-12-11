@@ -343,6 +343,25 @@ internal object DesktopArtworkTone {
     var busy by remember(key){mutableStateOf(false)}
     var force by remember(key){mutableStateOf(false)}
     var romanize by remember(key){mutableStateOf(false)}
+    var translate by remember(catalog) { mutableStateOf(catalog.translateLyrics) }
+    var retry by remember(key, lyrics) { mutableIntStateOf(0) }
+    var translated by remember(key, lyrics, translate) { mutableStateOf<List<String?>>(emptyList()) }
+    var translationError by remember(key, lyrics, translate) { mutableStateOf<String?>(null) }
+    val language = java.util.Locale.getDefault().toLanguageTag()
+    LaunchedEffect(lyrics, translate, retry, language) {
+        val data = lyrics ?: return@LaunchedEffect
+        if (!translate || data.source == null) return@LaunchedEffect
+        val lines = if (data.lines.isEmpty()) data.plain.orEmpty().lines() else data.lines.map { if (it.gap) "" else it.text }
+        translationError = null
+        try {
+            val result = catalog.translator.translate(lines, language, force = retry > 0)
+            translated = if (result.sameLanguage) emptyList() else result.translations
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (failure: Exception) {
+            translationError = "Translation unavailable"
+        }
+    }
     fun roman(text:String):String {
         if(!romanize)return text
         return com.prism.music.data.lyrics.roman.Greek.romanize(com.prism.music.data.lyrics.roman.Cyrillic.romanize(com.prism.music.data.lyrics.roman.Hangul.romanize(text)))
@@ -356,7 +375,9 @@ internal object DesktopArtworkTone {
     Column(Modifier.fillMaxSize()) {
         if(key!=null)Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
             Text(lyrics?.source?.label?:"Lyrics",Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
-            Box{DesktopControl("Â·Â·Â·","Lyrics options",{sourcesOpen=true},size=34);DropdownMenu(sourcesOpen,{sourcesOpen=false}){
+            Box{DesktopControl("···","Lyrics options",{sourcesOpen=true},size=34);DropdownMenu(sourcesOpen,{sourcesOpen=false}){
+                DropdownMenuItem(text = { Text(if (translate) "Hide translations" else "Translate lyrics to $language with Google") },
+                    onClick = { sourcesOpen = false; translate = !translate; catalog.translateLyrics = translate })
                 DropdownMenuItem(text={Text("Automatic source")},onClick={sourcesOpen=false;update{catalog.chooseLyrics(it,null);source=null;reload++}})
                 com.prism.music.data.prefs.LyricsSource.entries.forEach{src->DropdownMenuItem(text={Text(src.label)},onClick={sourcesOpen=false;update{catalog.chooseLyrics(it,src);source=src;reload++}})}
                 DropdownMenuItem(text={Text("Refresh selected lyrics")},onClick={sourcesOpen=false;force=true;reload++})
@@ -367,10 +388,16 @@ internal object DesktopArtworkTone {
                 DropdownMenuItem(text={Text("Remove your saved lyrics")},onClick={sourcesOpen=false;update{catalog.deleteUserLyrics(it);source=null;reload++}})
             }}
         }
+        translationError?.let { TextButton(onClick = { retry++ }) { Text("$it · Retry") } }
         val data=lyrics
         if(error!=null)Column{Text(error.orEmpty(),color=MaterialTheme.colorScheme.onSurfaceVariant);if(key!=null)TextButton(onClick={reload++}){Text("Retry")}}
         else if(data==null)CircularProgressIndicator()
-        else if(data.lines.isEmpty())Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){Text(roman(data.plain.orEmpty()),fontSize=18.sp)}
+        else if(data.lines.isEmpty())Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
+            data.plain.orEmpty().lines().forEachIndexed { index, line ->
+                Text(roman(line), fontSize = 18.sp)
+                translated.getOrNull(index)?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+        }
         else {
             val list=rememberLazyListState()
             val ms=(position*1000).toLong();val active=data.indexAt(ms)
@@ -382,10 +409,11 @@ internal object DesktopArtworkTone {
                     words.forEach{w->val fraction=if(w.endMs<=w.startMs)if(ms>=w.startMs)1f else 0f else ((ms-w.startMs).toFloat()/(w.endMs-w.startMs)).coerceIn(0f,1f)
                         pushStyle(androidx.compose.ui.text.SpanStyle(color=lerp(inactive,ink,fraction)));append(roman(w.text));pop()}
                 }
-                val content=if(i==active&&line.words.isNotEmpty()&&!line.gap)styled(line.words)else androidx.compose.ui.text.AnnotatedString(if(line.gap)"â€¢â€¢â€¢"else roman(line.text))
+                val content=if(i==active&&line.words.isNotEmpty()&&!line.gap)styled(line.words)else androidx.compose.ui.text.AnnotatedString(if(line.gap)"•••"else roman(line.text))
                 val align=if(line.alignEnd)androidx.compose.ui.text.style.TextAlign.End else androidx.compose.ui.text.style.TextAlign.Start
                 Column(Modifier.fillMaxWidth().clickable{seek(line.ms/1000.0)}){
                     Text(content,Modifier.fillMaxWidth(),fontSize=18.sp,fontWeight=FontWeight.SemiBold,color=highlight,textAlign=align)
+                    translated.getOrNull(i)?.let { Text(it, Modifier.fillMaxWidth(), color = inactive, textAlign = align) }
                     if(line.background.isNotEmpty())Text(if(i==active)styled(line.background)else androidx.compose.ui.text.AnnotatedString(roman(line.background.joinToString(""){it.text})),Modifier.fillMaxWidth(),fontSize=13.sp,color=highlight,textAlign=align)
                 }
             }}
@@ -398,6 +426,6 @@ internal object DesktopArtworkTone {
         Text("${session.cursor.coerceAtMost(session.lines.size)} / ${session.lines.size}")
         Text(session.lines.getOrNull(session.cursor)?.text?:"All lines stamped")
         Row{TextButton(onClick={sync=session.tap((position*1000).toLong())},enabled=session.cursor<session.lines.size){Text("Stamp")};TextButton(onClick={sync=session.undo()}){Text("Undo")}}
-        Row{TextButton(onClick={sync=session.nudgeAll(-100)}){Text("âˆ’100 ms")};TextButton(onClick={sync=session.nudgeAll(100)}){Text("+100 ms")}}
+        Row{TextButton(onClick={sync=session.nudgeAll(-100)}){Text("−100 ms")};TextButton(onClick={sync=session.nudgeAll(100)}){Text("+100 ms")}}
     }},confirmButton={TextButton(onClick={update{lyrics=catalog.saveLyrics(it,session.toLrc());source=com.prism.music.data.prefs.LyricsSource.USER;syncOpen=false;reload++}},enabled=session.lines.any{it.timeMs!=null}&&!busy){Text("Save sync")}},dismissButton={TextButton(onClick={syncOpen=false}){Text("Cancel")}})}
 }
