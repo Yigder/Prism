@@ -34,7 +34,9 @@ import java.io.IOException
 import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.security.MessageDigest
 import java.security.SecureRandom
+import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
@@ -170,7 +172,8 @@ object CastNs {
  * Status comes back as MEDIA_STATUS messages, mapped to the same [TransportInfo] / [PositionInfo] UPnP renderers give.
  *
  * Cast devices use self-signed certificates (senders check a device's identity with Google's own scheme, which isn't
- * needed to play to it), so the TLS connection takes any certificate: it's only ever made to a device on this Wi-Fi.
+ * needed to play to it), so the TLS connection checks no authority: it accepts the certificate a device presents the
+ * first time, then requires the same one from that address.
  * [open] makes the connection (plain sockets in tests).
  */
 class GoogleCastLink(
@@ -473,14 +476,28 @@ class GoogleCastLink(
         /** The track a device reports once another app has it: not one of Prism's. */
         const val OTHER = "googlecast://other"
 
+        /**
+         * The certificate each Cast device showed when first connected, by host. Cast devices self-sign, so
+         * there's no authority to check against; remembering the first one at least stops another device on
+         * the Wi-Fi from quietly answering for it later. Forgotten when the app is restarted.
+         */
+        private val certificates = ConcurrentHashMap<String, String>()
+
         /** TLS to a Cast device, which presents a self-signed certificate. */
         fun tlsSocket(host: String, port: Int): Socket {
-            val trustAny = object : X509TrustManager {
+            val trustOnFirstUse = object : X509TrustManager {
                 override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-                override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
+                override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
+                    val certificate = chain?.firstOrNull() ?: throw CertificateException("The Cast device sent no certificate")
+                    certificate.checkValidity()
+                    val fingerprint = MessageDigest.getInstance("SHA-256").digest(certificate.encoded)
+                        .joinToString("") { "%02x".format(it) }
+                    val first = certificates.putIfAbsent(host, fingerprint)
+                    if (first != null && first != fingerprint) throw CertificateException("The certificate for $host changed")
+                }
                 override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
             }
-            val ctx = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAny), SecureRandom()) }
+            val ctx = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustOnFirstUse), SecureRandom()) }
             val s = ctx.socketFactory.createSocket() as SSLSocket
             s.connect(InetSocketAddress(host, port), 5_000)
             // The device pings every 5 s: nothing for 20 s means it's gone.
