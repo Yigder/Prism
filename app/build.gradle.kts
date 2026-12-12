@@ -24,7 +24,7 @@ android {
 
     defaultConfig {
         applicationId = "com.prism.music"
-        minSdk = 26
+        minSdk = 25
         targetSdk = 36
         versionCode = 72
         versionName = "1.8.9.5"

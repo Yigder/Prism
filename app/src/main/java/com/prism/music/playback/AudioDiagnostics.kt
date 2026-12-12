@@ -158,7 +158,10 @@ object AudioDiagnostics {
         runCatching { writer.submit {}.get(2, TimeUnit.SECONDS) }
         val logcat = runCatching {
             val p = ProcessBuilder("logcat", "-d", "-v", "time", "-t", "4000", "--pid=${android.os.Process.myPid()}").redirectErrorStream(true).start()
-            p.inputStream.bufferedReader().use { it.readText() }.also { p.waitFor(5, TimeUnit.SECONDS) }
+            // The timed waitFor is Android 8.0+; before that, logcat -d has already ended once its output is read.
+            p.inputStream.bufferedReader().use { it.readText() }.also {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) p.waitFor(5, TimeUnit.SECONDS) else p.waitFor()
+            }
         }.getOrElse { "(couldn't read logcat: $it)" }
         out.writeText(
             buildString {

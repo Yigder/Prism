@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- App icon shortcut (recognize): Prism's glyph, white on dark ink, as an adaptive icon so launchers shape it. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/shortcut_background" />
-    <foreground>
-        <inset android:drawable="@drawable/ic_tile_recognize" android:inset="32%" />
-    </foreground>
-</adaptive-icon>
+<!-- Android 7.1 (no adaptive icons): drawable-anydpi-v26/ic_shortcut_recognize.xml as a round tile. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/shortcut_background" />
+        </shape>
+    </item>
+    <item>
+        <inset android:drawable="@drawable/ic_tile_recognize" android:inset="24%" />
+    </item>
+</layer-list>

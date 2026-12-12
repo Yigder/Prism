@@ -277,6 +277,8 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
     private fun somethingMoreImportant(): Boolean {
         val am = context.getSystemService(AudioManager::class.java) ?: return false
         if (am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_IN_COMMUNICATION || am.mode == AudioManager.MODE_RINGTONE) return true
+        // Android 7.x can't list what's playing; an alarm there shows its own full-screen activity on top anyway.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
         return am.activePlaybackConfigurations.any {
             it.audioAttributes.usage == AudioAttributes.USAGE_ALARM || it.audioAttributes.usage == AudioAttributes.USAGE_NOTIFICATION_RINGTONE
         }
