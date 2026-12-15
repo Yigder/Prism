@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -300,6 +301,7 @@ private fun TvLyricsList(
                 TvLyricLine(
                     line, i, active, i == picked, clock, style, look, axis, onCard,
                     roman?.getOrNull(i), romanInstead, translations?.getOrNull(i),
+                    endMs = lines.getOrNull(i + 1)?.timeMs ?: line.endMs, centred = centred,
                     Modifier.graphicsLayer {
                         this.alpha = alpha.value
                         // The alpha on each thing drawn, not the line drawn offscreen first (that was every dimmed line,
@@ -356,6 +358,8 @@ private fun TvLyricLine(
     romanLine: LyricLine?,
     romanInstead: Boolean,
     translated: String?,
+    endMs: Long,
+    centred: Boolean,
     settle: Modifier,
 ) {
     TvLyricsCounts.lines++
@@ -381,8 +385,15 @@ private fun TvLyricLine(
             }
         }
         if (look.extraAbove) { romanised(); translation() }
-        if (active) SungLine(shown, clock, style, look, axis, Modifier.fillMaxWidth(), onCard = onCard)
+        if (active) SungLine(shown, clock, tvGlow(style, look), look, axis, Modifier.fillMaxWidth(), onCard = onCard)
         else RestingLine(shown, style, look, alpha, Modifier.fillMaxWidth())
+        // How far the line has been sung: the phone's thin line of split light under it (Progress line, brought with the
+        // look). Every timed line keeps its room, drawn only under the sung one, so lines don't jump as the song moves on.
+        if (endMs > line.timeMs && line.timeMs >= 0) {
+            val room = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp)
+            if (active) com.prism.music.ui.player.LyricProgress(line.timeMs, endMs, clock, if (centred) 0.5f else 0f, room)
+            else Spacer(room.height(2.dp))
+        }
         if (!look.extraAbove) romanised()
         // Background vocals: smaller under the line, lit word by word in their own time (as on the phone).
         shown.backgroundLine?.let { bg ->
@@ -393,6 +404,19 @@ private fun TvLyricLine(
         }
         if (!look.extraAbove) translation()
     }
+}
+
+/**
+ * Glow on TVs older than Android 12: the phone's glow is a blurred copy of the words, and blur needs Android 12, so
+ * there it's a soft light of the sung color round the letters (a text shadow with no offset). From Android 12 the
+ * phone's own glow draws, as on the phone; a look with a drop shadow keeps its shadow.
+ */
+@Composable
+private fun tvGlow(style: TextStyle, look: com.prism.music.ui.player.LyricsLook): TextStyle {
+    if (!look.halo || look.shadow != null || android.os.Build.VERSION.SDK_INT >= 31) return style
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val px = with(density) { if (style.fontSize.isSpecified) style.fontSize.toPx() else 28.dp.toPx() }
+    return style.copy(shadow = androidx.compose.ui.graphics.Shadow(look.sungSolid.copy(alpha = 0.9f), Offset.Zero, blurRadius = px * 0.45f))
 }
 
 /**
