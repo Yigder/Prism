@@ -306,3 +306,13 @@ private fun TvPanelBox(screen: String, content: @Composable androidx.compose.fou
     androidx.compose.runtime.CompositionLocalProvider(LocalTvScreen provides screen) { Box(Modifier.fillMaxSize().tvHoldsFocus(), content = content) }
 }
 
+/**
+ * Starts Prism again (a look's icons are drawn as Prism starts). A TV launches Prism from its leanback entry, so that
+ * one first.
+ */
+internal fun tvRestart(context: android.content.Context) {
+    val launch = context.packageManager.getLeanbackLaunchIntentForPackage(context.packageName)
+        ?: context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+    context.startActivity(android.content.Intent.makeRestartActivityTask(launch.component).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    Runtime.getRuntime().exit(0)
+}
