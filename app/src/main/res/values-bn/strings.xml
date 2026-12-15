@@ -5929,6 +5929,9 @@
     <string name="tv_ambient_cover">কভার ও লিরিক্স</string>
     <string name="tv_ambient_black">কালো</string>
     <string name="tv_ambient_black_info">গান চলতে থাকে আর স্ক্রিন পুরোপুরি কালো হয়ে যায়, OLED টিভি বা অন্ধকার ঘরের জন্য।</string>
+    <string name="tv_player_layout">প্লেয়ারের লেআউট</string>
+    <string name="tv_player_modern">আধুনিক</string>
+    <string name="tv_player_layout_info">আধুনিক: বাঁ দিকে কভার, তার নিচে কন্ট্রোল, আর পাশে লিরিক্স, কিউ বা পরিসংখ্যান। Prism: প্লেয়ার যেমন আছে তেমন।</string>
     <string name="spot_mobile_data">মোবাইল ডেটাতেও</string>
     <string name="spot_mobile_data_info">Wi-Fi-এর অপেক্ষা না করে দিনে একবার মোবাইল ডেটাতেও আপনার Spotify প্লেলিস্ট আর পছন্দের গান আবার পড়ে নেওয়া হয়।</string>
     <string name="played_tap_title">শাফেল চলাকালে আগে বাজা গানে ট্যাপ করলে</string>

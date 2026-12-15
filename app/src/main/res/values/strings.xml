@@ -4781,6 +4781,11 @@
     <string name="tv_ambient_cover">Cover and lyrics</string>
     <string name="tv_ambient_black">Black</string>
     <string name="tv_ambient_black_info">Turns the screen pure black while music keeps playing, for OLED TVs or a dark room.</string>
+    <!-- TV: the player's layout (Settings → Player → Player layout) -->
+    <string name="tv_player_layout">Player layout</string>
+    <string name="tv_player_modern">Modern</string>
+    <string name="tv_player_prism" translatable="false">Prism</string>
+    <string name="tv_player_layout_info">Modern: the cover on the left with the controls under it, and the lyrics, queue or stats beside it. Prism: the player as it comes.</string>
     <string name="tv_version">Prism %1$s</string>
     <string name="tv_sing_check">Check if this TV is fast enough</string>
     <string name="tv_sing_checking">Play a song, then check: it takes about a minute</string>

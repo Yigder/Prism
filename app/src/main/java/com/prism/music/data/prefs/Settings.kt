@@ -877,6 +877,11 @@ data class TvPrefs(
     val backdropDim: Int = 0,
     /** #636 (1.8.9): pure black resting screen on TV (off by default: cover, song and lyrics). */
     val ambientBlack: Boolean = false,
+    /**
+     * The TV player's layout: Modern (the cover on the left with the controls under it, and the lyrics, queue or stats
+     * beside it) or, off by default, the player as it comes.
+     */
+    val modernPlayer: Boolean = false,
 ) {
     companion object {
         const val DIM_LIGHTER = -1
@@ -2543,6 +2548,7 @@ class SettingsRepository(
         val tvHomeLayout = stringPreferencesKey("tv_home_layout")
         val tvBackdropDim = intPreferencesKey("tv_backdrop_dim")
         val tvAmbientBlack = booleanPreferencesKey("tv_ambient_black")
+        val tvModernPlayer = booleanPreferencesKey("tv_modern_player")
         val pauseOnMute = booleanPreferencesKey("pause_on_mute")
         val pipMode = stringPreferencesKey("pip_mode")
         val panelSwipes = booleanPreferencesKey("panel_swipes")
@@ -3330,6 +3336,7 @@ class SettingsRepository(
                 homeLayout = p[K.tvHomeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull() } ?: d.tv.homeLayout,
                 backdropDim = (p[K.tvBackdropDim] ?: d.tv.backdropDim).coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST),
                 ambientBlack = p[K.tvAmbientBlack] ?: d.tv.ambientBlack,
+                modernPlayer = p[K.tvModernPlayer] ?: d.tv.modernPlayer,
             ),
             uiDensity = p.enum(K.uiDensity, d.uiDensity),
             titleSize = p.enum(K.titleSize, d.titleSize),
@@ -4034,6 +4041,7 @@ class SettingsRepository(
     fun setTvLyricsScale(v: Float) = edit { it[K.tvLyricsScale] = v.coerceIn(0.75f, 1.5f) }
     fun setTvBackdropDim(v: Int) = edit { it[K.tvBackdropDim] = v.coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST) }
     fun setTvAmbientBlack(v: Boolean) = edit { it[K.tvAmbientBlack] = v }
+    fun setTvModernPlayer(v: Boolean) = edit { it[K.tvModernPlayer] = v }
     fun setTvWelcomed() = edit { it[K.tvWelcomed] = true }
     /** The TV Home's rows ([TvPrefs.homeLayout]); an empty list is Home as it comes (Back to default). */
     fun setTvHomeLayout(v: List<HomeSectionConfig>) = edit {

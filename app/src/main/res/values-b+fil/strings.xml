@@ -5929,6 +5929,9 @@
     <string name="tv_ambient_cover">Cover at lyrics</string>
     <string name="tv_ambient_black">Itim</string>
     <string name="tv_ambient_black_info">Ginagawang purong itim ang screen habang tumutugtog pa rin ang musika, para sa mga OLED TV o madilim na kuwarto.</string>
+    <string name="tv_player_layout">Layout ng player</string>
+    <string name="tv_player_modern">Moderno</string>
+    <string name="tv_player_layout_info">Moderno: ang cover sa kaliwa na may mga kontrol sa ilalim, at ang lyrics, queue o stats sa tabi nito. Prism: ang player gaya ng dati.</string>
     <string name="spot_mobile_data">Pati sa mobile data</string>
     <string name="spot_mobile_data_info">Basahin ulit ang mga Spotify playlist at Liked Songs mo isang beses sa isang araw kahit sa mobile data, sa halip na maghintay ng Wi-Fi.</string>
     <string name="played_tap_title">Pag-tap sa natugtog nang kanta habang naka-shuffle</string>

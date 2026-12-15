@@ -5840,6 +5840,9 @@
     <string name="tv_ambient_cover">封面和歌詞</string>
     <string name="tv_ambient_black">黑色</string>
     <string name="tv_ambient_black_info">音樂繼續播放，螢幕變成純黑，適合 OLED 電視或昏暗的房間。</string>
+    <string name="tv_player_layout">播放器版面配置</string>
+    <string name="tv_player_modern">現代</string>
+    <string name="tv_player_layout_info">現代：左側是封面，下方是控制按鈕，旁邊是歌詞、佇列或統計資料。Prism：原本的播放器。</string>
     <string name="spot_mobile_data">使用行動數據時也執行</string>
     <string name="spot_mobile_data_info">使用行動數據時，也每天重新讀取一次你的 Spotify 播放清單和喜歡的歌曲，不必等到連上 Wi-Fi。</string>
     <string name="played_tap_title">隨機播放時輕觸播放過的歌曲</string>

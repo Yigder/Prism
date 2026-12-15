@@ -5929,6 +5929,9 @@
     <string name="tv_ambient_cover">Εξώφυλλο και στίχοι</string>
     <string name="tv_ambient_black">Μαύρο</string>
     <string name="tv_ambient_black_info">Η οθόνη γίνεται εντελώς μαύρη ενώ η μουσική συνεχίζει να παίζει, για τηλεοράσεις OLED ή σκοτεινό δωμάτιο.</string>
+    <string name="tv_player_layout">Διάταξη αναπαραγωγής</string>
+    <string name="tv_player_modern">Σύγχρονη</string>
+    <string name="tv_player_layout_info">Σύγχρονη: το εξώφυλλο αριστερά με τα χειριστήρια από κάτω και δίπλα οι στίχοι, η ουρά ή τα στατιστικά. Prism: η αναπαραγωγή όπως είναι.</string>
     <string name="spot_mobile_data">Και με δεδομένα κινητής</string>
     <string name="spot_mobile_data_info">Τα playlist και τα Αγαπημένα τραγούδια σου από το Spotify διαβάζονται ξανά μία φορά τη μέρα και με δεδομένα κινητής, χωρίς αναμονή για Wi-Fi.</string>
     <string name="played_tap_title">Πάτημα τραγουδιού που έπαιξε, σε τυχαία σειρά</string>

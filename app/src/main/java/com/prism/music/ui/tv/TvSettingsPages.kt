@@ -177,6 +177,20 @@ fun TvSettingsPlace(nav: TvNav) {
             ),
         ),
         TvSettingGroup(tr(R.string.sound), PrismIcons.Equalizer, emptyList()) to tvSoundRows(settings, c.settings),
+        // Which player shows: Modern (the cover on the left, the lyrics, queue or stats beside it), or Prism's as it comes.
+        TvSettingGroup(tr(R.string.player), PrismIcons.Play, emptyList()) to listOf(
+            TvSettingRow(
+                TvSetting(
+                    tr(R.string.tv_player_layout),
+                    tr(if (settings.tv.modernPlayer) R.string.tv_player_modern else R.string.tv_player_prism),
+                    info = tr(R.string.tv_player_layout_info),
+                ),
+                TvSettingAction.Choose(listOf(
+                    tr(R.string.tv_player_prism) to { c.settings.setTvModernPlayer(false) },
+                    tr(R.string.tv_player_modern) to { c.settings.setTvModernPlayer(true) },
+                )),
+            ),
+        ),
         TvSettingGroup(tr(R.string.lyrics), PrismIcons.Lyrics, emptyList()) to listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_lyrics_size), percent(settings.tv.lyricsScale)),

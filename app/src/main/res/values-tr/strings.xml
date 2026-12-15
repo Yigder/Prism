@@ -5929,6 +5929,9 @@
     <string name="tv_ambient_cover">Kapak ve sözler</string>
     <string name="tv_ambient_black">Siyah</string>
     <string name="tv_ambient_black_info">Müzik çalmaya devam ederken ekranı tamamen siyah yapar; OLED TV\'ler ya da karanlık bir oda için.</string>
+    <string name="tv_player_layout">Oynatıcı düzeni</string>
+    <string name="tv_player_modern">Modern</string>
+    <string name="tv_player_layout_info">Modern: solda kapak ve altında kontroller, yanında şarkı sözleri, sıra veya istatistikler. Prism: oynatıcının olduğu hâli.</string>
     <string name="spot_mobile_data">Mobil veride de</string>
     <string name="spot_mobile_data_info">Spotify çalma listelerin ve Beğenilen Şarkılar, Wi-Fi beklemeden mobil veride de günde bir kez yeniden okunur.</string>
     <string name="played_tap_title">Karışık çalarken çalınmış bir şarkıya dokunmak</string>

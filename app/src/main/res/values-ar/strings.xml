@@ -6285,6 +6285,9 @@
     <string name="tv_ambient_cover">الغلاف والكلمات</string>
     <string name="tv_ambient_black">أسود</string>
     <string name="tv_ambient_black_info">تجعل الشاشة سوداء تمامًا مع استمرار تشغيل الموسيقى، لأجهزة تلفزيون OLED أو لغرفة مظلمة.</string>
+    <string name="tv_player_layout">تخطيط المشغّل</string>
+    <string name="tv_player_modern">حديث</string>
+    <string name="tv_player_layout_info">حديث: الغلاف على اليسار وأزرار التحكم تحته، وبجانبه الكلمات أو قائمة الانتظار أو الإحصاءات. Prism: المشغّل كما هو.</string>
     <string name="spot_mobile_data">على بيانات الجوّال أيضًا</string>
     <string name="spot_mobile_data_info">إعادة قراءة قوائم تشغيل Spotify والأغاني التي نالت إعجابك مرة يوميًا على بيانات الجوّال أيضًا، بدلًا من انتظار Wi-Fi.</string>
     <string name="played_tap_title">النقر على أغنية سبق تشغيلها أثناء الترتيب العشوائي</string>
