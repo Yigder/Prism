@@ -5,6 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,6 +28,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import com.prism.music.data.model.quickPicks
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.palette.graphics.Palette
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -274,9 +279,12 @@ fun TvPlayerPage(nav: TvNav) {
     val screen = LocalTvScreen.current
     val memory = LocalTvFocusMemory.current
     val close: () -> Unit = { panel = Panel.NONE; memory.opening(screen); returns++ }
+    var tab by rememberSaveable { mutableStateOf(TvSideTab.LYRICS) }
+    // Settings → Player → Player layout: Modern, or Prism's player as it comes.
+    val mine = com.prism.music.ui.theme.LocalAppSettings.current.tv.modernPlayer
     Box(Modifier.fillMaxSize()) {
         androidx.compose.runtime.key(returns) {
-            TvNowPlayingScreen(
+            if (!mine) TvNowPlayingScreen(
                 now,
                 onPlayPause = { c.player.togglePlay() },
                 onNext = { c.player.next() },
@@ -285,18 +293,46 @@ fun TvPlayerPage(nav: TvNav) {
                 onRepeat = { c.player.cycleRepeat() },
                 onLyrics = { nav.go(TvRoute.Lyrics) },
                 onQueue = { panel = Panel.QUEUE },
-                // The video page turns video mode on (and off as it's left).
                 onVideo = { nav.go(TvRoute.Video) },
                 onLike = { c.player.currentSong.value?.let { c.library.toggleLike(it) } },
                 onMore = { panel = Panel.MORE },
                 accent = accent,
                 onSeek = { ms -> c.player.seekBy(ms) },
+            ) else TvModernPlayerScreen(
+                now,
+                onPlayPause = { c.player.togglePlay() },
+                onNext = { c.player.next() },
+                onPrevious = { c.player.previous() },
+                onShuffle = { c.player.toggleShuffle() },
+                onRepeat = { c.player.cycleRepeat() },
+                // Lyrics: their tab beside the player; pressed again, full screen.
+                onLyrics = { if (tab == TvSideTab.LYRICS) nav.go(TvRoute.Lyrics) else tab = TvSideTab.LYRICS },
+                // Queue shows the queue beside the player; pressed again, back to the lyrics.
+                onQueue = { tab = if (tab == TvSideTab.UP_NEXT) TvSideTab.LYRICS else TvSideTab.UP_NEXT },
+                // The video page turns video mode on (and off as it's left).
+                // No video for this song: say why (videos off on mobile data, or none found) instead of doing nothing.
+                onVideo = {
+                    if (now.hasVideo) nav.go(TvRoute.Video)
+                    else Toast.makeText(context, tr(if (c.player.videoOffOnData.value) R.string.videos_are_off_on_mobile_data else R.string.no_music_video_for_this_song), Toast.LENGTH_SHORT).show()
+                },
+                onLike = { c.player.currentSong.value?.let { c.library.toggleLike(it) } },
+                onMore = { panel = Panel.MORE },
+                accent = accent,
+                onSeek = { ms -> c.player.seekBy(ms) },
+                side = { TvPlayerSide(tab, lyrics = { TvSideLyrics(now.playing) }, queue = { TvSideQueue() }, stats = { TvSideStats() }, footer = { TvUpNextFooter() }) },
+                sideTab = tab,
+                // The quality under the bar shows the stats beside the player; again, back to the lyrics.
+                onQuality = { tab = if (tab == TvSideTab.STATS) TvSideTab.LYRICS else TvSideTab.STATS },
             )
         }
         when (panel) {
             Panel.NONE -> Unit
             Panel.QUEUE -> TvPanel("queue", close) { TvQueuePlace() }
-            Panel.MORE -> TvPanel("more", close) { TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close)) }
+            Panel.MORE -> TvPanel("more", close) {
+                // The song's ⋯, with Stats for nerds (shown beside the player).
+                val stats = TvAction(tr(R.string.stats_for_nerds), com.prism.music.ui.theme.PrismIcons.Stats) { close(); tab = TvSideTab.STATS }
+                TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close) + if (mine) listOf(stats) else emptyList())
+            }
         }
     }
 }
@@ -322,6 +358,222 @@ internal fun androidx.compose.foundation.layout.BoxScope.TvPanel(name: String, o
                 // Up or Down past its ends stays in it: the player's controls behind it are out of reach.
                 .tvHoldsFocus(),
         ) { content() }
+    }
+}
+
+/**
+ * Up next beside the player, as the phone's queue: its title with Autoplay, Save, Clear and the lock; the song playing; what's
+ * queued and what the list has coming; then Autoplay. OK on a song plays it; its ⋯ moves it, ✕ takes it out.
+ */
+@Composable
+internal fun TvSideQueue() {
+    val c = LocalContainer.current
+    val pc = c.player
+    val context = LocalContext.current
+    val scheme = androidx.tv.material3.MaterialTheme.colorScheme
+    val settings = com.prism.music.ui.theme.LocalAppSettings.current
+    val queue by pc.queue.collectAsState()
+    val index by pc.currentIndex.collectAsState()
+    val upNext by pc.upNext.collectAsState()
+    val autoplayStart by c.queue.autoplayStart.collectAsState()
+    val userQueued by c.queue.userQueued.collectAsState()
+    val source by c.queue.source.collectAsState()
+    val locked = settings.behavior.queueLocked
+    val nowEntry = queue.firstOrNull { it.index == index }
+    val autoplayFrom = if (autoplayStart > 0) autoplayStart else queue.size
+    val order = upNext.mapNotNull { i -> queue.firstOrNull { it.index == i } }
+    val markedAhead = order.filter { it.queuedMark }.mapTo(HashSet()) { it.song.id }
+    val sections = com.prism.music.playback.QueueEdit.sections(
+        order, { com.prism.music.playback.QueueEdit.queuedByListener(it.song.id, it.queuedMark, userQueued, markedAhead) },
+        { it.index >= autoplayFrom },
+    )
+    var menuFor by remember { mutableStateOf<com.prism.music.playback.QueueEntry?>(null) }
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(index) { list.scrollToItem(0) }
+
+    // Saves the queue as a playlist named with today's date (a TV has no keyboard to type a name on comfortably).
+    val save: () -> Unit = {
+        val name = tr(R.string.queue) + " " + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date())
+        val songs = (listOfNotNull(nowEntry) + order).map { it.song }
+        val pick = com.prism.music.playback.QueueEdit.forYouTube(songs)
+        if (!settings.isLoggedIn || pick.ids.isEmpty()) {
+            val keep = songs.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
+            c.prismLibrary.create(name, keep)
+            Toast.makeText(context, tr(R.string.saved_to, com.prism.music.data.model.songCount(keep.size), name), Toast.LENGTH_SHORT).show()
+        } else c.scope.launch(Dispatchers.Main) {
+            val id = runCatching { c.ytm.createPlaylist(name, pick.ids) }.getOrNull()
+            Toast.makeText(context, if (id == null) tr(R.string.couldn_t_save_the_queue) else tr(R.string.saved_to, com.prism.music.data.model.songCount(pick.ids.size), name), Toast.LENGTH_SHORT).show()
+            if (id != null) c.library.created(id, name, pick.ids.size)
+        }
+    }
+
+    @Composable
+    fun heading(text: String, sub: String? = null) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)) {
+            androidx.tv.material3.Text(text, style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
+            if (sub != null) androidx.tv.material3.Text(sub, style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant.copy(alpha = 0.7f))
+        }
+    }
+
+    @Composable
+    fun row(e: com.prism.music.playback.QueueEntry, isNow: Boolean) {
+        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            TvSongRow(
+                e.song.title, e.song.artistText, if (e.song.isLive || e.song.durationSec <= 0) null else tvTime(e.song.durationSec * 1000L),
+                { pc.skipTo(e.index) }, Modifier.weight(1f).tvItem("$TAG_PLAYER/side/${e.uid}"), art = e.song.thumbnail, playing = isNow,
+            )
+            TvIconButton(com.prism.music.ui.theme.PrismIcons.More, tr(R.string.more), { menuFor = e }, Modifier.size(40.dp).tvItem("$TAG_PLAYER/side/${e.uid}/more"))
+            if (!isNow && !locked) TvIconButton(com.prism.music.ui.theme.PrismIcons.Close, tr(R.string.remove_from_the_queue), { pc.removeAt(e.index) }, Modifier.size(40.dp).tvItem("$TAG_PLAYER/side/${e.uid}/remove"))
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+            // Queue · Autoplay · Save · Clear · lock
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+            ) {
+                androidx.tv.material3.Text(tr(R.string.queue), Modifier.weight(1f), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = scheme.onSurface, maxLines = 1)
+                // Autoplay: similar music plays when the queue ends (lit when on).
+                TvButton(tr(R.string.autoplay), { c.settings.setAutoplay(!settings.autoplay) }, Modifier.tvItem("$TAG_PLAYER/side/autoplay"), icon = com.prism.music.ui.theme.PrismIcons.Autoplay, primary = settings.autoplay)
+                if (queue.size > 1) TvButton(tr(R.string.save), save, Modifier.tvItem("$TAG_PLAYER/side/save"))
+                if (order.isNotEmpty()) TvButton(tr(R.string.clear), { pc.clearUpcoming() }, Modifier.tvItem("$TAG_PLAYER/side/clear"))
+                TvIconButton(
+                    com.prism.music.ui.theme.PrismIcons.Lock, tr(if (locked) R.string.unlock_the_order else R.string.lock_the_order),
+                    { c.settings.setQueueLocked(!locked) }, Modifier.size(44.dp).tvItem("$TAG_PLAYER/side/lock"), on = locked,
+                )
+            }
+            androidx.compose.foundation.lazy.LazyColumn(
+                Modifier.weight(1f).fillMaxSize(), state = list,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
+            ) {
+                if (nowEntry != null) {
+                    item(key = "h-now") { heading(tr(R.string.now_playing)) }
+                    item(key = "now-" + nowEntry.uid) { row(nowEntry, isNow = true) }
+                }
+                if (sections.queued.isNotEmpty()) {
+                    item(key = "h-queued") { heading(tr(R.string.next_in_queue)) }
+                    items(sections.queued.size, key = { "q-" + sections.queued[it].uid }) { row(sections.queued[it], isNow = false) }
+                }
+                if (sections.upcoming.isNotEmpty()) {
+                    item(key = "h-next") { heading(tr(R.string.next_from, source.title.ifBlank { nowEntry?.song?.album?.title ?: tr(R.string.queue) })) }
+                    items(sections.upcoming.size, key = { "u-" + sections.upcoming[it].uid }) { row(sections.upcoming[it], isNow = false) }
+                }
+                if (settings.autoplay || sections.autoplay.isNotEmpty()) {
+                    val has = sections.autoplay.isNotEmpty()
+                    item(key = "h-auto") { heading(tr(R.string.autoplay), tr(if (has) R.string.similar_music_plays_next else R.string.similar_music_will_play_after_your)) }
+                    items(sections.autoplay.size, key = { "a-" + sections.autoplay[it].uid }) { row(sections.autoplay[it], isNow = false) }
+                }
+            }
+        }
+        // A song's ⋯: move it, take it out, or clear what comes after it.
+        menuFor?.let { e ->
+            val isNow = e.index == index
+            val close = { menuFor = null }
+            TvPanel("song", close) {
+                TvActionPanel(
+                    e.song.title,
+                    buildList {
+                        if (!isNow) {
+                            add(TvAction(tr(R.string.move_up_next), com.prism.music.ui.theme.PrismIcons.PlaylistPlay) { pc.moveNext(listOf(e.index)); close() })
+                            add(TvAction(tr(R.string.move_to_the_end), com.prism.music.ui.theme.PrismIcons.QueueMusic) { pc.moveToEnd(listOf(e.index)); close() })
+                            add(TvAction(tr(R.string.remove_from_the_queue), com.prism.music.ui.theme.PrismIcons.Close) { pc.removeAt(e.index); close() })
+                        }
+                        add(TvAction(tr(R.string.clear_everything_after_this), com.prism.music.ui.theme.PrismIcons.Delete) { pc.clearAfter(e.index); close() })
+                    },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The next song, under the lyrics: a small glass card (set apart from the lines above it) with its cover, "UP NEXT" in
+ * the theme's light, and its title and artist. Nothing when no song comes next.
+ */
+@Composable
+internal fun TvUpNextFooter() {
+    val c = LocalContainer.current
+    val queue by c.player.queue.collectAsState()
+    val upNext by c.player.upNext.collectAsState()
+    val next = upNext.firstOrNull()?.let { i -> queue.firstOrNull { it.index == i } } ?: return
+    val scheme = androidx.tv.material3.MaterialTheme.colorScheme
+    val type = androidx.tv.material3.MaterialTheme.typography
+    val light = tvLight()
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth().padding(top = 14.dp)
+            .background(TvGlassFill, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .then(Modifier),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        com.prism.music.ui.components.Artwork(next.song.thumbnail, Modifier.size(44.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp), size = 160)
+        androidx.compose.foundation.layout.Spacer(Modifier.width(14.dp))
+        androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+            androidx.tv.material3.Text(
+                tr(R.string.up_next).uppercase(),
+                style = type.labelSmall.copy(brush = light, letterSpacing = androidx.compose.ui.unit.TextUnit(1.5f, androidx.compose.ui.unit.TextUnitType.Sp), fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
+            )
+            androidx.tv.material3.Text(
+                next.song.title + " · " + next.song.artistText,
+                style = type.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** Stats beside the player: what the audio is (codec, bitrate, sample rate, where it comes from), and the details. */
+@Composable
+internal fun TvSideStats() {
+    val c = LocalContainer.current
+    val stats by c.nerdStats.collectAsState()
+    val scheme = androidx.tv.material3.MaterialTheme.colorScheme
+    val type = androidx.tv.material3.MaterialTheme.typography
+    @Composable
+    fun tile(label: String, value: String, modifier: Modifier) {
+        androidx.compose.foundation.layout.Column(modifier.background(TvGlassFill, androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            androidx.tv.material3.Text(label, style = type.labelLarge, color = scheme.onSurfaceVariant)
+            androidx.tv.material3.Text(value, style = type.titleLarge, color = scheme.onSurface, maxLines = 1)
+        }
+    }
+    // Focusable, so the remote can land here and scroll it.
+    androidx.compose.foundation.lazy.LazyColumn(
+        Modifier.fillMaxSize().tvItem("$TAG_PLAYER/side/stats").focusable(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+    ) {
+        if (stats.codec.isBlank() && stats.streamBitrateKbps <= 0) {
+            item { androidx.tv.material3.Text(tr(R.string.play_the_song_to_see_its), style = type.titleMedium, color = scheme.onSurfaceVariant) }
+            return@LazyColumn
+        }
+        item {
+            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                tile(tr(R.string.codec), com.prism.music.ui.player.codecName(stats.codec), Modifier.weight(1f))
+                tile(tr(R.string.bitrate), stats.streamBitrateKbps.takeIf { it > 0 }?.let { tr(R.string.kbps_2, it) } ?: "—", Modifier.weight(1f))
+                tile(tr(R.string.sample_rate), com.prism.music.ui.player.sampleRateText(stats.sampleRate), Modifier.weight(1f))
+            }
+        }
+        item { tile(tr(R.string.source), stats.source.ifBlank { "—" }, Modifier.fillMaxWidth()) }
+        val rows = listOf(
+            tr(R.string.video_id) to stats.videoId,
+            tr(R.string.stream) to listOfNotNull(stats.itag.takeIf { it > 0 }?.let { tr(R.string.itag, it) }, stats.container.takeIf { it.isNotBlank() }, stats.client.takeIf { it.isNotBlank() }?.let { tr(R.string.client, it) }).joinToString(" · "),
+            tr(R.string.codec) to listOfNotNull(stats.codec.takeIf { it.isNotBlank() }, stats.decoder.takeIf { it.isNotBlank() }).joinToString(" · "),
+            tr(R.string.format) to tr(R.string.hz_ch, stats.sampleRate, stats.channels),
+            tr(R.string.output) to tr(R.string.hz, stats.outputEncoding, stats.outputSampleRate),
+            tr(R.string.device) to stats.outputDevice,
+            tr(R.string.effects) to stats.effects,
+            tr(R.string.buffer) to tr(R.string.t_1f_s_d_kbps_est).format(stats.bufferMs / 1000f, stats.bandwidthKbps),
+        )
+        items(rows.size) { i ->
+            val (k, v) = rows[i]
+            androidx.compose.foundation.layout.Row {
+                androidx.tv.material3.Text(k, Modifier.width(140.dp), style = type.bodyLarge, color = scheme.onSurfaceVariant)
+                androidx.tv.material3.Text(v.ifBlank { "—" }, style = type.bodyLarge, color = scheme.onSurface)
+            }
+        }
     }
 }
 

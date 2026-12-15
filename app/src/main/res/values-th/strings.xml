@@ -5840,6 +5840,9 @@
     <string name="tv_ambient_cover">ปกและเนื้อเพลง</string>
     <string name="tv_ambient_black">ดำ</string>
     <string name="tv_ambient_black_info">ทำให้หน้าจอเป็นสีดำสนิทขณะเพลงเล่นต่อ เหมาะกับทีวี OLED หรือห้องมืด</string>
+    <string name="tv_player_layout">เลย์เอาต์เพลเยอร์</string>
+    <string name="tv_player_modern">ทันสมัย</string>
+    <string name="tv_player_layout_info">ทันสมัย: ปกอยู่ทางซ้ายพร้อมปุ่มควบคุมด้านล่าง และเนื้อเพลง คิว หรือสถิติอยู่ด้านข้าง Prism: เพลเยอร์แบบเดิม</string>
     <string name="spot_mobile_data">ใช้อินเทอร์เน็ตมือถือด้วย</string>
     <string name="spot_mobile_data_info">อ่านเพลย์ลิสต์และเพลงที่ชอบจาก Spotify ใหม่วันละครั้งผ่านอินเทอร์เน็ตมือถือด้วย โดยไม่ต้องรอ Wi-Fi</string>
     <string name="played_tap_title">แตะเพลงที่เล่นไปแล้วขณะสุ่มเพลง</string>

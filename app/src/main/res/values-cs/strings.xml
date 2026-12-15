@@ -6107,6 +6107,9 @@
     <string name="tv_ambient_cover">Obal a text</string>
     <string name="tv_ambient_black">Černá</string>
     <string name="tv_ambient_black_info">Obrazovka úplně zčerná a hudba hraje dál. Pro OLED televize nebo tmavou místnost.</string>
+    <string name="tv_player_layout">Rozvržení přehrávače</string>
+    <string name="tv_player_modern">Moderní</string>
+    <string name="tv_player_layout_info">Moderní: obal vlevo s ovládáním pod ním a vedle text, fronta nebo statistiky. Prism: přehrávač tak, jak je.</string>
     <string name="spot_mobile_data">I přes mobilní data</string>
     <string name="spot_mobile_data_info">Jednou denně znovu načte tvoje playlisty ze Spotify a Oblíbené skladby i přes mobilní data a nečeká na Wi-Fi.</string>
     <string name="played_tap_title">Klepnutí na přehranou skladbu při náhodném přehrávání</string>

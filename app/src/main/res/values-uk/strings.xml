@@ -6107,6 +6107,9 @@
     <string name="tv_ambient_cover">Обкладинка й текст</string>
     <string name="tv_ambient_black">Чорний</string>
     <string name="tv_ambient_black_info">Екран стає повністю чорним, а музика грає далі. Для OLED-телевізорів або темної кімнати.</string>
+    <string name="tv_player_layout">Макет плеєра</string>
+    <string name="tv_player_modern">Сучасний</string>
+    <string name="tv_player_layout_info">Сучасний: обкладинка ліворуч, під нею керування, поруч текст, черга або статистика. Prism: плеєр як є.</string>
     <string name="spot_mobile_data">І в мобільній мережі</string>
     <string name="spot_mobile_data_info">Перечитувати плейлисти Spotify та вподобані пісні раз на день і в мобільній мережі, не чекаючи на Wi-Fi.</string>
     <string name="played_tap_title">Торкання зіграної пісні під час перемішування</string>

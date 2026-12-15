@@ -6018,6 +6018,9 @@
     <string name="tv_ambient_cover">Copertă și versuri</string>
     <string name="tv_ambient_black">Negru</string>
     <string name="tv_ambient_black_info">Ecranul devine complet negru cât muzica merge mai departe, pentru televizoare OLED sau o cameră întunecată.</string>
+    <string name="tv_player_layout">Aspectul playerului</string>
+    <string name="tv_player_modern">Modern</string>
+    <string name="tv_player_layout_info">Modern: coperta în stânga cu comenzile dedesubt, iar alături versurile, coada sau statisticile. Prism: playerul așa cum este.</string>
     <string name="spot_mobile_data">Și pe date mobile</string>
     <string name="spot_mobile_data_info">Recitește playlisturile Spotify și melodiile apreciate o dată pe zi și pe date mobile, fără să aștepte Wi-Fi.</string>
     <string name="played_tap_title">Atingerea unei melodii redate, cu amestecare</string>

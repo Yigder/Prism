@@ -6018,6 +6018,9 @@
     <string name="tv_ambient_cover">עטיפה ומילים</string>
     <string name="tv_ambient_black">שחור</string>
     <string name="tv_ambient_black_info">הופך את המסך לשחור לגמרי בזמן שהמוזיקה ממשיכה להתנגן, לטלוויזיות OLED או לחדר חשוך.</string>
+    <string name="tv_player_layout">פריסת הנגן</string>
+    <string name="tv_player_modern">מודרני</string>
+    <string name="tv_player_layout_info">מודרני: העטיפה משמאל עם הפקדים מתחתיה, ולצידה המילים, התור או הנתונים. Prism: הנגן כרגיל.</string>
     <string name="spot_mobile_data">גם בחבילת גלישה</string>
     <string name="spot_mobile_data_info">קריאה מחדש של הפלייליסטים והשירים שאהבתם ב-Spotify פעם ביום גם בחבילת גלישה, במקום לחכות ל-Wi-Fi.</string>
     <string name="played_tap_title">הקשה על שיר שכבר נוגן בזמן ערבוב</string>

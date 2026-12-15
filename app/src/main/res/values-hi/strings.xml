@@ -5929,6 +5929,9 @@
     <string name="tv_ambient_cover">कवर और बोल</string>
     <string name="tv_ambient_black">काली</string>
     <string name="tv_ambient_black_info">संगीत चलता रहता है और स्क्रीन पूरी तरह काली हो जाती है, OLED टीवी या अंधेरे कमरे के लिए।</string>
+    <string name="tv_player_layout">प्लेयर लेआउट</string>
+    <string name="tv_player_modern">मॉडर्न</string>
+    <string name="tv_player_layout_info">मॉडर्न: बाईं ओर कवर और उसके नीचे कंट्रोल, बगल में बोल, कतार या आँकड़े। Prism: प्लेयर जैसा है वैसा।</string>
     <string name="spot_mobile_data">मोबाइल डेटा पर भी</string>
     <string name="spot_mobile_data_info">आपकी Spotify प्लेलिस्ट और पसंद किए गए गाने दिन में एक बार मोबाइल डेटा पर भी दोबारा पढ़े जाते हैं, Wi-Fi का इंतज़ार नहीं किया जाता।</string>
     <string name="played_tap_title">शफ़ल के दौरान चल चुके गाने पर टैप करना</string>

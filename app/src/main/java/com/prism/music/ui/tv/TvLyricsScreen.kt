@@ -229,6 +229,10 @@ private fun TvLyricsList(
     translations: List<String?>?,
     linesFocus: androidx.compose.ui.focus.FocusRequester?,
     toButtons: androidx.compose.ui.focus.FocusRequester?,
+    /** Room around the lines (the full screen's by default). */
+    padding: PaddingValues = PaddingValues(start = 96.dp, end = 160.dp, top = 96.dp, bottom = 88.dp),
+    /** False beside the player: the lines follow the song and the remote can't land on them. */
+    interactive: Boolean = true,
 ) {
     TvLyricsCounts.lists++
     val target = picked ?: current
@@ -246,11 +250,14 @@ private fun TvLyricsList(
         }
     }
     BoxWithConstraints(
-        Modifier.fillMaxSize().padding(start = 96.dp, end = 160.dp, top = 96.dp, bottom = 88.dp)
-            .then(if (linesFocus != null) Modifier.focusRequester(linesFocus) else Modifier)
-            .tvItem("$TAG_LYRICS/lines", entry = true)
-            .then(if (toButtons != null) Modifier.focusProperties { right = toButtons } else Modifier)
-            .focusable(),
+        Modifier.fillMaxSize().padding(padding)
+            .then(
+                if (!interactive) Modifier else Modifier
+                    .then(if (linesFocus != null) Modifier.focusRequester(linesFocus) else Modifier)
+                    .tvItem("$TAG_LYRICS/lines", entry = true)
+                    .then(if (toButtons != null) Modifier.focusProperties { right = toButtons } else Modifier)
+                    .focusable(),
+            ),
     ) {
         val settle = maxHeight * SETTLE_AT
         LazyColumn(
@@ -311,6 +318,49 @@ private fun TvLyricsList(
                 )
             }
         }
+    }
+}
+
+/** The playing song's lyrics in a column beside the player: they follow the song. */
+@Composable
+fun TvSideLyrics(playing: Boolean, modifier: Modifier = Modifier) {
+    val c = LocalContainer.current
+    val song by c.player.currentSong.collectAsState()
+    val s = song ?: return
+    val scheme = MaterialTheme.colorScheme
+    val settings = LocalAppSettings.current
+    val state = com.prism.music.ui.player.rememberLyricsState(s)
+    val jumps by c.player.jumps.collectAsState()
+    val clock = androidx.compose.runtime.key(jumps) { com.prism.music.ui.player.rememberLyricClock(playing) }
+    val lines = state.lines
+    if (lines.isEmpty()) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                tr(if (state.loading || !state.unavailable) R.string.looking_for_lyrics else R.string.no_lyrics_found_for_this_song),
+                style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center,
+            )
+        }
+        return
+    }
+    val current = tvCurrentLine(lines, clock)
+    val roman = com.prism.music.ui.player.rememberRomanized(state)
+    val romanInstead = com.prism.music.ui.player.romanizeMode(s.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
+    val translations = rememberTvTranslations(lines)
+    val look = rememberLyricsLook(settings, s.thumbnail)
+    val axis = rememberTvLyricsAxis(settings)
+    val scale = settings.tv.lyricsScale * look.sizeScale
+    val style = TextStyle(
+        fontSize = 28.sp * scale, lineHeight = 36.sp * scale, fontWeight = FontWeight(look.weight),
+        fontFamily = LocalLyricsFont.current ?: MaterialTheme.typography.bodyLarge.fontFamily,
+        textDirection = androidx.compose.ui.text.style.TextDirection.Content,
+    )
+    Box(modifier.fillMaxSize()) {
+        TvLyricsList(
+            lines, current, null, clock, style, look, axis, centred = false, onCard = false,
+            note = settings.lyricsGapMark == LyricsGapMark.NOTE, roman = roman, romanInstead = romanInstead,
+            translations = translations, linesFocus = null, toButtons = null,
+            padding = PaddingValues(0.dp), interactive = false,
+        )
     }
 }
 

@@ -6018,6 +6018,9 @@
     <string name="tv_ambient_cover">Copertina e testi</string>
     <string name="tv_ambient_black">Nero</string>
     <string name="tv_ambient_black_info">Rende lo schermo completamente nero mentre la musica continua, per TV OLED o una stanza buia.</string>
+    <string name="tv_player_layout">Layout del lettore</string>
+    <string name="tv_player_modern">Moderno</string>
+    <string name="tv_player_layout_info">Moderno: la copertina a sinistra con i comandi sotto, e accanto il testo, la coda o le statistiche. Prism: il lettore originale.</string>
     <string name="spot_mobile_data">Anche con dati mobili</string>
     <string name="spot_mobile_data_info">Rileggi le tue playlist di Spotify e i Brani che ti piacciono una volta al giorno anche con i dati mobili, senza aspettare il Wi-Fi.</string>
     <string name="played_tap_title">Tocco su un brano già ascoltato in casuale</string>

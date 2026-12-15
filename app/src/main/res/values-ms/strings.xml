@@ -5840,6 +5840,9 @@
     <string name="tv_ambient_cover">Kulit dan lirik</string>
     <string name="tv_ambient_black">Hitam</string>
     <string name="tv_ambient_black_info">Menjadikan skrin hitam pekat sementara muzik terus dimainkan, untuk TV OLED atau bilik gelap.</string>
+    <string name="tv_player_layout">Susun atur pemain</string>
+    <string name="tv_player_modern">Moden</string>
+    <string name="tv_player_layout_info">Moden: kulit album di kiri dengan kawalan di bawahnya, dan lirik, baris gilir atau statistik di sebelahnya. Prism: pemain seperti biasa.</string>
     <string name="spot_mobile_data">Pada data mudah alih juga</string>
     <string name="spot_mobile_data_info">Baca semula senarai main Spotify dan Lagu yang disukai anda sekali sehari pada data mudah alih juga, tanpa menunggu Wi-Fi.</string>
     <string name="played_tap_title">Mengetik lagu yang sudah dimainkan semasa dirombak</string>
