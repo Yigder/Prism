@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Γραμμές με ανοιχτό τόνο μέσα</string>
     <string name="solid_shapes">Συμπαγή σχήματα</string>
     <string name="that_isn_t_a_font_file">Αυτό δεν είναι αρχείο γραμματοσειράς που μπορεί να χρησιμοποιήσει το Android (διάλεξε .ttf ή .otf)</string>
+    <string name="tv_font_use_for">Χρήση του %1$s για</string>
+    <string name="tv_font_main">Όλο το κείμενο (κύρια γραμματοσειρά)</string>
+    <string name="tv_font_language">Κείμενο σε άλλες γλώσσες</string>
+    <string name="tv_font_added_language">Προστέθηκε για άλλες γλώσσες: %1$s</string>
+    <string name="tv_fonts_other_languages">Γραμματοσειρές για άλλες γλώσσες</string>
+    <string name="tv_font_add_file">Προσθήκη αρχείου γραμματοσειράς</string>
+    <string name="tv_font_how">Στείλτε μια γραμματοσειρά .ttf ή .otf σε αυτή την τηλεόραση (π.χ. με το LocalSend), ανοίξτε την και επιλέξτε Prism. Θα ρωτήσει αν η γραμματοσειρά είναι για όλο το κείμενο ή για άλλες γλώσσες. Σε τηλεοράσεις με την επιλογή αρχείων του Android, μπορείτε να επιλέξετε το αρχείο και εδώ.\n\nΟι γραμματοσειρές για άλλες γλώσσες (βεγγαλικά, ιαπωνικά, χίντι…) εμφανίζουν το κείμενο που δεν μπορεί η κύρια, όπως τίτλους τραγουδιών και στίχους. Αν δύο μπορούν το ίδιο κείμενο, χρησιμοποιείται η ψηλότερη στη λίστα. Απαιτεί Android 10 ή νεότερο.</string>
+    <string name="tv_font_no_picker">Αυτή η τηλεόραση δεν έχει επιλογή αρχείων. Στείλτε τη γραμματοσειρά στην τηλεόραση (π.χ. με το LocalSend), ανοίξτε την και επιλέξτε Prism.</string>
     <string name="couldn_t_save_the_font">Δεν ήταν δυνατή η αποθήκευση της γραμματοσειράς</string>
     <string name="very_easy_to_read">Διαβάζεται πολύ εύκολα</string>
     <string name="easy_to_read">Διαβάζεται εύκολα</string>

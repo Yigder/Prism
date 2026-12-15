@@ -100,7 +100,8 @@ fun tvLyricsAxisChoice(s: AppSettings): FontChoice? =
 @Composable
 private fun rememberTvLyricsAxis(s: AppSettings): FontFamily? {
     val choice = tvLyricsAxisChoice(s)
-    return remember(choice) { choice?.let(AppFonts::axis) }
+    // Made again when the fonts change (a font for another language added or taken away).
+    return remember(choice, s.fontStamp) { choice?.let(AppFonts::axis) }
 }
 
 /** The lines' brightness by how far they are from the sung one, times the look's brightness for others (the phone's). */

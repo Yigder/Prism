@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">קווים עם גוון בהיר בפנים</string>
     <string name="solid_shapes">צורות מלאות</string>
     <string name="that_isn_t_a_font_file">זה לא קובץ גופן ש-Android יכול להשתמש בו (בחר ‎.ttf או ‎.otf)</string>
+    <string name="tv_font_use_for">שימוש ב־%1$s עבור</string>
+    <string name="tv_font_main">כל הטקסט (גופן ראשי)</string>
+    <string name="tv_font_language">טקסט בשפות אחרות</string>
+    <string name="tv_font_added_language">נוסף לשפות אחרות: %1$s</string>
+    <string name="tv_fonts_other_languages">גופנים לשפות אחרות</string>
+    <string name="tv_font_add_file">הוספת קובץ גופן</string>
+    <string name="tv_font_how">שלחו גופן ‎.ttf או ‎.otf לטלוויזיה הזו (למשל עם LocalSend), פתחו אותו ובחרו ב־Prism. Prism ישאל אם הגופן מיועד לכל הטקסט או לשפות אחרות. בטלוויזיות עם בוחר הקבצים של Android אפשר לבחור את הקובץ גם כאן.\n\nגופנים לשפות אחרות (בנגלית, יפנית, הינדי…) מציגים את הטקסט שהגופן הראשי לא יכול, כמו שמות שירים ומילים. אם שניים יכולים להציג את אותו טקסט, נעשה שימוש בזה שגבוה יותר ברשימה. נדרש Android 10 ומעלה.</string>
+    <string name="tv_font_no_picker">בטלוויזיה הזו אין בוחר קבצים. שלחו את הגופן לטלוויזיה (למשל עם LocalSend), פתחו אותו ובחרו ב־Prism.</string>
     <string name="couldn_t_save_the_font">לא ניתן לשמור את הגופן</string>
     <string name="very_easy_to_read">קל מאוד לקריאה</string>
     <string name="easy_to_read">קל לקריאה</string>

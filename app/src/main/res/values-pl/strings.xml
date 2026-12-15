@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Linie z jasnym odcieniem w środku</string>
     <string name="solid_shapes">Pełne kształty</string>
     <string name="that_isn_t_a_font_file">To nie jest plik czcionki, którego Android może użyć (wybierz .ttf lub .otf)</string>
+    <string name="tv_font_use_for">Użyj %1$s do</string>
+    <string name="tv_font_main">Cały tekst (czcionka główna)</string>
+    <string name="tv_font_language">Tekst w innych językach</string>
+    <string name="tv_font_added_language">Dodano dla innych języków: %1$s</string>
+    <string name="tv_fonts_other_languages">Czcionki dla innych języków</string>
+    <string name="tv_font_add_file">Dodaj plik czcionki</string>
+    <string name="tv_font_how">Wyślij czcionkę .ttf lub .otf na ten telewizor (na przykład przez LocalSend), otwórz ją i wybierz Prism. Prism zapyta, czy czcionka jest do całego tekstu, czy do innych języków. Na telewizorach z wyborem plików Androida możesz też wybrać plik tutaj.\n\nCzcionki dla innych języków (bengalskiego, japońskiego, hindi…) wyświetlają tekst, którego nie potrafi czcionka główna, na przykład tytuły i teksty utworów. Gdy dwie potrafią wyświetlić ten sam tekst, używana jest ta wyżej na liście. Wymaga Androida 10 lub nowszego.</string>
+    <string name="tv_font_no_picker">Ten telewizor nie ma wyboru plików. Wyślij czcionkę na telewizor (na przykład przez LocalSend), otwórz ją i wybierz Prism.</string>
     <string name="couldn_t_save_the_font">Nie udało się zapisać czcionki</string>
     <string name="very_easy_to_read">Bardzo czytelny</string>
     <string name="easy_to_read">Czytelny</string>

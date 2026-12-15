@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Garisan dengan rona cerah di dalam</string>
     <string name="solid_shapes">Bentuk padu</string>
     <string name="that_isn_t_a_font_file">Itu bukan fail fon yang boleh digunakan Android (pilih .ttf atau .otf)</string>
+    <string name="tv_font_use_for">Guna %1$s untuk</string>
+    <string name="tv_font_main">Semua teks (fon utama)</string>
+    <string name="tv_font_language">Teks dalam bahasa lain</string>
+    <string name="tv_font_added_language">Ditambah untuk bahasa lain: %1$s</string>
+    <string name="tv_fonts_other_languages">Fon untuk bahasa lain</string>
+    <string name="tv_font_add_file">Tambah fail fon</string>
+    <string name="tv_font_how">Hantar fon .ttf atau .otf ke TV ini (contohnya dengan LocalSend), buka dan pilih Prism. Prism akan bertanya sama ada fon itu untuk semua teks atau untuk bahasa lain. Pada TV yang ada pemilih fail Android, anda juga boleh memilih fail di sini.\n\nFon untuk bahasa lain (Bengali, Jepun, Hindi…) memaparkan teks yang tidak dapat dipaparkan oleh fon utama, seperti tajuk lagu dan lirik. Jika dua fon boleh memaparkan teks yang sama, yang lebih atas dalam senarai digunakan. Memerlukan Android 10 atau lebih baharu.</string>
+    <string name="tv_font_no_picker">TV ini tiada pemilih fail. Hantar fon ke TV (contohnya dengan LocalSend), buka dan pilih Prism.</string>
     <string name="couldn_t_save_the_font">Tidak dapat menyimpan fon</string>
     <string name="very_easy_to_read">Sangat mudah dibaca</string>
     <string name="easy_to_read">Mudah dibaca</string>

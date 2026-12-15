@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">ভেতরে হালকা আভাসহ রেখা</string>
     <string name="solid_shapes">ভরাট আকৃতি</string>
     <string name="that_isn_t_a_font_file">এটি Android ব্যবহার করতে পারে এমন ফন্ট ফাইল নয় (.ttf বা .otf বাছুন)</string>
+    <string name="tv_font_use_for">%1$s ব্যবহার করুন</string>
+    <string name="tv_font_main">সব লেখা (মূল ফন্ট)</string>
+    <string name="tv_font_language">অন্য ভাষার লেখা</string>
+    <string name="tv_font_added_language">অন্য ভাষার জন্য যোগ হয়েছে: %1$s</string>
+    <string name="tv_fonts_other_languages">অন্য ভাষার ফন্ট</string>
+    <string name="tv_font_add_file">ফন্ট ফাইল যোগ করুন</string>
+    <string name="tv_font_how">এই টিভিতে একটি .ttf বা .otf ফন্ট পাঠান (যেমন LocalSend দিয়ে), সেটি খুলে Prism বেছে নিন। Prism জিজ্ঞেস করবে ফন্টটি সব লেখার জন্য, নাকি অন্য ভাষার জন্য। যে টিভিতে Android-এর ফাইল পিকার আছে, সেখানে এখান থেকেও ফাইল বেছে নিতে পারেন।\n\nঅন্য ভাষার ফন্ট (বাংলা, জাপানি, হিন্দি…) সেই লেখাগুলো দেখায় যা আপনার মূল ফন্ট পারে না, যেমন গানের নাম আর লিরিক্স। দুটি ফন্ট একই লেখা দেখাতে পারলে তালিকায় যেটি ওপরে সেটিই ব্যবহার হয়। Android 10 বা নতুন সংস্করণ লাগবে।</string>
+    <string name="tv_font_no_picker">এই টিভিতে কোনো ফাইল পিকার নেই। ফন্টটি টিভিতে পাঠান (যেমন LocalSend দিয়ে), খুলে Prism বেছে নিন।</string>
     <string name="couldn_t_save_the_font">ফন্ট সেভ করা যায়নি</string>
     <string name="very_easy_to_read">পড়তে খুব সহজ</string>
     <string name="easy_to_read">পড়তে সহজ</string>

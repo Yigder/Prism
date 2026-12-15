@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">خطوط با ته‌رنگی روشن داخلشان</string>
     <string name="solid_shapes">شکل‌های توپر</string>
     <string name="that_isn_t_a_font_file">این فایل فونتی نیست که Android بتواند استفاده کند (یک ‎.ttf یا ‎.otf انتخاب کنید)</string>
+    <string name="tv_font_use_for">استفاده از %1$s برای</string>
+    <string name="tv_font_main">همهٔ متن (قلم اصلی)</string>
+    <string name="tv_font_language">متن به زبان‌های دیگر</string>
+    <string name="tv_font_added_language">برای زبان‌های دیگر افزوده شد: %1$s</string>
+    <string name="tv_fonts_other_languages">قلم‌های زبان‌های دیگر</string>
+    <string name="tv_font_add_file">افزودن فایل قلم</string>
+    <string name="tv_font_how">یک قلم ‎.ttf یا ‎.otf به این تلویزیون بفرستید (مثلاً با LocalSend)، آن را باز کنید و Prism را انتخاب کنید. می‌پرسد قلم برای همهٔ متن است یا برای زبان‌های دیگر. در تلویزیون‌هایی که انتخابگر فایل Android دارند، می‌توانید فایل را همین‌جا هم انتخاب کنید.\n\nقلم‌های زبان‌های دیگر (بنگالی، ژاپنی، هندی…) متنی را نشان می‌دهند که قلم اصلی نمی‌تواند، مثل نام آهنگ‌ها و متن ترانه‌ها. اگر دو قلم بتوانند یک متن را نشان دهند، آن که در فهرست بالاتر است به کار می‌رود. به Android 10 یا جدیدتر نیاز دارد.</string>
+    <string name="tv_font_no_picker">این تلویزیون انتخابگر فایل ندارد. قلم را به تلویزیون بفرستید (مثلاً با LocalSend)، بازش کنید و Prism را انتخاب کنید.</string>
     <string name="couldn_t_save_the_font">ذخیره فونت ممکن نشد</string>
     <string name="very_easy_to_read">خیلی خوانا</string>
     <string name="easy_to_read">خوانا</string>

@@ -3828,6 +3828,15 @@
     <string name="lines_with_a_light_tone_inside">Lines with a light tone inside</string>
     <string name="solid_shapes">Solid shapes</string>
     <string name="that_isn_t_a_font_file">That isn\'t a font file Android can use (pick a .ttf or .otf)</string>
+    <!-- TV: fonts sent to the TV, and fonts for other languages (Settings → Text size) -->
+    <string name="tv_font_use_for">Use %1$s for</string>
+    <string name="tv_font_main">All text (main font)</string>
+    <string name="tv_font_language">Text in other languages</string>
+    <string name="tv_font_added_language">Added for other languages: %1$s</string>
+    <string name="tv_fonts_other_languages">Fonts for other languages</string>
+    <string name="tv_font_add_file">Add a font file</string>
+    <string name="tv_font_how">Send a .ttf or .otf font to this TV (with LocalSend, for example), open it and choose Prism. It asks whether the font is for all text or for other languages. On TVs with Android\'s file picker, you can also pick the file here.\n\nFonts for other languages (Bengali, Japanese, Hindi…) draw the text your main font can\'t, such as song titles and lyrics. When two can draw the same text, the higher one in the list is used. Needs Android 10 or newer.</string>
+    <string name="tv_font_no_picker">This TV has no file picker. Send the font to the TV (with LocalSend, for example), open it and choose Prism.</string>
     <string name="couldn_t_save_the_font">Couldn\'t save the font</string>
     <string name="very_easy_to_read">Very easy to read</string>
     <string name="easy_to_read">Easy to read</string>

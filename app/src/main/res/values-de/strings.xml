@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Linien mit einem hellen Ton innen</string>
     <string name="solid_shapes">Gefüllte Formen</string>
     <string name="that_isn_t_a_font_file">Das ist keine Schriftdatei, die Android nutzen kann (wähle eine .ttf oder .otf)</string>
+    <string name="tv_font_use_for">%1$s verwenden für</string>
+    <string name="tv_font_main">Alle Texte (Hauptschrift)</string>
+    <string name="tv_font_language">Text in anderen Sprachen</string>
+    <string name="tv_font_added_language">Für andere Sprachen hinzugefügt: %1$s</string>
+    <string name="tv_fonts_other_languages">Schriften für andere Sprachen</string>
+    <string name="tv_font_add_file">Schriftdatei hinzufügen</string>
+    <string name="tv_font_how">Schick eine .ttf- oder .otf-Schrift an diesen Fernseher (zum Beispiel mit LocalSend), öffne sie und wähle Prism. Prism fragt, ob die Schrift für alle Texte oder für andere Sprachen ist. Auf Fernsehern mit der Dateiauswahl von Android kannst du die Datei auch hier auswählen.\n\nSchriften für andere Sprachen (Bengalisch, Japanisch, Hindi…) zeichnen den Text, den deine Hauptschrift nicht kann, etwa Songtitel und Songtexte. Können zwei denselben Text, wird die weiter oben in der Liste verwendet. Ab Android 10.</string>
+    <string name="tv_font_no_picker">Dieser Fernseher hat keine Dateiauswahl. Schick die Schrift an den Fernseher (zum Beispiel mit LocalSend), öffne sie und wähle Prism.</string>
     <string name="couldn_t_save_the_font">Schrift konnte nicht gespeichert werden</string>
     <string name="very_easy_to_read">Sehr gut lesbar</string>
     <string name="easy_to_read">Gut lesbar</string>

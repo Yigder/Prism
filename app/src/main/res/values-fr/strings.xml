@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Des traits avec une teinte claire à l’intérieur</string>
     <string name="solid_shapes">Formes pleines</string>
     <string name="that_isn_t_a_font_file">Ce n’est pas un fichier de police utilisable par Android (choisissez un .ttf ou un .otf)</string>
+    <string name="tv_font_use_for">Utiliser %1$s pour</string>
+    <string name="tv_font_main">Tout le texte (police principale)</string>
+    <string name="tv_font_language">Texte dans d\'autres langues</string>
+    <string name="tv_font_added_language">Ajoutée pour d\'autres langues : %1$s</string>
+    <string name="tv_fonts_other_languages">Polices pour d\'autres langues</string>
+    <string name="tv_font_add_file">Ajouter un fichier de police</string>
+    <string name="tv_font_how">Envoyez une police .ttf ou .otf à ce téléviseur (avec LocalSend, par exemple), ouvrez-la et choisissez Prism. Prism demande si la police sert pour tout le texte ou pour d\'autres langues. Sur les téléviseurs dotés du sélecteur de fichiers d\'Android, vous pouvez aussi choisir le fichier ici.\n\nLes polices pour d\'autres langues (bengali, japonais, hindi…) affichent le texte que la police principale ne peut pas afficher, comme les titres et les paroles. Si deux peuvent afficher le même texte, celle placée plus haut dans la liste est utilisée. Android 10 ou version ultérieure requis.</string>
+    <string name="tv_font_no_picker">Ce téléviseur n\'a pas de sélecteur de fichiers. Envoyez la police au téléviseur (avec LocalSend, par exemple), ouvrez-la et choisissez Prism.</string>
     <string name="couldn_t_save_the_font">Impossible d’enregistrer la police</string>
     <string name="very_easy_to_read">Très facile à lire</string>
     <string name="easy_to_read">Facile à lire</string>

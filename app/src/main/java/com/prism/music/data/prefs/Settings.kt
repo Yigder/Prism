@@ -3884,6 +3884,8 @@ class SettingsRepository(
     fun setFontChoice(v: FontChoice) = edit { it[K.fontChoice] = v.name }
     /** After importing (or removing, [name] blank) the app's own font. */
     fun setAppFont(name: String) = edit { it[K.appFontName] = name; it[K.fontStamp] = System.currentTimeMillis() }
+    /** The fonts' files changed (the TV's fonts for other languages): the type is made again from them. */
+    fun touchFonts() = edit { it[K.fontStamp] = System.currentTimeMillis() }
     fun setLyricsFont(v: String) = edit { it[K.lyricsFont] = v }
     fun setLyricsFontFile(name: String) = edit { it[K.lyricsFontName] = name; it[K.fontStamp] = System.currentTimeMillis() }
     fun setTextScale(v: Float) = edit { it[K.textScale] = v }
