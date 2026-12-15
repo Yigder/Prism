@@ -146,7 +146,12 @@ object AppFonts {
      * in-between ones too.
      */
     fun axis(choice: FontChoice): FontFamily? =
-        synchronized(axisCache) { axisCache[choice] ?: bundledFamily(choice, 200..700 step 20)?.also { axisCache[choice] = it } }
+        synchronized(axisCache) {
+            axisCache[choice] ?: (
+                (if (bundled(choice) != null) withLanguages(nativeBundled(choice, 200..700 step 20)) else null)
+                    ?: bundledFamily(choice, 200..700 step 20)
+            )?.also { axisCache[choice] = it }
+        }
 
     /** Prism's typeface on its weight axis ([axis]). */
     val prismAxis: FontFamily get() = axis(FontChoice.PRISM)!!
@@ -187,7 +192,13 @@ object AppFonts {
     }
     fun family(choice: FontChoice): FontFamily =
         if (choice == FontChoice.CUSTOM) custom(FontSlot.APP) ?: FontFamily.Default
-        else synchronized(cache) { cache.getOrPut(choice) { runCatching { build(choice) }.getOrDefault(FontFamily.Default) } }
+        else synchronized(cache) {
+            cache.getOrPut(choice) {
+                // The fonts for other languages behind it (none: as it comes).
+                (if (choice != FontChoice.SYSTEM) withLanguages(nativeBundled(choice, weights)) else null)
+                    ?: runCatching { build(choice) }.getOrDefault(FontFamily.Default)
+            }
+        }
 
     // ---------------------------------------------------------------- The listener's own fonts (#12)
 
@@ -198,7 +209,7 @@ object AppFonts {
     private val customCache = HashMap<FontSlot, Pair<Long, FontFamily>>()
 
     /** Called as Prism starts. */
-    fun init(context: android.content.Context) { dir = File(context.filesDir, "fonts") }
+    fun init(context: android.content.Context) { dir = File(context.filesDir, "fonts"); resources = context.applicationContext.resources }
 
     fun customFile(slot: FontSlot): File? = dir?.let { File(it, slot.fileName) }?.takeIf { it.canRead() }
 
@@ -207,12 +218,135 @@ object AppFonts {
         val f = customFile(slot) ?: return null
         synchronized(customCache) {
             customCache[slot]?.takeIf { it.first == f.lastModified() }?.let { return it.second }
-            // A variable font (Inter, Roboto Flex…) gets every weight from its own axis; a single-weight file is one
-            // face that Compose thickens for bold.
-            val family = runCatching { if (hasWeightAxis(f)) variable(f) else FontFamily(Font(f)) }.getOrNull() ?: return null
+            // With fonts for other languages, they stand behind it. Otherwise a variable font (Inter, Roboto Flex…) gets
+            // every weight from its own axis; a single-weight file is one face that Compose thickens for bold.
+            val family = withLanguages(nativeFile(f))
+                ?: runCatching { if (hasWeightAxis(f)) variable(f) else FontFamily(Font(f)) }.getOrNull() ?: return null
             customCache[slot] = f.lastModified() to family
             return family
         }
+    }
+
+    // ---------------------------------------------------------------- Fonts for other languages (the TV)
+
+    /**
+     * A font for another language's text (Bengali, Japanese, Hindi…): it draws the characters the main font doesn't
+     * have, the first one in the list that has them; then the system's. Kept in fonts/extra, listed in order in its index.
+     */
+    data class LanguageFont(val id: String, val name: String, val file: File)
+
+    @Volatile private var resources: android.content.res.Resources? = null
+    private val languageDir: File? get() = dir?.let { File(it, "extra") }
+
+    /** The fonts for other languages, in the order they're tried. */
+    fun languageFonts(): List<LanguageFont> {
+        val d = languageDir ?: return emptyList()
+        val index = File(d, "index.txt")
+        if (!index.isFile) return emptyList()
+        return runCatching { index.readLines() }.getOrDefault(emptyList()).mapNotNull { line ->
+            val id = line.substringBefore('\t').trim()
+            val name = line.substringAfter('\t', id).trim()
+            File(d, "$id.font").takeIf { id.isNotEmpty() && it.canRead() }?.let { LanguageFont(id, name, it) }
+        }
+    }
+
+    /** Adds [uri]'s font at the end of the fonts for other languages; returns its name, or throws with a message to show. */
+    fun addLanguageFont(context: android.content.Context, uri: android.net.Uri): String {
+        val d = File(context.filesDir, "fonts/extra").apply { mkdirs() }
+        val id = "f" + java.lang.Long.toString(System.currentTimeMillis(), 36)
+        val tmp = File(d, "$id.new")
+        context.contentResolver.openInputStream(uri)?.use { input -> tmp.outputStream().use { input.copyTo(it) } }
+            ?: error(tr(R.string.couldn_t_open_that_file))
+        val ok = runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= 29) { android.graphics.fonts.Font.Builder(tmp).build(); true }
+            else Typeface.createFromFile(tmp) != null
+        }.getOrDefault(false)
+        if (!ok || tmp.length() < 1024) { tmp.delete(); error(tr(R.string.that_isn_t_a_font_file)) }
+        val out = File(d, "$id.font")
+        if (!tmp.renameTo(out)) { tmp.copyTo(out, overwrite = true); tmp.delete() }
+        val shown = context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }?.substringBeforeLast('.')
+        val name = fontFamilyName(out) ?: shown?.takeIf { it.isNotBlank() } ?: tr(R.string.your_font_2)
+        writeLanguageIndex(d, languageFonts() + LanguageFont(id, name, out))
+        return name
+    }
+
+    fun removeLanguageFont(id: String) {
+        val d = languageDir ?: return
+        val left = languageFonts().filter { it.id != id }
+        File(d, "$id.font").delete()
+        writeLanguageIndex(d, left)
+    }
+
+    /** Moves a font for another language one place earlier (tried before the one above it). */
+    fun moveLanguageFontUp(id: String) {
+        val d = languageDir ?: return
+        val list = languageFonts().toMutableList()
+        val i = list.indexOfFirst { it.id == id }
+        if (i <= 0) return
+        list.add(i - 1, list.removeAt(i))
+        writeLanguageIndex(d, list)
+    }
+
+    private fun writeLanguageIndex(d: File, list: List<LanguageFont>) {
+        d.mkdirs()
+        File(d, "index.txt").writeText(list.joinToString("\n") { "${it.id}\t" + it.name.replace('\t', ' ').replace('\n', ' ') })
+        languagesChanged()
+    }
+
+    /** The fonts are made again with the new list behind them. */
+    private fun languagesChanged() {
+        synchronized(cache) { cache.clear() }
+        synchronized(axisCache) { axisCache.clear() }
+        synchronized(customCache) { customCache.clear() }
+    }
+
+    /** [main] with the fonts for other languages behind it, then the system's; null with none (or below Android 10). */
+    private fun withLanguages(main: android.graphics.fonts.FontFamily?): FontFamily? {
+        if (android.os.Build.VERSION.SDK_INT < 29 || main == null) return null
+        val languages = languageFonts().mapNotNull { e ->
+            runCatching { android.graphics.fonts.FontFamily.Builder(android.graphics.fonts.Font.Builder(e.file).build()).build() }.getOrNull()
+        }
+        if (languages.isEmpty()) return null
+        return runCatching {
+            val b = android.graphics.Typeface.CustomFallbackBuilder(main)
+            languages.take(60).forEach { b.addCustomFallback(it) }
+            FontFamily(androidx.compose.ui.text.font.Typeface(b.setSystemFallback("sans-serif").build()))
+        }.getOrNull()
+    }
+
+    /** An imported font file as Android's own family: a variable one at each weight on its axis. */
+    private fun nativeFile(f: File): android.graphics.fonts.FontFamily? {
+        if (android.os.Build.VERSION.SDK_INT < 29) return null
+        return runCatching {
+            if (!hasWeightAxis(f)) android.graphics.fonts.FontFamily.Builder(android.graphics.fonts.Font.Builder(f).build()).build()
+            else {
+                val faces = weights.map { w -> android.graphics.fonts.Font.Builder(f).setWeight(w).setFontVariationSettings("'wght' $w").build() }
+                android.graphics.fonts.FontFamily.Builder(faces.first()).apply { faces.drop(1).forEach { runCatching { addFont(it) } } }.build()
+            }
+        }.getOrNull()
+    }
+
+    /** A typeface Prism ships, at weights [ws], as Android's own family (for the fonts for other languages to stand behind). */
+    private fun nativeBundled(choice: FontChoice, ws: Iterable<Int>): android.graphics.fonts.FontFamily? {
+        if (android.os.Build.VERSION.SDK_INT < 29) return null
+        val res = resources ?: return null
+        return runCatching {
+            val faces = when (choice) {
+                FontChoice.DYSLEXIC -> listOf(
+                    android.graphics.fonts.Font.Builder(res, com.prism.music.R.font.opendyslexic_regular).setWeight(400).build(),
+                    android.graphics.fonts.Font.Builder(res, com.prism.music.R.font.opendyslexic_bold).setWeight(700).build(),
+                )
+                else -> {
+                    val (id, _) = bundled(choice) ?: return null
+                    val less = lighten(choice)
+                    val extra = if (choice == FontChoice.SERIF) ", 'opsz' 48, 'WONK' 0" else ""
+                    ws.map { w -> android.graphics.fonts.Font.Builder(res, id).setWeight(w).setFontVariationSettings("'wght' ${(w - less).coerceAtLeast(100)}$extra").build() }
+                }
+            }
+            android.graphics.fonts.FontFamily.Builder(faces.first()).apply { faces.drop(1).forEach { runCatching { addFont(it) } } }.build()
+        }.getOrNull()
     }
 
     /**

@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">अंदर हल्के रंग वाली लाइनें</string>
     <string name="solid_shapes">ठोस आकार</string>
     <string name="that_isn_t_a_font_file">यह ऐसी फ़ॉन्ट फ़ाइल नहीं है जिसे Android इस्तेमाल कर सके (.ttf या .otf चुनें)</string>
+    <string name="tv_font_use_for">%1$s का इस्तेमाल किसके लिए करें</string>
+    <string name="tv_font_main">सारा टेक्स्ट (मुख्य फ़ॉन्ट)</string>
+    <string name="tv_font_language">दूसरी भाषाओं का टेक्स्ट</string>
+    <string name="tv_font_added_language">दूसरी भाषाओं के लिए जोड़ा गया: %1$s</string>
+    <string name="tv_fonts_other_languages">दूसरी भाषाओं के फ़ॉन्ट</string>
+    <string name="tv_font_add_file">फ़ॉन्ट फ़ाइल जोड़ें</string>
+    <string name="tv_font_how">इस टीवी पर .ttf या .otf फ़ॉन्ट भेजें (जैसे LocalSend से), उसे खोलें और Prism चुनें। Prism पूछेगा कि फ़ॉन्ट सारे टेक्स्ट के लिए है या दूसरी भाषाओं के लिए। जिन टीवी में Android का फ़ाइल पिकर है, उन पर आप फ़ाइल यहाँ से भी चुन सकते हैं।\n\nदूसरी भाषाओं के फ़ॉन्ट (बांग्ला, जापानी, हिंदी…) वह टेक्स्ट दिखाते हैं जो आपका मुख्य फ़ॉन्ट नहीं दिखा पाता, जैसे गानों के नाम और बोल। अगर दो फ़ॉन्ट एक ही टेक्स्ट दिखा सकते हैं, तो सूची में ऊपर वाला इस्तेमाल होता है। Android 10 या नया ज़रूरी है।</string>
+    <string name="tv_font_no_picker">इस टीवी में फ़ाइल पिकर नहीं है। फ़ॉन्ट को टीवी पर भेजें (जैसे LocalSend से), खोलें और Prism चुनें।</string>
     <string name="couldn_t_save_the_font">फ़ॉन्ट सेव नहीं हो सका</string>
     <string name="very_easy_to_read">पढ़ने में बहुत आसान</string>
     <string name="easy_to_read">पढ़ने में आसान</string>

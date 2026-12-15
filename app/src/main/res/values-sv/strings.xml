@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">Linjer med en ljus ton inuti</string>
     <string name="solid_shapes">Fyllda former</string>
     <string name="that_isn_t_a_font_file">Det där är ingen typsnittsfil som Android kan använda (välj en .ttf eller .otf)</string>
+    <string name="tv_font_use_for">Använd %1$s för</string>
+    <string name="tv_font_main">All text (huvudtypsnitt)</string>
+    <string name="tv_font_language">Text på andra språk</string>
+    <string name="tv_font_added_language">Tillagt för andra språk: %1$s</string>
+    <string name="tv_fonts_other_languages">Typsnitt för andra språk</string>
+    <string name="tv_font_add_file">Lägg till en typsnittsfil</string>
+    <string name="tv_font_how">Skicka ett .ttf- eller .otf-typsnitt till den här tv:n (till exempel med LocalSend), öppna det och välj Prism. Prism frågar om typsnittet är för all text eller för andra språk. På tv-apparater med Androids filväljare kan du också välja filen här.\n\nTypsnitt för andra språk (bengali, japanska, hindi…) visar den text som huvudtypsnittet inte kan visa, till exempel låttitlar och låttexter. Om två kan visa samma text används det som står högst upp i listan. Kräver Android 10 eller senare.</string>
+    <string name="tv_font_no_picker">Den här tv:n har ingen filväljare. Skicka typsnittet till tv:n (till exempel med LocalSend), öppna det och välj Prism.</string>
     <string name="couldn_t_save_the_font">Det gick inte att spara typsnittet</string>
     <string name="very_easy_to_read">Mycket lätt att läsa</string>
     <string name="easy_to_read">Lätt att läsa</string>

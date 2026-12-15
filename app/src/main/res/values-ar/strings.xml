@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">خطوط بدرجة فاتحة في داخلها</string>
     <string name="solid_shapes">أشكال مصمتة</string>
     <string name="that_isn_t_a_font_file">هذا ليس ملف خط يمكن لـ Android استخدامه (اختر ‎.ttf أو ‎.otf)</string>
+    <string name="tv_font_use_for">استخدام %1$s لـ</string>
+    <string name="tv_font_main">كل النص (الخط الرئيسي)</string>
+    <string name="tv_font_language">النص بلغات أخرى</string>
+    <string name="tv_font_added_language">أُضيف للغات الأخرى: %1$s</string>
+    <string name="tv_fonts_other_languages">خطوط للغات الأخرى</string>
+    <string name="tv_font_add_file">إضافة ملف خط</string>
+    <string name="tv_font_how">أرسل خط ‎.ttf أو ‎.otf إلى هذا التلفزيون (عبر LocalSend مثلًا)، ثم افتحه واختر Prism. سيسألك هل الخط لكل النص أم للغات الأخرى. على أجهزة التلفزيون التي فيها منتقي الملفات في Android يمكنك أيضًا اختيار الملف هنا.\n\nخطوط اللغات الأخرى (البنغالية واليابانية والهندية…) ترسم النص الذي لا يستطيع خطك الرئيسي رسمه، مثل أسماء الأغاني والكلمات. إذا استطاع خطان رسم النص نفسه فيُستخدم الأعلى في القائمة. يتطلب Android 10 أو أحدث.</string>
+    <string name="tv_font_no_picker">لا يوجد منتقي ملفات في هذا التلفزيون. أرسل الخط إلى التلفزيون (عبر LocalSend مثلًا)، ثم افتحه واختر Prism.</string>
     <string name="couldn_t_save_the_font">تعذّر حفظ الخط</string>
     <string name="very_easy_to_read">سهل القراءة جدًا</string>
     <string name="easy_to_read">سهل القراءة</string>

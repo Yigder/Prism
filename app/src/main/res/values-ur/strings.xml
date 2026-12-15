@@ -3454,6 +3454,14 @@
     <string name="lines_with_a_light_tone_inside">لکیریں، اندر ہلکے رنگ کے ساتھ</string>
     <string name="solid_shapes">ٹھوس اشکال</string>
     <string name="that_isn_t_a_font_file">یہ ایسی فونٹ فائل نہیں جو Android استعمال کر سکے (‎.ttf یا ‎.otf چنیں)</string>
+    <string name="tv_font_use_for">%1$s کس کے لیے استعمال کریں</string>
+    <string name="tv_font_main">سارا متن (مرکزی فونٹ)</string>
+    <string name="tv_font_language">دوسری زبانوں کا متن</string>
+    <string name="tv_font_added_language">دوسری زبانوں کے لیے شامل کیا گیا: %1$s</string>
+    <string name="tv_fonts_other_languages">دوسری زبانوں کے فونٹس</string>
+    <string name="tv_font_add_file">فونٹ فائل شامل کریں</string>
+    <string name="tv_font_how">اس ٹی وی پر ‎.ttf یا ‎.otf فونٹ بھیجیں (مثلاً LocalSend سے)، اسے کھولیں اور Prism منتخب کریں۔ Prism پوچھے گا کہ فونٹ سارے متن کے لیے ہے یا دوسری زبانوں کے لیے۔ جن ٹی وی میں Android کا فائل پکر ہے، ان پر آپ فائل یہاں سے بھی منتخب کر سکتے ہیں۔\n\nدوسری زبانوں کے فونٹس (بنگالی، جاپانی، ہندی…) وہ متن دکھاتے ہیں جو آپ کا مرکزی فونٹ نہیں دکھا سکتا، جیسے گانوں کے نام اور بول۔ اگر دو فونٹ ایک ہی متن دکھا سکیں تو فہرست میں اوپر والا استعمال ہوتا ہے۔ Android 10 یا نیا درکار ہے۔</string>
+    <string name="tv_font_no_picker">اس ٹی وی میں فائل پکر نہیں ہے۔ فونٹ ٹی وی پر بھیجیں (مثلاً LocalSend سے)، کھولیں اور Prism منتخب کریں۔</string>
     <string name="couldn_t_save_the_font">فونٹ محفوظ نہیں ہو سکا</string>
     <string name="very_easy_to_read">پڑھنے میں بہت آسان</string>
     <string name="easy_to_read">پڑھنے میں آسان</string>
