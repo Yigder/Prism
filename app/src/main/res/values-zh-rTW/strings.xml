@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">線條內帶有淡淡的色調</string>
     <string name="solid_shapes">實心形狀</string>
     <string name="that_isn_t_a_font_file">這不是 Android 可以使用的字型檔案（請選擇 .ttf 或 .otf）</string>
+    <string name="tv_font_use_for">將 %1$s 用於</string>
+    <string name="tv_font_main">所有文字（主要字型）</string>
+    <string name="tv_font_language">其他語言的文字</string>
+    <string name="tv_font_added_language">已為其他語言新增：%1$s</string>
+    <string name="tv_fonts_other_languages">其他語言的字型</string>
+    <string name="tv_font_add_file">新增字型檔案</string>
+    <string name="tv_font_how">將 .ttf 或 .otf 字型傳送到這台電視（例如使用 LocalSend），開啟後選擇 Prism。Prism 會詢問這個字型要用於所有文字還是其他語言。在有 Android 檔案選擇器的電視上，也可以在這裡選擇檔案。\n\n其他語言的字型（孟加拉文、日文、印地文…）會顯示主要字型無法顯示的文字，例如歌名和歌詞。如果有兩個字型都能顯示同一段文字，會使用清單中較上方的那個。需要 Android 10 以上版本。</string>
+    <string name="tv_font_no_picker">這台電視沒有檔案選擇器。請將字型傳送到電視（例如使用 LocalSend），開啟後選擇 Prism。</string>
     <string name="couldn_t_save_the_font">無法儲存字型</string>
     <string name="very_easy_to_read">非常容易閱讀</string>
     <string name="easy_to_read">容易閱讀</string>

@@ -37,6 +37,8 @@ class TvActivity : ComponentActivity() {
         setContent {
             CompositionLocalProvider(LocalContainer provides c) { TvRoot(link) }
         }
+        // Opened with a font file: what it's for (the main font, or text in other languages).
+        if (savedInstanceState == null) com.prism.music.ui.tv.TvFontImport.fontIn(this, intent)?.let { com.prism.music.ui.tv.TvFontImport.offer(this, it) }
     }
 
     /** A link this screen was opened with (or sent while open), for [TvRoot] to open. */
@@ -44,11 +46,12 @@ class TvActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        com.prism.music.ui.tv.TvFontImport.fontIn(this, intent)?.let { com.prism.music.ui.tv.TvFontImport.offer(this, it); return }
         linkIn(intent)?.let { link.value = it }
     }
 
     /** A link opened in Prism, or a YouTube / YouTube Music link shared to it. */
-    private fun linkIn(intent: android.content.Intent?): android.net.Uri? = when (intent?.action) {
+    private fun linkIn(intent: android.content.Intent?): android.net.Uri? = if (com.prism.music.ui.tv.TvFontImport.fontIn(this, intent) != null) null else when (intent?.action) {
         android.content.Intent.ACTION_SEND -> com.prism.music.data.ShareLinks.findIn(intent.getStringExtra(android.content.Intent.EXTRA_TEXT))?.let(android.net.Uri::parse)
         else -> intent?.data
     }

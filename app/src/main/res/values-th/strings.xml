@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">เส้นที่มีโทนอ่อนอยู่ด้านใน</string>
     <string name="solid_shapes">รูปทรงทึบ</string>
     <string name="that_isn_t_a_font_file">นั่นไม่ใช่ไฟล์ฟอนต์ที่ Android ใช้ได้ (เลือกไฟล์ .ttf หรือ .otf)</string>
+    <string name="tv_font_use_for">ใช้ %1$s สำหรับ</string>
+    <string name="tv_font_main">ข้อความทั้งหมด (ฟอนต์หลัก)</string>
+    <string name="tv_font_language">ข้อความในภาษาอื่น</string>
+    <string name="tv_font_added_language">เพิ่มสำหรับภาษาอื่นแล้ว: %1$s</string>
+    <string name="tv_fonts_other_languages">ฟอนต์สำหรับภาษาอื่น</string>
+    <string name="tv_font_add_file">เพิ่มไฟล์ฟอนต์</string>
+    <string name="tv_font_how">ส่งฟอนต์ .ttf หรือ .otf มาที่ทีวีเครื่องนี้ (เช่น ด้วย LocalSend) เปิดไฟล์แล้วเลือก Prism ระบบจะถามว่าฟอนต์นี้ใช้กับข้อความทั้งหมดหรือกับภาษาอื่น ทีวีที่มีตัวเลือกไฟล์ของ Android เลือกไฟล์จากตรงนี้ได้ด้วย\n\nฟอนต์สำหรับภาษาอื่น (เบงกาลี ญี่ปุ่น ฮินดี…) จะแสดงข้อความที่ฟอนต์หลักแสดงไม่ได้ เช่น ชื่อเพลงและเนื้อเพลง ถ้ามีสองฟอนต์ที่แสดงข้อความเดียวกันได้ จะใช้ฟอนต์ที่อยู่สูงกว่าในรายการ ต้องใช้ Android 10 ขึ้นไป</string>
+    <string name="tv_font_no_picker">ทีวีเครื่องนี้ไม่มีตัวเลือกไฟล์ ส่งฟอนต์มาที่ทีวี (เช่น ด้วย LocalSend) เปิดไฟล์แล้วเลือก Prism</string>
     <string name="couldn_t_save_the_font">บันทึกฟอนต์ไม่ได้</string>
     <string name="very_easy_to_read">อ่านง่ายมาก</string>
     <string name="easy_to_read">อ่านง่าย</string>

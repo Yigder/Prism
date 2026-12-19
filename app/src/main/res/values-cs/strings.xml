@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Čáry se světlým tónem uvnitř</string>
     <string name="solid_shapes">Plné tvary</string>
     <string name="that_isn_t_a_font_file">To není soubor písma, který Android umí použít (vyber .ttf nebo .otf)</string>
+    <string name="tv_font_use_for">Použít %1$s pro</string>
+    <string name="tv_font_main">Veškerý text (hlavní písmo)</string>
+    <string name="tv_font_language">Text v jiných jazycích</string>
+    <string name="tv_font_added_language">Přidáno pro jiné jazyky: %1$s</string>
+    <string name="tv_fonts_other_languages">Písma pro jiné jazyky</string>
+    <string name="tv_font_add_file">Přidat soubor písma</string>
+    <string name="tv_font_how">Pošlete do této televize písmo .ttf nebo .otf (třeba přes LocalSend), otevřete ho a vyberte Prism. Zeptá se, zda je písmo pro veškerý text, nebo pro jiné jazyky. Na televizích s výběrem souborů Androidu můžete soubor vybrat i zde.\n\nPísma pro jiné jazyky (bengálštinu, japonštinu, hindštinu…) kreslí text, který hlavní písmo neumí, například názvy skladeb a texty. Když stejný text umějí dvě, použije se to výš v seznamu. Vyžaduje Android 10 nebo novější.</string>
+    <string name="tv_font_no_picker">Tato televize nemá výběr souborů. Pošlete písmo do televize (třeba přes LocalSend), otevřete ho a vyberte Prism.</string>
     <string name="couldn_t_save_the_font">Písmo se nepodařilo uložit</string>
     <string name="very_easy_to_read">Velmi dobře čitelné</string>
     <string name="easy_to_read">Dobře čitelné</string>

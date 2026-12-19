@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Lijnen met een lichte tint erin</string>
     <string name="solid_shapes">Massieve vormen</string>
     <string name="that_isn_t_a_font_file">Dat is geen lettertypebestand dat Android kan gebruiken (kies een .ttf of .otf)</string>
+    <string name="tv_font_use_for">%1$s gebruiken voor</string>
+    <string name="tv_font_main">Alle tekst (hoofdlettertype)</string>
+    <string name="tv_font_language">Tekst in andere talen</string>
+    <string name="tv_font_added_language">Toegevoegd voor andere talen: %1$s</string>
+    <string name="tv_fonts_other_languages">Lettertypen voor andere talen</string>
+    <string name="tv_font_add_file">Lettertypebestand toevoegen</string>
+    <string name="tv_font_how">Stuur een .ttf- of .otf-lettertype naar deze tv (bijvoorbeeld met LocalSend), open het en kies Prism. Prism vraagt of het lettertype voor alle tekst of voor andere talen is. Op tv\'s met de bestandskiezer van Android kun je het bestand ook hier kiezen.\n\nLettertypen voor andere talen (Bengaals, Japans, Hindi…) tonen de tekst die je hoofdlettertype niet kan tonen, zoals songtitels en songteksten. Als twee dezelfde tekst kunnen tonen, wordt de bovenste in de lijst gebruikt. Vereist Android 10 of nieuwer.</string>
+    <string name="tv_font_no_picker">Deze tv heeft geen bestandskiezer. Stuur het lettertype naar de tv (bijvoorbeeld met LocalSend), open het en kies Prism.</string>
     <string name="couldn_t_save_the_font">Kan het lettertype niet opslaan</string>
     <string name="very_easy_to_read">Heel goed leesbaar</string>
     <string name="easy_to_read">Goed leesbaar</string>

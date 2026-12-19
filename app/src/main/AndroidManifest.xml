@@ -226,6 +226,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <!-- A font file opened or shared with Prism on the TV (LocalSend's Open): the main font or one for other languages.
+                 Some senders name a .ttf only as octet-stream: TvFontImport.fontIn keeps those by their .ttf / .otf name. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="font/ttf" />
+                <data android:mimeType="font/otf" />
+                <data android:mimeType="font/sfnt" />
+                <data android:mimeType="application/x-font-ttf" />
+                <data android:mimeType="application/x-font-otf" />
+                <data android:mimeType="application/font-sfnt" />
+                <data android:mimeType="application/vnd.ms-opentype" />
+                <data android:mimeType="application/x-font-truetype" />
+                <data android:mimeType="application/x-font-opentype" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
         </activity>
 
         <!-- Prism's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. -->

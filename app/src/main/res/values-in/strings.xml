@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Garis dengan warna terang di dalamnya</string>
     <string name="solid_shapes">Bentuk solid</string>
     <string name="that_isn_t_a_font_file">Itu bukan file font yang bisa dipakai Android (pilih .ttf atau .otf)</string>
+    <string name="tv_font_use_for">Gunakan %1$s untuk</string>
+    <string name="tv_font_main">Semua teks (font utama)</string>
+    <string name="tv_font_language">Teks dalam bahasa lain</string>
+    <string name="tv_font_added_language">Ditambahkan untuk bahasa lain: %1$s</string>
+    <string name="tv_fonts_other_languages">Font untuk bahasa lain</string>
+    <string name="tv_font_add_file">Tambahkan file font</string>
+    <string name="tv_font_how">Kirim font .ttf atau .otf ke TV ini (misalnya dengan LocalSend), buka, lalu pilih Prism. Prism akan menanyakan apakah font itu untuk semua teks atau untuk bahasa lain. Di TV yang punya pemilih file Android, Anda juga bisa memilih filenya di sini.\n\nFont untuk bahasa lain (Bengali, Jepang, Hindi…) menampilkan teks yang tidak bisa ditampilkan font utama, seperti judul lagu dan lirik. Jika dua font bisa menampilkan teks yang sama, yang lebih atas di daftar yang dipakai. Perlu Android 10 atau lebih baru.</string>
+    <string name="tv_font_no_picker">TV ini tidak punya pemilih file. Kirim font ke TV (misalnya dengan LocalSend), buka, lalu pilih Prism.</string>
     <string name="couldn_t_save_the_font">Tidak dapat menyimpan font</string>
     <string name="very_easy_to_read">Sangat mudah dibaca</string>
     <string name="easy_to_read">Mudah dibaca</string>

@@ -167,6 +167,18 @@ fun TvSettingsPlace(nav: TvNav) {
     // For an answer that may come after Settings has closed.
     val app = context.applicationContext
     val sayLater: (String) -> Unit = { Toast.makeText(app, it, Toast.LENGTH_LONG).show() }
+    // A font file picked with Android's file picker (where the TV has one): the main font, or one for other languages.
+    var pickingLanguage by remember { mutableStateOf(false) }
+    var fontVersion by remember { mutableIntStateOf(0) }
+    val pickFont = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) { TvFontImport.import(context, uri, language = pickingLanguage); fontVersion++ }
+    }
+    val chooseFont: (Boolean) -> Unit = { language ->
+        pickingLanguage = language
+        try { pickFont.launch(TvFontImport.FONT_TYPES) }
+        catch (e: android.content.ActivityNotFoundException) { say(tr(R.string.tv_font_no_picker)) }
+    }
+    val languageFonts = remember(fontVersion, settings.fontStamp) { com.prism.music.ui.theme.AppFonts.languageFonts() }
     fun percent(v: Float) = tr(R.string.tv_percent, (v * 100).toInt())
     // #535: what the caches hold, read off the main thread (again after a clear).
     var cacheVersion by remember { mutableIntStateOf(0) }
@@ -244,6 +256,28 @@ fun TvSettingsPlace(nav: TvNav) {
         ),
         TvSettingGroup(tr(R.string.text_size), PrismIcons.Visible, emptyList()) to listOf(
             TvSettingRow(TvSetting(tr(R.string.text_size), percent(settings.textScale)), TvSettingAction.Choose(SIZES.map { v -> percent(v) to { c.settings.setTextScale(v) } })),
+            // Your own font for all text (also: a .ttf / .otf sent to the TV and opened with Prism).
+            TvSettingRow(
+                TvSetting(
+                    tr(R.string.font),
+                    if (settings.fontChoice == com.prism.music.data.prefs.FontChoice.CUSTOM && com.prism.music.ui.theme.AppFonts.customFile(com.prism.music.ui.theme.AppFonts.FontSlot.APP) != null)
+                        settings.appFontName.ifBlank { tr(R.string.your_font_2) } else settings.fontChoice.label,
+                    info = tr(R.string.tv_font_how),
+                ),
+                TvSettingAction.Run { chooseFont(false) },
+            ),
+            // Fonts for other languages' text (Bengali, Japanese, Hindi…): they draw what the main font can't, the first
+            // in the list that can; added, moved up or taken away here.
+            TvSettingRow(
+                TvSetting(tr(R.string.tv_fonts_other_languages), languageFonts.joinToString(", ") { it.name }.ifEmpty { tr(R.string.none) }, info = tr(R.string.tv_font_how)),
+                TvSettingAction.Choose(buildList {
+                    add(tr(R.string.tv_font_add_file) to { chooseFont(true) })
+                    languageFonts.forEachIndexed { i, f ->
+                        if (i > 0) add("${tr(R.string.move_up)}: ${f.name}" to { TvFontImport.moveUp(context, f.id); fontVersion++ })
+                        add("${tr(R.string.remove)}: ${f.name}" to { TvFontImport.remove(context, f.id); fontVersion++ })
+                    }
+                }),
+            ),
         ),
         // The highlights' light: Spectrum or White light (monochrome), the phone's own Color setting.
         TvSettingGroup(tr(R.string.colors), PrismIcons.Palette, emptyList()) to listOf(

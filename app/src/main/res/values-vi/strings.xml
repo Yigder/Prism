@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Nét viền với tông nhạt bên trong</string>
     <string name="solid_shapes">Hình đặc</string>
     <string name="that_isn_t_a_font_file">Đó không phải tệp phông chữ Android dùng được (chọn tệp .ttf hoặc .otf)</string>
+    <string name="tv_font_use_for">Dùng %1$s cho</string>
+    <string name="tv_font_main">Toàn bộ văn bản (phông chính)</string>
+    <string name="tv_font_language">Văn bản bằng ngôn ngữ khác</string>
+    <string name="tv_font_added_language">Đã thêm cho ngôn ngữ khác: %1$s</string>
+    <string name="tv_fonts_other_languages">Phông cho ngôn ngữ khác</string>
+    <string name="tv_font_add_file">Thêm tệp phông</string>
+    <string name="tv_font_how">Gửi một phông .ttf hoặc .otf đến TV này (ví dụ bằng LocalSend), mở tệp và chọn Prism. Prism sẽ hỏi phông dùng cho toàn bộ văn bản hay cho ngôn ngữ khác. Trên TV có trình chọn tệp của Android, bạn cũng có thể chọn tệp tại đây.\n\nPhông cho ngôn ngữ khác (tiếng Bengal, tiếng Nhật, tiếng Hindi…) hiển thị phần chữ mà phông chính không hiển thị được, như tên bài hát và lời bài hát. Nếu hai phông cùng hiển thị được một đoạn chữ, phông ở vị trí cao hơn trong danh sách sẽ được dùng. Cần Android 10 trở lên.</string>
+    <string name="tv_font_no_picker">TV này không có trình chọn tệp. Gửi phông đến TV (ví dụ bằng LocalSend), mở tệp và chọn Prism.</string>
     <string name="couldn_t_save_the_font">Không lưu được phông chữ</string>
     <string name="very_easy_to_read">Rất dễ đọc</string>
     <string name="easy_to_read">Dễ đọc</string>

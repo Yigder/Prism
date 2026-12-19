@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">線の内側に薄い色</string>
     <string name="solid_shapes">塗りつぶしの形</string>
     <string name="that_isn_t_a_font_file">Android で使えるフォント ファイルではありません（.ttf または .otf を選んでください）</string>
+    <string name="tv_font_use_for">%1$s の用途</string>
+    <string name="tv_font_main">すべてのテキスト（メインフォント）</string>
+    <string name="tv_font_language">ほかの言語のテキスト</string>
+    <string name="tv_font_added_language">ほかの言語用に追加しました: %1$s</string>
+    <string name="tv_fonts_other_languages">ほかの言語のフォント</string>
+    <string name="tv_font_add_file">フォントファイルを追加</string>
+    <string name="tv_font_how">.ttf または .otf のフォントをこのテレビに送り（LocalSend など）、開いて Prism を選びます。すべてのテキスト用か、ほかの言語用かを聞かれます。Android のファイル選択があるテレビでは、ここからファイルを選ぶこともできます。\n\nほかの言語のフォント（ベンガル語、日本語、ヒンディー語など）は、メインフォントで表示できない文字（曲名や歌詞など）を表示します。同じ文字を表示できるフォントが 2 つあるときは、リストで上にあるほうが使われます。Android 10 以降が必要です。</string>
+    <string name="tv_font_no_picker">このテレビにはファイル選択がありません。フォントをテレビに送り（LocalSend など）、開いて Prism を選んでください。</string>
     <string name="couldn_t_save_the_font">フォントを保存できませんでした</string>
     <string name="very_easy_to_read">とても読みやすい</string>
     <string name="easy_to_read">読みやすい</string>

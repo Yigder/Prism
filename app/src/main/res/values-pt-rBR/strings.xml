@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Linhas com um tom claro por dentro</string>
     <string name="solid_shapes">Formas sólidas</string>
     <string name="that_isn_t_a_font_file">Esse não é um arquivo de fonte que o Android consiga usar (escolha um .ttf ou .otf)</string>
+    <string name="tv_font_use_for">Usar %1$s para</string>
+    <string name="tv_font_main">Todo o texto (fonte principal)</string>
+    <string name="tv_font_language">Texto em outros idiomas</string>
+    <string name="tv_font_added_language">Adicionada para outros idiomas: %1$s</string>
+    <string name="tv_fonts_other_languages">Fontes para outros idiomas</string>
+    <string name="tv_font_add_file">Adicionar arquivo de fonte</string>
+    <string name="tv_font_how">Envie uma fonte .ttf ou .otf para esta TV (com o LocalSend, por exemplo), abra e escolha o Prism. Ele pergunta se a fonte é para todo o texto ou para outros idiomas. Em TVs com o seletor de arquivos do Android, você também pode escolher o arquivo aqui.\n\nAs fontes para outros idiomas (bengali, japonês, hindi…) mostram o texto que a fonte principal não consegue, como títulos de músicas e letras. Se duas conseguem mostrar o mesmo texto, a mais acima na lista é usada. Requer Android 10 ou mais recente.</string>
+    <string name="tv_font_no_picker">Esta TV não tem seletor de arquivos. Envie a fonte para a TV (com o LocalSend, por exemplo), abra e escolha o Prism.</string>
     <string name="couldn_t_save_the_font">Não foi possível salvar a fonte</string>
     <string name="very_easy_to_read">Muito fácil de ler</string>
     <string name="easy_to_read">Fácil de ler</string>

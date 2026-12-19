@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Vonalak, belül halvány tónussal</string>
     <string name="solid_shapes">Tömör formák</string>
     <string name="that_isn_t_a_font_file">Ez nem olyan betűtípusfájl, amit az Android használni tud (válassz .ttf vagy .otf fájlt)</string>
+    <string name="tv_font_use_for">%1$s használata ehhez:</string>
+    <string name="tv_font_main">Minden szöveg (fő betűtípus)</string>
+    <string name="tv_font_language">Más nyelvű szöveg</string>
+    <string name="tv_font_added_language">Hozzáadva más nyelvekhez: %1$s</string>
+    <string name="tv_fonts_other_languages">Betűtípusok más nyelvekhez</string>
+    <string name="tv_font_add_file">Betűtípusfájl hozzáadása</string>
+    <string name="tv_font_how">Küldj egy .ttf vagy .otf betűtípust erre a tévére (például a LocalSenddel), nyisd meg, és válaszd a Prismet. Megkérdezi, hogy a betűtípus minden szöveghez vagy más nyelvekhez való. Az Android fájlválasztójával rendelkező tévéken a fájlt itt is kiválaszthatod.\n\nA más nyelvekhez való betűtípusok (bengáli, japán, hindi…) rajzolják meg azt a szöveget, amelyet a fő betűtípus nem tud, például dalcímeket és dalszövegeket. Ha kettő is meg tudja rajzolni ugyanazt, a listában feljebb lévő lesz használva. Android 10 vagy újabb szükséges.</string>
+    <string name="tv_font_no_picker">Ennek a tévének nincs fájlválasztója. Küldd el a betűtípust a tévére (például a LocalSenddel), nyisd meg, és válaszd a Prismet.</string>
     <string name="couldn_t_save_the_font">Nem sikerült menteni a betűtípust</string>
     <string name="very_easy_to_read">Nagyon könnyen olvasható</string>
     <string name="easy_to_read">Könnyen olvasható</string>

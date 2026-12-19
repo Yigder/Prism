@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Linii cu un ton deschis în interior</string>
     <string name="solid_shapes">Forme pline</string>
     <string name="that_isn_t_a_font_file">Nu e un fișier de font pe care Android să-l poată folosi (alege un .ttf sau .otf)</string>
+    <string name="tv_font_use_for">Folosește %1$s pentru</string>
+    <string name="tv_font_main">Tot textul (fontul principal)</string>
+    <string name="tv_font_language">Text în alte limbi</string>
+    <string name="tv_font_added_language">Adăugat pentru alte limbi: %1$s</string>
+    <string name="tv_fonts_other_languages">Fonturi pentru alte limbi</string>
+    <string name="tv_font_add_file">Adaugă un fișier de font</string>
+    <string name="tv_font_how">Trimite un font .ttf sau .otf la acest televizor (de exemplu cu LocalSend), deschide-l și alege Prism. Prism te întreabă dacă fontul e pentru tot textul sau pentru alte limbi. Pe televizoarele cu selectorul de fișiere Android, poți alege fișierul și de aici.\n\nFonturile pentru alte limbi (bengaleză, japoneză, hindi…) afișează textul pe care fontul principal nu îl poate afișa, cum ar fi titlurile și versurile. Dacă două pot afișa același text, se folosește cel mai de sus din listă. Necesită Android 10 sau mai nou.</string>
+    <string name="tv_font_no_picker">Acest televizor nu are selector de fișiere. Trimite fontul la televizor (de exemplu cu LocalSend), deschide-l și alege Prism.</string>
     <string name="couldn_t_save_the_font">Fontul nu s-a putut salva</string>
     <string name="very_easy_to_read">Foarte ușor de citit</string>
     <string name="easy_to_read">Ușor de citit</string>

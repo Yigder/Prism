@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Linee con un tono chiaro all\'interno</string>
     <string name="solid_shapes">Forme piene</string>
     <string name="that_isn_t_a_font_file">Non è un file di carattere utilizzabile da Android (scegli un .ttf o .otf)</string>
+    <string name="tv_font_use_for">Usa %1$s per</string>
+    <string name="tv_font_main">Tutto il testo (carattere principale)</string>
+    <string name="tv_font_language">Testo in altre lingue</string>
+    <string name="tv_font_added_language">Aggiunto per altre lingue: %1$s</string>
+    <string name="tv_fonts_other_languages">Caratteri per altre lingue</string>
+    <string name="tv_font_add_file">Aggiungi un file di carattere</string>
+    <string name="tv_font_how">Invia un carattere .ttf o .otf a questa TV (per esempio con LocalSend), aprilo e scegli Prism. Ti chiede se il carattere serve per tutto il testo o per altre lingue. Sulle TV con il selettore di file di Android puoi anche scegliere il file qui.\n\nI caratteri per altre lingue (bengalese, giapponese, hindi…) disegnano il testo che il carattere principale non sa disegnare, come titoli dei brani e testi. Se due possono disegnare lo stesso testo, si usa quello più in alto nella lista. Serve Android 10 o successivo.</string>
+    <string name="tv_font_no_picker">Questa TV non ha un selettore di file. Invia il carattere alla TV (per esempio con LocalSend), aprilo e scegli Prism.</string>
     <string name="couldn_t_save_the_font">Impossibile salvare il carattere</string>
     <string name="very_easy_to_read">Molto facile da leggere</string>
     <string name="easy_to_read">Facile da leggere</string>

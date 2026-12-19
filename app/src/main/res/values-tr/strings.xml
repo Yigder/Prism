@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">İçinde açık bir ton olan çizgiler</string>
     <string name="solid_shapes">Dolu şekiller</string>
     <string name="that_isn_t_a_font_file">Bu, Android\'in kullanabileceği bir yazı tipi dosyası değil (.ttf ya da .otf seç)</string>
+    <string name="tv_font_use_for">%1$s şunun için kullanılsın</string>
+    <string name="tv_font_main">Tüm metin (ana yazı tipi)</string>
+    <string name="tv_font_language">Başka dillerdeki metin</string>
+    <string name="tv_font_added_language">Başka diller için eklendi: %1$s</string>
+    <string name="tv_fonts_other_languages">Başka diller için yazı tipleri</string>
+    <string name="tv_font_add_file">Yazı tipi dosyası ekle</string>
+    <string name="tv_font_how">Bu TV\'ye bir .ttf veya .otf yazı tipi gönderin (örneğin LocalSend ile), açın ve Prism\'i seçin. Prism, yazı tipinin tüm metin için mi yoksa başka diller için mi olduğunu sorar. Android dosya seçicisi olan TV\'lerde dosyayı buradan da seçebilirsiniz.\n\nBaşka diller için yazı tipleri (Bengalce, Japonca, Hintçe…) ana yazı tipinin gösteremediği metni, örneğin şarkı adlarını ve sözlerini gösterir. Aynı metni iki yazı tipi gösterebiliyorsa listede daha üstteki kullanılır. Android 10 veya üstü gerekir.</string>
+    <string name="tv_font_no_picker">Bu TV\'de dosya seçici yok. Yazı tipini TV\'ye gönderin (örneğin LocalSend ile), açın ve Prism\'i seçin.</string>
     <string name="couldn_t_save_the_font">Yazı tipi kaydedilemedi</string>
     <string name="very_easy_to_read">Çok kolay okunur</string>
     <string name="easy_to_read">Kolay okunur</string>

@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Mga linya na may mapusyaw na kulay sa loob</string>
     <string name="solid_shapes">Mga solid na hugis</string>
     <string name="that_isn_t_a_font_file">Hindi iyan font file na magagamit ng Android (pumili ng .ttf o .otf)</string>
+    <string name="tv_font_use_for">Gamitin ang %1$s para sa</string>
+    <string name="tv_font_main">Lahat ng text (pangunahing font)</string>
+    <string name="tv_font_language">Text sa ibang wika</string>
+    <string name="tv_font_added_language">Idinagdag para sa ibang wika: %1$s</string>
+    <string name="tv_fonts_other_languages">Mga font para sa ibang wika</string>
+    <string name="tv_font_add_file">Magdagdag ng font file</string>
+    <string name="tv_font_how">Magpadala ng .ttf o .otf na font sa TV na ito (gamit ang LocalSend, halimbawa), buksan ito at piliin ang Prism. Itatanong nito kung para sa lahat ng text o para sa ibang wika ang font. Sa mga TV na may file picker ng Android, puwede mo ring piliin dito ang file.\n\nAng mga font para sa ibang wika (Bengali, Japanese, Hindi…) ang gumuguhit ng text na hindi kaya ng pangunahing font mo, gaya ng mga pamagat ng kanta at lyrics. Kapag dalawa ang kayang gumuhit ng parehong text, ang mas mataas sa listahan ang ginagamit. Kailangan ang Android 10 o mas bago.</string>
+    <string name="tv_font_no_picker">Walang file picker ang TV na ito. Ipadala ang font sa TV (gamit ang LocalSend, halimbawa), buksan ito at piliin ang Prism.</string>
     <string name="couldn_t_save_the_font">Hindi ma-save ang font</string>
     <string name="very_easy_to_read">Napakadaling basahin</string>
     <string name="easy_to_read">Madaling basahin</string>

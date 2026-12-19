@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Лінії зі світлим тоном усередині</string>
     <string name="solid_shapes">Суцільні фігури</string>
     <string name="that_isn_t_a_font_file">Це не файл шрифту, який може використати Android (вибери .ttf чи .otf)</string>
+    <string name="tv_font_use_for">Використовувати %1$s для</string>
+    <string name="tv_font_main">Увесь текст (основний шрифт)</string>
+    <string name="tv_font_language">Текст іншими мовами</string>
+    <string name="tv_font_added_language">Додано для інших мов: %1$s</string>
+    <string name="tv_fonts_other_languages">Шрифти для інших мов</string>
+    <string name="tv_font_add_file">Додати файл шрифту</string>
+    <string name="tv_font_how">Надішліть шрифт .ttf або .otf на цей телевізор (наприклад, через LocalSend), відкрийте його й виберіть Prism. Prism запитає, чи шрифт для всього тексту, чи для інших мов. На телевізорах із вибором файлів Android файл можна вибрати й тут.\n\nШрифти для інших мов (бенгальської, японської, гінді…) показують текст, який не може показати основний шрифт, наприклад назви пісень і тексти. Якщо той самий текст можуть показати два шрифти, використовується вищий у списку. Потрібен Android 10 або новіший.</string>
+    <string name="tv_font_no_picker">На цьому телевізорі немає вибору файлів. Надішліть шрифт на телевізор (наприклад, через LocalSend), відкрийте його й виберіть Prism.</string>
     <string name="couldn_t_save_the_font">Не вдалося зберегти шрифт</string>
     <string name="very_easy_to_read">Дуже легко читати</string>
     <string name="easy_to_read">Легко читати</string>

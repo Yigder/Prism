@@ -3456,6 +3456,14 @@
     <string name="lines_with_a_light_tone_inside">Linhas com um tom claro por dentro</string>
     <string name="solid_shapes">Formas sólidas</string>
     <string name="that_isn_t_a_font_file">Esse não é um ficheiro de tipo de letra que o Android possa usar (escolhe um .ttf ou .otf)</string>
+    <string name="tv_font_use_for">Utilizar %1$s para</string>
+    <string name="tv_font_main">Todo o texto (tipo de letra principal)</string>
+    <string name="tv_font_language">Texto noutros idiomas</string>
+    <string name="tv_font_added_language">Adicionado para outros idiomas: %1$s</string>
+    <string name="tv_fonts_other_languages">Tipos de letra para outros idiomas</string>
+    <string name="tv_font_add_file">Adicionar ficheiro de tipo de letra</string>
+    <string name="tv_font_how">Envie um tipo de letra .ttf ou .otf para esta TV (com o LocalSend, por exemplo), abra-o e escolha o Prism. O Prism pergunta se o tipo de letra é para todo o texto ou para outros idiomas. Nas TVs com o seletor de ficheiros do Android, também pode escolher o ficheiro aqui.\n\nOs tipos de letra para outros idiomas (bengali, japonês, hindi…) mostram o texto que o tipo de letra principal não consegue, como títulos de músicas e letras. Se dois conseguirem mostrar o mesmo texto, é usado o que está mais acima na lista. Requer Android 10 ou mais recente.</string>
+    <string name="tv_font_no_picker">Esta TV não tem seletor de ficheiros. Envie o tipo de letra para a TV (com o LocalSend, por exemplo), abra-o e escolha o Prism.</string>
     <string name="couldn_t_save_the_font">Não foi possível guardar o tipo de letra</string>
     <string name="very_easy_to_read">Muito fácil de ler</string>
     <string name="easy_to_read">Fácil de ler</string>
