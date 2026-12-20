@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.prism.music.AppContainer
 import com.prism.music.data.imports.HistoryImporter
 import com.prism.music.data.lastfm.LastFm
@@ -34,6 +35,7 @@ import desktop.test.TestSettings
 import desktop.ui.settings.SettingsActions
 import desktop.ui.settings.SettingsPage
 import desktop.ui.settings.SettingsScreen
+import desktop.ui.settings.pages.BringHistoryTags
 import desktop.ui.settings.pages.SpotifyPageTags
 import desktop.ui.sync.OnceOverlay
 import desktop.ui.sync.OnceTags
@@ -175,6 +177,62 @@ class OnceHereTest {
         opened = false
         rule.waitForIdle()
         assertNull(sp.opened.value)
+    }
+
+    /** Settings → Accounts & sharing already shown, with the card over it. */
+    private fun settingsUnderTheCard(here: OnceHere, sp: DesktopSpotify) {
+        val imports = desktop.ui.settings.pages.ImportActions(
+            desktop.data.imports.DesktopImports(db, FilePrefs(File(dir, "prefs/imports.json")), { emptyList() }, scope, pause = {}, autoMatch = false),
+        ) { emptyList() }
+        rule.setContent {
+            val s by repo.flow.collectAsState()
+            PrismDesktopTheme(settings = s, systemDark = true) {
+                CompositionLocalProvider(LocalContainer provides remember { AppContainer() }) {
+                    SettingsScreen(repo, SettingsPage.ACCOUNTS_SHARING, {}, actions = SettingsActions(spotify = sp, imports = imports))
+                    OnceOverlay(here) {}
+                }
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun shows(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+
+    @Test fun withSpotifysPageOpenTheCardFillsInTheClientId() {
+        val sp = spotify()
+        val here = OnceHere(null, sp, repo)
+        settingsUnderTheCard(here, sp)
+        rule.onNodeWithTag(SpotifyPageTags.ROW).performScrollTo().performClick()
+        rule.waitUntil(15_000) { shows(SpotifyPageTags.CLIENT_ID) }
+        runBlocking { here.spotify(phone, OnceSpotify(clientId)) }
+        rule.waitForIdle()
+        rule.onNodeWithTag(OnceTags.SIGN_IN).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag(SpotifyPageTags.CLIENT_ID).assertTextContains(clientId)
+        assertEquals("", store.clientId)
+    }
+
+    @Test fun withBringYourHistoryOpenTheCardBringsSpotifysPageUp() {
+        val sp = spotify()
+        val here = OnceHere(null, sp, repo)
+        settingsUnderTheCard(here, sp)
+        rule.onNodeWithTag(BringHistoryTags.OPEN).performScrollTo().performClick()
+        rule.waitUntil(15_000) { shows(BringHistoryTags.PAGE) }
+        runBlocking { here.spotify(phone, OnceSpotify(clientId)) }
+        rule.waitForIdle()
+        rule.onNodeWithTag(OnceTags.SIGN_IN).performClick()
+        rule.waitForIdle()
+        assertFalse(shows(BringHistoryTags.PAGE))
+        rule.onNodeWithTag(SpotifyPageTags.CLIENT_ID).assertTextContains(clientId)
+    }
+
+    @Test fun noneOfTheSettingsPutInPlaceSaysNothing() = runBlocking {
+        val here = OnceHere(lastFm, null, repo)
+        assertEquals(0, here.settings(phone, mapOf("cookie" to "s:made-up", "offline_gb" to "f:-3.0")))
+        assertNull(here.note.value)
+        here.lastFm(phone, sent("mina", "made-up-session-mina"))
+        here.settings(phone, emptyMap())
+        assertEquals(listOf("Last.fm is connected here as mina, from Made-up Pixel"), onceLines(here.note.value!!))
     }
 
     @Test fun notNowPutsTheCardAwayAndOpensNothing() {

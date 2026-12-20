@@ -13,6 +13,8 @@ import desktop.spotify.DesktopSpotify
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
 
 /**
  * What a paired phone hands this computer once, on the listener's yes there (I378): its Last.fm connection, kept where
@@ -34,12 +36,11 @@ class OnceHere(
 
     /** The card's "Sign in": Settings → Accounts & sharing → Spotify opens, with the phone's Client ID filled in. */
     fun openSpotify() {
-        _note.value?.spotify?.let { spotify?.openFor(it) }
-        dismiss()
+        _note.getAndUpdate { null }?.spotify?.let { spotify?.openFor(it) }
     }
 
     private fun add(from: SyncPeer, change: (Note) -> Note) {
-        _note.value = change(_note.value?.takeIf { it.from == from.name } ?: Note(from.name))
+        _note.update { now -> change(now?.takeIf { it.from == from.name } ?: Note(from.name)) }
     }
 
     override fun about() = OnceAbout(
@@ -71,5 +72,5 @@ class OnceHere(
     }
 
     override suspend fun settings(from: SyncPeer, sent: Map<String, String>): Int =
-        OnceSettings.put(settings, sent).also { n -> add(from) { it.copy(settings = n) } }
+        OnceSettings.put(settings, sent).also { n -> if (n > 0) add(from) { it.copy(settings = n) } }
 }
