@@ -3,7 +3,9 @@ package com.prism.music.data.stream
 import com.prism.music.core.CoreLog
 import com.prism.music.core.CoreStrings
 import com.prism.music.core.CoreText
+import com.prism.music.core.DataKind
 import com.prism.music.core.KeyValueStore
+import com.prism.music.core.countedAs
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.describePlayerAnswer
@@ -532,7 +534,7 @@ class StreamResolver(
      * #408: the player requests go out through these: the app's client, noting each request's address family
      * ([NetFamily.Tag]) for the diagnostics, and the same over IPv4 only, for the step after a refused link.
      */
-    private val apiHttp: OkHttpClient = http.newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
+    private val apiHttp: OkHttpClient = http.countedAs(DataKind.LINKS).newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
     private val apiHttp4: OkHttpClient = apiHttp.newBuilder().dns(ipv4Dns).build()
     private fun api(ipv4: Boolean) = if (ipv4) apiHttp4 else apiHttp
 
@@ -605,7 +607,7 @@ class StreamResolver(
             )
     }
 
-    private val solver = PlayerJsSolver(http, platform.jsEngine)
+    private val solver = PlayerJsSolver(http.countedAs(DataKind.LINKS), platform.jsEngine)
 
     /** The current player JS's signature timestamp, or null if it couldn't be fetched. Blocking. */
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }
@@ -621,7 +623,7 @@ class StreamResolver(
         val country = settings.current.contentCountry.uppercase().takeIf { it.matches(Regex("[A-Z]{2}")) }
             ?: Locale.getDefault().country.ifBlank { "US" }
         NewPipe.init(
-            NewPipeDownloader(apiHttp, apiHttp4),
+            NewPipeDownloader(apiHttp.countedAs(DataKind.NEWPIPE), apiHttp4.countedAs(DataKind.NEWPIPE)),
             Localization(Locale.getDefault().language.ifBlank { "en" }, Locale.getDefault().country.ifBlank { "US" }),
             org.schabi.newpipe.extractor.localization.ContentCountry(country),
         )
