@@ -2,6 +2,14 @@
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
+## 1.9.1
+
+### Fixes
+
+- **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
+- **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
+- **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
+
 ## 1.9.0
 
 ### Prism, everywhere
