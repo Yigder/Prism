@@ -140,7 +140,7 @@ fun HomeScreen(
         uiState = runCatching { musicSource.home(forceRefresh = retryTick > 0) }
             .fold(
                 onSuccess = { HomeUiState.Ready(it) },
-                onFailure = { HomeUiState.Error(it.message ?: tr(R.string.d_home_error)) },
+                onFailure = { HomeUiState.Error(desktop.offline.offlineErrorMessage(it, tr(R.string.d_home_error))) },
             )
     }
     // #216: "Hide them" leaves explicit songs off Home's shelves and rows (albums, artists and playlists stay).

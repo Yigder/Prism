@@ -231,7 +231,7 @@ private fun CollectionDetailScreen(
         uiState = runCatching { load() }
             .fold(
                 onSuccess = { CollectionUiState.Ready(it) },
-                onFailure = { CollectionUiState.Error(it.message ?: "Could not load ${kind.name.lowercase()}") },
+                onFailure = { CollectionUiState.Error(desktop.offline.offlineErrorMessage(it, "Could not load ${kind.name.lowercase()}")) },
             )
     }
 

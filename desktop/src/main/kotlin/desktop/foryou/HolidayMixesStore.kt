@@ -83,6 +83,7 @@ class HolidayMixesStore(
     }
 
     private suspend fun remake(mix: HolidayMix) {
+        if (com.prism.music.data.OfflineMode.active) return
         background.withLock {
             if (fresh(kept(mix))) return
             making(mix).await()
@@ -97,6 +98,7 @@ class HolidayMixesStore(
             if (todo.isEmpty()) return@launch
             delay(aheadAfterMs)
             for (mix in todo) {
+                if (com.prism.music.data.OfflineMode.active) return@launch
                 if (kept(mix) != null) continue
                 background.withLock {
                     if (kept(mix) == null) runCatching { making(mix).await() }.onFailure { if (it is CancellationException) throw it }

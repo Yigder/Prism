@@ -73,6 +73,8 @@ class DesktopDownloads(
     /** Live progress (bytes so far, whole length) of what is coming down now. */
     private val live = ConcurrentHashMap<String, Pair<Long, Long>>()
     @Volatile private var closed = false
+    /** Offline mode is on: running fetches stop and stay queued without counting as failed. */
+    @Volatile private var offlineHold = com.prism.music.data.OfflineMode.active
 
     private val _downloads = MutableStateFlow<Map<String, DownloadInfo>>(emptyMap())
     /** The listener's downloads (their own and Smart Downloads' picks), by song id. */
@@ -206,6 +208,17 @@ class DesktopDownloads(
         if (skip && index[id]?.let { it.kind == KeptKind.DOWNLOAD && it.state != DownloadState.DONE } == true) removeMany(listOf(id))
     }
 
+    /** Offline mode turned on or off: holds queued/running downloads without failing them, then resumes when off. */
+    fun holdOffline(on: Boolean) {
+        offlineHold = on
+        if (on) {
+            running.values.forEach { it.set(true) }
+        } else {
+            index.all().filter { it.state == DownloadState.QUEUED }.forEach { start(it.id) }
+            onlineAgain()
+        }
+    }
+
     /** Starts failed downloads again: all of them, or those in [only]. */
     fun retryFailed(only: Set<String>? = null) {
         val failed = index.all().filter { it.state == DownloadState.FAILED && (only == null || it.id in only) }
@@ -281,7 +294,7 @@ class DesktopDownloads(
     // ------------------------------------------------------------------ The queue
 
     private fun start(id: String) {
-        if (closed) return
+        if (closed || offlineHold) return
         val stop = AtomicBoolean(false)
         if (running.putIfAbsent(id, stop) != null) return
         try {
@@ -289,7 +302,7 @@ class DesktopDownloads(
                 try { run(id, stop) } finally {
                     running.remove(id, stop); live.remove(id)
                     // Asked for again while this run was stopping: it starts now.
-                    if (stop.get() && !closed && index[id]?.state == DownloadState.QUEUED) start(id)
+                    if (stop.get() && !closed && !offlineHold && index[id]?.state == DownloadState.QUEUED) start(id)
                 }
             }
         } catch (_: java.util.concurrent.RejectedExecutionException) {
@@ -299,7 +312,7 @@ class DesktopDownloads(
 
     private fun run(id: String, stop: AtomicBoolean) {
         ready.await()
-        if (stop.get()) return
+        if (stop.get() || offlineHold) return
         val e = index[id] ?: return
         if (e.state == DownloadState.DONE) return
         // A part already made goes on only where Prism keeps its downloads; a list naming anywhere else starts over.
@@ -341,6 +354,11 @@ class DesktopDownloads(
             if (index[id] != null) index.update(id) { it.copy(state = DownloadState.QUEUED) }
             else deleteOwn(current?.let(fetcher::partOf))
         } catch (t: Throwable) {
+            if (offlineHold || t.isOfflineModeException()) {
+                if (index[id] != null) index.update(id) { it.copy(state = DownloadState.QUEUED) }
+                else deleteOwn(current?.let(fetcher::partOf))
+                return
+            }
             System.err.println("download $id failed: $t")
             runCatching { failed(t) }
             val entry = index[id]

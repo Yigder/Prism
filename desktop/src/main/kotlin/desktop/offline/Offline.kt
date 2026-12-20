@@ -146,7 +146,8 @@ class Offline(
     fun availableOffline(song: Song): Boolean = playFile(song) != null
 
     /** The player's opener with this computer's files first. */
-    fun opener(inner: TrackOpener): TrackOpener = OfflineTrackOpener(inner, ::playFile, { !network.isOnline() }, failed = network::failed)
+    fun opener(inner: TrackOpener): TrackOpener =
+        OfflineTrackOpener(inner, ::playFile, { !network.isOnline() }, failed = network::failed, offlineMode = network::isOfflineMode)
 
     /** The network as the player asks about it, to wait for it when a stream drops. */
     fun playerNetwork(): desktop.player.PlayerNetwork = object : desktop.player.PlayerNetwork {
@@ -162,7 +163,7 @@ class Offline(
 
     /** [inner] with offline mode (B24): kept pages and pages made from the downloads when there's no network. */
     fun musicSource(inner: desktop.data.MusicSource, signedIn: () -> Boolean = { true }, liked: () -> List<Song> = { emptyList() }): desktop.data.MusicSource =
-        OfflineMusicSource(inner, pages, ::songsHere, network::isOnline, liked, failed = network::failed, signedIn = signedIn)
+        OfflineMusicSource(inner, pages, ::songsHere, network::isOnline, liked, failed = network::failed, signedIn = signedIn, offlineMode = network::isOfflineMode)
 
     /**
      * Follows the player: a played song counts as played for the song cache, and the songs coming up are loaded ahead
@@ -225,12 +226,23 @@ class Offline(
             radio: (suspend (Song) -> List<Song>?)? = null,
             /** The liked songs' ids (the song cache keeps them longer). */
             likedIds: () -> Set<String> = { emptySet() },
+            /** Called whenever Offline mode turns on, to cancel extra clients (podcasts, etc.). */
+            onOfflineOn: () -> Unit = {},
         ): Offline {
+            val prefsCtx = desktop.data.DesktopSettings.prefsContext(dataDir)
+            val initialOffline = com.prism.music.data.OfflineMode.active ||
+                com.prism.music.data.OfflineMode.saved(prefsCtx) ||
+                settings?.current?.behavior?.offlineMode == true
+            com.prism.music.data.OfflineMode.active = initialOffline
             val covers = OfflineCovers(File(dataDir, "covers"), http)
             OfflineCovers.installed = covers
-            val network = DesktopNetwork(scope, probe = {
-                DesktopNetwork.cardsUp() && (DesktopNetwork.reachable("music.youtube.com", 443, 3_000) || DesktopNetwork.throughClient(http))
-            }).also { it.start() }
+            val network = DesktopNetwork(
+                scope,
+                probe = {
+                    DesktopNetwork.cardsUp() && (DesktopNetwork.reachable("music.youtube.com", 443, 3_000) || DesktopNetwork.throughClient(http))
+                },
+                initialOffline = initialOffline,
+            ).also { it.start() }
             val lyricGate = Semaphore(2)
             val downloads = DesktopDownloads(
                 dataDir,
@@ -256,6 +268,19 @@ class Offline(
                 // A download that failed for want of a network has the network check look again.
                 failed = network::failed,
             )
+            // Follow the Offline mode switch live without requiring a restart: block/cancel internet calls when on,
+            // resume queued downloads and network probing when off.
+            if (settings != null) scope.launch(Dispatchers.IO) {
+                settings.flow.map { it.behavior.offlineMode }.distinctUntilChanged().collect { on ->
+                    com.prism.music.data.OfflineMode.save(prefsCtx, on)
+                    network.setOfflineMode(on)
+                    downloads.holdOffline(on)
+                    if (on) {
+                        desktop.net.StreamHttp.cancelInternetCalls(http, streamHttp)
+                        runCatching(onOfflineOn)
+                    }
+                }
+            }
             // Downloads that failed for want of a network try again when it's back; covers missed then come now.
             // Covers are fetched and written: IO's threads, not the ones for work on the CPU.
             scope.launch(Dispatchers.IO) {
@@ -326,6 +351,7 @@ class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
      * when it's kept already or can't be fetched. Blocking.
      */
     fun save(url: String?) {
+        if (com.prism.music.data.OfflineMode.active) return
         if (url == null || !url.startsWith("http") || fileFor(url) != null) return
         runCatching {
             val sized = desktop.ui.components.CoverSizes.let { it.sized(url, it.PLAYER) }

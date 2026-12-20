@@ -172,7 +172,7 @@ fun LibraryScreen(
         uiState = runCatching { musicSource.library() }
             .fold(
                 onSuccess = { LibraryUiState.Ready(it) },
-                onFailure = { LibraryUiState.Error(it.message ?: tr(R.string.d_library_error)) },
+                onFailure = { LibraryUiState.Error(desktop.offline.offlineErrorMessage(it, tr(R.string.d_library_error))) },
             )
     }
     // Spotify's playlists while "Your playlists" is on (B6), and whether this account has uploads (B9: the tile).

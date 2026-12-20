@@ -1274,7 +1274,7 @@ class DesktopPlayer(
     private fun sayOffline(w: NetworkWait) {
         w.offline = true
         w.backNs = 0
-        error = tr(R.string.you_re_offline_check_your_connection)
+        error = com.prism.music.data.OfflineMode.message(com.prism.music.data.OfflineMode.active)
         offlineSaid = true
     }
 
@@ -1761,6 +1761,7 @@ class DesktopPlayer(
     private fun friendly(e: Throwable): String {
         val chain = generateSequence(e) { it.cause }.take(8).toList()
         return when {
+            chain.any { it is com.prism.music.data.OfflineModeException } -> tr(R.string.offline_mode_on_hint)
             chain.any { it is UnknownHostException || it is ConnectException || it is NoRouteToHostException } -> tr(R.string.you_re_offline_check_your_connection)
             chain.any { it is SocketTimeoutException } -> tr(R.string.prism_music_took_too_long_to)
             chain.any { it is SSLException } -> tr(R.string.couldn_t_connect_securely_on_public)
