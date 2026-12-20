@@ -213,7 +213,7 @@ class YouTubeMusicSource(
                 songs += if (fresh.size <= remaining) fresh else fresh.take(remaining)
             }
             if (chunk.setVideoIds.isNotEmpty()) {
-                setVideoIds.putAll(chunk.setVideoIds)
+                chunk.setVideoIds.forEach { (vid, slot) -> setVideoIds.putIfAbsent(vid, slot) }
             }
             token = chunk.next ?: break
         }

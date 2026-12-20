@@ -268,4 +268,26 @@ class PlaylistContinuationTest {
         rule.waitForIdle()
         assertEquals((1..11).map { "s$it" }, shuffled?.map { it.id })
     }
+
+    @Test
+    fun playlistKeepsFirstSetVideoIdWhenDuplicateSongAppearsOnLaterPage() = runBlocking {
+        val page1 = listOf("s1" to "slot_first", "s2" to "slot_2")
+        val page2 = listOf("s1" to "slot_duplicate", "s3" to "slot_3")
+        val source = fakeSource { body ->
+            when {
+                "\"browseId\":\"VLPLdup\"" in body ->
+                    initialPlaylistResponse("Dup Mix", page1, continuation = "tok_dup", owned = true)
+                "\"continuation\":\"tok_dup\"" in body ->
+                    continuationResponse(page2, nextContinuation = null)
+                else -> error("unexpected request: $body")
+            }
+        }
+
+        val result = source.playlist("PLdup")
+
+        assertEquals(listOf("s1", "s2", "s3"), result.songs.map { it.id })
+        assertEquals("slot_first", result.setVideoIds["s1"])
+        assertEquals("slot_2", result.setVideoIds["s2"])
+        assertEquals("slot_3", result.setVideoIds["s3"])
+    }
 }
