@@ -439,6 +439,7 @@ class LibraryRepository(private val c: AppContainer) {
                 if (c.likedPlaylist.playlistId.value == item.id) c.likedPlaylist.forget()
                 val pins = c.settings.current.home.playlists
                 if (pins.any { it.id == item.id }) c.settings.setHomePlaylists(pins.filterNot { it.id == item.id })
+                playlistDeleted(item.id)
             }
             .onFailure {
                 playlists.value = before
@@ -496,7 +497,63 @@ class LibraryRepository(private val c: AppContainer) {
      */
     val speedDialRemoved = MutableStateFlow(orderPrefs.getString("speed_dial_removed", "")!!.split("\n").filter { it.isNotBlank() }.toSet())
 
-    fun removeFromSpeedDial(id: String) {
+    /**
+     * I399 (1.9.1): tiles pinned to Home's Speed dial (song, album, artist, or playlist), in the order pinned. Stored in
+     * `library_order` prefs (backed up with Library) with everything needed to draw and open them offline.
+     */
+    val speedDialPinned = MutableStateFlow(loadSpeedDialPinned())
+
+    private fun loadSpeedDialPinned(): List<SpeedDialPin> {
+        val raw = orderPrefs.getString("speed_dial_pinned", null) ?: return emptyList()
+        return runCatching {
+            com.prism.music.data.innertube.InnerTube.json.decodeFromString(kotlinx.serialization.builtins.ListSerializer(SpeedDialPin.serializer()), raw)
+        }.getOrDefault(emptyList())
+    }
+
+    private fun saveSpeedDialPinned(list: List<SpeedDialPin>) {
+        orderPrefs.edit().putString(
+            "speed_dial_pinned",
+            com.prism.music.data.innertube.InnerTube.json.encodeToString(kotlinx.serialization.builtins.ListSerializer(SpeedDialPin.serializer()), list),
+        ).apply()
+    }
+
+    fun isPinnedToSpeedDial(id: String): Boolean = speedDialPinned.value.any { it.id == id }
+
+    /** Pins [pin] to Speed dial (in order pinned, up to [maxTiles]). Returns false if Speed dial is already full. */
+    @Synchronized fun pinToSpeedDial(pin: SpeedDialPin, maxTiles: Int): Boolean {
+        // (A Prism playlist deleted on another device leaves no empty place behind.)
+        val cur = currentSpeedDialPins(speedDialPinned.value, emptyList(), c.prismLibrary.lists.value)
+        if (cur.any { it.id == pin.id }) return true
+        if (cur.size >= maxTiles) return false
+        // (Only once it really is pinned: a full Speed dial leaves a tile removed before where it was.)
+        if (pin.id in speedDialRemoved.value) {
+            val kept = speedDialRemoved.value - pin.id
+            speedDialRemoved.value = kept
+            orderPrefs.edit().putString("speed_dial_removed", kept.joinToString("\n")).apply()
+        }
+        val now = cur + pin
+        speedDialPinned.value = now
+        saveSpeedDialPinned(now)
+        return true
+    }
+
+    @Synchronized private fun unpinFromSpeedDial(id: String) {
+        val cur = speedDialPinned.value
+        if (cur.none { it.id == id }) return
+        val now = cur.filterNot { it.id == id }
+        speedDialPinned.value = now
+        saveSpeedDialPinned(now)
+    }
+
+    /** A playlist was deleted: its tile goes too (not "removed": there's nothing left to keep away). */
+    fun playlistDeleted(id: String) {
+        val key = id.removePrefix("VL")
+        speedDialPinned.value.filter { it.kind == "playlist" && it.id.removePrefix("VL") == key }.forEach { unpinFromSpeedDial(it.id) }
+    }
+
+    /** Every "Remove from Speed dial": unpinned, and away for good, also where it was among the most played (#521), until it's pinned. */
+    @Synchronized fun removeFromSpeedDial(id: String) {
+        unpinFromSpeedDial(id)
         val now = speedDialRemoved.value + id
         speedDialRemoved.value = now
         orderPrefs.edit().putString("speed_dial_removed", now.joinToString("\n")).apply()
@@ -726,5 +783,61 @@ class LibraryRepository(private val c: AppContainer) {
             }
             .sortedByDescending { it.second }
             .map { it.first }
+    }
+}
+
+/**
+ * [pins] as they are now: a playlist of the listener's shows its current name and cover (the pin keeps a copy for when
+ * the library isn't there), and a Prism playlist that's gone has no tile.
+ */
+internal fun currentSpeedDialPins(pins: List<SpeedDialPin>, youtube: List<BrowseItem>, prism: List<PrismList>): List<SpeedDialPin> =
+    pins.mapNotNull { pin ->
+        if (pin.kind != "playlist") return@mapNotNull pin
+        val now: BrowseItem? = if (pin.id.startsWith(PrismLibrary.PREFIX)) {
+            (prism.firstOrNull { it.id == pin.id } ?: return@mapNotNull null).item()
+        } else {
+            val key = pin.id.removePrefix("VL")
+            youtube.firstOrNull { it.id.removePrefix("VL") == key }
+        }
+        if (now == null) pin
+        else pin.copy(title = now.title, subtitle = now.subtitle.ifBlank { pin.subtitle }, thumbnail = now.thumbnail ?: pin.thumbnail)
+    }
+
+/**
+ * I399 (1.9.1): a song, album, artist, or playlist pinned to Home's Speed dial. Keeps everything needed to draw and
+ * open the tile without a network connection.
+ */
+@kotlinx.serialization.Serializable
+data class SpeedDialPin(
+    val kind: String,
+    val id: String,
+    val title: String,
+    val subtitle: String = "",
+    val thumbnail: String? = null,
+    val playlistId: String? = null,
+    val song: Song? = null,
+    val isMix: Boolean = false,
+    val seedVideoId: String? = null,
+    val params: String? = null,
+) {
+    fun toBrowseItem(): BrowseItem = when (kind) {
+        "song" -> com.prism.music.data.model.SongItem(song ?: Song(id, title, thumbnail = thumbnail))
+        "album" -> AlbumItem(id, title, subtitle, thumbnail, playlistId)
+        "artist" -> ArtistItem(id, title, subtitle, thumbnail)
+        else -> PlaylistItem(id, title, subtitle, thumbnail, isMix = isMix, seedVideoId = seedVideoId, params = params)
+    }
+
+    companion object {
+        fun from(item: BrowseItem): SpeedDialPin? = when (item) {
+            // (Not an episode, as in the song's own menu: Speed dial is for music.)
+            is com.prism.music.data.model.SongItem -> item.song.takeIf { !it.isEpisode }?.let(::fromSong)
+            is AlbumItem -> SpeedDialPin("album", item.id, item.title, item.subtitle, item.thumbnail, playlistId = item.playlistId)
+            is ArtistItem -> SpeedDialPin("artist", item.id, item.title, item.subtitle, item.thumbnail)
+            is PlaylistItem -> SpeedDialPin("playlist", item.id, item.title, item.subtitle, item.thumbnail, isMix = item.isMix, seedVideoId = item.seedVideoId, params = item.params)
+            else -> null
+        }
+
+        fun fromSong(song: Song): SpeedDialPin =
+            SpeedDialPin("song", song.id, song.title, song.artistText, song.thumbnail, song = song)
     }
 }

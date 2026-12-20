@@ -6438,4 +6438,13 @@
     <string name="canvas_moves_warm">Continua a muovere con il telefono caldo</string>
     <string name="canvas_moves_warm_info">Disattivato, Canvas e le copertine animate restano ferme quando il telefono si scalda. Attivato, continuano a muoversi, consumando più batteria e producendo più calore. Quando Android segnala un calore critico, restano sempre ferme.</string>
     <string name="canvas_moves_warm_keywords">calore caldo tiepido temperatura Canvas copertina animata ferma</string>
+    <string name="playlist_no_songs_only">Nessun brano qui</string>
+    <string name="playlist_only_videos_hidden">Questa playlist contiene solo video e Solo brani è attivo.</string>
+    <string name="show_everything">Mostra tutto</string>
+    <string name="stretch">Estendi</string>
+    <string name="add_to_speed_dial">Aggiungi alla Selezione rapida</string>
+    <string name="added_to_speed_dial">Aggiunto alla Selezione rapida</string>
+    <string name="removed_from_speed_dial">Rimosso dalla Selezione rapida</string>
+    <string name="speed_dial_is_full">La Selezione rapida è piena. Rimuovi un elemento fissato per aggiungerne un altro.</string>
+    <string name="jump_to_the_end">Vai alla fine</string>
 </resources>

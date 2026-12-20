@@ -6438,4 +6438,13 @@
     <string name="canvas_moves_warm">Seguir moviéndose con el teléfono caliente</string>
     <string name="canvas_moves_warm_info">Desactivado, Canvas y las portadas animadas se quedan quietos cuando el teléfono se calienta. Activado, siguen moviéndose, lo que gasta más batería y genera más calor. Cuando Android indica que el calor es crítico, siempre se quedan quietos.</string>
     <string name="canvas_moves_warm_keywords">calor caliente tibio temperatura Canvas portada animada quieta</string>
+    <string name="playlist_no_songs_only">No hay canciones aquí</string>
+    <string name="playlist_only_videos_hidden">Esta lista solo tiene videos y Solo canciones está activado.</string>
+    <string name="show_everything">Mostrar todo</string>
+    <string name="stretch">Estirar</string>
+    <string name="add_to_speed_dial">Añadir a Marcación rápida</string>
+    <string name="added_to_speed_dial">Añadido a Marcación rápida</string>
+    <string name="removed_from_speed_dial">Quitado de Marcación rápida</string>
+    <string name="speed_dial_is_full">Marcación rápida está llena. Quita un elemento fijado para añadir otro.</string>
+    <string name="jump_to_the_end">Ir al final</string>
 </resources>

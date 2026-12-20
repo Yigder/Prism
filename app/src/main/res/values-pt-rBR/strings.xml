@@ -6438,4 +6438,13 @@
     <string name="canvas_moves_warm">Continuar se movendo com o celular quente</string>
     <string name="canvas_moves_warm_info">Desativado, o Canvas e as capas animadas ficam paradas quando o celular esquenta. Ativado, continuam se movendo, o que gasta mais bateria e gera mais calor. Quando o Android indica calor crítico, elas sempre ficam paradas.</string>
     <string name="canvas_moves_warm_keywords">calor quente morno temperatura Canvas capa animada parada</string>
+    <string name="playlist_no_songs_only">Nenhuma música aqui</string>
+    <string name="playlist_only_videos_hidden">Esta playlist só tem vídeos e Só músicas está ativado.</string>
+    <string name="show_everything">Mostrar tudo</string>
+    <string name="stretch">Esticar</string>
+    <string name="add_to_speed_dial">Adicionar à Discagem rápida</string>
+    <string name="added_to_speed_dial">Adicionado à Discagem rápida</string>
+    <string name="removed_from_speed_dial">Removido da Discagem rápida</string>
+    <string name="speed_dial_is_full">A Discagem rápida está cheia. Remova um item fixado para adicionar outro.</string>
+    <string name="jump_to_the_end">Ir para o final</string>
 </resources>

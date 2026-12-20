@@ -6438,4 +6438,13 @@
     <string name="canvas_moves_warm">Mișcare și când telefonul e cald</string>
     <string name="canvas_moves_warm_info">Oprit, Canvas și copertele animate stau nemișcate când telefonul se încinge. Pornit, se mișcă mai departe, ceea ce consumă mai multă baterie și produce mai multă căldură. Când Android spune că temperatura e critică, stau mereu nemișcate.</string>
     <string name="canvas_moves_warm_keywords">căldură fierbinte cald temperatură Canvas copertă animată nemișcată</string>
+    <string name="playlist_no_songs_only">Nu există melodii aici</string>
+    <string name="playlist_only_videos_hidden">Această listă conține doar videoclipuri, iar Doar melodii este activ.</string>
+    <string name="show_everything">Arată tot</string>
+    <string name="stretch">Întinde</string>
+    <string name="add_to_speed_dial">Adaugă la Apelare rapidă</string>
+    <string name="added_to_speed_dial">Adăugat la Apelare rapidă</string>
+    <string name="removed_from_speed_dial">Eliminat din Apelare rapidă</string>
+    <string name="speed_dial_is_full">Apelarea rapidă este plină. Elimină un element fixat pentru a adăuga altul.</string>
+    <string name="jump_to_the_end">Mergi la sfârșit</string>
 </resources>

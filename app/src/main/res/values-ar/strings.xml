@@ -6711,4 +6711,13 @@
     <string name="canvas_moves_warm">استمرار الحركة عندما يكون الهاتف دافئًا</string>
     <string name="canvas_moves_warm_info">عند الإيقاف، يثبت Canvas والأغلفة المتحركة عندما يسخن الهاتف. عند التشغيل، تواصل الحركة، مما يستهلك بطارية أكثر ويولّد حرارة أكبر. عندما يقول Android إن الحرارة حرجة، تثبت دائمًا.</string>
     <string name="canvas_moves_warm_keywords">حرارة ساخن دافئ Canvas غلاف متحرك تثبيت توقف</string>
+    <string name="playlist_no_songs_only">لا توجد أغانٍ هنا</string>
+    <string name="playlist_only_videos_hidden">تحتوي قائمة التشغيل هذه على فيديوهات فقط، وخيار الأغاني فقط قيد التشغيل.</string>
+    <string name="show_everything">إظهار الكل</string>
+    <string name="stretch">تمديد</string>
+    <string name="add_to_speed_dial">إضافة إلى الطلب السريع</string>
+    <string name="added_to_speed_dial">تمت الإضافة إلى الطلب السريع</string>
+    <string name="removed_from_speed_dial">تمت الإزالة من الطلب السريع</string>
+    <string name="speed_dial_is_full">الطلب السريع ممتلئ. أزل عنصرًا مثبتًا لإضافة آخر.</string>
+    <string name="jump_to_the_end">الانتقال إلى النهاية</string>
 </resources>

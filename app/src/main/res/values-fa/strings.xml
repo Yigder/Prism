@@ -6347,4 +6347,13 @@
     <string name="canvas_moves_warm">ادامهٔ حرکت وقتی گوشی گرم است</string>
     <string name="canvas_moves_warm_info">وقتی خاموش است، با داغ شدن گوشی، Canvas و کاورهای متحرک ثابت می‌مانند. وقتی روشن است، به حرکت ادامه می‌دهند که باتری بیشتری مصرف می‌کند و گرمای بیشتری تولید می‌کند. وقتی Android گرما را بحرانی اعلام کند، همیشه ثابت می‌مانند.</string>
     <string name="canvas_moves_warm_keywords">گرما داغ گرم دما Canvas کاور متحرک ثابت</string>
+    <string name="playlist_no_songs_only">آهنگی اینجا نیست</string>
+    <string name="playlist_only_videos_hidden">این فهرست پخش فقط ویدیو دارد و گزینه فقط آهنگ‌ها روشن است.</string>
+    <string name="show_everything">نمایش همه</string>
+    <string name="stretch">کشیده</string>
+    <string name="add_to_speed_dial">افزودن به دسترسی سریع</string>
+    <string name="added_to_speed_dial">به دسترسی سریع اضافه شد</string>
+    <string name="removed_from_speed_dial">از دسترسی سریع حذف شد</string>
+    <string name="speed_dial_is_full">دسترسی سریع پر است. برای افزودن مورد جدید، یکی از موارد سنجاق‌شده را بردارید.</string>
+    <string name="jump_to_the_end">رفتن به انتها</string>
 </resources>

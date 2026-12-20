@@ -6425,4 +6425,13 @@
     <string name="live_stays">This file is only on %1$s, so it can\'t play here</string>
     <string name="live_busy">The music is already moving. Try again in a moment.</string>
     <string name="live_not_now">That isn\'t possible right now</string>
+    <string name="playlist_no_songs_only">No songs here</string>
+    <string name="playlist_only_videos_hidden">Only videos are in this playlist, and Songs only is on.</string>
+    <string name="show_everything">Show everything</string>
+    <string name="stretch">Stretch</string>
+    <string name="add_to_speed_dial">Add to Speed dial</string>
+    <string name="added_to_speed_dial">Added to Speed dial</string>
+    <string name="removed_from_speed_dial">Removed from Speed dial</string>
+    <string name="speed_dial_is_full">Speed dial is full. Remove a pin to add another.</string>
+    <string name="jump_to_the_end">Jump to the end</string>
 </resources>

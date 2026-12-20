@@ -668,6 +668,24 @@ internal fun ArtistTopBar(
                             { Text(if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites)) }, { menu = false; onFavorite() },
                             leadingIcon = { Icon(if (favorite) PrismIcons.StarFilled else PrismIcons.Star, null) },
                         )
+                        val speedDialPinned by c.library.speedDialPinned.collectAsState()
+                        val onDial = speedDialPinned.any { it.id == page.id }
+                        DropdownMenuItem(
+                            { Text(if (onDial) tr(R.string.remove_from_speed_dial) else tr(R.string.add_to_speed_dial)) },
+                            {
+                                menu = false
+                                if (onDial) {
+                                    c.library.removeFromSpeedDial(page.id)
+                                    android.widget.Toast.makeText(context, tr(R.string.removed_from_speed_dial), android.widget.Toast.LENGTH_SHORT).show()
+                                } else {
+                                    val max = speedDialMaxTiles(c.settings.current.home.speedDialRows)
+                                    val pin = com.prism.music.data.SpeedDialPin("artist", page.id, page.name, tr(R.string.artist), page.thumbnail)
+                                    if (c.library.pinToSpeedDial(pin, max)) android.widget.Toast.makeText(context, tr(R.string.added_to_speed_dial), android.widget.Toast.LENGTH_SHORT).show()
+                                    else android.widget.Toast.makeText(context, tr(R.string.speed_dial_is_full), android.widget.Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            leadingIcon = { Icon(if (onDial) PrismIcons.PinFilled else PrismIcons.Pin, null) },
+                        )
                         DropdownMenuItem({ Text(tr(R.string.signature_style)) }, { menu = false; onSignature() }, leadingIcon = { Icon(PrismIcons.Signature, null) })
                         DropdownMenuItem({ Text(tr(R.string.page_color)) }, { menu = false; onColor() }, leadingIcon = { Icon(PrismIcons.Palette, null) })
                         // Never in radios, autoplay, Smart Shuffle, mixes or Smart Downloads (Settings → Library & Replay → Exclusions).

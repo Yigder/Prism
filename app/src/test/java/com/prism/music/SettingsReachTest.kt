@@ -117,6 +117,7 @@ class SettingsReachTest {
         Allowed("queue_locked", Why.ELSEWHERE, "the queue's state: the lock button in the queue's header", "PlayerQueue.kt" to "setQueueLocked"),
         Allowed("dj_flow", Why.ELSEWHERE, "picked where DJ mode is switched on: the DJ chips in the queue", "PlayerQueue.kt" to "setDjFlow"),
         Allowed("library_folders_last", Why.ELSEWHERE, "folders first or last: Library's Playlists sort menu", "LibraryScreen.kt" to "setLibraryFoldersLast"),
+        Allowed("playlist_songs_only", Why.ELSEWHERE, "a remembered playlist filter: the playlist page's sort menu (1.9.1, I395)", "CollectionScreen.kt" to "setPlaylistSongsOnly"),
         Allowed("library_last_tab", Why.ELSEWHERE, "the last Library tab opened: remembered as you switch tabs (1.8.9.6, I285)", "LibraryScreen.kt" to "setLibraryLastTab"),
         Allowed("floating_lyrics_place", Why.ELSEWHERE, "where the floating lyrics bubble was left: set by dragging the bubble (1.8.9.5, L2)", "FloatingLyrics.kt" to "setFloatingLyricsPlace"),
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).

@@ -6347,4 +6347,13 @@
     <string name="canvas_moves_warm">ফোন উষ্ণ হলেও চলতে থাকবে</string>
     <string name="canvas_moves_warm_info">বন্ধ থাকলে ফোন গরম হলে Canvas ও অ্যানিমেটেড কভার স্থির থাকে। চালু থাকলে চলতেই থাকে, এতে বেশি ব্যাটারি খরচ হয় এবং বেশি তাপ হয়। Android তাপ সংকটজনক বললে সেগুলো সবসময় স্থির থাকে।</string>
     <string name="canvas_moves_warm_keywords">তাপ গরম উষ্ণ তাপমাত্রা Canvas অ্যানিমেটেড কভার স্থির</string>
+    <string name="playlist_no_songs_only">এখানে কোনো গান নেই</string>
+    <string name="playlist_only_videos_hidden">এই প্লেলিস্টে শুধু ভিডিও আছে এবং শুধু গান চালু আছে।</string>
+    <string name="show_everything">সব দেখান</string>
+    <string name="stretch">প্রসারিত করুন</string>
+    <string name="add_to_speed_dial">স্পিড ডায়ালে যোগ করুন</string>
+    <string name="added_to_speed_dial">স্পিড ডায়ালে যোগ করা হয়েছে</string>
+    <string name="removed_from_speed_dial">স্পিড ডায়াল থেকে সরানো হয়েছে</string>
+    <string name="speed_dial_is_full">স্পিড ডায়াল পূর্ণ। আরেকটি যোগ করতে একটি পিন সরান।</string>
+    <string name="jump_to_the_end">শেষে যান</string>
 </resources>

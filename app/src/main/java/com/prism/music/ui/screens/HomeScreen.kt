@@ -361,8 +361,15 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     val youtubeDialOnly = settings.speedDialYouTubeOnly && (dial?.items?.size ?: 0) >= 3
     val yoursFirst = settings.behavior.speedDialYoursFirst
     val dialRemoved by c.library.speedDialRemoved.collectAsState()
-    val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst, dialRemoved, settings.home.speedDialRows) {
-        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst, dialRemoved, settings.home.speedDialRows)
+    val dialPins by c.library.speedDialPinned.collectAsState()
+    val dialPlaylists by c.library.playlists.collectAsState()
+    val dialPrism by c.prismLibrary.lists.collectAsState()
+    // A pinned playlist goes by its name and cover now, and one that's gone has no tile.
+    val dialPinned = remember(dialPins, dialPlaylists, dialPrism) { com.prism.music.data.currentSpeedDialPins(dialPins, dialPlaylists, dialPrism) }
+    val dialPinnedItems = remember(dialPinned) { dialPinned.map { it.toBrowseItem() } }
+    val dialPinnedIds = remember(dialPinned) { dialPinned.mapTo(HashSet()) { it.id } }
+    val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst, dialRemoved, dialPinnedItems, settings.home.speedDialRows) {
+        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst, dialRemoved, settings.home.speedDialRows, pinned = dialPinnedItems)
     }
     // Quick picks made around the artists the listener plays (their favourites, new songs from radios of their top
     // artists, YouTube's own that fit): worked out once a session, again on pull to refresh.
@@ -536,7 +543,10 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                             onSearch = { nav.go(Routes.SEARCH) },
                             onRecognize = { nav.go(Routes.RECOGNIZE) },
                         )
-                        HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, if (online) dialItems else dialItems.filter { it is SongItem && c.availableOffline(it.id) }, youtubeDialOnly, settings.home.speedDialRows, openItem)
+                        HomeSections.SPEED_DIAL -> SpeedDialSection(
+                            cfg, if (online) dialItems else dialItems.filter { it.id in dialPinnedIds || (it is SongItem && c.availableOffline(it.id)) },
+                            youtubeDialOnly, settings.home.speedDialRows, openItem, hasPinned = dialPinned.isNotEmpty(),
+                        )
                         HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty())
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)
@@ -1161,8 +1171,8 @@ private fun ShelfSection(cfg: HomeSectionConfig, shelf: Shelf, open: (BrowseItem
  * (and stand in on their own when YouTube has none, signed out or offline).
  */
 @Composable
-private fun SpeedDialSection(cfg: HomeSectionConfig, items: List<BrowseItem>, youtubeOnly: Boolean, rows: Int, open: (BrowseItem) -> Unit) {
-    if (items.size < 3) return
+private fun SpeedDialSection(cfg: HomeSectionConfig, items: List<BrowseItem>, youtubeOnly: Boolean, rows: Int, open: (BrowseItem) -> Unit, hasPinned: Boolean = false) {
+    if (items.isEmpty() || (items.size < 3 && !hasPinned)) return
     val c = LocalContainer.current
     val remove: (BrowseItem) -> Unit = { c.library.removeFromSpeedDial(it.id) }
     SectionHeader(cfg.title, strapline = tr(R.string.your_go_to_music))
@@ -1170,39 +1180,47 @@ private fun SpeedDialSection(cfg: HomeSectionConfig, items: List<BrowseItem>, yo
         SectionStyle.CAROUSEL -> ItemCarousel(items, open)
         SectionStyle.HERO -> HeroRow(items, open)
         SectionStyle.LIST -> StyledItems(SectionStyle.LIST, items, open)
-        SectionStyle.GRID, SectionStyle.DIAL -> SpeedDialPages(items, open, keepShortPage = youtubeOnly, onRemove = remove, rows = rows)
+        SectionStyle.GRID, SectionStyle.DIAL -> SpeedDialPages(items, open, keepShortPage = youtubeOnly || hasPinned, onRemove = remove, rows = rows)
     }
 }
 
 private fun normalizedDialRows(rows: Int): Int = if (rows in listOf(3, 5, 6)) rows else 3
 
+/** Maximum number of tiles Speed dial holds across its three pages for [rows] rows per page. */
+internal fun speedDialMaxTiles(rows: Int): Int = 3 * normalizedDialRows(rows) * 3
+
 /**
- * Speed dial's tiles: YouTube's first, then the listener's own most played ([mine]) and, while the last page still has
- * gaps, their recent plays and likes ([more]). #295 (1.7.9.3): with only the most played to fill in from, 18–26 tiles
- * were cut to whole pages, two of them; now the last page is filled. With "YouTube Music's only" ([youtubeOnly]) only
- * YouTube's own tiles show, all of them ([speedDialPages]). With [yoursFirst] (#372: YouTube's answer to Prism isn't
- * what its app shows, and doesn't follow what you play), your own lead, and YouTube's fill in after them.
+ * Speed dial's tiles: pinned tiles ([pinned], I399) always lead in the order pinned, then YouTube's, then the listener's
+ * own most played ([mine]) and, while the last page still has gaps, their recent plays and likes ([more]). #295 (1.7.9.3):
+ * with only the most played to fill in from, 18–26 tiles were cut to whole pages, two of them; now the last page is
+ * filled. With "YouTube Music's only" ([youtubeOnly]) pinned tiles lead and YouTube's own fill the rest ([speedDialPages]).
+ * With [yoursFirst] (#372), pinned tiles lead, then your own, then YouTube's.
  * I196 (#730, 1.8.9.5): [rows] (3, 5, or 6) sets how many rows of 3 tiles each page holds (up to 3 pages).
  */
 internal fun speedDialTiles(
     youtube: List<BrowseItem>, mine: List<BrowseItem>, more: List<BrowseItem>, youtubeOnly: Boolean, yoursFirst: Boolean = false,
     removed: Set<String> = emptySet(),
     rows: Int = 3,
+    pinned: List<BrowseItem> = emptyList(),
 ): List<BrowseItem> {
     val r = normalizedDialRows(rows)
     val perPage = 3 * r
     val maxTiles = perPage * 3
-    // #521: tiles the listener removed stay away, wherever they'd come from.
-    if (removed.isNotEmpty()) return speedDialTiles(youtube.filter { it.id !in removed }, mine.filter { it.id !in removed }, more.filter { it.id !in removed }, youtubeOnly, yoursFirst, rows = r)
-    val theirs = youtube.filter { it !is MoodItem }
-    if (youtubeOnly) return theirs.distinctBy { it.id }.take(maxTiles)
-    val first = (if (yoursFirst) mine + theirs else theirs + mine).distinctBy { it.id }.take(maxTiles)
+    val pins = pinned.distinctBy { it.id }.take(maxTiles)
+    val pinIds = pins.mapTo(HashSet()) { it.id }
+    // #521: tiles the listener removed stay away, unless pinned again (I399).
+    val hide = removed - pinIds
+    val theirs = youtube.filter { it !is MoodItem && it.id !in hide && it.id !in pinIds }
+    if (youtubeOnly) return (pins + theirs).distinctBy { it.id }.take(maxTiles)
+    val mineClean = mine.filter { it.id !in hide && it.id !in pinIds }
+    val moreClean = more.filter { it.id !in hide && it.id !in pinIds }
+    val first = (pins + if (yoursFirst) mineClean + theirs else theirs + mineClean).distinctBy { it.id }.take(maxTiles)
     // Whole pages: as many as there are tiles for, and a page begun is filled up from the rest.
     val pages = minOf(maxTiles / perPage, (first.size + perPage - 1) / perPage)
     if (first.size >= pages * perPage) return first
     // Not a song whose album is a tile already.
     val shown = first.map { it.id }.toSet()
-    return (first + more.filter { (it as? SongItem)?.song?.album?.id !in shown }).distinctBy { it.id }.take(pages * perPage)
+    return (first + moreClean.filter { (it as? SongItem)?.song?.album?.id !in shown }).distinctBy { it.id }.take(pages * perPage)
 }
 
 /**
@@ -1243,12 +1261,13 @@ internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit,
     val pager = androidx.compose.foundation.pager.rememberPagerState { pages.size }
     val ui = com.prism.music.ui.theme.LocalUi.current
     val plainMenu = rememberPlayMenu()
-    // #521: Home's own Speed dial offers "Remove from Speed dial" under the tile's usual actions.
+    val c = LocalContainer.current
+    // #521: Home's own Speed dial offers "Remove from Speed dial" under the tile's usual actions (pinned tiles already have it).
     var held by remember { mutableStateOf<Pair<BrowseItem, com.prism.music.ui.components.Playable>?>(null) }
     held?.let { (item, pl) ->
-        com.prism.music.ui.components.PlayActionsSheet(
-            pl, extra = listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.remove_from_speed_dial)) { onRemove?.invoke(item) }),
-        ) { held = null }
+        val extra = if (c.library.isPinnedToSpeedDial(item.id)) emptyList()
+            else listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.remove_from_speed_dial)) { onRemove?.invoke(item) })
+        com.prism.music.ui.components.PlayActionsSheet(pl, extra = extra) { held = null }
     }
     val menuFor: (BrowseItem, com.prism.music.ui.components.Playable) -> Unit = { item, pl -> if (onRemove != null) held = item to pl else plainMenu(pl) }
     Column(Modifier.testTag("dialPages")) {

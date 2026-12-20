@@ -6347,4 +6347,13 @@
     <string name="canvas_moves_warm">Mozogjon meleg telefonnál is</string>
     <string name="canvas_moves_warm_info">Kikapcsolva a Canvas és az animált borítók mozdulatlanok maradnak, amikor a telefon felforrósodik. Bekapcsolva tovább mozognak, ami több akkumulátort fogyaszt és több hőt termel. Ha az Android kritikus hőt jelez, mindig mozdulatlanok maradnak.</string>
     <string name="canvas_moves_warm_keywords">hő forró meleg hőmérséklet Canvas animált borító mozdulatlan</string>
+    <string name="playlist_no_songs_only">Nincsenek dalok itt</string>
+    <string name="playlist_only_videos_hidden">Ebben a lejátszási listában csak videók vannak, és a Csak dalok be van kapcsolva.</string>
+    <string name="show_everything">Összes megjelenítése</string>
+    <string name="stretch">Nyújtás</string>
+    <string name="add_to_speed_dial">Hozzáadás a Gyorstárcsázóhoz</string>
+    <string name="added_to_speed_dial">Hozzáadva a Gyorstárcsázóhoz</string>
+    <string name="removed_from_speed_dial">Eltávolítva a Gyorstárcsázóból</string>
+    <string name="speed_dial_is_full">A Gyorstárcsázó megtelt. Távolíts el egy kitűzést új hozzáadásához.</string>
+    <string name="jump_to_the_end">Ugrás a végére</string>
 </resources>

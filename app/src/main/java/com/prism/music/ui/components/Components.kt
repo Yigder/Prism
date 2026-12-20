@@ -754,6 +754,8 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
     val downloads by c.downloadState.collectAsState()
     val videos by c.videoState.collectAsState()
     val disliked by c.library.dislikedIds.collectAsState()
+    val speedDialPinned by c.library.speedDialPinned.collectAsState()
+    val onSpeedDial = speedDialPinned.any { it.id == song.id }
     var pickPlaylist by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
     var credits by remember { mutableStateOf(false) }
@@ -837,6 +839,21 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         else ActionItem(PrismIcons.ThumbDown, tr(R.string.not_for_me)) {
             if (onNotForMe != null) onNotForMe() else c.library.setDisliked(song, true)
             toast(tr(R.string.got_it_prism_will_steer_clear))
+        }),
+        // I399: pin or unpin this song on Home's Speed dial.
+        slot(null, if (song.isEpisode || rss) null else ActionItem(
+            if (onSpeedDial) PrismIcons.PinFilled else PrismIcons.Pin,
+            if (onSpeedDial) tr(R.string.remove_from_speed_dial) else tr(R.string.add_to_speed_dial),
+            active = onSpeedDial,
+        ) {
+            if (onSpeedDial) {
+                c.library.removeFromSpeedDial(song.id)
+                toast(tr(R.string.removed_from_speed_dial))
+            } else {
+                val max = com.prism.music.ui.screens.speedDialMaxTiles(c.settings.current.home.speedDialRows)
+                if (c.library.pinToSpeedDial(com.prism.music.data.SpeedDialPin.fromSong(song), max)) toast(tr(R.string.added_to_speed_dial))
+                else toast(tr(R.string.speed_dial_is_full))
+            }
         }),
         // Plays as usual, but its plays don't shape recommendations (a song played for someone else).
         slot(null, if (song.isEpisode || local) null else {

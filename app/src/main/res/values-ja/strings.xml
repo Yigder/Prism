@@ -6256,4 +6256,13 @@
     <string name="canvas_moves_warm">端末が温かくても動かし続ける</string>
     <string name="canvas_moves_warm_info">オフにすると、端末が熱くなったときに Canvas とアニメーション カバーが静止します。オンにすると動き続けますが、電池の消費と発熱が増えます。Android が熱を「重大」と判断した場合は、常に静止します。</string>
     <string name="canvas_moves_warm_keywords">熱 熱い 温かい 温度 Canvas アニメーション カバー 静止</string>
+    <string name="playlist_no_songs_only">曲がありません</string>
+    <string name="playlist_only_videos_hidden">このプレイリストには動画のみが含まれており、曲のみがオンになっています。</string>
+    <string name="show_everything">すべて表示</string>
+    <string name="stretch">引き伸ばす</string>
+    <string name="add_to_speed_dial">スピード ダイヤルに追加</string>
+    <string name="added_to_speed_dial">スピード ダイヤルに追加しました</string>
+    <string name="removed_from_speed_dial">スピード ダイヤルから削除しました</string>
+    <string name="speed_dial_is_full">スピード ダイヤルがいっぱいです。追加するにはピン留めを1つ削除してください。</string>
+    <string name="jump_to_the_end">最後へ移動</string>
 </resources>

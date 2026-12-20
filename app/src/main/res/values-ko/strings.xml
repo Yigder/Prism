@@ -6256,4 +6256,13 @@
     <string name="canvas_moves_warm">휴대전화가 따뜻해도 계속 움직이기</string>
     <string name="canvas_moves_warm_info">끄면 휴대전화가 뜨거워질 때 Canvas와 움직이는 커버가 멈춰요. 켜면 계속 움직이지만 배터리를 더 쓰고 열이 더 나요. Android가 열이 위험 수준이라고 알리면 항상 멈춰요.</string>
     <string name="canvas_moves_warm_keywords">열 뜨거움 따뜻함 온도 Canvas 움직이는 커버 정지</string>
+    <string name="playlist_no_songs_only">여기에 곡이 없습니다</string>
+    <string name="playlist_only_videos_hidden">이 재생목록에는 동영상만 있고 곡만 필터가 켜져 있습니다.</string>
+    <string name="show_everything">모두 표시</string>
+    <string name="stretch">늘이기</string>
+    <string name="add_to_speed_dial">스피드 다이얼에 추가</string>
+    <string name="added_to_speed_dial">스피드 다이얼에 추가됨</string>
+    <string name="removed_from_speed_dial">스피드 다이얼에서 삭제됨</string>
+    <string name="speed_dial_is_full">스피드 다이얼이 가득 찼습니다. 다른 항목을 추가하려면 고정된 항목을 삭제하세요.</string>
+    <string name="jump_to_the_end">끝으로 이동</string>
 </resources>

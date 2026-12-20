@@ -6438,4 +6438,13 @@
     <string name="canvas_moves_warm">Animer même si le téléphone est chaud</string>
     <string name="canvas_moves_warm_info">Désactivé, Canvas et les pochettes animées restent immobiles quand le téléphone chauffe. Activé, ils continuent de bouger, ce qui consomme plus de batterie et dégage plus de chaleur. Quand Android indique une chaleur critique, ils restent toujours immobiles.</string>
     <string name="canvas_moves_warm_keywords">chaleur chaud tiède température Canvas pochette animée immobile</string>
+    <string name="playlist_no_songs_only">Aucun titre ici</string>
+    <string name="playlist_only_videos_hidden">Cette playlist ne contient que des vidéos et Titres uniquement est activé.</string>
+    <string name="show_everything">Tout afficher</string>
+    <string name="stretch">Étirer</string>
+    <string name="add_to_speed_dial">Ajouter à l’Accès rapide</string>
+    <string name="added_to_speed_dial">Ajouté à l’Accès rapide</string>
+    <string name="removed_from_speed_dial">Retiré de l’Accès rapide</string>
+    <string name="speed_dial_is_full">L’Accès rapide est plein. Retirez un élément épinglé pour en ajouter un autre.</string>
+    <string name="jump_to_the_end">Aller à la fin</string>
 </resources>

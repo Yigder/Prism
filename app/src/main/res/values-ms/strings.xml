@@ -6256,4 +6256,13 @@
     <string name="canvas_moves_warm">Terus bergerak apabila telefon suam</string>
     <string name="canvas_moves_warm_info">Dimatikan, Canvas dan kulit beranimasi kekal pegun apabila telefon menjadi panas. Dihidupkan, ia terus bergerak, yang menggunakan lebih banyak bateri dan menghasilkan lebih banyak haba. Apabila Android menyatakan haba itu kritikal, ia sentiasa pegun.</string>
     <string name="canvas_moves_warm_keywords">haba panas suam suhu Canvas kulit beranimasi pegun</string>
+    <string name="playlist_no_songs_only">Tiada lagu di sini</string>
+    <string name="playlist_only_videos_hidden">Senarai main ini hanya mengandungi video dan Lagu sahaja dihidupkan.</string>
+    <string name="show_everything">Tunjukkan semua</string>
+    <string name="stretch">Regangkan</string>
+    <string name="add_to_speed_dial">Tambah ke Dail pantas</string>
+    <string name="added_to_speed_dial">Ditambah ke Dail pantas</string>
+    <string name="removed_from_speed_dial">Dialih keluar daripada Dail pantas</string>
+    <string name="speed_dial_is_full">Dail pantas penuh. Alih keluar satu pin untuk menambah yang lain.</string>
+    <string name="jump_to_the_end">Lompat ke hujung</string>
 </resources>

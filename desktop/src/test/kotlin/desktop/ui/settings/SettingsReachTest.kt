@@ -153,7 +153,8 @@ class SettingsReachTest {
         // 457: three GitHub asks (output_icon, home_square_videos: D; canvas_moves_warm: C; 1.9.1).
         // 458: "playing on your other device" (live_view, 1.9.1 I379), A.
         // 460: "Genre mixes" and "Songs in a mix" (genre_mixes, long_mixes, 1.9.1 #865 and #577), D until Windows has them.
-        assertEquals("rows in the map", 460, map.size)
+        // 461: "Songs only" in playlists (playlist_songs_only, 1.9.1 I395 #860), D.
+        assertEquals("rows in the map", 461, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).

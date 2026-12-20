@@ -91,7 +91,8 @@ fun FullWindowView(
     val ground = s.immersiveBackground
     val coverShown = ground == LyricsBackground.PLAYER || ground == LyricsBackground.CANVAS
     val artPick = s.immersiveArt
-    val blurred = rememberFullArtworkBlur(art.takeIf { coverShown && artPick != ImmersiveArt.FILL || ground == LyricsBackground.BLUR })
+    val fullScreen = artPick == ImmersiveArt.FILL || artPick == ImmersiveArt.STRETCH
+    val blurred = rememberFullArtworkBlur(art.takeIf { coverShown && !fullScreen || ground == LyricsBackground.BLUR })
     var moves by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(true) }
     LaunchedEffect(moves, s.immersiveControls) {
@@ -103,13 +104,12 @@ fun FullWindowView(
             .onPointerEvent(PointerEventType.Move) { moves++ },
     ) {
         if (!coverShown) LyricsBackdrop(ground, s, art, blurred, null, false, state.playing, Modifier.fillMaxSize().testTag("full_window_ground_${ground.name.lowercase()}"))
-        if (coverShown && artPick != ImmersiveArt.FILL) FullArtworkBlurBackdrop(blurred, Modifier.fillMaxSize(), scrim = 0.8f)
+        if (coverShown && !fullScreen) FullArtworkBlurBackdrop(blurred, Modifier.fillMaxSize(), scrim = 0.8f)
         if (coverShown) BoxWithConstraints(Modifier.fillMaxSize().then(cover)) {
-            val fill = artPick == ImmersiveArt.FILL
             val side = lerp(minOf(maxWidth, maxHeight), maxOf(maxWidth, maxHeight), artPick.zoom)
-            val fade = if (fill) 0f else 0.3f
+            val fade = if (fullScreen) 0f else 0.3f
             Box(
-                (if (fill) Modifier.fillMaxSize() else Modifier.align(Alignment.TopCenter).requiredSize(side))
+                (if (fullScreen) Modifier.fillMaxSize() else Modifier.align(Alignment.TopCenter).requiredSize(side))
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                     .drawWithContent {
                         drawContent()
@@ -120,7 +120,10 @@ fun FullWindowView(
                     }
                     .testTag("full_window_cover_${artPick.name.lowercase()}"),
             ) {
-                CoverArt(art, song?.id ?: "prism-full", RectangleShape, Modifier.fillMaxSize())
+                CoverArt(
+                    art, song?.id ?: "prism-full", RectangleShape, Modifier.fillMaxSize(),
+                    contentScale = if (artPick == ImmersiveArt.STRETCH) androidx.compose.ui.layout.ContentScale.FillBounds else androidx.compose.ui.layout.ContentScale.Crop,
+                )
             }
         }
         val place = s.immersiveLyrics

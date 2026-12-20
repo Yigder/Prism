@@ -6347,4 +6347,13 @@
     <string name="canvas_moves_warm">Patuloy na gumalaw kapag mainit-init ang phone</string>
     <string name="canvas_moves_warm_info">Kapag naka-off, hindi gumagalaw ang Canvas at mga animated cover kapag uminit ang phone. Kapag naka-on, patuloy silang gumagalaw, na mas malakas sa baterya at lalong nagpapainit. Kapag sinabi ng Android na kritikal na ang init, palagi silang tumitigil.</string>
     <string name="canvas_moves_warm_keywords">init mainit temperatura Canvas animated cover tigil</string>
+    <string name="playlist_no_songs_only">Walang kanta rito</string>
+    <string name="playlist_only_videos_hidden">Mga video lang ang nasa playlist na ito, at naka-on ang Mga kanta lang.</string>
+    <string name="show_everything">Ipakita lahat</string>
+    <string name="stretch">I-stretch</string>
+    <string name="add_to_speed_dial">Idagdag sa Speed dial</string>
+    <string name="added_to_speed_dial">Naidagdag sa Speed dial</string>
+    <string name="removed_from_speed_dial">Inalis sa Speed dial</string>
+    <string name="speed_dial_is_full">Puno na ang Speed dial. Mag-alis ng pin para makapagdagdag ng iba.</string>
+    <string name="jump_to_the_end">Pumunta sa dulo</string>
 </resources>
