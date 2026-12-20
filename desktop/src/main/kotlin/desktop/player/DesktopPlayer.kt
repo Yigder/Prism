@@ -660,9 +660,13 @@ class DesktopPlayer(
     /** Opens the sound device again (a "sound output" button; the watch does it by itself when the device goes). */
     fun reopenOutput() { engine.dropOutput(); post { if (playWhenReady) engine.play() } }
 
-    override fun upcoming(n: Int): List<Song> {
+    override fun upcoming(n: Int): List<Song> = readAhead(n) { queue.entries[it].song }
+
+    override fun ahead(n: Int): List<Int> = readAhead(n) { it }
+
+    private fun <T> readAhead(n: Int, of: (Int) -> T): List<T> {
         if (n <= 0) return emptyList()
-        val read = { queue.ahead().take(n).map { queue.entries[it].song } }
+        val read = { queue.ahead().take(n).map(of) }
         return if (Thread.currentThread().name == "prism-player") read() else runCatching { callOnPlayer(read) }.getOrDefault(emptyList())
     }
 

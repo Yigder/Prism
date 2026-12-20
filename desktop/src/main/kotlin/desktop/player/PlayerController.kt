@@ -73,6 +73,8 @@ interface PlayerController {
      * (desktop/offline). A player that doesn't say gives none. Any thread.
      */
     fun upcoming(n: Int): List<Song> = emptyList()
+    /** The same [n] songs as places in the queue, for [skipTo]. A player without a play order of its own: as queued. */
+    fun ahead(n: Int): List<Int> = state.value.let { s -> if (s.index < 0) emptyList() else (s.index + 1 until s.queue.size).take(n) }
 }
 
 enum class RepeatMode { OFF, ALL, ONE }

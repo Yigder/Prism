@@ -118,10 +118,12 @@ class DesktopHandoff(
     override fun snapshot(): HandoffSnapshot? {
         val s = player.state.value
         if (s.queue.isEmpty() || s.index !in s.queue.indices) return null
-        // The desktop's queue is in the order it plays; shuffled, that order is said outright so it stays.
+        // Shuffled, the order it plays in is said outright so it stays: what's been played, the song on, what's to come.
+        val ahead = if (s.shuffle) player.ahead(s.queue.size) else emptyList()
+        val order = if (s.shuffle) (s.queue.indices - ahead.toSet() - s.index) + s.index + ahead else emptyList()
         return HandoffSnapshot(
             songs = s.queue, index = s.index, positionMs = player.positionNow(), playing = s.playing,
-            shuffle = s.shuffle, order = if (s.shuffle) s.queue.indices.toList() else emptyList(),
+            shuffle = s.shuffle, order = order,
             repeat = repeatOf(s.repeat), title = sourceTitle(),
         )
     }

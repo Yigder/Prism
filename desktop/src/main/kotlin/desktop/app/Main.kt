@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -610,7 +611,12 @@ fun main(args: Array<String>) {
                     appScope.launch {
                         signIn.account.map { it != null }.distinctUntilChanged().drop(1).collect { s.signedInChanged(it) }
                     }
-                    connect?.sync?.let { node -> desktop.sync.DesktopSyncLink.plug(s, node, signIn, appScope) }
+                    connect?.sync?.let { node ->
+                        // "Playing on your other device" shares sync's link: before the link answers anyone.
+                        val live = desktop.sync.DesktopSyncLink.live(node, signIn, player, connect.handoff, settingsRepo, connect.shown, appScope)
+                        connect.live.value = live
+                        desktop.sync.DesktopSyncLink.plug(s, node, signIn, appScope, live)
+                    }
                     s.start()
                 }
             }
@@ -623,6 +629,10 @@ fun main(args: Array<String>) {
                 size = DpSize(1200.dp, 760.dp),
                 position = WindowPosition(Alignment.Center),
             )
+            // The live view looks at the phone only while the window (or the mini player) shows.
+            LaunchedEffect(connect) {
+                snapshotFlow { (mainVisible && !windowState.isMinimized) || miniPlayerOpen }.collect { connect?.shown?.value = it }
+            }
             val playerState by player.state.collectAsState()
             // The playing cover's color, for an accent that follows the artwork (and the light "From the cover").
             val artworkColor = desktop.ui.theme.rememberArtworkColor(playerState.current, appSettings, imageLoader)
