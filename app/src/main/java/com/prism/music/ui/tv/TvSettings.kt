@@ -98,7 +98,7 @@ fun TvSettingsScreen(
                         onClick = { onSetting(i) },
                         modifier = Modifier.weight(1f).then(if (i == 0) Modifier.focusRequester(firstSetting) else Modifier).then(Modifier.tvItem("$TAG_SETTINGS/setting/$i", entry = i == focusedSetting)),
                         headlineContent = { Text(s.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = s.value?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
+                        supportingContent = s.value?.let { { Text(it, maxLines = 4, overflow = TextOverflow.Ellipsis) } },
                         trailingContent = s.on?.let { on -> { Switch(checked = on, onCheckedChange = null) } },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = scheme.onSurface, focusedContentColor = scheme.surface),
                         shape = ListItemDefaults.shape(TvShapes.card),
