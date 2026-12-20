@@ -504,12 +504,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         // Only songs not worked out to the end: none when the page is opened again, the new ones when songs are added.
         val todo = songs.filter { it.id !in kept.done }
         if (todo.isNotEmpty()) {
-            c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }) { batch ->
+            val around = todo.mapTo(HashSet()) { it.id }.let { asked -> songs.mapNotNull { s -> genres[s.id]?.takeIf { s.id !in asked } } }
+            c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }, around = around) { batch ->
                 genres.putAll(batch)
                 genreVersion++
             }
-            // Offline the unknown ones are only guessed: those are asked again next time.
-            if (c.network.isOnline()) kept.done += todo.map { it.id }
+            // The unknown ones are only guessed (offline, or a service that didn't answer): those are asked again next time.
+            kept.done += c.meta.settled(todo)
         }
         val extraTodo = songs.filter { it.id in genres && it.id !in extrasChecked }
         if (extraTodo.isEmpty()) return@LaunchedEffect
@@ -517,7 +518,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             extraGenres.putAll(batch)
             genreVersion++
         }
-        extrasChecked += extraTodo.map { it.id }
+        extrasChecked += c.meta.extrasSettled(extraTodo)
     }
 
     val genreCounts = remember(songs, genreVersion) {
@@ -2093,7 +2094,7 @@ private class LazyReorder(val listState: androidx.compose.foundation.lazy.LazyLi
     /** Scrolls the page while the carried row is held near its top or bottom, as far as the first or last song. */
     suspend fun edgeScroll() {
         val id = dragging ?: return
-        val size = slot(id)?.size?.toFloat() ?: return
+        val size = slot(id)?.size?.toFloat() ?: return place()
         val (start, end) = seen()
         var by = com.prism.music.playback.QueueDrag.edgeScroll(top, top + size, start, end, zone = size * 1.5f, max = size * 0.25f)
         if (by < 0) order.firstOrNull()?.let { slot(it.id) }?.let { by = by.coerceAtLeast((it.offset - start).coerceAtMost(0f)) }

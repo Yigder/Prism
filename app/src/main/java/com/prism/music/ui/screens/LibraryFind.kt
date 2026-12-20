@@ -12,11 +12,12 @@ internal const val LIBRARY_SEARCH_FROM = 8
 internal fun libraryMatches(query: String, vararg names: String): Boolean {
     val words = phoneNorm(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return names.any { it.contains(query.trim(), ignoreCase = true) }
-    val hay = names.joinToString(" ") { phoneNorm(it) }
+    val normed = names.map(::phoneNorm)
+    val hay = normed.joinToString(" ")
     if (words.all { it in hay }) return true
     // Only names with such a digit are read again, so real numbers ("1999", "7 rings", "24K") match as they always did.
-    val spelled = names.map(::phoneNorm).filter { DIGIT_IN_A_WORD.containsMatchIn(it) }.joinToString(" ") { name ->
-        DIGIT_IN_A_WORD.replace(name) { m -> m.value.map { DIGIT_LETTERS[it] ?: it }.joinToString("") }.replace(" ", "")
+    val spelled = normed.filter { DIGIT_IN_A_WORD.containsMatchIn(it) }.joinToString(" ") { name ->
+        DIGIT_IN_A_WORD.replace(name) { m -> m.value.map { DIGIT_LETTERS[it] ?: it }.joinToString("") }
     }
     return spelled.isNotEmpty() && words.all { it in spelled || it in hay }
 }

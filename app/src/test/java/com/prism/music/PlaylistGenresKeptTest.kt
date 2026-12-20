@@ -107,4 +107,17 @@ class PlaylistGenresKeptTest {
         until("Jazz · 3")
         check(shows(rock3))
     }
+
+    /** A lookup nobody answered is only a guess: not kept as worked out, so the next visit asks again. */
+    @Test fun aGuessIsNotKeptAsWorkedOut() = runBlocking {
+        val dao = c.db.meta()
+        fun by(id: String, artist: String) = Song(id, "A title", listOf(ArtistRef(artist)), durationSec = 180)
+        val known = by("settled823-a", "Answered Artist"); val unasked = by("settled823-b", "Unasked Artist"); val guessed = by("settled823-c", "Unknown Artist")
+        for (s in listOf(known, unasked)) dao.putGenre(GenreEntity("song3:${s.id}", "Rock", System.currentTimeMillis()))
+        dao.putGenre(GenreEntity("it1:answered artist", "", System.currentTimeMillis()))
+        dao.putGenre(GenreEntity("artistx1:answered artist", "", System.currentTimeMillis()))
+        val all = listOf(known, unasked, guessed)
+        org.junit.Assert.assertEquals(setOf(known.id), c.meta.settled(all))
+        org.junit.Assert.assertEquals(setOf(known.id), c.meta.extrasSettled(all))
+    }
 }

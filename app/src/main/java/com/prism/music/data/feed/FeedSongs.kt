@@ -21,6 +21,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class FeedSongs(private val c: AppContainer) {
     private val seedsUsed = HashSet<String>()
     private var mixesGiven = false
+    private var ownKept: List<Pair<String, List<Song>>>? = null
 
     /**
      * Up to [limit] more cards, none of [seen] (keys, [FeedPicks.key]). Empty when nothing more can be found. [first] is
@@ -29,8 +30,8 @@ class FeedSongs(private val c: AppContainer) {
     suspend fun more(seen: Set<String>, limit: Int = BATCH, first: (Song) -> Unit = {}): List<Song> = withContext(Dispatchers.IO) {
         val rules = rules()
         val given = ArrayList<Song>(1)
-        fun offer(from: List<List<Song>>) = synchronized(given) {
-            if (given.isEmpty()) FeedPicks.pick(from, rules, seen, 1).firstOrNull()?.let { given += it; first(it) }
+        fun offer(from: List<List<Song>>) {
+            synchronized(given) { if (given.isEmpty()) FeedPicks.pick(from, rules, seen, 1).firstOrNull()?.also { given += it } else null }?.let(first)
         }
         val sources = ArrayList<List<Song>>()
         if (!mixesGiven) {
@@ -129,10 +130,11 @@ class FeedSongs(private val c: AppContainer) {
      */
     private fun playlistSongs(): List<Song> {
         val prism = c.prismLibrary.lists.value.filter { it.smart == null }.map { it.id to it.songs }
-        val kept = c.offline.pages().filter { (_, page) -> page.owned && page.kind != CollectionKind.ALBUM }.map { (id, page) -> id to page.songs }
-        val lists = (prism + kept).filter { (id, _) -> !c.exclusions.isPlaylistExcluded(id) && !c.exclusions.isPlaylistExcluded(id.removePrefix("VL")) }
+        // The kept pages are files: read once a visit to the feed, not for every few cards.
+        val own = ownKept ?: c.offline.pages().filter { (_, page) -> page.owned && page.kind != CollectionKind.ALBUM }.map { (id, page) -> id to page.songs }.also { ownKept = it }
+        val lists = (prism + own).filter { (id, _) -> !c.exclusions.isPlaylistExcluded(id) && !c.exclusions.isPlaylistExcluded(id.removePrefix("VL")) }
             .map { it.second.shuffled() }.shuffled()
-        return (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }.take(HEARD_SEEDS)
+        return (0 until (lists.maxOfOrNull { it.size } ?: 0)).asSequence().flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }.take(HEARD_SEEDS).toList()
     }
 
     private suspend fun rules(): FeedPicks.Rules {
