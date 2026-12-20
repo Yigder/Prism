@@ -6512,6 +6512,9 @@
     <string name="canvas_moves_warm">Двигаться, когда телефон тёплый</string>
     <string name="canvas_moves_warm_info">Выключено: Canvas и анимированные обложки замирают, когда телефон нагревается. Включено: они продолжают двигаться, что расходует больше заряда и сильнее греет телефон. Когда Android сообщает о критическом нагреве, они всегда замирают.</string>
     <string name="canvas_moves_warm_keywords">нагрев горячий тёплый температура Canvas анимированная обложка замирает</string>
+    <string name="playlist_no_songs_only">Здесь нет песен</string>
+    <string name="playlist_only_videos_hidden">В этом плейлисте только видео, а фильтр «Только песни» включён.</string>
+    <string name="show_everything">Показать всё</string>
     <string name="stretch">Растянуть</string>
     <string name="add_to_speed_dial">Добавить в Быстрый набор</string>
     <string name="added_to_speed_dial">Добавлено в Быстрый набор</string>

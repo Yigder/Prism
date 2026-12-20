@@ -6330,6 +6330,9 @@
     <string name="canvas_moves_warm">Blijven bewegen als de telefoon warm is</string>
     <string name="canvas_moves_warm_info">Uit: Canvas en geanimeerde covers blijven stilstaan als de telefoon heet wordt. Aan: ze blijven bewegen, wat meer batterij kost en meer warmte geeft. Als Android de hitte kritiek noemt, staan ze altijd stil.</string>
     <string name="canvas_moves_warm_keywords">hitte heet warm temperatuur Canvas geanimeerde cover stilstaan</string>
+    <string name="playlist_no_songs_only">Geen nummers hier</string>
+    <string name="playlist_only_videos_hidden">Deze afspeellijst bevat alleen video’s en Alleen nummers staat aan.</string>
+    <string name="show_everything">Alles tonen</string>
     <string name="stretch">Uitrekken</string>
     <string name="add_to_speed_dial">Toevoegen aan Snelkiezen</string>
     <string name="added_to_speed_dial">Toegevoegd aan Snelkiezen</string>

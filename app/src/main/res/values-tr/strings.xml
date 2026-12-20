@@ -6330,6 +6330,9 @@
     <string name="canvas_moves_warm">Telefon ısındığında da hareket etsin</string>
     <string name="canvas_moves_warm_info">Kapalıyken, telefon ısınınca Canvas ve hareketli kapaklar durur. Açıkken hareket etmeye devam ederler; bu daha çok pil harcar ve daha çok ısı üretir. Android ısıyı kritik olarak bildirdiğinde her zaman dururlar.</string>
     <string name="canvas_moves_warm_keywords">ısı sıcak ılık sıcaklık Canvas hareketli kapak durur</string>
+    <string name="playlist_no_songs_only">Burada şarkı yok</string>
+    <string name="playlist_only_videos_hidden">Bu çalma listesinde yalnızca videolar var ve Yalnızca şarkılar açık.</string>
+    <string name="show_everything">Tümünü göster</string>
     <string name="stretch">Uzat</string>
     <string name="add_to_speed_dial">Hızlı erişime ekle</string>
     <string name="added_to_speed_dial">Hızlı erişime eklendi</string>

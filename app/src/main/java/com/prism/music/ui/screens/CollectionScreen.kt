@@ -161,6 +161,10 @@ internal fun heroCover(type: CollectionType, pictures: com.prism.music.data.pref
         com.prism.music.data.prefs.FullWidthPictures.ALBUMS_AND_PLAYLISTS -> true
     }
 
+/** I395 (#860): hides music videos (items that are videos, not songs) in playlists when "Songs only" is on. */
+internal fun filterPlaylistSongs(songs: List<Song>, songsOnly: Boolean): List<Song> =
+    if (songsOnly) songs.filter { !it.isVideo } else songs
+
 /** Names of artists YouTube Music lists as similar ("Fans might also like"), for classifying obscure artists. */
 private suspend fun relatedArtists(c: com.prism.music.AppContainer, s: Song): List<String> {
     val id = s.artists.firstOrNull { it.id != null }?.id ?: return emptyList()
@@ -481,6 +485,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // Sorting is there for any list of songs; genres (chips, each song's genre, Group by genre) only while the listener
     // wants them (1.7.9, Reddit: "some people want that same order of the playlist").
     val sortable = type != CollectionType.ALBUM && songs.size > 1
+    // I395 (#860): "Songs only" hides music videos on playlists (not albums, and Downloads already has All / Songs / Videos).
+    val canFilterSongsOnly = type != CollectionType.ALBUM && type != CollectionType.DOWNLOADS
+    val songsOnly = canFilterSongsOnly && settings.behavior.playlistSongsOnly
     val showGenres = sortable && settings.behavior.playlistGenres
     // #310 (1.8.1): Downloads can leave the album's name out from under each song.
     val showAlbums = type != CollectionType.DOWNLOADS || settings.view.downloadsAlbums
@@ -526,9 +533,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     // #216: "Hide them" leaves explicit songs out of the list (they're never played either way).
     val explicit = settings.behavior.explicitContent
-    val visible = remember(songs, genreFilter, sort, query, explicit, downloadKind, savedVideos, if (genreFilter != null || sort == SortMode.GENRE || groupByGenre) genreVersion else 0) {
+    val visible = remember(songs, genreFilter, sort, query, explicit, downloadKind, savedVideos, songsOnly, if (genreFilter != null || sort == SortMode.GENRE || groupByGenre) genreVersion else 0) {
         val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-        val filtered = page.songs.filter { s ->
+        val filtered = filterPlaylistSongs(page.songs, songsOnly).filter { s ->
             com.prism.music.data.ExplicitFilter.shows(explicit, s) &&
             downloadKind.shows(s, videoSaved(s)) &&
             (genreFilter == null || genreFilter in genresOf(s.id)) &&
@@ -560,7 +567,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // YouTube's; not on the TV). Only in the playlist's own order, unfiltered, where the rows are what plays next.
     // One query a playlist for the marks between rows, nothing for any other page.
     val transitionList = source.originId?.takeIf { (type == CollectionType.PLAYLIST || type == CollectionType.PRISM) && !c.isTv }
-    val inOrder = transitionList != null && sort == SortMode.DEFAULT && genreFilter == null && query.isBlank() && !groupByGenre
+    val inOrder = transitionList != null && sort == SortMode.DEFAULT && genreFilter == null && query.isBlank() && !groupByGenre && !songsOnly
     val transitionPairs by remember(transitionList) {
         transitionList?.let { c.transitions.pairs(it) } ?: kotlinx.coroutines.flow.flowOf(emptySet())
     }.collectAsState(emptySet())
@@ -818,7 +825,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     var rearrangeUndo by remember(page.id) { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     LaunchedEffect(rearrangeUndo) { if (rearrangeUndo != null) { kotlinx.coroutines.delay(8_000); rearrangeUndo = null } }
     val selection = com.prism.music.ui.components.LocalSongSelection.current
-    val canRearrange = (canEditPlaylistItems || type == CollectionType.PRISM && smartRules == null) && songs.size > 1
+    val canRearrange = (canEditPlaylistItems || type == CollectionType.PRISM && smartRules == null) && songs.size > 1 && !songsOnly
+    LaunchedEffect(songsOnly) { if (songsOnly && rearranging) rearranging = false }
     val moves = remember(page.id) { kotlinx.coroutines.sync.Mutex() }
     val reorder = rememberLazyReorder(listState, songs)
     fun startRearranging() {
@@ -988,8 +996,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 PlayShufflePills(
                     enabled = playable.isNotEmpty(),
                     // I342: the pages still loading follow behind the songs playing.
-                    onPlay = { c.player.playQueue(playable, 0, source, rest = live.restAfter(playable) { playableCollectionSongs(it, ready) }) },
-                    onShuffle = { c.player.playQueue(playable, 0, source, shuffle = true, rest = live.restAfter(playable) { playableCollectionSongs(it, ready) }) },
+                    onPlay = { c.player.playQueue(playable, 0, source, rest = live.restAfter(playable) { playableCollectionSongs(filterPlaylistSongs(it, songsOnly), ready) }) },
+                    onShuffle = { c.player.playQueue(playable, 0, source, shuffle = true, rest = live.restAfter(playable) { playableCollectionSongs(filterPlaylistSongs(it, songsOnly), ready) }) },
                 )
             }
             // Under Play and Shuffle: above them, a long description pushed Play behind the mini player. The same with an
@@ -1066,7 +1074,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                     return@LazyColumn
                 }
                 if (!sideBySide) item("about") { about() }
-                if (showSearch || sortable) {
+                val showSortButton = sortable || (canFilterSongsOnly && songs.isNotEmpty())
+                if (showSearch || showSortButton) {
                     searchRowIndex[0] = added
                     item(key = "search") {
                     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1083,20 +1092,28 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                             },
                             container = frosted,
                         ) else Spacer(Modifier.weight(1f))
-                        if (sortable) Box {
-                            IconButton(onClick = { sortMenu = true }) {
+                        if (showSortButton) Box {
+                            IconButton(onClick = { sortMenu = true }, modifier = Modifier.testTag("collectionSortButton")) {
                                 Icon(
                                     PrismIcons.Sort, tr(R.string.sort),
-                                    tint = if (sort != SortMode.DEFAULT || groupByGenre) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = if (sort != SortMode.DEFAULT || groupByGenre || songsOnly) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             DropdownMenu(sortMenu, { sortMenu = false }) {
-                                SortMode.entries.filter { (it != SortMode.OLDEST || type in REVERSIBLE) && (it != SortMode.GENRE || showGenres) }.forEach { m ->
-                                    DropdownMenuItem({ Text(sortLabel(m, type, page.owned)) }, { pickSort(m); sortMenu = false }, trailingIcon = { if (m == sort) Icon(PrismIcons.Check, null) })
+                                if (sortable) {
+                                    SortMode.entries.filter { (it != SortMode.OLDEST || type in REVERSIBLE) && (it != SortMode.GENRE || showGenres) }.forEach { m ->
+                                        DropdownMenuItem({ Text(sortLabel(m, type, page.owned)) }, { pickSort(m); sortMenu = false }, trailingIcon = { if (m == sort) Icon(PrismIcons.Check, null) })
+                                    }
+                                    HorizontalDivider()
+                                    if (showGenres) DropdownMenuItem({ Text(tr(R.string.group_by_genre)) }, { toggleGenreGroups(); sortMenu = false }, trailingIcon = { if (groupByGenre) Icon(PrismIcons.Check, null) })
+                                    DropdownMenuItem({ Text(tr(R.string.show_genres)) }, { c.settings.setPlaylistGenres(!showGenres); sortMenu = false }, trailingIcon = { if (showGenres) Icon(PrismIcons.Check, null) })
                                 }
-                                HorizontalDivider()
-                                if (showGenres) DropdownMenuItem({ Text(tr(R.string.group_by_genre)) }, { toggleGenreGroups(); sortMenu = false }, trailingIcon = { if (groupByGenre) Icon(PrismIcons.Check, null) })
-                                DropdownMenuItem({ Text(tr(R.string.show_genres)) }, { c.settings.setPlaylistGenres(!showGenres); sortMenu = false }, trailingIcon = { if (showGenres) Icon(PrismIcons.Check, null) })
+                                if (canFilterSongsOnly) DropdownMenuItem(
+                                    { Text(tr(R.string.songs_only)) },
+                                    { c.settings.setPlaylistSongsOnly(!settings.behavior.playlistSongsOnly); sortMenu = false },
+                                    Modifier.testTag("songsOnlyMenu"),
+                                    trailingIcon = { if (settings.behavior.playlistSongsOnly) Icon(PrismIcons.Check, null) },
+                                )
                                 // #310: the album's name under each download, or just the artist.
                                 if (type == CollectionType.DOWNLOADS) DropdownMenuItem(
                                     { Text(tr(R.string.show_album_names)) }, { c.settings.setDownloadsAlbums(!showAlbums); sortMenu = false },
@@ -1124,6 +1141,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 }
                 if (visible.isEmpty()) item {
                     if (query.isNotBlank()) EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, title, query.trim()) + if (loadingMore) tr(R.string.yet_more_songs_are_still_loading) else ".")
+                    else if (songsOnly && songs.isNotEmpty()) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        EmptyState(PrismIcons.Song, tr(R.string.playlist_no_songs_only), tr(R.string.playlist_only_videos_hidden))
+                        PrismTextButton(
+                            onClick = { c.settings.setPlaylistSongsOnly(false); genreFilter = null },
+                            modifier = Modifier.testTag("songsOnlyShowAll"),
+                        ) { Text(tr(R.string.show_everything)) }
+                    }
                     else EmptyState(when (type) { CollectionType.LIKED -> PrismIcons.HeartFilled; CollectionType.DOWNLOADS -> PrismIcons.DownloadDone; else -> PrismIcons.Song }, genreFilter?.let { tr(R.string.no_songs, com.prism.music.data.meta.Genres.shown(it)) } ?: tr(R.string.nothing_here_yet),
                         when (type) {
                             CollectionType.LIKED -> tr(R.string.like_songs_from_the_player_and)

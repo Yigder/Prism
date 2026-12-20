@@ -6239,6 +6239,9 @@
     <string name="canvas_moves_warm">Tetap bergerak saat ponsel hangat</string>
     <string name="canvas_moves_warm_info">Nonaktif, Canvas dan sampul animasi diam saat ponsel menjadi panas. Aktif, keduanya tetap bergerak, yang memakai lebih banyak baterai dan menghasilkan lebih banyak panas. Saat Android menyatakan panasnya kritis, keduanya selalu diam.</string>
     <string name="canvas_moves_warm_keywords">panas hangat suhu Canvas sampul animasi diam</string>
+    <string name="playlist_no_songs_only">Tidak ada lagu di sini</string>
+    <string name="playlist_only_videos_hidden">Playlist ini hanya berisi video, dan Hanya lagu sedang aktif.</string>
+    <string name="show_everything">Tampilkan semua</string>
     <string name="stretch">Regangkan</string>
     <string name="add_to_speed_dial">Tambahkan ke Panggilan cepat</string>
     <string name="added_to_speed_dial">Ditambahkan ke Panggilan cepat</string>
