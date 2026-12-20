@@ -113,6 +113,12 @@ class LiveLinkTest {
         /** The next button takes this long (a volume: every one). */
         @Volatile var slowMs = 0L
         @Volatile var volumeMs = 0L
+        /** Stepping aside, it fades out this long, and plays until it's silent. */
+        @Volatile var fadeMs = 0L
+        /** Runs while its queue is read. */
+        @Volatile var reading: () -> Unit = {}
+        /** How often its player was asked what plays. */
+        val reads = AtomicInteger()
 
         fun clock() = LiveClock.steady() + off
         fun place() = if (playing.value) from + clock() - since else from
@@ -127,7 +133,7 @@ class LiveLinkTest {
         private val player = object : LiveLocal {
             override val playing get() = this@Device.playing
             override val changes: Flow<Any?> = changed
-            override suspend fun now() = queue.getOrNull(index)?.let {
+            override suspend fun now() = queue.getOrNull(index).also { reads.incrementAndGet() }?.let {
                 LiveLocal.Now(it, playing.value, false, place(), 200_000, volume = level, coming = queue.drop(index + 1))
             }
             override suspend fun playComing(pick: (List<Song>) -> Int?): Boolean {
@@ -147,8 +153,8 @@ class LiveLinkTest {
             }
         }
         override fun takeOver(s: HandoffSnapshot, from: String): String? = error("the live view takes over through its own")
-        override fun snapshot() = if (queue.isEmpty()) null else HandoffSnapshot(queue, index, place(), playing.value)
-        override fun stepAside() { log += "aside"; stop() }
+        override fun snapshot() = if (queue.isEmpty()) null else HandoffSnapshot(queue, index, place(), playing.value).also { reading() }
+        override fun stepAside() { Thread.sleep(fadeMs); log += "aside"; stop() }
         override fun remote(key: RemoteKey, value: Long): String? {
             val wait = slowMs
             slowMs = 0
@@ -470,17 +476,60 @@ class LiveLinkTest {
         assertTrue("still shown", phone.state is LiveState.Elsewhere)
     }
 
-    /** It plays here, but the other side never hears of it, and says it plays on: it stops here, so the two never play on together. */
-    @Test fun playHereThatTheOtherNeverHearsOfStopsHere() = runBlocking {
+    /**
+     * It plays here, but no answer comes, and the other one plays on: it may never have heard of it, or be fading out. It
+     * plays on here too, and shows. (Until 20 Dec it stopped here when the other one said it played: see the next test.)
+     */
+    @Test fun playHereWithoutAnAnswerPlaysOnHere() = runBlocking {
         val phone = phone()
-        // (Lost, not stuck: the sessions they came on end, and leave room for the question after them.)
         val pc = computer(answers = { link -> SyncHandler { p, b -> if ("\"taken\"" in b.decodeToString()) { delay(times.answerMs + 100); error("lost") } else link.onRequest(p, b) } })
         pc.start(songs("a"))
         until("shown") { phone.state is LiveState.Elsewhere }
-        assertEquals(LiveResult.Failed(LiveWhy.NO_ANSWER), phone.link.playHere())
-        onlyOnePlays()
-        assertTrue(pc.playing.value)
+        assertEquals(LiveResult.Done, phone.link.playHere())
+        assertTrue(phone.playing.value && pc.playing.value)
+        until("shown as also playing") { phone.state is LiveState.Also }
     }
+
+    /** The answer is lost while the other one fades out, still playing as far as it says. (Both went silent.) */
+    @Test fun playHereWithItsAnswerLostDuringTheFade() = runBlocking {
+        val phone = phone(times = times.copy(tellMs = 300))
+        val pc = computer(answers = { link ->
+            SyncHandler { p, b ->
+                if ("\"taken\"" in b.decodeToString()) { scope.launch { link.onRequest(p, b) }; delay(times.answerMs + 100); error("lost") }
+                link.onRequest(p, b)
+            }
+        })
+        pc.fadeMs = 2_500
+        pc.start(songs("a"))
+        until("shown") { phone.state is LiveState.Elsewhere }
+        assertEquals(LiveResult.Done, phone.link.playHere())
+        assertTrue("it's fading out", pc.playing.value)
+        until("silent there") { !pc.playing.value }
+        onlyOnePlays()
+        assertTrue(phone.playing.value)
+    }
+
+    /** This one's queue is being read for another device while a whole Play here goes by on it: that queue isn't its music any more. */
+    @Test fun aQueueReadBeforeAWholePlayHereIsntGivenAway() = runBlocking {
+        val phone = phone(); val pc = computer()
+        phone.start(songs("b")); pc.start(songs("a"))
+        until("shown") { pc.state is LiveState.Also }
+        val reading = java.util.concurrent.CountDownLatch(1)
+        val read = java.util.concurrent.CountDownLatch(1)
+        pc.reading = { pc.reading = {}; reading.countDown(); read.await() }
+        raw(phone) { c ->
+            val take = scope.async { c.say("""{"op":"take","id":"dddddddd"}""") }
+            reading.await()
+            assertEquals(LiveResult.Done, pc.link.playHere())
+            read.countDown()
+            assertEquals(LiveWire.BUSY, take.await().no)
+            assertEquals(LiveWire.GONE, c.say("""{"op":"taken","id":"dddddddd"}""").no)
+        }
+        assertFalse("aside" in pc.log)
+        assertTrue(pc.playing.value)
+        onlyOnePlays()
+    }
+
     private suspend fun never(): ByteArray { CompletableDeferred<Unit>().await(); error("never") }
 
     /** The answer to "it plays here now" is lost once: asked again, it's the same one, and one device plays. */
@@ -642,6 +691,10 @@ class LiveLinkTest {
         assertEquals(LiveResult.Failed(LiveWhy.NOTHING_SHOWN), phone.link.pause())
         assertEquals("pc-1:hi", phone.sync.exchange(Marked("pc-1", "My PC"), "hi".toByteArray()).decodeToString())
         assertEquals("phone-1:yo", pc.sync.exchange(Marked("phone-1", "Pixel"), "yo".toByteArray()).decodeToString())
+        // Nor when music starts here: it never asked.
+        val sessions = pc.sessions.get()
+        repeat(2) { phone.start(songs("b")); Thread.sleep(300); phone.stop(); Thread.sleep(100) }
+        assertEquals("nothing new", sessions, pc.sessions.get())
         // In the very session the question was asked in, too.
         raw(phone) { c ->
             val e = runCatching { c.exchange(frame("""{"op":"watch"}""")) }.exceptionOrNull() as SyncException
@@ -760,6 +813,42 @@ class LiveLinkTest {
         // Back on screen there, it's found by itself.
         phone.shown.value = true
         until("shown") { phone.sees?.playing == true }
+    }
+
+    /** Unpaired, it's forgotten here at once: paired again later, it isn't told of music it didn't ask about since. */
+    @Test fun anUnpairedDeviceIsToldNothing() {
+        val short = times.copy(holdMs = 300, lineMs = 100)
+        val phone = phone(times = short)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", shown = false, times = short)
+        pc.queue = songs("a")
+        until("left alone") { pc.asked.get() > 0 && pc.node.connections == 0 }
+        pc.pairings.forget("phone-1")
+        until("not listening") { net.ads.size == 1 }
+        pc.pairings.apply { pair("phone-1", key); mark(Marked("phone-1", "Pixel")) }
+        until("listening again") { net.ads.size == 2 }
+        pc.start()
+        Thread.sleep(600)
+        assertEquals(0, phone.asked.get())
+        // Looked at from there again, it is.
+        phone.shown.value = false; Thread.sleep(250); phone.shown.value = true
+        until("shown") { phone.sees?.playing == true }
+    }
+
+    /** Resting on an idle phone, a computer hears it announced anew (Prism started there, or it came home) and asks again. */
+    @Test fun aNewAnnouncementEndsTheRest() {
+        val short = times.copy(holdMs = 300)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", times = short)
+        val phone = phone(shown = false, times = short)
+        phone.queue = songs("b")
+        until("at rest") { phone.asked.get() > 0 && phone.node.connections == 0 }
+        Thread.sleep(500)
+        val before = phone.asked.get()
+        phone.node.announceAgain()
+        until("asked again", 2_000) { phone.asked.get() > before }
+        until("at rest again") { phone.node.connections == 0 }
+        Thread.sleep(500)
+        assertEquals("once", before + 1, phone.asked.get())
+        assertEquals(LiveState.None, pc.state)
     }
 
     @Test fun aPausedSongGoesOutOfSightInItsTime() {
@@ -884,6 +973,25 @@ class LiveLinkTest {
     }
 
     // ------------------------------------------------------------ What no Prism sends
+
+    /** A paired device that asks again at once, on two sessions: each answer waits its turn, and the first doesn't. */
+    @Test fun oneThatAsksWithoutWaitingIsMadeToWait() {
+        val slow = times.copy(gapMs = 200)
+        val phone = phone(shown = false)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", shown = false, times = slow)
+        pc.start(songs("a"))
+        val first = raw(phone) { c -> took { runBlocking { c.say("""{"op":"watch"}""") } } }
+        assertTrue("the first in $first ms", first < 200)
+        val asked = pc.asked.get(); val reads = pc.reads.get()
+        val ms = took {
+            val end = System.nanoTime() + 1_500_000_000
+            val two = List(2) { Thread { raw(phone) { c -> while (System.nanoTime() < end) c.say("""{"op":"watch"}""") } }.apply { start() } }
+            two.forEach { it.join() }
+        }
+        val answers = pc.asked.get() - asked
+        assertTrue("$answers answers in $ms ms", answers <= ms / 200 + 3)
+        assertTrue("${pc.reads.get() - reads} looks at the player for $answers answers", pc.reads.get() - reads <= 3 * answers)
+    }
 
     @Test fun aBadMessageEndsItsSessionOnly() = runBlocking {
         val phone = phone(); val pc = computer()
