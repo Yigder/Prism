@@ -44,10 +44,10 @@ class PlayerJsSolver(
     private var hasEjs = false
     /** Players EJS couldn't prepare here just now, and until when another kept one is used instead. */
     private val unprepared = HashMap<String, Long>()
-    /** Keeping a prepared player didn't work here: not tried again this run. */
-    private var cantKeep = false
+    /** Keeping a prepared player didn't work here: not tried again until then. */
+    private var cantKeepUntil = 0L
     /** The EJS (and the code around it) a player was prepared by: another version's are prepared again. */
-    private val ejs: String by lazy { Integer.toHexString((engine.ejs(LIB) + engine.ejs(CORE) + GLUE + KEPT_GLUE).hashCode()) }
+    private val ejs: String by lazy { Integer.toHexString((engine.ejs(LIB) + engine.ejs(CORE) + LOCALE_GUARD + GLUE + KEPT_GLUE).hashCode()) }
 
     /** The current player's id and signature timestamp; player requests send the timestamp so their ciphers match it. */
     fun currentPlayer(): Pair<String, Int> = synchronized(lock) { latest().let { it.id to it.sts } }
@@ -55,10 +55,13 @@ class PlayerJsSolver(
     /** Solves [sig] and [n] (either may be null) with player [playerId]'s functions. */
     fun solve(playerId: String, sig: String?, n: String?): Pair<String?, String?> = synchronized(lock) {
         engine.checkThread()
+        val started = now()
         repeat(TRIES - 1) {
             try {
                 return solved(contextFor(playerId), sig, n)
             } catch (e: JsContextGoneException) {
+                // Every other song waits for this one's lock: no more than about what one try may take.
+                if (now() - started > RETRY_FOR_MS) throw e
                 // Its process was ended, perhaps long before this call (Android in the background): the song can wait the
                 // moment a fresh one takes, where failing here left it loading until the player's own tries ran out.
                 CoreLog.w("PlayerJsSolver", "The JavaScript context went away (${e.message}); trying a fresh one")
@@ -138,8 +141,9 @@ class PlayerJsSolver(
         return try {
             prepared(p)
         } catch (e: IOException) {
-            // Not when the listener moved on to another song meanwhile.
-            if (e.cause !is InterruptedException) unprepared[playerId] = now() + UNPREPARED_MS
+            // Not when the listener moved on to another song meanwhile, nor when it was prepared and kept, and only the
+            // context for the kept one went away.
+            if (e.cause !is InterruptedException && kept?.head(playerId, ejs) == null) unprepared[playerId] = now() + UNPREPARED_MS
             throw e
         }
     }
@@ -157,6 +161,7 @@ class PlayerJsSolver(
         } catch (e: JsScriptException) { e.message }
         if (result == "ok") {
             loadedId = playerId
+            unprepared -= playerId
             return cx
         }
         CoreLog.w("PlayerJsSolver", "Kept player $playerId didn't load: ${result?.take(120)}; preparing it again")
@@ -191,7 +196,7 @@ class PlayerJsSolver(
      * process) is let go. Null: it couldn't be kept, and [cx] goes on.
      */
     private fun keepPrepared(cx: JsContext, p: Player): JsContext? {
-        if (kept == null || cantKeep || !cx.returnsLarge) return null
+        if (kept == null || now() < cantKeepUntil || !cx.returnsLarge) return null
         val code = try {
             evaluate(cx, "prismTakePrepared()", LOAD_TIMEOUT_S, large = true)
         } catch (e: JsContextGoneException) {
@@ -199,13 +204,14 @@ class PlayerJsSolver(
         } catch (e: IOException) {
             if (e.cause is InterruptedException) throw e
             // This engine can't hand it over: as before 1.9.1 then, prepared anew in each context.
-            cantKeep = true
+            cantKeepUntil = now() + UNPREPARED_MS
             return if (context === cx) null else prepared(p)
         }
         if (code.isEmpty() || !kept.keep(p.id, ejs, p.sts, p.variant, code)) return null
         val light = keptContext(p.id)
         if (light == null) {
-            cantKeep = true
+            cantKeepUntil = now() + UNPREPARED_MS
+            remember(p)
             return prepared(p)
         }
         // Its 2.7 MB aren't needed while the prepared one works.
@@ -280,6 +286,8 @@ class PlayerJsSolver(
         private const val RECHECK_MS = 60 * 60_000L
         /** How often a solve asks, each time in a fresh context, when its context went away. */
         internal const val TRIES = 3
+        /** ...and for how long after the solve began. */
+        internal const val RETRY_FOR_MS = 20_000L
         /** How long another kept player stands in for one that couldn't be prepared. */
         internal const val UNPREPARED_MS = 30 * 60_000L
         private const val LOAD_TIMEOUT_S = 60L
