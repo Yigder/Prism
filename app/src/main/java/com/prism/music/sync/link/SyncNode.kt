@@ -6,9 +6,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -167,6 +171,7 @@ class SyncNode(
     private fun cameIn(device: String, from: InetAddress) {
         val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
         remember(device, InetSocketAddress(from, port))
+        _seen.tryEmit(device)
     }
 
     /**
@@ -200,6 +205,14 @@ class SyncNode(
 
     /** Whether looking is patient now ([patientUntil]). */
     val patient: Boolean get() = System.currentTimeMillis() < patientUntil
+
+    private val _seen = MutableSharedFlow<String?>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /**
+     * A sync pairing's device (its id) showed itself: it called in, or it's announced anew; null: this device came onto a
+     * home network. Says when a device that was away is worth a try; collecting it looks for nothing ([peers] does).
+     */
+    val seen: SharedFlow<String?> = _seen.asSharedFlow()
 
     private val found = MutableStateFlow<Map<String, SyncFound>>(emptyMap())
     private val active = MutableStateFlow(false)
@@ -246,7 +259,11 @@ class SyncNode(
     /** Follows the pairings and the network from now on ([close] ends it). */
     @Synchronized fun start(): Job = watch ?: scope.launch(Dispatchers.IO) {
         launch {
-            combine(found, pairings.peers) { f, _ -> match(f.values, pairings(), kind, ::onHome) }.collect { peerList.value = it }
+            combine(found, pairings.peers) { f, _ -> match(f.values, pairings(), kind, ::onHome) }.collect { now ->
+                val before = peerList.value
+                peerList.value = now
+                now.forEach { p -> if (before.none { it.device == p.device && it.heard == p.heard }) _seen.tryEmit(p.device) }
+            }
         }
         launch {
             combine(active, peerList.subscriptionCount) { on, lookers -> on && (browseAlways || lookers > 0) }
@@ -286,6 +303,7 @@ class SyncNode(
         _listening.value = server.port != null
         announce()
         active.value = true
+        _seen.tryEmit(null)
     }
 
     /**
