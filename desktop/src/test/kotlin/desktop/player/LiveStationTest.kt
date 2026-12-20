@@ -158,6 +158,42 @@ class LiveStationTest {
         assertNull(p.state.value.error)
     }
 
+    /**
+     * What made [aStationThatBreaksOffPlaysOn] fail now and then on a busy computer: the station broke off after the deck
+     * had played all it had (as a real drop does: FFmpeg waits for the network first), and the player's tick came
+     * between the deck saying so and the player hearing it. The failed deck read as the station's end, and the next song
+     * came on after one drop. Here the tick is held at that moment ([PlayerTest.HeldTick]).
+     */
+    @Test
+    fun aDropAfterTheSoundRanOutOpensTheStationAgain() {
+        val tick = PlayerTest.HeldTick()
+        val opens = java.util.concurrent.atomic.AtomicInteger()
+        // A second of silence, then the connection breaks; opened again, the station plays on.
+        fun piece(first: Boolean) = object : Decoder {
+            private var at = 0L
+            override val sampleRate = 48_000
+            override val channels = 2
+            override val durationFrames = 0L
+            override val codec = "aac"
+            override fun seek(frame: Long) {}
+            override fun read(): PcmChunk? {
+                if (first && at >= 48_000) { tick.breakOff(); return null }
+                return PcmChunk(FloatArray(4_800 * 2), 4_800, at).also { at += 4_800 }
+            }
+            override fun close() {}
+        }
+        val next = TestMedia.sine("live_next", 48000, 0.0, 3.0, "opus")
+        val opener = LiveTrackOpener(PlayerTest.FileOpener(mapOf("b" to next)), { "x" }, open = { _, _ -> piece(opens.incrementAndGet() == 1) })
+        val p = DesktopPlayer(opener, NullOutput(paced = true, speed = 4.0), initialVolume = 0f, skipAfterFailureMs = 100, tickMs = 50, watch = false,
+            correction = tick.correction).also { players += it }
+        p.playQueue(listOf(Song("station", "A station", isLive = true), Song("b", "B", durationSec = 3)))
+        tick.release(p)
+        await("it plays on") { opens.get() >= 2 && p.positionNow() > 2_000 || p.state.value.index > 0 }
+        assertEquals("still the station", 0, p.state.value.index)
+        assertEquals("opened again once", 2, opens.get())
+        assertNull(p.state.value.error)
+    }
+
     /** Drops over a long time don't add up: it played between them, so each is a new one, and its time goes on counting. */
     @Test
     fun dropsFarApartNeverEndAStation() {
