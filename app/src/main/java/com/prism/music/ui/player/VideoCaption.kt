@@ -44,10 +44,13 @@ import com.prism.music.ui.theme.withLyricsFont
 const val TAG_VIDEO_CAPTION = "videoCaption"
 
 /** How far the caption rises while the video's buttons or the full-screen controls show, so it never lies under them. */
-internal val CAPTION_LIFT: Dp = 56.dp
+internal val CAPTION_LIFT: Dp = 40.dp
 
-/** The caption's bottom padding: [CAPTION_LIFT] above the foot while [controlsShown], the foot's own edge room else. */
-internal fun captionBottom(controlsShown: Boolean): Dp = (if (controlsShown) CAPTION_LIFT else 0.dp) + 12.dp
+/**
+ * The caption's bottom padding: [CAPTION_LIFT] above the foot while [controlsShown]; else just the room its shade needs
+ * to fade out under the words (with 12 dp it ended as a line across a full-bleed video, #854).
+ */
+internal fun captionBottom(controlsShown: Boolean): Dp = (if (controlsShown) CAPTION_LIFT else 0.dp) + CAPTION_FADE
 
 /**
  * 1.8.9.5 (L1, I193: "like the TV app"): the line being sung as a caption along the bottom of a playing music video, in
@@ -109,10 +112,13 @@ internal fun VideoCaptionBody(
                         // full-bleed video the picture goes on below the caption, where a shade that stopped dark drew
                         // a line across it (#854).
                         .drawWithCache {
-                            val dark = Color.Black.copy(alpha = 0.62f)
                             val from = (CAPTION_FADE.toPx() / size.height).coerceIn(0f, 1f)
                             val to = ((size.height - bottom.toPx()) / size.height).coerceIn(from, 1f)
-                            val shade = Brush.verticalGradient(0f to Color.Transparent, from to dark, to to dark, 1f to Color.Transparent)
+                            // Eased at both ends: a straight fade shows where it starts and stops.
+                            fun dark(t: Float) = Color.Black.copy(alpha = 0.62f * t * t * (3 - 2 * t))
+                            val steps = (0..8).map { it / 8f }
+                            val stops = steps.map { from * it to dark(it) } + steps.map { to + (1f - to) * it to dark(1f - it) }
+                            val shade = Brush.verticalGradient(*stops.toTypedArray())
                             onDrawBehind { drawRect(shade) }
                         }
                         // Only the words open the lyrics: the strip under them (over the video's buttons) stays theirs.
@@ -139,7 +145,7 @@ internal fun VideoCaptionBody(
 
 private const val CAPTION_ROWS = 2
 
-/** The room above the words, over which the shade comes in. */
+/** The room above and under the words, over which the shade comes and goes. */
 private val CAPTION_FADE = 28.dp
 
 /** The line being sung at [ms]: the last one that has begun (-1 before the first). */
