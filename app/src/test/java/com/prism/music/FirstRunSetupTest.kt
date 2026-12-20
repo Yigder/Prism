@@ -84,6 +84,9 @@ class FirstRunSetupTest {
         val asks = main.indexOf("FirstRunSetup.due(")
         val notes = main.indexOf("FirstSteps.load(")
         assertTrue("asked ($asks) before noted ($notes)", asks in 0 until notes)
+        // And the step is in the store by then, not on its way.
+        val kept = main.indexOf("runBlocking { c.settings.keepSetupStep(com.prism.music.data.FirstRunSetup.LANGUAGE) }")
+        assertTrue("stored ($kept) before noted ($notes)", kept in 0 until notes)
         assertTrue("the graph starts where the set-up says", "FirstRunSetup.start(settings, c.setUpDue == true, root)" in main)
         assertTrue("the first run's pages are in the graph", "firstRunPages(navController, bottomPadding, goRoot)" in main)
     }

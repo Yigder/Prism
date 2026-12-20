@@ -304,6 +304,19 @@ class SetupFlowTest {
         assertEquals("and no Look of the listener's own kept", emptyList<Any>(), c.looks.mine.value)
     }
 
+    /** Taps faster than a Look lands: still nothing for Undo or History. */
+    @Test fun looksTappedInQuickSuccessionLeaveNoHistory() {
+        startAt(FirstRunSetup.LOOK)
+        runBlocking {
+            c.looks.apply(BuiltInLooks.of("paper")!!, quiet = true)
+            c.looks.apply(BuiltInLooks.of("neon")!!, quiet = true)
+            c.looks.apply(BuiltInLooks.of("minimal")!!, quiet = true)
+        }
+        runBlocking { withTimeout(8_000) { c.looks.currentId.first { it == "minimal" } } }
+        Thread.sleep(500)
+        assertEquals(emptyList<Any>(), c.looks.steps.value)
+    }
+
     @Test fun finishedOnAsPrismComesTheSettingsAreAFreshInstalls() {
         // A fresh install set up without the set-up, then the same through it, with a Look tried and put back.
         runBlocking { c.looks.currentId.first { it == "prism" } }

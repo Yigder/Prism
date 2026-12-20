@@ -198,7 +198,11 @@ open class MainActivity : ComponentActivity() {
         if (c.returningUser == null) c.returningUser = c.settings.current.let { it.onboarded || it.isLoggedIn }
         // 1.9.1: a new install is set up first. Asked before First steps notes that Prism was opened.
         if (c.setUpDue == null) c.setUpDue = com.prism.music.data.FirstRunSetup.due(this, c.settings.current, c.returningUser == true)
-        if (c.setUpDue == true && c.settings.current.behavior.setupStep == 0 && !c.settings.current.onboarded) c.settings.setSetupStep(com.prism.music.data.FirstRunSetup.LANGUAGE)
+        // In the store before First steps notes the opening (once ever, a few ms): killed in between, the next start
+        // would find Prism opened and no set-up under way, and show the old welcome.
+        if (c.setUpDue == true && c.settings.current.behavior.setupStep == 0 && !c.settings.current.onboarded) {
+            kotlinx.coroutines.runBlocking { c.settings.keepSetupStep(com.prism.music.data.FirstRunSetup.LANGUAGE) }
+        }
         // 1.8.8: a new install is given First steps (once), never the history pager.
         com.prism.music.ui.tour.FirstSteps.load(this, c.returningUser == true)
         c.notificationPrompt = { if (Build.VERSION.SDK_INT >= 33) runOnUiThread { notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) } }

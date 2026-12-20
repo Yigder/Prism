@@ -544,6 +544,9 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         // Kept for the change it's waiting for until it lands or runs out (a change of the listener's may come first).
         if (e != null || (pending != null && System.currentTimeMillis() >= pending.until)) expect = null
         if (e?.silent == true || e?.undo == true) return
+        // 1.9.1: Looks tried in the first run's set-up are nothing to take back, also when tapped faster than they land
+        // (one [expect] at a time).
+        settings.current.let { s -> if (!s.onboarded && s.behavior.setupStep > 0) return }
         val keys = changedKeys(before, now)
         if (keys.isEmpty()) return
         val reset = resetRows?.takeIf { System.currentTimeMillis() < it.second }?.first
