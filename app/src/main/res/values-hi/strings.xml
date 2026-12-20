@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">नए डाउनलोड और स्मार्ट डाउनलोड के लिए ऑडियो गुणवत्ता। पहले से डाउनलोड किए गए गाने वैसे ही रहेंगे।</string>
     <string name="download_quality_keywords">बिटरेट ऑडियो आकार kbps</string>
     <string name="same_as_streaming">स्ट्रीमिंग जैसी ही</string>
+    <string name="output_as">आउटपुट ऐसे दिखाएं</string>
+    <string name="output_as_icon">आइकन</string>
+    <string name="output_as_info">प्लेयर के नीचे: जिस पर संगीत बज रहा है उसका नाम, या सिर्फ़ उसका एक छोटा आइकन (हेडफ़ोन, स्पीकर, कार, TV या फ़ोन)। Android नहीं बताता कि कोई Bluetooth डिवाइस क्या है, इसलिए Prism उसके नाम से तय करता है। TalkBack नाम फिर भी पढ़ता है।</string>
+    <string name="output_as_keywords">आउटपुट डिवाइस आइकन नाम Bluetooth ईयरबड हेडफ़ोन स्पीकर कार</string>
+    <string name="home_video_cards">होम पर म्यूज़िक वीडियो</string>
+    <string name="video_cards_wide">चौड़े</string>
+    <string name="video_cards_square">चौकोर</string>
+    <string name="home_video_cards_info">चौड़े में म्यूज़िक वीडियो की तस्वीर जैसी है वैसी दिखती है। चौकोर में बीच का हिस्सा काटा जाता है, इसलिए यह एक गाने जितनी जगह लेता है।</string>
+    <string name="home_video_cards_keywords">थंबनेल आयत चौकोर कार्ड वीडियो कवर होम</string>
+    <string name="canvas_moves_warm">फ़ोन गर्म होने पर भी चलता रहे</string>
+    <string name="canvas_moves_warm_info">बंद होने पर, फ़ोन गर्म होने पर Canvas और एनिमेटेड कवर स्थिर रहते हैं। चालू होने पर वे चलते रहते हैं, जिससे ज़्यादा बैटरी लगती है और ज़्यादा गर्मी होती है। जब Android गर्मी को गंभीर बताए, तब वे हमेशा स्थिर रहते हैं।</string>
+    <string name="canvas_moves_warm_keywords">गर्मी गर्म तापमान Canvas एनिमेटेड कवर स्थिर</string>
 </resources>

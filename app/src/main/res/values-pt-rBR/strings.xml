@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Qualidade de áudio para novos downloads e Downloads inteligentes. Músicas já baixadas continuam como estão.</string>
     <string name="download_quality_keywords">taxa de bits áudio tamanho kbps</string>
     <string name="same_as_streaming">Igual ao streaming</string>
+    <string name="output_as">Mostrar a saída como</string>
+    <string name="output_as_icon">Ícone</string>
+    <string name="output_as_info">Abaixo do player: o nome de onde a música toca, ou só um ícone pequeno (fones, alto-falante, carro, TV ou celular). O Android não diz o que é um dispositivo Bluetooth, então o Prism se guia pelo nome. O TalkBack continua lendo o nome.</string>
+    <string name="output_as_keywords">dispositivo de saída ícone nome Bluetooth fones alto-falante carro</string>
+    <string name="home_video_cards">Videoclipes no Início</string>
+    <string name="video_cards_wide">Largos</string>
+    <string name="video_cards_square">Quadrados</string>
+    <string name="home_video_cards_info">Largos mostra a imagem do videoclipe como ela é. Quadrados a recorta no meio, assim ocupa o mesmo espaço de uma música.</string>
+    <string name="home_video_cards_keywords">miniaturas retângulo quadrado cartões vídeo capas início</string>
+    <string name="canvas_moves_warm">Continuar se movendo com o celular quente</string>
+    <string name="canvas_moves_warm_info">Desativado, o Canvas e as capas animadas ficam paradas quando o celular esquenta. Ativado, continuam se movendo, o que gasta mais bateria e gera mais calor. Quando o Android indica calor crítico, elas sempre ficam paradas.</string>
+    <string name="canvas_moves_warm_keywords">calor quente morno temperatura Canvas capa animada parada</string>
 </resources>

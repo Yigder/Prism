@@ -401,12 +401,17 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         flag(listOf("canvas_lyrics"), g.cover, R.string.canvas_lyrics, { it.behavior.canvas.lyrics }, canvasSheet) { p, v -> p.setCanvasLyrics(v) },
         // 1.8.8.5 (#550): Canvas and animated covers moving in battery saver.
         flag(listOf("canvas_moves_in_saver"), g.cover, R.string.canvas_moves_in_saver, { it.behavior.canvas.movesInSaver }, canvasSheet) { p, v -> p.setCanvasMovesInSaver(v) },
+        flag(listOf("canvas_moves_warm"), g.cover, R.string.canvas_moves_warm, { it.behavior.canvas.movesWarm }, canvasSheet) { p, v -> p.setCanvasMovesWarm(v) },
         // On it
         ps(
             listOf("player_hidden_parts", "player_handle", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar", "show_output_device", "player_nav_band", "crossfade_mark", "blend_covers"),
             g.onIt, R.string.what_s_on_the_player,
             { s -> PlayerPart.entries.filter { !s.shows(it) }.toSet() }, { h -> if (h.isEmpty()) tr(R.string.settings_player_all_shown) else tr(R.string.hidden_s, h.joinToString(", ") { it.label }) },
         ) { p, v -> PlayerPart.entries.forEach { part -> p.setPartShown(part, part !in v) } },
+        ps(
+            listOf("output_icon"), g.onIt, R.string.output_as,
+            { it.view.outputIcon }, { if (it) tr(R.string.output_as_icon) else tr(R.string.name) }, tr(R.string.what_s_on_the_player),
+        ) { p, v -> p.setOutputIcon(v) },
         flag(
             listOf("show_playing_from_playlist"), g.onIt, R.string.show_playing_from_playlist,
             { it.player.showPlayingFromPlaylist }, tr(R.string.what_s_on_the_player),

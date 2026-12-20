@@ -8,6 +8,9 @@ What changed in each release. Older releases are described on the [Releases page
 
 - **Offline mode:** one switch that keeps Prism off the internet. Your downloads and the files on your phone play as always, and casting and sync at home keep working. Off by default.
 - **Download quality:** downloads can have a quality of their own, apart from streaming.
+- **Output as an icon:** under the player, a small icon can stand in for the name of what the music plays on (#846).
+- **Square music videos on Home:** video cards can take the same shape as songs (#804).
+- **Canvas on a warm phone:** a switch keeps Canvas and animated covers moving when the phone gets warm (#779, #786).
 
 ### Fixes
 
@@ -31,6 +34,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
 - **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
+- **On TV:** lyrics follow "Show only the translation" (#842).
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.

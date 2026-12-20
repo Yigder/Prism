@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
     <string name="download_quality_keywords">bitrate audio ukuran kbps</string>
     <string name="same_as_streaming">Sama seperti streaming</string>
+    <string name="output_as">Tampilkan output sebagai</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">Di bawah pemutar: nama perangkat tempat musik diputar, atau hanya ikon kecilnya (headphone, speaker, mobil, TV, atau ponsel). Android tidak memberi tahu jenis perangkat Bluetooth, jadi Prism menilainya dari namanya. TalkBack tetap membacakan namanya.</string>
+    <string name="output_as_keywords">perangkat output ikon nama Bluetooth earbud headphone speaker mobil</string>
+    <string name="home_video_cards">Video musik di Beranda</string>
+    <string name="video_cards_wide">Lebar</string>
+    <string name="video_cards_square">Persegi</string>
+    <string name="home_video_cards_info">Lebar menampilkan gambar video musik apa adanya. Persegi memotongnya ke bagian tengah, sehingga tempatnya sama dengan sebuah lagu.</string>
+    <string name="home_video_cards_keywords">gambar mini persegi panjang kartu video sampul beranda</string>
+    <string name="canvas_moves_warm">Tetap bergerak saat ponsel hangat</string>
+    <string name="canvas_moves_warm_info">Nonaktif, Canvas dan sampul animasi diam saat ponsel menjadi panas. Aktif, keduanya tetap bergerak, yang memakai lebih banyak baterai dan menghasilkan lebih banyak panas. Saat Android menyatakan panasnya kritis, keduanya selalu diam.</string>
+    <string name="canvas_moves_warm_keywords">panas hangat suhu Canvas sampul animasi diam</string>
 </resources>

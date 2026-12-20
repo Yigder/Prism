@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">新しいダウンロードとスマートダウンロードの音質です。ダウンロード済みの曲はそのままです。</string>
     <string name="download_quality_keywords">ビットレート 音質 容量 kbps</string>
     <string name="same_as_streaming">ストリーミングと同じ</string>
+    <string name="output_as">出力先の表示</string>
+    <string name="output_as_icon">アイコン</string>
+    <string name="output_as_info">プレーヤーの下に、音楽を再生している機器の名前、または小さなアイコン（ヘッドホン、スピーカー、車、テレビ、端末）だけを表示します。Android は Bluetooth 機器の種類を教えないため、Prism は名前から判断します。TalkBack は引き続き名前を読み上げます。</string>
+    <string name="output_as_keywords">出力デバイス アイコン 名前 Bluetooth イヤホン ヘッドホン スピーカー 車</string>
+    <string name="home_video_cards">ホームのミュージック ビデオ</string>
+    <string name="video_cards_wide">横長</string>
+    <string name="video_cards_square">正方形</string>
+    <string name="home_video_cards_info">横長はミュージック ビデオの画像をそのまま表示します。正方形は中央を切り抜くため、曲と同じ大きさになります。</string>
+    <string name="home_video_cards_keywords">サムネイル 長方形 正方形 カード 動画 ジャケット ホーム</string>
+    <string name="canvas_moves_warm">端末が温かくても動かし続ける</string>
+    <string name="canvas_moves_warm_info">オフにすると、端末が熱くなったときに Canvas とアニメーション カバーが静止します。オンにすると動き続けますが、電池の消費と発熱が増えます。Android が熱を「重大」と判断した場合は、常に静止します。</string>
+    <string name="canvas_moves_warm_keywords">熱 熱い 温かい 温度 Canvas アニメーション カバー 静止</string>
 </resources>

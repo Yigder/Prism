@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Hangminőség az új és az Intelligens letöltésekhez. A már letöltött dalok változatlanok maradnak.</string>
     <string name="download_quality_keywords">bitráta hang méret kbps</string>
     <string name="same_as_streaming">Mint a streamelés</string>
+    <string name="output_as">A kimenet megjelenítése</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">A lejátszó alatt: annak az eszköznek a neve, amelyen a zene szól, vagy csak egy kis ikonja (fejhallgató, hangszóró, autó, TV vagy telefon). Az Android nem mondja meg, mi egy Bluetooth-eszköz, ezért a Prism a neve alapján dönt. A TalkBack továbbra is felolvassa a nevet.</string>
+    <string name="output_as_keywords">kimeneti eszköz ikon név Bluetooth fülhallgató fejhallgató hangszóró autó</string>
+    <string name="home_video_cards">Zenei videók a Kezdőlapon</string>
+    <string name="video_cards_wide">Széles</string>
+    <string name="video_cards_square">Négyzetes</string>
+    <string name="home_video_cards_info">A széles a zenei videó képét úgy mutatja, ahogy van. A négyzetes a közepére vágja, így annyi helyet foglal, mint egy dal.</string>
+    <string name="home_video_cards_keywords">bélyegképek téglalap négyzet kártyák videó borítók kezdőlap</string>
+    <string name="canvas_moves_warm">Mozogjon meleg telefonnál is</string>
+    <string name="canvas_moves_warm_info">Kikapcsolva a Canvas és az animált borítók mozdulatlanok maradnak, amikor a telefon felforrósodik. Bekapcsolva tovább mozognak, ami több akkumulátort fogyaszt és több hőt termel. Ha az Android kritikus hőt jelez, mindig mozdulatlanok maradnak.</string>
+    <string name="canvas_moves_warm_keywords">hő forró meleg hőmérséklet Canvas animált borító mozdulatlan</string>
 </resources>

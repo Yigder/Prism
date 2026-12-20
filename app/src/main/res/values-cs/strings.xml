@@ -6479,4 +6479,16 @@
     <string name="download_quality_info">Kvalita zvuku pro nová stahování a Chytré stahování. Už stažené skladby zůstanou beze změny.</string>
     <string name="download_quality_keywords">datový tok zvuk velikost kbps</string>
     <string name="same_as_streaming">Stejná jako streamování</string>
+    <string name="output_as">Výstup zobrazovat jako</string>
+    <string name="output_as_icon">Ikona</string>
+    <string name="output_as_info">Pod přehrávačem: název zařízení, na kterém hudba hraje, nebo jen jeho malá ikona (sluchátka, reproduktor, auto, TV nebo telefon). Android neříká, co je zařízení Bluetooth zač, takže se Prism řídí jeho názvem. TalkBack název čte dál.</string>
+    <string name="output_as_keywords">výstupní zařízení ikona název Bluetooth sluchátka reproduktor auto</string>
+    <string name="home_video_cards">Hudební videa na Domů</string>
+    <string name="video_cards_wide">Široké</string>
+    <string name="video_cards_square">Čtvercové</string>
+    <string name="home_video_cards_info">Široké ukazuje obrázek hudebního videa tak, jak je. Čtvercové ho ořízne na střed, takže zabere stejné místo jako skladba.</string>
+    <string name="home_video_cards_keywords">náhledy obdélník čtverec karty video obaly domů</string>
+    <string name="canvas_moves_warm">Hýbat se, i když je telefon teplý</string>
+    <string name="canvas_moves_warm_info">Když je vypnuto, Canvas a animované obaly stojí, když se telefon zahřeje. Když je zapnuto, hýbou se dál, což víc vybíjí baterii a víc hřeje. Když Android hlásí kritickou teplotu, stojí vždy.</string>
+    <string name="canvas_moves_warm_keywords">teplo horký teplý teplota Canvas animovaný obal stát</string>
 </resources>

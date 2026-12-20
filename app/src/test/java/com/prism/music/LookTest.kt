@@ -239,7 +239,7 @@ class LookTest {
         "type_classic", "controls_classic", "panel_player", "queue_headings", "queue_dj_chip", "cast_mark",
         "immersive_video", "bleed_fit", "cover_flight", "video_controls_hide", "crossfade_mark", "blend_covers",
         "player_buttons_pill", "player_hidden_parts", "crossfade_shape", "cover_flight_back", "video_buttons_hide",
-        "bleed_roomy", "queue_lengths", "queue_played_moves", "queue_tidy", "downloads_albums",
+        "bleed_roomy", "queue_lengths", "queue_played_moves", "queue_tidy", "downloads_albums", "output_icon", "home_square_videos",
         "player_artist_links", "replay_card_graph", "replay_story_font", "lock_screen_player_look",
         "album_hero_cover", "list_rows", "canvas_brightness", "lyrics_on_videos", "lyrics_style",
         "lyrics_blur_amount", "lyrics_spacing", "lyrics_others_alpha", "lyrics_weight", "lyrics_backing_size",

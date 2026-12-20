@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Yeni indirmeler ve Akıllı İndirmeler için ses kalitesi. Önceden indirilen şarkılar olduğu gibi kalır.</string>
     <string name="download_quality_keywords">bit hızı ses boyut kbps</string>
     <string name="same_as_streaming">Akışla aynı</string>
+    <string name="output_as">Çıkışı şöyle göster</string>
+    <string name="output_as_icon">Simge</string>
+    <string name="output_as_info">Oynatıcının altında: müziğin çaldığı cihazın adı ya da yalnızca küçük bir simgesi (kulaklık, hoparlör, araba, TV veya telefon). Android bir Bluetooth cihazının ne olduğunu söylemez, bu yüzden Prism adına bakar. TalkBack adı okumaya devam eder.</string>
+    <string name="output_as_keywords">çıkış cihazı simge ad Bluetooth kulak içi kulaklık hoparlör araba</string>
+    <string name="home_video_cards">Ana Sayfada müzik videoları</string>
+    <string name="video_cards_wide">Geniş</string>
+    <string name="video_cards_square">Kare</string>
+    <string name="home_video_cards_info">Geniş, müzik videosunun resmini olduğu gibi gösterir. Kare, ortasını kırpar; böylece bir şarkı kadar yer kaplar.</string>
+    <string name="home_video_cards_keywords">küçük resimler dikdörtgen kare kartlar video kapaklar ana sayfa</string>
+    <string name="canvas_moves_warm">Telefon ısındığında da hareket etsin</string>
+    <string name="canvas_moves_warm_info">Kapalıyken, telefon ısınınca Canvas ve hareketli kapaklar durur. Açıkken hareket etmeye devam ederler; bu daha çok pil harcar ve daha çok ısı üretir. Android ısıyı kritik olarak bildirdiğinde her zaman dururlar.</string>
+    <string name="canvas_moves_warm_keywords">ısı sıcak ılık sıcaklık Canvas hareketli kapak durur</string>
 </resources>

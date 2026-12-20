@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">নতুন ডাউনলোড ও স্মার্ট ডাউনলোডের অডিও মান। আগে ডাউনলোড করা গান যেমন আছে তেমনই থাকবে।</string>
     <string name="download_quality_keywords">বিটরেট অডিও আকার kbps</string>
     <string name="same_as_streaming">স্ট্রিমিংয়ের মতোই</string>
+    <string name="output_as">আউটপুট যেভাবে দেখাবে</string>
+    <string name="output_as_icon">আইকন</string>
+    <string name="output_as_info">প্লেয়ারের নিচে: যেখানে গান বাজছে তার নাম, বা শুধু তার একটি ছোট আইকন (হেডফোন, স্পিকার, গাড়ি, TV বা ফোন)। কোনো Bluetooth ডিভাইস আসলে কী তা Android বলে না, তাই Prism তার নাম দেখে ঠিক করে। TalkBack তবুও নামটি পড়ে।</string>
+    <string name="output_as_keywords">আউটপুট ডিভাইস আইকন নাম Bluetooth ইয়ারবাড হেডফোন স্পিকার গাড়ি</string>
+    <string name="home_video_cards">হোমে মিউজিক ভিডিও</string>
+    <string name="video_cards_wide">চওড়া</string>
+    <string name="video_cards_square">বর্গাকার</string>
+    <string name="home_video_cards_info">চওড়ায় মিউজিক ভিডিওর ছবি যেমন আছে তেমনই দেখায়। বর্গাকারে মাঝের অংশ কেটে নেওয়া হয়, তাই এটি একটি গানের সমান জায়গা নেয়।</string>
+    <string name="home_video_cards_keywords">থাম্বনেইল আয়তক্ষেত্র বর্গাকার কার্ড ভিডিও কভার হোম</string>
+    <string name="canvas_moves_warm">ফোন উষ্ণ হলেও চলতে থাকবে</string>
+    <string name="canvas_moves_warm_info">বন্ধ থাকলে ফোন গরম হলে Canvas ও অ্যানিমেটেড কভার স্থির থাকে। চালু থাকলে চলতেই থাকে, এতে বেশি ব্যাটারি খরচ হয় এবং বেশি তাপ হয়। Android তাপ সংকটজনক বললে সেগুলো সবসময় স্থির থাকে।</string>
+    <string name="canvas_moves_warm_keywords">তাপ গরম উষ্ণ তাপমাত্রা Canvas অ্যানিমেটেড কভার স্থির</string>
 </resources>

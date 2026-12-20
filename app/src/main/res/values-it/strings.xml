@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Qualità audio per i nuovi download e i Download intelligenti. I brani già scaricati restano invariati.</string>
     <string name="download_quality_keywords">bitrate audio dimensione kbps</string>
     <string name="same_as_streaming">Come lo streaming</string>
+    <string name="output_as">Mostra l’uscita come</string>
+    <string name="output_as_icon">Icona</string>
+    <string name="output_as_info">Sotto il lettore: il nome del dispositivo su cui suona la musica, o solo una piccola icona (cuffie, altoparlante, auto, TV o telefono). Android non dice che cos’è un dispositivo Bluetooth, quindi Prism si basa sul suo nome. TalkBack continua a leggere il nome.</string>
+    <string name="output_as_keywords">dispositivo di uscita icona nome Bluetooth auricolari cuffie altoparlante auto</string>
+    <string name="home_video_cards">Video musicali nella Home</string>
+    <string name="video_cards_wide">Larghe</string>
+    <string name="video_cards_square">Quadrate</string>
+    <string name="home_video_cards_info">Larghe mostra l’immagine del video musicale così com’è. Quadrate la ritaglia al centro, così occupa lo stesso spazio di un brano.</string>
+    <string name="home_video_cards_keywords">miniature rettangolo quadrato schede video copertine home</string>
+    <string name="canvas_moves_warm">Continua a muovere con il telefono caldo</string>
+    <string name="canvas_moves_warm_info">Disattivato, Canvas e le copertine animate restano ferme quando il telefono si scalda. Attivato, continuano a muoversi, consumando più batteria e producendo più calore. Quando Android segnala un calore critico, restano sempre ferme.</string>
+    <string name="canvas_moves_warm_keywords">calore caldo tiepido temperatura Canvas copertina animata ferma</string>
 </resources>

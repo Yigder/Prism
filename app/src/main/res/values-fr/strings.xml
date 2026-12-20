@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Qualité audio pour les nouveaux téléchargements et les téléchargements intelligents. Les titres déjà téléchargés ne changent pas.</string>
     <string name="download_quality_keywords">débit audio taille kbps</string>
     <string name="same_as_streaming">Identique au streaming</string>
+    <string name="output_as">Afficher la sortie comme</string>
+    <string name="output_as_icon">Icône</string>
+    <string name="output_as_info">Sous le lecteur : le nom de l’appareil qui joue la musique, ou seulement une petite icône (casque, enceinte, voiture, TV ou téléphone). Android ne dit pas ce qu’est un appareil Bluetooth, alors Prism se fie à son nom. TalkBack lit toujours le nom.</string>
+    <string name="output_as_keywords">appareil de sortie icône nom Bluetooth écouteurs casque enceinte voiture</string>
+    <string name="home_video_cards">Clips sur l’accueil</string>
+    <string name="video_cards_wide">Larges</string>
+    <string name="video_cards_square">Carrées</string>
+    <string name="home_video_cards_info">Larges montre l’image du clip telle quelle. Carrées la recadre au centre, elle prend alors la même place qu’un titre.</string>
+    <string name="home_video_cards_keywords">miniatures rectangle carré cartes vidéo pochettes accueil</string>
+    <string name="canvas_moves_warm">Animer même si le téléphone est chaud</string>
+    <string name="canvas_moves_warm_info">Désactivé, Canvas et les pochettes animées restent immobiles quand le téléphone chauffe. Activé, ils continuent de bouger, ce qui consomme plus de batterie et dégage plus de chaleur. Quand Android indique une chaleur critique, ils restent toujours immobiles.</string>
+    <string name="canvas_moves_warm_keywords">chaleur chaud tiède température Canvas pochette animée immobile</string>
 </resources>

@@ -230,6 +230,8 @@ class PlayerPageTest {
         "canvas_spotify_first", "canvas_spotify_offered",
         // 1.8.8.5 (#550): Canvas moving in battery saver, in Canvas's sheet.
         "canvas_moves_in_saver",
+        // #779: and on a warm phone, in the same sheet.
+        "canvas_moves_warm",
         // 1.8.8.5 (#484): the screen kept on in the player, in Modes.
         "player_screen_on",
         // 1.8.8.5 (#596): Immersive's canvas source, in its sheet.
@@ -244,6 +246,8 @@ class PlayerPageTest {
         "canvas_edge_cover",
         // 1.9.0 (I302, #815): the blurred cover background drawn sharp, in the Layout group's Background rows.
         "player_cover_sharp",
+        // #846: the output's name or an icon, in the "What's on the player" sheet.
+        "output_icon",
     )
 
     /** Signed in to Spotify with the session sign-in (its mark in the connection's own file), or not. */
@@ -483,13 +487,13 @@ class PlayerPageTest {
         // Canvas's sheet with only Animated covers on: its switch (off) and, for the covers, "Move in battery saver" (#550).
         tap("Canvas")
         sheetOpen()
-        assertEquals(listOf("Loops from music videos", "Move in battery saver"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", "Move in battery saver", "Keep moving when the phone is warm"), sheetRows().keys.toList())
         assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue("Loops from music videos").config[SemanticsProperties.TestTag])
 
         // Canvas on: the loops' rows come, and "When a song has both" (both are on).
         tapInSheet("Loops from music videos")
         until("canvas on") { it.behavior.canvas.enabled && it.behavior.canvas.covers && it.behavior.canvas.useVideos }
-        assertEquals(listOf("Loops from music videos", "Use mobile data", "When a song has both", "Lighter loops", "Where it shows", "Canvas edge to edge", "Move in battery saver"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", "Use mobile data", "When a song has both", "Lighter loops", "Where it shows", "Canvas edge to edge", "Move in battery saver", "Keep moving when the phone is warm"), sheetRows().keys.toList())
         assertEquals("On the cover", sheetRows().getValue("Where it shows").config[SettingsRowValue])
         // Two choices, no Off: the two switches are what turn things off.
         val inWhere = androidx.compose.ui.test.hasAnyAncestor(SettingsTags.rowTypes.map { hasTestTag(it) }.reduce { a, b -> a or b } and hasAnyDescendant(hasText("Where it shows")))
@@ -554,12 +558,12 @@ class PlayerPageTest {
         tap("Canvas")
         sheetOpen()
         // Only Animated covers on (Prism as it comes): Canvas's switch, then Spotify's (off); no mobile-data row yet.
-        assertEquals(listOf("Loops from music videos", title, "Move in battery saver"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", title, "Move in battery saver", "Keep moving when the phone is warm"), sheetRows().keys.toList())
         assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue(title).config[SemanticsProperties.TestTag])
         assertFalse(stored.behavior.canvas.spotifyFirst)
         tapInSheet(title)
         until("spotify first on, the offer answered") { it.behavior.canvas.spotifyFirst && it.behavior.canvas.spotifyOffered }
-        assertEquals(listOf("Loops from music videos", title, "Use mobile data", "Move in battery saver"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", title, "Use mobile data", "Move in battery saver", "Keep moving when the phone is warm"), sheetRows().keys.toList())
         assertTrue(sheetRows().getValue(title).config[SettingsRowChanged])
         closeSheet()
         assertTrue("the Canvas row says something changed in its sheet", rows().getValue("Canvas").config[SettingsRowChanged])

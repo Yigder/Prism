@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Audiokwaliteit voor nieuwe downloads en Slimme downloads. Reeds gedownloade nummers blijven zoals ze zijn.</string>
     <string name="download_quality_keywords">bitrate audio grootte kbps</string>
     <string name="same_as_streaming">Zelfde als streamen</string>
+    <string name="output_as">Uitvoer tonen als</string>
+    <string name="output_as_icon">Pictogram</string>
+    <string name="output_as_info">Onder de speler: de naam van waar de muziek op speelt, of alleen een klein pictogram ervan (koptelefoon, speaker, auto, tv of telefoon). Android zegt niet wat een Bluetooth-apparaat is, dus Prism gaat op de naam af. TalkBack leest de naam nog steeds voor.</string>
+    <string name="output_as_keywords">uitvoerapparaat pictogram naam Bluetooth oordopjes koptelefoon speaker auto</string>
+    <string name="home_video_cards">Muziekvideo\'s op Home</string>
+    <string name="video_cards_wide">Breed</string>
+    <string name="video_cards_square">Vierkant</string>
+    <string name="home_video_cards_info">Breed toont het beeld van een muziekvideo zoals het is. Vierkant snijdt het bij tot het midden, zodat het evenveel ruimte inneemt als een nummer.</string>
+    <string name="home_video_cards_keywords">miniaturen rechthoek vierkant kaarten video covers home</string>
+    <string name="canvas_moves_warm">Blijven bewegen als de telefoon warm is</string>
+    <string name="canvas_moves_warm_info">Uit: Canvas en geanimeerde covers blijven stilstaan als de telefoon heet wordt. Aan: ze blijven bewegen, wat meer batterij kost en meer warmte geeft. Als Android de hitte kritiek noemt, staan ze altijd stil.</string>
+    <string name="canvas_moves_warm_keywords">hitte heet warm temperatuur Canvas geanimeerde cover stilstaan</string>
 </resources>

@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">Kualiti audio untuk muat turun baharu dan Muat Turun Pintar. Lagu yang sudah dimuat turun kekal seperti sedia ada.</string>
     <string name="download_quality_keywords">kadar bit audio saiz kbps</string>
     <string name="same_as_streaming">Sama seperti penstriman</string>
+    <string name="output_as">Tunjukkan output sebagai</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">Di bawah pemain: nama peranti yang memainkan muzik, atau hanya ikon kecilnya (fon kepala, pembesar suara, kereta, TV atau telefon). Android tidak memberitahu jenis sesebuah peranti Bluetooth, jadi Prism meneka daripada namanya. TalkBack masih membacakan nama itu.</string>
+    <string name="output_as_keywords">peranti output ikon nama Bluetooth fon telinga fon kepala pembesar suara kereta</string>
+    <string name="home_video_cards">Video muzik di Laman Utama</string>
+    <string name="video_cards_wide">Lebar</string>
+    <string name="video_cards_square">Segi empat sama</string>
+    <string name="home_video_cards_info">Lebar memaparkan gambar video muzik seperti asalnya. Segi empat sama memangkasnya ke bahagian tengah, jadi ruangnya sama seperti sebuah lagu.</string>
+    <string name="home_video_cards_keywords">imej kecil segi empat tepat kad video kulit laman utama</string>
+    <string name="canvas_moves_warm">Terus bergerak apabila telefon suam</string>
+    <string name="canvas_moves_warm_info">Dimatikan, Canvas dan kulit beranimasi kekal pegun apabila telefon menjadi panas. Dihidupkan, ia terus bergerak, yang menggunakan lebih banyak bateri dan menghasilkan lebih banyak haba. Apabila Android menyatakan haba itu kritikal, ia sentiasa pegun.</string>
+    <string name="canvas_moves_warm_keywords">haba panas suam suhu Canvas kulit beranimasi pegun</string>
 </resources>

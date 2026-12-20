@@ -1325,9 +1325,18 @@ fun OutputCaption() {
     val profile by c.account.profile.collectAsState()
     val phoneName = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
     var current by remember { mutableStateOf(currentOutput(context, preferred)) }
+    // #846: with the icon picked, whether this is a car too (asked only then).
+    val iconOnly = settings.view.outputIcon
+    var inCar by remember { mutableStateOf(false) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(preferred, lifecycle) {
-        lifecycle.tickWhileShown(1500) { current = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { currentOutput(context, preferred) } }
+    LaunchedEffect(preferred, lifecycle, iconOnly) {
+        lifecycle.tickWhileShown(1500) {
+            val (out, car) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                currentOutput(context, preferred) to (iconOnly && com.prism.music.playback.CarState.isInCar(context))
+            }
+            current = out
+            inCar = car
+        }
     }
     var picking by remember { mutableStateOf(false) }
     val castState by c.cast.state.collectAsState()
@@ -1348,10 +1357,19 @@ fun OutputCaption() {
         if (away) Icon(PrismIcons.Cast, null, Modifier.size(14.dp), tint = Color.White)
         else Box(Modifier.size(6.dp).clip(CircleShape).background(com.prism.music.ui.theme.PrismTokens.spectrumRing()))
         Spacer(Modifier.width(7.dp))
-        Text(
-            castLabel ?: current?.let { outputLabel(it, phoneName) } ?: phoneName,
+        val name = castLabel ?: current?.let { outputLabel(it, phoneName) } ?: phoneName
+        val ink = Color.White.copy(alpha = if (away) 0.95f else 0.62f)
+        val casting = (castState as? com.prism.music.connect.CastState.Casting)?.renderer
+            ?: (castState as? com.prism.music.connect.CastState.Connecting)?.renderer
+        if (iconOnly) OutputKindIcon(
+            casting?.let { outputKindOf(it) }
+                ?: current?.let { outputKindOf(it.type, it.productName?.toString(), inCar) }
+                ?: outputKindOf(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, null, inCar),
+            name, ink,
+        ) else Text(
+            name,
             style = MaterialTheme.typography.labelMedium,
-            color = Color.White.copy(alpha = if (away) 0.95f else 0.62f),
+            color = ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,

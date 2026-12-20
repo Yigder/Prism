@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">新下載與智慧下載的音訊品質。已下載的歌曲維持不變。</string>
     <string name="download_quality_keywords">位元率 音質 大小 kbps</string>
     <string name="same_as_streaming">與串流播放相同</string>
+    <string name="output_as">輸出裝置顯示為</string>
+    <string name="output_as_icon">圖示</string>
+    <string name="output_as_info">播放器下方：顯示正在播放音樂的裝置名稱，或只顯示一個小圖示（耳機、喇叭、汽車、電視或手機）。Android 不會說明藍牙裝置是什麼，因此 Prism 依名稱判斷。TalkBack 仍會讀出名稱。</string>
+    <string name="output_as_keywords">輸出裝置 圖示 名稱 藍牙 耳塞 耳機 喇叭 汽車</string>
+    <string name="home_video_cards">首頁上的音樂影片</string>
+    <string name="video_cards_wide">寬版</string>
+    <string name="video_cards_square">方形</string>
+    <string name="home_video_cards_info">寬版照原樣顯示音樂影片的畫面。方形則裁切中間部分，佔用與歌曲相同的空間。</string>
+    <string name="home_video_cards_keywords">縮圖 長方形 正方形 卡片 影片 封面 首頁</string>
+    <string name="canvas_moves_warm">手機發熱時繼續動</string>
+    <string name="canvas_moves_warm_info">關閉時，手機發熱後 Canvas 和動態封面會保持靜止。開啟時它們會繼續動，這會更耗電、產生更多熱量。當 Android 回報溫度達到危急程度時，它們一律保持靜止。</string>
+    <string name="canvas_moves_warm_keywords">發熱 熱 溫度 Canvas 動態封面 靜止</string>
 </resources>

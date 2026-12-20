@@ -120,6 +120,7 @@ Player	bleed_roomy	B	look	Smaller controls over full picture	Left-half cover fil
 Player	queue_lengths	A	look	Song lengths in queue	
 Player	queue_played_moves	A	look	Drag already played songs	
 Player	queue_tidy	B	look	No remove buttons in queue	Show remove on hover / right-click only
+Player	output_icon	D	look	Output device as an icon	1.9.1 (#846): not on Windows yet
 Player	scroll_shows_controls	B		Scrolling up brings controls back	Goes with auto-hiding controls
 Player	crossfade_mark	D	look	Crossfade mark on progress bar	Mix
 Player	blend_covers	D	look	Covers dissolve during crossfade	Mix
@@ -148,6 +149,7 @@ Player	canvas_videos_cellular	C		Video loops on mobile data
 Player	canvas_spotify_first	A		Spotify's canvas first	Canvas sheet, while signed in with the Spotify session (desktop/picture)
 Player	canvas_spotify_offered	X		Spotify canvas offer answered	
 Player	canvas_moves_in_saver	D		Canvas moves in battery saver	Canvas
+Player	canvas_moves_warm	C		Canvas moves on a warm phone	Windows has no such heat level
 Player	canvas_immersive_source	D		Canvas source in immersive	Canvas
 Player	canvas_brightness	A	look	Canvas brightness	Canvas sheet (desktop/picture)
 Player	lock_screen_player_look	C	look	Lock screen copies player look	
@@ -240,6 +242,7 @@ Home & library	library_tiles	A		Library's top tiles
 Home & library	library_playlists_first	A		Playlists first	
 Home & library	playlist_hero_cover	B	look	Full-width playlist picture	Wide page banner
 Home & library	list_rows	A	look	Plain, lined or alternating rows	
+Home & library	home_square_videos	D	look	Square music video cards on Home	1.9.1 (#804): not on Windows yet
 Home & library	recent_shows	A		Recently played: songs or albums	
 Home & library	quick_picks_source	A		Prism's or YouTube's Quick picks	
 Home & library	speed_dial_yours_first	A		Your plays first in Speed dial	

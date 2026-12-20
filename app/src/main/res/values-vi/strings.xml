@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">Chất lượng âm thanh cho các bản tải mới và Tải xuống thông minh. Các bài đã tải sẵn vẫn giữ nguyên.</string>
     <string name="download_quality_keywords">bitrate âm thanh dung lượng kbps</string>
     <string name="same_as_streaming">Giống khi phát trực tuyến</string>
+    <string name="output_as">Hiển thị thiết bị phát dạng</string>
+    <string name="output_as_icon">Biểu tượng</string>
+    <string name="output_as_info">Dưới trình phát: tên thiết bị đang phát nhạc, hoặc chỉ một biểu tượng nhỏ của nó (tai nghe, loa, ô tô, TV hay điện thoại). Android không cho biết thiết bị Bluetooth là loại gì, nên Prism dựa vào tên. TalkBack vẫn đọc tên.</string>
+    <string name="output_as_keywords">thiết bị phát biểu tượng tên Bluetooth tai nghe loa ô tô</string>
+    <string name="home_video_cards">Video nhạc ở Trang chủ</string>
+    <string name="video_cards_wide">Rộng</string>
+    <string name="video_cards_square">Vuông</string>
+    <string name="home_video_cards_info">Rộng hiển thị nguyên ảnh của video nhạc. Vuông cắt lấy phần giữa, nên chiếm chỗ bằng một bài hát.</string>
+    <string name="home_video_cards_keywords">hình thu nhỏ chữ nhật vuông thẻ video ảnh bìa trang chủ</string>
+    <string name="canvas_moves_warm">Vẫn chuyển động khi điện thoại ấm</string>
+    <string name="canvas_moves_warm_info">Tắt: Canvas và ảnh bìa động đứng yên khi điện thoại nóng lên. Bật: chúng vẫn chuyển động, tốn pin hơn và sinh nhiệt nhiều hơn. Khi Android báo nhiệt độ ở mức nghiêm trọng, chúng luôn đứng yên.</string>
+    <string name="canvas_moves_warm_keywords">nhiệt nóng ấm nhiệt độ Canvas ảnh bìa động đứng yên</string>
 </resources>

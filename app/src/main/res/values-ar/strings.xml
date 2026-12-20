@@ -6661,4 +6661,16 @@
     <string name="download_quality_info">جودة الصوت للتنزيلات الجديدة والتنزيلات الذكية. الأغاني المنزلة سابقًا تبقى كما هي.</string>
     <string name="download_quality_keywords">معدل البت صوت حجم kbps</string>
     <string name="same_as_streaming">مثل البث</string>
+    <string name="output_as">إظهار جهاز الإخراج كـ</string>
+    <string name="output_as_icon">أيقونة</string>
+    <string name="output_as_info">أسفل المشغّل: اسم ما تُشغَّل عليه الموسيقى، أو أيقونة صغيرة له فقط (سماعات رأس أو مكبر صوت أو سيارة أو تلفزيون أو هاتف). لا يذكر Android ما هو جهاز Bluetooth، لذا يعتمد Prism على اسمه. يظل TalkBack يقرأ الاسم.</string>
+    <string name="output_as_keywords">جهاز الإخراج أيقونة اسم Bluetooth سماعات أذن مكبر صوت سيارة</string>
+    <string name="home_video_cards">فيديوهات الموسيقى في الصفحة الرئيسية</string>
+    <string name="video_cards_wide">عريضة</string>
+    <string name="video_cards_square">مربعة</string>
+    <string name="home_video_cards_info">العريضة تعرض صورة فيديو الموسيقى كما هي. المربعة تقصّها إلى وسطها، فتأخذ المساحة نفسها التي تأخذها الأغنية.</string>
+    <string name="home_video_cards_keywords">صور مصغرة مستطيل مربع بطاقات فيديو أغلفة الرئيسية</string>
+    <string name="canvas_moves_warm">استمرار الحركة عندما يكون الهاتف دافئًا</string>
+    <string name="canvas_moves_warm_info">عند الإيقاف، يثبت Canvas والأغلفة المتحركة عندما يسخن الهاتف. عند التشغيل، تواصل الحركة، مما يستهلك بطارية أكثر ويولّد حرارة أكبر. عندما يقول Android إن الحرارة حرجة، تثبت دائمًا.</string>
+    <string name="canvas_moves_warm_keywords">حرارة ساخن دافئ Canvas غلاف متحرك تثبيت توقف</string>
 </resources>

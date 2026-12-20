@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Calitatea audio pentru descărcările noi și Descărcările inteligente. Melodiile deja descărcate rămân neschimbate.</string>
     <string name="download_quality_keywords">bitrate audio dimensiune kbps</string>
     <string name="same_as_streaming">La fel ca redarea</string>
+    <string name="output_as">Afișează ieșirea ca</string>
+    <string name="output_as_icon">Pictogramă</string>
+    <string name="output_as_info">Sub player: numele dispozitivului pe care se aude muzica sau doar o pictogramă mică (căști, difuzor, mașină, TV sau telefon). Android nu spune ce este un dispozitiv Bluetooth, așa că Prism se ghidează după nume. TalkBack citește în continuare numele.</string>
+    <string name="output_as_keywords">dispozitiv de ieșire pictogramă nume Bluetooth căști difuzor mașină</string>
+    <string name="home_video_cards">Videoclipuri muzicale pe Acasă</string>
+    <string name="video_cards_wide">Late</string>
+    <string name="video_cards_square">Pătrate</string>
+    <string name="home_video_cards_info">Late arată imaginea videoclipului așa cum este. Pătrate o decupează la mijloc, așa că ocupă cât o melodie.</string>
+    <string name="home_video_cards_keywords">miniaturi dreptunghi pătrat carduri video coperte acasă</string>
+    <string name="canvas_moves_warm">Mișcare și când telefonul e cald</string>
+    <string name="canvas_moves_warm_info">Oprit, Canvas și copertele animate stau nemișcate când telefonul se încinge. Pornit, se mișcă mai departe, ceea ce consumă mai multă baterie și produce mai multă căldură. Când Android spune că temperatura e critică, stau mereu nemișcate.</string>
+    <string name="canvas_moves_warm_keywords">căldură fierbinte cald temperatură Canvas copertă animată nemișcată</string>
 </resources>

@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Ποιότητα ήχου για νέες λήψεις και Έξυπνες λήψεις. Τα τραγούδια που έχουν ήδη ληφθεί παραμένουν ως έχουν.</string>
     <string name="download_quality_keywords">ρυθμός bit ήχος μέγεθος kbps</string>
     <string name="same_as_streaming">Ίδια με τη ροή</string>
+    <string name="output_as">Εμφάνιση εξόδου ως</string>
+    <string name="output_as_icon">Εικονίδιο</string>
+    <string name="output_as_info">Κάτω από το πρόγραμμα αναπαραγωγής: το όνομα της συσκευής όπου παίζει η μουσική ή μόνο ένα μικρό εικονίδιό της (ακουστικά, ηχείο, αυτοκίνητο, TV ή τηλέφωνο). Το Android δεν λέει τι είναι μια συσκευή Bluetooth, οπότε το Prism βασίζεται στο όνομά της. Το TalkBack διαβάζει ακόμα το όνομα.</string>
+    <string name="output_as_keywords">συσκευή εξόδου εικονίδιο όνομα Bluetooth ακουστικά ηχείο αυτοκίνητο</string>
+    <string name="home_video_cards">Μουσικά βίντεο στην Αρχική</string>
+    <string name="video_cards_wide">Πλατιές</string>
+    <string name="video_cards_square">Τετράγωνες</string>
+    <string name="home_video_cards_info">Οι πλατιές δείχνουν την εικόνα του μουσικού βίντεο όπως είναι. Οι τετράγωνες κρατούν το κέντρο της, ώστε να πιάνει όσο χώρο πιάνει ένα τραγούδι.</string>
+    <string name="home_video_cards_keywords">μικρογραφίες ορθογώνιο τετράγωνο κάρτες βίντεο εξώφυλλα αρχική</string>
+    <string name="canvas_moves_warm">Να κινούνται όταν το τηλέφωνο είναι ζεστό</string>
+    <string name="canvas_moves_warm_info">Όταν είναι ανενεργό, το Canvas και τα κινούμενα εξώφυλλα μένουν ακίνητα όταν το τηλέφωνο ζεσταίνεται. Όταν είναι ενεργό, συνεχίζουν να κινούνται, κάτι που καταναλώνει περισσότερη μπαταρία και βγάζει περισσότερη θερμότητα. Όταν το Android λέει ότι η θερμοκρασία είναι κρίσιμη, μένουν πάντα ακίνητα.</string>
+    <string name="canvas_moves_warm_keywords">θερμότητα ζεστό θερμοκρασία Canvas κινούμενο εξώφυλλο ακίνητο</string>
 </resources>
