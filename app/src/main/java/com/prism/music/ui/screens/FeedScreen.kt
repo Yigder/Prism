@@ -245,16 +245,21 @@ fun FeedScreen() {
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("feed")) {
         when {
-            cards.isNotEmpty() -> FeedPager(cards.size, key = { cards[it].song.id }, onSettled = model::show) { page ->
-                val card = cards[page]
-                FeedCardView(
-                    card.song, paused = paused, failed = card.song.id in failed, liked = card.song.id in liked, plain = plain,
-                    onTap = model::togglePause,
-                    onLike = { model.like(card.song) },
-                    onAdd = { picking = card.song },
-                    onNotForMe = { model.notForMe(card.song) },
-                    onWhole = { model.playWhole(card.song); nav.back() },
-                )
+            cards.isNotEmpty() -> {
+                // #878: one list for the pager's count, keys and cards. Reading [cards] inside the lambdas gives the new,
+                // shorter list after "Not for me" while the pager still has the old count.
+                val shown = cards
+                FeedPager(shown.size, key = { shown.getOrNull(it)?.song?.id ?: it }, onSettled = model::show) { page ->
+                    val card = shown.getOrNull(page) ?: return@FeedPager
+                    FeedCardView(
+                        card.song, paused = paused, failed = card.song.id in failed, liked = card.song.id in liked, plain = plain,
+                        onTap = model::togglePause,
+                        onLike = { model.like(card.song) },
+                        onAdd = { picking = card.song },
+                        onNotForMe = { model.notForMe(card.song) },
+                        onWhole = { model.playWhole(card.song); nav.back() },
+                    )
+                }
             }
             loading == FeedModel.Loading.LOADING -> LoadingState(Modifier.align(Alignment.Center))
             else -> Text(
