@@ -125,6 +125,10 @@ data class PlayerState(
      * output reopening: those are the same listen, as on the phone (a new play there is a media item transition).
      */
     val playKey: Long = 0,
+    /** Goes up each time a new queue takes over ([PlayerController.playQueue] and its like), as it does: not while the one before fades out. */
+    val queueKey: Long = 0,
+    /** Goes up each time the listener picks a song of the queue (a click, Next, Previous); not when songs follow by themselves. */
+    val pickKey: Long = 0,
     /** A song that won't play is waiting to be skipped: nothing is heard meanwhile. */
     val skipping: Boolean = false,
     /** How fast the song plays (Settings → Playback's speed; the episode speed for episodes; 1 for live): the lyric clock runs at it. */

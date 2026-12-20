@@ -293,7 +293,7 @@ class DesktopTogether(
 
     @Synchronized private fun stopHosting(reason: String) {
         val bye = Msg.Bye(reason)
-        val leaving = synchronized(guard) { guests.toList().also { guests.clear() } }
+        val leaving = synchronized(guard) { guests.toMutableList().also { guests.clear() } } // (not toList(): the only guest may leave at this moment)
         // Said and closed now, not later: the app may be closing.
         leaving.forEach { runCatching { it.link.send(bye) }; it.link.close() }
         runCatching { ad?.close() }

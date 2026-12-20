@@ -92,7 +92,10 @@ data class LiveTimes(
     val answerMs: Long = 5_000,
     /** The buttons' session stays open this long after the last one (no new handshake for each). */
     val lineMs: Long = 15_000,
-    /** At least this long from one watch's answer to the next watch: about four a second while a volume is dragged there. */
+    /**
+     * At least this long from one watch's answer to the next watch: about four a second while a volume is dragged there.
+     * The answering side keeps to it too, whoever asks.
+     */
     val gapMs: Long = 250,
     /** Still shown this long after its session broke, while it's tried again. */
     val graceMs: Long = 5_000,
@@ -183,6 +186,8 @@ class LiveLink(
                     if (local.playing.value) playsAgain()
                 }
             }
+            // One that isn't paired any more has nothing to be told here.
+            launch { pairings.peers.collect { listOf(watchers, paces).forEach { m -> m.keys.removeIf { pairings.keyFor(it) == null } } } }
             launch { shown.debounce { if (it) 0L else times.hideMs }.collect { showing.value = it } }
             combine(on, showing, pairings.peers, pairings.suspended) { wanted, seen, paired, held ->
                 if (wanted && seen) paired.map { it.id }.filter { it !in held }.toSet() else emptySet()
@@ -514,9 +519,12 @@ class LiveLink(
     override suspend fun playHere(): LiveResult {
         val id = _state.value.now?.device?.id ?: return LiveResult.Failed(LiveWhy.NOTHING_SHOWN)
         // While this is on, nothing is given away from here either: two Play heres at once would stop both.
-        if (!taking.compareAndSet(false, true)) return LiveResult.Failed(LiveWhy.BUSY)
-        // Nor does what was handed over before it count any more: the music is this device's again.
-        given.clear()
+        synchronized(given) {
+            if (!taking.compareAndSet(false, true)) return LiveResult.Failed(LiveWhy.BUSY)
+            // Nor does what was handed over before it count any more, or was read to be: the music is this device's again.
+            takes++
+            given.clear()
+        }
         return scope.async(Dispatchers.IO) {
             try { take(peer(id)) } finally { taking.set(false); settle() }
         }.await()
@@ -553,11 +561,11 @@ class LiveLink(
     /**
      * Tells [p] that the queue given under [id] plays here now: true once it has stopped, false when it surely hasn't.
      *
-     * Null is what's left uncertain: it was sent and no answer came, so it stopped (only its answer was lost) or never
-     * heard of it, and it can't be reached now to be asked. Then it plays on here: the listener asked for it here, and
-     * the worst of it is music in two places, shown as "also playing" once the other is back. Stepping aside could leave
-     * both silent, as could one still on its way: so none is sent that can't be answered in time, and every one sent is
-     * waited for.
+     * Null is what's left uncertain: it was sent and no answer came (or it failed halfway), so it stopped, is stopping, or
+     * never heard of it. Asking whether it plays wouldn't tell: a phone fades out first, and counts as playing until it's
+     * silent. Then it plays on here: the listener asked for it here, and the worst of it is music in two places, shown as
+     * "also playing". Stepping aside could leave both silent, as could one still on its way: so none is sent that can't be
+     * answered in time, and every one sent is waited for.
      */
     private suspend fun tell(p: Peer, id: String): Boolean? {
         val until = clock() + times.tellMs
@@ -571,12 +579,9 @@ class LiveLink(
             val late = clock() + times.againMs.first() >= until
             // Sure when none went unanswered: a no (not a failure halfway), or not one could be sent in all that time.
             if (lost == 0 && (if (say != null) say.no != LiveWire.FAILED else late)) return false
-            if (say != null || late) break
+            if (say != null || late) return null
             delay(times.againMs.first())
         }
-        // It may be there all the same: is it playing?
-        val look = ask(p, LiveWire.Ask(LiveWire.WATCH)) ?: return null
-        return if (look.no != null) null else look.now?.playing != true
     }
 
     private fun newId(): String = com.prism.music.connect.LinkKeys.hex(com.prism.music.connect.LinkKeys.nonce())
@@ -616,8 +621,15 @@ class LiveLink(
     /** When each device last watched here ([playsAgain] tells them). */
     private val watchers = ConcurrentHashMap<String, Long>()
 
+    /** From when each device's next watch is looked at: [LiveTimes.gapMs] after the last one, and after its answer. */
+    private val paces = ConcurrentHashMap<String, Long>()
+
     private suspend fun hold(device: String, since: Long): LiveWire.Say {
-        watchers[device] = clock()
+        // A Prism waits that long by itself ([watch]); one that doesn't, or asks on two sessions, can't keep the player busy.
+        val asked = clock()
+        val from = paces.compute(device) { _, next -> maxOf(next ?: asked, asked) + times.gapMs }!! - times.gapMs
+        if (from > asked) delay(from - asked)
+        if (pairings.keyFor(device) != null) watchers[device] = clock()
         var noNews = since == 0L
         val over = CompletableDeferred<Unit>()
         // A newer watch ends an older one: that one's session was dropped over there, and its place is wanted.
@@ -632,6 +644,7 @@ class LiveLink(
         }
         if (!on.value) return LiveWire.Say(no = LiveWire.OFF)
         val say = look(telling = true)
+        paces.merge(device, clock() + times.gapMs, ::maxOf)
         // Read after the hold is let go: what starts from now on is told by [playsAgain].
         return say.copy(idle = noNews && !showing.value && !local.playing.value && say.now?.playing != true)
     }
@@ -701,15 +714,19 @@ class LiveLink(
     /** The queue last handed to each device, until it says it plays there. */
     private val given = ConcurrentHashMap<String, Pair<String, Long>>()
 
+    /** How many Play heres there have been on this device (with [given]'s lock). */
+    private var takes = 0L
+
     private suspend fun give(device: String, id: String): LiveWire.Say {
-        if (taking.get()) return LiveWire.Say(no = LiveWire.BUSY)
+        val before = synchronized(given) { if (taking.get()) return LiveWire.Say(no = LiveWire.BUSY) else takes }
         val s = withContext(Dispatchers.IO) { handoff.snapshot() } ?: return LiveWire.Say(no = LiveWire.GONE)
         // Only what can play there goes, as with a handoff: files stay, names and all.
         val clean = s.cleaned() ?: return LiveWire.Say(no = LiveWire.STAYS)
-        val mine = id to clock()
-        given[device] = mine
-        // A Play here begun here meanwhile: this one is from before it.
-        if (taking.get()) { given.remove(device, mine); return LiveWire.Say(no = LiveWire.BUSY) }
+        synchronized(given) {
+            // A Play here begun here meanwhile, over already or not: this queue is from before it.
+            if (takes != before) return LiveWire.Say(no = LiveWire.BUSY)
+            given[device] = id to clock()
+        }
         return LiveWire.Say(snapshot = clean.copy(left = s.leftOut(clean)))
     }
 
