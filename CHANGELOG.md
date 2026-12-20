@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixes
 
+- **Songs YouTube doesn't play where you are (signed in):** Prism moves on to the next song at once, instead of loading for about half a minute.
 - **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).

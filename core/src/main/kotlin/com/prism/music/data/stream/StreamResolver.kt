@@ -377,7 +377,8 @@ data class ResolvedStream(
     val heldBack: com.prism.music.data.prefs.AudioQuality? = null,
 )
 
-class StreamException(message: String, cause: Throwable? = null) : Exception(message, cause)
+/** [refused]: YouTube won't play it to this account any way it was asked ([RefusedSongs]): asking again at once gets the same. */
+class StreamException(message: String, cause: Throwable? = null, val refused: Boolean = false) : Exception(message, cause)
 
 /**
  * The stream of [songId] (a song's id, or its music video's) couldn't be looked up. It says which: the player reports a
@@ -860,7 +861,7 @@ class StreamResolver(
         if (videoId.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
         val video = forVideo || videoLeg
         cache[videoId]?.let { if (System.currentTimeMillis() < it.expiresAtMs) return it.takenBy(videoId, video) }
-        refusedSongs.reasonFor(videoId, account())?.let { throw StreamException(it) }
+        refusedSongs.reasonFor(videoId, account())?.let { throw StreamException(it, refused = true) }
         val mine = CompletableFuture<Formats>()
         val running = inflight.putIfAbsent(videoId, mine)
         // #558 ([afresh]): a song whose joined lookup was a music video's that found no way left asks on its own, joining
@@ -895,8 +896,10 @@ class StreamResolver(
             cache[videoId] = f
             mine.complete(f)
             return f
-        } catch (e: Throwable) {
-            if (refusedNow.remove(videoId)) e.message?.let { refusedSongs.note(videoId, it, account()) }
+        } catch (t: Throwable) {
+            val why = if (refusedNow.remove(videoId)) t.message else null
+            why?.let { refusedSongs.note(videoId, it, account()) }
+            val e = if (why != null && t is StreamException) StreamException(why, t, refused = true) else t
             mine.completeExceptionally(e)
             throw e
         } finally {
@@ -1097,6 +1100,8 @@ class StreamResolver(
                 signedIn -> try {
                     signedInFormats(videoId).also { if (restricted) needsAccount += videoId }
                 } catch (signed: StreamException) {
+                    // The signed-out try only failed on its way there: the next one may play it, so this is no refusal yet.
+                    if (e is java.io.IOException) refusedNow -= videoId
                     CoreLog.w("StreamResolver", "Signed-in playback of $videoId failed too: ${signed.message}")
                     throw if (restricted) signed else StreamException(why, e)
                 }
@@ -1334,8 +1339,10 @@ class StreamResolver(
         var reason: String? = null
         // A live answer without an HLS manifest is kept only until a client gives one ([liveManifest] fills it in).
         var liveWithoutHls: Formats? = null
-        // Each client said UNPLAYABLE (not a failed request, nor an answer another moment could change).
+        // Each client said UNPLAYABLE (not a failed request, nor an answer another moment could change). The embedded
+        // player says ERROR for the same "not available" (I419): that counts beside another's UNPLAYABLE, never alone.
         var allRefused = true
+        var unplayable = false
         var firstWithLinks: Formats? = null
         if (player == null) answers?.add("no player JS, so no signature timestamp")
         for (client in order) {
@@ -1356,7 +1363,7 @@ class StreamResolver(
                 continue
             }
             val status = res.str("playabilityStatus", "status")
-            if (status != "UNPLAYABLE") allRefused = false
+            if (status == "UNPLAYABLE") unplayable = true else if (status != "ERROR") allRefused = false
             if (status != "OK") {
                 reason = res.str("playabilityStatus", "reason") ?: reason
                 noteClient(videoId, client, "$status (${res.str("playabilityStatus", "reason")})")
@@ -1382,7 +1389,7 @@ class StreamResolver(
         }
         firstWithLinks?.let { return it }
         liveWithoutHls?.let { return it }
-        if (allRefused && song) refusedNow += videoId
+        if (allRefused && unplayable && song) refusedNow += videoId
         throw StreamException(reason ?: CoreStrings.text(CoreText.COULDN_T_LOAD_THIS_TRACK))
     }
 
