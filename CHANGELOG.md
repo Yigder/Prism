@@ -9,6 +9,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
+- **Queue:** going back with Previous puts the songs you added back under Next in queue, so the next one you add goes after them (#699).
+- **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
+- **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
 - **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
