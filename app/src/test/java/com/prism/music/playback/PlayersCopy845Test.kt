@@ -11,9 +11,11 @@ import androidx.test.core.app.ApplicationProvider
 import com.prism.music.PrismApp
 import com.prism.music.TestHooks
 import com.prism.music.data.innertube.InnerTube
+import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.AudioQuality
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.jsonObject
@@ -24,6 +26,7 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.buffer
+import org.junit.After
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -31,7 +34,9 @@ import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.android.controller.ServiceController
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowLog
 import java.nio.ByteBuffer
@@ -60,9 +65,39 @@ class PlayersCopy845Test {
         }
     }
 
+    private var service: ServiceController<PlaybackService>? = null
+
     @Before fun fresh() {
         fetched.clear(); asked.clear()
         ShadowLog.clear()
+    }
+
+    @After fun tearDown() {
+        service?.let { runCatching { it.destroy() } }
+        service = null
+        PlaybackServices.running = null
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    /** [ms] of real time (the scans and saves run on their own threads), the main thread kept going. */
+    private fun real(ms: Long, until: () -> Boolean = { false }) {
+        val end = System.nanoTime() + ms * 1_000_000
+        while (System.nanoTime() < end && !until()) {
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20))
+            Thread.sleep(20)
+        }
+    }
+
+    private val saves = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
+
+    private fun scannedFromPlayers(id: String) = ShadowLog.getLogsForTag("PrismMix").any { "from the player's own copy" in it.msg && id in it.msg }
+
+    /** Bytes that still came for [id] over [ms] once [grace] has passed: what was fetched after something stopped it. */
+    private fun cameAfter(id: String, grace: Long = 1_500, ms: Long = 2_500): Long {
+        real(grace)
+        val at = bytesOf(id)
+        real(ms)
+        return bytesOf(id) - at
     }
 
     private fun wifiAtLow() {
@@ -172,6 +207,92 @@ class PlayersCopy845Test {
         assertEquals("${asked[id]}", SONG.size.toLong(), bytesOf(id))
     }
 
+    /**
+     * Second read, 1: the next song's wait for the player's copy held up the playing song's own scan behind it (up to
+     * 20 minutes), so Crossfade had no ending for the playing song. Each waits on its own now.
+     */
+    @Test(timeout = 180_000) fun theNextSongsWaitDoesntHoldUpThePlayingSongsScan() {
+        wifiAtLow()
+        c.settings.setMix(true)
+        pass(10_000) { c.settings.current.mix.on }
+        assertTrue(c.settings.current.mix.on)
+        val now = "p845play"
+        // The playing song is still loading when the scans line up; the next song's copy never comes whole here.
+        val player = playerReadsAhead(now, 100_000)
+        val before = MixTempo.playersCopyWaitMs
+        MixTempo.playersCopyWaitMs = 90_000
+        try {
+            service = Robolectric.buildService(PlaybackService::class.java).create()
+            shadowOf(Looper.getMainLooper()).idle()
+            val s = service!!.get()
+            s.player.setMediaItems(listOf(Song(now, "Now", durationSec = 75), Song("p845wait", "Next", durationSec = 75)).map { it.toMediaItem() })
+            shadowOf(Looper.getMainLooper()).idle()
+            s.scanAhead(s.player.currentMediaItem, s.player.getMediaItemAt(1))
+            // The scans start once the song is under way (at most a minute of the player's time) and wait for the copies.
+            pass(120_000)
+            real(3_000)
+            assertTrue("not whole yet", !c.availableOffline(now))
+            player.toTheEnd()
+            // Its own wait looks every second; behind the next song's it would be the whole 90 s.
+            real(20_000) { scannedFromPlayers(now) }
+            assertTrue("the playing song was scanned while the next one waited: ${ShadowLog.getLogsForTag("PrismMix").map { it.msg }}", scannedFromPlayers(now))
+        } finally { MixTempo.playersCopyWaitMs = before }
+    }
+
+    /**
+     * Second read, 2: a stream whose length isn't given (no clen, no Content-Length) counts as whole once the player has
+     * read it to its end: the cache learns the length there, so its scan doesn't wait out the 20 minutes.
+     */
+    @Test(timeout = 120_000) fun aStreamOfUnknownLengthReadToItsEndIsScannedFromThePlayersCopy() {
+        wifiAtLow()
+        val id = "p845nolen"
+        assertTrue("the fake gives no length", c.streams.resolve(id).contentLength <= 0)
+        val before = MixTempo.playersCopyWaitMs
+        MixTempo.playersCopyWaitMs = 15_000
+        try {
+            val player = playerReadsAhead(id, 100_000)
+            runBlocking(Dispatchers.IO) {
+                val job = async { c.mixTempo.measure(id, network = true, peak = true, upNext = true) }
+                withTimeoutOrNull(2_000) { job.join() }
+                player.toTheEnd()
+                withTimeoutOrNull(12_000) { job.join() }
+            }
+        } finally { MixTempo.playersCopyWaitMs = before }
+        assertTrue("whole once read to its end", c.availableOffline(id))
+        assertTrue("scanned from it: ${ShadowLog.getLogsForTag("PrismMix").map { it.msg }}", scannedFromPlayers(id))
+        assertEquals(SONG.size.toLong(), bytesOf(id))
+    }
+
+    /**
+     * Second read, 3: a song further up the queue being saved whole for its scan, let go (a newer queue, or the song
+     * became the player's own), stops fetching at once; it went on blocking in its save beside the player's read.
+     */
+    @Test(timeout = 120_000) fun aSaveAheadLetGoStopsFetching() {
+        wifiAtLow()
+        val id = "p845slow1"
+        val job = saves.launch { c.mixTempo.measure(id, network = true, peak = true, ahead = true) }
+        real(30_000) { bytesOf(id) >= 64_000 }
+        assertTrue("the save began", bytesOf(id) >= 64_000)
+        job.cancel()
+        val after = cameAfter(id)
+        println("#845 save ahead let go at ${bytesOf(id)} of ${SONG.size} bytes; $after more after")
+        assertEquals("nothing more came once let go", 0L, after)
+        assertTrue(bytesOf(id) < SONG.size)
+    }
+
+    @Test(timeout = 120_000) fun aSaveAheadStopsWhenItsSongBecomesThePlayersOwn() {
+        wifiAtLow()
+        val id = "p845slow2"
+        val job = saves.launch { c.mixTempo.measure(id, network = true, peak = true, ahead = true) }
+        real(30_000) { bytesOf(id) >= 64_000 }
+        assertTrue("the save began", bytesOf(id) >= 64_000)
+        c.stopSavingAhead(id)
+        val after = cameAfter(id)
+        real(10_000) { job.isCompleted }
+        assertEquals(0L, after)
+        assertTrue("what came stays: ${c.playerCache.getCachedBytes(id, 0, Long.MAX_VALUE)}", c.playerCache.getCachedBytes(id, 0, Long.MAX_VALUE) > 0)
+    }
+
     @Test fun thePlayersOwnAreThePlayingSongAndTheVeryNext() {
         assertEquals(setOf("a", "b"), MixTempo.playersOwn(listOf("a", "b", "c", "d"), "a"))
         assertEquals("the last song", setOf("a"), MixTempo.playersOwn(listOf("a"), "a"))
@@ -199,8 +320,11 @@ class PlayersCopy845Test {
 
         /** The visionOS app's answer: Opus at 130 and 50 kbps, and AAC at 48 (the scan's own pick), each its own link. */
         private fun playable(id: String): String {
-            fun f(itag: Int, mime: String, kbps: Int) = """{"itag":$itag,"mimeType":"$mime","averageBitrate":"${kbps}000","contentLength":"${SONG.size}","approxDurationMs":"75000",""" +
-                """"url":"https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=e$id&itag=$itag&expire=9999999999&clen=${SONG.size}&c=VISIONOS"}"""
+            // "nolen": a stream whose length isn't given anywhere.
+            val len = if ("nolen" in id) "" else """"contentLength":"${SONG.size}","""
+            val clen = if ("nolen" in id) "" else "&clen=${SONG.size}"
+            fun f(itag: Int, mime: String, kbps: Int) = """{"itag":$itag,"mimeType":"$mime","averageBitrate":"${kbps}000",$len"approxDurationMs":"75000",""" +
+                """"url":"https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=e$id&itag=$itag&expire=9999999999$clen&c=VISIONOS"}"""
             val opus = "audio/webm; codecs=\\\"opus\\\""
             val aac = "audio/mp4; codecs=\\\"mp4a.40.5\\\""
             return """{"playabilityStatus":{"status":"OK"},"streamingData":{"expiresInSeconds":"21600","adaptiveFormats":[""" +
@@ -210,10 +334,16 @@ class PlayersCopy845Test {
         /** Bytes [from]..[to] of the song, counted for [id] as the app reads them. */
         private fun body(id: String, from: Int, to: Int): okhttp3.ResponseBody {
             val count = fetched.getOrPut(id) { AtomicLong() }
+            val slow = "slow" in id
             val source = object : okio.ForwardingSource(okio.Buffer().write(SONG, from, to - from + 1)) {
-                override fun read(sink: okio.Buffer, byteCount: Long): Long = super.read(sink, byteCount).also { if (it > 0) count.addAndGet(it) }
+                // "slow": 4 KB at a time with a pause (a phone's Wi-Fi), so a stop part-way can be seen.
+                override fun read(sink: okio.Buffer, byteCount: Long): Long {
+                    if (slow) Thread.sleep(20)
+                    return super.read(sink, if (slow) minOf(byteCount, 4_096L) else byteCount).also { if (it > 0) count.addAndGet(it) }
+                }
             }
-            return source.buffer().asResponseBody(null, (to - from + 1).toLong())
+            // "nolen": no Content-Length either.
+            return source.buffer().asResponseBody(null, if ("nolen" in id) -1L else (to - from + 1).toLong())
         }
 
         @BeforeClass @JvmStatic fun youTube() {
@@ -228,8 +358,10 @@ class PlayersCopy845Test {
                         val from = range?.substringBefore('-')?.toIntOrNull() ?: 0
                         val to = range?.substringAfter('-')?.toIntOrNull()?.coerceAtMost(SONG.size - 1) ?: (SONG.size - 1)
                         asked.getOrPut(id) { java.util.Collections.synchronizedList(mutableListOf()) } += "${req.url.queryParameter("itag")} $from-$to"
-                        b.code(if (range != null) 206 else 200).header("Content-Length", "${to - from + 1}")
-                            .apply { if (range != null) header("Content-Range", "bytes $from-$to/${SONG.size}") }
+                        val known = "nolen" !in id
+                        b.code(if (range != null) 206 else 200)
+                            .apply { if (known) header("Content-Length", "${to - from + 1}") }
+                            .apply { if (range != null) header("Content-Range", "bytes $from-$to/${if (known) SONG.size else "*"}") }
                             .body(body(id, from, to)).build()
                     }
                     req.url.encodedPath.endsWith("/player") -> {

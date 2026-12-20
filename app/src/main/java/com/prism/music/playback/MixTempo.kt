@@ -8,6 +8,8 @@ import android.media.MediaFormat
 import android.util.Log
 import com.prism.music.data.stream.StreamResolver
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
@@ -311,6 +313,8 @@ class MixTempo(
     private val saveAhead: (id: String) -> Boolean = { false },
     /** The song's audio is all on the phone now (a local file, a download, the song cache): quick, nothing copied. */
     private val onPhone: (id: String) -> Boolean = { false },
+    /** Stops [saveAhead]'s save of a song at once (it blocks, so its coroutine's cancelling alone doesn't). */
+    private val stopSave: (id: String) -> Unit = {},
 ) {
     private val prefs = context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE)
     /** Song id -> integrated loudness (LUFS; NaN when it couldn't be measured). Also marks a song as scanned. */
@@ -509,7 +513,7 @@ class MixTempo(
         if (upNext && !playersCopy(id)) return cached(id)
         return lock.withLock {
             if (done()) return@withLock cached(id)
-            withContext(Dispatchers.IO) {
+            stopsSaveIfLetGo(id, ahead && !upNext) { withContext(Dispatchers.IO) {
                 val started = System.nanoTime()
                 // Decoding a whole song is heavy: at background priority, so the playing song's own loading comes first.
                 val before = android.os.Process.getThreadPriority(android.os.Process.myTid())
@@ -524,7 +528,8 @@ class MixTempo(
                 }
                 val s = r.getOrNull()
                 when {
-                    r.isFailure -> { failed += id; cached(id) }
+                    // Let go meanwhile (its save stopped, [stopsSaveIfLetGo]): not a song that can't be scanned.
+                    r.isFailure -> { if (isActive) failed += id; cached(id) }
                     s == null -> cached(id) // not on the phone, and no network for it now
                     else -> {
                         prefs.edit().putString(id, s.tempo?.encode() ?: "none").apply()
@@ -541,7 +546,23 @@ class MixTempo(
                         t
                     }
                 }
+            } }
+        }
+    }
+
+    /**
+     * Runs [block]; with [saving] (the song may be saved whole for it, [saveAhead]), this coroutine let go meanwhile (a
+     * newer queue, or the song became the player's own) stops that save at once (#845): it blocks on the network, and a
+     * cancelled coroutine alone doesn't stop it, so it went on fetching beside the player's own read of the song.
+     */
+    private suspend fun <T> stopsSaveIfLetGo(id: String, saving: Boolean, block: suspend () -> T): T {
+        if (!saving) return block()
+        return kotlinx.coroutines.coroutineScope {
+            var done = false
+            val watch = launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+                try { kotlinx.coroutines.awaitCancellation() } finally { if (!done) stopSave(id) }
             }
+            try { block() } finally { done = true; watch.cancel() }
         }
     }
 

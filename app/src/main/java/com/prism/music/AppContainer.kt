@@ -553,7 +553,7 @@ class AppContainer(val app: Application) {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline, ::stopSavingAhead)
     }
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
@@ -569,13 +569,35 @@ class AppContainer(val app: Application) {
      * time, never the other file on top.
      */
     private fun saveForScan(id: String): Boolean {
-        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
-        if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) return false
-        fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
-        val before = saved()
-        warmUp(id, whole = true, cellular = true, waited = true)
-        return saved() > before
+        val save = AheadSave()
+        savingAhead[id] = save
+        try {
+            val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
+            if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest) || save.stopped) return false
+            fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
+            val before = saved()
+            warmUp(id, whole = true, cellular = true, waited = true) { w -> save.writer = w; if (save.stopped) w.cancel() }
+            return saved() > before
+        } finally {
+            savingAhead.remove(id, save)
+        }
     }
+
+    /** A song being saved whole for its scan ([saveForScan]): its writer, once it starts, and whether it was stopped. */
+    private class AheadSave {
+        @Volatile var writer: androidx.media3.datasource.cache.CacheWriter? = null
+        @Volatile var stopped = false
+        fun stop() { stopped = true; writer?.cancel() }
+    }
+
+    /** Songs being saved whole for their scans now ([saveForScan]). */
+    private val savingAhead = ConcurrentHashMap<String, AheadSave>()
+
+    /**
+     * #845: [id]'s save for its scan stops at once (what came of it stays): its scan was let go (a newer queue), or the
+     * song became the player's own to fetch (playing or next), which saving beside it would fetch twice.
+     */
+    fun stopSavingAhead(id: String) { savingAhead[id]?.stop() }
 
     /**
      * Where a song's audio is on the phone, for scanning it without the network: a local file as it is; a download or
