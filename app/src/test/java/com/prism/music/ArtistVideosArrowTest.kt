@@ -101,6 +101,14 @@ class ArtistVideosArrowTest {
             shelfMoreRoute(albumsShelf),
         )
 
+        // #872: the artist page's own top songs, in a language that doesn't call them songs; a live list is never them.
+        val live = Shelf("Live performances", items = listOf(SongItem(Song("l1", "Live"))))
+        val brani = Shelf("Brani", items = listOf(SongItem(Song("s1", "Uno"))))
+        fun sections(vararg shelves: Shelf) = com.prism.music.ui.screens.ArtistSections(com.prism.music.data.model.ArtistPage("UC", "Band", null, null, null, shelves.toList(), null, null))
+        assertEquals(brani, sections(live, brani).topSongs)
+        assertEquals("Top songs", sections(brani, Shelf("Top songs", items = brani.items)).topSongs?.title)
+        assertNull(sections(live).topSongs)
+
         val noMoreShelf = Shelf(title = "Songs", items = emptyList(), moreBrowseId = null)
         assertNull(shelfMoreRoute(noMoreShelf))
     }

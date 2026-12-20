@@ -109,6 +109,11 @@ class MediaTreeTopSongsTest {
         )
         assertEquals("VLPLtop_it", topSongsBrowseId(page))
 
+        // In English, the list called songs, whatever other list of songs comes before it.
+        val live = Shelf(title = "Live performances", items = listOf(SongItem(Song("s3", "Track 3", isVideo = false))), moreBrowseId = "VLlive")
+        val songs = Shelf(title = "Top songs", items = listOf(SongItem(Song("s4", "Track 4", isVideo = false))), moreBrowseId = "VLtop_en")
+        assertEquals("VLtop_en", topSongsBrowseId(page.copy(shelves = listOf(live, songs))))
+
         val withoutVl = page.copy(shelves = page.shelves.dropLast(1))
         assertNull(topSongsBrowseId(withoutVl))
     }

@@ -671,11 +671,12 @@ fun rootFolderIds(chosen: String): List<String> =
  * song items rather than an English title so non-English YouTube Music pages (e.g. Italian "Brani") load the full list.
  */
 internal fun topSongsBrowseId(page: com.prism.music.data.model.ArtistPage): String? =
-    page.shelves.firstOrNull { s ->
+    page.shelves.filter { s ->
         s.items.isNotEmpty() &&
             s.items.all { it is SongItem && !it.song.isVideo } &&
             s.moreBrowseId?.startsWith("VL") == true
-    }?.moreBrowseId
+    // The one called songs where the page is in English, should there be another list of songs before it.
+    }.let { l -> l.firstOrNull { it.title.contains("song", ignoreCase = true) } ?: l.firstOrNull() }?.moreBrowseId
 
 /** A playlist's browse folder id; mixes and stations keep their seed song and params for [MediaTree]'s "mix:" folders. */
 private fun mixOrPlaylistId(item: PlaylistItem): String =

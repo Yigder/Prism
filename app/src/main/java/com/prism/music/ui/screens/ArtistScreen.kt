@@ -149,12 +149,13 @@ fun ArtistScreen(id: String, bottomPadding: Dp) {
 }
 
 /** An artist page's shelves, sorted into Apple Music's sections. */
-private class ArtistSections(page: ArtistPage) {
+internal class ArtistSections(page: ArtistPage) {
     private val rest = page.shelves.toMutableList()
     private fun take(match: (Shelf) -> Boolean): Shelf? = rest.firstOrNull(match)?.also { rest.remove(it) }
     private fun Shelf.t() = title.lowercase()
 
-    val topSongs = take { s -> s.items.isNotEmpty() && s.items.all { it is SongItem && !it.song.isVideo } && s.t().contains("song") }
+    private fun Shelf.songsOnly() = items.isNotEmpty() && items.all { it is SongItem && !it.song.isVideo }
+    private val namedSongs = take { it.songsOnly() && it.t().contains("song") }
     val albums = take { it.t() == "albums" }?.newestFirst()
     val singles = take { it.t().contains("single") || it.t() == "eps" }?.newestFirst()
     val videos = take { it.t() == "videos" || it.t().contains("music video") }
@@ -162,6 +163,8 @@ private class ArtistSections(page: ArtistPage) {
     val featured = take { it.t().contains("featured on") || it.t().contains("appears on") }
     val playlists = take { it.t().startsWith("playlists") }
     val similar = take { s -> s.items.all { it is ArtistItem } && (s.t().contains("like") || s.t().contains("similar") || s.t().contains("related")) }
+    // By its name in English; in other languages (#872: "Brani") the first shelf left of nothing but songs is it.
+    val topSongs = namedSongs ?: take { it.songsOnly() }
     val others: List<Shelf> = rest.toList()
 }
 

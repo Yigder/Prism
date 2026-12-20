@@ -228,8 +228,10 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
         if (player.mediaItemCount == 0) { played = false; pausedSince = LockScreenRules.NOTHING; sleptPaused = false }
         else if (wantsToPlay()) { played = true; pausedSince = 0L; sleptPaused = false }
         // Stopped, not paused: what swiping Prism away leaves behind while something still holds on to the service (#861).
-        else if (player.playbackState == Player.STATE_IDLE && !player.playWhenReady) pausedSince = LockScreenRules.NOTHING
-        else if (played && pausedSince <= 0L) pausedSince = now
+        // Not a player that failed: from there the listener can still press play. It has to play again to come back.
+        else if (player.playbackState == Player.STATE_IDLE && !player.playWhenReady && player.playerError == null) {
+            played = false; pausedSince = LockScreenRules.NOTHING; sleptPaused = false
+        } else if (played && pausedSince <= 0L) pausedSince = now
         val wanted = enabled && played && LockScreenRules.stays(stay, pausedSince, now, sleptPaused)
         if (wanted) {
             register()

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.SimpleBasePlayer
 import androidx.media3.common.util.UnstableApi
@@ -44,12 +45,15 @@ class LockScreenGateTest {
         /** Stopped (idle), as the service leaves it when Prism is swiped away with the music paused. */
         var stopped = false
         var empty = false
+        /** It failed, and waits (idle) to be started again. */
+        var failed = false
 
         override fun getState(): State = State.Builder()
             .setAvailableCommands(Player.Commands.Builder().addAllCommands().build())
             .setPlaylist(if (empty) emptyList() else listOf(MediaItemData.Builder("song").build()))
-            .setPlaybackState(if (stopped || empty) Player.STATE_IDLE else if (buffering) Player.STATE_BUFFERING else Player.STATE_READY)
+            .setPlaybackState(if (stopped || empty || failed) Player.STATE_IDLE else if (buffering) Player.STATE_BUFFERING else Player.STATE_READY)
             .setPlayWhenReady(playing, Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
+            .setPlayerError(if (failed) PlaybackException("failed", null, PlaybackException.ERROR_CODE_IO_UNSPECIFIED) else null)
             .build()
 
         fun change(block: FakePlayer.() -> Unit) {
@@ -139,6 +143,28 @@ class LockScreenGateTest {
         assertFalse("it stays with a stopped player", activityStays())
         wake()
         assertFalse("it woke for a stopped player", lockScreenStarted())
+    }
+
+    /** Stopped, then only made ready again (nobody pressed play): it has to play before it comes back. */
+    @Test fun stoppedThenReadiedWithoutPlayingItStaysAway() {
+        start(LockPaused.TEN_MINUTES)
+        change { playing = false }
+        change { stopped = true }
+        change { stopped = false }
+        assertFalse("a stopped queue armed it again", activityStays())
+        wake()
+        assertFalse(lockScreenStarted())
+        change { playing = true }
+        assertTrue(activityStays())
+    }
+
+    /** A song that failed isn't a stop: play can still be pressed from the lock screen. */
+    @Test fun afterAFailureItStaysAsForAPause() {
+        start(LockPaused.TEN_MINUTES)
+        change { playing = false; failed = true }
+        assertTrue(activityStays())
+        wake()
+        assertTrue(lockScreenStarted())
     }
 
     /** A queue restored paused was never played: nothing to show for it. */
