@@ -56,11 +56,12 @@ class LiveLinkTest {
     private val devices = ArrayList<Device>()
     private val times = LiveTimes(
         answerMs = 1_000, lineMs = 1_500, gapMs = 20, graceMs = 400, hideMs = 100, findMs = 1_000,
-        againMs = listOf(100, 200, 400), quietMs = 60_000, tellMs = 2_500,
+        againMs = listOf(100, 200, 400), healthyMs = 300, quietMs = 60_000, tellMs = 2_500,
     )
 
     @After fun tearDown() {
         devices.forEach { it.node.close() }
+        devices.forEach { it.app.cancel() }
         scope.cancel()
     }
 
@@ -88,7 +89,12 @@ class LiveLinkTest {
         on: Boolean = true, shown: Boolean = true, live: Boolean = true, times: LiveTimes = this@LiveLinkTest.times,
         /** In place of the live view's answers. */
         answers: ((LiveLink) -> SyncHandler)? = null,
+        account: SyncIdentity = SyncIdentity.SignedOut,
+        /** More devices paired with it. */
+        others: List<String> = emptyList(),
     ) : HandoffLocal {
+        /** Its app's own scope. */
+        val app = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         override val name = "Prism on $device"
         val on = MutableStateFlow(on)
         val shown = MutableStateFlow(shown)
@@ -104,8 +110,9 @@ class LiveLinkTest {
         /** How [takeOver] goes: what it says ([starts]), after how long. */
         @Volatile var startMs = 0L
         @Volatile var starts: String? = null
-        /** The next button takes this long. */
+        /** The next button takes this long (a volume: every one). */
         @Volatile var slowMs = 0L
+        @Volatile var volumeMs = 0L
 
         fun clock() = LiveClock.steady() + off
         fun place() = if (playing.value) from + clock() - since else from
@@ -129,7 +136,7 @@ class LiveLinkTest {
                 playing.value = true; go(i)
                 return true
             }
-            override suspend fun setVolume(level: Int) { log += "volume $level"; this@Device.level = level; tell() }
+            override suspend fun setVolume(level: Int) { delay(volumeMs); log += "volume $level"; this@Device.level = level; tell() }
             override suspend fun takeOver(s: HandoffSnapshot, from: String): String? {
                 log += "take from $from"
                 delay(startMs)
@@ -162,13 +169,13 @@ class LiveLinkTest {
         override fun forget(device: String) = Unit
         override fun showCode(code: String?, from: String) = Unit
 
-        val pairings = MemorySyncPairings().apply { pair(peer, key); mark(Marked(peer, peerName)) }
+        val pairings = MemorySyncPairings().apply { pair(peer, key); mark(Marked(peer, peerName)); others.forEach { pair(it, key); mark(Marked(it, it)) } }
         val node = SyncNode(
             { device }, kind, pairings, MutableStateFlow(SyncHome(home, 8)), { net.discovery() }, scope,
             SyncLimits(connectMs = 1_000), port = 0, allowLoopback = true, browseAlways = kind == SyncIds.KIND_COMPUTER,
         )
-        val gate = SyncAccountGate({ SyncIdentity.SignedOut }, pairings)
-        val link = LiveLink(node, gate, pairings, this, player, this.on, this.shown, scope, computers = kind == SyncIds.KIND_PHONE, times, ::clock)
+        val gate = SyncAccountGate({ account }, pairings)
+        val link = LiveLink(node, gate, pairings, this, player, this.on, this.shown, app, computers = kind == SyncIds.KIND_PHONE, times, ::clock)
 
         /** Live view requests that came in, and sessions (each starts with its account check). */
         val asked = AtomicInteger()
@@ -220,7 +227,7 @@ class LiveLinkTest {
     private suspend fun SyncConversation.say(json: String) = LiveWire.say(exchange(frame(json)).drop(1).toByteArray(), queue = true)
 
     private fun closeAll() {
-        devices.forEach { it.shown.value = false; it.node.close() }
+        devices.forEach { it.shown.value = false; it.node.close(); it.app.cancel() }
         devices.clear()
     }
 
@@ -385,6 +392,47 @@ class LiveLinkTest {
         assertEquals(listOf("NEXT", "NEXT"), pc.log)
     }
 
+    /** Its session is dropped halfway through: it's done once all the same, and asked again it's answered as done. */
+    @Test fun aButtonWhoseSessionIsDroppedIsDoneAndAnswered() = runBlocking {
+        val pc = computer(shown = false)
+        pc.start(songs("a"))
+        pc.volumeMs = 300
+        val from = com.prism.music.sync.link.SyncPeer("phone-1", "Pixel")
+        val ask = """{"op":"do","id":"0123456789ab","key":"VOLUME","value":80}""".toByteArray()
+        val first = scope.launch { pc.link.onRequest(from, ask) }
+        delay(100)
+        first.cancel()
+        assertNull("not a failure kept", LiveWire.say(pc.link.onRequest(from, ask)).no)
+        assertEquals(listOf("volume 80"), pc.log)
+    }
+
+    /** The app goes away with buttons still in line, or one is pressed after it: nobody waits for ever. */
+    @Test fun everyButtonIsAnswered() = runBlocking {
+        val phone = phone(); val pc = computer()
+        pc.start(songs("a"))
+        until("shown") { phone.sees != null }
+        pc.slowMs = 900
+        val all = List(4) { async { phone.link.next() } }
+        delay(100)
+        phone.app.cancel()
+        val results = kotlinx.coroutines.withTimeoutOrNull(3_000) { all.map { it.await() } }
+        assertEquals(List(4) { LiveResult.Failed(LiveWhy.NO_ANSWER) }, results)
+    }
+
+    /** A volume dragged over there: about four answers a second, and the last one always comes. */
+    @Test fun aDraggedVolumeIsToldAFewTimesASecond() {
+        val phone = phone(times = times.copy(gapMs = LiveTimes().gapMs)); val pc = computer()
+        pc.start(songs("a"))
+        until("shown") { phone.sees != null }
+        Thread.sleep(300)
+        val before = pc.asked.get()
+        val ms = took { repeat(100) { pc.level = it % 90; pc.seek(pc.place()); Thread.sleep(10) } }
+        pc.level = 93; pc.seek(pc.place())
+        until("the last one") { phone.sees?.volume == 93 }
+        val told = pc.asked.get() - before
+        assertTrue("$told answers in $ms ms", told <= ms / 250 + 3)
+    }
+
     // ------------------------------------------------------------ Play here
 
     private fun onlyOnePlays() = assertEquals("exactly one plays", 1, devices.count { it.playing.value })
@@ -422,10 +470,11 @@ class LiveLinkTest {
         assertTrue("still shown", phone.state is LiveState.Elsewhere)
     }
 
-    /** It plays here, but the other side never hears of it: it stops here, so the two never play on together. */
+    /** It plays here, but the other side never hears of it, and says it plays on: it stops here, so the two never play on together. */
     @Test fun playHereThatTheOtherNeverHearsOfStopsHere() = runBlocking {
         val phone = phone()
-        val pc = computer(answers = { link -> SyncHandler { p, b -> if ("\"taken\"" in b.decodeToString()) never() else link.onRequest(p, b) } })
+        // (Lost, not stuck: the sessions they came on end, and leave room for the question after them.)
+        val pc = computer(answers = { link -> SyncHandler { p, b -> if ("\"taken\"" in b.decodeToString()) { delay(times.answerMs + 100); error("lost") } else link.onRequest(p, b) } })
         pc.start(songs("a"))
         until("shown") { phone.state is LiveState.Elsewhere }
         assertEquals(LiveResult.Failed(LiveWhy.NO_ANSWER), phone.link.playHere())
@@ -448,6 +497,103 @@ class LiveLinkTest {
         assertTrue(phone.playing.value)
         assertEquals(2, told.get())
         assertEquals(listOf("aside"), pc.log)
+    }
+
+    /** It stopped there and everything after that was lost: it plays on here. (It stopped here too: silence on both.) */
+    @Test fun playHereWhoseEveryAnswerIsLostPlaysOnHere() = runBlocking {
+        val phone = phone()
+        val gone = java.util.concurrent.atomic.AtomicBoolean()
+        val pc = computer(shown = false, answers = { link ->
+            SyncHandler { p, b ->
+                if (gone.get()) never()
+                link.onRequest(p, b).also { if ("\"taken\"" in b.decodeToString()) { gone.set(true); never() } }
+            }
+        })
+        pc.start(songs("a"))
+        until("shown") { phone.state is LiveState.Elsewhere }
+        assertEquals(LiveResult.Done, phone.link.playHere())
+        assertTrue("it was told, and stopped", !pc.playing.value)
+        onlyOnePlays()
+        assertTrue(phone.playing.value)
+    }
+
+    /** "It plays here now" is on its way when the time for saying it is up: its answer is waited for. */
+    @Test fun playHereAnsweredAtTheLastMoment() = runBlocking {
+        val phone = phone(times = times.copy(tellMs = 500))
+        val pc = computer(answers = { link -> SyncHandler { p, b -> if ("\"taken\"" in b.decodeToString()) delay(800); link.onRequest(p, b) } })
+        pc.start(songs("a"))
+        until("shown") { phone.state is LiveState.Elsewhere }
+        assertEquals(LiveResult.Done, phone.link.playHere())
+        Thread.sleep(600)
+        onlyOnePlays()
+        assertTrue(phone.playing.value)
+    }
+
+    @Test fun playHereWhoseQueueIsLostOnTheWayIsAskedAgain() = runBlocking {
+        val phone = phone()
+        val takes = AtomicInteger()
+        val pc = computer(answers = { link ->
+            SyncHandler { p, b -> link.onRequest(p, b).also { if ("\"take\"" in b.decodeToString() && takes.getAndIncrement() == 0) never() } }
+        })
+        pc.start(songs("a"))
+        until("shown") { phone.state is LiveState.Elsewhere }
+        assertEquals(LiveResult.Done, phone.link.playHere())
+        assertEquals(2, takes.get())
+        onlyOnePlays()
+        assertTrue(phone.playing.value)
+        assertEquals(listOf("aside"), pc.log)
+    }
+
+    @Test fun theSwitchTurnedOffDuringPlayHereLeavesOnePlaying() = runBlocking {
+        for (here in listOf(true, false)) {
+            val phone = phone(); val pc = computer()
+            pc.start(songs("a"))
+            until("shown") { phone.state is LiveState.Elsewhere }
+            phone.startMs = 300
+            val r = scope.async { phone.link.playHere() }
+            until("on its way") { phone.log.isNotEmpty() }
+            (if (here) phone else pc).on.value = false
+            assertEquals(LiveResult.Failed(LiveWhy.NO_ANSWER), r.await())
+            onlyOnePlays()
+            assertTrue("it never stopped there", pc.playing.value)
+            closeAll()
+        }
+    }
+
+    /** Both play, and Play here is pressed on both at about the same time: never silence on both. */
+    @Test fun playHerePressedOnBothAtOnce() = runBlocking {
+        val phone = phone(); val pc = computer()
+        for (apart in listOf(0L, 0L, 5L, 20L, 60L)) {
+            phone.startMs = 30; pc.startMs = 30
+            phone.start(songs("b")); pc.start(songs("a"))
+            until("both see both") { phone.state is LiveState.Also && pc.state is LiveState.Also }
+            val a = scope.async { phone.link.playHere() }
+            delay(apart)
+            val b = scope.async { pc.link.playHere() }
+            val done = listOf(a.await(), b.await())
+            assertTrue("silence on both: $done", phone.playing.value || pc.playing.value)
+            if (LiveResult.Done in done) onlyOnePlays()
+        }
+    }
+
+    /** A queue given away counts until it's taken, until a newer one is, or until Play here is pressed on this side. */
+    @Test fun aQueueGivenAwayBeforeAPlayHereHereCountsNoMore() = runBlocking {
+        val phone = phone(); val pc = computer()
+        phone.start(songs("b"))
+        until("shown") { pc.state is LiveState.Elsewhere }
+        pc.start(songs("a"))
+        raw(phone) { c ->
+            assertNull(c.say("""{"op":"take","id":"aaaaaaaa"}""").no)
+            assertNull(c.say("""{"op":"take","id":"bbbbbbbb"}""").no)
+            assertEquals("the one before", LiveWire.GONE, c.say("""{"op":"taken","id":"aaaaaaaa"}""").no)
+            pc.starts = ""
+            assertEquals(LiveResult.Failed(LiveWhy.DIDNT_START), pc.link.playHere())
+            assertEquals("from before Play here", LiveWire.GONE, c.say("""{"op":"taken","id":"bbbbbbbb"}""").no)
+            assertFalse("aside" in pc.log)
+            assertNull(c.say("""{"op":"take","id":"cccccccc"}""").no)
+            assertNull("the newest", c.say("""{"op":"taken","id":"cccccccc"}""").no)
+            assertTrue("aside" in pc.log)
+        }
     }
 
     @Test fun aScreenThatClosesDoesntCutPlayHereShort() = runBlocking {
@@ -554,6 +700,137 @@ class LiveLinkTest {
         assertTrue("$ms ms", ms < 2_000)
     }
 
+    /**
+     * Paused and out of sight there, it's left alone: no sessions, no requests, nothing held, until it plays again (then
+     * at once), is opened, or is announced anew. On the code before it was asked every 25 s (here: 300 ms).
+     */
+    @Test fun anIdleDeviceIsLeftAloneUntilItShowsItself() {
+        val short = times.copy(holdMs = 300)
+        val phone = phone(times = short)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", shown = false, times = short)
+        pc.queue = songs("a")
+        until("asked") { pc.asked.get() > 0 }
+        fun quiet(what: String) {
+            until("$what: the session is closed") { pc.node.connections == 0 }
+            val before = pc.asked.get() to pc.sessions.get()
+            Thread.sleep(1_200)
+            assertEquals(what, before, pc.asked.get() to pc.sessions.get())
+        }
+        quiet("idle from the start")
+        assertEquals("a song that only lies there", LiveState.None, phone.state)
+        repeat(2) { n ->
+            val ms = took { pc.start(songs("a"), at = n); until("seen again") { phone.sees?.song?.title == "Song a$n" && phone.sees?.playing == true } }
+            assertTrue("$ms ms", ms < 2_000)
+            Thread.sleep(400)
+            pc.stop()
+            until("paused") { phone.sees?.playing == false }
+            quiet("paused")
+            assertTrue("still there to be played on", phone.state is LiveState.Elsewhere)
+        }
+        // Its controls work without a watch, and what they start shows.
+        assertEquals(LiveResult.Done, runBlocking { phone.link.play() })
+        until("playing") { phone.sees?.playing == true }
+        pc.stop()
+        until("paused") { phone.sees?.playing == false }
+        quiet("paused from afar")
+        // Opened there: watched again, and held for as long as it's open.
+        val asked = pc.asked.get()
+        pc.shown.value = true
+        until("watched again") { pc.asked.get() > asked + 2 }
+        pc.shown.value = false
+        quiet("closed again")
+    }
+
+    /** It plays again, but nobody's looking here any more: it's told so once, and then keeps it to itself. */
+    @Test fun aDeviceNobodyWatchesAnyMoreIsToldOnce() {
+        val short = times.copy(holdMs = 300, lineMs = 100)
+        val phone = phone(times = short)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", shown = false, times = short)
+        pc.queue = songs("a")
+        until("left alone") { pc.asked.get() > 0 && pc.node.connections == 0 }
+        phone.shown.value = false
+        Thread.sleep(300)
+        pc.start()
+        until("told") { phone.asked.get() == 1 }
+        Thread.sleep(200)
+        pc.stop(); pc.start()
+        Thread.sleep(400)
+        assertEquals("not again", 1, phone.asked.get())
+        assertEquals(1, pc.sessions.get())
+        // Back on screen there, it's found by itself.
+        phone.shown.value = true
+        until("shown") { phone.sees?.playing == true }
+    }
+
+    @Test fun aPausedSongGoesOutOfSightInItsTime() {
+        val short = times.copy(holdMs = 200, pausedMs = 900)
+        val phone = phone(times = short)
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", shown = false, times = short)
+        pc.start(songs("a"))
+        until("shown") { phone.sees?.playing == true }
+        Thread.sleep(300)
+        pc.stop()
+        until("paused") { phone.sees?.playing == false }
+        val ms = took { until("out of sight") { phone.state == LiveState.None } }
+        assertTrue("$ms ms", ms in 500..1_500)
+    }
+
+    /** A break is bridged for [LiveTimes.graceMs]: the song stays up, its clock running, then goes. */
+    @Test fun aBreakIsBridgedForAMoment() {
+        val phone = phone(times = times.copy(graceMs = 1_000)); val pc = computer()
+        pc.start(songs("a"))
+        until("shown") { phone.sees?.playing == true }
+        pc.shown.value = false
+        pc.node.close()
+        Thread.sleep(500)
+        assertEquals("still there", true, phone.sees?.playing)
+        val ms = took { until("gone") { phone.state == LiveState.None } }
+        assertTrue("$ms ms", ms in 100..2_000)
+    }
+
+    /** Two computers play: the one shown stays shown while it plays, then the other one is. */
+    @Test fun oneOfTwoDevicesPlayingIsShown() = runBlocking {
+        val phone = Device("phone-1", SyncIds.KIND_PHONE, "pc-1", "My PC", others = listOf("pc-2"))
+        val pc = computer()
+        val laptop = Device("pc-2", SyncIds.KIND_COMPUTER, "phone-1", "Pixel")
+        pc.start(songs("a"))
+        until("the first") { phone.sees?.device?.id == "pc-1" }
+        laptop.start(songs("c"))
+        until("both are watched") { laptop.asked.get() > 1 }
+        Thread.sleep(150)
+        assertEquals("it doesn't jump", "pc-1", phone.sees?.device?.id)
+        pc.stop()
+        until("the other one") { phone.sees?.device?.id == "pc-2" }
+        assertEquals("Song c0", phone.sees?.song?.title)
+        // Its controls go to the one shown.
+        assertEquals(LiveResult.Done, phone.link.next())
+        assertEquals(listOf("NEXT"), laptop.log)
+        assertEquals(emptyList<String>(), pc.log)
+    }
+
+    /** Signed in to another account there: the pairing is held back, and nothing of the live view passes either way. */
+    @Test fun aPairingHeldBackByTheAccountCheckShowsNothing() {
+        val phone = Device("phone-1", SyncIds.KIND_PHONE, "pc-1", "My PC", account = SyncIdentity.Known("one"))
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", account = SyncIdentity.Known("another"))
+        pc.start(songs("a")); phone.start(songs("b"))
+        until("held back") { "pc-1" in phone.pairings.suspended.value || "phone-1" in pc.pairings.suspended.value }
+        Thread.sleep(800)
+        assertEquals("no live view request got through", 0, pc.asked.get() + phone.asked.get())
+        assertEquals(LiveState.None to LiveState.None, phone.state to pc.state)
+        assertTrue("${pc.sessions.get()} + ${phone.sessions.get()} sessions", pc.sessions.get() + phone.sessions.get() <= 4)
+    }
+
+    /** A device this one isn't paired with (it has a key, not this one's): no session, no request, nothing shown. */
+    @Test fun aDeviceThatIsntPairedGetsNothing() {
+        val pc = computer()
+        pc.start(songs("a"))
+        val stranger = Device("phone-9", SyncIds.KIND_PHONE, "pc-1", "My PC")
+        stranger.start(songs("b"))
+        Thread.sleep(1_200)
+        assertEquals(0, pc.sessions.get() + pc.asked.get() + stranger.asked.get())
+        assertEquals(LiveState.None to LiveState.None, stranger.state to pc.state)
+    }
+
     @Test fun aDeviceThatGoesAwayAndComesBack() {
         val phone = phone(); val pc = computer()
         pc.start(songs("a"))
@@ -629,6 +906,28 @@ class LiveLinkTest {
         assertEquals("pc-1:hi", phone.sync.exchange(Marked("pc-1", "My PC"), "hi".toByteArray()).decodeToString())
     }
 
+    /** One good answer and then nonsense, every time: the waits grow all the same (they started over at each good one). */
+    @Test fun oneGoodAnswerDoesntStartTheWaitsOver() {
+        val phone = phone(times = times.copy(againMs = listOf(100, 200, 60_000)))
+        val pc = computer(shown = false, answers = { link -> SyncHandler { p, b -> if ("\"since\"" in b.decodeToString()) "junk".toByteArray() else link.onRequest(p, b) } })
+        pc.start(songs("a"))
+        until("asked") { pc.asked.get() > 0 }
+        Thread.sleep(2_000)
+        assertTrue("${pc.sessions.get()} sessions", pc.sessions.get() <= 3)
+    }
+
+    /** It says "something changed" at once, for ever, and nothing has: that session is over, and the waits grow. */
+    @Test fun newNumbersWithNothingNewAreNoNews() {
+        val phone = phone(times = times.copy(againMs = listOf(100, 200, 60_000)))
+        val count = AtomicInteger()
+        val song = LiveWire.NowOut(LiveWire.SongOut("a".repeat(11), "t"), playing = false)
+        val pc = computer(shown = false, answers = { SyncHandler { _, _ -> LiveWire.encode(LiveWire.Say(count.incrementAndGet().toLong(), song)) } })
+        until("asked") { pc.asked.get() > 0 }
+        Thread.sleep(2_000)
+        assertTrue("${pc.asked.get()} requests", pc.asked.get() <= 15)
+        assertEquals(LiveState.None, phone.state)
+    }
+
     @Test fun badAnswersShowNothingAndAreNoStorm() {
         for (junk in listOf("junk", """{"seq":1,"now":{"song":{"id":"../..","title":"t"},"playing":true}}""", """{"seq":0}""", " ".repeat(LiveWire.MOST_SAY + 1))) {
             val phone = phone(times = times.copy(againMs = listOf(100, 1_000, 60_000)))
@@ -636,7 +935,8 @@ class LiveLinkTest {
             until("asked") { pc.asked.get() > 0 }
             Thread.sleep(800)
             assertEquals(LiveState.None, phone.state)
-            assertTrue("${pc.asked.get()} requests", pc.asked.get() in 1..3)
+            assertTrue("${pc.sessions.get()} sessions", pc.sessions.get() in 1..2)
+            assertTrue("${pc.asked.get()} requests", pc.asked.get() in 1..8)
             closeAll()
         }
     }
