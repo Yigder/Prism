@@ -6254,7 +6254,7 @@
     <string name="download_now">Télécharger maintenant</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Maintenir suivant ou précédent en voiture pour avancer</string>
-    <string name="gb_car_hold_seeks_info">Maintenir suivant ou précédent au volant avance ou recule dans le titre au lieu de passer d\'un titre à l\'autre, du même pas qu\'en les maintenant dans Prism (10 s si c\'est désactivé). Un simple appui change toujours de titre. Beaucoup de voitures envoient un appui long sous forme d\'appuis rapides : le premier change quand même de titre, et un double appui très rapide compte aussi comme un appui long.</string>
+    <string name="gb_car_hold_seeks_info">Maintenir suivant ou précédent au volant avance ou recule dans le morceau du même pas que dans Prism (10 s s’il est désactivé), au lieu de passer les morceaux un à un. Un appui simple passe toujours au morceau suivant. Sur Android Auto, un appui simple attend un instant pour qu’un appui long ne change pas d’abord de morceau ; en Bluetooth, le premier appui peut encore passer le morceau, et un double appui rapide compte aussi comme un appui long.</string>
     <string name="floating_lyrics_size">Taille des paroles flottantes</string>
     <string name="floating_lyrics_size_info">La taille du texte dans la bulle de paroles flottantes.</string>
     <string name="playlist_length_format">Durée des playlists</string>

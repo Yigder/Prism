@@ -6254,7 +6254,7 @@
     <string name="download_now">Descarcă acum</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Ține apăsat înainte sau înapoi în mașină ca să derulezi</string>
-    <string name="gb_car_hold_seeks_info">Ținând apăsat înainte sau înapoi pe volan derulezi prin melodie în loc să sari de la o melodie la alta, cu același pas ca atunci când le ții apăsate în Prism (10 s când acela e oprit). O singură apăsare schimbă totuși melodia. Multe mașini trimit o apăsare lungă ca apăsări rapide: prima schimbă totuși melodia, iar o apăsare dublă foarte rapidă contează și ea ca apăsare lungă.</string>
+    <string name="gb_car_hold_seeks_info">Apăsarea lungă pe următor sau anterior de pe volan derulează melodia cu același pas ca în Prism (10 s când este oprit), în loc să sară melodie după melodie. O apăsare simplă sare în continuare. Pe Android Auto o apăsare simplă așteaptă o clipă ca apăsarea lungă să nu sară mai întâi; prin Bluetooth prima apăsare poate sări în continuare, iar o apăsare dublă rapidă contează tot ca apăsare lungă.</string>
     <string name="floating_lyrics_size">Dimensiunea versurilor plutitoare</string>
     <string name="floating_lyrics_size_info">Cât de mare este textul în bula de versuri plutitoare.</string>
     <string name="playlist_length_format">Durata listei de redare</string>

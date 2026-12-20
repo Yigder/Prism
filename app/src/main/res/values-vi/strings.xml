@@ -6072,7 +6072,7 @@
     <string name="download_now">Tải xuống ngay</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Giữ nút tiếp hoặc trước trên xe để tua</string>
-    <string name="gb_car_hold_seeks_info">Giữ nút tiếp hoặc trước trên vô lăng sẽ tua trong bài thay vì bỏ qua hết bài này đến bài khác, với cùng bước tua như khi giữ trong Prism (10 giây nếu tùy chọn đó tắt). Nhấn một lần vẫn đổi bài. Nhiều xe gửi thao tác giữ dưới dạng các lần nhấn nhanh: lần đầu vẫn đổi bài, và nhấn đúp rất nhanh cũng được tính là giữ.</string>
+    <string name="gb_car_hold_seeks_info">Nhấn giữ nút tiếp theo hoặc trước đó trên vô lăng sẽ tua trong bài hát theo cùng bước như trong Prism (10 giây khi tắt), thay vì chuyển bài liên tục. Nhấn một lần vẫn chuyển bài. Trên Android Auto, nhấn một lần sẽ chờ một chút để việc nhấn giữ không chuyển bài trước; qua Bluetooth lần nhấn đầu có thể vẫn chuyển bài, và nhấn đúp nhanh cũng được tính là nhấn giữ.</string>
     <string name="floating_lyrics_size">Cỡ chữ lời bài hát nổi</string>
     <string name="floating_lyrics_size_info">Kích thước chữ trong khung lời bài hát nổi.</string>
     <string name="playlist_length_format">Thời lượng danh sách phát</string>

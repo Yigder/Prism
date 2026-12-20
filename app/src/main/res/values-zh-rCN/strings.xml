@@ -6072,7 +6072,7 @@
     <string name="download_now">立即下载</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">在车上按住下一首或上一首以快进 / 快退</string>
-    <string name="gb_car_hold_seeks_info">在方向盘上按住下一首或上一首会在歌曲内快进或快退，而不是一首接一首地跳过，步长与在 Prism 中按住时相同（该项关闭时为 10 秒）。按一下仍会切换歌曲。许多汽车会把按住发送为一连串快速按键：第一下仍会切歌，非常快的连按两下也会被当作按住。</string>
+    <string name="gb_car_hold_seeks_info">长按方向盘上的下一首或上一首会在歌曲内快进或快退，步长与 Prism 中相同（关闭时为 10 秒），而不是连续切歌。单按仍会切歌。在 Android Auto 上单按会稍等片刻，以免长按先切歌；通过蓝牙时首次按压仍可能切歌，快速双击也会视作长按。</string>
     <string name="floating_lyrics_size">悬浮歌词大小</string>
     <string name="floating_lyrics_size_info">悬浮歌词气泡中文字的大小。</string>
     <string name="playlist_length_format">播放列表时长</string>

@@ -6163,7 +6163,7 @@
     <string name="download_now">Şimdi indir</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Sarmak için arabada sonraki veya önceki düğmesini basılı tut</string>
-    <string name="gb_car_hold_seeks_info">Direksiyondaki sonraki veya önceki düğmesini basılı tutmak, şarkıları art arda atlamak yerine şarkının içinde sarar; adım, Prism içinde basılı tutarkenkiyle aynıdır (o kapalıysa 10 sn). Tek basış yine şarkıyı değiştirir. Birçok araba basılı tutmayı hızlı basışlar olarak gönderir: ilki yine şarkıyı değiştirir ve çok hızlı bir çift basış da basılı tutma sayılır.</string>
+    <string name="gb_car_hold_seeks_info">Direksiyonda sonraki veya önceki tuşunu basılı tutmak, şarkıları art arda atlamak yerine Prism’dekiyle aynı adımda (kapalıysa 10 sn) şarkı içinde ilerler. Tek basış yine şarkı atlar. Android Auto’da basılı tutmanın önce şarkı atlamaması için tek basış kısa bir an bekler; Bluetooth üzerinden ilk basış hâlâ atlayabilir ve hızlı çift basış da basılı tutma sayılır.</string>
     <string name="floating_lyrics_size">Yüzen şarkı sözleri boyutu</string>
     <string name="floating_lyrics_size_info">Yüzen şarkı sözleri balonundaki metnin boyutu.</string>
     <string name="playlist_length_format">Çalma listesi uzunluğu</string>

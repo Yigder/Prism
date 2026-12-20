@@ -6072,7 +6072,7 @@
     <string name="download_now">지금 다운로드</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">차에서 다음/이전을 길게 눌러 탐색</string>
-    <string name="gb_car_hold_seeks_info">운전대의 다음 또는 이전을 길게 누르면 곡을 연달아 건너뛰는 대신 곡 안에서 탐색해요. 이동 폭은 Prism에서 길게 누를 때와 같아요(그 설정이 꺼져 있으면 10초). 한 번 누르면 그대로 곡이 바뀌어요. 많은 차가 길게 누르기를 빠른 연속 누름으로 보내서, 첫 번째는 그대로 곡이 바뀌고 아주 빠른 두 번 누름도 길게 누르기로 처리돼요.</string>
+    <string name="gb_car_hold_seeks_info">핸들의 다음 또는 이전 버튼을 길게 누르면 곡을 계속 건너뛰는 대신 Prism과 같은 간격(꺼져 있으면 10초)으로 곡 안을 이동합니다. 한 번 누르면 그대로 건너뜁니다. Android Auto에서는 길게 누를 때 먼저 건너뛰지 않도록 한 번 누름이 잠시 기다립니다. Bluetooth에서는 첫 번째 누름이 여전히 건너뛸 수 있으며, 빠르게 두 번 누르는 것도 길게 누르기로 인식됩니다.</string>
     <string name="floating_lyrics_size">플로팅 가사 크기</string>
     <string name="floating_lyrics_size_info">플로팅 가사 말풍선 안의 글자 크기입니다.</string>
     <string name="playlist_length_format">재생목록 길이</string>

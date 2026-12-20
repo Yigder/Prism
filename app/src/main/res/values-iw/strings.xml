@@ -6254,7 +6254,7 @@
     <string name="download_now">הורד עכשיו</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">לחיצה ארוכה על הבא או הקודם ברכב כדי להריץ</string>
-    <string name="gb_car_hold_seeks_info">לחיצה ארוכה על הבא או הקודם בהגה מריצה קדימה או אחורה בתוך השיר במקום לדלג משיר לשיר, באותו צעד כמו לחיצה ארוכה עליהם ב-Prism (10 שנ׳ כשזה כבוי). לחיצה אחת עדיין מדלגת. רכבים רבים שולחים לחיצה ארוכה כלחיצות מהירות: הראשונה עדיין מדלגת, וגם לחיצה כפולה מהירה מאוד נחשבת ללחיצה ארוכה.</string>
+    <string name="gb_car_hold_seeks_info">לחיצה ארוכה על הבא או הקודם בהגה מדלגת בתוך השיר באותו צעד כמו ב-Prism (10 שניות כשהאפשרות כבויה), במקום לדלג משיר לשיר. לחיצה אחת עדיין מעבירה שיר. ב-Android Auto לחיצה אחת ממתינה רגע כדי שלחיצה ארוכה לא תעביר שיר קודם; דרך Bluetooth הלחיצה הראשונה עשויה עדיין להעביר שיר, וגם לחיצה כפולה מהירה נחשבת ללחיצה ארוכה.</string>
     <string name="floating_lyrics_size">גודל המילים הצפות</string>
     <string name="floating_lyrics_size_info">מה גודל הטקסט בבועת המילים הצפות.</string>
     <string name="playlist_length_format">אורך רשימת ההשמעה</string>
