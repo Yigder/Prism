@@ -21,7 +21,9 @@ import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
 import okhttp3.Response
+import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.buffer
 import org.junit.After
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
@@ -63,7 +65,7 @@ class RefusedAhead845Test {
     }
 
     @Before fun fresh() {
-        links.clear(); players.clear(); refuse = { false }
+        links.clear(); players.clear(); froms.clear(); refuse = { false }; breaksAfter = Int.MAX_VALUE
     }
 
     @After fun tearDown() {
@@ -221,6 +223,26 @@ class RefusedAhead845Test {
         assertTrue(!c.availableOffline("r845low2"))
     }
 
+    @Test(timeout = 120_000) fun aSongWhoseSavingStopsPartWayIsntFetchedAgainAsAnotherFile() {
+        c.settings.setLossless(false)
+        c.settings.setAudioQuality(AudioQuality.LOW)
+        fun set() = c.settings.current.let { !it.lossless && it.audioQuality == AudioQuality.LOW }
+        pass(10_000) { set() }
+        assertTrue(set())
+        metered(false)
+        breaksAfter = 100_000
+        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, upNext = true) }
+        val saved = c.playerCache.getCachedBytes("r845cut", 0, Long.MAX_VALUE)
+        assertTrue("part of it is kept: $saved", saved in 1L until WAV.size)
+        assertEquals("no other file was fetched after it: ${asksFor("r845cut")}", 1, asksFor("r845cut").size)
+        // The next time it's up next, only the rest is fetched.
+        breaksAfter = Int.MAX_VALUE
+        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, upNext = true) }
+        assertTrue(c.availableOffline("r845cut"))
+        assertEquals(2, asksFor("r845cut").size)
+        assertEquals("from where it stopped", saved, froms.last().toLong())
+    }
+
     @Test fun onlyAFileAboutAsSmallIsWorthSavingToMeasure() {
         assertTrue("Low: 53 kbps beside 49", MixTempo.oneCopyDoes(1_590_000, 1_470_000))
         assertTrue("High isn't", !MixTempo.oneCopyDoes(4_200_000, 1_470_000))
@@ -241,6 +263,21 @@ class RefusedAhead845Test {
         private val players = java.util.Collections.synchronizedList(mutableListOf<String>())
         private val answers = java.util.concurrent.atomic.AtomicInteger()
         @Volatile private var refuse: (String) -> Boolean = { false }
+        /** The connection breaks once this many bytes of an answer have come. */
+        @Volatile private var breaksAfter = Int.MAX_VALUE
+        /** Where each answer started. */
+        private val froms = java.util.Collections.synchronizedList(mutableListOf<Int>())
+
+        private fun body(from: Int): okhttp3.ResponseBody {
+            val bytes = WAV.copyOfRange(from, WAV.size)
+            if (bytes.size <= breaksAfter) return bytes.toResponseBody(null)
+            val some = okio.Buffer().write(bytes, 0, breaksAfter)
+            val source = object : okio.ForwardingSource(some) {
+                override fun read(sink: okio.Buffer, byteCount: Long): Long =
+                    super.read(sink, byteCount).also { if (it == -1L) throw java.io.IOException("connection lost") }
+            }
+            return source.buffer().asResponseBody(null, bytes.size.toLong())
+        }
 
         private fun answerOf(url: String) = url.substringAfter("&ei=").substringBefore('&')
 
@@ -274,9 +311,10 @@ class RefusedAhead845Test {
                         links += url
                         if (refuse(url)) return@Interceptor b.code(403).body(ByteArray(0).toResponseBody(null)).build()
                         val from = req.header("Range")?.substringAfter("bytes=")?.substringBefore('-')?.toInt() ?: 0
+                        froms += from
                         b.code(if (from > 0) 206 else 200).header("Content-Length", "${WAV.size - from}")
                             .apply { if (from > 0) header("Content-Range", "bytes $from-${WAV.size - 1}/${WAV.size}") }
-                            .body(WAV.copyOfRange(from, WAV.size).toResponseBody(null)).build()
+                            .body(body(from)).build()
                     }
                     req.url.encodedPath.endsWith("/player") -> {
                         val body = InnerTube.json.parseToJsonElement(okio.Buffer().also { req.body?.writeTo(it) }.readUtf8()).jsonObject

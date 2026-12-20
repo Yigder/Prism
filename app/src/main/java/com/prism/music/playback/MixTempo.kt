@@ -306,8 +306,8 @@ class MixTempo(
     private val waves: com.prism.music.data.SongWaves? = null,
     /** Where what's measured goes too, in one table that can be filtered (1.8.3: `song_traits`). */
     private val traits: com.prism.music.data.TraitsSink? = null,
-    /** Saves a song whole as the player would stream it, when that's about as small as what a scan fetches (#845). */
-    private val saveAhead: (id: String) -> Unit = {},
+    /** Saves a song whole as the player would stream it, when that's about as small as what a scan fetches (#845); true when some of it came. */
+    private val saveAhead: (id: String) -> Boolean = { false },
 ) {
     private val prefs = context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE)
     /** Song id -> integrated loudness (LUFS; NaN when it couldn't be measured). Also marks a song as scanned. */
@@ -539,7 +539,7 @@ class MixTempo(
         try {
             val uri = local(id, file) ?: run {
                 if (!network || id.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX)) return null
-                if (upNext) { saveAhead(id); local(id, file) } else null
+                if (upNext && saveAhead(id)) local(id, file) ?: return null else null
             } ?: run {
                 Log.d(TAG, "downloading $id to scan it")
                 val a = streams.analysisAudio(id)
