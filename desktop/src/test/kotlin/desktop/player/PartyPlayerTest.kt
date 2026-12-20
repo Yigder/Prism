@@ -18,9 +18,9 @@ class PartyPlayerTest {
     private val players = ArrayList<DesktopPlayer>()
     @After fun close() = players.forEach { it.close() }
 
-    private fun player(opener: TrackOpener) = DesktopPlayer(
+    private fun player(opener: TrackOpener, songForVideo: (Song) -> Song? = { null }) = DesktopPlayer(
         opener, NullOutput(paced = true, bufferFrames = 4800, speed = 4.0), initialVolume = 0f, skipAfterFailureMs = 100,
-        tickMs = 50, watch = false, prefs = { prefs },
+        tickMs = 50, watch = false, prefs = { prefs }, songForVideo = songForVideo,
     ).also { players += it; assertEquals("tests are silent", 0f, it.engine.volume) }
 
     private fun await(what: String, cond: () -> Boolean) {
@@ -108,5 +108,93 @@ class PartyPlayerTest {
         host.setParty(true)
         host.playQueue(listOf(song("a"), song("b")))
         await("the host skips it") { host.state.value.index == 1 && host.positionNow() > 200 }
+    }
+
+    /** Review 6: everyone hears the same thing, so a music video plays as itself in a session, whatever "Songs everywhere" says. */
+    @Test fun aVideoPlaysAsItselfInASession() {
+        prefs = PlayerPrefs(spatial = false, songsEverywhere = true)
+        val opener = CrossfadePlayerTest.SideOpener(mapOf("vid" to left, "aud" to right))
+        val p = player(opener) { v -> if (v.id == "vid") song("aud") else null }
+        p.setParty(true, following = true)
+        p.playQueue(listOf(song("vid").copy(isVideo = true)))
+        await("the video") { p.positionNow() > 300 }
+        assertEquals(listOf("vid@0"), opener.opens.toList())
+        p.setParty(false)
+        p.playQueue(listOf(song("vid").copy(isVideo = true)))
+        await("the song in its place, out of the session") { opener.opens.any { it.startsWith("aud@") } }
+    }
+
+    /** Review 6: a guest goes by the host's order, so its Repeat waits; the listener's choice shows all along and is back after. */
+    @Test fun aGuestsRepeatWaitsAndComesBack() {
+        val p = player(CrossfadePlayerTest.SideOpener(mapOf("a" to Triple(0.5f, 0f, 4.0), "b" to right)))
+        p.setRepeat(RepeatMode.ONE)
+        p.setParty(true, following = true)
+        p.playQueue(listOf(song("a", 4), song("b")))
+        await("on to the next song at the first one's end, as the host's order has it") { p.state.value.index == 1 }
+        assertEquals("the listener's choice still shows", RepeatMode.ONE, p.state.value.repeat)
+        p.setRepeat(RepeatMode.ALL)
+        await("the listener's new choice shows") { p.state.value.repeat == RepeatMode.ALL }
+        p.setRepeat(RepeatMode.ONE)
+        p.setParty(false)
+        p.playQueue(listOf(song("a", 4), song("b")))
+        await("played once") { p.positionNow() > 3_000 }
+        await("and again: Repeat one is back") { p.positionNow() in 1..2_000 }
+        assertEquals(0, p.state.value.index)
+        assertEquals(RepeatMode.ONE, p.state.value.repeat)
+    }
+
+    /** Review 6: the host's song that wouldn't play here is let go when the session ends: paused, and Play tries it again. */
+    @Test fun aSongWaitedOutIsLetGoAfterTheSession() {
+        var broken = true
+        val opener = object : TrackOpener {
+            val inner = CrossfadePlayerTest.SideOpener(mapOf("a" to left, "b" to right))
+            override fun open(song: Song, startMs: Long, key: Long): Track {
+                if (broken && song.id == "a") throw java.io.IOException("made-up failure")
+                return inner.open(song, startMs, key)
+            }
+            override fun forget(song: Song, refused: Boolean, unavailable: Boolean) {}
+        }
+        val guest = player(opener)
+        guest.setParty(true, following = true)
+        guest.playQueue(listOf(song("a"), song("b")))
+        await("waited out") { guest.state.value.skipping }
+        guest.setParty(false)
+        await("let go") { !guest.state.value.skipping }
+        assertFalse("paused", guest.state.value.playing)
+        assertEquals("where it was", 0, guest.state.value.index)
+        broken = false
+        guest.play()
+        await("Play opens it again") { guest.state.value.playing && guest.positionNow() > 200 }
+        assertEquals(0, guest.state.value.index)
+    }
+
+    /** Review 8: a guest told to stop at the song's end waits there, silent; a host isn't told so, and goes on. */
+    @Test fun aGuestStopsAtTheSongsEnd() {
+        val p = player(CrossfadePlayerTest.SideOpener(mapOf("a" to Triple(0.5f, 0f, 4.0), "b" to right)))
+        p.setParty(true, following = true)
+        p.partyStopAtEnd(true)
+        p.playQueue(listOf(song("a", 4), song("b")))
+        await("at its end") { p.state.value.ended }
+        assertEquals(0, p.state.value.index)
+        assertFalse(p.state.value.playing)
+        p.partyStopAtEnd(false)
+        p.skipTo(1)
+        await("on when told") { p.state.value.index == 1 && p.positionNow() > 200 }
+
+        val host = player(CrossfadePlayerTest.SideOpener(mapOf("a" to Triple(0.5f, 0f, 4.0), "b" to right)))
+        host.setParty(true)
+        host.partyStopAtEnd(true)
+        host.playQueue(listOf(song("a", 4), song("b")))
+        await("the host goes on") { host.state.value.index == 1 && host.positionNow() > 200 }
+    }
+
+    /** Review 7: [PlayerController.placed] says when a start or seek asked for has been carried out and is what it reads. */
+    @Test fun whatWasAskedIsCountedOnceItIsDone() {
+        val p = player(CrossfadePlayerTest.SideOpener(mapOf("a" to Triple(0.5f, 0f, 60.0))))
+        val before = p.placed
+        p.playQueue(listOf(song("a", 60)))
+        p.seekTo(30_000)
+        await("both done") { p.placed == before + 2 }
+        assertTrue(p.positionNow() >= 30_000)
     }
 }

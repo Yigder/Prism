@@ -79,6 +79,13 @@ interface PlayerController {
     fun setParty(on: Boolean, following: Boolean = false) {}
     /** Listen together: the speed to play at from now on, eased in without a break in the sound. Nothing outside a session. */
     fun partySpeed(speed: Double) {}
+    /** Listen together, as a guest: stop at the song's end ([PlayerState.ended]) instead of going on to the next. Off with the session. */
+    fun partyStopAtEnd(on: Boolean) {}
+    /**
+     * Goes up each time a song was started or a seek made, once [state] and [positionNow] say the new place. Commands are
+     * carried out on the player's own thread, so until then both still say the old one.
+     */
+    val placed: Long get() = 0
     /** How long a [partySpeed] takes to be heard, in ms. */
     val speedLagMs: Long get() = 0
     /** The sound itself comes from elsewhere (casting): [positionNow] is only a clock. */
@@ -144,6 +151,8 @@ data class PlayerState(
     val queueKey: Long = 0,
     /** Goes up each time the listener picks a song of the queue (a click, Next, Previous); not when songs follow by themselves. */
     val pickKey: Long = 0,
+    /** The song playing came to its end, and nothing follows by itself. */
+    val ended: Boolean = false,
     /** A song that won't play is waiting to be skipped: nothing is heard meanwhile. */
     val skipping: Boolean = false,
     /** How fast the song plays (Settings → Playback's speed; the episode speed for episodes; 1 for live): the lyric clock runs at it. */

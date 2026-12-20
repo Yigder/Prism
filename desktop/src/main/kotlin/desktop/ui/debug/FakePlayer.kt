@@ -24,6 +24,8 @@ class FakePlayer(
     override val state: StateFlow<PlayerState> = _state.asStateFlow()
 
     val playQueueCalls = mutableListOf<Pair<List<Song>, Int>>()
+    /** Every place it was sought to. */
+    val seeks: MutableList<Long> = java.util.Collections.synchronizedList(ArrayList())
     /** Silenced for casting ([setCastSilent]). */
     @Volatile var castSilent = false
         private set
@@ -32,6 +34,7 @@ class FakePlayer(
 
     override fun playQueue(songs: List<Song>, startIndex: Int, startMs: Long) {
         playQueueCalls += songs to startIndex
+        placed++
         if (songs.isEmpty()) {
             edit { it.copy(queue = emptyList(), index = -1, playing = false, positionMs = 0, durationMs = 0) }
             return
@@ -126,6 +129,7 @@ class FakePlayer(
     }
 
     override fun skipTo(index: Int) {
+        placed++
         edit { s ->
             if (index !in s.queue.indices) return@edit s
             val song = s.queue[index]
@@ -192,6 +196,8 @@ class FakePlayer(
     }
 
     override fun seekTo(ms: Long) {
+        seeks += ms
+        placed++
         edit { s ->
             val target = ms.coerceIn(0L, s.durationMs.coerceAtLeast(0L))
             s.copy(positionMs = target)
@@ -227,6 +233,13 @@ class FakePlayer(
     val partySpeeds: MutableList<Double> = java.util.Collections.synchronizedList(ArrayList())
     /** Songs this player can't play: they stay where they are, as [PlayerState.skipping]. */
     @Volatile var refuses: Set<String> = emptySet()
+
+    /** Told to stop at the song's end ([partyStopAtEnd]). */
+    @Volatile var stopsAtEnd = false
+        private set
+    override fun partyStopAtEnd(on: Boolean) { stopsAtEnd = on }
+    @Volatile override var placed = 0L
+        private set
 
     override fun setParty(on: Boolean, following: Boolean) { party = on; partyGuest = following; if (!on) edit { it.copy(speed = 1f) } }
     override fun partySpeed(speed: Double) { if (party) { partySpeeds += speed; edit { it.copy(speed = speed.toFloat()) } } }

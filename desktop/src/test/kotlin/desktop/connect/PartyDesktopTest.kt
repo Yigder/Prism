@@ -22,6 +22,7 @@ import org.junit.Test
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.ServerSocket
+import java.net.InetSocketAddress
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.math.abs
 
@@ -81,7 +82,8 @@ class PartyDesktopTest {
 
         // A pause, then the next song: along each time, from one load per song.
         hostPlayer.pause()
-        soon("paused at the same place", { apart() }) { !guestPlayer.state.value.playing && abs(apart()) <= 15 }
+        // (Within 20 ms counts as the same place: a pause isn't followed by a seek for less.)
+        soon("paused at the same place", { apart() }) { !guestPlayer.state.value.playing && abs(apart()) <= 21 }
         hostPlayer.play(); hostPlayer.next()
         soon("the next song, in step", { apart() }) {
             guestPlayer.state.value.current?.id == songs[1].id && guestPlayer.state.value.playing && guestOf(guest).step == PartyStep.IN_STEP && abs(apart()) <= 15
@@ -144,9 +146,12 @@ class PartyDesktopTest {
             override val canNudge = true
             override val rough = false
             override val live = false
+            override val ready = true
             override fun speed(x: Double) {}
-            override fun load(songs: List<Song>, positionMs: Double, play: Boolean) {}
-            override fun go(positionMs: Double) {}
+            override fun load(songs: List<Song>, positionMs: Double?, play: Boolean) {}
+            override fun go(positionMs: Double?) {}
+            override fun next(positionMs: Double) {}
+            override fun stopAtEnd(on: Boolean) {}
             override fun hold(positionMs: Double?) {}
             override fun upcoming(songs: List<Song>) {}
         }
@@ -237,5 +242,54 @@ class PartyDesktopTest {
         conns[0].link.close()
         soon("the end") { guest.state.value == TogetherState.Idle }
         soon("the listener's settings") { !guestPlayer.party }
+    }
+
+    /** Review 18: the goodbyes go to every guest at once, and closing waits a second at most however many are stuck. */
+    @Test fun goodbyesGoToAllAtOnce() {
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        closing += AutoCloseable { scope.cancel() }
+        val h = PartyHosting(scope, kotlinx.coroutines.Dispatchers.IO, System::nanoTime, PartyPlayerHere(guestPlayer, { 0 }, {}, System::nanoTime),
+            { Msg.State(emptyList(), 0, playing = false, sentAt = 0) }, { "Sam" }) {}
+        val host = object : com.prism.music.playback.together.PartyRoom.Host {
+            override fun guests(names: List<String>) {}
+            override fun code(code: String) {}
+            override fun news(text: String) {}
+            override val guestsControl = false
+            override fun add(by: String, song: Song, next: Boolean) {}
+            override fun control(m: Msg.Control) {}
+        }
+        val room = com.prism.music.playback.together.PartyRoom(h, ServerSocket(0, 5, loopback), 16, { true }, System::nanoTime, host)
+        val server = ServerSocket(0, 50, loopback).also { closing += it }
+        val ends = (1..6).map {
+            val near = java.net.Socket().also { s -> s.receiveBufferSize = 1024; s.connect(InetSocketAddress(loopback, server.localPort)); closing += s }
+            val far = server.accept().also { s -> s.sendBufferSize = 1024; closing += s }
+            near to far
+        }
+        // Each guest's connection is full: nothing more goes out to it until it reads, which it never does.
+        val stuck = ends.map { (_, far) ->
+            val link = Link(far)
+            Thread { link.send(Msg.Denied("x".repeat(8 * 1024 * 1024))) }.apply { isDaemon = true; start() }
+            h.Seat(link, "Guest", 2, "").also { h.seats += it }
+        }
+        Thread.sleep(200)
+        val t0 = System.nanoTime()
+        room.close("over", wait = true)
+        val tookMs = (System.nanoTime() - t0) / 1_000_000
+        assertTrue("closed in $tookMs ms", tookMs < 3_000)
+        assertTrue(h.seats.isEmpty())
+        assertEquals(6, stuck.size)
+    }
+
+    /** Review 5: a session left and joined again at once starts at 1×, whatever the last one asked for at its end. */
+    @Test fun aNewSessionStartsAt1x() {
+        val host = together(hostPlayer, "Sam")
+        val guest = together(guestPlayer, "Alex")
+        joined(host, guest)
+        soon("in step") { guestOf(guest).step == PartyStep.IN_STEP }
+        guestPlayer.partySpeed(0.992)
+        guest.leave()
+        val h = hosting(host)
+        assertNull(runBlocking { guest.join("127.0.0.1", h.port, h.code, "Sam") })
+        soon("1x", { guestPlayer.state.value.speed }) { guestPlayer.party && guestPlayer.state.value.speed == 1f }
     }
 }

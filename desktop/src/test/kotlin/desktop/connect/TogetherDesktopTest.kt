@@ -5,9 +5,11 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.playback.together.Link
 import com.prism.music.playback.together.Msg
+import com.prism.music.playback.together.PartyDoor
 import com.prism.music.tr
 import desktop.player.PlayerState
 import desktop.ui.debug.FakePlayer
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -181,7 +183,7 @@ class TogetherDesktopTest {
             link.read()
         }
         assertEquals(Msg.Denied(tr(R.string.both_phones_need_the_latest_prism)), hello(h.code, version = Msg.VERSION + 1))
-        repeat(DesktopTogether.MAX_WRONG) { assertEquals(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)), hello(wrong)) }
+        repeat(PartyDoor.MAX_WRONG) { assertEquals(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)), hello(wrong)) }
         assertEquals("the right code is refused too while locked out", Msg.Denied(tr(R.string.that_code_doesn_t_match_check)), hello(h.code))
         assertTrue(hosting(host).guests.isEmpty())
     }
@@ -231,21 +233,24 @@ class TogetherDesktopTest {
         val host = together(hostPlayer, "Sam")
         host.host()
         val h = hosting(host)
-        val sockets = (1..DesktopTogether.MAX_LINKS_PER_ADDRESS + 3).map { Socket().apply { connect(InetSocketAddress("127.0.0.1", h.port), 2_000); soTimeout = 1_500 } }
+        val sockets = (1..PartyDoor.PER_ADDRESS + 3).map { Socket().apply { connect(InetSocketAddress("127.0.0.1", h.port), 2_000); soTimeout = 1_500 } }
         closeables += AutoCloseable { sockets.forEach { it.close() } }
         // The ones past the cap are closed at once (end of stream); the rest are held, waiting for a hello.
         val ended = sockets.count { s -> runCatching { s.getInputStream().read() }.getOrDefault(0) == -1 }
         assertEquals(3, ended)
     }
 
-    /** Review #2: guesses sent all at once are counted as they come, and enough of them from anyone change the code. */
+    /**
+     * Review #2 and 13: guesses sent all at once are counted as they come; from one address only the first few count at all,
+     * so it can't change the code for everyone ([PartyDoor] counts what many addresses do).
+     */
     @Test fun guessesAllAtOnceCantGetPastTheLimit() {
         val host = together(hostPlayer, "Sam")
         host.host()
         val h = hosting(host)
         val wrong = (0..9999).map { it.toString().padStart(4, '0') }.filter { it != h.code }
         val answers = java.util.concurrent.ConcurrentLinkedQueue<Msg?>()
-        // Three at a time (the gate's cap from one address), twelve in all.
+        // Three at a time (the door's cap from one address), twelve in all.
         repeat(4) { round ->
             (0 until 3).map { i ->
                 Thread {
@@ -261,9 +266,10 @@ class TogetherDesktopTest {
                 }.apply { start() }
             }.forEach { it.join(6_000) }
         }
-        assertTrue(answers.all { it == Msg.Denied(tr(R.string.that_code_doesn_t_match_check)) })
-        assertTrue("a new code after ${DesktopTogether.MAX_WRONG_ALL} wrong ones", hosting(host).code != h.code)
-        // The old code is of no use now.
+        assertEquals(12, answers.size)
+        assertTrue("$answers", answers.all { it == Msg.Denied(tr(R.string.that_code_doesn_t_match_check)) })
+        assertEquals("one address can't change the code for everyone", h.code, hosting(host).code)
+        // That address is refused for now, with the right code too.
         val guest = together(guestPlayer, "Alex")
         assertEquals(tr(R.string.that_code_doesn_t_match_check), runBlocking { guest.join("127.0.0.1", h.port, h.code, "Sam") })
     }
@@ -334,6 +340,150 @@ class TogetherDesktopTest {
         assertTrue(looker.nearby.value.isEmpty())
         look.close()
         assertEquals(0, finder.browsing)
+    }
+
+    // ------------------------------------------------------------ review round 2
+
+    /** A host the test plays: it says hello back only once [open]. */
+    private class SilentHost : AutoCloseable {
+        val server = java.net.ServerSocket(0, 5, InetAddress.getLoopbackAddress())
+        @Volatile var open = false
+        val links = java.util.concurrent.CopyOnWriteArrayList<Link>()
+        val closed = java.util.concurrent.CopyOnWriteArrayList<Link>()
+        init {
+            Thread {
+                while (true) {
+                    val s = runCatching { server.accept() }.getOrNull() ?: break
+                    val l = Link(s).also { links += it }
+                    Thread {
+                        if (l.read() !is Msg.Hello) return@Thread
+                        while (!open) Thread.sleep(5)
+                        l.send(Msg.Welcome("Sam", 2, "p", 1))
+                        while (l.read() != null) Unit
+                        closed += l
+                    }.apply { isDaemon = true; start() }
+                }
+            }.apply { isDaemon = true; start() }
+        }
+        override fun close() { server.close(); links.forEach { it.close() } }
+    }
+
+    /** Review 1: leaving while the hello is still out: once the host does answer, nothing comes back of it. */
+    @Test fun leavingWhileJoiningIsFinal() {
+        val silent = SilentHost().also { closeables += it }
+        val guest = together(guestPlayer, "Alex")
+        val joining = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).async { guest.join("127.0.0.1", silent.server.localPort, "1234", "Sam") }
+        soon("asked") { silent.links.isNotEmpty() && guest.state.value is TogetherState.Joining }
+        guest.leave()
+        silent.open = true
+        assertNull("nothing to say: left", runBlocking { joining.await() })
+        soon("the connection closed") { silent.closed.size == 1 }
+        assertEquals(TogetherState.Idle, guest.state.value)
+        assertFalse(guestPlayer.party)
+    }
+
+    /** Review 1: leaving while a dropped connection is looked for: no new one is made, and it stays left. */
+    @Test fun leavingWhileLookingIsFinal() {
+        val silent = SilentHost().also { closeables += it; it.open = true }
+        val guest = together(guestPlayer, "Alex")
+        assertNull(runBlocking { guest.join("127.0.0.1", silent.server.localPort, "1234", "Sam") })
+        silent.links.single().close()
+        soon("looking") { (guest.state.value as? TogetherState.Guest)?.note == com.prism.music.playback.together.PartyNote.LOOKING }
+        guest.leave()
+        Thread.sleep(500) // ten times the time to the first new try
+        assertEquals(1, silent.links.size)
+        assertEquals(TogetherState.Idle, guest.state.value)
+    }
+
+    /** Review 2: one session at a time: hosting while joining, or joining twice, is refused, and the first goes on. */
+    @Test fun oneSessionAtATime() {
+        val silent = SilentHost().also { closeables += it }
+        val guest = together(guestPlayer, "Alex")
+        val joining = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).async { guest.join("127.0.0.1", silent.server.localPort, "1234", "Sam") }
+        soon("asked") { silent.links.isNotEmpty() }
+        assertFalse(guest.host())
+        assertEquals(tr(R.string.leave_this_session_first), runBlocking { guest.join("127.0.0.1", silent.server.localPort, "1234", "Sam") })
+        assertEquals(1, silent.links.size)
+        silent.open = true
+        assertNull(runBlocking { joining.await() })
+        assertTrue(guest.state.value is TogetherState.Guest)
+        guest.leave()
+        val host = together(hostPlayer, "Sam")
+        assertTrue(host.host())
+        assertFalse("hosting twice", host.host())
+    }
+
+    /** Review 16 and 17: two of one name, or one with the host's, are told apart; and the host's own name is the host's. */
+    @Test fun sameNamesAreToldApart() = runBlocking {
+        val host = together(hostPlayer, "Sam")
+        host.host()
+        val h = hosting(host)
+        val alex = together(guestPlayer, "Alex")
+        val alex2 = together(FakePlayer(PlayerState(volume = 0f)), "Alex")
+        val sam = together(FakePlayer(PlayerState(volume = 0f)), "Sam")
+        assertNull(alex.join("127.0.0.1", h.port, h.code, "Sam"))
+        assertNull(alex2.join("127.0.0.1", h.port, h.code, "Sam"))
+        assertNull(sam.join("127.0.0.1", h.port, h.code, "Sam"))
+        soon("all in") { hosting(host).guests.size == 3 }
+        assertEquals(listOf("Alex", "Alex 2", "Sam 2"), hosting(host).guests)
+        soon("everyone's list") { hosting(host).people.size == 4 }
+        assertEquals("Sam", hosting(host).people.first().name)
+    }
+
+    /** Review 16: a song that's playing or coming up already stays whose it was. */
+    @Test fun anAlreadyQueuedSongKeepsWhoAddedIt() = runBlocking {
+        val host = together(hostPlayer, "Sam")
+        val guest = together(guestPlayer, "Alex")
+        host.host()
+        val h = hosting(host)
+        assertNull(guest.join("127.0.0.1", h.port, h.code, "Sam"))
+        soon("in") { hosting(host).guests.size == 1 }
+        guest.suggest(songs[1], next = false)
+        guest.suggest(songs[0], next = false)
+        val extra = song('d', "Fourth made-up song")
+        guest.suggest(extra, next = false)
+        soon("the last one added") { hosting(host).addedBy[extra.id] == "Alex" }
+        assertEquals(mapOf(extra.id to "Alex"), hosting(host).addedBy)
+    }
+
+    /** Review 15: a guest's seek stays inside the song; a live station isn't sought. */
+    @Test fun aGuestsSeekStaysInsideTheSong() = runBlocking {
+        val host = together(hostPlayer, "Sam")
+        val guest = together(guestPlayer, "Alex")
+        host.host()
+        host.setGuestsControl(true)
+        val h = hosting(host)
+        assertNull(guest.join("127.0.0.1", h.port, h.code, "Sam"))
+        soon("in") { hosting(host).guests.size == 1 }
+        guest.control("seek", Long.MAX_VALUE / 2)
+        guest.control("seek", -5)
+        guest.control("seek", 150_000)
+        soon("all three") { hostPlayer.seeks.size == 3 }
+        assertEquals(listOf(200_000L, 0L, 150_000L), hostPlayer.seeks.toList())
+    }
+
+    /** Review 14: lines that are no message at all end the connection once there are too many; one now and then doesn't. */
+    @Test fun tooManyStrangeLinesEndTheConnection() {
+        val host = together(hostPlayer, "Sam")
+        host.host()
+        val h = hosting(host)
+        Socket().use { s ->
+            s.connect(InetSocketAddress("127.0.0.1", h.port), 2_000)
+            val link = Link(s)
+            link.send(Msg.Hello("Pixel", h.code, speaks = 2, device = "x"))
+            val got = java.util.concurrent.CopyOnWriteArrayList<Msg>()
+            val ended = java.util.concurrent.atomic.AtomicBoolean(false)
+            Thread { while (true) got += link.read() ?: break; ended.set(true) }.apply { isDaemon = true; start() }
+            soon("in") { got.any { it is Msg.Welcome } }
+            val out = s.getOutputStream()
+            repeat(3) { out.write("{\"t\":\"from-a-newer-prism\"}\n".toByteArray()) }
+            link.send(Msg.Ping2(1))
+            soon("a newer Prism's word now and then is skipped") { got.any { it is Msg.Pong2 } }
+            assertFalse(ended.get())
+            // (It may close before all are written.)
+            runCatching { repeat(100) { out.write("not a message\n".toByteArray()) }; out.flush() }
+            soon("ended") { ended.get() }
+        }
     }
 }
 

@@ -12,6 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -191,7 +192,7 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
             is TogetherState.Hosting -> {
                 LinkRow(tr(R.string.session_code), value = listOfNotNull(s.code, s.address).joinToString(" · "), action = true) { copy(s.code) }
                 if (s.guests.isEmpty()) LinkRow(tr(R.string.listening_2, "0"), value = tr(R.string.no_one_yet), action = true) {}
-                else for (p in s.people) LinkRow(partyName(p, 0), value = partyWords(p, 0, p.name), action = true) {}
+                else for (p in s.people) LinkRow(partyName(p, 0), value = partyWords(p, 0, s.people.firstOrNull()?.name.orEmpty()), action = true) {}
                 AddedSongs(connect, s.addedBy)
                 BluetoothDelay(connect, ctx)
                 SwitchRow(tr(R.string.guests_can_control_playback), s.guestsControl, info = tr(R.string.play_pause_and_skip_from_their)) { together.setGuestsControl(it) }
@@ -236,7 +237,9 @@ private fun AddedSongs(connect: DesktopConnect, addedBy: Map<String, String>) {
 /** "Bluetooth delay" of the sound device Windows plays to now, kept for each (`party_delays`). */
 @Composable
 private fun BluetoothDelay(connect: DesktopConnect, ctx: PageContext) {
-    val (key, name) = connect.together.output() ?: return
+    // (Windows switches devices while the page is open: looked at again every second.)
+    val output by produceState(connect.together.output()) { while (true) { kotlinx.coroutines.delay(1_000); value = connect.together.output() } }
+    val (key, name) = output ?: return
     val ms = ctx.s.behavior.partyDelays[key] ?: 0
     fun stepped(v: Float) = Math.round(v / 5f) * 5
     SliderRow(
