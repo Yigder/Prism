@@ -169,8 +169,11 @@ fun ExoPlayer.replaceKeepingOrder(index: Int, item: MediaItem) {
     val keep = getMediaItemAt(index).queuedMark && item.mediaMetadata.extras?.containsKey(EXTRA_QUEUED) != true
     val repeatsOne = index == currentMediaItemIndex && repeatMode == Player.REPEAT_MODE_ONE
     if (repeatsOne) repeatMode = Player.REPEAT_MODE_OFF
-    replaceMediaItem(index, if (keep) item.withQueuedMark(true) else item)
-    if (repeatsOne) repeatMode = Player.REPEAT_MODE_ONE
+    try {
+        replaceMediaItem(index, if (keep) item.withQueuedMark(true) else item)
+    } finally {
+        if (repeatsOne) repeatMode = Player.REPEAT_MODE_ONE
+    }
     val after = shuffleOrder as? HistoryShuffleOrder ?: return
     if (before != null && before.length == mediaItemCount && !after.sameOrderAs(before)) setShuffleOrder(before)
 }

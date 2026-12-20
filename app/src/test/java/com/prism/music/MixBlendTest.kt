@@ -1095,6 +1095,23 @@ class MixBlendTest {
         assertEquals(1, tails.size)
     }
 
+    /**
+     * The last moment a new blend could still be planned for is gone by the time it is: the one got ready isn't given up
+     * for it. (195.5 s of music: a blend at 189.5 s could start late until 187.5 s. The engine looks for the scan four
+     * times a second, so the music's end is moved through that second instead.)
+     */
+    @Test fun aScanThatLandsAtTheLastMomentStillLeavesABlend() {
+        for (end in 195_000L..195_600L step 20) {
+            engine.release()
+            tails.clear()
+            start()
+            runUntil("the second player is made") { tails.size == 1 }
+            runUntil("the ending song at 187 s") { main.position() >= 187_000 }
+            scanEnding(end)
+            runUntil("a hand-over, the music ending at $end ms") { handOver != null }
+        }
+    }
+
     @Test fun aScanThatLandsDuringTheBlendChangesNothing() {
         toBlend()
         scanEnding(196_000)

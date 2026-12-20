@@ -470,11 +470,16 @@ class MixEngine(
         val item = main.currentMediaItem ?: return false
         val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return false
         val chosen = mixMs()
-        val to = makePlan(item, dur, aheadMs(chosen) ?: return false, moves = chosen != null && automixOn()) ?: return false
+        val why = state.why.value
+        val to = makePlan(item, dur, aheadMs(chosen) ?: return false, moves = chosen != null && automixOn())
+            // None by the scan: [p] goes ahead all the same, so the listener isn't told there's no blend.
+            ?: run { state.why.value = why; note("the blend got ready goes ahead"); return false }
         if (abs(to.startMs - p.startMs) < SCAN_MOVES_MS && abs(to.lengthMs - p.lengthMs) < SCAN_MOVES_MS) return false
-        // Started late itself, it's only worth it when that's still sooner than [p].
-        val at = lateStartMs(to.startMs, to.lengthMs, pos, if (to.beats) to.beatMs / to.ratio else 0.0) ?: return false
-        return at == to.startMs || at < p.startMs
+        // Started late itself, it's only worth it when that's still clearly sooner than [p]. Reckoned from a moment on: the
+        // song plays on until it's planned again, and with the last of the time gone there'd be no blend at all.
+        val from = pos + (REPLAN_MS * main.playbackParameters.speed.coerceAtLeast(1f)).toLong()
+        val at = lateStartMs(to.startMs, to.lengthMs, from, if (to.beats) to.beatMs / to.ratio else 0.0) ?: return false
+        return at == to.startMs || p.startMs - at >= SCAN_MOVES_MS
     }
 
     /**
@@ -1310,6 +1315,8 @@ class MixEngine(
         /** How often a scan still missing is looked for once a blend is got ready, and the least it has to move the blend by. */
         private const val SCAN_LOOK_MS = 250L
         private const val SCAN_MOVES_MS = 250L
+        /** What letting a blend go and planning it again takes at most, in ms of playing ([movedByScan]). */
+        private const val REPLAN_MS = 400L
         /** How far back a reading may be from the furthest seen before it counts as the song going back (readings lag). */
         private const val WENT_BACK_SLACK_MS = 1_000L
         /** The longest [idle] waits between looks: a song started over may have played this far on by the next one. */
