@@ -336,6 +336,21 @@ fun main(args: Array<String>) {
                 offline.musicSource(musicSource, signedIn = { signIn.account.value != null }) { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
             }
             val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing).also { shutdown.player.set(it as? AutoCloseable) } }
+            val connectRef = remember { java.util.concurrent.atomic.AtomicReference<desktop.connect.DesktopConnect?>(null) }
+            // I433: keep the queue across restarts (paused at start; skipped for Listen Together guest and radio/live stations).
+            val queueStore = remember(player) {
+                desktop.player.QueueStore(
+                    File(dataDir, desktop.player.QueueStore.FILE_NAME),
+                    isGuest = { connectRef.get()?.together?.state?.value is desktop.connect.TogetherState.Guest },
+                ).also { shutdown.queue.set(it) }
+            }
+            LaunchedEffect(player, queueStore) {
+                if (player is desktop.player.DesktopPlayer && player.state.value.queue.isEmpty()) {
+                    val saved = withContext(Dispatchers.IO) { queueStore.load() }
+                    if (saved != null && player.state.value.queue.isEmpty()) player.restore(saved)
+                }
+                queueStore.watch(player, this)
+            }
             LaunchedEffect(player, offline) { offline.watch(player, this) }
             // desktop/sing (B44, B45): Sing on the player's decks, and song recognition by the search box (the microphone
             // is opened only when the listener asks; fingerprints kept offline are looked up a little after start).
@@ -467,7 +482,7 @@ fun main(args: Array<String>) {
                         ytm, { lyricsRepo }, appScope,
                     )
                 }
-            }
+            }.also { connectRef.set(it) }
             DisposableEffect(connect) { onDispose { connect?.close() } }
             // Song extras (milestone 4, B12): own covers and artist photos, versions, credits, details, own best parts.
             val songExtras = remember(player) {

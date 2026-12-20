@@ -196,7 +196,9 @@ class DesktopPlayer(
     // Settings: the ones last applied, and the queue's source (Keep shuffle on, Played songs, Albums as they are).
     /** Read on the deck's thread too (what skip silence does to each song). */
     @Volatile private var applied = PlayerPrefs()
-    private var source = QueueSource.NONE
+    @Volatile private var source = QueueSource.NONE
+    /** Where the current queue came from (for persistence: radio queues are skipped). */
+    val queueSource: QueueSource get() = source
 
     // Smart Shuffle (the phone's PlaybackService.smartAhead): turned on per queue, its picks from [smartSource].
     private var smart = false
