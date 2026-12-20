@@ -131,6 +131,22 @@ internal fun resumptionOf(queueText: String?, place: QueuePlace?): Resumption? {
     return Resumption(q.songs, index.coerceIn(0, q.songs.lastIndex), position.coerceAtLeast(0), q.title, q.marked.toSet())
 }
 
+/** Reads the saved queue (`queue.json` and newer `queue-place.json`), matching [PlaybackService.onPlaybackResumption]. */
+internal fun savedResumption(context: Context): Resumption? {
+    val queueFile = File(context.filesDir, "queue.json")
+    val queueText = runCatching { queueFile.readText() }.getOrNull() ?: return null
+    val placeFile = File(context.filesDir, "queue-place.json")
+    val place = runCatching {
+        if (!placeFile.exists() || placeFile.lastModified() < queueFile.lastModified()) null
+        else InnerTube.json.decodeFromString(QueuePlace.serializer(), placeFile.readText())
+    }.getOrNull()
+    return resumptionOf(queueText, place)
+}
+
+/** A saved queue's songs as the player's items, the listener's added copies marked again. */
+internal fun queueItems(songs: List<Song>, marked: Set<Int>) =
+    songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }
+
 private val MUSIC_AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
     .setUsage(C.USAGE_MEDIA)
     .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
@@ -3427,10 +3443,6 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     @Synchronized private fun writeQueue(text: String) {
         runCatching { writeAtomically(queueFile, text) }
     }
-
-    /** A saved queue's songs as the player's items, the listener's added copies marked again. */
-    private fun queueItems(songs: List<Song>, marked: Set<Int>) =
-        songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }
 
     private fun restoreQueue() {
         val q = runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), queueFile.readText()) }.getOrNull() ?: return

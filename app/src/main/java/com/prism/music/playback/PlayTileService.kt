@@ -16,13 +16,12 @@ import com.prism.music.container
 
 /**
  * The "Prism" Quick Settings tile (1.7.8, Reddit): play or pause what Prism has lined up, with the song under its
- * name; lit while it plays. With nothing lined up (or Prism not running) a tap opens Prism. Holding it opens Prism too
- * (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
+ * name; lit while it plays. With nothing lined up a tap plays on from the saved queue, or opens Prism without one.
+ * Holding it opens Prism too (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
  */
-class PlayTileService : TileService() {
+open class PlayTileService : TileService() {
     override fun onStartListening() = refresh()
 
-    @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         val pc = applicationContext.container.player
         val ready = pc.player?.let { it.mediaItemCount > 0 } == true
@@ -32,7 +31,23 @@ class PlayTileService : TileService() {
             qsTile?.apply { state = if (state == Tile.STATE_ACTIVE) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE; updateTile() }
             return
         }
-        val intent = Intent(this, PrismActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        // I412 (#868): after hours idle the player is gone or empty, while the last queue is still saved; resume it
+        // instead of opening PrismActivity (and asking to unlock). Open the app only when nothing is saved.
+        val saved = savedResumption(applicationContext)
+        if (saved != null) {
+            pc.resumeSaved(saved)
+            qsTile?.apply {
+                state = Tile.STATE_ACTIVE
+                if (Build.VERSION.SDK_INT >= 29) subtitle = saved.songs[saved.index].title
+                updateTile()
+            }
+            return
+        }
+        launchApp(Intent(this, PrismActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
+    }
+
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    internal open fun launchApp(intent: Intent) {
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         } else {

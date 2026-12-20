@@ -1203,6 +1203,22 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         if (service?.gentle(play) != true) { if (play) p.play() else { p.pause(); service?.listenerPaused() } }
     }
 
+    /**
+     * I412 (#868): resumes a saved queue from the Quick Settings tile when the player is gone or empty after hours
+     * idle. Binds via [withPlayer] (safe from a tile on Android 12+; Media3 promotes the service to the foreground
+     * once playback starts).
+     */
+    internal fun resumeSaved(resumption: Resumption) = withPlayer { p ->
+        if (p.mediaItemCount == 0) {
+            c.queue.source.value = QueueSource(QueueKind.OTHER, resumption.title)
+            p.setMediaItems(queueItems(resumption.songs, resumption.marked), resumption.index, resumption.positionMs)
+        }
+        ensureStarted()
+        if (p.playbackState == Player.STATE_IDLE) p.prepare()
+        if (p.playbackState == Player.STATE_ENDED) p.seekTo(0, 0)
+        if (service?.gentle(true) != true) p.play()
+    }
+
     // 1.8.8 (plan-mix §2.3a item 1): Prism's own skips go through the service's skip path first ("Blend when I skip"),
     // as the notification's, the car's and the headset's do; with it off (or not taken over) they are today's.
     fun next() = withPlayer { p -> if (service?.skipBlend(SkipKind.NEXT) != true) p.seekToNext() }

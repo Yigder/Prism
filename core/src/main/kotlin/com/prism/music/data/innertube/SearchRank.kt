@@ -383,6 +383,35 @@ object SearchRank {
      */
     private const val SONG_OVER_ARTIST = 30
 
+    /** Words meaning the listener searched for a video on purpose (I421). */
+    private val videoIntent = setOf("video", "live", "clip")
+
+    /** Whether [query] asks for a video of [song]: not when the word is the song's own ("Live Forever", "Video Games"). */
+    internal fun wantsVideo(query: String, song: String): Boolean {
+        val own = norm(song).split(' ').toSet()
+        return norm(query).split(' ').any { it in videoIntent && it !in own }
+    }
+
+    /**
+     * The song matching music video [v]: same title (also handling "Artist - Title" video titles and open "ft." tails)
+     * by one of its artists (or featured in "(feat. …)").
+     */
+    private fun songForVideo(v: SongItem, songs: List<SongItem>): SongItem? {
+        val by = v.song.artists.map { norm(it.name) }.filter { it.isNotBlank() }.toSet()
+        val byIds = v.song.artists.mapNotNull { it.id?.takeIf(String::isNotBlank) }.toSet()
+        val stripped = v.title.replace(openFeat, "")
+        val vCore = core(stripped)
+        val dashTitle = stripped.split(" - ", limit = 2).takeIf { it.size == 2 }?.let { (lead, tail) ->
+            if (norm(lead) in by || by.any { it in norm(lead) }) core(tail) else null
+        }?.takeIf { it.isNotEmpty() }
+        return songs.firstOrNull { s ->
+            !s.song.isVideo && core(s.title).let { sc -> sc == vCore || (dashTitle != null && sc == dashTitle) } && (
+                s.song.artists.any { norm(it.name) in by || (it.id != null && it.id in byIds) } ||
+                    featuredNames(s.title).any { it in by }
+                )
+        }
+    }
+
     /** The section YouTube's card belongs in. */
     private fun kindOf(item: BrowseItem): SearchFilter? = when (item) {
         is ArtistItem -> SearchFilter.ARTISTS
@@ -407,20 +436,8 @@ object SearchRank {
         // song results have it: Prism opens videos in video mode, and most searches are for the music.
         val q = norm(query)
         val songs = results.firstOrNull { it.first == SearchFilter.SONGS }?.second.orEmpty().filterIsInstance<SongItem>()
-        // The video's song: the same title by one of its artists ("Shallow"'s video lists Bradley Cooper; the song
-        // Lady Gaga and Bradley Cooper; I320 #588: collective releases like Starboy's "Soco" credit Wizkid in "(feat. …)"
-        // and video cards like "Old Town Road (Official Movie) ft. Billy Ray Cyrus" carry open "ft." tails).
-        val asSong = (card as? SongItem)?.takeIf { it.song.isVideo }?.let { v ->
-            val by = v.song.artists.map { norm(it.name) }.filter { it.isNotBlank() }.toSet()
-            val byIds = v.song.artists.mapNotNull { it.id?.takeIf(String::isNotBlank) }.toSet()
-            val vCore = core(v.title.replace(openFeat, ""))
-            songs.firstOrNull { s ->
-                core(s.title) == vCore && (
-                    s.song.artists.any { norm(it.name) in by || (it.id != null && it.id in byIds) } ||
-                        featuredNames(s.title).any { it in by }
-                    )
-            }
-        }
+        // The video's song: the same title by one of its artists, unless the listener asked for a video on purpose.
+        val asSong = (card as? SongItem)?.takeIf { it.song.isVideo }?.let { songForVideo(it, songs) }?.takeUnless { wantsVideo(query, it.title) }
         // The most played song of exactly this title, as YouTube's song search shows them.
         val hit = songs.filter { exactSong(q, it) && it.plays != null }.maxByOrNull { it.plays!! }
         val cardPlays = (asSong ?: card as? SongItem)?.let { c -> songs.firstOrNull { it.id == c.id }?.plays ?: c.plays }
@@ -449,6 +466,11 @@ object SearchRank {
             })
         }
         var top = scored.flatMap { (_, items, scores) -> items.zip(scores).take(3) }.maxByOrNull { it.second }?.first
+        // I421 (#872): when the top result is a video and a matching song is among the results, show the song first
+        // unless the listener searched for a video on purpose.
+        (top as? SongItem)?.takeIf { it.song.isVideo }?.let { v ->
+            songForVideo(v, songs)?.takeUnless { wantsVideo(query, it.title) }?.let { top = it }
+        }
         (top as? ArtistItem)?.let { a ->
             val audience = audience(a.subtitle)
             val plays = hit?.plays ?: 0

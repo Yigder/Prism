@@ -94,6 +94,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -250,6 +251,18 @@ internal fun drawsNavBand(sdk: Int, on: Boolean): Boolean = on && sdk >= 35
 
 /** The band's color: dark under the player, light over its White background (as the window's color below Android 15). */
 internal fun navBandColor(light: Boolean): Color = if (light) Color(0x80F2F2F4) else Color(0x801B1B1B)
+
+/**
+ * I385: the window's navigation-bar color below Android 15 (where [PlayerNavBand] isn't drawn). Only behind
+ * three-button navigation ([navButtons]); with gesture navigation the bar stays transparent so the player's
+ * background reaches the bottom edge.
+ */
+internal fun windowNavBarColor(navBand: Boolean, navButtons: Boolean, light: Boolean = false): Int =
+    if (navBand && navButtons) navBandColor(light).toArgb() else android.graphics.Color.TRANSPARENT
+
+/** Whether to turn off Android's automatic navigation-bar contrast scrim (API 29+). */
+internal fun clearsNavContrastScrim(sdk: Int, navBand: Boolean, navButtons: Boolean): Boolean =
+    sdk >= 29 && (!(navBand && navButtons) || sdk >= 35)
 
 /**
  * The band behind three-button navigation (#250, Android 15+): as tall as the buttons' bar, from the tappable-element
@@ -444,7 +457,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // navigation) is a dark one: in light mode a light grey strip sat under the player.
     // Player → Show on the player → "Band behind the navigation buttons" (#250, 1.7.9.1): off, the player shows through.
     val navBand = settings.player.navBand
-    DisposableEffect(navBand) {
+    val navButtons = WindowInsets.tappableElement.getBottom(LocalDensity.current) > 0
+    DisposableEffect(navBand, navButtons) {
         val window = (view.context as? Activity)?.window
         val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
         val previous = ctl?.isAppearanceLightStatusBars
@@ -454,11 +468,11 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         @Suppress("DEPRECATION")
         val previousNavColor = window?.navigationBarColor
         @Suppress("DEPRECATION")
-        window?.navigationBarColor = if (navBand) android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b) else android.graphics.Color.TRANSPARENT
+        window?.navigationBarColor = windowNavBarColor(navBand, navButtons, light = false)
         // Android's own scrim behind three buttons (10+) would put a band back. On 15+ the color above isn't drawn (edge to
         // edge is enforced) and the player draws its band itself ([PlayerNavBand]), so the system's scrim stays off there.
         val previousEnforced = if (android.os.Build.VERSION.SDK_INT >= 29) window?.isNavigationBarContrastEnforced else null
-        if (android.os.Build.VERSION.SDK_INT >= 29 && (!navBand || android.os.Build.VERSION.SDK_INT >= 35)) window?.isNavigationBarContrastEnforced = false
+        if (clearsNavContrastScrim(android.os.Build.VERSION.SDK_INT, navBand, navButtons)) window?.isNavigationBarContrastEnforced = false
         onDispose {
             if (previous != null) ctl.isAppearanceLightStatusBars = previous
             if (previousNav != null) ctl.isAppearanceLightNavigationBars = previousNav
@@ -805,7 +819,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     PlayerInk.light = inkLight
     DisposableEffect(Unit) { onDispose { PlayerInk.light = false } }
     // The status bar's and the navigation bar's icons dark over it too.
-    DisposableEffect(inkLight, settings.player.navBand) {
+    DisposableEffect(inkLight, settings.player.navBand, navButtons) {
         if (!inkLight) return@DisposableEffect onDispose {}
         val window = (view.context as? Activity)?.window
         val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
@@ -814,7 +828,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         @Suppress("DEPRECATION")
         val previousNavColor = window?.navigationBarColor
         @Suppress("DEPRECATION")
-        if (settings.player.navBand) window?.navigationBarColor = android.graphics.Color.argb(0x80, 0xf2, 0xf2, 0xf4)
+        if (settings.player.navBand && navButtons) window?.navigationBarColor = windowNavBarColor(navBand = true, navButtons = true, light = true)
         onDispose {
             ctl?.isAppearanceLightStatusBars = false
             ctl?.isAppearanceLightNavigationBars = false
