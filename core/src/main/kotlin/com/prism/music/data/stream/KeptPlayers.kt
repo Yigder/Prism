@@ -1,6 +1,8 @@
 package com.prism.music.data.stream
 
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /**
  * YouTube's players as EJS prepared them, kept in [dir] (I419, 1.9.1). Preparing one takes about 230 MB and several seconds
@@ -34,15 +36,19 @@ class KeptPlayers(private val dir: File, private val now: () -> Long = System::c
     /** Keeps [code]; false when it couldn't be. Only the latest [KEEP] stay. */
     fun keep(id: String, ejs: String, sts: Int, variant: Int, code: String): Boolean {
         val f = file(id, ejs) ?: return false
-        val part = File(dir, "${f.name}.part")
+        var part: File? = null
+        // Whole or not at all, also with two of Prism's processes at it: written aside under a name of its own, then put in place.
         val kept = runCatching {
             dir.mkdirs()
-            part.writeText("$sts $variant ${code.length}\n$code")
-            f.delete()
-            part.renameTo(f)
-        }.getOrDefault(false)
-        if (!kept) part.delete() else f.setLastModified(now())
-        dir.listFiles().orEmpty().filter { it != f }.sortedByDescending { it.lastModified() }.drop(KEEP - 1).forEach { it.delete() }
+            val aside = File.createTempFile(id, PART, dir).also { part = it }
+            aside.writeText("$sts $variant ${code.length}\n$code")
+            Files.move(aside.toPath(), f.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            f.setLastModified(now())
+        }.isSuccess
+        if (!kept) part?.delete()
+        val (parts, players) = dir.listFiles().orEmpty().filter { it != f }.partition { it.name.endsWith(PART) }
+        players.sortedByDescending { it.lastModified() }.drop(if (kept) KEEP - 1 else KEEP).forEach { it.delete() }
+        parts.filter { now() - it.lastModified() > PART_FOR_MS }.forEach { it.delete() }
         return kept
     }
 
@@ -56,13 +62,15 @@ class KeptPlayers(private val dir: File, private val now: () -> Long = System::c
 
     private fun headOf(id: String, line: String): Head? {
         val parts = line.split(' ').mapNotNull { it.toIntOrNull() }
-        return if (parts.size == 3) Head(id, parts[0], parts[1]) else null
+        return if (parts.size == 3 && parts[1] in PlayerJsSolver.VARIANTS.indices) Head(id, parts[0], parts[1]) else null
     }
 
     private fun file(id: String, ejs: String): File? = if (ID.matches(id)) File(dir, "$id-$ejs.js") else null
 
     companion object {
         private val ID = Regex("[0-9a-fA-F]{8}")
+        private const val PART = ".part"
+        private const val PART_FOR_MS = 60 * 60_000L
         const val KEEP = 2
         const val FOR_MS = 7 * 24 * 60 * 60_000L
     }

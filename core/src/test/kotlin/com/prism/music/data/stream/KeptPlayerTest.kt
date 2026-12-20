@@ -46,6 +46,8 @@ class KeptPlayerTest {
         var cantPrepare = setOf<String>()
         var ejsVersion = "1"
 
+        var onFail: () -> Unit = {}
+
         fun fail(call: String, vararg e: IOException) { fails[call] = e.toMutableList() }
 
         override fun ejs(name: String) = "$name $ejsVersion"
@@ -62,7 +64,7 @@ class KeptPlayerTest {
                 override fun evaluate(script: String, timeoutS: Long, large: Boolean): String {
                     check(!closed) { "a closed context was called" }
                     val call = script.substringBefore('(').takeIf { it.startsWith("prism") } ?: "setup"
-                    fails[call]?.removeFirstOrNull()?.let { throw it }
+                    fails[call]?.removeFirstOrNull()?.let { onFail(); throw it }
                     return when (call) {
                         "setup" -> "ready".also { ejs = "yt.solver.lib.min.js" in script; did += if (ejs) "ejs" else "light" }
                         "prismLoad" -> {
@@ -157,6 +159,41 @@ class KeptPlayerTest {
         assertEquals("by 99999999", s.sig())
     }
 
+    @Test fun aContextEndedWhilePreparingIsReplacedToo() {
+        for (call in listOf("prismLoad", "prismTakePrepared", "prismLoadKept", "setup")) {
+            dir.deleteRecursively()
+            val e = Engine().apply { fail(call, gone()) }
+            val s = solver(e)
+            assertEquals("ended in $call", "by $latest", s.sig())
+            assertEquals("one context is left open", 1, e.open)
+            assertEquals("the latest player stays the one asked with", latest, s.currentPlayer().first)
+        }
+    }
+
+    @Test fun aPlayerThatWasKeptIsntPassedOverForItsContextsEnd() {
+        val e = Engine()
+        val s = solver(e)
+        s.sig()
+        latest = "99999999"
+        time += 2 * 60 * 60_000L
+        s.currentPlayer()
+        e.fail("prismLoadKept", gone(), gone(), gone())
+        try { s.sig(); fail("ended each time") } catch (x: JsContextGoneException) { }
+        assertEquals("it's kept, so it will do", "99999999", s.currentPlayer().first)
+        assertEquals("by 99999999", s.sig())
+    }
+
+    @Test fun triesEndAfterAWhile() {
+        val e = Engine()
+        val s = solver(e)
+        s.sig()
+        e.did.clear()
+        e.fail("prismSolve.apply", gone(), gone())
+        e.onFail = { time += PlayerJsSolver.RETRY_FOR_MS + 1 }
+        try { s.sig(); fail("too long for another") } catch (x: JsContextGoneException) { }
+        assertEquals(emptyList<String>(), e.did)
+    }
+
     @Test fun neitherNoNetworkNorASkippedSongCountsAgainstAPlayer() {
         val e = Engine()
         val s = solver(e)
@@ -213,6 +250,9 @@ class KeptPlayerTest {
         assertEquals("22222222", k.other("33333333", "e")?.id)
         time += KeptPlayers.FOR_MS
         assertEquals(null, k.other("33333333", "e"))
+        File(dir, "44444444-e.js").writeText("1 9 4\ncode")
+        assertEquals("a copy Prism doesn't know", null, k.head("44444444", "e"))
+        assertTrue("nothing is left aside", dir.list()!!.none { it.endsWith(".part") })
         assertFalse("only a player's id makes a file name", k.keep("../../x", "e", 1, 0, "code"))
     }
 }
