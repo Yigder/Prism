@@ -486,6 +486,11 @@ data class BehaviorPrefs(
      * sync. Settings → Speakers & TVs → Sync.
      */
     val syncLookSettings: Boolean = true,
+    /**
+     * 1.9.1 (I379): "playing on your other device", both ways: what a device paired for sync plays shows here with its
+     * controls, and what plays here shows there ([com.prism.music.sync.live.LiveLink]). Off by default.
+     */
+    val liveView: Boolean = false,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -2776,6 +2781,8 @@ class SettingsRepository(
         val spotifyMobileData = booleanPreferencesKey("spotify_mobile_data")
         /** Phone/desktop sync ([BehaviorPrefs.syncLookSettings]): Looks and settings kept the same across synced devices. */
         val syncLookSettings = booleanPreferencesKey("sync_look_settings")
+        /** 1.9.1 ([BehaviorPrefs.liveView]). */
+        val liveView = booleanPreferencesKey("live_view")
         /** 1.8.7.6 ([BehaviorPrefs.supported]). */
         val supported = booleanPreferencesKey("supported")
         // 1.8.6 ([CanvasPrefs], in [BehaviorPrefs]).
@@ -2998,6 +3005,8 @@ class SettingsRepository(
                 // Phone/desktop sync (D3): whether Looks and settings are kept the same across devices is a choice about
                 // syncing, never part of a Look.
                 "sync_look_settings",
+                // 1.9.1 (I379): whether the other device's music shows here is about the devices, not a look.
+                "live_view",
                 // 1.8.7.6: "I've supported Prism" is the listener's word, never a Look's.
                 "supported",
                 // 1.8.7.6: where a canvas comes from (Spotify, with the listener's own sign-in), and its one-time offer.
@@ -3375,6 +3384,7 @@ class SettingsRepository(
                     ?: d.behavior.performanceKeeps,
                 spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
                 syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
+                liveView = p[K.liveView] ?: d.behavior.liveView,
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -4326,6 +4336,8 @@ class SettingsRepository(
     fun setSpotifyMobileData(v: Boolean) = edit { it[K.spotifyMobileData] = v }
     /** Phone/desktop sync: "Keep look and settings the same" ([BehaviorPrefs.syncLookSettings]). */
     fun setSyncLookSettings(v: Boolean) = edit { it[K.syncLookSettings] = v }
+    /** 1.9.1: "playing on your other device" ([BehaviorPrefs.liveView]). */
+    fun setLiveView(v: Boolean) = edit { it[K.liveView] = v }
     // 1.8.6 Canvas ([CanvasPrefs]).
     fun setCanvasCovers(v: Boolean) = edit { it[K.canvasCovers] = v }
     fun setCanvasUseVideos(v: Boolean) = edit { it[K.canvasUseVideos] = v }

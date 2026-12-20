@@ -71,6 +71,8 @@ object LookKinds {
         "web_remote", "handoff_available", "queue_locked", "lossless_local", "own_lossy_files", "history_paused_until",
         // The switch itself: each device's own choice.
         "sync_look_settings",
+        // So is the live view (1.9.1).
+        "live_view",
         // How the library is laid out and sorted is each device's (orchestrator's decision 6, 14 Dec).
         "library_view", "library_views", "library_subtitles", "library_start_tab", "library_tiles", "library_playlists_first",
         "library_hidden_tabs", "library_folders_last",

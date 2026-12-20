@@ -154,6 +154,7 @@ class SettingsReachTest {
         Allowed("lyrics_font_name", Why.WRITTEN_WITH, "the imported lyrics font's name: part of the Lyrics font pick", with = "lyrics_font"),
         // 1.8.9.5 build week only (plan §12.11): keys made first in one commit, each row added by its item, which takes its
         // line out (a key with a row and a line here fails). None may be left at the freeze: see theBuildWeeksKeysAreHomed.
+        Allowed("live_view", Why.PENDING, "1.9.1 (I379): stored with the live view's link; its row is made with its screens"),
     )
 
     /**
@@ -308,13 +309,14 @@ class SettingsReachTest {
     }
 
     /**
-     * 1.8.9.5's build week made every new key first (plan §12.11) and listed them as [Why.PENDING]. From the freeze
-     * (Tue 8 Dec 2026, 18:00) none may be left; the test holds from the check week (Wed 9 Dec): each has its row, or its item moved out and the key went with it.
+     * A build week may make a key before its row and list it as [Why.PENDING] (1.8.9.5, plan §12.11; 1.9.1's live view).
+     * From the freeze (1.9.1: Sat 26 Dec 2026, 18:00) none may be left; the test holds from the check week (Sun 27 Dec):
+     * each has its row, or its item moved out and the key went with it.
      */
     @Test fun theBuildWeeksKeysAreHomed() {
         val pending = allowed.filter { it.why == Why.PENDING }.map { it.key }
-        if (java.time.LocalDate.now() >= java.time.LocalDate.of(2026, 12, 9))
-            assertTrue("1.8.9.5 keys still without a row at the freeze: $pending", pending.isEmpty())
+        if (java.time.LocalDate.now() >= java.time.LocalDate.of(2026, 12, 27))
+            assertTrue("1.9.1 keys still without a row at the freeze: $pending", pending.isEmpty())
     }
 
     @Test fun everyStoredSettingHasExactlyOneHome() {
