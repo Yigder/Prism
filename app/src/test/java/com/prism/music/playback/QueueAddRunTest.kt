@@ -227,6 +227,83 @@ class QueueAddRunTest {
         assertEquals(listOf(list[1].id, added[0].id), sections(p).first)
     }
 
+    private fun setOnline(on: Boolean) {
+        @Suppress("UNCHECKED_CAST")
+        (c.network.javaClass.getDeclaredField("_online").apply { isAccessible = true }.get(c.network) as kotlinx.coroutines.flow.MutableStateFlow<Boolean>).value = on
+    }
+
+    private fun ExoPlayer.step(forward: Boolean) { if (forward) seekToNextMediaItem() else seekToPreviousMediaItem(); idle() }
+
+    /**
+     * #699, the reporter's picture: four songs added, skipped through, then Previous back to the first, and another added.
+     * The ones gone back past are next again, so the new one goes after them (it went in front, they showed as Autoplay's).
+     */
+    @Test fun goingBackPastAddedSongsPutsThemNextInQueueAgain() {
+        for (shuffle in listOf(false, true)) {
+            clearQueueState()
+            choose(AddToQueue.NEXT_IN_ORDER)
+            setOnline(true)
+            val p = startService().player
+            fill(p, single, list.take(1), 0)
+            p.shuffleModeEnabled = shuffle
+            added.take(4).forEach { c.player.addToQueue(it) }
+            repeat(4) { p.step(forward = true) }
+            assertEquals("shuffle=$shuffle", added[3].id, p.currentMediaItem?.mediaId)
+            assertEquals(emptyList<String>(), sections(p).first)
+            repeat(3) { p.step(forward = false) }
+            assertEquals(added[0].id, p.currentMediaItem?.mediaId)
+            assertEquals("shuffle=$shuffle", listOf(1, 2, 3).map { added[it].id }, sections(p).first)
+            c.player.addToQueue(added[4])
+            assertEquals("shuffle=$shuffle", listOf(1, 2, 3, 4).map { added[it].id }, sections(p).first)
+            assertEquals(emptyList<String>(), sections(p).second)
+            // And on again: each leaves as it plays.
+            p.step(forward = true)
+            assertEquals(listOf(2, 3, 4).map { added[it].id }, sections(p).first)
+            service!!.destroy(); service = null; PlaybackServices.running = null; idle()
+        }
+    }
+
+    /** Only the listener's own: the list's and Autoplay's songs gone back past stay where they were. */
+    @Test fun goingBackPastTheListsOwnSongsQueuesNothing() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        setOnline(true)
+        val p = startService().player
+        fill(p, playlist, list, 0)
+        repeat(6) { p.step(forward = true) }
+        repeat(5) { p.step(forward = false) }
+        assertEquals(emptyList<String>(), sections(p).first)
+        assertEquals(emptySet<String>(), c.queue.userQueued.value)
+    }
+
+    /** A song above taken out moves every place up by one: going back still knows which song it left. */
+    @Test fun goingBackAfterASongAboveWasTakenOutStillCounts() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        setOnline(true)
+        val p = startService().player
+        fill(p, playlist, list, 1)
+        added.take(2).forEach { c.player.addToQueue(it) }
+        repeat(2) { p.step(forward = true) }
+        c.player.removeAt(0)
+        p.step(forward = false)
+        assertEquals(added[0].id, p.currentMediaItem?.mediaId)
+        assertEquals(listOf(added[1].id), sections(p).first)
+    }
+
+    /** Offline, Previous passes over songs that aren't on the phone: those added are next again too, when the network is back. */
+    @Test fun goingBackOfflinePastAddedSongsCountsEveryOnePassed() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        setOnline(true)
+        val p = startService().player
+        val file = Song(Song.LOCAL_PREFIX + "1", "On the phone")
+        fill(p, playlist, listOf(file), 0)
+        added.take(3).forEach { c.player.addToQueue(it) }
+        repeat(3) { p.step(forward = true) }
+        setOnline(false)
+        p.step(forward = false)
+        assertEquals(file.id, p.currentMediaItem?.mediaId)
+        assertEquals(added.take(3).map { it.id }, sections(p).first)
+    }
+
     private fun item(id: String) = MediaItem.Builder().setMediaId(id).build()
 
     /** A queue started from the car or by voice forgets the old one's added songs, as one started on the phone does. */
