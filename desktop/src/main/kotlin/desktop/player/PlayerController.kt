@@ -156,6 +156,12 @@ data class PlayerState(
 ) {
     val current: Song? get() = queue.getOrNull(index)
 
+    /** The queue's places in the order they play: [order], or the queue's own. */
+    val places: List<Int> get() = if (order.size == queue.size) order else queue.indices.toList()
+
+    /** The places still to come after the playing one, in the order they play. */
+    val coming: List<Int> get() = places.let { p -> p.indexOf(index).let { at -> if (at < 0) emptyList() else p.subList(at + 1, p.size) } }
+
     /** Songs left to play, the playing one included: [remaining], or counted from [index] when that isn't known. */
     val songsLeft: Int get() = if (remaining >= 0) remaining else if (index < 0) 0 else (queue.size - index).coerceAtLeast(0)
 }

@@ -33,12 +33,14 @@ class ResizeGripsUiTest {
         rule.onNodeWithTag("page").performMouseInput { click(center) }
         rule.onNodeWithTag("page").performMouseInput { click(Offset(width - 12f, height / 2f)) }
         rule.onNodeWithTag("page").performMouseInput { click(Offset(width - 30f, 6f)) }
+        // The close button's own corner.
+        rule.onNodeWithTag("page").performMouseInput { click(Offset(width - 14f, 10f)) }
         rule.waitForIdle()
-        assertEquals(3, clicks)
+        assertEquals(4, clicks)
         // On a strip the click is the window's.
         rule.onRoot().performMouseInput { click(Offset(width - 3f, height / 2f)) }
         rule.waitForIdle()
-        assertEquals(3, clicks)
+        assertEquals(4, clicks)
         assertEquals(1, rule.onAllNodesWithTag("grip_RIGHT").fetchSemanticsNodes().size)
         window.dispose()
     }

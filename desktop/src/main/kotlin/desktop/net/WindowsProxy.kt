@@ -5,7 +5,6 @@ import com.sun.jna.Pointer
 import com.sun.jna.Structure
 import com.sun.jna.platform.win32.Kernel32
 import com.sun.jna.win32.StdCallLibrary
-import okhttp3.Dns
 import okhttp3.OkHttpClient
 import java.io.IOException
 import java.net.InetAddress
@@ -14,6 +13,8 @@ import java.net.Proxy
 import java.net.ProxySelector
 import java.net.SocketAddress
 import java.net.URI
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 
 /**
  * Windows' own proxy settings for every connection Prism makes (#867): a VPN or a company network may be the only way
@@ -22,14 +23,51 @@ import java.net.URI
  * own network never go through a proxy.
  *
  * A proxy typed into Windows is read here: Java's own reader skips it while "Automatically detect settings" is ticked
- * (Windows' default), and its bypass list knows no `*`. A setup script (PAC) or auto-detection alone is left to Java.
+ * (Windows' default), and its bypass list knows no `*`. A setup script (PAC) is left to Java. So is auto-detection alone,
+ * but nothing waits for it long ([detected]): it's ticked on most computers with no proxy at all, and looking for one
+ * takes seconds on some networks.
  */
 class WindowsProxy(
     private val settings: () -> Settings? = ::readWindows,
     private val java: ProxySelector? = null,
+    private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
 ) : ProxySelector() {
-    /** The proxy box ("host:port" or "http=…;https=…;socks=…"), its exceptions, and a setup script's address. */
-    data class Settings(val server: String? = null, val bypass: String? = null, val script: String? = null)
+    /**
+     * The proxy box ("host:port" or "http=…;https=…;socks=…"), its exceptions, a setup script's address, and whether
+     * "Automatically detect settings" is ticked.
+     */
+    data class Settings(val server: String? = null, val bypass: String? = null, val script: String? = null, val autoDetect: Boolean = false)
+
+    private val detecting = Any()
+    /** Whether the network said it has a proxy, when last looked; null before the first answer. */
+    @Volatile private var found: Boolean? = null
+    private var lookedAt = 0L
+    private var look: CompletableFuture<Boolean>? = null
+
+    /**
+     * Whether auto-detection finds a proxy on this network. Looked for once, off the caller's thread; only the first
+     * callers wait, and [DETECT_WAIT_MS] at most (direct until it's known). Looked for again every [DETECT_AGAIN_MS],
+     * the last answer counting meanwhile.
+     */
+    private fun detected(): Boolean {
+        val running = synchronized(detecting) {
+            if (found == null || clock() - lookedAt > DETECT_AGAIN_MS) look ?: CompletableFuture<Boolean>().also { answer ->
+                look = answer
+                kotlin.concurrent.thread(isDaemon = true, name = "prism-proxy-detect") {
+                    val any = runCatching { java?.select(DETECT_WITH).orEmpty().any { it.type() != Proxy.Type.DIRECT } }.getOrDefault(false)
+                    synchronized(detecting) { found = any; lookedAt = clock(); look = null }
+                    answer.complete(any)
+                }
+            } else null
+        }
+        found?.let { return it }
+        return runCatching { running?.get(DETECT_WAIT_MS, TimeUnit.MILLISECONDS) }.getOrNull() ?: found ?: false
+    }
+
+    /** Looks ahead of the first connection, so that one hardly waits. */
+    private fun lookAhead() = kotlin.concurrent.thread(isDaemon = true, name = "prism-proxy") {
+        runCatching { settings()?.let { if (it.autoDetect && it.server.isNullOrBlank() && it.script == null) detected() } }
+    }
 
     override fun select(uri: URI?): List<Proxy> {
         requireNotNull(uri)
@@ -40,11 +78,13 @@ class WindowsProxy(
         val now = runCatching(settings).getOrNull()
         val socket = uri.scheme == "socket"
         val server = now?.server?.takeIf { it.isNotBlank() }
-        val chosen = if (server != null && now.script == null) {
-            if (bypassed(host, now.bypass)) DIRECT else listOf(parse(server, uri.scheme ?: "http"))
-        } else if (socket) DIRECT // Java would offer a script's web proxy as SOCKS here.
-        else java?.select(uri) ?: DIRECT
-        for (p in chosen) (p.address() as? InetSocketAddress)?.let { proxyHosts.add(it.hostString.lowercase()) }
+        val chosen = when {
+            server != null && now.script == null -> if (bypassed(host, now.bypass)) DIRECT else listOf(parse(server, uri.scheme ?: "http"))
+            socket -> DIRECT // Java would offer a script's web proxy as SOCKS here.
+            // Nothing set: the same answer as Java's, without asking.
+            now != null && now.script == null && !(now.autoDetect && detected()) -> DIRECT
+            else -> java?.select(uri) ?: DIRECT
+        }
         return chosen
     }
 
@@ -54,15 +94,19 @@ class WindowsProxy(
 
     companion object {
         private val DIRECT = listOf(Proxy.NO_PROXY)
+        private val DETECT_WITH = URI("https://music.youtube.com/")
+        const val DETECT_WAIT_MS = 1_000L
+        const val DETECT_AGAIN_MS = 5 * 60_000L
+        /** Names a home router gives out. (A company's own, `.corp` and the like, may need its proxy.) */
+        private val HOME_NAMES = listOf(".local", ".localhost", ".localdomain", ".lan", ".home", ".home.arpa", ".internal")
         private val EXPLICIT = listOf("http.proxyHost", "https.proxyHost", "socksProxyHost")
-        private val proxyHosts = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
         /** Once, before the first client is built (Java reads `useSystemProxies` when its own selector loads). */
         fun install() {
             if (!System.getProperty("os.name").orEmpty().startsWith("Windows")) return
             System.setProperty("java.net.useSystemProxies", "true")
             val own = getDefault()
-            if (own !is WindowsProxy) setDefault(WindowsProxy(java = own))
+            if (own !is WindowsProxy) setDefault(WindowsProxy(java = own).also { it.lookAhead() })
         }
 
         /** The web proxy for [url] as "http://host:port" (what FFmpeg takes), or null to connect directly. */
@@ -70,7 +114,7 @@ class WindowsProxy(
             val u = java.net.URL(url)
             val proxy = getDefault()?.select(URI(u.protocol, null, u.host, u.port, "/", null, null))?.firstOrNull()
             val at = proxy?.takeIf { it.type() == Proxy.Type.HTTP }?.address() as? InetSocketAddress
-            at?.let { "http://${it.hostString}:${it.port}" }
+            at?.let { "http://${if (':' in it.hostString) "[${it.hostString}]" else it.hostString}:${it.port}" }
         }.getOrNull()
 
         /** "localhost", a bare name, a `.local` name or a private address: told from the text, nothing looked up. */
@@ -78,6 +122,8 @@ class WindowsProxy(
             val h = host.trimEnd('.').lowercase()
             if (':' in h) {
                 val a = runCatching { InetAddress.getByName(h.substringBefore('%')) }.getOrNull() ?: return false
+                // (An IPv4 address written as an IPv6 one.)
+                if (a is java.net.Inet4Address) return isLocal(a.hostAddress)
                 val first = a.address[0].toInt() and 0xFE
                 return a.isLoopbackAddress || a.isLinkLocalAddress || a.isSiteLocalAddress || a.isAnyLocalAddress ||
                     a.isMulticastAddress || first == 0xFC
@@ -88,7 +134,7 @@ class WindowsProxy(
                 return a == 0 || a == 10 || a == 127 || a >= 224 || (a == 169 && b == 254) || (a == 172 && b in 16..31) ||
                     (a == 192 && b == 168) || (a == 100 && b in 64..127) // Tailscale and other carrier-grade addresses
             }
-            return '.' !in h || h.endsWith(".local") || h.endsWith(".localhost") || h.endsWith(".lan") || h.endsWith(".home.arpa")
+            return '.' !in h || HOME_NAMES.any(h::endsWith)
         }
 
         /** Windows' exceptions: names with `*`, and `<local>` for names without a dot. */
@@ -118,14 +164,19 @@ class WindowsProxy(
         }
 
         /**
-         * This client has its own rules for which addresses a name may have (podcasts refuse private ones): the
-         * proxy's name, often a private one, is looked up as usual.
+         * This client has its own rules for which addresses a name may have (podcasts refuse private ones). The proxy's
+         * name, often a private one, is looked up here as usual and handed over as an address; every name the client
+         * looks up itself still meets its rules, the proxy's own name too.
          */
         fun lookingUpTheProxy(client: OkHttpClient): OkHttpClient {
-            val own = client.dns
-            return client.newBuilder().dns(object : Dns {
-                override fun lookup(hostname: String): List<InetAddress> =
-                    if (hostname.lowercase() in proxyHosts) Dns.SYSTEM.lookup(hostname) else own.lookup(hostname)
+            val own = client.proxySelector
+            return client.newBuilder().proxySelector(object : ProxySelector() {
+                override fun select(uri: URI?): List<Proxy> = own.select(uri).map { p ->
+                    val at = p.address() as? InetSocketAddress
+                    if (at == null || !at.isUnresolved) p
+                    else runCatching { Proxy(p.type(), InetSocketAddress(InetAddress.getByName(at.hostString), at.port)) }.getOrDefault(p)
+                }
+                override fun connectFailed(uri: URI?, sa: SocketAddress?, ioe: IOException?) = own.connectFailed(uri, sa, ioe)
             }).build()
         }
 
@@ -133,10 +184,10 @@ class WindowsProxy(
         fun readWindows(): Settings? {
             val config = IeProxy()
             if (!Holder.winHttp.WinHttpGetIEProxyConfigForCurrentUser(config)) return null
-            fun take(p: Pointer?): String? = p?.getWideString(0).also { p?.let(Kernel32.INSTANCE::GlobalFree) }
+            fun take(p: Pointer?): String? = p?.getWideString(0).also { p?.let(Kernel32.INSTANCE::GlobalFree) }?.ifBlank { null }
             val script = take(config.script)
             val server = take(config.server)
-            return Settings(server, take(config.bypass), script)
+            return Settings(server, take(config.bypass), script, config.autoDetect != 0)
         }
     }
 

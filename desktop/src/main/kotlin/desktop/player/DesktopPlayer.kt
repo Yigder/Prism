@@ -1655,7 +1655,7 @@ class DesktopPlayer(
             deck.readyFrames == 0 && (recovering || !deck.drained))
         val blendNow = engine.blendNow
         _state.value = PlayerState(
-            queue = queue.entries.map { it.song },
+            queue = queue.songs(),
             index = queue.index,
             playing = playWhenReady,
             buffering = buffering,
@@ -1681,7 +1681,7 @@ class DesktopPlayer(
             djOn = djOn,
             djProgress = djProgress(),
         )
-        resumeInfo = ResumeInfo(queue.entries.map { it.song }, queue.index, positionMs, queue.shuffle, queue.playOrder(), queue.repeat, engine.volume)
+        resumeInfo = ResumeInfo(queue.songs(), queue.index, positionMs, queue.shuffle, queue.playOrder(), queue.repeat, engine.volume)
     }
 
     companion object {

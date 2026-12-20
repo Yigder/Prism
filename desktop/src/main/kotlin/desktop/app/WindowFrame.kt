@@ -50,9 +50,9 @@ internal fun workArea(screen: Screen, hidden: ScreenSide? = null): Rectangle {
 
 private fun area(r: Rectangle) = if (r.width > 0 && r.height > 0) r.width.toLong() * r.height else 0L
 
-/** The screen most of [window] is on; the first one when it's on none. */
-internal fun screenOf(window: Rectangle, screens: List<Screen>): Screen =
-    screens.maxByOrNull { area(it.bounds.intersection(window)) }!!
+/** The screen most of [window] is on; the first one when it's on none. Null with no screen at all (one being plugged in again). */
+internal fun screenOf(window: Rectangle, screens: List<Screen>): Screen? =
+    screens.maxByOrNull { area(it.bounds.intersection(window)) }
 
 /** Maximize and back, remembering where the window was. */
 internal class WindowMaximizer {
@@ -65,17 +65,20 @@ internal class WindowMaximizer {
     } == true
 
     fun maximize(now: Rectangle, screens: List<Screen>, hidden: ScreenSide? = null): Rectangle {
-        if (!isMaximized(now)) back = Rectangle(now)
-        return workArea(screenOf(now, screens), hidden).also { filled = it }
+        val screen = screenOf(now, screens) ?: return now
+        // (A whole screen isn't a place to go back to: that's Windows' own maximize, caught as it happened.)
+        if (!isMaximized(now) && !now.contains(screen.bounds)) back = Rectangle(now)
+        return workArea(screen, hidden).also { filled = it }
     }
 
     /** The new bounds: maximized, or back to the old size and place (centered if that screen has gone). */
     fun toggle(now: Rectangle, screens: List<Screen>, hidden: ScreenSide? = null): Rectangle {
         if (!isMaximized(now)) return maximize(now, screens, hidden)
-        val old = Rectangle(back ?: now)
+        val screen = screenOf(now, screens) ?: return now
+        val work = workArea(screen, hidden)
+        val old = back?.let(::Rectangle) ?: Rectangle(-1, -1, work.width * 3 / 4, work.height * 3 / 4)
         filled = null
-        if (screens.none { area(it.bounds.intersection(old)) > 0 }) {
-            val work = workArea(screenOf(now, screens), hidden)
+        if (back == null || screens.none { area(it.bounds.intersection(old)) > 0 }) {
             old.setLocation(work.x + (work.width - old.width) / 2, work.y + (work.height - old.height) / 2)
         }
         return old

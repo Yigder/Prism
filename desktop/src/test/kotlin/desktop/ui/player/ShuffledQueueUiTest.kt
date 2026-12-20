@@ -8,6 +8,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.unit.dp
@@ -16,6 +17,7 @@ import com.prism.music.data.prefs.AppSettings
 import desktop.player.QueueModel
 import desktop.ui.theme.PrismDesktopTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import kotlin.random.Random
@@ -88,6 +90,34 @@ class ShuffledQueueUiTest {
         assertEquals(want, rows())
         assertEquals(want, playing())
         assertEquals(list, model.entries.map { it.song.id })
+    }
+
+    /** The next song begins while a row is held: the row goes back to its place, and letting go moves nothing. */
+    @Test fun aSongChangingUnderADragEndsIt() {
+        panel(shuffle = true)
+        val held = model.playOrder()[1]
+        fun top(i: Int) = rule.onNodeWithTag("queue_item_$i").fetchSemanticsNode().positionInRoot.y
+        val places = model.playOrder().associateWith(::top)
+        rule.onNodeWithTag("queue_drag_$held", useUnmergedTree = true).performMouseInput { moveTo(center); press(); repeat(4) { moveBy(Offset(0f, 30f)) } }
+        rule.waitForIdle()
+        val order = model.playOrder()
+        // The held one itself is what plays now.
+        model.moveTo(held); rule.runOnIdle { shown++ }
+        rule.waitForIdle()
+        assertEquals(order.map { model.entries[it].song.id }, rows())
+        val apart = order.map(::top).zipWithNext { a, b -> b - a }
+        assertTrue("rows apart: $apart, before: $places", apart.all { it > 0 })
+        rule.onRoot().performMouseInput { release() }
+        rule.waitForIdle()
+        assertEquals(order, model.playOrder())
+        assertEquals(apart, order.map(::top).zipWithNext { a, b -> b - a })
+    }
+
+    @Test fun aDropAlwaysHasAPlace() {
+        assertEquals(-1, queueDropTarget(-1, 2, 5, 0))
+        assertEquals(0, queueDropTarget(0, 3, 1, 0))
+        assertEquals(4, queueDropTarget(2, 9, 5, 1))
+        assertEquals(0, queueDropTarget(1, -3, 5, 3))
     }
 
     @Test fun inOrderItIsTheListAndDraggingMovesIt() {

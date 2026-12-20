@@ -54,6 +54,28 @@ class WindowFrameTest {
         assertEquals(Rectangle(560, 216, 800, 600), away.toggle(there, listOf(main)))
     }
 
+    @Test fun aWholeScreenIsNotAPlaceToGoBackTo() {
+        // Windows maximized it itself, and its bounds already cover the taskbar.
+        val max = WindowMaximizer()
+        val start = Rectangle(300, 200, 1200, 760)
+        max.toggle(max.toggle(start, screens), screens)
+        val full = max.maximize(Rectangle(main.bounds), screens)
+        assertEquals(Rectangle(0, 0, 1920, 1032), full)
+        assertEquals(start, max.toggle(full, screens))
+        // Never seen at another size: smaller, in the middle.
+        val fresh = WindowMaximizer()
+        assertEquals(Rectangle(240, 129, 1440, 774), fresh.toggle(fresh.maximize(Rectangle(main.bounds), screens), screens))
+    }
+
+    @Test fun withNoScreenForAMomentItStaysAsItIs() {
+        val max = WindowMaximizer()
+        val start = Rectangle(300, 200, 1200, 760)
+        assertEquals(start, max.toggle(start, emptyList()))
+        val full = max.toggle(start, screens)
+        assertEquals(full, max.toggle(full, emptyList()))
+        assertEquals(start, max.toggle(full, screens))
+    }
+
     @Test fun draggedDownItComesAwayUnderThePointer() {
         val max = WindowMaximizer()
         assertNull(max.dragOut(Rectangle(10, 10, 800, 600), Point(20, 20)))
@@ -77,6 +99,7 @@ class WindowFrameTest {
         assertEquals(Grip.RIGHT, at(1195, 300))
         // Under the top strip the title bar's buttons are free.
         assertNull(at(1150, 6))
+        assertNull(at(1186, 10))
     }
 
     @Test fun resizingKeepsTheOtherSidesPut() {

@@ -715,7 +715,8 @@ fun main(args: Array<String>) {
                             // A maximize Windows does itself would cover the taskbar: Prism's own takes its place.
                             DisposableEffect(window) {
                                 val listener = java.awt.event.WindowStateListener { event ->
-                                    if (event.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH) SwingUtilities.invokeLater {
+                                    // (Not while it's minimized; coming back, Windows says so again.)
+                                    if (event.newState and Frame.ICONIFIED == 0 && event.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH) SwingUtilities.invokeLater {
                                         window.extendedState = window.extendedState and Frame.MAXIMIZED_BOTH.inv()
                                         SwingUtilities.invokeLater { window.bounds = maximizer.maximize(window.bounds, screens(), hiddenTaskbar()) }
                                     }

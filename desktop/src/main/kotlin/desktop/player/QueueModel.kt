@@ -29,6 +29,9 @@ class QueueModel(private val random: Random = Random.Default) {
     private val list = ArrayList<QueueEntry>()
     /** Queue indices in play order. */
     private var order = IntArray(0)
+        set(value) { field = value; listed = null }
+    private var listed: List<Int>? = null
+    private var named: List<Song> = emptyList()
     private var uidSeq = 1L
 
     val entries: List<QueueEntry> get() = list
@@ -42,8 +45,15 @@ class QueueModel(private val random: Random = Random.Default) {
     /** [uid]'s entry plays [song] instead (the same place in the queue and the order). */
     fun replaceSong(uid: Long, song: Song) { list.firstOrNull { it.uid == uid }?.song = song }
 
-    /** The play order (queue indices), for saving and tests. */
-    fun playOrder(): List<Int> = order.toList()
+    /** The play order (queue indices). The same list until it changes: the player publishes it 5 times a second. */
+    fun playOrder(): List<Int> = listed ?: order.toList().also { listed = it }
+
+    /** The queue's songs; as [playOrder], the same list until one changes (a long queue isn't copied or compared each time). */
+    fun songs(): List<Song> {
+        val last = named
+        if (last.size == list.size && list.indices.all { last[it] === list[it].song }) return last
+        return list.map { it.song }.also { named = it }
+    }
 
     private fun newEntries(songs: List<Song>, queued: Boolean = false, auto: Boolean = false) = songs.map { QueueEntry(uidSeq++, it, queued, auto) }
 
