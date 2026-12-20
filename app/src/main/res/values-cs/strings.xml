@@ -6471,4 +6471,12 @@
     <string name="canvas_edge_cover">Canvas od okraje k okraji</string>
     <string name="canvas_edge_cover_info">Přehraje smyčku od okraje k okraji nahoře v přehrávači, stejně jako u volby Od okraje k okraji nahoře, zatímco samotný obal zůstane, jak je. Vyžaduje Canvas na obalu, ne na celou obrazovku.</string>
     <string name="canvas_edge_cover_keywords">canvas od okraje k okraji banner nahoře smyčka obal okraje obrazovky</string>
+    <string name="offline_mode">Offline režim</string>
+    <string name="offline_mode_info">Zastaví všechny požadavky na internet, takže Prism používá jen hudbu, texty a obaly uložené v telefonu. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
+    <string name="offline_mode_keywords">letadlo bez internetu síť odpojit</string>
+    <string name="offline_mode_on_hint">Offline režim je zapnutý. Vypnete ho v Nastavení → Stahování a data.</string>
+    <string name="download_quality">Kvalita stahování</string>
+    <string name="download_quality_info">Kvalita zvuku pro nová stahování a Chytré stahování. Už stažené skladby zůstanou beze změny.</string>
+    <string name="download_quality_keywords">datový tok zvuk velikost kbps</string>
+    <string name="same_as_streaming">Stejná jako streamování</string>
 </resources>

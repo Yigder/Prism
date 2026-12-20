@@ -6380,4 +6380,12 @@
     <string name="canvas_edge_cover">Canvas מקצה לקצה</string>
     <string name="canvas_edge_cover_info">מנגן את הלולאה מקצה לקצה בראש הנגן, כמו ב«מקצה לקצה למעלה», בעוד שהעטיפה עצמה נשארת כפי שהיא. דורש Canvas על העטיפה, לא מסך מלא.</string>
     <string name="canvas_edge_cover_keywords">קנבס מקצה לקצה באנר למעלה לולאה עטיפה קצוות המסך</string>
+    <string name="offline_mode">מצב לא מקוון</string>
+    <string name="offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות בטלפון. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
+    <string name="offline_mode_keywords">טיסה ללא אינטרנט רשת ניתוק</string>
+    <string name="offline_mode_on_hint">מצב לא מקוון פעיל. אפשר לכבות אותו ב-הגדרות ← הורדות ונתונים.</string>
+    <string name="download_quality">איכות הורדה</string>
+    <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
+    <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>
+    <string name="same_as_streaming">כמו בהזרמה</string>
 </resources>

@@ -6471,4 +6471,12 @@
     <string name="canvas_edge_cover">Canvas od krawędzi do krawędzi</string>
     <string name="canvas_edge_cover_info">Odtwarza pętlę od krawędzi do krawędzi u góry odtwarzacza, tak jak przy opcji „Od krawędzi do krawędzi u góry”, a sama okładka zostaje taka, jaka jest. Wymaga Canvas na okładce, nie pełnego ekranu.</string>
     <string name="canvas_edge_cover_keywords">canvas od krawędzi do krawędzi baner góra pętla okładka krawędzie ekranu</string>
+    <string name="offline_mode">Tryb offline</string>
+    <string name="offline_mode_info">Blokuje wszystkie połączenia z internetem, więc Prism korzysta tylko z muzyki, tekstów i okładek już zapisanych na telefonie. Przesyłanie, synchronizacja i Wspólne słuchanie w sieci domowej nadal działają.</string>
+    <string name="offline_mode_keywords">samolot brak internetu sieć rozłącz</string>
+    <string name="offline_mode_on_hint">Tryb offline jest włączony. Wyłącz go w Ustawienia → Pobrane i dane.</string>
+    <string name="download_quality">Jakość pobierania</string>
+    <string name="download_quality_info">Jakość dźwięku dla nowych pobrań i Inteligentnego pobierania. Już pobrane utwory pozostają bez zmian.</string>
+    <string name="download_quality_keywords">bitrate dźwięk rozmiar kbps</string>
+    <string name="same_as_streaming">Taka jak przy odtwarzaniu</string>
 </resources>

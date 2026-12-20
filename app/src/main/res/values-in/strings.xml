@@ -6198,4 +6198,12 @@
     <string name="canvas_edge_cover">Canvas sampai tepi</string>
     <string name="canvas_edge_cover_info">Memutar loop sampai tepi layar di bagian atas pemutar, seperti pada «Sampai tepi di atas», sementara sampulnya tetap seperti semula. Perlu Canvas di sampul, bukan layar penuh.</string>
     <string name="canvas_edge_cover_keywords">canvas sampai tepi banner atas loop sampul tepi layar</string>
+    <string name="offline_mode">Mode offline</string>
+    <string name="offline_mode_info">Menghentikan semua permintaan internet agar Prism hanya memakai musik, lirik, dan sampul yang sudah ada di ponselmu. Cast, sinkronisasi, dan Dengar Bersama di jaringan rumah tetap berjalan.</string>
+    <string name="offline_mode_keywords">pesawat tanpa internet jaringan putuskan</string>
+    <string name="offline_mode_on_hint">Mode offline aktif. Matikan di Setelan → Download &amp; data.</string>
+    <string name="download_quality">Kualitas unduhan</string>
+    <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
+    <string name="download_quality_keywords">bitrate audio ukuran kbps</string>
+    <string name="same_as_streaming">Sama seperti streaming</string>
 </resources>

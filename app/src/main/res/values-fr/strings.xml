@@ -6380,4 +6380,12 @@
     <string name="canvas_edge_cover">Canvas bord à bord</string>
     <string name="canvas_edge_cover_info">Joue la boucle d’un bord à l’autre en haut du lecteur, comme avec « Bord à bord en haut », tandis que la pochette reste telle quelle. Demande Canvas sur la pochette, pas en plein écran.</string>
     <string name="canvas_edge_cover_keywords">canvas bord à bord bandeau haut boucle pochette bords de l’écran</string>
+    <string name="offline_mode">Mode hors ligne</string>
+    <string name="offline_mode_info">Bloque toute requête internet pour que Prism n\'utilise que la musique, les paroles et les pochettes déjà sur votre téléphone. La diffusion, la synchronisation et l\'écoute à plusieurs sur votre réseau local continuent de fonctionner.</string>
+    <string name="offline_mode_keywords">avion sans internet réseau déconnecter</string>
+    <string name="offline_mode_on_hint">Le mode hors ligne est activé. Désactivez-le dans Paramètres → Téléchargements et données.</string>
+    <string name="download_quality">Qualité des téléchargements</string>
+    <string name="download_quality_info">Qualité audio pour les nouveaux téléchargements et les téléchargements intelligents. Les titres déjà téléchargés ne changent pas.</string>
+    <string name="download_quality_keywords">débit audio taille kbps</string>
+    <string name="same_as_streaming">Identique au streaming</string>
 </resources>

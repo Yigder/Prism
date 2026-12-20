@@ -6198,4 +6198,12 @@
     <string name="canvas_edge_cover">Canvas 铺满边缘</string>
     <string name="canvas_edge_cover_info">在播放器顶部把循环画面铺满屏幕边缘，就像“顶部铺满边缘”那样，封面本身保持原样。需要“在封面上”的 Canvas，而不是全屏。</string>
     <string name="canvas_edge_cover_keywords">canvas 铺满边缘 横幅 顶部 循环 封面 屏幕边缘</string>
+    <string name="offline_mode">离线模式</string>
+    <string name="offline_mode_info">停止所有联网请求，仅使用手机上已有的音乐、歌词和封面。家庭网络中的投屏、同步和一起听仍可正常使用。</string>
+    <string name="offline_mode_keywords">飞行 无网络 断网 离线</string>
+    <string name="offline_mode_on_hint">离线模式已开启。可在 设置 → 下载和数据 中关闭。</string>
+    <string name="download_quality">下载音质</string>
+    <string name="download_quality_info">新下载和智能下载的音频质量。已下载的歌曲保持不变。</string>
+    <string name="download_quality_keywords">码率 音质 大小 kbps</string>
+    <string name="same_as_streaming">与在线播放相同</string>
 </resources>

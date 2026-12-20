@@ -6289,4 +6289,12 @@
     <string name="canvas_edge_cover">Canvas تا لبه‌ها</string>
     <string name="canvas_edge_cover_info">حلقهٔ تصویر را در بالای پخش‌کننده تا لبه‌های صفحه نشان می‌دهد، مثل «تا لبه‌ها در بالا»، و خود جلد همان‌طور که هست می‌ماند. به Canvas روی جلد نیاز دارد، نه تمام‌صفحه.</string>
     <string name="canvas_edge_cover_keywords">canvas تا لبه بنر بالا حلقه جلد لبه صفحه</string>
+    <string name="offline_mode">حالت آفلاین</string>
+    <string name="offline_mode_info">همه درخواست‌های اینترنتی را متوقف می‌کند تا Prism فقط از موسیقی، متن و کاورهای موجود روی گوشی استفاده کند. پخش در دستگاه دیگر، همگام‌سازی و گوش دادن با هم در شبکه خانگی همچنان کار می‌کنند.</string>
+    <string name="offline_mode_keywords">پرواز بدون اینترنت شبکه قطع</string>
+    <string name="offline_mode_on_hint">حالت آفلاین روشن است. از تنظیمات ← دانلودها و داده خاموشش کنید.</string>
+    <string name="download_quality">کیفیت دانلود</string>
+    <string name="download_quality_info">کیفیت صدا برای دانلودهای جدید و دانلود هوشمند. آهنگ‌هایی که قبلاً دانلود شده‌اند تغییری نمی‌کنند.</string>
+    <string name="download_quality_keywords">بیت‌ریت صدا حجم kbps</string>
+    <string name="same_as_streaming">مانند پخش آنلاین</string>
 </resources>

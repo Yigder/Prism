@@ -6289,4 +6289,12 @@
     <string name="canvas_edge_cover">Canvas kant till kant</string>
     <string name="canvas_edge_cover_info">Spelar loopen kant till kant överst i spelaren, som med ”Kant till kant överst”, medan själva omslaget är kvar som det är. Kräver Canvas på omslaget, inte helskärm.</string>
     <string name="canvas_edge_cover_keywords">canvas kant till kant banner överst loop omslag skärmkanter</string>
+    <string name="offline_mode">Offlineläge</string>
+    <string name="offline_mode_info">Stoppar alla internetförfrågningar så att Prism bara använder musik, texter och omslag som redan finns på telefonen. Cast, synkning och Lyssna tillsammans i hemnätverket fungerar fortfarande.</string>
+    <string name="offline_mode_keywords">flygplan inget internet nätverk koppla från</string>
+    <string name="offline_mode_on_hint">Offlineläge är på. Stäng av det i Inställningar → Nedladdningar &amp; data.</string>
+    <string name="download_quality">Nedladdningskvalitet</string>
+    <string name="download_quality_info">Ljudkvalitet för nya nedladdningar och Smarta nedladdningar. Låtar som redan laddats ned ändras inte.</string>
+    <string name="download_quality_keywords">bithastighet ljud storlek kbps</string>
+    <string name="same_as_streaming">Samma som strömning</string>
 </resources>

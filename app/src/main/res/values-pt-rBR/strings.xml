@@ -6380,4 +6380,12 @@
     <string name="canvas_edge_cover">Canvas de ponta a ponta</string>
     <string name="canvas_edge_cover_info">Toca o loop de ponta a ponta no alto do player, como em «De ponta a ponta no alto», enquanto a capa em si continua como está. Exige Canvas na capa, não em tela cheia.</string>
     <string name="canvas_edge_cover_keywords">canvas ponta a ponta banner alto loop capa bordas da tela</string>
+    <string name="offline_mode">Modo offline</string>
+    <string name="offline_mode_info">Interrompe todas as conexões com a internet para que o Prism use apenas músicas, letras e capas já salvas no telefone. Transmitir, sincronizar e Ouvir juntos na rede local continuam funcionando.</string>
+    <string name="offline_mode_keywords">avião sem internet rede desconectar</string>
+    <string name="offline_mode_on_hint">O modo offline está ativado. Desative em Configurações → Downloads e dados.</string>
+    <string name="download_quality">Qualidade dos downloads</string>
+    <string name="download_quality_info">Qualidade de áudio para novos downloads e Downloads inteligentes. Músicas já baixadas continuam como estão.</string>
+    <string name="download_quality_keywords">taxa de bits áudio tamanho kbps</string>
+    <string name="same_as_streaming">Igual ao streaming</string>
 </resources>

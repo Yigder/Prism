@@ -6380,4 +6380,12 @@
     <string name="canvas_edge_cover">Canvas de borde a borde</string>
     <string name="canvas_edge_cover_info">Reproduce el bucle de borde a borde en la parte superior del reproductor, como con «De borde a borde arriba», mientras la portada se queda como está. Requiere Canvas en la portada, no en pantalla completa.</string>
     <string name="canvas_edge_cover_keywords">canvas borde a borde banner arriba bucle portada bordes de pantalla</string>
+    <string name="offline_mode">Modo sin conexión</string>
+    <string name="offline_mode_info">Detiene todas las solicitudes a internet para que Prism solo use música, letras y portadas que ya están en tu teléfono. El envío, la sincronización y Escuchar juntos en tu red local siguen funcionando.</string>
+    <string name="offline_mode_keywords">avión sin internet red desconectar</string>
+    <string name="offline_mode_on_hint">El modo sin conexión está activado. Desactívalo en Configuración → Descargas y datos.</string>
+    <string name="download_quality">Calidad de descarga</string>
+    <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
+    <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>
+    <string name="same_as_streaming">Igual que la transmisión</string>
 </resources>

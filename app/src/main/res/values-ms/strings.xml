@@ -6198,4 +6198,12 @@
     <string name="canvas_edge_cover">Canvas hingga ke tepi</string>
     <string name="canvas_edge_cover_info">Memainkan gelung hingga ke tepi skrin di bahagian atas pemain, seperti «Hingga ke tepi di atas», manakala muka depan kekal seperti biasa. Memerlukan Canvas pada muka depan, bukan skrin penuh.</string>
     <string name="canvas_edge_cover_keywords">canvas hingga ke tepi sepanduk atas gelung muka depan tepi skrin</string>
+    <string name="offline_mode">Mod luar talian</string>
+    <string name="offline_mode_info">Menghentikan semua permintaan internet supaya Prism hanya menggunakan muzik, lirik dan kulit album yang sudah ada di telefon anda. Hantaran, penyegerakan dan Dengar Bersama di rangkaian rumah masih berfungsi.</string>
+    <string name="offline_mode_keywords">kapal terbang tiada internet rangkaian putus</string>
+    <string name="offline_mode_on_hint">Mod luar talian dihidupkan. Matikan di Tetapan → Muat turun &amp; data.</string>
+    <string name="download_quality">Kualiti muat turun</string>
+    <string name="download_quality_info">Kualiti audio untuk muat turun baharu dan Muat Turun Pintar. Lagu yang sudah dimuat turun kekal seperti sedia ada.</string>
+    <string name="download_quality_keywords">kadar bit audio saiz kbps</string>
+    <string name="same_as_streaming">Sama seperti penstriman</string>
 </resources>

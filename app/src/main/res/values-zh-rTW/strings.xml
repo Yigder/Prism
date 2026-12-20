@@ -6198,4 +6198,12 @@
     <string name="canvas_edge_cover">Canvas 鋪滿邊緣</string>
     <string name="canvas_edge_cover_info">在播放器頂部把循環畫面鋪滿螢幕邊緣，就像「頂部鋪滿邊緣」那樣，封面本身維持原樣。需要「在封面上」的 Canvas，而不是全螢幕。</string>
     <string name="canvas_edge_cover_keywords">canvas 鋪滿邊緣 橫幅 頂部 循環 封面 螢幕邊緣</string>
+    <string name="offline_mode">離線模式</string>
+    <string name="offline_mode_info">停止所有網路連線請求，僅使用手機上已有的音樂、歌詞與封面。家用網路中的投放、同步與一起聽仍可正常運作。</string>
+    <string name="offline_mode_keywords">飛航 無網路 斷網 離線</string>
+    <string name="offline_mode_on_hint">離線模式已開啟。可在 設定 → 下載和數據 中關閉。</string>
+    <string name="download_quality">下載音質</string>
+    <string name="download_quality_info">新下載與智慧下載的音訊品質。已下載的歌曲維持不變。</string>
+    <string name="download_quality_keywords">位元率 音質 大小 kbps</string>
+    <string name="same_as_streaming">與串流播放相同</string>
 </resources>

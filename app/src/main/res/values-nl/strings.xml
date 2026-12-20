@@ -6289,4 +6289,12 @@
     <string name="canvas_edge_cover">Canvas van rand tot rand</string>
     <string name="canvas_edge_cover_info">Speelt de loop van rand tot rand bovenaan de speler af, zoals bij „Van rand tot rand bovenaan”, terwijl de hoes zelf blijft zoals hij is. Vereist Canvas op de hoes, niet beeldvullend.</string>
     <string name="canvas_edge_cover_keywords">canvas rand tot rand banner boven loop hoes schermranden</string>
+    <string name="offline_mode">Offlinemodus</string>
+    <string name="offline_mode_info">Stopt alle internetverzoeken zodat Prism alleen muziek, songteksten en hoezen gebruikt die al op je telefoon staan. Casten, synchroniseren en Samen luisteren op je thuisnetwerk blijven werken.</string>
+    <string name="offline_mode_keywords">vliegtuig geen internet netwerk verbreken</string>
+    <string name="offline_mode_on_hint">Offlinemodus staat aan. Zet deze uit in Instellingen → Downloads &amp; data.</string>
+    <string name="download_quality">Downloadkwaliteit</string>
+    <string name="download_quality_info">Audiokwaliteit voor nieuwe downloads en Slimme downloads. Reeds gedownloade nummers blijven zoals ze zijn.</string>
+    <string name="download_quality_keywords">bitrate audio grootte kbps</string>
+    <string name="same_as_streaming">Zelfde als streamen</string>
 </resources>

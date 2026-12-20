@@ -6289,4 +6289,12 @@
     <string name="canvas_edge_cover">Canvas hanggang gilid</string>
     <string name="canvas_edge_cover_info">Pinapatugtog ang loop hanggang sa gilid ng screen sa itaas ng player, gaya ng Hanggang gilid sa itaas, habang nananatili ang mismong cover. Kailangan ang Canvas sa cover, hindi Buong screen.</string>
     <string name="canvas_edge_cover_keywords">canvas hanggang gilid banner itaas loop cover gilid ng screen</string>
+    <string name="offline_mode">Offline mode</string>
+    <string name="offline_mode_info">Pinipigilan ang lahat ng internet request para musika, lyrics, at cover lang na nasa telepono mo ang gamitin ng Prism. Gumagana pa rin ang casting, sync, at Listen Together sa home network mo.</string>
+    <string name="offline_mode_keywords">airplane walang internet network offline</string>
+    <string name="offline_mode_on_hint">Naka-on ang Offline mode. I-off ito sa Mga Setting → Mga download at data.</string>
+    <string name="download_quality">Kalidad ng download</string>
+    <string name="download_quality_info">Kalidad ng tunog para sa mga bagong download at Smart Downloads. Hindi magbabago ang mga na-download na kanta.</string>
+    <string name="download_quality_keywords">bitrate tunog laki kbps</string>
+    <string name="same_as_streaming">Tulad ng streaming</string>
 </resources>

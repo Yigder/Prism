@@ -6471,4 +6471,12 @@
     <string name="canvas_edge_cover">Canvas от края до края</string>
     <string name="canvas_edge_cover_info">Проигрывает петлю от края до края вверху плеера, как при «От края до края вверху», а сама обложка остаётся как есть. Нужен Canvas на обложке, а не на весь экран.</string>
     <string name="canvas_edge_cover_keywords">canvas от края до края баннер вверху петля обложка края экрана</string>
+    <string name="offline_mode">Офлайн-режим</string>
+    <string name="offline_mode_info">Останавливает все запросы в интернет, чтобы Prism использовал только музыку, тексты и обложки, уже сохранённые на телефоне. Трансляция, синхронизация и совместное прослушивание в домашней сети продолжают работать.</string>
+    <string name="offline_mode_keywords">самолёт без интернета сеть отключить</string>
+    <string name="offline_mode_on_hint">Включён офлайн-режим. Выключите его в Настройки → Скачанное и трафик.</string>
+    <string name="download_quality">Качество загрузки</string>
+    <string name="download_quality_info">Качество звука для новых и умных загрузок. Уже скачанные треки останутся без изменений.</string>
+    <string name="download_quality_keywords">битрейт звук размер kbps</string>
+    <string name="same_as_streaming">Как при воспроизведении</string>
 </resources>

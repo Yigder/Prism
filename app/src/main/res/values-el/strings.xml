@@ -6289,4 +6289,12 @@
     <string name="canvas_edge_cover">Canvas από άκρη σε άκρη</string>
     <string name="canvas_edge_cover_info">Παίζει το κλιπ από άκρη σε άκρη στο πάνω μέρος του προγράμματος αναπαραγωγής, όπως με το «Από άκρη σε άκρη στην κορυφή», ενώ το ίδιο το εξώφυλλο μένει όπως είναι. Απαιτεί Canvas στο εξώφυλλο, όχι πλήρη οθόνη.</string>
     <string name="canvas_edge_cover_keywords">canvas άκρη σε άκρη banner πάνω κλιπ εξώφυλλο άκρες οθόνης</string>
+    <string name="offline_mode">Λειτουργία εκτός σύνδεσης</string>
+    <string name="offline_mode_info">Διακόπτει κάθε αίτημα στο διαδίκτυο, ώστε το Prism να χρησιμοποιεί μόνο μουσική, στίχους και εξώφυλλα που υπάρχουν ήδη στο τηλέφωνό σου. Η μετάδοση, ο συγχρονισμός και η κοινή ακρόαση στο οικιακό δίκτυο συνεχίζουν να λειτουργούν.</string>
+    <string name="offline_mode_keywords">πτήση χωρίς ίντερνετ δίκτυο αποσύνδεση</string>
+    <string name="offline_mode_on_hint">Η λειτουργία εκτός σύνδεσης είναι ενεργή. Απενεργοποίησέ την από Ρυθμίσεις → Λήψεις &amp; δεδομένα.</string>
+    <string name="download_quality">Ποιότητα λήψης</string>
+    <string name="download_quality_info">Ποιότητα ήχου για νέες λήψεις και Έξυπνες λήψεις. Τα τραγούδια που έχουν ήδη ληφθεί παραμένουν ως έχουν.</string>
+    <string name="download_quality_keywords">ρυθμός bit ήχος μέγεθος kbps</string>
+    <string name="same_as_streaming">Ίδια με τη ροή</string>
 </resources>
