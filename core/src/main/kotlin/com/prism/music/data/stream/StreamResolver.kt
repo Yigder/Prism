@@ -853,6 +853,9 @@ class StreamResolver(
 
     private fun account() = settings.current.let { "${it.cookie.hashCode()}/${it.authUser}" }
 
+    /** Who a refusal was for, and where: another network (a VPN switched on) may play the song. */
+    private fun asker() = "${account()}@${networkNow()}"
+
     /**
      * [forVideo]: looked up for its picture (a music video), which never has Premium's formats ([load]). [videoLeg]: for
      * the sound beside a music video's picture: asked as a song is ([load]), but a music video's lookup for #558.
@@ -863,7 +866,7 @@ class StreamResolver(
         if (videoId.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
         val video = forVideo || videoLeg
         cache[videoId]?.let { if (System.currentTimeMillis() < it.expiresAtMs) return it.takenBy(videoId, video) }
-        refusedSongs.reasonFor(videoId, account())?.let { throw StreamException(it, refused = true) }
+        refusedSongs.reasonFor(videoId, asker())?.let { throw StreamException(it, refused = true) }
         val mine = CompletableFuture<Formats>()
         val running = inflight.putIfAbsent(videoId, mine)
         // #558 ([afresh]): a song whose joined lookup was a music video's that found no way left asks on its own, joining
@@ -900,7 +903,7 @@ class StreamResolver(
             return f
         } catch (t: Throwable) {
             val why = if (refusedNow.remove(videoId)) t.message else null
-            why?.let { refusedSongs.note(videoId, it, account()) }
+            why?.let { refusedSongs.note(videoId, it, asker()) }
             val e = if (why != null && t is StreamException) StreamException(why, t, refused = true) else t
             mine.completeExceptionally(e)
             throw e
@@ -1338,6 +1341,8 @@ class StreamResolver(
             CoreLog.w("StreamResolver", "Couldn't get YouTube's player JS: $e")
             null
         }
+        // What an earlier ask of this lookup was told (Premium's, other ways first) is out of date: this one decides.
+        refusedNow -= videoId
         var reason: String? = null
         // A live answer without an HLS manifest is kept only until a client gives one ([liveManifest] fills it in).
         var liveWithoutHls: Formats? = null

@@ -14,6 +14,7 @@ import com.prism.music.data.stream.SongStreamException
 import com.prism.music.data.stream.StreamException
 import com.prism.music.playback.NoteVideoLegFailures
 import com.prism.music.playback.wontPlayHere
+import kotlinx.coroutines.flow.first
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -69,6 +70,20 @@ class RefusedSong419Test {
         val asked = yt.asked.size
         refusal(yt, "maybe000000")
         assertTrue(yt.asked.size > asked)
+    }
+
+    /** Premium's ask was refused by all, then a later ask of the same lookup failed on its way: the later one counts. */
+    @Test fun aLaterAnswerOfTheSameLookupDecides() {
+        val yt = youTube()
+        kotlinx.coroutines.runBlocking {
+            yt.settings.setPremiumStream(true)
+            kotlinx.coroutines.withTimeout(10_000) { yt.settings.flow.first { it.premiumStream } }
+        }
+        val tv = java.util.concurrent.atomic.AtomicInteger()
+        yt.answerAs = { client, _ -> if (client == "TV" && tv.incrementAndGet() == 2) StreamFakeYouTube.BOT else null }
+        val refused = refusal(yt, "later000000").refused
+        assertEquals("Premium's ask, then the usual one: ${yt.asked}", 2, tv.get())
+        assertFalse("${yt.asked}", refused)
     }
 
     @Test fun onlyErrorsAreNotARefusal() {
