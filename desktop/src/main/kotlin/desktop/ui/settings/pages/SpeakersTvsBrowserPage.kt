@@ -48,10 +48,11 @@ import java.io.Closeable
  * - Control from a browser (`web_remote`) and Available for handoff (`handoff_available`), the phone's switches, off by
  *   default; on, they listen on the home network card only.
  * - Sync (plan-sync.md): the phones this computer syncs with, Sync now, Pair a device (its QR) and "Keep look and
- *   settings the same" (`sync_look_settings`, on by default per D3).
+ *   settings the same" (`sync_look_settings`, on by default per D3); with a phone paired, "Show what plays on your other
+ *   device" (`live_view`, off by default: desktop.ui.live).
  */
 object SpeakersTvsBrowserPage : PageSpec {
-    override val keys = listOf("web_remote", "handoff_available", "sync_look_settings")
+    override val keys = listOf("web_remote", "handoff_available", "sync_look_settings", "live_view")
 
     override fun value(s: AppSettings): String =
         listOfNotNull(if (s.webRemote) tr(R.string.browser_remote_on) else null, if (s.handoffAvailable) tr(R.string.root_handoff_on) else null)
@@ -77,7 +78,15 @@ object SpeakersTvsBrowserPage : PageSpec {
                 ) { ctx.prefs.setHandoffAvailable(it) }
             }
             // Phone/desktop sync (plan-sync.md section Q): the phones synced with, Sync now, Pair a device, D3's switch.
-            desktop.ui.sync.SyncGroup(ctx.actions.sync, ctx.s, ctx.d) { ctx.prefs.setSyncLookSettings(it) }
+            desktop.ui.sync.SyncGroup(
+                ctx.actions.sync, ctx.s, ctx.d,
+                liveView = {
+                    SwitchRow(
+                        tr(R.string.live_view), ctx.s.behavior.liveView, info = tr(R.string.d_live_view_info),
+                        changed = ctx.s.behavior.liveView != ctx.d.behavior.liveView,
+                    ) { ctx.prefs.setLiveView(it) }
+                },
+            ) { ctx.prefs.setSyncLookSettings(it) }
         }
     }
 }
