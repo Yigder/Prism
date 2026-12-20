@@ -1,7 +1,7 @@
 package desktop.app
 
 import desktop.data.keepPlayingInTray
-import androidx.compose.foundation.window.WindowDraggableArea
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -13,9 +13,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -625,6 +625,8 @@ fun main(args: Array<String>) {
                 size = DpSize(1200.dp, 760.dp),
                 position = WindowPosition(Alignment.Center),
             )
+            // Maximize keeps to the work area (#875); it outlives the window, which the tray closes and reopens.
+            val maximizer = remember { WindowMaximizer() }
             desktop.ui.components.TrimCoversWhenHidden(imageLoader) { !mainVisible || windowState.isMinimized }
             val playerState by player.state.collectAsState()
             // The playing cover's color, for an accent that follows the artwork (and the light "From the cover").
@@ -708,6 +710,20 @@ fun main(args: Array<String>) {
                                     window.toFront()
                                     window.requestFocus()
                                 }
+                            }
+
+                            // A maximize Windows does itself would cover the taskbar: Prism's own takes its place.
+                            DisposableEffect(window) {
+                                val listener = java.awt.event.WindowStateListener { event ->
+                                    if (event.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH) SwingUtilities.invokeLater {
+                                        window.extendedState = window.extendedState and Frame.MAXIMIZED_BOTH.inv()
+                                        SwingUtilities.invokeLater { window.bounds = maximizer.maximize(window.bounds, screens(), hiddenTaskbar()) }
+                                    }
+                                }
+                                window.addWindowStateListener(listener)
+                                // Compose's own 8 dp strips give way to ResizeGrips.
+                                window.undecoratedResizerThickness = 0.dp
+                                onDispose { window.removeWindowStateListener(listener) }
                             }
 
                             // desktop/finish-m9 (B49): accept dropped music files and YouTube Music / prism:// links on the window.
@@ -794,15 +810,9 @@ fun main(args: Array<String>) {
                                 miniPlayerOpen = miniPlayerOpen,
                                 onToggleMiniPlayer = { miniPlayerOpen = !miniPlayerOpen },
                                 onMinimize = { windowState.isMinimized = true },
-                                onToggleMaximize = {
-                                    windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
-                                        WindowPlacement.Floating
-                                    } else {
-                                        WindowPlacement.Maximized
-                                    }
-                                },
+                                onToggleMaximize = { window.bounds = maximizer.toggle(window.bounds, screens(), hiddenTaskbar()) },
                                 onClose = ::closeMainWindow,
-                                titleBarWrapper = { content -> WindowDraggableArea { content() } },
+                                titleBarWrapper = { content -> Box(Modifier.titleBarDrag(window, maximizer)) { content() } },
                                 signIn = signIn,
                                 libraryImporter = libraryImporter,
                                 startupNotice = startupNotice,
@@ -866,6 +876,9 @@ fun main(args: Array<String>) {
                                 },
                             )
                             }
+                            // Read the window's place and size so the strips come and go as it's maximized and restored.
+                            windowState.position; windowState.size
+                            ResizeGrips(window, maximizer.isMaximized(window.bounds))
                         } } }
                     }
 
