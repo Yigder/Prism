@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -290,7 +291,10 @@ internal fun RootRow(pageKey: String, icon: ImageVector, tile: Color, title: Str
  * and, when it's hidden behind another switch, what to turn on first; or a line saying nothing matches.
  */
 @Composable
-internal fun SettingsSearchResults(query: String, results: List<SettingEntry>, settings: AppSettings, onOpen: (SettingEntry) -> Unit) {
+internal fun SettingsSearchResults(query: String, found: List<SettingEntry>, settings: AppSettings, onOpen: (SettingEntry) -> Unit) {
+    // A row that shows only with a device paired is offered only then: a result must lead to what it names.
+    val paired by com.prism.music.ui.theme.LocalContainer.current.sync.pairedPeers.collectAsState()
+    val results = if (paired.isEmpty()) found.filterNot { it.needsPairedDevice } else found
     if (results.isEmpty()) {
         Text(
             tr(R.string.no_settings_match, query.trim()),
