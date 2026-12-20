@@ -388,8 +388,8 @@ internal fun ArtistContent(
             else shuffle()
         }
     }
-    fun more(shelf: Shelf): (() -> Unit)? = shelf.moreBrowseId?.takeIf { !offline }?.let { id ->
-        { if (id.startsWith("VL")) nav.go(Routes.playlist(id)) else nav.go(Routes.browse(id, shelf.moreParams, shelf.title)) }
+    fun more(shelf: Shelf): (() -> Unit)? = shelfMoreRoute(shelf)?.takeIf { !offline }?.let { route ->
+        { nav.go(route) }
     }
 
     val config = LocalConfiguration.current
@@ -1052,6 +1052,14 @@ private fun SignatureOption(name: String, label: String, type: com.prism.music.u
 }
 
 /**
+ * Destination route for a shelf's "See all" arrow ([Shelf.moreBrowseId]): YouTube Music's `VL…` ids are playlists
+ * (e.g. an artist's top songs or Videos) and open on the playlist screen; every other id opens [BrowseScreen] (I410).
+ */
+internal fun shelfMoreRoute(shelf: Shelf): String? = shelf.moreBrowseId?.let { id ->
+    if (id.startsWith("VL")) Routes.playlist(id) else Routes.browse(id, shelf.moreParams, shelf.title)
+}
+
+/**
  * A shelf as a few song rows (or a carousel of cards). [whole]: the shelf is the page's only content (a "See all"
  * page), so every song is listed and the page's own title stands for the heading (#69: it showed the first six under
  * an empty heading).
@@ -1063,9 +1071,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whol
     if (songs.size == shelf.items.size && songs.none { it.isVideo }) {
         if (!whole) item(key = "h:$place:" + shelf.title) {
             val nav = LocalNavigator.current
-            SectionHeader(shelf.title, onMore = shelf.moreBrowseId?.let { id ->
-                { if (id.startsWith("VL")) nav.go(Routes.playlist(id)) else nav.go(Routes.browse(id, shelf.moreParams, shelf.title)) }
-            })
+            SectionHeader(shelf.title, onMore = shelfMoreRoute(shelf)?.let { route -> { nav.go(route) } })
         }
         val shown = if (whole) songs else songs.take(6)
         items(shown.size, key = { i -> "s:$place:$i:" + shown[i].id }) { i ->
@@ -1075,7 +1081,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whol
     } else {
         item(key = "c:$place:" + shelf.title) {
             val nav = LocalNavigator.current
-            SectionHeader(shelf.title, strapline = shelf.strapline, onMore = shelf.moreBrowseId?.let { id -> { nav.go(Routes.browse(id, shelf.moreParams, shelf.title)) } })
+            SectionHeader(shelf.title, strapline = shelf.strapline, onMore = shelfMoreRoute(shelf)?.let { route -> { nav.go(route) } })
             ItemCarousel(shelf.items, open)
         }
     }
