@@ -202,6 +202,12 @@ class RefusedAhead845Test {
         assertTrue("${asksFor(id)}", asksFor(id).all { "itag=251" in it })
     }
 
+    @Test(timeout = 60_000) fun aSongAlreadyWholeOnThePhoneIsntLookedUpToBeGotReady() {
+        onThePhone("r845whole")
+        c.warmUp("r845whole")
+        assertEquals("asked YouTube for: $players", emptyList<String>(), players.toList())
+    }
+
     companion object {
         /** A refused link's tries: its ways in the resolver's order, and no more. */
         private const val RETRIES_AT_MOST = 6
