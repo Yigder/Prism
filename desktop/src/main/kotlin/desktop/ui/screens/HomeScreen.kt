@@ -294,7 +294,7 @@ private fun HomeTop(recent: List<Song>, accountName: String?, nowPlaying: Song?,
             val frost = com.prism.music.ui.components.rememberFrost(song?.thumbnail)
             Box(fade) {
                 if (frost != null) Image(frost.image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                else if (song != null) CoverArt(song.thumbnail, song.id, shape = androidx.compose.ui.graphics.RectangleShape, modifier = Modifier.fillMaxSize().blur(48.dp))
+                else if (song != null) CoverArt(song.thumbnail, song.id, shape = androidx.compose.ui.graphics.RectangleShape, modifier = Modifier.fillMaxSize().blur(48.dp), maxPx = 256)
             }
         } else {
             // The design or photo kept for it (the picture picker is a follow-up; the default is Aurora).
