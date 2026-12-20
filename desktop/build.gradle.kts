@@ -475,7 +475,8 @@ compose.desktop {
             vendor = "Yigder"
             description = "Prism"
             licenseFile.set(file("../LICENSE"))
-            modules("java.instrument", "java.management", "java.net.http", "jdk.dynalink", "jdk.unsupported", "java.naming", "jdk.crypto.ec", "java.sql")
+            // I405 (#877): jdk.accessibility is required when Windows has Java Access Bridge enabled, or the JVM fails to launch.
+            modules("java.instrument", "java.management", "java.net.http", "jdk.accessibility", "jdk.dynalink", "jdk.unsupported", "java.naming", "jdk.crypto.ec", "java.sql")
             // B49: no installer file associations (they can take a music type over); the installed app adds itself to
             // "Open with" and registers prism:// links instead (desktop.app.WindowsRegistration).
             // The program goes to %LOCALAPPDATA%\PrismApp. Uninstalling, and so every update, deletes the whole install
