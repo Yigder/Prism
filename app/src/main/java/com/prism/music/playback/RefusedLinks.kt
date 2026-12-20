@@ -5,6 +5,7 @@ import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import com.prism.music.data.model.Song
 import com.prism.music.data.stream.ForgetOnForbidden
 import com.prism.music.data.stream.SongStreamException
 import java.util.WeakHashMap
@@ -34,7 +35,8 @@ class RefusedLinks(
             songs.values.removeAll { at - it.atMs > FORGIVEN_MS }
             // More of it loaded since the last one: that link worked, and this is another one's first refusal.
             val was = songs[songId]?.takeIf { loaded <= it.loaded }
-            ((was?.count ?: 0) + 1).also { songs[songId] = Refusals(it, at, loaded) }
+            // The most that came of it is kept: a link that gives a little and one that gives nothing, in turn, still add up.
+            ((was?.count ?: 0) + 1).also { songs[songId] = Refusals(it, at, maxOf(loaded, was?.loaded ?: 0)) }
         }
         if (code != null) forget(songId, code, count)
         return count < MAX
@@ -71,8 +73,9 @@ internal class RenewRefusedLinks(
 ) : LoadErrorHandlingPolicy by inner {
     override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
         val asked = loadErrorInfo.loadEventInfo.dataSpec.uri
-        // A music video's sound beside its picture has its own handling ([NoteVideoLegFailures], #558).
-        val song = asked.takeIf { it.scheme == "prism" && it.authority == "audio" && it.getQueryParameter("leg") == null }?.lastPathSegment
+        // A music video's sound beside its picture has its own handling ([NoteVideoLegFailures], #558), and a feed's episode
+        // has one link for good, with nothing to ask afresh.
+        val song = asked.takeIf { it.scheme == "prism" && it.authority == "audio" && it.getQueryParameter("leg") == null }?.lastPathSegment?.takeUnless { it.startsWith(Song.RSS_PREFIX) }
         val e = loadErrorInfo.exception
         val code = ForgetOnForbidden.refusedCode(e)
         val noLink = e is SongStreamException && !networkFailure(PlaybackException.ERROR_CODE_IO_UNSPECIFIED, e)

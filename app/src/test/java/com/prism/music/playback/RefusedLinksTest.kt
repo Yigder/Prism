@@ -40,6 +40,12 @@ class RefusedLinksTest {
         assertEquals("a 403 2", told.last())
     }
 
+    /** A link that stops after its first part, then one that gives nothing, over and over: that ends too. */
+    @Test fun aLittleAndNothingInTurnStillAddUp() {
+        val more = (1..RefusedLinks.MAX).map { refuse("a", if (it % 2 == 1) 1_000_000 else 0) }
+        assertEquals(List(RefusedLinks.MAX - 1) { true } + false, more)
+    }
+
     @Test fun laterOrOnAnotherNetworkASongIsTriedAgain() {
         repeat(RefusedLinks.MAX) { refuse("a"); refuse("b"); refuse("c") }
         links.clear()

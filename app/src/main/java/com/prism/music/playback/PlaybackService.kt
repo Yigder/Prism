@@ -227,7 +227,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** #845: a song's refused link is forgotten as it comes, also while the song is read ahead, and only so often. */
     private val refusedLinks = RefusedLinks { id, code, count ->
         AudioDiagnostics.log("stream", "$id's link was refused ($code) as it loaded, $count of ${RefusedLinks.MAX}" + if (count < RefusedLinks.MAX) ": asking for another" else ": no more tries for now")
-        if (!id.startsWith(Song.RSS_PREFIX)) c.streams.invalidate(c.soundFrom[id] ?: id, refused = code == 403)
+        c.streams.invalidate(c.soundFrom[id] ?: id, refused = code == 403)
         AudioDiagnostics.session.reResolve()
     }
     /** When each music video last got its streams asked for afresh after an error ([videoRetryAllowed]). */
@@ -1708,7 +1708,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             return
         }
-        if (attempts < 3 && !refusedLinks.spent(id) && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
+        // A song refused every way isn't asked for again here; a server's hiccup (5xx) still is.
+        val refusedEnough = (httpCode == 403 || httpCode == 410) && refusedLinks.spent(id)
+        if (attempts < 3 && !refusedEnough && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
             retries[id] = attempts + 1
             // #514: a 5xx after the stream's own quick retries: looked up again another way first (and played on from here).
             // A refusal was told as it came (#845): told twice, the resolver would skip a way.
