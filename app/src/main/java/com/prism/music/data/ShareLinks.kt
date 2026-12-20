@@ -54,10 +54,13 @@ object ShareLinks {
         return id == "RDAMVM" || id == "RDAMVM$videoId" || id == "RD$videoId"
     }
 
-    /** Comma-separated video ids from a `watch_videos?video_ids=…` link, or empty if this isn't one (I326). */
+    /** The most songs one `watch_videos` link brings: each is asked of YouTube, and a link can be as long as anyone likes. */
+    const val MOST_VIDEO_IDS = 500
+
+    /** Comma-separated video ids from a `watch_videos?video_ids=…` link (the first [MOST_VIDEO_IDS]), or empty if this isn't one (I326). */
     fun watchVideoIds(path: List<String>, rawVideoIds: String?): List<String> =
         if (path.firstOrNull() != "watch_videos") emptyList()
-        else rawVideoIds.orEmpty().split(',').map { it.trim() }.filter { it.isNotBlank() }.distinct()
+        else rawVideoIds.orEmpty().splitToSequence(',').map { it.trim() }.filter { it.isNotBlank() }.distinct().take(MOST_VIDEO_IDS).toList()
 
     /**
      * The first YouTube or YouTube Music link in [text] (what other apps put in a share), as the

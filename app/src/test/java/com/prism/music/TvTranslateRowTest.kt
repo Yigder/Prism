@@ -38,6 +38,15 @@ class TvTranslateRowTest {
         choose.options.first { it.first == label }.second()
     }
 
+    /** 1.9.1: the panel put a check on every choice; it's on the one in use, and a lone action has none. */
+    @Test fun onlyTheChoiceInUseIsChecked() {
+        val row = tvTranslateRow(read { true }, repo)
+        val choices = com.prism.music.ui.tv.tvChoices(row.setting.value, (row.action as TvSettingAction.Choose).options)
+        assertEquals(listOf("Off"), choices.filter { it.icon != null }.map { it.label })
+        val delete = com.prism.music.ui.tv.tvDeleteDownloadsRow(3, 1_000) {}
+        assertEquals(0, com.prism.music.ui.tv.tvChoices(delete.setting.value, (delete.action as TvSettingAction.Choose).options).count { it.icon != null })
+    }
+
     @Test fun theTvTurnsTranslationOnAndOff() {
         val start = read { true }
         assertEquals("Off", tvTranslateRow(start, repo).setting.value)
