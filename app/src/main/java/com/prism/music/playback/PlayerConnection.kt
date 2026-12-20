@@ -1155,7 +1155,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         ensureStarted()
         withPlayer { p ->
             if (asked.over) return@withPlayer
-            asked.begun = true
+            asked.begin()
             val start = index.coerceIn(0, songs.lastIndex)
             p.setMediaItems(songs.map { it.toMediaItem() }, start, positionMs.coerceAtLeast(0))
             p.repeatMode = repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
@@ -1172,19 +1172,23 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** One [takeOver], until it's heard or given up (the device it came from plays on until then). Main thread. */
     inner class TakeOver internal constructor(private val token: Int) {
         /** The player has it (it may still be coming up, or fading another song out). */
-        internal var begun = false
+        private var begun = false
+        private var begunAt = 0L
         internal var over = false
+
+        internal fun begin() { begun = true; begunAt = android.os.SystemClock.elapsedRealtime() }
 
         /** Something else was asked to play here since. */
         val overtaken: Boolean get() = token != playToken
 
         /**
          * Its own music is heard, never the song from before: a new queue leaves the player loading until its song is
-         * ready. A Prism TV playing that song counts too ([castPlays]: this muted player may load on), not one still
-         * playing the song from before.
+         * ready. A Prism TV playing that song counts too (this muted player may load on), once it has said so itself: not
+         * one still playing the song from before, nor because Play was pressed here ([castPlays]).
          */
-        fun heard(): Boolean = begun && !overtaken &&
-            player?.let { it.isPlaying || _current.value?.id == it.currentMediaItem?.mediaId && castPlays(it) } == true
+        fun heard(): Boolean = begun && !overtaken && player?.let {
+            it.isPlaying || it.playWhenReady && c.castingNow && c.cast.saidToPlay(it.currentMediaItem?.mediaId, begunAt)
+        } == true
 
         /** It won't start here any more, now or later; false when it's heard after all. What was asked since is left alone. */
         fun giveUp(): Boolean {

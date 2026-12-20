@@ -331,6 +331,49 @@ class PhoneLiveTest {
         c.player.playQueue(before, 0, playlist)
         player.playWhenReady = true
         loaded()
+        onATv { _, says ->
+            says(before[0].id, 30_000)
+            val tablet = Tablet(snapshot(list, 1))
+            val r = ask(tablet, mine, HandoffRequest.Move)
+            until("taken in") { player.currentMediaItem?.mediaId == list[1].id }
+            says(before[0].id, 30_200)
+            run(200); Thread.sleep(100)
+            assertFalse("the TV is still on the song from before", r.isDone)
+            says(list[1].id, 5_000)
+            assertFalse("loading here", player.isPlaying)
+            val got = r.done()
+            assertTrue("$got", got is HandoffResult.Done)
+            assertEquals(1, tablet.aside)
+            assertTrue(player.playWhenReady)
+        }
+    }
+
+    /** Paused on the TV, or already on that very song: Play pressed here isn't the TV's word that it plays what was taken over. */
+    @Test fun aTvIsHeardOnlyOnceItSaysSo() {
+        val list = songs(3, "b"); val before = songs(3, "a")
+        c.player.playQueue(before, 0, playlist)
+        loaded()
+        player.playWhenReady = false
+        onATv { tv, says ->
+            val tablet = Tablet(snapshot(list, 1))
+            val r = ask(tablet, mine, HandoffRequest.Move)
+            until("taken in") { player.currentMediaItem?.mediaId == list[1].id && player.playWhenReady }
+            loaded(false)
+            // (As the app's player tells it: a new song, then Play.)
+            tv.onMediaItemTransition(androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED)
+            tv.onPlayWhenReadyChanged()
+            run(400); Thread.sleep(200); run(200); Thread.sleep(100)
+            assertFalse("the TV hasn't said a word", r.isDone)
+            assertEquals(0, tablet.aside)
+            says(list[1].id, 5_000)
+            val got = r.done()
+            assertTrue("$got", got is HandoffResult.Done)
+            assertEquals(1, tablet.aside)
+        }
+    }
+
+    /** Casting to a Prism TV that says where it is. */
+    private fun onATv(block: (tv: TvCast, says: (String, Long) -> Unit) -> Unit) {
         val main = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         ServerSocket(0, 5, InetAddress.getLoopbackAddress()).use { server ->
             val phoneLink = HLink(Socket(InetAddress.getLoopbackAddress(), server.localPort))
@@ -342,19 +385,7 @@ class PhoneLiveTest {
             fun says(id: String, ms: Long) { tv.onMessage(HMsg.Where(TvWhere(id, ms, true, false, 200_000, 50, seq = 1_000))); loaded(false) }
             try {
                 c.cast.playAlongForTest(tv)
-                says(before[0].id, 30_000)
-                val tablet = Tablet(snapshot(list, 1))
-                val r = ask(tablet, mine, HandoffRequest.Move)
-                until("taken in") { player.currentMediaItem?.mediaId == list[1].id }
-                says(before[0].id, 30_200)
-                run(200); Thread.sleep(100)
-                assertFalse("the TV is still on the song from before", r.isDone)
-                says(list[1].id, 5_000)
-                assertFalse("loading here", player.isPlaying)
-                val got = r.done()
-                assertTrue("$got", got is HandoffResult.Done)
-                assertEquals(1, tablet.aside)
-                assertTrue(player.playWhenReady)
+                block(tv, ::says)
             } finally {
                 c.cast.disconnect(keepPlaying = true)
                 main.cancel(); phoneLink.close(); tvLink.close()

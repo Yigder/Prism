@@ -75,7 +75,13 @@ class DesktopLive(
         if (s.index !in s.songs.indices) return ""
         val before = player.state.value
         val ids = s.songs.mapTo(HashSet()) { it.id }
-        fun ours(p: PlayerState) = p.queueKey != before.queueKey && p.current?.id in ids
+        // Which of the new queues is this one: the first with no other songs in it (one asked for just before may still
+        // come first). One started here after it isn't, whatever songs they share.
+        var mine: Long? = null
+        fun ours(p: PlayerState): Boolean {
+            if (mine == null && p.queueKey != before.queueKey && p.queue.isNotEmpty() && p.queue.all { it.id in ids }) mine = p.queueKey
+            return p.queueKey == mine && p.current?.id in ids
+        }
         handoff.takeOver(s, from)?.let { return it }
         if (withTimeoutOrNull(startMs) { player.state.first { ours(it) && it.playing && !it.buffering && !it.skipping } } != null) return null
         val p = player.state.value
