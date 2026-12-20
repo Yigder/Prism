@@ -219,8 +219,9 @@ class VideoStream(
     private fun run() {
         try {
             Ffmpeg.require()
+            val internetLink = (source as? VideoSource.Link)?.let { FfmpegInputs.isInternetUrl(it.url) } == true
             handle = FfmpegCallbacks.handle(object : FfmpegCallbacks.Interruptible, FfmpegCallbacks.FormatPicker {
-                override fun interrupted() = closed
+                override fun interrupted() = closed || (internetLink && com.prism.music.data.OfflineMode.active)
                 override fun hardwareFormat() = hwFormat
             })
             open()

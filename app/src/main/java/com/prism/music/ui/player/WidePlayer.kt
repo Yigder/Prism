@@ -236,7 +236,7 @@ internal fun WidePlayerContent(
 
 /** The cover (or the canvas, or the music video) at up to [maxSide], with the cover's own gestures: double-tap a half to seek, swipe to skip. */
 @Composable
-private fun WideCover(
+internal fun WideCover(
     song: Song,
     videoMode: Boolean,
     isPlaying: Boolean,
@@ -250,6 +250,8 @@ private fun WideCover(
 ) {
     val c = LocalContainer.current
     val pc = c.player
+    // 1.9.1: the other device's cover in the live view: its gestures act there.
+    val away = com.prism.music.ui.player.live.LocalAwayPlayer.current
     val settings by c.settings.flow.collectAsState()
     val haptics = rememberHaptics()
     val scope = rememberCoroutineScope()
@@ -267,8 +269,10 @@ private fun WideCover(
                 if (seekStep <= 0) return@pointerInput
                 detectTapGestures(onDoubleTap = { at ->
                     val ahead = at.x > size.width / 2
+                    if (away != null && away.now.durationMs <= 0) return@detectTapGestures
                     haptics.gestureEnd()
-                    pc.seekBy(if (ahead) seekStep * 1000L else -seekStep * 1000L)
+                    val by = if (ahead) seekStep * 1000L else -seekStep * 1000L
+                    if (away != null) away.seekBy(by) else pc.seekBy(by)
                     seekFlash = SeekFlash(ahead, if (seekFlash?.ahead == ahead) seekFlash!!.steps + 1 else 1, System.nanoTime(), seekStep)
                 })
             }
@@ -279,8 +283,8 @@ private fun WideCover(
                     onDragStart = { total = 0f },
                     onDragCancel = { scope.launch { swipe.animateTo(0f) } },
                     onDragEnd = {
-                        if (total <= -threshold) { haptics.gestureEnd(); pc.next() }
-                        else if (total >= threshold) { haptics.gestureEnd(); pc.previous() }
+                        if (total <= -threshold) { haptics.gestureEnd(); if (away != null) away.next() else pc.next() }
+                        else if (total >= threshold) { haptics.gestureEnd(); if (away != null) away.previous() else pc.previous() }
                         scope.launch { swipe.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) }
                     },
                 ) { _, d ->
@@ -299,7 +303,7 @@ private fun WideCover(
             }
         } else {
             Box(Modifier.fillMaxSize().shadow(10.dp, shape).clip(shape).background(Color.Black.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
-                if (song.isLocal) com.prism.music.ui.components.LocalCoverFill(song)
+                if (song.isLocal || away != null && song.thumbnail == null) com.prism.music.ui.components.LocalCoverFill(song)
                 else Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
                 AsyncImage(artRequest, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - canvasCover })
                 canvas?.let { clip -> CanvasPlayer(clip, canvasSaved, isPlaying, Modifier.fillMaxSize(), onCoverChanged = { canvasCover = it }, hold = covered) }
@@ -311,10 +315,10 @@ private fun WideCover(
 
 /** Lyrics · Up next · Stats over the second pane, in the player's white-on-dark. */
 @Composable
-private fun PaneTabs(pane: PlayerPane, onPane: (PlayerPane) -> Unit, modifier: Modifier) {
+internal fun PaneTabs(pane: PlayerPane, onPane: (PlayerPane) -> Unit, modifier: Modifier, panes: List<PlayerPane> = PlayerPane.entries) {
     val haptics = rememberHaptics()
     Row(modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(50)).padding(3.dp)) {
-        PlayerPane.entries.forEach { p ->
+        panes.forEach { p ->
             val on = p == pane
             Box(
                 Modifier.clip(RoundedCornerShape(50))

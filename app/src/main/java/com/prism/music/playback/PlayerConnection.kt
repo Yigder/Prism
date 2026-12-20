@@ -158,6 +158,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     val isPlaying: StateFlow<Boolean> = _isPlaying
     private val _buffering = MutableStateFlow(false)
     val buffering: StateFlow<Boolean> = _buffering
+    private val _playAsked = MutableStateFlow(false)
+    /** [playWhenReady], followed: asked to play, heard yet or still loading. */
+    val playAsked: StateFlow<Boolean> = _playAsked
     private val _queue = MutableStateFlow<List<QueueEntry>>(emptyList())
     val queue: StateFlow<List<QueueEntry>> = _queue
     private val _index = MutableStateFlow(0)
@@ -403,9 +406,17 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // #610: the hand-over's end (the next song playing, or the blend over) is the engine's to say, not a player event.
         carryJob?.cancel()
         carryJob = scope.launch { c.mixState.carrying.drop(1).collect { refresh() } }
-        pending.toList().forEach { it(s.player) }
+        runPending(s.player)
+    }
+
+    private fun runPending(p: ExoPlayer) {
+        pending.toList().forEach { it(p) }
         pending.clear()
     }
+
+    /** Tests only: [p] comes up as the service's player would, and what waited for it runs. */
+    @androidx.annotation.VisibleForTesting
+    internal fun attachForTest(p: ExoPlayer) { testPlayer = p; runPending(p) }
 
     /** Follows [MixState.carrying] while a service is attached (#610). */
     private var carryJob: kotlinx.coroutines.Job? = null
@@ -1137,11 +1148,12 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /**
      * Prism Connect handoff: another device's playback continues here, the whole queue from the same song and place,
-     * in the same play order ([order]: queue indices as they play; null when not shuffled) and repeat mode.
+     * in the same play order ([order]: queue indices as they play; null when not shuffled) and repeat mode. What comes
+     * back says whether it's heard yet, and gives it up; null when there's nothing to play.
      */
-    fun takeOver(songs: List<Song>, index: Int, positionMs: Long, playing: Boolean, order: List<Int>?, repeat: Int, title: String) {
-        if (songs.isEmpty()) return
-        ++playToken
+    fun takeOver(songs: List<Song>, index: Int, positionMs: Long, playing: Boolean, order: List<Int>?, repeat: Int, title: String): TakeOver? {
+        if (songs.isEmpty()) return null
+        val asked = TakeOver(++playToken)
         stopFill()
         djNext = false
         c.dj.setOn(false)
@@ -1153,6 +1165,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         c.queue.userQueued.value = emptySet()
         ensureStarted()
         withPlayer { p ->
+            if (asked.over) return@withPlayer
+            asked.begin()
             val start = index.coerceIn(0, songs.lastIndex)
             p.setMediaItems(songs.map { it.toMediaItem() }, start, positionMs.coerceAtLeast(0))
             p.repeatMode = repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
@@ -1162,6 +1176,37 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             p.prepare()
             p.playWhenReady = playing
             service?.maybeAutoplay()
+        }
+        return asked
+    }
+
+    /** One [takeOver], until it's heard or given up (the device it came from plays on until then). Main thread. */
+    inner class TakeOver internal constructor(private val token: Int) {
+        /** The player has it (it may still be coming up, or fading another song out). */
+        private var begun = false
+        private var begunAt = 0L
+        internal var over = false
+
+        internal fun begin() { begun = true; begunAt = android.os.SystemClock.elapsedRealtime() }
+
+        /** Something else was asked to play here since. */
+        val overtaken: Boolean get() = token != playToken
+
+        /**
+         * Its own music is heard, never the song from before: a new queue leaves the player loading until its song is
+         * ready. A Prism TV playing that song counts too (this muted player may load on), once it has said so itself: not
+         * one still playing the song from before, nor because Play was pressed here ([castPlays]).
+         */
+        fun heard(): Boolean = begun && !overtaken && player?.let {
+            it.isPlaying || it.playWhenReady && c.castingNow && c.cast.saidToPlay(it.currentMediaItem?.mediaId, begunAt)
+        } == true
+
+        /** It won't start here any more, now or later; false when it's heard after all. What was asked since is left alone. */
+        fun giveUp(): Boolean {
+            if (heard()) return false
+            over = true
+            if (begun && !overtaken) player?.pause()
+            return true
         }
     }
 
@@ -1696,6 +1741,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val (playing, loading) = shownPlayState(p.playbackState, p.isPlaying, p.playWhenReady, c.mixState.carrying.value.let { it != null && it == item?.mediaId })
         _isPlaying.value = playing || castPlays(p)
         _buffering.value = loading
+        _playAsked.value = p.playWhenReady
         _index.value = p.currentMediaItemIndex
         _shuffle.value = p.shuffleModeEnabled
         _repeat.value = p.repeatMode

@@ -470,4 +470,6 @@
     <string name="d_sync_waiting">Menunggu telefon. Jika tidak segerak tidak lama lagi, imbas kod QR sekali lagi.</string>
     <string name="d_sync_mark_failed">Log masuk pada %1$s, tetapi gandingan segerak tidak dapat disimpan. Imbas kod QR-nya sekali lagi.</string>
     <string name="d_sync_firewall">Windows mungkin bertanya sama ada Prism boleh menggunakan rangkaian anda. Pilih Benarkan akses. Wi-Fi rumah anda patut ditetapkan kepada Peribadi dalam tetapan Windows.</string>
+    <string name="d_override_offline_mode_info">Menghentikan semua permintaan internet supaya Prism hanya menggunakan muzik, lirik dan kulit album yang sudah ada pada komputer ini. Hantaran, penyegerakan dan Dengar Bersama di rangkaian rumah masih berfungsi.</string>
+    <string name="d_live_view_info">Semasa muzik dimainkan pada peranti yang anda pasangkan untuk penyegerakan, bar pemain di sini menunjukkan lagu itu. Anda boleh mengawalnya dari sini, atau klik Main di sini untuk terus mendengar pada komputer ini. Ia berfungsi apabila kedua-dua peranti berada pada Wi-Fi yang sama dengan Prism dibuka, dan perlu dihidupkan pada kedua-duanya. Tiada apa-apa dihantar semasa ia dimatikan.</string>
 </resources>

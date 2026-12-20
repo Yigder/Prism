@@ -193,6 +193,7 @@ class YouTubeLibraryActions(
     }
 
     override suspend fun syncLiked(): String? = withContext(Dispatchers.IO) {
+        if (com.prism.music.data.OfflineMode.active) return@withContext null
         val database = database ?: return@withContext null
         if (!isSignedIn() || !syncing.tryLock()) return@withContext null
         runCatching(likesOff)

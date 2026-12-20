@@ -204,13 +204,18 @@ fun CanvasPlayer(
     val reduceMotion = com.prism.music.ui.theme.LocalAppSettings.current.reduceMotion
     // #550: "Move in battery saver".
     val movesInSaver = com.prism.music.ui.theme.LocalAppSettings.current.behavior.canvas.movesInSaver
+    // #779: "Keep moving when the phone is warm".
+    val movesWarm = com.prism.music.ui.theme.LocalAppSettings.current.behavior.canvas.movesWarm
     val strain = rememberPhoneStrain()
     var pausedLong by remember { mutableStateOf(false) }
     LaunchedEffect(isPlaying) {
         pausedLong = false
         if (!isPlaying) { kotlinx.coroutines.delay(PAUSED_HOLD_MS); pausedLong = true }
     }
-    val moves = canvasMoves(foreground, hold, reduceMotion, strain.value.powerSave, strain.value.hot, pausedLong, movesInSaver)
+    val moves = canvasMoves(
+        foreground, hold, reduceMotion, strain.value.powerSave, strain.value.hot, pausedLong, movesInSaver,
+        critical = strain.value.critical, movesWarm = movesWarm,
+    )
     LaunchedEffect(moves) { player.playWhenReady = moves }
     // C13 (1.8.9.6): a clip that should be moving but has drawn no frame after [CLIP_STALL_LOG_MS] says how its player
     // stands, once, in the log and in [CanvasStats.lastStall] (A16: Get Lucky's animated cover never showed in 10 to 12 s,
@@ -452,11 +457,18 @@ internal const val PAUSED_HOLD_MS = 30_000L
  *
  * #550 (1.8.8.5): [movesInSaver] ("Move in battery saver") lets it move in battery saver. Heat and Reduce motion still
  * hold it (Performance mode switches Canvas off before it gets here).
+ *
+ * #779: [movesWarm] ("Keep moving when the phone is warm") lets it move while the phone is [hot] but not [critical].
  */
 internal fun canvasMoves(
     foreground: Boolean, hold: Boolean, reduceMotion: Boolean, powerSave: Boolean, hot: Boolean, pausedLong: Boolean,
     movesInSaver: Boolean = false,
-): Boolean = foreground && !hold && !reduceMotion && !heldBySaver(powerSave, movesInSaver) && !hot && !pausedLong
+    critical: Boolean = false,
+    movesWarm: Boolean = false,
+): Boolean = foreground && !hold && !reduceMotion && !heldBySaver(powerSave, movesInSaver) && !heldByHeat(hot, critical, movesWarm) && !pausedLong
+
+/** #779: heat holds Canvas still now: always when [critical], else while [hot] with "Keep moving when warm" off. */
+internal fun heldByHeat(hot: Boolean, critical: Boolean, movesWarm: Boolean): Boolean = critical || (hot && !movesWarm)
 
 /** #550: battery saver holds Canvas still now (it is on, and "Move in battery saver" is off). */
 internal fun heldBySaver(powerSave: Boolean, movesInSaver: Boolean): Boolean = powerSave && !movesInSaver
@@ -470,17 +482,21 @@ internal fun canvasHeldReason(
     powerSave: Boolean,
     hot: Boolean,
     movesInSaver: Boolean = false,
+    critical: Boolean = false,
+    movesWarm: Boolean = false,
 ): String? = when {
     performancePaused -> com.prism.music.tr(com.prism.music.R.string.performance_mode)
     heldBySaver(powerSave, movesInSaver) -> com.prism.music.tr(com.prism.music.R.string.canvas_held_battery_saver)
-    hot -> com.prism.music.tr(com.prism.music.R.string.canvas_held_hot)
+    heldByHeat(hot, critical, movesWarm) -> com.prism.music.tr(com.prism.music.R.string.canvas_held_hot)
     else -> null
 }
 
 /** The phone asking to be spared: battery saver on, or running hot (Android 10+ says so; "severe" and up counts). */
-internal data class PhoneStrain(val powerSave: Boolean = false, val hot: Boolean = false)
+internal data class PhoneStrain(val powerSave: Boolean = false, val hot: Boolean = false, val critical: Boolean = false)
 
 internal fun isHot(thermalStatus: Int): Boolean = thermalStatus >= 3 // PowerManager.THERMAL_STATUS_SEVERE
+
+internal fun isCritical(thermalStatus: Int): Boolean = thermalStatus >= 4 // PowerManager.THERMAL_STATUS_CRITICAL
 
 /** Battery saver and heat, read now and again when they change (Canvas; and #336's Smoother scrolling reads [PhoneStrain.powerSave]). */
 @Composable
@@ -490,10 +506,8 @@ internal fun rememberPhoneStrain(): androidx.compose.runtime.State<PhoneStrain> 
     DisposableEffect(context) {
         val power = context.getSystemService(android.os.PowerManager::class.java)
         fun read() {
-            state.value = PhoneStrain(
-                powerSave = power?.isPowerSaveMode == true,
-                hot = Build.VERSION.SDK_INT >= 29 && power != null && isHot(power.currentThermalStatus),
-            )
+            val thermalStatus = if (Build.VERSION.SDK_INT >= 29 && power != null) power.currentThermalStatus else 0
+            state.value = PhoneStrain(powerSave = power?.isPowerSaveMode == true, hot = isHot(thermalStatus), critical = isCritical(thermalStatus))
         }
         read()
         val receiver = object : android.content.BroadcastReceiver() {

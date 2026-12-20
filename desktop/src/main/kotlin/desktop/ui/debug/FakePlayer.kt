@@ -48,6 +48,7 @@ class FakePlayer(
                 positionMs = startMs.coerceIn(0L, duration),
                 durationMs = duration,
                 error = null,
+                queueKey = it.queueKey + 1,
             )
         }
     }
@@ -134,6 +135,7 @@ class FakePlayer(
                 positionMs = 0,
                 durationMs = (song.durationSec.takeIf { it > 0 } ?: 221) * 1000L,
                 error = null,
+                pickKey = s.pickKey + 1,
             )
         }
     }
@@ -160,6 +162,7 @@ class FakePlayer(
             val song = s.queue[nextIdx]
             s.copy(
                 index = nextIdx,
+                pickKey = s.pickKey + 1,
                 playing = true,
                 positionMs = 0,
                 durationMs = (song.durationSec.takeIf { it > 0 } ?: 221) * 1000L,
@@ -181,6 +184,7 @@ class FakePlayer(
             val song = s.queue[prevIdx]
             s.copy(
                 index = prevIdx,
+                pickKey = s.pickKey + 1,
                 positionMs = 0,
                 durationMs = (song.durationSec.takeIf { it > 0 } ?: 221) * 1000L,
             )

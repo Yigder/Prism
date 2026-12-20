@@ -39,6 +39,8 @@ import com.prism.music.data.model.Song
 import com.prism.music.ui.player.CurrentLyricStrip
 import com.prism.music.ui.player.LyricsState
 import com.prism.music.ui.theme.LocalContainer
+import desktop.ui.live.AwayPlayer
+import desktop.ui.live.LiveLine
 import desktop.ui.lyrics.LyricsLoader
 import desktop.ui.shared.SharedDrawing
 import desktop.ui.components.CoverArt
@@ -69,6 +71,9 @@ fun MiniPlayerWindow(
     /** The lyric line clicked: open the full player in the main window. */
     onOpenPlayer: () -> Unit = {},
     positionNow: () -> Long = { state.positionMs },
+    /** The phone's song has the mini player, as it has the player bar (desktop.ui.live); [message]: what didn't work there. */
+    away: AwayPlayer? = null,
+    message: String? = null,
 ) {
     val initialPos = remember(positionFile) {
         val saved = MiniPlayerPosition.load(positionFile)
@@ -114,6 +119,8 @@ fun MiniPlayerWindow(
                 onOpenPlayer = onOpenPlayer,
                 // A minimized window draws nothing: its lyric line (and the clock under it) stops.
                 lyricsShown = !windowState.isMinimized,
+                away = away,
+                message = message,
             )
         }
         }
@@ -135,6 +142,8 @@ fun MiniPlayerContent(
     onOpenPlayer: () -> Unit = {},
     positionNow: () -> Long = { state.positionMs },
     lyricsShown: Boolean = true,
+    away: AwayPlayer? = null,
+    message: String? = null,
 ) {
     val colors = PrismDesktopTheme.colors
     val shapes = PrismDesktopTheme.shapes
@@ -168,7 +177,9 @@ fun MiniPlayerContent(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
+                if (away != null) LiveLine(
+                    message ?: tr(R.string.playing_on, away.device), MaterialTheme.typography.bodySmall, colors.miniPlayerOnBg.copy(alpha = 0.72f), dark = true,
+                ) else Text(
                     text = song?.artistText ?: "Prism",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.miniPlayerOnBg.copy(alpha = 0.72f),
@@ -178,7 +189,7 @@ fun MiniPlayerContent(
                 // Settings → Lyrics & Sing → "Floating lyrics" (off by default): the line being sung, the phone's strip.
                 if (song != null && lyricsShown && PrismDesktopTheme.settings.lyrics.floating) {
                     Spacer(Modifier.height(4.dp))
-                    MiniLyricLine(state, song, lyricsLoader, positionNow, onOpenPlayer)
+                    MiniLyricLine(if (away == null) state else state.copy(playing = away.moves), song, lyricsLoader, positionNow, onOpenPlayer, away?.lyricShift ?: 0L)
                 }
                 Spacer(Modifier.height(6.dp))
                 Row(
@@ -203,7 +214,7 @@ fun MiniPlayerContent(
                         tint = colors.miniPlayerOnBg,
                         modifier = Modifier.size(18.dp).clickable(onClick = onNext).testTag("mini_next"),
                     )
-                    Icon(
+                    if (away == null || away.canLike) Icon(
                         imageVector = if (liked) PrismIcons.HeartFilled else PrismIcons.HeartOutline,
                         contentDescription = if (liked) tr(R.string.unlike) else tr(R.string.widget_like),
                         tint = if (liked) colors.likeActive else colors.miniPlayerOnBg,
@@ -233,8 +244,8 @@ fun MiniPlayerContent(
  * clock runs only while the song plays and the line is drawn.
  */
 @Composable
-internal fun MiniLyricLine(state: PlayerState, song: Song, loader: LyricsLoader, positionNow: () -> Long, onOpenPlayer: () -> Unit = {}) {
-    SharedDrawing(state, positionNow, onSeek = {}) {
+internal fun MiniLyricLine(state: PlayerState, song: Song, loader: LyricsLoader, positionNow: () -> Long, onOpenPlayer: () -> Unit = {}, songShiftMs: Long = 0L) {
+    SharedDrawing(state, positionNow, onSeek = {}, songShiftMs = songShiftMs) {
         val container = LocalContainer.current
         val scope = rememberCoroutineScope()
         val lyricsState = remember(song.id) { LyricsState(container.lyrics, song, scope) }

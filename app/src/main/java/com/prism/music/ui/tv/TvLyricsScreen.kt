@@ -74,6 +74,7 @@ import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.player.RestingLine
 import com.prism.music.ui.player.SungLine
 import com.prism.music.ui.player.SweptLine
+import com.prism.music.ui.player.displayedLyricLine
 import com.prism.music.ui.player.drawNote
 import com.prism.music.ui.player.extraStyle
 import com.prism.music.ui.player.rememberLyricsLook
@@ -126,7 +127,8 @@ private const val SETTLE_AT = 0.3f
  * Lyrics (TV): the song's lyrics large across the screen, the cover and title small in the corner, the progress at the
  * foot. [lyrics]' sung line ([TvLyrics.current]) settles a third of the way down; a line [picked] with the remote is
  * lit and comes there instead. [roman] (line for line, null where none) and [translations] go under each line;
- * [romanInstead]: the romanized line is sung in the line's place. [overVideo]: drawn over a playing music video, on a
+ * [romanInstead]: the romanized line is sung in the line's place. With "Show only the translation" (Settings → Lyrics),
+ * a line's translation takes its place, as on the phone. [overVideo]: drawn over a playing music video, on a
  * soft dark scrim instead of the cover's backdrop (and no Bold card, which would hide the video).
  */
 @Composable
@@ -184,6 +186,8 @@ fun TvLyricsScreen(
         TvLyricsList(
             lyrics.lines, lyrics.current, picked, clock, style, look, axis, centred, onCard,
             note = settings.lyricsGapMark == LyricsGapMark.NOTE, roman, romanInstead, translations, linesFocus, toButtons,
+            // Settings → Lyrics → "Show only the translation", the phone's own (#842).
+            translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly,
         )
         TvLyricsChrome(chrome, Modifier.align(Alignment.BottomCenter)) {
             TvProgress(now.fraction, now.played, now.total, Modifier.fillMaxWidth().padding(TvSafe).testTag("$TAG_LYRICS/progress"))
@@ -230,6 +234,7 @@ private fun TvLyricsList(
     translations: List<String?>?,
     linesFocus: androidx.compose.ui.focus.FocusRequester?,
     toButtons: androidx.compose.ui.focus.FocusRequester?,
+    translateOnly: Boolean,
 ) {
     TvLyricsCounts.lists++
     val target = picked ?: current
@@ -300,7 +305,7 @@ private fun TvLyricsList(
                 )
                 TvLyricLine(
                     line, i, active, i == picked, clock, style, look, axis, onCard,
-                    roman?.getOrNull(i), romanInstead, translations?.getOrNull(i),
+                    roman?.getOrNull(i), romanInstead, translations?.getOrNull(i), translateOnly,
                     endMs = lines.getOrNull(i + 1)?.timeMs ?: line.endMs, centred = centred,
                     Modifier.graphicsLayer {
                         this.alpha = alpha.value
@@ -358,13 +363,21 @@ private fun TvLyricLine(
     romanLine: LyricLine?,
     romanInstead: Boolean,
     translated: String?,
+    translateOnly: Boolean,
     endMs: Long,
     centred: Boolean,
     settle: Modifier,
 ) {
     TvLyricsCounts.lines++
     val alpha = 1f
-    val shown = remember(line, romanLine, romanInstead, look.uppercase) { look.shown(if (romanInstead && romanLine != null) romanLine else line) }
+    // The translation that says something new, and the line as the phone would show it (in its place, when picked).
+    val translatedText = translated?.takeUnless { it.isBlank() || it.equals(line.text.trim(), ignoreCase = true) }
+    val displayed = remember(line, romanLine, romanInstead, translatedText, translateOnly) {
+        displayedLyricLine(line, romanLine, romanInstead, translatedText, translateOnly)
+    }
+    val shown = remember(displayed.line, look.uppercase) { look.shown(displayed.line) }
+    // A translation in the line's place has no word timing: it lights up as a whole line.
+    val lineLook = if (displayed.showsTranslationOnly) look.copy(wordByWord = false) else look
     val extraInk = if (onCard) Color.Black else look.extraColor
     Column(
         Modifier.fillMaxWidth().then(settle).testTag("$TAG_LYRICS/line/$index")
@@ -372,12 +385,12 @@ private fun TvLyricLine(
             .padding(horizontal = 10.dp, vertical = 8.dp * look.spacing),
     ) {
         val translation = @Composable {
-            translated?.takeUnless { it.equals(line.text.trim(), ignoreCase = true) }?.let { t ->
+            if (!displayed.showsTranslationOnly) translatedText?.let { t ->
                 Text(t, style = look.extraStyle(style, 0.52f, 0.56f), color = extraInk.copy(alpha = if (active) 0.8f else alpha * 0.75f), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
             }
         }
         val romanised = @Composable {
-            if (!romanInstead && romanLine != null) {
+            if (!displayed.showsTranslationOnly && !romanInstead && romanLine != null) {
                 val r = look.shown(romanLine)
                 val rs = look.extraStyle(style, 0.56f, 0.62f)
                 if (active && r.isWordSynced) SweptLine(r, clock, rs, Modifier.fillMaxWidth().padding(vertical = 4.dp), litBrush = look.sung)
@@ -385,8 +398,8 @@ private fun TvLyricLine(
             }
         }
         if (look.extraAbove) { romanised(); translation() }
-        if (active) SungLine(shown, clock, tvGlow(style, look), look, axis, Modifier.fillMaxWidth(), onCard = onCard)
-        else RestingLine(shown, style, look, alpha, Modifier.fillMaxWidth())
+        if (active) SungLine(shown, clock, tvGlow(style, lineLook), lineLook, axis, Modifier.fillMaxWidth(), onCard = onCard)
+        else RestingLine(shown, style, lineLook, alpha, Modifier.fillMaxWidth())
         // How far the line has been sung: the phone's thin line of split light under it (Progress line, brought with the
         // look). Every timed line keeps its room, drawn only under the sung one, so lines don't jump as the song moves on.
         if (endMs > line.timeMs && line.timeMs >= 0) {

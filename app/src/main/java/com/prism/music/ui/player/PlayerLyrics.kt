@@ -431,6 +431,8 @@ fun rememberLyricsState(song: Song, opened: Boolean = true): LyricsState {
  */
 @Composable
 fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
+    // 1.9.1: the other device's song, in the live view, goes by its own clock.
+    com.prism.music.ui.player.live.LocalAwayPlayer.current?.let { return com.prism.music.ui.player.live.rememberAwayLyricClock(it, active, everyMs) }
     val pc = LocalContainer.current.player
     val clock = remember { mutableLongStateOf(pc.lyricPosition) }
     // Android runs ordinary app content at 60 Hz; ask for the panel's full rate while lyrics move.
@@ -615,7 +617,7 @@ internal fun CurrentLyricStripBox(
  * the line is centred vertically in its box with balanced padding (#651).
  */
 @Composable
-fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, singleLine: Boolean = false, onClick: () -> Unit) {
+fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, singleLine: Boolean = false, onClick: (() -> Unit)?) {
     // Romanized "instead": the strip sings the Latin spelling too (same timings).
     val roman = rememberRomanized(state)
     val instead = romanizeMode(state.song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
@@ -683,7 +685,7 @@ internal fun CurrentLyricStripSynced(
     centered: Boolean,
     rows: Int,
     baseStyle: TextStyle,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
 ) {
     val settings = LocalAppSettings.current
     val translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly
@@ -777,12 +779,12 @@ fun CanvasLyricLine(state: LyricsState, isPlaying: Boolean, modifier: Modifier =
 private const val CANVAS_LYRIC_ROWS = 3
 
 @Composable
-internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
+internal fun StripRow(onClick: (() -> Unit)?, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
     // The strip follows the line's own direction, not the phone's: a right-to-left line starts at the right and
     // its arrow (mirrored) follows it on the left.
     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = STRIP_ROW_PAD).testTag("currentLyricRow"),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(vertical = STRIP_ROW_PAD).testTag("currentLyricRow"),
             horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -796,7 +798,7 @@ internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, 
             }
             Box(Modifier.weight(1f, fill = false)) { content() }
             Spacer(Modifier.width(6.dp))
-            Icon(PrismIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
+            if (onClick != null) Icon(PrismIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp)) else Spacer(Modifier.width(14.dp))
             if (centered && before > STRIP_ARROW) Spacer(Modifier.width(before - STRIP_ARROW))
         }
     }
@@ -1410,6 +1412,9 @@ fun LyricsPanel(
     onChangeSource: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
+    // A tapped line plays from there: here, or on the other device in the live view (1.9.1).
+    val away = com.prism.music.ui.player.live.LocalAwayPlayer.current
+    val seekTo: (Long) -> Unit = { if (away != null) away.seekToLyric(it) else c.player.seekToLyric(it) }
     val settings by c.settings.flow.collectAsState()
     // How the lines are drawn (Settings → Lyrics, 1.7.5): style, colors, weight, spacing and the rest.
     val look = rememberLyricsLook(settings, com.prism.music.data.PlaylistCovers.artOf(state.song)).let { if (lyricsGround) it else it.withoutCard(settings.lyricsOthersAlpha) }
@@ -1579,7 +1584,7 @@ fun LyricsPanel(
                     line, lines.getOrNull(index + 1)?.timeMs ?: line.endMs, clock, isActive, alpha,
                     centred = settings.lyrics.align == com.prism.music.data.prefs.LyricsAlign.CENTER,
                     note = settings.lyricsGapMark == com.prism.music.data.prefs.LyricsGapMark.NOTE,
-                ) { c.player.seekToLyric(line.timeMs) }
+                ) { seekTo(line.timeMs) }
                 return@itemsIndexed
             }
             val centred = settings.lyrics.align == com.prism.music.data.prefs.LyricsAlign.CENTER
@@ -1625,7 +1630,7 @@ fun LyricsPanel(
                     .semantics { selected = isActive }
                     .then(
                         if (synced) Modifier.combinedClickable(press, indication = null, enabled = !hidden, onLongClickLabel = tr(R.string.lyric_share_pick), onLongClick = { pickLine(index) }) {
-                            if (picked.isNotEmpty()) pickLine(index) else { c.player.seekToLyric(line.timeMs); browsing = false }
+                            if (picked.isNotEmpty()) pickLine(index) else { seekTo(line.timeMs); browsing = false }
                         }
                         // Plain lyrics don't seek; a tap there still brings the controls back, as before. A clickable
                         // (not a bare gesture) so TalkBack can pick a line too.

@@ -364,6 +364,10 @@ data class BehaviorPrefs(
     val skipAiSongs: Boolean = false,
     /** 1.9.0: the swipe feed (preview): a card on Explore opens songs new to the listener, each from its best part. Off by default. */
     val swipeFeed: Boolean = false,
+    /** 1.9.1 (#865): how many of the listener's top genres get a mix of their own (3, 6 or 10). */
+    val genreMixes: Int = 3,
+    /** 1.9.1 (#577): mixes run up to 100 songs, where enough of them fit, instead of their usual length. */
+    val longMixes: Boolean = false,
     /**
      * #296 (1.8.1): history is paused until this time (0: not paused; Long.MAX_VALUE: until turned back on). See
      * [com.prism.music.data.HistoryPause].
@@ -520,6 +524,11 @@ data class BehaviorPrefs(
      * sync. Settings → Speakers & TVs → Sync.
      */
     val syncLookSettings: Boolean = true,
+    /**
+     * 1.9.1 (I379): "playing on your other device", both ways: what a device paired for sync plays shows here with its
+     * controls, and what plays here shows there ([com.prism.music.sync.live.LiveLink]). Off by default.
+     */
+    val liveView: Boolean = false,
     /** N3 (1.9.1): Offline mode: Prism acts as with no internet and blocks all outbound internet requests; home network still works. Off by default. */
     val offlineMode: Boolean = false,
     /** N4 (1.9.1): Audio quality for downloads and Smart Downloads; [DownloadQuality.SAME_AS_STREAMING] behaves as before. */
@@ -595,6 +604,12 @@ data class CanvasPrefs(
      * still hold them. Off by default, not part of a Look.
      */
     val movesInSaver: Boolean = false,
+    /**
+     * #779, #786, "Keep moving when the phone is warm": Canvas and animated covers keep moving at Android's "severe" heat
+     * level (by default they hold their frame from there up). "Critical" and above always hold them
+     * ([com.prism.music.ui.player.heldByHeat]). Off by default, not part of a Look.
+     */
+    val movesWarm: Boolean = false,
     /**
      * #596 (1.8.8.5), Immersive mode's "Canvas source": the player's canvas (as before) or one kind of its own, where
      * the song has it ([com.prism.music.data.canvas.immersiveCanvas]). Not part of a Look.
@@ -1081,6 +1096,10 @@ data class ViewLook(
     val listRows: ListRows = ListRows.PLAIN,
     /** I184 (1.8.9.5, #725): the tab bar's color: as it is today, or the accent. */
     val navBarTint: NavBarTint = NavBarTint.USUAL,
+    /** #846: under the player, a small icon for the output device in place of its name (off by default: the name). */
+    val outputIcon: Boolean = false,
+    /** #804: music videos on Home on square cards like songs, cropped to the middle (off by default: wide). */
+    val homeSquareVideos: Boolean = false,
 )
 
 /** I184 (1.8.9.5): the tab bar's color ([ViewLook.navBarTint]). */
@@ -2730,6 +2749,8 @@ class SettingsRepository(
         val queueLengths = booleanPreferencesKey("queue_lengths")
         val queuePlayedMoves = booleanPreferencesKey("queue_played_moves")
         val queueTidy = booleanPreferencesKey("queue_tidy")
+        val outputIcon = booleanPreferencesKey("output_icon")
+        val homeSquareVideos = booleanPreferencesKey("home_square_videos")
         val embeddedLyrics = booleanPreferencesKey("embedded_lyrics")
         val localSkipFolders = stringPreferencesKey("local_skip_folders")
         val keptPlaylists = stringPreferencesKey("kept_playlists")
@@ -2758,6 +2779,9 @@ class SettingsRepository(
         val skipAiSongs = booleanPreferencesKey("skip_ai_songs")
         /** 1.9.0 ([BehaviorPrefs.swipeFeed]). */
         val swipeFeed = booleanPreferencesKey("swipe_feed")
+        /** 1.9.1 ([BehaviorPrefs.genreMixes], [BehaviorPrefs.longMixes]). */
+        val genreMixes = intPreferencesKey("genre_mixes")
+        val longMixes = booleanPreferencesKey("long_mixes")
         // 1.8.1 ([ViewLook.replayGraph], [ViewLook.replayStoryFont]; [BehaviorPrefs]' history choices).
         val replayGraph = stringPreferencesKey("replay_card_graph")
         val replayStoryFont = booleanPreferencesKey("replay_story_font")
@@ -2822,6 +2846,8 @@ class SettingsRepository(
         val spotifyMobileData = booleanPreferencesKey("spotify_mobile_data")
         /** Phone/desktop sync ([BehaviorPrefs.syncLookSettings]): Looks and settings kept the same across synced devices. */
         val syncLookSettings = booleanPreferencesKey("sync_look_settings")
+        /** 1.9.1 ([BehaviorPrefs.liveView]). */
+        val liveView = booleanPreferencesKey("live_view")
         /** 1.8.7.6 ([BehaviorPrefs.supported]). */
         val supported = booleanPreferencesKey("supported")
         // 1.8.6 ([CanvasPrefs], in [BehaviorPrefs]).
@@ -2839,6 +2865,7 @@ class SettingsRepository(
         val canvasSpotifyOffered = booleanPreferencesKey("canvas_spotify_offered")
         /** 1.8.8.5 (#550, [CanvasPrefs.movesInSaver]). */
         val canvasMovesInSaver = booleanPreferencesKey("canvas_moves_in_saver")
+        val canvasMovesWarm = booleanPreferencesKey("canvas_moves_warm")
         /** 1.8.8.5 (#596, [CanvasPrefs.immersiveSource]). */
         val canvasImmersiveSource = stringPreferencesKey("canvas_immersive_source")
         // 1.8.9.5 (plan §12.11: every new setting's key in one commit, so helpers never share this file).
@@ -2902,7 +2929,7 @@ class SettingsRepository(
                 cornerScale, songShape, albumShape, artistShape, playerShape, buttonShape, playOutlined,
                 typeWeight, typeSpacing, titleFont, tabTint, tabLineHidden, playerTitleWeight, typeClassic, controlsClassic,
                 panelPlayer, queueHeadings, queueDjChip, castMark, immersiveVideo, bleedFit, coverFlight, videoControlsHide,
-                coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy,
+                coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy, outputIcon, homeSquareVideos,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape,
                 downloadsAlbums, artistLinks, backdropFade,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape, replayGraph, replayStoryFont,
@@ -2945,7 +2972,7 @@ class SettingsRepository(
                 panelPlayer to 's', queueHeadings to 'b', queueDjChip to 'b', castMark to 'b', immersiveVideo to 'b', bleedFit to 's', coverFlight to 'b',
                 videoControlsHide to 'b', crossfadeMark to 'b', blendCovers to 'b', buttonsPill to 'b', playerHiddenParts to 's',
                 crossfadeShape to 'b',
-                coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b',
+                coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b', outputIcon to 'b', homeSquareVideos to 'b',
                 downloadsAlbums to 'b', artistLinks to 'b', backdropFade to 'b',
                 crossfadeShape to 'b', replayGraph to 's', replayStoryFont to 'b',
                 glassBlur to 'f', glassFrost to 'f', glassMore to 'b', gradientDepth to 'f',
@@ -3010,6 +3037,8 @@ class SettingsRepository(
                 "skip_ai_songs",
                 // 1.9.0: the swipe feed (preview), a way to find songs, not a look.
                 "swipe_feed",
+                // 1.9.1: how many genre mixes and how long mixes are, what's made, not how it looks.
+                "genre_mixes", "long_mixes",
                 // 1.8.8 (plan-mix §3.2): Automix, how songs meet, as the other mix keys.
                 "mix_automix",
                 // 1.8.1 (#216): what plays and shows, not a look.
@@ -3044,6 +3073,8 @@ class SettingsRepository(
                 // Phone/desktop sync (D3): whether Looks and settings are kept the same across devices is a choice about
                 // syncing, never part of a Look.
                 "sync_look_settings",
+                // 1.9.1 (I379): whether the other device's music shows here is about the devices, not a look.
+                "live_view",
                 // 1.8.7.6: "I've supported Prism" is the listener's word, never a Look's.
                 "supported",
                 // 1.8.7.6: where a canvas comes from (Spotify, with the listener's own sign-in), and its one-time offer.
@@ -3054,6 +3085,8 @@ class SettingsRepository(
                 "car_screen_on", "car_device_key", "car_device_name", "car_folders",
                 // 1.8.8.5 (#550): Canvas moving in battery saver is about the phone's battery, not a look.
                 "canvas_moves_in_saver",
+                // #779: and on a warm phone.
+                "canvas_moves_warm",
                 // 1.8.8.5 (#484): whether the player keeps the screen on is about this phone's screen, not a look.
                 "player_screen_on",
                 // 1.8.8.5 (#596): where Immersive's canvas comes from, like the rest of Canvas's sources: not a look.
@@ -3295,6 +3328,8 @@ class SettingsRepository(
                 queueLengths = p[K.queueLengths] ?: d.view.queueLengths,
                 queuePlayedMoves = p[K.queuePlayedMoves] ?: d.view.queuePlayedMoves,
                 queueTidy = p[K.queueTidy] ?: d.view.queueTidy,
+                outputIcon = p[K.outputIcon] ?: d.view.outputIcon,
+                homeSquareVideos = p[K.homeSquareVideos] ?: d.view.homeSquareVideos,
                 crossfadeMark = p[K.crossfadeMark] ?: d.view.crossfadeMark,
                 blendCovers = p[K.blendCovers] ?: d.view.blendCovers,
                 buttonsPill = p[K.buttonsPill] ?: d.view.buttonsPill,
@@ -3360,6 +3395,8 @@ class SettingsRepository(
                 videoAsSong = p[K.videoAsSong] ?: d.behavior.videoAsSong,
                 skipAiSongs = p[K.skipAiSongs] ?: d.behavior.skipAiSongs,
                 swipeFeed = p[K.swipeFeed] ?: d.behavior.swipeFeed,
+                genreMixes = p[K.genreMixes] ?: d.behavior.genreMixes,
+                longMixes = p[K.longMixes] ?: d.behavior.longMixes,
                 historyPausedUntil = p[K.historyPausedUntil] ?: d.behavior.historyPausedUntil,
                 playCountSeconds = (p[K.playCountSeconds] ?: d.behavior.playCountSeconds).coerceIn(0, 600),
                 playCountOnAccount = p[K.playCountOnAccount] ?: d.behavior.playCountOnAccount,
@@ -3423,6 +3460,7 @@ class SettingsRepository(
                     ?: d.behavior.performanceKeeps,
                 spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
                 syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
+                liveView = p[K.liveView] ?: d.behavior.liveView,
                 offlineMode = p[K.offlineMode] ?: d.behavior.offlineMode,
                 downloadQuality = p.enum(K.downloadQuality, d.behavior.downloadQuality),
                 partyDelays = p[K.partyDelays]?.let(PartyDelays::read) ?: d.behavior.partyDelays,
@@ -3444,6 +3482,7 @@ class SettingsRepository(
                     spotifyFirst = p[K.canvasSpotifyFirst] ?: d.behavior.canvas.spotifyFirst,
                     spotifyOffered = p[K.canvasSpotifyOffered] ?: d.behavior.canvas.spotifyOffered,
                     movesInSaver = p[K.canvasMovesInSaver] ?: d.behavior.canvas.movesInSaver,
+                    movesWarm = p[K.canvasMovesWarm] ?: d.behavior.canvas.movesWarm,
                     immersiveSource = p.enum(K.canvasImmersiveSource, d.behavior.canvas.immersiveSource),
                     brightness = (p[K.canvasBrightness] ?: d.behavior.canvas.brightness).coerceIn(0.5f, 1.5f),
                 ),
@@ -4265,6 +4304,8 @@ class SettingsRepository(
     fun setVideoButtonsHide(v: Boolean) = edit { it[K.videoButtonsHide] = v }
     fun setBleedRoomy(v: Boolean) = edit { it[K.bleedRoomy] = v }
     fun setQueueLengths(v: Boolean) = edit { it[K.queueLengths] = v }
+    fun setOutputIcon(v: Boolean) = edit { it[K.outputIcon] = v }
+    fun setHomeSquareVideos(v: Boolean) = edit { it[K.homeSquareVideos] = v }
     fun setQueuePlayedMoves(v: Boolean) = edit { it[K.queuePlayedMoves] = v }
     fun setQueueTidy(v: Boolean) = edit { it[K.queueTidy] = v }
     fun setAutoplayMaxMinutes(v: Int) = edit { it[K.autoplayMaxMinutes] = v.coerceIn(0, com.prism.music.data.AutoplayLength.MAX_MINUTES) }
@@ -4334,6 +4375,8 @@ class SettingsRepository(
     fun setVideoAsSong(v: Boolean) = edit { it[K.videoAsSong] = v }
     fun setSkipAiSongs(v: Boolean) = edit { it[K.skipAiSongs] = v }
     fun setSwipeFeed(v: Boolean) = edit { it[K.swipeFeed] = v }
+    fun setGenreMixes(v: Int) = edit { it[K.genreMixes] = v }
+    fun setLongMixes(v: Boolean) = edit { it[K.longMixes] = v }
     fun setReplayGraph(v: ReplayGraph) = edit { it[K.replayGraph] = v.name }
     fun setReplayStoryFont(v: Boolean) = edit { it[K.replayStoryFont] = v }
     fun setGlassBlur(v: Float) = edit { it[K.glassBlur] = v }
@@ -4377,6 +4420,8 @@ class SettingsRepository(
     fun setSpotifyMobileData(v: Boolean) = edit { it[K.spotifyMobileData] = v }
     /** Phone/desktop sync: "Keep look and settings the same" ([BehaviorPrefs.syncLookSettings]). */
     fun setSyncLookSettings(v: Boolean) = edit { it[K.syncLookSettings] = v }
+    /** 1.9.1: "playing on your other device" ([BehaviorPrefs.liveView]). */
+    fun setLiveView(v: Boolean) = edit { it[K.liveView] = v }
     // 1.8.6 Canvas ([CanvasPrefs]).
     fun setCanvasCovers(v: Boolean) = edit { it[K.canvasCovers] = v }
     fun setCanvasUseVideos(v: Boolean) = edit { it[K.canvasUseVideos] = v }
@@ -4404,6 +4449,7 @@ class SettingsRepository(
     fun setCanvasLighter(v: Boolean) = edit { it[K.canvasLighter] = v }
     fun setCanvasEdgeCover(v: Boolean) = edit { it[K.canvasEdgeCover] = v }
     fun setCanvasMovesInSaver(v: Boolean) = edit { it[K.canvasMovesInSaver] = v }
+    fun setCanvasMovesWarm(v: Boolean) = edit { it[K.canvasMovesWarm] = v }
     fun setCanvasImmersiveSource(v: ImmersiveCanvasSource) = edit { it[K.canvasImmersiveSource] = v.name }
     fun setCanvasVideosOnCellular(v: Boolean) = edit { it[K.canvasVideosCellular] = v }
     /** 1.8.7.6, the switch in Canvas's sheet: set by hand, the one-time offer is never shown again. */

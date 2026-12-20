@@ -41,11 +41,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.serializer
 import okhttp3.OkHttpClient
@@ -541,12 +543,27 @@ class AppContainer(val app: Application) {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan)
     }
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
     /** Songs' loudness outlines, for the waveform progress bar (made by the song scan). */
     val waves by lazy { com.prism.music.data.SongWaves(app) }
+
+    /**
+     * #845: at Low, a song up next was fetched twice, its smallest file to measure it and the player's, as small, to
+     * play. There it's saved whole as the player streams it, and measured and played from that one copy. The scan has
+     * made sure the network may be used, and has waited for the playing song. Blocking. True when some of it came:
+     * broken off part-way, the rest comes another time, never the other file on top.
+     */
+    private fun saveForScan(id: String): Boolean {
+        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
+        if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) return false
+        fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
+        val before = saved()
+        warmUp(id, whole = true, cellular = true, waited = true)
+        return saved() > before
+    }
 
     /**
      * Where a song's audio is on the phone, for scanning it without the network: a local file as it is; a download or
@@ -956,10 +973,23 @@ class AppContainer(val app: Application) {
         com.prism.music.sync.PhoneSync.of(this, handoff.syncPairings).also { s ->
             s.start(app)
             if (!handoff.isTv) {
-                val gate = com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings)
-                com.prism.music.sync.link.SyncLinkTransport.plug(s.runner, syncLink, gate, handoff.syncPairings, scope) { android.util.Log.w("PrismSync", it) }
+                com.prism.music.sync.link.SyncLinkTransport.plug(s.runner, syncLink, syncGate, handoff.syncPairings, scope, live = liveLink) { android.util.Log.w("PrismSync", it) }
             }
         }
+    }
+    private val syncGate by lazy { com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings) }
+
+    /**
+     * "Playing on your other device" (1.9.1, `live_view`, off by default): what a computer paired for sync plays, and its
+     * controls, over [syncLink]. Asks for nothing while off, hidden or with nothing paired; never on a TV.
+     */
+    val live: com.prism.music.sync.live.LiveRemote get() = liveLink
+    private val liveLink by lazy {
+        com.prism.music.sync.live.LiveLink(
+            syncLink, syncGate, handoff.syncPairings, handoff, com.prism.music.sync.live.PhoneLive(app, player, handoff, scope),
+            on = settings.flow.map { it.behavior.liveView }.stateIn(scope, SharingStarted.Eagerly, settings.current.behavior.liveView),
+            shown = visible, scope = scope, computers = true,
+        ).also { if (!handoff.isTv) it.start() }
     }
     /**
      * Phone/desktop sync's controls: Settings → Sync and the setup after a computer pairs read it. Cheap on the main

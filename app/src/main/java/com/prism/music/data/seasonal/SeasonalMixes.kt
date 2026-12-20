@@ -46,7 +46,10 @@ class SeasonalMixes internal constructor(
     constructor(c: AppContainer) : this(
         File(c.app.filesDir, "seasonal"),
         c.scope,
-        { mix, week -> HolidayMixMaker(YouTubeHolidaySources(c.ytm)).build(mix, week) },
+        { mix, week ->
+            val size = if (c.settings.current.behavior.longMixes) com.prism.music.data.foryou.MadeForYou.LONG_MIX else HolidayMixMaker.SIZE
+            HolidayMixMaker(YouTubeHolidaySources(c.ytm)).build(mix, week, size)
+        },
         { c.quietNetwork() },
         { c.network.isOnline() && !c.network.metered.value },
     )

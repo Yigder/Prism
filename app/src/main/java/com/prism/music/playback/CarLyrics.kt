@@ -654,23 +654,26 @@ class CarState(private val context: Context, private val scope: CoroutineScope, 
     fun update() {
         scope.launch {
             looking.withLock {
-                val now = automotive || withContext(Dispatchers.IO) { carMode() || projecting() }
+                val now = automotive || withContext(Dispatchers.IO) { isInCar(context) }
                 if (now != driving) { driving = now; onChange() }
             }
         }
     }
 
-    private fun carMode() = context.getSystemService(UiModeManager::class.java)?.currentModeType == Configuration.UI_MODE_TYPE_CAR
+    companion object {
+        private const val CONNECTION_UPDATED = "androidx.car.app.connection.action.CAR_CONNECTION_UPDATED"
 
-    /** Android Auto's connection provider (what androidx.car.app's CarConnection reads): 2 = projecting. */
-    private fun projecting(): Boolean = runCatching {
-        context.contentResolver.query(Uri.parse("content://androidx.car.app.connection"), arrayOf("CarConnectionState"), null, null, null)?.use { cur ->
-            cur.moveToNext() && cur.getInt(cur.getColumnIndexOrThrow("CarConnectionState")) != 0
-        } ?: false
-    }.getOrDefault(false)
+        /** In car mode or projecting to Android Auto right now (asks the system: off the main thread). */
+        fun isInCar(context: Context): Boolean = carMode(context) || projecting(context)
 
-    private companion object {
-        const val CONNECTION_UPDATED = "androidx.car.app.connection.action.CAR_CONNECTION_UPDATED"
+        private fun carMode(context: Context) = context.getSystemService(UiModeManager::class.java)?.currentModeType == Configuration.UI_MODE_TYPE_CAR
+
+        /** Android Auto's connection provider (what androidx.car.app's CarConnection reads): 2 = projecting. */
+        private fun projecting(context: Context): Boolean = runCatching {
+            context.contentResolver.query(Uri.parse("content://androidx.car.app.connection"), arrayOf("CarConnectionState"), null, null, null)?.use { cur ->
+                cur.moveToNext() && cur.getInt(cur.getColumnIndexOrThrow("CarConnectionState")) != 0
+            } ?: false
+        }.getOrDefault(false)
     }
 }
 

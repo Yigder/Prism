@@ -472,4 +472,6 @@
     <string name="d_sync_waiting">À espera do telemóvel. Se não sincronizar em breve, leia o código QR novamente.</string>
     <string name="d_sync_mark_failed">Sessão iniciada em %1$s, mas não foi possível guardar o emparelhamento para sincronizar. Leia o código QR dele novamente.</string>
     <string name="d_sync_firewall">O Windows pode perguntar se o Prism pode usar a tua rede. Escolhe Permitir. A tua rede Wi-Fi de casa deve estar definida como Rede privada nas definições do Windows.</string>
+    <string name="d_override_offline_mode_info">Bloqueia todos os pedidos à internet para que o Prism use apenas música, letras e capas já guardadas neste computador. Transmitir, sincronizar e Ouvir em conjunto na rede local continuam a funcionar.</string>
+    <string name="d_live_view_info">Enquanto há música a tocar num dispositivo que emparelhaste para sincronizar, a barra do leitor aqui mostra essa música. Podes controlá-la daqui ou clicar em «Reproduzir aqui» para continuares a ouvir neste computador. Funciona enquanto os dois dispositivos estiverem na mesma rede Wi-Fi com o Prism aberto, e tem de estar ativado nos dois. Nada é enviado enquanto estiver desativado.</string>
 </resources>

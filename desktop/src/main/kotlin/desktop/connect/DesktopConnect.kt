@@ -75,6 +75,15 @@ class DesktopConnect(
 ) : Closeable {
     private var watch: Job? = null
 
+    /** One of Prism's windows is showing (the window says so): the live view asks for nothing otherwise. */
+    val shown = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /**
+     * "Playing on your other device" (1.9.1, `live_view`): what a paired phone plays, and its controls. Made with sync
+     * ([desktop.sync.DesktopSyncLink.live]); null until then.
+     */
+    val live = kotlinx.coroutines.flow.MutableStateFlow<com.prism.music.sync.live.LiveRemote?>(null)
+
     /** Follows the two switches (the web remote, being available) from now on. */
     fun start() {
         sync?.start()

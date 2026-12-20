@@ -118,8 +118,11 @@ class FfmpegAudioDecoder(
     init {
         try {
             val remote = FfmpegInputs.check(url)
+            val internet = remote && FfmpegInputs.isInternetUrl(url)
             Ffmpeg.require()
-            handle = desktop.video.FfmpegCallbacks.handle(desktop.video.FfmpegCallbacks.Interruptible { closed })
+            handle = desktop.video.FfmpegCallbacks.handle(desktop.video.FfmpegCallbacks.Interruptible {
+                closed || (internet && com.prism.music.data.OfflineMode.active)
+            })
             outLayout = AVChannelLayout()
             pktOrNull = av_packet_alloc()
             frameOrNull = av_frame_alloc()

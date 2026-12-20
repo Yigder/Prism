@@ -97,7 +97,7 @@ fun ExploreScreen(
             }
         }.fold(
             onSuccess = { ExploreUiState.Ready(it) },
-            onFailure = { ExploreUiState.Error(it.message ?: com.prism.music.tr(com.prism.music.R.string.d_explore_error)) },
+            onFailure = { ExploreUiState.Error(desktop.offline.offlineErrorMessage(it, com.prism.music.tr(com.prism.music.R.string.d_explore_error))) },
         )
     }
 
@@ -245,7 +245,7 @@ fun MoodScreen(
         uiState = runCatching { musicSource.browseMood(browseId, params) }
             .fold(
                 onSuccess = { MoodUiState.Ready(it.filter { s -> s.items.isNotEmpty() }) },
-                onFailure = { MoodUiState.Error(it.message ?: com.prism.music.tr(com.prism.music.R.string.d_explore_category_error)) },
+                onFailure = { MoodUiState.Error(desktop.offline.offlineErrorMessage(it, com.prism.music.tr(com.prism.music.R.string.d_explore_category_error))) },
             )
     }
 

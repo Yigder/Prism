@@ -49,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -239,6 +240,15 @@ internal fun shelfKind(shelf: Shelf): String? {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
+    // #804: music videos square on Home, if picked.
+    CompositionLocalProvider(com.prism.music.ui.components.LocalSquareVideoCards provides LocalAppSettings.current.view.homeSquareVideos) {
+        HomeContent(bottomPadding)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     // I316 (#826): "YouTube's Home only" reads Home through its own switches; the stored ones stay as they are.
@@ -432,7 +442,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     LaunchedEffect(online) { if (online && home.state is Load.Err) { home.reload(false); moods.reload(false) } }
     val offline: (Song) -> Boolean = { online || c.availableOffline(it.id) }
     val wantsYours = !online || layout.any { it.key in YOURS_KEYS }
-    val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours) {
+    // The mixes choices (1.9.1) are in it too: back from Settings, Home has as many and as long mixes as just chosen.
+    val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours, settings.behavior.genreMixes, settings.behavior.longMixes) {
         if (!wantsYours) return@produceState
         value = runCatching { c.yourMusic.sections(offlineOnly = !online) }.getOrNull()?.also { lastYours.value = it }
     }

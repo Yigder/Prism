@@ -88,7 +88,7 @@ fun ArtistScreen(
         uiState = runCatching { musicSource.artist(artistId) }
             .fold(
                 onSuccess = { ArtistUiState.Ready(it) },
-                onFailure = { ArtistUiState.Error(it.message ?: com.prism.music.tr(com.prism.music.R.string.d_artist_error)) },
+                onFailure = { ArtistUiState.Error(desktop.offline.offlineErrorMessage(it, com.prism.music.tr(com.prism.music.R.string.d_artist_error))) },
             )
     }
 

@@ -470,4 +470,6 @@
     <string name="d_sync_waiting">正在等待手機。如果沒有很快同步，請再次掃描 QR 圖碼。</string>
     <string name="d_sync_mark_failed">已在 %1$s 上登入，但無法儲存同步配對。請再次掃描它的 QR 圖碼。</string>
     <string name="d_sync_firewall">Windows 可能會詢問 Prism 能否使用你的網路。請選擇「允許」。你家裡的 Wi-Fi 應在 Windows 設定中設為「私人網路」。</string>
+    <string name="d_override_offline_mode_info">停止所有網路連線請求，僅使用這台電腦上已有的音樂、歌詞與封面。家用網路中的投放、同步與一起聽仍可正常運作。</string>
+    <string name="d_live_view_info">當音樂在你為同步而配對的裝置上播放時，這裡的播放列會顯示那首歌。你可以在這裡控制它，或按一下「在這裡播放」，在這台電腦上接著聽。兩台裝置連到同一個 Wi-Fi 且都開啟 Prism 時才有效，兩邊都需開啟此項。關閉時不會傳送任何內容。</string>
 </resources>

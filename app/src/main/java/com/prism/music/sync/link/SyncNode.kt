@@ -6,9 +6,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -158,15 +162,20 @@ class SyncNode(
     private val server = SyncServer(me, kind, ::pairingOf, { handler }, limits, ::onHome, budget, onIn = ::cameIn)
     private val client = SyncClient(me, kind, ::pairingOf, limits, ::onHome, budget, bind, onGood = ::remember)
 
+    /** A kept port is read and written back in one go: two devices that call each other at once would lose the right one. */
+    private val noting = Any()
+
     /** A session with [device] opened [at]: its address from now on. */
-    private fun remember(device: String, at: InetSocketAddress) {
+    private fun remember(device: String, at: InetSocketAddress) = synchronized(noting) {
         if (at.address != null && onHome(at.address) && SyncAddresses.portOk(at.port)) runCatching { addresses.put(device, at) }
     }
 
     /** [device] called in from [from] and proved its pairing: it's there now (on the port it last answered on). */
     private fun cameIn(device: String, from: InetAddress) {
-        val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
-        remember(device, InetSocketAddress(from, port))
+        synchronized(noting) {
+            val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
+            remember(device, InetSocketAddress(from, port))
+        }
     }
 
     /**
@@ -200,6 +209,15 @@ class SyncNode(
 
     /** Whether looking is patient now ([patientUntil]). */
     val patient: Boolean get() = System.currentTimeMillis() < patientUntil
+
+    private val _seen = MutableSharedFlow<String?>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /**
+     * A sync pairing's device (its id) is announced anew, so it was started or came onto the network; null: this device
+     * came onto a home network. Says when a device that was away is worth a try; collecting it looks for nothing
+     * ([peers] does).
+     */
+    val seen: SharedFlow<String?> = _seen.asSharedFlow()
 
     private val found = MutableStateFlow<Map<String, SyncFound>>(emptyMap())
     private val active = MutableStateFlow(false)
@@ -246,7 +264,13 @@ class SyncNode(
     /** Follows the pairings and the network from now on ([close] ends it). */
     @Synchronized fun start(): Job = watch ?: scope.launch(Dispatchers.IO) {
         launch {
-            combine(found, pairings.peers) { f, _ -> match(f.values, pairings(), kind, ::onHome) }.collect { peerList.value = it }
+            var known = emptySet<String>()
+            combine(found, pairings.peers) { f, _ -> f }.collect { f ->
+                peerList.value = match(f.values, pairings(), kind, ::onHome)
+                // Each announcement has a name of its own, so one heard again (mDNS repeats itself) is no news.
+                match(f.filterKeys { it !in known }.values, pairings(), kind, ::onHome).forEach { _seen.tryEmit(it.device) }
+                known = f.keys
+            }
         }
         launch {
             combine(active, peerList.subscriptionCount) { on, lookers -> on && (browseAlways || lookers > 0) }
@@ -286,6 +310,7 @@ class SyncNode(
         _listening.value = server.port != null
         announce()
         active.value = true
+        _seen.tryEmit(null)
     }
 
     /**

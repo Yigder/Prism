@@ -71,11 +71,16 @@ data class PodcastsHome(val yourShows: List<PodcastItem>, val saved: List<Song>,
 class DesktopPodcasts(
     dataDir: File,
     val source: PodcastSource,
-    feedClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.feedClient()),
-    private val audioClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.audioClient()),
+    private val feedClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.feedClient())
+        .newBuilder().addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build(),
+    private val audioClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.audioClient())
+        .newBuilder().addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build(),
 ) {
     val rss = RssPodcasts(File(dataDir, RssPodcasts.DIR), feedClient)
     val progress = EpisodeProgress(FilePrefsContext(File(dataDir, "prefs")))
+
+    /** Stops any in-flight internet podcast feed or audio requests (used when Offline mode turns on). */
+    fun cancelInternetCalls() = desktop.net.StreamHttp.cancelInternetCalls(feedClient, audioClient)
 
     private val _speed = MutableStateFlow(1f)
     /** Episodes' speed: 1× unless picked with the speed button. */

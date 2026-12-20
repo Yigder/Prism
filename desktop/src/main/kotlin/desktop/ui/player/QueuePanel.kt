@@ -99,12 +99,16 @@ fun QueuePanel(
     dj: QueueDj? = null,
     /** The play order (queue places) with Shuffle on; empty: the queue's own. */
     order: List<Int> = emptyList(),
+    /** To look at, and to click a song to play it: nothing is moved or removed (another device's queue). */
+    readOnly: Boolean = false,
+    /** What an empty one says. */
+    emptyText: String = tr(R.string.d_player_queue_empty),
 ) {
     val colors = PrismDesktopTheme.colors
     val view = LocalAppSettings.current.view
     if (queue.isEmpty()) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(tr(R.string.d_player_queue_empty), style = MaterialTheme.typography.bodySmall, color = colors.fullPlayerMuted)
+            Text(emptyText, style = MaterialTheme.typography.bodySmall, color = colors.fullPlayerMuted)
         }
         return
     }
@@ -121,7 +125,7 @@ fun QueuePanel(
 
     Column(modifier) {
         dj?.let { DjRow(it) }
-        if (view.queueLengths) summary?.let {
+        if (view.queueLengths && !readOnly) summary?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = colors.fullPlayerMuted, maxLines = 1, modifier = Modifier.padding(bottom = 6.dp).testTag("queue_summary"))
         }
         LazyColumn(Modifier.fillMaxSize().testTag("queue_list"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -137,8 +141,9 @@ fun QueuePanel(
                     song = queue[index], index = index, current = index == currentIndex, played = played,
                     dragging = draggingIndex == index, dragOffsetY = if (draggingIndex == index) dragOffsetY else 0f,
                     showLength = view.queueLengths, tidy = view.queueTidy, pick = index in smartPicks,
-                    onClick = { onSkipTo(index) }, onRemove = if (index == currentIndex) null else ({ onRemoveAt(index) }),
-                    dragHandle = if (!canDrag || index == currentIndex) null else Modifier.pointerInput(index, places, currentIndex) {
+                    handleRoom = !readOnly,
+                    onClick = { onSkipTo(index) }, onRemove = if (readOnly || index == currentIndex) null else ({ onRemoveAt(index) }),
+                    dragHandle = if (readOnly || !canDrag || index == currentIndex) null else Modifier.pointerInput(index, places, currentIndex) {
                         detectDragGestures(
                             onDragStart = { draggingIndex = index; dragOffsetY = 0f },
                             onDragEnd = {
@@ -165,7 +170,7 @@ fun QueuePanel(
                 rows(listOf(it), played = false)
             }
             if (sections.upcoming.isNotEmpty()) {
-                if (view.queueHeadings) heading("next", tr(R.string.next_in_queue))
+                if (view.queueHeadings && !readOnly) heading("next", tr(R.string.next_in_queue))
                 rows(sections.upcoming, played = false)
             }
         }
@@ -183,6 +188,8 @@ private fun QueueRow(
     showLength: Boolean,
     tidy: Boolean,
     pick: Boolean = false,
+    /** Room for the drag handle, also where there's none (so the covers line up). */
+    handleRoom: Boolean = true,
     onClick: () -> Unit,
     onRemove: (() -> Unit)?,
     dragHandle: Modifier?,
@@ -209,7 +216,7 @@ private fun QueueRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(Modifier.size(24.dp).then(dragHandle ?: Modifier).testTag(if (dragHandle != null) "queue_drag_$index" else "queue_nodrag_$index"), contentAlignment = Alignment.Center) {
+        if (handleRoom) Box(Modifier.size(24.dp).then(dragHandle ?: Modifier).testTag(if (dragHandle != null) "queue_drag_$index" else "queue_nodrag_$index"), contentAlignment = Alignment.Center) {
             if (dragHandle != null) Icon(PrismIcons.DragHandle, tr(R.string.d_player_drag_reorder), tint = colors.fullPlayerMuted, modifier = Modifier.size(14.dp))
         }
         CoverArt(thumbnail = desktop.data.extras.OwnCovers.artOf(song), seedKey = song.id, shape = shapes.rounded(8.dp), modifier = Modifier.size(40.dp))

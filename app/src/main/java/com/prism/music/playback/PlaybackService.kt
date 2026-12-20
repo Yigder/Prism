@@ -2012,7 +2012,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val wave = s.scrubberStyle == com.prism.music.data.prefs.ScrubberStyle.WAVE
         // A radio tuned calm or energetic goes by what's been scanned, so songs heard are scanned for it too.
         if (!s.mix.on && !s.normalize && !wave && s.behavior.radioTune.energy == 0f) return
-        val network = !c.network.isOfflineMode() && (s.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false)
+        // Asked again for each song: by its turn the phone may have left the Wi-Fi.
+        fun network() = !c.network.isOfflineMode() && (c.settings.current.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false)
         val playing = player.currentMediaItem?.mediaId
         val all = items.mapNotNull { it?.toSong() }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
         val worth = MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)
@@ -2039,7 +2040,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.cast.casting) return@launch
                 // Asked again for each: the listener may have left since these were lined up.
                 if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize)
+                c.mixTempo.measure(song.id, network(), edges, wave = wave, peak = s.normalize, upNext = song.id != playing)
                 // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
                 if (trackedSong?.id == song.id && settling()) applyNormalization()
             }

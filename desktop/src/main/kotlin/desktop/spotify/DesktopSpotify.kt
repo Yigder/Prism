@@ -209,6 +209,10 @@ class DesktopSpotify(
     fun connect(clientId: String): Boolean {
         val id = clientId.trim()
         if (!SpotifyOAuth.validClientId(id)) return false
+        if (com.prism.music.data.OfflineMode.active) {
+            _connection.value = Connection.Failed(com.prism.music.data.OfflineMode.message(true))
+            return true
+        }
         store.clientId = id
         cancelConnect()
         val verifier = Pkce.verifier()
@@ -486,6 +490,7 @@ class DesktopSpotify(
 
     /** Reads the playlists (or, [scheduled] within a day of the last read, only places songs matched since). */
     suspend fun run(scheduled: Boolean = false) = running.withLock {
+        if (com.prism.music.data.OfflineMode.active) return@withLock
         if (!store.connected || !anyOn()) return@withLock
         if (!guard.mayRun()) return@withLock
         val p = playlists() ?: return@withLock
