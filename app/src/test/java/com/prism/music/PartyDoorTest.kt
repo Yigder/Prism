@@ -3,6 +3,9 @@ package com.prism.music
 import com.prism.music.playback.together.PartyDoor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -14,7 +17,8 @@ class PartyDoorTest {
     private var ns = 0L
     private var codes = 0
     private val changes = ArrayList<String>()
-    private val door = PartyDoor({ ns }, { (1000 + codes++).toString() }) { changes += it }
+    private val refusedFor = ArrayList<Long>()
+    private val door = PartyDoor({ ns }, { (1000 + codes++).toString() }) { code, ms -> changes += code; refusedFor += ms }
     private fun minutes(m: Double) { ns += (m * 60_000_000_000L).toLong() }
     private fun wrong() = if (door.code == "9999") "9998" else "9999"
 
@@ -64,12 +68,51 @@ class PartyDoorTest {
         assertEquals(18.7, waitMinutes / 60 / 24, 0.1)
     }
 
-    @Test fun aFewMayWaitAtTheDoor() {
-        repeat(PartyDoor.PER_ADDRESS) { assertTrue(door.enter("a")) }
-        assertFalse(door.enter("a"))
-        repeat(PartyDoor.WAITING - PartyDoor.PER_ADDRESS) { assertTrue(door.enter("b$it")) }
-        assertFalse("no more at all", door.enter("c"))
-        door.leave("a")
-        assertTrue(door.enter("c"))
+    @Test fun aFewMayWaitAtTheDoorAndTheLongestWaitingMakesRoom() {
+        val closed = ArrayList<String>()
+        fun enter(who: String, name: String) = door.enter(who) { closed += name }
+        val first = enter("a", "a0")
+        repeat(PartyDoor.PER_ADDRESS - 1) { assertNotNull(enter("a", "a${it + 1}")) }
+        assertNull("no more from one address", enter("a", "a9"))
+        assertTrue("and no one made room for it", closed.isEmpty())
+        repeat(PartyDoor.WAITING - PartyDoor.PER_ADDRESS) { assertNotNull(enter("b$it", "b$it")) }
+        // Review 2nd round, 3: all places taken by connections that say nothing: a newcomer still gets in, the longest waiting goes.
+        assertNotNull(enter("guest", "guest"))
+        assertEquals(listOf("a0"), closed)
+        door.leave(first)
+        assertNotNull(enter("c", "c"))
+        assertEquals(listOf("a0", "a1"), closed)
+    }
+
+    /** Review 2nd round, 1: a device let in before comes back with its own code only; its name is no way round a lockout. */
+    @Test fun aKnownDeviceComesBackWithItsOwnCodeOnly() {
+        val first = door.code
+        assertTrue(door.knock("guest", first, "phone-1"))
+        repeat(PartyDoor.MAX_WRONG_ALL) { door.knock("x$it", wrong(), "") }
+        val second = door.code
+        assertTrue("its own code, during the lockout", door.knock("guest", first, "phone-1"))
+        assertFalse("the new code is anyone's: refused for now", door.knock("guest", second, "phone-1"))
+        assertFalse(door.knock("other", second, "phone-1"))
+        minutes(0.51)
+        assertTrue(door.knock("guest", second, "phone-1"))
+        assertTrue("and now that one is its own", door.knock("guest", second, "phone-1"))
+        assertFalse("the old one isn't any more", door.knock("guest", first, "phone-1"))
+    }
+
+    /** Review 2nd round, 4: how long everyone new waits is said, for the host's screen. */
+    @Test fun theLockoutsLengthIsSaid() {
+        repeat(PartyDoor.MAX_WRONG_ALL) { door.knock("x$it", wrong(), "") }
+        assertEquals(listOf(30_000L), refusedFor)
+        minutes(0.51)
+        repeat(PartyDoor.MAX_WRONG_ALL) { door.knock("y$it", wrong(), "") }
+        assertEquals(listOf(30_000L, 60_000L), refusedFor)
+    }
+
+    /** Review 2nd round, 2: IPv6 guests on one home network share a /64; each is counted by its own address. */
+    @Test fun eachIpv6AddressIsItsOwn() {
+        val a = java.net.InetAddress.getByName("2001:db8:1:2::10")
+        val b = java.net.InetAddress.getByName("2001:db8:1:2::20")
+        assertNotEquals(PartyDoor.placeOf(a), PartyDoor.placeOf(b))
+        assertEquals(PartyDoor.placeOf(a), PartyDoor.placeOf(java.net.InetAddress.getByName("2001:db8:1:2:0:0:0:10")))
     }
 }

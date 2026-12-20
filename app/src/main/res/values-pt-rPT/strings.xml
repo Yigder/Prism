@@ -6458,4 +6458,5 @@
     <string name="canvas_moves_warm">Continuar a mexer com o telemóvel quente</string>
     <string name="canvas_moves_warm_info">Desativado, o Canvas e as capas animadas ficam parados quando o telemóvel aquece. Ativado, continuam a mexer, o que gasta mais bateria e gera mais calor. Quando o Android indica calor crítico, ficam sempre parados.</string>
     <string name="canvas_moves_warm_keywords">calor quente morno temperatura Canvas capa animada parada</string>
+    <string name="party_guessing_seen">Alguém continuou a tentar códigos errados, por isso novos convidados podem voltar a entrar às %1$s.</string>
 </resources>

@@ -6276,4 +6276,5 @@
     <string name="canvas_moves_warm">端末が温かくても動かし続ける</string>
     <string name="canvas_moves_warm_info">オフにすると、端末が熱くなったときに Canvas とアニメーション カバーが静止します。オンにすると動き続けますが、電池の消費と発熱が増えます。Android が熱を「重大」と判断した場合は、常に静止します。</string>
     <string name="canvas_moves_warm_keywords">熱 熱い 温かい 温度 Canvas アニメーション カバー 静止</string>
+    <string name="party_guessing_seen">誰かが間違ったコードを何度も試したため、新しいゲストは %1$s から再び参加できます。</string>
 </resources>

@@ -189,6 +189,16 @@ private fun Hosting(s: TogetherState.Hosting) {
                 s.code.toCharArray().joinToString(" "), color = ink,
                 style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light, letterSpacing = 0.08.em, brush = com.prism.music.ui.theme.PrismTokens.spectrum(com.prism.music.ui.theme.LocalIsDark.current)),
             )
+            if (s.newGuestsFrom > 0) {
+                // (Looked at again every second until new guests may join.)
+                val now by androidx.compose.runtime.produceState(System.currentTimeMillis(), s.newGuestsFrom) {
+                    while (value < s.newGuestsFrom) { kotlinx.coroutines.delay(1_000); value = System.currentTimeMillis() }
+                }
+                if (now < s.newGuestsFrom) Text(
+                    tr(R.string.party_guessing_seen, android.text.format.DateFormat.getTimeFormat(androidx.compose.ui.platform.LocalContext.current).format(java.util.Date(s.newGuestsFrom))),
+                    style = MaterialTheme.typography.bodyMedium, color = ink, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
             Text(
                 tr(R.string.friends_open_listen_together_in_prism),
                 style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.85f), textAlign = TextAlign.Center,

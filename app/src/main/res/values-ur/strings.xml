@@ -6367,4 +6367,5 @@
     <string name="canvas_moves_warm">فون گرم ہونے پر بھی حرکت جاری رکھیں</string>
     <string name="canvas_moves_warm_info">بند ہو تو فون گرم ہونے پر Canvas اور اینیمیٹڈ کورز ساکت رہتے ہیں۔ آن ہو تو وہ حرکت کرتے رہتے ہیں، جس سے زیادہ بیٹری لگتی ہے اور زیادہ گرمی پیدا ہوتی ہے۔ جب Android گرمی کو نازک بتائے تو وہ ہمیشہ ساکت رہتے ہیں۔</string>
     <string name="canvas_moves_warm_keywords">گرمی گرم درجہ حرارت Canvas اینیمیٹڈ کور ساکت</string>
+    <string name="party_guessing_seen">کسی نے بار بار غلط کوڈ آزمائے، اس لیے نئے مہمان %1$s پر دوبارہ شامل ہو سکیں گے۔</string>
 </resources>

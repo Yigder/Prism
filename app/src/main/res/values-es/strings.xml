@@ -6458,4 +6458,5 @@
     <string name="canvas_moves_warm">Seguir moviéndose con el teléfono caliente</string>
     <string name="canvas_moves_warm_info">Desactivado, Canvas y las portadas animadas se quedan quietos cuando el teléfono se calienta. Activado, siguen moviéndose, lo que gasta más batería y genera más calor. Cuando Android indica que el calor es crítico, siempre se quedan quietos.</string>
     <string name="canvas_moves_warm_keywords">calor caliente tibio temperatura Canvas portada animada quieta</string>
+    <string name="party_guessing_seen">Alguien siguió probando códigos incorrectos, así que los nuevos invitados podrán unirse de nuevo a las %1$s.</string>
 </resources>

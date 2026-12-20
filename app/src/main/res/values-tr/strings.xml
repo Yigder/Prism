@@ -6367,4 +6367,5 @@
     <string name="canvas_moves_warm">Telefon ısındığında da hareket etsin</string>
     <string name="canvas_moves_warm_info">Kapalıyken, telefon ısınınca Canvas ve hareketli kapaklar durur. Açıkken hareket etmeye devam ederler; bu daha çok pil harcar ve daha çok ısı üretir. Android ısıyı kritik olarak bildirdiğinde her zaman dururlar.</string>
     <string name="canvas_moves_warm_keywords">ısı sıcak ılık sıcaklık Canvas hareketli kapak durur</string>
+    <string name="party_guessing_seen">Biri tekrar tekrar yanlış kod denedi, bu yüzden yeni misafirler %1$s itibarıyla yeniden katılabilir.</string>
 </resources>

@@ -4,69 +4,81 @@ import com.prism.music.R
 import com.prism.music.connect.LinkGate
 import com.prism.music.data.model.Song
 import com.prism.music.tr
-import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 
 /**
  * Who may come in: the session's four-digit [code], and what guessing it costs. Until it has said the right code a
- * connection only waits, [WAITING] of them at once and [PER_ADDRESS] from one address.
+ * connection only waits, [WAITING] of them at once and [PER_ADDRESS] from one address; when all places are taken the one
+ * that has waited longest gives its place up, so idle connections never keep out someone who says hello.
  *
  * After [MAX_WRONG] wrong codes an address is refused, whatever it says, for a minute, then for two, four… up to an hour.
  * After [MAX_WRONG_ALL] from anyone there is a new code and everyone new is refused for half a minute, then for one, two…
- * up to half an hour. So however many addresses a guesser has, it gets ten guesses per half hour in the long run: ninety in
- * a party of two hours, a chance of 1 in 100, and as many guesses as there are codes take over two weeks. A device that was
- * let in before is let in again with the code it had, so a stranger's guessing never costs a guest its place.
+ * up to half an hour (the host's screen says so, [changed]). So however many addresses a guesser has, it gets ten guesses
+ * per half hour in the long run: ninety in a party of two hours, a chance of 1 in 100, and as many guesses as there are
+ * codes take over two weeks. A device that was let in before is let in again with the code it came in with, and only
+ * that one, whatever the lockouts: a stranger's guessing never costs a guest its place, and a device's name (said in plain
+ * text) is no way round them.
  */
 class PartyDoor(
     private val now: () -> Long,
     private val newCode: () -> String = { (1000 + RANDOM.nextInt(9000)).toString() },
-    private val changed: (String) -> Unit = {},
+    /** A new code, and how long everyone new is refused from now, in ms. */
+    private val changed: (code: String, refusedMs: Long) -> Unit = { _, _ -> },
 ) {
     private class Tries { var wrong = 0; var refusedUntil = Long.MIN_VALUE }
+    private class Waiter(val who: String, val close: () -> Unit)
 
     @Volatile var code: String = newCode()
         private set
-    private val codes = hashSetOf(code)
-    private val known = LinkedHashSet<String>()
+    /** The code each device let in came in with. */
+    private val known = LinkedHashMap<String, String>()
     private val tries = LinkedHashMap<String, Tries>()
     private var wrongAll = 0
     private var refusedUntil = Long.MIN_VALUE
-    private val waiting = HashMap<String, Int>()
+    /** Oldest first. */
+    private val waiting = ArrayList<Waiter>()
 
-    /** A connection from [who] (see [placeOf]) may wait here until it has said hello. */
-    @Synchronized fun enter(who: String): Boolean {
-        val n = waiting[who] ?: 0
-        if (n >= PER_ADDRESS || waiting.values.sum() >= WAITING) return false
-        waiting[who] = n + 1
-        return true
+    /**
+     * A connection from [who] (see [placeOf]) may wait here until it has said hello: its place, to give back with [leave];
+     * null when it may not. To make room, the one that has waited longest is let go ([close], called here).
+     */
+    fun enter(who: String, close: () -> Unit): Any? {
+        val (mine, out) = synchronized(this) {
+            if (waiting.count { it.who == who } >= PER_ADDRESS) return null
+            val out = if (waiting.size >= WAITING) waiting.removeAt(0) else null
+            Waiter(who, close).also { waiting += it } to out
+        }
+        out?.let { runCatching { it.close() } }
+        return mine
     }
 
     /** It waits no longer: it is in, or gone. */
-    @Synchronized fun leave(who: String) { val n = (waiting[who] ?: 0) - 1; if (n <= 0) waiting.remove(who) else waiting[who] = n }
+    @Synchronized fun leave(place: Any?) { waiting.remove(place) }
 
     /** Whether [typed] lets [who] in, as [device] (made up by each Prism as it starts; empty when it doesn't say). */
     fun knock(who: String, typed: String, device: String): Boolean {
-        val fresh = synchronized(this) {
-            if (device in known && typed in codes) return true
+        val (fresh, refusedMs) = synchronized(this) {
+            if (device.isNotEmpty() && known[device] == typed) return true
             val t = now()
             if (t < refusedUntil) return false
             val mine = tries.getOrPut(who) { Tries() }
             while (tries.size > KEPT) tries.remove(tries.keys.first())
             if (t < mine.refusedUntil) return false
             if (typed == code) {
-                if (device.isNotEmpty()) { known += device; while (known.size > KEPT) known.remove(known.first()) }
+                if (device.isNotEmpty()) { known.remove(device); known[device] = typed; while (known.size > KEPT) known.remove(known.keys.first()) }
                 return true
             }
             mine.wrong++
             if (mine.wrong % MAX_WRONG == 0) mine.refusedUntil = t + wait(MINUTE, mine.wrong / MAX_WRONG, 60 * MINUTE)
             wrongAll++
             if (wrongAll % MAX_WRONG_ALL != 0) return false
-            refusedUntil = t + wait(MINUTE / 2, wrongAll / MAX_WRONG_ALL, 30 * MINUTE)
-            newCode().also { code = it; codes += it }
+            val ms = wait(MINUTE / 2, wrongAll / MAX_WRONG_ALL, 30 * MINUTE)
+            refusedUntil = t + ms
+            newCode().also { code = it } to ms / 1_000_000
         }
-        changed(fresh)
+        changed(fresh, refusedMs)
         return false
     }
 
@@ -82,12 +94,12 @@ class PartyDoor(
         private const val MINUTE = 60_000_000_000L
         private val RANDOM = java.security.SecureRandom()
 
-        /** [a] as guesses are counted: an IPv6 device has a whole /64 of addresses to pick from, so it's that. */
-        fun placeOf(a: InetAddress?): String = when (a) {
-            null -> "?"
-            is Inet6Address -> a.address.take(8).joinToString(":") { "%02x".format(it) }
-            else -> a.hostAddress ?: "?"
-        }
+        /**
+         * [a] as guesses are counted: the whole address. (Not an IPv6 /64: on a home network every device has its address
+         * in the same one, so one stranger would use up the places and the lockouts of every IPv6 guest. One with many
+         * addresses is held back by the limits for everyone.)
+         */
+        fun placeOf(a: InetAddress?): String = a?.hostAddress ?: "?"
     }
 }
 
@@ -111,7 +123,8 @@ class PartyRoom(
     interface Host {
         /** Who is in, after someone came or left. */
         fun guests(names: List<String>)
-        fun code(code: String)
+        /** A new [code], after guessing: everyone new is refused for [refusedMs] from now. */
+        fun code(code: String, refusedMs: Long)
         fun news(text: String)
         val guestsControl: Boolean
         /** [by] wants [song] in the queue, right after the current one ([next]) or at its end. */
@@ -119,14 +132,15 @@ class PartyRoom(
         fun control(m: Msg.Control)
     }
 
-    val door = PartyDoor(now) { host.code(it) }
+    val door = PartyDoor(now) { code, refusedMs -> host.code(code, refusedMs) }
     val port: Int get() = server.localPort
     private val guard = Any()
     private var over = false
     /** Connections that aren't in (yet). */
     private val outside = HashSet<Socket>()
     /** (How many may wait from one address is the [door]'s to say; guests that are in may share one, behind a router.) */
-    private val gate = LinkGate(maxGuests + PartyDoor.WAITING, maxGuests + PartyDoor.WAITING) { s ->
+    // (One more than may be in or wait: there is always a thread to let in a newcomer, and the longest waiting one go.)
+    private val gate = LinkGate(maxGuests + PartyDoor.WAITING + 1, maxGuests + PartyDoor.WAITING + 1) { s ->
         synchronized(guard) { if (over) return@LinkGate; outside += s }
         try { serve(s) } finally { synchronized(guard) { outside -= s } }
     }
@@ -142,8 +156,8 @@ class PartyRoom(
 
     private fun serve(socket: Socket) {
         val who = PartyDoor.placeOf(socket.inetAddress)
-        if (!door.enter(who)) return
-        val asked = try { atTheDoor(socket, who) } finally { door.leave(who) }
+        val place = door.enter(who) { runCatching { socket.close() } } ?: return
+        val asked = try { atTheDoor(socket, who) } finally { door.leave(place) }
         val (link, hello) = asked ?: return
         val version = hello.common ?: return
         val device = hello.device.take(64)

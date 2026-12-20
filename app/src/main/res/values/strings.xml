@@ -6445,4 +6445,5 @@
     <string name="live_stays">This file is only on %1$s, so it can\'t play here</string>
     <string name="live_busy">The music is already moving. Try again in a moment.</string>
     <string name="live_not_now">That isn\'t possible right now</string>
+    <string name="party_guessing_seen">Someone kept trying wrong codes, so new guests can join again at %1$s.</string>
 </resources>

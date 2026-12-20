@@ -6276,4 +6276,5 @@
     <string name="canvas_moves_warm">Vẫn chuyển động khi điện thoại ấm</string>
     <string name="canvas_moves_warm_info">Tắt: Canvas và ảnh bìa động đứng yên khi điện thoại nóng lên. Bật: chúng vẫn chuyển động, tốn pin hơn và sinh nhiệt nhiều hơn. Khi Android báo nhiệt độ ở mức nghiêm trọng, chúng luôn đứng yên.</string>
     <string name="canvas_moves_warm_keywords">nhiệt nóng ấm nhiệt độ Canvas ảnh bìa động đứng yên</string>
+    <string name="party_guessing_seen">Có người liên tục thử mã sai, nên khách mới có thể tham gia lại lúc %1$s.</string>
 </resources>

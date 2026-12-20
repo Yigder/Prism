@@ -6549,4 +6549,5 @@
     <string name="canvas_moves_warm">Ruszaj, gdy telefon jest ciepły</string>
     <string name="canvas_moves_warm_info">Wyłączone: Canvas i animowane okładki stoją w miejscu, gdy telefon się nagrzewa. Włączone: nadal się ruszają, co zużywa więcej baterii i wytwarza więcej ciepła. Gdy Android uzna temperaturę za krytyczną, zawsze stoją.</string>
     <string name="canvas_moves_warm_keywords">ciepło gorący ciepły temperatura Canvas animowana okładka stoi</string>
+    <string name="party_guessing_seen">Ktoś wielokrotnie próbował błędnych kodów, więc nowi goście będą mogli dołączyć ponownie o %1$s.</string>
 </resources>

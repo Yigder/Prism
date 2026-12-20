@@ -6276,4 +6276,5 @@
     <string name="canvas_moves_warm">เคลื่อนไหวต่อเมื่อโทรศัพท์อุ่น</string>
     <string name="canvas_moves_warm_info">ปิด: Canvas และปกเคลื่อนไหวจะหยุดนิ่งเมื่อโทรศัพท์ร้อน เปิด: ยังเคลื่อนไหวต่อ ซึ่งใช้แบตเตอรี่มากขึ้นและเกิดความร้อนมากขึ้น เมื่อ Android แจ้งว่าความร้อนอยู่ในระดับวิกฤต จะหยุดนิ่งเสมอ</string>
     <string name="canvas_moves_warm_keywords">ความร้อน ร้อน อุ่น อุณหภูมิ Canvas ปกเคลื่อนไหว หยุดนิ่ง</string>
+    <string name="party_guessing_seen">มีคนพยายามใส่รหัสผิดซ้ำๆ แขกใหม่จึงเข้าร่วมได้อีกครั้งเวลา %1$s</string>
 </resources>

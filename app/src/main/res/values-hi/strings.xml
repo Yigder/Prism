@@ -6367,4 +6367,5 @@
     <string name="canvas_moves_warm">फ़ोन गर्म होने पर भी चलता रहे</string>
     <string name="canvas_moves_warm_info">बंद होने पर, फ़ोन गर्म होने पर Canvas और एनिमेटेड कवर स्थिर रहते हैं। चालू होने पर वे चलते रहते हैं, जिससे ज़्यादा बैटरी लगती है और ज़्यादा गर्मी होती है। जब Android गर्मी को गंभीर बताए, तब वे हमेशा स्थिर रहते हैं।</string>
     <string name="canvas_moves_warm_keywords">गर्मी गर्म तापमान Canvas एनिमेटेड कवर स्थिर</string>
+    <string name="party_guessing_seen">किसी ने बार-बार गलत कोड आज़माए, इसलिए नए मेहमान %1$s पर फिर से जुड़ सकेंगे।</string>
 </resources>

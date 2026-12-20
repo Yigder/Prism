@@ -6731,4 +6731,5 @@
     <string name="canvas_moves_warm">استمرار الحركة عندما يكون الهاتف دافئًا</string>
     <string name="canvas_moves_warm_info">عند الإيقاف، يثبت Canvas والأغلفة المتحركة عندما يسخن الهاتف. عند التشغيل، تواصل الحركة، مما يستهلك بطارية أكثر ويولّد حرارة أكبر. عندما يقول Android إن الحرارة حرجة، تثبت دائمًا.</string>
     <string name="canvas_moves_warm_keywords">حرارة ساخن دافئ Canvas غلاف متحرك تثبيت توقف</string>
+    <string name="party_guessing_seen">حاول شخص ما إدخال رموز خاطئة مرارًا، لذا يمكن للضيوف الجدد الانضمام مجددًا عند %1$s.</string>
 </resources>

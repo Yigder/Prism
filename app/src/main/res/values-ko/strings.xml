@@ -6276,4 +6276,5 @@
     <string name="canvas_moves_warm">휴대전화가 따뜻해도 계속 움직이기</string>
     <string name="canvas_moves_warm_info">끄면 휴대전화가 뜨거워질 때 Canvas와 움직이는 커버가 멈춰요. 켜면 계속 움직이지만 배터리를 더 쓰고 열이 더 나요. Android가 열이 위험 수준이라고 알리면 항상 멈춰요.</string>
     <string name="canvas_moves_warm_keywords">열 뜨거움 따뜻함 온도 Canvas 움직이는 커버 정지</string>
+    <string name="party_guessing_seen">누군가 잘못된 코드를 계속 시도해서 새 게스트는 %1$s부터 다시 참여할 수 있어요.</string>
 </resources>

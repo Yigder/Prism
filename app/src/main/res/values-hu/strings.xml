@@ -6367,4 +6367,5 @@
     <string name="canvas_moves_warm">Mozogjon meleg telefonnál is</string>
     <string name="canvas_moves_warm_info">Kikapcsolva a Canvas és az animált borítók mozdulatlanok maradnak, amikor a telefon felforrósodik. Bekapcsolva tovább mozognak, ami több akkumulátort fogyaszt és több hőt termel. Ha az Android kritikus hőt jelez, mindig mozdulatlanok maradnak.</string>
     <string name="canvas_moves_warm_keywords">hő forró meleg hőmérséklet Canvas animált borító mozdulatlan</string>
+    <string name="party_guessing_seen">Valaki többször is rossz kódot próbált, ezért új vendégek %1$s-tól csatlakozhatnak újra.</string>
 </resources>
