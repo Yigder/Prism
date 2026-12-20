@@ -85,12 +85,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -147,22 +144,22 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlin.math.roundToInt
 
-private val THUMB_SIZE = 54.dp
-private val HEADER_HEIGHT = 60.dp
-private val ART_TITLE_GAP = 20.dp
-private val DISMISS_STRIP = 32.dp
+internal val THUMB_SIZE = 54.dp
+internal val HEADER_HEIGHT = 60.dp
+internal val ART_TITLE_GAP = 20.dp
+internal val DISMISS_STRIP = 32.dp
 /** How far a swipe on the controls goes before it opens or closes the queue or the lyrics (#200), in pixels. */
 private const val PANEL_SWIPE_PX = 90f
-private val ART_BOX_TOP_PAD = 8.dp
+internal val ART_BOX_TOP_PAD = 8.dp
 /** Bottom padding of the player's cover+title box (#651: trimmed to balance the gap around the current lyric line). */
 internal val ART_BOX_BOTTOM_PAD = 10.dp
 internal val ART_BOX_BOTTOM_PAD_ROOMY = 8.dp
 /** How far the title may drop below the cover toward the scrubber, when the screen has room to spare. */
-private val TITLE_DROP_MAX = 24.dp
+internal val TITLE_DROP_MAX = 24.dp
 /** Width of one circle button beside the title, the gap between buttons, and the gap after the title. */
 private val TITLE_GLYPH_SIZE = 40.dp
 private val TITLE_GLYPH_GAP = 8.dp
-private val TITLE_BUTTONS_LEAD = 10.dp
+internal val TITLE_BUTTONS_LEAD = 10.dp
 /** Gap between the 36 dp [VideoChip]s: 36 + 12 = 48 dp pitch so every button keeps a full 48 dp touch width (C47). */
 internal val VIDEO_CHIP_GAP = 12.dp
 
@@ -179,9 +176,9 @@ private val DECK_GAP_AFTER = mapOf(
     com.prism.music.data.prefs.DeckPart.TRANSPORT to 12.dp, com.prism.music.data.prefs.DeckPart.VOLUME to 6.dp,
     com.prism.music.data.prefs.DeckPart.BUTTONS to 10.dp,
 )
-private const val HERO_FADE = 0.42f
+internal const val HERO_FADE = 0.42f
 /** #293: "More room for the picture": the last quarter fades, not the last ~two fifths. */
-private const val HERO_FADE_ROOMY = 0.24f
+internal const val HERO_FADE_ROOMY = 0.24f
 
 /** The deck's parts as they show, the gap after each one but the last, and room added under the last one. */
 internal class DeckSpacing(val parts: List<com.prism.music.data.prefs.DeckPart>, val gaps: List<Dp>, val below: Dp)
@@ -256,7 +253,7 @@ internal fun navBandColor(light: Boolean): Color = if (light) Color(0x80F2F2F4) 
  * insets, which are zero with gesture navigation (its handle isn't tappable), so there's no band there.
  */
 @Composable
-private fun PlayerNavBand(light: Boolean, modifier: Modifier = Modifier) {
+internal fun PlayerNavBand(light: Boolean, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val buttons = WindowInsets.tappableElement.getBottom(density)
     if (buttons <= 0) return
@@ -303,15 +300,15 @@ internal fun coverBox(
 internal val COMPACT_COVER_LEAST = 56.dp
 /** A compact window's cover takes at most this share of the window's height (I291). */
 internal const val COMPACT_COVER_SHARE = 0.45f
-private val COMPACT_DISMISS_STRIP = 24.dp
-private val COMPACT_ART_TITLE_GAP = 8.dp
-private val COMPACT_ART_BOX_PAD = 4.dp
+internal val COMPACT_DISMISS_STRIP = 24.dp
+internal val COMPACT_ART_TITLE_GAP = 8.dp
+internal val COMPACT_ART_BOX_PAD = 4.dp
 
 /**
  * [width] by [height] (a square when they're the same); it may be wider than the slot (a Large / Full width cover
  * reaches into the side margins). Taller than the slot, both sides give up the same.
  */
-private fun Modifier.measuredBox(width: () -> Dp, height: () -> Dp): Modifier = layout { measurable, constraints ->
+internal fun Modifier.measuredBox(width: () -> Dp, height: () -> Dp): Modifier = layout { measurable, constraints ->
     val wanted = height().roundToPx()
     val h = wanted.coerceAtMost(constraints.maxHeight)
     val w = (width().roundToPx() - (wanted - h)).coerceAtLeast(0)
@@ -444,29 +441,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // navigation) is a dark one: in light mode a light grey strip sat under the player.
     // Player → Show on the player → "Band behind the navigation buttons" (#250, 1.7.9.1): off, the player shows through.
     val navBand = settings.player.navBand
-    DisposableEffect(navBand) {
-        val window = (view.context as? Activity)?.window
-        val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
-        val previous = ctl?.isAppearanceLightStatusBars
-        val previousNav = ctl?.isAppearanceLightNavigationBars
-        ctl?.isAppearanceLightStatusBars = false
-        ctl?.isAppearanceLightNavigationBars = false
-        @Suppress("DEPRECATION")
-        val previousNavColor = window?.navigationBarColor
-        @Suppress("DEPRECATION")
-        window?.navigationBarColor = if (navBand) android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b) else android.graphics.Color.TRANSPARENT
-        // Android's own scrim behind three buttons (10+) would put a band back. On 15+ the color above isn't drawn (edge to
-        // edge is enforced) and the player draws its band itself ([PlayerNavBand]), so the system's scrim stays off there.
-        val previousEnforced = if (android.os.Build.VERSION.SDK_INT >= 29) window?.isNavigationBarContrastEnforced else null
-        if (android.os.Build.VERSION.SDK_INT >= 29 && (!navBand || android.os.Build.VERSION.SDK_INT >= 35)) window?.isNavigationBarContrastEnforced = false
-        onDispose {
-            if (previous != null) ctl.isAppearanceLightStatusBars = previous
-            if (previousNav != null) ctl.isAppearanceLightNavigationBars = previousNav
-            @Suppress("DEPRECATION")
-            if (previousNavColor != null) window.navigationBarColor = previousNavColor
-            if (android.os.Build.VERSION.SDK_INT >= 29 && previousEnforced != null) window?.isNavigationBarContrastEnforced = previousEnforced
-        }
-    }
+    PlayerSystemBars(view, navBand)
     // Lyrics on screen keep it awake (a wide player shows them unless its other pane is picked), and so does a music
     // video while it plays (GitHub #169: the screen went off mid-video).
     val lyricsInView = lyricsOpen || (wide && !queueOpen && !statsOpen)
@@ -805,23 +780,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     PlayerInk.light = inkLight
     DisposableEffect(Unit) { onDispose { PlayerInk.light = false } }
     // The status bar's and the navigation bar's icons dark over it too.
-    DisposableEffect(inkLight, settings.player.navBand) {
-        if (!inkLight) return@DisposableEffect onDispose {}
-        val window = (view.context as? Activity)?.window
-        val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
-        ctl?.isAppearanceLightStatusBars = true
-        ctl?.isAppearanceLightNavigationBars = true
-        @Suppress("DEPRECATION")
-        val previousNavColor = window?.navigationBarColor
-        @Suppress("DEPRECATION")
-        if (settings.player.navBand) window?.navigationBarColor = android.graphics.Color.argb(0x80, 0xf2, 0xf2, 0xf4)
-        onDispose {
-            ctl?.isAppearanceLightStatusBars = false
-            ctl?.isAppearanceLightNavigationBars = false
-            @Suppress("DEPRECATION")
-            if (previousNavColor != null) window.navigationBarColor = previousNavColor
-        }
-    }
+    if (inkLight) PlayerSystemBarsDark(view, navBand)
     val statusTop = statusBarRoom().asPaddingValues().calculateTopPadding()
     // Collapsed into the header thumbnail, the sleeve keeps gentle corners whatever the setting.
     // A Full width cover meets the screen's edges, so it has square corners until it shrinks into the header.
@@ -1002,46 +961,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             .onPreviewKeyEvent { canvasTouches.tryEmit(Unit); false },
     ) {
         // ------------------------------------------------ Backdrop
-        when (playerBg) {
-            com.prism.music.data.prefs.PlayerBackground.MESH -> {
-                if (fullBlur < 1f) ArtworkMeshBackdrop(
-                    mesh, Modifier.graphicsLayer { alpha = 1f - fullBlur }, seam = if (heroMode) heroHeight else 0.dp,
-                    // Held still under a sheet, like everything else that moves here: where it is, not back at rest (#547).
-                    speed = settings.meshSpeed, held = covered, intensity = settings.meshIntensity, blur = settings.player.blur,
-                )
-                if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
-            }
-            // "Show background" lifts the darkening: about as before at its default, down to a light veil at full.
-            com.prism.music.data.prefs.PlayerBackground.BLUR -> {
-                FullArtworkBlurBackdrop(sharpImage ?: blurImage, scrim = 1.3f - 0.95f * settings.player.backdropShow.coerceAtLeast(0f))
-                // #309: below 0 the slider darkens on, to black at its start.
-                backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
-            }
-            com.prism.music.data.prefs.PlayerBackground.APPEARANCE -> {
-                AppearanceBackdrop(settings.player.backdropShow.coerceAtLeast(0f))
-                backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
-                if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
-            }
-            com.prism.music.data.prefs.PlayerBackground.THEME -> ThemeBackdrop()
-            com.prism.music.data.prefs.PlayerBackground.BLACK -> Box(Modifier.fillMaxSize().background(Color.Black))
-            // #320: white, the type dark ([PlayerInk]); the lyrics and the queue fade to the dark blurred cover as the
-            // mesh does. A wide player keeps the mesh (its two panes are drawn for a dark ground).
-            com.prism.music.data.prefs.PlayerBackground.WHITE -> if (wide) ArtworkMeshBackdrop(mesh, speed = 0f, intensity = settings.meshIntensity, blur = settings.player.blur) else {
-                Box(Modifier.fillMaxSize().background(PlayerWhiteBackdrop))
-                if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
-            }
-            // #232 ("not blurry at all"): the lyrics and the queue stay on the gradient, a little darker under their lines.
-            com.prism.music.data.prefs.PlayerBackground.GRADIENT -> {
-                CoverGradientBackdrop(coverGradient, settings.view.gradientDepth)
-                if (fullBlur > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur)))
-            }
-            // I125 (#682): the cover's main color in lighter and darker shades, nothing blurred.
-            com.prism.music.data.prefs.PlayerBackground.ONE_COLOR -> {
-                CoverGradientBackdrop(coverGradient?.oneColor(), settings.view.gradientDepth)
-                if (fullBlur > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur)))
-            }
-            com.prism.music.data.prefs.PlayerBackground.FOLLOW_PHONE -> {} // resolved to Black or White above
-        }
+        PlayerGround(playerBg, settings, wide, covered, mesh, coverGradient, blurImage, sharpImage, fullBlur, seam = if (heroMode) heroHeight else 0.dp)
         // Settings → Lyrics → Background (1.7.5): while the lyrics are open, their own background over the player's.
         val lyricsGround = settings.lyricsPageBackground()
         val lyricsGroundT by animateFloatAsState(
@@ -1085,43 +1005,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
 
         // ------------------------------------------------ Full-bleed banner (+ canvas)
         if (heroMode && heroHeight > 0.dp && !(collapsePastHalf && heroVisible() < 0.001f)) {
-            // "Whole cover" (#175): the square cover isn't cropped to the banner's shape; it sits whole on a blurred,
-            // cropped copy of itself that fills the rest.
-            val fit = settings.view.bleedFit == com.prism.music.data.prefs.BleedFit.FIT
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(heroHeight)
-                    .graphicsLayer {
-                        alpha = heroVisible() * (1f - canvasCover) * coverOverCanvas(canvasBehind, canvasBehindShown, p())
-                        compositingStrategy = CompositingStrategy.Offscreen
-                    }
-                    .drawWithContent {
-                        drawContent()
-                        drawRect(
-                            Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height * (1f - heroFade), endY = size.height),
-                            blendMode = BlendMode.DstIn,
-                        )
-                    },
-            ) {
-                // Prism's own software frost of the cover, so it's soft below Android 12 too.
-                val frost = if (fit) com.prism.music.ui.components.rememberFrost(artUrl) else null
-                if (frost != null) androidx.compose.foundation.Image(
-                    frost.image, null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = 0.8f },
-                )
-                // The last song's picture under the new one until it's in (#244).
-                heroPicture?.takeIf { it != artRequest }?.let { last ->
-                    AsyncImage(last, null, contentScale = if (fit) ContentScale.Fit else ContentScale.Crop, modifier = Modifier.matchParentSize())
-                }
-                AsyncImage(
-                    artRequest, null, contentScale = if (fit) ContentScale.Fit else ContentScale.Crop,
-                    onState = {
-                        if (it is AsyncImagePainter.State.Success) { artLoaded = true; heroPicture = artRequest }
-                        else if (it is AsyncImagePainter.State.Error) { artFailed = true; heroPicture = lastPictureWhile(heroPicture, newFailed = true) }
-                    },
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
+            FullBleedCover(
+                artUrl, artRequest, last = heroPicture, fit = settings.view.bleedFit == com.prism.music.data.prefs.BleedFit.FIT, fade = heroFade, height = heroHeight,
+                alpha = { heroVisible() * (1f - canvasCover) * coverOverCanvas(canvasBehind, canvasBehindShown, p()) },
+                onState = {
+                    if (it is AsyncImagePainter.State.Success) { artLoaded = true; heroPicture = artRequest }
+                    else if (it is AsyncImagePainter.State.Error) { artFailed = true; heroPicture = lastPictureWhile(heroPicture, newFailed = true) }
+                },
+            )
             if (!canvasBehind) canvas?.takeIf { !collapsePastHalf }?.let { clip ->
                 CanvasPlayer(
                     clip, canvasSaved, isPlaying,

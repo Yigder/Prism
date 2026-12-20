@@ -431,6 +431,8 @@ fun rememberLyricsState(song: Song, opened: Boolean = true): LyricsState {
  */
 @Composable
 fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
+    // 1.9.1: the other device's song, in the live view, goes by its own clock.
+    com.prism.music.ui.player.live.LocalAwayPlayer.current?.let { return com.prism.music.ui.player.live.rememberAwayLyricClock(it, active, everyMs) }
     val pc = LocalContainer.current.player
     val clock = remember { mutableLongStateOf(pc.lyricPosition) }
     // Android runs ordinary app content at 60 Hz; ask for the panel's full rate while lyrics move.
@@ -1410,6 +1412,9 @@ fun LyricsPanel(
     onChangeSource: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
+    // A tapped line plays from there: here, or on the other device in the live view (1.9.1).
+    val away = com.prism.music.ui.player.live.LocalAwayPlayer.current
+    val seekTo: (Long) -> Unit = { if (away != null) away.seekToLyric(it) else c.player.seekToLyric(it) }
     val settings by c.settings.flow.collectAsState()
     // How the lines are drawn (Settings → Lyrics, 1.7.5): style, colors, weight, spacing and the rest.
     val look = rememberLyricsLook(settings, com.prism.music.data.PlaylistCovers.artOf(state.song)).let { if (lyricsGround) it else it.withoutCard(settings.lyricsOthersAlpha) }
@@ -1579,7 +1584,7 @@ fun LyricsPanel(
                     line, lines.getOrNull(index + 1)?.timeMs ?: line.endMs, clock, isActive, alpha,
                     centred = settings.lyrics.align == com.prism.music.data.prefs.LyricsAlign.CENTER,
                     note = settings.lyricsGapMark == com.prism.music.data.prefs.LyricsGapMark.NOTE,
-                ) { c.player.seekToLyric(line.timeMs) }
+                ) { seekTo(line.timeMs) }
                 return@itemsIndexed
             }
             val centred = settings.lyrics.align == com.prism.music.data.prefs.LyricsAlign.CENTER
@@ -1625,7 +1630,7 @@ fun LyricsPanel(
                     .semantics { selected = isActive }
                     .then(
                         if (synced) Modifier.combinedClickable(press, indication = null, enabled = !hidden, onLongClickLabel = tr(R.string.lyric_share_pick), onLongClick = { pickLine(index) }) {
-                            if (picked.isNotEmpty()) pickLine(index) else { c.player.seekToLyric(line.timeMs); browsing = false }
+                            if (picked.isNotEmpty()) pickLine(index) else { seekTo(line.timeMs); browsing = false }
                         }
                         // Plain lyrics don't seek; a tap there still brings the controls back, as before. A clickable
                         // (not a bare gesture) so TalkBack can pick a line too.

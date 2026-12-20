@@ -414,13 +414,16 @@ internal fun waveformFor(style: ScrubberStyle, scanned: FloatArray?): FloatArray
 @Composable
 fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable BoxScope.() -> Unit = {}) {
     val pc = LocalContainer.current.player
-    val current by pc.currentSong.collectAsState()
+    // 1.9.1: the other device's song, in the live view: its own place and seeking, and nothing only this phone's player has.
+    val away = com.prism.music.ui.player.live.LocalAwayPlayer.current
+    val mine by pc.currentSong.collectAsState()
+    val current = if (away != null) away.song else mine
     // A live stream has no start or end: a full bar marked LIVE, not a clock of its rolling window.
-    if (current?.isLive == true) {
+    if (current?.isLive == true || away != null && durationMs <= 0) {
         Column(Modifier.fillMaxWidth()) {
             ThinSlider(value = 1f, onValueChange = {}, idleHeight = 7.dp, activeHeight = 7.dp)
             Box(Modifier.fillMaxWidth().offset(y = (-9).dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                if (current?.isLive == true) Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(7.dp).background(Color(0xFFFF4D4D), androidx.compose.foundation.shape.CircleShape))
                     Spacer(Modifier.width(6.dp))
                     Text("LIVE", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
@@ -440,14 +443,15 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     // The best part's place on the bar (it's given in the lyrics' timeline, shifted from the song's by the timing offset).
     val best by c.bestParts.current.collectAsState()
     val shift by pc.lyricShift.collectAsState()
-    val bestMark = best?.takeIf { it.songId == current?.id && LocalAppSettings.current.bestPartButton }
+    val bestMark = best?.takeIf { away == null && it.songId == current?.id && LocalAppSettings.current.bestPartButton }
         ?.startMs?.let { ((it - shift).toFloat() / duration).takeIf { f -> f in 0.01f..0.99f } }
     // Where the crossfade into the next song starts (A6, an option): once it's known, while Crossfade is on.
-    val blend by c.mixState.mark.collectAsState()
+    val mark by c.mixState.mark.collectAsState()
+    val blend = mark.takeIf { away == null }
     val settings = LocalAppSettings.current
     // The bar shaped by the crossfade (1.8.1, an option; the lines only: the waveform and Ribbons keep the mark). Its
     // own start of the blend needs no tick, but dragging across it still gives the step.
-    val shaped = settings.view.crossfadeShape && style != ScrubberStyle.WAVE && style != ScrubberStyle.RIBBONS
+    val shaped = away == null && settings.view.crossfadeShape && style != ScrubberStyle.WAVE && style != ScrubberStyle.RIBBONS
     val blendShape = if (shaped) rememberBlendShape(current?.id, durationMs, blend) else null
     val blendMark = blend?.takeIf { settings.view.crossfadeMark && it.songId == current?.id && blendShape?.fadesOut != true }
         ?.let { (it.startMs.toFloat() / duration).takeIf { f -> f in 0.01f..0.99f } }
@@ -470,8 +474,8 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     val pulse = if (settings.visualizer == com.prism.music.data.prefs.VisualizerStyle.PULSE) rememberVisualizerLevel() else null
     // Ribbons drift only while the song plays and Prism is on screen; with Reduce motion (and Performance mode) they hold still.
     val ribbonPhase = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    val playing by pc.isPlaying.collectAsState()
-    val ribbonsMove = style == ScrubberStyle.RIBBONS && playing && !settings.reduceMotion
+    val playsHere by pc.isPlaying.collectAsState()
+    val ribbonsMove = style == ScrubberStyle.RIBBONS && (if (away != null) away.now.playing else playsHere) && !settings.reduceMotion
     if (ribbonsMove) {
         val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
         LaunchedEffect(lifecycle) {
@@ -500,7 +504,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
                 if (blendShape != null) Modifier.semantics { this[CrossfadeShapeKey] = blendShape.semanticsValue() } else Modifier,
             ),
             onValueChange = { scrub = it },
-            onValueChangeFinished = { scrub?.let { pc.seekTo((it * duration).toLong()) }; scrub = null },
+            onValueChangeFinished = { scrub?.let { (it * duration).toLong() }?.let { to -> if (away != null) away.seekTo(to) else pc.seekTo(to) }; scrub = null },
             idleHeight = if (waved) 22.dp else barHeights(style, thick).first,
             activeHeight = if (waved) 26.dp else barHeights(style, thick).second,
             thumb = knob != com.prism.music.data.prefs.ScrubberThumb.NONE,
@@ -646,29 +650,55 @@ fun TransportRow(
     snug: Boolean = false,
 ) {
     val pc = LocalContainer.current.player
-    val style = LocalAppSettings.current.transportStyle
-    val playSize = if (snug) 50.dp else if (compact) 58.dp else 74.dp
-    // With shuffle and repeat beside it, play's touch area gives a little room back (narrow phones).
-    val playTouch = if (snug) 58.dp else if (compact) 76.dp else if (LocalAppSettings.current.player.shuffleRepeat) 80.dp else 92.dp
-    val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
     // Settings → Player: shuffle and repeat either side of the transport.
-    val modes = LocalAppSettings.current.player.shuffleRepeat
     val shuffle by pc.shuffle.collectAsState()
     val smart by LocalContainer.current.queue.smartShuffle.collectAsState()
     val repeat by pc.repeatMode.collectAsState()
+    TransportButtons(
+        isPlaying, isLoading, previousEnabled, nextEnabled, compact, episode, skips, snug,
+        modes = LocalAppSettings.current.player.shuffleRepeat,
+        shuffle = { ShuffleGlyph(shuffle, smart) { pc.toggleShuffle() } },
+        repeat = {
+            ModeGlyph(
+                PrismIcons.Repeat,
+                when (repeat) { Player.REPEAT_MODE_ALL -> tr(R.string.repeat_all); Player.REPEAT_MODE_ONE -> tr(R.string.repeat_one); else -> tr(R.string.repeat_off) },
+                repeat != Player.REPEAT_MODE_OFF,
+                badge = if (repeat == Player.REPEAT_MODE_ONE) "1" else null,
+            ) { pc.cycleRepeat() }
+        },
+        onPlayPause = { pc.togglePlay() }, onPrevious = pc::previous, onPreviousSong = pc::previousSong, onNext = { pc.next() }, onSeekBy = pc::seekBy,
+    )
+}
+
+/**
+ * [TransportRow] as it's drawn, for this phone's player and for another device's (1.9.1, the live view): what each button
+ * does is the caller's. [modes]: [shuffle] and [repeat] sit either side.
+ */
+@Composable
+internal fun TransportButtons(
+    isPlaying: Boolean, isLoading: Boolean, previousEnabled: Boolean, nextEnabled: Boolean, compact: Boolean, episode: Boolean,
+    skips: Boolean, snug: Boolean,
+    onPlayPause: () -> Unit, onPrevious: () -> Unit, onPreviousSong: () -> Unit, onNext: () -> Unit, onSeekBy: (Long) -> Unit,
+    modes: Boolean = false, shuffle: @Composable () -> Unit = {}, repeat: @Composable () -> Unit = {},
+) {
+    val style = LocalAppSettings.current.transportStyle
+    val playSize = if (snug) 50.dp else if (compact) 58.dp else 74.dp
+    // With shuffle and repeat beside it, play's touch area gives a little room back (narrow phones).
+    val playTouch = if (snug) 58.dp else if (compact) 76.dp else if (modes) 80.dp else 92.dp
+    val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
-        if (modes) ShuffleGlyph(shuffle, smart) { pc.toggleShuffle() }
+        if (modes) shuffle()
         val prevIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Backward else PrismIcons.Previous
         val nextIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Forward else PrismIcons.Next
         val skip = if (style == TransportStyle.GLYPHS) skipSize else skipSize * 0.82f
         // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
         val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
-        val back = if (holdMs > 0) ({ pc.seekBy(-holdMs) }) else null
-        val ahead = if (holdMs > 0) ({ pc.seekBy(holdMs) }) else null
+        val back = if (holdMs > 0) ({ onSeekBy(-holdMs) }) else null
+        val ahead = if (holdMs > 0) ({ onSeekBy(holdMs) }) else null
         // A podcast episode skips within itself, as podcast players do: back 15 s, ahead 30 s.
         if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_BACK_S, ahead = false, touch = 53.dp) { pc.seekBy(-EPISODE_BACK_S * 1000L) }
-            else PreviousGlyph(prevIcon, skip, if (style == TransportStyle.GLYPHS) 0.85f else 1f, previousEnabled, holdSeek = back, onPrevious = pc::previous, onPreviousSong = pc::previousSong)
+            if (episode) SkipGlyph(EPISODE_BACK_S, ahead = false, touch = 53.dp) { onSeekBy(-EPISODE_BACK_S * 1000L) }
+            else PreviousGlyph(prevIcon, skip, if (style == TransportStyle.GLYPHS) 0.85f else 1f, previousEnabled, holdSeek = back, onPrevious = onPrevious, onPreviousSong = onPreviousSong)
         }
         if (style == TransportStyle.GLYPHS) {
             if (isLoading) {
@@ -676,21 +706,16 @@ fun TransportRow(
                     CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
                 }
             } else {
-                TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { pc.togglePlay() }
+                TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { onPlayPause() }
             }
         } else {
-            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { pc.togglePlay() }
+            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
         }
         if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { pc.seekBy(EPISODE_AHEAD_S * 1000L) }
-            else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { pc.next() }
+            if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { onSeekBy(EPISODE_AHEAD_S * 1000L) }
+            else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { onNext() }
         }
-        if (modes) ModeGlyph(
-            PrismIcons.Repeat,
-            when (repeat) { Player.REPEAT_MODE_ALL -> tr(R.string.repeat_all); Player.REPEAT_MODE_ONE -> tr(R.string.repeat_one); else -> tr(R.string.repeat_off) },
-            repeat != Player.REPEAT_MODE_OFF,
-            badge = if (repeat == Player.REPEAT_MODE_ONE) "1" else null,
-        ) { pc.cycleRepeat() }
+        if (modes) repeat()
     }
 }
 
@@ -960,10 +985,16 @@ fun VolumeRow(volume: PlayerVolume) {
         val current by LocalContainer.current.player.currentSong.collectAsState()
         current?.let { com.prism.music.data.PlaylistCovers.artOf(it) }
     } else null
+    VolumeBar(volume.level, volume::drag, volume::release, cover)
+}
+
+/** The volume bar between its two glyphs: this phone's ([VolumeRow]) or another device's (1.9.1, the live view). */
+@Composable
+internal fun VolumeBar(level: Float, onDrag: (Float) -> Unit, onRelease: () -> Unit, cover: String?) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Icon(PrismIcons.VolumeDown, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
-        VolumeSlider(volume.level, volume::drag, volume::release, cover, Modifier.weight(1f).testTag("volumeBar"))
+        VolumeSlider(level, onDrag, onRelease, cover, Modifier.weight(1f).testTag("volumeBar"))
         Spacer(Modifier.width(10.dp))
         Icon(PrismIcons.VolumeUp, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
     }
@@ -1017,52 +1048,59 @@ fun PlayerActionRow(
     val glyph = when { chosen.size >= 6 -> 46.dp; chosen.size == 5 -> 50.dp; else -> 56.dp }
     // In one glass capsule (1.7), or (1.7.8, #155) as separate buttons spread across the row, as Prism 1.6 had them.
     val pill = settings.view.buttonsPill
+    ButtonsCapsule(pill) {
+        AnimatedContent(
+            queueOpen,
+            transitionSpec = {
+                // I221 (#752): the old and new buttons cross-fade together (no empty pill between), and the pill's size
+                // follows the cover's own 420 ms curve. Reduce motion swaps them at once.
+                val fade = UpNextPillMotion.fadeMs(settings.reduceMotion)
+                val size = UpNextPillMotion.sizeMs(settings.reduceMotion)
+                (fadeIn(tween(fade, delayMillis = UpNextPillMotion.FADE_DELAY_MS, easing = UpNextPillMotion.EASING)) togetherWith
+                    fadeOut(tween(fade, easing = UpNextPillMotion.EASING)))
+                    .using(SizeTransform(clip = false) { _, _ -> tween(size, easing = UpNextPillMotion.EASING) })
+            },
+            // Both rows centered while they cross-fade, so the narrower one isn't left-aligned over the wider.
+            contentAlignment = Alignment.Center,
+            label = "pill",
+        ) { modes ->
+            if (modes) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (PlayerButton.LYRICS in chosen) BottomGlyph(PrismIcons.Lyrics, tr(R.string.lyrics), false, onToggleLyrics)
+                Pill {
+                    PillSegment(
+                        if (smart) PrismIcons.SmartShuffle else PrismIcons.Shuffle, tr(R.string.shuffle), shuffle,
+                        width = PILL_SEGMENT_WIDTH_TRIPLE, state = shuffleState(shuffle, smart),
+                    ) { pc.toggleShuffle() }
+                    PillDivider()
+                    PillSegment(
+                        if (repeat == Player.REPEAT_MODE_ONE) null else PrismIcons.Repeat, tr(R.string.repeat),
+                        repeat != Player.REPEAT_MODE_OFF, label = if (repeat == Player.REPEAT_MODE_ONE) "1" else null, width = PILL_SEGMENT_WIDTH_TRIPLE,
+                    ) { pc.cycleRepeat() }
+                    PillDivider()
+                    PillSegment(PrismIcons.Autoplay, tr(R.string.autoplay), settings.autoplay, width = PILL_SEGMENT_WIDTH_TRIPLE) { c.settings.setAutoplay(!settings.autoplay) }
+                }
+                // #294: "Tidier queue": Back or pulling its title down closes it.
+                if (!settings.view.queueTidy) BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), true, onToggleQueue)
+            } else Row(
+                if (pill) Modifier else Modifier.fillMaxWidth(),
+                horizontalArrangement = if (pill) Arrangement.spacedBy(4.dp) else Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                for (b in chosen) PlayerButtonGlyph(b, glyph, lyricsOpen, videoMode, videoAvailable, videoLoading, onToggleLyrics, onToggleQueue, onVideoMode, onButton)
+            }
+        }
+    }
+}
+
+/** The bottom row's buttons in one glass capsule ([pill]), or spread across the row. */
+@Composable
+internal fun ButtonsCapsule(pill: Boolean, content: @Composable RowScope.() -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(
             if (pill) Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape).padding(5.dp)
             else Modifier.fillMaxWidth(),
             horizontalArrangement = if (pill) Arrangement.spacedBy(4.dp) else Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AnimatedContent(
-                queueOpen,
-                transitionSpec = {
-                    // I221 (#752): the old and new buttons cross-fade together (no empty pill between), and the pill's size
-                    // follows the cover's own 420 ms curve. Reduce motion swaps them at once.
-                    val fade = UpNextPillMotion.fadeMs(settings.reduceMotion)
-                    val size = UpNextPillMotion.sizeMs(settings.reduceMotion)
-                    (fadeIn(tween(fade, delayMillis = UpNextPillMotion.FADE_DELAY_MS, easing = UpNextPillMotion.EASING)) togetherWith
-                        fadeOut(tween(fade, easing = UpNextPillMotion.EASING)))
-                        .using(SizeTransform(clip = false) { _, _ -> tween(size, easing = UpNextPillMotion.EASING) })
-                },
-                // Both rows centered while they cross-fade, so the narrower one isn't left-aligned over the wider.
-                contentAlignment = Alignment.Center,
-                label = "pill",
-            ) { modes ->
-                if (modes) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (PlayerButton.LYRICS in chosen) BottomGlyph(PrismIcons.Lyrics, tr(R.string.lyrics), false, onToggleLyrics)
-                    Pill {
-                        PillSegment(
-                            if (smart) PrismIcons.SmartShuffle else PrismIcons.Shuffle, tr(R.string.shuffle), shuffle,
-                            width = PILL_SEGMENT_WIDTH_TRIPLE, state = shuffleState(shuffle, smart),
-                        ) { pc.toggleShuffle() }
-                        PillDivider()
-                        PillSegment(
-                            if (repeat == Player.REPEAT_MODE_ONE) null else PrismIcons.Repeat, tr(R.string.repeat),
-                            repeat != Player.REPEAT_MODE_OFF, label = if (repeat == Player.REPEAT_MODE_ONE) "1" else null, width = PILL_SEGMENT_WIDTH_TRIPLE,
-                        ) { pc.cycleRepeat() }
-                        PillDivider()
-                        PillSegment(PrismIcons.Autoplay, tr(R.string.autoplay), settings.autoplay, width = PILL_SEGMENT_WIDTH_TRIPLE) { c.settings.setAutoplay(!settings.autoplay) }
-                    }
-                    // #294: "Tidier queue": Back or pulling its title down closes it.
-                    if (!settings.view.queueTidy) BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), true, onToggleQueue)
-                } else Row(
-                    if (pill) Modifier else Modifier.fillMaxWidth(),
-                    horizontalArrangement = if (pill) Arrangement.spacedBy(4.dp) else Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    for (b in chosen) PlayerButtonGlyph(b, glyph, lyricsOpen, videoMode, videoAvailable, videoLoading, onToggleLyrics, onToggleQueue, onVideoMode, onButton)
-                }
-            }
-        }
+            content = content,
+        )
     }
 }
 
@@ -1287,7 +1325,7 @@ private fun PillSegment(
 }
 
 @Composable
-private fun BottomGlyph(icon: ImageVector, description: String, highlighted: Boolean, onClick: () -> Unit, width: Dp = 56.dp, enabled: Boolean = true, modifier: Modifier = Modifier) {
+internal fun BottomGlyph(icon: ImageVector, description: String, highlighted: Boolean, onClick: () -> Unit, width: Dp = 56.dp, enabled: Boolean = true, modifier: Modifier = Modifier) {
     val haptics = rememberHaptics()
     Box(
         modifier.size(width = width, height = BOTTOM_ACTION_SIZE).clip(CircleShape)

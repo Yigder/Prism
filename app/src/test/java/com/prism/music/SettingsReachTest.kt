@@ -154,7 +154,6 @@ class SettingsReachTest {
         Allowed("lyrics_font_name", Why.WRITTEN_WITH, "the imported lyrics font's name: part of the Lyrics font pick", with = "lyrics_font"),
         // 1.8.9.5 build week only (plan §12.11): keys made first in one commit, each row added by its item, which takes its
         // line out (a key with a row and a line here fails). None may be left at the freeze: see theBuildWeeksKeysAreHomed.
-        Allowed("live_view", Why.PENDING, "1.9.1 (I379): stored with the live view's link; its row is made with its screens"),
     )
 
     /**
