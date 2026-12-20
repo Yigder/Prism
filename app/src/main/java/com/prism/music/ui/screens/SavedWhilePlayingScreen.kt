@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +58,6 @@ fun SavedWhilePlayingScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val scope = rememberCoroutineScope()
     // Goes up when a song was removed here; one marked Not for me goes by itself.
     var looks by remember { mutableIntStateOf(0) }
     val notForMe by c.library.dislikedIds.collectAsState()
@@ -95,7 +93,8 @@ fun SavedWhilePlayingScreen(bottomPadding: Dp) {
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 8.dp, top = 4.dp, end = 8.dp, bottom = bottomPadding + 16.dp)) {
                 itemsIndexed(list, key = { _, s -> s.id }) { i, s ->
                     val remove = SheetItem(PrismIcons.Delete, tr(R.string.remove)) {
-                        scope.launch { SavedWhilePlaying.remove(c.playerCache, c.versions.picks.value.mapValues { it.value.id }, s.id); looks++ }
+                        // (Prism's own scope: leaving the page at once doesn't keep the song.)
+                        c.scope.launch { SavedWhilePlaying.remove(c.playerCache, c.versions.picks.value.mapValues { it.value.id }, s.id); looks++ }
                     }
                     SwipeToQueue(s) { SongRow(s, extraActions = listOf(remove)) { c.player.playTapped(list, i, source) } }
                 }

@@ -252,8 +252,7 @@ fun TvChip(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
     }
 }
 
-/** One action in a side panel (the player's ⋯). */
-/** [icon]: null for a plain line (a choice that isn't the one in use). */
+/** One action in a side panel (the player's ⋯). [icon]: null for a plain line (a choice that isn't the one in use). */
 data class TvAction(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector?, val onClick: () -> Unit)
 
 /**

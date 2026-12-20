@@ -48,9 +48,13 @@ object SavedWhilePlaying {
 
     /**
      * Lets go of [id]'s bytes (the recording's that plays for it, [picks]), so it's saved again only by playing again. A
-     * song whose bytes are under another's name (a version picked) goes with it. Off the main thread.
+     * song whose bytes are under another's name (a version picked) goes with it. Off the main thread. A file the phone won't
+     * let go of stays, and the song with it.
      */
-    suspend fun remove(cache: Cache, picks: Map<String, String>, id: String) = withContext(Dispatchers.IO) { cache.removeResource(picks[id] ?: id) }
+    suspend fun remove(cache: Cache, picks: Map<String, String>, id: String) = withContext(Dispatchers.IO) {
+        runCatching { cache.removeResource(picks[id] ?: id) }
+        Unit
+    }
 
     /** Most recently played first, without what Downloads lists already, songs marked Not for me (I402), or what Prism has no name for. Off the main thread. */
     suspend fun list(c: AppContainer): List<Song> = withContext(Dispatchers.IO) {
