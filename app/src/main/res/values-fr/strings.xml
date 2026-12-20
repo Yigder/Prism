@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">Carrées</string>
     <string name="home_video_cards_info">Larges montre l’image du clip telle quelle. Carrées la recadre au centre, elle prend alors la même place qu’un titre.</string>
     <string name="home_video_cards_keywords">miniatures rectangle carré cartes vidéo pochettes accueil</string>
+    <string name="canvas_moves_warm">Animer même si le téléphone est chaud</string>
+    <string name="canvas_moves_warm_info">Désactivé, Canvas et les pochettes animées restent immobiles quand le téléphone chauffe. Activé, ils continuent de bouger, ce qui consomme plus de batterie et dégage plus de chaleur. Quand Android indique une chaleur critique, ils restent toujours immobiles.</string>
+    <string name="canvas_moves_warm_keywords">chaleur chaud tiède température Canvas pochette animée immobile</string>
 </resources>

@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">ריבועיים</string>
     <string name="home_video_cards_info">רחב מציג את תמונת הקליפ כמו שהיא. ריבועי חותך אותה למרכז, כך שהיא תופסת מקום כמו שיר.</string>
     <string name="home_video_cards_keywords">תמונות ממוזערות מלבן ריבוע כרטיסים וידאו עטיפות בית</string>
+    <string name="canvas_moves_warm">להמשיך לזוז כשהטלפון חם</string>
+    <string name="canvas_moves_warm_info">כשהאפשרות כבויה, Canvas ועטיפות מונפשות נשארים במקום כשהטלפון מתחמם. כשהיא פועלת, הם ממשיכים לזוז, מה שצורך יותר סוללה ויוצר יותר חום. כש-Android מדווח שהחום קריטי, הם תמיד נשארים במקום.</string>
+    <string name="canvas_moves_warm_keywords">חום חם טמפרטורה Canvas עטיפה מונפשת עצירה</string>
 </resources>

@@ -312,7 +312,10 @@ fun PlayerOptionsSheet(
     val storedSettings by c.settings.stored.collectAsState()
     val strain by rememberPhoneStrain()
     val perfPausedCanvas = storedSettings.performancePauses(com.prism.music.data.prefs.PerformancePart.CANVAS)
-    val canvasHeld = canvasHeldReason(perfPausedCanvas, strain.powerSave, strain.hot, storedSettings.behavior.canvas.movesInSaver)
+    val canvasHeld = canvasHeldReason(
+        perfPausedCanvas, strain.powerSave, strain.hot, storedSettings.behavior.canvas.movesInSaver,
+        critical = strain.critical, movesWarm = storedSettings.behavior.canvas.movesWarm,
+    )
     val canvasPrefs = if (perfPausedCanvas) storedSettings.behavior.canvas else settings.behavior.canvas
     val isSong = com.prism.music.data.canvas.ClipGate.isSong(song)
     val coverOff = song.id in hidden

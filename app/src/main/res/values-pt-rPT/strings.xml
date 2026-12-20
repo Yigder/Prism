@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">Quadrados</string>
     <string name="home_video_cards_info">Largos mostra a imagem do vídeo de música como é. Quadrados recorta-a ao centro, assim ocupa o mesmo espaço que uma música.</string>
     <string name="home_video_cards_keywords">miniaturas retângulo quadrado cartões vídeo capas início</string>
+    <string name="canvas_moves_warm">Continuar a mexer com o telemóvel quente</string>
+    <string name="canvas_moves_warm_info">Desativado, o Canvas e as capas animadas ficam parados quando o telemóvel aquece. Ativado, continuam a mexer, o que gasta mais bateria e gera mais calor. Quando o Android indica calor crítico, ficam sempre parados.</string>
+    <string name="canvas_moves_warm_keywords">calor quente morno temperatura Canvas capa animada parada</string>
 </resources>

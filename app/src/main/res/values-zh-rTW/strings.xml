@@ -6207,4 +6207,7 @@
     <string name="video_cards_square">方形</string>
     <string name="home_video_cards_info">寬版照原樣顯示音樂影片的畫面。方形則裁切中間部分，佔用與歌曲相同的空間。</string>
     <string name="home_video_cards_keywords">縮圖 長方形 正方形 卡片 影片 封面 首頁</string>
+    <string name="canvas_moves_warm">手機發熱時繼續動</string>
+    <string name="canvas_moves_warm_info">關閉時，手機發熱後 Canvas 和動態封面會保持靜止。開啟時它們會繼續動，這會更耗電、產生更多熱量。當 Android 回報溫度達到危急程度時，它們一律保持靜止。</string>
+    <string name="canvas_moves_warm_keywords">發熱 熱 溫度 Canvas 動態封面 靜止</string>
 </resources>

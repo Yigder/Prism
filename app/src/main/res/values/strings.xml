@@ -6376,4 +6376,7 @@
     <string name="video_cards_square">Square</string>
     <string name="home_video_cards_info">Wide shows a music video\'s picture as it comes. Square crops it to its middle, so it takes the same room as a song.</string>
     <string name="home_video_cards_keywords">thumbnails rectangle square cards video covers home</string>
+    <string name="canvas_moves_warm">Keep moving when the phone is warm</string>
+    <string name="canvas_moves_warm_info">Off, Canvas and animated covers hold still when the phone gets hot. On, they keep moving, which uses more battery and makes more heat. When Android says the heat is critical, they always hold still.</string>
+    <string name="canvas_moves_warm_keywords">heat hot warm temperature thermal canvas animated cover freeze still</string>
 </resources>

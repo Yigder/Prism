@@ -6207,4 +6207,7 @@
     <string name="video_cards_square">正方形</string>
     <string name="home_video_cards_info">横長はミュージック ビデオの画像をそのまま表示します。正方形は中央を切り抜くため、曲と同じ大きさになります。</string>
     <string name="home_video_cards_keywords">サムネイル 長方形 正方形 カード 動画 ジャケット ホーム</string>
+    <string name="canvas_moves_warm">端末が温かくても動かし続ける</string>
+    <string name="canvas_moves_warm_info">オフにすると、端末が熱くなったときに Canvas とアニメーション カバーが静止します。オンにすると動き続けますが、電池の消費と発熱が増えます。Android が熱を「重大」と判断した場合は、常に静止します。</string>
+    <string name="canvas_moves_warm_keywords">熱 熱い 温かい 温度 Canvas アニメーション カバー 静止</string>
 </resources>

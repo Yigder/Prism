@@ -6298,4 +6298,7 @@
     <string name="video_cards_square">Négyzetes</string>
     <string name="home_video_cards_info">A széles a zenei videó képét úgy mutatja, ahogy van. A négyzetes a közepére vágja, így annyi helyet foglal, mint egy dal.</string>
     <string name="home_video_cards_keywords">bélyegképek téglalap négyzet kártyák videó borítók kezdőlap</string>
+    <string name="canvas_moves_warm">Mozogjon meleg telefonnál is</string>
+    <string name="canvas_moves_warm_info">Kikapcsolva a Canvas és az animált borítók mozdulatlanok maradnak, amikor a telefon felforrósodik. Bekapcsolva tovább mozognak, ami több akkumulátort fogyaszt és több hőt termel. Ha az Android kritikus hőt jelez, mindig mozdulatlanok maradnak.</string>
+    <string name="canvas_moves_warm_keywords">hő forró meleg hőmérséklet Canvas animált borító mozdulatlan</string>
 </resources>

@@ -553,6 +553,12 @@ data class CanvasPrefs(
      */
     val movesInSaver: Boolean = false,
     /**
+     * #779, #786, "Keep moving when the phone is warm": Canvas and animated covers keep moving at Android's "severe" heat
+     * level (by default they hold their frame from there up). "Critical" and above always hold them
+     * ([com.prism.music.ui.player.heldByHeat]). Off by default, not part of a Look.
+     */
+    val movesWarm: Boolean = false,
+    /**
      * #596 (1.8.8.5), Immersive mode's "Canvas source": the player's canvas (as before) or one kind of its own, where
      * the song has it ([com.prism.music.data.canvas.immersiveCanvas]). Not part of a Look.
      */
@@ -2799,6 +2805,7 @@ class SettingsRepository(
         val canvasSpotifyOffered = booleanPreferencesKey("canvas_spotify_offered")
         /** 1.8.8.5 (#550, [CanvasPrefs.movesInSaver]). */
         val canvasMovesInSaver = booleanPreferencesKey("canvas_moves_in_saver")
+        val canvasMovesWarm = booleanPreferencesKey("canvas_moves_warm")
         /** 1.8.8.5 (#596, [CanvasPrefs.immersiveSource]). */
         val canvasImmersiveSource = stringPreferencesKey("canvas_immersive_source")
         // 1.8.9.5 (plan §12.11: every new setting's key in one commit, so helpers never share this file).
@@ -3014,6 +3021,8 @@ class SettingsRepository(
                 "car_screen_on", "car_device_key", "car_device_name", "car_folders",
                 // 1.8.8.5 (#550): Canvas moving in battery saver is about the phone's battery, not a look.
                 "canvas_moves_in_saver",
+                // #779: and on a warm phone.
+                "canvas_moves_warm",
                 // 1.8.8.5 (#484): whether the player keeps the screen on is about this phone's screen, not a look.
                 "player_screen_on",
                 // 1.8.8.5 (#596): where Immersive's canvas comes from, like the rest of Canvas's sources: not a look.
@@ -3401,6 +3410,7 @@ class SettingsRepository(
                     spotifyFirst = p[K.canvasSpotifyFirst] ?: d.behavior.canvas.spotifyFirst,
                     spotifyOffered = p[K.canvasSpotifyOffered] ?: d.behavior.canvas.spotifyOffered,
                     movesInSaver = p[K.canvasMovesInSaver] ?: d.behavior.canvas.movesInSaver,
+                    movesWarm = p[K.canvasMovesWarm] ?: d.behavior.canvas.movesWarm,
                     immersiveSource = p.enum(K.canvasImmersiveSource, d.behavior.canvas.immersiveSource),
                     brightness = (p[K.canvasBrightness] ?: d.behavior.canvas.brightness).coerceIn(0.5f, 1.5f),
                 ),
@@ -4363,6 +4373,7 @@ class SettingsRepository(
     fun setCanvasLighter(v: Boolean) = edit { it[K.canvasLighter] = v }
     fun setCanvasEdgeCover(v: Boolean) = edit { it[K.canvasEdgeCover] = v }
     fun setCanvasMovesInSaver(v: Boolean) = edit { it[K.canvasMovesInSaver] = v }
+    fun setCanvasMovesWarm(v: Boolean) = edit { it[K.canvasMovesWarm] = v }
     fun setCanvasImmersiveSource(v: ImmersiveCanvasSource) = edit { it[K.canvasImmersiveSource] = v.name }
     fun setCanvasVideosOnCellular(v: Boolean) = edit { it[K.canvasVideosCellular] = v }
     /** 1.8.7.6, the switch in Canvas's sheet: set by hand, the one-time offer is never shown again. */

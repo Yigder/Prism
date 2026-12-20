@@ -401,6 +401,7 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         flag(listOf("canvas_lyrics"), g.cover, R.string.canvas_lyrics, { it.behavior.canvas.lyrics }, canvasSheet) { p, v -> p.setCanvasLyrics(v) },
         // 1.8.8.5 (#550): Canvas and animated covers moving in battery saver.
         flag(listOf("canvas_moves_in_saver"), g.cover, R.string.canvas_moves_in_saver, { it.behavior.canvas.movesInSaver }, canvasSheet) { p, v -> p.setCanvasMovesInSaver(v) },
+        flag(listOf("canvas_moves_warm"), g.cover, R.string.canvas_moves_warm, { it.behavior.canvas.movesWarm }, canvasSheet) { p, v -> p.setCanvasMovesWarm(v) },
         // On it
         ps(
             listOf("player_hidden_parts", "player_handle", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar", "show_output_device", "player_nav_band", "crossfade_mark", "blend_covers"),

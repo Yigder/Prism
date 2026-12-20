@@ -6480,4 +6480,7 @@
     <string name="video_cards_square">Čtvercové</string>
     <string name="home_video_cards_info">Široké ukazuje obrázek hudebního videa tak, jak je. Čtvercové ho ořízne na střed, takže zabere stejné místo jako skladba.</string>
     <string name="home_video_cards_keywords">náhledy obdélník čtverec karty video obaly domů</string>
+    <string name="canvas_moves_warm">Hýbat se, i když je telefon teplý</string>
+    <string name="canvas_moves_warm_info">Když je vypnuto, Canvas a animované obaly stojí, když se telefon zahřeje. Když je zapnuto, hýbou se dál, což víc vybíjí baterii a víc hřeje. Když Android hlásí kritickou teplotu, stojí vždy.</string>
+    <string name="canvas_moves_warm_keywords">teplo horký teplý teplota Canvas animovaný obal stát</string>
 </resources>

@@ -6480,4 +6480,7 @@
     <string name="video_cards_square">Квадратные</string>
     <string name="home_video_cards_info">Широкие показывают картинку клипа как есть. Квадратные обрезают её до середины, и она занимает столько же места, сколько песня.</string>
     <string name="home_video_cards_keywords">миниатюры прямоугольник квадрат карточки видео обложки главная</string>
+    <string name="canvas_moves_warm">Двигаться, когда телефон тёплый</string>
+    <string name="canvas_moves_warm_info">Выключено: Canvas и анимированные обложки замирают, когда телефон нагревается. Включено: они продолжают двигаться, что расходует больше заряда и сильнее греет телефон. Когда Android сообщает о критическом нагреве, они всегда замирают.</string>
+    <string name="canvas_moves_warm_keywords">нагрев горячий тёплый температура Canvas анимированная обложка замирает</string>
 </resources>

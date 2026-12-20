@@ -6298,4 +6298,7 @@
     <string name="video_cards_square">Kvadratiska</string>
     <string name="home_video_cards_info">Breda visar musikvideons bild som den är. Kvadratiska beskär den till mitten, så att den tar lika stor plats som en låt.</string>
     <string name="home_video_cards_keywords">miniatyrer rektangel kvadrat kort video omslag hem</string>
+    <string name="canvas_moves_warm">Fortsätt röra när telefonen är varm</string>
+    <string name="canvas_moves_warm_info">Av: Canvas och animerade omslag står stilla när telefonen blir het. På: de fortsätter röra sig, vilket drar mer batteri och ger mer värme. När Android säger att värmen är kritisk står de alltid stilla.</string>
+    <string name="canvas_moves_warm_keywords">värme het varm temperatur Canvas animerat omslag stilla</string>
 </resources>

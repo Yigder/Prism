@@ -6207,4 +6207,7 @@
     <string name="video_cards_square">정사각형</string>
     <string name="home_video_cards_info">가로형은 뮤직비디오 이미지를 그대로 보여줘요. 정사각형은 가운데만 잘라서 노래와 같은 크기가 돼요.</string>
     <string name="home_video_cards_keywords">썸네일 직사각형 정사각형 카드 동영상 커버 홈</string>
+    <string name="canvas_moves_warm">휴대전화가 따뜻해도 계속 움직이기</string>
+    <string name="canvas_moves_warm_info">끄면 휴대전화가 뜨거워질 때 Canvas와 움직이는 커버가 멈춰요. 켜면 계속 움직이지만 배터리를 더 쓰고 열이 더 나요. Android가 열이 위험 수준이라고 알리면 항상 멈춰요.</string>
+    <string name="canvas_moves_warm_keywords">열 뜨거움 따뜻함 온도 Canvas 움직이는 커버 정지</string>
 </resources>

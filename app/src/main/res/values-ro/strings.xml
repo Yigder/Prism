@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">Pătrate</string>
     <string name="home_video_cards_info">Late arată imaginea videoclipului așa cum este. Pătrate o decupează la mijloc, așa că ocupă cât o melodie.</string>
     <string name="home_video_cards_keywords">miniaturi dreptunghi pătrat carduri video coperte acasă</string>
+    <string name="canvas_moves_warm">Mișcare și când telefonul e cald</string>
+    <string name="canvas_moves_warm_info">Oprit, Canvas și copertele animate stau nemișcate când telefonul se încinge. Pornit, se mișcă mai departe, ceea ce consumă mai multă baterie și produce mai multă căldură. Când Android spune că temperatura e critică, stau mereu nemișcate.</string>
+    <string name="canvas_moves_warm_keywords">căldură fierbinte cald temperatură Canvas copertă animată nemișcată</string>
 </resources>

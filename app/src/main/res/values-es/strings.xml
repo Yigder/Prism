@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">Cuadradas</string>
     <string name="home_video_cards_info">Anchas muestra la imagen del video musical tal como viene. Cuadradas la recorta al centro, así ocupa lo mismo que una canción.</string>
     <string name="home_video_cards_keywords">miniaturas rectángulo cuadrado tarjetas video portadas inicio</string>
+    <string name="canvas_moves_warm">Seguir moviéndose con el teléfono caliente</string>
+    <string name="canvas_moves_warm_info">Desactivado, Canvas y las portadas animadas se quedan quietos cuando el teléfono se calienta. Activado, siguen moviéndose, lo que gasta más batería y genera más calor. Cuando Android indica que el calor es crítico, siempre se quedan quietos.</string>
+    <string name="canvas_moves_warm_keywords">calor caliente tibio temperatura Canvas portada animada quieta</string>
 </resources>

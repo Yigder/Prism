@@ -6207,4 +6207,7 @@
     <string name="video_cards_square">Segi empat sama</string>
     <string name="home_video_cards_info">Lebar memaparkan gambar video muzik seperti asalnya. Segi empat sama memangkasnya ke bahagian tengah, jadi ruangnya sama seperti sebuah lagu.</string>
     <string name="home_video_cards_keywords">imej kecil segi empat tepat kad video kulit laman utama</string>
+    <string name="canvas_moves_warm">Terus bergerak apabila telefon suam</string>
+    <string name="canvas_moves_warm_info">Dimatikan, Canvas dan kulit beranimasi kekal pegun apabila telefon menjadi panas. Dihidupkan, ia terus bergerak, yang menggunakan lebih banyak bateri dan menghasilkan lebih banyak haba. Apabila Android menyatakan haba itu kritikal, ia sentiasa pegun.</string>
+    <string name="canvas_moves_warm_keywords">haba panas suam suhu Canvas kulit beranimasi pegun</string>
 </resources>

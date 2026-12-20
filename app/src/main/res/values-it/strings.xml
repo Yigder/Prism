@@ -6389,4 +6389,7 @@
     <string name="video_cards_square">Quadrate</string>
     <string name="home_video_cards_info">Larghe mostra l’immagine del video musicale così com’è. Quadrate la ritaglia al centro, così occupa lo stesso spazio di un brano.</string>
     <string name="home_video_cards_keywords">miniature rettangolo quadrato schede video copertine home</string>
+    <string name="canvas_moves_warm">Continua a muovere con il telefono caldo</string>
+    <string name="canvas_moves_warm_info">Disattivato, Canvas e le copertine animate restano ferme quando il telefono si scalda. Attivato, continuano a muoversi, consumando più batteria e producendo più calore. Quando Android segnala un calore critico, restano sempre ferme.</string>
+    <string name="canvas_moves_warm_keywords">calore caldo tiepido temperatura Canvas copertina animata ferma</string>
 </resources>

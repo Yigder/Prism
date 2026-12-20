@@ -332,7 +332,7 @@ internal fun PlayerCoverRows() {
     ) { prefs.setCanvasKinds(covers = it, videos = kinds.videos) }
     SheetRow(
         tr(R.string.canvas), canvasWords(s, powerSave),
-        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_edge_cover", "canvas_brightness", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "canvas_moves_in_saver").any { ch(it) },
+        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_edge_cover", "canvas_brightness", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "canvas_moves_in_saver", "canvas_moves_warm").any { ch(it) },
     ) { CanvasOptions() }
 }
 
@@ -407,6 +407,10 @@ internal fun CanvasOptions() {
     if (canvasAnyMoves(s, spotifyShown)) SwitchRow(
         tr(R.string.canvas_moves_in_saver), c.movesInSaver, info = tr(R.string.canvas_moves_in_saver_info), changed = ch("canvas_moves_in_saver"),
     ) { prefs.setCanvasMovesInSaver(it) }
+    // #779, #786: and on a warm phone ("critical" still holds them).
+    if (canvasAnyMoves(s, spotifyShown)) SwitchRow(
+        tr(R.string.canvas_moves_warm), c.movesWarm, info = tr(R.string.canvas_moves_warm_info), changed = ch("canvas_moves_warm"),
+    ) { prefs.setCanvasMovesWarm(it) }
 }
 
 /** #550: anything Canvas shows can move (so "Move in battery saver" has something to do). */
@@ -838,6 +842,11 @@ val playerIndex: List<SettingEntry> by lazy {
             // 1.8.8.5 (#550).
             SettingEntry(
                 page, g.cover, tr(R.string.canvas_moves_in_saver), tr(R.string.canvas_moves_in_saver_keywords),
+                needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it, com.prism.music.data.spotify.SpotifySessionNow.on.value) },
+            ),
+            // #779.
+            SettingEntry(
+                page, g.cover, tr(R.string.canvas_moves_warm), tr(R.string.canvas_moves_warm_keywords),
                 needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it, com.prism.music.data.spotify.SpotifySessionNow.on.value) },
             ),
             // On it: one editor for what's on the player (found by each part's name too).

@@ -6298,4 +6298,7 @@
     <string name="video_cards_square">Parisukat</string>
     <string name="home_video_cards_info">Sa Malapad, buo ang larawan ng music video. Sa Parisukat, ang gitna lang ang kinukuha, kaya kasinlaki ito ng isang kanta.</string>
     <string name="home_video_cards_keywords">thumbnail parihaba parisukat card video cover home</string>
+    <string name="canvas_moves_warm">Patuloy na gumalaw kapag mainit-init ang phone</string>
+    <string name="canvas_moves_warm_info">Kapag naka-off, hindi gumagalaw ang Canvas at mga animated cover kapag uminit ang phone. Kapag naka-on, patuloy silang gumagalaw, na mas malakas sa baterya at lalong nagpapainit. Kapag sinabi ng Android na kritikal na ang init, palagi silang tumitigil.</string>
+    <string name="canvas_moves_warm_keywords">init mainit temperatura Canvas animated cover tigil</string>
 </resources>

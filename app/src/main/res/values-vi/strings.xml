@@ -6207,4 +6207,7 @@
     <string name="video_cards_square">Vuông</string>
     <string name="home_video_cards_info">Rộng hiển thị nguyên ảnh của video nhạc. Vuông cắt lấy phần giữa, nên chiếm chỗ bằng một bài hát.</string>
     <string name="home_video_cards_keywords">hình thu nhỏ chữ nhật vuông thẻ video ảnh bìa trang chủ</string>
+    <string name="canvas_moves_warm">Vẫn chuyển động khi điện thoại ấm</string>
+    <string name="canvas_moves_warm_info">Tắt: Canvas và ảnh bìa động đứng yên khi điện thoại nóng lên. Bật: chúng vẫn chuyển động, tốn pin hơn và sinh nhiệt nhiều hơn. Khi Android báo nhiệt độ ở mức nghiêm trọng, chúng luôn đứng yên.</string>
+    <string name="canvas_moves_warm_keywords">nhiệt nóng ấm nhiệt độ Canvas ảnh bìa động đứng yên</string>
 </resources>

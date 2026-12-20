@@ -47,8 +47,8 @@ class HomeSquareVideosTest {
 
     private val container = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
 
-    private val song = SongItem(Song(id = "aaaaaaaaaaa", title = "A song", artist = "An artist", thumbnail = null))
-    private val video = SongItem(Song(id = "bbbbbbbbbbb", title = "A music video", artist = "An artist", thumbnail = null, isVideo = true))
+    private val song = SongItem(Song(id = "aaaaaaaaaaa", title = "A song", thumbnail = null))
+    private val video = SongItem(Song(id = "bbbbbbbbbbb", title = "A music video", thumbnail = null, isVideo = true))
 
     @Test fun onlyAVideoIsWideAndOnlyWhenNotAskedSquare() {
         assertTrue(wideCard(video, square = false))

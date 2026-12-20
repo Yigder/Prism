@@ -6480,4 +6480,7 @@
     <string name="video_cards_square">Kwadratowe</string>
     <string name="home_video_cards_info">Szerokie pokazują obraz teledysku w całości. Kwadratowe przycinają go do środka, więc zajmuje tyle miejsca co utwór.</string>
     <string name="home_video_cards_keywords">miniatury prostokąt kwadrat karty wideo okładki główny</string>
+    <string name="canvas_moves_warm">Ruszaj, gdy telefon jest ciepły</string>
+    <string name="canvas_moves_warm_info">Wyłączone: Canvas i animowane okładki stoją w miejscu, gdy telefon się nagrzewa. Włączone: nadal się ruszają, co zużywa więcej baterii i wytwarza więcej ciepła. Gdy Android uzna temperaturę za krytyczną, zawsze stoją.</string>
+    <string name="canvas_moves_warm_keywords">ciepło gorący ciepły temperatura Canvas animowana okładka stoi</string>
 </resources>

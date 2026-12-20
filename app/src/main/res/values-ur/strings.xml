@@ -6298,4 +6298,7 @@
     <string name="video_cards_square">مربع</string>
     <string name="home_video_cards_info">چوڑے میں میوزک ویڈیو کی تصویر جیسی ہے ویسی دکھتی ہے۔ مربع میں درمیان کا حصہ کاٹا جاتا ہے، اس لیے یہ ایک گانے جتنی جگہ لیتا ہے۔</string>
     <string name="home_video_cards_keywords">تھمب نیل مستطیل مربع کارڈ ویڈیو کور ہوم</string>
+    <string name="canvas_moves_warm">فون گرم ہونے پر بھی حرکت جاری رکھیں</string>
+    <string name="canvas_moves_warm_info">بند ہو تو فون گرم ہونے پر Canvas اور اینیمیٹڈ کورز ساکت رہتے ہیں۔ آن ہو تو وہ حرکت کرتے رہتے ہیں، جس سے زیادہ بیٹری لگتی ہے اور زیادہ گرمی پیدا ہوتی ہے۔ جب Android گرمی کو نازک بتائے تو وہ ہمیشہ ساکت رہتے ہیں۔</string>
+    <string name="canvas_moves_warm_keywords">گرمی گرم درجہ حرارت Canvas اینیمیٹڈ کور ساکت</string>
 </resources>
