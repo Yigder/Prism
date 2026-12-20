@@ -151,6 +151,17 @@ class DesktopLiveTest {
             assertEquals("", r.await())
             assertEquals(picked, p.state.value.playing)
         }
+        // Nor is another queue started here meanwhile this one, whatever songs they share: heard or loading, it plays on.
+        for (loading in listOf(false, true)) {
+            val p = ByHand(PlayerState())
+            val r = scope.async { live(p, startMs = 300).takeOver(s, "Pixel") }
+            until("asked") { p.queues == 1 }
+            p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, buffering = true, playKey = 1, queueKey = 1)
+            delay(100)
+            p.state.value = PlayerState(queue = songs(2), index = 1, playing = true, buffering = loading, playKey = 2, queueKey = 2)
+            assertEquals("", r.await())
+            assertTrue(p.state.value.playing)
+        }
         // It never took over (every song of it filtered out, say): what played here before plays on.
         val p = ByHand(PlayerState(queue = songs(3), index = 0, playing = true))
         assertEquals("", live(p, startMs = 100).takeOver(s, "Pixel"))
