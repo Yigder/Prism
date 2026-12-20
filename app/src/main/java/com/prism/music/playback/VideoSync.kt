@@ -48,7 +48,20 @@ class VideoSync(
 ) {
     private val prefs = context.getSharedPreferences("video_sync", Context.MODE_PRIVATE)
     private val failed = ConcurrentHashMap.newKeySet<String>()
-    private val inFlight = ConcurrentHashMap<String, Deferred<Long?>>()
+    private val inFlight = ConcurrentHashMap<String, Measuring>()
+
+    /**
+     * A measure under way, and what each of the callers waiting on it says about going on ([lagMs]'s `whileWanted`): it
+     * stops once none of them wants it any more.
+     */
+    private class Measuring(val wanted: MutableList<() -> Boolean>) {
+        /** Set as it's made, inside [inFlight]'s computeIfAbsent, so no caller sees it unset. */
+        lateinit var result: Deferred<Long?>
+        fun stillWanted() = synchronized(wanted) { wanted.any { it() } }
+    }
+
+    /** A measure stopped because nobody wanted it any more ([Measuring]): not remembered, asked again another time. */
+    private class NoLongerWanted : java.io.IOException("no longer wanted")
     /** Duration of one fingerprint frame (hop / sample rate), ~10 ms. */
     @Volatile private var frameMs = 10.0
 
@@ -79,43 +92,54 @@ class VideoSync(
     /**
      * Measures (or recalls) the lag; null when the two can't be matched confidently.
      * One measurement per pair runs at a time, in [scope], so a caller giving up early doesn't cancel it.
+     * [whileWanted]: a measure made ahead of time goes on only while this holds (#845: while someone can see the player);
+     * once it doesn't for any caller waiting on it, nothing more is fetched and null comes back, not remembered.
      */
-    suspend fun lagMs(songId: String, videoId: String): Long? {
+    suspend fun lagMs(songId: String, videoId: String, whileWanted: () -> Boolean = { true }): Long? {
         cached(songId, videoId)?.let { return it }
         val k = key(songId, videoId)
         if (k in failed) return null
         // A pair that didn't line up is left alone for a week, not measured again on every launch.
         if (System.currentTimeMillis() - prefs.getLong("x:$k", 0L) < UNMATCHED_RETRY_MS) { failed += k; return null }
-        return inFlight.computeIfAbsent(k) {
-            scope.async {
-                val started = System.nanoTime()
-                AudioDiagnostics.log("background", "video sync of $songId → $videoId started")
-                try {
-                    val lag = measure(songId, videoId)
-                    // Only a real "these don't line up" is remembered; network errors can be retried.
-                    if (lag == null) { failed += k; prefs.edit().putLong("x:$k", System.currentTimeMillis()).apply() }
-                    else prefs.edit().putLong(k, lag).apply()
-                    lag
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.w(TAG, "sync $k failed", e)
-                    null
-                } finally {
-                    AudioDiagnostics.log("background", "video sync of $songId ended after ${(System.nanoTime() - started) / 1_000_000} ms")
-                    inFlight.remove(k)
-                }
-            }
-        }.await()
+        var made = false
+        val m = inFlight.computeIfAbsent(k) { Measuring(mutableListOf(whileWanted)).also { me -> me.result = measuring(k, songId, videoId, me); made = true } }
+        if (!made) synchronized(m.wanted) { m.wanted += whileWanted }
+        m.result.start()
+        return m.result.await()
     }
 
-    private suspend fun measure(songId: String, videoId: String): Long? = coroutineScope {
+    /** [m]'s measure, started by [lagMs] once it's in [inFlight]. */
+    private fun measuring(k: String, songId: String, videoId: String, m: Measuring): Deferred<Long?> =
+        scope.async(start = kotlinx.coroutines.CoroutineStart.LAZY) {
+            val started = System.nanoTime()
+            AudioDiagnostics.log("background", "video sync of $songId → $videoId started")
+            try {
+                val lag = measure(songId, videoId, m::stillWanted)
+                // Only a real "these don't line up" is remembered; network errors can be retried.
+                if (lag == null) { failed += k; prefs.edit().putLong("x:$k", System.currentTimeMillis()).apply() }
+                else prefs.edit().putLong(k, lag).apply()
+                lag
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: NoLongerWanted) {
+                AudioDiagnostics.log("background", "video sync of $songId → $videoId stopped: nobody can see the player")
+                null
+            } catch (e: Exception) {
+                Log.w(TAG, "sync $k failed", e)
+                null
+            } finally {
+                AudioDiagnostics.log("background", "video sync of $songId ended after ${(System.nanoTime() - started) / 1_000_000} ms")
+                inFlight.remove(k, m)
+            }
+        }
+
+    private suspend fun measure(songId: String, videoId: String, wanted: () -> Boolean = { true }): Long? = coroutineScope {
         val (songSec, videoSec) = withContext(analysis) {
             runCatching { streams.analysisAudio(songId).durationSec }.getOrDefault(0) to runCatching { streams.analysisAudio(videoId, video = true).durationSec }.getOrDefault(0)
         }
         val seconds = videoSeconds(songSec, videoSec)
-        val song = async(analysis) { fingerprintOf(songId, SONG_SECONDS) }
-        val video = async(analysis) { fingerprintOf(videoId, seconds, video = true) }
+        val song = async(analysis) { fingerprintOf(songId, SONG_SECONDS, wanted = wanted) }
+        val video = async(analysis) { fingerprintOf(videoId, seconds, video = true, wanted = wanted) }
         val s = song.await() ?: return@coroutineScope null
         val v = video.await() ?: return@coroutineScope null
         ensureActive()
@@ -141,7 +165,8 @@ class VideoSync(
         Thread({ android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND); r.run() }, "VideoSync")
     }.asCoroutineDispatcher()
 
-    private fun fingerprintOf(id: String, seconds: Int, video: Boolean = false): Array<FloatArray>? {
+    private fun fingerprintOf(id: String, seconds: Int, video: Boolean = false, wanted: () -> Boolean = { true }): Array<FloatArray>? {
+        if (!wanted()) throw NoLongerWanted()
         MixTempo.ease()
         val a = streams.analysisAudio(id, video)
         val want = if (a.durationSec > 0) (a.contentLength * (seconds + 5) / a.durationSec * 1.15).toLong() + 96_000 else 2_500_000
@@ -150,7 +175,17 @@ class VideoSync(
         try {
             http.newCall(Request.Builder().url(a.url).header("Range", "bytes=0-$end").build()).execute().use { r ->
                 if (!r.isSuccessful) return null
-                file.outputStream().use { out -> r.body.byteStream().copyTo(out) }
+                file.outputStream().use { out ->
+                    // Looked at every 64 KB: a measure no longer wanted stops fetching at once (#845).
+                    val input = r.body.byteStream()
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        if (!wanted()) throw NoLongerWanted()
+                    }
+                }
             }
             val pcm = decodePcm(file, seconds) ?: return null
             frameMs = (pcm.rate / 100) * 1000.0 / pcm.rate

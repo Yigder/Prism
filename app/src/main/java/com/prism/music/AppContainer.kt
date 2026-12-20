@@ -366,6 +366,16 @@ class AppContainer(val app: Application) {
     /** One of Prism's screens is showing (an activity is started); set by [PrismApp]. */
     val visible = MutableStateFlow(false)
 
+    /** This phone's full player is up in Prism's window ([MainActivity] says so); [playerInSight] adds whether it shows. */
+    val playerShown = MutableStateFlow(false)
+
+    /**
+     * #845 (A16, third reading): someone can see the player: Prism on screen (the screen is on) with its full player up.
+     * Canvas loops for the songs ahead and music videos' sync measures wait for it: with the player closed and the
+     * screen off they came to 38 MB an hour nobody saw. A download's loop ("Save with downloads") doesn't wait.
+     */
+    fun playerInSight(): Boolean = visible.value && playerShown.value
+
     /** Prism's own screen ([MainActivity]) was just opened: floating lyrics' Close ends there (not at the lock screen's player). */
     val prismOpened = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -1653,6 +1663,7 @@ class AppContainer(val app: Application) {
         com.prism.music.data.canvas.CanvasAhead(scope, object : com.prism.music.data.canvas.CanvasAhead.Facts {
             override fun settings() = settings.current
             override fun metered() = network.isOfflineMode() || app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
+            override fun inSight() = playerInSight()
             // The song's loop switched off (its animated cover's own switch is read in hasCover).
             override fun hidden(songId: String) = songId in canvas.hiddenLoops.value
             override fun saved(song: com.prism.music.data.model.Song) = canvas.isSaved(song)

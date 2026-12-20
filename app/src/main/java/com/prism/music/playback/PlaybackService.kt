@@ -467,6 +467,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch { c.settings.flow.map { it.audioDiagnostics }.distinctUntilChanged().collect { on -> AudioDiagnostics.setEnabled(on) { AudioDiagnostics.about(c) } } }
         // The buttons beside play follow Settings → Player → Buttons as soon as they're changed.
         scope.launch { c.settings.flow.map { it.sessionButtons }.distinctUntilChanged().drop(1).collect { updateButtons() } }
+        sightWatch()
         // The waveform progress bar picked: the playing song (and what's next) get their outlines now, not at the next song.
         scope.launch {
             c.settings.flow.map { it.scrubberStyle == com.prism.music.data.prefs.ScrubberStyle.WAVE }.distinctUntilChanged().drop(1).collect { on ->
@@ -2248,7 +2249,27 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Measured once the song is under way: a long video ("Alright" runs three minutes past its song) means
             // minutes of audio to fetch and analyse, which slowed the song's own start when it ran at once.
             withContext(Dispatchers.Main) { untilUnderWay(song.id) }
-            runCatching { c.videoSync.lagMs(song.id, videoId) }
+            // #845: and only while someone can see the player (a tap on Video needs it then); the player coming up
+            // asks again ([sightWatch]). With the player closed and the screen off, one ran for nearly five minutes.
+            if (!c.playerInSight()) { prefetched -= videoId; return@launch }
+            // Stopped part-way when the player goes out of sight; asked again when it's back.
+            val lag = runCatching { c.videoSync.lagMs(song.id, videoId) { c.playerInSight() } }.getOrNull()
+            if (lag == null && !c.playerInSight()) prefetched -= videoId
+        }
+    }
+
+    /**
+     * #845: the player coming into sight (the screen on and the full player up), what waited for it starts: the loops of
+     * the songs ahead and the playing song's music-video sync measure.
+     */
+    private fun sightWatch() {
+        scope.launch {
+            kotlinx.coroutines.flow.combine(c.visible, c.playerShown) { v, p -> v && p }.distinctUntilChanged().drop(1).collect { inSight ->
+                if (!inSight || !::player.isInitialized) return@collect
+                c.canvasAhead.ahead(upcoming(com.prism.music.data.canvas.CanvasAhead.AHEAD).mapNotNull { if (it.videoModeId == null) it.toSong() else null })
+                val song = player.currentMediaItem?.takeIf { it.videoModeId == null }?.toSong() ?: return@collect
+                c.queue.counterparts[song.id]?.let { prefetchVideo(song, it) }
+            }
         }
     }
 
