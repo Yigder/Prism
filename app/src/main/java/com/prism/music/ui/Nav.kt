@@ -117,6 +117,20 @@ internal fun normalizedRoute(route: String) = route.replace(EMPTY_QUERY, "").rep
 fun filledRoute(pattern: String, arg: (String) -> String?): String =
     normalizedRoute(ROUTE_ARGUMENT.replace(pattern) { m -> arg(m.groupValues[1])?.let(Uri::encode) ?: "" })
 
+/**
+ * A page's ← : goes back one page, and never past the start page. Two quick taps used to pop twice: the second pop
+ * took Home too, leaving only the mini player and the tabs (round 3, A16). So it pops only when the page showing has
+ * settled (RESUMED, not still on its way out) and there is a page to go back to. Android's own Back is not this.
+ */
+fun NavController.popBackOnce(): Boolean {
+    val here = currentBackStackEntry ?: return false
+    if (here.lifecycle.currentState != androidx.lifecycle.Lifecycle.State.RESUMED) return false
+    // The graph itself sits under the start page in the stack: it is not a page to go back to.
+    val before = previousBackStackEntry?.destination
+    if (before == null || before is androidx.navigation.NavGraph) return false
+    return popBackStack()
+}
+
 /** Everything a screen needs to move around the app. */
 class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val playMix: (PlaylistItem) -> Unit = {}) {
     /**
@@ -136,7 +150,7 @@ class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val 
         @Suppress("DEPRECATION")
         return filledRoute(pattern) { e.arguments?.get(it)?.toString() }
     }
-    fun back() = nav.popBackStack()
+    fun back() = nav.popBackOnce()
 
     private fun normalized(route: String) = normalizedRoute(route)
 
