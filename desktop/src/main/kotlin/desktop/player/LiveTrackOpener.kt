@@ -2,7 +2,7 @@ package desktop.player
 
 import com.prism.music.data.model.Song
 import com.prism.music.data.stream.LiveStreamException
-import java.io.IOException
+import java.io.EOFException
 
 /**
  * Live stations (B43): a 24/7 radio or a YouTube Music live stream has no file to read, only an HLS playlist that
@@ -36,13 +36,13 @@ class LiveTrackOpener(
      * A station on air never comes to its end: when FFmpeg says so, the connection broke off (its HLS reader tells the two
      * the same way). Said as the network trouble it is, so the player opens the station again, or waits for the network,
      * instead of going on to the next song. One that has really gone off the air fails to open and is skipped with the
-     * reason. Frames count on from [startMs], where the one before broke off.
+     * reason (no words of its own here: the player's are in every language). Frames count on from [startMs], where the one before broke off.
      */
     private class OnAir(private val dec: Decoder, startMs: Long) : Decoder by dec {
         private val before = startMs * dec.sampleRate / 1000
         @Volatile private var closed = false
         override fun read(): PcmChunk? {
-            val c = dec.read() ?: if (closed) return null else throw IOException("the station broke off")
+            val c = dec.read() ?: if (closed) return null else throw EOFException()
             return if (before == 0L) c else PcmChunk(c.data, c.frames, c.startFrame + before)
         }
         override fun close() { closed = true; dec.close() }
