@@ -175,7 +175,10 @@ class LockScreenActivity : ComponentActivity() {
     private fun mayShow(): Boolean {
         val b = c.settings.current.behavior
         if (!b.lockScreen && !pretendLocked) return false
-        if (!LockScreenRules.stays(b.lockScreenPaused, LockScreenGate.pausedSince, SystemClock.elapsedRealtime())) return false
+        val since = LockScreenGate.pausedSince
+        // In-app tests open it by hand, at times before the service has the song.
+        if (pretendLocked && since == LockScreenRules.NOTHING) return true
+        if (!LockScreenRules.stays(b.lockScreenPaused, since, SystemClock.elapsedRealtime())) return false
         return pretendLocked || !power.isInteractive || keyguard.isKeyguardLocked
     }
 
