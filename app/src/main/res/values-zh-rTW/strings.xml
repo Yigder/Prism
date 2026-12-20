@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">已從快速撥號中移除</string>
     <string name="speed_dial_is_full">快速撥號已滿。請先移除一個釘選項目再新增。</string>
     <string name="jump_to_the_end">跳到結尾</string>
+    <string name="setup_next">下一步</string>
+    <string name="setup_look_title">選擇外觀</string>
+    <string name="setup_look_hint">隨時可以在設定中更改。</string>
+    <string name="setup_as_prism_comes">Prism 預設外觀</string>
+    <string name="setup_music_title">帶上你的音樂</string>
 </resources>

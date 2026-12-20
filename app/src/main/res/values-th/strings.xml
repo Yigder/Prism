@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">นำออกจากเข้าถึงด่วนแล้ว</string>
     <string name="speed_dial_is_full">เข้าถึงด่วนเต็มแล้ว ลบรายการที่ปักหมุดออกเพื่อเพิ่มรายการใหม่</string>
     <string name="jump_to_the_end">ข้ามไปท้ายรายการ</string>
+    <string name="setup_next">ถัดไป</string>
+    <string name="setup_look_title">เลือกรูปลักษณ์</string>
+    <string name="setup_look_hint">คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า</string>
+    <string name="setup_as_prism_comes">แบบดั้งเดิมของ Prism</string>
+    <string name="setup_music_title">นำเพลงของคุณมา</string>
 </resources>

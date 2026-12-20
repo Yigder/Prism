@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">اسپیڈ ڈائل سے ہٹا دیا گیا</string>
     <string name="speed_dial_is_full">اسپیڈ ڈائل بھرا ہوا ہے۔ نیا شامل کرنے کے لیے کوئی پن ہٹائیں۔</string>
     <string name="jump_to_the_end">آخر پر جائیں</string>
+    <string name="setup_next">اگلا</string>
+    <string name="setup_look_title">ایک انداز چنیں</string>
+    <string name="setup_look_hint">آپ اسے کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔</string>
+    <string name="setup_as_prism_comes">جیسا Prism آتا ہے</string>
+    <string name="setup_music_title">اپنی موسیقی لائیں</string>
 </resources>

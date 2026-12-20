@@ -6447,4 +6447,9 @@
     <string name="removed_from_speed_dial">Eliminat din Apelare rapidă</string>
     <string name="speed_dial_is_full">Apelarea rapidă este plină. Elimină un element fixat pentru a adăuga altul.</string>
     <string name="jump_to_the_end">Mergi la sfârșit</string>
+    <string name="setup_next">Înainte</string>
+    <string name="setup_look_title">Alege un aspect</string>
+    <string name="setup_look_hint">Îl poți schimba oricând din Setări.</string>
+    <string name="setup_as_prism_comes">Cum vine Prism</string>
+    <string name="setup_music_title">Adu-ți muzica</string>
 </resources>

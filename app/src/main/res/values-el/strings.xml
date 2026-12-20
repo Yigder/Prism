@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Αφαιρέθηκε από τη Γρήγορη κλήση</string>
     <string name="speed_dial_is_full">Η Γρήγορη κλήση είναι γεμάτη. Αφαιρέστε μια καρφίτσα για να προσθέσετε άλλη.</string>
     <string name="jump_to_the_end">Μετάβαση στο τέλος</string>
+    <string name="setup_next">Επόμενο</string>
+    <string name="setup_look_title">Διαλέξτε εμφάνιση</string>
+    <string name="setup_look_hint">Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις.</string>
+    <string name="setup_as_prism_comes">Όπως έρχεται το Prism</string>
+    <string name="setup_music_title">Φέρτε τη μουσική σας</string>
 </resources>

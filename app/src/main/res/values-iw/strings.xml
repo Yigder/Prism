@@ -6447,4 +6447,9 @@
     <string name="removed_from_speed_dial">הוסר מחיוג מהיר</string>
     <string name="speed_dial_is_full">החיוג המהיר מלא. יש להסיר פריט נעוץ כדי להוסיף אחר.</string>
     <string name="jump_to_the_end">קפיצה לסוף</string>
+    <string name="setup_next">הבא</string>
+    <string name="setup_look_title">בחירת מראה</string>
+    <string name="setup_look_hint">אפשר לשנות אותו בכל זמן בהגדרות.</string>
+    <string name="setup_as_prism_comes">כמו ש-Prism מגיעה</string>
+    <string name="setup_music_title">להביא את המוזיקה שלך</string>
 </resources>

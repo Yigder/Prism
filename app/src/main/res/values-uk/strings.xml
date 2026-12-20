@@ -6538,4 +6538,9 @@
     <string name="removed_from_speed_dial">Прибрано зі Швидкого набору</string>
     <string name="speed_dial_is_full">Швидкий набір заповнений. Приберіть закріплену плитку, щоб додати іншу.</string>
     <string name="jump_to_the_end">Перейти в кінець</string>
+    <string name="setup_next">Далі</string>
+    <string name="setup_look_title">Виберіть вигляд</string>
+    <string name="setup_look_hint">Його можна будь-коли змінити в налаштуваннях.</string>
+    <string name="setup_as_prism_comes">Стандартний вигляд Prism</string>
+    <string name="setup_music_title">Перенесіть свою музику</string>
 </resources>

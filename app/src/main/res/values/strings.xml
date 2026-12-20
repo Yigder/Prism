@@ -6434,4 +6434,9 @@
     <string name="removed_from_speed_dial">Removed from Speed dial</string>
     <string name="speed_dial_is_full">Speed dial is full. Remove a pin to add another.</string>
     <string name="jump_to_the_end">Jump to the end</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_look_title">Pick a look</string>
+    <string name="setup_look_hint">You can change it any time in Settings.</string>
+    <string name="setup_as_prism_comes">As Prism comes</string>
+    <string name="setup_music_title">Bring your music</string>
 </resources>

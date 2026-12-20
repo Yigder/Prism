@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import com.prism.music.ui.screens.firstRunPages
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -195,6 +196,13 @@ open class MainActivity : ComponentActivity() {
         // Not asked here any more (a prompt before the welcome screen, with no reason given): the tour or the first
         // download asks, through this.
         if (c.returningUser == null) c.returningUser = c.settings.current.let { it.onboarded || it.isLoggedIn }
+        // 1.9.1: a new install is set up first. Asked before First steps notes that Prism was opened.
+        if (c.setUpDue == null) c.setUpDue = com.prism.music.data.FirstRunSetup.due(this, c.settings.current, c.returningUser == true)
+        // In the store before First steps notes the opening (once ever, a few ms): killed in between, the next start
+        // would find Prism opened and no set-up under way, and show the old welcome.
+        if (c.setUpDue == true && c.settings.current.behavior.setupStep == 0 && !c.settings.current.onboarded) {
+            kotlinx.coroutines.runBlocking { c.settings.keepSetupStep(com.prism.music.data.FirstRunSetup.LANGUAGE) }
+        }
         // 1.8.8: a new install is given First steps (once), never the history pager.
         com.prism.music.ui.tour.FirstSteps.load(this, c.returningUser == true)
         c.notificationPrompt = { if (Build.VERSION.SDK_INT >= 33) runOnUiThread { notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) } }
@@ -555,6 +563,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             backStack?.arguments?.getBoolean("onboarding") == true
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD && route != Routes.DISCORD_LOGIN &&
             route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME && !onboardingPicker &&
+            // 1.9.1: the set-up, and the import page it opens before Prism is set up.
+            route != Routes.SETUP && !(route == Routes.IMPORT && !settings.onboarded && !settings.isLoggedIn) &&
             // 1.9.0: the swipe feed fills the screen (its cards play; the mini player would be the paused main one).
             route != Routes.FEED
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
@@ -578,7 +588,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Decided once: the tab Prism opens on is the root every other tab sits on, and the welcome
         // screen is a real destination, so signing in from it navigates inside a graph that already exists.
         val root = remember { (settings.startTab.takeIf { it in settings.navTabs } ?: settings.navTabs.first()).tab().route }
-        val start = remember { if (!settings.onboarded && !settings.isLoggedIn) Routes.WELCOME else root }
+        val start = remember { com.prism.music.data.FirstRunSetup.start(settings, c.setUpDue == true, root) }
         val goRoot: () -> Unit = {
             navController.navigate(root) {
                 popUpTo(navController.graph.id) { inclusive = true }
@@ -707,37 +717,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         predictivePopEnterTransition = { slides.popEnter ?: if (fadeMs == 0) EnterTransition.None else fadeIn(tween(fadeMs)) },
                         predictivePopExitTransition = { slides.popExit ?: if (fadeMs == 0) ExitTransition.None else fadeOut(tween(fadeMs)) },
                     ) {
-                        composable(Routes.WELCOME) {
-                            WelcomeScreen(
-                                onSignIn = { navController.navigate(Routes.LOGIN) },
-                                // A Prism Account (on this phone), then a few artists, so the mixes and Release Radar have
-                                // something to start from.
-                                onAccount = { navController.navigate(Routes.ACCOUNT + "?onboarding=true") },
-                                onSkip = { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") },
-                            )
-                        }
-                        composable(
-                            Routes.ACCOUNT + "?onboarding={onboarding}",
-                            listOf(navArgument("onboarding") { type = NavType.BoolType; defaultValue = false }),
-                        ) {
-                            val onboarding = it.arguments?.getBoolean("onboarding") == true
-                            ScreenBackdrop(BackdropScreen.SETTINGS) {
-                                com.prism.music.ui.screens.PrismAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                                    if (onboarding) navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") else navController.popBackStack()
-                                }
-                            }
-                        }
-                        composable(
-                            Routes.PICK_ARTISTS + "?onboarding={onboarding}",
-                            listOf(navArgument("onboarding") { type = NavType.BoolType; defaultValue = false }),
-                        ) {
-                            val onboarding = it.arguments?.getBoolean("onboarding") == true
-                            ScreenBackdrop(BackdropScreen.HOME) {
-                                com.prism.music.ui.screens.PickArtistsScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                                    if (onboarding) { c.settings.setOnboarded(true); goRoot() } else navController.popBackStack()
-                                }
-                            }
-                        }
+                        // Welcome or the set-up, a Prism Account and the artist picker.
+                        firstRunPages(navController, bottomPadding, goRoot)
                         composable(Routes.NEW_RELEASES) { ScreenBackdrop(BackdropScreen.HOME) { com.prism.music.ui.screens.NewReleasesScreen(bottomPadding) } }
                         composable(Routes.EXCLUSIONS) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.screens.ExclusionsScreen(bottomPadding) } }
                         // 1.8.1: Bring your history, and its "Needs a look".

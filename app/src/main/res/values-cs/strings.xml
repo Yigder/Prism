@@ -6538,4 +6538,9 @@
     <string name="removed_from_speed_dial">Odebráno z Rychlé volby</string>
     <string name="speed_dial_is_full">Rychlá volba je plná. Odeberte připnutou položku a přidejte další.</string>
     <string name="jump_to_the_end">Přejít na konec</string>
+    <string name="setup_next">Další</string>
+    <string name="setup_look_title">Vyberte si vzhled</string>
+    <string name="setup_look_hint">Kdykoli ho můžete změnit v Nastavení.</string>
+    <string name="setup_as_prism_comes">Výchozí vzhled Prism</string>
+    <string name="setup_music_title">Přeneste si hudbu</string>
 </resources>

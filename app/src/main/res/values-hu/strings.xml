@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Eltávolítva a Gyorstárcsázóból</string>
     <string name="speed_dial_is_full">A Gyorstárcsázó megtelt. Távolíts el egy kitűzést új hozzáadásához.</string>
     <string name="jump_to_the_end">Ugrás a végére</string>
+    <string name="setup_next">Tovább</string>
+    <string name="setup_look_title">Válassz kinézetet</string>
+    <string name="setup_look_hint">Bármikor megváltoztathatod a Beállításokban.</string>
+    <string name="setup_as_prism_comes">Ahogy a Prism érkezik</string>
+    <string name="setup_music_title">Hozd el a zenédet</string>
 </resources>

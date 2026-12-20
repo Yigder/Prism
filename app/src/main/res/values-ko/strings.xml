@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">스피드 다이얼에서 삭제됨</string>
     <string name="speed_dial_is_full">스피드 다이얼이 가득 찼습니다. 다른 항목을 추가하려면 고정된 항목을 삭제하세요.</string>
     <string name="jump_to_the_end">끝으로 이동</string>
+    <string name="setup_next">다음</string>
+    <string name="setup_look_title">룩 고르기</string>
+    <string name="setup_look_hint">설정에서 언제든지 바꿀 수 있어요.</string>
+    <string name="setup_as_prism_comes">Prism 기본 모습</string>
+    <string name="setup_music_title">내 음악 가져오기</string>
 </resources>

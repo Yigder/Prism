@@ -6720,4 +6720,9 @@
     <string name="removed_from_speed_dial">تمت الإزالة من الطلب السريع</string>
     <string name="speed_dial_is_full">الطلب السريع ممتلئ. أزل عنصرًا مثبتًا لإضافة آخر.</string>
     <string name="jump_to_the_end">الانتقال إلى النهاية</string>
+    <string name="setup_next">التالي</string>
+    <string name="setup_look_title">اختر مظهرًا</string>
+    <string name="setup_look_hint">يمكنك تغييره في أي وقت من الإعدادات.</string>
+    <string name="setup_as_prism_comes">كما يأتي Prism</string>
+    <string name="setup_music_title">أحضر موسيقاك</string>
 </resources>

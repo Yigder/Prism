@@ -6447,4 +6447,9 @@
     <string name="removed_from_speed_dial">Retiré de l’Accès rapide</string>
     <string name="speed_dial_is_full">L’Accès rapide est plein. Retirez un élément épinglé pour en ajouter un autre.</string>
     <string name="jump_to_the_end">Aller à la fin</string>
+    <string name="setup_next">Suivant</string>
+    <string name="setup_look_title">Choisissez un style</string>
+    <string name="setup_look_hint">Vous pouvez le changer à tout moment dans les Paramètres.</string>
+    <string name="setup_as_prism_comes">Prism tel quel</string>
+    <string name="setup_music_title">Apportez votre musique</string>
 </resources>

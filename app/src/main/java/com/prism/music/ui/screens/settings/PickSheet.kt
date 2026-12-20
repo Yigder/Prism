@@ -353,22 +353,28 @@ internal fun <T> PickList(
             items(shown.size) { i ->
                 val o = shown[i]
                 val on = o == selected
-                val second = detail(o)
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = if (second != null) 64.dp else 56.dp)
-                        .testTag(SettingsTags.SHEET_OPTION).semantics { role = Role.RadioButton; this.selected = on }
-                        .clickable { pick(o) }.padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(label(o), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
-                        if (second != null) Text(second, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface.copy(alpha = 0.7f))
-                    }
-                    if (on) Icon(PrismIcons.Check, tr(R.string.picked), Modifier.size(20.dp), tint = scheme.onSurface)
-                }
+                PickListOption(label(o), detail(o), on, SettingsTags.SHEET_OPTION) { pick(o) }
             }
             item { Spacer(Modifier.height(16.dp)) }
         }
+    }
+}
+
+/** One option of a list of words: [label], an optional second line ([second]), ticked when it is the pick. */
+@Composable
+internal fun PickListOption(label: String, second: String?, on: Boolean, tag: String, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = if (second != null) 64.dp else 56.dp)
+            .testTag(tag).semantics { role = Role.RadioButton; this.selected = on }
+            .clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(label, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
+            if (second != null) Text(second, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface.copy(alpha = 0.7f))
+        }
+        if (on) Icon(PrismIcons.Check, tr(R.string.picked), Modifier.size(20.dp), tint = scheme.onSurface)
     }
 }
 

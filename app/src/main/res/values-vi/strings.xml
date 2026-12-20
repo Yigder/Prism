@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">Đã xóa khỏi Quay số nhanh</string>
     <string name="speed_dial_is_full">Quay số nhanh đã đầy. Hãy gỡ một mục đã ghim để thêm mục khác.</string>
     <string name="jump_to_the_end">Đi tới cuối danh sách</string>
+    <string name="setup_next">Tiếp</string>
+    <string name="setup_look_title">Chọn một giao diện</string>
+    <string name="setup_look_hint">Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="setup_as_prism_comes">Mặc định của Prism</string>
+    <string name="setup_music_title">Mang nhạc của bạn theo</string>
 </resources>

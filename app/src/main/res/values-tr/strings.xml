@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Hızlı erişimden kaldırıldı</string>
     <string name="speed_dial_is_full">Hızlı erişim dolu. Başka bir öğe eklemek için bir sabitlemeyi kaldırın.</string>
     <string name="jump_to_the_end">Sona git</string>
+    <string name="setup_next">İleri</string>
+    <string name="setup_look_title">Bir görünüm seçin</string>
+    <string name="setup_look_hint">Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="setup_as_prism_comes">Prism\'in kendi hâli</string>
+    <string name="setup_music_title">Müziğinizi getirin</string>
 </resources>

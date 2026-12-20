@@ -6447,4 +6447,9 @@
     <string name="removed_from_speed_dial">Rimosso dalla Selezione rapida</string>
     <string name="speed_dial_is_full">La Selezione rapida è piena. Rimuovi un elemento fissato per aggiungerne un altro.</string>
     <string name="jump_to_the_end">Vai alla fine</string>
+    <string name="setup_next">Avanti</string>
+    <string name="setup_look_title">Scegli un look</string>
+    <string name="setup_look_hint">Puoi cambiarlo quando vuoi nelle Impostazioni.</string>
+    <string name="setup_as_prism_comes">Prism così com\'è</string>
+    <string name="setup_music_title">Porta la tua musica</string>
 </resources>

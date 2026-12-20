@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Verwijderd uit Snelkiezen</string>
     <string name="speed_dial_is_full">Snelkiezen is vol. Verwijder een vastgezet item om een ander toe te voegen.</string>
     <string name="jump_to_the_end">Naar het einde</string>
+    <string name="setup_next">Volgende</string>
+    <string name="setup_look_title">Kies een look</string>
+    <string name="setup_look_hint">Je kunt dit altijd wijzigen in Instellingen.</string>
+    <string name="setup_as_prism_comes">Zoals Prism komt</string>
+    <string name="setup_music_title">Neem je muziek mee</string>
 </resources>

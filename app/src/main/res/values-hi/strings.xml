@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">स्पीड डायल से हटाया गया</string>
     <string name="speed_dial_is_full">स्पीड डायल भरा हुआ है। दूसरा जोड़ने के लिए कोई पिन हटाएं।</string>
     <string name="jump_to_the_end">अंत पर जाएं</string>
+    <string name="setup_next">आगे</string>
+    <string name="setup_look_title">एक लुक चुनें</string>
+    <string name="setup_look_hint">आप इसे कभी भी सेटिंग में बदल सकते हैं।</string>
+    <string name="setup_as_prism_comes">जैसा Prism आता है</string>
+    <string name="setup_music_title">अपना संगीत लाएँ</string>
 </resources>

@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Aus Schnellwahl entfernt</string>
     <string name="speed_dial_is_full">Die Schnellwahl ist voll. Entferne einen Pin, um einen weiteren hinzuzufügen.</string>
     <string name="jump_to_the_end">Ans Ende springen</string>
+    <string name="setup_next">Weiter</string>
+    <string name="setup_look_title">Wähle einen Look</string>
+    <string name="setup_look_hint">Du kannst ihn jederzeit in den Einstellungen ändern.</string>
+    <string name="setup_as_prism_comes">Wie Prism kommt</string>
+    <string name="setup_music_title">Bring deine Musik mit</string>
 </resources>

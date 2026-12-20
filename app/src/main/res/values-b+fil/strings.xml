@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">Inalis sa Speed dial</string>
     <string name="speed_dial_is_full">Puno na ang Speed dial. Mag-alis ng pin para makapagdagdag ng iba.</string>
     <string name="jump_to_the_end">Pumunta sa dulo</string>
+    <string name="setup_next">Susunod</string>
+    <string name="setup_look_title">Pumili ng itsura</string>
+    <string name="setup_look_hint">Puwede mo itong palitan anumang oras sa Mga Setting.</string>
+    <string name="setup_as_prism_comes">Gaya ng default ng Prism</string>
+    <string name="setup_music_title">Dalhin ang musika mo</string>
 </resources>

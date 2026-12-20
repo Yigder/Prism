@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">スピード ダイヤルから削除しました</string>
     <string name="speed_dial_is_full">スピード ダイヤルがいっぱいです。追加するにはピン留めを1つ削除してください。</string>
     <string name="jump_to_the_end">最後へ移動</string>
+    <string name="setup_next">次へ</string>
+    <string name="setup_look_title">ルックを選ぶ</string>
+    <string name="setup_look_hint">設定でいつでも変更できます。</string>
+    <string name="setup_as_prism_comes">Prism の標準</string>
+    <string name="setup_music_title">音楽を持ってくる</string>
 </resources>

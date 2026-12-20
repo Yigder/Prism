@@ -6447,4 +6447,9 @@
     <string name="removed_from_speed_dial">Removido da Marcação rápida</string>
     <string name="speed_dial_is_full">A Marcação rápida está cheia. Remova um item fixado para adicionar outro.</string>
     <string name="jump_to_the_end">Ir para o fim</string>
+    <string name="setup_next">Seguinte</string>
+    <string name="setup_look_title">Escolha um visual</string>
+    <string name="setup_look_hint">Pode mudá-lo a qualquer momento nas Definições.</string>
+    <string name="setup_as_prism_comes">Tal como o Prism vem</string>
+    <string name="setup_music_title">Traga a sua música</string>
 </resources>

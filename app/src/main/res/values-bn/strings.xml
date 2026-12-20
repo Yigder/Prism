@@ -6356,4 +6356,9 @@
     <string name="removed_from_speed_dial">স্পিড ডায়াল থেকে সরানো হয়েছে</string>
     <string name="speed_dial_is_full">স্পিড ডায়াল পূর্ণ। আরেকটি যোগ করতে একটি পিন সরান।</string>
     <string name="jump_to_the_end">শেষে যান</string>
+    <string name="setup_next">পরবর্তী</string>
+    <string name="setup_look_title">একটি লুক বেছে নিন</string>
+    <string name="setup_look_hint">সেটিংসে গিয়ে যে কোনো সময় এটি বদলাতে পারবেন।</string>
+    <string name="setup_as_prism_comes">Prism যেমন আসে</string>
+    <string name="setup_music_title">আপনার গান নিয়ে আসুন</string>
 </resources>

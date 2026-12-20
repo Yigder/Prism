@@ -6265,4 +6265,9 @@
     <string name="removed_from_speed_dial">Dihapus dari Panggilan cepat</string>
     <string name="speed_dial_is_full">Panggilan cepat penuh. Hapus satu pin untuk menambahkan yang lain.</string>
     <string name="jump_to_the_end">Lompat ke akhir</string>
+    <string name="setup_next">Berikutnya</string>
+    <string name="setup_look_title">Pilih tampilan</string>
+    <string name="setup_look_hint">Anda bisa mengubahnya kapan saja di Setelan.</string>
+    <string name="setup_as_prism_comes">Bawaan Prism</string>
+    <string name="setup_music_title">Bawa musik Anda</string>
 </resources>

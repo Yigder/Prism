@@ -6538,4 +6538,9 @@
     <string name="removed_from_speed_dial">Usunięto z Szybkiego wybierania</string>
     <string name="speed_dial_is_full">Szybkie wybieranie jest pełne. Usuń przypięty element, aby dodać kolejny.</string>
     <string name="jump_to_the_end">Przejdź na koniec</string>
+    <string name="setup_next">Dalej</string>
+    <string name="setup_look_title">Wybierz wygląd</string>
+    <string name="setup_look_hint">Możesz go zmienić w każdej chwili w Ustawieniach.</string>
+    <string name="setup_as_prism_comes">Domyślny wygląd Prism</string>
+    <string name="setup_music_title">Przenieś swoją muzykę</string>
 </resources>
