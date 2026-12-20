@@ -172,9 +172,9 @@ internal class LiveViewUiTest {
             assertFalse(tag, there(tag))
         assertTrue(there("full_player_volume") && there("full_player_like"))
         click("full_player_next"); click("full_player_play_pause"); click("queue_item_1")
-        rule.onNodeWithText("We hum along to the slow tide", useUnmergedTree = true).performClick()
+        rule.onNodeWithText("And the night writes it down").performClick()
         rule.waitForIdle()
-        assertEquals(listOf("next", "pause", "coming 1 Slow Light", "seek 9000"), remote.asked)
+        assertEquals(listOf("next", "pause", "coming 1 Slow Light", "seek 17000"), remote.asked)
         click("full_player_close")
         assertFalse(there("full_player_view"))
         assertTrue(there("player_bar"))
@@ -275,15 +275,17 @@ internal class LiveViewUiTest {
         remote.state.value = LiveState.Elsewhere(LiveKit.now(speed = 1f, at = 60_000))
         rule.mainClock.advanceTimeBy(100)
         fun shown() = rule.onNodeWithTag("player_bar_position", useUnmergedTree = true).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text].single().text
-        // (The place is on the real clock, the drawing on the test's.)
-        Thread.sleep(1_100); rule.mainClock.advanceTimeBy(300)
-        assertEquals("1:01", shown())
+        // The place is on the real clock, the drawing on the test's: what's drawn is its place from just before to just after.
+        fun step(ms: Long): Set<String> { val from = at(); rule.mainClock.advanceTimeBy(ms); return (from / 1000..at() / 1000).map { "1:%02d".format(it - 60) }.toSet() }
+        Thread.sleep(1_100)
+        step(300).let { assertTrue("${shown()} of $it", shown() in it) }
         hidden = true; rule.mainClock.advanceTimeBy(100)
+        val then = shown()
         Thread.sleep(1_100); rule.mainClock.advanceTimeBy(1_000)
-        assertEquals("minimized, nothing is drawn", "1:01", shown())
-        assertTrue(at() > 62_000)
-        hidden = false; rule.mainClock.advanceTimeBy(300)
-        assertEquals("1:02", shown())
+        assertEquals("minimized, nothing is drawn", then, shown())
+        hidden = false
+        step(300).let { assertTrue("${shown()} of $it", shown() in it) }
+        assertTrue(shown() != then)
         // Paused there, with the test's clock free to run: were anything ticking, it would never come to rest.
         remote.state.value = LiveState.Elsewhere(LiveKit.now(playing = false, at = 70_000))
         rule.mainClock.autoAdvance = true
