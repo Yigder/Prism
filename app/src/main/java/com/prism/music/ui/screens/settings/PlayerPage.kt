@@ -208,7 +208,7 @@ internal fun PlayerLayoutRows() {
     ) { ButtonsPillSample(it, s.player.buttons) }
     val video = VideoControls.toMerged(s.view.videoControlsHide to s.view.videoButtonsHide)
     PickCardsRow(
-        tr(R.string.settings_player_controls_over_videos), VideoControls.choices(video), video, { it.label },
+        tr(R.string.settings_player_controls_over_videos), VideoControls.entries.toList(), video, { it.label },
         info = words(tr(R.string.while_a_music_video_plays_the), tr(R.string.buttons_on_videos_wait_for_a_tap_info)), changed = ch("video_controls_hide"),
         exampleScale = 1f,
         onPick = { v -> v.toStored().let { (controls, buttons) -> prefs.setVideoControlsHide(controls); prefs.setVideoButtonsHide(buttons) } },

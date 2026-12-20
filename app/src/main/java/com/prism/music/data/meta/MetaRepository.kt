@@ -179,6 +179,40 @@ class MetaRepository(
     private val dao: MetaDao,
     private val lastFmKey: String = com.prism.music.BuildConfig.LASTFM_API_KEY,
 ) {
+    /** #823: a playlist page's genres, as far as they're worked out ([done]: the songs seen through to the end). */
+    class PageGenres {
+        val genres = HashMap<String, String>()
+        val extra = HashMap<String, List<String>>()
+        val extrasChecked = HashSet<String>()
+        val done = HashSet<String>()
+    }
+
+    /** The last [KEPT_PAGES] pages looked at, while Prism runs; the lookups themselves are stored in the database. */
+    private val pages = object : LinkedHashMap<String, PageGenres>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, PageGenres>?) = size > KEPT_PAGES
+    }
+
+    fun pageGenres(id: String): PageGenres = synchronized(pages) { pages.getOrPut(id) { PageGenres() } }
+
+    /** Of [songs], those there's nothing more to ask about: a genre is stored, and iTunes answered for the artist. Not a guess, nor a lookup that failed. */
+    suspend fun settled(songs: List<Song>): Set<String> = withContext(Dispatchers.IO) {
+        val known = cachedGenres(songs).keys
+        val asked = answered(songs, ::itunesSongsKey)
+        songs.filter { it.id in known && (it.primaryArtist.isBlank() || it.primaryArtist in asked) }.mapTo(HashSet()) { it.id }
+    }
+
+    /** Of [songs], those whose artist's further genres were looked up with an answer ([artistExtraGenres]). */
+    suspend fun extrasSettled(songs: List<Song>): Set<String> = withContext(Dispatchers.IO) {
+        val asked = answered(songs, ::extrasKey)
+        songs.filter { it.primaryArtist.isBlank() || it.primaryArtist in asked }.mapTo(HashSet()) { it.id }
+    }
+
+    private suspend fun answered(songs: List<Song>, key: (String) -> String): Set<String> {
+        val artists = songs.map { it.primaryArtist }.filter { it.isNotBlank() }.distinct()
+        val stored = artists.map(key).chunked(500).flatMap { dao.genres(it) }.mapTo(HashSet()) { it.key }
+        return artists.filterTo(HashSet()) { key(it) in stored }
+    }
+
     /** Diagnostics hook (tests print it). */
     var trace: ((String) -> Unit)? = null
     /** Deezer allows ~50 requests per 5 s; iTunes only ~20 a minute, so it's a last resort. */
@@ -357,6 +391,7 @@ class MetaRepository(
 
     companion object {
         private const val LASTFM_PRO_KEY = "lastfm:pro_required"
+        private const val KEPT_PAGES = 12
     }
 
     /**
@@ -628,6 +663,7 @@ class MetaRepository(
         if (artists.isNotEmpty() && found.get() < artists.size / 2) return@withContext false
         // Older guesses (Deezer's by song, the first artist cache) go; iTunes' answers are kept.
         dao.clearGenresBefore(started)
+        synchronized(pages) { pages.clear() }
         true
     }
 
@@ -654,12 +690,13 @@ class MetaRepository(
     /**
      * Sorts every song into a category, reporting results in batches. Artists
      * are looked up once each (several at a time); anything still unknown at
-     * the end takes the collection's most common category.
+     * the end takes the collection's most common category ([around]: the genres of its other songs, worked out before).
      */
     suspend fun resolveGenres(
         songs: List<Song>,
         related: (suspend (Song) -> List<String>)? = null,
         refineInline: Boolean = true,
+        around: Collection<String> = emptyList(),
         onBatch: (Map<String, String>) -> Unit,
     ) = onIo(onBatch) { emit ->
         val known = cachedGenres(songs).toMutableMap()
@@ -687,7 +724,7 @@ class MetaRepository(
         results.close()
         val missing = songs.filter { it.id !in known }
         if (missing.isNotEmpty()) {
-            val fallback = known.values.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: "Pop"
+            val fallback = (known.values + around).groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: "Pop"
             emit(missing.associate { it.id to fallback })
         }
         if (!refineInline) return@onIo

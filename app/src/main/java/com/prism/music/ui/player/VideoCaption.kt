@@ -8,7 +8,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.semantics
@@ -105,12 +105,20 @@ internal fun VideoCaptionBody(
                 val shown = displayedLyricLine(line, null, false, extra, settings.lyrics.translateOnly)
                 Column(
                     Modifier.fillMaxWidth()
-                        // The TV's soft scrim: dark at the foot, fading to nothing above the words.
-                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.62f))))
+                        // A soft scrim behind the words, fading to nothing above them and again under them: over a
+                        // full-bleed video the picture goes on below the caption, where a shade that stopped dark drew
+                        // a line across it (#854).
+                        .drawWithCache {
+                            val dark = Color.Black.copy(alpha = 0.62f)
+                            val from = (CAPTION_FADE.toPx() / size.height).coerceIn(0f, 1f)
+                            val to = ((size.height - bottom.toPx()) / size.height).coerceIn(from, 1f)
+                            val shade = Brush.verticalGradient(0f to Color.Transparent, from to dark, to to dark, 1f to Color.Transparent)
+                            onDrawBehind { drawRect(shade) }
+                        }
                         // Only the words open the lyrics: the strip under them (over the video's buttons) stays theirs.
                         .padding(bottom = bottom)
                         .clickable(onClick = onOpenLyrics)
-                        .padding(start = 16.dp, end = 16.dp, top = 28.dp)
+                        .padding(start = 16.dp, end = 16.dp, top = CAPTION_FADE)
                         .semantics { testTag = TAG_VIDEO_CAPTION },
                 ) {
                     if (shown.line.isWordSynced || !look.plainWhenLineTimed) {
@@ -130,6 +138,9 @@ internal fun VideoCaptionBody(
 }
 
 private const val CAPTION_ROWS = 2
+
+/** The room above the words, over which the shade comes in. */
+private val CAPTION_FADE = 28.dp
 
 /** The line being sung at [ms]: the last one that has begun (-1 before the first). */
 internal fun captionIndexAt(lines: List<LyricLine>, ms: Long): Int {
