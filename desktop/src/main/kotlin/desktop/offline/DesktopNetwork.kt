@@ -2,17 +2,20 @@ package desktop.offline
 
 import com.prism.music.data.OfflineMode
 import com.prism.music.data.OfflineModeException
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.Socket
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * "Am I online" on a computer (B24), in place of the phone's NetworkState (Android's validated network): a network card
@@ -69,9 +72,8 @@ class DesktopNetwork(
                 val seen = wake.value
                 if (forced || _offlineMode.value) {
                     _online.value = false
-                    while (isActive && (forced || _offlineMode.value)) {
-                        delay(50)
-                    }
+                    if (forced) awaitCancellation()
+                    _offlineMode.first { !it }
                     // Waking from Offline mode: probe immediately on the next pass.
                     offlineWait = offlineEveryMs
                     continue
@@ -81,13 +83,12 @@ class DesktopNetwork(
                 _online.value = !_offlineMode.value && ok
                 val wait = if (_online.value) onlineEveryMs.also { offlineWait = offlineEveryMs }
                     else offlineWait.also { offlineWait = minOf(offlineWait * 2, offlineMaxMs) }
-                val end = System.currentTimeMillis() + wait
-                // Asked to look again: not before minGapMs after the last look, so a burst of failures is one look.
-                while (isActive) {
-                    if (_offlineMode.value) { _online.value = false; break }
-                    val now = System.currentTimeMillis()
-                    if (now >= end || (wake.value != seen && now >= lookedAt + minGapMs)) break
-                    delay(50)
+                // Asleep till then, or till asked to look again: not before minGapMs after the last look, so a burst of
+                // failures is one look. Offline mode ends either wait. (It used to wake 20 times a second to see.)
+                withTimeoutOrNull(wait) {
+                    combine(wake, _offlineMode) { w, off -> off || w != seen }.first { it }
+                    val early = lookedAt + minGapMs - System.currentTimeMillis()
+                    if (early > 0) withTimeoutOrNull(early) { _offlineMode.first { it } }
                 }
             }
         }

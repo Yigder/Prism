@@ -210,6 +210,8 @@ class DesktopDownloads(
 
     /** Offline mode turned on or off: holds queued/running downloads without failing them, then resumes when off. */
     fun holdOffline(on: Boolean) {
+        // (Told at every start too: nothing was held then, and failed downloads wait for the network as always.)
+        if (!on && !offlineHold) return
         offlineHold = on
         if (on) {
             running.values.forEach { it.set(true) }

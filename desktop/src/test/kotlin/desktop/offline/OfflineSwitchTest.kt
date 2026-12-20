@@ -341,6 +341,32 @@ class OfflineSwitchTest {
         }
     }
 
+    /** Every start says the switch is off: that isn't it being turned off, so failed downloads aren't all tried again. */
+    @Test
+    fun aStartWithTheSwitchOffRetriesNothing() {
+        val song = Song("ytNoRetry1", "Failed Song", listOf(ArtistRef("Artist", null)), durationSec = 180)
+        val asked = AtomicInteger()
+        val src = SongSource { _, _ -> asked.incrementAndGet(); throw java.net.UnknownHostException("made-up.example") }
+        val dl = DesktopDownloads(tmp.newFolder("no-retry"), FileFetcher(StreamHttp().http, src), scope)
+        try {
+            dl.download(song)
+            val deadline = System.currentTimeMillis() + 5_000
+            while (dl.stateOf(song.id) != DownloadState.FAILED && System.currentTimeMillis() < deadline) Thread.sleep(10)
+            assertEquals(DownloadState.FAILED, dl.stateOf(song.id))
+            assertTrue(dl.awaitIdle(3_000))
+            val before = asked.get()
+            dl.holdOffline(false)
+            assertTrue(dl.awaitIdle(3_000))
+            assertEquals("nothing was held", before, asked.get())
+            // Turned on and off again, it is.
+            dl.holdOffline(true); dl.holdOffline(false)
+            while (asked.get() == before && System.currentTimeMillis() < deadline + 5_000) Thread.sleep(10)
+            assertTrue("tried again", asked.get() > before)
+        } finally {
+            dl.close()
+        }
+    }
+
     @Test
     fun offlineModeMessageNamesOfflineModeOnOpenerAndMusicSource() = runBlocking {
         val song = Song("ytMsg1", "Missing Song", listOf(ArtistRef("Artist", null)), durationSec = 180)
