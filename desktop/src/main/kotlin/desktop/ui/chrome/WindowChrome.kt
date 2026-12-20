@@ -98,6 +98,10 @@ import desktop.ui.components.desktopFocusRing
 import desktop.ui.signin.SignInIcons
 import desktop.ui.components.formatTimeMs
 import desktop.ui.state.Route
+import desktop.ui.live.AwayView
+import desktop.ui.live.LiveLine
+import desktop.ui.live.PlayHereButton
+import desktop.ui.live.rememberAwayPosition
 import desktop.ui.theme.PrismDesktopTheme
 import desktop.ui.theme.PrismIcons
 import desktop.ui.tour.desktopTourAnchor
@@ -732,6 +736,10 @@ fun BottomPlayerBar(
     modifier: Modifier = Modifier,
     /** The bar's ⋯ with the sleep timer, and the time left while one runs; null hides them. */
     sleep: desktop.ui.player.SleepTimerActions? = null,
+    /** The phone's song has the bar (desktop.ui.live): [state] and every button are its, with "Play here" at the end. */
+    away: AwayView? = null,
+    /** A line over the bar, in its own room ("(Phone) is playing too"). */
+    above: (@Composable () -> Unit)? = null,
 ) {
     val s = PrismDesktopTheme.settings
     val colors = PrismDesktopTheme.colors
@@ -744,7 +752,8 @@ fun BottomPlayerBar(
         s.navBarFill, if (joined) s.view.navBarTint else NavBarTint.USUAL, colors.material.surfaceContainerHigh, colors.material.primary, dark,
     )
     val frameFill = if (ownFill.isSpecified) ownFill else colors.playerBarBg
-    val progress = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs.toFloat()).coerceIn(0f, 1f) else 0f
+    val awayAt = away?.let { rememberAwayPosition(it.player) }
+    val position: () -> Long = { awayAt?.value ?: state.positionMs }
     val cover = LocalArtworkColor.current
     val brush = barProgressBrush(s.view.miniProgressColor, colors.spectrum, colors.material.onSurface, colors.material.primary, cover, dark)
     val tintAlpha = barTintAlpha(s.view.miniFillStrength, dark)
@@ -759,7 +768,10 @@ fun BottomPlayerBar(
         )
         if (s.miniProgress == MiniProgress.FILL) Box(
             Modifier.matchParentSize()
-                .drawBehind { if (progress > 0f) drawRect(brush, size = Size(size.width * progress, size.height), alpha = tintAlpha) }
+                .drawBehind {
+                    val progress = played(position(), duration)
+                    if (progress > 0f) drawRect(brush, size = Size(size.width * progress, size.height), alpha = tintAlpha)
+                }
                 .pointerInput(duration) {
                     detectTapGestures { o -> if (size.width > 0) seekTo(o.x / size.width) }
                 }
@@ -780,6 +792,7 @@ fun BottomPlayerBar(
         onToggleLike = onToggleLike, onToggleShuffle = onToggleShuffle, onPrevious = onPrevious, onTogglePlay = onTogglePlay,
         onNext = onNext, onCycleRepeat = onCycleRepeat, seekTo = seekTo, onVolumeChange = onVolumeChange, onToggleMute = onToggleMute,
         onOpenLyrics = onOpenLyrics, onOpenQueue = onOpenQueue, onOpenFullPlayer = onOpenFullPlayer, sleep = sleep,
+        position = position, away = away,
     )
 
     when (style) {
@@ -787,6 +800,7 @@ fun BottomPlayerBar(
             val row: @Composable () -> Unit = {
                 // Joined, the sidebar runs into the bar: the hairline is the page's own edge (joinedPageCorner).
                 if (!joined) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.playerBarBorder))
+                above?.invoke()
                 Box(Modifier.fillMaxWidth().height(spacing.playerBarHeight)) {
                     layers()
                     BarRow(parts, Modifier.fillMaxSize().padding(horizontal = 18.dp))
@@ -802,11 +816,12 @@ fun BottomPlayerBar(
         MiniPlayerStyle.SLIM, MiniPlayerStyle.PILL -> {
             val pill = style == MiniPlayerStyle.PILL
             val shape = if (pill) RoundedCornerShape(50) else RoundedCornerShape(PrismDesktopTheme.shapes.r(16.dp))
-            Box(
+            Column(
                 modifier.fillMaxWidth().then(if (joined) Modifier.background(frameFill) else Modifier)
                     .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp),
-                contentAlignment = Alignment.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                above?.let { Box(Modifier.padding(bottom = 6.dp)) { it() } }
                 GlassSurface(
                     Modifier.then(if (pill) Modifier.widthIn(max = 1040.dp) else Modifier).fillMaxWidth()
                         .height(barHeight(style, spacing.playerBarHeight)).testTag("player_bar"),
@@ -846,7 +861,24 @@ private class BarParts(
     val onOpenQueue: () -> Unit,
     val onOpenFullPlayer: () -> Unit,
     val sleep: desktop.ui.player.SleepTimerActions? = null,
+    val position: () -> Long,
+    val away: AwayView? = null,
 )
+
+/** How far into the song, 0 to 1. */
+private fun played(positionMs: Long, durationMs: Long): Float =
+    if (durationMs > 0) (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f) else 0f
+
+/** The time played and the line: on their own, so that the phone's moving place draws only them again. */
+@Composable
+private fun BarTime(position: () -> Long, style: androidx.compose.ui.text.TextStyle) {
+    Text(formatTimeMs(position()), style = style, color = PrismDesktopTheme.colors.searchPlaceholder, modifier = Modifier.testTag("player_bar_position"))
+}
+
+@Composable
+private fun BarLine(p: BarParts, modifier: Modifier) {
+    InteractiveBar(fraction = played(p.position(), p.state.durationMs), onChange = p.seekTo, fillBrush = p.brush, modifier = modifier.testTag("player_bar_seek"))
+}
 
 @Composable
 private fun BarRow(p: BarParts, modifier: Modifier) {
@@ -856,11 +888,13 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
     val song = state.current
     val card = p.style == MiniPlayerStyle.CARD
     val pill = p.style == MiniPlayerStyle.PILL
-    val progress = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs.toFloat()).coerceIn(0f, 1f) else 0f
+    val away = p.away
+    val lengthKnown = away == null || away.player.lengthKnown
 
     androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
     val narrow = maxWidth < 760.dp
     val veryNarrow = maxWidth < 580.dp
+    val roomy = maxWidth >= 900.dp
     Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
         // Left: what's playing.
         Row(
@@ -890,7 +924,8 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
                 )
                 // Slim keeps one line where the song names no artist (the phone's Slim).
                 val artist = song?.artistText ?: tr(R.string.d_pick_a_song_to_play)
-                if (p.style != MiniPlayerStyle.SLIM || artist.isNotBlank()) Text(
+                if (away != null) LiveLine(tr(R.string.playing_on, away.player.device), MaterialTheme.typography.bodySmall, colors.material.onSurfaceVariant)
+                else if (p.style != MiniPlayerStyle.SLIM || artist.isNotBlank()) Text(
                     text = artist,
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.material.onSurfaceVariant,
@@ -900,7 +935,7 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
                 )
             }
             val likeDesc = if (p.liked) tr(R.string.unlike) else tr(R.string.widget_like)
-            Box(
+            if (away == null || away.player.canLike) Box(
                 modifier = Modifier.size(32.dp).clip(shapes.pill)
                     .desktopFocusRing(shapes.pill)
                     .accessibleButtonSemantics(likeDesc)
@@ -919,7 +954,7 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
         // Center: the buttons, with the progress under them (Card) or beside them (Slim, Pill).
         val transport: @Composable () -> Unit = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else if (card) 18.dp else 12.dp)) {
-                TransportIconButton(
+                if (away == null) TransportIconButton(
                     icon = if (state.smartShuffle) com.prism.music.ui.theme.PrismIcons.named("SmartShuffle") else ChromeIcons.Shuffle, description = tr(R.string.shuffle),
                     tint = if (state.shuffle) colors.material.primary else colors.navText, onClick = p.onToggleShuffle, tag = "player_bar_shuffle",
                 )
@@ -930,7 +965,7 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
                 if (p.showNext) TransportIconButton(
                     icon = ChromeIcons.Next, description = tr(R.string.widget_next), tint = colors.navText, onClick = p.onNext, tag = "player_bar_next",
                 )
-                Box(contentAlignment = Alignment.Center) {
+                if (away == null) Box(contentAlignment = Alignment.Center) {
                     TransportIconButton(
                         icon = ChromeIcons.Repeat,
                         description = tr(R.string.d_repeat_state, state.repeat.name.lowercase()),
@@ -952,11 +987,10 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
                 m, verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = if (line) Arrangement.spacedBy(10.dp) else Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
             ) {
-                Text(formatTimeMs(state.positionMs), style = timeStyle, color = colors.searchPlaceholder, modifier = Modifier.testTag("player_bar_position"))
-                if (line) {
-                    InteractiveBar(fraction = progress, onChange = p.seekTo, fillBrush = p.brush, modifier = Modifier.weight(1f).testTag("player_bar_seek"))
-                } else Text("/", style = timeStyle, color = colors.searchPlaceholder)
-                Text(formatTimeMs(state.durationMs), style = timeStyle, color = colors.searchPlaceholder, modifier = Modifier.testTag("player_bar_duration"))
+                BarTime(p.position, timeStyle)
+                if (line) BarLine(p, Modifier.weight(1f))
+                else if (lengthKnown) Text("/", style = timeStyle, color = colors.searchPlaceholder)
+                if (lengthKnown) Text(formatTimeMs(state.durationMs), style = timeStyle, color = colors.searchPlaceholder, modifier = Modifier.testTag("player_bar_duration"))
             }
         }
         val showsTime = p.progressStyle != MiniProgress.NONE
@@ -983,24 +1017,27 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
         // Right: lyrics, queue, volume; the ⋯ (with the sleep timer's time left beside it while one runs).
         val menuRoom = if (p.sleep == null) 0.dp else if (desktop.ui.player.SleepTimer.isSet(state)) 120.dp else 38.dp
         Row(
-            modifier = if (narrow) Modifier.padding(start = 4.dp) else Modifier.width((if (card) 280.dp else 250.dp) + menuRoom),
+            modifier = if (narrow) Modifier.padding(start = 4.dp) else if (away != null) Modifier.widthIn(min = if (card) 280.dp else 250.dp)
+            else Modifier.width((if (card) 280.dp else 250.dp) + menuRoom),
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (!veryNarrow) {
+            // (With the phone's song, "Play here" comes first where there's little room.)
+            if (if (away == null) !veryNarrow else roomy) {
                 BarPillChip(tr(R.string.lyrics), p.lyricsActive, p.onOpenLyrics, "player_bar_lyrics")
                 Spacer(Modifier.width(if (narrow) 4.dp else 8.dp))
                 BarPillChip(tr(R.string.queue), p.queueActive, p.onOpenQueue, "player_bar_queue")
                 Spacer(Modifier.width(if (narrow) 6.dp else 12.dp))
             }
-            TransportIconButton(
+            val hasVolume = away == null || away.player.hasVolume
+            if (hasVolume) TransportIconButton(
                 icon = if (state.volume <= 0.001f) ChromeIcons.VolumeOff else ChromeIcons.VolumeUp,
                 description = if (state.volume <= 0.001f) tr(R.string.unmute) else tr(R.string.mute),
                 tint = colors.navText,
                 onClick = p.onToggleMute,
                 tag = "player_bar_mute",
             )
-            if (!narrow) {
+            if (!narrow && hasVolume) {
                 Spacer(Modifier.width(6.dp))
                 InteractiveBar(
                     fraction = state.volume,
@@ -1013,6 +1050,9 @@ private fun BarRow(p: BarParts, modifier: Modifier) {
                 Spacer(Modifier.width(if (narrow) 4.dp else 8.dp))
                 desktop.ui.player.PlayerBarMenu(state, p.sleep, colors.navText)
             }
+            if (away != null) PlayHereButton(
+                away.moving, colors.playButtonBg, colors.playButtonIcon, Modifier.padding(start = if (narrow) 6.dp else 12.dp).widthIn(max = 220.dp), away.onPlayHere,
+            )
         }
     }
     }

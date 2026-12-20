@@ -471,4 +471,5 @@
     <string name="d_sync_mark_failed">Đã đăng nhập trên %1$s nhưng không lưu được ghép nối để đồng bộ. Hãy quét lại mã QR của nó.</string>
     <string name="d_sync_firewall">Windows có thể hỏi liệu Prism có được dùng mạng của bạn không. Hãy chọn Cho phép. Wi-Fi ở nhà của bạn nên được đặt là Riêng tư trong cài đặt Windows.</string>
     <string name="d_override_offline_mode_info">Chặn mọi yêu cầu internet để Prism chỉ dùng nhạc, lời bài hát và ảnh bìa đã có trên máy tính này. Truyền phát, đồng bộ và Nghe cùng nhau trong mạng gia đình vẫn hoạt động.</string>
+    <string name="d_live_view_info">Khi nhạc đang phát trên thiết bị bạn đã ghép nối để đồng bộ, thanh phát ở đây sẽ hiện bài hát đó. Bạn có thể điều khiển từ đây, hoặc nhấp “Phát ở đây” để nghe tiếp trên máy tính này. Tính năng hoạt động khi cả hai thiết bị cùng Wi-Fi và đang mở Prism, và phải được bật trên cả hai. Khi tắt, không có gì được gửi đi.</string>
 </resources>

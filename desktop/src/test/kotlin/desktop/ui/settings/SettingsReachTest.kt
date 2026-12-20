@@ -59,8 +59,6 @@ class SettingsReachTest {
         "app_volume" to "a level, not a setting: the player bar's volume slider",
         "queue_locked" to "the queue's state: its lock button",
         "library_folders_last" to "folders first or last: Library's sort menu",
-        // 1.9.1 (I379): stored with the live view's link; its row comes with its screens, and takes this line out.
-        "live_view" to "the live view's switch: its row is made with its screens (1.9.1's build week)",
     )
 
     // ------------------------------------------------------------------ Reading the code

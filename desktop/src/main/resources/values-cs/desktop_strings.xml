@@ -474,4 +474,5 @@
     <string name="d_sync_mark_failed">Přihlášeno na %1$s, ale párování pro synchronizaci se nepodařilo uložit. Naskenujte jeho QR kód znovu.</string>
     <string name="d_sync_firewall">Windows se může zeptat, zda Prism smí používat vaši síť. Zvolte Povolit. Vaše domácí Wi-Fi by měla být v nastavení Windows nastavena jako Soukromá síť.</string>
     <string name="d_override_offline_mode_info">Zastaví všechny požadavky na internet, takže Prism používá jen hudbu, texty a obaly uložené v tomto počítači. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
+    <string name="d_live_view_info">Když hraje hudba na zařízení spárovaném pro synchronizaci, lišta přehrávače tady ukazuje tu skladbu. Můžeš ji odsud ovládat, nebo klikni na Hrát tady a poslouchej dál na tomto počítači. Funguje to, když jsou obě zařízení na stejné Wi-Fi a mají otevřený Prism, a zapnuté to musí být na obou. Dokud je to vypnuté, nic se neposílá.</string>
 </resources>

@@ -471,4 +471,5 @@
     <string name="d_sync_mark_failed">Sudah login di %1$s, tetapi sambungan sinkronisasi tidak bisa disimpan. Pindai kode QR-nya lagi.</string>
     <string name="d_sync_firewall">Windows mungkin menanyakan apakah Prism boleh menggunakan jaringan Anda. Pilih Izinkan akses. Wi-Fi rumah Anda sebaiknya diatur ke Jaringan pribadi di pengaturan Windows.</string>
     <string name="d_override_offline_mode_info">Menghentikan semua permintaan internet agar Prism hanya memakai musik, lirik, dan sampul yang sudah ada di komputer ini. Cast, sinkronisasi, dan Dengar Bersama di jaringan rumah tetap berjalan.</string>
+    <string name="d_live_view_info">Saat musik diputar di perangkat yang kamu sambungkan untuk sinkronisasi, bilah pemutar di sini menampilkan lagu itu. Kamu bisa mengontrolnya dari sini, atau klik Putar di sini untuk lanjut mendengarkan di komputer ini. Ini berfungsi selama kedua perangkat ada di Wi-Fi yang sama dengan Prism terbuka, dan harus aktif di keduanya. Tidak ada yang dikirim selama nonaktif.</string>
 </resources>

@@ -473,4 +473,5 @@
     <string name="d_sync_mark_failed">Conectat pe %1$s, dar asocierea pentru sincronizare nu a putut fi salvată. Scanează din nou codul lui QR.</string>
     <string name="d_sync_firewall">Windows te poate întreba dacă Prism poate folosi rețeaua ta. Alege Se permite. Wi-Fi-ul de acasă ar trebui setat ca Privată în setările Windows.</string>
     <string name="d_override_offline_mode_info">Oprește toate cererile pe internet, astfel încât Prism folosește doar muzica, versurile și coperțile deja aflate pe acest computer. Redarea pe alte dispozitive, sincronizarea și Ascultarea împreună în rețeaua locală funcționează în continuare.</string>
+    <string name="d_live_view_info">Cât timp se redă muzică pe un dispozitiv asociat pentru sincronizare, bara playerului de aici arată acea melodie. O poți controla de aici sau fă clic pe „Redă aici” ca să asculți mai departe pe acest computer. Funcționează cât timp ambele dispozitive sunt pe același Wi-Fi cu Prism deschis și trebuie activat pe amândouă. Cât e dezactivat, nu se trimite nimic.</string>
 </resources>

@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -35,6 +36,7 @@ import desktop.data.YouTubeMusicSource
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.drop
@@ -642,15 +644,24 @@ fun main(args: Array<String>) {
                 snapshotFlow { (mainVisible && !windowState.isMinimized) || miniPlayerOpen }.collect { connect?.shown?.value = it }
             }
             val playerState by player.state.collectAsState()
+            // "Playing on your other device" (desktop.ui.live): null with its switch off, when nothing follows the phone.
+            val liveRemote by remember(connect) { connect?.live ?: MutableStateFlow(null) }.collectAsState()
+            val songShifts = remember(dataDir) { android.content.FilePrefsContext.shared(File(dataDir, "prefs")).getSharedPreferences(desktop.sync.DesktopSync.LYRIC_OFFSETS, 0) }
+            val live = desktop.ui.live.rememberLiveScreens(
+                liveRemote.takeIf { appSettings.behavior.liveView }, player.state, remember(connect) { connect?.shown ?: MutableStateFlow(false) },
+            ) { id -> runCatching { songShifts.getLong(id, 0L) }.getOrDefault(0L) }
+            val liveKeys by rememberUpdatedState(live)
+            // The phone's player while its song has the bar: the mini player and the accent go by it too.
+            val away = live?.takeIf { it.bar }?.away
             // The playing cover's color, for an accent that follows the artwork (and the light "From the cover").
-            val artworkColor = desktop.ui.theme.rememberArtworkColor(playerState.current, appSettings, imageLoader)
+            val artworkColor = desktop.ui.theme.rememberArtworkColor(away?.song ?: playerState.current, appSettings, imageLoader)
             val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
             val dark = desktop.ui.theme.isDesktopDark(appSettings, systemDark)
             val miniPositionFile = remember(dataDir) { File(dataDir, "window-state.properties") }
 
             // Windows' media flyout, lock screen and media keys (no-op elsewhere or if Windows says no).
             DisposableEffect(player) {
-                val media = WindowsMedia.start(player)
+                val media = WindowsMedia.start(player) { liveKeys?.mediaButton(it) == true }
                 onDispose { media?.close() }
             }
             // Checks: `-Dprism.autoplay="query"` plays the first song search finds, as a click on it would.
@@ -858,6 +869,7 @@ fun main(args: Array<String>) {
                                 blends = blends,
                                 tourStore = tourStore,
                                 whatsNewRequests = whatsNewRequests,
+                                live = live,
                                 settingsContent = { page, onPage ->
                                     desktop.ui.settings.SettingsScreen(
                                         prefs = settingsRepo,
@@ -904,16 +916,18 @@ fun main(args: Array<String>) {
 
                     if (miniPlayerOpen) {
                         MiniPlayerWindow(
-                            state = playerState,
-                            liked = currentLiked,
+                            state = away?.state ?: playerState,
+                            liked = if (away != null) away.song.id in likedIds else currentLiked,
                             positionFile = miniPositionFile,
-                            onPrevious = { player.previous() },
-                            onTogglePlay = { player.togglePlay() },
-                            onNext = { player.next() },
-                            onToggleLike = ::toggleCurrentLikeFromChrome,
+                            onPrevious = { away?.previous() ?: player.previous() },
+                            onTogglePlay = { away?.togglePlay() ?: player.togglePlay() },
+                            onNext = { away?.next() ?: player.next() },
+                            onToggleLike = { if (away != null) appScope.launch { likeActions.toggleLike(away.song) } else toggleCurrentLikeFromChrome() },
                             onClose = { miniPlayerOpen = false },
-                            lyricsLoader = lyricsLoader,
-                            positionNow = { player.positionNow() },
+                            lyricsLoader = remember(away, lyricsLoader) { away?.lyrics(lyricsLoader) ?: lyricsLoader },
+                            positionNow = { away?.position() ?: player.positionNow() },
+                            away = away,
+                            message = live?.message,
                             onOpenPlayer = {
                                 mainVisible = true
                                 bringToFront?.invoke()

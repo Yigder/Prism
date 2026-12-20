@@ -471,4 +471,5 @@
     <string name="d_sync_mark_failed">已在 %1$s 上登录，但无法保存同步配对。请再次扫描它的二维码。</string>
     <string name="d_sync_firewall">Windows 可能会询问 Prism 能否使用你的网络。请选择“允许”。你家里的 Wi-Fi 应在 Windows 设置中设为“专用网络”。</string>
     <string name="d_override_offline_mode_info">停止所有联网请求，仅使用这台电脑上已有的音乐、歌词和封面。家庭网络中的投屏、同步和一起听仍可正常使用。</string>
+    <string name="d_live_view_info">当音乐在你为同步而配对的设备上播放时，这里的播放栏会显示那首歌。你可以在这里控制它，或点击“在这里播放”，在这台电脑上接着听。两台设备连接同一 Wi-Fi 且都打开 Prism 时才有效，两边都需开启此项。关闭时不会发送任何内容。</string>
 </resources>

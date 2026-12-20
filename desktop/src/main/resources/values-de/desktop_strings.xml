@@ -472,4 +472,5 @@
     <string name="d_sync_mark_failed">Auf %1$s angemeldet, aber die Kopplung zum Synchronisieren konnte nicht gespeichert werden. Scanne seinen QR-Code noch mal.</string>
     <string name="d_sync_firewall">Windows fragt eventuell, ob Prism dein Netzwerk nutzen darf. Wähle Zulassen. Dein WLAN zu Hause sollte in den Windows-Einstellungen auf Privates Netzwerk stehen.</string>
     <string name="d_override_offline_mode_info">Stoppt alle Internetanfragen, sodass Prism nur Musik, Liedtexte und Cover nutzt, die bereits auf diesem Computer sind. Casting, Sync und Gemeinsam hören im Heimnetz funktionieren weiter.</string>
+    <string name="d_live_view_info">Während auf einem zum Synchronisieren gekoppelten Gerät Musik läuft, zeigt die Player-Leiste hier diesen Song. Du kannst ihn von hier aus steuern oder auf „Hier abspielen“ klicken, um auf diesem Computer weiterzuhören. Das geht, solange beide Geräte im selben WLAN sind und Prism offen ist, und es muss auf beiden eingeschaltet sein. Solange es aus ist, wird nichts gesendet.</string>
 </resources>
