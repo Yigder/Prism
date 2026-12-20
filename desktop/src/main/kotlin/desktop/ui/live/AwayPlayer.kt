@@ -195,10 +195,9 @@ internal fun rememberAwayPosition(away: AwayPlayer): State<Long> {
     val pos = remember(away) { mutableLongStateOf(away.position()) }
     val clock = away.clock
     val runs = away.moves && !LocalHiddenByPlayer.current()
-    LaunchedEffect(away, clock, runs) {
-        pos.longValue = away.position()
-        while (runs) { delay(TICK_MS); pos.longValue = away.position() }
-    }
+    // A new song, a seek, or back on screen: its place is right from the first frame.
+    remember(away, clock, runs) { pos.longValue = away.position() }
+    if (runs) LaunchedEffect(away, clock) { while (true) { delay(TICK_MS); pos.longValue = away.position() } }
     return pos
 }
 
