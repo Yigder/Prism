@@ -224,6 +224,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var netJob: Job? = null
     /** Songs that failed on this network: their stream block is lifted when the phone moves to another one. */
     private val failedHere = FailedOnThisNetwork()
+    /** #845: a song's refused link is forgotten as it comes, also while the song is read ahead, and only so often. */
+    private val refusedLinks = RefusedLinks { id, code, count ->
+        AudioDiagnostics.log("stream", "$id's link was refused ($code) as it loaded, $count of ${RefusedLinks.MAX}" + if (count < RefusedLinks.MAX) ": asking for another" else ": no more tries for now")
+        if (!id.startsWith(Song.RSS_PREFIX)) c.streams.invalidate(c.soundFrom[id] ?: id, refused = code == 403)
+        AudioDiagnostics.session.reResolve()
+    }
     /** When each music video last got its streams asked for afresh after an error ([videoRetryAllowed]). */
     private val videoRetriedAt = HashMap<String, Long>()
     private var saveJob: Job? = null
@@ -333,6 +339,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // C27: offline past the grace, a stream that can't be had is reported at once (not after 3 s of retries);
                     // a moment's loss (a handover, a flap) still gets Media3's retries.
                     offline = { c.network.offlineForMs() >= com.prism.music.data.NetworkState.OFFLINE_GRACE_MS },
+                    refusals = refusedLinks,
                 )
             )
             .setAudioAttributes(
@@ -506,6 +513,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 val ids = failedHere.take(listOf(next)).filterNot { it.startsWith(Song.LOCAL_PREFIX) || it.startsWith(Song.RSS_PREFIX) }
                 ids.forEach { c.streams.invalidate(it) }
                 c.streams.anotherNetwork()
+                refusedLinks.clear()
                 AudioDiagnostics.log("network", "another network: ${ids.size} songs' streams asked for afresh (${ids.take(5).joinToString()})")
             }
         }
@@ -1460,6 +1468,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // playing song's failure, which would then have its music video looked up and be retried for what isn't its fault.
         // On to the song it's about, whose failure this then is.
         val failedSong = generateSequence(error as Throwable) { it.cause }.filterIsInstance<com.prism.music.data.stream.SongStreamException>().firstOrNull()?.songId
+            ?: refusedLinks.songOf(error)
         val nextItem = player.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET }?.let { player.getMediaItemAt(it) }
         if (readAheadFailed(failedSong, setOfNotNull(id, player.currentMediaItem?.videoModeId), setOfNotNull(nextItem?.mediaId, nextItem?.videoModeId))) {
             AudioDiagnostics.log("song", "$failedSong couldn't be had as $id ends (${(error.cause ?: error).message?.take(80)}): on to it")
@@ -1699,11 +1708,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             return
         }
-        if (attempts < 3 && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
+        if (attempts < 3 && !refusedLinks.spent(id) && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
             retries[id] = attempts + 1
             // #514: a 5xx after the stream's own quick retries: looked up again another way first (and played on from here).
-            c.streams.invalidate(id, refused = httpCode == 403, unavailable = com.prism.music.data.stream.serverBusy(httpCode))
-            AudioDiagnostics.session.reResolve()
+            // A refusal was told as it came (#845): told twice, the resolver would skip a way.
+            if (refusedLinks.songOf(error) == null) {
+                c.streams.invalidate(id, refused = httpCode == 403, unavailable = com.prism.music.data.stream.serverBusy(httpCode))
+                AudioDiagnostics.session.reResolve()
+            }
             val pos = player.currentPosition
             player.prepare()
             player.seekTo(pos)
@@ -1728,6 +1740,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (video != null && !fits) AudioDiagnostics.log("song", "$id isn't available here; its music video $video runs ${videoSec}s, not ${song.durationSec}s: not played in its place")
                 if (video == null || !fits) { failAndSkip(error); return@launch }
                 c.soundFrom[id] = video
+                refusedLinks.forgive(id)
                 val here = unavailableHere(error)
                 AudioDiagnostics.log("song", "$id ${if (here) "isn't available here" else "won't play (${(error.cause ?: error).message})"}: playing its music video $video's sound")
                 c.player.reportError(tr(R.string.so_its_music_video_s_sound, song.title, if (here) tr(R.string.isn_t_available_where_you_are) else tr(R.string.wouldn_t_play)))
@@ -2255,9 +2268,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             ?.takeIf { it.isNotBlank() && !it.startsWith(Song.LOCAL_PREFIX) && !it.startsWith(Song.RSS_PREFIX) && !c.downloads.isDownloaded(it) }
         scope.launch(Dispatchers.IO) {
             c.warmUp(next, cellular = c.settings.current.preloadCellular)
-            afterNext?.let { c.streams.prefetch(it) }
+            // A song whole on the phone plays from there: no link is looked up for it (#845).
+            afterNext?.takeIf { !c.availableOffline(it) }?.let { c.streams.prefetch(it) }
             // A live stream coming up is lined up as one, so it starts without a failed attempt first.
-            if (runCatching { c.streams.isLive(next) }.getOrDefault(false)) withContext(Dispatchers.Main) {
+            if (!c.availableOffline(next) && runCatching { c.streams.isLive(next) }.getOrDefault(false)) withContext(Dispatchers.Main) {
                 val at = (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == next && it != player.currentMediaItemIndex }
                 val song = at?.let { player.getMediaItemAt(it).toSong() }
                 if (at != null && song != null && !song.isLive) {

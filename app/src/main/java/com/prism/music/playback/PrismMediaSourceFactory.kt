@@ -37,12 +37,19 @@ class PrismMediaSourceFactory(
      * try, not after Media3's three retries (0 + 1 + 2 s), so Prism moves on to a song on the phone at once.
      */
     private val offline: () -> Boolean = { false },
+    /** #845: told of each refused link of a song as it loads, also ahead of its turn, and how often one is tried. */
+    private val refusals: RefusedLinks? = null,
 ) : MediaSource.Factory {
     private val extractors = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
-    private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = false, FailFastOffline(DefaultLoadErrorHandlingPolicy(), offline)))
+    private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(audioPolicy(DefaultLoadErrorHandlingPolicy()))
     private val video = ProgressiveMediaSource.Factory(videoDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = true, FailFastOffline(DefaultLoadErrorHandlingPolicy(), offline)))
     private val local = localDsf?.let { ProgressiveMediaSource.Factory(it, extractors) }
     private val live = liveDsf?.let { HlsMediaSource.Factory(it).setPlaylistParserFactory(BestLiveAudioParserFactory()) }
+
+    private fun audioPolicy(base: LoadErrorHandlingPolicy): LoadErrorHandlingPolicy {
+        val noted = NoteVideoLegFailures(picture = false, FailFastOffline(base, offline))
+        return refusals?.let { RenewRefusedLinks(noted, it) } ?: noted
+    }
 
     override fun setDrmSessionManagerProvider(drmSessionManagerProvider: DrmSessionManagerProvider): MediaSource.Factory {
         audio.setDrmSessionManagerProvider(drmSessionManagerProvider)
@@ -53,7 +60,7 @@ class PrismMediaSourceFactory(
     }
 
     override fun setLoadErrorHandlingPolicy(loadErrorHandlingPolicy: LoadErrorHandlingPolicy): MediaSource.Factory {
-        audio.setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = false, FailFastOffline(loadErrorHandlingPolicy, offline)))
+        audio.setLoadErrorHandlingPolicy(audioPolicy(loadErrorHandlingPolicy))
         local?.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
         video.setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = true, FailFastOffline(loadErrorHandlingPolicy, offline)))
         live?.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
