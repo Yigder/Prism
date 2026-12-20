@@ -6,14 +6,24 @@ internal const val LIBRARY_SEARCH_FROM = 8
 /**
  * Whether what's typed is in these names, for filtering a Library tab as you type (#357): every word, anywhere, in any
  * order, without minding capitals or accents ("beyonce" finds "Beyoncé", "ac dc" finds "AC/DC"). A search of only
- * punctuation ("!!!" is a band) goes by the characters themselves.
+ * punctuation ("!!!" is a band) goes by the characters themselves. A name that writes letters as digits
+ * ("SON6FORMYD3ATH", #835) is also found by the word it spells, when the name as written doesn't match.
  */
 internal fun libraryMatches(query: String, vararg names: String): Boolean {
     val words = phoneNorm(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return names.any { it.contains(query.trim(), ignoreCase = true) }
     val hay = names.joinToString(" ") { phoneNorm(it) }
-    return words.all { it in hay }
+    if (words.all { it in hay }) return true
+    // Only names with such a digit are read again, so real numbers ("1999", "7 rings", "24K") match as they always did.
+    val spelled = names.map(::phoneNorm).filter { DIGIT_IN_A_WORD.containsMatchIn(it) }.joinToString(" ") { name ->
+        DIGIT_IN_A_WORD.replace(name) { m -> m.value.map { DIGIT_LETTERS[it] ?: it }.joinToString("") }.replace(" ", "")
+    }
+    return spelled.isNotEmpty() && words.all { it in spelled || it in hay }
 }
+
+/** Digits with a letter on both sides: written for a letter. */
+private val DIGIT_IN_A_WORD = Regex("(?<=\\p{L})[0-9]+(?=\\p{L})")
+private val DIGIT_LETTERS = mapOf('0' to 'o', '1' to 'i', '3' to 'e', '4' to 'a', '5' to 's', '6' to 'g', '7' to 't', '8' to 'b', '9' to 'g')
 
 /** The names of an album's subtitle, without the kind it starts with ("Album • An artist • 2024": searching "album" shouldn't find them all). */
 internal fun albumNames(subtitle: String, single: String): List<String> =
