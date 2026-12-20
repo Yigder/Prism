@@ -432,7 +432,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     LaunchedEffect(online) { if (online && home.state is Load.Err) { home.reload(false); moods.reload(false) } }
     val offline: (Song) -> Boolean = { online || c.availableOffline(it.id) }
     val wantsYours = !online || layout.any { it.key in YOURS_KEYS }
-    val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours) {
+    // The mixes choices (1.9.1) are in it too: back from Settings, Home has as many and as long mixes as just chosen.
+    val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours, settings.behavior.genreMixes, settings.behavior.longMixes) {
         if (!wantsYours) return@produceState
         value = runCatching { c.yourMusic.sections(offlineOnly = !online) }.getOrNull()?.also { lastYours.value = it }
     }
