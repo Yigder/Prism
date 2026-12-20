@@ -337,6 +337,7 @@ class DesktopDownloads(
                     current = file
                     index.update(id) { it.copy(file = file.path, mime = audio.mime, itag = audio.itag, bitrate = audio.bitrate, length = audio.length) }
                 },
+                forDownload = e.kind == KeptKind.DOWNLOAD,
             )
             if (stop.get() && index[id] == null) { deleteOwn(done.file); return }
             val after = index.update(id) {

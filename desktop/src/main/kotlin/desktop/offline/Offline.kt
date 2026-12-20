@@ -246,7 +246,13 @@ class Offline(
             val lyricGate = Semaphore(2)
             val downloads = DesktopDownloads(
                 dataDir,
-                FileFetcher(streamHttp, ResolverSongSource(resolver)),
+                FileFetcher(
+                    streamHttp,
+                    ResolverSongSource(
+                        resolver,
+                        downloadQuality = { settings?.current?.behavior?.downloadQuality ?: com.prism.music.data.prefs.DownloadQuality.SAME_AS_STREAMING },
+                    ),
+                ),
                 scope,
                 // The phone's: the song goes in the songs table when it's asked for (a Smart pick flagged so).
                 asked = { song, smart ->
