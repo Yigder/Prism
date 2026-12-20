@@ -485,6 +485,39 @@ class TogetherDesktopTest {
             soon("ended") { ended.get() }
         }
     }
+
+    /** Review 2nd round, 6: a guest's app closing tells the host and lets the connection go there and then. */
+    @Test fun aGuestClosingLetsItsConnectionGo() = runBlocking {
+        val host = together(hostPlayer, "Sam")
+        val guest = DesktopTogether(guestPlayer, { "Alex" }, home = { NetworkCard.Home(loopback, 8) }, allowLoopback = true, port = 0, wrongDelayMs = 10, retryMs = 50)
+        host.host()
+        val h = hosting(host)
+        assertNull(guest.join("127.0.0.1", h.port, h.code, "Sam"))
+        soon("in") { hosting(host).guests.size == 1 }
+        guest.close()
+        soon("gone from the host at once", ms = 3_000) { hosting(host).guests.isEmpty() }
+    }
+
+    /** Review 2nd round, 4: guessing from many addresses holds new guests back for a while, and the host's screen says until when. */
+    @Test fun theHostSeesWhenNewGuestsMayJoinAgain() {
+        val host = together(hostPlayer, "Sam")
+        host.host()
+        val h = hosting(host)
+        val wrong = if (h.code == "1234") "4321" else "1234"
+        fun hello(from: String): Msg? = Socket().use { s ->
+            s.bind(InetSocketAddress(from, 0))
+            s.connect(InetSocketAddress("127.0.0.1", h.port), 2_000)
+            s.soTimeout = 4_000
+            val link = Link(s)
+            link.send(Msg.Hello("Guesser", wrong))
+            link.read()
+        }
+        val before = System.currentTimeMillis()
+        for (from in listOf("127.0.0.2", "127.0.0.3")) repeat(PartyDoor.MAX_WRONG) { hello(from) }
+        soon("said") { hosting(host).newGuestsFrom > 0 }
+        assertTrue(hosting(host).newGuestsFrom in before + 29_000..System.currentTimeMillis() + 30_000)
+        assertTrue(hosting(host).code != h.code)
+    }
 }
 
 private fun kotlinx.coroutines.CoroutineScope.launchCollect(t: DesktopTogether, into: MutableList<String>) =

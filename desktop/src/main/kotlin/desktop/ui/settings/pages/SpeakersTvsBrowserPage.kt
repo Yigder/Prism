@@ -191,6 +191,17 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
             is TogetherState.Joining -> LinkRow(tr(R.string.joining, s.hostName), action = true) {}
             is TogetherState.Hosting -> {
                 LinkRow(tr(R.string.session_code), value = listOfNotNull(s.code, s.address).joinToString(" · "), action = true) { copy(s.code) }
+                if (s.newGuestsFrom > 0) {
+                    // (Looked at again every second until new guests may join.)
+                    val now by produceState(System.currentTimeMillis(), s.newGuestsFrom) {
+                        while (value < s.newGuestsFrom) { kotlinx.coroutines.delay(1_000); value = System.currentTimeMillis() }
+                    }
+                    if (now < s.newGuestsFrom) {
+                        val at = java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)
+                            .format(java.time.Instant.ofEpochMilli(s.newGuestsFrom).atZone(java.time.ZoneId.systemDefault()))
+                        LinkRow(tr(R.string.party_guessing_seen, at), action = true) {}
+                    }
+                }
                 if (s.guests.isEmpty()) LinkRow(tr(R.string.listening_2, "0"), value = tr(R.string.no_one_yet), action = true) {}
                 else for (p in s.people) LinkRow(partyName(p, 0), value = partyWords(p, 0, s.people.firstOrNull()?.name.orEmpty()), action = true) {}
                 AddedSongs(connect, s.addedBy)

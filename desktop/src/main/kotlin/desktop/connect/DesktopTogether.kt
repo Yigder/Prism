@@ -51,6 +51,8 @@ sealed interface TogetherState {
         val people: List<Msg.Person> = emptyList(),
         /** Who added which song, by its id. */
         val addedBy: Map<String, String> = emptyMap(),
+        /** Someone kept guessing the code: new guests are refused until this time (wall clock, ms); 0: they aren't. */
+        val newGuestsFrom: Long = 0,
     ) : TogetherState
     data class Joining(val hostName: String) : TogetherState
     /**
@@ -198,7 +200,7 @@ class DesktopTogether(
         }
 
         override fun guests(names: List<String>) = update { it.copy(guests = names) }
-        override fun code(code: String) = update { it.copy(code = code) }
+        override fun code(code: String, refusedMs: Long) = update { it.copy(code = code, newGuestsFrom = System.currentTimeMillis() + refusedMs) }
         override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
         override val guestsControl get() = this@DesktopTogether.guestsControl
 
@@ -371,7 +373,7 @@ class DesktopTogether(
         val s = synchronized(guard) { session.also { session = null; show(TogetherState.Idle) } }
         when (s) {
             is Hosted -> s.close(wait)
-            is Visiting -> s.visit.leave()
+            is Visiting -> s.visit.leave(wait)
             null -> {}
         }
     }
@@ -408,8 +410,7 @@ class DesktopTogether(
             val st = player.state.value
             if (st.current?.id != first.id) {
                 if (st.shuffle) player.setShuffle(false)
-                player.playQueue(s.songs, 0, if (first.isLive) 0 else positionMs)
-                if (!s.playing) player.pause()
+                player.partyLoad(s.songs, if (first.isLive) 0 else positionMs, s.playing)
                 lastSeekAt = t
                 appliedAt = t
             } else {

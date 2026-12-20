@@ -252,7 +252,7 @@ class PartyDesktopTest {
             { Msg.State(emptyList(), 0, playing = false, sentAt = 0) }, { "Sam" }) {}
         val host = object : com.prism.music.playback.together.PartyRoom.Host {
             override fun guests(names: List<String>) {}
-            override fun code(code: String) {}
+            override fun code(code: String, refusedMs: Long) {}
             override fun news(text: String) {}
             override val guestsControl = false
             override fun add(by: String, song: Song, next: Boolean) {}

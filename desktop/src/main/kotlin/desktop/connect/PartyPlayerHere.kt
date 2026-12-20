@@ -65,8 +65,8 @@ internal class PartyPlayerHere(
         val at = positionMs?.let(::heardAt) ?: 0L
         ask(at, 1, songs.firstOrNull()?.id)
         if (player.state.value.shuffle) player.setShuffle(false)
-        player.playQueue(songs, 0, at)
-        if (!play) player.pause()
+        // (Never started to be paused: a moment of it would be heard.)
+        player.partyLoad(songs, at, play)
     }
     override fun go(positionMs: Double?) {
         positionMs?.let(::heardAt)?.let { ask(it, 1); player.seekTo(it) }

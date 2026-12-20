@@ -197,4 +197,32 @@ class PartyPlayerTest {
         await("both done") { p.placed == before + 2 }
         assertTrue(p.positionNow() >= 30_000)
     }
+
+    /** Review 2nd round, 7: a guest loads the host's song paused without a moment of it heard, with the pause fade on too. */
+    @Test fun aSongLoadedPausedIsNeverHeard() {
+        prefs = PlayerPrefs(spatial = false, pauseFade = true)
+        val p = player(CrossfadePlayerTest.SideOpener(mapOf("a" to Triple(0.5f, 0.5f, 60.0))))
+        val cap = PlayerTest.Capture(p.engine).also { p.engine.taps += it }
+        p.setParty(true, following = true)
+        val here = desktop.connect.PartyPlayerHere(p, { 0 }, {}, System::nanoTime)
+        here.load(listOf(song("a", 60)), 5_000.0, play = false)
+        await("loaded") { p.state.value.current?.id == "a" && !p.state.value.buffering }
+        Thread.sleep(500)
+        assertFalse(p.state.value.playing)
+        val loud = cap.samples().count { kotlin.math.abs(it) > 1e-3f }
+        assertEquals("nothing heard", 0, loud)
+        here.go(5_000.0)
+        await("then it plays") { p.positionNow() > 5_300 }
+    }
+
+    /** Review 2nd round, 8: a guest plays the host's queue as it is, an explicit song too (as the phone does), whatever its own filter. */
+    @Test fun aGuestPlaysTheHostsExplicitSong() {
+        prefs = PlayerPrefs(spatial = false, explicit = com.prism.music.data.prefs.ExplicitContent.SKIP)
+        val p = player(CrossfadePlayerTest.SideOpener(mapOf("x" to left, "b" to right)))
+        p.setParty(true, following = true)
+        desktop.connect.PartyPlayerHere(p, { 0 }, {}, System::nanoTime).load(listOf(song("x").copy(explicit = true), song("b")), 0.0, play = true)
+        await("playing") { p.state.value.playing && p.positionNow() > 300 }
+        assertEquals("x", p.state.value.current?.id)
+        assertNull(p.state.value.error)
+    }
 }

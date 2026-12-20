@@ -191,7 +191,7 @@ class DesktopPlayer(
         private set
     private var placing = 0
     /** The settings it follows: the listener's, or in a session those without what would take it out of step. */
-    private val prefs: () -> PlayerPrefs = { prefs().let { if (party) it.forParty() else it } }
+    private val prefs: () -> PlayerPrefs = { prefs().let { if (party) it.forParty(guest = partyGuest) else it } }
     /** The speed and pitch [song] plays at now. */
     private fun speedOf(song: Song?): Pair<Double, Int> =
         if (party && song != null && !song.isLive) partyNow to 0 else applied.speedOf(song)
@@ -909,7 +909,9 @@ class DesktopPlayer(
      * start; the explicit filter leaves explicit songs out (saying so); the shuffle carries on from the last list with
      * "Keep shuffle on" (a list, not a single song or a radio), or is its own Shuffle ([asked]).
      */
-    private fun startList(listed: List<Song>, startIndex: Int, startMs: Long, source: QueueSource, asked: Boolean) {
+    override fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) = post { newQueue { startList(songs, 0, startMs, QueueSource.NONE, asked = false, play = play) } }
+
+    private fun startList(listed: List<Song>, startIndex: Int, startMs: Long, source: QueueSource, asked: Boolean, play: Boolean = true) {
         val pr = freshPrefs()
         // DJ mode is for the queue it was turned on in.
         djOn = false; djLead = null
@@ -936,7 +938,7 @@ class DesktopPlayer(
         queue.set(songs, start, shuffled)
         queueKey++
         if (note != null) error = note
-        if (queue.current == null) stopAll() else startCurrent(startMs, play = true)
+        if (queue.current == null) stopAll() else startCurrent(startMs, play = play)
     }
 
     /** I96: the queue index of [song] among the songs already played, when a click on it keeps the shuffled order. */
