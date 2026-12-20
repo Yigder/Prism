@@ -321,21 +321,29 @@ class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
         else -> null
     }
 
-    /** Keeps [url]'s picture (nothing when it's kept already or can't be fetched). Blocking. */
+    /**
+     * Keeps [url]'s picture, at the player's size where the link can ask for one (W6: a list's link is 120 px); nothing
+     * when it's kept already or can't be fetched. Blocking.
+     */
     fun save(url: String?) {
         if (url == null || !url.startsWith("http") || fileFor(url) != null) return
         runCatching {
-            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
-                if (!r.isSuccessful) return
-                val bytes = r.body.source().let { src -> src.request(MAX + 1); if (src.buffer.size > MAX) return; src.readByteArray() }
-                dir.mkdirs()
-                val tmp = File.createTempFile("cover", ".tmp", dir)
-                try {
-                    tmp.writeBytes(bytes)
-                    java.nio.file.Files.move(tmp.toPath(), File(dir, nameOf(url)).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
-                } finally { tmp.delete() }
-            }
+            val sized = desktop.ui.components.CoverSizes.let { it.sized(url, it.PLAYER) }
+            val bytes = bytesOf(sized) ?: (if (sized != url) bytesOf(url) else null) ?: return
+            // A page instead of a picture (a Wi-Fi's sign-in page) would otherwise stay as this song's cover.
+            if (desktop.ui.components.DesktopImageLoader.sideOf(bytes) == 0) return
+            dir.mkdirs()
+            val tmp = File.createTempFile("cover", ".tmp", dir)
+            try {
+                tmp.writeBytes(bytes)
+                java.nio.file.Files.move(tmp.toPath(), File(dir, nameOf(url)).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            } finally { tmp.delete() }
         }
+    }
+
+    private fun bytesOf(link: String): ByteArray? = http.newCall(Request.Builder().url(link).build()).execute().use { r ->
+        if (!r.isSuccessful) return null
+        r.body.source().let { src -> src.request(MAX + 1); if (src.buffer.size > MAX) null else src.readByteArray() }
     }
 
     companion object {

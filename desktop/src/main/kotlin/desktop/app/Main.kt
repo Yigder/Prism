@@ -268,7 +268,7 @@ fun main(args: Array<String>) {
                     lyricTools = lyricTools,
                 )
             }
-            val imageLoader = remember { DesktopImageLoader(net.http) }
+            val imageLoader = remember { DesktopImageLoader(net.http, cacheDir = File(dataDir, "cache/covers")) }
             // Songs' loudness (volume leveling) and the songs heard this session (No repeats), shared by the player and the radio.
             val loudness = remember { desktop.player.LoudnessStore(File(dataDir, "loudness.properties")) }
             val heard = remember { com.prism.music.playback.SessionHeard() }
@@ -623,6 +623,7 @@ fun main(args: Array<String>) {
                 size = DpSize(1200.dp, 760.dp),
                 position = WindowPosition(Alignment.Center),
             )
+            desktop.ui.components.TrimCoversWhenHidden(imageLoader) { !mainVisible || windowState.isMinimized }
             val playerState by player.state.collectAsState()
             // The playing cover's color, for an accent that follows the artwork (and the light "From the cover").
             val artworkColor = desktop.ui.theme.rememberArtworkColor(playerState.current, appSettings, imageLoader)
