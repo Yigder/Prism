@@ -176,7 +176,6 @@ class SyncNode(
             val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
             remember(device, InetSocketAddress(from, port))
         }
-        _seen.tryEmit(device)
     }
 
     /**
@@ -214,8 +213,9 @@ class SyncNode(
     private val _seen = MutableSharedFlow<String?>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     /**
-     * A sync pairing's device (its id) showed itself: it called in, or it's announced anew; null: this device came onto a
-     * home network. Says when a device that was away is worth a try; collecting it looks for nothing ([peers] does).
+     * A sync pairing's device (its id) is announced anew, so it was started or came onto the network; null: this device
+     * came onto a home network. Says when a device that was away is worth a try; collecting it looks for nothing
+     * ([peers] does).
      */
     val seen: SharedFlow<String?> = _seen.asSharedFlow()
 
@@ -264,10 +264,12 @@ class SyncNode(
     /** Follows the pairings and the network from now on ([close] ends it). */
     @Synchronized fun start(): Job = watch ?: scope.launch(Dispatchers.IO) {
         launch {
-            combine(found, pairings.peers) { f, _ -> match(f.values, pairings(), kind, ::onHome) }.collect { now ->
-                val before = peerList.value
-                peerList.value = now
-                now.forEach { p -> if (before.none { it.device == p.device && it.heard == p.heard }) _seen.tryEmit(p.device) }
+            var known = emptySet<String>()
+            combine(found, pairings.peers) { f, _ -> f }.collect { f ->
+                peerList.value = match(f.values, pairings(), kind, ::onHome)
+                // Each announcement has a name of its own, so one heard again (mDNS repeats itself) is no news.
+                match(f.filterKeys { it !in known }.values, pairings(), kind, ::onHome).forEach { _seen.tryEmit(it.device) }
+                known = f.keys
             }
         }
         launch {

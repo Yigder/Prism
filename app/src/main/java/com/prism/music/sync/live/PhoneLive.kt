@@ -18,6 +18,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
@@ -33,18 +35,21 @@ class PhoneLive(
     private val audio: AudioManager? get() = context.getSystemService(AudioManager::class.java)
 
     /** A song just picked counts while it loads; one only made ready (paused) doesn't. */
-    private fun plays(playing: Boolean, loading: Boolean) = playing || (loading && player.playWhenReady)
+    private fun plays(playing: Boolean, loading: Boolean, asked: Boolean) = playing || (loading && asked)
 
-    override val playing: StateFlow<Boolean> = combine(player.isPlaying, player.buffering, ::plays)
+    override val playing: StateFlow<Boolean> = combine(player.isPlaying, player.buffering, player.playAsked, ::plays)
         .flowOn(Dispatchers.Main.immediate).stateIn(scope, SharingStarted.Eagerly, false)
 
     override val changes: Flow<Any?> = merge(
-        player.currentSong, player.isPlaying, player.buffering, player.queue, player.upNext, player.jumps,
+        player.currentSong, player.isPlaying, player.buffering, player.playAsked, player.queue, player.upNext, player.jumps,
         player.musicSpeed, player.episodeSpeed, volumes(),
     )
 
-    /** The phone's volume keys, heard as [com.prism.music.playback.MuteWatch] hears them. */
-    private fun volumes(): Flow<Any?> = callbackFlow {
+    /** The phone's volume keys, heard as [com.prism.music.playback.MuteWatch] hears them, and only while something plays. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private fun volumes(): Flow<Any?> = playing.flatMapLatest { if (it) volumeKeys() else emptyFlow() }
+
+    private fun volumeKeys(): Flow<Any?> = callbackFlow {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) { trySend(Unit) }
         }
@@ -61,7 +66,7 @@ class PhoneLive(
         val song = player.currentSong.value ?: return@withContext null
         val loading = player.buffering.value
         LiveLocal.Now(
-            song, plays(player.isPlaying.value, loading), loading, player.position, player.duration,
+            song, plays(player.isPlaying.value, loading, player.playWhenReady), loading, player.position, player.duration,
             speed = player.player?.playbackParameters?.speed ?: 1f,
             volume = audio?.let { a -> a.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / a.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) },
             coming = coming().map { it.second },
@@ -83,5 +88,6 @@ class PhoneLive(
     }
 
     /** The handoff's own waits until it's heard, and says why when Android won't let it start. */
-    override suspend fun takeOver(s: HandoffSnapshot, from: String): String? = withContext(Dispatchers.IO) { handoff.takeOver(s, from) }
+    override suspend fun takeOver(s: HandoffSnapshot, from: String): String? =
+        if (s.index !in s.songs.indices) "" else withContext(Dispatchers.IO) { handoff.takeOver(s, from) }
 }

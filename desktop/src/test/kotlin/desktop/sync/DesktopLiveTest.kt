@@ -91,13 +91,95 @@ class DesktopLiveTest {
         until("the one picked") { p.state.value.index == order[at + 3] }
     }
 
+    /** A player whose state is set by hand; [queues] counts what it was asked to play. */
+    private class ByHand(start: PlayerState, val quiet: FakePlayer = FakePlayer()) : PlayerController by quiet {
+        override val state = MutableStateFlow(start)
+        var queues = 0
+        override fun playQueue(songs: List<Song>, startIndex: Int, startMs: Long) { queues++ }
+        override fun pause() { state.value = state.value.copy(playing = false) }
+        override fun ahead(n: Int): List<Int> = emptyList()
+        override fun positionNow(): Long = state.value.positionMs
+    }
+
+    /** The song taken over plays here already: that isn't it yet. Nor is the next song of the queue from before. */
+    @Test fun theSongFromBeforeIsntTheOneTakenOver() = runBlocking {
+        val mine = List(3) { Song("other-0000$it", "Other $it") }
+        val p = ByHand(PlayerState(queue = songs(3), index = 1, playing = true, playKey = 7))
+        val s = HandoffSnapshot(songs(3), 1, 5_000, playing = true)
+        val r = scope.async { live(p, startMs = 1_000).takeOver(s, "Pixel") }
+        until("asked") { p.queues == 1 }
+        delay(200)
+        assertFalse("the same song, but not a new listen of it", r.isCompleted)
+        p.state.value = PlayerState(queue = mine, index = 1, playing = true, playKey = 8)
+        delay(200)
+        assertFalse("a new listen, but not of this queue", r.isCompleted)
+        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, playKey = 9)
+        assertNull(r.await())
+    }
+
+    /** Not heard in time, it doesn't start later; what the listener picked here meanwhile plays on. */
+    @Test fun givenUpItsStopped() = runBlocking {
+        val s = HandoffSnapshot(songs(3), 1, 5_000, playing = true)
+        val p = ByHand(PlayerState())
+        val r = scope.async { live(p, startMs = 300).takeOver(s, "Pixel") }
+        until("asked") { p.queues == 1 }
+        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, buffering = true, playKey = 1)
+        assertEquals("", r.await())
+        assertFalse(p.state.value.playing)
+        val q = ByHand(PlayerState())
+        val t = scope.async { live(q, startMs = 300).takeOver(s, "Pixel") }
+        until("asked") { q.queues == 1 }
+        q.state.value = PlayerState(queue = listOf(Song("picked-0001", "Picked")), index = 0, playing = true, playKey = 2)
+        assertEquals("", t.await())
+        assertTrue(q.state.value.playing)
+        for (bad in listOf(s.copy(index = 3), s.copy(index = -1), s.copy(songs = emptyList()))) assertEquals("", live(q).takeOver(bad, "Pixel"))
+        assertEquals("never asked for", 1, q.queues)
+    }
+
+    /** On the real player every queue started is a new listen, also of the very song that plays. */
+    @Test fun everyQueueStartedIsANewListen() = runBlocking {
+        val sound = TestMedia.chirpWebm()
+        val list = songs(3)
+        val p = DesktopPlayer(PlayerTest.FileOpener(list.associate { it.id to sound }), NullOutput(paced = true), initialVolume = 0f, watch = false).also { closing += it }
+        p.playQueue(list, 1)
+        until("playing") { p.state.value.playing && !p.state.value.buffering && p.state.value.current != null }
+        val key = p.state.value.playKey
+        assertNull(live(p, startMs = 8_000).takeOver(HandoffSnapshot(list, 1, 9_000, playing = true), "Pixel"))
+        assertEquals(key + 1, p.state.value.playKey)
+        assertTrue("${p.positionNow()}", p.positionNow() >= 8_900)
+        assertEquals(emptyList<Int>(), p.ahead(0))
+        assertEquals("a player without an order of its own", emptyList<Int>(), FakePlayer().apply { playQueue(list, 0) }.ahead(-1))
+    }
+
+    /** Five times a second the place moves: no news. A seek, a stall, a pause, a volume, the next song: each is, once. */
+    @Test fun onlyRealChangesWakeAWatch() = runBlocking {
+        val time = java.util.concurrent.atomic.AtomicLong(50_000)
+        val p = ByHand(PlayerState(queue = songs(3), index = 0, playing = true, durationMs = 200_000, positionMs = 1_000))
+        val woken = java.util.concurrent.atomic.AtomicInteger()
+        val live = DesktopLive(p, handoff(p), scope, clock = time::get)
+        val job = scope.async(Dispatchers.Unconfined) { live.changes.collect { woken.incrementAndGet() } }
+        until("the first") { woken.get() == 1 }
+        fun tick(ms: Long, change: (PlayerState) -> PlayerState = { it.copy(positionMs = it.positionMs + ms) }) { time.addAndGet(ms); p.state.value = change(p.state.value) }
+        repeat(300) { tick(200) }
+        assertEquals("a minute of playing", 1, woken.get())
+        fun news(what: String, n: Int, act: () -> Unit) { val before = woken.get(); act(); assertEquals(what, before + n, woken.get()) }
+        news("a seek", 1) { tick(200) { it.copy(positionMs = 120_000) }; repeat(20) { tick(200) } }
+        news("loading, and over", 2) { tick(200) { it.copy(buffering = true) }; repeat(20) { time.addAndGet(200) }; tick(200) { it.copy(buffering = false) }; repeat(20) { tick(200) } }
+        news("standing still without a word", 1) { repeat(8) { tick(200) { it.copy(positionMs = it.positionMs + 1) } } }
+        news("a volume", 1) { tick(200) { it.copy(volume = 0.3f, positionMs = it.positionMs + 200) } }
+        news("a pause", 1) { tick(200) { it.copy(playing = false) } }
+        news("the next song", 1) { tick(200) { it.copy(index = 1, positionMs = 0, playKey = 1) } }
+        news("a song added", 1) { tick(200) { it.copy(queue = it.queue + Song("added-00001", "Added")) } }
+        job.cancel()
+    }
+
     /** Taking over is done when it's heard, not when it's asked for; a song that never starts is a no. */
     @Test fun takenOverOnlyOnceHeard() = runBlocking {
         val state = MutableStateFlow(PlayerState())
         val p = object : PlayerController by FakePlayer() {
             override val state = state
             override fun playQueue(songs: List<Song>, startIndex: Int, startMs: Long) {
-                state.value = PlayerState(queue = songs, index = startIndex, playing = true, buffering = true, positionMs = startMs, playKey = 1)
+                state.value = PlayerState(queue = songs, index = startIndex, playing = true, buffering = true, positionMs = startMs, playKey = state.value.playKey + 1)
             }
         }
         val s = HandoffSnapshot(songs(3), 1, 5_000, playing = true)

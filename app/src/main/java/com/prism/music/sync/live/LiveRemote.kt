@@ -27,7 +27,11 @@ interface LiveRemote {
     suspend fun playComing(index: Int, song: LiveSong): LiveResult
     /** 0 to 100; as [seekTo], only the last one asked is sent. */
     suspend fun setVolume(level: Int): LiveResult
-    /** "Play here": its whole queue goes on here, from its place; it stops once the music really plays here. */
+    /**
+     * "Play here": its whole queue goes on here, from its place; it stops once the music really plays here. Done means it
+     * plays here. Should the other device be lost just then, it may be playing there still: it's shown as [LiveState.Also]
+     * if so.
+     */
     suspend fun playHere(): LiveResult
 }
 
@@ -119,7 +123,7 @@ sealed interface LiveResult {
 enum class LiveWhy {
     /** [LiveRemote.state] shows no device. */
     NOTHING_SHOWN,
-    /** It didn't answer. */
+    /** It didn't answer (Play here: it goes on there, and stopped here). */
     NO_ANSWER,
     /** Its switch is off. */
     OFF,
