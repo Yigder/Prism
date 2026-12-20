@@ -121,6 +121,7 @@ import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Navigator
 import com.prism.music.ui.Routes
 import com.prism.music.ui.popBackOnce
+import com.prism.music.ui.popBackFromCode
 import com.prism.music.ui.player.MiniPlayer
 import com.prism.music.ui.player.NowPlayingScreen
 import com.prism.music.ui.screens.ArtistScreen
@@ -724,7 +725,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             val onboarding = it.arguments?.getBoolean("onboarding") == true
                             ScreenBackdrop(BackdropScreen.SETTINGS) {
                                 com.prism.music.ui.screens.PrismAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                                    if (onboarding) navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") else navController.popBackOnce()
+                                    if (onboarding) navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") else navController.popBackFromCode()
                                 }
                             }
                         }
@@ -735,7 +736,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             val onboarding = it.arguments?.getBoolean("onboarding") == true
                             ScreenBackdrop(BackdropScreen.HOME) {
                                 com.prism.music.ui.screens.PickArtistsScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                                    if (onboarding) { c.settings.setOnboarded(true); goRoot() } else navController.popBackOnce()
+                                    if (onboarding) { c.settings.setOnboarded(true); goRoot() } else navController.popBackFromCode()
                                 }
                             }
                         }
@@ -754,7 +755,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.BLENDS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.BlendsScreen(bottomPadding) } }
                         composable(Routes.BLEND_SCAN) {
                             com.prism.music.ui.screens.BlendScanScreen { code ->
-                                navController.popBackOnce()
+                                navController.popBackFromCode()
                                 c.blends.pending.value = code
                             }
                         }
@@ -763,7 +764,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         }
                         composable(Routes.LOOK_SCAN) {
                             com.prism.music.ui.screens.BlendScanScreen(tr(R.string.point_at_a_prism_look_s), com.prism.music.data.looks.LookCode::findIn) { code ->
-                                navController.popBackOnce()
+                                navController.popBackFromCode()
                                 c.looks.decode(code)?.let { c.looks.pending.value = it }
                                     ?: Toast.makeText(context, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
                             }
@@ -824,11 +825,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.LOGIN) {
                             LoginScreen(
                                 onDone = goRoot,
-                                onBack = { navController.popBackOnce() },
+                                // (Also how the page closes itself once signed in: not only a tap.)
+                                onBack = { navController.popBackFromCode() },
                             )
                         }
                         composable(Routes.DISCORD_LOGIN) {
-                            com.prism.music.ui.screens.DiscordLoginScreen(onBack = { navController.popBackOnce() })
+                            com.prism.music.ui.screens.DiscordLoginScreen(onBack = { navController.popBackFromCode() })
                         }
                         composable(Routes.SPOTIFY_BEFORE) {
                             com.prism.music.ui.screens.SpotifyBeforeScreen(
@@ -846,7 +848,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.LOGIN_ADD) {
                             LoginScreen(
                                 onDone = goRoot,
-                                onBack = { navController.popBackOnce() },
+                                // (Also how the page closes itself once signed in: not only a tap.)
+                                onBack = { navController.popBackFromCode() },
                                 addAccount = true,
                             )
                         }

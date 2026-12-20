@@ -118,6 +118,22 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
         assertEquals("home", controller.currentBackStackEntry?.destination?.route)
     }
 
+    /** A page that closes itself as it opens (not settled yet) still goes, and never past the start page. */
+    @Test fun aPageThatClosesItselfGoesEvenBeforeItHasSettled() {
+        pages()
+        compose.runOnIdle {
+            controller.navigate("settings")
+            // Straight away, in the same frame: the page isn't RESUMED yet.
+            assertFalse("not settled yet", controller.currentBackStackEntry?.lifecycle?.currentState == androidx.lifecycle.Lifecycle.State.RESUMED)
+            assertTrue(Navigator(controller, openPlayer = {}).leave())
+        }
+        compose.waitForIdle()
+        assertEquals("home", controller.currentBackStackEntry?.destination?.route)
+        compose.runOnIdle { assertFalse("nothing before Home", Navigator(controller, openPlayer = {}).leave()) }
+        compose.waitForIdle()
+        assertEquals("home", controller.currentBackStackEntry?.destination?.route)
+    }
+
     // ------------------------------------------------------------------ 2. Search matches the page
 
     private val liveView get() = tr(R.string.live_view)

@@ -1351,7 +1351,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             scope.launch {
                 val name = c.tags.rename(page.title, to) ?: return@launch
                 // The page is the tag's by name: the renamed one opens in its place.
-                if (name != page.title) { nav.back(); nav.go(com.prism.music.ui.Routes.tag(name)) }
+                if (name != page.title) { nav.leave(); nav.go(com.prism.music.ui.Routes.tag(name)) }
             }
         } else if (editing && smartRules != null) com.prism.music.ui.components.SmartEditorSheet(page.id) { editing = false }
         else if (editing && type == CollectionType.PRISM) EditPlaylistDialog(title, description.orEmpty(), null, onDismiss = { editing = false }) { t, d, _ ->
@@ -1385,7 +1385,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             PrismTextButton(onClick = {
                 deleting = false
                 scope.launch { c.tags.delete(page.title) }
-                nav.back()
+                nav.leave()
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
         dismissButton = { PrismTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
@@ -1397,10 +1397,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             PrismTextButton(onClick = {
                 deleting = false
                 if (keptNow) c.keptPlaylists.set(page.id, false)
-                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.back(); return@PrismTextButton }
+                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.leave(); return@PrismTextButton }
                 scope.launch {
                     c.library.deletePlaylist(PlaylistItem(page.id, title, "", page.thumbnail))
-                        .onSuccess { nav.back() }
+                        .onSuccess { nav.leave() }
                         .onFailure { Toast.makeText(context, tr(R.string.couldn_t_delete, title, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
                 }
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }

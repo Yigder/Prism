@@ -131,6 +131,17 @@ fun NavController.popBackOnce(): Boolean {
     return popBackStack()
 }
 
+/**
+ * A page that closes itself when its work is done (a code scanned, a sign-in finished, a playlist deleted): goes back one
+ * page, never past the start page, whether or not the page has settled. [popBackOnce]'s wait for RESUMED is for taps; a
+ * page finishing as it opens, or while a system prompt is over it, would otherwise stay open with nothing left to do.
+ */
+fun NavController.popBackFromCode(): Boolean {
+    val before = previousBackStackEntry?.destination
+    if (before == null || before is androidx.navigation.NavGraph) return false
+    return popBackStack()
+}
+
 /** Everything a screen needs to move around the app. */
 class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val playMix: (PlaylistItem) -> Unit = {}) {
     /**
@@ -151,6 +162,8 @@ class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val 
         return filledRoute(pattern) { e.arguments?.get(it)?.toString() }
     }
     fun back() = nav.popBackOnce()
+    /** The page closes itself, its work done ([popBackFromCode]). */
+    fun leave() = nav.popBackFromCode()
 
     private fun normalized(route: String) = normalizedRoute(route)
 

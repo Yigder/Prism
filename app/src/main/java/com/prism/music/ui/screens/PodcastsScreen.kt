@@ -576,7 +576,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
                 c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
                     c.rssPodcastsReady().remove(id).forEach { ep -> c.episodes.forget(ep); c.episodes.unmarkPlayed(ep) }
                 }
-                nav.back()
+                nav.leave()
             }) { Text(tr(R.string.remove)) }
         },
         dismissButton = { PrismTextButton(onClick = { removing = false }) { Text(tr(R.string.cancel)) } },
