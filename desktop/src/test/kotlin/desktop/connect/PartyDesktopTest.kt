@@ -4,10 +4,14 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.playback.together.Link
 import com.prism.music.playback.together.Msg
+import com.prism.music.playback.together.PartyHosting
 import com.prism.music.playback.together.PartyNote
+import com.prism.music.playback.together.PartyPlayer
 import com.prism.music.playback.together.PartyStep
+import com.prism.music.playback.together.PlayerReading
 import desktop.player.PlayerState
 import desktop.ui.debug.FakePlayer
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -128,6 +132,30 @@ class PartyDesktopTest {
         assertEquals(mapOf(extra.id to "Alex"), hosting(host).addedBy)
         soon("it's next on the guest too") { guestPlayer.state.value.queue.getOrNull(guestPlayer.state.value.index + 1)?.id == extra.id }
         assertEquals("without starting the song over", 1, guestPlayer.playQueueCalls.size)
+    }
+
+    /** The only guest leaving in the very moment the host looks at who is there: no crash. */
+    @Test fun theOnlyGuestMayLeaveAtAnyMoment() {
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        closing += AutoCloseable { scope.cancel() }
+        val silent = object : PartyPlayer {
+            override fun read() = PlayerReading(null, 0.0, wantsPlay = false, moving = false)
+            override val lagMs = 0L
+            override val canNudge = true
+            override val rough = false
+            override val live = false
+            override fun speed(x: Double) {}
+            override fun load(songs: List<Song>, positionMs: Double, play: Boolean) {}
+            override fun go(positionMs: Double) {}
+            override fun hold(positionMs: Double?) {}
+            override fun upcoming(songs: List<Song>) {}
+        }
+        val h = PartyHosting(scope, kotlinx.coroutines.Dispatchers.IO, System::nanoTime, silent, { Msg.State(emptyList(), 0, playing = false, sentAt = 0) }, { "Sam" }) {}
+        val server = ServerSocket(0, 5, loopback).also { closing += it }
+        val seat = h.Seat(Link(java.net.Socket(loopback, server.localPort)).also { closing += it }, "Alex", 2, "x")
+        val going = java.util.concurrent.atomic.AtomicBoolean(true)
+        val comesAndGoes = Thread { while (going.get()) { h.seats += seat; h.seats -= seat } }.apply { isDaemon = true; start() }
+        try { repeat(2_000_000) { assertTrue(h.here().size <= 1) } } finally { going.set(false); comesAndGoes.join() }
     }
 
     // ------------------------------------------------------------ a host the test plays itself

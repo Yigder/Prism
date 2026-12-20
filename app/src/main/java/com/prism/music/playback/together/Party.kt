@@ -126,6 +126,9 @@ class PartyHosting(
 
     private val ids = AtomicInteger(0)
     val seats = CopyOnWriteArrayList<Seat>()
+
+    /** The [seats] as they are at this moment. (Not toList: that throws when the only guest leaves halfway through it.) */
+    fun here(): List<Seat> = ArrayList(seats)
     private val lead = PartyHost()
     private val wake = Channel<Unit>(Channel.CONFLATED)
     @Volatile private var peopleDirty = true
@@ -160,7 +163,7 @@ class PartyHosting(
         var speed = 1.0
         while (isActive) {
             // (The guests as they are now, for the whole of this turn: one who comes in meanwhile has the next.)
-            val here = seats.toList()
+            val here = here()
             if (here.isEmpty()) {
                 lead.outputChanged()
                 if (speed != 1.0) { speed = 1.0; player.speed(1.0) }

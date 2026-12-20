@@ -352,7 +352,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         val bye = Msg.Bye(reason)
         val h = hosting
         hosting = null
-        val leaving = h?.seats?.toList().orEmpty()
+        val leaving = h?.here().orEmpty()
         h?.seats?.clear()
         leaving.forEach { scope.launch { it.bye(bye) } }
         registration?.let { l -> runCatching { nsd?.unregisterService(l) } }
