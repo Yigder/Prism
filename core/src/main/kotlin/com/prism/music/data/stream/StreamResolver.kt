@@ -1644,7 +1644,12 @@ class StreamResolver(
      * but only when the id looked up is the video's own: a version picked for it ([versionOf]) is a song, looked up as
      * main looks up a song.
      */
-    fun resolve(songId: String, withVideo: Boolean = false, videoLeg: Boolean = false): ResolvedStream {
+    fun resolve(
+        songId: String,
+        withVideo: Boolean = false,
+        videoLeg: Boolean = false,
+        qualityOverride: AudioQuality? = null,
+    ): ResolvedStream {
         // A picked version's sound plays under the song's own key (a song's video keeps its own picture).
         val videoId = if (withVideo) songId else versionOf(songId) ?: songId
         val leg = videoLeg && videoId == songId
@@ -1653,7 +1658,9 @@ class StreamResolver(
         if (f.live) throw LiveStreamException(videoId)
         // Premium quality on and its formats here (#373 #179 #148): on Wi-Fi the best of them, whatever the quality
         // setting; on mobile data the mobile data quality still holds, and Stats for nerds says it held them back.
-        val quality = qualityNow(premiumInHand = settings.current.premiumStream && f.audio.any { it.itag in PREMIUM_ITAGS })
+        // An explicit download quality (N4) overrides streaming quality; null ("Same as streaming") keeps today's path.
+        val quality = qualityOverride?.let { AudioPick.Quality(it) }
+            ?: qualityNow(premiumInHand = settings.current.premiumStream && f.audio.any { it.itag in PREMIUM_ITAGS })
         val audio = pickAudio(f.audio, quality.quality)
             ?: throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
         // The account's link couldn't be unlocked (GitHub #179, 1.7.7.1: the player JS sandbox ran out of memory on a
@@ -1666,7 +1673,7 @@ class StreamResolver(
             cache.remove(videoId)
             CoreLog.i("PrismStream", "$videoId: the account's link couldn't be unlocked (${e.message}); playing the usual stream")
             runCatching { CoreLog.diag("stream", "$videoId: the account's link couldn't be unlocked; playing the usual stream instead") }
-            return resolve(videoId, withVideo, leg)
+            return resolve(videoId, withVideo, leg, qualityOverride)
         }
         val video = if (withVideo) {
             // Data saver on mobile data (#40): music videos at 480p at most.

@@ -34,6 +34,7 @@ import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.songCount
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.prefs.DownloadQuality
 import com.prism.music.data.prefs.LocalSection
 import com.prism.music.data.prefs.Preload
 import com.prism.music.download.PlaylistDownloads
@@ -250,6 +251,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
     }
 
     // What differs from how Prism comes, for the rows' dots and for Reset this page (top to bottom, as the page).
+    val downloadQualityChanged = reset.add(tr(R.string.download_quality), s.behavior.downloadQuality, d.behavior.downloadQuality, { it.label }) { prefs.setDownloadQuality(it) }
     val wifiChanged = reset.add(tr(R.string.download_on_wi_fi_only), s.downloadWifiOnly, d.downloadWifiOnly, onOff) { prefs.setDownloadWifiOnly(it) }
     val likesChanged = reset.add(tr(R.string.download_liked_songs_automatically), s.downloadLikes, d.downloadLikes, onOff, setLikes)
     val ownChanged = reset.add(tr(R.string.use_your_own_song_files), s.sound.ownLossyFiles, d.sound.ownLossyFiles, onOff) { prefs.setOwnLossyFiles(it) }
@@ -276,6 +278,10 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
                 value = tr(R.string.saved_while_playing_tile),
                 info = tr(R.string.saved_while_playing_info),
             ) { nav.go(Routes.SAVED) }
+            ChoiceRow(
+                tr(R.string.download_quality), DownloadQuality.entries, s.behavior.downloadQuality, { it.label },
+                info = tr(R.string.download_quality_info), changed = downloadQualityChanged,
+            ) { prefs.setDownloadQuality(it) }
             SwitchRow(tr(R.string.download_on_wi_fi_only), s.downloadWifiOnly, changed = wifiChanged) { prefs.setDownloadWifiOnly(it) }
             SwitchRow(
                 tr(R.string.download_liked_songs_automatically), s.downloadLikes,
@@ -316,7 +322,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
             fun size(i: Float) = sizes[i.roundToInt().coerceIn(0, sizes.lastIndex)]
             val freeGb = remember { context.filesDir.usableSpace / 1_073_741_824f }
             // How many songs that is, what is used and what the phone has free: figures, behind the ⓘ.
-            val room = smartSongEstimate(s.offlineGb, s.audioQuality).let { n ->
+            val room = smartSongEstimate(s.offlineGb, s.behavior.downloadQuality.effective(s.audioQuality)).let { n ->
                 trp(R.plurals.about_n_songs_used, n.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), "%,d".format(n), usedText)
             }.format(freeGb) + if (s.offlineGb > freeGb) tr(R.string.it_stops_when_storage_runs_low) else ""
             SliderRow(
@@ -528,6 +534,7 @@ val downloadsDataIndex: List<SettingEntry> by lazy {
         listOf(
             SettingEntry(page, downloads, tr(R.string.manage_downloads), tr(R.string.offline_delete)),
             SettingEntry(page, downloads, tr(R.string.saved_while_playing), tr(R.string.dd_saved_while_playing_keywords)),
+            SettingEntry(page, downloads, tr(R.string.download_quality), tr(R.string.download_quality_keywords)),
             SettingEntry(page, downloads, tr(R.string.download_on_wi_fi_only), tr(R.string.cellular_mobile_data)),
             SettingEntry(page, downloads, tr(R.string.download_liked_songs_automatically), tr(R.string.offline_likes)),
             SettingEntry(page, downloads, tr(R.string.keep_playlists_downloaded), tr(R.string.keep_playlists_keywords)),

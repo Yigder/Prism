@@ -1094,7 +1094,11 @@ class AppContainer(val app: Application) {
             // The song's id, not its version's: the resolver plays the version for it. A music video's sound beside its
             // picture is looked up as the video's own (#558), so a song of the same id never shares its refusals. Only
             // the video's own id: a sound taken from another id ([soundFrom]) is that song's lookup, as on main.
-            streams.resolve(sound ?: song, videoLeg = uri.getQueryParameter("leg") == "video" && (sound == null || sound == song))
+            streams.resolve(
+                sound ?: song,
+                videoLeg = uri.getQueryParameter("leg") == "video" && (sound == null || sound == song),
+                qualityOverride = if (useCaches) null else settings.current.behavior.downloadQuality.audioQuality,
+            )
         } catch (e: Exception) {
             throw com.prism.music.data.stream.SongStreamException(song, e.message ?: tr(R.string.couldn_t_resolve_stream), e)
         }
