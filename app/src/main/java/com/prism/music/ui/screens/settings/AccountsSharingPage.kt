@@ -70,6 +70,8 @@ internal fun discordValue(
     !on -> user?.let { tr(R.string.cn_signed_in_as, it) } ?: tr(R.string.signed_in_2)
     state == DiscordPresence.State.CONNECTED -> user?.let { tr(R.string.on_as, it) } ?: tr(R.string.on_2)
     state == DiscordPresence.State.CONNECTING -> tr(R.string.connecting_to_discord)
+    // The sign-in kept on this phone can't be read any more.
+    state == DiscordPresence.State.SIGNED_OUT -> tr(R.string.spot_session_sign_in_again)
     // #597: it gave up, and says why.
     state == DiscordPresence.State.FAILED -> when {
         failure?.closeCode != null -> tr(R.string.discord_failed_code, failure.closeCode)
@@ -249,6 +251,9 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             // #597: after three failed tries it stops; this starts three more.
             if (signedIn && s.discordPresence && discordState == DiscordPresence.State.FAILED) {
                 LinkRow(tr(R.string.try_again), action = true) { c.discord.tryAgain() }
+            }
+            if (signedIn && s.discordPresence && discordState == DiscordPresence.State.SIGNED_OUT) {
+                LinkRow(tr(R.string.spot_session_sign_in_again), action = true) { nav.go(Routes.DISCORD_LOGIN) }
             }
             if (signedIn) LinkRow(tr(R.string.sign_out_of_discord), info = tr(R.string.forgets_the_sign_in_on_this), action = true) {
                 c.settings.setDiscordPresence(false)

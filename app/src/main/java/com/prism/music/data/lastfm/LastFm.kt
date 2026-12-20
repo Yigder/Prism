@@ -115,6 +115,33 @@ class LastFm(
         true
     }.getOrElse { AudioDiagnostics.log("lastfm", "sign-in failed: $it"); false }
 
+    /** Which Last.fm app this Prism's keys belong to (a short hash): a session key only works with the app it was made for. */
+    val appTag: String? get() = if (available) keyHash(apiKey) else null
+
+    /** The session key, for the listener's own paired computer on their word (I378); null when not connected. Never logged. */
+    fun sessionKey(): String? = if (_user.value == null) null else prefs.getString("session", null)
+
+    /**
+     * Connects as [name] with a session key the listener's phone handed over ([sessionKey] there). Someone else's waiting
+     * scrobbles go: they would count for [name]. False, with everything as it was, when it can't be one or couldn't be kept.
+     */
+    fun adopt(name: String, key: String): Boolean {
+        if (!available || name.isBlank() || name.length > 100 || key.length !in 8..200 || key.any { it.isWhitespace() || it.isISOControl() }) return false
+        synchronized(queueLock) {
+            val before = prefs.getString("session", null)
+            val who = prefs.getString("user", null)
+            val other = who != null && !who.equals(name, ignoreCase = true)
+            if (!prefs.edit().putString("session", key).putString("user", name).commit()) {
+                prefs.edit().putString("session", before).putString("user", who).apply()
+                return false
+            }
+            if (other) { playing = null; saveQueue(emptyList()) }
+            _user.value = name
+        }
+        scope.launch { flush() }
+        return true
+    }
+
     fun signOut() {
         prefs.edit().remove("session").remove("user").remove("queue").remove(PREF_LOVE_UNAVAILABLE_AT).apply()
         _user.value = null

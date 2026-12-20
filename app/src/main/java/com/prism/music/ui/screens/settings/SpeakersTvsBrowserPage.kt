@@ -176,6 +176,8 @@ private fun SyncRows() {
             now.forEach { p ->
                 val last = remember(p, state) { control.lastSynced(p) }
                 ConnectSheetLine(p.name, if (p.id in suspended) tr(R.string.device_sync_suspended) else lastSyncedLine(last))
+                // Last.fm, Spotify and the rest of the settings, once (the root draws the question: OnceSheet).
+                if (p.id !in suspended) LinkRow(tr(R.string.once_row), action = true) { open = false; c.once.open(p) }
                 LinkRow(tr(R.string.device_sync_forget), value = tr(R.string.device_sync_forget_detail, p.name), action = true) { control.forget(p) }
             }
         }
@@ -502,6 +504,9 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
             SettingEntry(page, sync, tr(R.string.device_sync_pair), syncWords + " " + tr(R.string.device_sync_scan)),
             // In the devices' sheet, and in Pair a device's sheet.
             SettingEntry(page, sync, tr(R.string.device_sync_forget), syncWords + " " + tr(R.string.cn_paired_keywords)),
+            SettingEntry(page, sync, tr(R.string.once_row), listOf(syncWords, LAST_FM, tr(R.string.spotify)).joinToString(" ")),
+            // In the sheet that row opens.
+            SettingEntry(page, sync, tr(R.string.once_settings), syncWords + " " + tr(R.string.once_row)),
             SettingEntry(page, sync, tr(R.string.device_sync_type), syncWords + " " + tr(R.string.address) + " " + tr(R.string.pairing_code)),
             SettingEntry(page, sync, tr(R.string.device_sync_look), syncWords + " " + tr(R.string.device_sync_look_info)),
             SettingEntry(page, sync, tr(R.string.live_view), syncWords + " " + tr(R.string.live_view_keywords)),

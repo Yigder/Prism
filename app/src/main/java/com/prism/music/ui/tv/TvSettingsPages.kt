@@ -51,6 +51,10 @@ internal fun tvDeleteDownloadsRow(count: Int, bytes: Long, removeAll: () -> Unit
     TvSettingAction.Choose(listOf(tr(R.string.delete_all_downloads) to removeAll)),
 )
 
+/** A setting's choices as its panel lists them: the check is on the one in use ([value], the row's own words), and only there. */
+internal fun tvChoices(value: String?, options: List<Pair<String, () -> Unit>>): List<TvAction> =
+    options.map { (label, pick) -> TvAction(label, PrismIcons.Check.takeIf { label == value }, pick) }
+
 /**
  * I10 (1.8.8.5, #611): "Translate into" on the TV, as the phone's Lyrics settings have it (Off, or a language). The TV
  * already drew a translation under each line, but only a phone could turn it on.
@@ -159,7 +163,7 @@ fun TvSettingsPlace(nav: TvNav) {
     val sing by TvSing.state.collectAsState()
     androidx.compose.runtime.LaunchedEffect(Unit) { TvSing.load(context) }
     var group by rememberSaveable { mutableIntStateOf(0) }
-    var choosing by remember { mutableStateOf<Pair<String, List<Pair<String, () -> Unit>>>?>(null) }
+    var choosing by remember { mutableStateOf<Pair<String, List<TvAction>>?>(null) }
     var info by remember { mutableStateOf<TvSetting?>(null) }
     var pickingLight by remember { mutableStateOf(false) }
     var pickingLyricsStyle by remember { mutableStateOf(false) }
@@ -286,7 +290,7 @@ fun TvSettingsPlace(nav: TvNav) {
             onSetting = { i ->
                 when (val a = rows.getOrNull(i)?.action) {
                     is TvSettingAction.Flip -> a.set(!a.now)
-                    is TvSettingAction.Choose -> choosing = rows[i].setting.title to a.options
+                    is TvSettingAction.Choose -> choosing = rows[i].setting.title to tvChoices(rows[i].setting.value, a.options)
                     is TvSettingAction.Run -> a.run()
                     null -> Unit
                 }
@@ -296,7 +300,7 @@ fun TvSettingsPlace(nav: TvNav) {
         choosing?.let { (title, options) ->
             BackHandler { choosing = null }
             TvPanelBox(LocalTvScreen.current + "/choice") {
-                TvActionPanel(title, options.map { (label, pick) -> TvAction(label, PrismIcons.Check) { pick(); choosing = null } })
+                TvActionPanel(title, options.map { o -> o.copy { o.onClick(); choosing = null } })
             }
         }
         if (pickingLight) {

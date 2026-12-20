@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.data.prefs.EqPresetStore
 import com.prism.music.data.prefs.EqSettings
 import com.prism.music.data.prefs.SavedEq
+import com.prism.music.data.prefs.SettingLimits
 import androidx.compose.runtime.collectAsState
 import com.prism.music.playback.AudioEffects
 import com.prism.music.playback.EqPresets
@@ -59,7 +60,7 @@ import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 
-private const val MAX_DB = 12f
+private const val MAX_DB = SettingLimits.EQ_MAX_DB
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -98,9 +99,9 @@ fun EqualizerScreen(bottomPadding: Dp) {
             item { YourEqPresets(eq) { update(it) } }
             item {
                 Group(tr(R.string.tone)) {
-                    SliderRow(tr(R.string.preamp), tr(R.string.t_1f_db).format(eq.preampDb), eq.preampDb, -12f..6f) { update(eq.copy(enabled = true, preampDb = it)) }
-                    SliderRow(tr(R.string.bass_boost), "${eq.bassBoost / 10}%", eq.bassBoost.toFloat(), 0f..1000f) { update(eq.copy(enabled = true, bassBoost = it.toInt())) }
-                    SliderRow(tr(R.string.loudness), tr(R.string.t_1f_db_2).format(eq.loudnessGainMb / 100f), eq.loudnessGainMb.toFloat(), 0f..1500f) { update(eq.copy(enabled = true, loudnessGainMb = it.toInt())) }
+                    SliderRow(tr(R.string.preamp), tr(R.string.t_1f_db).format(eq.preampDb), eq.preampDb, SettingLimits.EQ_PREAMP_DB) { update(eq.copy(enabled = true, preampDb = it)) }
+                    SliderRow(tr(R.string.bass_boost), "${eq.bassBoost / 10}%", eq.bassBoost.toFloat(), SettingLimits.EQ_STRENGTH.run { first.toFloat()..last.toFloat() }) { update(eq.copy(enabled = true, bassBoost = it.toInt())) }
+                    SliderRow(tr(R.string.loudness), tr(R.string.t_1f_db_2).format(eq.loudnessGainMb / 100f), eq.loudnessGainMb.toFloat(), SettingLimits.EQ_LOUDNESS_MB.run { first.toFloat()..last.toFloat() }) { update(eq.copy(enabled = true, loudnessGainMb = it.toInt())) }
                 }
             }
             item {
