@@ -1076,7 +1076,20 @@ fun LibraryScreen(bottomPadding: Dp) {
                                     Spacer(Modifier.width(8.dp))
                                 } else Spacer(Modifier.weight(1f))
                                 com.prism.music.ui.components.RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle), Modifier.testTag("historyShuffle")) {
-                                    if (pickList.isNotEmpty()) c.player.playQueue(pickList, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.LIBRARY, tr(R.string.history)), shuffle = true)
+                                    val src = com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.LIBRARY, tr(R.string.history))
+                                    if (fromAccountShown) {
+                                        val all = accountHistory?.getOrNull().orEmpty().flatMap { it.second }
+                                        val songs = (if (historyQuery.isBlank()) all else all.filter { s -> libraryMatches(historyQuery, s.title, s.artistText, s.album?.title.orEmpty()) }).distinctBy { it.id }
+                                        if (songs.isNotEmpty()) c.player.playQueue(songs, 0, src, shuffle = true)
+                                    } else {
+                                        val q = historyQuery
+                                        scope.launch {
+                                            val songs = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                                runCatching { com.prism.music.data.HistorySearch.allSongs(c.db.plays(), q) }.getOrDefault(emptyList())
+                                            }
+                                            if (songs.isNotEmpty()) c.player.playQueue(songs, 0, src, shuffle = true)
+                                        }
+                                    }
                                 }
                             }
                         }
