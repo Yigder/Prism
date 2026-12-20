@@ -8,6 +8,9 @@ import kotlin.math.abs
  * [KEPT] are believed (a phone in Wi-Fi power save holds answers back one way only, so slow ones lie), and once those span
  * [FIT_SPAN_NS] a line through them follows the two clocks' drift. Measured on emulators in the 1.9.0 trial.
  *
+ * A stall (answers seconds late, all of them one way) says little about the time: nothing further than [NEAR_NS] from the
+ * fastest round trip seen is believed, and until [READY] of them agree that closely, and fast enough, it isn't [ready].
+ *
  * Only monotonic clocks go in, never the wall clock. The answers come from another device: one that can't be true (not
  * asked for, answered twice, out of order, a round trip longer than [MAX_RTT_NS]) is dropped.
  * [onPong] is called by the thread that reads the connection, [partyAt] by the one that steers the player.
@@ -25,8 +28,9 @@ class PartyClock {
     @Volatile var count = 0
         private set
 
-    /** Enough exchanges to steer by. */
-    val ready: Boolean get() = count >= READY
+    /** Enough exchanges to steer by; once so, it stays so. */
+    @Volatile var ready = false
+        private set
 
     /** Questions sent since the last believable answer: a connection that has gone quiet. */
     val unanswered: Int @Synchronized get() = asked.size
@@ -52,11 +56,16 @@ class PartyClock {
         while (samples.size > KEPT) samples.removeFirst()
         count++
         fit = fitted()
+        if (!ready) {
+            val fastest = samples.minOf { it.rttNs }
+            // (After a whole window of slow ones that is how this network is: it goes by those, up to a second.)
+            ready = samples.count { it.rttNs - fastest <= NEAR_NS } >= READY && fastest <= (if (count >= KEPT) SLOW_NS else FAST_NS)
+        }
         return true
     }
 
     private fun fitted(): Fit {
-        val best = samples.sortedBy { it.rttNs }.take(BEST)
+        val best = samples.sortedBy { it.rttNs }.take(BEST).let { b -> b.filter { it.rttNs - b.first().rttNs <= NEAR_NS } }
         val at0 = best.first().atNs
         val off0 = best.first().offsetNs
         val span = best.maxOf { it.atNs } - best.minOf { it.atNs }
@@ -95,6 +104,11 @@ class PartyClock {
         const val EVERY_MS = 1_000L
         /** Nothing to keep in step (paused, or not playing here): only to notice a connection that has gone. */
         const val IDLE_EVERY_MS = 5_000L
+        /** Not steered by yet: asked more often than [EVERY_MS] after the burst. */
+        const val UNSURE_EVERY_MS = 250L
+        private const val NEAR_NS = 50_000_000L
+        private const val FAST_NS = 300_000_000L
+        private const val SLOW_NS = 1_000_000_000L
         private const val MIN_FIT = 6
         private const val MAX_ASKED = 64
         private const val FIT_SPAN_NS = 20_000_000_000L
@@ -108,15 +122,17 @@ class PartyClock {
 /**
  * Where the music is meant to be (protocol 2's schedule): song [songId] is at [positionMs] at party time [atNs], and runs
  * on from there while [playing]; otherwise it stands at [positionMs] ([loading]: the host's song is still loading).
+ * [lengthMs]: the song is this long on the host, and the next of its queue follows by itself; 0 when that isn't so or isn't
+ * known.
  * [rev] goes up with every new one, so one that arrives late or twice changes nothing.
  */
-data class PartyPlace(val rev: Long, val songId: String, val positionMs: Double, val atNs: Long, val playing: Boolean, val loading: Boolean = false) {
+data class PartyPlace(val rev: Long, val songId: String, val positionMs: Double, val atNs: Long, val playing: Boolean, val loading: Boolean = false, val lengthMs: Long = 0) {
     fun positionAt(partyNs: Long): Double = if (playing) positionMs + (partyNs - atNs) / 1e6 else positionMs
 
     /** One from another device, checked against the party clock now; null when it can't be true. */
     fun checked(partyNs: Long): PartyPlace? = takeIf {
         rev > 0 && songId.length <= MAX_ID && positionMs.isFinite() && positionMs in -MAX_AHEAD_MS..MAX_POSITION_MS &&
-            atNs in -MAX_AWAY_NS..PartyClock.MAX_PARTY_NS && abs(partyNs - atNs) <= MAX_AWAY_NS
+            lengthMs in 0..MAX_POSITION_MS.toLong() && atNs in -MAX_AWAY_NS..PartyClock.MAX_PARTY_NS && abs(partyNs - atNs) <= MAX_AWAY_NS
     }
 
     companion object {

@@ -99,6 +99,43 @@ class PartyClockTest {
         }
     }
 
+    /** The first answers come after a stall of seconds, all of it one way: not steered by until quick ones agree. */
+    @Test fun aStallAtTheStartIsntBelieved() {
+        for (seed in 1L..20L) {
+            val r = Random(seed)
+            val g = Guest(3_742.5, 80.0)
+            // Asked every 50 ms; nothing comes back until 3 s have passed, then everything at once.
+            val asked = (0 until 40).map { 1_000.0 + it * 50 }
+            asked.forEach { g.clock.onPing(g.local(it)) }
+            for (at in asked) {
+                val back = maxOf(at + 4, 4_000.0 + r.nextDouble())
+                g.clock.onPong(g.local(at), g.party(at + 2), g.party(at + 2.3), g.local(back))
+                assertFalse("believed with answers ${back - at} ms old", g.clock.ready && abs(g.error(back)) > 30)
+            }
+            assertFalse("only slow ones so far", g.clock.ready)
+            val at = burst(g, wifi, r, from = 4_100.0)
+            assertTrue(g.clock.ready)
+            assertTrue("seed $seed: ${g.error(at)} ms", abs(g.error(at)) < 3.0)
+            // Once it is steered by it stays so, whatever comes.
+            g.exchange(at + 1_000, Net { 900.0 to 900.0 }, r)
+            assertTrue(g.clock.ready)
+        }
+    }
+
+    /** A network that is just slow (a third of a second each way) is gone by in the end; one of seconds never. */
+    @Test fun aSlowNetworkIsGoneByInTheEnd() {
+        val r = Random(2)
+        val slow = Guest(0.0, 0.0)
+        var at = 0.0
+        repeat(PartyClock.KEPT - 1) { slow.exchange(at, Net { 250 + exp(it, 3.0) to 250 + exp(it, 3.0) }, r); at += 1_000 }
+        assertFalse(slow.clock.ready)
+        repeat(2) { slow.exchange(at, Net { 250.0 to 250.0 }, r); at += 1_000 }
+        assertTrue(slow.clock.ready)
+        val hopeless = Guest(0.0, 0.0)
+        repeat(200) { hopeless.exchange(at, Net { 10.0 to 2_000.0 }, r); at += 3_000 }
+        assertFalse(hopeless.clock.ready)
+    }
+
     /** A dropped connection: the last estimate still holds a minute later. */
     @Test fun itHoldsForAMinuteWithoutAnswers() {
         val r = Random(3)
@@ -162,6 +199,7 @@ class PartyClockTest {
         for (wrong in listOf(
             ok.copy(rev = 0), ok.copy(songId = "x".repeat(65)), ok.copy(positionMs = Double.NaN), ok.copy(positionMs = Double.POSITIVE_INFINITY),
             ok.copy(positionMs = -60_000.0), ok.copy(positionMs = 1e12), ok.copy(atNs = Long.MAX_VALUE), ok.copy(atNs = Long.MIN_VALUE),
+            ok.copy(lengthMs = -1), ok.copy(lengthMs = Long.MAX_VALUE),
             ok.copy(atNs = now + 100L * 3600 * 1_000_000_000L),
         )) assertNull("$wrong", wrong.checked(now))
     }

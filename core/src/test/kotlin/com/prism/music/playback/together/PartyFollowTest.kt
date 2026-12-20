@@ -32,15 +32,29 @@ class PartyFollowTest {
         private val speeds = ArrayDeque<Pair<Double, Double>>()
         var speed = 1.0
         var extraStart = 0.0
+        /** Its own copies' lengths, where they aren't the host's. */
+        var own = mapOf<String, Long>()
+        /** Told not to go on to the next song by itself ([PartyPlayer.stopAtEnd]). */
+        var stops = false
+        var ended = false
+        /** What a load takes on top of a start (the network). */
+        var loadMs = 0.0
+        /** Where a seek really lands, past where it was asked to. */
+        var landsAhead = 0.0
+        var lives = setOf<String>()
+        var livesSought = 0; var nexts = 0
+        /** How long it was heard playing another song than the host. */
+        var strayMs = 0.0
+        fun length(id: String) = own[id] ?: lengths.getValue(id)
         val id get() = songs.getOrNull(index)
         val refused get() = wants && id in refuses
         val moving get() = wants && silentMs <= 0 && id != null && !refused
         private var t = 0.0
 
-        fun play() { if (!wants) { wants = true; silentMs = startMs + extraStart } }
+        fun play() { ended = false; if (!wants) { wants = true; silentMs = startMs + extraStart } }
         fun pause() { wants = false }
-        fun seek(to: Double) { pos = to.coerceAtLeast(0.0); if (wants) silentMs = startMs + extraStart; seeks++ }
-        fun go(song: Int, at: Double, play: Boolean) { index = song; pos = at; wants = play; silentMs = startMs * 2 + extraStart }
+        fun seek(to: Double) { ended = false; if (id in lives) livesSought++; pos = to.coerceAtLeast(0.0) + landsAhead; if (wants) silentMs = startMs + extraStart; seeks++ }
+        fun go(song: Int, at: Double, play: Boolean) { ended = false; index = song; pos = at; wants = play; silentMs = startMs * 2 + extraStart + loadMs }
         fun ask(x: Double) { asked = x; speeds.addLast(t + lagMs to x) }
         fun restoreSpeed() { if (asked != 1.0) ask(1.0) }
 
@@ -51,27 +65,32 @@ class PartyFollowTest {
             var left = ms
             if (silentMs > 0) { silentMs -= ms; if (silentMs > 0) return; left = -silentMs; silentMs = 0.0 }
             pos += left * speed * (1 + drift)
-            if (pos >= lengths.getValue(id!!)) { pos -= lengths.getValue(id!!); index++; if (index >= songs.size) { index = songs.size - 1; wants = false } }
+            if (id in lives) return
+            if (pos >= length(id!!)) {
+                if (stops) { pos = length(id!!).toDouble(); wants = false; ended = true; return }
+                pos -= length(id!!); index++; if (index >= songs.size) { index = songs.size - 1; wants = false } }
         }
 
         fun reading(): PlayerReading {
             var heard = pos
             if (stepMs > 0) heard = floor(pos / stepMs) * stepMs + stepMs / 2
             if (noiseMs > 0) heard += r.nextGaussian() * noiseMs
-            return PlayerReading(id, heard, wants, moving, if (id == null) 0 else lengths.getValue(id!!), songs.getOrNull(index + 1), refused = refused)
+            return PlayerReading(id, heard, wants, moving, if (id == null || id in lives) 0 else length(id!!), songs.getOrNull(index + 1), ended = ended, refused = refused)
         }
     }
 
     private class Net(val baseMs: Double, val jitterMs: Double, val heldMs: Double = 0.0, val doubled: Boolean = false)
 
     private inner class Device(val player: Player, val net: Net, val joinedAt: Double, seed: Long) {
-        val guest = PartyGuest(known = { it !in player.missing }, lengthOf = { lengths[it] ?: 0L })
+        val guest = PartyGuest(known = { it !in player.missing }, lengthOf = { lengths[it] ?: 0L }, liveOf = { it in player.lives })
         val inbox = ArrayList<Pair<Double, PartyPlace>>()
         val rnd = Random(seed)
         var nextAt = joinedAt
         var offline = false
         var rough = false
         var live = false
+        /** Its connection is back, and nothing has been heard from the host yet. */
+        var unheard = false
         /** How wrong its party clock is, in ms. */
         var clockError = 0.0
         var worst = 0.0
@@ -97,7 +116,7 @@ class PartyFollowTest {
             }
         }
 
-        fun back(d: Device) { d.offline = false; latest?.let { send(it, d) } }
+        fun back(d: Device) { d.offline = false; d.unheard = true; latest?.let { send(it, d) } }
 
         fun run(ms: Double, measure: Boolean = false) {
             val end = t + ms
@@ -107,7 +126,7 @@ class PartyFollowTest {
                 devices.forEach { it.player.advance(10.0) }
                 devices.filter { it.joinedAt <= t && joined.add(it) }.forEach { d -> latest?.let { send(it, d) } }
                 if (t >= hostNext) {
-                    val place = lead.read(ns(), host.reading(), host.lagMs, nudge = host.canNudge)
+                    val place = lead.read(ns(), host.reading(), host.lagMs, nudge = host.canNudge, live = host.id in host.lives)
                     if (lead.speed != host.asked) { host.ask(lead.speed); rule(lead.speed) }
                     place?.let { sent++; latest = it; devices.filter { d -> d in joined }.forEach { d -> send(it, d) } }
                     hostNext = t + lead.nextMs()
@@ -115,8 +134,9 @@ class PartyFollowTest {
                 for (d in devices) {
                     if (t < d.joinedAt) continue
                     val due = d.inbox.filter { it.first <= t }.sortedBy { it.first }
-                    if (due.isNotEmpty()) { d.inbox.removeAll(due); due.forEach { (_, p) -> if (d.guest.onPlace(p)) d.nextAt = t } }
+                    if (due.isNotEmpty()) { d.inbox.removeAll(due); due.forEach { (_, p) -> d.unheard = false; if (d.guest.onPlace(p)) d.nextAt = t } }
                     if (t >= d.nextAt) { steer(d); d.nextAt = t + d.guest.nextMs() }
+                    if (d.player.moving && d.player.id != host.id) d.player.strayMs += 10.0
                     if (measure && d.player.moving && host.moving && d.player.id == host.id) {
                         val off = d.player.pos - host.pos
                         d.worst = maxOf(d.worst, abs(off)); d.sum += off; d.n++
@@ -130,17 +150,21 @@ class PartyFollowTest {
         private fun steer(d: Device) {
             val p = d.player
             val place = d.guest.place
-            when (val a = d.guest.read(ns() + (d.clockError * 1e6).toLong(), p.reading(), p.lagMs, p.canNudge, d.rough, d.live)) {
+            when (val a = d.guest.read(ns() + (d.clockError * 1e6).toLong(), p.reading(), p.lagMs, p.canNudge, d.rough, d.live, connected = !d.offline && !d.unheard)) {
                 PartyGuest.Act.None -> {}
-                is PartyGuest.Act.Load -> { p.loads++; p.restoreSpeed(); p.go(songs.indexOf(a.songId), a.positionMs, a.play); d.log += "${t.toLong()} load ${a.songId}" }
+                is PartyGuest.Act.Load -> { p.loads++; p.restoreSpeed(); assertEquals("a live station is loaded from now", a.songId in p.lives, a.positionMs == null); p.go(songs.indexOf(a.songId), a.positionMs ?: 0.0, a.play); d.log += "${t.toLong()} load ${a.songId}" }
                 is PartyGuest.Act.Go -> {
+                    val to = a.positionMs
+                    if (to == null) { p.play(); d.log += "${t.toLong()} play"; return }
                     if (p.wants) assertTrue("a seek for ${p.pos - place!!.positionAt(ns())} ms", abs(p.pos - place.positionAt(ns())) > 200 - d.player.stepMs / 2 - 60)
-                    p.restoreSpeed(); p.seek(a.positionMs); if (!p.wants) p.play(); d.log += "${t.toLong()} go"
+                    p.restoreSpeed(); p.seek(to); if (!p.wants) p.play(); d.log += "${t.toLong()} go"
                 }
+                is PartyGuest.Act.Next -> { p.nexts++; p.restoreSpeed(); p.go(p.index + 1, a.positionMs, true); p.silentMs = p.startMs; d.log += "${t.toLong()} next" }
                 is PartyGuest.Act.Hold -> { p.holds++; p.restoreSpeed(); p.pause(); a.positionMs?.let { p.pos = it }; d.log += "${t.toLong()} hold" }
                 is PartyGuest.Act.Speed -> { rule(a.speed); p.ask(a.speed) }
                 PartyGuest.Act.Away -> { p.restoreSpeed(); d.log += "${t.toLong()} away" }
             }
+            p.stops = !d.guest.goesOn
             assertEquals("the player is at the speed asked for", d.guest.speed, p.asked, 1e-9)
         }
     }
@@ -403,6 +427,153 @@ class PartyFollowTest {
         val p = Party(host(), d)
         p.run(40_000.0); p.run(15_000.0, measure = true)
         assertInStep(d, 14.0)
+    }
+
+    /** A guest's copy that ends early: silent until the host's is over, never the next song ahead of everyone. */
+    @Test fun aShorterCopyWaitsForTheHost() {
+        for (shorter in listOf(400L, 6_000L)) {
+            val d = device()
+            d.player.own = mapOf("song0" to 60_000L - shorter)
+            val p = Party(host(), d)
+            p.run(60_100.0 - shorter)
+            val loads = d.player.loads
+            p.run(shorter - 200.0)
+            assertEquals("song0", p.host.id); assertEquals("song0", d.player.id)
+            assertTrue("silent", !d.player.moving)
+            if (shorter > 1_000) assertEquals(PartyNote.HOST_LOADING, d.guest.note)
+            p.run(1_500.0)
+            assertEquals("song1", d.player.id)
+            assertTrue(d.player.moving)
+            assertEquals("its own next song, not loaded again", loads, d.player.loads)
+            p.run(20_000.0); p.run(4_000.0, measure = true)
+            assertInStep(d)
+            assertEquals("the next song was never heard early", 0.0, d.player.strayMs, 350.0)
+        }
+        // One that is longer is moved on with the host, not heard out.
+        val long = device()
+        long.player.own = mapOf("song0" to 62_500L)
+        val q = Party(host(), long)
+        q.run(61_200.0)
+        assertEquals("song1", q.host.id); assertEquals("song1", long.player.id)
+        // With the connection gone it goes on by itself, also when the end came before anyone knew.
+        val gone = device()
+        gone.player.own = mapOf("song0" to 55_000L)
+        val r = Party(host(), gone)
+        r.run(57_000.0)
+        assertTrue(!gone.player.moving)
+        gone.offline = true
+        r.run(10_000.0)
+        assertEquals("song1", gone.player.id); assertTrue(gone.player.moving)
+        r.back(gone); r.run(25_000.0); r.run(4_000.0, measure = true)
+        assertInStep(gone)
+    }
+
+    /** It went on by itself, rightly, but the host stopped at the very end: silent a moment later, not the next song alone. */
+    @Test fun aHostThatDoesntGoOnIsntLeftBehind() {
+        val g = PartyGuest(known = { true })
+        val s = 1_000_000_000L
+        g.onPlace(PartyPlace(1, "a", 0.0, 0, true, lengthMs = 60_000))
+        fun on(ns: Long, pos: Double) = g.read(ns, PlayerReading("a", pos, true, true, 60_000, "b"), 0, true)
+        on(0, 0.0)
+        for (i in 1..590) on(i * s / 10, i * 100.0)
+        assertTrue(g.goesOn)
+        var held: PartyGuest.Act? = null
+        for (i in 1..30) { val a = g.read(60 * s + i * s / 10, PlayerReading("b", i * 100.0, held == null, held == null, 60_000, "c"), 0, true); if (a != PartyGuest.Act.None) { assertEquals(null, held); held = a; assertTrue("after ${i * 100} ms", i in 10..13) } }
+        assertEquals(PartyGuest.Act.Hold(0.0), held)
+        assertEquals(PartyNote.HOST_LOADING, g.note)
+    }
+
+    /** The first song took 4 s to come over the network: the next seek isn't aimed 4 s ahead for it. */
+    @Test fun aSlowLoadIsNoLessonForASeek() {
+        val d = device()
+        lengths["song0"] = 600_000
+        d.player.loadMs = 4_000.0
+        val p = Party(host(), d)
+        p.run(60_000.0)
+        for (to in listOf(100_000.0, 30_000.0)) {
+            val before = d.player.seeks
+            p.host.seek(to); p.run(3_000.0)
+            assertEquals("${d.log}", 1, d.player.seeks - before)
+            assertTrue("${d.player.pos - p.host.pos} ms off after the first seek", abs(d.player.pos - p.host.pos) < 200)
+            p.run(25_000.0)
+        }
+    }
+
+    /** A copy that lands ahead however early it is aimed: left as it is after a few tries, and said so; tried again for the next. */
+    @Test fun aCopyThatAlwaysLandsAheadIsntSoughtForEver() {
+        val d = device()
+        songs.forEach { lengths[it] = 600_000 }
+        d.player.landsAhead = 1_200.0
+        val p = Party(host(), d)
+        // (Loads land right; something puts it off, and every seek is in vain.)
+        p.run(20_000.0); d.player.pos += 1_500.0
+        p.run(90_000.0)
+        val seeks = d.player.seeks
+        assertTrue("$seeks seeks", seeks in 3..8)
+        p.run(180_000.0)
+        assertEquals("no more of them", seeks, d.player.seeks)
+        assertEquals(PartyStep.OUT_OF_STEP, d.guest.step)
+        p.host.seek(5_000.0); p.run(2_000.0)
+        assertTrue("the host sought: tried again", d.player.seeks > seeks)
+        d.player.landsAhead = 0.0
+        p.host.go(1, 0.0, true); p.run(30_000.0); p.run(4_000.0, measure = true)
+        assertInStep(d)
+    }
+
+    @Test fun aLiveStationIsNeverSought() {
+        val d = device()
+        d.player.lives = setOf("song2")
+        val p = Party(host().apply { lives = setOf("song2") }, d)
+        p.run(20_000.0)
+        val seeks = d.player.seeks
+        p.host.go(2, 0.0, true); p.run(20_000.0)
+        assertEquals(PartyStep.IN_STEP, d.guest.step)
+        p.host.pause(); p.run(5_000.0)
+        assertTrue(!d.player.wants)
+        p.host.play(); p.run(20_000.0)
+        assertTrue("playing again", d.player.moving)
+        assertEquals("${d.log}", 0, d.player.livesSought)
+        assertEquals(seeks, d.player.seeks)
+        assertEquals(PartyStep.IN_STEP, d.guest.step)
+    }
+
+    /** The party clock measured afresh (the device slept, a new connection): an hour back or on, and in step again. */
+    @Test fun aClockMeasuredAfreshIsTakenUp() {
+        for (off in listOf(3_600_000.0, -20_000.0, 40.0)) {
+            val d = device()
+            songs.forEach { lengths[it] = 7_200_000 }
+            val p = Party(host(), d)
+            p.t = 10_000_000.0 // (so the clock can read an hour less)
+            d.clockError = off
+            p.run(40_000.0)
+            d.player.pos = p.host.pos + off.coerceAtLeast(-p.host.pos)
+            d.clockError = 0.0
+            d.guest.retimed(); d.nextAt = p.t
+            p.run(25_000.0); p.run(4_000.0, measure = true)
+            assertInStep(d)
+        }
+    }
+
+    /** Time going back leaves nothing of the old time in the keeper: what it asks for next goes by the new readings alone. */
+    @Test fun theKeeperCopesWithTimeGoingBack() {
+        val k = StepKeeper()
+        val s = 1_000_000_000L
+        fun feed(from: Long, off: Double): StepKeeper.Verdict? { var v: StepKeeper.Verdict? = null; for (i in 0..10) { k.add(from + i * s / 5, off, 0); val d = k.decide(from + i * s / 5, 0, true); if (d is StepKeeper.Verdict.Speed) v = d }; return v }
+        assertTrue((feed(1_000 * s, 60.0) as StepKeeper.Verdict.Speed).speed < 1)
+        assertTrue("behind now: faster, at once", (feed(10 * s, -60.0) as StepKeeper.Verdict.Speed).speed > 1)
+        assertEquals("and how far off it is goes by the new readings", -60.0 + (k.speed - 1) * 2_000, k.error(12 * s)!!, 25.0)
+    }
+
+    /** Already playing the host's song when it came in: the listener's pause counts here too. */
+    @Test fun aPauseCountsWhereNothingHadToBeAsked() {
+        val d = device()
+        d.player.go(0, 0.0, true)
+        val p = Party(host(), d)
+        p.run(10_000.0)
+        assertEquals(0, d.player.loads)
+        d.player.pause(); p.run(3_000.0)
+        assertTrue(!d.player.wants)
+        assertEquals(PartyNote.AWAY, d.guest.note)
     }
 
     /** Steady playing sends nothing but the start and its two corrections, and looks twice a second at most. */

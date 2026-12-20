@@ -56,12 +56,18 @@ class StepKeeper {
 
     /** The player is [errorMs] ahead of the schedule at [ns]; a speed asked for is heard [lagMs] later. */
     fun add(ns: Long, errorMs: Double, lagMs: Long) {
-        // Readings come in order; one from before the last (a party clock corrected back) starts the window afresh.
-        if (readings.isNotEmpty() && ns < readings.last().atNs) { readings.clear(); decidedNs = Long.MIN_VALUE }
+        turnedBack(ns)
         readings.addLast(Reading(ns, errorMs - movedBy(ns - lagMs * 1_000_000)))
         val keep = if (noisy) LONG_WINDOW_NS else WINDOW_NS
         while (readings.size > 1 && ns - readings.first().atNs > keep) readings.removeFirst()
         while (legs.size > 1 && legs[1].fromNs < ns - LEGS_KEPT_NS) legs.removeFirst()
+    }
+
+    /** Time went back (a party clock measured afresh): the window starts anew, and the speed asked for counts from here. */
+    private fun turnedBack(ns: Long) {
+        if (readings.isNotEmpty() && ns < readings.last().atNs) { readings.clear(); decidedNs = Long.MIN_VALUE }
+        if (decidedNs != Long.MIN_VALUE && ns < decidedNs) decidedNs = Long.MIN_VALUE
+        if (legs.isNotEmpty() && ns < legs.last().fromNs) { legs.clear(); if (speed != 1.0) legs.addLast(Leg(ns, speed, 0.0)) }
     }
 
     val size: Int get() = readings.size
@@ -84,6 +90,7 @@ class StepKeeper {
 
     /** What to do at [ns]. Without [canNudge] (an output that plays at 1× only) the speed stays. */
     fun decide(ns: Long, lagMs: Long, canNudge: Boolean): Verdict {
+        turnedBack(ns)
         if (!settled) return Verdict.Stay
         val now = error(ns, lagMs) ?: return Verdict.Stay
         if (abs(now) > SEEK_MS) return Verdict.Far(now)

@@ -80,6 +80,15 @@ class PartyHost {
      * [live]: its place means nothing to anyone else.
      */
     fun read(ns: Long, r: PlayerReading, lagMs: Long, nudge: Boolean, rough: Boolean = false, live: Boolean = false): PartyPlace? {
+        val moved = look(ns, r, lagMs, nudge, rough, live)
+        // How long it is here, and whether the next song follows by itself: a guest may only go on by itself when it does.
+        val length = if (live || r.nextId == null) 0L else r.durationMs.coerceAtLeast(0)
+        val p = place ?: return moved
+        if (!p.playing || p.lengthMs == length) return moved
+        return p.copy(rev = ++rev, lengthMs = length).also { place = it }
+    }
+
+    private fun look(ns: Long, r: PlayerReading, lagMs: Long, nudge: Boolean, rough: Boolean, live: Boolean): PartyPlace? {
         val id = r.songId.orEmpty().take(PartyPlace.MAX_ID)
         val p = place
         if (id.isEmpty()) return if (p != null && p.songId.isEmpty()) null else set(ns, "", 0.0, playing = false)
@@ -172,13 +181,17 @@ class PartyHost {
  * last, so a connection that can't keep up isn't sought to pieces.
  *
  * The listener comes first: pausing or playing something else here ends the steering ([PartyNote.AWAY]) until [rejoin].
- * A song this device gave up on is waited out, and it joins in again at the next. Used by one thread at a time.
+ * A song this device gave up on is waited out, and it joins in again at the next. The host says what comes next: this
+ * player goes on to its next song by itself only where that is sure to be at the same moment, or with the connection gone
+ * ([goesOn]); else it stops at its song's end and waits. Used by one thread at a time.
  */
 class PartyGuest(
     /** Whether the host's queue, as last sent, has this song for us to play. */
     private val known: (String) -> Boolean,
     private val lengthOf: (String) -> Long = { 0L },
     private val leads: Leads = Leads(),
+    /** A live station by the host's queue: its place is each device's own, so it is never sought. */
+    private val liveOf: (String) -> Boolean = { false },
 ) {
     /** How long this device takes from being asked to being heard, in ms, learned from where it lands. */
     class Leads(var start: Double = 150.0, var seek: Double = 180.0, var load: Double = 900.0) {
@@ -187,10 +200,12 @@ class PartyGuest(
 
     sealed interface Act {
         data object None : Act
-        /** Play [songId] (and the host's queue after it) from [positionMs]. */
-        data class Load(val songId: String, val positionMs: Double, val play: Boolean) : Act
-        /** Seek to [positionMs] and play. */
-        data class Go(val positionMs: Double) : Act
+        /** Play [songId] (and the host's queue after it) from [positionMs]; null: a live station, from now. */
+        data class Load(val songId: String, val positionMs: Double?, val play: Boolean) : Act
+        /** Seek to [positionMs] and play; null: just play (a live station). */
+        data class Go(val positionMs: Double?) : Act
+        /** On to this player's next song, from [positionMs]. */
+        data class Next(val positionMs: Double) : Act
         /** Pause, at [positionMs] when there is one. */
         data class Hold(val positionMs: Double?) : Act
         data class Speed(val speed: Double) : Act
@@ -223,6 +238,9 @@ class PartyGuest(
     private var seekNotBefore = NONE
     private var steadyNs = NONE
     private val refused = LinkedHashSet<String>()
+    /** Whether this player may go on to its next song by itself when this one ends. */
+    var goesOn = false
+        private set
 
     /** A schedule came in. False: it is old news. (The same one again, after a reconnection, is harmless.) */
     fun onPlace(p: PartyPlace): Boolean {
@@ -232,7 +250,7 @@ class PartyGuest(
         // Sought on the host: straight after it, however often this device had to seek before.
         else if (abs(was.positionAt(p.atNs) - p.positionMs) > StepKeeper.SEEK_MS) { tries = 0; seekNotBefore = NONE }
         // The same music put right by a little, or sought: what has been read so far was against the old one.
-        if (was != p) { keeper.forget(); steadyNs = NONE }
+        if (was?.copy(rev = p.rev, lengthMs = p.lengthMs) != p) { keeper.forget(); steadyNs = NONE }
         place = p
         return true
     }
@@ -241,8 +259,15 @@ class PartyGuest(
     fun rejoin() {
         asked = null; wantPlay = null; arrived = false; loads = 0; landing = null; strayNs = NONE; tries = 0; seekNotBefore = NONE
         refused.clear()
+        goesOn = false
         keeper.reset()
         say(PartyStep.CATCHING_UP, PartyNote.LOADING)
+    }
+
+    /** The party clock was measured afresh, so every moment kept here is by the old one. (What plays, and the speed asked for, stay.) */
+    fun retimed() {
+        askedNs = NONE; movingNs = NONE; strayNs = NONE; unknownNs = NONE; steadyNs = NONE; seekNotBefore = NONE
+        keeper.forget()
     }
 
     /** The output or its delay changed: where this device is has to be worked out afresh. */
@@ -253,11 +278,19 @@ class PartyGuest(
     /**
      * [partyNs] the party clock now; a speed asked for is heard [lagMs] later; [canNudge]: this output can change speed;
      * [rough]: its place is only followed to a second or two (casting). [live]: only the song and play/pause are.
+     * [connected]: the host is there to say what comes next.
      */
-    fun read(partyNs: Long, r: PlayerReading, lagMs: Long, canNudge: Boolean, rough: Boolean = false, live: Boolean = false): Act {
+    fun read(partyNs: Long, r: PlayerReading, lagMs: Long, canNudge: Boolean, rough: Boolean = false, live: Boolean = false, connected: Boolean = true): Act {
         if (r.songId != null && r.durationMs > 0) { lengthId = r.songId; lengthMs = r.durationMs }
         val p = place ?: return Act.None
-        if (note == PartyNote.AWAY) return Act.None
+        if (note == PartyNote.AWAY) { goesOn = true; return Act.None }
+        val act = follow(partyNs, p, r, lagMs, canNudge, rough, live, connected)
+        goesOn = !connected || act == Act.Away || p.playing && step == PartyStep.IN_STEP && asked == p.songId && r.songId == p.songId &&
+            r.nextId != null && p.lengthMs > 0 && abs(r.durationMs - p.lengthMs) <= SAME_LENGTH_MS
+        return act
+    }
+
+    private fun follow(partyNs: Long, p: PartyPlace, r: PlayerReading, lagMs: Long, canNudge: Boolean, rough: Boolean, live: Boolean, connected: Boolean): Act {
         when (strayed(partyNs, p, r)) {
             Stray.YES -> { keeper.reset(); say(PartyStep.OUT_OF_STEP, PartyNote.AWAY); return Act.Away }
             // Either it is slow to do as it was asked, or the listener did something: not talked over.
@@ -267,7 +300,7 @@ class PartyGuest(
         if (p.songId.isEmpty()) return (if (r.wantsPlay) hold(partyNs, null) else Act.None).also { say(PartyStep.IN_STEP) }
         if (r.refused && r.songId == p.songId) refuse(p.songId)
         if (p.songId in refused) return waitItOut(partyNs, r)
-        return if (r.songId == p.songId) onSong(partyNs, p, r, lagMs, canNudge, rough, live) else elsewhere(partyNs, p, r)
+        return if (r.songId == p.songId) onSong(partyNs, p, r, lagMs, canNudge, rough, live || liveOf(p.songId), connected) else elsewhere(partyNs, p, r, connected)
     }
 
     private var lengthId: String? = null
@@ -301,16 +334,26 @@ class PartyGuest(
     }
 
     /** This device is on another song than the host. */
-    private fun elsewhere(ns: Long, p: PartyPlace, r: PlayerReading): Act {
-        // The host's song is long over and nothing came after it (the connection is gone): on with what comes here.
-        if (arrived && r.songId != null && overdue(ns, p)) { keeperAside(); say(PartyStep.CATCHING_UP, PartyNote.LOOKING); return Act.None }
+    private fun elsewhere(ns: Long, p: PartyPlace, r: PlayerReading, connected: Boolean): Act {
+        // The host's song is long over and nothing came after it, as the connection is gone: on with what comes here.
+        if (!connected && arrived && r.songId != null && (overdue(ns, p) || asked == r.songId && lastEdge(ns, p))) {
+            if (!overdue(ns, p)) return Act.None
+            keeperAside(); say(PartyStep.CATCHING_UP, PartyNote.LOOKING); return Act.None }
         if (arrived && r.songId != null && p.playing) {
             val at = p.positionAt(ns)
-            // A little behind: the host is on our next song, and this one is nearly over.
-            if (r.nextId == p.songId && r.wantsPlay && r.durationMs > 0 && r.durationMs - r.positionMs <= EDGE_MS && at < EDGE_MS) return Act.None
+            // The host is on our next song and this one is over, or nearly: it goes on by itself in a moment where it may
+            // ([goesOn]), and is moved on where it doesn't.
+            if (r.nextId == p.songId && at < EDGE_MS && (r.ended || r.wantsPlay && r.durationMs > 0 && r.durationMs - r.positionMs <= EDGE_MS))
+                return if (goesOn && !r.ended && r.durationMs - r.positionMs <= MOMENT_MS) Act.None else next(ns, p.songId, at.coerceAtLeast(0.0) + leads.start)
         }
-        // A little ahead: it went on to the next song by itself, and the host is about to say the same.
-        if (asked == r.songId && asked != p.songId && arrived && lastEdge(ns, p)) return Act.None
+        // A moment ahead: it went on to the next song by itself, and the host is about to say the same. If it doesn't, this
+        // player waits there for it, silent.
+        if (asked == r.songId && asked != p.songId && arrived && lastEdge(ns, p)) {
+            if (p.positionAt(ns) <= endOf(p) + MOMENT_MS) return Act.None
+            val act = if (r.wantsPlay) hold(ns, 0.0) else Act.None
+            say(PartyStep.CATCHING_UP, PartyNote.HOST_LOADING)
+            return act
+        }
         if (!known(p.songId)) {
             // Its details come in the same breath; a song only the host has (a file of theirs) never has any.
             if (unknownNs == NONE) unknownNs = ns
@@ -329,35 +372,63 @@ class PartyGuest(
         movingNs = NONE
         keeper.reset()
         say(PartyStep.CATCHING_UP, PartyNote.LOADING)
+        if (liveOf(p.songId)) { landing = null; return Act.Load(p.songId, null, p.playing) }
         return Act.Load(p.songId, (p.positionAt(ns) + if (p.playing) leads.load else 0.0).coerceAtLeast(0.0), p.playing)
     }
 
+    /** On to this player's own next song, [id]. (It is got ready already: how long it takes is no lesson for a load.) */
+    private fun next(ns: Long, id: String, at: Double): Act {
+        asked = id
+        askedNs = ns
+        wantPlay = true
+        keeper.reset()
+        movingNs = NONE
+        steadyNs = NONE
+        landing = null
+        say(PartyStep.CATCHING_UP)
+        return Act.Next(at)
+    }
+
+    /** Where the host's song ends: as long as it is there, else as this player has it. */
+    private fun endOf(p: PartyPlace): Long = if (p.lengthMs > 0) p.lengthMs else length(p.songId)
+
     /** Whether the host's song is within a moment of its end (it goes on to the next any time now). */
     private fun lastEdge(ns: Long, p: PartyPlace): Boolean {
-        val length = length(p.songId)
+        val length = endOf(p)
         return length > 0 && p.playing && p.positionAt(ns) in (length - EDGE_MS)..(length + EDGE_MS)
     }
 
     private fun overdue(ns: Long, p: PartyPlace): Boolean {
-        val length = length(p.songId)
+        val length = endOf(p)
         return length > 0 && p.playing && p.positionAt(ns) > length + EDGE_MS
     }
 
     /** Nothing to keep step with: at its own speed, and what was read is of no use. */
     private fun keeperAside() { keeper.reset(); steadyNs = NONE; landing = null }
 
-    private fun onSong(ns: Long, p: PartyPlace, r: PlayerReading, lagMs: Long, canNudge: Boolean, rough: Boolean, live: Boolean): Act {
+    private fun onSong(ns: Long, p: PartyPlace, r: PlayerReading, lagMs: Long, canNudge: Boolean, rough: Boolean, live: Boolean, connected: Boolean): Act {
         asked = p.songId
         arrived = true
+        // It was as the host has it already: from here on, anything else is the listener's doing.
+        if (wantPlay == null && r.wantsPlay == p.playing) wantPlay = p.playing
         loads = 0
         if (!p.playing) return stand(ns, p, r, live)
         val target = p.positionAt(ns)
         val length = length(p.songId)
         // The last moment of the song: the next one puts it right.
         val last = length > 0 && target >= length - LAST_MS
+        if (live) {
+            landing = null
+            if (!r.wantsPlay && !r.ended || r.ended && (askedNs == NONE || ns - askedNs >= LOAD_AGAIN_NS)) { wantPlay = true; askedNs = ns; keeper.reset(); say(PartyStep.CATCHING_UP, PartyNote.LOADING); return Act.Go(null) }
+            say(if (r.moving) PartyStep.IN_STEP else PartyStep.CATCHING_UP, if (r.moving) PartyNote.ROUGH else PartyNote.LOADING)
+            return Act.None
+        }
         if (!r.wantsPlay || r.ended) {
-            if (last) return Act.None
-            return go(ns, target, Kind.START)
+            if (!last) return go(ns, target, Kind.START)
+            // This copy is over, the host's isn't (or its next song is about to be said): waited for, silent.
+            if (!connected && r.ended && r.nextId != null && target >= endOf(p)) return next(ns, r.nextId, 0.0)
+            say(PartyStep.CATCHING_UP, PartyNote.HOST_LOADING)
+            return Act.None
         }
         if (!r.moving) {
             keeper.forget()
@@ -367,11 +438,13 @@ class PartyGuest(
             say(PartyStep.CATCHING_UP, PartyNote.LOADING)
             return Act.None
         }
-        if (live || rough) {
+        if (rough) {
             landing = null
             say(PartyStep.IN_STEP, PartyNote.ROUGH)
-            val wide = !live && !last && abs(r.positionMs - target) > ROUGH_MS
-            return if (wide && (seekNotBefore == NONE || ns >= seekNotBefore)) go(ns, target, Kind.SEEK) else Act.None
+            val wide = !last && abs(r.positionMs - target) > ROUGH_MS
+            if (!wide) return Act.None.also { if (!last) tries = 0 }
+            if (tries > MAX_TRIES) { say(PartyStep.OUT_OF_STEP); return Act.None }
+            return if (seekNotBefore == NONE || ns >= seekNotBefore) go(ns, target, Kind.SEEK) else Act.None
         }
         // A playhead needs a moment after a start before it says where the sound is.
         if (movingNs == NONE) movingNs = ns
@@ -394,6 +467,9 @@ class PartyGuest(
             is StepKeeper.Verdict.Speed -> Act.Speed(v.speed)
             is StepKeeper.Verdict.Far -> when {
                 last -> Act.None
+                // Every seek lands wide (a copy that is another recording, a player that can't seek there): it stays as it is,
+                // and is said as it is, until the next song or until the host seeks.
+                tries > MAX_TRIES -> { say(PartyStep.OUT_OF_STEP); Act.None }
                 seekNotBefore != NONE && ns < seekNotBefore -> {
                     // Time after time it lands wide: said as it is.
                     if (tries > 3) say(PartyStep.OUT_OF_STEP, PartyNote.LOADING)
@@ -439,12 +515,13 @@ class PartyGuest(
 
     /**
      * It came out [off] ms ahead of where it was aimed: the next aim is that much shorter (or longer). The first time all
-     * of it counts, also for the kinds not tried yet (a slow device is slow at each); after that half, as each lands a
-     * little differently.
+     * of it counts, for a start also as a seek's and the other way round (a slow device is slow at both); after that half,
+     * as each lands a little differently. A load waits for the network: what it took says nothing of a start or a seek.
      */
     private fun learn(kind: Kind, off: Double) {
         if (abs(off) > MAX_LESSON_MS) return
         for (k in Kind.entries) {
+            if ((k == Kind.LOAD) != (kind == Kind.LOAD)) continue
             val by = -off * when { k in leads.lessons -> if (k == kind) 0.5 else 0.0; else -> 1.0 }
             when (k) {
                 Kind.START -> leads.start = (leads.start + by).coerceIn(0.0, MAX_LEAD_MS)
@@ -473,6 +550,9 @@ class PartyGuest(
         const val IN_MS = 50.0
         const val OUT_MS = 70.0
         private const val SAME_PLACE_MS = 20.0
+        /** Two copies of a song this close in length end together; in step, one may follow the other by itself. */
+        private const val SAME_LENGTH_MS = 100L
+        private const val MOMENT_MS = 1_000.0
         private const val EDGE_MS = 3_000.0
         private const val LAST_MS = 1_500.0
         private const val ROUGH_MS = 1_500.0
@@ -482,6 +562,8 @@ class PartyGuest(
         private const val UNKNOWN_NS = 3_000_000_000L
         private const val LOAD_AGAIN_NS = 8_000_000_000L
         private const val MAX_LOADS = 3
+        /** Seeks in a row that didn't bring it in step. */
+        private const val MAX_TRIES = 6
         private const val MAX_REFUSED = 50
         private const val STEADY_NS = 5_000_000_000L
         private const val MAX_LESSON_MS = 5_000.0
