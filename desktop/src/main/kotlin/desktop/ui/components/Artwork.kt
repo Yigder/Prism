@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,9 +27,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import desktop.ui.theme.PrismDesktopTheme
@@ -39,41 +43,102 @@ import okhttp3.OkHttpClient
 import okio.Buffer
 import okio.BufferedSource
 import okhttp3.Request
+import org.jetbrains.skia.Bitmap
+import org.jetbrains.skia.ColorAlphaType
+import org.jetbrains.skia.FilterMipmap
+import org.jetbrains.skia.FilterMode
+import org.jetbrains.skia.ImageInfo
+import org.jetbrains.skia.MipmapMode
+import org.jetbrains.skia.Rect
 import org.jetbrains.skia.Image as SkiaImage
-import java.util.Collections
+import java.io.File
+import kotlin.math.roundToInt
 
 /**
- * Simple in-memory remote image loader backed by OkHttp + Skia. Null in headless/offline tests.
+ * Remote image loader backed by OkHttp + Skia. Null in headless/offline tests.
  * A picture is at most [maxBytes] as read (after gzip is undone), and a redirect is followed only to https on the same
  * host (a few hops), so a picture link from a backup or a phone can't send the computer elsewhere or fill its memory.
+ * Decoded pictures are kept up to [memoryBytes], scaled down to the size they're shown at, until [trim]; with a
+ * [cacheDir], covers from the network are kept there too, up to [diskBytes] (null, as in tests: nothing is written).
  */
-class DesktopImageLoader(http: OkHttpClient, private val maxBytes: Long = MAX_BYTES) {
+class DesktopImageLoader(
+    http: OkHttpClient,
+    private val maxBytes: Long = MAX_BYTES,
+    cacheDir: File? = null,
+    memoryBytes: Long = MEMORY_BYTES,
+    diskBytes: Long = DISK_BYTES,
+) {
     private val http: OkHttpClient = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
-    private val cache: MutableMap<String, ImageBitmap> = Collections.synchronizedMap(
-        object : LinkedHashMap<String, ImageBitmap>(64, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ImageBitmap>?): Boolean = size > 120
-        }
-    )
+    internal val memory = BitmapCache(memoryBytes)
+    internal val disk = cacheDir?.let { CoverDiskCache(it, diskBytes) }
 
     /**
      * The picture at [url]; with [squareVideo] (Settings → Text & icons → "Square covers for videos") a video's frame
-     * loses its letterbox bars ([VideoCovers]).
+     * loses its letterbox bars ([VideoCovers]). With [maxPx] (a [CoverSizes.step]) it's asked for and kept at about that
+     * size; without, it's asked for as [url] says and kept at no more than [CoverSizes.MAX].
      */
-    suspend fun load(url: String, squareVideo: Boolean = false): ImageBitmap? {
+    suspend fun load(url: String, squareVideo: Boolean = false, maxPx: Int? = null): ImageBitmap? {
         val trim = squareVideo && VideoCovers.isVideoFrame(url)
-        val key = if (trim) "$url#square" else url
-        cache[key]?.let { return it }
+        val px = (maxPx ?: CoverSizes.MAX).coerceIn(1, CoverSizes.MAX)
+        val sized = if (maxPx == null) url else CoverSizes.sized(url, px)
+        val key = if (trim) "$sized@$px#square" else "$sized@$px"
+        memory[key]?.let { return it }
         return withContext(Dispatchers.IO) {
-            runCatching {
-                // A picture kept in Prism's own folder (a cover or photo the listener picked): read from the disk.
-                // A downloaded song's cover kept on this computer (desktop/offline) comes from the disk too, offline or not.
-                val kept = desktop.offline.OfflineCovers.installed?.fileFor(url)?.let { localBytes("file:" + it.path) }
-                val bytes = kept ?: (if (url.startsWith("file:")) localBytes(url) else fetch(url)) ?: return@runCatching null
-                val image = SkiaImage.makeFromEncoded(bytes)
-                (if (trim) VideoCovers.trimmed(image) else image).toComposeImageBitmap().also { cache[key] = it }
-            }.getOrNull()
+            runCatching { picture(url, sized, px, trim) }.getOrNull()?.also { memory[key] = it }
         }
     }
+
+    /** Lets the decoded pictures go (the window is minimized or in the tray); what's on screen stays with its view. */
+    fun trim() = memory.clear()
+
+    /** [url]'s picture from the disk, else from the network as [sized]. Blocking. */
+    private fun picture(url: String, sized: String, px: Int, trim: Boolean): ImageBitmap? {
+        // A picture kept in Prism's own folder (a cover or photo the listener picked): read from the disk.
+        // A downloaded song's cover kept on this computer (desktop/offline) comes from the disk too, offline or not.
+        val kept = desktop.offline.OfflineCovers.installed?.fileFor(url)?.let { localBytes("file:" + it.path) }
+        if (url.startsWith("file:")) return (kept ?: localBytes(url))?.let { decode(it, px, trim) }
+        // One kept small (before 1.9.1) is only used when a sharp one can't be had.
+        if (kept != null && (sized == url || sideOf(kept) >= px)) decode(kept, px, trim)?.let { return it }
+        disk?.read(sized, maxBytes)?.let { bytes ->
+            decode(bytes, px, trim)?.let { return it }
+            disk.remove(sized) // Damaged: fetched again below.
+        }
+        val answer = runCatching { fetch(sized) }
+        // The server answered, but not with this size: as the link was given. (With no answer at all, don't ask twice.)
+        val bytes = answer.getOrNull() ?: if (answer.isSuccess && sized != url) runCatching { fetch(url) }.getOrNull() else null
+        val image = bytes?.let { decode(it, px, trim) } ?: return kept?.let { decode(it, px, trim) }
+        disk?.write(sized, bytes)
+        return image
+    }
+
+    /** [bytes] as a picture whose shorter side is at most [px] (so a crop still fills its slot), or null if they aren't one. */
+    private fun decode(bytes: ByteArray, px: Int, trim: Boolean): ImageBitmap? = runCatching {
+        SkiaImage.makeFromEncoded(bytes).use { whole ->
+            val image = if (trim) VideoCovers.trimmed(whole) else whole
+            try { scaledDown(image, px) } finally { if (image !== whole) image.close() }
+        }
+    }.getOrNull()
+
+    private fun scaledDown(image: SkiaImage, px: Int): ImageBitmap {
+        // A very long picture is held to twice the size on its longer side.
+        val k = minOf(px.toFloat() / minOf(image.width, image.height), px * 2f / maxOf(image.width, image.height))
+        if (k >= 1f) return image.toComposeImageBitmap()
+        val w = (image.width * k).roundToInt().coerceAtLeast(1)
+        val h = (image.height * k).roundToInt().coerceAtLeast(1)
+        val small = Bitmap()
+        small.allocPixels(ImageInfo.makeN32(w, h, if (image.imageInfo.isOpaque) ColorAlphaType.OPAQUE else ColorAlphaType.PREMUL))
+        small.erase(org.jetbrains.skia.Color.TRANSPARENT)
+        org.jetbrains.skia.Canvas(small).use {
+            it.drawImageRect(
+                image, Rect.makeWH(image.width.toFloat(), image.height.toFloat()), Rect.makeWH(w.toFloat(), h.toFloat()),
+                FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR), null, true,
+            )
+        }
+        return small.setImmutable().asComposeImageBitmap()
+    }
+
+    /** The shorter side of an encoded picture (only its header is read), 0 if it isn't one. */
+    private fun sideOf(bytes: ByteArray): Int = runCatching { SkiaImage.makeFromEncoded(bytes).use { minOf(it.width, it.height) } }.getOrDefault(0)
 
     /** A `file:` picture's bytes (at most [maxBytes] times four: a photo kept at 1600 px), or null. Blocking. */
     internal fun localBytes(url: String): ByteArray? = runCatching {
@@ -103,6 +168,10 @@ class DesktopImageLoader(http: OkHttpClient, private val maxBytes: Long = MAX_BY
     companion object {
         /** Far over any cover or avatar YouTube serves. */
         const val MAX_BYTES = 5L * 1024 * 1024
+        /** Decoded covers kept in memory: about 190 tiles, or 770 rows. */
+        const val MEMORY_BYTES = 48L * 1024 * 1024
+        /** Covers kept on the disk: a few thousand. */
+        const val DISK_BYTES = 80L * 1024 * 1024
         private const val MAX_REDIRECTS = 3
 
         /** A redirect is followed only to https, on the same host. */
@@ -120,6 +189,12 @@ class DesktopImageLoader(http: OkHttpClient, private val maxBytes: Long = MAX_BY
 }
 
 val LocalDesktopImageLoader = staticCompositionLocalOf<DesktopImageLoader?> { null }
+
+/** While the window is [hidden] (minimized or in the tray), the covers scrolled past are let go; they come back from the disk. */
+@Composable
+fun TrimCoversWhenHidden(loader: DesktopImageLoader, hidden: () -> Boolean) {
+    LaunchedEffect(loader) { snapshotFlow(hidden).collect { if (it) loader.trim() } }
+}
 
 /** Prism's rainbow spectrum badge used in the title bar and tray. */
 @Composable
@@ -144,16 +219,22 @@ fun CoverArt(
     modifier: Modifier = Modifier,
     useSpectrumSwatch: Boolean = false,
     contentDescription: String? = null,
+    /** The most the picture is loaded at, for a cover that doesn't need its slot's size (one shown blurred). */
+    maxPx: Int = CoverSizes.MAX,
 ) {
     val colors = PrismDesktopTheme.colors
     val loader = LocalDesktopImageLoader.current
+    // The picture is loaded at the size of the slot; one that shrinks keeps the larger picture it has.
+    var slot by remember { mutableIntStateOf(0) }
     var bitmap by remember(thumbnail) { mutableStateOf<ImageBitmap?>(null) }
     val squareVideo = PrismDesktopTheme.settings.squareVideoCovers
 
-    LaunchedEffect(thumbnail, loader, squareVideo) {
-        bitmap = if (!thumbnail.isNullOrBlank() && (thumbnail.startsWith("http") || thumbnail.startsWith("file:")) && loader != null) {
-            loader.load(thumbnail, squareVideo)
-        } else null
+    LaunchedEffect(thumbnail, loader, squareVideo, slot) {
+        if (slot == 0) return@LaunchedEffect
+        if (!thumbnail.isNullOrBlank() && (thumbnail.startsWith("http") || thumbnail.startsWith("file:")) && loader != null) {
+            // The picture shown stays until the new size is in.
+            loader.load(thumbnail, squareVideo, slot)?.let { bitmap = it }
+        } else bitmap = null
     }
 
     val brush = remember(seedKey, useSpectrumSwatch, colors) {
@@ -166,7 +247,12 @@ fun CoverArt(
         }
     }
 
-    Box(modifier.clip(shape).background(brush)) {
+    Box(
+        modifier.clip(shape).background(brush).onSizeChanged {
+            val side = maxOf(it.width, it.height)
+            if (side > 0) slot = maxOf(slot, CoverSizes.step(side.coerceAtMost(maxPx)))
+        },
+    ) {
         bitmap?.let { bmp ->
             Image(
                 bitmap = bmp,
