@@ -137,8 +137,12 @@ class OfflineModeTest {
         setSystemOnline(true)
     }
 
+    /** The container of a cold start, closed on the main thread with the test. */
+    private val made = lazy { AppContainer(app()) }
+
     @After
     fun tearDown() {
+        made.closeAfterTest()
         TestHooks.network = null
         OfflineMode.save(app(), false)
         runCatching {
@@ -210,7 +214,7 @@ class OfflineModeTest {
         app().onTerminate()
         // Wait briefly for Robolectric's Room close to release the SQLite lock before opening a fresh container.
         Thread.sleep(100)
-        val c = AppContainer(app())
+        val c = made.value
         try {
             assertTrue(c.network.isOfflineMode())
             assertFalse(c.network.isOnline())
@@ -284,9 +288,8 @@ class OfflineModeTest {
             }
             assertEquals("internet request succeeds once Offline mode is off", 1, internetHits.get())
         } finally {
-            c.scope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
-            runCatching { c.downloadCache.release() }
-            runCatching { c.db.close() }
+            // The store is every test's: left on, the tests after this one would run offline (the first container is closed).
+            c.settings.editNow { it.clear() }
         }
     }
 
