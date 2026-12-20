@@ -14,6 +14,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Music videos:** Controls over videos offers all four choices, and there's no dark line under the words on a full-screen video (#854).
 - **Search:** the song itself comes before its music video as the top result, unless you ask for the video (#872).
 - **The Play tile in Quick Settings** picks up your last queue when Prism isn't running (#868).
+- **Small cover screens:** the player's close-fitting layout is used on a Razr's whole cover screen too, not only in its smaller mode, so nothing overlaps with the buttons row on (#809).
 - **The update message** is easier to close: its × has room of its own (#872).
 - **Full player:** no darker strip behind Android's gesture bar.
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
