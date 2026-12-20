@@ -473,4 +473,5 @@
     <string name="d_sync_waiting">Czekam na telefon. Jeśli wkrótce się nie zsynchronizuje, zeskanuj kod QR ponownie.</string>
     <string name="d_sync_mark_failed">Zalogowano na %1$s, ale nie udało się zapisać parowania do synchronizacji. Zeskanuj jego kod QR ponownie.</string>
     <string name="d_sync_firewall">Windows może zapytać, czy Prism może używać Twojej sieci. Wybierz Zezwalaj. Twoja domowa sieć Wi-Fi powinna być ustawiona jako Sieć prywatna w ustawieniach Windows.</string>
+    <string name="d_live_view_info">Gdy muzyka gra na urządzeniu sparowanym do synchronizacji, pasek odtwarzacza tutaj pokazuje ten utwór. Możesz nim stąd sterować albo kliknąć „Odtwarzaj tutaj”, aby słuchać dalej na tym komputerze. Działa to, gdy oba urządzenia są w tej samej sieci Wi-Fi i mają otwarty Prism, a opcja musi być włączona na obu. Gdy jest wyłączona, nic nie jest wysyłane.</string>
 </resources>

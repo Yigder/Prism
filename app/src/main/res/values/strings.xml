@@ -6375,4 +6375,16 @@
     <string name="same_as_streaming">Same as streaming</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
+    <string name="live_view">Show what plays on your other device</string>
+    <string name="live_view_info">While music plays on a device you paired for sync, the mini player here shows that song. You can control it from here, or tap Play here to go on listening on this phone. It works while both devices are on the same Wi-Fi with Prism open, and this has to be on in both. Nothing is sent while it\'s off.</string>
+    <string name="live_view_keywords">playing on other device computer desktop control remote mini player live play here continue</string>
+    <string name="live_playing_too">%1$s is playing too</string>
+    <string name="live_play_here">Play here</string>
+    <string name="live_moving">Bringing the music here</string>
+    <string name="live_up_next">Up next on %1$s</string>
+    <string name="live_nothing_next">Nothing comes after this song</string>
+    <string name="live_no_answer">%1$s isn\'t answering</string>
+    <string name="live_stays">This file is only on %1$s, so it can\'t play here</string>
+    <string name="live_busy">The music is already moving. Try again in a moment.</string>
+    <string name="live_not_now">That isn\'t possible right now</string>
 </resources>

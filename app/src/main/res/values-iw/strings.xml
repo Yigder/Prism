@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
     <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>
     <string name="same_as_streaming">כמו בהזרמה</string>
+    <string name="live_view">הצגת מה שמתנגן במכשיר האחר</string>
+    <string name="live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, המיני-נגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או להקיש על «השמעה כאן» כדי להמשיך להאזין בטלפון הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
+    <string name="live_view_keywords">מתנגן במכשיר אחר מחשב שליטה שלט מרחוק מיני-נגן חי השמעה כאן המשך</string>
+    <string name="live_playing_too">מתנגן גם ב-%1$s</string>
+    <string name="live_play_here">השמעה כאן</string>
+    <string name="live_moving">המוזיקה עוברת לכאן</string>
+    <string name="live_up_next">הבא בתור ב-%1$s</string>
+    <string name="live_nothing_next">אין כלום אחרי השיר הזה</string>
+    <string name="live_no_answer">אין תגובה מ-%1$s</string>
+    <string name="live_stays">הקובץ הזה נמצא רק ב-%1$s, ולכן אי אפשר להשמיע אותו כאן</string>
+    <string name="live_busy">המוזיקה כבר בהעברה. נסו שוב בעוד רגע.</string>
+    <string name="live_not_now">זה לא אפשרי כרגע</string>
 </resources>

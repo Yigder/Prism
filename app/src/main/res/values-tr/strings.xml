@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Yeni indirmeler ve Akıllı İndirmeler için ses kalitesi. Önceden indirilen şarkılar olduğu gibi kalır.</string>
     <string name="download_quality_keywords">bit hızı ses boyut kbps</string>
     <string name="same_as_streaming">Akışla aynı</string>
+    <string name="live_view">Diğer cihazında çalanı göster</string>
+    <string name="live_view_info">Eşitleme için eşlediğin bir cihazda müzik çalarken buradaki mini oynatıcı o şarkıyı gösterir. Onu buradan kontrol edebilir ya da bu telefonda dinlemeye devam etmek için “Burada çal”a dokunabilirsin. İki cihaz da aynı Wi-Fi\'da ve Prism açıkken çalışır; ikisinde de açık olmalıdır. Kapalıyken hiçbir şey gönderilmez.</string>
+    <string name="live_view_keywords">diğer cihazda çalıyor bilgisayar kontrol uzaktan kumanda mini oynatıcı canlı burada çal devam et</string>
+    <string name="live_playing_too">%1$s cihazında da çalıyor</string>
+    <string name="live_play_here">Burada çal</string>
+    <string name="live_moving">Müzik buraya getiriliyor</string>
+    <string name="live_up_next">%1$s cihazında sıradakiler</string>
+    <string name="live_nothing_next">Bu şarkıdan sonra bir şey yok</string>
+    <string name="live_no_answer">%1$s yanıt vermiyor</string>
+    <string name="live_stays">Bu dosya yalnızca %1$s cihazında, bu yüzden burada çalınamıyor</string>
+    <string name="live_busy">Müzik zaten aktarılıyor. Birazdan yeniden dene.</string>
+    <string name="live_not_now">Şu anda bu mümkün değil</string>
 </resources>

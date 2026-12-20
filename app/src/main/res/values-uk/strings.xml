@@ -6479,4 +6479,16 @@
     <string name="download_quality_info">Якість звуку для нових і розумних завантажень. Уже завантажені пісні залишаться як є.</string>
     <string name="download_quality_keywords">бітрейт звук розмір kbps</string>
     <string name="same_as_streaming">Як під час відтворення</string>
+    <string name="live_view">Показувати, що грає на іншому пристрої</string>
+    <string name="live_view_info">Поки музика грає на пристрої, під’єднаному для синхронізації, мініплеєр тут показує цю пісню. Нею можна керувати звідси або натиснути «Відтворити тут», щоб слухати далі на цьому телефоні. Це працює, поки обидва пристрої в одній мережі Wi-Fi і на них відкрито Prism, а ввімкнути треба на обох. Поки вимкнено, нічого не надсилається.</string>
+    <string name="live_view_keywords">грає на іншому пристрої комп’ютер керування пульт мініплеєр наживо грати тут продовжити</string>
+    <string name="live_playing_too">Грає також на %1$s</string>
+    <string name="live_play_here">Відтворити тут</string>
+    <string name="live_moving">Переносимо музику сюди</string>
+    <string name="live_up_next">Далі в черзі на %1$s</string>
+    <string name="live_nothing_next">Після цієї пісні нічого немає</string>
+    <string name="live_no_answer">%1$s не відповідає</string>
+    <string name="live_stays">Цей файл є лише на %1$s, тому тут його не відтворити</string>
+    <string name="live_busy">Музика вже переноситься. Спробуй ще раз за мить.</string>
+    <string name="live_not_now">Зараз це неможливо</string>
 </resources>

@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Qualidade de áudio para novas transferências e Transferências inteligentes. As músicas já transferidas mantêm-se como estão.</string>
     <string name="download_quality_keywords">taxa de bits áudio tamanho kbps</string>
     <string name="same_as_streaming">Igual ao streaming</string>
+    <string name="live_view">Mostrar o que toca no outro dispositivo</string>
+    <string name="live_view_info">Enquanto há música a tocar num dispositivo que emparelhaste para sincronizar, o minileitor aqui mostra essa música. Podes controlá-la daqui ou tocar em «Reproduzir aqui» para continuares a ouvir neste telemóvel. Funciona enquanto os dois dispositivos estiverem na mesma rede Wi-Fi com o Prism aberto, e tem de estar ativado nos dois. Nada é enviado enquanto estiver desativado.</string>
+    <string name="live_view_keywords">a tocar noutro dispositivo computador pc controlar comando remoto minileitor direto reproduzir aqui continuar</string>
+    <string name="live_playing_too">Também a tocar em %1$s</string>
+    <string name="live_play_here">Reproduzir aqui</string>
+    <string name="live_moving">A trazer a música para aqui</string>
+    <string name="live_up_next">A seguir em %1$s</string>
+    <string name="live_nothing_next">Não há nada depois desta música</string>
+    <string name="live_no_answer">%1$s não está a responder</string>
+    <string name="live_stays">Este ficheiro só está em %1$s, por isso não pode ser reproduzido aqui</string>
+    <string name="live_busy">A música já está a ser transferida. Tenta novamente daqui a pouco.</string>
+    <string name="live_not_now">Isso não é possível agora</string>
 </resources>

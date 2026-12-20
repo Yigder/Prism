@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
     <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>
     <string name="same_as_streaming">Igual que el streaming</string>
+    <string name="live_view">Mostrar lo que suena en tu otro dispositivo</string>
+    <string name="live_view_info">Mientras suena música en un dispositivo que vinculaste para sincronizar, el minirreproductor de aquí muestra esa canción. Puedes controlarla desde aquí o tocar «Reproducir aquí» para seguir escuchando en este teléfono. Funciona mientras ambos dispositivos estén en la misma red Wi-Fi con Prism abierto, y tiene que estar activado en los dos. Mientras está desactivado no se envía nada.</string>
+    <string name="live_view_keywords">suena en otro dispositivo ordenador computadora controlar mando remoto minirreproductor directo reproducir aquí continuar</string>
+    <string name="live_playing_too">También suena en %1$s</string>
+    <string name="live_play_here">Reproducir aquí</string>
+    <string name="live_moving">Trayendo la música aquí</string>
+    <string name="live_up_next">A continuación en %1$s</string>
+    <string name="live_nothing_next">No hay nada después de esta canción</string>
+    <string name="live_no_answer">%1$s no responde</string>
+    <string name="live_stays">Este archivo solo está en %1$s, así que no se puede reproducir aquí</string>
+    <string name="live_busy">La música ya se está moviendo. Inténtalo de nuevo en un momento.</string>
+    <string name="live_not_now">Ahora mismo no es posible</string>
 </resources>

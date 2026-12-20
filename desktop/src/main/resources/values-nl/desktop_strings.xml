@@ -471,4 +471,5 @@
     <string name="d_sync_waiting">Wachten op de telefoon. Synchroniseert hij niet snel, scan de QR-code dan opnieuw.</string>
     <string name="d_sync_mark_failed">Ingelogd op %1$s, maar de koppeling voor synchronisatie kon niet worden opgeslagen. Scan de QR-code opnieuw.</string>
     <string name="d_sync_firewall">Windows kan vragen of Prism je netwerk mag gebruiken. Kies Toestaan. Je wifi thuis moet in de Windows-instellingen op Privénetwerk staan.</string>
+    <string name="d_live_view_info">Als er muziek speelt op een apparaat dat je hebt gekoppeld om te synchroniseren, toont de spelerbalk hier dat nummer. Je kunt het van hieruit bedienen, of klik op Hier afspelen om op deze computer verder te luisteren. Dit werkt als beide apparaten op dezelfde wifi zitten met Prism open, en het moet op allebei aanstaan. Zolang het uitstaat, wordt er niets verstuurd.</string>
 </resources>

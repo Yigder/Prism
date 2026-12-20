@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">Kualiti audio untuk muat turun baharu dan Muat Turun Pintar. Lagu yang sudah dimuat turun kekal seperti sedia ada.</string>
     <string name="download_quality_keywords">kadar bit audio saiz kbps</string>
     <string name="same_as_streaming">Sama seperti penstriman</string>
+    <string name="live_view">Tunjukkan yang dimainkan pada peranti lain</string>
+    <string name="live_view_info">Semasa muzik dimainkan pada peranti yang anda pasangkan untuk penyegerakan, pemain mini di sini menunjukkan lagu itu. Anda boleh mengawalnya dari sini, atau ketik Main di sini untuk terus mendengar pada telefon ini. Ia berfungsi apabila kedua-dua peranti berada pada Wi-Fi yang sama dengan Prism dibuka, dan perlu dihidupkan pada kedua-duanya. Tiada apa-apa dihantar semasa ia dimatikan.</string>
+    <string name="live_view_keywords">dimainkan peranti lain komputer desktop kawal kawalan jauh pemain mini langsung main di sini teruskan</string>
+    <string name="live_playing_too">Turut dimainkan pada %1$s</string>
+    <string name="live_play_here">Main di sini</string>
+    <string name="live_moving">Membawa muzik ke sini</string>
+    <string name="live_up_next">Seterusnya pada %1$s</string>
+    <string name="live_nothing_next">Tiada apa-apa selepas lagu ini</string>
+    <string name="live_no_answer">%1$s tidak menjawab</string>
+    <string name="live_stays">Fail ini hanya ada pada %1$s, jadi tidak boleh dimainkan di sini</string>
+    <string name="live_busy">Muzik sedang dipindahkan. Cuba lagi sebentar lagi.</string>
+    <string name="live_not_now">Itu tidak boleh dilakukan sekarang</string>
 </resources>

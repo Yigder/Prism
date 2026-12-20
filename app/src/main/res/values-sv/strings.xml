@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Ljudkvalitet för nya nedladdningar och Smarta nedladdningar. Låtar som redan laddats ned ändras inte.</string>
     <string name="download_quality_keywords">bithastighet ljud storlek kbps</string>
     <string name="same_as_streaming">Samma som strömning</string>
+    <string name="live_view">Visa vad som spelas på din andra enhet</string>
+    <string name="live_view_info">När musik spelas på en enhet som du har parat ihop för synk visar minispelaren här den låten. Du kan styra den härifrån eller trycka på Spela här för att fortsätta lyssna på den här telefonen. Det fungerar när båda enheterna är på samma Wi-Fi med Prism öppet, och det måste vara på i båda. Inget skickas när det är av.</string>
+    <string name="live_view_keywords">spelas på annan enhet dator styra fjärrkontroll minispelare live spela här fortsätta</string>
+    <string name="live_playing_too">Spelas också på %1$s</string>
+    <string name="live_play_here">Spela här</string>
+    <string name="live_moving">Flyttar musiken hit</string>
+    <string name="live_up_next">Nästa i kön på %1$s</string>
+    <string name="live_nothing_next">Inget kommer efter den här låten</string>
+    <string name="live_no_answer">%1$s svarar inte</string>
+    <string name="live_stays">Filen finns bara på %1$s, så den kan inte spelas här</string>
+    <string name="live_busy">Musiken flyttas redan. Försök igen om en stund.</string>
+    <string name="live_not_now">Det går inte just nu</string>
 </resources>

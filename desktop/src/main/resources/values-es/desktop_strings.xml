@@ -472,4 +472,5 @@
     <string name="d_sync_waiting">Esperando al teléfono. Si no se sincroniza pronto, vuelve a escanear el código QR.</string>
     <string name="d_sync_mark_failed">Sesión iniciada en %1$s, pero no se pudo guardar la vinculación para sincronizar. Vuelve a escanear su código QR.</string>
     <string name="d_sync_firewall">Windows puede preguntar si Prism puede usar tu red. Elige Permitir. Tu Wi-Fi de casa debe estar como Red privada en la configuración de Windows.</string>
+    <string name="d_live_view_info">Mientras suena música en un dispositivo que vinculaste para sincronizar, la barra del reproductor de aquí muestra esa canción. Puedes controlarla desde aquí o hacer clic en «Reproducir aquí» para seguir escuchando en este equipo. Funciona mientras ambos dispositivos estén en la misma red Wi-Fi con Prism abierto, y tiene que estar activado en los dos. Mientras está desactivado no se envía nada.</string>
 </resources>

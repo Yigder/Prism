@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Hangminőség az új és az Intelligens letöltésekhez. A már letöltött dalok változatlanok maradnak.</string>
     <string name="download_quality_keywords">bitráta hang méret kbps</string>
     <string name="same_as_streaming">Mint a streamelés</string>
+    <string name="live_view">A másik eszközödön szóló zene mutatása</string>
+    <string name="live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni minilejátszó azt a számot mutatja. Innen vezérelheted, vagy koppints a „Lejátszás itt” gombra, hogy ezen a telefonon hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>
+    <string name="live_view_keywords">szól másik eszközön számítógép gép vezérlés távirányító minilejátszó élő lejátszás itt folytatás</string>
+    <string name="live_playing_too">Itt is szól: %1$s</string>
+    <string name="live_play_here">Lejátszás itt</string>
+    <string name="live_moving">A zene átkerül ide</string>
+    <string name="live_up_next">Következik itt: %1$s</string>
+    <string name="live_nothing_next">E szám után nincs semmi</string>
+    <string name="live_no_answer">%1$s nem válaszol</string>
+    <string name="live_stays">Ez a fájl csak itt van meg: %1$s, ezért itt nem játszható le</string>
+    <string name="live_busy">A zene áthelyezése már folyamatban van. Próbáld újra kicsit később.</string>
+    <string name="live_not_now">Ez most nem lehetséges</string>
 </resources>

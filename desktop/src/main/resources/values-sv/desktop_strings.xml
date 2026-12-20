@@ -471,4 +471,5 @@
     <string name="d_sync_waiting">Väntar på telefonen. Om den inte synkar snart, skanna QR-koden igen.</string>
     <string name="d_sync_mark_failed">Inloggad på %1$s, men synkparkopplingen kunde inte sparas. Skanna dess QR-kod igen.</string>
     <string name="d_sync_firewall">Windows kan fråga om Prism får använda ditt nätverk. Välj Tillåt. Ditt wifi hemma bör vara inställt på Privat i Windows-inställningarna.</string>
+    <string name="d_live_view_info">När musik spelas på en enhet som du har parat ihop för synk visar spelarfältet här den låten. Du kan styra den härifrån eller klicka på Spela här för att fortsätta lyssna på den här datorn. Det fungerar när båda enheterna är på samma Wi-Fi med Prism öppet, och det måste vara på i båda. Inget skickas när det är av.</string>
 </resources>

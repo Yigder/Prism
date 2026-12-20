@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">คุณภาพเสียงสำหรับการดาวน์โหลดใหม่และดาวน์โหลดอัจฉริยะ เพลงที่ดาวน์โหลดไว้แล้วจะไม่เปลี่ยนแปลง</string>
     <string name="download_quality_keywords">บิตเรต เสียง ขนาด kbps</string>
     <string name="same_as_streaming">เหมือนการสตรีม</string>
+    <string name="live_view">แสดงเพลงที่เล่นบนอุปกรณ์อีกเครื่อง</string>
+    <string name="live_view_info">ขณะที่เพลงเล่นบนอุปกรณ์ที่คุณจับคู่ไว้เพื่อซิงค์ มินิเพลเยอร์ที่นี่จะแสดงเพลงนั้น คุณควบคุมได้จากที่นี่ หรือแตะ “เล่นที่นี่” เพื่อฟังต่อบนโทรศัพท์เครื่องนี้ ใช้ได้เมื่ออุปกรณ์ทั้งสองใช้ Wi-Fi เดียวกันและเปิด Prism อยู่ และต้องเปิดตัวเลือกนี้ทั้งสองเครื่อง เมื่อปิดอยู่จะไม่มีการส่งข้อมูลใด ๆ</string>
+    <string name="live_view_keywords">เล่นบนอุปกรณ์อื่น คอมพิวเตอร์ ควบคุม รีโมต มินิเพลเยอร์ สด เล่นที่นี่ ฟังต่อ</string>
+    <string name="live_playing_too">กำลังเล่นบน %1$s ด้วย</string>
+    <string name="live_play_here">เล่นที่นี่</string>
+    <string name="live_moving">กำลังย้ายเพลงมาที่นี่</string>
+    <string name="live_up_next">ถัดไปบน %1$s</string>
+    <string name="live_nothing_next">ไม่มีเพลงต่อจากเพลงนี้</string>
+    <string name="live_no_answer">%1$s ไม่ตอบสนอง</string>
+    <string name="live_stays">ไฟล์นี้อยู่บน %1$s เท่านั้น จึงเล่นที่นี่ไม่ได้</string>
+    <string name="live_busy">กำลังย้ายเพลงอยู่แล้ว ลองอีกครั้งในอีกสักครู่</string>
+    <string name="live_not_now">ตอนนี้ยังทำแบบนั้นไม่ได้</string>
 </resources>

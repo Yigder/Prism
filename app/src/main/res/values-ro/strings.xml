@@ -6388,4 +6388,16 @@
     <string name="download_quality_info">Calitatea audio pentru descărcările noi și Descărcările inteligente. Melodiile deja descărcate rămân neschimbate.</string>
     <string name="download_quality_keywords">bitrate audio dimensiune kbps</string>
     <string name="same_as_streaming">La fel ca redarea</string>
+    <string name="live_view">Arată ce se redă pe celălalt dispozitiv</string>
+    <string name="live_view_info">Cât timp se redă muzică pe un dispozitiv asociat pentru sincronizare, mini playerul de aici arată acea melodie. O poți controla de aici sau atinge „Redă aici” ca să asculți mai departe pe acest telefon. Funcționează cât timp ambele dispozitive sunt pe același Wi-Fi cu Prism deschis și trebuie activat pe amândouă. Cât e dezactivat, nu se trimite nimic.</string>
+    <string name="live_view_keywords">redare alt dispozitiv calculator computer control telecomandă mini player live redă aici continuă</string>
+    <string name="live_playing_too">Se redă și pe %1$s</string>
+    <string name="live_play_here">Redă aici</string>
+    <string name="live_moving">Muzica vine aici</string>
+    <string name="live_up_next">Urmează pe %1$s</string>
+    <string name="live_nothing_next">Nu mai urmează nimic după această melodie</string>
+    <string name="live_no_answer">%1$s nu răspunde</string>
+    <string name="live_stays">Fișierul este doar pe %1$s, așa că nu poate fi redat aici</string>
+    <string name="live_busy">Muzica este deja în curs de mutare. Încearcă din nou imediat.</string>
+    <string name="live_not_now">Asta nu se poate acum</string>
 </resources>

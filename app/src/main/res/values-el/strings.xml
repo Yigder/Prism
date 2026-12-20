@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">Ποιότητα ήχου για νέες λήψεις και Έξυπνες λήψεις. Τα τραγούδια που έχουν ήδη ληφθεί παραμένουν ως έχουν.</string>
     <string name="download_quality_keywords">ρυθμός bit ήχος μέγεθος kbps</string>
     <string name="same_as_streaming">Ίδια με τη ροή</string>
+    <string name="live_view">Εμφάνιση όσων παίζουν στην άλλη συσκευή</string>
+    <string name="live_view_info">Όσο παίζει μουσική σε συσκευή που έχεις συζεύξει για συγχρονισμό, το μίνι player εδώ δείχνει αυτό το τραγούδι. Μπορείς να το ελέγχεις από εδώ ή να πατήσεις «Αναπαραγωγή εδώ» για να συνεχίσεις την ακρόαση σε αυτό το τηλέφωνο. Λειτουργεί όσο και οι δύο συσκευές είναι στο ίδιο Wi-Fi με το Prism ανοιχτό, και πρέπει να είναι ενεργό και στις δύο. Όσο είναι ανενεργό, δεν στέλνεται τίποτα.</string>
+    <string name="live_view_keywords">παίζει σε άλλη συσκευή υπολογιστή έλεγχος τηλεχειριστήριο μίνι player ζωντανά αναπαραγωγή εδώ συνέχεια</string>
+    <string name="live_playing_too">Παίζει και σε %1$s</string>
+    <string name="live_play_here">Αναπαραγωγή εδώ</string>
+    <string name="live_moving">Η μουσική έρχεται εδώ</string>
+    <string name="live_up_next">Επόμενα σε %1$s</string>
+    <string name="live_nothing_next">Δεν ακολουθεί κάτι μετά από αυτό το τραγούδι</string>
+    <string name="live_no_answer">Δεν υπάρχει απάντηση από %1$s</string>
+    <string name="live_stays">Αυτό το αρχείο υπάρχει μόνο σε %1$s, οπότε δεν μπορεί να παίξει εδώ</string>
+    <string name="live_busy">Η μουσική ήδη μεταφέρεται. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="live_not_now">Αυτό δεν γίνεται τώρα</string>
 </resources>

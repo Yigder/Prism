@@ -6206,4 +6206,16 @@
     <string name="download_quality_info">新下载和智能下载的音频质量。已下载的歌曲保持不变。</string>
     <string name="download_quality_keywords">码率 音质 大小 kbps</string>
     <string name="same_as_streaming">与在线播放相同</string>
+    <string name="live_view">显示另一台设备正在播放的内容</string>
+    <string name="live_view_info">当音乐在你为同步而配对的设备上播放时，这里的迷你播放器会显示那首歌。你可以在这里控制它，或点按“在这里播放”，在这部手机上接着听。两台设备连接同一 Wi-Fi 且都打开 Prism 时才有效，两边都需开启此项。关闭时不会发送任何内容。</string>
+    <string name="live_view_keywords">另一台设备 正在播放 电脑 控制 遥控 迷你播放器 实时 在这里播放 继续</string>
+    <string name="live_playing_too">%1$s 上也在播放</string>
+    <string name="live_play_here">在这里播放</string>
+    <string name="live_moving">正在把音乐移到这里</string>
+    <string name="live_up_next">%1$s 上的待播清单</string>
+    <string name="live_nothing_next">这首歌之后没有内容了</string>
+    <string name="live_no_answer">%1$s 没有响应</string>
+    <string name="live_stays">此文件只在 %1$s 上，无法在这里播放</string>
+    <string name="live_busy">音乐正在转移中，请稍后再试。</string>
+    <string name="live_not_now">现在无法这样操作</string>
 </resources>

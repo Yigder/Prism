@@ -6297,4 +6297,16 @@
     <string name="download_quality_info">नए डाउनलोड और स्मार्ट डाउनलोड के लिए ऑडियो गुणवत्ता। पहले से डाउनलोड किए गए गाने वैसे ही रहेंगे।</string>
     <string name="download_quality_keywords">बिटरेट ऑडियो आकार kbps</string>
     <string name="same_as_streaming">स्ट्रीमिंग जैसी ही</string>
+    <string name="live_view">आपके दूसरे डिवाइस पर जो चल रहा है, वह दिखाएं</string>
+    <string name="live_view_info">सिंक के लिए पेयर किए गए डिवाइस पर संगीत चलते समय, यहां का मिनी प्लेयर वही गाना दिखाता है। आप उसे यहीं से कंट्रोल कर सकते हैं, या इस फ़ोन पर सुनना जारी रखने के लिए «यहां चलाएं» पर टैप करें। यह तब काम करता है जब दोनों डिवाइस एक ही Wi-Fi पर हों और Prism खुला हो, और यह दोनों में चालू होना चाहिए। बंद रहने पर कुछ भी नहीं भेजा जाता।</string>
+    <string name="live_view_keywords">दूसरे डिवाइस पर चल रहा कंप्यूटर डेस्कटॉप कंट्रोल रिमोट मिनी प्लेयर लाइव यहां चलाएं जारी रखें</string>
+    <string name="live_playing_too">%1$s पर भी चल रहा है</string>
+    <string name="live_play_here">यहां चलाएं</string>
+    <string name="live_moving">संगीत यहां लाया जा रहा है</string>
+    <string name="live_up_next">%1$s पर आगे चलने वाले</string>
+    <string name="live_nothing_next">इस गाने के बाद कुछ नहीं है</string>
+    <string name="live_no_answer">%1$s से जवाब नहीं मिल रहा</string>
+    <string name="live_stays">यह फ़ाइल सिर्फ़ %1$s पर है, इसलिए यहां नहीं चल सकती</string>
+    <string name="live_busy">संगीत पहले से ट्रांसफ़र हो रहा है। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="live_not_now">अभी यह संभव नहीं है</string>
 </resources>
