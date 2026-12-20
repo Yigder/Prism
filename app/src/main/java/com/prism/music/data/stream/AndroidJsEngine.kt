@@ -54,6 +54,9 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
 
     /** One isolate in its own sandbox connection; closing it lets both go. */
     private inner class Isolate(private val sandbox: JavaScriptSandbox, private val iso: JavaScriptIsolate) : JsContext {
+        override val returnsLarge: Boolean
+            get() = sandbox.isFeatureSupported(JavaScriptSandbox.JS_FEATURE_EVALUATE_WITHOUT_TRANSACTION_LIMIT)
+
         override fun evaluate(script: String, timeoutS: Long, large: Boolean): String =
             if (large) evaluateLarge(script, timeoutS) else await(iso.evaluateJavaScriptAsync(script), timeoutS)
 
@@ -77,14 +80,14 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
         }
 
         /**
-         * Waits for an evaluation. A JS exception is a [JsScriptException] (the isolate is still good); anything else means
-         * the isolate is gone or stuck, an IOException, and [PlayerJsSolver] drops it.
+         * Waits for an evaluation. A JS exception is a [JsScriptException] (the isolate is still good); a
+         * [JsContextGoneException] means its process was ended; anything else that it's stuck. [PlayerJsSolver] drops it then.
          */
         private fun await(future: java.util.concurrent.Future<String>, timeoutS: Long): String = try {
             future.get(timeoutS, TimeUnit.SECONDS)
         } catch (e: ExecutionException) {
             if (e.cause is EvaluationFailedException) throw JsScriptException("Player JS failed: ${e.cause?.message}", e.cause)
-            throw IOException("Player JS failed: ${e.cause?.message}", e.cause)
+            throw JsContextGoneException("Player JS failed: ${e.cause?.message}", e.cause)
         } catch (e: Exception) {
             throw IOException("Player JS failed: $e", e)
         }
