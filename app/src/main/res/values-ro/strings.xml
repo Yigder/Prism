@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Notificări pentru lansări noi</string>
     <string name="release_radar_new_music_alerts">release radar muzică nouă alerte lansări</string>
     <string name="make_my_mixes_again">Refă-mi mixurile</string>
+    <string name="mixes_group">Mixuri</string>
+    <string name="genre_mixes_title">Mixuri pe genuri</string>
+    <string name="genre_mixes_info">Câte dintre genurile tale preferate primesc un mix propriu. Un gen fără destule melodii nu primește mix.</string>
+    <string name="genre_mixes_keywords">gen genuri mix mixuri mai multe preferate acasă creat pentru tine</string>
+    <string name="mix_songs_title">Melodii într-un mix</string>
+    <string name="mix_songs_info">Cu până la 100, un mix este cât de lung poate fi fără să repete melodii sau să aducă înapoi ce tocmai ai ascultat, așa că unele sunt mai scurte. Schimbarea apare la următoarea creare a fiecărui mix; Refă-mi mixurile reface acum mixurile zilnice.</string>
+    <string name="mix_songs_usual">Ca de obicei</string>
+    <string name="mix_songs_100">Până la 100</string>
+    <string name="mix_songs_keywords">mix mixuri lungime mai lungi mai multe melodii 100 mix zilnic dimensiune</string>
     <string name="daily_mix_refresh_recommendations">daily mix reîmprospătează recomandări</string>
     <string name="playlists_as">Playlisturile ca</string>
     <string name="grid_list_view">grilă listă vizualizare</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Pemberitahuan keluaran baharu</string>
     <string name="release_radar_new_music_alerts">release radar muzik baharu makluman</string>
     <string name="make_my_mixes_again">Buat semula campuran saya</string>
+    <string name="mixes_group">Campuran</string>
+    <string name="genre_mixes_title">Campuran genre</string>
+    <string name="genre_mixes_info">Berapa genre teratas anda yang mendapat campuran sendiri. Genre tanpa lagu yang cukup tidak mendapat campuran.</string>
+    <string name="genre_mixes_keywords">genre campuran mix lebih banyak teratas laman utama dibuat untuk anda</string>
+    <string name="mix_songs_title">Lagu dalam satu campuran</string>
+    <string name="mix_songs_info">Dengan sehingga 100, campuran dibuat sepanjang mungkin tanpa mengulang lagu atau membawa semula lagu yang baru anda dengar, jadi ada yang lebih pendek. Perubahan berlaku apabila setiap campuran dibuat seterusnya; Buat semula campuran saya membina semula campuran harian sekarang.</string>
+    <string name="mix_songs_usual">Biasa</string>
+    <string name="mix_songs_100">Sehingga 100</string>
+    <string name="mix_songs_keywords">campuran mix panjang lebih banyak lagu 100 campuran harian saiz</string>
     <string name="daily_mix_refresh_recommendations">daily mix segar semula cadangan</string>
     <string name="playlists_as">Senarai main sebagai</string>
     <string name="grid_list_view">grid senarai paparan</string>

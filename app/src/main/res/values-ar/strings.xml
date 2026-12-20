@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">إشعارات الإصدارات الجديدة</string>
     <string name="release_radar_new_music_alerts">رادار الإصدارات موسيقى جديدة تنبيهات</string>
     <string name="make_my_mixes_again">إعادة إنشاء الميكسات الخاصة بي</string>
+    <string name="mixes_group">الميكسات</string>
+    <string name="genre_mixes_title">ميكسات الأنواع</string>
+    <string name="genre_mixes_info">عدد الأنواع الموسيقية الأكثر سماعًا لديك التي يكون لكل منها ميكس خاص. النوع الذي لا تكفي أغانيه لا يحصل على ميكس.</string>
+    <string name="genre_mixes_keywords">نوع أنواع موسيقية ميكس ميكسات المزيد الأكثر سماعًا الرئيسية صُنعت لك</string>
+    <string name="mix_songs_title">الأغاني في الميكس</string>
+    <string name="mix_songs_info">مع خيار حتى 100، يطول الميكس قدر الإمكان دون تكرار أي أغنية أو إعادة ما سمعته للتو، لذا يكون بعضها أقصر. يظهر التغيير عند إنشاء كل ميكس في المرة القادمة؛ و«إعادة إنشاء الميكسات الخاصة بي» تعيد إنشاء ميكساتك اليومية الآن.</string>
+    <string name="mix_songs_usual">المعتاد</string>
+    <string name="mix_songs_100">حتى 100</string>
+    <string name="mix_songs_keywords">ميكس ميكسات طول أطول المزيد من الأغاني 100 الميكس اليومي الحجم</string>
     <string name="daily_mix_refresh_recommendations">ميكس يومي تحديث توصيات daily mix</string>
     <string name="playlists_as">عرض قوائم التشغيل كـ</string>
     <string name="grid_list_view">شبكة قائمة طريقة العرض</string>

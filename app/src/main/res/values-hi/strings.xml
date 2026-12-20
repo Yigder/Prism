@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">नई रिलीज़ के नोटिफ़िकेशन</string>
     <string name="release_radar_new_music_alerts">रिलीज़ रडार नया संगीत अलर्ट</string>
     <string name="make_my_mixes_again">मेरे मिक्स फिर से बनाएं</string>
+    <string name="mixes_group">मिक्स</string>
+    <string name="genre_mixes_title">शैली मिक्स</string>
+    <string name="genre_mixes_info">आपकी कितनी पसंदीदा शैलियों का अपना मिक्स हो। जिस शैली में काफ़ी गाने नहीं, उसका मिक्स नहीं बनता।</string>
+    <string name="genre_mixes_keywords">शैली शैलियाँ जॉनर मिक्स ज़्यादा पसंदीदा होम आपके लिए बनाया गया</string>
+    <string name="mix_songs_title">हर मिक्स में गाने</string>
+    <string name="mix_songs_info">100 तक चुनने पर, मिक्स उतना लंबा होता है जितना कोई गाना दोहराए या अभी सुने गाने वापस लाए बिना हो सके, इसलिए कुछ छोटे रहते हैं। बदलाव हर मिक्स के अगली बार बनने पर आता है; मेरे मिक्स फिर से बनाएं आपके डेली मिक्स अभी बना देता है।</string>
+    <string name="mix_songs_usual">सामान्य</string>
+    <string name="mix_songs_100">100 तक</string>
+    <string name="mix_songs_keywords">मिक्स लंबाई लंबे ज़्यादा गाने 100 डेली मिक्स आकार</string>
     <string name="daily_mix_refresh_recommendations">डेली मिक्स रीफ़्रेश सुझाव daily mix</string>
     <string name="playlists_as">प्लेलिस्ट इस रूप में</string>
     <string name="grid_list_view">ग्रिड सूची व्यू</string>

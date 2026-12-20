@@ -77,6 +77,9 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     private val countFrom = t(R.string.imp_count_history_from)
 
     private val gMade = t(R.string.made_for_you)
+    private val gMixes = t(R.string.mixes_group)
+    private val genreMixes = t(R.string.genre_mixes_title)
+    private val mixSongs = t(R.string.mix_songs_title)
     private val gRadios = t(R.string.tune_radios)
     private val gHistory = t(R.string.hist_title)
     private val gReplay = t(R.string.replay_2)
@@ -107,12 +110,16 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     /** A row inside the "Count history from" sheet, by its source's name. */
     private fun inSheet(title: String) = compose.onNode(rowIs(title) and hasAnyAncestor(hasTestTag(SettingsTags.SHEET)))
 
-    @Test fun fourGroupsWithinTheBudgets() {
+    @Test fun fiveGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings ("Bring your history" is a row of History: its group was named as its row).
-        assertEquals(listOf(gMade, gRadios, gHistory, gReplay), groupTitles())
-        assertEquals(listOf(7, 3, 3, 5), groupSizes())
+        assertEquals(listOf(gMade, gMixes, gRadios, gHistory, gReplay), groupTitles())
+        assertEquals(listOf(6, 3, 3, 3, 5), groupSizes())
+        // 1.9.1 (#865, #577): both as Prism always made them.
+        for (row in listOf(genreMixes, mixSongs)) assertEquals(SettingsTags.ROW_CHOICE, typeOf(row))
+        assertEquals("3", valueOf(genreMixes))
+        assertEquals(t(R.string.mix_songs_usual), valueOf(mixSongs))
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         assertTrue(groupTitles().none { it == SettingsPageId.RECOMMENDATIONS_HISTORY.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
@@ -158,7 +165,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     @Test fun everyStoredSettingHasItsControl() {
         show(over = signedIn)
         val d = AppSettings()
-        assertEquals("signed in, History has its third setting", listOf(7, 3, 4, 5), groupSizes())
+        assertEquals("signed in, History has its third setting", listOf(6, 3, 3, 4, 5), groupSizes())
 
         // release_notifications
         tap(releases)
@@ -167,6 +174,11 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertFalse(d.behavior.swipeFeed)
         tap(t(R.string.feed_setting_title))
         until("swipe_feed") { it.behavior.swipeFeed }
+        // genre_mixes, long_mixes (1.9.1).
+        choose(genreMixes, "10")
+        until("genre_mixes") { it.behavior.genreMixes == 10 }
+        choose(mixSongs, t(R.string.mix_songs_100))
+        until("long_mixes") { it.behavior.longMixes }
         // radio_tune_newness, radio_tune_depth, radio_tune_energy: each slider moves its own value and leaves the others.
         slide(newness, 0.5f)
         until("radio_tune_newness") { abs(it.behavior.radioTune.newness - 0.5f) < 0.01f }
@@ -225,19 +237,20 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
 
         // Every row with a setting now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(7, 3, 4, 5), groupSizes())
-        assertEquals(14, changedRows())
+        assertEquals(listOf(6, 3, 3, 4, 5), groupSizes())
+        assertEquals(16, changedRows())
 
         // Reset this page lists each of them and puts them all back (history is recorded again).
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 16, lines.size)
+        assertEquals(lines.joinToString("\n"), 18, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$pause: ") && it.endsWith("→ " + t(R.string.off)) })
         assertTrue(lines.toString(), lines.any { it == "$countAfter: ${PlayCount.label(30)} → ${PlayCount.label(10)}" })
         until("the reset") {
             it.behavior.radioTune == d.behavior.radioTune && it.behavior.historyPausedUntil == 0L && it.behavior.playCountSeconds == d.behavior.playCountSeconds &&
                 it.behavior.playCountOnAccount == d.behavior.playCountOnAccount && it.releaseNotifications == d.releaseNotifications && it.replayHours == d.replayHours &&
                 it.replayThemeColors == d.replayThemeColors && it.rewindNotification == d.rewindNotification && it.view.replayStoryFont == d.view.replayStoryFont &&
-                !it.behavior.recapNotify && !it.behavior.milestoneNotify && !it.behavior.finishLyric && !it.behavior.swipeFeed && !it.behavior.skipAiSongs
+                !it.behavior.recapNotify && !it.behavior.milestoneNotify && !it.behavior.finishLyric && !it.behavior.swipeFeed && !it.behavior.skipAiSongs &&
+                it.behavior.genreMixes == 3 && !it.behavior.longMixes
         }
         assertEquals(0, changedRows())
     }
@@ -281,7 +294,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         show()
         addRoutes(Routes.BRING_HISTORY)
         compose.waitUntil(5_000) { hasRow(shapeMixes) }
-        assertEquals("with a history brought in, its switch shows", listOf(7, 3, 4, 5), groupSizes())
+        assertEquals("with a history brought in, its switch shows", listOf(6, 3, 3, 4, 5), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(shapeMixes))
         assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
 

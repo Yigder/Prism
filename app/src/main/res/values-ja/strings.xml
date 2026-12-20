@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">新作の通知</string>
     <string name="release_radar_new_music_alerts">リリースレーダー 新曲 新作 お知らせ</string>
     <string name="make_my_mixes_again">ミックスを作り直す</string>
+    <string name="mixes_group">ミックス</string>
+    <string name="genre_mixes_title">ジャンル別ミックス</string>
+    <string name="genre_mixes_info">よく聴くジャンルの上位いくつに専用ミックスを作るかを選びます。曲が足りないジャンルにはミックスを作りません。</string>
+    <string name="genre_mixes_keywords">ジャンル ミックス 追加 上位 ホーム あなた向け</string>
+    <string name="mix_songs_title">ミックスの曲数</string>
+    <string name="mix_songs_info">「最大100曲」では、曲の重複や聴いたばかりの曲を避けられる範囲でできるだけ長くするため、短いミックスもあります。変更は各ミックスが次に作られるときに反映されます。「ミックスを作り直す」でデイリーミックスはすぐに作り直されます。</string>
+    <string name="mix_songs_usual">通常</string>
+    <string name="mix_songs_100">最大100曲</string>
+    <string name="mix_songs_keywords">ミックス 長さ 長い 曲を増やす 100 デイリーミックス 曲数</string>
     <string name="daily_mix_refresh_recommendations">デイリーミックス 更新 おすすめ</string>
     <string name="playlists_as">プレイリストの表示</string>
     <string name="grid_list_view">グリッド リスト 表示</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">การแจ้งเตือนเพลงใหม่</string>
     <string name="release_radar_new_music_alerts">release radar เพลงใหม่ แจ้งเตือน</string>
     <string name="make_my_mixes_again">สร้างมิกซ์ของฉันใหม่</string>
+    <string name="mixes_group">มิกซ์</string>
+    <string name="genre_mixes_title">มิกซ์ตามแนวเพลง</string>
+    <string name="genre_mixes_info">เลือกว่าแนวเพลงยอดนิยมของคุณกี่แนวจะมีมิกซ์ของตัวเอง แนวเพลงที่มีเพลงไม่พอจะไม่มีมิกซ์</string>
+    <string name="genre_mixes_keywords">แนวเพลง มิกซ์ เพิ่ม ยอดนิยม หน้าแรก สร้างมาเพื่อคุณ</string>
+    <string name="mix_songs_title">จำนวนเพลงในมิกซ์</string>
+    <string name="mix_songs_info">เมื่อเลือกสูงสุด 100 เพลง มิกซ์จะยาวที่สุดเท่าที่ทำได้โดยไม่มีเพลงซ้ำหรือเพลงที่เพิ่งฟัง บางมิกซ์จึงสั้นกว่า การเปลี่ยนแปลงจะมีผลเมื่อสร้างแต่ละมิกซ์ครั้งถัดไป ส่วน สร้างมิกซ์ของฉันใหม่ จะสร้างเดลี่มิกซ์ใหม่ทันที</string>
+    <string name="mix_songs_usual">ตามปกติ</string>
+    <string name="mix_songs_100">สูงสุด 100</string>
+    <string name="mix_songs_keywords">มิกซ์ ความยาว ยาวขึ้น เพลงเพิ่ม 100 เดลี่มิกซ์ ขนาด</string>
     <string name="daily_mix_refresh_recommendations">daily mix รีเฟรช คำแนะนำ</string>
     <string name="playlists_as">แสดงเพลย์ลิสต์เป็น</string>
     <string name="grid_list_view">ตาราง รายการ มุมมอง</string>

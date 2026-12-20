@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">새 음악 알림</string>
     <string name="release_radar_new_music_alerts">릴리즈 레이더 새 음악 알림 신곡</string>
     <string name="make_my_mixes_again">내 믹스 다시 만들기</string>
+    <string name="mixes_group">믹스</string>
+    <string name="genre_mixes_title">장르 믹스</string>
+    <string name="genre_mixes_info">가장 많이 듣는 장르 중 몇 개에 전용 믹스를 만들지 정합니다. 곡이 충분하지 않은 장르는 믹스가 없습니다.</string>
+    <string name="genre_mixes_keywords">장르 믹스 더 많이 인기 홈 맞춤 추천</string>
+    <string name="mix_songs_title">믹스의 곡 수</string>
+    <string name="mix_songs_info">최대 100곡을 고르면 곡이 겹치거나 방금 들은 곡이 다시 나오지 않는 선에서 믹스를 최대한 길게 만들기 때문에 일부는 더 짧습니다. 변경은 각 믹스를 다음에 만들 때 적용되며, 내 믹스 다시 만들기를 누르면 데일리 믹스는 바로 다시 만듭니다.</string>
+    <string name="mix_songs_usual">기본</string>
+    <string name="mix_songs_100">최대 100곡</string>
+    <string name="mix_songs_keywords">믹스 길이 긴 더 많은 곡 100 데일리 믹스 크기</string>
     <string name="daily_mix_refresh_recommendations">데일리 믹스 새로고침 추천</string>
     <string name="playlists_as">재생목록 보기</string>
     <string name="grid_list_view">그리드 목록 보기</string>

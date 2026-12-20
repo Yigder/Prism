@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Thông báo bản phát hành mới</string>
     <string name="release_radar_new_music_alerts">release radar nhạc mới cảnh báo</string>
     <string name="make_my_mixes_again">Tạo lại mix của tôi</string>
+    <string name="mixes_group">Mix</string>
+    <string name="genre_mixes_title">Mix theo thể loại</string>
+    <string name="genre_mixes_info">Số thể loại hàng đầu của bạn được có mix riêng. Thể loại không đủ bài hát sẽ không có mix.</string>
+    <string name="genre_mixes_keywords">thể loại mix thêm hàng đầu trang chủ dành riêng cho bạn</string>
+    <string name="mix_songs_title">Số bài trong một mix</string>
+    <string name="mix_songs_info">Với tối đa 100, mix dài nhất có thể mà không lặp bài hay đưa lại những bài bạn vừa nghe, nên một số mix ngắn hơn. Thay đổi có hiệu lực khi từng mix được tạo lần tới; Tạo lại mix của tôi sẽ làm lại Daily Mix ngay.</string>
+    <string name="mix_songs_usual">Như thường lệ</string>
+    <string name="mix_songs_100">Tối đa 100</string>
+    <string name="mix_songs_keywords">mix độ dài dài hơn thêm bài hát 100 daily mix kích thước</string>
     <string name="daily_mix_refresh_recommendations">daily mix làm mới đề xuất</string>
     <string name="playlists_as">Danh sách phát dạng</string>
     <string name="grid_list_view">lưới danh sách chế độ xem</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">نئی ریلیز کی اطلاعات</string>
     <string name="release_radar_new_music_alerts">ریلیز ریڈار نئی موسیقی اطلاعات release radar</string>
     <string name="make_my_mixes_again">میرے مکسز دوبارہ بنائیں</string>
+    <string name="mixes_group">مکسز</string>
+    <string name="genre_mixes_title">صنف کے مکسز</string>
+    <string name="genre_mixes_info">آپ کی کتنی پسندیدہ اصناف کا اپنا مکس ہو۔ جس صنف میں کافی گانے نہ ہوں اس کا مکس نہیں بنتا۔</string>
+    <string name="genre_mixes_keywords">صنف اصناف مکس مکسز مزید پسندیدہ ہوم آپ کے لیے تیار کردہ</string>
+    <string name="mix_songs_title">ایک مکس میں گانے</string>
+    <string name="mix_songs_info">100 تک چننے پر مکس اتنا لمبا ہوتا ہے جتنا کوئی گانا دہرائے یا ابھی سنے گانے واپس لائے بغیر ہو سکے، اس لیے کچھ چھوٹے رہتے ہیں۔ تبدیلی ہر مکس کے اگلی بار بننے پر آتی ہے؛ میرے مکسز دوبارہ بنائیں آپ کے ڈیلی مکسز ابھی بنا دیتا ہے۔</string>
+    <string name="mix_songs_usual">معمول کے مطابق</string>
+    <string name="mix_songs_100">100 تک</string>
+    <string name="mix_songs_keywords">مکس مکسز لمبائی لمبے مزید گانے 100 ڈیلی مکس سائز</string>
     <string name="daily_mix_refresh_recommendations">ڈیلی مکس تازہ تجاویز daily mix</string>
     <string name="playlists_as">پلے لسٹس بطور</string>
     <string name="grid_list_view">گرڈ فہرست منظر</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Aviseringar om nya releaser</string>
     <string name="release_radar_new_music_alerts">release radar ny musik aviseringar</string>
     <string name="make_my_mixes_again">Skapa mina mixar på nytt</string>
+    <string name="mixes_group">Mixar</string>
+    <string name="genre_mixes_title">Genremixar</string>
+    <string name="genre_mixes_info">Hur många av dina toppgenrer som får en egen mix. En genre utan tillräckligt med låtar får ingen mix.</string>
+    <string name="genre_mixes_keywords">genre genrer mix mixar fler topp hem skapat för dig</string>
+    <string name="mix_songs_title">Låtar i en mix</string>
+    <string name="mix_songs_info">Med upp till 100 blir en mix så lång den kan bli utan att upprepa låtar eller ta tillbaka sådant du nyss hört, så vissa är kortare. Ändringen kommer nästa gång varje mix skapas; Skapa mina mixar på nytt gör om dina dagliga mixar nu.</string>
+    <string name="mix_songs_usual">Som vanligt</string>
+    <string name="mix_songs_100">Upp till 100</string>
+    <string name="mix_songs_keywords">mix mixar längd längre fler låtar 100 daglig mix storlek</string>
     <string name="daily_mix_refresh_recommendations">daily mix uppdatera rekommendationer</string>
     <string name="playlists_as">Spellistor som</string>
     <string name="grid_list_view">rutnät lista vy</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Mga notification ng bagong release</string>
     <string name="release_radar_new_music_alerts">release radar bagong musika alerto</string>
     <string name="make_my_mixes_again">Gawin ulit ang mga mix ko</string>
+    <string name="mixes_group">Mga mix</string>
+    <string name="genre_mixes_title">Mga genre mix</string>
+    <string name="genre_mixes_info">Ilan sa mga paborito mong genre ang magkakaroon ng sariling mix. Ang genre na kulang sa kanta ay walang mix.</string>
+    <string name="genre_mixes_keywords">genre mga genre mix mga mix dagdag paborito home ginawa para sa iyo</string>
+    <string name="mix_songs_title">Mga kanta sa isang mix</string>
+    <string name="mix_songs_info">Sa hanggang 100, hahaba ang mix hangga\'t kaya nang walang umuulit na kanta o bumabalik na kakapakinggan mo lang, kaya mas maikli ang ilan. Lalabas ang pagbabago sa susunod na paggawa ng bawat mix; ginagawa agad ng Gawin ulit ang mga mix ko ang mga Daily Mix mo.</string>
+    <string name="mix_songs_usual">Karaniwan</string>
+    <string name="mix_songs_100">Hanggang 100</string>
+    <string name="mix_songs_keywords">mix mga mix haba mas mahaba dagdag na kanta 100 daily mix dami</string>
     <string name="daily_mix_refresh_recommendations">daily mix i-refresh rekomendasyon</string>
     <string name="playlists_as">Mga playlist bilang</string>
     <string name="grid_list_view">grid listahan view</string>

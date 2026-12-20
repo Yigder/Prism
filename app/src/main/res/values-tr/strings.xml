@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Yeni çıkan bildirimleri</string>
     <string name="release_radar_new_music_alerts">release radar yeni müzik uyarılar bildirim</string>
     <string name="make_my_mixes_again">Mix\'lerimi yeniden hazırla</string>
+    <string name="mixes_group">Mix\'ler</string>
+    <string name="genre_mixes_title">Tür mix\'leri</string>
+    <string name="genre_mixes_info">En çok dinlediğin türlerden kaçının kendi mix\'i olacağı. Yeterli şarkısı olmayan türe mix yapılmaz.</string>
+    <string name="genre_mixes_keywords">tür türler mix daha fazla en çok ana sayfa senin için hazırlandı</string>
+    <string name="mix_songs_title">Bir mix\'teki şarkılar</string>
+    <string name="mix_songs_info">En fazla 100 seçilince mix, şarkı tekrarlamadan ve az önce dinlediklerini geri getirmeden olabildiğince uzun olur; bu yüzden bazıları daha kısadır. Değişiklik her mix bir sonraki hazırlandığında gelir; Mix\'lerimi yeniden hazırla, günlük mix\'lerini hemen yeniler.</string>
+    <string name="mix_songs_usual">Her zamanki</string>
+    <string name="mix_songs_100">En fazla 100</string>
+    <string name="mix_songs_keywords">mix uzunluk daha uzun daha fazla şarkı 100 günlük mix boyut</string>
     <string name="daily_mix_refresh_recommendations">daily mix yenile öneriler</string>
     <string name="playlists_as">Çalma listelerinin görünümü</string>
     <string name="grid_list_view">ızgara liste görünüm</string>
