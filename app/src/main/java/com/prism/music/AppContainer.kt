@@ -41,11 +41,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.serializer
 import okhttp3.OkHttpClient
@@ -956,10 +958,23 @@ class AppContainer(val app: Application) {
         com.prism.music.sync.PhoneSync.of(this, handoff.syncPairings).also { s ->
             s.start(app)
             if (!handoff.isTv) {
-                val gate = com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings)
-                com.prism.music.sync.link.SyncLinkTransport.plug(s.runner, syncLink, gate, handoff.syncPairings, scope) { android.util.Log.w("PrismSync", it) }
+                com.prism.music.sync.link.SyncLinkTransport.plug(s.runner, syncLink, syncGate, handoff.syncPairings, scope, live = liveLink) { android.util.Log.w("PrismSync", it) }
             }
         }
+    }
+    private val syncGate by lazy { com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings) }
+
+    /**
+     * "Playing on your other device" (1.9.1, `live_view`, off by default): what a computer paired for sync plays, and its
+     * controls, over [syncLink]. Asks for nothing while off, hidden or with nothing paired; never on a TV.
+     */
+    val live: com.prism.music.sync.live.LiveRemote get() = liveLink
+    private val liveLink by lazy {
+        com.prism.music.sync.live.LiveLink(
+            syncLink, syncGate, handoff.syncPairings, handoff, com.prism.music.sync.live.PhoneLive(app, player, handoff, scope),
+            on = settings.flow.map { it.behavior.liveView }.stateIn(scope, SharingStarted.Eagerly, settings.current.behavior.liveView),
+            shown = visible, scope = scope, computers = true,
+        ).also { if (!handoff.isTv) it.start() }
     }
     /**
      * Phone/desktop sync's controls: Settings → Sync and the setup after a computer pairs read it. Cheap on the main

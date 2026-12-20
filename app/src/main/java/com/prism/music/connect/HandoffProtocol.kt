@@ -29,19 +29,21 @@ data class HandoffSnapshot(
     /**
      * Made safe to play here: only YouTube songs ([fromPeer]; files on the other phone can't come along), with the
      * index and play order moved to match. Null when there's nothing left, or the song playing was one that can't come.
+     * Never more work than [MAX_SONGS] songs' worth; places and lengths up to a week, covers' addresses of a real length.
      */
     fun cleaned(): HandoffSnapshot? {
-        val keep = songs.mapIndexedNotNull { i, s -> s.fromPeer()?.let { i to it } }.take(MAX_SONGS)
+        if (index !in songs.indices) return null
+        val keep = songs.asSequence().mapIndexedNotNull { i, s -> s.fromPeer()?.let { i to it.bounded() } }.take(MAX_SONGS).toList()
         val newIndex = HashMap<Int, Int>()
         keep.forEachIndexed { n, (old, _) -> newIndex[old] = n }
         val at = newIndex[index] ?: return null
-        val playOrder = if (shuffle) order.mapNotNull { newIndex[it] }.distinct() else emptyList()
+        val playOrder = if (shuffle && order.size <= songs.size) order.mapNotNull { newIndex[it] }.distinct() else emptyList()
         // The order has to cover the whole queue exactly once; if it doesn't (an older Prism, a bad message), queue order.
         val orderOk = playOrder.size == keep.size
         return copy(
             songs = keep.map { it.second },
             index = at,
-            positionMs = positionMs.coerceAtLeast(0),
+            positionMs = positionMs.coerceIn(0, MAX_MS),
             shuffle = shuffle && orderOk,
             order = if (shuffle && orderOk) playOrder else emptyList(),
             repeat = repeat.coerceIn(0, 2),
@@ -52,7 +54,17 @@ data class HandoffSnapshot(
     /** How many songs the queue had that couldn't come (files on the other phone). */
     fun leftOut(cleaned: HandoffSnapshot): Int = songs.size - cleaned.songs.size + left.coerceIn(0, 100_000)
 
-    companion object { const val MAX_SONGS = 2_000 }
+    private fun Song.bounded(): Song = copy(
+        durationSec = durationSec.coerceIn(0, (MAX_MS / 1000).toInt()), thumbnail = thumbnail?.takeIf { it.length <= MAX_COVER },
+    )
+
+    companion object {
+        const val MAX_SONGS = 2_000
+        /** The longest song or place: a week. */
+        const val MAX_MS = 7 * 24 * 3_600_000L
+        /** The longest address of a cover (YouTube's are under 200). */
+        const val MAX_COVER = 600
+    }
 }
 
 /** What a TV is playing, for a phone being its remote. */
