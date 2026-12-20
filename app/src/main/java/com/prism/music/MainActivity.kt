@@ -1480,6 +1480,7 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
             val id = path[1]
             if (id.startsWith("MPRE")) nav.go(Routes.album(id))
             else if (id.startsWith("MPSP")) nav.go(Routes.podcast(id))
+            else if (id.startsWith("VL")) nav.go(Routes.playlist(id))
             else nav.go(Routes.browse(id, null, ""))
         }
         path.firstOrNull() == "channel" && path.size > 1 -> nav.go(Routes.artist(path[1]))

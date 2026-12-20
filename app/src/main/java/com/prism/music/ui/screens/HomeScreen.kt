@@ -1109,7 +1109,7 @@ internal fun SongSection(
 @Composable
 private fun ShelfSection(cfg: HomeSectionConfig, shelf: Shelf, open: (BrowseItem) -> Unit) {
     val nav = LocalNavigator.current
-    val more = shelf.moreBrowseId?.let { id -> { ShelfPages.opened[id] = shelf; nav.go(Routes.browse(id, shelf.moreParams, shelf.title)) } }
+    val more = shelfMoreRoute(shelf)?.let { route -> { shelf.moreBrowseId?.let { ShelfPages.opened[it] = shelf }; nav.go(route) } }
     val songs = shelf.items.filterIsInstance<SongItem>().map { it.song }
     // A shelf of song rows (YouTube's own Quick picks in another language, #131) stops on each column as Prism's does.
     if (cfg.style == SectionStyle.LIST && songs.size == shelf.items.size) {
