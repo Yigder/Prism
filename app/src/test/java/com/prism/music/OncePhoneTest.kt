@@ -96,14 +96,14 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
 
     @Test fun onlyTheListedOnesSetHereAreSentAndNoAccountEver() = runBlocking {
         container.settings.editNow { p ->
-            p[stringPreferencesKey("eq")] = "made-up-eq"; p[floatPreferencesKey("offline_gb")] = 8f; p[booleanPreferencesKey("library_subtitles")] = false
+            p[stringPreferencesKey("eq")] = "{}"; p[floatPreferencesKey("offline_gb")] = 8f; p[booleanPreferencesKey("library_subtitles")] = false
             for (n in OnceSettings.KEPT) if (n == "app_volume") p[floatPreferencesKey(n)] = 0.5f else p[booleanPreferencesKey(n)] = true
             p[stringPreferencesKey("cookie")] = "SAPISID=made-up"; p[stringPreferencesKey("account_name")] = "Made-up Name"
             p[intPreferencesKey("accent")] = 7
             // One added later, that nobody decided about.
             p[stringPreferencesKey("a_new_setting")] = "x"
         }
-        assertEquals(mapOf("eq" to "s:made-up-eq", "offline_gb" to "f:8.0", "library_subtitles" to "b:false"), OnceSettings.of(container.settings))
+        assertEquals(mapOf("eq" to "s:{}", "offline_gb" to "f:8.0", "library_subtitles" to "b:false"), OnceSettings.of(container.settings))
     }
 
     @Test fun whatComesInIsCheckedLikeARestore() = runBlocking {
@@ -124,6 +124,59 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
         assertEquals(true, now["smart_downloads"])
         for (k in before.keys + listOf("sing_cache_mb", "library_view", "eq", "from_a_newer_prism")) assertFalse(k, k in now)
         assertEquals(0, OnceSettings.put(container.settings, emptyMap()))
+    }
+
+    /** Each value is held to what the settings screens offer; one out of place is left out and the rest goes on. */
+    @Test fun aValueNoScreenCouldMakeIsLeftOut() = runBlocking {
+        val now = System.currentTimeMillis()
+        val hour = 3_600_000L
+        val flat = List(10) { 0f }
+        fun eq(bands: List<Any> = flat, rest: String = "") = """s:{"enabled":true,"bands":$bands$rest}"""
+        val bad = mapOf(
+            "offline_gb" to listOf("f:NaN", "f:Infinity", "f:-1.0", "f:0.0", "f:1000.0"),
+            "sing_cache_mb" to listOf("i:-1", "i:0", "i:255", "i:4097", "i:2147483646"),
+            "history_paused_until" to listOf("l:-1", "l:${now + 25 * hour}", "l:${Long.MAX_VALUE - 1}"),
+            "eq" to listOf(
+                "s:", "s:not json", eq(flat + 0f), eq(flat.drop(1)), eq(flat.drop(1) + 13f), eq(flat.drop(1) + "1e99"), eq(rest = ""","preampDb":6.5"""),
+                eq(rest = ""","preampDb":-13"""), eq(rest = ""","bassBoost":1001"""), eq(rest = ""","virtualizer":-1"""), eq(rest = ""","loudnessGainMb":1501"""),
+                eq(rest = ""","preset":"${"x".repeat(41)}""""),
+            ),
+            "library_view" to listOf("s:", "s:CAROUSEL"),
+            "library_views" to listOf("s:PLAYLISTS", "s:PLAYLISTS=CAROUSEL", "s:SONGS=LIST", "s:PLAYLISTS=LIST|PLAYLISTS=GRID"),
+            "library_start_tab" to listOf("s:", "s:TAGS", "s:SETTINGS"),
+            "library_tiles" to listOf("s:LIKED,NOPE", "s:LIKED,LIKED", "s:LIKED,"),
+            "library_hidden_tabs" to listOf("s:PLAYLISTS", "s:SONGS,NOPE"),
+        )
+        for ((name, values) in bad) for (v in values) {
+            assertEquals("$name $v", 1, OnceSettings.put(container.settings, mapOf(name to v, "smart_downloads" to "b:true")))
+            assertFalse("$name $v", container.settings.prefsLatest().asMap().keys.any { it.name == name })
+        }
+        val good = mapOf(
+            "offline_gb" to listOf("f:0.25", "f:50.0"), "sing_cache_mb" to listOf("i:256", "i:4096", "i:${Int.MAX_VALUE}"),
+            "history_paused_until" to listOf("l:0", "l:${now - hour}", "l:${now + 24 * hour}", "l:${Long.MAX_VALUE}"),
+            "eq" to listOf("s:{}", eq(flat.drop(2) + 12f + -12f, ""","preampDb":-12,"bassBoost":1000,"loudnessGainMb":1500,"preset":"Flat"""")),
+            "library_view" to listOf("s:GRID", "s:LIST"), "library_views" to listOf("s:", "s:PLAYLISTS=LIST|ALBUMS=GRID|ARTISTS=LIST"),
+            "library_start_tab" to listOf("s:PLAYLISTS", "s:DOWNLOADS", "s:LAST"), "library_tiles" to listOf("s:", "s:LIKED,ARTISTS"),
+            "library_hidden_tabs" to listOf("s:", "s:DOWNLOADS,SONGS"),
+        )
+        for ((name, values) in good) for (v in values) assertEquals("$name $v", 1, OnceSettings.put(container.settings, mapOf(name to v)))
+    }
+
+    /** Everything set through the app's own setters, at its fullest: all of it goes, and in a small message. */
+    @Test fun whatTheScreensStoreAllGoesAndIsSmall() = runBlocking {
+        val s = container.settings
+        s.setEq(com.prism.music.data.prefs.EqSettings(true, "x".repeat(40), List(10) { -11.987654f }, 1000, 1000, 1500, -11.987654f))
+        s.setOfflineGb(50f); s.setSingCacheMb(com.prism.music.data.prefs.SING_ROOM_UNLIMITED)
+        s.setHistoryPausedUntil(com.prism.music.data.HistoryPause.until(com.prism.music.data.HistoryPause.Choice.DAY, System.currentTimeMillis()))
+        s.setLibraryView(com.prism.music.data.prefs.LibraryView.LIST)
+        for (t in listOf("PLAYLISTS", "ALBUMS", "ARTISTS")) s.setLibraryTabView(t, com.prism.music.data.prefs.LibraryView.GRID)
+        s.setLibraryStartTab("LAST"); s.setLibraryTiles(com.prism.music.data.prefs.LibraryTile.entries)
+        s.setLibraryHiddenTabs(setOf("PLAYLISTS", "SONGS", "ALBUMS", "ARTISTS", "HISTORY", "DOWNLOADS"))
+        s.editNow { p -> OnceSettings.SENT.filterValues { it == "b" }.keys.forEach { p[booleanPreferencesKey(it)] = true } }
+        val all = OnceSettings.of(s)
+        assertEquals(OnceSettings.SENT.keys, all.keys)
+        val size = kotlinx.serialization.json.Json.encodeToString(all).toByteArray().size
+        assertTrue("$size bytes", size < 4 * 1024)
     }
 
     // ---------------------------------------------------------------- Last.fm's connection
@@ -213,6 +266,30 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
         assertEquals(tr(R.string.once_title_settings, pc.name), onceTitle(shown))
     }
 
+    /** The question counts as asked when the sheet is drawn, not when it was found. */
+    @Test fun theQuestionCountsAsAskedOnceItIsOnTheScreen() {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            val pairings = com.prism.music.sync.control.MemorySyncPairings().apply { pair(pc.id, "aa"); mark(pc) }
+            val store = com.prism.music.core.MemoryStore()
+            val about = """{"once":"ok","about":{"settings":true}}""".toByteArray()
+            val sender = OnceSender(pairings, { com.prism.music.sync.SyncTransport { _, _ -> about } })
+            val once = OnceOffers(store, pairings, sender, { OnceOffers.Mine() }, { mapOf("eq" to "s:{}") }, scope)
+            once.paired(pc)
+            once.open(pc)
+            compose.waitUntil(5_000) { once.state.value is OnceOffers.State.Ask }
+            fun waiting() = store.getString(OnceOffers.KEY + pc.id)!!.startsWith(OnceOffers.WAITING)
+            assertTrue(waiting())
+            compose.setContent {
+                androidx.compose.runtime.CompositionLocalProvider(LocalContainer provides container) {
+                    PrismTheme(stored, artworkColor = null) { com.prism.music.ui.screens.settings.OnceSheet(once) }
+                }
+            }
+            compose.waitUntil(5_000) { !waiting() }
+            assertEquals(OnceOffers.ASKED, store.getString(OnceOffers.KEY + pc.id))
+        } finally { scope.cancel() }
+    }
+
     @Test fun theTitleAsksAboutBoth() {
         val t = onceTitle(OnceOffers.State.Ask(pc, OnceOffers.LastFmLine("mina", null), OnceOffers.SpotifyLine(true, null), 3))
         assertEquals("Connect Prism on DESK to Last.fm and Spotify too?", t)
@@ -254,7 +331,7 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
         container.sync = PendingSyncControl(container.handoff.syncPairings)
         pair()
         val store = container.handoff.pairingStore
-        assertEquals(OnceOffers.WAITING, store.getString(OnceOffers.KEY + pc.id))
+        assertTrue(store.getString(OnceOffers.KEY + pc.id)!!.startsWith(OnceOffers.WAITING))
         // It isn't taken for a pairing, and nothing is asked before a sync has reached the computer.
         assertEquals(listOf(pc), container.handoff.syncPairings.peers.value)
         assertEquals(OnceOffers.State.Hidden, container.once.state.value)

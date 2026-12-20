@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,8 @@ internal object OnceTags {
 fun OnceSheet(once: OnceOffers) {
     val state by once.state.collectAsState()
     if (state == OnceOffers.State.Hidden) return
+    // On the screen now: only then does it count as asked.
+    (state as? OnceOffers.State.Ask)?.let { LaunchedEffect(it.peer.id) { once.shown(it.peer) } }
     RowsSheet(onceTitle(state), onDismiss = { once.dismiss() }) { OnceContent(state, once::send, once::dismiss) }
 }
 

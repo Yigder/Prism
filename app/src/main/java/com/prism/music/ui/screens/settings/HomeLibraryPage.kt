@@ -31,6 +31,7 @@ import com.prism.music.data.prefs.PlaylistLengthFormat
 import com.prism.music.data.prefs.RecentShows
 import com.prism.music.data.prefs.ReplayGraph
 import com.prism.music.data.prefs.SearchSection
+import com.prism.music.data.prefs.SettingLimits
 import com.prism.music.tr
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
@@ -61,9 +62,8 @@ internal object HlGroups {
 
 /** Library's tabs, by the name each is stored under ("Open Library on"). */
 private val libraryTabs: List<Pair<String, String>>
-    get() = listOf(
-        "PLAYLISTS" to tr(R.string.playlists), "SONGS" to tr(R.string.songs), "ALBUMS" to tr(R.string.albums), "ARTISTS" to tr(R.string.artists),
-        "HISTORY" to tr(R.string.history), "DOWNLOADS" to tr(R.string.downloads),
+    get() = SettingLimits.LIBRARY_TABS.zip(
+        listOf(tr(R.string.playlists), tr(R.string.songs), tr(R.string.albums), tr(R.string.artists), tr(R.string.history), tr(R.string.downloads)),
     )
 
 /** Library → Playlists' three action buttons, by the name each is stored under ("Library's buttons"). */

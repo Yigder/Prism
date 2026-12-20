@@ -1668,7 +1668,7 @@ class AppContainer(val app: Application) {
             if (handoff.isTv) return@launch
             val control = runCatching { sync }.getOrNull() ?: return@launch
             // A computer just paired is asked about once a sync has reached it.
-            once.watch(control.state)
+            once.watch(control)
         }
         // The playlist mirror starts last too: its first sync asks [mirrorLeavesOut], which reads the Prism Account and
         // Spotify, made (lazily) from parts declared after it.

@@ -1612,8 +1612,10 @@ enum class SearchSection(val label: String) {
 enum class LibraryColumns(val label: String, val count: Int) { AUTO(tr(R.string.auto), 0), TWO("2", 2), THREE("3", 3), FOUR("4", 4) }
 
 /** "PLAYLISTS=GRID|ALBUMS=LIST": Library tabs shown their own way. */
+/** Library's tabs that can be a grid or a list, as [parseLibraryViews] reads them. */
+val LIBRARY_VIEW_TABS = setOf("PLAYLISTS", "ALBUMS", "ARTISTS")
 fun parseLibraryViews(v: String): Map<String, LibraryView> = v.split('|').mapNotNull { part ->
-    val tab = part.substringBefore('=').takeIf { it in setOf("PLAYLISTS", "ALBUMS", "ARTISTS") } ?: return@mapNotNull null
+    val tab = part.substringBefore('=').takeIf { it in LIBRARY_VIEW_TABS } ?: return@mapNotNull null
     LibraryView.entries.firstOrNull { it.name == part.substringAfter('=', "") }?.let { tab to it }
 }.toMap()
 /** The tiles at the top of Library's Playlists tab (Reddit 1.7: "let me reorder or hide them"); shown in the order kept. */
@@ -1862,6 +1864,26 @@ val defaultLyricsOrder = listOf(
 
 /** "Room for sung songs" at its last step: no limit (#238). */
 const val SING_ROOM_UNLIMITED = Int.MAX_VALUE
+
+/** What the settings screens let a value be, on the phone and on Windows; a value copied in is held to the same ([com.prism.music.sync.OnceSettings]). */
+object SettingLimits {
+    /** Sizes offered for Smart Downloads' space (its picks and the songs you've streamed), in GB. */
+    val SMART_DOWNLOAD_SIZES = listOf(0.25f, 0.5f, 1f, 2f, 3f, 5f, 7.5f, 10f, 15f, 20f, 30f, 50f)
+    /** "Room for sung songs", in MB; past it, [SING_ROOM_UNLIMITED]. */
+    val SING_ROOM_MB = 256..4096
+    const val EQ_BANDS = 10
+    /** A band goes this far up and down, in dB. */
+    const val EQ_MAX_DB = 12f
+    val EQ_PREAMP_DB = -12f..6f
+    /** Bass boost (and the old virtualizer). */
+    val EQ_STRENGTH = 0..1000
+    /** Loudness, in hundredths of a dB. */
+    val EQ_LOUDNESS_MB = 0..1500
+    /** Library's tabs by the name each is stored under; Tags comes and goes by itself, so it's never hidden or opened on. */
+    val LIBRARY_TABS = listOf("PLAYLISTS", "SONGS", "ALBUMS", "ARTISTS", "HISTORY", "DOWNLOADS")
+    /** "Open Library on": the tab used last. */
+    const val LIBRARY_START_LAST = "LAST"
+}
 
 /** [AppSettings] fields its text ([AppSettings.toString]) never shows: the sign-in and who is signed in. */
 private val HIDDEN_IN_TEXT = setOf("cookie", "visitorData", "dataSyncId", "accountName", "accountEmail", "accountAvatar")

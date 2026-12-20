@@ -1,9 +1,18 @@
 package com.prism.music.sync
 
 import com.prism.music.data.looks.LookStore
+import com.prism.music.data.HistoryPause
 import com.prism.music.data.prefs.BackupValue
+import com.prism.music.data.prefs.EqSettings
+import com.prism.music.data.prefs.LIBRARY_VIEW_TABS
+import com.prism.music.data.prefs.LibraryTile
+import com.prism.music.data.prefs.LibraryView
+import com.prism.music.data.prefs.SING_ROOM_UNLIMITED
+import com.prism.music.data.prefs.SavedEq
+import com.prism.music.data.prefs.SettingLimits
 import com.prism.music.data.prefs.SettingsRepository
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
 
 /**
  * Looks and the settings that mean the same on a phone and a computer (plan-sync.md, D3), shared by both: the same
@@ -164,10 +173,42 @@ object OnceSettings {
     /** What never goes: each device's own choice to sync or be reachable, its queue, and its volume (a jump mid-song). */
     val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume")
 
-    private const val LONGEST = 100_000
+    /** A value's longest text: all of [SENT] at it stay well under a message's size ([com.prism.music.sync.once.OnceWire.MAX]). */
+    private const val LONGEST = 2_000
+    private val json = Json { ignoreUnknownKeys = true }
 
     private fun fits(name: String, tagged: String): Boolean =
-        SENT[name] == tagged.substringBefore(':', "") && tagged.length <= LONGEST && LookKinds.portable(name, tagged) && BackupValue.reads(tagged)
+        tagged.length <= LONGEST && SENT[name] == tagged.substringBefore(':', "") && LookKinds.portable(name, tagged) && BackupValue.reads(tagged) &&
+            allowed(name, tagged.substringAfter(':'))
+
+    /** Whether [text] is a value the settings screens could have made ([SettingLimits]); a switch always is. */
+    private fun allowed(name: String, text: String): Boolean = when (name) {
+        "offline_gb" -> text.toFloat() in SettingLimits.SMART_DOWNLOAD_SIZES.run { first()..last() }
+        "sing_cache_mb" -> text.toInt().let { it in SettingLimits.SING_ROOM_MB || it == SING_ROOM_UNLIMITED }
+        "history_paused_until" -> text.toLong().let { until ->
+            val now = System.currentTimeMillis()
+            until == HistoryPause.FOREVER || until in 0..HistoryPause.Choice.entries.filter { it != HistoryPause.Choice.UNTIL_ON }.maxOf { HistoryPause.until(it, now) }
+        }
+        "eq" -> runCatching { json.decodeFromString(EqSettings.serializer(), text) }.getOrNull()?.let(::playable) == true
+        "library_view" -> isView(text)
+        "library_views" -> words(text, '|') { part -> LIBRARY_VIEW_TABS.any { part.startsWith("$it=") } && isView(part.substringAfter('=')) }
+        "library_start_tab" -> text in SettingLimits.LIBRARY_TABS || text == SettingLimits.LIBRARY_START_LAST
+        "library_tiles" -> words(text, ',') { w -> LibraryTile.entries.any { it.name == w } }
+        // Playlists always shows.
+        "library_hidden_tabs" -> words(text, ',') { it in SettingLimits.LIBRARY_TABS && it != SettingLimits.LIBRARY_TABS.first() }
+        else -> true
+    }
+
+    private fun playable(eq: EqSettings): Boolean =
+        eq.bands.size == SettingLimits.EQ_BANDS && eq.bands.all { it in -SettingLimits.EQ_MAX_DB..SettingLimits.EQ_MAX_DB } &&
+            eq.preampDb in SettingLimits.EQ_PREAMP_DB && eq.bassBoost in SettingLimits.EQ_STRENGTH && eq.virtualizer in SettingLimits.EQ_STRENGTH &&
+            eq.loudnessGainMb in SettingLimits.EQ_LOUDNESS_MB && eq.preset.length <= SavedEq.MAX_NAME && eq.preset.none { it.isISOControl() }
+
+    private fun isView(word: String) = LibraryView.entries.any { it.name == word }
+
+    /** A list kept as one text: each word known ([ok]) and there once (a "tab=view" by its tab). Empty is an empty list. */
+    private fun words(text: String, mark: Char, ok: (String) -> Boolean): Boolean =
+        text.isEmpty() || text.split(mark).let { w -> w.all(ok) && w.distinctBy { it.substringBefore('=') }.size == w.size }
 
     /** The ones set on this device, by name. One never touched isn't in it: the other device keeps its own. */
     suspend fun of(settings: SettingsRepository): Map<String, String> =
