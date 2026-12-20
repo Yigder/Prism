@@ -1,5 +1,6 @@
 package com.prism.music.sync.live
 
+import com.prism.music.connect.HandoffSnapshot
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import org.junit.Assert.assertEquals
@@ -41,6 +42,39 @@ class LiveWireTest {
         assertEquals(LiveSong(null, "My recording", "Artist", null, LiveKind.FILE), s)
         assertTrue("drawn as a file, by title and artist", s.toSong().isLocal)
         assertEquals(s.toSong().id, s.toSong(5_000).id)
+    }
+
+    /** An episode from a feed: its id is the feed's, so it goes by title and artist too. */
+    @Test fun aFeedsEpisodeLeavesOnlyTitleAndArtist() {
+        val episode = song(Song.RSS_PREFIX + "0f1e2d3c", "Episode 12", "https://feeds.example/private-token/cover.jpg").copy(isEpisode = true, podcastId = "rss:feedhash")
+        val sent = LiveWire.encode(LiveWire.Say(1, now(episode, listOf(episode)))).decodeToString()
+        assertFalse(sent, listOf("0f1e2d3c", "feeds.example", "token", "feedhash", "rss:").any { it in sent })
+        assertEquals(LiveSong(null, "Episode 12", "Artist", null, LiveKind.EPISODE), LiveWire.shown(said(now(episode)).song))
+    }
+
+    /** The queue of Play here, as the rest: its sizes and places first, then each song (as any handoff's, both ways). */
+    @Test fun aQueueIsCheckedBeforeAnythingIsDoneWithIt() {
+        fun take(q: HandoffSnapshot) = LiveWire.say(LiveWire.encode(LiveWire.Say(snapshot = q)), queue = true).snapshot!!
+        val songs = List(3) { song("c".repeat(10) + it) }
+        val good = HandoffSnapshot(songs, 1, 5_000, playing = true, shuffle = true, order = listOf(2, 1, 0))
+        assertEquals(good, take(good).cleaned())
+        for (q in listOf(
+            good.copy(index = 3), good.copy(index = -1), good.copy(songs = emptyList()), good.copy(positionMs = -1), good.copy(positionMs = Long.MAX_VALUE),
+            good.copy(order = List(4) { 0 }), good.copy(songs = List(HandoffSnapshot.MAX_SONGS + 1) { songs[0] }),
+        )) assertThrows(LiveBadMessage::class.java) { take(q) }
+        // Anybody's queue, the older handoff's too: out-of-range numbers and endless addresses don't get through.
+        val odd = HandoffSnapshot(
+            listOf(song("d".repeat(11), "x".repeat(5_000), "https://lh3.googleusercontent.com/" + "a".repeat(5_000)).copy(durationSec = Int.MAX_VALUE), songs[0].copy(durationSec = -4)),
+            0, Long.MAX_VALUE, playing = true, shuffle = true, order = List(100_000) { 1 },
+        ).cleaned()!!
+        assertEquals(HandoffSnapshot.MAX_MS, odd.positionMs)
+        assertEquals(listOf((HandoffSnapshot.MAX_MS / 1000).toInt(), 0), odd.songs.map { it.durationSec })
+        assertNull(odd.songs[0].thumbnail)
+        assertEquals(300, odd.songs[0].title.length)
+        assertTrue(!odd.shuffle && odd.order.isEmpty())
+        assertNull(good.copy(index = 9).cleaned())
+        // A long queue of this device's own still goes, its first songs.
+        assertEquals(HandoffSnapshot.MAX_SONGS, good.copy(songs = List(5_000) { songs[0] }, shuffle = false, order = emptyList()).cleaned()!!.songs.size)
     }
 
     @Test fun onlyCoversFromYouTubesOwnServers() {

@@ -22,6 +22,8 @@ object LiveWire {
     const val TAKE = "take"
     /** It plays here now ([Ask.id]: the [TAKE]'s): stop. Done once, as [DO]. */
     const val TAKEN = "taken"
+    /** It plays here (again), to a device whose watch ended with [Say.idle]: watch on. [GONE]: nobody's looking there now. */
+    const val HERE = "here"
 
     // DO's keys beside the remote's own ([KEYS]).
     const val VOLUME = "VOLUME"
@@ -46,9 +48,12 @@ object LiveWire {
         val song: SongOut? = null,
     )
 
-    /** [now]: null when nothing is loaded. [no]: a refusal, then nothing else counts. */
+    /**
+     * [now]: null when nothing is loaded. [no]: a refusal, then nothing else counts. [idle]: nothing plays and nobody's
+     * looking here, so there's nothing to watch: this side says when there is ([HERE], or a watch of its own).
+     */
     @Serializable
-    data class Say(val seq: Long = 0, val now: NowOut? = null, val no: String? = null, val snapshot: HandoffSnapshot? = null)
+    data class Say(val seq: Long = 0, val now: NowOut? = null, val no: String? = null, val snapshot: HandoffSnapshot? = null, val idle: Boolean = false)
 
     @Serializable
     data class SongOut(val id: String? = null, val title: String = "", val artist: String = "", val cover: String? = null, val kind: String = LiveKind.SONG.name)
@@ -64,9 +69,8 @@ object LiveWire {
     const val MOST_COMING = 20
     private const val MOST_TITLE = 300
     private const val MOST_ARTIST = 200
-    private const val MOST_COVER = 600
-    /** The longest song or place: a week. */
-    const val MOST_MS = 7 * 24 * 3_600_000L
+    private const val MOST_COVER = HandoffSnapshot.MAX_COVER
+    const val MOST_MS = HandoffSnapshot.MAX_MS
     /** A request, and an answer without a queue. */
     const val MOST_ASK = 8 * 1024
     const val MOST_SAY = 256 * 1024
@@ -94,7 +98,14 @@ object LiveWire {
         if (b.size > if (queue) MOST_SNAPSHOT else MOST_SAY) bad("an answer of ${b.size} bytes")
         val s = runCatching { json.decodeFromString(Say.serializer(), b.decodeToString()) }.getOrNull() ?: bad("not an answer")
         if (s.seq < 0) bad("a count")
-        return s.copy(now = s.now?.let(::now), snapshot = s.snapshot.takeIf { queue })
+        if (s.idle && s.now?.playing == true) bad("idle, and playing")
+        return s.copy(now = s.now?.let(::now), snapshot = s.snapshot?.takeIf { queue }?.also(::queue))
+    }
+
+    /** Before anything is done with a queue: its sizes and places. Its songs are then made safe by [HandoffSnapshot.cleaned]. */
+    private fun queue(q: HandoffSnapshot) {
+        if (q.songs.size > HandoffSnapshot.MAX_SONGS || q.order.size > q.songs.size) bad("a queue of ${q.songs.size} songs")
+        if (q.index !in q.songs.indices || q.positionMs !in 0..MOST_MS) bad("a place in a queue")
     }
 
     private fun now(n: NowOut): NowOut {
@@ -159,7 +170,8 @@ object LiveWire {
         return kotlin.math.abs(b.positionMs - due) > JUMP_MS
     }
 
-    private const val JUMP_MS = 1_000L
+    /** A place this far from where the clock has it is a seek or a stall. */
+    const val JUMP_MS = 1_000L
 
     private fun bad(what: String): Nothing = throw LiveBadMessage(what)
 }
