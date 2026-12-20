@@ -2282,7 +2282,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * skipping ahead or moving on starts straight away. Downloaded songs don't need it.
      */
     private fun prefetchNext() {
-        // nextJob?.cancel()
+        nextJob?.cancel()
         // 1.8.6 Canvas: the next two songs' loops, on Wi-Fi, once this one has played a few seconds (a newer queue cancels).
         // (One lined up as its video shows the video, not a canvas.)
         c.canvasAhead.ahead(upcoming(com.prism.music.data.canvas.CanvasAhead.AHEAD).mapNotNull { if (it.videoModeId == null) it.toSong() else null })
@@ -2318,7 +2318,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val afterNext = upcoming(2).getOrNull(1)?.mediaId
             ?.takeIf { it.isNotBlank() && !it.startsWith(Song.LOCAL_PREFIX) && !it.startsWith(Song.RSS_PREFIX) && !c.downloads.isDownloaded(it) }
         nextJob = scope.launch(Dispatchers.IO) {
-            c.yieldToPlaying(next)
+            c.waitForPlaying(next)
             c.warmUp(next, cellular = c.settings.current.preloadCellular, waited = true)
             ensureActive()
             // A song whole on the phone plays from there: no link is looked up for it (#845).
