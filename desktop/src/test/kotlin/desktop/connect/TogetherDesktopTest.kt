@@ -33,8 +33,8 @@ class TogetherDesktopTest {
     private val loopback = InetAddress.getLoopbackAddress() as Inet4Address
     private val closeables = ArrayList<AutoCloseable>()
 
-    private val hostPlayer = FakePlayer(PlayerState(queue = songs, index = 0, playing = true, positionMs = 10_000, volume = 0f))
-    private val guestPlayer = FakePlayer(PlayerState(volume = 0f))
+    private val hostPlayer = FakePlayer(PlayerState(queue = songs, index = 0, playing = true, positionMs = 10_000, durationMs = 200_000, volume = 0f), System::nanoTime)
+    private val guestPlayer = FakePlayer(PlayerState(volume = 0f), System::nanoTime)
 
     private fun together(player: FakePlayer, name: String, finder: ServiceFinder? = null, loopbackOk: Boolean = true) =
         DesktopTogether(
@@ -173,7 +173,7 @@ class TogetherDesktopTest {
         val h = hosting(host)
         val wrong = if (h.code == "1234") "4321" else "1234"
         // A phone's hello, as the phone's own Link sends it.
-        fun hello(code: String, version: Int = Msg.VERSION): Msg? = Socket().use { s ->
+        fun hello(code: String, version: Int = Msg.BASE): Msg? = Socket().use { s ->
             s.connect(InetSocketAddress("127.0.0.1", h.port), 2_000)
             s.soTimeout = 4_000
             val link = Link(s)

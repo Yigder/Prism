@@ -437,6 +437,7 @@ Not on a page	car_lyrics_on_phone_split_184	X		One-time migration flag
 Not on a page	new_install_look_repaired_1876	X		One-time migration flag	
 Not on a page	smart_downloads_kept_1811	X		One-time migration flag	
 # desktop/on-core: phone settings merged in from main (1.8.9.6); the orchestrator may re-sort them.
+Speakers, TVs & browser	party_delays	A		Listen together's delay for each sound device (1.9.1, N6)	On the page only in a session; each device keeps its own
 Playback	face_down_stay_paused	C		Picking the phone up leaves the music paused	Phone sensor
 Playback	face_down_sensitivity	C		How long the phone lies face down before the pause	Phone sensor
 Home & library	library_last_tab	D		The Library tab last used, for "Open Library on" Last used	Waits for Last used on the desktop's Library

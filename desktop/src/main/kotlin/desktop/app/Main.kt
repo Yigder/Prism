@@ -458,7 +458,7 @@ fun main(args: Array<String>) {
                 net.resolver?.let { r ->
                     desktop.connect.DesktopConnect.create(
                         player, settingsRepo, signIn.pairings, dataDir, net.http, desktop.player.StreamTrackOpener(r, net.streamHttp),
-                        ytm, { lyricsRepo }, appScope,
+                        ytm, { lyricsRepo }, appScope, output = { corrections.outputNow()?.let { it.key to it.name } },
                     )
                 }
             }

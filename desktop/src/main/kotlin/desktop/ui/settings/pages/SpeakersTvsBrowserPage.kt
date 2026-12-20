@@ -18,8 +18,14 @@ import androidx.compose.runtime.setValue
 import com.prism.music.R
 import com.prism.music.connect.RemoteKey
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.prefs.PartyDelays
+import com.prism.music.playback.together.PartyNote
+import com.prism.music.playback.together.partyDelayWords
+import com.prism.music.playback.together.partyName
+import com.prism.music.playback.together.partyWords
 import com.prism.music.tr
 import com.prism.music.ui.screens.settings.LinkRow
+import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import desktop.connect.CastState
 import desktop.connect.DesktopConnect
@@ -51,7 +57,7 @@ import java.io.Closeable
  *   settings the same" (`sync_look_settings`, on by default per D3).
  */
 object SpeakersTvsBrowserPage : PageSpec {
-    override val keys = listOf("web_remote", "handoff_available", "sync_look_settings")
+    override val keys = listOf("web_remote", "handoff_available", "sync_look_settings", "party_delays")
 
     override fun value(s: AppSettings): String =
         listOfNotNull(if (s.webRemote) tr(R.string.browser_remote_on) else null, if (s.handoffAvailable) tr(R.string.root_handoff_on) else null)
@@ -62,7 +68,7 @@ object SpeakersTvsBrowserPage : PageSpec {
         val connect = LocalConnect.current
         SettingsPageFrame(SettingsPage.SPEAKERS_TVS_BROWSER, ctx, keys) {
             if (connect != null) Devices(connect)
-            if (connect != null) Together(connect)
+            if (connect != null) Together(connect, ctx)
             Group(tr(R.string.cn_browser_remote)) {
                 SwitchRow(
                     tr(R.string.control_from_a_browser), ctx.s.webRemote, info = tr(R.string.play_search_and_see_the_queue),
@@ -159,7 +165,7 @@ private fun BrowserRemote(connect: DesktopConnect) {
  * (sessions show up here while "Find" looks; any can be joined by its address).
  */
 @Composable
-private fun Together(connect: DesktopConnect) {
+private fun Together(connect: DesktopConnect, ctx: PageContext) {
     val together = connect.together
     val state by together.state.collectAsState()
     val nearby by together.nearby.collectAsState()
@@ -168,14 +174,17 @@ private fun Together(connect: DesktopConnect) {
     Group(tr(R.string.listen_together)) {
         when (val s = state) {
             TogetherState.Idle -> {
-                LinkRow(tr(R.string.start_a_session), info = tr(R.string.friends_on_this_wi_fi_join), action = true) { connect.inBackground { together.host() } }
+                LinkRow(tr(R.string.start_a_session), info = tr(R.string.friends_on_this_wi_fi_join) + "\n" + tr(R.string.party_waits), action = true) { connect.inBackground { together.host() } }
                 for (n in nearby) LinkRow(tr(R.string.join, n.name), value = tr(R.string.tap_to_join_with_their_code), action = true) { joining = n }
                 LinkRow(tr(R.string.join_with_an_address), action = true) { byAddress = true }
             }
             is TogetherState.Joining -> LinkRow(tr(R.string.joining, s.hostName), action = true) {}
             is TogetherState.Hosting -> {
                 LinkRow(tr(R.string.session_code), value = listOfNotNull(s.code, s.address).joinToString(" · "), action = true) { copy(s.code) }
-                LinkRow(tr(R.string.listening_2, s.guests.size.toString()), value = s.guests.joinToString(", ").ifEmpty { tr(R.string.no_one_yet) }, action = true) {}
+                if (s.guests.isEmpty()) LinkRow(tr(R.string.listening_2, "0"), value = tr(R.string.no_one_yet), action = true) {}
+                else for (p in s.people) LinkRow(partyName(p, 0), value = partyWords(p, 0, p.name), action = true) {}
+                AddedSongs(connect, s.addedBy)
+                BluetoothDelay(connect, ctx)
                 SwitchRow(tr(R.string.guests_can_control_playback), s.guestsControl, info = tr(R.string.play_pause_and_skip_from_their)) { together.setGuestsControl(it) }
                 LinkRow(tr(R.string.end_session), action = true) { connect.inBackground { together.leave() } }
             }
@@ -185,6 +194,13 @@ private fun Together(connect: DesktopConnect) {
                 if (s.listenHere && !s.inSync) {
                     LinkRow(tr(R.string.out_of_step), value = tr(R.string.you_paused_or_played_something_else, s.hostName), action = true) { together.resync() }
                 }
+                if (s.listenHere && s.inSync) LinkRow(
+                    tr(R.string.party_you), value = partyWords(s.step, s.note, here = true, hostName = s.hostName),
+                    info = if (s.note == PartyNote.ROUGH) tr(R.string.party_roughly_info) else null, action = true,
+                ) {}
+                for (p in s.people) if (p.id != s.you) LinkRow(partyName(p, s.you), value = partyWords(p, s.you, s.hostName), action = true) {}
+                for (song in s.now?.songs.orEmpty().take(9)) s.now?.addedBy?.get(song.id)?.let { by -> LinkRow(song.title, value = tr(R.string.party_added_by, by), action = true) {} }
+                if (s.listenHere && !s.older) BluetoothDelay(connect, ctx)
                 if (s.now?.canControl == true) {
                     LinkRow(tr(R.string.play_pause), action = true) { together.control(if (s.now.playing) "pause" else "play") }
                     LinkRow(tr(R.string.next_song), action = true) { together.control("next") }
@@ -197,6 +213,27 @@ private fun Together(connect: DesktopConnect) {
     if (joining != null || byAddress) {
         JoinDialog(together, joining) { joining = null; byAddress = false }
     }
+}
+
+/** The host's queue, as far as guests added to it: who wanted which song. */
+@Composable
+private fun AddedSongs(connect: DesktopConnect, addedBy: Map<String, String>) {
+    if (addedBy.isEmpty()) return
+    val state by connect.player.state.collectAsState()
+    val ahead = listOfNotNull(state.current) + state.coming.mapNotNull { state.queue.getOrNull(it) }
+    for (song in ahead.filter { it.id in addedBy }.take(8)) LinkRow(song.title, value = tr(R.string.party_added_by, addedBy.getValue(song.id)), action = true) {}
+}
+
+/** "Bluetooth delay" of the sound device Windows plays to now, kept for each (`party_delays`). */
+@Composable
+private fun BluetoothDelay(connect: DesktopConnect, ctx: PageContext) {
+    val (key, name) = connect.together.output() ?: return
+    val ms = ctx.s.behavior.partyDelays[key] ?: 0
+    fun stepped(v: Float) = Math.round(v / 5f) * 5
+    SliderRow(
+        tr(R.string.bluetooth_delay), ms.toFloat(), -PartyDelays.MAX_MS.toFloat()..PartyDelays.MAX_MS.toFloat(),
+        { "$name · ${partyDelayWords(stepped(it))}" }, info = tr(R.string.bluetooth_delay_info), changed = ms != 0,
+    ) { ctx.prefs.setPartyDelay(key, stepped(it)) }
 }
 
 @Composable
