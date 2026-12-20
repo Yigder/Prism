@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.junit4.createComposeRule
 import desktop.offline.OfflineCovers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -105,6 +107,50 @@ class CoverCacheTest {
         assertNotNull(loader.get(google, 128).also { loader.trim() })
         loader.get(google, 128)
         assertEquals("a cover still is", 1, dir.list().orEmpty().size)
+    }
+
+    @Test fun theSameCoverAskedForAtOnceIsFetchedOnce() {
+        answer = { Thread.sleep(200); png(64, 64) }
+        val loader = DesktopImageLoader(http)
+        val got = runBlocking(kotlinx.coroutines.Dispatchers.Default) {
+            List(6) { async { loader.load(google, maxPx = 256) } }.awaitAll()
+        }
+        assertEquals(1, asked.size)
+        got.forEach { assertSame(got[0], it); assertNotNull(it) }
+    }
+
+    /** A virus scanner holding a cover open for a moment doesn't cost it its place. */
+    @Test fun aCoverThatCantBeReadJustNowIsKept() {
+        val dir = tmp.newFolder("covers")
+        val disk = CoverDiskCache(dir, 1_000_000)
+        disk.write(google, png(64, 64))
+        val file = disk.fileFor(google)
+        java.io.RandomAccessFile(file, "rw").use { open ->
+            open.channel.lock().use { assertNull(disk.read(google, 1_000_000)) }
+        }
+        assertTrue(file.exists())
+        assertNotNull(disk.read(google, 1_000_000))
+    }
+
+    @Test fun aSignInPageIsNeverKeptAsADownloadedSongsCover() {
+        val covers = OfflineCovers(tmp.newFolder("offline"), http)
+        answer = { "<html>Sign in to this Wi-Fi</html>".toByteArray() }
+        covers.save(google)
+        assertNull(covers.fileFor(google))
+        answer = { png(640, 640) }
+        covers.save(google)
+        assertNotNull(covers.fileFor(google))
+    }
+
+    /** The accent from the cover, as the player asks for it: a downloaded song's has one offline too. */
+    @Test fun aDownloadedSongsColorsAreThereOffline() {
+        OfflineCovers(tmp.newFolder("offline"), http).also { OfflineCovers.installed = it; answer = { png(640, 640) }; it.save(google) }
+        answer = { throw IOException("offline") }
+        val song = com.prism.music.data.model.Song("s1", "One", thumbnail = google)
+        var color: androidx.compose.ui.graphics.Color? = null
+        val loader = DesktopImageLoader(http)
+        rule.setContent { color = desktop.ui.theme.rememberArtworkColor(song, com.prism.music.data.prefs.AppSettings(), loader) }
+        rule.waitUntil(5_000) { color != null }
     }
 
     @Test fun hidingTheWindowLetsThePicturesGo() {

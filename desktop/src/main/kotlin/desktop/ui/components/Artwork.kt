@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import desktop.ui.theme.PrismDesktopTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -70,6 +72,7 @@ class DesktopImageLoader(
 ) {
     private val http: OkHttpClient = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
     internal val memory = BitmapCache(memoryBytes)
+    private val loading = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
     internal val disk = cacheDir?.let { CoverDiskCache(it, diskBytes) }
 
     /**
@@ -84,9 +87,15 @@ class DesktopImageLoader(
         val sized = if (maxPx == null) url else CoverSizes.sized(url, px)
         val key = if (trim) "$sized@$px#square" else "$sized@$px"
         memory[key]?.let { return it }
-        return withContext(Dispatchers.IO) {
-            runCatching { picture(url, sized, px, trim, if (onDisk) disk else null) }.getOrNull()?.also { memory[key] = it }
-        }
+        // One at a time per picture: the player bar, the queue and a list often ask for the same one at once.
+        val turn = loading.computeIfAbsent(key) { Mutex() }
+        try {
+            return turn.withLock {
+                memory[key] ?: withContext(Dispatchers.IO) {
+                    runCatching { picture(url, sized, px, trim, if (onDisk) disk else null) }.getOrNull()?.also { memory[key] = it }
+                }
+            }
+        } finally { loading.remove(key, turn) }
     }
 
     /** Lets the decoded pictures go (the window is minimized or in the tray); what's on screen stays with its view. */
@@ -138,9 +147,6 @@ class DesktopImageLoader(
         return small.setImmutable().asComposeImageBitmap()
     }
 
-    /** The shorter side of an encoded picture (only its header is read), 0 if it isn't one. */
-    private fun sideOf(bytes: ByteArray): Int = runCatching { SkiaImage.makeFromEncoded(bytes).use { minOf(it.width, it.height) } }.getOrDefault(0)
-
     /** A `file:` picture's bytes (at most [maxBytes] times four: a photo kept at 1600 px), or null. Blocking. */
     internal fun localBytes(url: String): ByteArray? = runCatching {
         val f = java.io.File(url.removePrefix("file:"))
@@ -174,6 +180,9 @@ class DesktopImageLoader(
         /** Covers kept on the disk: a few thousand. */
         const val DISK_BYTES = 80L * 1024 * 1024
         private const val MAX_REDIRECTS = 3
+
+        /** The shorter side of an encoded picture (only its header is read), 0 if it isn't one. */
+        internal fun sideOf(bytes: ByteArray): Int = runCatching { SkiaImage.makeFromEncoded(bytes).use { minOf(it.width, it.height) } }.getOrDefault(0)
 
         /** A redirect is followed only to https, on the same host. */
         fun redirectAllowed(from: HttpUrl, to: HttpUrl): Boolean = to.isHttps && to.host.equals(from.host, ignoreCase = true)

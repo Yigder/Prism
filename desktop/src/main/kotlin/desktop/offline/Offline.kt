@@ -330,6 +330,8 @@ class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
         runCatching {
             val sized = desktop.ui.components.CoverSizes.let { it.sized(url, it.PLAYER) }
             val bytes = bytesOf(sized) ?: (if (sized != url) bytesOf(url) else null) ?: return
+            // A page instead of a picture (a Wi-Fi's sign-in page) would otherwise stay as this song's cover.
+            if (desktop.ui.components.DesktopImageLoader.sideOf(bytes) == 0) return
             dir.mkdirs()
             val tmp = File.createTempFile("cover", ".tmp", dir)
             try {

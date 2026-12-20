@@ -83,8 +83,9 @@ internal class CoverDiskCache(private val dir: File, private val maxBytes: Long)
     fun read(url: String, max: Long): ByteArray? {
         val file = fileFor(url)
         if (!synchronized(this) { files().containsKey(file.name) }) return null
-        val bytes = runCatching { file.takeIf { it.length() in 1..max }?.readBytes() }.getOrNull()
-        if (bytes == null) { remove(url); return null }
+        if (file.length() !in 1..max) { remove(url); return null }
+        // One that can't be read just now (a virus scanner has it open) stays for the next time.
+        val bytes = runCatching { file.readBytes() }.getOrNull() ?: return null
         synchronized(this) { files()[file.name] } // An access-ordered map: reading moves it to the newest end.
         // The order after a restart comes from the files' times; to the hour is enough, without a write for every cover shown.
         val now = System.currentTimeMillis()
