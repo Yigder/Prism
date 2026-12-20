@@ -145,6 +145,13 @@ class DesktopPlayer(
     /** Waiting for the network with the current song ([NetworkWait]), and how often it did while the network was said to be there. */
     private var netWait: NetworkWait? = null
     private var onlineWaits = 0
+    /**
+     * Songs (their keys) a deck said failed, not yet handled by [decodeFailed]. A failed deck with nothing left reads as
+     * drained, so a tick that came first (the player's thread late on a busy computer, the tick already due) took the
+     * failure for the song's end and the next song came on, without its tries or a word why (1.9.1: a station on its
+     * first drop). Put here on the deck's thread as it says so; the tick doesn't end such a song.
+     */
+    private val failureOnItsWay: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Where the current song last failed: 5 s further on, its tries and waits start afresh. */
     private var lastFailMs = -1L
     /** [error] says the computer is offline: gone once a song opens. */
@@ -266,7 +273,10 @@ class DesktopPlayer(
         }
         val deckListener = object : DeckListener {
             override fun onNextTaken(deck: Deck, key: Long) = post { diag("decoding the next song (key $key)") }
-            override fun onDecodeError(deck: Deck, key: Long, error: Exception, decodedUs: Long) = post { decodeFailed(deck, key, error, decodedUs) }
+            override fun onDecodeError(deck: Deck, key: Long, error: Exception, decodedUs: Long) {
+                failureOnItsWay += key
+                post { failureOnItsWay -= key; decodeFailed(deck, key, error, decodedUs) }
+            }
             override fun onMeasured(deck: Deck, key: Long, loudness: Measured) {
                 val song = keySong[key] ?: return
                 if (song.isLive || song.id.isBlank()) return
@@ -1579,7 +1589,9 @@ class DesktopPlayer(
         lookAtNetwork()
 
         val t = currentTrack
-        if (t != null && !recovering && failing == null && !ended && playWhenReady && engine.allPlayed() && deck.currentKey != null) onEnded()
+        // (The failure is read after [AudioEngine.allPlayed]: a deck that failed in between is in [failureOnItsWay] by then.)
+        if (t != null && !recovering && failing == null && !ended && playWhenReady && engine.allPlayed() &&
+            deck.currentKey.let { it != null && it !in failureOnItsWay }) onEnded()
         // Crossfade (or a skip's blend) places itself by the songs' scans: the playing one and the next, once per song.
         val mixNow = mixNow()
         if ((mixNow.on || mixNow.skipBlend) && !mixNow.light && currentUid != scanAskedFor && t != null) {
