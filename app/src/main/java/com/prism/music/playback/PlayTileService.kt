@@ -16,8 +16,8 @@ import com.prism.music.container
 
 /**
  * The "Prism" Quick Settings tile (1.7.8, Reddit): play or pause what Prism has lined up, with the song under its
- * name; lit while it plays. With nothing lined up (or Prism not running) a tap opens Prism. Holding it opens Prism too
- * (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
+ * name; lit while it plays. With nothing lined up a tap plays on from the saved queue, or opens Prism without one.
+ * Holding it opens Prism too (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
  */
 open class PlayTileService : TileService() {
     override fun onStartListening() = refresh()
@@ -59,9 +59,8 @@ open class PlayTileService : TileService() {
     private fun refresh() {
         val tile = qsTile ?: return
         val pc = applicationContext.container.player
-        val activeSong = pc.currentSong.value?.takeIf { pc.player != null }
-        val song = activeSong ?: savedResumption(applicationContext)?.let { it.songs[it.index] }
-        val playing = activeSong != null && pc.isPlaying.value
+        val song = pc.currentSong.value?.takeIf { pc.player != null }
+        val playing = song != null && pc.isPlaying.value
         tile.label = tr(R.string.app_name)
         tile.state = if (playing) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = Icon.createWithResource(this, if (playing) R.drawable.ic_w_pause else R.drawable.ic_w_play)

@@ -384,9 +384,13 @@ object SearchRank {
     private const val SONG_OVER_ARTIST = 30
 
     /** Words meaning the listener searched for a video on purpose (I421). */
-    private val videoIntent = Regex("\\b(video|live|clip|official video)\\b")
+    private val videoIntent = setOf("video", "live", "clip")
 
-    internal fun wantsVideo(query: String): Boolean = videoIntent.containsMatchIn(norm(query))
+    /** Whether [query] asks for a video of [song]: not when the word is the song's own ("Live Forever", "Video Games"). */
+    internal fun wantsVideo(query: String, song: String): Boolean {
+        val own = norm(song).split(' ').toSet()
+        return norm(query).split(' ').any { it in videoIntent && it !in own }
+    }
 
     /**
      * The song matching music video [v]: same title (also handling "Artist - Title" video titles and open "ft." tails)
@@ -431,10 +435,9 @@ object SearchRank {
         // A music video as the card ("humble kendrick" → HUMBLE.'s video) gives way to the song itself when the
         // song results have it: Prism opens videos in video mode, and most searches are for the music.
         val q = norm(query)
-        val askVideo = wantsVideo(query)
         val songs = results.firstOrNull { it.first == SearchFilter.SONGS }?.second.orEmpty().filterIsInstance<SongItem>()
         // The video's song: the same title by one of its artists, unless the listener asked for a video on purpose.
-        val asSong = if (askVideo) null else (card as? SongItem)?.takeIf { it.song.isVideo }?.let { songForVideo(it, songs) }
+        val asSong = (card as? SongItem)?.takeIf { it.song.isVideo }?.let { songForVideo(it, songs) }?.takeUnless { wantsVideo(query, it.title) }
         // The most played song of exactly this title, as YouTube's song search shows them.
         val hit = songs.filter { exactSong(q, it) && it.plays != null }.maxByOrNull { it.plays!! }
         val cardPlays = (asSong ?: card as? SongItem)?.let { c -> songs.firstOrNull { it.id == c.id }?.plays ?: c.plays }
@@ -465,8 +468,8 @@ object SearchRank {
         var top = scored.flatMap { (_, items, scores) -> items.zip(scores).take(3) }.maxByOrNull { it.second }?.first
         // I421 (#872): when the top result is a video and a matching song is among the results, show the song first
         // unless the listener searched for a video on purpose.
-        if (!askVideo) (top as? SongItem)?.takeIf { it.song.isVideo }?.let { v ->
-            songForVideo(v, songs)?.let { top = it }
+        (top as? SongItem)?.takeIf { it.song.isVideo }?.let { v ->
+            songForVideo(v, songs)?.takeUnless { wantsVideo(query, it.title) }?.let { top = it }
         }
         (top as? ArtistItem)?.let { a ->
             val audience = audience(a.subtitle)

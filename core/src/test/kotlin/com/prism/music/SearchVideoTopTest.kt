@@ -42,6 +42,21 @@ class SearchVideoTopTest {
         assertEquals("song_rione", SearchRank.rank("geolie rione", results, card = rioneDashVideo).top?.id)
     }
 
+    /** "Live", "video" and "clip" are in songs' own names too: searching for those songs doesn't ask for a video. */
+    @Test fun aSongNamedLiveOrVideoStillBeatsItsVideo() {
+        for ((title, artist, q) in listOf(
+            Triple("Live Forever", "Oasis", "live forever oasis"),
+            Triple("Video Games", "Lana Del Rey", "video games"),
+            Triple("Video Killed the Radio Star", "The Buggles", "video killed the radio star"),
+        )) {
+            val s = song("s", title, artist)
+            val v = song("v", title, artist, video = true)
+            val results = listOf(SearchFilter.SONGS to listOf(s), SearchFilter.VIDEOS to listOf(v))
+            assertEquals(q, "s", SearchRank.rank(q, results, card = v).top?.id)
+            assertEquals("$q live video", "v", SearchRank.rank("$artist ${title.substringAfter(' ')} clip", results, card = v).top?.id)
+        }
+    }
+
     @Test fun explicitVideoSearchKeepsVideoFirst() {
         val results = listOf(
             SearchFilter.SONGS to listOf(rioneSong),
