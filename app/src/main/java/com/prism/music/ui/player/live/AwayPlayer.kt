@@ -1,7 +1,10 @@
 package com.prism.music.ui.player.live
 
+import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -17,6 +20,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.prism.music.R
 import com.prism.music.data.model.Song
+import com.prism.music.playback.lyricShiftOf
 import com.prism.music.sync.live.LiveClock
 import com.prism.music.sync.live.LiveNow
 import com.prism.music.sync.live.LiveRemote
@@ -25,6 +29,8 @@ import com.prism.music.sync.live.LiveSong
 import com.prism.music.sync.live.LiveWhy
 import com.prism.music.tr
 import com.prism.music.ui.components.tickWhileShown
+import com.prism.music.ui.theme.LocalAppSettings
+import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -41,8 +47,6 @@ internal class AwayPlayer(
     private val scope: CoroutineScope,
     /** Says a line in the app's usual way. */
     private val say: (String) -> Unit,
-    /** The listener's own lyric timing for a song (ms, by its id), as this phone has it. */
-    private val lyricOffset: (String) -> Long = { 0L },
     private val time: () -> Long = LiveClock::steady,
 ) {
     val now: LiveNow get() = shown()
@@ -74,10 +78,11 @@ internal class AwayPlayer(
 
     fun seekBy(ms: Long) = seekTo(position() + ms)
 
-    private val shift: Long get() = now.song.id?.let(lyricOffset) ?: 0L
-    /** The lyrics' time: the song's, moved by the listener's own timing for it. */
-    fun lyricPosition(): Long = position() + shift
-    fun seekToLyric(ms: Long) = seekTo(ms - shift)
+    /** The listener's own lyric timing, as this phone has it ([KeepLyricTiming]). */
+    var lyricShift by mutableLongStateOf(0L)
+    /** The lyrics' time: the song's, moved by that. */
+    fun lyricPosition(): Long = position() + lyricShift
+    fun seekToLyric(ms: Long) { if (now.durationMs > 0) seekTo(ms - lyricShift) }
 
     // ------------------------------------------------------------ Its volume
 
@@ -89,9 +94,15 @@ internal class AwayPlayer(
 
     fun dragVolume(v: Float) {
         held = v.coerceIn(0f, 1f)
-        turns++
         val level = (v.coerceIn(0f, 1f) * 100).roundToInt()
-        if (level != sent) { sent = level; press { live.setVolume(level) } }
+        if (level == sent) return
+        sent = level
+        val mine = ++turns
+        scope.launch {
+            val r = live.setVolume(level)
+            report(r)
+            if (r !is LiveResult.Done && mine == turns) { held = null; sent = -1 }
+        }
     }
 
     fun releaseVolume() {
@@ -164,6 +175,24 @@ internal fun rememberAwayPosition(away: AwayPlayer): State<Long> {
 }
 
 /**
+ * Lyric timing for the other device's song as this phone has it: its own, and Settings' for every song (there's no video
+ * here to lag). Read when the song or either of them changes, so the lyrics' clock only adds it.
+ */
+@Composable
+internal fun KeepLyricTiming(away: AwayPlayer) {
+    val offsets = LocalContainer.current.lyricOffsets
+    val id = away.now.song.id
+    val own = remember(id) { mutableLongStateOf(id?.let { offsets.getLong(it, 0L) } ?: 0L) }
+    DisposableEffect(id) {
+        val watch = SharedPreferences.OnSharedPreferenceChangeListener { p, key -> if (id != null && (key == null || key == id)) own.longValue = p.getLong(id, 0L) }
+        offsets.registerOnSharedPreferenceChangeListener(watch)
+        onDispose { offsets.unregisterOnSharedPreferenceChangeListener(watch) }
+    }
+    val shift = lyricShiftOf(own.longValue, LocalAppSettings.current.behavior.lyricsOffsetMs, videoLagMs = 0L)
+    SideEffect { away.lyricShift = shift }
+}
+
+/**
  * The lyrics' time on the other device ([com.prism.music.ui.player.rememberLyricClock]'s for this phone's): its clock runs
  * by itself, so it's only read, each frame or every [everyMs], and only while it moves.
  */
@@ -172,7 +201,7 @@ internal fun rememberAwayLyricClock(away: AwayPlayer, active: Boolean, everyMs: 
     val time = remember(away) { mutableLongStateOf(away.lyricPosition()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val clock = away.clock
-    LaunchedEffect(away, clock, active, everyMs, lifecycle) {
+    LaunchedEffect(away, clock, away.lyricShift, active, everyMs, lifecycle) {
         time.longValue = away.lyricPosition()
         if (!active || clock.speed == 0f) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {

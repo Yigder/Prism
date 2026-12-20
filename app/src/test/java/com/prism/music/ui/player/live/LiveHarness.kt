@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -89,6 +90,9 @@ internal abstract class LiveHarness {
     protected val playsHere = MutableStateFlow(false)
     protected val said = mutableListOf<String>()
     protected var mainOpen by mutableStateOf(false)
+    /** The switch in Settings. */
+    protected var switched by mutableStateOf(true)
+    protected lateinit var view: android.view.View
     private lateinit var player: ExoPlayer
 
     @Before fun begin() {
@@ -102,6 +106,7 @@ internal abstract class LiveHarness {
         here(null)
         c.player.testPlayer = null
         player.release()
+        c.lyricOffsets.edit().clear().commit()
         runBlocking { c.settings.editNow { it.clear() } }
     }
 
@@ -131,8 +136,10 @@ internal abstract class LiveHarness {
         Unit
     }
 
-    protected fun show(window: WindowLayout = WindowLayout.PHONE, font: Float = 1f, on: Boolean = true, over: (AppSettings) -> AppSettings = { it }) {
-        compose.setContent {
+    protected fun show(window: WindowLayout = WindowLayout.PHONE, font: Float = 1f, on: Boolean = true, put: (@Composable () -> Unit) -> Unit = { compose.setContent(it) }, over: (AppSettings) -> AppSettings = { it }) {
+        switched = on
+        put {
+            view = androidx.compose.ui.platform.LocalView.current
             val nav = Navigator(rememberNavController(), openPlayer = {})
             val stored by c.settings.flow.collectAsState()
             val s = over(stored.copy(reduceMotion = true))
@@ -141,11 +148,11 @@ internal abstract class LiveHarness {
                     LocalContainer provides c, LocalNavigator provides nav, LocalWindowLayout provides window, LocalAppSettings provides s,
                     LocalDensity provides Density(LocalDensity.current.density, font),
                 ) {
-                    val live = rememberLiveScreens(if (on) remote else null, playsHere, { 0L }) { said += it }.also { screens = it }
+                    val live = rememberLiveScreens(if (switched) remote else null, playsHere) { said += it }.also { screens = it }
                     val mine by c.player.currentSong.collectAsState()
                     Box(Modifier.fillMaxSize().testTag("root").background(MaterialTheme.colorScheme.background)) {
                         Column(Modifier.align(Alignment.BottomCenter).padding(12.dp)) {
-                            live.away?.let { a -> AnimatedVisibility(live.also && !live.open) { LiveAlsoPill(a.now.device.name, Modifier.padding(bottom = 8.dp)) { live.open = true } } }
+                            live.away?.let { a -> AnimatedVisibility(live.also && !live.open) { LiveAlsoPill(a.now.device.name, Modifier.padding(bottom = 8.dp - PILL_ROOM)) { live.open = true } } }
                             AnimatedVisibility((mine != null || live.mini) && !live.open && !mainOpen) { MiniPlayerSlot(live) { mainOpen = true } }
                         }
                         if (mainOpen) Box(Modifier.fillMaxSize().testTag("ownPlayer").background(MaterialTheme.colorScheme.surface))

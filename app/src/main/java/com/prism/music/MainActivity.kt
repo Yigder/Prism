@@ -536,10 +536,10 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // "Playing on your other device" (1.9.1, I379): nothing is followed or drawn with its switch off.
         val live = com.prism.music.ui.player.live.rememberLiveScreens(
             if (settings.behavior.liveView) c.live else null, c.player.isPlaying,
-            lyricOffset = { id -> c.lyricOffsets.getLong(id, 0L) }, say = { c.player.reportError(it) },
+            say = { c.player.reportError(it) },
         )
         // This phone's own player takes the other device's place.
-        LaunchedEffect(playerOpen, song != null) { if (playerOpen && song != null && live.open) live.open = false }
+        LaunchedEffect(playerOpen, song != null) { if (playerOpen && song != null) live.open = false }
         // A song in the mini player's place: this phone's, or the other device's.
         val miniThere = song != null || live.mini
         val playerUp = playerOpen && song != null || live.open
@@ -905,7 +905,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             .padding(start = railInset).navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        AnimatedVisibility(inSession && !playerOpen && route != Routes.TOGETHER, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
+                        AnimatedVisibility(inSession && !playerUp && route != Routes.TOGETHER, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
                             TogetherPill(together, Modifier.padding(bottom = 8.dp)) { navigator.go(Routes.TOGETHER) }
                         }
                         LiveAlsoLine(live, !playerUp && !selection.selecting)
@@ -930,7 +930,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             .graphicsLayer { alpha = if (com.prism.music.ui.theme.hiddenByKeyboard(keyboard.getBottom(this), size.height)) 0f else 1f }
                             .then(if (docked) Modifier else Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)),
                     ) {
-                        AnimatedVisibility(inSession && !playerOpen && route != Routes.TOGETHER, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
+                        AnimatedVisibility(inSession && !playerUp && route != Routes.TOGETHER, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
                             TogetherPill(together, Modifier.padding(bottom = 8.dp)) { navigator.go(Routes.TOGETHER) }
                         }
                         LiveAlsoLine(live, !playerUp)
@@ -1105,7 +1105,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
 private fun LiveAlsoLine(live: com.prism.music.ui.player.live.LiveScreens, shown: Boolean) {
     val device = live.away?.now?.device?.name ?: return
     AnimatedVisibility(live.also && shown, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
-        com.prism.music.ui.player.live.LiveAlsoPill(device, Modifier.padding(bottom = 8.dp)) { live.open = true }
+        com.prism.music.ui.player.live.LiveAlsoPill(device, Modifier.padding(bottom = 8.dp - com.prism.music.ui.player.live.PILL_ROOM)) { live.open = true }
     }
 }
 

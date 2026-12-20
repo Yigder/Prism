@@ -1,7 +1,10 @@
 package com.prism.music.ui.player.live
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.prefs.PlayerGesture
+import com.prism.music.sync.live.LiveNow
 import com.prism.music.tr
 import com.prism.music.ui.player.MiniPlayer
 import com.prism.music.ui.player.MiniPlayerCard
@@ -84,7 +88,7 @@ internal fun LiveMiniPlayer(away: AwayPlayer, modifier: Modifier = Modifier, bar
             )
         },
         onOpen = onOpen, onPlayPause = away::togglePlay, onPrevious = away::previous, onNext = away::next,
-        does = { liveDoes(it, now.song.id != null) && it != PlayerGesture.SEEK_SIDES },
+        does = { liveDoes(it, away.now) && it != PlayerGesture.SEEK_SIDES },
         onGesture = { g ->
             when (g) {
                 PlayerGesture.OPEN, PlayerGesture.QUEUE, PlayerGesture.LYRICS -> onOpen()
@@ -95,11 +99,11 @@ internal fun LiveMiniPlayer(away: AwayPlayer, modifier: Modifier = Modifier, bar
     )
 }
 
-/** Whether [g] means anything for a song on another device; [known]: it has a YouTube id. The rest only make sense here. */
-internal fun liveDoes(g: PlayerGesture, known: Boolean): Boolean = when (g) {
-    PlayerGesture.NEXT, PlayerGesture.PREVIOUS, PlayerGesture.PLAY_PAUSE, PlayerGesture.SEEK_BACK, PlayerGesture.SEEK_AHEAD, PlayerGesture.SEEK_SIDES,
-    PlayerGesture.OPEN, PlayerGesture.QUEUE, PlayerGesture.LYRICS -> true
-    PlayerGesture.LIKE -> known
+/** Whether [g] does anything for what another device plays ([now]): a file can't be liked, nor a station moved. The rest only make sense here. */
+internal fun liveDoes(g: PlayerGesture, now: LiveNow): Boolean = when (g) {
+    PlayerGesture.NEXT, PlayerGesture.PREVIOUS, PlayerGesture.PLAY_PAUSE, PlayerGesture.OPEN, PlayerGesture.QUEUE, PlayerGesture.LYRICS -> true
+    PlayerGesture.SEEK_BACK, PlayerGesture.SEEK_AHEAD, PlayerGesture.SEEK_SIDES -> now.durationMs > 0
+    PlayerGesture.LIKE -> now.song.id != null
     else -> false
 }
 
@@ -109,21 +113,30 @@ internal fun AwayPlayer.run(g: PlayerGesture) {
         PlayerGesture.NEXT -> next()
         PlayerGesture.PREVIOUS -> previous()
         PlayerGesture.PLAY_PAUSE -> togglePlay()
-        PlayerGesture.SEEK_BACK -> if (now.durationMs > 0) seekBy(-10_000L)
-        PlayerGesture.SEEK_AHEAD -> if (now.durationMs > 0) seekBy(10_000L)
+        PlayerGesture.SEEK_BACK -> seekBy(-10_000L)
+        PlayerGesture.SEEK_AHEAD -> seekBy(10_000L)
         else -> {}
     }
 }
 
-/** Over this phone's own mini player while the other device plays too, in the manner of Listen Together's line. */
+/**
+ * Over this phone's own mini player while the other device plays too, in the manner of Listen Together's line: 34 dp to
+ * look at, in 48 dp to touch, so it brings [PILL_ROOM] of the room around it along.
+ */
 @Composable
 internal fun LiveAlsoPill(device: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val touch = remember { MutableInteractionSource() }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        GlassSurface(Modifier.testTag(LiveTags.ALSO), shape = RoundedCornerShape(17.dp), elevation = 4.dp) {
-            LiveLine(
-                tr(R.string.live_playing_too, device), MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface, dark = LocalIsDark.current,
-                modifier = Modifier.clickable(onClickLabel = tr(R.string.open_the_player), onClick = onClick).heightIn(min = 34.dp).padding(horizontal = 14.dp),
-            )
+        Box(Modifier.clickable(touch, indication = null, onClickLabel = tr(R.string.open_the_player), onClick = onClick).padding(vertical = PILL_ROOM)) {
+            GlassSurface(Modifier.testTag(LiveTags.ALSO), shape = RoundedCornerShape(17.dp), elevation = 4.dp) {
+                LiveLine(
+                    tr(R.string.live_playing_too, device), MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface, dark = LocalIsDark.current,
+                    modifier = Modifier.indication(touch, LocalIndication.current).heightIn(min = 34.dp).padding(horizontal = 14.dp),
+                )
+            }
         }
     }
 }
+
+/** Over and under [LiveAlsoPill], and part of it to the touch. */
+internal val PILL_ROOM = 7.dp

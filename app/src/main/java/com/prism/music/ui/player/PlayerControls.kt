@@ -475,7 +475,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     // Ribbons drift only while the song plays and Prism is on screen; with Reduce motion (and Performance mode) they hold still.
     val ribbonPhase = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val playsHere by pc.isPlaying.collectAsState()
-    val ribbonsMove = style == ScrubberStyle.RIBBONS && (if (away != null) away.now.playing else playsHere) && !settings.reduceMotion
+    val ribbonsMove = style == ScrubberStyle.RIBBONS && (if (away != null) away.clock.speed != 0f else playsHere) && !settings.reduceMotion
     if (ribbonsMove) {
         val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
         LaunchedEffect(lifecycle) {

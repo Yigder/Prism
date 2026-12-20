@@ -192,6 +192,7 @@ private fun LivePlayerContent(live: LiveScreens, away: AwayPlayer, mainUp: () ->
     LaunchedEffect(hasLyrics) { if (!hasLyrics) lyricsOpen = false }
     val lyrics = rememberLyricsState(song, opened = lyricsOpen || wide || showProviders)
     val position = rememberAwayPosition(away)
+    KeepLyricTiming(away)
 
     // ------------------------------------------------------------ The window's bars, the screen kept on
     val navBand = settings.player.navBand
@@ -243,8 +244,10 @@ private fun LivePlayerContent(live: LiveScreens, away: AwayPlayer, mainUp: () ->
     val statusTop = statusBarRoom().asPaddingValues().calculateTopPadding()
     var heroHeight by remember { mutableStateOf(0.dp) }
     var heroPicture by remember { mutableStateOf<ImageRequest?>(null) }
+    // This song's picture, or the last one's while this one loads: the sleeve's placeholder stays out of it.
+    val heroUp = heroTarget(hero, artUrl != null && (art.loaded || heroPicture != null), false)
     val heroT = animateFloatAsState(
-        if (heroTarget(hero, artUrl != null && (art.loaded || heroPicture != null), false)) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "hero",
+        if (heroUp) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "hero",
     )
     val heroShown: () -> Float = { heroT.value * (1f - panelT.value) }
 
@@ -287,7 +290,7 @@ private fun LivePlayerContent(live: LiveScreens, away: AwayPlayer, mainUp: () ->
         val playHere: @Composable (Modifier, Boolean) -> Unit = { m, short -> PlayHereButton(live.moving, m, short) { live.playHere(onPlaysHere) } }
         if (wide) LiveWide(away, position, lyrics, art, drag, queueOpen, { queueOpen = it }, hasLyrics, showProviders, { showProviders = true }, playHere)
         else LiveUpright(
-            away, position, lyrics, art, drag, pull, close, panelT, heroShown, hero, { if (heroHeight != it) heroHeight = it },
+            away, position, lyrics, art, drag, pull, close, panelT, heroShown, hero, heroUp, { if (heroHeight != it) heroHeight = it },
             lyricsOpen, { lyricsOpen = it; if (it) queueOpen = false }, queueOpen, { queueOpen = it; if (it) lyricsOpen = false },
             hasLyrics, showProviders, { showProviders = true }, playHere,
         )
@@ -304,7 +307,7 @@ private fun AppSettings.lyricsGroundHere(): LyricsBackground = lyricsPageBackgro
 @Composable
 private fun LiveUpright(
     away: AwayPlayer, position: State<Long>, lyrics: LyricsState, art: Art, drag: Modifier, pull: Pull, close: () -> Unit,
-    panelT: State<Float>, heroShown: () -> Float, hero: Boolean, onHeroHeight: (Dp) -> Unit,
+    panelT: State<Float>, heroShown: () -> Float, hero: Boolean, heroUp: Boolean, onHeroHeight: (Dp) -> Unit,
     lyricsOpen: Boolean, onLyrics: (Boolean) -> Unit, queueOpen: Boolean, onQueue: (Boolean) -> Unit,
     hasLyrics: Boolean, covered: Boolean, onLyricsSource: () -> Unit, playHere: @Composable (Modifier, Boolean) -> Unit,
 ) {
@@ -344,13 +347,15 @@ private fun LiveUpright(
         away.seekBy(if (ahead) seconds * 1000L else -seconds * 1000L)
         seekFlash = SeekFlash(ahead, if (seekFlash?.ahead == ahead) seekFlash!!.steps + 1 else 1, System.nanoTime(), seconds)
     }
+    // One that does nothing for this song is as one set to Nothing: no buzz, and the cover stays put (#222).
+    fun set(g: PlayerGesture) = if (liveDoes(g, away.now) && (hasLyrics || g != PlayerGesture.LYRICS)) g else PlayerGesture.NONE
+    val setNow by rememberUpdatedState<(PlayerGesture) -> PlayerGesture> { set(it) }
     fun run(g: PlayerGesture) {
-        if (!liveDoes(g, away.now.song.id != null)) return
         when (g) {
             PlayerGesture.SEEK_BACK, PlayerGesture.SEEK_AHEAD -> seek(g == PlayerGesture.SEEK_AHEAD, 10)
             PlayerGesture.LIKE -> c.library.toggleLike(away.song)
             PlayerGesture.QUEUE -> onQueue(!queueOpen)
-            PlayerGesture.LYRICS -> if (hasLyrics) onLyrics(!lyricsOpen)
+            PlayerGesture.LYRICS -> onLyrics(!lyricsOpen)
             else -> away.run(g)
         }
     }
@@ -363,7 +368,7 @@ private fun LiveUpright(
         detectVerticalDragGestures(
             onDragStart = { total = 0f },
             onDragEnd = {
-                val up = c.settings.current.gestures.coverSwipeUp
+                val up = setNow(c.settings.current.gestures.coverSwipeUp)
                 when {
                     queueOpen -> if (total > 90f) { haptics.gestureEnd(); closeQueue() }
                     pull.far -> closeNow()
@@ -380,9 +385,9 @@ private fun LiveUpright(
     }
     val step = settings.doubleTapSeekSeconds
     val taps = Modifier.coverTapsAndHolds(
-        panelOpen = panelOpen, tapShowsDeck = false, coverTap = settings.gestures.coverTap,
-        doubleTap = settings.gestures.coverDoubleTap.takeUnless { it == PlayerGesture.SEEK_SIDES && step <= 0 } ?: PlayerGesture.NONE,
-        longPress = settings.gestures.coverLongPress, seekStep = step, onToggleDeck = {},
+        panelOpen = panelOpen, tapShowsDeck = false, coverTap = set(settings.gestures.coverTap),
+        doubleTap = set(settings.gestures.coverDoubleTap.takeUnless { it == PlayerGesture.SEEK_SIDES && step <= 0 } ?: PlayerGesture.NONE),
+        longPress = set(settings.gestures.coverLongPress), seekStep = step, onToggleDeck = {},
         onTapGesture = { haptics.click(); runNow(it) },
         onSeekSide = { haptics.gestureEnd(); seek(it, step) },
         onDoubleTapGesture = { haptics.gestureEnd(); runNow(it) },
@@ -391,7 +396,7 @@ private fun LiveUpright(
     val swipe = remember { Animatable(0f) }
     fun sideSwipe(enabled: Boolean) = Modifier.sideSwipeGesture(
         enabled = enabled,
-        gesture = { toLeft -> c.settings.current.gestures.let { if (toLeft) it.coverSwipeLeft else it.coverSwipeRight } },
+        gesture = { toLeft -> setNow(c.settings.current.gestures.let { if (toLeft) it.coverSwipeLeft else it.coverSwipeRight }) },
         onFollow = { x -> scope.launch { swipe.snapTo(x * 0.35f) } },
         onThreshold = { haptics.threshold() },
         onRelease = { scope.launch { swipe.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) } },
@@ -457,7 +462,7 @@ private fun LiveUpright(
                     contentAlignment = Alignment.Center,
                 ) {
                     if (settings.drawsCover(inHeader) && !roomHidden) LiveCover(
-                        art, artShape, Modifier.graphicsLayer { alpha = if (hero && art.loaded) 1f - heroShown() else if (!settings.shows(PlayerPart.COVER)) p() else 1f },
+                        art, artShape, Modifier.graphicsLayer { alpha = if (heroUp) 1f - heroShown() else if (!settings.shows(PlayerPart.COVER)) p() else 1f },
                     )
                     seekFlash?.takeIf { !inHeader }?.let { f -> SeekLabel(f, Modifier.align(if (f.ahead) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 18.dp)) }
                     flash?.let { f ->
@@ -588,7 +593,7 @@ private fun LiveWide(
             Column(Modifier.fillMaxWidth().weight(1f).windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 32.dp, vertical = 8.dp)) {
                 LiveStrip(now.device.name, Modifier, handle = false)
                 LiveCredits(away)
-                if (hasLyrics) CurrentLyricStrip(lyrics, now.playing && !covered) {}
+                if (hasLyrics) CurrentLyricStrip(lyrics, now.playing && !covered, onClick = null)
                 deck(true)
             }
         }

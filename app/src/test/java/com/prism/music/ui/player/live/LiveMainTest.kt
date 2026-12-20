@@ -75,6 +75,12 @@ internal class LiveMainTest {
         (f.get(c.player) as MutableStateFlow<Song?>).value = song
     }
 
+    @Suppress("UNCHECKED_CAST")
+    private fun together(s: com.prism.music.playback.together.TogetherState) {
+        val f = c.together.javaClass.getDeclaredField("_state").apply { isAccessible = true }
+        (f.get(c.together) as MutableStateFlow<com.prism.music.playback.together.TogetherState>).value = s
+    }
+
     private fun there(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun waitFor(what: String, until: () -> Boolean) =
         runCatching { compose.waitUntil(15_000, until) }.getOrElse { throw AssertionError("never: $what (player ${there(LiveTags.PLAYER)}, mini ${there(LiveTags.MINI)}, own mini ${there("miniPlayer")}, link ${c.live.state.value::class.simpleName})", it) }
@@ -91,6 +97,7 @@ internal class LiveMainTest {
 
     @After fun end() {
         runCatching { link(LiveState.None) }
+        together(com.prism.music.playback.together.TogetherState.Idle)
         here(null)
         if (::scenario.isInitialized) scenario.close()
         c.player.testPlayer = null
@@ -104,10 +111,16 @@ internal class LiveMainTest {
         waitFor("the other device's mini player") { there(LiveTags.MINI) }
         assertFalse(there("miniPlayer"))
         compose.onNode(hasText("Northern Lights") and androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)).performSemanticsAction(SemanticsActions.OnClick)
+        // Listen Together's line makes way for it as the mini player does.
+        together(com.prism.music.playback.together.TogetherState.Hosting("ABCD", null, 0, emptyList(), false))
         waitFor("its player") { there(LiveTags.PLAYER) && !there(LiveTags.MINI) }
+        compose.waitForIdle()
+        val line = hasText("ABCD", substring = true)
+        assertTrue(compose.onAllNodes(line, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         // Back closes it, as this phone's.
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        waitFor("closed, the mini player back") { !there(LiveTags.PLAYER) && there(LiveTags.MINI) }
+        waitFor("closed, the mini player back") { !there(LiveTags.PLAYER) && there(LiveTags.MINI) && compose.onAllNodes(line, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        together(com.prism.music.playback.together.TogetherState.Idle)
         // Both play: this phone's own mini player, and the line.
         here(Song("m1", "My own song", listOf(ArtistRef("Someone")), durationSec = 200))
         link(LiveState.Also(now))
@@ -143,6 +156,8 @@ internal class LiveMainTest {
         assertFalse(there(LiveTags.MINI) || there(LiveTags.ALSO) || there(LiveTags.PLAYER))
         here(Song("m1", "My own song", listOf(ArtistRef("Someone")), durationSec = 200))
         waitFor("this phone's mini player") { there("miniPlayer") }
-        assertTrue(!there(LiveTags.ALSO))
+        link(LiveState.Also(now))
+        compose.waitForIdle()
+        assertTrue(there("miniPlayer") && !there(LiveTags.ALSO) && !there(LiveTags.MINI))
     }
 }

@@ -25,11 +25,11 @@ internal class AwayPlayerTest {
     private val remote = FakeLive()
     private var now = at(60_000, 0)
 
-    private fun at(ms: Long, t: Long, volume: Int? = 40) = LiveNow(
-        LiveDevice("pc", "PC", true), LiveSong("s1", "Song", "Artist"), playing = true, buffering = false, LiveClock(ms, t, 1f, 200_000), 200_000, emptyList(), volume,
+    private fun at(ms: Long, t: Long, volume: Int? = 40, length: Long = 200_000) = LiveNow(
+        LiveDevice("pc", "PC", true), LiveSong("s1", "Song", "Artist"), playing = true, buffering = false, LiveClock(ms, t, 1f, length), length, emptyList(), volume,
     )
 
-    private fun TestScope.away(offset: Long = 0) = AwayPlayer(remote, { now }, this, {}, { offset }) { testScheduler.currentTime }
+    private fun TestScope.away(offset: Long = 0) = AwayPlayer(remote, { now }, this, {}) { testScheduler.currentTime }.also { it.lyricShift = offset }
 
     @Test fun itsPlaceRunsByItself() = runTest {
         val a = away()
@@ -66,6 +66,28 @@ internal class AwayPlayerTest {
         a.seekToLyric(10_300)
         runCurrent()
         assertEquals(listOf("seek 10000"), remote.asked)
+    }
+
+    @Test fun withItsLengthUnknownALyricLineGoesNowhere() = runTest {
+        now = at(60_000, 0, length = 0)
+        val a = away()
+        a.seekToLyric(10_000)
+        runCurrent()
+        assertEquals(emptyList<String>(), remote.asked)
+    }
+
+    @Test fun aVolumeThatWasntTakenGoesBackAtOnce() = runTest {
+        val a = away()
+        remote.answer = LiveResult.Failed(LiveWhy.NO_ANSWER)
+        a.dragVolume(0.6f); a.dragVolume(0.7f)
+        assertEquals(0.7f, a.volume, 0.001f)
+        runCurrent()
+        assertEquals("where the device has it", 0.4f, a.volume, 0.001f)
+        remote.answer = LiveResult.Done
+        a.dragVolume(0.7f)
+        runCurrent()
+        assertEquals("and it can be asked again", listOf("volume 60", "volume 70", "volume 70"), remote.asked)
+        assertEquals(0.7f, a.volume, 0.001f)
     }
 
     @Test fun theVolumeHoldsWhereTheFingerLeftIt() = runTest {

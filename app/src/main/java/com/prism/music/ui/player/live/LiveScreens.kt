@@ -44,7 +44,6 @@ internal class LiveScreens(
     /** This phone plays. */
     private val playsHere: StateFlow<Boolean>,
     private val say: (String) -> Unit,
-    lyricOffset: (String) -> Long = { 0L },
     time: () -> Long = LiveClock::steady,
 ) {
     private var state by mutableStateOf(live?.state?.value ?: LiveState.None)
@@ -70,7 +69,7 @@ internal class LiveScreens(
 
     /** Its player; null until something has been shown. */
     val away: AwayPlayer? by derivedStateOf { if (last == null) null else player }
-    private val player by lazy { AwayPlayer(live!!, { last!! }, scope, say, lyricOffset, time) }
+    private val player by lazy { AwayPlayer(live!!, { last!! }, scope, say, time) }
 
     /** Follows the other device while Prism is on screen. */
     suspend fun follow(lifecycle: Lifecycle) {
@@ -78,16 +77,24 @@ internal class LiveScreens(
         if (live == null) { opened.value = false; return }
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             // Prism hidden, the link lets go of the other device, and takes a moment to find it again: what was shown waits.
+            // Seen again, only the moment between two songs is waited for.
             val since = LiveClock.steady()
+            var seen = false
             live.state.collectLatest { s ->
                 val now = s.now
-                if (now != null) { last = now; state = s; return@collectLatest }
-                if (last == null) { state = s; opened.value = false; return@collectLatest }
-                val until = maxOf(LiveClock.steady() + GAP_MS, since + BACK_MS)
-                // This phone starts to play: its own song has the mini player at once.
-                withTimeoutOrNull(until - LiveClock.steady()) { playsHere.first { it } }
+                if (now != null) { seen = true; last = now; state = s; return@collectLatest }
+                val until = if (seen) LiveClock.steady() + GAP_MS else since + BACK_MS
+                val left = until - LiveClock.steady()
+                if (last == null) {
+                    // Prism made anew with its player up (a rotation, say): the same time to be found, unless this phone plays.
+                    state = s
+                    if (opened.value) { withTimeoutOrNull(left) { playsHere.first { it } }; opened.value = false }
+                    return@collectLatest
+                }
+                // This phone starts to play: its own song has the mini player at once. (It has it already while both play.)
+                if (state is LiveState.Also) delay(left)
+                else if (withTimeoutOrNull(left) { playsHere.first { it } } != null) { state = s; delay(until - LiveClock.steady()) }
                 state = s
-                delay((until - LiveClock.steady()).coerceAtLeast(0))
                 if (!moving) opened.value = false
             }
         }
@@ -128,11 +135,11 @@ internal class LiveScreens(
 
 /** [live]: null with the switch off, when nothing is followed, kept or drawn. */
 @Composable
-internal fun rememberLiveScreens(live: LiveRemote?, playsHere: StateFlow<Boolean>, lyricOffset: (String) -> Long, say: (String) -> Unit): LiveScreens {
+internal fun rememberLiveScreens(live: LiveRemote?, playsHere: StateFlow<Boolean>, say: (String) -> Unit): LiveScreens {
     val scope = rememberCoroutineScope()
     val open = rememberSaveable { mutableStateOf(false) }
     val sayNow by rememberUpdatedState(say)
-    val screens = remember(live) { LiveScreens(live, open, scope, playsHere, { sayNow(it) }, lyricOffset) }
+    val screens = remember(live) { LiveScreens(live, open, scope, playsHere, { sayNow(it) }) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(screens, lifecycle) { screens.follow(lifecycle) }
     return screens

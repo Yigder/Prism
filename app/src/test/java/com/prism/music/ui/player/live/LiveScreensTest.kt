@@ -2,12 +2,18 @@ package com.prism.music.ui.player.live
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -108,7 +114,7 @@ internal class LiveScreensTest : LiveHarness() {
     }
 
     @Test fun onlyGesturesThatMeanSomethingThereDoAnything() {
-        val does = PlayerGesture.entries.filter { liveDoes(it, known = true) }.toSet()
+        val does = PlayerGesture.entries.filter { liveDoes(it, now()) }.toSet()
         assertEquals(
             setOf(
                 PlayerGesture.NEXT, PlayerGesture.PREVIOUS, PlayerGesture.PLAY_PAUSE, PlayerGesture.SEEK_BACK, PlayerGesture.SEEK_AHEAD, PlayerGesture.SEEK_SIDES,
@@ -116,7 +122,43 @@ internal class LiveScreensTest : LiveHarness() {
             ),
             does,
         )
-        assertFalse("a file can't be liked", liveDoes(PlayerGesture.LIKE, known = false))
+        assertFalse("a file can't be liked", liveDoes(PlayerGesture.LIKE, now(song = LiveSong(null, "File", ""))))
+        assertFalse("a station has no place to go to", liveDoes(PlayerGesture.SEEK_SIDES, now(length = 0)))
+    }
+
+    @Test fun aGestureThatDoesNothingThereNeitherBuzzesNorMovesTheCover() {
+        settings(change = {
+            it.setGesture("cover_swipe_left", PlayerGesture.SLEEP); it.setGesture("cover_swipe_up", PlayerGesture.MENU)
+            it.setGesture("cover_double_tap", PlayerGesture.SING); it.setGesture("cover_long_press", PlayerGesture.VIDEO); it.setGesture("cover_tap", PlayerGesture.IMMERSIVE)
+        }) { s -> s.gestures.let { listOf(it.coverSwipeLeft, it.coverSwipeUp, it.coverDoubleTap, it.coverLongPress, it.coverTap).none { g -> liveDoes(g, now()) } } }
+        show()
+        elsewhere()
+        openPlayer()
+        val cover = compose.onNodeWithTag("liveCover", useUnmergedTree = true)
+        val buzz = { org.robolectric.Shadows.shadowOf(view).lastHapticFeedbackPerformed() }
+        val quiet = buzz()
+        val place = cover.fetchSemanticsNode().boundsInRoot
+        cover.performTouchInput { down(center); repeat(10) { moveBy(androidx.compose.ui.geometry.Offset(-30f, 0f)) } }
+        compose.waitForIdle()
+        assertEquals("it stays put", place, cover.fetchSemanticsNode().boundsInRoot)
+        cover.performTouchInput { up() }
+        compose.waitForIdle()
+        cover.performTouchInput { swipeUp(startY = centerY, endY = centerY - 300f) }
+        compose.waitForIdle()
+        cover.performTouchInput { longClick() }
+        compose.waitForIdle()
+        cover.performTouchInput { doubleClick() }
+        compose.waitForIdle()
+        cover.performTouchInput { click() }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        assertEquals(quiet, buzz())
+        assertTrue(remote.asked.isEmpty())
+        // The other way is set to the song before, as Prism comes.
+        cover.performTouchInput { swipeRight() }
+        compose.waitForIdle()
+        assertEquals(listOf("previous"), remote.asked)
+        assertTrue("that one buzzes", buzz() != quiet)
     }
 
     @Test fun aTapOpensTheOtherDevicesPlayerAndNotThisPhones() {
@@ -159,6 +201,32 @@ internal class LiveScreensTest : LiveHarness() {
         playsHere.value = true
         compose.waitForIdle()
         assertTrue(there(LiveTags.PLAYER))
+    }
+
+    @Test fun itsLineIsTallEnoughToTouchAndLooksAsItDid() {
+        here(mine)
+        show()
+        also()
+        val touch = compose.onNode(hasText(tr(R.string.live_playing_too, pc.name)) and androidx.compose.ui.test.hasClickAction()).fetchSemanticsNode().size.height / 2f
+        assertTrue("$touch dp", touch >= 48f)
+        assertEquals(34f, compose.onNodeWithTag(LiveTags.ALSO, useUnmergedTree = true).fetchSemanticsNode().size.height / 2f, 1f)
+    }
+
+    @Test fun betweenTwoSongsThereItsLineStays() {
+        here(mine)
+        playsHere.value = true
+        show()
+        also()
+        gone()
+        compose.mainClock.advanceTimeBy(LiveScreens.GAP_MS / 2)
+        compose.waitForIdle()
+        assertTrue("no blink", screens.also && there(LiveTags.ALSO))
+        also(now(song = LiveSong("s2", "Second song", "Ava Lune")))
+        compose.mainClock.advanceTimeBy(LiveScreens.GAP_MS * 2)
+        compose.waitForIdle()
+        assertTrue(there(LiveTags.ALSO))
+        gone()
+        waitFor("gone for good") { !there(LiveTags.ALSO) }
     }
 
     // ------------------------------------------------------------ The player
@@ -242,6 +310,79 @@ internal class LiveScreensTest : LiveHarness() {
         compose.waitForIdle()
         assertEquals(listOf("seek 120000"), remote.asked)
         c.userLyrics.put("s1", "")
+    }
+
+    @Test fun lyricsGoByBothTimingsOfThisPhoneAndByAChangeOfThem() {
+        c.userLyrics.put("s1", "[00:10.00]First line\n[00:20.00]Second line\n[01:00.00]Third line\n[02:00.00]Fourth line")
+        c.lyricOffsets.edit().putLong("s1", 300).commit()
+        settings(change = { it.setLyricsOffsetMs(200) }) { it.behavior.lyricsOffsetMs == 200 }
+        show()
+        elsewhere()
+        openPlayer()
+        compose.onAllNodes(hasContentDescription(tr(R.string.lyrics)))[0].performClick()
+        waitFor("the lyrics") { seen("Fourth line") }
+        compose.waitForIdle()
+        compose.onNode(hasText("Fourth line")).performClick()
+        compose.waitForIdle()
+        assertEquals("the song's own and the one for every song", listOf("seek 119500"), remote.asked)
+        remote.asked.clear()
+        c.lyricOffsets.edit().putLong("s1", 1_000).commit()
+        settings(change = { it.setLyricsOffsetMs(-100) }) { it.behavior.lyricsOffsetMs == -100 }
+        compose.waitForIdle()
+        compose.onNode(hasText("Fourth line")).performClick()
+        compose.waitForIdle()
+        assertEquals("changed while it's up", listOf("seek 119100"), remote.asked)
+        c.userLyrics.put("s1", "")
+    }
+
+    @Config(qualifiers = "w800dp-h900dp-xhdpi") @Test fun halfOpenTheLineOfLyricsIsNoButton() {
+        c.userLyrics.put("s1", "[00:10.00]First line\n[02:00.00]Second line")
+        show(com.prism.music.ui.theme.WindowLayout(800, 900, false, tabletop = true, hinge = androidx.compose.ui.geometry.Rect(0f, 880f, 1600f, 920f)))
+        elsewhere()
+        openPlayer()
+        waitFor("the line") { there("currentLyricRow") && seen("First line") }
+        compose.onNodeWithTag("currentLyricRow", useUnmergedTree = true).assertHasNoClickAction()
+        c.userLyrics.put("s1", "")
+    }
+
+    /** Of the whole screen, or of the part of it [tag] has. */
+    private fun picture(tag: String? = null): android.graphics.Bitmap {
+        val all = compose.onNodeWithTag("root").captureToImage().asAndroidBitmap()
+        val b = compose.onNodeWithTag(tag ?: return all, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        return android.graphics.Bitmap.createBitmap(all, b.left.toInt(), b.top.toInt(), b.width.toInt(), b.height.toInt())
+    }
+    private fun settle() = repeat(12) { Thread.sleep(80); androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); compose.mainClock.advanceTimeBy(200); if (compose.mainClock.autoAdvance) compose.waitForIdle() }
+
+    @Test fun edgeToEdgeTheLastPictureStaysCleanWhileTheNextOneLoads() {
+        // It takes the question and never answers: a cover still on its way.
+        java.net.ServerSocket(0, 5, java.net.InetAddress.getLoopbackAddress()).use { slow ->
+            show { it.copy(fullBleedArtwork = true) }
+            elsewhere()
+            openPlayer()
+            settle()
+            val before = picture()
+            elsewhere(now(song = LiveSong("s2", "Second song", "Ava Lune", "http://127.0.0.1:${slow.localPort}/cover.png")))
+            settle()
+            val at = compose.onNodeWithTag("liveCover", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.center
+            val after = picture()
+            for (dx in -30..30 step 3) for (dy in -30..30 step 3) {
+                val x = at.x.toInt() + dx; val y = at.y.toInt() + dy
+                val a = before.getPixel(x, y); val b = after.getPixel(x, y)
+                for (shift in listOf(0, 8, 16)) assertTrue("$x,$y: ${Integer.toHexString(a)} became ${Integer.toHexString(b)}", kotlin.math.abs((a shr shift and 255) - (b shr shift and 255)) <= 4)
+            }
+        }
+    }
+
+    @Test fun ribbonsHoldStillWhileItLoadsThere() {
+        compose.mainClock.autoAdvance = false
+        show { it.copy(scrubberStyle = com.prism.music.data.prefs.ScrubberStyle.RIBBONS, reduceMotion = false) }
+        remote.state.value = LiveState.Elsewhere(now(buffering = true))
+        settle()
+        screens.open = true
+        settle()
+        val before = picture("progressBar")
+        settle()
+        assertTrue("the strands moved", before.sameAs(picture("progressBar")))
     }
 
     @Test fun aFileHasNoHeartAndItsOwnCover() {
@@ -363,7 +504,6 @@ internal class LiveScreensTest : LiveHarness() {
     @Test fun aMomentBetweenTwoSongsTakesNothingAway() {
         show()
         elsewhere()
-        waitFor("past the first seconds on screen") { LiveClock.steady() - started > LiveScreens.BACK_MS }
         openPlayer()
         gone()
         compose.mainClock.advanceTimeBy(LiveScreens.GAP_MS / 2)
@@ -374,7 +514,96 @@ internal class LiveScreensTest : LiveHarness() {
         assertTrue(there(LiveTags.PLAYER) && seen("Second song"))
     }
 
-    private val started = LiveClock.steady()
+    @Test fun stoppingSoonAfterPrismCameUpItDoesntLinger() {
+        show()
+        elsewhere()
+        gone()
+        compose.mainClock.advanceTimeBy(LiveScreens.GAP_MS + 200)
+        compose.waitForIdle()
+        assertFalse(screens.mini)
+    }
+
+    /** Prism made anew (turned round) with its player up, and the link not there yet. */
+    private fun madeAnew() {
+        val again = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        show(put = { again.setContent(it) })
+        elsewhere()
+        openPlayer()
+        remote.state.value = LiveState.None
+        again.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        assertFalse(there(LiveTags.PLAYER))
+    }
+
+    @Test fun madeAnewItsPlayerIsBackOnceTheDeviceIsFound() {
+        madeAnew()
+        compose.mainClock.advanceTimeBy(1_000)
+        elsewhere()
+        assertTrue(there(LiveTags.PLAYER))
+    }
+
+    @Test fun madeAnewItDoesntComeUpLate() {
+        madeAnew()
+        compose.mainClock.advanceTimeBy(LiveScreens.BACK_MS + 500)
+        elsewhere()
+        assertFalse(there(LiveTags.PLAYER))
+        assertTrue(there(LiveTags.MINI))
+    }
+
+    @Test fun madeAnewWhileThisPhonePlaysItStaysClosed() {
+        playsHere.value = true
+        madeAnew()
+        also()
+        assertFalse(there(LiveTags.PLAYER))
+    }
+
+    @Test fun theDeviceGoneWhilePlayHereWorksItWaitsForTheAnswer() {
+        val answer = CompletableDeferred<LiveResult>().also { remote.moving = it }
+        show()
+        elsewhere()
+        openPlayer()
+        compose.onNodeWithTag(LiveTags.PLAY_HERE).performClick()
+        waitFor("working") { screens.moving }
+        compose.mainClock.autoAdvance = false
+        remote.state.value = LiveState.None
+        compose.mainClock.advanceTimeBy(LiveScreens.BACK_MS * 2)
+        assertTrue(there(LiveTags.PLAYER))
+        answer.complete(LiveResult.Failed(LiveWhy.NO_ANSWER))
+        compose.mainClock.autoAdvance = true
+        waitFor("closed") { !there(LiveTags.PLAYER) }
+        assertEquals(listOf(tr(R.string.live_no_answer, pc.name)), said)
+        assertFalse(mainOpen)
+    }
+
+    @Test fun switchedOffWhileItsPlayerIsUpItGoes() {
+        show()
+        elsewhere()
+        openPlayer()
+        switched = false
+        waitFor("gone") { !there(LiveTags.PLAYER) && !there(LiveTags.MINI) }
+        assertEquals("nobody listens any more", 0, remote.state.subscriptionCount.value)
+        switched = true
+        waitFor("its mini player again") { there(LiveTags.MINI) }
+        assertFalse("not by itself", there(LiveTags.PLAYER))
+    }
+
+    @Test fun switchedOffWhilePlayHereWorksNothingOpensLater() {
+        val answer = CompletableDeferred<LiveResult>().also { remote.moving = it }
+        show()
+        elsewhere()
+        openPlayer()
+        compose.onNodeWithTag(LiveTags.PLAY_HERE).performClick()
+        waitFor("working") { screens.moving }
+        compose.mainClock.autoAdvance = false
+        switched = false
+        settle()
+        assertFalse(there(LiveTags.PLAYER))
+        answer.complete(LiveResult.Done)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertFalse(there(LiveTags.PLAYER) || mainOpen)
+        assertTrue(said.isEmpty())
+    }
 
     @Test fun theOtherDeviceGoneItsPlayerClosesCalmly() {
         show()

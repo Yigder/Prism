@@ -617,7 +617,7 @@ internal fun CurrentLyricStripBox(
  * the line is centred vertically in its box with balanced padding (#651).
  */
 @Composable
-fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, singleLine: Boolean = false, onClick: () -> Unit) {
+fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, singleLine: Boolean = false, onClick: (() -> Unit)?) {
     // Romanized "instead": the strip sings the Latin spelling too (same timings).
     val roman = rememberRomanized(state)
     val instead = romanizeMode(state.song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
@@ -685,7 +685,7 @@ internal fun CurrentLyricStripSynced(
     centered: Boolean,
     rows: Int,
     baseStyle: TextStyle,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
 ) {
     val settings = LocalAppSettings.current
     val translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly
@@ -779,12 +779,12 @@ fun CanvasLyricLine(state: LyricsState, isPlaying: Boolean, modifier: Modifier =
 private const val CANVAS_LYRIC_ROWS = 3
 
 @Composable
-internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
+internal fun StripRow(onClick: (() -> Unit)?, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
     // The strip follows the line's own direction, not the phone's: a right-to-left line starts at the right and
     // its arrow (mirrored) follows it on the left.
     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = STRIP_ROW_PAD).testTag("currentLyricRow"),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(vertical = STRIP_ROW_PAD).testTag("currentLyricRow"),
             horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -798,7 +798,7 @@ internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, 
             }
             Box(Modifier.weight(1f, fill = false)) { content() }
             Spacer(Modifier.width(6.dp))
-            Icon(PrismIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
+            if (onClick != null) Icon(PrismIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp)) else Spacer(Modifier.width(14.dp))
             if (centered && before > STRIP_ARROW) Spacer(Modifier.width(before - STRIP_ARROW))
         }
     }
