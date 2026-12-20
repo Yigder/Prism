@@ -279,11 +279,14 @@ class MixEngine(
     /** Whether the main player's effects are armed: never once a transition is over. */
     val mainFxArmed: Boolean get() = mainFx?.asked != null
 
-    /** Ends a blend under way at once (casting starts: the music goes elsewhere, and no blend may leave it at half volume). */
-    fun stopBlend() {
-        skip?.stop("casting started")
+    /**
+     * Ends a blend under way at once (casting starts: the music goes elsewhere, and no blend may leave it at half volume; or
+     * [together]: a Listen together session does).
+     */
+    fun stopBlend(together: Boolean = false) {
+        skip?.stop(if (together) "Listen together" else "casting started")
         // (Said even with no blend under way: while the music plays elsewhere, none is made, #493.)
-        abort("stopped", MixWhy.CASTING, always = true)
+        if (together) abort("stopped", MixWhy.TOGETHER, always = true) else abort("stopped", MixWhy.CASTING, always = true)
     }
 
     /** The blend got ready was planned before the ending song's scan was in ([movedByScan]), and when that was last looked for. */

@@ -658,8 +658,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
             override fun afterCasting() {
                 val now = player.currentMediaItem?.toSong()
-                if (now?.isEpisode == true && episodeSpeed != 1f) player.setPlaybackSpeed(episodeSpeed)
-                else if (now != null && !now.isEpisode && !now.isLive && musicSpeed != 1f) player.setPlaybackSpeed(musicSpeed)
+                if (now != null) speedFor(now).let { if (it != 1f) player.setPlaybackSpeed(it) }
                 applyPitch()
             }
 
@@ -1123,11 +1122,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val resume = c.episodes.positionOf(song.id)
             if (resume > 0 && player.currentPosition < 5_000) player.seekTo(resume)
             // (At 1× while casting: the speaker or TV plays at its own speed.)
-            val speed = if (c.cast.casting) 1f else episodeSpeed
+            val speed = speedFor(song)
             if (player.playbackParameters.speed != speed) player.setPlaybackSpeed(speed)
         } else {
             // Songs at the speed picked with the Speed button (1.7.4; 1× unless picked, always 1× live or casting).
-            val speed = if (c.cast.casting || song.isLive) 1f else musicSpeed
+            val speed = speedFor(song)
             // Not mid-blend: the blend sets the tempo itself, and the picked speed comes back once it settles.
             if (player.playbackParameters.speed != speed && (lastWasEpisode || !mixing())) player.setPlaybackSpeed(speed)
             // Watching a podcast isn't a wish for music videos: music after it starts as the song.
@@ -1190,7 +1189,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     var episodeSpeed = 1f
         set(v) {
             field = v
-            if (player.currentMediaItem?.toSong()?.isEpisode == true && !c.cast.casting) player.setPlaybackSpeed(v)
+            if (player.currentMediaItem?.toSong()?.isEpisode == true && !c.cast.casting && partySpeed == null) player.setPlaybackSpeed(v)
         }
     private var lastWasEpisode = false
 
@@ -1203,8 +1202,34 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         set(v) {
             field = v
             val song = player.currentMediaItem?.toSong() ?: return
-            if (!song.isEpisode && !song.isLive && !c.cast.casting) player.setPlaybackSpeed(v)
+            if (!song.isEpisode && !song.isLive && !c.cast.casting && partySpeed == null) player.setPlaybackSpeed(v)
         }
+
+    /**
+     * Listen together (1.9.1): while this phone plays along in a session (as its host or a guest), songs and episodes play at
+     * 1×, moved by 1% at most to stay in step with the others, at their own pitch and with no silence skipped. Null: no
+     * session. Nothing the listener picked is changed, only not used: it's back with the null that ends the session, and a
+     * service (or a Prism) started afresh never hears of it.
+     */
+    var partySpeed: Float? = null
+        set(v) {
+            val was = field
+            if (was == v) return
+            field = v
+            if (!::player.isInitialized) return
+            // (No new blend starts in a session, [togetherNow]; one under way ends here, before the speed is set.)
+            if (was == null && ::mix.isInitialized) mix.stopBlend(together = true)
+            if ((was == null) != (v == null)) { applyPitch(); applySkipSilence() }
+            val song = player.currentMediaItem?.toSong() ?: return
+            val speed = speedFor(song)
+            if (speed == 1f || speedPlays) player.setPlaybackSpeed(speed)
+        }
+
+    /** The speed [song] plays at now: 1× live or casting, the session's in Listen together, else the listener's own. */
+    private fun speedFor(song: Song): Float = when {
+        c.cast.casting || song.isLive && !song.isEpisode -> 1f
+        else -> partySpeed ?: if (song.isEpisode) episodeSpeed else musicSpeed
+    }
 
     /** Songs' own pitch in semitones (1.7.8, R12; the Speed & pitch sheet), apart from Sing's key. */
     var musicPitch = 0
@@ -1213,7 +1238,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The pitch to play at now: Sing's key and the listener's own pitch, for songs (episodes, live and casting at 1). */
     private fun pitchNow(): Float {
         val song = player.currentMediaItem?.toSong()
-        val own = if (song == null || song.isEpisode || song.isLive || c.cast.casting) 0 else musicPitch
+        val own = if (song == null || song.isEpisode || song.isLive || c.cast.casting || partySpeed != null) 0 else musicPitch
         return singPitch() * Math.pow(2.0, own / 12.0).toFloat()
     }
 
@@ -1230,9 +1255,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private fun applySkipSilence() {
         val s = c.settings.current
-        edges.enabled = s.skipSilence
+        // (Not in a Listen together session: what's skipped here would be ahead of the others.)
+        val alone = partySpeed == null
+        edges.enabled = s.skipSilence && alone
         // #325: "Songs only" leaves episodes alone ([EdgeSilenceProcessor.trims] never touches them).
-        val on = EdgeSilenceProcessor.pausesSkipped(player.currentMediaItem?.toSong()?.isEpisode == true, s.sound.skipSilenceEpisodes)
+        val on = alone && EdgeSilenceProcessor.pausesSkipped(player.currentMediaItem?.toSong()?.isEpisode == true, s.sound.skipSilenceEpisodes)
         if (player.skipSilenceEnabled != on) player.skipSilenceEnabled = on
     }
 
@@ -1286,7 +1313,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * #510: the audio output can play a speed or pitch other than 1× ([SpeedOutput.plays]); false while the track made
      * last is float PCM, which Media3 sends past every audio processor, its speed changer too.
      */
-    private var speedPlays = true
+    internal var speedPlays = true
+        private set
 
     override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) {
         if (playbackParameters.speed == 1f) restoreMusicSpeed()
@@ -1297,12 +1325,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * settling (still marked as blending while it sets 1×) or without changing the speed at all.
      */
     private fun restoreMusicSpeed() {
-        if (musicSpeed == 1f || mixing() || player.playbackParameters.speed == musicSpeed) return
+        val wanted = partySpeed ?: musicSpeed
+        if (wanted == 1f || mixing() || player.playbackParameters.speed == wanted) return
         // #510: an output that can't play it puts the speed back to 1× itself; putting the picked one back each time
         // made the two go back and forth for as long as Prism ran.
         if (!speedPlays) return
         val song = player.currentMediaItem?.toSong() ?: return
-        if (!song.isEpisode && !song.isLive && !c.cast.casting) player.setPlaybackSpeed(musicSpeed)
+        if (!song.isEpisode && !song.isLive && !c.cast.casting) player.setPlaybackSpeed(wanted)
     }
 
     /** Remembers how far into the playing episode the listener is (see [com.prism.music.data.EpisodeProgress]). */
@@ -1857,6 +1886,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         id?.let { failedHere.failed(it) }
         fun stillThere() = player.playbackState == Player.STATE_IDLE && player.currentMediaItemIndex == index && player.currentMediaItem?.mediaId == id
         skipJob?.cancel()
+        // A Listen together guest's song: the host decides what's next, so it's waited out here (the party screen says so).
+        if (partySpeed != null && c.queue.followingHost) { c.queue.refusedHere = id; return }
         if (player.hasNextMediaItem()) c.player.reportError(tr(R.string.moving_on_after_refusal, title, why))
         else {
             maybeAutoplay()

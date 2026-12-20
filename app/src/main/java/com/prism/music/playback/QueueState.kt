@@ -57,6 +57,8 @@ class QueueState {
     val userQueued = MutableStateFlow<Set<String>>(emptySet())
     /** Playing along with a Listen Together host: their queue decides what's next (no autoplay or skipping here). */
     @Volatile var followingHost = false
+    /** The song of the host's that wouldn't play on this device: it's waited out, the host decides what's next. */
+    @Volatile var refusedHere: String? = null
     /** Smart Shuffle: shuffle with recommendations mixed in (the shuffle button's third state). */
     val smartShuffle = MutableStateFlow(false)
     /** The songs Smart Shuffle added (marked ✦ in the queue, counted as "smart" plays). */

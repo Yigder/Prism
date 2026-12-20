@@ -351,6 +351,16 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         service?.musicPitch = _musicPitch.value
     }
 
+    /**
+     * Listen together plays along on this phone at this speed (1, or within 1% of it); null when it doesn't. Kept here as
+     * well, so a service started afresh in the middle of a session has it ([PlaybackService.partySpeed]).
+     */
+    var partySpeed: Float? = null
+        set(v) { field = v; service?.partySpeed = v }
+
+    /** Whether the phone's output can play at a speed other than 1× (lossless and float output can't, #510). */
+    val speedPlays: Boolean get() = service?.speedPlays ?: true
+
     /** The sheet was used before Settings' defaults were read: those don't overwrite the listener's pick. */
     private var speedTouched = false
 
@@ -385,6 +395,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         s.episodeSpeed = _episodeSpeed.value
         s.musicSpeed = _musicSpeed.value
         s.musicPitch = _musicPitch.value
+        s.partySpeed = partySpeed
         // #864: a service started afresh has a new player, which hasn't been told to stop at the song's end.
         s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value
         s.player.addListener(this)
