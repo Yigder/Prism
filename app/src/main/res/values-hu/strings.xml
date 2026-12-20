@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">Minden internetes kérést leállít, így a Prism csak a telefonon már meglévő zenéket, dalszövegeket és borítókat használja. Az otthoni hálózaton az átküldés, a szinkronizálás és a Közös hallgatás továbbra is működik.</string>
     <string name="offline_mode_keywords">repülő nincs internet hálózat leválasztás</string>
     <string name="offline_mode_on_hint">Az offline mód be van kapcsolva. Kapcsold ki itt: Beállítások → Letöltések és adatok.</string>
+    <string name="downloads_wait_offline">Várakozás: az offline mód be van kapcsolva</string>
     <string name="download_quality">Letöltési minőség</string>
     <string name="download_quality_info">Hangminőség az új és az Intelligens letöltésekhez. A már letöltött dalok változatlanok maradnak.</string>
     <string name="download_quality_keywords">bitráta hang méret kbps</string>

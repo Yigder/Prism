@@ -419,7 +419,7 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                     }, leadingIcon = { Icon(PrismIcons.PlaylistAdd, null) })
                     DropdownMenuItem({ Text(tr(R.string.remove_this_blend)) }, {
                         menu = false
-                        scope.launch { c.blends.remove(who); nav.back() }
+                        scope.launch { c.blends.remove(who); nav.leave() }
                     }, leadingIcon = { Icon(PrismIcons.Delete, null) })
                 }
             }

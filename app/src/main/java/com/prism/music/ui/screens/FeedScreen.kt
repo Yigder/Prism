@@ -260,7 +260,7 @@ fun FeedScreen() {
                         onLike = { model.like(card.song) },
                         onAdd = { picking = card.song },
                         onNotForMe = { model.notForMe(card.song) },
-                        onWhole = { model.playWhole(card.song); nav.back() },
+                        onWhole = { model.playWhole(card.song); nav.leave() },
                     )
                 }
             }

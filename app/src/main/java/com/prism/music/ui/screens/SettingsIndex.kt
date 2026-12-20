@@ -26,6 +26,8 @@ data class SettingEntry(
     val shown: String = title,
     /** The switch it only shows under (Crossfade's Length needs Crossfade on); the result says to turn that on first. */
     val needs: Needs? = null,
+    /** Found only while a computer or phone is paired for sync: the row it names shows only then (the live view's). */
+    val needsPairedDevice: Boolean = false,
     /**
      * For a setting on a page that isn't one of Settings' own (Customize Home): that page's route, which the result opens
      * in place of [page], and its title ([routeTitle]) for the result's line.

@@ -1399,7 +1399,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             scope.launch {
                 val name = c.tags.rename(page.title, to) ?: return@launch
                 // The page is the tag's by name: the renamed one opens in its place.
-                if (name != page.title) { nav.back(); nav.go(com.prism.music.ui.Routes.tag(name)) }
+                if (name != page.title) { nav.leave(); nav.go(com.prism.music.ui.Routes.tag(name)) }
             }
         } else if (editing && smartRules != null) com.prism.music.ui.components.SmartEditorSheet(page.id) { editing = false }
         else if (editing && type == CollectionType.PRISM) EditPlaylistDialog(title, description.orEmpty(), null, onDismiss = { editing = false }) { t, d, _ ->
@@ -1433,7 +1433,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             PrismTextButton(onClick = {
                 deleting = false
                 scope.launch { c.tags.delete(page.title) }
-                nav.back()
+                nav.leave()
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
         dismissButton = { PrismTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
@@ -1445,10 +1445,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             PrismTextButton(onClick = {
                 deleting = false
                 if (keptNow) c.keptPlaylists.set(page.id, false)
-                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.back(); return@PrismTextButton }
+                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.leave(); return@PrismTextButton }
                 scope.launch {
                     c.library.deletePlaylist(PlaylistItem(page.id, title, "", page.thumbnail))
-                        .onSuccess { nav.back() }
+                        .onSuccess { nav.leave() }
                         .onFailure { Toast.makeText(context, tr(R.string.couldn_t_delete, title, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
                 }
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
@@ -2324,7 +2324,7 @@ private fun sizeText(bytes: Long): String =
 
 /** Under the Downloads header: space used, saved lyrics, and anything still downloading. */
 @Composable
-private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
+internal fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
     val c = LocalContainer.current
     val scheme = MaterialTheme.colorScheme
     val all by c.downloadState.collectAsState()
@@ -2370,7 +2370,9 @@ private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) 
             )
         }
         if (active.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
+            // Offline mode holds every download: say that, not "Downloading 64…" while nothing moves (round 3, A16).
+            val offlineMode = com.prism.music.ui.theme.LocalAppSettings.current.behavior.offlineMode
+            Text(if (offlineMode) tr(R.string.downloads_wait_offline) else tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
             PrismTextButton(onClick = { ask(trp(R.plurals.cancel_n_downloads, active.size)) { c.downloads.removeMany(active.keys) } }) { Text(tr(R.string.cancel)) }
         }
         val unfinished = remember(all) { all.values.filter { it.state != Download.STATE_COMPLETED } }

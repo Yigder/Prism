@@ -6496,6 +6496,7 @@
     <string name="offline_mode_info">Останавливает все запросы в интернет, чтобы Prism использовал только музыку, тексты и обложки, уже сохранённые на телефоне. Трансляция, синхронизация и совместное прослушивание в домашней сети продолжают работать.</string>
     <string name="offline_mode_keywords">самолёт без интернета сеть отключить</string>
     <string name="offline_mode_on_hint">Включён офлайн-режим. Выключите его в Настройки → Скачанное и трафик.</string>
+    <string name="downloads_wait_offline">Ожидание: включён офлайн-режим</string>
     <string name="download_quality">Качество загрузки</string>
     <string name="download_quality_info">Качество звука для новых и умных загрузок. Уже скачанные треки останутся без изменений.</string>
     <string name="download_quality_keywords">битрейт звук размер kbps</string>

@@ -708,10 +708,11 @@ private fun PerformanceOffer() {
  * the card away for good (Downloads, storage & data has the switch); it never shows to anyone who had it before.
  */
 @Composable
-private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
+internal fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
     val c = LocalContainer.current
     val settings = LocalAppSettings.current
-    if (answered != false || !settings.onboarded) return
+    // Offline mode holds every download, so an offer to download is no use until it is off (round 3, A16).
+    if (answered != false || !settings.onboarded || settings.behavior.offlineMode) return
     val ui = com.prism.music.ui.theme.LocalUi.current
     val answer = { on: Boolean -> c.settings.setSmartDownloads(on); onAnswered() }
     Column(

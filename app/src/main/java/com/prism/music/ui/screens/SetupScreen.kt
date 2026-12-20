@@ -1,5 +1,6 @@
 package com.prism.music.ui.screens
 
+import com.prism.music.ui.popBackFromCode
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -124,7 +125,7 @@ fun NavGraphBuilder.firstRunPages(nav: NavHostController, bottomPadding: Dp, goR
         val onboarding = it.arguments?.getBoolean("onboarding") == true
         ScreenBackdrop(BackdropScreen.SETTINGS) {
             PrismAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                if (onboarding) pickArtists() else nav.popBackStack()
+                if (onboarding) pickArtists() else nav.popBackFromCode()
             }
         }
     }
@@ -136,7 +137,7 @@ fun NavGraphBuilder.firstRunPages(nav: NavHostController, bottomPadding: Dp, goR
         val c = LocalContainer.current
         ScreenBackdrop(BackdropScreen.HOME) {
             PickArtistsScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                if (onboarding) { c.settings.setOnboarded(true); goRoot() } else nav.popBackStack()
+                if (onboarding) { c.settings.setOnboarded(true); goRoot() } else nav.popBackFromCode()
             }
         }
     }

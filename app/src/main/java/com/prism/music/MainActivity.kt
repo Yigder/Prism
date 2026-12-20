@@ -121,6 +121,8 @@ import com.prism.music.download.SmartDownloadWorker
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Navigator
 import com.prism.music.ui.Routes
+import com.prism.music.ui.popBackOnce
+import com.prism.music.ui.popBackFromCode
 import com.prism.music.ui.player.MiniPlayer
 import com.prism.music.ui.player.NowPlayingScreen
 import com.prism.music.ui.screens.ArtistScreen
@@ -734,7 +736,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.BLENDS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.BlendsScreen(bottomPadding) } }
                         composable(Routes.BLEND_SCAN) {
                             com.prism.music.ui.screens.BlendScanScreen { code ->
-                                navController.popBackStack()
+                                navController.popBackFromCode()
                                 c.blends.pending.value = code
                             }
                         }
@@ -743,7 +745,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         }
                         composable(Routes.LOOK_SCAN) {
                             com.prism.music.ui.screens.BlendScanScreen(tr(R.string.point_at_a_prism_look_s), com.prism.music.data.looks.LookCode::findIn) { code ->
-                                navController.popBackStack()
+                                navController.popBackFromCode()
                                 c.looks.decode(code)?.let { c.looks.pending.value = it }
                                     ?: Toast.makeText(context, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
                             }
@@ -804,29 +806,31 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.LOGIN) {
                             LoginScreen(
                                 onDone = goRoot,
-                                onBack = { navController.popBackStack() },
+                                // (Also how the page closes itself once signed in: not only a tap.)
+                                onBack = { navController.popBackFromCode() },
                             )
                         }
                         composable(Routes.DISCORD_LOGIN) {
-                            com.prism.music.ui.screens.DiscordLoginScreen(onBack = { navController.popBackStack() })
+                            com.prism.music.ui.screens.DiscordLoginScreen(onBack = { navController.popBackFromCode() })
                         }
                         composable(Routes.SPOTIFY_BEFORE) {
                             com.prism.music.ui.screens.SpotifyBeforeScreen(
                                 onSignIn = { navController.navigate(Routes.SPOTIFY_LOGIN) },
-                                onBack = { navController.popBackStack() },
+                                onBack = { navController.popBackOnce() },
                             )
                         }
                         composable(Routes.SPOTIFY_LOGIN) {
                             com.prism.music.ui.screens.SpotifyLoginScreen(
                                 // Signed in: back past "Before you sign in" to where the listener came from.
                                 onDone = { if (!navController.popBackStack(Routes.SPOTIFY_BEFORE, inclusive = true)) navController.popBackStack() },
-                                onBack = { navController.popBackStack() },
+                                onBack = { navController.popBackOnce() },
                             )
                         }
                         composable(Routes.LOGIN_ADD) {
                             LoginScreen(
                                 onDone = goRoot,
-                                onBack = { navController.popBackStack() },
+                                // (Also how the page closes itself once signed in: not only a tap.)
+                                onBack = { navController.popBackFromCode() },
                                 addAccount = true,
                             )
                         }

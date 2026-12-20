@@ -509,7 +509,8 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
             SettingEntry(page, sync, tr(R.string.once_settings), syncWords + " " + tr(R.string.once_row)),
             SettingEntry(page, sync, tr(R.string.device_sync_type), syncWords + " " + tr(R.string.address) + " " + tr(R.string.pairing_code)),
             SettingEntry(page, sync, tr(R.string.device_sync_look), syncWords + " " + tr(R.string.device_sync_look_info)),
-            SettingEntry(page, sync, tr(R.string.live_view), syncWords + " " + tr(R.string.live_view_keywords)),
+            // The row shows only with a device paired, so the search finds it only then (round 3, A16: it led to nothing).
+            SettingEntry(page, sync, tr(R.string.live_view), syncWords + " " + tr(R.string.live_view_keywords), needsPairedDevice = true),
         )
     }
 }

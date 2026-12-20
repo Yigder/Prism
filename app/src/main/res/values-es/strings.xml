@@ -6405,6 +6405,7 @@
     <string name="offline_mode_info">Detiene todas las solicitudes a internet para que Prism solo use música, letras y portadas que ya están en tu teléfono. El envío, la sincronización y Escuchar juntos en tu red local siguen funcionando.</string>
     <string name="offline_mode_keywords">avión sin internet red desconectar</string>
     <string name="offline_mode_on_hint">El modo sin conexión está activado. Desactívalo en Configuración → Descargas y datos.</string>
+    <string name="downloads_wait_offline">En espera: el modo sin conexión está activado</string>
     <string name="download_quality">Calidad de descarga</string>
     <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
     <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>

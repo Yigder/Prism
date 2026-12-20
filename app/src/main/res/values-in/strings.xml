@@ -6223,6 +6223,7 @@
     <string name="offline_mode_info">Menghentikan semua permintaan internet agar Prism hanya memakai musik, lirik, dan sampul yang sudah ada di ponselmu. Cast, sinkronisasi, dan Dengar Bersama di jaringan rumah tetap berjalan.</string>
     <string name="offline_mode_keywords">pesawat tanpa internet jaringan putuskan</string>
     <string name="offline_mode_on_hint">Mode offline aktif. Matikan di Setelan → Download &amp; data.</string>
+    <string name="downloads_wait_offline">Menunggu: Mode offline aktif</string>
     <string name="download_quality">Kualitas unduhan</string>
     <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
     <string name="download_quality_keywords">bitrate audio ukuran kbps</string>

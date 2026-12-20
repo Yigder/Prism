@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">सभी इंटरनेट अनुरोध रोक देता है ताकि Prism केवल आपके फ़ोन पर मौजूद संगीत, लिरिक्स और कवर का उपयोग करे। होम नेटवर्क पर कास्टिंग, सिंक और साथ सुनना जारी रहेगा।</string>
     <string name="offline_mode_keywords">एयरप्लेन बिना इंटरनेट नेटवर्क ऑफ़लाइन</string>
     <string name="offline_mode_on_hint">ऑफ़लाइन मोड चालू है। इसे सेटिंग → डाउनलोड &amp; डेटा में बंद करें।</string>
+    <string name="downloads_wait_offline">इंतज़ार: ऑफ़लाइन मोड चालू है</string>
     <string name="download_quality">डाउनलोड गुणवत्ता</string>
     <string name="download_quality_info">नए डाउनलोड और स्मार्ट डाउनलोड के लिए ऑडियो गुणवत्ता। पहले से डाउनलोड किए गए गाने वैसे ही रहेंगे।</string>
     <string name="download_quality_keywords">बिटरेट ऑडियो आकार kbps</string>
