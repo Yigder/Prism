@@ -69,6 +69,8 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/sync/link/SyncNode.kt",
             "com/prism/music/sync/link/SyncRounds.kt",
             "com/prism/music/playback/together/Protocol.kt",
+            "com/prism/music/playback/together/Party.kt",
+            "com/prism/music/playback/together/PartyWords.kt",
             // Made for you and radio: the phone's own mixing, as it is (desktop.foryou drives it from this computer's plays).
             "com/prism/music/data/foryou/MixMaker.kt",
             "com/prism/music/data/foryou/Variety.kt",

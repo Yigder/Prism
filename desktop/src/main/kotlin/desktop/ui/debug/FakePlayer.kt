@@ -15,7 +15,11 @@ import kotlinx.coroutines.flow.update
  * Silent in-memory [PlayerController] used while the real audio engine is being wired in, and in UI tests.
  * Makes no sound and never blocks.
  */
-class FakePlayer(initialState: PlayerState = PlayerState()) : PlayerController {
+class FakePlayer(
+    initialState: PlayerState = PlayerState(),
+    /** Given a clock (in ns), the song moves on as it plays, at its speed; without one the position stays as set. */
+    private val runsBy: (() -> Long)? = null,
+) : PlayerController {
     private val _state = MutableStateFlow(initialState.counted())
     override val state: StateFlow<PlayerState> = _state.asStateFlow()
 
@@ -202,7 +206,26 @@ class FakePlayer(initialState: PlayerState = PlayerState()) : PlayerController {
         edit { it.copy(repeat = mode) }
     }
 
-    override fun positionNow(): Long = _state.value.positionMs
+    /** When [PlayerState.positionMs] was set, by [runsBy]. */
+    @Volatile private var setNs = runsBy?.invoke() ?: 0L
+
+    override fun positionNow(): Long {
+        val s = _state.value
+        val clock = runsBy ?: return s.positionMs
+        return if (s.playing && !s.buffering) s.positionMs + ((clock() - setNs) / 1e6 * s.speed).toLong() else s.positionMs
+    }
+
+    /** In a Listen together session ([setParty]), as a guest; and every speed it was asked for. */
+    @Volatile var party = false
+        private set
+    @Volatile var partyGuest = false
+        private set
+    val partySpeeds: MutableList<Double> = java.util.Collections.synchronizedList(ArrayList())
+    /** Songs this player can't play: they stay where they are, as [PlayerState.skipping]. */
+    @Volatile var refuses: Set<String> = emptySet()
+
+    override fun setParty(on: Boolean, following: Boolean) { party = on; partyGuest = following; if (!on) edit { it.copy(speed = 1f) } }
+    override fun partySpeed(speed: Double) { if (party) { partySpeeds += speed; edit { it.copy(speed = speed.toFloat()) } } }
 
     /** The sleep timer as the player keeps it: when it pauses ([clock] is the wall clock), or at the song's end. */
     var clock: () -> Long = System::currentTimeMillis
@@ -216,7 +239,15 @@ class FakePlayer(initialState: PlayerState = PlayerState()) : PlayerController {
     }
 
     /** Every change, with [PlayerState.remaining] counted as the player does (no shuffled order here: the queue's). */
-    private inline fun edit(change: (PlayerState) -> PlayerState) = _state.update { change(it).counted() }
+    @Synchronized private fun edit(change: (PlayerState) -> PlayerState) {
+        val at = positionNow()
+        val t = runsBy?.invoke() ?: 0L
+        _state.update { was ->
+            val from = if (runsBy == null) was else was.copy(positionMs = at)
+            change(from).counted().let { it.copy(skipping = it.current?.id in refuses) }
+        }
+        setNs = t
+    }
 
     private fun PlayerState.counted() = copy(remaining = if (index < 0) 0 else (queue.size - index).coerceAtLeast(0))
 

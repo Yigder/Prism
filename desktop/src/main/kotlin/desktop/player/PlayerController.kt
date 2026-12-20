@@ -71,6 +71,19 @@ interface PlayerController {
      */
     fun setDjMode(on: Boolean) {}
     /**
+     * Listen together (1.9.1): while this computer plays along in a session, songs and episodes play at 1× (moved by 1% at
+     * most, [partySpeed]) at their own pitch, with no crossfade, skip blend or skipped silence. The listener's settings
+     * aren't touched, only not used, and are back with [on] false. [following]: a guest; a song that won't play here stays
+     * where it is ([PlayerState.skipping]), as the host decides what's next.
+     */
+    fun setParty(on: Boolean, following: Boolean = false) {}
+    /** Listen together: the speed to play at from now on, eased in without a break in the sound. Nothing outside a session. */
+    fun partySpeed(speed: Double) {}
+    /** How long a [partySpeed] takes to be heard, in ms. */
+    val speedLagMs: Long get() = 0
+    /** The sound itself comes from elsewhere (casting): [positionNow] is only a clock. */
+    val silentClock: Boolean get() = false
+    /**
      * The next [n] songs in play order after the one playing (Shuffle's order when it's on), for loading ahead
      * (desktop/offline). A player that doesn't say gives none. Any thread.
      */

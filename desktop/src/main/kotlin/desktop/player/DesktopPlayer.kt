@@ -72,7 +72,7 @@ class DesktopPlayer(
     /** Watch for the device stalling or changing and the computer sleeping (on for the real device). */
     watch: Boolean = output is JavaSoundOutput,
     /** The Playback and Sound & quality settings it follows, read again each tick (all off unless given). */
-    private val prefs: () -> PlayerPrefs = { PlayerPrefs() },
+    prefs: () -> PlayerPrefs = { PlayerPrefs() },
     /** Songs' loudness for volume leveling: measured here as they play through, and YouTube's figures. */
     private val loudness: LoudnessStore = LoudnessStore(null),
     /** YouTube's loudness figure for a song (a network ask, made off the player's thread), or null. */
@@ -169,9 +169,20 @@ class DesktopPlayer(
 
     /**
      * Blends wait (the phone's maySkipBlend and mayBlend): while casting (the speaker plays, this player is the silent
-     * clock: a blend here would cut the speaker's song short) and while singing along (each song whole, its voice out).
+     * clock: a blend here would cut the speaker's song short), in a Listen together session (everyone hears the same song)
+     * and while singing along (each song whole, its voice out).
      */
-    private val blendsHeld: Boolean get() = engine.silent || runCatching { singing() }.getOrDefault(false)
+    private val blendsHeld: Boolean get() = engine.silent || party || runCatching { singing() }.getOrDefault(false)
+
+    /** Playing along in a Listen together session ([setParty]), as a guest ([partyGuest]), at [partyNow]. */
+    @Volatile private var party = false
+    private var partyGuest = false
+    private var partyNow = 1.0
+    /** The settings it follows: the listener's, or in a session those without what would take it out of step. */
+    private val prefs: () -> PlayerPrefs = { prefs().let { if (party) it.forParty() else it } }
+    /** The speed and pitch [song] plays at now. */
+    private fun speedOf(song: Song?): Pair<Double, Int> =
+        if (party && song != null && !song.isLive) partyNow to 0 else applied.speedOf(song)
     /** Why the last two songs didn't blend (null once one does). */
     private var mixWhy: MixWhy? = null
     /** The blend planned into the next song: where it starts in the song playing. */
@@ -415,6 +426,35 @@ class DesktopPlayer(
     }
 
     override fun setCastSilent(on: Boolean) { engine.silent = on }
+
+    override fun setParty(on: Boolean, following: Boolean) = post {
+        partyGuest = on && following
+        if (on == party) return@post
+        // Back at 1× first: the listener's own speed, when that's 1×, then needs nothing more.
+        if (!on) partySpeedLocked(1.0)
+        party = on
+        partyNow = 1.0
+        diag(if (on) "Listen together: 1×, no blends" else "Listen together is over: the listener's own settings again")
+        // (A blend being heard is cut to its new song: everyone hears one song.)
+        if (on && engine.blendHeard) cutHeardBlend()
+        freshPrefs()
+        publish()
+    }
+
+    override fun partySpeed(speed: Double) = post { partySpeedLocked(speed) }
+
+    private fun partySpeedLocked(speed: Double) {
+        val song = queue.current?.song
+        if (!party || speed == partyNow) return
+        partyNow = speed
+        if (song == null || song.isLive) return
+        // In place, keeping what's buffered: heard once that has played ([speedLagMs]).
+        deck.glideSpeed(speed, 0, PARTY_GLIDE_MS)
+        speedNow = speed
+    }
+
+    override val speedLagMs: Long get() = (deck.readyFrames * 1000L / engine.rate) + engine.outputLatencyMs().toLong()
+    override val silentClock: Boolean get() = engine.silent
 
     override fun setVolume(volume: Float) {
         val v = volume.coerceIn(0f, 1f)
@@ -868,12 +908,12 @@ class DesktopPlayer(
     /** Puts the settings for [song] on the deck (before it loads: a load starts the chain afresh). */
     private fun chainFor(song: Song) {
         chainFor(deck, song)
-        speedNow = applied.speedOf(song).first
+        speedNow = speedOf(song).first
     }
 
     /** [song]'s speed, pitch and skip silence on deck [d] (before it loads). */
     private fun chainFor(d: Deck, song: Song) {
-        val (speed, pitch) = applied.speedOf(song)
+        val (speed, pitch) = speedOf(song)
         d.setSpeedPitch(speed, pitch)
         d.setSilence(applied.silenceOn)
     }
@@ -1325,6 +1365,13 @@ class DesktopPlayer(
         diag("${entry.song.id} won't play: $e")
         if (entry.uid != currentUid) return // the song after this one; its turn opens it again
         failuresInARow++
+        // A Listen together guest's song: the host decides what's next, so it's waited out here (the party's rows say so).
+        if (partyGuest) {
+            error = null
+            failing = entry.uid
+            publish()
+            return
+        }
         // Repeat all wraps: a whole round of songs failing (or a lone song) stops instead of going round forever.
         val next = queue.nextIndex(auto = false)
         val hasNext = next != null && next != queue.index && failuresInARow < queue.size
@@ -1685,6 +1732,7 @@ class DesktopPlayer(
     }
 
     companion object {
+        private const val PARTY_GLIDE_MS = 100L
         enum class MuteStep { NONE, PAUSE, PLAY, FORGET }
 
         /** How many songs ahead are looked at for one on this computer while offline ([lookAtNetwork]). */

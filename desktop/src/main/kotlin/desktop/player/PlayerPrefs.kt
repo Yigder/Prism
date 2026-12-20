@@ -61,6 +61,9 @@ data class PlayerPrefs(
         else -> speed.toDouble().coerceIn(0.5, 2.0) to semitones.coerceIn(-12, 12)
     }
 
+    /** These, as a Listen together session plays them: 1×, own pitch, no silence skipped, no blends ([PlayerController.setParty]). */
+    fun forParty() = copy(speed = 1f, semitones = 0, episodeSpeed = 1f, skipSilence = false, skipSilenceEpisodes = false, mix = MixSettings())
+
     /** What skip silence does to [song]. */
     fun silenceOf(song: Song?): SilenceTrim.Kind =
         if (song?.isLive == true) SilenceTrim.Kind.NONE else SilenceTrim.kind(song?.isEpisode == true, skipSilence, skipSilenceEpisodes)
