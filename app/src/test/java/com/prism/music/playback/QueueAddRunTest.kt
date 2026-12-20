@@ -304,6 +304,69 @@ class QueueAddRunTest {
         assertEquals(added.take(3).map { it.id }, sections(p).first)
     }
 
+    /** Two songs with Repeat all on: Next leads where Previous does, so going round doesn't queue the one just played. */
+    @Test fun goingRoundTwoSongsQueuesNothing() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        setOnline(true)
+        val p = startService().player
+        c.queue.source.value = playlist
+        p.setMediaItems(listOf(list[0].toMediaItem()), 0, 0)
+        idle()
+        p.repeatMode = Player.REPEAT_MODE_ALL
+        c.player.addToQueue(added[0])
+        repeat(2) { p.step(forward = true) }
+        assertEquals(0, p.currentMediaItemIndex)
+        assertEquals(emptySet<String>(), c.queue.userQueued.value)
+    }
+
+    /** A played song tapped with a fresh shuffled order from it: the song left may land right after it by chance, and isn't queued. */
+    @Test fun aFreshOrderFromATappedSongQueuesNothing() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        c.settings.setPlayedTap(com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE)
+        runBlocking { withTimeout(10_000) { c.settings.flow.first { it.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE } } }
+        setOnline(true)
+        val p = startService().player
+        repeat(12) { round ->
+            c.queue.userQueued.value = emptySet()
+            c.queue.source.value = playlist
+            c.queue.autoplayStart.value = -1
+            p.shuffleModeEnabled = false
+            p.setMediaItems(list.take(2).map { it.toMediaItem() }, 0, 0)
+            idle()
+            p.setShuffleOrder(HistoryShuffleOrder(intArrayOf(0, 1)) { p.currentMediaItemIndex })
+            p.shuffleModeEnabled = true
+            p.step(forward = true)
+            c.player.addToQueue(added[0])
+            p.step(forward = true)
+            assertEquals(added[0].id, p.currentMediaItem?.mediaId)
+            c.player.skipTo((0 until p.mediaItemCount).first { p.getMediaItemAt(it).mediaId == list[0].id })
+            idle()
+            assertEquals(list[0].id, p.currentMediaItem?.mediaId)
+            assertEquals("round $round", emptySet<String>(), c.queue.userQueued.value)
+        }
+    }
+
+    /** "Blend when I skip": Previous pressed twice before the first one moved goes two back at once; both songs are next again. */
+    @Test fun twoQuickPreviousesWithBlendWhenISkipQueueBothSongs() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        setOnline(true)
+        val s = startService()
+        val p = s.player
+        fill(p, playlist, list.take(1), 0)
+        added.take(2).forEach { c.player.addToQueue(it) }
+        repeat(2) { p.step(forward = true) }
+        val skip = PlaybackService::class.java.getDeclaredField("skipFade").apply { isAccessible = true }.get(s) as SkipFade
+        val cut = SkipFade::class.java.getDeclaredField("cutBack").apply { isAccessible = true }
+        // A tap two back isn't that.
+        p.seekToDefaultPosition(0); idle()
+        assertEquals(emptyList<String>(), sections(p).first)
+        p.seekToDefaultPosition(2); idle()
+        cut.setBoolean(skip, true)
+        p.seekToDefaultPosition(0); idle()
+        cut.setBoolean(skip, false)
+        assertEquals(added.take(2).map { it.id }, sections(p).first)
+    }
+
     private fun item(id: String) = MediaItem.Builder().setMediaId(id).build()
 
     /** A queue started from the car or by voice forgets the old one's added songs, as one started on the phone does. */

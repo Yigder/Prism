@@ -1248,6 +1248,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             )
             else if (c.settings.current.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE) {
                 p.setShuffleOrder(HistoryShuffleOrder.shuffled(p.mediaItemCount, index) { p.currentMediaItemIndex })
+                service?.freshOrder = true
             }
         }
         // I313 (1.9.0, #829): unshuffled with "Tapping ahead skips the songs above it" on, the tapped song plays now in
