@@ -284,7 +284,7 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
                 active = on,
             ) {
                 if (on) {
-                    c.library.unpinFromSpeedDial(dialPin.id)
+                    c.library.removeFromSpeedDial(dialPin.id)
                     Toast.makeText(context, tr(R.string.removed_from_speed_dial), Toast.LENGTH_SHORT).show()
                 } else {
                     val max = com.prism.music.ui.screens.speedDialMaxTiles(c.settings.current.home.speedDialRows)

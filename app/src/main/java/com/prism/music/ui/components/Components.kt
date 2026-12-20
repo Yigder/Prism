@@ -847,7 +847,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
             active = onSpeedDial,
         ) {
             if (onSpeedDial) {
-                c.library.unpinFromSpeedDial(song.id)
+                c.library.removeFromSpeedDial(song.id)
                 toast(tr(R.string.removed_from_speed_dial))
             } else {
                 val max = com.prism.music.ui.screens.speedDialMaxTiles(c.settings.current.home.speedDialRows)

@@ -83,9 +83,11 @@ class SpeedDialPinTest {
         val offline = speedDialTiles(emptyList(), emptyList(), emptyList(), youtubeOnly = false, pinned = listOf(restored))
         assertEquals(listOf("y3"), offline.map { it.id })
 
-        // Unpinning removes it.
-        reloaded.unpinFromSpeedDial("y3")
+        // Removed, it's gone for good, also where YouTube or the most played would bring it in.
+        reloaded.removeFromSpeedDial("y3")
         assertTrue(reloaded.speedDialPinned.value.isEmpty())
+        val after = speedDialTiles(youtube, listOf(alb), listOf(alb), youtubeOnly = false, removed = reloaded.speedDialRemoved.value)
+        assertFalse("y3" in after.map { it.id })
     }
 
     @Test fun respectsMaxTilesLimit() {
@@ -96,7 +98,9 @@ class SpeedDialPinTest {
         for (i in 1..max) {
             assertTrue("pin $i should succeed", c.library.pinToSpeedDial(SpeedDialPin.from(album("p$i"))!!, max))
         }
+        c.library.removeFromSpeedDial("overflow")
         assertFalse("pin past maxTiles should be refused", c.library.pinToSpeedDial(SpeedDialPin.from(album("overflow"))!!, max))
         assertEquals(max, c.library.speedDialPinned.value.size)
+        assertTrue("refused, a tile removed before stays away", "overflow" in c.library.speedDialRemoved.value)
     }
 }

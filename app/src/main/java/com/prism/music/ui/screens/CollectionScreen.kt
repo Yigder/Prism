@@ -1342,7 +1342,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                     val onDial = speedDialPinned.any { it.id == dialPin.id }
                     add(SheetItem(if (onDial) PrismIcons.PinFilled else PrismIcons.Pin, if (onDial) tr(R.string.remove_from_speed_dial) else tr(R.string.add_to_speed_dial)) {
                         if (onDial) {
-                            c.library.unpinFromSpeedDial(dialPin.id)
+                            c.library.removeFromSpeedDial(dialPin.id)
                             Toast.makeText(context, tr(R.string.removed_from_speed_dial), Toast.LENGTH_SHORT).show()
                         } else {
                             val max = speedDialMaxTiles(settings.home.speedDialRows)

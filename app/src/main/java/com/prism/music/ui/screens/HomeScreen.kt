@@ -540,10 +540,9 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                             onRecognize = { nav.go(Routes.RECOGNIZE) },
                         )
                         HomeSections.SPEED_DIAL -> SpeedDialSection(
-                cfg,
-                if (online) dialItems else dialItems.filter { it.id in dialPinnedIds || (it is SongItem && c.availableOffline(it.id)) },
-                youtubeDialOnly, settings.home.speedDialRows, openItem, hasPinned = dialPinned.isNotEmpty(),
-            )
+                            cfg, if (online) dialItems else dialItems.filter { it.id in dialPinnedIds || (it is SongItem && c.availableOffline(it.id)) },
+                            youtubeDialOnly, settings.home.speedDialRows, openItem, hasPinned = dialPinned.isNotEmpty(),
+                        )
                         HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty())
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)

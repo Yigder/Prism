@@ -675,7 +675,7 @@ internal fun ArtistTopBar(
                             {
                                 menu = false
                                 if (onDial) {
-                                    c.library.unpinFromSpeedDial(page.id)
+                                    c.library.removeFromSpeedDial(page.id)
                                     android.widget.Toast.makeText(context, tr(R.string.removed_from_speed_dial), android.widget.Toast.LENGTH_SHORT).show()
                                 } else {
                                     val max = speedDialMaxTiles(c.settings.current.home.speedDialRows)

@@ -520,21 +520,22 @@ class LibraryRepository(private val c: AppContainer) {
 
     /** Pins [pin] to Speed dial (in order pinned, up to [maxTiles]). Returns false if Speed dial is already full. */
     fun pinToSpeedDial(pin: SpeedDialPin, maxTiles: Int): Boolean {
+        val cur = speedDialPinned.value
+        if (cur.any { it.id == pin.id }) return true
+        if (cur.size >= maxTiles) return false
+        // (Only once it really is pinned: a full Speed dial leaves a tile removed before where it was.)
         if (pin.id in speedDialRemoved.value) {
             val kept = speedDialRemoved.value - pin.id
             speedDialRemoved.value = kept
             orderPrefs.edit().putString("speed_dial_removed", kept.joinToString("\n")).apply()
         }
-        val cur = speedDialPinned.value
-        if (cur.any { it.id == pin.id }) return true
-        if (cur.size >= maxTiles) return false
         val now = cur + pin
         speedDialPinned.value = now
         saveSpeedDialPinned(now)
         return true
     }
 
-    fun unpinFromSpeedDial(id: String) {
+    private fun unpinFromSpeedDial(id: String) {
         val cur = speedDialPinned.value
         if (cur.none { it.id == id }) return
         val now = cur.filterNot { it.id == id }
@@ -542,6 +543,7 @@ class LibraryRepository(private val c: AppContainer) {
         saveSpeedDialPinned(now)
     }
 
+    /** Every "Remove from Speed dial": unpinned, and away for good, also where it was among the most played (#521), until it's pinned. */
     fun removeFromSpeedDial(id: String) {
         unpinFromSpeedDial(id)
         val now = speedDialRemoved.value + id
