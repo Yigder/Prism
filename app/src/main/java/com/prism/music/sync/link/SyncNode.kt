@@ -162,15 +162,20 @@ class SyncNode(
     private val server = SyncServer(me, kind, ::pairingOf, { handler }, limits, ::onHome, budget, onIn = ::cameIn)
     private val client = SyncClient(me, kind, ::pairingOf, limits, ::onHome, budget, bind, onGood = ::remember)
 
+    /** A kept port is read and written back in one go: two devices that call each other at once would lose the right one. */
+    private val noting = Any()
+
     /** A session with [device] opened [at]: its address from now on. */
-    private fun remember(device: String, at: InetSocketAddress) {
+    private fun remember(device: String, at: InetSocketAddress) = synchronized(noting) {
         if (at.address != null && onHome(at.address) && SyncAddresses.portOk(at.port)) runCatching { addresses.put(device, at) }
     }
 
     /** [device] called in from [from] and proved its pairing: it's there now (on the port it last answered on). */
     private fun cameIn(device: String, from: InetAddress) {
-        val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
-        remember(device, InetSocketAddress(from, port))
+        synchronized(noting) {
+            val port = runCatching { addresses.get(device)?.port }.getOrNull() ?: peerPort
+            remember(device, InetSocketAddress(from, port))
+        }
         _seen.tryEmit(device)
     }
 
