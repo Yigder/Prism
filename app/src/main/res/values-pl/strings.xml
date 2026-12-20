@@ -6513,5 +6513,9 @@
     <string name="canvas_moves_warm_info">Wyłączone: Canvas i animowane okładki stoją w miejscu, gdy telefon się nagrzewa. Włączone: nadal się ruszają, co zużywa więcej baterii i wytwarza więcej ciepła. Gdy Android uzna temperaturę za krytyczną, zawsze stoją.</string>
     <string name="canvas_moves_warm_keywords">ciepło gorący ciepły temperatura Canvas animowana okładka stoi</string>
     <string name="stretch">Rozciągnij</string>
+    <string name="add_to_speed_dial">Dodaj do Szybkiego wybierania</string>
+    <string name="added_to_speed_dial">Dodano do Szybkiego wybierania</string>
+    <string name="removed_from_speed_dial">Usunięto z Szybkiego wybierania</string>
+    <string name="speed_dial_is_full">Szybkie wybieranie jest pełne. Usuń przypięty element, aby dodać kolejny.</string>
     <string name="jump_to_the_end">Przejdź na koniec</string>
 </resources>

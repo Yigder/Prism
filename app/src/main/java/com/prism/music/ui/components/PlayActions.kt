@@ -274,6 +274,25 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
                 }) else emptyList()
             )
         }.orEmpty()
+        // I399: pin or unpin this album, artist, or playlist on Home's Speed dial.
+        val speedDialPinned by c.library.speedDialPinned.collectAsState()
+        val speedDial = item?.let { com.prism.music.data.SpeedDialPin.from(it) }?.let { dialPin ->
+            val on = speedDialPinned.any { it.id == dialPin.id }
+            listOf(ActionItem(
+                if (on) PrismIcons.PinFilled else PrismIcons.Pin,
+                if (on) tr(R.string.remove_from_speed_dial) else tr(R.string.add_to_speed_dial),
+                active = on,
+            ) {
+                if (on) {
+                    c.library.unpinFromSpeedDial(dialPin.id)
+                    Toast.makeText(context, tr(R.string.removed_from_speed_dial), Toast.LENGTH_SHORT).show()
+                } else {
+                    val max = com.prism.music.ui.screens.speedDialMaxTiles(c.settings.current.home.speedDialRows)
+                    if (c.library.pinToSpeedDial(dialPin, max)) Toast.makeText(context, tr(R.string.added_to_speed_dial), Toast.LENGTH_SHORT).show()
+                    else Toast.makeText(context, tr(R.string.speed_dial_is_full), Toast.LENGTH_SHORT).show()
+                }
+            })
+        }.orEmpty()
         // #407: an icon on the Home screen that starts it playing (Samsung Routines can run it too).
         val home = if (item is PlaylistItem && com.prism.music.AppShortcuts.canPin(context)) listOf(ActionItem(PrismIcons.Play, tr(R.string.add_to_home_screen)) {
             com.prism.music.AppShortcuts.pin(context, item)
@@ -282,9 +301,9 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             coverFor = CoverFor.OfAlbum(item.id, item.title, item.thumbnail, c.covers.albumKey(item.id))
         }) else emptyList()
         if (extraTitle != null) {
-            ActionGroup(null, addTo + djSet + copy + pin + home + cover + remove) { runAction(it, close) }
+            ActionGroup(null, addTo + djSet + copy + pin + speedDial + home + cover + remove) { runAction(it, close) }
             ActionGroup(extraTitle, extra.map { it.toAction() }) { runAction(it, close) }
-        } else ActionGroup(null, addTo + djSet + copy + pin + home + cover + extra.map { it.toAction() } + remove) { runAction(it, close) }
+        } else ActionGroup(null, addTo + djSet + copy + pin + speedDial + home + cover + extra.map { it.toAction() } + remove) { runAction(it, close) }
     }
 }
 

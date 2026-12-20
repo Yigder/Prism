@@ -6240,5 +6240,9 @@
     <string name="canvas_moves_warm_info">关闭时，手机发热后 Canvas 和动态封面会保持静止。开启时它们会继续动，这会更耗电、产生更多热量。当 Android 报告温度达到危急级别时，它们一律保持静止。</string>
     <string name="canvas_moves_warm_keywords">发热 热 温度 Canvas 动态封面 静止</string>
     <string name="stretch">拉伸</string>
+    <string name="add_to_speed_dial">添加到快速拨号</string>
+    <string name="added_to_speed_dial">已添加到快速拨号</string>
+    <string name="removed_from_speed_dial">已从快速拨号中移除</string>
+    <string name="speed_dial_is_full">快速拨号已满。请先移除一个固定项再添加。</string>
     <string name="jump_to_the_end">跳到末尾</string>
 </resources>

@@ -6331,5 +6331,9 @@
     <string name="canvas_moves_warm_info">بند ہو تو فون گرم ہونے پر Canvas اور اینیمیٹڈ کورز ساکت رہتے ہیں۔ آن ہو تو وہ حرکت کرتے رہتے ہیں، جس سے زیادہ بیٹری لگتی ہے اور زیادہ گرمی پیدا ہوتی ہے۔ جب Android گرمی کو نازک بتائے تو وہ ہمیشہ ساکت رہتے ہیں۔</string>
     <string name="canvas_moves_warm_keywords">گرمی گرم درجہ حرارت Canvas اینیمیٹڈ کور ساکت</string>
     <string name="stretch">پھیلائیں</string>
+    <string name="add_to_speed_dial">اسپیڈ ڈائل میں شامل کریں</string>
+    <string name="added_to_speed_dial">اسپیڈ ڈائل میں شامل کر دیا گیا</string>
+    <string name="removed_from_speed_dial">اسپیڈ ڈائل سے ہٹا دیا گیا</string>
+    <string name="speed_dial_is_full">اسپیڈ ڈائل بھرا ہوا ہے۔ نیا شامل کرنے کے لیے کوئی پن ہٹائیں۔</string>
     <string name="jump_to_the_end">آخر پر جائیں</string>
 </resources>

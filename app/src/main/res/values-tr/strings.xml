@@ -6331,5 +6331,9 @@
     <string name="canvas_moves_warm_info">Kapalıyken, telefon ısınınca Canvas ve hareketli kapaklar durur. Açıkken hareket etmeye devam ederler; bu daha çok pil harcar ve daha çok ısı üretir. Android ısıyı kritik olarak bildirdiğinde her zaman dururlar.</string>
     <string name="canvas_moves_warm_keywords">ısı sıcak ılık sıcaklık Canvas hareketli kapak durur</string>
     <string name="stretch">Uzat</string>
+    <string name="add_to_speed_dial">Hızlı erişime ekle</string>
+    <string name="added_to_speed_dial">Hızlı erişime eklendi</string>
+    <string name="removed_from_speed_dial">Hızlı erişimden kaldırıldı</string>
+    <string name="speed_dial_is_full">Hızlı erişim dolu. Başka bir öğe eklemek için bir sabitlemeyi kaldırın.</string>
     <string name="jump_to_the_end">Sona git</string>
 </resources>

@@ -6422,5 +6422,9 @@
     <string name="canvas_moves_warm_info">כשהאפשרות כבויה, Canvas ועטיפות מונפשות נשארים במקום כשהטלפון מתחמם. כשהיא פועלת, הם ממשיכים לזוז, מה שצורך יותר סוללה ויוצר יותר חום. כש-Android מדווח שהחום קריטי, הם תמיד נשארים במקום.</string>
     <string name="canvas_moves_warm_keywords">חום חם טמפרטורה Canvas עטיפה מונפשת עצירה</string>
     <string name="stretch">מתיחה</string>
+    <string name="add_to_speed_dial">הוספה לחיוג מהיר</string>
+    <string name="added_to_speed_dial">נוסף לחיוג מהיר</string>
+    <string name="removed_from_speed_dial">הוסר מחיוג מהיר</string>
+    <string name="speed_dial_is_full">החיוג המהיר מלא. יש להסיר פריט נעוץ כדי להוסיף אחר.</string>
     <string name="jump_to_the_end">קפיצה לסוף</string>
 </resources>

@@ -6240,5 +6240,9 @@
     <string name="canvas_moves_warm_info">ปิด: Canvas และปกเคลื่อนไหวจะหยุดนิ่งเมื่อโทรศัพท์ร้อน เปิด: ยังเคลื่อนไหวต่อ ซึ่งใช้แบตเตอรี่มากขึ้นและเกิดความร้อนมากขึ้น เมื่อ Android แจ้งว่าความร้อนอยู่ในระดับวิกฤต จะหยุดนิ่งเสมอ</string>
     <string name="canvas_moves_warm_keywords">ความร้อน ร้อน อุ่น อุณหภูมิ Canvas ปกเคลื่อนไหว หยุดนิ่ง</string>
     <string name="stretch">ยืดเต็มจอ</string>
+    <string name="add_to_speed_dial">เพิ่มลงในเข้าถึงด่วน</string>
+    <string name="added_to_speed_dial">เพิ่มลงในเข้าถึงด่วนแล้ว</string>
+    <string name="removed_from_speed_dial">นำออกจากเข้าถึงด่วนแล้ว</string>
+    <string name="speed_dial_is_full">เข้าถึงด่วนเต็มแล้ว ลบรายการที่ปักหมุดออกเพื่อเพิ่มรายการใหม่</string>
     <string name="jump_to_the_end">ข้ามไปท้ายรายการ</string>
 </resources>

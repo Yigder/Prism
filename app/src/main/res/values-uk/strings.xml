@@ -6513,5 +6513,9 @@
     <string name="canvas_moves_warm_info">Вимкнено: Canvas і анімовані обкладинки завмирають, коли телефон нагрівається. Ввімкнено: вони й далі рухаються, що витрачає більше заряду та дає більше тепла. Коли Android повідомляє про критичний нагрів, вони завжди завмирають.</string>
     <string name="canvas_moves_warm_keywords">нагрів гарячий теплий температура Canvas анімована обкладинка завмирає</string>
     <string name="stretch">Розтягнути</string>
+    <string name="add_to_speed_dial">Додати до Швидкого набору</string>
+    <string name="added_to_speed_dial">Додано до Швидкого набору</string>
+    <string name="removed_from_speed_dial">Прибрано зі Швидкого набору</string>
+    <string name="speed_dial_is_full">Швидкий набір заповнений. Приберіть закріплену плитку, щоб додати іншу.</string>
     <string name="jump_to_the_end">Перейти в кінець</string>
 </resources>

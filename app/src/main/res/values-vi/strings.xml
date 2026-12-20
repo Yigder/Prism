@@ -6240,5 +6240,9 @@
     <string name="canvas_moves_warm_info">Tắt: Canvas và ảnh bìa động đứng yên khi điện thoại nóng lên. Bật: chúng vẫn chuyển động, tốn pin hơn và sinh nhiệt nhiều hơn. Khi Android báo nhiệt độ ở mức nghiêm trọng, chúng luôn đứng yên.</string>
     <string name="canvas_moves_warm_keywords">nhiệt nóng ấm nhiệt độ Canvas ảnh bìa động đứng yên</string>
     <string name="stretch">Kéo giãn</string>
+    <string name="add_to_speed_dial">Thêm vào Quay số nhanh</string>
+    <string name="added_to_speed_dial">Đã thêm vào Quay số nhanh</string>
+    <string name="removed_from_speed_dial">Đã xóa khỏi Quay số nhanh</string>
+    <string name="speed_dial_is_full">Quay số nhanh đã đầy. Hãy gỡ một mục đã ghim để thêm mục khác.</string>
     <string name="jump_to_the_end">Đi tới cuối danh sách</string>
 </resources>

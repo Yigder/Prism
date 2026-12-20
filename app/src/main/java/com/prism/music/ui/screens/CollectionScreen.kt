@@ -1307,6 +1307,26 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         Toast.makeText(context, if (out) tr(R.string.its_plays_count_towards_your_recommendations) else tr(R.string.its_plays_won_t_shape_your), Toast.LENGTH_SHORT).show()
                     })
                 }
+                // I399: pin or unpin this album or playlist on Home's Speed dial.
+                val dialPin = when (type) {
+                    CollectionType.ALBUM -> com.prism.music.data.SpeedDialPin("album", page.id, title, page.artists.joinToString(", ") { it.name }.ifBlank { page.subtitle }, art, playlistId = page.playlistId)
+                    CollectionType.PLAYLIST, CollectionType.PRISM -> com.prism.music.data.SpeedDialPin("playlist", page.id, title, page.subtitle, art)
+                    else -> null
+                }
+                if (dialPin != null) {
+                    val speedDialPinned by c.library.speedDialPinned.collectAsState()
+                    val onDial = speedDialPinned.any { it.id == dialPin.id }
+                    add(SheetItem(if (onDial) PrismIcons.PinFilled else PrismIcons.Pin, if (onDial) tr(R.string.remove_from_speed_dial) else tr(R.string.add_to_speed_dial)) {
+                        if (onDial) {
+                            c.library.unpinFromSpeedDial(dialPin.id)
+                            Toast.makeText(context, tr(R.string.removed_from_speed_dial), Toast.LENGTH_SHORT).show()
+                        } else {
+                            val max = speedDialMaxTiles(settings.home.speedDialRows)
+                            if (c.library.pinToSpeedDial(dialPin, max)) Toast.makeText(context, tr(R.string.added_to_speed_dial), Toast.LENGTH_SHORT).show()
+                            else Toast.makeText(context, tr(R.string.speed_dial_is_full), Toast.LENGTH_SHORT).show()
+                        }
+                    })
+                }
                 // #407: an icon on the Home screen that starts this playlist playing (Samsung Routines can run it too).
                 if ((type == CollectionType.PLAYLIST || type == CollectionType.PRISM) && com.prism.music.AppShortcuts.canPin(context)) add(
                     SheetItem(PrismIcons.Play, tr(R.string.add_to_home_screen)) {

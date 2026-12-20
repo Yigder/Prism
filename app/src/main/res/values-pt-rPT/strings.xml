@@ -6422,5 +6422,9 @@
     <string name="canvas_moves_warm_info">Desativado, o Canvas e as capas animadas ficam parados quando o telemóvel aquece. Ativado, continuam a mexer, o que gasta mais bateria e gera mais calor. Quando o Android indica calor crítico, ficam sempre parados.</string>
     <string name="canvas_moves_warm_keywords">calor quente morno temperatura Canvas capa animada parada</string>
     <string name="stretch">Esticar</string>
+    <string name="add_to_speed_dial">Adicionar à Marcação rápida</string>
+    <string name="added_to_speed_dial">Adicionado à Marcação rápida</string>
+    <string name="removed_from_speed_dial">Removido da Marcação rápida</string>
+    <string name="speed_dial_is_full">A Marcação rápida está cheia. Remova um item fixado para adicionar outro.</string>
     <string name="jump_to_the_end">Ir para o fim</string>
 </resources>

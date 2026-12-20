@@ -6331,5 +6331,9 @@
     <string name="canvas_moves_warm_info">Όταν είναι ανενεργό, το Canvas και τα κινούμενα εξώφυλλα μένουν ακίνητα όταν το τηλέφωνο ζεσταίνεται. Όταν είναι ενεργό, συνεχίζουν να κινούνται, κάτι που καταναλώνει περισσότερη μπαταρία και βγάζει περισσότερη θερμότητα. Όταν το Android λέει ότι η θερμοκρασία είναι κρίσιμη, μένουν πάντα ακίνητα.</string>
     <string name="canvas_moves_warm_keywords">θερμότητα ζεστό θερμοκρασία Canvas κινούμενο εξώφυλλο ακίνητο</string>
     <string name="stretch">Επέκταση</string>
+    <string name="add_to_speed_dial">Προσθήκη στη Γρήγορη κλήση</string>
+    <string name="added_to_speed_dial">Προστέθηκε στη Γρήγορη κλήση</string>
+    <string name="removed_from_speed_dial">Αφαιρέθηκε από τη Γρήγορη κλήση</string>
+    <string name="speed_dial_is_full">Η Γρήγορη κλήση είναι γεμάτη. Αφαιρέστε μια καρφίτσα για να προσθέσετε άλλη.</string>
     <string name="jump_to_the_end">Μετάβαση στο τέλος</string>
 </resources>
