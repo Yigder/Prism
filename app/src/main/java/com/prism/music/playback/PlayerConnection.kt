@@ -385,6 +385,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         s.episodeSpeed = _episodeSpeed.value
         s.musicSpeed = _musicSpeed.value
         s.musicPitch = _musicPitch.value
+        // #864: a service started afresh has a new player, which hasn't been told to stop at the song's end.
+        s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value
         s.player.addListener(this)
         refresh()
         // #610: the hand-over's end (the next song playing, or the blend over) is the engine's to say, not a player event.
@@ -1560,7 +1562,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun setSleepEndOfSong(on: Boolean) {
         _sleepEndOfSong.value = on
         if (on) _sleepAt.value = 0
-        withPlayer { it.pauseAtEndOfMediaItems = on }
+        withPlayer {
+            it.pauseAtEndOfMediaItems = on
+            // #864: a crossfade coming up is dropped now, or planned again.
+            service?.songEndChanged()
+        }
     }
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
