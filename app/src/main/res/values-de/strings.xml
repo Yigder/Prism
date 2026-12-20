@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas bis zum Rand</string>
     <string name="canvas_edge_cover_info">Spielt die Schleife oben im Player bis zu den Bildschirmrändern ab, wie bei „Bis zum Rand oben“, während das Cover selbst bleibt, wie es ist. Braucht Canvas auf dem Cover, nicht im Vollbild.</string>
     <string name="canvas_edge_cover_keywords">canvas bis zum rand banner oben schleife cover bildschirmränder</string>
+    <string name="output_as">Ausgabe anzeigen als</string>
+    <string name="output_as_icon">Symbol</string>
+    <string name="output_as_info">Unter dem Player: der Name des Geräts, auf dem die Musik läuft, oder nur ein kleines Symbol dafür (Kopfhörer, Lautsprecher, Auto, TV oder Handy). Android sagt nicht, was ein Bluetooth-Gerät ist, deshalb richtet sich Prism nach seinem Namen. TalkBack liest den Namen weiterhin vor.</string>
+    <string name="output_as_keywords">ausgabegerät symbol name Bluetooth ohrhörer kopfhörer lautsprecher auto</string>
 </resources>

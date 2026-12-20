@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">Canvas sampai tepi</string>
     <string name="canvas_edge_cover_info">Memutar loop sampai tepi layar di bagian atas pemutar, seperti pada «Sampai tepi di atas», sementara sampulnya tetap seperti semula. Perlu Canvas di sampul, bukan layar penuh.</string>
     <string name="canvas_edge_cover_keywords">canvas sampai tepi banner atas loop sampul tepi layar</string>
+    <string name="output_as">Tampilkan output sebagai</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">Di bawah pemutar: nama perangkat tempat musik diputar, atau hanya ikon kecilnya (headphone, speaker, mobil, TV, atau ponsel). Android tidak memberi tahu jenis perangkat Bluetooth, jadi Prism menilainya dari namanya. TalkBack tetap membacakan namanya.</string>
+    <string name="output_as_keywords">perangkat output ikon nama Bluetooth earbud headphone speaker mobil</string>
 </resources>

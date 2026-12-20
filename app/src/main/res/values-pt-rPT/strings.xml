@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas de ponta a ponta</string>
     <string name="canvas_edge_cover_info">Reproduz o loop de ponta a ponta no topo do leitor, como em «De ponta a ponta no topo», enquanto a capa em si fica como está. Exige Canvas na capa, não em ecrã inteiro.</string>
     <string name="canvas_edge_cover_keywords">canvas ponta a ponta faixa topo loop capa bordas do ecrã</string>
+    <string name="output_as">Mostrar a saída como</string>
+    <string name="output_as_icon">Ícone</string>
+    <string name="output_as_info">Por baixo do leitor: o nome de onde a música toca, ou só um pequeno ícone (auscultadores, coluna, carro, TV ou telemóvel). O Android não diz o que é um dispositivo Bluetooth, por isso o Prism guia-se pelo nome. O TalkBack continua a ler o nome.</string>
+    <string name="output_as_keywords">dispositivo de saída ícone nome Bluetooth auriculares auscultadores coluna carro</string>
 </resources>

@@ -6653,4 +6653,8 @@
     <string name="canvas_edge_cover">لوحة Canvas حتى الحواف</string>
     <string name="canvas_edge_cover_info">تعرض المقطع المتكرر حتى حافتي الشاشة في أعلى المشغّل، كما يحدث مع «حتى الحواف في الأعلى»، بينما يبقى الغلاف نفسه كما هو. يتطلب Canvas على الغلاف وليس ملء الشاشة.</string>
     <string name="canvas_edge_cover_keywords">كانفاس حتى الحواف لافتة أعلى مقطع غلاف حواف الشاشة</string>
+    <string name="output_as">إظهار جهاز الإخراج كـ</string>
+    <string name="output_as_icon">أيقونة</string>
+    <string name="output_as_info">أسفل المشغّل: اسم ما تُشغَّل عليه الموسيقى، أو أيقونة صغيرة له فقط (سماعات رأس أو مكبر صوت أو سيارة أو تلفزيون أو هاتف). لا يذكر Android ما هو جهاز Bluetooth، لذا يعتمد Prism على اسمه. يظل TalkBack يقرأ الاسم.</string>
+    <string name="output_as_keywords">جهاز الإخراج أيقونة اسم Bluetooth سماعات أذن مكبر صوت سيارة</string>
 </resources>

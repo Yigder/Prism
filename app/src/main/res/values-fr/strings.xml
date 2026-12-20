@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas bord à bord</string>
     <string name="canvas_edge_cover_info">Joue la boucle d’un bord à l’autre en haut du lecteur, comme avec « Bord à bord en haut », tandis que la pochette reste telle quelle. Demande Canvas sur la pochette, pas en plein écran.</string>
     <string name="canvas_edge_cover_keywords">canvas bord à bord bandeau haut boucle pochette bords de l’écran</string>
+    <string name="output_as">Afficher la sortie comme</string>
+    <string name="output_as_icon">Icône</string>
+    <string name="output_as_info">Sous le lecteur : le nom de l’appareil qui joue la musique, ou seulement une petite icône (casque, enceinte, voiture, TV ou téléphone). Android ne dit pas ce qu’est un appareil Bluetooth, alors Prism se fie à son nom. TalkBack lit toujours le nom.</string>
+    <string name="output_as_keywords">appareil de sortie icône nom Bluetooth écouteurs casque enceinte voiture</string>
 </resources>

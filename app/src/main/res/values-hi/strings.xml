@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">किनारे तक Canvas</string>
     <string name="canvas_edge_cover_info">प्लेयर के ऊपर लूप को स्क्रीन के किनारों तक चलाता है, जैसा «ऊपर किनारे तक» में होता है, जबकि कवर ख़ुद जैसा है वैसा ही रहता है। इसके लिए Canvas कवर पर होना चाहिए, फ़ुल स्क्रीन नहीं।</string>
     <string name="canvas_edge_cover_keywords">कैनवास किनारे तक बैनर ऊपर लूप कवर स्क्रीन के किनारे</string>
+    <string name="output_as">आउटपुट ऐसे दिखाएं</string>
+    <string name="output_as_icon">आइकन</string>
+    <string name="output_as_info">प्लेयर के नीचे: जिस पर संगीत बज रहा है उसका नाम, या सिर्फ़ उसका एक छोटा आइकन (हेडफ़ोन, स्पीकर, कार, TV या फ़ोन)। Android नहीं बताता कि कोई Bluetooth डिवाइस क्या है, इसलिए Prism उसके नाम से तय करता है। TalkBack नाम फिर भी पढ़ता है।</string>
+    <string name="output_as_keywords">आउटपुट डिवाइस आइकन नाम Bluetooth ईयरबड हेडफ़ोन स्पीकर कार</string>
 </resources>

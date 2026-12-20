@@ -407,6 +407,10 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
             g.onIt, R.string.what_s_on_the_player,
             { s -> PlayerPart.entries.filter { !s.shows(it) }.toSet() }, { h -> if (h.isEmpty()) tr(R.string.settings_player_all_shown) else tr(R.string.hidden_s, h.joinToString(", ") { it.label }) },
         ) { p, v -> PlayerPart.entries.forEach { part -> p.setPartShown(part, part !in v) } },
+        ps(
+            listOf("output_icon"), g.onIt, R.string.output_as,
+            { it.view.outputIcon }, { if (it) tr(R.string.output_as_icon) else tr(R.string.name) }, tr(R.string.what_s_on_the_player),
+        ) { p, v -> p.setOutputIcon(v) },
         flag(
             listOf("show_playing_from_playlist"), g.onIt, R.string.show_playing_from_playlist,
             { it.player.showPlayingFromPlaylist }, tr(R.string.what_s_on_the_player),

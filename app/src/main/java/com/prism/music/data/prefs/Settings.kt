@@ -1038,6 +1038,8 @@ data class ViewLook(
     val listRows: ListRows = ListRows.PLAIN,
     /** I184 (1.8.9.5, #725): the tab bar's color: as it is today, or the accent. */
     val navBarTint: NavBarTint = NavBarTint.USUAL,
+    /** #846: under the player, a small icon for the output device in place of its name (off by default: the name). */
+    val outputIcon: Boolean = false,
 )
 
 /** I184 (1.8.9.5): the tab bar's color ([ViewLook.navBarTint]). */
@@ -2684,6 +2686,7 @@ class SettingsRepository(
         val queueLengths = booleanPreferencesKey("queue_lengths")
         val queuePlayedMoves = booleanPreferencesKey("queue_played_moves")
         val queueTidy = booleanPreferencesKey("queue_tidy")
+        val outputIcon = booleanPreferencesKey("output_icon")
         val embeddedLyrics = booleanPreferencesKey("embedded_lyrics")
         val localSkipFolders = stringPreferencesKey("local_skip_folders")
         val keptPlaylists = stringPreferencesKey("kept_playlists")
@@ -2856,7 +2859,7 @@ class SettingsRepository(
                 cornerScale, songShape, albumShape, artistShape, playerShape, buttonShape, playOutlined,
                 typeWeight, typeSpacing, titleFont, tabTint, tabLineHidden, playerTitleWeight, typeClassic, controlsClassic,
                 panelPlayer, queueHeadings, queueDjChip, castMark, immersiveVideo, bleedFit, coverFlight, videoControlsHide,
-                coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy,
+                coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy, outputIcon,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape,
                 downloadsAlbums, artistLinks, backdropFade,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape, replayGraph, replayStoryFont,
@@ -2899,7 +2902,7 @@ class SettingsRepository(
                 panelPlayer to 's', queueHeadings to 'b', queueDjChip to 'b', castMark to 'b', immersiveVideo to 'b', bleedFit to 's', coverFlight to 'b',
                 videoControlsHide to 'b', crossfadeMark to 'b', blendCovers to 'b', buttonsPill to 'b', playerHiddenParts to 's',
                 crossfadeShape to 'b',
-                coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b',
+                coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b', outputIcon to 'b',
                 downloadsAlbums to 'b', artistLinks to 'b', backdropFade to 'b',
                 crossfadeShape to 'b', replayGraph to 's', replayStoryFont to 'b',
                 glassBlur to 'f', glassFrost to 'f', glassMore to 'b', gradientDepth to 'f',
@@ -3247,6 +3250,7 @@ class SettingsRepository(
                 queueLengths = p[K.queueLengths] ?: d.view.queueLengths,
                 queuePlayedMoves = p[K.queuePlayedMoves] ?: d.view.queuePlayedMoves,
                 queueTidy = p[K.queueTidy] ?: d.view.queueTidy,
+                outputIcon = p[K.outputIcon] ?: d.view.outputIcon,
                 crossfadeMark = p[K.crossfadeMark] ?: d.view.crossfadeMark,
                 blendCovers = p[K.blendCovers] ?: d.view.blendCovers,
                 buttonsPill = p[K.buttonsPill] ?: d.view.buttonsPill,
@@ -4214,6 +4218,7 @@ class SettingsRepository(
     fun setVideoButtonsHide(v: Boolean) = edit { it[K.videoButtonsHide] = v }
     fun setBleedRoomy(v: Boolean) = edit { it[K.bleedRoomy] = v }
     fun setQueueLengths(v: Boolean) = edit { it[K.queueLengths] = v }
+    fun setOutputIcon(v: Boolean) = edit { it[K.outputIcon] = v }
     fun setQueuePlayedMoves(v: Boolean) = edit { it[K.queuePlayedMoves] = v }
     fun setQueueTidy(v: Boolean) = edit { it[K.queueTidy] = v }
     fun setAutoplayMaxMinutes(v: Int) = edit { it[K.autoplayMaxMinutes] = v.coerceIn(0, com.prism.music.data.AutoplayLength.MAX_MINUTES) }

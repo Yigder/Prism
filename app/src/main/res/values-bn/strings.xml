@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">কিনারা পর্যন্ত Canvas</string>
     <string name="canvas_edge_cover_info">প্লেয়ারের উপরে লুপটি স্ক্রিনের কিনারা পর্যন্ত চলে, যেমন «উপরে কিনারা পর্যন্ত»-এ হয়, আর কভার নিজে যেমন আছে তেমনই থাকে। কভারে Canvas দরকার, ফুল স্ক্রিন নয়।</string>
     <string name="canvas_edge_cover_keywords">ক্যানভাস কিনারা ব্যানার উপরে লুপ কভার স্ক্রিনের কিনারা</string>
+    <string name="output_as">আউটপুট যেভাবে দেখাবে</string>
+    <string name="output_as_icon">আইকন</string>
+    <string name="output_as_info">প্লেয়ারের নিচে: যেখানে গান বাজছে তার নাম, বা শুধু তার একটি ছোট আইকন (হেডফোন, স্পিকার, গাড়ি, TV বা ফোন)। কোনো Bluetooth ডিভাইস আসলে কী তা Android বলে না, তাই Prism তার নাম দেখে ঠিক করে। TalkBack তবুও নামটি পড়ে।</string>
+    <string name="output_as_keywords">আউটপুট ডিভাইস আইকন নাম Bluetooth ইয়ারবাড হেডফোন স্পিকার গাড়ি</string>
 </resources>

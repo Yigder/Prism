@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas από άκρη σε άκρη</string>
     <string name="canvas_edge_cover_info">Παίζει το κλιπ από άκρη σε άκρη στο πάνω μέρος του προγράμματος αναπαραγωγής, όπως με το «Από άκρη σε άκρη στην κορυφή», ενώ το ίδιο το εξώφυλλο μένει όπως είναι. Απαιτεί Canvas στο εξώφυλλο, όχι πλήρη οθόνη.</string>
     <string name="canvas_edge_cover_keywords">canvas άκρη σε άκρη banner πάνω κλιπ εξώφυλλο άκρες οθόνης</string>
+    <string name="output_as">Εμφάνιση εξόδου ως</string>
+    <string name="output_as_icon">Εικονίδιο</string>
+    <string name="output_as_info">Κάτω από το πρόγραμμα αναπαραγωγής: το όνομα της συσκευής όπου παίζει η μουσική ή μόνο ένα μικρό εικονίδιό της (ακουστικά, ηχείο, αυτοκίνητο, TV ή τηλέφωνο). Το Android δεν λέει τι είναι μια συσκευή Bluetooth, οπότε το Prism βασίζεται στο όνομά της. Το TalkBack διαβάζει ακόμα το όνομα.</string>
+    <string name="output_as_keywords">συσκευή εξόδου εικονίδιο όνομα Bluetooth ακουστικά ηχείο αυτοκίνητο</string>
 </resources>

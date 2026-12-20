@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Kenardan kenara Canvas</string>
     <string name="canvas_edge_cover_info">Döngüyü oynatıcının üstünde ekranın kenarlarına kadar oynatır, “Üstte kenardan kenara” gibi; kapağın kendisi olduğu gibi kalır. Tam ekran değil, kapakta Canvas gerekir.</string>
     <string name="canvas_edge_cover_keywords">canvas kenardan kenara afiş üst döngü kapak ekran kenarları</string>
+    <string name="output_as">Çıkışı şöyle göster</string>
+    <string name="output_as_icon">Simge</string>
+    <string name="output_as_info">Oynatıcının altında: müziğin çaldığı cihazın adı ya da yalnızca küçük bir simgesi (kulaklık, hoparlör, araba, TV veya telefon). Android bir Bluetooth cihazının ne olduğunu söylemez, bu yüzden Prism adına bakar. TalkBack adı okumaya devam eder.</string>
+    <string name="output_as_keywords">çıkış cihazı simge ad Bluetooth kulak içi kulaklık hoparlör araba</string>
 </resources>

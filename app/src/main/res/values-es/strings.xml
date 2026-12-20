@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas de borde a borde</string>
     <string name="canvas_edge_cover_info">Reproduce el bucle de borde a borde en la parte superior del reproductor, como con «De borde a borde arriba», mientras la portada se queda como está. Requiere Canvas en la portada, no en pantalla completa.</string>
     <string name="canvas_edge_cover_keywords">canvas borde a borde banner arriba bucle portada bordes de pantalla</string>
+    <string name="output_as">Mostrar la salida como</string>
+    <string name="output_as_icon">Icono</string>
+    <string name="output_as_info">Debajo del reproductor: el nombre de donde suena la música, o solo un icono pequeño (auriculares, altavoz, coche, TV o teléfono). Android no dice qué es un dispositivo Bluetooth, así que Prism se guía por su nombre. TalkBack sigue leyendo el nombre.</string>
+    <string name="output_as_keywords">dispositivo de salida icono nombre Bluetooth auriculares altavoz coche</string>
 </resources>

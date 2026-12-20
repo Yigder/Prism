@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas da bordo a bordo</string>
     <string name="canvas_edge_cover_info">Riproduce il loop da bordo a bordo in alto nel lettore, come con «Bordo a bordo in alto», mentre la copertina resta com’è. Richiede Canvas sulla copertina, non a schermo intero.</string>
     <string name="canvas_edge_cover_keywords">canvas bordo a bordo banner alto loop copertina bordi dello schermo</string>
+    <string name="output_as">Mostra l’uscita come</string>
+    <string name="output_as_icon">Icona</string>
+    <string name="output_as_info">Sotto il lettore: il nome del dispositivo su cui suona la musica, o solo una piccola icona (cuffie, altoparlante, auto, TV o telefono). Android non dice che cos’è un dispositivo Bluetooth, quindi Prism si basa sul suo nome. TalkBack continua a leggere il nome.</string>
+    <string name="output_as_keywords">dispositivo di uscita icona nome Bluetooth auricolari cuffie altoparlante auto</string>
 </resources>

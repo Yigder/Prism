@@ -6471,4 +6471,8 @@
     <string name="canvas_edge_cover">Canvas від краю до краю</string>
     <string name="canvas_edge_cover_info">Відтворює петлю від краю до краю вгорі плеєра, як у «Від краю до краю вгорі», а сама обкладинка залишається як є. Потрібен Canvas на обкладинці, а не на весь екран.</string>
     <string name="canvas_edge_cover_keywords">canvas від краю до краю банер угорі петля обкладинка краї екрана</string>
+    <string name="output_as">Показувати вивід як</string>
+    <string name="output_as_icon">Значок</string>
+    <string name="output_as_info">Під плеєром: назва пристрою, на якому грає музика, або лише маленький значок (навушники, колонка, авто, телевізор чи телефон). Android не повідомляє, що це за пристрій Bluetooth, тож Prism орієнтується на назву. TalkBack і далі читає назву.</string>
+    <string name="output_as_keywords">пристрій виведення значок назва Bluetooth навушники колонка авто</string>
 </resources>

@@ -424,10 +424,15 @@ internal fun PlayerOnItRows() {
     // The player drawn as it is: every part a tap to hide or show it.
     SheetRow(
         tr(R.string.what_s_on_the_player), hiddenPartsWords(s), info = tr(R.string.tap_a_part_of_the_player_to_hide_or_show_it),
-        changed = ch("player_hidden_parts") || ch("show_playing_from_playlist"),
+        changed = ch("player_hidden_parts") || ch("show_playing_from_playlist") || ch("output_icon"),
     ) {
         val now = LocalAppSettings.current
         PlayerPartsPreview(now, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { part -> prefs.setPartShown(part, !now.shows(part)) }
+        // #846: the output's name, or only an icon for what it is (the preview above shows which).
+        if (now.shows(PlayerPart.OUTPUT)) ChoiceRow(
+            tr(R.string.output_as), listOf(false, true), now.view.outputIcon, { if (it) tr(R.string.output_as_icon) else tr(R.string.name) },
+            info = tr(R.string.output_as_info), changed = ch("output_icon"),
+        ) { prefs.setOutputIcon(it) }
         // I321 (#622, 1.8.9.6): "Playing from <playlist>" on the player and in the queue; tap opens the playlist.
         SwitchRow(
             tr(R.string.show_playing_from_playlist), now.player.showPlayingFromPlaylist,
@@ -697,7 +702,7 @@ val playerLookKeys: List<String> = listOf(
     "player_title_align", "player_title_size", "player_title_weight", "player_title_scroll", "player_artist_links",
     "cover_size", "player_art_corners", "full_bleed_artwork", "video_full_bleed", "bleed_fit", "bleed_roomy", "art_shrink_on_pause",
     "cover_flight", "cover_flight_back", "canvas_fills_background", "canvas_brightness",
-    "player_hidden_parts", "player_handle", "show_playing_from", "show_playing_from_playlist", "player_shuffle_repeat", "hide_volume_bar", "show_output_device",
+    "player_hidden_parts", "player_handle", "show_playing_from", "show_playing_from_playlist", "player_shuffle_repeat", "hide_volume_bar", "show_output_device", "output_icon",
     "player_nav_band", "crossfade_mark", "blend_covers", "player_deck", "player_buttons",
     "panel_player", "queue_headings", "queue_dj_chip", "queue_lengths", "queue_played_moves", "queue_tidy",
     "visualizer", "visualizer_color", "immersive_art", "immersive_lyrics", "immersive_controls", "immersive_video",
@@ -844,6 +849,8 @@ val playerIndex: List<SettingEntry> by lazy {
             ),
             // I321 (#622, 1.8.9.6).
             SettingEntry(page, g.onIt, tr(R.string.show_playing_from_playlist), tr(R.string.show_playing_from_playlist_keywords)),
+            // #846.
+            SettingEntry(page, g.onIt, tr(R.string.output_as), tr(R.string.output_as_keywords), needs = turnOn(tr(R.string.output_device)) { it.shows(PlayerPart.OUTPUT) }),
             SettingEntry(page, g.onIt, tr(R.string.under_the_title), tr(R.string.order_arrange_rearrange_move_current_lyric)),
             // One line for the row (1.8.4: it was listed twice), with both lines' search words.
             SettingEntry(

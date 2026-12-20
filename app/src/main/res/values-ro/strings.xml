@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas de la margine la margine</string>
     <string name="canvas_edge_cover_info">Redă bucla de la margine la margine sus în player, ca la „De la margine la margine sus”, în timp ce coperta rămâne cum este. Cere Canvas pe copertă, nu pe tot ecranul.</string>
     <string name="canvas_edge_cover_keywords">canvas margine la margine banner sus buclă copertă marginile ecranului</string>
+    <string name="output_as">Afișează ieșirea ca</string>
+    <string name="output_as_icon">Pictogramă</string>
+    <string name="output_as_info">Sub player: numele dispozitivului pe care se aude muzica sau doar o pictogramă mică (căști, difuzor, mașină, TV sau telefon). Android nu spune ce este un dispozitiv Bluetooth, așa că Prism se ghidează după nume. TalkBack citește în continuare numele.</string>
+    <string name="output_as_keywords">dispozitiv de ieșire pictogramă nume Bluetooth căști difuzor mașină</string>
 </resources>

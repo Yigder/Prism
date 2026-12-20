@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">端まで広げるCanvas</string>
     <string name="canvas_edge_cover_info">プレーヤーの上部でループを画面の端まで再生します。「上部で端まで」と同じ見た目で、カバー自体はそのままです。全画面ではなく、カバー上のCanvasが必要です。</string>
     <string name="canvas_edge_cover_keywords">canvas 端まで バナー 上部 ループ カバー 画面の端</string>
+    <string name="output_as">出力先の表示</string>
+    <string name="output_as_icon">アイコン</string>
+    <string name="output_as_info">プレーヤーの下に、音楽を再生している機器の名前、または小さなアイコン（ヘッドホン、スピーカー、車、テレビ、端末）だけを表示します。Android は Bluetooth 機器の種類を教えないため、Prism は名前から判断します。TalkBack は引き続き名前を読み上げます。</string>
+    <string name="output_as_keywords">出力デバイス アイコン 名前 Bluetooth イヤホン ヘッドホン スピーカー 車</string>
 </resources>

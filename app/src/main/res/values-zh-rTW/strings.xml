@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">Canvas 鋪滿邊緣</string>
     <string name="canvas_edge_cover_info">在播放器頂部把循環畫面鋪滿螢幕邊緣，就像「頂部鋪滿邊緣」那樣，封面本身維持原樣。需要「在封面上」的 Canvas，而不是全螢幕。</string>
     <string name="canvas_edge_cover_keywords">canvas 鋪滿邊緣 橫幅 頂部 循環 封面 螢幕邊緣</string>
+    <string name="output_as">輸出裝置顯示為</string>
+    <string name="output_as_icon">圖示</string>
+    <string name="output_as_info">播放器下方：顯示正在播放音樂的裝置名稱，或只顯示一個小圖示（耳機、喇叭、汽車、電視或手機）。Android 不會說明藍牙裝置是什麼，因此 Prism 依名稱判斷。TalkBack 仍會讀出名稱。</string>
+    <string name="output_as_keywords">輸出裝置 圖示 名稱 藍牙 耳塞 耳機 喇叭 汽車</string>
 </resources>

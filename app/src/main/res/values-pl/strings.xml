@@ -6471,4 +6471,8 @@
     <string name="canvas_edge_cover">Canvas od krawędzi do krawędzi</string>
     <string name="canvas_edge_cover_info">Odtwarza pętlę od krawędzi do krawędzi u góry odtwarzacza, tak jak przy opcji „Od krawędzi do krawędzi u góry”, a sama okładka zostaje taka, jaka jest. Wymaga Canvas na okładce, nie pełnego ekranu.</string>
     <string name="canvas_edge_cover_keywords">canvas od krawędzi do krawędzi baner góra pętla okładka krawędzie ekranu</string>
+    <string name="output_as">Wyjście pokazuj jako</string>
+    <string name="output_as_icon">Ikona</string>
+    <string name="output_as_info">Pod odtwarzaczem: nazwa urządzenia, na którym gra muzyka, albo tylko jego mała ikona (słuchawki, głośnik, samochód, TV lub telefon). Android nie mówi, czym jest urządzenie Bluetooth, więc Prism kieruje się jego nazwą. TalkBack nadal odczytuje nazwę.</string>
+    <string name="output_as_keywords">urządzenie wyjściowe ikona nazwa Bluetooth słuchawki głośnik samochód</string>
 </resources>

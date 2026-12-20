@@ -6471,4 +6471,8 @@
     <string name="canvas_edge_cover">Canvas od okraje k okraji</string>
     <string name="canvas_edge_cover_info">Přehraje smyčku od okraje k okraji nahoře v přehrávači, stejně jako u volby Od okraje k okraji nahoře, zatímco samotný obal zůstane, jak je. Vyžaduje Canvas na obalu, ne na celou obrazovku.</string>
     <string name="canvas_edge_cover_keywords">canvas od okraje k okraji banner nahoře smyčka obal okraje obrazovky</string>
+    <string name="output_as">Výstup zobrazovat jako</string>
+    <string name="output_as_icon">Ikona</string>
+    <string name="output_as_info">Pod přehrávačem: název zařízení, na kterém hudba hraje, nebo jen jeho malá ikona (sluchátka, reproduktor, auto, TV nebo telefon). Android neříká, co je zařízení Bluetooth zač, takže se Prism řídí jeho názvem. TalkBack název čte dál.</string>
+    <string name="output_as_keywords">výstupní zařízení ikona název Bluetooth sluchátka reproduktor auto</string>
 </resources>

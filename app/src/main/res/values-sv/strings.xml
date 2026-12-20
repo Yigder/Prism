@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas kant till kant</string>
     <string name="canvas_edge_cover_info">Spelar loopen kant till kant överst i spelaren, som med ”Kant till kant överst”, medan själva omslaget är kvar som det är. Kräver Canvas på omslaget, inte helskärm.</string>
     <string name="canvas_edge_cover_keywords">canvas kant till kant banner överst loop omslag skärmkanter</string>
+    <string name="output_as">Visa uppspelningsenheten som</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">Under spelaren: namnet på det musiken spelas på, eller bara en liten ikon för det (hörlurar, högtalare, bil, TV eller telefon). Android säger inte vad en Bluetooth-enhet är, så Prism går efter namnet. TalkBack läser fortfarande upp namnet.</string>
+    <string name="output_as_keywords">uppspelningsenhet ikon namn Bluetooth öronsnäckor hörlurar högtalare bil</string>
 </resources>

@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">Canvas hingga ke tepi</string>
     <string name="canvas_edge_cover_info">Memainkan gelung hingga ke tepi skrin di bahagian atas pemain, seperti «Hingga ke tepi di atas», manakala muka depan kekal seperti biasa. Memerlukan Canvas pada muka depan, bukan skrin penuh.</string>
     <string name="canvas_edge_cover_keywords">canvas hingga ke tepi sepanduk atas gelung muka depan tepi skrin</string>
+    <string name="output_as">Tunjukkan output sebagai</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">Di bawah pemain: nama peranti yang memainkan muzik, atau hanya ikon kecilnya (fon kepala, pembesar suara, kereta, TV atau telefon). Android tidak memberitahu jenis sesebuah peranti Bluetooth, jadi Prism meneka daripada namanya. TalkBack masih membacakan nama itu.</string>
+    <string name="output_as_keywords">peranti output ikon nama Bluetooth fon telinga fon kepala pembesar suara kereta</string>
 </resources>

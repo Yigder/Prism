@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas van rand tot rand</string>
     <string name="canvas_edge_cover_info">Speelt de loop van rand tot rand bovenaan de speler af, zoals bij „Van rand tot rand bovenaan”, terwijl de hoes zelf blijft zoals hij is. Vereist Canvas op de hoes, niet beeldvullend.</string>
     <string name="canvas_edge_cover_keywords">canvas rand tot rand banner boven loop hoes schermranden</string>
+    <string name="output_as">Uitvoer tonen als</string>
+    <string name="output_as_icon">Pictogram</string>
+    <string name="output_as_info">Onder de speler: de naam van waar de muziek op speelt, of alleen een klein pictogram ervan (koptelefoon, speaker, auto, tv of telefoon). Android zegt niet wat een Bluetooth-apparaat is, dus Prism gaat op de naam af. TalkBack leest de naam nog steeds voor.</string>
+    <string name="output_as_keywords">uitvoerapparaat pictogram naam Bluetooth oordopjes koptelefoon speaker auto</string>
 </resources>

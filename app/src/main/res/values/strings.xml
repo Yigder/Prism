@@ -6367,4 +6367,8 @@
     <string name="canvas_edge_cover_keywords">canvas edge to edge banner top loop cover reach screen edges</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
+    <string name="output_as">Show the output as</string>
+    <string name="output_as_icon">Icon</string>
+    <string name="output_as_info">Under the player: the name of what the music plays on, or only a small icon for it (headphones, speaker, car, TV or phone). Android doesn\'t say what a Bluetooth device is, so Prism goes by its name. TalkBack still reads the name.</string>
+    <string name="output_as_keywords">output device icon name Bluetooth earbuds headphones speaker car</string>
 </resources>

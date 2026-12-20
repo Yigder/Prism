@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas تا لبه‌ها</string>
     <string name="canvas_edge_cover_info">حلقهٔ تصویر را در بالای پخش‌کننده تا لبه‌های صفحه نشان می‌دهد، مثل «تا لبه‌ها در بالا»، و خود جلد همان‌طور که هست می‌ماند. به Canvas روی جلد نیاز دارد، نه تمام‌صفحه.</string>
     <string name="canvas_edge_cover_keywords">canvas تا لبه بنر بالا حلقه جلد لبه صفحه</string>
+    <string name="output_as">نمایش خروجی به صورت</string>
+    <string name="output_as_icon">نماد</string>
+    <string name="output_as_info">زیر پخش‌کننده: نام دستگاهی که موسیقی روی آن پخش می‌شود، یا فقط نماد کوچک آن (هدفون، بلندگو، خودرو، تلویزیون یا گوشی). Android نمی‌گوید یک دستگاه Bluetooth چیست، پس Prism از روی نامش تشخیص می‌دهد. TalkBack همچنان نام را می‌خواند.</string>
+    <string name="output_as_keywords">دستگاه خروجی نماد نام Bluetooth ایرباد هدفون بلندگو خودرو</string>
 </resources>

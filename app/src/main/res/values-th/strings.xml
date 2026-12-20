@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">Canvas เต็มขอบ</string>
     <string name="canvas_edge_cover_info">เล่นลูปเต็มขอบจอที่ด้านบนของเครื่องเล่น เหมือนตัวเลือก “เต็มขอบด้านบน” ส่วนตัวปกยังเหมือนเดิม ต้องใช้ Canvas บนปก ไม่ใช่เต็มหน้าจอ</string>
     <string name="canvas_edge_cover_keywords">canvas เต็มขอบ แบนเนอร์ ด้านบน ลูป ปก ขอบจอ</string>
+    <string name="output_as">แสดงอุปกรณ์เอาต์พุตเป็น</string>
+    <string name="output_as_icon">ไอคอน</string>
+    <string name="output_as_info">ใต้เครื่องเล่น: ชื่ออุปกรณ์ที่กำลังเล่นเพลง หรือเฉพาะไอคอนเล็กๆ ของอุปกรณ์นั้น (หูฟัง ลำโพง รถ ทีวี หรือโทรศัพท์) Android ไม่บอกว่าอุปกรณ์ Bluetooth เป็นอะไร Prism จึงดูจากชื่อ TalkBack ยังอ่านชื่อเหมือนเดิม</string>
+    <string name="output_as_keywords">อุปกรณ์เอาต์พุต ไอคอน ชื่อ Bluetooth หูฟัง ลำโพง รถ</string>
 </resources>

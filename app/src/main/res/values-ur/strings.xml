@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">کناروں تک Canvas</string>
     <string name="canvas_edge_cover_info">لوپ کو پلیئر کے اوپر اسکرین کے کناروں تک چلاتا ہے، جیسے «اوپر کناروں تک» میں ہوتا ہے، جبکہ کور خود جیسا ہے ویسا ہی رہتا ہے۔ کور پر Canvas درکار ہے، فل اسکرین نہیں۔</string>
     <string name="canvas_edge_cover_keywords">کینوس کناروں تک بینر اوپر لوپ کور اسکرین کے کنارے</string>
+    <string name="output_as">آؤٹ پٹ ایسے دکھائیں</string>
+    <string name="output_as_icon">آئیکن</string>
+    <string name="output_as_info">پلیئر کے نیچے: جس پر موسیقی چل رہی ہے اس کا نام، یا صرف اس کا چھوٹا سا آئیکن (ہیڈ فون، اسپیکر، کار، TV یا فون)۔ Android نہیں بتاتا کہ کوئی Bluetooth ڈیوائس کیا ہے، اس لیے Prism اس کے نام سے اندازہ لگاتا ہے۔ TalkBack نام پھر بھی پڑھتا ہے۔</string>
+    <string name="output_as_keywords">آؤٹ پٹ ڈیوائس آئیکن نام Bluetooth ایئربڈز ہیڈ فون اسپیکر کار</string>
 </resources>

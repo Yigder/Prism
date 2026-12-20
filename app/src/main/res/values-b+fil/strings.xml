@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas hanggang gilid</string>
     <string name="canvas_edge_cover_info">Pinapatugtog ang loop hanggang sa gilid ng screen sa itaas ng player, gaya ng Hanggang gilid sa itaas, habang nananatili ang mismong cover. Kailangan ang Canvas sa cover, hindi Buong screen.</string>
     <string name="canvas_edge_cover_keywords">canvas hanggang gilid banner itaas loop cover gilid ng screen</string>
+    <string name="output_as">Ipakita ang output bilang</string>
+    <string name="output_as_icon">Icon</string>
+    <string name="output_as_info">Sa ilalim ng player: ang pangalan ng pinagpapatugtugan ng musika, o maliit na icon lang para rito (headphones, speaker, kotse, TV o phone). Hindi sinasabi ng Android kung ano ang isang Bluetooth device, kaya sa pangalan nito bumabatay ang Prism. Binabasa pa rin ng TalkBack ang pangalan.</string>
+    <string name="output_as_keywords">output device icon pangalan Bluetooth earbuds headphones speaker kotse</string>
 </resources>

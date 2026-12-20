@@ -6380,4 +6380,8 @@
     <string name="canvas_edge_cover">Canvas מקצה לקצה</string>
     <string name="canvas_edge_cover_info">מנגן את הלולאה מקצה לקצה בראש הנגן, כמו ב«מקצה לקצה למעלה», בעוד שהעטיפה עצמה נשארת כפי שהיא. דורש Canvas על העטיפה, לא מסך מלא.</string>
     <string name="canvas_edge_cover_keywords">קנבס מקצה לקצה באנר למעלה לולאה עטיפה קצוות המסך</string>
+    <string name="output_as">הצגת הפלט בתור</string>
+    <string name="output_as_icon">סמל</string>
+    <string name="output_as_info">מתחת לנגן: שם המכשיר שעליו המוזיקה מתנגנת, או רק סמל קטן שלו (אוזניות, רמקול, רכב, טלוויזיה או טלפון). Android לא אומר מה סוג מכשיר Bluetooth, ולכן Prism מסתמך על שמו. TalkBack עדיין מקריא את השם.</string>
+    <string name="output_as_keywords">מכשיר פלט סמל שם Bluetooth אוזניות רמקול רכב</string>
 </resources>

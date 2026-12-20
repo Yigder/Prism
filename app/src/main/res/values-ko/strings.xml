@@ -6198,4 +6198,8 @@
     <string name="canvas_edge_cover">가장자리까지 Canvas</string>
     <string name="canvas_edge_cover_info">플레이어 맨 위에서 루프를 화면 가장자리까지 재생합니다. \'위쪽 가장자리까지\'와 같은 모습이며 커버 자체는 그대로입니다. 전체 화면이 아니라 커버 위 Canvas가 필요합니다.</string>
     <string name="canvas_edge_cover_keywords">canvas 가장자리까지 배너 위쪽 루프 커버 화면 가장자리</string>
+    <string name="output_as">출력 기기 표시 방식</string>
+    <string name="output_as_icon">아이콘</string>
+    <string name="output_as_info">플레이어 아래에 음악이 재생되는 기기의 이름을 보여주거나, 작은 아이콘(헤드폰, 스피커, 차, TV, 휴대전화)만 보여줘요. Android는 Bluetooth 기기의 종류를 알려주지 않아서 Prism은 이름으로 판단해요. TalkBack은 계속 이름을 읽어요.</string>
+    <string name="output_as_keywords">출력 기기 아이콘 이름 Bluetooth 이어버드 헤드폰 스피커 차</string>
 </resources>

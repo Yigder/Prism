@@ -6289,4 +6289,8 @@
     <string name="canvas_edge_cover">Canvas szélről szélre</string>
     <string name="canvas_edge_cover_info">A hurkot a lejátszó tetején szélről szélre játssza le, ahogy a „Szélről szélre fent” esetén, miközben maga a borító olyan marad, amilyen. A borítón lévő Canvas kell hozzá, nem teljes képernyő.</string>
     <string name="canvas_edge_cover_keywords">canvas szélről szélre szalag fent hurok borító képernyőszélek</string>
+    <string name="output_as">A kimenet megjelenítése</string>
+    <string name="output_as_icon">Ikon</string>
+    <string name="output_as_info">A lejátszó alatt: annak az eszköznek a neve, amelyen a zene szól, vagy csak egy kis ikonja (fejhallgató, hangszóró, autó, TV vagy telefon). Az Android nem mondja meg, mi egy Bluetooth-eszköz, ezért a Prism a neve alapján dönt. A TalkBack továbbra is felolvassa a nevet.</string>
+    <string name="output_as_keywords">kimeneti eszköz ikon név Bluetooth fülhallgató fejhallgató hangszóró autó</string>
 </resources>
