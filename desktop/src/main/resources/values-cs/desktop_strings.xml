@@ -473,4 +473,5 @@
     <string name="d_sync_waiting">Čeká se na telefon. Pokud se brzy nesynchronizuje, naskenujte QR kód znovu.</string>
     <string name="d_sync_mark_failed">Přihlášeno na %1$s, ale párování pro synchronizaci se nepodařilo uložit. Naskenujte jeho QR kód znovu.</string>
     <string name="d_sync_firewall">Windows se může zeptat, zda Prism smí používat vaši síť. Zvolte Povolit. Vaše domácí Wi-Fi by měla být v nastavení Windows nastavena jako Soukromá síť.</string>
+    <string name="d_override_offline_mode_info">Zastaví všechny požadavky na internet, takže Prism používá jen hudbu, texty a obaly uložené v tomto počítači. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
 </resources>

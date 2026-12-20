@@ -68,6 +68,7 @@ object LookKinds {
     /** The class A settings kept on each device (see [SYNCED]). */
     val PER_DEVICE: Set<String> = setOf(
         "performance_mode", "app_volume", "audio_diagnostics", "eq", "offline_gb", "sing_cache_mb", "smart_downloads", "download_likes",
+        "offline_mode", "download_quality",
         "web_remote", "handoff_available", "queue_locked", "lossless_local", "own_lossy_files", "history_paused_until",
         // The switch itself: each device's own choice.
         "sync_look_settings",

@@ -200,6 +200,8 @@ fun main(args: Array<String>) {
     WindowsRegistration.registerIfInstalled()
     // A restore picked last time (Settings → Backup & about) goes in place first, before anything opens its files.
     val restored = desktop.data.backup.PendingRestore.apply(dataDir)
+    // Read Offline mode synchronously before any HTTP client, database, or background worker is constructed.
+    desktop.data.DesktopSettings.initOfflineMode(dataDir)
     // The database (%LOCALAPPDATA%\Prism\prism.db): opened once here, closed at exit. Without it (a file from a newer
     // Prism, a broken file) Prism still plays, keeping nothing.
     val opened = runCatching { desktop.data.DesktopDatabase.open() }
@@ -319,6 +321,7 @@ fun main(args: Array<String>) {
                     readPlaylist = { id -> var all = true; ytm.playlistAll(id) { all = false }.songs to all },
                     radio = { song -> ytm.next(song.id, "RDAMVM${song.id}").songs },
                     likedIds = { libraryActions.likedIds.value },
+                    onOfflineOn = { podcasts.cancelInternetCalls() },
                 ).also { o ->
                     o.likedSongs = { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
                     likeDownloads.set(o.downloads)

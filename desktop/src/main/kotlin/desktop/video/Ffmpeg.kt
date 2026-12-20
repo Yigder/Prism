@@ -81,10 +81,23 @@ object FfmpegInputs {
     private const val WEB = "https,http,tls,tcp,crypto"
     private val drivePath = Regex("""^[A-Za-z]:[\\/].*""")
 
-    /** True for a web link, false for a plain file path; throws for anything else. */
+    /** True when [url] is an http(s) link whose host is not on the home network. */
+    fun isInternetUrl(url: String): Boolean {
+        val lower = url.trimStart().lowercase()
+        if (!lower.startsWith("https://") && !lower.startsWith("http://")) return false
+        val host = runCatching { java.net.URI(url.trim()).host }.getOrNull().orEmpty()
+        return !com.prism.music.data.OfflineMode.isHomeHost(host)
+    }
+
+    /** True for a web link, false for a plain file path; throws for anything else or an internet URL while Offline mode is on. */
     fun check(url: String): Boolean {
         val lower = url.trimStart().lowercase()
-        if (lower.startsWith("https://") || lower.startsWith("http://")) return true
+        if (lower.startsWith("https://") || lower.startsWith("http://")) {
+            if (com.prism.music.data.OfflineMode.active && isInternetUrl(url)) {
+                throw com.prism.music.data.OfflineModeException()
+            }
+            return true
+        }
         val plainPath = drivePath.matches(url) || (!url.contains(':') && !url.startsWith("\\\\") && !url.startsWith("//"))
         if (!plainPath) throw java.io.IOException("not a link Prism opens: ${url.substringBefore(':')}:")
         return false

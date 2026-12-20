@@ -367,8 +367,8 @@ Downloads & data	download_likes	A		Download liked songs	Downloads; a sync downlo
 Downloads & data	smart_downloads	A		Smart Downloads	
 Downloads & data	offline_gb	A		Space for downloads and cache	
 Downloads & data	smart_downloads_cellular	C		Smart Downloads on mobile data	
-Downloads & data	offline_mode	D		Offline mode	1.9.1 (N3): to be wired on Windows
-Downloads & data	download_quality	D		Download quality	1.9.1 (N4): to be wired on Windows
+Downloads & data	offline_mode	A		Offline mode	1.9.1 (N3): wired on Windows
+Downloads & data	download_quality	A		Download quality	1.9.1 (N4): wired on Windows
 Downloads & data	local_sections	D		Local files sections	Local files
 Downloads & data	no_video_on_data	C		No video on mobile data	
 Downloads & data	local_skip_folders	D		Folders left out	Local files
