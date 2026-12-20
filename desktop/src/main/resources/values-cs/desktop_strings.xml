@@ -473,4 +473,7 @@
     <string name="d_sync_waiting">Čeká se na telefon. Pokud se brzy nesynchronizuje, naskenujte QR kód znovu.</string>
     <string name="d_sync_mark_failed">Přihlášeno na %1$s, ale párování pro synchronizaci se nepodařilo uložit. Naskenujte jeho QR kód znovu.</string>
     <string name="d_sync_firewall">Windows se může zeptat, zda Prism smí používat vaši síť. Zvolte Povolit. Vaše domácí Wi-Fi by měla být v nastavení Windows nastavena jako Soukromá síť.</string>
+    <string name="d_once_lastfm">Last.fm je tu připojeno jako %1$s, z %2$s</string>
+    <string name="d_once_settings">Nastavení zkopírovaná z %1$s: %2$d</string>
+    <string name="d_once_spotify">%1$s používá Spotify. Přihlásit se ke Spotify i tady?</string>
 </resources>

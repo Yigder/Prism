@@ -470,4 +470,7 @@
     <string name="d_sync_waiting">スマートフォンを待っています。すぐに同期されない場合は、QR コードをもう一度スキャンしてください。</string>
     <string name="d_sync_mark_failed">%1$s にログインしましたが、同期のペアリングを保存できませんでした。その QR コードをもう一度スキャンしてください。</string>
     <string name="d_sync_firewall">Prism がネットワークを使ってよいか Windows から確認されることがあります。「許可する」を選んでください。自宅の Wi-Fi は Windows の設定で「プライベート ネットワーク」にしておいてください。</string>
+    <string name="d_once_lastfm">ここではLast.fmに%1$sとして接続中（%2$sから）</string>
+    <string name="d_once_settings">%1$sからコピーした設定: %2$d</string>
+    <string name="d_once_spotify">%1$sはSpotifyを使っています。ここでもSpotifyにログインしますか？</string>
 </resources>

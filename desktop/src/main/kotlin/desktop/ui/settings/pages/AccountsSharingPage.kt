@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,8 +59,12 @@ object AccountsSharingPage : PageSpec {
         // Spotify with your own developer app (B6), in this page's place as Bring your history is.
         var spotifyOpen by remember { mutableStateOf(false) }
         val spotify = a.spotify
-        if (spotifyOpen && spotify != null) {
-            SpotifyPage(spotify, a.copy, desktop.services.DesktopServices::browse, onBack = { spotifyOpen = false })
+        // Opened from the card a paired phone's yes put up (desktop.ui.sync.OnceOverlay).
+        val fromPhone = spotify?.opened?.collectAsState()?.value
+        LaunchedEffect(fromPhone) { if (fromPhone != null) spotifyOpen = true }
+        DisposableEffect(spotify) { onDispose { spotify?.pageClosed() } }
+        if ((spotifyOpen || fromPhone != null) && spotify != null) {
+            SpotifyPage(spotify, a.copy, desktop.services.DesktopServices::browse, onBack = { spotifyOpen = false; spotify.pageClosed() })
             return
         }
         SettingsPageFrame(SettingsPage.ACCOUNTS_SHARING, ctx, keys) {

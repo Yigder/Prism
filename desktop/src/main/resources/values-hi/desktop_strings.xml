@@ -471,4 +471,7 @@
     <string name="d_sync_waiting">फ़ोन का इंतज़ार है। अगर जल्दी सिंक न हो, तो QR कोड फिर से स्कैन करें।</string>
     <string name="d_sync_mark_failed">%1$s पर साइन इन हो गया, लेकिन सिंक की जोड़ी सेव नहीं हो सकी। उसका QR कोड फिर से स्कैन करें।</string>
     <string name="d_sync_firewall">Windows पूछ सकता है कि क्या Prism आपके नेटवर्क का उपयोग कर सकता है। “अनुमति दें” चुनें। Windows सेटिंग्स में आपका घर का Wi-Fi “निजी नेटवर्क” पर सेट होना चाहिए।</string>
+    <string name="d_once_lastfm">Last.fm यहाँ %1$s के रूप में कनेक्ट है, %2$s से</string>
+    <string name="d_once_settings">%1$s से कॉपी की गई सेटिंग्स: %2$d</string>
+    <string name="d_once_spotify">%1$s Spotify इस्तेमाल करता है। यहाँ भी Spotify में साइन इन करें?</string>
 </resources>

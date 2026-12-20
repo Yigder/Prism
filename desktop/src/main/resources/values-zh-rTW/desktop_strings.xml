@@ -470,4 +470,7 @@
     <string name="d_sync_waiting">正在等待手機。如果沒有很快同步，請再次掃描 QR 圖碼。</string>
     <string name="d_sync_mark_failed">已在 %1$s 上登入，但無法儲存同步配對。請再次掃描它的 QR 圖碼。</string>
     <string name="d_sync_firewall">Windows 可能會詢問 Prism 能否使用你的網路。請選擇「允許」。你家裡的 Wi-Fi 應在 Windows 設定中設為「私人網路」。</string>
+    <string name="d_once_lastfm">Last.fm 已在此以 %1$s 的身分連結，來自 %2$s</string>
+    <string name="d_once_settings">從 %1$s 複製的設定：%2$d</string>
+    <string name="d_once_spotify">%1$s 使用 Spotify。也要在這裡登入 Spotify 嗎？</string>
 </resources>

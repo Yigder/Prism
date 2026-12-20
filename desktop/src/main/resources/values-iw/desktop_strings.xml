@@ -473,4 +473,7 @@
     <string name="d_sync_waiting">ממתינים לטלפון. אם הוא לא יסתנכרן בקרוב, יש לסרוק שוב את קוד ה-QR.</string>
     <string name="d_sync_mark_failed">בוצעה כניסה ב-%1$s, אבל לא ניתן היה לשמור את ההתאמה לסנכרון. יש לסרוק שוב את קוד ה-QR שלו.</string>
     <string name="d_sync_firewall">ייתכן ש-Windows ישאל אם Prism יכול להשתמש ברשת שלכם. בחרו באפשר. רשת ה-Wi-Fi בבית צריכה להיות מוגדרת כרשת פרטית בהגדרות Windows.</string>
+    <string name="d_once_lastfm">Last.fm מחובר כאן בתור %1$s, מ-%2$s</string>
+    <string name="d_once_settings">הגדרות שהועתקו מ-%1$s: %2$d</string>
+    <string name="d_once_spotify">%1$s משתמש ב-Spotify. להתחבר ל-Spotify גם כאן?</string>
 </resources>

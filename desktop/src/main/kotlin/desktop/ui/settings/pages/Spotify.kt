@@ -92,7 +92,7 @@ fun SpotifyPage(spotify: DesktopSpotify, copy: (String) -> Unit, openLink: (Stri
 
 @Composable
 private fun SetUp(spotify: DesktopSpotify, connection: DesktopSpotify.Connection, copy: (String) -> Unit, openLink: (String) -> Boolean) {
-    var clientId by remember { mutableStateOf(spotify.store.clientId) }
+    var clientId by remember { mutableStateOf(spotify.opened.value?.clientId ?: spotify.store.clientId) }
     val valid = SpotifyOAuth.validClientId(clientId)
     val reconnect = connection == DesktopSpotify.Connection.Revoked && !spotify.bySession
     Group(tr(R.string.spot_set_up), info = tr(R.string.spot_set_up_info) + "\n\n" + tr(R.string.d_spot_about)) {

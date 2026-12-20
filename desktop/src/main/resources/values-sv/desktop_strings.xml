@@ -471,4 +471,7 @@
     <string name="d_sync_waiting">Väntar på telefonen. Om den inte synkar snart, skanna QR-koden igen.</string>
     <string name="d_sync_mark_failed">Inloggad på %1$s, men synkparkopplingen kunde inte sparas. Skanna dess QR-kod igen.</string>
     <string name="d_sync_firewall">Windows kan fråga om Prism får använda ditt nätverk. Välj Tillåt. Ditt wifi hemma bör vara inställt på Privat i Windows-inställningarna.</string>
+    <string name="d_once_lastfm">Last.fm är anslutet här som %1$s, från %2$s</string>
+    <string name="d_once_settings">Inställningar kopierade från %1$s: %2$d</string>
+    <string name="d_once_spotify">%1$s använder Spotify. Logga in på Spotify här också?</string>
 </resources>
