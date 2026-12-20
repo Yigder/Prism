@@ -6653,4 +6653,16 @@
     <string name="canvas_edge_cover">لوحة Canvas حتى الحواف</string>
     <string name="canvas_edge_cover_info">تعرض المقطع المتكرر حتى حافتي الشاشة في أعلى المشغّل، كما يحدث مع «حتى الحواف في الأعلى»، بينما يبقى الغلاف نفسه كما هو. يتطلب Canvas على الغلاف وليس ملء الشاشة.</string>
     <string name="canvas_edge_cover_keywords">كانفاس حتى الحواف لافتة أعلى مقطع غلاف حواف الشاشة</string>
+    <string name="live_view">عرض ما يعمل على جهازك الآخر</string>
+    <string name="live_view_info">أثناء تشغيل الموسيقى على جهاز قرنته للمزامنة، يعرض المشغّل المصغّر هنا تلك الأغنية. يمكنك التحكم بها من هنا، أو اضغط «التشغيل هنا» لمتابعة الاستماع على هذا الهاتف. يعمل هذا عندما يكون الجهازان على شبكة Wi-Fi نفسها وPrism مفتوح، ويجب تفعيله في كليهما. لا يُرسَل أي شيء وهو متوقف.</string>
+    <string name="live_view_keywords">تشغيل على الجهاز الآخر كمبيوتر تحكم عن بعد المشغل المصغر مباشر التشغيل هنا متابعة</string>
+    <string name="live_playing_too">التشغيل جارٍ على %1$s أيضًا</string>
+    <string name="live_play_here">التشغيل هنا</string>
+    <string name="live_moving">جارٍ نقل الموسيقى إلى هنا</string>
+    <string name="live_up_next">قائمة الانتظار على %1$s</string>
+    <string name="live_nothing_next">لا شيء بعد هذه الأغنية</string>
+    <string name="live_no_answer">لا يوجد رد من %1$s</string>
+    <string name="live_stays">هذا الملف موجود على %1$s فقط، لذا لا يمكن تشغيله هنا</string>
+    <string name="live_busy">الموسيقى قيد النقل بالفعل. حاول مجددًا بعد لحظة.</string>
+    <string name="live_not_now">هذا غير ممكن الآن</string>
 </resources>

@@ -6198,4 +6198,16 @@
     <string name="canvas_edge_cover">Canvas 鋪滿邊緣</string>
     <string name="canvas_edge_cover_info">在播放器頂部把循環畫面鋪滿螢幕邊緣，就像「頂部鋪滿邊緣」那樣，封面本身維持原樣。需要「在封面上」的 Canvas，而不是全螢幕。</string>
     <string name="canvas_edge_cover_keywords">canvas 鋪滿邊緣 橫幅 頂部 循環 封面 螢幕邊緣</string>
+    <string name="live_view">顯示另一台裝置正在播放的內容</string>
+    <string name="live_view_info">當音樂在你為同步而配對的裝置上播放時，這裡的迷你播放器會顯示那首歌。你可以在這裡控制它，或點一下「在這裡播放」，在這部手機上接著聽。兩台裝置連到同一個 Wi-Fi 且都開啟 Prism 時才有效，兩邊都需開啟此項。關閉時不會傳送任何內容。</string>
+    <string name="live_view_keywords">另一台裝置 正在播放 電腦 控制 遙控 迷你播放器 即時 在這裡播放 繼續</string>
+    <string name="live_playing_too">%1$s 上也在播放</string>
+    <string name="live_play_here">在這裡播放</string>
+    <string name="live_moving">正在把音樂移到這裡</string>
+    <string name="live_up_next">%1$s 上的接下來播放</string>
+    <string name="live_nothing_next">這首歌之後沒有內容了</string>
+    <string name="live_no_answer">%1$s 沒有回應</string>
+    <string name="live_stays">這個檔案只在 %1$s 上，無法在這裡播放</string>
+    <string name="live_busy">音樂正在轉移中，請稍後再試。</string>
+    <string name="live_not_now">現在無法這樣做</string>
 </resources>

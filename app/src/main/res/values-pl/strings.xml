@@ -6471,4 +6471,16 @@
     <string name="canvas_edge_cover">Canvas od krawędzi do krawędzi</string>
     <string name="canvas_edge_cover_info">Odtwarza pętlę od krawędzi do krawędzi u góry odtwarzacza, tak jak przy opcji „Od krawędzi do krawędzi u góry”, a sama okładka zostaje taka, jaka jest. Wymaga Canvas na okładce, nie pełnego ekranu.</string>
     <string name="canvas_edge_cover_keywords">canvas od krawędzi do krawędzi baner góra pętla okładka krawędzie ekranu</string>
+    <string name="live_view">Pokazuj, co gra na drugim urządzeniu</string>
+    <string name="live_view_info">Gdy muzyka gra na urządzeniu sparowanym do synchronizacji, miniodtwarzacz tutaj pokazuje ten utwór. Możesz nim stąd sterować albo dotknąć „Odtwarzaj tutaj”, aby słuchać dalej na tym telefonie. Działa to, gdy oba urządzenia są w tej samej sieci Wi-Fi i mają otwarty Prism, a opcja musi być włączona na obu. Gdy jest wyłączona, nic nie jest wysyłane.</string>
+    <string name="live_view_keywords">gra na drugim urządzeniu komputer sterowanie pilot zdalne miniodtwarzacz na żywo odtwarzaj tutaj kontynuuj</string>
+    <string name="live_playing_too">Gra też na: %1$s</string>
+    <string name="live_play_here">Odtwarzaj tutaj</string>
+    <string name="live_moving">Przenoszę muzykę tutaj</string>
+    <string name="live_up_next">Następne na: %1$s</string>
+    <string name="live_nothing_next">Po tym utworze nie ma nic więcej</string>
+    <string name="live_no_answer">%1$s nie odpowiada</string>
+    <string name="live_stays">Ten plik jest tylko na urządzeniu %1$s, więc nie można go tu odtworzyć</string>
+    <string name="live_busy">Muzyka jest już przenoszona. Spróbuj ponownie za chwilę.</string>
+    <string name="live_not_now">Teraz nie da się tego zrobić</string>
 </resources>

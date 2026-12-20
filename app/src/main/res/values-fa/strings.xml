@@ -6289,4 +6289,16 @@
     <string name="canvas_edge_cover">Canvas تا لبه‌ها</string>
     <string name="canvas_edge_cover_info">حلقهٔ تصویر را در بالای پخش‌کننده تا لبه‌های صفحه نشان می‌دهد، مثل «تا لبه‌ها در بالا»، و خود جلد همان‌طور که هست می‌ماند. به Canvas روی جلد نیاز دارد، نه تمام‌صفحه.</string>
     <string name="canvas_edge_cover_keywords">canvas تا لبه بنر بالا حلقه جلد لبه صفحه</string>
+    <string name="live_view">نمایش آنچه روی دستگاه دیگرتان پخش می‌شود</string>
+    <string name="live_view_info">وقتی موسیقی روی دستگاهی پخش می‌شود که برای همگام‌سازی جفت کرده‌اید، پخش‌کننده کوچک اینجا همان آهنگ را نشان می‌دهد. می‌توانید از اینجا کنترلش کنید، یا برای ادامهٔ گوش دادن روی این گوشی «اینجا پخش شود» را بزنید. تا وقتی هر دو دستگاه روی یک Wi-Fi باشند و Prism باز باشد کار می‌کند، و باید در هر دو روشن باشد. تا وقتی خاموش است چیزی فرستاده نمی‌شود.</string>
+    <string name="live_view_keywords">در حال پخش دستگاه دیگر رایانه کامپیوتر کنترل از راه دور پخش‌کننده کوچک زنده اینجا پخش شود ادامه</string>
+    <string name="live_playing_too">روی %1$s هم پخش می‌شود</string>
+    <string name="live_play_here">اینجا پخش شود</string>
+    <string name="live_moving">در حال آوردن موسیقی به اینجا</string>
+    <string name="live_up_next">بعدی‌ها روی %1$s</string>
+    <string name="live_nothing_next">پس از این آهنگ چیزی نیست</string>
+    <string name="live_no_answer">%1$s پاسخ نمی‌دهد</string>
+    <string name="live_stays">این فایل فقط روی %1$s است، پس اینجا پخش نمی‌شود</string>
+    <string name="live_busy">موسیقی همین حالا در حال انتقال است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="live_not_now">الان این کار شدنی نیست</string>
 </resources>

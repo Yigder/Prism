@@ -6380,4 +6380,16 @@
     <string name="canvas_edge_cover">Canvas מקצה לקצה</string>
     <string name="canvas_edge_cover_info">מנגן את הלולאה מקצה לקצה בראש הנגן, כמו ב«מקצה לקצה למעלה», בעוד שהעטיפה עצמה נשארת כפי שהיא. דורש Canvas על העטיפה, לא מסך מלא.</string>
     <string name="canvas_edge_cover_keywords">קנבס מקצה לקצה באנר למעלה לולאה עטיפה קצוות המסך</string>
+    <string name="live_view">הצגת מה שמתנגן במכשיר האחר</string>
+    <string name="live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, המיני-נגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או להקיש על «השמעה כאן» כדי להמשיך להאזין בטלפון הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
+    <string name="live_view_keywords">מתנגן במכשיר אחר מחשב שליטה שלט מרחוק מיני-נגן חי השמעה כאן המשך</string>
+    <string name="live_playing_too">מתנגן גם ב-%1$s</string>
+    <string name="live_play_here">השמעה כאן</string>
+    <string name="live_moving">המוזיקה עוברת לכאן</string>
+    <string name="live_up_next">הבא בתור ב-%1$s</string>
+    <string name="live_nothing_next">אין כלום אחרי השיר הזה</string>
+    <string name="live_no_answer">אין תגובה מ-%1$s</string>
+    <string name="live_stays">הקובץ הזה נמצא רק ב-%1$s, ולכן אי אפשר להשמיע אותו כאן</string>
+    <string name="live_busy">המוזיקה כבר בהעברה. נסו שוב בעוד רגע.</string>
+    <string name="live_not_now">זה לא אפשרי כרגע</string>
 </resources>

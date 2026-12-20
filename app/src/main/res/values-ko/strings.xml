@@ -6198,4 +6198,16 @@
     <string name="canvas_edge_cover">가장자리까지 Canvas</string>
     <string name="canvas_edge_cover_info">플레이어 맨 위에서 루프를 화면 가장자리까지 재생합니다. \'위쪽 가장자리까지\'와 같은 모습이며 커버 자체는 그대로입니다. 전체 화면이 아니라 커버 위 Canvas가 필요합니다.</string>
     <string name="canvas_edge_cover_keywords">canvas 가장자리까지 배너 위쪽 루프 커버 화면 가장자리</string>
+    <string name="live_view">다른 기기에서 재생 중인 곡 표시</string>
+    <string name="live_view_info">동기화용으로 페어링한 기기에서 음악이 재생되는 동안 이곳의 미니 플레이어에 그 곡이 표시돼요. 여기서 조작하거나 \'여기서 재생\'을 눌러 이 휴대폰에서 이어 들을 수 있어요. 두 기기가 같은 Wi-Fi에 있고 Prism이 열려 있을 때 작동하며, 양쪽 모두에서 켜야 해요. 꺼져 있으면 아무것도 전송되지 않아요.</string>
+    <string name="live_view_keywords">다른 기기 재생 중 컴퓨터 PC 제어 리모컨 미니 플레이어 실시간 여기서 재생 이어듣기</string>
+    <string name="live_playing_too">%1$s에서도 재생 중</string>
+    <string name="live_play_here">여기서 재생</string>
+    <string name="live_moving">음악을 이리로 옮기는 중</string>
+    <string name="live_up_next">%1$s의 다음 트랙</string>
+    <string name="live_nothing_next">이 곡 다음에는 아무것도 없어요</string>
+    <string name="live_no_answer">%1$s의 응답이 없어요</string>
+    <string name="live_stays">이 파일은 %1$s에만 있어서 여기서 재생할 수 없어요</string>
+    <string name="live_busy">음악을 이미 옮기고 있어요. 잠시 후 다시 시도하세요.</string>
+    <string name="live_not_now">지금은 할 수 없어요</string>
 </resources>

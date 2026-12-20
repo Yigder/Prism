@@ -6380,4 +6380,16 @@
     <string name="canvas_edge_cover">Canvas bord à bord</string>
     <string name="canvas_edge_cover_info">Joue la boucle d’un bord à l’autre en haut du lecteur, comme avec « Bord à bord en haut », tandis que la pochette reste telle quelle. Demande Canvas sur la pochette, pas en plein écran.</string>
     <string name="canvas_edge_cover_keywords">canvas bord à bord bandeau haut boucle pochette bords de l’écran</string>
+    <string name="live_view">Afficher ce que lit votre autre appareil</string>
+    <string name="live_view_info">Quand de la musique joue sur un appareil associé pour la synchronisation, le mini-lecteur affiche ici ce titre. Vous pouvez le contrôler d’ici, ou toucher « Lire ici » pour continuer l’écoute sur ce téléphone. Cela fonctionne tant que les deux appareils sont sur le même Wi-Fi avec Prism ouvert, et l’option doit être activée sur les deux. Rien n’est envoyé tant qu’elle est désactivée.</string>
+    <string name="live_view_keywords">lecture autre appareil ordinateur pc contrôler télécommande mini-lecteur direct lire ici continuer</string>
+    <string name="live_playing_too">Lecture aussi sur %1$s</string>
+    <string name="live_play_here">Lire ici</string>
+    <string name="live_moving">Transfert de la musique ici</string>
+    <string name="live_up_next">À suivre sur %1$s</string>
+    <string name="live_nothing_next">Rien après ce titre</string>
+    <string name="live_no_answer">%1$s ne répond pas</string>
+    <string name="live_stays">Ce fichier est seulement sur %1$s, il ne peut donc pas être lu ici</string>
+    <string name="live_busy">La musique est déjà en cours de transfert. Réessayez dans un instant.</string>
+    <string name="live_not_now">Ce n’est pas possible pour l’instant</string>
 </resources>

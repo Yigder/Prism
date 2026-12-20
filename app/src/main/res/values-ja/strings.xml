@@ -6198,4 +6198,16 @@
     <string name="canvas_edge_cover">端まで広げるCanvas</string>
     <string name="canvas_edge_cover_info">プレーヤーの上部でループを画面の端まで再生します。「上部で端まで」と同じ見た目で、カバー自体はそのままです。全画面ではなく、カバー上のCanvasが必要です。</string>
     <string name="canvas_edge_cover_keywords">canvas 端まで バナー 上部 ループ カバー 画面の端</string>
+    <string name="live_view">もう一方のデバイスの再生内容を表示</string>
+    <string name="live_view_info">同期用にペアリングしたデバイスで音楽を再生している間、このスマホのミニプレーヤーにその曲が表示されます。ここから操作したり、「ここで再生」をタップしてこのスマホで続きを聴いたりできます。両方のデバイスが同じ Wi-Fi にあり、Prism を開いているときに使えます。両方でオンにしてください。オフの間は何も送信されません。</string>
+    <string name="live_view_keywords">他のデバイス 再生中 パソコン 操作 リモコン ミニプレーヤー ライブ ここで再生 続き</string>
+    <string name="live_playing_too">%1$s でも再生中</string>
+    <string name="live_play_here">ここで再生</string>
+    <string name="live_moving">音楽をこちらに移動中</string>
+    <string name="live_up_next">%1$s で次に再生</string>
+    <string name="live_nothing_next">この曲の後には何もありません</string>
+    <string name="live_no_answer">%1$s が応答していません</string>
+    <string name="live_stays">このファイルは %1$s にしかないため、ここでは再生できません</string>
+    <string name="live_busy">音楽はすでに移動中です。少し待ってからもう一度お試しください。</string>
+    <string name="live_not_now">今はその操作はできません</string>
 </resources>

@@ -6289,4 +6289,16 @@
     <string name="canvas_edge_cover">Canvas van rand tot rand</string>
     <string name="canvas_edge_cover_info">Speelt de loop van rand tot rand bovenaan de speler af, zoals bij „Van rand tot rand bovenaan”, terwijl de hoes zelf blijft zoals hij is. Vereist Canvas op de hoes, niet beeldvullend.</string>
     <string name="canvas_edge_cover_keywords">canvas rand tot rand banner boven loop hoes schermranden</string>
+    <string name="live_view">Tonen wat op je andere apparaat speelt</string>
+    <string name="live_view_info">Als er muziek speelt op een apparaat dat je hebt gekoppeld om te synchroniseren, toont de minispeler hier dat nummer. Je kunt het van hieruit bedienen, of tik op Hier afspelen om op deze telefoon verder te luisteren. Dit werkt als beide apparaten op dezelfde wifi zitten met Prism open, en het moet op allebei aanstaan. Zolang het uitstaat, wordt er niets verstuurd.</string>
+    <string name="live_view_keywords">speelt op ander apparaat computer pc bedienen afstandsbediening minispeler live hier afspelen verder luisteren</string>
+    <string name="live_playing_too">Speelt ook op %1$s</string>
+    <string name="live_play_here">Hier afspelen</string>
+    <string name="live_moving">Muziek wordt hierheen gehaald</string>
+    <string name="live_up_next">Hierna op %1$s</string>
+    <string name="live_nothing_next">Na dit nummer komt er niets meer</string>
+    <string name="live_no_answer">%1$s reageert niet</string>
+    <string name="live_stays">Dit bestand staat alleen op %1$s en kan hier dus niet worden afgespeeld</string>
+    <string name="live_busy">De muziek wordt al verplaatst. Probeer het zo nog eens.</string>
+    <string name="live_not_now">Dat kan nu even niet</string>
 </resources>
