@@ -1290,6 +1290,8 @@ class AppContainer(val app: Application) {
         id: String, whole: Boolean = false, cellular: Boolean = false,
         /** For Sing: waits while the player loads even the song itself, so the two never fetch it side by side. */
         forSing: Boolean = false,
+        /** The caller has waited for the playing song already ([waitForPlaying]). */
+        waited: Boolean = false,
         /** Handed the download as it starts (Sing stops it when it lets go of the song). */
         writer: ((androidx.media3.datasource.cache.CacheWriter) -> Unit)? = null,
     ) {
@@ -1298,7 +1300,7 @@ class AppContainer(val app: Application) {
         if (downloadCache.fullyCached(id, 0, C.LENGTH_UNSET.toLong())) return
         // Whole in the song cache too: it plays from there, with nothing to look up (#845).
         if (playerCache.fullyCached(songCacheKey(id), 0, C.LENGTH_UNSET.toLong())) return
-        yieldToPlaying(if (forSing) null else id)
+        if (!waited) yieldToPlaying(if (forSing) null else id)
         val s = runCatching { streams.resolve(id) }.getOrNull() ?: return // live streams and failures: nothing to save
         val metered = app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
         // On mobile data only when allowed (Settings → Load ahead on mobile data).
@@ -1340,10 +1342,20 @@ class AppContainer(val app: Application) {
         // Called as a song changes: the player's "loading" reaches this side a moment after the change itself.
         Thread.sleep(250)
         val until = android.os.SystemClock.elapsedRealtime() + YIELD_MS
-        while (player.buffering.value && (id == null || player.currentSong.value?.id != id) && android.os.SystemClock.elapsedRealtime() < until) {
-            Thread.sleep(150)
-        }
+        while (playingLoads(id) && android.os.SystemClock.elapsedRealtime() < until) Thread.sleep(150)
     }
+
+    /**
+     * [yieldToPlaying] without holding a thread, and over as soon as the job is cancelled (1.9.1): each skip waited on a
+     * thread of its own, so a run of quick skips on a slow connection took them all, and saving a setting waited too.
+     */
+    suspend fun waitForPlaying(id: String?) {
+        kotlinx.coroutines.delay(250)
+        val until = android.os.SystemClock.elapsedRealtime() + YIELD_MS
+        while (playingLoads(id) && android.os.SystemClock.elapsedRealtime() < until) kotlinx.coroutines.delay(150)
+    }
+
+    private fun playingLoads(id: String?): Boolean = player.buffering.value && (id == null || player.currentSong.value?.id != id)
 
     /**
      * Download cache → song cache → network, with prism:// URIs resolved lazily. Only a whole download is read from

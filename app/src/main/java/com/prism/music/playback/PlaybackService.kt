@@ -53,6 +53,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -2233,7 +2234,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         prefetched += videoId
         scope.launch(Dispatchers.IO) {
             // Not alongside the song's own start: it was one of the resolves slowing that down.
-            c.yieldToPlaying(null)
+            c.waitForPlaying(null)
             runCatching { c.streams.resolve(videoId, withVideo = true) }.onFailure { prefetched -= videoId }
             val metered = getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
             if (!watches || metered || videoId == song.id || c.videoSync.cached(song.id, videoId) != null) return@launch
@@ -2273,12 +2274,15 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     internal val isScanScheduled: Boolean get() = scanJob?.isActive == true
     /** Whole queued songs being loaded ahead (Settings → Load ahead; a newer queue replaces it). */
     private var preloadJob: kotlinx.coroutines.Job? = null
+    /** Getting the next song ready; a newer next song ends it, so songs skipped past aren't looked up. */
+    private var nextJob: kotlinx.coroutines.Job? = null
 
     /**
      * Resolves the next song's stream while this one plays (the slow part of starting a song), so
      * skipping ahead or moving on starts straight away. Downloaded songs don't need it.
      */
     private fun prefetchNext() {
+        // nextJob?.cancel()
         // 1.8.6 Canvas: the next two songs' loops, on Wi-Fi, once this one has played a few seconds (a newer queue cancels).
         // (One lined up as its video shows the video, not a canvas.)
         c.canvasAhead.ahead(upcoming(com.prism.music.data.canvas.CanvasAhead.AHEAD).mapNotNull { if (it.videoModeId == null) it.toSong() else null })
@@ -2298,7 +2302,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val ids = upcoming(preload.songs).map { it.mediaId }.filter { it.isNotBlank() && !c.downloads.isDownloaded(it) }
             preloadJob = scope.launch {
                 if (playing != null) untilUnderWay(playing, UNDER_WAY_MS)
-                for (id in ids) withContext(Dispatchers.IO) { c.warmUp(id, whole = true, cellular = c.settings.current.preloadCellular) }
+                for (id in ids) {
+                    c.waitForPlaying(id)
+                    withContext(Dispatchers.IO) { c.warmUp(id, whole = true, cellular = c.settings.current.preloadCellular, waited = true) }
+                }
             }
         }
         if (next.startsWith(Song.LOCAL_PREFIX) || next.startsWith(Song.RSS_PREFIX)) return
@@ -2310,8 +2317,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // took ~2 s to start. Each song is resolved once either way, only earlier.
         val afterNext = upcoming(2).getOrNull(1)?.mediaId
             ?.takeIf { it.isNotBlank() && !it.startsWith(Song.LOCAL_PREFIX) && !it.startsWith(Song.RSS_PREFIX) && !c.downloads.isDownloaded(it) }
-        scope.launch(Dispatchers.IO) {
-            c.warmUp(next, cellular = c.settings.current.preloadCellular)
+        nextJob = scope.launch(Dispatchers.IO) {
+            c.yieldToPlaying(next)
+            c.warmUp(next, cellular = c.settings.current.preloadCellular, waited = true)
+            ensureActive()
             // A song whole on the phone plays from there: no link is looked up for it (#845).
             afterNext?.takeIf { !c.availableOffline(it) }?.let { c.streams.prefetch(it) }
             // A live stream coming up is lined up as one, so it starts without a failed attempt first.
