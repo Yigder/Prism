@@ -8,8 +8,8 @@ import com.prism.music.data.model.Song
  * chance (the day's own draw) with what was heard lately resting.
  */
 internal object LibraryMixes {
-    /** A mix's songs: [key] is its genre or artist. */
-    class Drawn(val id: String, val key: String, val songs: List<Song>)
+    /** A mix's songs: [key] is its genre or artist, [from] what its artists are named from. */
+    class Drawn(val id: String, val key: String, val songs: List<Song>, val from: List<Song> = songs)
 
     class Listener(
         val day: String,
@@ -66,7 +66,9 @@ internal object LibraryMixes {
                 // The radio takes only a few songs of each artist at a time, so it's asked for the next ones until there's enough.
                 val near = ArrayList<Song>()
                 val asked = ArrayList(list)
-                while (near.size < MadeForYou.LONG_MIX) {
+                // (Each asking goes through the whole library, so there's an end to it.)
+                for (round in 1..ROUNDS) {
+                    if (near.size >= MadeForYou.LONG_MIX) break
                     val more = around(asked, MadeForYou.LONG_MIX)
                     if (more.isEmpty()) break
                     asked += more
@@ -79,7 +81,7 @@ internal object LibraryMixes {
 
         // What plays with no connection at all: downloads, songs kept whole in the cache, files on the phone.
         val ready = known.filter { l.offline(it.id) }.sortedByDescending { score[it.id] ?: 0.0 }
-        if (ready.size >= MIN_MIX) out += Drawn(YourMusic.OFFLINE_MIX, YourMusic.OFFLINE_MIX, longer(spread(draw(ready, YourMusic.OFFLINE_MIX)), ready, YourMusic.OFFLINE_MIX))
+        if (ready.size >= MIN_MIX) out += Drawn(YourMusic.OFFLINE_MIX, YourMusic.OFFLINE_MIX, longer(spread(draw(ready, YourMusic.OFFLINE_MIX)), ready, YourMusic.OFFLINE_MIX), from = ready)
         return out
     }
 
@@ -88,4 +90,5 @@ internal object LibraryMixes {
 
     const val MIN_MIX = 8
     const val SIZE = 40
+    private const val ROUNDS = 6
 }

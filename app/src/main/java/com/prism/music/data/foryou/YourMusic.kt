@@ -169,7 +169,7 @@ class YourMusic(private val c: AppContainer) {
             when {
                 d.id.startsWith("lib:genre:") -> Mix(d.id, tr(R.string.your_mix, com.prism.music.data.meta.Genres.word(d.key)), MadeForYou.namesLine(artists(list)), artists(list).take(4), color(d.key), s.at, list)
                 d.id.startsWith("lib:artist:") -> Mix(d.id, tr(R.string.mix_4, d.key), tr(R.string.with_2, MadeForYou.namesLine(artists(list).filterNot { it.equals(d.key, true) }.ifEmpty { listOf(d.key) })), listOf(d.key), color(d.key), s.at, list)
-                else -> Mix(d.id, tr(R.string.ready_offline), tr(R.string.a_mix_of_songs_already_on), artists(list).take(4), 0xFF37474F.toInt(), s.at, list)
+                else -> Mix(d.id, tr(R.string.ready_offline), tr(R.string.a_mix_of_songs_already_on), artists(d.from).take(4), 0xFF37474F.toInt(), s.at, list)
             }
         }
     }
