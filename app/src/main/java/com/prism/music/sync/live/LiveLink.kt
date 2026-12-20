@@ -175,7 +175,7 @@ class LiveLink(
     @Synchronized fun start() {
         if (running != null) return
         running = scope.launch(Dispatchers.IO) {
-            launch { local.playing.collect { settle(); if (it) playsAgain() } }
+            launch { local.playing.collect { here = it; settle(); if (it) playsAgain() } }
             launch {
                 node.seen.collect { id ->
                     if (id != null) return@collect peer(id).kick()
@@ -183,7 +183,7 @@ class LiveLink(
                     holds.values.forEach { it.complete(Unit) }
                     holds.clear()
                     peers.values.forEach { it.kick() }
-                    if (local.playing.value) playsAgain()
+                    if (here) playsAgain()
                 }
             }
             // One that isn't paired any more has nothing to be told here.
@@ -205,6 +205,13 @@ class LiveLink(
             }
         }
     }
+
+    /**
+     * Whether it plays here, as [start]'s collector was told: that's what everything here goes by, never by the flow's own
+     * value. Stopped and started again in a blink, the collector is told nothing, so whoever read "stopped" in between
+     * would never be put right (the other device's music shown as if none played here, or this one told idle for good).
+     */
+    @Volatile private var here = false
 
     /** [shown], without the moments a screen is turned round. */
     private val showing = MutableStateFlow(false)
@@ -362,7 +369,7 @@ class LiveLink(
         val best = playing.firstOrNull { it.id == _state.value.now?.device?.id } ?: playing.maxByOrNull { it.since }
         _state.value = when {
             // (While Play here brings it over, it's still that one's music.)
-            local.playing.value && !taking.get() -> {
+            here && !taking.get() -> {
                 peers.values.forEach { it.keepUntil = Long.MIN_VALUE }
                 best?.now?.let(LiveState::Also) ?: LiveState.None
             }
@@ -647,7 +654,7 @@ class LiveLink(
         val say = look(telling = true)
         paces.computeIfPresent(device) { _, next -> maxOf(next, clock() + times.gapMs) }
         // Read after the hold is let go: what starts from now on is told by [playsAgain].
-        return say.copy(idle = noNews && !showing.value && !local.playing.value && say.now?.playing != true)
+        return say.copy(idle = noNews && !showing.value && !here && say.now?.playing != true)
     }
 
     /** It plays here (again): the devices that watched here lately, and have no watch held now, are told. */

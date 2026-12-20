@@ -24,12 +24,14 @@ import com.prism.music.sync.link.SyncServer
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -99,6 +101,10 @@ class LiveLinkTest {
         val on = MutableStateFlow(on)
         val shown = MutableStateFlow(shown)
         val playing = MutableStateFlow(false)
+        /** Read while this is on, it says stopped: the instant in which a player stops and goes on, which no collector is told of. */
+        @Volatile var blinks = false
+        @OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+        private val heard = object : StateFlow<Boolean> by playing { override val value get() = !blinks && this@Device.playing.value }
         private val changed = MutableStateFlow(0)
         /** What was done to this player from outside. */
         val log = CopyOnWriteArrayList<String>()
@@ -131,15 +137,15 @@ class LiveLinkTest {
         fun seek(ms: Long) { at(ms); tell() }
 
         private val player = object : LiveLocal {
-            override val playing get() = this@Device.playing
+            override val playing get() = heard
             override val changes: Flow<Any?> = changed
             override suspend fun now() = queue.getOrNull(index).also { reads.incrementAndGet() }?.let {
-                LiveLocal.Now(it, playing.value, false, place(), 200_000, volume = level, coming = queue.drop(index + 1))
+                LiveLocal.Now(it, heard.value, false, place(), 200_000, volume = level, coming = queue.drop(index + 1))
             }
             override suspend fun playComing(pick: (List<Song>) -> Int?): Boolean {
                 val i = index + 1 + (pick(queue.drop(index + 1)) ?: return false)
                 log += "pick $i"
-                playing.value = true; go(i)
+                this@Device.playing.value = true; go(i)
                 return true
             }
             override suspend fun setVolume(level: Int) { delay(volumeMs); log += "volume $level"; this@Device.level = level; tell() }
@@ -312,6 +318,30 @@ class LiveLinkTest {
         Thread.sleep(200)
         assertEquals("and it doesn't come back for a song paused there", LiveState.None, phone.state)
         assertEquals("nobody was told to do anything", emptyList<String>(), phone.log + pc.log)
+    }
+
+    /** Stopped and started again in a blink: what was read in between never stays. */
+    @Test fun aBlinkBetweenTwoSongsIsPutRight() {
+        val phone = phone(); val pc = computer()
+        phone.start(songs("b")); pc.start(songs("a"))
+        until("also") { phone.state is LiveState.Also && pc.state is LiveState.Also }
+        phone.blinks = true
+        pc.go(1)
+        until("the next one") { phone.sees?.song?.title == "Song a1" }
+        phone.blinks = false
+        until("it still plays here", 1_000) { phone.state is LiveState.Also }
+    }
+
+    /** The same, read for the answer to a watch: the device isn't taken for idle, and goes on being shown. */
+    @Test fun aBlinkIsNotIdle() {
+        val phone = phone(shown = false, times = times.copy(holdMs = 300)); val pc = computer()
+        phone.start(songs("b"))
+        until("shown") { pc.sees?.playing == true }
+        phone.blinks = true
+        until("seen in the blink") { pc.sees?.playing == false }
+        Thread.sleep(700)
+        phone.blinks = false
+        until("shown again") { pc.sees?.playing == true }
     }
 
     @Test fun bothStartingAtOnceOnlyShowEachOther() {
