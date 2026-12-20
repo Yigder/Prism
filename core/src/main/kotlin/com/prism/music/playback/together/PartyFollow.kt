@@ -71,20 +71,15 @@ class PartyHost {
     private var farNs = NONE
     private var shiftedNs = 0L
 
-    /** A new schedule to send, or null; and the speed to play at from now on, or null for no change. */
-    class Act(val place: PartyPlace?, val speed: Double?)
+    /** The speed to play at from now on. */
+    val speed: Double get() = keeper.speed
 
     /**
-     * [partyNs] the party clock; a speed asked for is heard [lagMs] later; [nudge]: someone is keeping step, and this
-     * output can change speed. [live]: the place in it means nothing to anyone else.
+     * A new schedule to send, or null. [ns] the party clock; a speed asked for is heard [lagMs] later; [nudge]: someone is
+     * keeping step, and this output can change speed. [rough]: its place is only known to a second or so (casting);
+     * [live]: its place means nothing to anyone else.
      */
-    fun read(partyNs: Long, r: PlayerReading, lagMs: Long, nudge: Boolean, live: Boolean = false): Act {
-        val was = keeper.speed
-        val sent = follow(partyNs, r, lagMs, nudge, live)
-        return Act(sent, keeper.speed.takeIf { it != was })
-    }
-
-    private fun follow(ns: Long, r: PlayerReading, lagMs: Long, nudge: Boolean, live: Boolean): PartyPlace? {
+    fun read(ns: Long, r: PlayerReading, lagMs: Long, nudge: Boolean, rough: Boolean = false, live: Boolean = false): PartyPlace? {
         val id = r.songId.orEmpty().take(PartyPlace.MAX_ID)
         val p = place
         if (id.isEmpty()) return if (p != null && p.songId.isEmpty()) null else set(ns, "", 0.0, playing = false)
@@ -107,12 +102,14 @@ class PartyHost {
         if (live) return null
         // A jump: the listener sought (or the sound stalled). Seen twice: one reading alone can be off by itself. (More so
         // before the first corrections: the schedule itself was made from one.)
-        if (abs(off) > if (corrections < CORRECT_AT_NS.size) EARLY_FAR_MS else StepKeeper.SEEK_MS) {
+        val far = when { rough -> ROUGH_FAR_MS; corrections < CORRECT_AT_NS.size -> EARLY_FAR_MS; else -> StepKeeper.SEEK_MS }
+        if (abs(off) > far) {
             if (farNs == NONE) { farNs = ns; return null }
             if (ns - farNs >= FAR_NS) return set(ns, id, r.positionMs, playing = true)
             return null
         }
         farNs = NONE
+        if (rough) return null
         keeper.add(ns, off, lagMs)
         if (corrections < CORRECT_AT_NS.size) {
             if (ns - anchoredNs < CORRECT_AT_NS[corrections] || !keeper.settled) return null
@@ -161,6 +158,7 @@ class PartyHost {
         const val STALL_NS = 300_000_000L
         const val FAR_NS = 150_000_000L
         const val EARLY_FAR_MS = 500.0
+        const val ROUGH_FAR_MS = 1_000.0
         const val SHIFT_EVERY_NS = 5_000_000_000L
         /** Paused: whatever happens next wakes the loop; this is only a look in case nothing did. */
         const val IDLE_MS = 5_000L

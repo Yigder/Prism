@@ -107,9 +107,9 @@ class PartyFollowTest {
                 devices.forEach { it.player.advance(10.0) }
                 devices.filter { it.joinedAt <= t && joined.add(it) }.forEach { d -> latest?.let { send(it, d) } }
                 if (t >= hostNext) {
-                    val act = lead.read(ns(), host.reading(), host.lagMs, nudge = host.canNudge)
-                    act.speed?.let { host.ask(it); rule(it) }
-                    act.place?.let { sent++; latest = it; devices.filter { d -> d in joined }.forEach { d -> send(it, d) } }
+                    val place = lead.read(ns(), host.reading(), host.lagMs, nudge = host.canNudge)
+                    if (lead.speed != host.asked) { host.ask(lead.speed); rule(lead.speed) }
+                    place?.let { sent++; latest = it; devices.filter { d -> d in joined }.forEach { d -> send(it, d) } }
                     hostNext = t + lead.nextMs()
                 }
                 for (d in devices) {
@@ -336,8 +336,8 @@ class PartyFollowTest {
     @Test fun aVeryLongIdIsOneSongNotANewOneEveryTime() {
         val h = PartyHost()
         val r = PlayerReading("content://media/external/audio/media/" + "9".repeat(100), 1_000.0, wantsPlay = true, moving = true)
-        assertEquals(PartyPlace.MAX_ID, h.read(0, r, 0, nudge = false).place!!.songId.length)
-        assertEquals(null, h.read(1_000_000, r.copy(positionMs = 1_001.0), 0, nudge = false).place)
+        assertEquals(PartyPlace.MAX_ID, h.read(0, r, 0, nudge = false)!!.songId.length)
+        assertEquals(null, h.read(1_000_000, r.copy(positionMs = 1_001.0), 0, nudge = false))
     }
 
     /** A song that always lands wide isn't sought to pieces: each wait is longer than the last, and it says so. */
