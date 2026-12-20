@@ -560,6 +560,8 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     private fun restartForIcons() {
         if (!c.looks.iconsNeedRestart()) return
         c.scope.launch(Dispatchers.Main) {
+            // Never in the middle of a song: the new icons are there the next time Prism starts.
+            if (c.player.isPlaying.value) return@launch
             android.widget.Toast.makeText(app, tr(R.string.restarting), android.widget.Toast.LENGTH_SHORT).show()
             delay(2_500)
             com.prism.music.ui.tv.tvRestart(app)
