@@ -242,7 +242,7 @@ class MixEngine(
         }
     }
 
-    /** The song plays again after a pause: looked at now, not at the next rare look ([PAUSED_LOOK_MS]). */
+    /** The song plays again after a pause, or [endsHere] changed: looked at now, not at the next rare look ([PAUSED_LOOK_MS]). */
     fun wake() { wakes.trySend(Unit) }
 
     fun release() {
@@ -321,10 +321,19 @@ class MixEngine(
     /** The song that last came in by one of the listener's own transitions (its fade-in's shape is kept with Crossfade off). */
     private var savedInto: String? = null
 
+    /**
+     * #864: the sleep timer's "End of song" is on (the main player pauses where the song playing ends). No blend, cut or
+     * move out of this song meanwhile: the hand-over left it before its end, so the pause never came and the music went on.
+     */
+    private val endsHere: Boolean get() = main.pauseAtEndOfMediaItems
+
     /** One step; returns how long to wait before the next. */
     private fun tick(): Long {
         // A skip-blend under way has both players to itself (with Crossfade off too).
         skip?.let { if (it.active) return it.tick() }
+        // One planned or being lined up goes, and is planned afresh if End of song is turned off again. One already heard
+        // goes on: the song coming in is the one shown by then, and the music stops at that one's end.
+        if (endsHere && (phase == Phase.PREPARED || phase == Phase.SYNCING)) return abort("the sleep timer stops at this song's end", null, again = true)
         val length = mixMs()
         // 1.8.8: with Crossfade off, the listener's own transitions still play (one under way, or one coming up next).
         val savedOn = if (phase == Phase.IDLE) main.currentMediaItem?.let(::savedNext) != null else plan?.saved != null
@@ -359,6 +368,8 @@ class MixEngine(
             intoFurthest = maxOf(intoFurthest, main.currentPosition)
             if (wentBack(into, main.currentPosition, intoFurthest)) state.into.value = null
         }
+        // (Not a refusal: nothing is kept against the song, so turned off again the blend is planned from where it is.)
+        if (endsHere) { state.mark.value = null; return 500 }
         val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return 500
         // 1.8.8: the listener's own transition for this pair, planned by its own points (up to 90 s before the end).
         val saved = savedNext(item)?.fit(dur)
