@@ -294,6 +294,27 @@ enum class DownloadQuality(private val labelId: Int, val audioQuality: AudioQual
     fun effective(streaming: AudioQuality): AudioQuality = audioQuality ?: streaming
 }
 
+/** Listen together's delay per output ([BehaviorPrefs.partyDelays]) as it is stored: a JSON map, ±[MAX_MS], the last [KEPT] outputs. */
+object PartyDelays {
+    const val MAX_MS = 300
+    const val KEPT = 40
+    private val json = Json { ignoreUnknownKeys = true }
+
+    /** What [text] holds; null (so none) when it can't be read. */
+    fun read(text: String): Map<String, Int>? = runCatching { json.decodeFromString<Map<String, Int>>(text) }.getOrNull()
+        ?.mapValues { (_, ms) -> ms.coerceIn(-MAX_MS, MAX_MS) }?.filterValues { it != 0 }
+
+    fun write(all: Map<String, Int>): String = json.encodeToString<Map<String, Int>>(all)
+
+    fun with(all: Map<String, Int>, key: String, ms: Int): Map<String, Int> {
+        val out = LinkedHashMap(all)
+        out.remove(key)
+        if (ms != 0) out[key] = ms.coerceIn(-MAX_MS, MAX_MS)
+        while (out.size > KEPT) out.remove(out.keys.first())
+        return out
+    }
+}
+
 /**
  * How Prism behaves, added in 1.7.8 (not part of a Look). Nested (see [ShapeLook]). Every default keeps 1.7.7's way.
  */
@@ -503,6 +524,11 @@ data class BehaviorPrefs(
     val offlineMode: Boolean = false,
     /** N4 (1.9.1): Audio quality for downloads and Smart Downloads; [DownloadQuality.SAME_AS_STREAMING] behaves as before. */
     val downloadQuality: DownloadQuality = DownloadQuality.SAME_AS_STREAMING,
+    /**
+     * N6 (1.9.1): Listen together's "Bluetooth delay", per output (its key: ms, positive for one whose sound comes late).
+     * Empty: none. Set on the Listen together page during a session; see [PartyDelays].
+     */
+    val partyDelays: Map<String, Int> = emptyMap(),
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -2481,6 +2507,7 @@ class SettingsRepository(
         val smartDownloadsCellular = booleanPreferencesKey("smart_downloads_cellular")
         val offlineMode = booleanPreferencesKey("offline_mode")
         val downloadQuality = stringPreferencesKey("download_quality")
+        val partyDelays = stringPreferencesKey("party_delays")
         val eq = stringPreferencesKey("eq")
         val homeLayout = stringPreferencesKey("home_layout")
         val autoAddSections = booleanPreferencesKey("auto_add_sections")
@@ -3047,6 +3074,8 @@ class SettingsRepository(
                 "playlist_length_format",
                 // Sync 1b (1.9.0): Prism's playlists kept in the YouTube account, and its one question, are about the account.
                 "playlist_mirror", "playlist_mirror_offered",
+                // 1.9.1 (N6): each speaker's or headphone's delay in Listen together is about the device, not a look.
+                "party_delays",
                 // 1.9.0 Karaoke: Sing's score uses the microphone, a device permission, not a look.
                 "lyrics_sing_score",
             )
@@ -3396,6 +3425,7 @@ class SettingsRepository(
                 syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
                 offlineMode = p[K.offlineMode] ?: d.behavior.offlineMode,
                 downloadQuality = p.enum(K.downloadQuality, d.behavior.downloadQuality),
+                partyDelays = p[K.partyDelays]?.let(PartyDelays::read) ?: d.behavior.partyDelays,
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -4540,6 +4570,11 @@ class SettingsRepository(
         edit { it[K.offlineMode] = v }
     }
     fun setDownloadQuality(v: DownloadQuality) = edit { it[K.downloadQuality] = v.name }
+    /** N6: [ms] for the output [key], on top of what's there for the others; 0 forgets it. */
+    fun setPartyDelay(key: String, ms: Int) = edit { p ->
+        val all = PartyDelays.with(p[K.partyDelays]?.let(PartyDelays::read).orEmpty(), key, ms)
+        if (all.isEmpty()) p.remove(K.partyDelays) else p[K.partyDelays] = PartyDelays.write(all)
+    }
 
     /** Puts every look & layout option back to how Prism ships (colors and backgrounds are left alone). */
     @Suppress("UNCHECKED_CAST")

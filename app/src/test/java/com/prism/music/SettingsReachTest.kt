@@ -119,6 +119,7 @@ class SettingsReachTest {
         Allowed("library_folders_last", Why.ELSEWHERE, "folders first or last: Library's Playlists sort menu", "LibraryScreen.kt" to "setLibraryFoldersLast"),
         Allowed("library_last_tab", Why.ELSEWHERE, "the last Library tab opened: remembered as you switch tabs (1.8.9.6, I285)", "LibraryScreen.kt" to "setLibraryLastTab"),
         Allowed("floating_lyrics_place", Why.ELSEWHERE, "where the floating lyrics bubble was left: set by dragging the bubble (1.8.9.5, L2)", "FloatingLyrics.kt" to "setFloatingLyricsPlace"),
+        Allowed("party_delays", Why.ELSEWHERE, "each output's delay in Listen together: its slider on the party page, there only in a session (1.9.1, N6)", "TogetherScreen.kt" to "setPartyDelay"),
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).
         Allowed("tv_ambient_minutes", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientMinutes"),
         Allowed("tv_ambient_black", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientBlack"),
