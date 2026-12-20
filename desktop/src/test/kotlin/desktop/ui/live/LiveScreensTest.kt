@@ -223,6 +223,30 @@ internal class LiveScreensTest {
         assertEquals(2, lengths.size)
     }
 
+    @Test fun lyricsAreForTheSongAskedAboutWhenThePhoneMovesOn() = runTest {
+        val asked = mutableListOf<Pair<String, Int>>()
+        val loader = LyricsLoader { asked += it.title to it.durationSec; Lyrics(PlayerTestKit.lyrics.source, true, PlayerTestKit.lyrics.lines) }
+        val s = screens()
+        // A song just starting, its length not said yet, and the phone goes on to another: the first isn't looked up
+        // without its length (what's found is kept).
+        says(LiveState.Elsewhere(now(length = 0)))
+        val first = async { s.away!!.lyrics(loader).load(s.away!!.song) }
+        runCurrent()
+        says(LiveState.Elsewhere(LiveKit.now(LiveKit.song.copy(id = "s2", title = "Slow Light"))))
+        Snapshot.sendApplyNotifications(); runCurrent()
+        assertNull(first.await())
+        assertEquals(emptyList<Pair<String, Int>>(), asked)
+        // A song asked about just as an episode comes on isn't taken for one, and the other way round.
+        val song = s.away!!.song
+        says(LiveState.Elsewhere(LiveKit.now(LiveKit.song.copy(id = "e1", kind = LiveKind.EPISODE))))
+        val episode = s.away!!.song
+        assertEquals(PlayerTestKit.lyrics.lines, s.away!!.lyrics(loader).load(song)!!.lines)
+        assertEquals(listOf("Slow Light" to 200), asked)
+        says(LiveState.Elsewhere(now()))
+        assertNull(s.away!!.lyrics(loader).load(episode))
+        assertEquals(1, asked.size)
+    }
+
     // ------------------------------------------------------------ Its buttons
 
     @Test fun theButtonsActThere() = runTest {
