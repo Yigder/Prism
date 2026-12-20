@@ -159,12 +159,12 @@ class SyncOneAtATimeTest {
     /** Both devices start exchanges at once, again and again, while the switch builds the engines anew: none stands still. */
     @Test
     fun bothSidesAtOnceWhileTheEnginesAreBuiltAgainNeverStandStill() = runBlocking {
-        var gate = true
+        val gate = java.util.concurrent.atomic.AtomicBoolean(true)
         fun kinds() = listOf(MapKind(SyncKinds.ALBUM), MapKind(SyncKinds.SETTING))
         val phoneKinds = kinds()
         val pcKinds = kinds()
-        val phone = SyncRunner(MemorySyncStorage(), phoneKinds, pairs(pcPeer), scope, debounceMs = 60_000, gate = { gate })
-        val pc = SyncRunner(MemorySyncStorage(), pcKinds, pairs(phonePeer), scope, debounceMs = 60_000, gate = { gate })
+        val phone = SyncRunner(MemorySyncStorage(), phoneKinds, pairs(pcPeer), scope, debounceMs = 60_000, gate = { gate.get() })
+        val pc = SyncRunner(MemorySyncStorage(), pcKinds, pairs(phonePeer), scope, debounceMs = 60_000, gate = { gate.get() })
         phone.transport = Wire(phonePeer) { pc }
         pc.transport = Wire(pcPeer) { phone }
         withTimeout(60_000) {
@@ -174,10 +174,10 @@ class SyncOneAtATimeTest {
                 listOf(
                     scope.async(Dispatchers.IO) { phone.syncAll() },
                     scope.async(Dispatchers.IO) { pc.syncAll() },
-                    scope.async(Dispatchers.IO) { gate = n % 2 == 0; phone.engine(); pc.engine() },
+                    scope.async(Dispatchers.IO) { gate.set(n % 2 == 0); phone.engine(); pc.engine() },
                 ).awaitAll()
             }
-            gate = true
+            gate.set(true)
             repeat(2) { phone.syncAll(); pc.syncAll() }
         }
         assertEquals(120, phoneKinds[0].data.size)

@@ -175,7 +175,8 @@ class SyncStore private constructor(
      *   runner for its engine (`openLock`);
      * - a kind never waits for the main thread while it's held, and the main thread never takes it (the UI reads the
      *   runner's state flows, never the engine);
-     * - a play written straight to the store (`synchronized(store)`, [SyncStore.write]) doesn't wait for it.
+     * - a play written straight to the store (`synchronized(store)`, [SyncStore.write]) doesn't wait for it, except when the
+ *   runner opens the store or builds an engine just then (the play is recorded off the main thread).
      */
     private val turn = Any()
 
