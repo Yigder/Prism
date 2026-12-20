@@ -1178,8 +1178,13 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         /** Something else was asked to play here since. */
         val overtaken: Boolean get() = token != playToken
 
-        /** Its own music is heard, never the song from before: a new queue leaves the player loading until its song is ready. */
-        fun heard(): Boolean = begun && !overtaken && player?.isPlaying == true
+        /**
+         * Its own music is heard, never the song from before: a new queue leaves the player loading until its song is
+         * ready. A Prism TV playing that song counts too ([castPlays]: this muted player may load on), not one still
+         * playing the song from before.
+         */
+        fun heard(): Boolean = begun && !overtaken &&
+            player?.let { it.isPlaying || _current.value?.id == it.currentMediaItem?.mediaId && castPlays(it) } == true
 
         /** It won't start here any more, now or later; false when it's heard after all. What was asked since is left alone. */
         fun giveUp(): Boolean {
