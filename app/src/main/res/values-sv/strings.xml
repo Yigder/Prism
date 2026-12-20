@@ -6330,4 +6330,5 @@
     <string name="canvas_moves_warm">Fortsätt röra när telefonen är varm</string>
     <string name="canvas_moves_warm_info">Av: Canvas och animerade omslag står stilla när telefonen blir het. På: de fortsätter röra sig, vilket drar mer batteri och ger mer värme. När Android säger att värmen är kritisk står de alltid stilla.</string>
     <string name="canvas_moves_warm_keywords">värme het varm temperatur Canvas animerat omslag stilla</string>
+    <string name="jump_to_the_end">Hoppa till slutet</string>
 </resources>

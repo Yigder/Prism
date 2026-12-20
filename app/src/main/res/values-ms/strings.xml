@@ -6239,4 +6239,5 @@
     <string name="canvas_moves_warm">Terus bergerak apabila telefon suam</string>
     <string name="canvas_moves_warm_info">Dimatikan, Canvas dan kulit beranimasi kekal pegun apabila telefon menjadi panas. Dihidupkan, ia terus bergerak, yang menggunakan lebih banyak bateri dan menghasilkan lebih banyak haba. Apabila Android menyatakan haba itu kritikal, ia sentiasa pegun.</string>
     <string name="canvas_moves_warm_keywords">haba panas suam suhu Canvas kulit beranimasi pegun</string>
+    <string name="jump_to_the_end">Lompat ke hujung</string>
 </resources>

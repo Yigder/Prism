@@ -52,6 +52,10 @@ class MediaTree(private val c: AppContainer) {
         const val SHUFFLE = "shuffle:"
         /** "Play as a DJ set" at the top of a list: the list in the order that blends best, mixed (DJ mode). */
         const val DJ = "dj:"
+        /** I394 (#861 point 8): "Jump to the end" folder ("end:" + list folder id), listing the songs from the end up. */
+        const val END = "end:"
+        /** Lists with more than this many songs get a "Jump to the end" row at the top. */
+        internal const val JUMP_TO_END_MIN = 50
         /** A Prism playlist's folder ("pp:" + its "prism:…" id). */
         const val PRISM_LIST = "pp:"
         /** A holiday mix's folder ("hm:" + its "season:…" id). */
@@ -196,6 +200,11 @@ class MediaTree(private val c: AppContainer) {
         }
         // A recent search, run again as the car's own search runs.
         parentId.startsWith(SEARCHED) -> searchItems(parentId.removePrefix(SEARCHED))
+        parentId.startsWith(END) -> {
+            val target = parentId.removePrefix(END)
+            if (!folders.containsKey(target)) children(target)
+            folders[target]?.second?.asReversed()?.map(::playable).orEmpty()
+        }
         parentId.startsWith(PRISM_LIST) -> c.prismLibrary.list(parentId.removePrefix(PRISM_LIST))?.let { songList(parentId, it.title, it.songs) } ?: emptyList()
         parentId.startsWith("pl:") -> {
             val id = parentId.removePrefix("pl:")
@@ -302,7 +311,7 @@ class MediaTree(private val c: AppContainer) {
         LIBRARY -> libraryTop().size + libraryLists().size
         ALBUMS -> libraryAlbums().size
         ARTISTS -> libraryArtists().size
-        LIKED -> c.library.likedShown.value.size.let { if (it > 1) it + 2 else it }
+        LIKED -> c.library.likedShown.value.size.let { if (it > 1) it + 2 + (if (it > JUMP_TO_END_MIN) 1 else 0) else it }
         else -> 0
     }
 
@@ -337,7 +346,16 @@ class MediaTree(private val c: AppContainer) {
             startItem(SHUFFLE, id, tr(R.string.shuffle_play), com.prism.music.data.model.songCount(list.size), "ic_auto_shuffle"),
             startItem(DJ, id, tr(R.string.play_as_a_dj_set), tr(R.string.in_the_order_that_blends_best), "ic_auto_dj"),
         ) else emptyList()
-        return top + list.map(::playable)
+        // I394 (#861 point 8): in a long list (> 50 rows), a row at the top to open the same list from its last rows up.
+        val jump = if (list.size > JUMP_TO_END_MIN) listOf(
+            folder(
+                END + id, tr(R.string.jump_to_the_end),
+                com.prism.music.data.model.songCount(list.size),
+                type = MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                fallback = "ic_auto_playlist",
+            ),
+        ) else emptyList()
+        return top + jump + list.map(::playable)
     }
 
     private fun startItem(prefix: String, folderId: String, title: String, subtitle: String, icon: String) = MediaItem.Builder().setMediaId("$prefix$folderId").setMediaMetadata(

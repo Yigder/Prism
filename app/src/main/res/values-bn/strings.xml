@@ -6330,4 +6330,5 @@
     <string name="canvas_moves_warm">ফোন উষ্ণ হলেও চলতে থাকবে</string>
     <string name="canvas_moves_warm_info">বন্ধ থাকলে ফোন গরম হলে Canvas ও অ্যানিমেটেড কভার স্থির থাকে। চালু থাকলে চলতেই থাকে, এতে বেশি ব্যাটারি খরচ হয় এবং বেশি তাপ হয়। Android তাপ সংকটজনক বললে সেগুলো সবসময় স্থির থাকে।</string>
     <string name="canvas_moves_warm_keywords">তাপ গরম উষ্ণ তাপমাত্রা Canvas অ্যানিমেটেড কভার স্থির</string>
+    <string name="jump_to_the_end">শেষে যান</string>
 </resources>
