@@ -103,10 +103,20 @@ class CastNoRunAheadTest {
         }
     }
 
-    /** Advances [ms] of virtual clock in deterministic steps, syncing ExoPlayer's playback thread on every step. */
+    /**
+     * Advances [ms] of virtual clock in deterministic steps, syncing ExoPlayer's playback thread on every step. Songs are
+     * opened on loader threads of their own, though: it then goes on until no song has been opened for [QUIET_MS] of real
+     * time, so one opened too many is still seen however fast the clock ran.
+     */
     private fun idleFor(ms: Long) {
         val steps = ((ms + STEP_MS - 1) / STEP_MS).toInt().coerceAtLeast(1)
         repeat(steps) { step(waitForEvent = false) }
+        var seen = opened.size
+        var since = System.nanoTime()
+        while (System.nanoTime() - since < TimeUnit.MILLISECONDS.toNanos(QUIET_MS)) {
+            step(waitForEvent = true)
+            if (opened.size != seen) { seen = opened.size; since = System.nanoTime() }
+        }
     }
 
     private fun buildPlayer(gate: PrepareGate?): ExoPlayer {
@@ -338,6 +348,7 @@ class CastNoRunAheadTest {
     companion object {
         private const val STEP_MS = 20L
         private const val EVENT_WAIT_MS = 10L
+        private const val QUIET_MS = 400L
         private const val MAX_WAIT_STEPS = 2_000
 
         /** Shared 60 s silent 8 kHz 16-bit mono WAV (~960 KB). */

@@ -57,7 +57,7 @@ class PlaylistSongsOnlyTest {
     }
 
     @Test fun playlistMenuTogglesSongsOnlyAndKeepsUnderlyingPlaylistIntact() {
-        val page = CollectionPage("PLtest", CollectionKind.PLAYLIST, "Mix", "", thumbnail = null, songs = listOf(song1, video1, song2), owned = true)
+        val page = CollectionPage("PLtest", CollectionKind.PLAYLIST, "Mix", "", thumbnail = null, songs = listOf(song1, video1, song2), owned = true, secondSubtitle = "3 songs")
         val live = LiveCollection(page, c.scope, null)
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
@@ -84,9 +84,32 @@ class PlaylistSongsOnlyTest {
         compose.onNodeWithText("First Song").assertExists()
         compose.onNodeWithText("Second Song").assertExists()
         compose.onNodeWithText("Music Video One").assertDoesNotExist()
+        // The header counts what's shown.
+        assertTrue(compose.onAllNodesWithText("2 songs", substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("3 songs", substring = true).fetchSemanticsNodes().isEmpty())
         // Nothing is removed from the playlist itself.
         assertEquals(3, live.songs.value.size)
         assertTrue(live.songs.value.any { it.id == "v1" })
+    }
+
+    /** The header's number is the songs "Songs only" shows, and a list emptied by something else doesn't blame the videos. */
+    @Test fun numbersAndTheEmptyMessageGoByWhatIsShown() {
+        c.settings.setPlaylistSongsOnly(true)
+        c.settings.setExplicitContent(com.prism.music.data.prefs.ExplicitContent.HIDE)
+        val page = CollectionPage("PLmix", CollectionKind.PLAYLIST, "Mix", "", thumbnail = null, songs = listOf(song1.copy(explicit = true), video1))
+        val live = LiveCollection(page, c.scope, null)
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            val s by c.settings.flow.collectAsState(AppSettings())
+            PrismTheme(s, artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    CollectionContent(CollectionType.PLAYLIST, live, null, bottomPadding = 0.dp) {}
+                }
+            }
+        }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("First Song").fetchSemanticsNodes().isEmpty() && compose.onAllNodesWithText("Music Video One").fetchSemanticsNodes().isEmpty() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("songsOnlyShowAll").assertDoesNotExist()
     }
 
     @Test fun videoOnlyPlaylistShowsPlainEmptyMessageAndShowEverythingButton() {

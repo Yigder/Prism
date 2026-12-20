@@ -3,6 +3,7 @@ package com.prism.music
 import android.app.Application
 import com.prism.music.data.LibraryRepository
 import com.prism.music.data.SpeedDialPin
+import com.prism.music.data.currentSpeedDialPins
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.ArtistRef
@@ -88,6 +89,39 @@ class SpeedDialPinTest {
         assertTrue(reloaded.speedDialPinned.value.isEmpty())
         val after = speedDialTiles(youtube, listOf(alb), listOf(alb), youtubeOnly = false, removed = reloaded.speedDialRemoved.value)
         assertFalse("y3" in after.map { it.id })
+    }
+
+    @Test fun podcastEpisodesAreNotPinned() {
+        val episode = Song("e1", "Episode", listOf(ArtistRef("Show")), isEpisode = true)
+        assertEquals(null, SpeedDialPin.from(SongItem(episode)))
+        assertEquals("s1", SpeedDialPin.from(SongItem(Song("s1", "Song")))?.id)
+    }
+
+    @Test fun aPinnedPlaylistFollowsItsNameAndGoesWithIt() {
+        val max = speedDialMaxTiles(3)
+        val mineId = c.prismLibrary.create("Road trip")
+        c.library.pinToSpeedDial(SpeedDialPin.from(c.prismLibrary.list(mineId)!!.item())!!, max)
+        c.library.pinToSpeedDial(SpeedDialPin.from(PlaylistItem("VLPL1", "Old name", "Playlist", "https://example.invalid/old.jpg"))!!, max)
+        c.library.pinToSpeedDial(SpeedDialPin.from(PlaylistItem("VLPL2", "Someone's", "Playlist", null))!!, max)
+
+        // Renamed: the tiles go by the names now; one that's not in the library keeps what was pinned.
+        c.prismLibrary.rename(mineId, "Summer", "")
+        val youtube = listOf(PlaylistItem("PL1", "New name", "", "https://example.invalid/new.jpg"))
+        fun shown() = currentSpeedDialPins(c.library.speedDialPinned.value, youtube, c.prismLibrary.lists.value)
+        assertEquals(listOf("Summer", "New name", "Someone's"), shown().map { it.title })
+        assertEquals("https://example.invalid/new.jpg", shown()[1].thumbnail)
+        assertEquals("Playlist", shown()[1].subtitle)
+        assertEquals("VLPL1", shown()[1].id)
+
+        // Gone from the list without the phone deleting it (another device did): no tile.
+        assertEquals(listOf("VLPL1", "VLPL2"), currentSpeedDialPins(c.library.speedDialPinned.value, youtube, emptyList()).map { it.id })
+
+        // Deleted: unpinned, and nothing is kept away for good.
+        c.prismLibrary.delete(mineId)
+        assertEquals(listOf("VLPL1", "VLPL2"), c.library.speedDialPinned.value.map { it.id })
+        c.library.playlistDeleted("PL1")
+        assertEquals(listOf("VLPL2"), LibraryRepository(c).speedDialPinned.value.map { it.id })
+        assertTrue(c.library.speedDialRemoved.value.isEmpty())
     }
 
     @Test fun respectsMaxTilesLimit() {

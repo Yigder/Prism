@@ -80,7 +80,10 @@ class LikedPlaylist(private val c: AppContainer) {
             val id = playlistId.value ?: return@withLock Result.success(Unit)
             runCatching { if (delete) c.ytm.deletePlaylist(id) }.onSuccess {
                 forget()
-                if (delete) c.library.refreshCollections()
+                if (delete) {
+                    c.library.playlistDeleted(id)
+                    c.library.refreshCollections()
+                }
             }
         }
     }

@@ -528,8 +528,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         extrasChecked += c.meta.extrasSettled(extraTodo)
     }
 
-    val genreCounts = remember(songs, genreVersion) {
-        songs.flatMap { genresOf(it.id) }.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }
+    val genreCounts = remember(songs, genreVersion, songsOnly) {
+        // (Only of what "Songs only" shows: a chip's number is the songs it gives.)
+        filterPlaylistSongs(songs, songsOnly).flatMap { genresOf(it.id) }.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }
     }
     // #216: "Hide them" leaves explicit songs out of the list (they're never played either way).
     val explicit = settings.behavior.explicitContent
@@ -966,8 +967,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     ArtworkAccent(palette) {
         Box(Modifier.fillMaxSize().onSizeChanged { with(density) { pageHeight = it.height.toDp(); pageWidth = it.width.toDp() } }) {
             FrostedBackdrop(frost, palette, heroHeight, heroScroll, parallax = if (hero) 0.5f else 0.35f, bleed = true)
-            val headerPlayableCount = remember(loadingMore, songs) {
-                if (!loadingMore && songs.isNotEmpty()) playableCollectionSongs(songs, ready = null).size else null
+            val headerPlayableCount = remember(loadingMore, songs, songsOnly) {
+                if (!loadingMore && songs.isNotEmpty()) playableCollectionSongs(filterPlaylistSongs(songs, songsOnly), ready = null).size else null
             }
             val header: @Composable () -> Unit = {
                 if (emptyDownloads) {
@@ -1141,7 +1142,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 }
                 if (visible.isEmpty()) item {
                     if (query.isNotBlank()) EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, title, query.trim()) + if (loadingMore) tr(R.string.yet_more_songs_are_still_loading) else ".")
-                    else if (songsOnly && songs.isNotEmpty()) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Only when it is "Songs only" that empties it, not a genre or hidden explicit songs.
+                    else if (songsOnly && songs.isNotEmpty() && filterPlaylistSongs(songs, true).isEmpty()) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         EmptyState(PrismIcons.Song, tr(R.string.playlist_no_songs_only), tr(R.string.playlist_only_videos_hidden))
                         PrismTextButton(
                             onClick = { c.settings.setPlaylistSongsOnly(false); genreFilter = null },

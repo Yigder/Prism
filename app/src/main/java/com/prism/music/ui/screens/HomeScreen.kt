@@ -361,7 +361,11 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     val youtubeDialOnly = settings.speedDialYouTubeOnly && (dial?.items?.size ?: 0) >= 3
     val yoursFirst = settings.behavior.speedDialYoursFirst
     val dialRemoved by c.library.speedDialRemoved.collectAsState()
-    val dialPinned by c.library.speedDialPinned.collectAsState()
+    val dialPins by c.library.speedDialPinned.collectAsState()
+    val dialPlaylists by c.library.playlists.collectAsState()
+    val dialPrism by c.prismLibrary.lists.collectAsState()
+    // A pinned playlist goes by its name and cover now, and one that's gone has no tile.
+    val dialPinned = remember(dialPins, dialPlaylists, dialPrism) { com.prism.music.data.currentSpeedDialPins(dialPins, dialPlaylists, dialPrism) }
     val dialPinnedItems = remember(dialPinned) { dialPinned.map { it.toBrowseItem() } }
     val dialPinnedIds = remember(dialPinned) { dialPinned.mapTo(HashSet()) { it.id } }
     val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst, dialRemoved, dialPinnedItems, settings.home.speedDialRows) {
