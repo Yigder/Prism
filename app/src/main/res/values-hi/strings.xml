@@ -6301,4 +6301,12 @@
     <string name="live_stays">यह फ़ाइल सिर्फ़ %1$s पर है, इसलिए यहां नहीं चल सकती</string>
     <string name="live_busy">संगीत पहले से ट्रांसफ़र हो रहा है। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="live_not_now">अभी यह संभव नहीं है</string>
+    <string name="offline_mode">ऑफ़लाइन मोड</string>
+    <string name="offline_mode_info">सभी इंटरनेट अनुरोध रोक देता है ताकि Prism केवल आपके फ़ोन पर मौजूद संगीत, लिरिक्स और कवर का उपयोग करे। होम नेटवर्क पर कास्टिंग, सिंक और साथ सुनना जारी रहेगा।</string>
+    <string name="offline_mode_keywords">एयरप्लेन बिना इंटरनेट नेटवर्क ऑफ़लाइन</string>
+    <string name="offline_mode_on_hint">ऑफ़लाइन मोड चालू है। इसे सेटिंग → डाउनलोड &amp; डेटा में बंद करें।</string>
+    <string name="download_quality">डाउनलोड गुणवत्ता</string>
+    <string name="download_quality_info">नए डाउनलोड और स्मार्ट डाउनलोड के लिए ऑडियो गुणवत्ता। पहले से डाउनलोड किए गए गाने वैसे ही रहेंगे।</string>
+    <string name="download_quality_keywords">बिटरेट ऑडियो आकार kbps</string>
+    <string name="same_as_streaming">स्ट्रीमिंग जैसी ही</string>
 </resources>

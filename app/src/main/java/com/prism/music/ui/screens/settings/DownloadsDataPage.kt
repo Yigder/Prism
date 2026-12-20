@@ -34,6 +34,7 @@ import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.songCount
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.prefs.DownloadQuality
 import com.prism.music.data.prefs.LocalSection
 import com.prism.music.data.prefs.Preload
 import com.prism.music.download.PlaylistDownloads
@@ -250,6 +251,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
     }
 
     // What differs from how Prism comes, for the rows' dots and for Reset this page (top to bottom, as the page).
+    val downloadQualityChanged = reset.add(tr(R.string.download_quality), s.behavior.downloadQuality, d.behavior.downloadQuality, { it.label }) { prefs.setDownloadQuality(it) }
     val wifiChanged = reset.add(tr(R.string.download_on_wi_fi_only), s.downloadWifiOnly, d.downloadWifiOnly, onOff) { prefs.setDownloadWifiOnly(it) }
     val likesChanged = reset.add(tr(R.string.download_liked_songs_automatically), s.downloadLikes, d.downloadLikes, onOff, setLikes)
     val ownChanged = reset.add(tr(R.string.use_your_own_song_files), s.sound.ownLossyFiles, d.sound.ownLossyFiles, onOff) { prefs.setOwnLossyFiles(it) }
@@ -259,6 +261,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
     val spaceChanged = reset.add(tr(R.string.space_to_use), s.offlineGb, d.offlineGb, ::formatGb, setSpace)
     val canvasSaveChanged = reset.add(tr(R.string.save_with_downloads), s.behavior.canvas.withDownloads, d.behavior.canvas.withDownloads, onOff, setCanvasSave)
     val preloadChanged = reset.add(tr(R.string.load_ahead), s.preload, d.preload, { it.label }) { prefs.setPreload(it) }
+    val offlineModeChanged = reset.add(tr(R.string.offline_mode), s.behavior.offlineMode, d.behavior.offlineMode, onOff) { prefs.setOfflineMode(it) }
     val saverChanged = reset.add(tr(R.string.data_saver), s.dataSaver, d.dataSaver, onOff) { prefs.setDataSaver(it) }
     val usesChanged = reset.add(tr(R.string.dd_use_mobile_data_for), uses, mobileDataToMerged(MobileDataStored.of(d)), ::usesText) { back ->
         MobileUse.entries.forEach { use -> if ((use in back) != (use in uses)) setUse(use, use in back) }
@@ -275,6 +278,10 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
                 value = tr(R.string.saved_while_playing_tile),
                 info = tr(R.string.saved_while_playing_info),
             ) { nav.go(Routes.SAVED) }
+            ChoiceRow(
+                tr(R.string.download_quality), DownloadQuality.entries, s.behavior.downloadQuality, { it.label },
+                info = tr(R.string.download_quality_info), changed = downloadQualityChanged,
+            ) { prefs.setDownloadQuality(it) }
             SwitchRow(tr(R.string.download_on_wi_fi_only), s.downloadWifiOnly, changed = wifiChanged) { prefs.setDownloadWifiOnly(it) }
             SwitchRow(
                 tr(R.string.download_liked_songs_automatically), s.downloadLikes,
@@ -315,7 +322,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
             fun size(i: Float) = sizes[i.roundToInt().coerceIn(0, sizes.lastIndex)]
             val freeGb = remember { context.filesDir.usableSpace / 1_073_741_824f }
             // How many songs that is, what is used and what the phone has free: figures, behind the ⓘ.
-            val room = smartSongEstimate(s.offlineGb, s.audioQuality).let { n ->
+            val room = smartSongEstimate(s.offlineGb, s.behavior.downloadQuality.effective(s.audioQuality)).let { n ->
                 trp(R.plurals.about_n_songs_used, n.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), "%,d".format(n), usedText)
             }.format(freeGb) + if (s.offlineGb > freeGb) tr(R.string.it_stops_when_storage_runs_low) else ""
             SliderRow(
@@ -341,6 +348,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
         // What is loaded ahead, and what may go over mobile data (1.7.6 gathered the "on mobile data" choices here;
         // streaming quality on mobile data is on Sound & quality).
         group(tr(R.string.mobile_data)) {
+            SwitchRow(tr(R.string.offline_mode), s.behavior.offlineMode, info = tr(R.string.offline_mode_info), changed = offlineModeChanged) { prefs.setOfflineMode(it) }
             ChoiceRow(
                 tr(R.string.load_ahead), Preload.entries, s.preload, { it.label },
                 info = (if (s.preload == Preload.START) tr(R.string.now_the_next_song_s_start) else tr(R.string.now_whole_songs_so_they_play)) + "\n" +
@@ -526,6 +534,7 @@ val downloadsDataIndex: List<SettingEntry> by lazy {
         listOf(
             SettingEntry(page, downloads, tr(R.string.manage_downloads), tr(R.string.offline_delete)),
             SettingEntry(page, downloads, tr(R.string.saved_while_playing), tr(R.string.dd_saved_while_playing_keywords)),
+            SettingEntry(page, downloads, tr(R.string.download_quality), tr(R.string.download_quality_keywords)),
             SettingEntry(page, downloads, tr(R.string.download_on_wi_fi_only), tr(R.string.cellular_mobile_data)),
             SettingEntry(page, downloads, tr(R.string.download_liked_songs_automatically), tr(R.string.offline_likes)),
             SettingEntry(page, downloads, tr(R.string.keep_playlists_downloaded), tr(R.string.keep_playlists_keywords)),
@@ -540,6 +549,7 @@ val downloadsDataIndex: List<SettingEntry> by lazy {
             SettingEntry(page, covers, tr(R.string.save_with_downloads), tr(R.string.canvas_offline), needs = canvas),
             SettingEntry(page, covers, tr(R.string.saved_animated_covers), tr(R.string.canvas_storage), needs = canvas),
             SettingEntry(page, covers, tr(R.string.recently_played_covers), tr(R.string.canvas_storage_cache), needs = canvas),
+            SettingEntry(page, data, tr(R.string.offline_mode), tr(R.string.offline_mode_keywords)),
             SettingEntry(page, data, tr(R.string.load_ahead), tr(R.string.preload_buffer)),
             SettingEntry(page, data, tr(R.string.data_saver), tr(R.string.cellular_low_data)),
             SettingEntry(page, data, tr(R.string.dd_use_mobile_data_for), MobileUse.entries.joinToString(" ") { it.label } + " " + useWords),

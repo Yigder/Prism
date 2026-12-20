@@ -6301,4 +6301,12 @@
     <string name="live_stays">Αυτό το αρχείο υπάρχει μόνο σε %1$s, οπότε δεν μπορεί να παίξει εδώ</string>
     <string name="live_busy">Η μουσική ήδη μεταφέρεται. Δοκίμασε ξανά σε λίγο.</string>
     <string name="live_not_now">Αυτό δεν γίνεται τώρα</string>
+    <string name="offline_mode">Λειτουργία εκτός σύνδεσης</string>
+    <string name="offline_mode_info">Διακόπτει κάθε αίτημα στο διαδίκτυο, ώστε το Prism να χρησιμοποιεί μόνο μουσική, στίχους και εξώφυλλα που υπάρχουν ήδη στο τηλέφωνό σου. Η μετάδοση, ο συγχρονισμός και η κοινή ακρόαση στο οικιακό δίκτυο συνεχίζουν να λειτουργούν.</string>
+    <string name="offline_mode_keywords">πτήση χωρίς ίντερνετ δίκτυο αποσύνδεση</string>
+    <string name="offline_mode_on_hint">Η λειτουργία εκτός σύνδεσης είναι ενεργή. Απενεργοποίησέ την από Ρυθμίσεις → Λήψεις &amp; δεδομένα.</string>
+    <string name="download_quality">Ποιότητα λήψης</string>
+    <string name="download_quality_info">Ποιότητα ήχου για νέες λήψεις και Έξυπνες λήψεις. Τα τραγούδια που έχουν ήδη ληφθεί παραμένουν ως έχουν.</string>
+    <string name="download_quality_keywords">ρυθμός bit ήχος μέγεθος kbps</string>
+    <string name="same_as_streaming">Ίδια με τη ροή</string>
 </resources>

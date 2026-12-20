@@ -6665,4 +6665,12 @@
     <string name="live_stays">هذا الملف موجود على %1$s فقط، لذا لا يمكن تشغيله هنا</string>
     <string name="live_busy">الموسيقى قيد النقل بالفعل. حاول مجددًا بعد لحظة.</string>
     <string name="live_not_now">هذا غير ممكن الآن</string>
+    <string name="offline_mode">وضع عدم الاتصال</string>
+    <string name="offline_mode_info">يوقف كل طلبات الإنترنت ليستخدم Prism الموسيقى والكلمات والأغلفة المحفوظة على هاتفك فقط. الإرسال والمزامنة والاستماع معًا على شبكتك المنزلية تبقى تعمل.</string>
+    <string name="offline_mode_keywords">طيران بلا إنترنت شبكة قطع الاتصال</string>
+    <string name="offline_mode_on_hint">وضع عدم الاتصال قيد التشغيل. أوقفه من الإعدادات ← التنزيلات والبيانات.</string>
+    <string name="download_quality">جودة التنزيل</string>
+    <string name="download_quality_info">جودة الصوت للتنزيلات الجديدة والتنزيلات الذكية. الأغاني المنزلة سابقًا تبقى كما هي.</string>
+    <string name="download_quality_keywords">معدل البت صوت حجم kbps</string>
+    <string name="same_as_streaming">مثل البث</string>
 </resources>

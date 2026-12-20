@@ -6210,4 +6210,12 @@
     <string name="live_stays">Tệp này chỉ có trên %1$s nên không phát ở đây được</string>
     <string name="live_busy">Nhạc đang được chuyển rồi. Hãy thử lại sau giây lát.</string>
     <string name="live_not_now">Hiện chưa thể làm việc đó</string>
+    <string name="offline_mode">Chế độ ngoại tuyến</string>
+    <string name="offline_mode_info">Chặn mọi yêu cầu internet để Prism chỉ dùng nhạc, lời bài hát và ảnh bìa đã có trên điện thoại. Truyền phát, đồng bộ và Nghe cùng nhau trong mạng gia đình vẫn hoạt động.</string>
+    <string name="offline_mode_keywords">máy bay không internet mạng ngắt kết nối</string>
+    <string name="offline_mode_on_hint">Chế độ ngoại tuyến đang bật. Tắt trong Cài đặt → Tải xuống &amp; dữ liệu.</string>
+    <string name="download_quality">Chất lượng tải xuống</string>
+    <string name="download_quality_info">Chất lượng âm thanh cho các bản tải mới và Tải xuống thông minh. Các bài đã tải sẵn vẫn giữ nguyên.</string>
+    <string name="download_quality_keywords">bitrate âm thanh dung lượng kbps</string>
+    <string name="same_as_streaming">Giống khi phát trực tuyến</string>
 </resources>

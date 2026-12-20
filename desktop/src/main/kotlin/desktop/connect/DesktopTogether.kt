@@ -274,11 +274,11 @@ class DesktopTogether(
         guests.forEach { it.link.send(s) }
     }
 
-    /** What's playing here, as guests see it: the song, then what plays next (the desktop's queue is in play order). */
+    /** What's playing here, as guests see it: the song, then what plays next (Shuffle's order when it's on). */
     internal fun snapshot(): Msg.State {
         val s = player.state.value
         val current = s.current
-        val upcoming = if (current == null) emptyList() else s.queue.drop(s.index + 1).take(24)
+        val upcoming = if (current == null) emptyList() else s.coming.take(24).map { s.queue[it] }
         return Msg.State(
             songs = listOfNotNull(current) + upcoming,
             positionMs = player.positionNow(),
@@ -529,6 +529,8 @@ class DesktopTogether(
             lastSeekAt = t
             appliedAt = t
         } else {
+            // The host's order counts: with Shuffle off, what comes is the queue as it stands.
+            if (st.shuffle) player.setShuffle(false)
             val upcoming = st.queue.drop(st.index + 1).map { it.id }
             val wanted = s.songs.drop(1)
             if (upcoming != wanted.map { it.id }) {

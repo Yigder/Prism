@@ -6210,4 +6210,12 @@
     <string name="live_stays">이 파일은 %1$s에만 있어서 여기서 재생할 수 없어요</string>
     <string name="live_busy">음악을 이미 옮기고 있어요. 잠시 후 다시 시도하세요.</string>
     <string name="live_not_now">지금은 할 수 없어요</string>
+    <string name="offline_mode">오프라인 모드</string>
+    <string name="offline_mode_info">모든 인터넷 요청을 막아 기기에 이미 저장된 음악, 가사, 커버만 사용합니다. 홈 네트워크의 캐스트, 동기화, 함께 듣기는 계속 작동합니다.</string>
+    <string name="offline_mode_keywords">비행기 인터넷 없음 네트워크 연결 끊기</string>
+    <string name="offline_mode_on_hint">오프라인 모드가 켜져 있습니다. 설정 → 다운로드 및 데이터에서 끌 수 있습니다.</string>
+    <string name="download_quality">다운로드 음질</string>
+    <string name="download_quality_info">새 다운로드와 스마트 다운로드의 오디오 음질입니다. 이미 다운로드한 곡은 그대로 유지됩니다.</string>
+    <string name="download_quality_keywords">비트레이트 오디오 용량 kbps</string>
+    <string name="same_as_streaming">스트리밍과 동일</string>
 </resources>

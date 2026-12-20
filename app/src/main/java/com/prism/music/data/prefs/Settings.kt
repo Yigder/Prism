@@ -281,6 +281,19 @@ enum class PerformancePart(val label: String) {
     VISUALIZER(tr(R.string.visualizer)),
 }
 
+/** Quality for downloads and Smart Downloads (N4). [SAME_AS_STREAMING] follows the streaming quality as before. */
+enum class DownloadQuality(private val labelId: Int, val audioQuality: AudioQuality?) {
+    SAME_AS_STREAMING(R.string.same_as_streaming, null),
+    HIGH(R.string.high, AudioQuality.HIGH),
+    NORMAL(R.string.normal, AudioQuality.NORMAL),
+    LOW(R.string.low, AudioQuality.LOW);
+
+    val label: String get() = tr(labelId)
+
+    /** Effective audio quality for downloads and size estimates: [audioQuality], or [streaming] when [SAME_AS_STREAMING]. */
+    fun effective(streaming: AudioQuality): AudioQuality = audioQuality ?: streaming
+}
+
 /**
  * How Prism behaves, added in 1.7.8 (not part of a Look). Nested (see [ShapeLook]). Every default keeps 1.7.7's way.
  */
@@ -491,6 +504,10 @@ data class BehaviorPrefs(
      * controls, and what plays here shows there ([com.prism.music.sync.live.LiveLink]). Off by default.
      */
     val liveView: Boolean = false,
+    /** N3 (1.9.1): Offline mode: Prism acts as with no internet and blocks all outbound internet requests; home network still works. Off by default. */
+    val offlineMode: Boolean = false,
+    /** N4 (1.9.1): Audio quality for downloads and Smart Downloads; [DownloadQuality.SAME_AS_STREAMING] behaves as before. */
+    val downloadQuality: DownloadQuality = DownloadQuality.SAME_AS_STREAMING,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -2467,6 +2484,8 @@ class SettingsRepository(
         val smartDownloadGb = floatPreferencesKey("smart_download_gb")
         val offlineGb = floatPreferencesKey("offline_gb")
         val smartDownloadsCellular = booleanPreferencesKey("smart_downloads_cellular")
+        val offlineMode = booleanPreferencesKey("offline_mode")
+        val downloadQuality = stringPreferencesKey("download_quality")
         val eq = stringPreferencesKey("eq")
         val homeLayout = stringPreferencesKey("home_layout")
         val autoAddSections = booleanPreferencesKey("auto_add_sections")
@@ -2938,7 +2957,7 @@ class SettingsRepository(
                 "audio_diagnostics", "search_keyboard", "double_tap_seek_seconds", "stop_on_swipe_away", "data_saver",
                 "video_continues", "lossless", "lossless_local", "normalize", "skip_silence", "mix", "mix_seconds", "mix_auto",
                 "mix_beat_match", "mix_tempo_cellular", "content_country", "video_max_height", "cache_size_mb", "download_wifi_only",
-                "download_likes", "smart_downloads", "smart_download_gb", "offline_gb", "smart_downloads_cellular", "eq",
+                "download_likes", "smart_downloads", "smart_download_gb", "offline_gb", "smart_downloads_cellular", "offline_mode", "download_quality", "eq",
                 "home_layout", "auto_add_sections", "home_hide_kinds", "home_header_picture", "search_sections", "search_chips", "replay_hours", "greeting_text", "greeting_show_name", "home_shortcuts",
                 "home_recent_tiles", "home_playlists", "home_customize_button", "home_continue", "quick_picks_radio",
                 "home_customize_top_button", "home_podcasts_button", "font_stamp", "lyrics_font_name", "local_sections", "local_sort",
@@ -3385,6 +3404,8 @@ class SettingsRepository(
                 spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
                 syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
                 liveView = p[K.liveView] ?: d.behavior.liveView,
+                offlineMode = p[K.offlineMode] ?: d.behavior.offlineMode,
+                downloadQuality = p.enum(K.downloadQuality, d.behavior.downloadQuality),
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -4526,6 +4547,11 @@ class SettingsRepository(
     fun setReplayThemeColors(v: Boolean) = edit { it[K.replayThemeColors] = v }
     fun setPerformanceMode(v: Boolean) = edit { it[K.performanceMode] = v; it[K.performanceOffered] = true }
     fun setPerformanceOffered() = edit { it[K.performanceOffered] = true }
+    fun setOfflineMode(v: Boolean) {
+        com.prism.music.data.OfflineMode.save(context, v)
+        edit { it[K.offlineMode] = v }
+    }
+    fun setDownloadQuality(v: DownloadQuality) = edit { it[K.downloadQuality] = v.name }
 
     /** Puts every look & layout option back to how Prism ships (colors and backgrounds are left alone). */
     @Suppress("UNCHECKED_CAST")

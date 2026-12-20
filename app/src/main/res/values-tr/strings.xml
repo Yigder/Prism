@@ -6301,4 +6301,12 @@
     <string name="live_stays">Bu dosya yalnızca %1$s cihazında, bu yüzden burada çalınamıyor</string>
     <string name="live_busy">Müzik zaten aktarılıyor. Birazdan yeniden dene.</string>
     <string name="live_not_now">Şu anda bu mümkün değil</string>
+    <string name="offline_mode">Çevrimdışı mod</string>
+    <string name="offline_mode_info">Prism\'in yalnızca telefonunuzda bulunan müzikleri, sözleri ve kapakları kullanması için tüm internet isteklerini durdurur. Ev ağındaki yansıtma, eşitleme ve Birlikte Dinle çalışmaya devam eder.</string>
+    <string name="offline_mode_keywords">uçak internetsiz ağ bağlantıyı kes</string>
+    <string name="offline_mode_on_hint">Çevrimdışı mod açık. Ayarlar → İndirilenler ve veri bölümünden kapatın.</string>
+    <string name="download_quality">İndirme kalitesi</string>
+    <string name="download_quality_info">Yeni indirmeler ve Akıllı İndirmeler için ses kalitesi. Önceden indirilen şarkılar olduğu gibi kalır.</string>
+    <string name="download_quality_keywords">bit hızı ses boyut kbps</string>
+    <string name="same_as_streaming">Akışla aynı</string>
 </resources>

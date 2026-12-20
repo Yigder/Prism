@@ -1094,7 +1094,7 @@ fun PlayerActionRow(
 /** The bottom row's buttons in one glass capsule ([pill]), or spread across the row. */
 @Composable
 internal fun ButtonsCapsule(pill: Boolean, content: @Composable RowScope.() -> Unit) {
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().testTag("playerActionRow"), contentAlignment = Alignment.Center) {
         Row(
             if (pill) Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape).padding(5.dp)
             else Modifier.fillMaxWidth(),

@@ -6301,4 +6301,12 @@
     <string name="live_stays">Filen finns bara på %1$s, så den kan inte spelas här</string>
     <string name="live_busy">Musiken flyttas redan. Försök igen om en stund.</string>
     <string name="live_not_now">Det går inte just nu</string>
+    <string name="offline_mode">Offlineläge</string>
+    <string name="offline_mode_info">Stoppar alla internetförfrågningar så att Prism bara använder musik, texter och omslag som redan finns på telefonen. Cast, synkning och Lyssna tillsammans i hemnätverket fungerar fortfarande.</string>
+    <string name="offline_mode_keywords">flygplan inget internet nätverk koppla från</string>
+    <string name="offline_mode_on_hint">Offlineläge är på. Stäng av det i Inställningar → Nedladdningar &amp; data.</string>
+    <string name="download_quality">Nedladdningskvalitet</string>
+    <string name="download_quality_info">Ljudkvalitet för nya nedladdningar och Smarta nedladdningar. Låtar som redan laddats ned ändras inte.</string>
+    <string name="download_quality_keywords">bithastighet ljud storlek kbps</string>
+    <string name="same_as_streaming">Samma som strömning</string>
 </resources>

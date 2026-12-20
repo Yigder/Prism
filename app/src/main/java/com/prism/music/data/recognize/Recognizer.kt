@@ -231,6 +231,7 @@ class Recognizer(private val c: AppContainer) {
 class RecognitionWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container
+        if (c.network.isOfflineMode()) return Result.success()
         val shazam = Shazam(c.http)
         for (p in c.db.recognitions().pending()) {
             val sig = runCatching { ShazamSignature.decode(Base64.getDecoder().decode(p.signature ?: continue)) }.getOrNull()

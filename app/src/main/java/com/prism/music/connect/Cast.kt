@@ -851,7 +851,9 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         val idx = p.nextMediaItemIndex
         val song = if (idx == C.INDEX_UNSET) null else p.getMediaItemAt(idx).toSong()
         if (song == null || song.isLive || song.id == cur.song.id) {
-            // Nothing to line up (a renderer's earlier "next" can't be taken back, so a move onto it is set right when seen).
+            // Nothing to line up (a renderer's earlier "next" can't be taken back, so a move onto it is set right when seen),
+            // and one still on its way there is stopped: Repeat one goes off and on again as the song's item is replaced (I413).
+            nextJob?.cancel()
             return
         }
         if (s.next?.song?.id == song.id) return

@@ -1070,4 +1070,54 @@ class MixBlendTest {
         }
         assertNull(SoundAligner::class.java.getDeclaredField("last").apply { isAccessible = true }.get(aligner))
     }
+
+    /** The ending song's scan: its music ends at [lastSoundMs], abruptly. */
+    private fun scanEnding(lastSoundMs: Long) = prefs.edit()
+        .putString("ending", Tempo(120.0, 5.0, 0, lastSoundMs, 0, lastSoundMs - 1_000, fadeOutMs = 0, quietIntroMs = 0).encode()).commit()
+
+    /** 1.9.0 check, S4: the blend was got ready before the ending song's scan was done, and stayed where it was, past the music's end. */
+    @Test fun aScanThatLandsOnceTheBlendIsGotReadyMovesItToTheMusicsEnd() {
+        runUntil("the second player is made") { tails.size == 1 }
+        assertEquals(194_000L, state.mark.value?.startMs)
+        scanEnding(196_000)
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("from ${handOver!!.fromMs} ms, for a blend at 190 s", handOver!!.fromMs in 189_800..190_400)
+        runUntil("the blend is over") { phase() == "IDLE" }
+        assertAllBack()
+    }
+
+    /** Too late to get a new one ready: the blend planned is better than none. */
+    @Test fun aScanThatLandsTooLateToMoveTheBlendLeavesItAsPlanned() {
+        toLeadIn(191_000)
+        scanEnding(196_000)
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("from ${handOver!!.fromMs} ms", handOver!!.fromMs in 193_800..194_400)
+        assertEquals(1, tails.size)
+    }
+
+    /**
+     * The last moment a new blend could still be planned for is gone by the time it is: the one got ready isn't given up
+     * for it. (195.5 s of music: a blend at 189.5 s could start late until 187.5 s. The engine looks for the scan four
+     * times a second, so the music's end is moved through that second instead.)
+     */
+    @Test fun aScanThatLandsAtTheLastMomentStillLeavesABlend() {
+        for (end in 195_000L..195_600L step 20) {
+            engine.release()
+            tails.clear()
+            start()
+            runUntil("the second player is made") { tails.size == 1 }
+            runUntil("the ending song at 187 s") { main.position() >= 187_000 }
+            scanEnding(end)
+            runUntil("a hand-over, the music ending at $end ms") { handOver != null }
+        }
+    }
+
+    @Test fun aScanThatLandsDuringTheBlendChangesNothing() {
+        toBlend()
+        scanEnding(196_000)
+        runUntil("the blend is over") { phase() == "IDLE" }
+        assertEquals("one hand-over", 1, main.seeks.count { it.toIndex != it.fromIndex })
+        assertEquals(1, tails.size)
+        assertAllBack()
+    }
 }

@@ -6210,4 +6210,12 @@
     <string name="live_stays">這個檔案只在 %1$s 上，無法在這裡播放</string>
     <string name="live_busy">音樂正在轉移中，請稍後再試。</string>
     <string name="live_not_now">現在無法這樣做</string>
+    <string name="offline_mode">離線模式</string>
+    <string name="offline_mode_info">停止所有網路連線請求，僅使用手機上已有的音樂、歌詞與封面。家用網路中的投放、同步與一起聽仍可正常運作。</string>
+    <string name="offline_mode_keywords">飛航 無網路 斷網 離線</string>
+    <string name="offline_mode_on_hint">離線模式已開啟。可在 設定 → 下載和數據 中關閉。</string>
+    <string name="download_quality">下載音質</string>
+    <string name="download_quality_info">新下載與智慧下載的音訊品質。已下載的歌曲維持不變。</string>
+    <string name="download_quality_keywords">位元率 音質 大小 kbps</string>
+    <string name="same_as_streaming">與串流播放相同</string>
 </resources>

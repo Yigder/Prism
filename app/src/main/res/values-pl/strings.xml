@@ -6483,4 +6483,12 @@
     <string name="live_stays">Ten plik jest tylko na urządzeniu %1$s, więc nie można go tu odtworzyć</string>
     <string name="live_busy">Muzyka jest już przenoszona. Spróbuj ponownie za chwilę.</string>
     <string name="live_not_now">Teraz nie da się tego zrobić</string>
+    <string name="offline_mode">Tryb offline</string>
+    <string name="offline_mode_info">Blokuje wszystkie połączenia z internetem, więc Prism korzysta tylko z muzyki, tekstów i okładek już zapisanych na telefonie. Przesyłanie, synchronizacja i Wspólne słuchanie w sieci domowej nadal działają.</string>
+    <string name="offline_mode_keywords">samolot brak internetu sieć rozłącz</string>
+    <string name="offline_mode_on_hint">Tryb offline jest włączony. Wyłącz go w Ustawienia → Pobrane i dane.</string>
+    <string name="download_quality">Jakość pobierania</string>
+    <string name="download_quality_info">Jakość dźwięku dla nowych pobrań i Inteligentnego pobierania. Już pobrane utwory pozostają bez zmian.</string>
+    <string name="download_quality_keywords">bitrate dźwięk rozmiar kbps</string>
+    <string name="same_as_streaming">Taka jak przy odtwarzaniu</string>
 </resources>

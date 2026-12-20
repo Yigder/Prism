@@ -558,7 +558,23 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         // Prism's own rows are made from it now: Made for you's mixes again, the rest as Home asks.
         c.scope.launch(Dispatchers.IO) { runCatching { c.forYou.refresh(force = true) } }
         _broughtAt.value = System.currentTimeMillis()
+        restartForIcons()
         return null
+    }
+
+    /**
+     * Icons are drawn as Prism starts: when a look from the phone changed them, the TV starts Prism again by itself (a
+     * moment later, so the phone hears it went through and the TV says so first). On a phone the Looks page offers it.
+     */
+    private fun restartForIcons() {
+        if (!c.looks.iconsNeedRestart()) return
+        c.scope.launch(Dispatchers.Main) {
+            // Never in the middle of a song: the new icons are there the next time Prism starts.
+            if (c.player.isPlaying.value) return@launch
+            android.widget.Toast.makeText(app, tr(R.string.restarting), android.widget.Toast.LENGTH_SHORT).show()
+            delay(2_500)
+            com.prism.music.ui.tv.tvRestart(app)
+        }
     }
 
     override fun bringEnded(from: String, ok: Boolean) {
@@ -643,6 +659,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         if (!isTv) return tr(R.string.tv_not_a_tv, name)
         val look = c.looks.decode(code) ?: return tr(R.string.that_look_code_couldn_t_be)
         runBlocking { c.looks.apply(look) }
+        restartForIcons()
         return null
     }
 

@@ -182,7 +182,7 @@ class Uploads(private val c: AppContainer) {
             fun fallback(message: String) {
                 state.value = if (kept != null) State.Ready(false) else State.Failed(message)
             }
-            if (!c.network.isOnline()) return@withContext fallback(com.prism.music.tr(com.prism.music.R.string.you_re_offline_check_your_connection))
+            if (!c.network.isOnline()) return@withContext fallback(c.network.offlineMessage())
             if (kept == null) state.value = State.Loading
             val account = account()
             coroutineScope {

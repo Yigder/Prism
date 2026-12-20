@@ -6392,4 +6392,12 @@
     <string name="live_stays">הקובץ הזה נמצא רק ב-%1$s, ולכן אי אפשר להשמיע אותו כאן</string>
     <string name="live_busy">המוזיקה כבר בהעברה. נסו שוב בעוד רגע.</string>
     <string name="live_not_now">זה לא אפשרי כרגע</string>
+    <string name="offline_mode">מצב לא מקוון</string>
+    <string name="offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות בטלפון. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
+    <string name="offline_mode_keywords">טיסה ללא אינטרנט רשת ניתוק</string>
+    <string name="offline_mode_on_hint">מצב לא מקוון פעיל. אפשר לכבות אותו ב-הגדרות ← הורדות ונתונים.</string>
+    <string name="download_quality">איכות הורדה</string>
+    <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
+    <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>
+    <string name="same_as_streaming">כמו בהזרמה</string>
 </resources>

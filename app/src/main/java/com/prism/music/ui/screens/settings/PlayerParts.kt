@@ -167,9 +167,8 @@ internal fun animatedCoversHeldWords(s: AppSettings, powerSave: Boolean): String
     if (CanvasKinds.shown(s).covers && com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver)) tr(R.string.canvas_still_in_saver) else null
 
 /**
- * Hide controls over videos + Video buttons wait for a tap. Stored: (controlsHide, buttonsHide). The plan names three
- * values; the fourth combination (the buttons wait, the controls stay) is [BUTTONS_WAIT], which is only offered while
- * it's the one stored ([choices]), so it stays as it is and is said in words, without a new stored flag.
+ * Hide controls over videos + Video buttons wait for a tap. Stored: (controlsHide, buttonsHide), so four choices; in
+ * the fourth ([BUTTONS_WAIT], #854) only the video's buttons wait and the controls stay.
  */
 enum class VideoControls(val controlsHide: Boolean, val buttonsHide: Boolean) {
     ALWAYS(false, false), HIDE_CONTROLS(true, false), HIDE_CONTROLS_AND_BUTTONS(true, true), BUTTONS_WAIT(false, true);
@@ -186,9 +185,6 @@ enum class VideoControls(val controlsHide: Boolean, val buttonsHide: Boolean) {
 
     companion object {
         fun toMerged(stored: Pair<Boolean, Boolean>): VideoControls = entries.first { it.controlsHide == stored.first && it.buttonsHide == stored.second }
-
-        /** What the sheet offers: the plan's three, and the fourth only while it's the stored one. */
-        fun choices(now: VideoControls): List<VideoControls> = listOf(ALWAYS, HIDE_CONTROLS, HIDE_CONTROLS_AND_BUTTONS) + listOfNotNull(BUTTONS_WAIT.takeIf { now == it })
     }
 }
 

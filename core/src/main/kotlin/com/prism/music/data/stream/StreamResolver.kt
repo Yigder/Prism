@@ -3,7 +3,9 @@ package com.prism.music.data.stream
 import com.prism.music.core.CoreLog
 import com.prism.music.core.CoreStrings
 import com.prism.music.core.CoreText
+import com.prism.music.core.DataKind
 import com.prism.music.core.KeyValueStore
+import com.prism.music.core.countedAs
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.describePlayerAnswer
@@ -377,7 +379,8 @@ data class ResolvedStream(
     val heldBack: com.prism.music.data.prefs.AudioQuality? = null,
 )
 
-class StreamException(message: String, cause: Throwable? = null) : Exception(message, cause)
+/** [refused]: YouTube won't play it to this account any way it was asked ([RefusedSongs]): asking again at once gets the same. */
+class StreamException(message: String, cause: Throwable? = null, val refused: Boolean = false) : Exception(message, cause)
 
 /**
  * The stream of [songId] (a song's id, or its music video's) couldn't be looked up. It says which: the player reports a
@@ -532,7 +535,7 @@ class StreamResolver(
      * #408: the player requests go out through these: the app's client, noting each request's address family
      * ([NetFamily.Tag]) for the diagnostics, and the same over IPv4 only, for the step after a refused link.
      */
-    private val apiHttp: OkHttpClient = http.newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
+    private val apiHttp: OkHttpClient = http.countedAs(DataKind.LINKS).newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
     private val apiHttp4: OkHttpClient = apiHttp.newBuilder().dns(ipv4Dns).build()
     private fun api(ipv4: Boolean) = if (ipv4) apiHttp4 else apiHttp
 
@@ -605,7 +608,7 @@ class StreamResolver(
             )
     }
 
-    private val solver = PlayerJsSolver(http, platform.jsEngine)
+    private val solver = PlayerJsSolver(http.countedAs(DataKind.LINKS), platform.jsEngine, platform.keptPlayers)
 
     /** The current player JS's signature timestamp, or null if it couldn't be fetched. Blocking. */
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }
@@ -621,7 +624,7 @@ class StreamResolver(
         val country = settings.current.contentCountry.uppercase().takeIf { it.matches(Regex("[A-Z]{2}")) }
             ?: Locale.getDefault().country.ifBlank { "US" }
         NewPipe.init(
-            NewPipeDownloader(apiHttp, apiHttp4),
+            NewPipeDownloader(apiHttp.countedAs(DataKind.NEWPIPE), apiHttp4.countedAs(DataKind.NEWPIPE)),
             Localization(Locale.getDefault().language.ifBlank { "en" }, Locale.getDefault().country.ifBlank { "US" }),
             org.schabi.newpipe.extractor.localization.ContentCountry(country),
         )
@@ -850,6 +853,9 @@ class StreamResolver(
 
     private fun account() = settings.current.let { "${it.cookie.hashCode()}/${it.authUser}" }
 
+    /** Who a refusal was for, and where: another network (a VPN switched on) may play the song. */
+    private fun asker() = "${account()}@${networkNow()}"
+
     /**
      * [forVideo]: looked up for its picture (a music video), which never has Premium's formats ([load]). [videoLeg]: for
      * the sound beside a music video's picture: asked as a song is ([load]), but a music video's lookup for #558.
@@ -860,7 +866,7 @@ class StreamResolver(
         if (videoId.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
         val video = forVideo || videoLeg
         cache[videoId]?.let { if (System.currentTimeMillis() < it.expiresAtMs) return it.takenBy(videoId, video) }
-        refusedSongs.reasonFor(videoId, account())?.let { throw StreamException(it) }
+        refusedSongs.reasonFor(videoId, asker())?.let { throw StreamException(it, refused = true) }
         val mine = CompletableFuture<Formats>()
         val running = inflight.putIfAbsent(videoId, mine)
         // #558 ([afresh]): a song whose joined lookup was a music video's that found no way left asks on its own, joining
@@ -895,8 +901,10 @@ class StreamResolver(
             cache[videoId] = f
             mine.complete(f)
             return f
-        } catch (e: Throwable) {
-            if (refusedNow.remove(videoId)) e.message?.let { refusedSongs.note(videoId, it, account()) }
+        } catch (t: Throwable) {
+            val why = if (refusedNow.remove(videoId)) t.message else null
+            why?.let { refusedSongs.note(videoId, it, asker()) }
+            val e = if (why != null && t is StreamException) StreamException(why, t, refused = true) else t
             mine.completeExceptionally(e)
             throw e
         } finally {
@@ -1097,6 +1105,8 @@ class StreamResolver(
                 signedIn -> try {
                     signedInFormats(videoId).also { if (restricted) needsAccount += videoId }
                 } catch (signed: StreamException) {
+                    // The signed-out try only failed on its way there: the next one may play it, so this is no refusal yet.
+                    if (e is java.io.IOException) refusedNow -= videoId
                     CoreLog.w("StreamResolver", "Signed-in playback of $videoId failed too: ${signed.message}")
                     throw if (restricted) signed else StreamException(why, e)
                 }
@@ -1331,11 +1341,15 @@ class StreamResolver(
             CoreLog.w("StreamResolver", "Couldn't get YouTube's player JS: $e")
             null
         }
+        // What an earlier ask of this lookup was told (Premium's, other ways first) is out of date: this one decides.
+        refusedNow -= videoId
         var reason: String? = null
         // A live answer without an HLS manifest is kept only until a client gives one ([liveManifest] fills it in).
         var liveWithoutHls: Formats? = null
-        // Each client said UNPLAYABLE (not a failed request, nor an answer another moment could change).
+        // Each client said UNPLAYABLE (not a failed request, nor an answer another moment could change). The embedded
+        // player says ERROR for the same "not available" (I419): that counts beside another's UNPLAYABLE, never alone.
         var allRefused = true
+        var unplayable = false
         var firstWithLinks: Formats? = null
         if (player == null) answers?.add("no player JS, so no signature timestamp")
         for (client in order) {
@@ -1356,7 +1370,7 @@ class StreamResolver(
                 continue
             }
             val status = res.str("playabilityStatus", "status")
-            if (status != "UNPLAYABLE") allRefused = false
+            if (status == "UNPLAYABLE") unplayable = true else if (status != "ERROR") allRefused = false
             if (status != "OK") {
                 reason = res.str("playabilityStatus", "reason") ?: reason
                 noteClient(videoId, client, "$status (${res.str("playabilityStatus", "reason")})")
@@ -1382,7 +1396,7 @@ class StreamResolver(
         }
         firstWithLinks?.let { return it }
         liveWithoutHls?.let { return it }
-        if (allRefused && song) refusedNow += videoId
+        if (allRefused && unplayable && song) refusedNow += videoId
         throw StreamException(reason ?: CoreStrings.text(CoreText.COULDN_T_LOAD_THIS_TRACK))
     }
 
@@ -1643,8 +1657,17 @@ class StreamResolver(
      * [videoLeg] (#558): the sound beside a music video's picture (`prism://audio/<id>?leg=video`), a music video's lookup,
      * but only when the id looked up is the video's own: a version picked for it ([versionOf]) is a song, looked up as
      * main looks up a song.
+     *
+     * [keep] (#845): given the file picked, the one to stay with instead, when the song still comes as it (a song partly
+     * loaded reads on from the same file, whatever the quality on this network).
      */
-    fun resolve(songId: String, withVideo: Boolean = false, videoLeg: Boolean = false): ResolvedStream {
+    fun resolve(
+        songId: String,
+        withVideo: Boolean = false,
+        videoLeg: Boolean = false,
+        qualityOverride: AudioQuality? = null,
+        keep: (CachedFormat) -> CachedFormat? = { null },
+    ): ResolvedStream {
         // A picked version's sound plays under the song's own key (a song's video keeps its own picture).
         val videoId = if (withVideo) songId else versionOf(songId) ?: songId
         val leg = videoLeg && videoId == songId
@@ -1653,9 +1676,13 @@ class StreamResolver(
         if (f.live) throw LiveStreamException(videoId)
         // Premium quality on and its formats here (#373 #179 #148): on Wi-Fi the best of them, whatever the quality
         // setting; on mobile data the mobile data quality still holds, and Stats for nerds says it held them back.
-        val quality = qualityNow(premiumInHand = settings.current.premiumStream && f.audio.any { it.itag in PREMIUM_ITAGS })
-        val audio = pickAudio(f.audio, quality.quality)
+        // An explicit download quality (N4) overrides streaming quality; null ("Same as streaming") keeps today's path.
+        val quality = qualityOverride?.let { AudioPick.Quality(it) }
+            ?: qualityNow(premiumInHand = settings.current.premiumStream && f.audio.any { it.itag in PREMIUM_ITAGS })
+        val picked = pickAudio(f.audio, quality.quality)
             ?: throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
+        val audio = keep(CachedFormat(picked.itag, picked.contentLength))
+            ?.let { k -> f.audio.firstOrNull { it.itag == k.itag && it.contentLength > 0 && it.contentLength == k.length } } ?: picked
         // The account's link couldn't be unlocked (GitHub #179, 1.7.7.1: the player JS sandbox ran out of memory on a
         // OnePlus) for a song that went through the account only for Premium quality: it plays as everyone gets it,
         // at once, rather than failing and falling back to its music video's sound.
@@ -1666,7 +1693,7 @@ class StreamResolver(
             cache.remove(videoId)
             CoreLog.i("PrismStream", "$videoId: the account's link couldn't be unlocked (${e.message}); playing the usual stream")
             runCatching { CoreLog.diag("stream", "$videoId: the account's link couldn't be unlocked; playing the usual stream instead") }
-            return resolve(videoId, withVideo, leg)
+            return resolve(videoId, withVideo, leg, qualityOverride, keep)
         }
         val video = if (withVideo) {
             // Data saver on mobile data (#40): music videos at 480p at most.

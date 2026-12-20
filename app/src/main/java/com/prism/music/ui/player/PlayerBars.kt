@@ -4,8 +4,11 @@ import android.app.Activity
 import android.os.Build
 import android.view.View
 import android.view.Window
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.core.view.WindowCompat
 import java.util.WeakHashMap
 
@@ -57,7 +60,8 @@ private class HeldBars(
  */
 @Composable
 internal fun PlayerSystemBars(view: View, navBand: Boolean) {
-    DisposableEffect(navBand) {
+    val navButtons = hasNavButtons()
+    DisposableEffect(navBand, navButtons) {
         val window = (view.context as? Activity)?.window ?: return@DisposableEffect onDispose {}
         val bars = HeldBars.of(window, view)
         bars.players++
@@ -66,11 +70,11 @@ internal fun PlayerSystemBars(view: View, navBand: Boolean) {
             ctl.isAppearanceLightStatusBars = false
             ctl.isAppearanceLightNavigationBars = false
             @Suppress("DEPRECATION")
-            window.navigationBarColor = if (navBand) android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b) else android.graphics.Color.TRANSPARENT
+            window.navigationBarColor = windowNavBarColor(navBand, navButtons, light = false)
         }
         // Android's own scrim behind three buttons (10+) would put a band back. On 15+ the color above isn't drawn (edge to
         // edge is enforced) and the player draws its band itself ([PlayerNavBand]), so the system's scrim stays off there.
-        if (Build.VERSION.SDK_INT >= 29 && (!navBand || Build.VERSION.SDK_INT >= 35)) window.isNavigationBarContrastEnforced = false
+        if (clearsNavContrastScrim(Build.VERSION.SDK_INT, navBand, navButtons)) window.isNavigationBarContrastEnforced = false
         onDispose {
             if (--bars.players == 0) { bars.putBack(window, view); HeldBars.gone(window) }
         }
@@ -80,7 +84,8 @@ internal fun PlayerSystemBars(view: View, navBand: Boolean) {
 /** The status bar's and the navigation bar's icons dark, while the player shows its White background (#320). */
 @Composable
 internal fun PlayerSystemBarsDark(view: View, navBand: Boolean) {
-    DisposableEffect(navBand) {
+    val navButtons = hasNavButtons()
+    DisposableEffect(navBand, navButtons) {
         val window = (view.context as? Activity)?.window ?: return@DisposableEffect onDispose {}
         val bars = HeldBars.of(window, view)
         @Suppress("DEPRECATION")
@@ -89,7 +94,7 @@ internal fun PlayerSystemBarsDark(view: View, navBand: Boolean) {
         ctl.isAppearanceLightStatusBars = true
         ctl.isAppearanceLightNavigationBars = true
         @Suppress("DEPRECATION")
-        if (navBand) window.navigationBarColor = android.graphics.Color.argb(0x80, 0xf2, 0xf2, 0xf4)
+        if (navBand && navButtons) window.navigationBarColor = windowNavBarColor(navBand = true, navButtons = true, light = true)
         onDispose {
             if (--bars.dark == 0 && HeldBars.now(window) === bars) {
                 ctl.isAppearanceLightStatusBars = false
@@ -100,3 +105,7 @@ internal fun PlayerSystemBarsDark(view: View, navBand: Boolean) {
         }
     }
 }
+
+/** Three buttons at the bottom, not a gesture handle: only those can be tapped, so only they have a band behind them (I385). */
+@Composable
+private fun hasNavButtons(): Boolean = WindowInsets.tappableElement.getBottom(LocalDensity.current) > 0

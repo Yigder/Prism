@@ -6301,4 +6301,12 @@
     <string name="live_stays">Dit bestand staat alleen op %1$s en kan hier dus niet worden afgespeeld</string>
     <string name="live_busy">De muziek wordt al verplaatst. Probeer het zo nog eens.</string>
     <string name="live_not_now">Dat kan nu even niet</string>
+    <string name="offline_mode">Offlinemodus</string>
+    <string name="offline_mode_info">Stopt alle internetverzoeken zodat Prism alleen muziek, songteksten en hoezen gebruikt die al op je telefoon staan. Casten, synchroniseren en Samen luisteren op je thuisnetwerk blijven werken.</string>
+    <string name="offline_mode_keywords">vliegtuig geen internet netwerk verbreken</string>
+    <string name="offline_mode_on_hint">Offlinemodus staat aan. Zet deze uit in Instellingen → Downloads &amp; data.</string>
+    <string name="download_quality">Downloadkwaliteit</string>
+    <string name="download_quality_info">Audiokwaliteit voor nieuwe downloads en Slimme downloads. Reeds gedownloade nummers blijven zoals ze zijn.</string>
+    <string name="download_quality_keywords">bitrate audio grootte kbps</string>
+    <string name="same_as_streaming">Zelfde als streamen</string>
 </resources>

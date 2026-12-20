@@ -119,11 +119,9 @@ class DesktopHandoff(
         val s = player.state.value
         if (s.queue.isEmpty() || s.index !in s.queue.indices) return null
         // Shuffled, the order it plays in is said outright so it stays: what's been played, the song on, what's to come.
-        val ahead = if (s.shuffle) player.ahead(s.queue.size) else emptyList()
-        val order = if (s.shuffle) (s.queue.indices - ahead.toSet() - s.index) + s.index + ahead else emptyList()
         return HandoffSnapshot(
             songs = s.queue, index = s.index, positionMs = player.positionNow(), playing = s.playing,
-            shuffle = s.shuffle, order = order,
+            shuffle = s.shuffle, order = if (s.shuffle) s.places else emptyList(),
             repeat = repeatOf(s.repeat), title = sourceTitle(),
         )
     }

@@ -6365,6 +6365,14 @@
     <string name="canvas_edge_cover">Canvas edge to edge</string>
     <string name="canvas_edge_cover_info">Plays the loop edge to edge at the top of the player, as it does with Edge to edge at the top, while the cover itself stays as it is. Needs Canvas on the cover, not Full screen.</string>
     <string name="canvas_edge_cover_keywords">canvas edge to edge banner top loop cover reach screen edges</string>
+    <string name="offline_mode">Offline mode</string>
+    <string name="offline_mode_info">Stops all internet requests so Prism only uses music, lyrics, and covers already on your phone. Casting, sync, and Listen Together on your home network still work.</string>
+    <string name="offline_mode_keywords">airplane no internet network disconnect</string>
+    <string name="offline_mode_on_hint">Offline mode is on. Turn it off in Settings → Downloads &amp; data.</string>
+    <string name="download_quality">Download quality</string>
+    <string name="download_quality_info">Audio quality for new downloads and Smart Downloads. Songs already downloaded stay as they are.</string>
+    <string name="download_quality_keywords">bitrate audio size kbps</string>
+    <string name="same_as_streaming">Same as streaming</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
     <string name="live_view">Show what plays on your other device</string>

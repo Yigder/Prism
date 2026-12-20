@@ -91,6 +91,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -247,6 +248,18 @@ internal fun drawsNavBand(sdk: Int, on: Boolean): Boolean = on && sdk >= 35
 
 /** The band's color: dark under the player, light over its White background (as the window's color below Android 15). */
 internal fun navBandColor(light: Boolean): Color = if (light) Color(0x80F2F2F4) else Color(0x801B1B1B)
+
+/**
+ * I385: the window's navigation-bar color below Android 15 (where [PlayerNavBand] isn't drawn). Only behind
+ * three-button navigation ([navButtons]); with gesture navigation the bar stays transparent so the player's
+ * background reaches the bottom edge.
+ */
+internal fun windowNavBarColor(navBand: Boolean, navButtons: Boolean, light: Boolean = false): Int =
+    if (navBand && navButtons) navBandColor(light).toArgb() else android.graphics.Color.TRANSPARENT
+
+/** Whether to turn off Android's automatic navigation-bar contrast scrim (API 29+). */
+internal fun clearsNavContrastScrim(sdk: Int, navBand: Boolean, navButtons: Boolean): Boolean =
+    sdk >= 29 && (!(navBand && navButtons) || sdk >= 35)
 
 /**
  * The band behind three-button navigation (#250, Android 15+): as tall as the buttons' bar, from the tappable-element

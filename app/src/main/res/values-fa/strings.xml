@@ -6301,4 +6301,12 @@
     <string name="live_stays">این فایل فقط روی %1$s است، پس اینجا پخش نمی‌شود</string>
     <string name="live_busy">موسیقی همین حالا در حال انتقال است. کمی بعد دوباره امتحان کنید.</string>
     <string name="live_not_now">الان این کار شدنی نیست</string>
+    <string name="offline_mode">حالت آفلاین</string>
+    <string name="offline_mode_info">همه درخواست‌های اینترنتی را متوقف می‌کند تا Prism فقط از موسیقی، متن و کاورهای موجود روی گوشی استفاده کند. پخش در دستگاه دیگر، همگام‌سازی و گوش دادن با هم در شبکه خانگی همچنان کار می‌کنند.</string>
+    <string name="offline_mode_keywords">پرواز بدون اینترنت شبکه قطع</string>
+    <string name="offline_mode_on_hint">حالت آفلاین روشن است. از تنظیمات ← دانلودها و داده خاموشش کنید.</string>
+    <string name="download_quality">کیفیت دانلود</string>
+    <string name="download_quality_info">کیفیت صدا برای دانلودهای جدید و دانلود هوشمند. آهنگ‌هایی که قبلاً دانلود شده‌اند تغییری نمی‌کنند.</string>
+    <string name="download_quality_keywords">بیت‌ریت صدا حجم kbps</string>
+    <string name="same_as_streaming">مانند پخش آنلاین</string>
 </resources>

@@ -6301,4 +6301,12 @@
     <string name="live_stays">Diese Datei liegt nur auf %1$s und kann deshalb hier nicht abgespielt werden</string>
     <string name="live_busy">Die Musik wird schon verschoben. Versuch es gleich noch einmal.</string>
     <string name="live_not_now">Das geht gerade nicht</string>
+    <string name="offline_mode">Offlinemodus</string>
+    <string name="offline_mode_info">Stoppt alle Internetanfragen, sodass Prism nur Musik, Liedtexte und Cover nutzt, die bereits auf dem Gerät sind. Casting, Sync und Gemeinsam hören im Heimnetz funktionieren weiter.</string>
+    <string name="offline_mode_keywords">Flugmodus kein Internet Netzwerk trennen</string>
+    <string name="offline_mode_on_hint">Der Offlinemodus ist an. Schalte ihn unter Einstellungen → Downloads &amp; Daten aus.</string>
+    <string name="download_quality">Downloadqualität</string>
+    <string name="download_quality_info">Audioqualität für neue Downloads und Smart Downloads. Bereits heruntergeladene Titel bleiben unverändert.</string>
+    <string name="download_quality_keywords">Bitrate Audio Größe kbps</string>
+    <string name="same_as_streaming">Wie beim Streaming</string>
 </resources>

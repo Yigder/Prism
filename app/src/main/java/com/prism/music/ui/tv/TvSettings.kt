@@ -58,7 +58,11 @@ fun TvSettingsScreen(
     val scheme = MaterialTheme.colorScheme
     val light = tvLight()
     Row(modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp).testTag(TAG_SETTINGS)) {
-        LazyColumn(Modifier.width(300.dp).fillMaxHeight().rememberedFocus(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        LazyColumn(
+            Modifier.width(300.dp).fillMaxHeight().rememberedFocus(), verticalArrangement = Arrangement.spacedBy(4.dp),
+            // Room inside the list for a focused row's growth and ring (a list cuts off what's outside it).
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        ) {
             itemsIndexed(groups) { i, g ->
                 ListItem(
                     selected = i == group,
@@ -81,9 +85,11 @@ fun TvSettingsScreen(
         // Right from the groups enters a group's settings at its first one (the design's path), whatever its height.
         val firstSetting = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
         LazyColumn(
-            Modifier.weight(1f).fillMaxHeight().tvGlass(TvShapes.panel).testTag("$TAG_SETTINGS/panel").padding(20.dp)
+            Modifier.weight(1f).fillMaxHeight().tvGlass(TvShapes.panel).testTag("$TAG_SETTINGS/panel")
                 .focusProperties { onEnter = { if (byDpad()) firstSetting.requestFocus() } }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
+            // The panel's margin inside the list, so a focused row's growth and ring aren't cut off at its edges.
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
         ) {
             itemsIndexed(settings) { i, s ->
                 Row(verticalAlignment = Alignment.CenterVertically) {

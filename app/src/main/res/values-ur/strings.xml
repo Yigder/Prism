@@ -6301,4 +6301,12 @@
     <string name="live_stays">یہ فائل صرف %1$s پر ہے، اس لیے یہاں نہیں چل سکتی</string>
     <string name="live_busy">موسیقی پہلے ہی منتقل ہو رہی ہے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔</string>
     <string name="live_not_now">ابھی یہ ممکن نہیں ہے</string>
+    <string name="offline_mode">آف لائن موڈ</string>
+    <string name="offline_mode_info">تمام انٹرنیٹ درخواستیں روک دیتا ہے تاکہ Prism صرف فون میں موجود موسیقی، بول اور کور استعمال کرے۔ ہوم نیٹ ورک پر کاسٹنگ، سنک اور ساتھ سننا بدستور کام کرتے رہیں گے۔</string>
+    <string name="offline_mode_keywords">ہوائی جہاز بغیر انٹرنیٹ نیٹ ورک منقطع</string>
+    <string name="offline_mode_on_hint">آف لائن موڈ آن ہے۔ اسے ترتیبات ← ڈاؤن لوڈز اور ڈیٹا سے بند کریں۔</string>
+    <string name="download_quality">ڈاؤن لوڈ کوالٹی</string>
+    <string name="download_quality_info">نئے ڈاؤن لوڈز اور اسمارٹ ڈاؤن لوڈز کے لیے آڈیو کوالٹی۔ پہلے سے ڈاؤن لوڈ شدہ گانے ویسے ہی رہیں گے۔</string>
+    <string name="download_quality_keywords">بٹ ریٹ آڈیو سائز kbps</string>
+    <string name="same_as_streaming">اسٹریمنگ جیسی</string>
 </resources>

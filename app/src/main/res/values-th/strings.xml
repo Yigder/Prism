@@ -6210,4 +6210,12 @@
     <string name="live_stays">ไฟล์นี้อยู่บน %1$s เท่านั้น จึงเล่นที่นี่ไม่ได้</string>
     <string name="live_busy">กำลังย้ายเพลงอยู่แล้ว ลองอีกครั้งในอีกสักครู่</string>
     <string name="live_not_now">ตอนนี้ยังทำแบบนั้นไม่ได้</string>
+    <string name="offline_mode">โหมดออฟไลน์</string>
+    <string name="offline_mode_info">หยุดคำขออินเทอร์เน็ตทั้งหมดเพื่อให้ Prism ใช้เฉพาะเพลง เนื้อเพลง และปกที่มีอยู่ในเครื่องแล้ว การแคสต์ การซิงค์ และการฟังด้วยกันในเครือข่ายบ้านยังคงใช้งานได้</string>
+    <string name="offline_mode_keywords">เครื่องบิน ไม่มีอินเทอร์เน็ต เครือข่าย ตัดการเชื่อมต่อ</string>
+    <string name="offline_mode_on_hint">เปิดโหมดออฟไลน์อยู่ ปิดได้ที่ การตั้งค่า → ดาวน์โหลดและข้อมูล</string>
+    <string name="download_quality">คุณภาพการดาวน์โหลด</string>
+    <string name="download_quality_info">คุณภาพเสียงสำหรับการดาวน์โหลดใหม่และดาวน์โหลดอัจฉริยะ เพลงที่ดาวน์โหลดไว้แล้วจะไม่เปลี่ยนแปลง</string>
+    <string name="download_quality_keywords">บิตเรต เสียง ขนาด kbps</string>
+    <string name="same_as_streaming">เหมือนการสตรีม</string>
 </resources>

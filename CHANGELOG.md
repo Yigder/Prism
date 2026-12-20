@@ -4,13 +4,40 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.1
 
+### New
+
+- **Offline mode:** one switch that keeps Prism off the internet. Your downloads and the files on your phone play as always, and casting and sync at home keep working. Off by default.
+- **Download quality:** downloads can have a quality of their own, apart from streaming.
+
 ### Fixes
 
-- **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
+- **Swipe feed (preview):** tapping Not for me no longer closes Prism, the songs follow your likes, your plays and your own playlists in turn, and the first card shows sooner (#878).
+- **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. Playback diagnostics now say what the network brought, by kind (#845).
+- **Library search** finds a title that writes letters as digits, like SON6FORMYD3ATH (#835).
+- **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
+- **Playlist genres** are worked out once and kept while Prism runs, until the playlist's songs change (#823).
+- **Music videos:** Controls over videos offers all four choices, and there's no dark line under the words on a full-screen video (#854).
+- **Search:** the song itself comes before its music video as the top result, unless you ask for the video (#872).
+- **The Play tile in Quick Settings** picks up your last queue when Prism isn't running (#868).
+- **Skipping quickly on a slow connection** no longer makes Prism look up every song you skipped past, or hold up the rest of the app.
+- **Small cover screens:** the player's close-fitting layout is used on a Razr's whole cover screen too, not only in its smaller mode, so nothing overlaps with the buttons row on (#809).
+- **The update message** is easier to close: its × has room of its own (#872).
+- **Full player:** no darker strip behind Android's gesture bar.
+- **Songs YouTube doesn't play where you are (signed in):** Prism moves on to the next song at once, instead of loading for about half a minute.
+- **Songs that kept loading or stayed silent with Prism in the background (signed in):** Android could end the part of the phone that unlocks YouTube's links, and Prism then did its heaviest work again for each song. It does that work once now, keeps the result, and starts again at once when Android ends it. Songs also start faster after Prism is opened.
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
+- **Queue:** going back with Previous puts the songs you added back under Next in queue, so the next one you add goes after them (#699).
+- **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
+- **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
+- **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
+- **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
+- **Windows:** Prism follows the proxy set in Windows, so it works behind a VPN or company network that uses one (#867).
+- **Windows window:** maximizing leaves the taskbar in view, a maximized window can be dragged back down, and the corners are easier to grab (#875).
+- **Windows queue:** with Shuffle on, it shows the songs in the order they'll play.
+- **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
 
 ## 1.9.0
 

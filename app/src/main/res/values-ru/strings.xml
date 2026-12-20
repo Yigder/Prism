@@ -6483,4 +6483,12 @@
     <string name="live_stays">Этот файл есть только на %1$s, поэтому здесь его не воспроизвести</string>
     <string name="live_busy">Музыка уже переносится. Попробуй ещё раз чуть позже.</string>
     <string name="live_not_now">Сейчас это невозможно</string>
+    <string name="offline_mode">Офлайн-режим</string>
+    <string name="offline_mode_info">Останавливает все запросы в интернет, чтобы Prism использовал только музыку, тексты и обложки, уже сохранённые на телефоне. Трансляция, синхронизация и совместное прослушивание в домашней сети продолжают работать.</string>
+    <string name="offline_mode_keywords">самолёт без интернета сеть отключить</string>
+    <string name="offline_mode_on_hint">Включён офлайн-режим. Выключите его в Настройки → Скачанное и трафик.</string>
+    <string name="download_quality">Качество загрузки</string>
+    <string name="download_quality_info">Качество звука для новых и умных загрузок. Уже скачанные треки останутся без изменений.</string>
+    <string name="download_quality_keywords">битрейт звук размер kbps</string>
+    <string name="same_as_streaming">Как при воспроизведении</string>
 </resources>

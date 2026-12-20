@@ -6210,4 +6210,12 @@
     <string name="live_stays">File ini hanya ada di %1$s, jadi tidak bisa diputar di sini</string>
     <string name="live_busy">Musik sedang dipindahkan. Coba lagi sebentar lagi.</string>
     <string name="live_not_now">Saat ini itu tidak bisa dilakukan</string>
+    <string name="offline_mode">Mode offline</string>
+    <string name="offline_mode_info">Menghentikan semua permintaan internet agar Prism hanya memakai musik, lirik, dan sampul yang sudah ada di ponselmu. Cast, sinkronisasi, dan Dengar Bersama di jaringan rumah tetap berjalan.</string>
+    <string name="offline_mode_keywords">pesawat tanpa internet jaringan putuskan</string>
+    <string name="offline_mode_on_hint">Mode offline aktif. Matikan di Setelan → Download &amp; data.</string>
+    <string name="download_quality">Kualitas unduhan</string>
+    <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
+    <string name="download_quality_keywords">bitrate audio ukuran kbps</string>
+    <string name="same_as_streaming">Sama seperti streaming</string>
 </resources>

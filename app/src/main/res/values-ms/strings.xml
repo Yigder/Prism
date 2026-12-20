@@ -6210,4 +6210,12 @@
     <string name="live_stays">Fail ini hanya ada pada %1$s, jadi tidak boleh dimainkan di sini</string>
     <string name="live_busy">Muzik sedang dipindahkan. Cuba lagi sebentar lagi.</string>
     <string name="live_not_now">Itu tidak boleh dilakukan sekarang</string>
+    <string name="offline_mode">Mod luar talian</string>
+    <string name="offline_mode_info">Menghentikan semua permintaan internet supaya Prism hanya menggunakan muzik, lirik dan kulit album yang sudah ada di telefon anda. Hantaran, penyegerakan dan Dengar Bersama di rangkaian rumah masih berfungsi.</string>
+    <string name="offline_mode_keywords">kapal terbang tiada internet rangkaian putus</string>
+    <string name="offline_mode_on_hint">Mod luar talian dihidupkan. Matikan di Tetapan → Muat turun &amp; data.</string>
+    <string name="download_quality">Kualiti muat turun</string>
+    <string name="download_quality_info">Kualiti audio untuk muat turun baharu dan Muat Turun Pintar. Lagu yang sudah dimuat turun kekal seperti sedia ada.</string>
+    <string name="download_quality_keywords">kadar bit audio saiz kbps</string>
+    <string name="same_as_streaming">Sama seperti penstriman</string>
 </resources>

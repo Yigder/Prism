@@ -27,6 +27,8 @@ interface PlayerController {
     fun addToQueue(songs: List<Song>)
     fun removeAt(index: Int)
     fun move(from: Int, to: Int)
+    /** A row dragged in the queue as it's shown: with Shuffle on, in the play order. */
+    fun moveShown(from: Int, to: Int) = move(from, to)
     fun skipTo(index: Int)
 
     fun play()
@@ -142,6 +144,8 @@ data class PlayerState(
      * play order's); -1 when the player doesn't say ([songsLeft] then counts from [index]).
      */
     val remaining: Int = -1,
+    /** The play order as queue indices with Shuffle on; empty when it's the queue's own. */
+    val order: List<Int> = emptyList(),
     /** Smart Shuffle is on: shuffle with recommendations slipped in (the shuffle button's third state). */
     val smartShuffle: Boolean = false,
     /** The queue indices of Smart Shuffle's picks (marked in the queue). */
@@ -157,6 +161,12 @@ data class PlayerState(
     val djProgress: com.prism.music.playback.DjProgress? = null,
 ) {
     val current: Song? get() = queue.getOrNull(index)
+
+    /** The queue's places in the order they play: [order], or the queue's own. */
+    val places: List<Int> get() = if (order.size == queue.size) order else queue.indices.toList()
+
+    /** The places still to come after the playing one, in the order they play. */
+    val coming: List<Int> get() = places.let { p -> p.indexOf(index).let { at -> if (at < 0) emptyList() else p.subList(at + 1, p.size) } }
 
     /** Songs left to play, the playing one included: [remaining], or counted from [index] when that isn't known. */
     val songsLeft: Int get() = if (remaining >= 0) remaining else if (index < 0) 0 else (queue.size - index).coerceAtLeast(0)

@@ -346,6 +346,8 @@ class DesktopPlayer(
 
     override fun move(from: Int, to: Int) = post { queue.move(from, to); refreshNext(); publish() }
 
+    override fun moveShown(from: Int, to: Int) = post { queue.moveShown(from, to); refreshNext(); publish() }
+
     override fun skipTo(index: Int) = post { skipToLocked(index) }
 
     override fun play() = post { playLocked() }
@@ -1663,7 +1665,7 @@ class DesktopPlayer(
             deck.readyFrames == 0 && (recovering || !deck.drained))
         val blendNow = engine.blendNow
         _state.value = PlayerState(
-            queue = queue.entries.map { it.song },
+            queue = queue.songs(),
             index = queue.index,
             playing = playWhenReady,
             buffering = buffering,
@@ -1679,6 +1681,7 @@ class DesktopPlayer(
             pickKey = pickKey,
             skipping = failing != null,
             remaining = queue.remaining(),
+            order = if (queue.shuffle) queue.playOrder() else emptyList(),
             smartShuffle = smart,
             smartPicks = if (smart || queue.entries.any { it.smart }) queue.entries.indices.filterTo(HashSet()) { queue.entries[it].smart } else emptySet(),
             speed = speedNow.toFloat(),
@@ -1690,7 +1693,7 @@ class DesktopPlayer(
             djOn = djOn,
             djProgress = djProgress(),
         )
-        resumeInfo = ResumeInfo(queue.entries.map { it.song }, queue.index, positionMs, queue.shuffle, queue.playOrder(), queue.repeat, engine.volume)
+        resumeInfo = ResumeInfo(queue.songs(), queue.index, positionMs, queue.shuffle, queue.playOrder(), queue.repeat, engine.volume)
     }
 
     companion object {

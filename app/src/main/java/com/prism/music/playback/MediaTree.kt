@@ -583,9 +583,10 @@ class ArtworkProvider : ContentProvider() {
         return cached(ctx, url) {
             // A cover already kept on the phone (what the app itself shows, offline too), else from the network.
             container?.artwork?.fileFor(url)?.takeIf { it.exists() }?.readBytes()
-                ?: (container?.http ?: okhttp3.OkHttpClient()).newCall(Request.Builder().url(url).build()).execute().use { r ->
-                    if (r.isSuccessful) r.body.bytes() else null
-                }
+                ?: (container?.http ?: okhttp3.OkHttpClient.Builder().addInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build())
+                    .newCall(Request.Builder().url(url).build()).execute().use { r ->
+                        if (r.isSuccessful) r.body.bytes() else null
+                    }
         }
     }
 

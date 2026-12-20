@@ -105,6 +105,7 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/ui/screens/HolidayCovers.kt",
             // The settings model (AppSettings, its groups, the keys, SettingsRepository) and Looks, as on the phone;
             // DataStore runs on the JVM, its file in the data folder (androidx.datastore.preferences, the stand-in).
+            "com/prism/music/data/OfflineMode.kt",
             "com/prism/music/data/prefs/Settings.kt",
             "com/prism/music/data/prefs/LookValue.kt",
             "com/prism/music/data/prefs/BackupValue.kt",

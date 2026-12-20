@@ -718,15 +718,22 @@ private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
 @Composable
 private fun OfflineNote() {
     val ui = com.prism.music.ui.theme.LocalUi.current
+    val c = LocalContainer.current
+    val offlineMode = LocalAppSettings.current.behavior.offlineMode
     Row(
         Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(PrismIcons.CloudOff, null, tint = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.width(14.dp))
-        Column {
-            Text(tr(R.string.you_re_offline), style = MaterialTheme.typography.titleSmall)
+        Column(Modifier.weight(1f)) {
+            Text(tr(if (offlineMode) R.string.offline_mode else R.string.you_re_offline), style = MaterialTheme.typography.titleSmall)
             Text(tr(R.string.home_shows_the_music_on_this), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (offlineMode) {
+            com.prism.music.ui.components.PrismTextButton(onClick = { c.settings.setOfflineMode(false) }) {
+                Text(tr(R.string.turn_off))
+            }
         }
     }
 }
@@ -920,30 +927,46 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
         com.prism.music.data.UpdateProgress.Idle -> tr(R.string.prism_is_available, u.version) to tr(R.string.tap_to_update)
         is com.prism.music.data.UpdateProgress.NewSignature -> tr(R.string.prism_needs_a_reinstall, u.version) to tr(R.string.tap_to_move_over_your_things)
     }
-    Column(
+    // I411 (#872): × sits in its own 48 dp target apart from the update box so a tap on the box starts the update
+    // instead of dismissing it.
+    Row(
         Modifier.padding(start = 16.dp, end = 16.dp, top = if (inSettings) 4.dp else ui.gap(14.dp), bottom = if (inSettings) 8.dp else 0.dp)
-            .fillMaxWidth().pane(ui.shape(16.dp)).border(1.5.dp, com.prism.music.ui.theme.PrismTokens.spectrum, ui.shape(16.dp))
-            // While Android's installer waits, a tap brings its screen back (#278); nothing starts a second update.
-            .clickable(enabled = progress !is com.prism.music.data.UpdateProgress.Downloading) {
-                when {
-                    !u.isApk -> runCatching { uri.openUri(u.url) }
-                    progress is com.prism.music.data.UpdateProgress.NeedsPermission -> runCatching { allow.launch(c.updates.permissionIntent()) }
-                    progress is com.prism.music.data.UpdateProgress.NewSignature -> moving = true
-                    else -> c.updates.install(u)
-                }
-            },
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(Modifier.padding(start = 16.dp, top = 6.dp, bottom = 6.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(PrismIcons.Update, null, tint = ink)
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f).padding(vertical = if (busy) 10.dp else 0.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = ink)
-                Text(detail, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.8f))
+        Column(
+            Modifier.weight(1f).pane(ui.shape(16.dp)).border(1.5.dp, com.prism.music.ui.theme.PrismTokens.spectrum, ui.shape(16.dp))
+                // While Android's installer waits, a tap brings its screen back (#278); nothing starts a second update.
+                .clickable(enabled = progress !is com.prism.music.data.UpdateProgress.Downloading) {
+                    when {
+                        !u.isApk -> runCatching { uri.openUri(u.url) }
+                        progress is com.prism.music.data.UpdateProgress.NeedsPermission -> runCatching { allow.launch(c.updates.permissionIntent()) }
+                        progress is com.prism.music.data.UpdateProgress.NewSignature -> moving = true
+                        else -> c.updates.install(u)
+                    }
+                }
+                .testTag("updateBannerAction"),
+        ) {
+            Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(PrismIcons.Update, null, tint = ink)
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleSmall, color = ink)
+                    Text(detail, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.8f))
+                }
             }
-            if (!busy && !inSettings) IconButton(onClick = { c.updates.dismiss() }) { Icon(PrismIcons.Close, tr(R.string.dismiss), tint = ink) }
+            (progress as? com.prism.music.data.UpdateProgress.Downloading)?.let { p ->
+                com.prism.music.ui.components.PrismProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+            }
         }
-        (progress as? com.prism.music.data.UpdateProgress.Downloading)?.let { p ->
-            com.prism.music.ui.components.PrismProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+        if (!busy && !inSettings) Box(
+            Modifier.size(48.dp).pane(CircleShape)
+                .clickable(onClickLabel = tr(R.string.dismiss)) { c.updates.dismiss() }
+                .testTag("updateBannerDismiss"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(PrismIcons.Close, tr(R.string.dismiss), tint = ink.copy(alpha = 0.8f), modifier = Modifier.size(20.dp))
         }
     }
 }

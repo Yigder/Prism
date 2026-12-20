@@ -6210,4 +6210,12 @@
     <string name="live_stays">このファイルは %1$s にしかないため、ここでは再生できません</string>
     <string name="live_busy">音楽はすでに移動中です。少し待ってからもう一度お試しください。</string>
     <string name="live_not_now">今はその操作はできません</string>
+    <string name="offline_mode">オフラインモード</string>
+    <string name="offline_mode_info">インターネット通信をすべて止め、端末にある曲・歌詞・カバーだけを使います。自宅ネットワーク上のキャスト、同期、一緒に聴くはそのまま使えます。</string>
+    <string name="offline_mode_keywords">機内 インターネットなし ネットワーク 切断</string>
+    <string name="offline_mode_on_hint">オフラインモードがオンです。設定 → ダウンロードとデータ でオフにできます。</string>
+    <string name="download_quality">ダウンロードの音質</string>
+    <string name="download_quality_info">新しいダウンロードとスマートダウンロードの音質です。ダウンロード済みの曲はそのままです。</string>
+    <string name="download_quality_keywords">ビットレート 音質 容量 kbps</string>
+    <string name="same_as_streaming">ストリーミングと同じ</string>
 </resources>

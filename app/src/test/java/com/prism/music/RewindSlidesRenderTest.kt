@@ -63,6 +63,8 @@ import java.util.Locale
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], application = android.app.Application::class, qualifiers = "w1840dp-h820dp-hdpi")
 class RewindSlidesRenderTest {
+    companion object { @org.junit.BeforeClass @JvmStatic fun englishLabels() = EnglishLabels.read() }
+
     @get:Rule val compose = createComposeRule()
 
     // Strings keeps the first test's resources (and so its language) for the JVM's life: each test reads its own.

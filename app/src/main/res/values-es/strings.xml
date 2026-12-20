@@ -6392,4 +6392,12 @@
     <string name="live_stays">Este archivo solo está en %1$s, así que no se puede reproducir aquí</string>
     <string name="live_busy">La música ya se está moviendo. Inténtalo de nuevo en un momento.</string>
     <string name="live_not_now">Ahora mismo no es posible</string>
+    <string name="offline_mode">Modo sin conexión</string>
+    <string name="offline_mode_info">Detiene todas las solicitudes a internet para que Prism solo use música, letras y portadas que ya están en tu teléfono. El envío, la sincronización y Escuchar juntos en tu red local siguen funcionando.</string>
+    <string name="offline_mode_keywords">avión sin internet red desconectar</string>
+    <string name="offline_mode_on_hint">El modo sin conexión está activado. Desactívalo en Configuración → Descargas y datos.</string>
+    <string name="download_quality">Calidad de descarga</string>
+    <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
+    <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>
+    <string name="same_as_streaming">Igual que el streaming</string>
 </resources>
