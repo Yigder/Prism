@@ -43,9 +43,13 @@ object Seeding {
 
     /**
      * Prepares [store] (and the app, for what it takes) for [batch] from a new peer. Items of the kinds in [off] (switched
-     * off here: likes while signed in) are left as they are, neither taken nor kept.
+     * off here: likes while signed in) are left as they are, neither taken nor kept. Under the store's lock
+     * ([SyncStore.oneAtATime]): a scan never runs in the middle of it (review S-2).
      */
-    fun prepare(store: SyncStore, kinds: List<DataKind>, batch: SyncBatch, look: LookSide = LookSide.BY_STAMP, off: Set<String> = emptySet()): Result {
+    fun prepare(store: SyncStore, kinds: List<DataKind>, batch: SyncBatch, look: LookSide = LookSide.BY_STAMP, off: Set<String> = emptySet()): Result =
+        store.oneAtATime { prepareNow(store, kinds, batch, look, off) }
+
+    private fun prepareNow(store: SyncStore, kinds: List<DataKind>, batch: SyncBatch, look: LookSide, off: Set<String>): Result {
         val registers = kinds.filterIsInstance<RegisterKind>().associateBy { it.name }
         val lists = kinds.filterIsInstance<ListKind>().associateBy { it.name }
         val incoming = HashMap<ItemKey, Change>()
@@ -98,9 +102,12 @@ object Seeding {
      * After the whole batch is in (every page): each list of [settles] is put in the order of the copy that won, the other
      * copy's songs after it (none goes). [theirs]: the other device's changes, every page of them (its copy's order is
      * read from them). Written as this device's change (it goes to the other device) and delivered to the app. Returns
-     * how many lists changed.
+     * how many lists changed. Under the store's lock, as [prepare].
      */
-    fun settle(store: SyncStore, kinds: List<DataKind>, settles: List<Settle>, theirs: List<Change> = emptyList()): Int {
+    fun settle(store: SyncStore, kinds: List<DataKind>, settles: List<Settle>, theirs: List<Change> = emptyList()): Int =
+        store.oneAtATime { settleNow(store, kinds, settles, theirs) }
+
+    private fun settleNow(store: SyncStore, kinds: List<DataKind>, settles: List<Settle>, theirs: List<Change>): Int {
         val lists = kinds.filterIsInstance<ListKind>().associateBy { it.name }
         var n = 0
         for (s in settles) {

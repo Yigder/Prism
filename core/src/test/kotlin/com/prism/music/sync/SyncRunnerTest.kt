@@ -799,6 +799,33 @@ class SyncRunnerTest {
         assertTrue(phone.status.value is SyncStatus.Done)
     }
 
+    /** Review S-3: a long playlist the listener empties waits for "Sync now" too; one deleted altogether goes at once. */
+    @Test
+    fun aClearedListWaitsForSyncNowButADeletedOneGoes() = runBlocking {
+        val phoneLists = MapKind(SyncKinds.PLAYLIST)
+        val phoneSongs = ListOf(SyncKinds.PLAYLIST_SONG, SyncKinds.PLAYLIST)
+        val pcLists = MapKind(SyncKinds.PLAYLIST)
+        // As the app's library: a playlist deleted takes its songs with it.
+        val pcSongs = ListOf(SyncKinds.PLAYLIST_SONG, SyncKinds.PLAYLIST)
+        val phone = SyncRunner(MemorySyncStorage(), listOf(phoneLists, phoneSongs), pairs(pcPeer), scope, debounceMs = 60_000)
+        val pc = SyncRunner(MemorySyncStorage(), listOf(pcLists, pcSongs), pairs(phonePeer), scope, debounceMs = 60_000)
+        phone.transport = Wire(phonePeer) { pc }
+        pc.transport = Wire(pcPeer) { phone }
+        val twenty = (0 until 20).map { "song%07d".format(it) }
+        for (id in listOf("prism:cleared", "prism:deleted")) { phoneLists.data[id] = "{}"; phoneSongs.data[id] = twenty }
+        phone.syncAll()
+        assertEquals(twenty, pcSongs.data["prism:cleared"])
+        phoneSongs.data["prism:cleared"] = emptyList()
+        phoneLists.data.remove("prism:deleted"); phoneSongs.data.remove("prism:deleted")
+        phone.syncAll()
+        assertEquals("the deleted playlist is gone there too", setOf("prism:cleared"), pcLists.data.keys)
+        assertEquals("the cleared one waits", twenty, pcSongs.data["prism:cleared"])
+        assertEquals(SyncFailure.MASS, (phone.status.value as SyncStatus.Failed).reason)
+        phone.syncAll(force = true)
+        assertEquals(emptyList<String>(), pcSongs.data["prism:cleared"])
+        assertTrue(phone.status.value is SyncStatus.Done)
+    }
+
     /**
      * The per-list guard leaves a list's incoming members out of its count (0a7ebb57's rule): 30 songs on their way into
      * a list of 10 are not "30 of 40 gone" while the delivery reads the list.
