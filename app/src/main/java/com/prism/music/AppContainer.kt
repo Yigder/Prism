@@ -974,6 +974,34 @@ class AppContainer(val app: Application) {
         ) { phoneSync.control }.also { syncSet = it }
         set(v) { syncSet = v }
 
+    /**
+     * What a paired computer can be given once, on the listener's word (I378): Last.fm, the word to sign in to Spotify
+     * there, the settings kept on each device. Over [phoneSync]'s link, beside its syncs and never part of one.
+     */
+    val once: com.prism.music.sync.once.OnceOffers by lazy {
+        com.prism.music.sync.once.OnceOffers(
+            handoff.pairingStore, handoff.syncPairings,
+            com.prism.music.sync.once.OnceSender(handoff.syncPairings, { phoneSync.runner.transport }),
+            mine = { onceMine() }, settings = { com.prism.music.sync.OnceSettings.of(settings) }, scope = scope,
+        )
+    }
+
+    /** What this phone is signed in to: Last.fm with its key, Spotify only as how it's connected (never a token or cookie). */
+    private fun onceMine(): com.prism.music.sync.once.OnceOffers.Mine {
+        val tag = lastFm.appTag
+        val user = lastFm.user.value
+        val key = lastFm.sessionKey()
+        val store = com.prism.music.data.spotify.SpotifyStore.Companion
+        return com.prism.music.sync.once.OnceOffers.Mine(
+            lastFm = if (tag != null && !user.isNullOrBlank() && key != null) com.prism.music.sync.once.OnceLastFm(user, key, tag) else null,
+            spotify = when {
+                !store.connectedIn(spotifyAuthPrefs) -> null
+                store.sessionIn(spotifyAuthPrefs) -> com.prism.music.sync.once.OnceSpotify()
+                else -> spotify.store.clientId.takeIf { com.prism.music.data.spotify.SpotifyOAuth.validClientId(it) }?.let { com.prism.music.sync.once.OnceSpotify(it) }
+            },
+        )
+    }
+
     /** Whether [phoneSync] has been made (tests). */
     val phoneSyncMade: Boolean get() = phoneSyncLazy.isInitialized()
     private var syncSet: com.prism.music.sync.control.SyncControl? = null
@@ -1636,7 +1664,12 @@ class AppContainer(val app: Application) {
     // Last, once every part phone sync reads is made: sync's controls are taken off the main thread, never on a TV; with
     // a computer paired (now or later) they build the phone's sync ([phoneSync]), which answers the computer from then on.
     init {
-        scope.launch(kotlinx.coroutines.Dispatchers.IO) { if (!handoff.isTv) runCatching { sync } }
+        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            if (handoff.isTv) return@launch
+            val control = runCatching { sync }.getOrNull() ?: return@launch
+            // A computer just paired is asked about once a sync has reached it.
+            once.watch(control.state)
+        }
         // The playlist mirror starts last too: its first sync asks [mirrorLeavesOut], which reads the Prism Account and
         // Spotify, made (lazily) from parts declared after it.
         playlistMirror.start()

@@ -6297,4 +6297,21 @@
     <string name="download_quality_info">Kalidad ng tunog para sa mga bagong download at Smart Downloads. Hindi magbabago ang mga na-download na kanta.</string>
     <string name="download_quality_keywords">bitrate tunog laki kbps</string>
     <string name="same_as_streaming">Tulad ng streaming</string>
+    <string name="once_row">Ikonekta ang mga account at kopyahin ang settings</string>
+    <string name="once_title">Ikonekta rin ang %1$s sa %2$s?</string>
+    <string name="once_title_settings">Kopyahin ang settings mo sa %1$s?</string>
+    <string name="once_lastfm_info">Isang beses na ipinapadala ang koneksyon mo sa Last.fm sa computer, naka-encrypt, para ma-scrobble sa pangalan mo ang pinapatugtog mo roon.</string>
+    <string name="once_spotify_info">Mananatili sa phone na ito ang sign-in mo sa Spotify. Hihilingin ng computer na mag-sign in ka roon.</string>
+    <string name="once_spotify_info_app">Mananatili sa phone na ito ang sign-in mo sa Spotify. Client ID mo lang ang makukuha ng computer, at hihilingin nitong kumonekta ka roon.</string>
+    <string name="once_settings">Kopyahin nang isang beses ang iba ko pang settings</string>
+    <string name="once_settings_info">Kinokopya ang settings na pinananatili ng sync sa bawat device, gaya ng equalizer, ayos ng Library at mga download. Papalitan nito ang sa computer ngayong beses lang. Mananatili rito ang volume at anumang tungkol sa mga account o pag-pair.</string>
+    <string name="once_already">Nakakonekta na sa computer</string>
+    <string name="once_replaces">Papalitan si %1$s, na nakakonekta ngayon sa computer</string>
+    <string name="once_nothing">Walang maipapadala sa ngayon.</string>
+    <string name="once_send">Ipadala</string>
+    <string name="once_done_lastfm">Nakakonekta na ang Last.fm sa %1$s.</string>
+    <string name="once_done_spotify">Hinihiling na ng %1$s na mag-sign in ka sa Spotify.</string>
+    <string name="once_done_settings">Settings na nakopya sa %1$s: %2$d</string>
+    <string name="once_not_done">Hindi na-set up ang %1$s sa %2$s. Subukan ulit.</string>
+    <string name="once_old">I-update ang Prism sa %1$s para magamit ito.</string>
 </resources>

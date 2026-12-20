@@ -145,3 +145,38 @@ object LookKinds {
         }
     }
 }
+
+/**
+ * "Copy the rest of my settings once" (I378): the settings sync keeps on each device ([LookKinds.PER_DEVICE]), handed to a
+ * paired computer one time, on the listener's word. A list of what may go, never of what may not: a setting added to
+ * [LookKinds.PER_DEVICE] stays here until it's put in [SENT] (or in [KEPT]; OnceSettingsTest asks which).
+ */
+object OnceSettings {
+    /** What may go: name → the kind of its value ([BackupValue]), so a value of another kind is never put in place. */
+    val SENT: Map<String, String> = mapOf(
+        "performance_mode" to "b", "audio_diagnostics" to "b", "eq" to "s", "offline_gb" to "f", "sing_cache_mb" to "i",
+        "smart_downloads" to "b", "download_likes" to "b", "lossless_local" to "b", "own_lossy_files" to "b",
+        "history_paused_until" to "l", "library_view" to "s", "library_views" to "s", "library_subtitles" to "b",
+        "library_start_tab" to "s", "library_tiles" to "s", "library_playlists_first" to "b", "library_hidden_tabs" to "s",
+        "library_folders_last" to "b",
+    )
+
+    /** What never goes: each device's own choice to sync or be reachable, its queue, and its volume (a jump mid-song). */
+    val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume")
+
+    private const val LONGEST = 100_000
+
+    private fun fits(name: String, tagged: String): Boolean =
+        SENT[name] == tagged.substringBefore(':', "") && tagged.length <= LONGEST && LookKinds.portable(name, tagged) && BackupValue.reads(tagged)
+
+    /** The ones set on this device, by name. One never touched isn't in it: the other device keeps its own. */
+    suspend fun of(settings: SettingsRepository): Map<String, String> =
+        settings.prefsLatest().asMap().entries.mapNotNull { (k, v) -> BackupValue.tag(v)?.takeIf { fits(k.name, it) }?.let { k.name to it } }.toMap()
+
+    /** Puts the ones this Prism knows and can read in place, the rest is left out; how many. */
+    suspend fun put(settings: SettingsRepository, sent: Map<String, String>): Int {
+        val taken = sent.filter { (name, tagged) -> fits(name, tagged) }
+        if (taken.isNotEmpty()) settings.editNow { p -> taken.forEach { (name, tagged) -> BackupValue.put(p, name, tagged) } }
+        return taken.size
+    }
+}

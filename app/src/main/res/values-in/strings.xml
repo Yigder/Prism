@@ -6206,4 +6206,21 @@
     <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
     <string name="download_quality_keywords">bitrate audio ukuran kbps</string>
     <string name="same_as_streaming">Sama seperti streaming</string>
+    <string name="once_row">Hubungkan akun dan salin setelan</string>
+    <string name="once_title">Hubungkan %1$s ke %2$s juga?</string>
+    <string name="once_title_settings">Salin setelan Anda ke %1$s?</string>
+    <string name="once_lastfm_info">Mengirim koneksi Last.fm Anda ke komputer satu kali, terenkripsi, agar yang Anda putar di sana di-scrobble atas nama Anda.</string>
+    <string name="once_spotify_info">Login Spotify Anda tetap di ponsel ini. Komputer meminta Anda login di sana.</string>
+    <string name="once_spotify_info_app">Login Spotify Anda tetap di ponsel ini. Komputer hanya menerima Client ID Anda dan meminta Anda terhubung di sana.</string>
+    <string name="once_settings">Salin sisa setelan saya satu kali</string>
+    <string name="once_settings_info">Menyalin setelan yang dibiarkan sinkronisasi di tiap perangkat, seperti equalizer, tata letak Koleksi, dan unduhan. Setelan ini menggantikan milik komputer sekali ini saja. Volume serta apa pun tentang akun atau penyambungan tetap di sini.</string>
+    <string name="once_already">Sudah terhubung di komputer</string>
+    <string name="once_replaces">Menggantikan %1$s, yang kini terhubung di komputer</string>
+    <string name="once_nothing">Tidak ada yang bisa dikirim saat ini.</string>
+    <string name="once_send">Kirim</string>
+    <string name="once_done_lastfm">Last.fm terhubung di %1$s.</string>
+    <string name="once_done_spotify">%1$s kini meminta Anda login ke Spotify.</string>
+    <string name="once_done_settings">Setelan disalin ke %1$s: %2$d</string>
+    <string name="once_not_done">%1$s belum disiapkan di %2$s. Coba lagi.</string>
+    <string name="once_old">Perbarui Prism di %1$s untuk memakai ini.</string>
 </resources>

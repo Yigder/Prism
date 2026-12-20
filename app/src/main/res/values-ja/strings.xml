@@ -6206,4 +6206,21 @@
     <string name="download_quality_info">新しいダウンロードとスマートダウンロードの音質です。ダウンロード済みの曲はそのままです。</string>
     <string name="download_quality_keywords">ビットレート 音質 容量 kbps</string>
     <string name="same_as_streaming">ストリーミングと同じ</string>
+    <string name="once_row">アカウントの接続と設定のコピー</string>
+    <string name="once_title">%1$sも%2$sに接続しますか？</string>
+    <string name="once_title_settings">設定を%1$sにコピーしますか？</string>
+    <string name="once_lastfm_info">Last.fmの接続を暗号化して一度だけパソコンに送ります。パソコンで再生した曲もあなたの名前でScrobbleされます。</string>
+    <string name="once_spotify_info">Spotifyのログインはこのスマホに残ります。パソコン側でログインを求められます。</string>
+    <string name="once_spotify_info_app">Spotifyのログインはこのスマホに残ります。パソコンに渡るのはClient IDだけで、パソコン側で接続を求められます。</string>
+    <string name="once_settings">残りの設定を一度だけコピー</string>
+    <string name="once_settings_info">イコライザ、ライブラリの配置、ダウンロードなど、同期ではデバイスごとに残る設定をコピーします。今回だけパソコンの設定を置き換えます。音量と、アカウントやペア設定に関するものはコピーされません。</string>
+    <string name="once_already">パソコンですでに接続済み</string>
+    <string name="once_replaces">現在パソコンで接続中の%1$sを置き換えます</string>
+    <string name="once_nothing">今は送るものがありません。</string>
+    <string name="once_send">送信</string>
+    <string name="once_done_lastfm">%1$sでLast.fmに接続しました。</string>
+    <string name="once_done_spotify">%1$sでSpotifyへのログインを求めています。</string>
+    <string name="once_done_settings">%1$sにコピーした設定: %2$d</string>
+    <string name="once_not_done">%1$sを%2$sで設定できませんでした。もう一度お試しください。</string>
+    <string name="once_old">使うには%1$sのPrismを更新してください。</string>
 </resources>

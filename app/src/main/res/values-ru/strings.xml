@@ -6479,4 +6479,21 @@
     <string name="download_quality_info">Качество звука для новых и умных загрузок. Уже скачанные треки останутся без изменений.</string>
     <string name="download_quality_keywords">битрейт звук размер kbps</string>
     <string name="same_as_streaming">Как при воспроизведении</string>
+    <string name="once_row">Подключить аккаунты и скопировать настройки</string>
+    <string name="once_title">Подключить %1$s также к %2$s?</string>
+    <string name="once_title_settings">Скопировать ваши настройки на %1$s?</string>
+    <string name="once_lastfm_info">Один раз отправляет на компьютер ваше подключение к Last.fm в зашифрованном виде, чтобы всё, что вы там слушаете, скробблилось от вашего имени.</string>
+    <string name="once_spotify_info">Вход в Spotify остаётся на этом телефоне. Компьютер попросит вас войти там.</string>
+    <string name="once_spotify_info_app">Вход в Spotify остаётся на этом телефоне. Компьютер получит только ваш Client ID и попросит подключиться там.</string>
+    <string name="once_settings">Один раз скопировать остальные настройки</string>
+    <string name="once_settings_info">Копирует настройки, которые синхронизация оставляет на каждом устройстве: эквалайзер, вид Библиотеки, загрузки. Только в этот раз они заменят настройки компьютера. Громкость и всё, что связано с аккаунтами или сопряжением, останется здесь.</string>
+    <string name="once_already">На компьютере уже подключено</string>
+    <string name="once_replaces">Заменит %1$s: сейчас на компьютере подключён этот аккаунт</string>
+    <string name="once_nothing">Сейчас отправлять нечего.</string>
+    <string name="once_send">Отправить</string>
+    <string name="once_done_lastfm">Last.fm подключён на %1$s.</string>
+    <string name="once_done_spotify">%1$s теперь просит вас войти в Spotify.</string>
+    <string name="once_done_settings">Настроек скопировано на %1$s: %2$d</string>
+    <string name="once_not_done">Не удалось настроить %1$s на %2$s. Попробуйте ещё раз.</string>
+    <string name="once_old">Чтобы это работало, обновите Prism на %1$s.</string>
 </resources>

@@ -6388,4 +6388,21 @@
     <string name="download_quality_info">Qualité audio pour les nouveaux téléchargements et les téléchargements intelligents. Les titres déjà téléchargés ne changent pas.</string>
     <string name="download_quality_keywords">débit audio taille kbps</string>
     <string name="same_as_streaming">Identique au streaming</string>
+    <string name="once_row">Connecter des comptes et copier les réglages</string>
+    <string name="once_title">Connecter aussi %1$s à %2$s ?</string>
+    <string name="once_title_settings">Copier vos réglages sur %1$s ?</string>
+    <string name="once_lastfm_info">Envoie une seule fois votre connexion Last.fm à l’ordinateur, chiffrée, pour que ce que vous y écoutez soit scrobblé à votre nom.</string>
+    <string name="once_spotify_info">Votre connexion Spotify reste sur ce téléphone. L’ordinateur vous demande de vous y connecter.</string>
+    <string name="once_spotify_info_app">Votre connexion Spotify reste sur ce téléphone. L’ordinateur reçoit seulement votre Client ID et vous demande de vous y connecter.</string>
+    <string name="once_settings">Copier le reste de mes réglages une fois</string>
+    <string name="once_settings_info">Copie les réglages que la synchronisation laisse sur chaque appareil, comme l’égaliseur, la disposition de la Bibliothèque et les téléchargements. Ils remplacent ceux de l’ordinateur cette fois seulement. Le volume et tout ce qui concerne les comptes ou l’association restent ici.</string>
+    <string name="once_already">Déjà connecté sur l’ordinateur</string>
+    <string name="once_replaces">Remplace %1$s, connecté en ce moment sur l’ordinateur</string>
+    <string name="once_nothing">Il n’y a rien à envoyer pour le moment.</string>
+    <string name="once_send">Envoyer</string>
+    <string name="once_done_lastfm">Last.fm est connecté sur %1$s.</string>
+    <string name="once_done_spotify">%1$s vous demande maintenant de vous connecter à Spotify.</string>
+    <string name="once_done_settings">Réglages copiés sur %1$s : %2$d</string>
+    <string name="once_not_done">%1$s n’a pas été configuré sur %2$s. Réessayez.</string>
+    <string name="once_old">Mettez Prism à jour sur %1$s pour utiliser ceci.</string>
 </resources>

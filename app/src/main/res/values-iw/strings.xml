@@ -6388,4 +6388,21 @@
     <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
     <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>
     <string name="same_as_streaming">כמו בהזרמה</string>
+    <string name="once_row">חיבור חשבונות והעתקת הגדרות</string>
+    <string name="once_title">לחבר את %1$s גם ל-%2$s?</string>
+    <string name="once_title_settings">להעתיק את ההגדרות שלך אל %1$s?</string>
+    <string name="once_lastfm_info">שולח את החיבור שלך ל-Last.fm אל המחשב פעם אחת, מוצפן, כדי שמה שיושמע שם יירשם על שמך.</string>
+    <string name="once_spotify_info">ההתחברות שלך ל-Spotify נשארת בטלפון הזה. המחשב מבקש להתחבר שם.</string>
+    <string name="once_spotify_info_app">ההתחברות שלך ל-Spotify נשארת בטלפון הזה. המחשב מקבל רק את ה-Client ID שלך ומבקש להתחבר שם.</string>
+    <string name="once_settings">העתקת שאר ההגדרות שלי פעם אחת</string>
+    <string name="once_settings_info">מעתיק את ההגדרות שהסנכרון משאיר בכל מכשיר, כמו האקולייזר, פריסת הספרייה וההורדות. הן מחליפות את אלה של המחשב בפעם הזאת בלבד. עוצמת הקול וכל מה שקשור לחשבונות או להתאמה נשארים כאן.</string>
+    <string name="once_already">כבר מחובר במחשב</string>
+    <string name="once_replaces">מחליף את %1$s, שמחובר עכשיו במחשב</string>
+    <string name="once_nothing">אין כרגע מה לשלוח.</string>
+    <string name="once_send">שליחה</string>
+    <string name="once_done_lastfm">Last.fm מחובר ב-%1$s.</string>
+    <string name="once_done_spotify">%1$s מבקש עכשיו להתחבר ל-Spotify.</string>
+    <string name="once_done_settings">הגדרות שהועתקו אל %1$s: %2$d</string>
+    <string name="once_not_done">%1$s לא הוגדר ב-%2$s. אפשר לנסות שוב.</string>
+    <string name="once_old">צריך לעדכן את Prism ב-%1$s כדי להשתמש בזה.</string>
 </resources>

@@ -6479,4 +6479,21 @@
     <string name="download_quality_info">Jakość dźwięku dla nowych pobrań i Inteligentnego pobierania. Już pobrane utwory pozostają bez zmian.</string>
     <string name="download_quality_keywords">bitrate dźwięk rozmiar kbps</string>
     <string name="same_as_streaming">Taka jak przy odtwarzaniu</string>
+    <string name="once_row">Połącz konta i skopiuj ustawienia</string>
+    <string name="once_title">Połączyć %1$s także z: %2$s?</string>
+    <string name="once_title_settings">Skopiować Twoje ustawienia na %1$s?</string>
+    <string name="once_lastfm_info">Wysyła Twoje połączenie z Last.fm na komputer jeden raz, zaszyfrowane, więc to, co tam odtwarzasz, jest scrobblowane na Twoje konto.</string>
+    <string name="once_spotify_info">Twoje logowanie do Spotify zostaje na tym telefonie. Komputer poprosi Cię o zalogowanie się tam.</string>
+    <string name="once_spotify_info_app">Twoje logowanie do Spotify zostaje na tym telefonie. Komputer dostaje tylko Twój Client ID i prosi o połączenie się tam.</string>
+    <string name="once_settings">Skopiuj raz resztę moich ustawień</string>
+    <string name="once_settings_info">Kopiuje ustawienia, które synchronizacja zostawia na każdym urządzeniu, jak korektor, układ Biblioteki i pobieranie. Tylko tym razem zastępują ustawienia komputera. Głośność oraz wszystko, co dotyczy kont lub parowania, zostaje tutaj.</string>
+    <string name="once_already">Już połączono na komputerze</string>
+    <string name="once_replaces">Zastępuje użytkownika %1$s, połączonego teraz na komputerze</string>
+    <string name="once_nothing">Teraz nie ma nic do wysłania.</string>
+    <string name="once_send">Wyślij</string>
+    <string name="once_done_lastfm">Last.fm jest połączone na %1$s.</string>
+    <string name="once_done_spotify">%1$s prosi teraz o zalogowanie się do Spotify.</string>
+    <string name="once_done_settings">Ustawienia skopiowane na %1$s: %2$d</string>
+    <string name="once_not_done">Nie udało się skonfigurować %1$s na %2$s. Spróbuj ponownie.</string>
+    <string name="once_old">Zaktualizuj Prism na %1$s, aby z tego skorzystać.</string>
 </resources>

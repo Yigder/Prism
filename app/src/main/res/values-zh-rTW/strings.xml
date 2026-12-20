@@ -6206,4 +6206,21 @@
     <string name="download_quality_info">新下載與智慧下載的音訊品質。已下載的歌曲維持不變。</string>
     <string name="download_quality_keywords">位元率 音質 大小 kbps</string>
     <string name="same_as_streaming">與串流播放相同</string>
+    <string name="once_row">連結帳戶並複製設定</string>
+    <string name="once_title">也要將 %1$s 連結到 %2$s 嗎？</string>
+    <string name="once_title_settings">要將你的設定複製到 %1$s 嗎？</string>
+    <string name="once_lastfm_info">將你的 Last.fm 連結加密後傳送到電腦一次，這樣你在電腦上播放的內容也會以你的名義記錄。</string>
+    <string name="once_spotify_info">你的 Spotify 登入會留在這部手機上。電腦會請你在那裡登入。</string>
+    <string name="once_spotify_info_app">你的 Spotify 登入會留在這部手機上。電腦只會收到你的 Client ID，並請你在那裡連結。</string>
+    <string name="once_settings">將我的其餘設定複製一次</string>
+    <string name="once_settings_info">複製同步時留在各裝置上的設定，例如等化器、音樂庫版面和下載。僅此一次取代電腦上的設定。音量以及與帳戶或配對有關的內容都留在這裡。</string>
+    <string name="once_already">電腦上已連結</string>
+    <string name="once_replaces">將取代電腦上目前連結的 %1$s</string>
+    <string name="once_nothing">現在沒有可傳送的內容。</string>
+    <string name="once_send">傳送</string>
+    <string name="once_done_lastfm">%1$s 已連結 Last.fm。</string>
+    <string name="once_done_spotify">%1$s 現在請你登入 Spotify。</string>
+    <string name="once_done_settings">已複製到 %1$s 的設定：%2$d</string>
+    <string name="once_not_done">未能設定 %1$s（%2$s）。請再試一次。</string>
+    <string name="once_old">請更新 %1$s 上的 Prism 以使用此功能。</string>
 </resources>

@@ -6206,4 +6206,21 @@
     <string name="download_quality_info">Chất lượng âm thanh cho các bản tải mới và Tải xuống thông minh. Các bài đã tải sẵn vẫn giữ nguyên.</string>
     <string name="download_quality_keywords">bitrate âm thanh dung lượng kbps</string>
     <string name="same_as_streaming">Giống khi phát trực tuyến</string>
+    <string name="once_row">Kết nối tài khoản và sao chép cài đặt</string>
+    <string name="once_title">Kết nối cả %1$s với %2$s?</string>
+    <string name="once_title_settings">Sao chép cài đặt của bạn sang %1$s?</string>
+    <string name="once_lastfm_info">Gửi kết nối Last.fm của bạn đến máy tính một lần, được mã hóa, để những gì bạn phát ở đó được scrobble dưới tên bạn.</string>
+    <string name="once_spotify_info">Đăng nhập Spotify của bạn vẫn ở trên điện thoại này. Máy tính sẽ yêu cầu bạn đăng nhập tại đó.</string>
+    <string name="once_spotify_info_app">Đăng nhập Spotify của bạn vẫn ở trên điện thoại này. Máy tính chỉ nhận Client ID của bạn và yêu cầu bạn kết nối tại đó.</string>
+    <string name="once_settings">Sao chép các cài đặt còn lại một lần</string>
+    <string name="once_settings_info">Sao chép các cài đặt mà đồng bộ giữ riêng trên từng thiết bị, như bộ chỉnh âm, bố cục Thư viện và nội dung tải xuống. Chúng thay thế cài đặt của máy tính chỉ lần này. Âm lượng và mọi thứ về tài khoản hay ghép nối vẫn ở lại đây.</string>
+    <string name="once_already">Đã kết nối trên máy tính</string>
+    <string name="once_replaces">Thay thế %1$s, đang kết nối trên máy tính</string>
+    <string name="once_nothing">Hiện không có gì để gửi.</string>
+    <string name="once_send">Gửi</string>
+    <string name="once_done_lastfm">Đã kết nối Last.fm trên %1$s.</string>
+    <string name="once_done_spotify">%1$s hiện yêu cầu bạn đăng nhập Spotify.</string>
+    <string name="once_done_settings">Số cài đặt đã sao chép sang %1$s: %2$d</string>
+    <string name="once_not_done">Chưa thiết lập được %1$s trên %2$s. Hãy thử lại.</string>
+    <string name="once_old">Cập nhật Prism trên %1$s để dùng tính năng này.</string>
 </resources>

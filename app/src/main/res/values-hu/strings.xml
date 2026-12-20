@@ -6297,4 +6297,21 @@
     <string name="download_quality_info">Hangminőség az új és az Intelligens letöltésekhez. A már letöltött dalok változatlanok maradnak.</string>
     <string name="download_quality_keywords">bitráta hang méret kbps</string>
     <string name="same_as_streaming">Mint a streamelés</string>
+    <string name="once_row">Fiókok csatlakoztatása és beállítások másolása</string>
+    <string name="once_title">Csatlakoztatod ezt is: %1$s, ehhez: %2$s?</string>
+    <string name="once_title_settings">Átmásolod a beállításaidat ide: %1$s?</string>
+    <string name="once_lastfm_info">Egyszer, titkosítva elküldi a Last.fm-kapcsolatodat a számítógépnek, így amit ott játszol le, a te nevedben scrobble-ozódik.</string>
+    <string name="once_spotify_info">A Spotify-bejelentkezésed ezen a telefonon marad. A számítógép megkér, hogy ott is jelentkezz be.</string>
+    <string name="once_spotify_info_app">A Spotify-bejelentkezésed ezen a telefonon marad. A számítógép csak a Client ID-dat kapja meg, és megkér, hogy csatlakozz ott.</string>
+    <string name="once_settings">A többi beállításom másolása egyszer</string>
+    <string name="once_settings_info">Átmásolja azokat a beállításokat, amelyeket a szinkronizálás minden eszközön külön hagy, például a hangszínszabályzót, a Könyvtár elrendezését és a letöltéseket. Ez egyszer felváltják a számítógép sajátjait. A hangerő és minden, ami a fiókokról vagy a párosításról szól, itt marad.</string>
+    <string name="once_already">A számítógépen már csatlakoztatva</string>
+    <string name="once_replaces">Lecseréli őt: %1$s, aki most csatlakozik a számítógépen</string>
+    <string name="once_nothing">Most nincs mit elküldeni.</string>
+    <string name="once_send">Küldés</string>
+    <string name="once_done_lastfm">A Last.fm csatlakoztatva itt: %1$s.</string>
+    <string name="once_done_spotify">%1$s most arra kér, hogy jelentkezz be a Spotifyba.</string>
+    <string name="once_done_settings">Ide másolt beállítások (%1$s): %2$d</string>
+    <string name="once_not_done">%1$s beállítása nem sikerült itt: %2$s. Próbáld újra.</string>
+    <string name="once_old">Frissítsd a Prismet itt: %1$s, hogy ezt használhasd.</string>
 </resources>
