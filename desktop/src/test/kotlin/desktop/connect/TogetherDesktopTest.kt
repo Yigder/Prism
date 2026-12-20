@@ -86,6 +86,21 @@ class TogetherDesktopTest {
         assertTrue(guestPlayer.state.value.playing)
     }
 
+    /** With Shuffle on, guests get what really plays next; and a guest's own Shuffle gives way to the host's order. */
+    @Test fun aShuffledHostSendsItsPlayOrder() = runBlocking {
+        val queue = List(5) { Song("$it".repeat(11), "Song $it", listOf(ArtistRef("Test Artist")), durationSec = 200) }
+        val shuffled = FakePlayer(PlayerState(queue = queue, index = 1, playing = true, volume = 0f, shuffle = true, order = listOf(3, 1, 4, 0, 2)))
+        val host = together(shuffled, "Sam")
+        assertEquals(listOf("1", "4", "0", "2"), host.snapshot().songs.map { it.id.take(1) })
+        assertTrue(host.host())
+        val guest = together(guestPlayer, "Alex")
+        guestPlayer.playQueue(listOf(queue[1], queue[3]), 0, 0)
+        guestPlayer.setShuffle(true)
+        assertNull(guest.join("127.0.0.1", hosting(host).port, hosting(host).code, "Sam"))
+        soon("the guest to follow the host's order") { guestPlayer.state.value.queue.map { it.id.take(1) } == listOf("1", "4", "0", "2") }
+        assertFalse(guestPlayer.state.value.shuffle)
+    }
+
     @Test fun aGuestAddsSongsAndControlsOnlyWhenAllowed() = runBlocking {
         val host = together(hostPlayer, "Sam")
         val guest = together(guestPlayer, "Alex")

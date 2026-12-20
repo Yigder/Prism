@@ -441,12 +441,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     val loadingMore by live.loadingMore.collectAsState()
     val page = live.page.copy(songs = songs)
-    // Plain map + a version counter: results land in batches, so the list re-sorts a handful
-    // of times rather than once per song.
-    val genres = remember(page.id) { HashMap<String, String>() }
+    // Plain maps + a version counter: results land in batches, so the list re-sorts a handful
+    // of times rather than once per song. #823: kept after the page is left, so opening it again shows them at once.
+    val kept = remember(page.id) { c.meta.pageGenres(page.id) }
+    val genres = kept.genres
     // Further genres a song clearly also belongs to (beyond its main one in [genres]).
-    val extraGenres = remember(page.id) { HashMap<String, List<String>>() }
-    val extrasChecked = remember(page.id) { HashSet<String>() }
+    val extraGenres = kept.extra
+    val extrasChecked = kept.extrasChecked
     var genreVersion by remember(page.id) { mutableStateOf(0) }
     fun genresOf(id: String): List<String> = listOfNotNull(genres[id]) + extraGenres[id].orEmpty()
     var genreFilter by rememberSaveable(page.id) { mutableStateOf(initialGenre) }
@@ -500,10 +501,16 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // Main genres come first, then any clear second genre an artist also has.
     LaunchedEffect(page.id, songs.size) {
         if (!showGenres) return@LaunchedEffect
-        val todo = songs.filter { it.id !in genres }
-        if (todo.isNotEmpty()) c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }) { batch ->
-            genres.putAll(batch)
-            genreVersion++
+        // Only songs not worked out to the end: none when the page is opened again, the new ones when songs are added.
+        val todo = songs.filter { it.id !in kept.done }
+        if (todo.isNotEmpty()) {
+            val around = todo.mapTo(HashSet()) { it.id }.let { asked -> songs.mapNotNull { s -> genres[s.id]?.takeIf { s.id !in asked } } }
+            c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }, around = around) { batch ->
+                genres.putAll(batch)
+                genreVersion++
+            }
+            // The unknown ones are only guessed (offline, or a service that didn't answer): those are asked again next time.
+            kept.done += c.meta.settled(todo)
         }
         val extraTodo = songs.filter { it.id in genres && it.id !in extrasChecked }
         if (extraTodo.isEmpty()) return@LaunchedEffect
@@ -511,7 +518,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             extraGenres.putAll(batch)
             genreVersion++
         }
-        extrasChecked += extraTodo.map { it.id }
+        extrasChecked += c.meta.extrasSettled(extraTodo)
     }
 
     val genreCounts = remember(songs, genreVersion) {
@@ -2037,56 +2044,67 @@ private class LazyReorder(val listState: androidx.compose.foundation.lazy.LazyLi
     var topCover = 0f
     var order by mutableStateOf<List<Song>>(emptyList())
     var dragging by mutableStateOf<String?>(null)
-    var offset by mutableStateOf(0f)
+    /** The carried row's top in the list, moved only by the finger: the page scrolling under it doesn't move it. */
+    private var top by mutableStateOf(0f)
     private var before: List<Song> = emptyList()
 
-    fun start(id: String) { before = order; dragging = id; offset = 0f }
+    private fun slot(id: String) = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == rowKey(id) }
+
+    /** Where the rows can be seen: under the page's top bar, above the mini player and tab bar (the bottom padding). */
+    private fun seen(): Pair<Float, Float> = listState.layoutInfo.let { it.viewportStartOffset + topCover to (it.viewportEndOffset - it.afterContentPadding).toFloat() }
+
+    fun start(id: String) { before = order; dragging = id; top = slot(id)?.offset?.toFloat() ?: 0f }
 
     fun drag(dy: Float) {
+        if (dragging == null) return
+        top += dy
+        place()
+    }
+
+    /** #843: the carried song takes the place of the row it's over (or the nearest one seen, past the list's edge). */
+    private fun place() {
         val id = dragging ?: return
-        offset += dy
-        val visible = listState.layoutInfo.visibleItemsInfo
-        val cur = visible.firstOrNull { it.key == rowKey(id) } ?: return
-        val center = cur.offset + offset + cur.size / 2f
-        val over = visible.firstOrNull { it.key != cur.key && (it.key as? String)?.startsWith(ROW) == true && center.toInt() in it.offset until it.offset + it.size }
-            ?: return
+        val rows = listState.layoutInfo.visibleItemsInfo.filter { (it.key as? String)?.startsWith(ROW) == true }
+        if (rows.isEmpty()) return
+        val first = order.indexOfFirst { rowKey(it.id) == rows[0].key }
+        // Songs that just traded places aren't laid out that way yet: wait for them, or they'd trade back.
+        if (first < 0 || rows.indices.any { order.getOrNull(first + it)?.let { s -> rowKey(s.id) } != rows[it].key }) return
+        val (start, end) = seen()
+        val center = top + rows[0].size / 2f
+        val over = rows.indices.filter { rows[it].offset + rows[it].size / 2f in start..end }
+            .minByOrNull { kotlin.math.abs(rows[it].offset + rows[it].size / 2f - center) } ?: return
         val from = order.indexOfFirst { it.id == id }
-        val to = order.indexOfFirst { rowKey(it.id) == over.key }
-        if (from < 0 || to < 0) return
+        val to = first + over
+        if (from < 0 || from == to) return
         // I116 (1.8.9, #678): the list stays where it is while rows trade places. It follows its first row's key
         // otherwise, so carrying the top row up took it off the screen and the drag stopped short.
         listState.requestScrollToItem(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
         order = order.toMutableList().apply { add(to, removeAt(from)) }
-        // It now lays out in the other row's place: keep it under the finger.
-        offset += cur.offset - over.offset
     }
 
-    /** Nudges the page when the carried row is held near its top or bottom; returns how far it scrolled. */
-    suspend fun edgeScroll(): Float {
-        val id = dragging ?: return 0f
-        val info = listState.layoutInfo
-        val cur = info.visibleItemsInfo.firstOrNull { it.key == rowKey(id) } ?: return 0f
-        val top = cur.offset + offset
-        val bottom = top + cur.size
-        val zone = cur.size * 1.5f
-        // The list runs under the page's top bar and under the mini player and tab bar (its bottom padding): the zones
-        // start where the rows can be seen.
-        val seenTop = info.viewportStartOffset + topCover
-        val seenBottom = info.viewportEndOffset - info.afterContentPadding
-        val step = when {
-            top < seenTop + zone -> -(seenTop + zone - top).coerceIn(2f, 24f)
-            bottom > seenBottom - zone -> (bottom - (seenBottom - zone)).coerceIn(2f, 24f)
-            else -> 0f
-        }
-        if (step == 0f) return 0f
-        val moved = listState.scrollBy(step)
-        offset += moved
-        drag(0f)
-        return moved
+    /** How far the carried row is drawn from its place: with the finger, but never above the first or below the last. */
+    fun lift(id: String): Float {
+        val row = slot(id) ?: return 0f
+        var y = top - row.offset
+        if (order.firstOrNull()?.id == id) y = y.coerceAtLeast(0f)
+        if (order.lastOrNull()?.id == id) y = y.coerceAtMost(0f)
+        return y
+    }
+
+    /** Scrolls the page while the carried row is held near its top or bottom, as far as the first or last song. */
+    suspend fun edgeScroll() {
+        val id = dragging ?: return
+        val size = slot(id)?.size?.toFloat() ?: return place()
+        val (start, end) = seen()
+        var by = com.prism.music.playback.QueueDrag.edgeScroll(top, top + size, start, end, zone = size * 1.5f, max = size * 0.25f)
+        if (by < 0) order.firstOrNull()?.let { slot(it.id) }?.let { by = by.coerceAtLeast((it.offset - start).coerceAtMost(0f)) }
+        if (by > 0) order.lastOrNull()?.let { slot(it.id) }?.let { by = by.coerceAtMost((it.offset + it.size - end).coerceAtLeast(0f)) }
+        if (by != 0f) listState.scrollBy(by)
+        place()
     }
 
     fun end(): List<Song>? {
-        dragging = null; offset = 0f
+        dragging = null
         return order.takeIf { it != before }
     }
 
@@ -2151,7 +2169,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.rearrangeSongs(
                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                 r.start(s.id)
             }
-            val end: () -> Unit = { r.end()?.let(onReorder) }
+            // #843: only the carried row's own gesture ends the drag. A row the finger had touched before (to scroll)
+            // reports a cancel as it leaves the screen, which used to drop the drag on a long playlist.
+            val end: () -> Unit = { if (r.dragging == s.id) r.end()?.let(onReorder) }
             val move: (androidx.compose.ui.input.pointer.PointerInputChange, androidx.compose.ui.geometry.Offset) -> Unit = { change, amount -> change.consume(); r.drag(amount.y) }
             if (afterHold) detectDragGesturesAfterLongPress(start, end, end, move)
             else detectDragGestures(start, end, end, move)
@@ -2161,7 +2181,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.rearrangeSongs(
                 .then(if (held) Modifier else Modifier.animateItem())
                 .zIndex(if (held) 1f else 0f)
                 .graphicsLayer {
-                    translationY = if (held) r.offset else 0f
+                    translationY = if (held) r.lift(s.id) else 0f
                     shadowElevation = if (held) 12.dp.toPx() else 0f
                 }
                 .background(if (held) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent)

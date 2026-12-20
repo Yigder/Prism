@@ -129,7 +129,7 @@ class FfmpegAudioDecoder(
             fmt.interrupt_callback().callback(desktop.video.FfmpegCallbacks.interrupt)
             fmt.interrupt_callback().opaque(handle)
             val opts = AVDictionary(null as Pointer?)
-            FfmpegInputs.limit(opts, remote)
+            FfmpegInputs.limit(opts, remote, url)
             av_dict_set(opts, "rw_timeout", "15000000", 0)
             // A live playlist is read again as it grows; a dropped connection is tried again rather than ending the station.
             av_dict_set(opts, "reconnect", "1", 0)

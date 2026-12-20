@@ -127,6 +127,9 @@ class SkipFade(
     private var fromId: String? = null
     private var toId: String? = null
     private var kind = SkipKind.NEXT
+    /** While Previous pressed again moves the main player past the song the first press chose (#699: the songs gone back past). */
+    internal var cutBack = false
+        private set
     private var pressWall = 0L
     /** When the head's sound reached the output (wall clock, Media3's own reading), 0 until it has. */
     private var headPlayoutWall = 0L
@@ -177,7 +180,8 @@ class SkipFade(
                         // Straight to the newest choice, before the volume comes back (no blip of what it leaves);
                         // a short fade-out's own skip is overtaken by this one.
                         then = null
-                        own { main.seekToDefaultPosition(target) }
+                        cutBack = kind == SkipKind.PREVIOUS && this.kind == SkipKind.PREVIOUS
+                        try { own { main.seekToDefaultPosition(target) } } finally { cutBack = false }
                         apply(rules.cut(read()))
                     }
                 }

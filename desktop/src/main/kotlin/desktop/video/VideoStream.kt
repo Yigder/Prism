@@ -279,7 +279,7 @@ class VideoStream(
         }
         val opts = AVDictionary(null as Pointer?)
         // A link: FFmpeg keeps to the web (or plain files for a path). Prism's own reader: FFmpeg opens nothing itself.
-        if (remote != null) FfmpegInputs.limit(opts, remote) else av_dict_set(opts, "protocol_whitelist", "none", 0)
+        if (remote != null) FfmpegInputs.limit(opts, remote, url) else av_dict_set(opts, "protocol_whitelist", "none", 0)
         av_dict_set(opts, "rw_timeout", "15000000", 0)
         av_dict_set(opts, "user_agent", USER_AGENT, 0)
         try {

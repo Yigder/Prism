@@ -90,9 +90,15 @@ object FfmpegInputs {
         return false
     }
 
-    /** Keeps FFmpeg to the web's protocols for a link ([remote]), or to plain files for a path. */
-    fun limit(opts: org.bytedeco.ffmpeg.avutil.AVDictionary, remote: Boolean) {
-        avutil.av_dict_set(opts, "protocol_whitelist", if (remote) WEB else "file", 0)
+    /**
+     * Keeps FFmpeg to the web's protocols for a link ([remote]), or to plain files for a path. A link ([url]) also goes
+     * through Windows' proxy, which FFmpeg doesn't read itself (HTTP proxies only: it has no SOCKS).
+     */
+    fun limit(opts: org.bytedeco.ffmpeg.avutil.AVDictionary, remote: Boolean, url: String? = null) {
+        val proxy = if (remote && url != null) desktop.net.WindowsProxy.httpProxyFor(url) else null
+        proxy?.let { avutil.av_dict_set(opts, "http_proxy", it, 0) }
+        val web = if (proxy == null) WEB else "$WEB,httpproxy"
+        avutil.av_dict_set(opts, "protocol_whitelist", if (remote) web else "file", 0)
     }
 }
 

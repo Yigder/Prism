@@ -5,8 +5,10 @@ import android.os.Looper
 import android.os.ParcelFileDescriptor
 import androidx.javascriptengine.EvaluationFailedException
 import androidx.javascriptengine.IsolateStartupParameters
+import androidx.javascriptengine.IsolateTerminatedException
 import androidx.javascriptengine.JavaScriptIsolate
 import androidx.javascriptengine.JavaScriptSandbox
+import androidx.javascriptengine.MemoryLimitExceededException
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ExecutionException
@@ -25,10 +27,16 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
 
     override fun open(): JsContext {
         if (!JavaScriptSandbox.isSupported()) throw StreamException("Update Android System WebView to play this song")
+        val connecting = JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext)
         val sb = try {
-            JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).get(CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
+            connecting.get(CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
         } catch (e: ExecutionException) {
             throw IOException("Couldn't start the JavaScript sandbox", e.cause)
+        } catch (e: Exception) {
+            // Given up on (the song was skipped, or it took too long): let go once it does connect, or the next one can't.
+            connecting.addListener({ runCatching { connecting.get().close() } }, Runnable::run)
+            if (e is InterruptedException) Thread.currentThread().interrupt()
+            throw IOException("Couldn't start the JavaScript sandbox", e)
         }
         // A heap of its own, set outright: left to the sandbox's default, it was killed for running out of memory while
         // EJS parsed YouTube's 2.5 MB player (GitHub #179, a OnePlus on Android 16: "isolate exceeded its heap memory
@@ -54,6 +62,9 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
 
     /** One isolate in its own sandbox connection; closing it lets both go. */
     private inner class Isolate(private val sandbox: JavaScriptSandbox, private val iso: JavaScriptIsolate) : JsContext {
+        override val returnsLarge: Boolean
+            get() = sandbox.isFeatureSupported(JavaScriptSandbox.JS_FEATURE_EVALUATE_WITHOUT_TRANSACTION_LIMIT)
+
         override fun evaluate(script: String, timeoutS: Long, large: Boolean): String =
             if (large) evaluateLarge(script, timeoutS) else await(iso.evaluateJavaScriptAsync(script), timeoutS)
 
@@ -77,15 +88,15 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
         }
 
         /**
-         * Waits for an evaluation. A JS exception is a [JsScriptException] (the isolate is still good); anything else means
-         * the isolate is gone or stuck, an IOException, and [PlayerJsSolver] drops it.
+         * Waits for an evaluation. A JS exception is a [JsScriptException] (the isolate is still good); a
+         * [JsContextGoneException] means its process was ended; anything else that it's stuck. [PlayerJsSolver] drops it then.
          */
         private fun await(future: java.util.concurrent.Future<String>, timeoutS: Long): String = try {
             future.get(timeoutS, TimeUnit.SECONDS)
         } catch (e: ExecutionException) {
-            if (e.cause is EvaluationFailedException) throw JsScriptException("Player JS failed: ${e.cause?.message}", e.cause)
-            throw IOException("Player JS failed: ${e.cause?.message}", e.cause)
+            throw jsFailure(e.cause)
         } catch (e: Exception) {
+            if (e is InterruptedException) Thread.currentThread().interrupt()
             throw IOException("Player JS failed: $e", e)
         }
 
@@ -98,4 +109,15 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
     private companion object {
         const val CONNECT_TIMEOUT_S = 20L
     }
+}
+
+/**
+ * What an evaluation's failure means ([PlayerJsSolver]): the script threw; the sandbox's process was ended, so a fresh one
+ * will do; or anything else. Running out of the isolate's own memory ends it too, but would again in a fresh one.
+ */
+internal fun jsFailure(cause: Throwable?): IOException = when (cause) {
+    is EvaluationFailedException -> JsScriptException("Player JS failed: ${cause.message}", cause)
+    is MemoryLimitExceededException -> IOException("Player JS ran out of memory: ${cause.message}", cause)
+    is IsolateTerminatedException -> JsContextGoneException("Player JS failed: ${cause.message}", cause)
+    else -> IOException("Player JS failed: ${cause?.message}", cause)
 }

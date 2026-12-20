@@ -236,6 +236,17 @@ class SleepEndOfSongBlendTest {
         assertEquals("none made again", 1, tails.size)
     }
 
+    /** The ending song's scan landing then plans nothing either (it moves a blend that's coming). */
+    @Test fun aScanLandingMeanwhilePlansNoBlend() {
+        start()
+        runUntil("the second player is made") { tails.isNotEmpty() }
+        connection.setSleepEndOfSong(true)
+        context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE).edit()
+            .putString("one", com.prism.music.playback.Tempo(120.0, 5.0, 0, 196_000, 0, 195_000, fadeOutMs = 0, quietIntroMs = 0).encode()).commit()
+        assertStopsAtTheEndOf("one")
+        assertEquals("none made again", 1, tails.size)
+    }
+
     @Test fun aBlendBeingLinedUpIsDropped() {
         start()
         runUntil("the second player plays along") { tails.any { it.isPlaying() } }

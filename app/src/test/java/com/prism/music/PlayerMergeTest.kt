@@ -86,10 +86,8 @@ class PlayerMergeTest {
         val fourth = VideoControls.toMerged(false to true)
         assertEquals(VideoControls.BUTTONS_WAIT, fourth)
         assertEquals(false to true, fourth.toStored())
-        // It is only offered while it is the one stored; the plan's three always are.
-        val three = listOf(VideoControls.ALWAYS, VideoControls.HIDE_CONTROLS, VideoControls.HIDE_CONTROLS_AND_BUTTONS)
-        for (now in three) assertEquals(three, VideoControls.choices(now))
-        assertEquals(three + fourth, VideoControls.choices(fourth))
+        // #854: all four are offered, whichever is stored (PlayerPageTest has it on the page).
+        assertEquals(4, VideoControls.entries.size)
     }
 
     @Test fun theQueueChipsAreTheFiveSwitches() {
