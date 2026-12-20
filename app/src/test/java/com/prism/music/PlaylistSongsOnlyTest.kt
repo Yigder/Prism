@@ -43,6 +43,17 @@ class PlaylistSongsOnlyTest {
     private val c by made
     @org.junit.After fun close() = made.closeAfterTest()
 
+    // (The settings are kept on disk from one test to the next.)
+    @org.junit.Before fun plain() {
+        c.settings.setPlaylistSongsOnly(false)
+        c.settings.setExplicitContent(com.prism.music.data.prefs.ExplicitContent.SHOW)
+        val until = System.currentTimeMillis() + 5_000
+        while (c.settings.current.behavior.playlistSongsOnly || c.settings.current.behavior.explicitContent != com.prism.music.data.prefs.ExplicitContent.SHOW) {
+            assertTrue("settings put back", System.currentTimeMillis() < until)
+            Thread.sleep(10)
+        }
+    }
+
     private val song1 = Song("s1", "First Song", listOf(ArtistRef("Artist")), durationSec = 200)
     private val song2 = Song("s2", "Second Song", listOf(ArtistRef("Artist")), durationSec = 210)
     private val video1 = Song("v1", "Music Video One", listOf(ArtistRef("Artist")), durationSec = 220, isVideo = true)
@@ -84,7 +95,7 @@ class PlaylistSongsOnlyTest {
         compose.onNodeWithText("First Song").assertExists()
         compose.onNodeWithText("Second Song").assertExists()
         compose.onNodeWithText("Music Video One").assertDoesNotExist()
-        // The header counts what's shown.
+        // The header and the offline line count what's shown.
         assertTrue(compose.onAllNodesWithText("2 songs", substring = true).fetchSemanticsNodes().isNotEmpty())
         assertTrue(compose.onAllNodesWithText("3 songs", substring = true).fetchSemanticsNodes().isEmpty())
         // Nothing is removed from the playlist itself.

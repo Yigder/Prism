@@ -1032,9 +1032,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                     DownloadedCollections(visible, sort, query, filtered = genreFilter != null || query.isNotBlank() || downloadKind != DownloadKind.ALL)
                 }
                 if (ready != null && type != CollectionType.DOWNLOADS) item("offline") {
+                    // Of the songs "Songs only" shows.
+                    val counted = filterPlaylistSongs(songs, songsOnly)
                     Text(
                         offlineStatusLine(
-                            trp(R.plurals.offline_n_of_songs, songs.size, ready.size, songs.size),
+                            trp(R.plurals.offline_n_of_songs, counted.size, counted.count { it.id in ready }, counted.size),
                             if (live.offline && !live.fromPhone) tr(R.string.as_it_was_when_you_last) else "",
                         ),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
