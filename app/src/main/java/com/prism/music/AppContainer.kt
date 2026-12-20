@@ -543,7 +543,7 @@ class AppContainer(val app: Application) {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline)
     }
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
@@ -551,10 +551,12 @@ class AppContainer(val app: Application) {
     val waves by lazy { com.prism.music.data.SongWaves(app) }
 
     /**
-     * #845: at Low, a song up next was fetched twice, its smallest file to measure it and the player's, as small, to
-     * play. There it's saved whole as the player streams it, and measured and played from that one copy. The scan has
-     * made sure the network may be used, and has waited for the playing song. Blocking. True when some of it came:
-     * broken off part-way, the rest comes another time, never the other file on top.
+     * #845: at Low, a song further up the queue (on screen) was fetched twice, its smallest file to measure it and the
+     * player's, as small, to play. There it's saved whole as the player streams it, and measured and played from that one
+     * copy. (The songs the player streams now and next are never saved here: the player has them open, and their scans
+     * wait for its copy, [com.prism.music.playback.MixTempo.measure].) The scan has made sure the network may be used, and
+     * has waited for the playing song. Blocking. True when some of it came: broken off part-way, the rest comes another
+     * time, never the other file on top.
      */
     private fun saveForScan(id: String): Boolean {
         val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false

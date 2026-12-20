@@ -1984,6 +1984,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Asked again for each song: by its turn the phone may have left the Wi-Fi.
         fun network() = !c.network.isOfflineMode() && (c.settings.current.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false)
         val playing = player.currentMediaItem?.mediaId
+        // #845: the songs the player itself streams, now and next (it loads minutes ahead): scanned from its own copy.
+        val streamed = MixTempo.playersOwn(items.map { it?.mediaId }, playing)
         val all = items.mapNotNull { it?.toSong() }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
         val worth = MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)
         val songs = all.filter { it.id in worth }
@@ -2005,11 +2007,15 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Then measured, the queued songs first (their volume is set as they start); the playing one last (only
             // Crossfade needs it, near its end).
             // With the waveform bar, the playing song goes first: its bar is waiting for it.
-            for (song in songs.sortedBy { if (wave) it.id != playing else it.id == playing }) {
+            // A song waiting for the player's copy doesn't hold up one already on the phone (#845).
+            val here = withContext(Dispatchers.IO) { songs.filter { c.availableOffline(it.id) }.map { it.id }.toSet() }
+            val order = songs.sortedBy { if (wave) it.id != playing else it.id == playing }.sortedBy { it.id !in here }
+            for (song in order) {
                 if (c.cast.casting) return@launch
                 // Asked again for each: the listener may have left since these were lined up.
                 if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network(), edges, wave = wave, peak = s.normalize, upNext = song.id != playing)
+                val own = song.id in streamed
+                c.mixTempo.measure(song.id, network(), edges, wave = wave, peak = s.normalize, upNext = own, ahead = !own && song.id != playing)
                 // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
                 if (trackedSong?.id == song.id && settling()) applyNormalization()
             }
