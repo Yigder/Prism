@@ -179,6 +179,21 @@ class MetaRepository(
     private val dao: MetaDao,
     private val lastFmKey: String = com.prism.music.BuildConfig.LASTFM_API_KEY,
 ) {
+    /** #823: a playlist page's genres, as far as they're worked out ([done]: the songs seen through to the end). */
+    class PageGenres {
+        val genres = HashMap<String, String>()
+        val extra = HashMap<String, List<String>>()
+        val extrasChecked = HashSet<String>()
+        val done = HashSet<String>()
+    }
+
+    /** The last [KEPT_PAGES] pages looked at, while Prism runs; the lookups themselves are stored in the database. */
+    private val pages = object : LinkedHashMap<String, PageGenres>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, PageGenres>?) = size > KEPT_PAGES
+    }
+
+    fun pageGenres(id: String): PageGenres = synchronized(pages) { pages.getOrPut(id) { PageGenres() } }
+
     /** Diagnostics hook (tests print it). */
     var trace: ((String) -> Unit)? = null
     /** Deezer allows ~50 requests per 5 s; iTunes only ~20 a minute, so it's a last resort. */
@@ -357,6 +372,7 @@ class MetaRepository(
 
     companion object {
         private const val LASTFM_PRO_KEY = "lastfm:pro_required"
+        private const val KEPT_PAGES = 12
     }
 
     /**
@@ -628,6 +644,7 @@ class MetaRepository(
         if (artists.isNotEmpty() && found.get() < artists.size / 2) return@withContext false
         // Older guesses (Deezer's by song, the first artist cache) go; iTunes' answers are kept.
         dao.clearGenresBefore(started)
+        synchronized(pages) { pages.clear() }
         true
     }
 

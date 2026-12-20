@@ -441,12 +441,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     val loadingMore by live.loadingMore.collectAsState()
     val page = live.page.copy(songs = songs)
-    // Plain map + a version counter: results land in batches, so the list re-sorts a handful
-    // of times rather than once per song.
-    val genres = remember(page.id) { HashMap<String, String>() }
+    // Plain maps + a version counter: results land in batches, so the list re-sorts a handful
+    // of times rather than once per song. #823: kept after the page is left, so opening it again shows them at once.
+    val kept = remember(page.id) { c.meta.pageGenres(page.id) }
+    val genres = kept.genres
     // Further genres a song clearly also belongs to (beyond its main one in [genres]).
-    val extraGenres = remember(page.id) { HashMap<String, List<String>>() }
-    val extrasChecked = remember(page.id) { HashSet<String>() }
+    val extraGenres = kept.extra
+    val extrasChecked = kept.extrasChecked
     var genreVersion by remember(page.id) { mutableStateOf(0) }
     fun genresOf(id: String): List<String> = listOfNotNull(genres[id]) + extraGenres[id].orEmpty()
     var genreFilter by rememberSaveable(page.id) { mutableStateOf(initialGenre) }
@@ -500,10 +501,15 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // Main genres come first, then any clear second genre an artist also has.
     LaunchedEffect(page.id, songs.size) {
         if (!showGenres) return@LaunchedEffect
-        val todo = songs.filter { it.id !in genres }
-        if (todo.isNotEmpty()) c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }) { batch ->
-            genres.putAll(batch)
-            genreVersion++
+        // Only songs not worked out to the end: none when the page is opened again, the new ones when songs are added.
+        val todo = songs.filter { it.id !in kept.done }
+        if (todo.isNotEmpty()) {
+            c.meta.resolveGenres(todo, related = { s -> relatedArtists(c, s) }) { batch ->
+                genres.putAll(batch)
+                genreVersion++
+            }
+            // Offline the unknown ones are only guessed: those are asked again next time.
+            if (c.network.isOnline()) kept.done += todo.map { it.id }
         }
         val extraTodo = songs.filter { it.id in genres && it.id !in extrasChecked }
         if (extraTodo.isEmpty()) return@LaunchedEffect
