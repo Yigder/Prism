@@ -165,6 +165,7 @@ object RssGuard {
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .dns(GuardedDns)
+        .addInterceptor(com.prism.music.data.OfflineMode.Interceptor())
         .addInterceptor(Hops())
         .apply { hook?.let(::addInterceptor) }
 

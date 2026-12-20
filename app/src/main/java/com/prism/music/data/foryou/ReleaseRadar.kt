@@ -347,6 +347,7 @@ class ReleaseRadar(private val c: AppContainer) {
 class ReleaseRadarWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container
+        if (c.network.isOfflineMode()) return Result.success()
         return runCatching { c.releaseRadar.refresh(minHours = 12) }.fold({ Result.success() }, { Result.retry() })
     }
 }

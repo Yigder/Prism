@@ -486,6 +486,8 @@ data class BehaviorPrefs(
      * sync. Settings → Speakers & TVs → Sync.
      */
     val syncLookSettings: Boolean = true,
+    /** N3 (1.9.1): Offline mode: Prism acts as with no internet and blocks all outbound internet requests; home network still works. Off by default. */
+    val offlineMode: Boolean = false,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -2462,6 +2464,7 @@ class SettingsRepository(
         val smartDownloadGb = floatPreferencesKey("smart_download_gb")
         val offlineGb = floatPreferencesKey("offline_gb")
         val smartDownloadsCellular = booleanPreferencesKey("smart_downloads_cellular")
+        val offlineMode = booleanPreferencesKey("offline_mode")
         val eq = stringPreferencesKey("eq")
         val homeLayout = stringPreferencesKey("home_layout")
         val autoAddSections = booleanPreferencesKey("auto_add_sections")
@@ -2931,7 +2934,7 @@ class SettingsRepository(
                 "audio_diagnostics", "search_keyboard", "double_tap_seek_seconds", "stop_on_swipe_away", "data_saver",
                 "video_continues", "lossless", "lossless_local", "normalize", "skip_silence", "mix", "mix_seconds", "mix_auto",
                 "mix_beat_match", "mix_tempo_cellular", "content_country", "video_max_height", "cache_size_mb", "download_wifi_only",
-                "download_likes", "smart_downloads", "smart_download_gb", "offline_gb", "smart_downloads_cellular", "eq",
+                "download_likes", "smart_downloads", "smart_download_gb", "offline_gb", "smart_downloads_cellular", "offline_mode", "eq",
                 "home_layout", "auto_add_sections", "home_hide_kinds", "home_header_picture", "search_sections", "search_chips", "replay_hours", "greeting_text", "greeting_show_name", "home_shortcuts",
                 "home_recent_tiles", "home_playlists", "home_customize_button", "home_continue", "quick_picks_radio",
                 "home_customize_top_button", "home_podcasts_button", "font_stamp", "lyrics_font_name", "local_sections", "local_sort",
@@ -3375,6 +3378,7 @@ class SettingsRepository(
                     ?: d.behavior.performanceKeeps,
                 spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
                 syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
+                offlineMode = p[K.offlineMode] ?: d.behavior.offlineMode,
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -4514,6 +4518,10 @@ class SettingsRepository(
     fun setReplayThemeColors(v: Boolean) = edit { it[K.replayThemeColors] = v }
     fun setPerformanceMode(v: Boolean) = edit { it[K.performanceMode] = v; it[K.performanceOffered] = true }
     fun setPerformanceOffered() = edit { it[K.performanceOffered] = true }
+    fun setOfflineMode(v: Boolean) {
+        com.prism.music.data.OfflineMode.save(context, v)
+        edit { it[K.offlineMode] = v }
+    }
 
     /** Puts every look & layout option back to how Prism ships (colors and backgrounds are left alone). */
     @Suppress("UNCHECKED_CAST")

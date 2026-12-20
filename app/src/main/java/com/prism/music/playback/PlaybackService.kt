@@ -1664,7 +1664,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 }
                 is NetworkRetry.Step.WaitForNetwork -> {
                     AudioDiagnostics.log("song", "$id: $what at ${pos / 1000} s while offline: waiting for the network (${step.wait} of ${NetworkRetry.MAX_WAITS})")
-                    if (step.wait == 1) c.player.reportError(tr(R.string.you_re_offline_check_your_connection))
+                    if (step.wait == 1) c.player.reportError(c.network.offlineMessage())
                     // C27 (1.8.9.6; 1.8.9.5's night hunt: a streamed song lost the network at 6:24 and sat stopped 73 s,
                     // until the Wi-Fi came back, with songs on the phone further on): playing, a streamed song that can't
                     // go on offline gives way to the next song on the phone, in play order. Only once the network has been

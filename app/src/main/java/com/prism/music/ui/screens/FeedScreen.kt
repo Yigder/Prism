@@ -263,7 +263,7 @@ fun FeedScreen() {
             }
             loading == FeedModel.Loading.LOADING -> LoadingState(Modifier.align(Alignment.Center))
             else -> Text(
-                if (loading == FeedModel.Loading.OFFLINE) tr(R.string.you_re_offline_check_your_connection) else tr(R.string.feed_empty),
+                if (loading == FeedModel.Loading.OFFLINE) c.network.offlineMessage() else tr(R.string.feed_empty),
                 Modifier.align(Alignment.Center).padding(32.dp),
                 style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

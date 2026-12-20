@@ -420,7 +420,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
                     .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
                     .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED).build(),
                 object : android.net.ConnectivityManager.NetworkCallback() {
-                    override fun onAvailable(network: android.net.Network) = saveCanvases()
+                    override fun onAvailable(network: android.net.Network) { if (!c.network.isOfflineMode()) saveCanvases() }
                 },
             )
         }
@@ -430,10 +430,22 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         // Back on Wi-Fi: nothing needs holding for a "Download now" any more (I296).
         scope.launch { c.network.metered.collect { applyRequirements() } }
         scope.launch(Dispatchers.Main) { c.visible.collect { holdInBackground() } }
+        scope.launch(Dispatchers.Main) { c.network.offlineMode.collect { holdOffline(it) } }
     }
 
     /** Downloads held back while Prism is out of sight ([holdInBackground]); they go on when it's opened. */
     private var heldInBackground = false
+    /** Downloads paused while Offline mode is on; resumed when it turns off. */
+    private var heldOffline = false
+
+    private fun holdOffline(on: Boolean) {
+        if (on) {
+            if (!heldOffline) { heldOffline = true; manager.pauseDownloads() }
+        } else if (heldOffline) {
+            heldOffline = false
+            if (!heldInBackground) manager.resumeDownloads()
+        }
+    }
 
     /**
      * Android 12+ only lets the download service put up its notification (become a foreground service) while Prism is
@@ -444,7 +456,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      */
     private fun holdInBackground() {
         if (c.visible.value) {
-            if (heldInBackground) { heldInBackground = false; manager.resumeDownloads() }
+            if (heldInBackground) { heldInBackground = false; if (!heldOffline) manager.resumeDownloads() }
             return
         }
         if (android.os.Build.VERSION.SDK_INT < 31) return

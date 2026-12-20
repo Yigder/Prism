@@ -76,6 +76,15 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                 // #520: local albums' covers sharp on the player and album page (lists keep the small one).
                 add(com.prism.music.data.local.LocalFullArtInterceptor { if (::container.isInitialized) container.localMusic else null })
                 add(com.prism.music.data.DataSaverInterceptor { ::container.isInitialized && container.dataSaving() })
+                // Route Coil's network fetches through Prism's OkHttpClient so Offline mode blocks covers at the network layer.
+                add(
+                    coil3.network.okhttp.OkHttpNetworkFetcherFactory(
+                        callFactory = {
+                            if (::container.isInitialized) container.http
+                            else OkHttpClient.Builder().addInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build()
+                        },
+                    ),
+                )
             }
             .memoryCache {
                 coil3.memory.MemoryCache.Builder()
@@ -361,9 +370,17 @@ class AppContainer(val app: Application) {
     /** "Customize this" (1.7.3): with it on, the mini player, tab bar, player and Home's sections open their own settings. */
     val customizing = MutableStateFlow(false)
 
+    val network = com.prism.music.data.NetworkState(app)
+    init {
+        scope.launch {
+            settings.flow.map { it.behavior.offlineMode }.distinctUntilChanged().collect { network.setOfflineMode(it) }
+        }
+    }
+
     val http: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(com.prism.music.data.OfflineMode.Interceptor { network.isOfflineMode() })
         .apply { TestHooks.network?.let(::addInterceptor) }
         .build()
     /**
@@ -404,7 +421,6 @@ class AppContainer(val app: Application) {
         val wikipedia = com.prism.music.data.WikipediaBios(http, "Prism/${BuildConfig.VERSION_NAME} (https://github.com/Yigder/Prism)")
         com.prism.music.data.ArtistBios(File(app.filesDir, "offline/bios"), wikipedia::find)
     }
-    val network = com.prism.music.data.NetworkState(app)
     /** Covers kept on the phone for downloads and the library, so they show offline. */
     val artwork = com.prism.music.data.ArtworkStore(app, http) { quietNetwork() }
     /** The library's lists and opened playlists and albums, kept so they open offline. */
@@ -834,7 +850,7 @@ class AppContainer(val app: Application) {
     val discord = com.prism.music.playback.DiscordPresence(app, http, scope)
     init {
         scope.launch {
-            settings.flow.collect { s -> discord.setEnabled(s.discordPresence && discord.signedIn) }
+            settings.flow.collect { s -> discord.setEnabled(s.discordPresence && discord.signedIn && !s.behavior.offlineMode) }
         }
     }
 

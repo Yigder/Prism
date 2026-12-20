@@ -1917,7 +1917,7 @@ internal fun AddSongsSheet(
                 }
             } else if (query.isNotBlank() && results.isEmpty() && searchedQuery == query.trim()) {
                 // YouTube Music was searched, not the playlist: "Nothing in <playlist> matches" would say otherwise.
-                if (offline) EmptyState(PrismIcons.Search, tr(R.string.no_results), tr(R.string.you_re_offline_check_your_connection))
+                if (offline) EmptyState(PrismIcons.Search, tr(R.string.no_results), c.network.offlineMessage())
                 else EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_found))
             }
             LazyColumn(Modifier.weight(1f, fill = false)) {

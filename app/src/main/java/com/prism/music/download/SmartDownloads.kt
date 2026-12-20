@@ -90,7 +90,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result {
         val c = applicationContext.container
         val s = c.settings.current
-        if (!runs(s.smartDownloads, c.isTv)) return Result.success()
+        if (!runs(s.smartDownloads, c.isTv) || c.network.isOfflineMode()) return Result.success()
         val quality = s.audioQuality
         val now = System.currentTimeMillis()
         val downloads = c.downloads.downloads.value

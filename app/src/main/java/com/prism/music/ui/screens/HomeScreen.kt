@@ -718,15 +718,22 @@ private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
 @Composable
 private fun OfflineNote() {
     val ui = com.prism.music.ui.theme.LocalUi.current
+    val c = LocalContainer.current
+    val offlineMode = LocalAppSettings.current.behavior.offlineMode
     Row(
         Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(PrismIcons.CloudOff, null, tint = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.width(14.dp))
-        Column {
-            Text(tr(R.string.you_re_offline), style = MaterialTheme.typography.titleSmall)
+        Column(Modifier.weight(1f)) {
+            Text(tr(if (offlineMode) R.string.offline_mode else R.string.you_re_offline), style = MaterialTheme.typography.titleSmall)
             Text(tr(R.string.home_shows_the_music_on_this), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (offlineMode) {
+            com.prism.music.ui.components.PrismTextButton(onClick = { c.settings.setOfflineMode(false) }) {
+                Text(tr(R.string.turn_off))
+            }
         }
     }
 }
