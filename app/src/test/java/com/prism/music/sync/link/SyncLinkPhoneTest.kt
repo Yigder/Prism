@@ -9,6 +9,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -111,6 +112,27 @@ class SyncLinkPhoneTest {
         }
         assertTrue(net.ads.any { SyncIds.announces(it.attrs, keyBytes, SyncIds.KIND_PHONE) })
         assertTrue(net.ads.any { SyncIds.announces(it.attrs, keyBytes, SyncIds.KIND_COMPUTER) })
+    }
+
+    /** A device shows itself when it's announced anew: not by the same announcement heard again (mDNS repeats itself), nor by calling in. */
+    @Test fun onlyANewAnnouncementShowsADevice() = runBlocking {
+        val key = LinkKeys.hex(LinkKeys.nonce() + LinkKeys.nonce())
+        val net = Net()
+        val phone = node("phone-1", SyncIds.KIND_PHONE, marked("pc-1", "My PC", key), net, "phone:")
+        val pc = node("pc-1", SyncIds.KIND_COMPUTER, marked("phone-1", "Pixel", key), net, "pc:")
+        val seen = CopyOnWriteArrayList<String?>()
+        scope.launch { pc.seen.collect { seen += it } }
+        assertTrue(until { pc.start(); true })
+        phone.start()
+        assertTrue(until { "phone-1" in seen })
+        val before = seen.size
+        val ad = net.ads.single { a -> SyncIds.announces(a.attrs, LinkKeys.unhex(key)!!, SyncIds.KIND_PHONE) }
+        repeat(5) { net.browsers.forEach { it(ad) } }
+        phone.exchange(phone.peers().value.single(), "hi".toByteArray())
+        Thread.sleep(200)
+        assertEquals(before, seen.size)
+        phone.announceAgain()
+        assertTrue(until { seen.size == before + 1 })
     }
 
     /**
