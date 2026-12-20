@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">সব ইন্টারনেট অনুরোধ বন্ধ করে, যাতে Prism শুধু আপনার ফোনে থাকা গান, লিরিক্স ও কভার ব্যবহার করে। হোম নেটওয়ার্কে কাস্টিং, সিঙ্ক এবং একসাথে শোনা চালু থাকবে।</string>
     <string name="offline_mode_keywords">এয়ারপ্লেন ইন্টারনেট ছাড়া নেটওয়ার্ক বিচ্ছিন্ন</string>
     <string name="offline_mode_on_hint">অফলাইন মোড চালু আছে। সেটিংস → ডাউনলোড ও ডেটা থেকে বন্ধ করুন।</string>
+    <string name="downloads_wait_offline">অপেক্ষায়: অফলাইন মোড চালু আছে</string>
     <string name="download_quality">ডাউনলোডের মান</string>
     <string name="download_quality_info">নতুন ডাউনলোড ও স্মার্ট ডাউনলোডের অডিও মান। আগে ডাউনলোড করা গান যেমন আছে তেমনই থাকবে।</string>
     <string name="download_quality_keywords">বিটরেট অডিও আকার kbps</string>

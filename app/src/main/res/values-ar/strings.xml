@@ -6678,6 +6678,7 @@
     <string name="offline_mode_info">يوقف كل طلبات الإنترنت ليستخدم Prism الموسيقى والكلمات والأغلفة المحفوظة على هاتفك فقط. الإرسال والمزامنة والاستماع معًا على شبكتك المنزلية تبقى تعمل.</string>
     <string name="offline_mode_keywords">طيران بلا إنترنت شبكة قطع الاتصال</string>
     <string name="offline_mode_on_hint">وضع عدم الاتصال قيد التشغيل. أوقفه من الإعدادات ← التنزيلات والبيانات.</string>
+    <string name="downloads_wait_offline">في الانتظار: وضع عدم الاتصال قيد التشغيل</string>
     <string name="download_quality">جودة التنزيل</string>
     <string name="download_quality_info">جودة الصوت للتنزيلات الجديدة والتنزيلات الذكية. الأغاني المنزلة سابقًا تبقى كما هي.</string>
     <string name="download_quality_keywords">معدل البت صوت حجم kbps</string>

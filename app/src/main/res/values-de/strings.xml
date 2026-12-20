@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">Stoppt alle Internetanfragen, sodass Prism nur Musik, Liedtexte und Cover nutzt, die bereits auf dem Gerät sind. Casting, Sync und Gemeinsam hören im Heimnetz funktionieren weiter.</string>
     <string name="offline_mode_keywords">Flugmodus kein Internet Netzwerk trennen</string>
     <string name="offline_mode_on_hint">Der Offlinemodus ist an. Schalte ihn unter Einstellungen → Downloads &amp; Daten aus.</string>
+    <string name="downloads_wait_offline">Wartet: Offlinemodus ist an</string>
     <string name="download_quality">Downloadqualität</string>
     <string name="download_quality_info">Audioqualität für neue Downloads und Smart Downloads. Bereits heruntergeladene Titel bleiben unverändert.</string>
     <string name="download_quality_keywords">Bitrate Audio Größe kbps</string>

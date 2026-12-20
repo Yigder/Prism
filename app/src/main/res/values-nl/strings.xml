@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">Stopt alle internetverzoeken zodat Prism alleen muziek, songteksten en hoezen gebruikt die al op je telefoon staan. Casten, synchroniseren en Samen luisteren op je thuisnetwerk blijven werken.</string>
     <string name="offline_mode_keywords">vliegtuig geen internet netwerk verbreken</string>
     <string name="offline_mode_on_hint">Offlinemodus staat aan. Zet deze uit in Instellingen → Downloads &amp; data.</string>
+    <string name="downloads_wait_offline">Wachten: offlinemodus staat aan</string>
     <string name="download_quality">Downloadkwaliteit</string>
     <string name="download_quality_info">Audiokwaliteit voor nieuwe downloads en Slimme downloads. Reeds gedownloade nummers blijven zoals ze zijn.</string>
     <string name="download_quality_keywords">bitrate audio grootte kbps</string>

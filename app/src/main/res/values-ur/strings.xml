@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">تمام انٹرنیٹ درخواستیں روک دیتا ہے تاکہ Prism صرف فون میں موجود موسیقی، بول اور کور استعمال کرے۔ ہوم نیٹ ورک پر کاسٹنگ، سنک اور ساتھ سننا بدستور کام کرتے رہیں گے۔</string>
     <string name="offline_mode_keywords">ہوائی جہاز بغیر انٹرنیٹ نیٹ ورک منقطع</string>
     <string name="offline_mode_on_hint">آف لائن موڈ آن ہے۔ اسے ترتیبات ← ڈاؤن لوڈز اور ڈیٹا سے بند کریں۔</string>
+    <string name="downloads_wait_offline">انتظار: آف لائن موڈ آن ہے</string>
     <string name="download_quality">ڈاؤن لوڈ کوالٹی</string>
     <string name="download_quality_info">نئے ڈاؤن لوڈز اور اسمارٹ ڈاؤن لوڈز کے لیے آڈیو کوالٹی۔ پہلے سے ڈاؤن لوڈ شدہ گانے ویسے ہی رہیں گے۔</string>
     <string name="download_quality_keywords">بٹ ریٹ آڈیو سائز kbps</string>

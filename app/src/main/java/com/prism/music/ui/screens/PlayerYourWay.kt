@@ -575,6 +575,10 @@ internal fun ArtistLinksSample(separate: Boolean) {
 
 @Composable
 internal fun TimesSample(times: PlayerTimes) {
+    // A picture of the player's times: the player keeps each on one line, so the picture does at the largest font too
+    // (round 3, A16: "−2:31" split into "−2:" and "31" at 2.0). It draws at the normal text size, whatever the phone's.
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, minOf(d.fontScale, 1f))) {
     SampleScreen(Modifier.fillMaxWidth().height(44.dp)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 9.dp)) {
             Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Faint)) {
@@ -582,10 +586,11 @@ internal fun TimesSample(times: PlayerTimes) {
             }
             Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(if (times == PlayerTimes.BOTH || times == PlayerTimes.ELAPSED) "1:12" else "", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp)
-                Text(if (times == PlayerTimes.BOTH || times == PlayerTimes.LEFT) "−2:31" else "", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp)
+                Text(if (times == PlayerTimes.BOTH || times == PlayerTimes.ELAPSED) "1:12" else "", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, maxLines = 1, softWrap = false)
+                Text(if (times == PlayerTimes.BOTH || times == PlayerTimes.LEFT) "−2:31" else "", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, maxLines = 1, softWrap = false)
             }
         }
+    }
     }
 }
 

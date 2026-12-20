@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">Stoppar alla internetförfrågningar så att Prism bara använder musik, texter och omslag som redan finns på telefonen. Cast, synkning och Lyssna tillsammans i hemnätverket fungerar fortfarande.</string>
     <string name="offline_mode_keywords">flygplan inget internet nätverk koppla från</string>
     <string name="offline_mode_on_hint">Offlineläge är på. Stäng av det i Inställningar → Nedladdningar &amp; data.</string>
+    <string name="downloads_wait_offline">Väntar: offlineläge är på</string>
     <string name="download_quality">Nedladdningskvalitet</string>
     <string name="download_quality_info">Ljudkvalitet för nya nedladdningar och Smarta nedladdningar. Låtar som redan laddats ned ändras inte.</string>
     <string name="download_quality_keywords">bithastighet ljud storlek kbps</string>

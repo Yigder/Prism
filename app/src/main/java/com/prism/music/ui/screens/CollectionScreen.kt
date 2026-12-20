@@ -2276,7 +2276,7 @@ private fun sizeText(bytes: Long): String =
 
 /** Under the Downloads header: space used, saved lyrics, and anything still downloading. */
 @Composable
-private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
+internal fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
     val c = LocalContainer.current
     val scheme = MaterialTheme.colorScheme
     val all by c.downloadState.collectAsState()
@@ -2322,7 +2322,9 @@ private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) 
             )
         }
         if (active.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
+            // Offline mode holds every download: say that, not "Downloading 64…" while nothing moves (round 3, A16).
+            val offlineMode = com.prism.music.ui.theme.LocalAppSettings.current.behavior.offlineMode
+            Text(if (offlineMode) tr(R.string.downloads_wait_offline) else tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
             PrismTextButton(onClick = { ask(trp(R.plurals.cancel_n_downloads, active.size)) { c.downloads.removeMany(active.keys) } }) { Text(tr(R.string.cancel)) }
         }
         val unfinished = remember(all) { all.values.filter { it.state != Download.STATE_COMPLETED } }

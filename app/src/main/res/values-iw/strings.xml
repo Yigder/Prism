@@ -6405,6 +6405,7 @@
     <string name="offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות בטלפון. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
     <string name="offline_mode_keywords">טיסה ללא אינטרנט רשת ניתוק</string>
     <string name="offline_mode_on_hint">מצב לא מקוון פעיל. אפשר לכבות אותו ב-הגדרות ← הורדות ונתונים.</string>
+    <string name="downloads_wait_offline">ממתין: מצב לא מקוון פעיל</string>
     <string name="download_quality">איכות הורדה</string>
     <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
     <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>

@@ -6405,6 +6405,7 @@
     <string name="offline_mode_info">Bloqueia todos os pedidos à internet para que o Prism use apenas música, letras e capas já guardadas no telemóvel. Transmitir, sincronizar e Ouvir em conjunto na rede local continuam a funcionar.</string>
     <string name="offline_mode_keywords">avião sem internet rede desligar</string>
     <string name="offline_mode_on_hint">O modo offline está ligado. Desligue-o em Definições → Transferências e dados.</string>
+    <string name="downloads_wait_offline">À espera: o modo offline está ligado</string>
     <string name="download_quality">Qualidade das transferências</string>
     <string name="download_quality_info">Qualidade de áudio para novas transferências e Transferências inteligentes. As músicas já transferidas mantêm-se como estão.</string>
     <string name="download_quality_keywords">taxa de bits áudio tamanho kbps</string>

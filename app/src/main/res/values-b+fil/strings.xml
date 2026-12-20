@@ -6314,6 +6314,7 @@
     <string name="offline_mode_info">Pinipigilan ang lahat ng internet request para musika, lyrics, at cover lang na nasa telepono mo ang gamitin ng Prism. Gumagana pa rin ang casting, sync, at Listen Together sa home network mo.</string>
     <string name="offline_mode_keywords">airplane walang internet network offline</string>
     <string name="offline_mode_on_hint">Naka-on ang Offline mode. I-off ito sa Mga Setting → Mga download at data.</string>
+    <string name="downloads_wait_offline">Naghihintay: naka-on ang Offline mode</string>
     <string name="download_quality">Kalidad ng download</string>
     <string name="download_quality_info">Kalidad ng tunog para sa mga bagong download at Smart Downloads. Hindi magbabago ang mga na-download na kanta.</string>
     <string name="download_quality_keywords">bitrate tunog laki kbps</string>

@@ -6405,6 +6405,7 @@
     <string name="offline_mode_info">Oprește toate cererile pe internet, astfel încât Prism folosește doar muzica, versurile și coperțile deja aflate pe telefon. Redarea pe alte dispozitive, sincronizarea și Ascultarea împreună în rețeaua locală funcționează în continuare.</string>
     <string name="offline_mode_keywords">avion fără internet rețea deconectare</string>
     <string name="offline_mode_on_hint">Modul offline este activat. Dezactivează-l din Setări → Descărcări și date.</string>
+    <string name="downloads_wait_offline">În așteptare: modul offline este activat</string>
     <string name="download_quality">Calitate descărcare</string>
     <string name="download_quality_info">Calitatea audio pentru descărcările noi și Descărcările inteligente. Melodiile deja descărcate rămân neschimbate.</string>
     <string name="download_quality_keywords">bitrate audio dimensiune kbps</string>

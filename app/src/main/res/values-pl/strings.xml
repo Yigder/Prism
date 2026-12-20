@@ -6496,6 +6496,7 @@
     <string name="offline_mode_info">Blokuje wszystkie połączenia z internetem, więc Prism korzysta tylko z muzyki, tekstów i okładek już zapisanych na telefonie. Przesyłanie, synchronizacja i Wspólne słuchanie w sieci domowej nadal działają.</string>
     <string name="offline_mode_keywords">samolot brak internetu sieć rozłącz</string>
     <string name="offline_mode_on_hint">Tryb offline jest włączony. Wyłącz go w Ustawienia → Pobrane i dane.</string>
+    <string name="downloads_wait_offline">Czekam: tryb offline jest włączony</string>
     <string name="download_quality">Jakość pobierania</string>
     <string name="download_quality_info">Jakość dźwięku dla nowych pobrań i Inteligentnego pobierania. Już pobrane utwory pozostają bez zmian.</string>
     <string name="download_quality_keywords">bitrate dźwięk rozmiar kbps</string>

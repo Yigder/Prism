@@ -6223,6 +6223,7 @@
     <string name="offline_mode_info">停止所有網路連線請求，僅使用手機上已有的音樂、歌詞與封面。家用網路中的投放、同步與一起聽仍可正常運作。</string>
     <string name="offline_mode_keywords">飛航 無網路 斷網 離線</string>
     <string name="offline_mode_on_hint">離線模式已開啟。可在 設定 → 下載和數據 中關閉。</string>
+    <string name="downloads_wait_offline">等待中：離線模式已開啟</string>
     <string name="download_quality">下載音質</string>
     <string name="download_quality_info">新下載與智慧下載的音訊品質。已下載的歌曲維持不變。</string>
     <string name="download_quality_keywords">位元率 音質 大小 kbps</string>
