@@ -25,6 +25,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
+- **Windows:** Prism follows the proxy set in Windows, so it works behind a VPN or company network that uses one (#867).
+- **Windows window:** maximizing leaves the taskbar in view, a maximized window can be dragged back down, and the corners are easier to grab (#875).
+- **Windows queue:** with Shuffle on, it shows the songs in the order they'll play.
 - **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
 
 ## 1.9.0

@@ -524,7 +524,7 @@ fun PrismDesktopShell(
                 onSeek = { player.seekTo(it) },
                 onSkipTo = { player.skipTo(it) },
                 onRemoveAt = { player.removeAt(it) },
-                onMove = { from, to -> player.move(from, to) },
+                onMove = { from, to -> player.moveShown(from, to) },
                 lyricsLoader = lyricsLoader,
                 positionNow = { player.positionNow() },
                 modifier = Modifier.weight(1f),

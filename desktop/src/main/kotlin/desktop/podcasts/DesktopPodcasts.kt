@@ -71,8 +71,8 @@ data class PodcastsHome(val yourShows: List<PodcastItem>, val saved: List<Song>,
 class DesktopPodcasts(
     dataDir: File,
     val source: PodcastSource,
-    feedClient: OkHttpClient = RssGuard.feedClient(),
-    private val audioClient: OkHttpClient = RssGuard.audioClient(),
+    feedClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.feedClient()),
+    private val audioClient: OkHttpClient = desktop.net.WindowsProxy.lookingUpTheProxy(RssGuard.audioClient()),
 ) {
     val rss = RssPodcasts(File(dataDir, RssPodcasts.DIR), feedClient)
     val progress = EpisodeProgress(FilePrefsContext(File(dataDir, "prefs")))
