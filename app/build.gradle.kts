@@ -309,6 +309,8 @@ dependencies {
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4-accessibility")
+    // The accessibility framework's classes are annotated with it; Kotlin needs to see it to read their types (MIT, tests only).
+    androidTestCompileOnly("org.checkerframework:checker-qual:3.43.0")
     // 1.8.9 (I76): 3.7.0 drops reflection on InputManager.getInstance (removed in Android 17); ui-test still pulls 3.5.0.
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
