@@ -7,6 +7,7 @@ import com.prism.music.playback.together.ClockSync
 import com.prism.music.playback.together.Link
 import com.prism.music.playback.together.Msg
 import com.prism.music.playback.together.Wire
+import com.prism.music.playback.together.cleaned
 import com.prism.music.playback.together.fromPeer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -36,12 +37,55 @@ class TogetherProtocolTest {
             Msg.Added(song, "Sam"),
             Msg.Control("seek", 30_000),
             Msg.Bye("bye"),
+            Msg.Hello("Sam", "4821", speaks = 2, device = "d"),
+            Msg.Welcome("Alex", 2, "party", 3),
+            Msg.Ping2(5_000_000_000),
+            Msg.Pong2(5_000_000_000, 7, 9),
+            Msg.Schedule(4, song.id, 61_234.567, 12_345_678_901, playing = true),
+            Msg.Schedule(5, song.id, -80.0, 12_345_678_901, playing = false, loading = true),
+            Msg.Step("in", "rough"),
+            Msg.People(listOf(Msg.Person(0, "Alex", "in"), Msg.Person(1, "Sam", "catching", "loading"))),
         )
         for (m in all) {
             val line = Wire.encode(m)
             assertTrue("one line: $line", '\n' !in line)
             assertEquals(m, Wire.decode(line))
         }
+    }
+
+    /** Prism 1.9.0's own lines, as it writes them, and what it makes of ours: it only lets version 1 in. */
+    @Test
+    fun prism190IsUnderstoodAndUnderstandsUs() {
+        val theirs = Wire.decode("""{"t":"hello","name":"Sam","code":"4821","version":1}""") as Msg.Hello
+        assertEquals(1, theirs.common)
+        assertEquals(1, (Wire.decode("""{"t":"welcome","hostName":"Alex"}""") as Msg.Welcome).version)
+        val ours = Msg.Hello("Sam", "4821", speaks = Msg.VERSION, device = "d")
+        assertEquals(2, ours.common)
+        assertTrue("says version 1 first: ${Wire.encode(ours)}", "\"version\":1," in Wire.encode(ours))
+        assertNull(Msg.Hello("Sam", "4821", version = Msg.VERSION + 1).common)
+        assertEquals(2, Msg.Hello("Sam", "4821", speaks = 7).common)
+        assertNull(Msg.Hello("Sam", "4821", version = 0).common)
+    }
+
+    @Test
+    fun whatAHostSendsIsBounded() {
+        val state = Msg.State(List(90) { song }, 0, playing = true, sentAt = 0, title = "t".repeat(9_000), guests = List(900) { "g".repeat(900) }, addedBy = mapOf(song.id to "n".repeat(900), "elsewhere" to "x")).cleaned()
+        assertEquals(25, state.songs.size)
+        assertEquals(50, state.guests.size)
+        assertEquals(mapOf(song.id to "n".repeat(32)), state.addedBy)
+        assertEquals(32, state.guests[0].length)
+        assertEquals(50, Msg.People(List(900) { Msg.Person(it, "n".repeat(900), "in") }).cleaned().size)
+    }
+
+    @Test
+    fun aGuestsWishesAreCounted() {
+        var now = 0L
+        val bucket = com.prism.music.playback.together.Bucket(5.0, 2.0) { now }
+        assertEquals(5, (1..50).count { bucket.take() })
+        now += 1_000_000_000
+        assertEquals(2, (1..50).count { bucket.take() })
+        now += 3_600_000_000_000
+        assertEquals(5, (1..50).count { bucket.take() })
     }
 
     @Test

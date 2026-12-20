@@ -14,13 +14,20 @@ import java.net.Socket
  */
 @Serializable
 sealed class Msg {
-    /** Guest → host, first thing: who's joining and the session's code. */
+    /**
+     * Guest → host, first thing: who's joining and the session's code. [version] stays [BASE] whatever the guest can do:
+     * Prism 1.9.0 and older only let their own version in. What it can do is in [speaks]. [device] is made up anew each
+     * time Prism starts, so a guest that comes back after a dropped connection takes its own place again.
+     */
     @Serializable @SerialName("hello")
-    data class Hello(val name: String, val code: String, val version: Int = VERSION) : Msg()
+    data class Hello(val name: String, val code: String, val version: Int = BASE, val speaks: Int = BASE, val device: String = "") : Msg() {
+        /** The version to speak with this guest; null when it's from a newer Prism that doesn't speak ours. */
+        val common: Int? get() = if (version !in BASE..VERSION) null else maxOf(version, speaks).coerceAtMost(VERSION)
+    }
 
-    /** Host → guest: you're in. */
+    /** Host → guest: you're in. From version 2 on: in the party [party], as person [you]. */
     @Serializable @SerialName("welcome")
-    data class Welcome(val hostName: String) : Msg()
+    data class Welcome(val hostName: String, val version: Int = BASE, val party: String = "", val you: Int = 0) : Msg()
 
     /** Host → guest: not let in (wrong code, or a newer Prism is needed). */
     @Serializable @SerialName("denied")
@@ -40,6 +47,8 @@ sealed class Msg {
         val title: String = "",
         val guests: List<String> = emptyList(),
         val canControl: Boolean = false,
+        /** Who added which of [songs], by the song's id (since 1.9.1). */
+        val addedBy: Map<String, String> = emptyMap(),
     ) : Msg()
 
     /** Guest → host: what time is it for you? ([t0] is the guest's clock.) */
@@ -62,12 +71,42 @@ sealed class Msg {
     @Serializable @SerialName("control")
     data class Control(val action: String, val positionMs: Long = 0) : Msg()
 
+    // Version 2 (1.9.1): everyone in one room in step. Version 1 goes by State, Ping and Pong as it always has.
+
+    /** Guest → host: what time is it in the party? ([t0] is the guest's monotonic clock, in ns.) */
+    @Serializable @SerialName("ping2")
+    data class Ping2(val t0: Long) : Msg()
+
+    /** Host → guest: the question came at [t1] and the answer left at [t2], by the party clock. */
+    @Serializable @SerialName("pong2")
+    data class Pong2(val t0: Long, val t1: Long, val t2: Long) : Msg()
+
+    /** Host → guests: where the music is ([PartyPlace]). Comes after the [State] that has the song in it. */
+    @Serializable @SerialName("schedule")
+    data class Schedule(val rev: Long, val song: String, val positionMs: Double, val at: Long, val playing: Boolean, val loading: Boolean = false) : Msg() {
+        constructor(p: PartyPlace) : this(p.rev, p.songId, p.positionMs, p.atNs, p.playing, p.loading)
+        val place: PartyPlace get() = PartyPlace(rev, song, positionMs, at, playing, loading)
+    }
+
+    /** Guest → host: how it keeps up ([PartyStep] and [PartyNote], as they are on the wire). */
+    @Serializable @SerialName("step")
+    data class Step(val step: String, val note: String = "") : Msg()
+
+    /** Host → guests: who is here and how each keeps up, the host first. */
+    @Serializable @SerialName("people")
+    data class People(val people: List<Person>) : Msg()
+
+    @Serializable
+    data class Person(val id: Int, val name: String, val step: String, val note: String = "")
+
     /** Either way: leaving (or, from the host, the session's over). */
     @Serializable @SerialName("bye")
     data class Bye(val reason: String = "") : Msg()
 
     companion object {
-        const val VERSION = 1
+        const val VERSION = 2
+        /** What Prism 1.9.0 and older speak, and what every Hello says first. */
+        const val BASE = 1
     }
 }
 
@@ -91,6 +130,18 @@ fun Song.fromPeer(): Song? {
         thumbnail = thumb,
     )
 }
+
+/** A host's state as another device sent it, made safe to use and show. */
+fun Msg.State.cleaned(): Msg.State {
+    val safe = songs.take(25).mapNotNull { it.fromPeer() }
+    val ids = safe.mapTo(HashSet()) { it.id }
+    return copy(
+        songs = safe, guests = guests.take(50).map { it.take(32) }, title = title.take(200),
+        addedBy = addedBy.entries.asSequence().filter { it.key in ids }.associate { it.key to it.value.take(32) },
+    )
+}
+
+fun Msg.People.cleaned(): List<Msg.Person> = people.take(50).map { it.copy(name = it.name.take(32)) }
 
 object Wire {
     val json = Json { classDiscriminator = "t"; ignoreUnknownKeys = true; encodeDefaults = true }
@@ -133,22 +184,30 @@ internal class LineReader(private val input: InputStream, @Volatile var max: Int
     }
 }
 
-/** One connection between two phones: messages out with [send], in with [read]. */
-class Link(private val socket: Socket) : Closeable {
+/** One connection between two phones: messages out with [send], in with [read]. [clock] is this device's monotonic clock, in ns. */
+class Link(private val socket: Socket, private val clock: () -> Long = System::nanoTime) : Closeable {
     private val reader = LineReader(socket.getInputStream().buffered())
     private val writer = socket.getOutputStream().bufferedWriter(Charsets.UTF_8)
 
     val remote: String get() = socket.inetAddress?.hostAddress ?: "?"
 
+    /** When the message [read] gave last came in, by [clock]: before any time spent on reading it. */
+    @Volatile var arrivedNs = 0L
+        private set
+
     /** False if the connection has gone. Safe to call from any thread. */
-    fun send(m: Msg): Boolean = synchronized(writer) {
-        runCatching { writer.write(Wire.encode(m)); writer.write("\n"); writer.flush() }.isSuccess
+    fun send(m: Msg): Boolean = send { m }
+
+    /** The same, with [m] made the moment it goes out: after any message still being written (for one that says the time). */
+    fun send(m: () -> Msg): Boolean = synchronized(writer) {
+        runCatching { writer.write(Wire.encode(m())); writer.write("\n"); writer.flush() }.isSuccess
     }
 
     /** The next message, skipping lines it doesn't understand; null once the connection closes. Blocks. */
     fun read(): Msg? {
         while (true) {
             val line = runCatching { reader.readLine() }.getOrNull() ?: return null
+            arrivedNs = clock()
             if (line.isBlank()) continue
             Wire.decode(line)?.let { return it }
         }

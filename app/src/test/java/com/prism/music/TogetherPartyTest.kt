@@ -1,0 +1,340 @@
+package com.prism.music
+
+import android.os.Looper
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.test.core.app.ApplicationProvider
+import com.prism.music.data.model.ArtistRef
+import com.prism.music.data.model.Song
+import com.prism.music.playback.QueueKind
+import com.prism.music.playback.QueueSource
+import com.prism.music.playback.together.Link
+import com.prism.music.playback.together.Msg
+import com.prism.music.playback.together.PartyNote
+import com.prism.music.playback.together.PartyStep
+import com.prism.music.playback.together.Together
+import com.prism.music.playback.together.TogetherState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * Listen together on the phone (1.9.1 N6), the real [Together] against another device played by the test over a socket on
+ * this computer: version 2 with a new Prism, and version 1, message for message, with a Prism 1.9.0 on either side.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class TogetherPartyTest {
+    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val c get() = app.container
+    private lateinit var player: ExoPlayer
+    private lateinit var together: Together
+    private val closing = ArrayList<AutoCloseable>()
+    private val local = InetAddress.getLoopbackAddress()
+
+    private fun song(ch: Char, title: String) = Song(ch.toString().repeat(11), title, listOf(ArtistRef("Made-up Artist")), durationSec = 200)
+    private val a = song('a', "First made-up song")
+    private val b = song('b', "Second made-up song")
+    private val d = song('d', "Added made-up song")
+
+    @Before fun setUp() {
+        player = ExoPlayer.Builder(app).build()
+        c.player.testPlayer = player
+        together = Together(app, c)
+        together.openServer = { ServerSocket(0, 5, local) }
+    }
+
+    @After fun tearDown() {
+        together.leave()
+        closing.reversed().forEach { runCatching { it.close() } }
+        idle()
+        c.player.testPlayer = null
+        player.release()
+        c.player.partySpeed = null
+        c.queue.followingHost = false
+    }
+
+    private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10))
+
+    /** Until [ok]; the main thread's work runs meanwhile. The limit is only for a test that would hang. */
+    private fun soon(what: String, ok: () -> Boolean) {
+        val until = System.nanoTime() + 60_000_000_000L
+        while (!ok()) { check(System.nanoTime() < until) { "timed out waiting for $what" }; idle(); Thread.sleep(2) }
+    }
+
+    /** Another device's end of a connection, everything it was sent kept. */
+    private inner class Other(socket: Socket) {
+        val link = Link(socket)
+        val got = CopyOnWriteArrayList<Msg>()
+        @Volatile var closed = false
+        init {
+            closing += link
+            Thread { while (true) got += link.read() ?: break; closed = true }.apply { isDaemon = true }.start()
+        }
+        inline fun <reified T : Msg> last(): T? = got.filterIsInstance<T>().lastOrNull()
+        inline fun <reified T : Msg> count(): Int = got.filterIsInstance<T>().size
+    }
+
+    private fun hosting(): TogetherState.Hosting {
+        c.player.playQueue(listOf(a, b), 0, QueueSource(QueueKind.LIBRARY, "Songs"))
+        c.player.refreshForTest()
+        together.host()
+        soon("the session") { together.state.value is TogetherState.Hosting }
+        return together.state.value as TogetherState.Hosting
+    }
+
+    private fun guest(hello: Msg.Hello): Other =
+        Other(Socket(local, (together.state.value as TogetherState.Hosting).port)).also { it.link.send(hello) }
+
+    // ------------------------------------------------------------ this phone hosts
+
+    @Test fun aGuestOnPrism190IsServedAsBefore() {
+        val h = hosting()
+        val old = guest(Msg.Hello("Pixel", h.code))
+        soon("in") { old.got.isNotEmpty() }
+        assertEquals("what 1.9.0 is told, to the letter", Msg.Welcome((old.got[0] as Msg.Welcome).hostName), old.got[0])
+        soon("what's playing") { old.last<Msg.State>() != null }
+        assertEquals(listOf(a.id, b.id), old.last<Msg.State>()!!.songs.map { it.id })
+        assertEquals(listOf("Pixel"), old.last<Msg.State>()!!.guests)
+        old.link.send(Msg.Ping(5))
+        soon("the time") { old.last<Msg.Pong>() != null }
+        assertEquals(5L, old.last<Msg.Pong>()!!.t0)
+        val states = old.count<Msg.State>()
+        soon("another by itself, as ever") { old.count<Msg.State>() > states }
+        assertTrue("nothing it doesn't know: ${old.got}", old.got.all { it is Msg.Welcome || it is Msg.State || it is Msg.Pong })
+        val person = (together.state.value as TogetherState.Hosting).people.last()
+        assertEquals("Pixel", person.name)
+        assertEquals(PartyNote.ROUGH.wire, person.note)
+    }
+
+    @Test fun aNewGuestGetsThePartyClockAndTheSchedule() {
+        val h = hosting()
+        val g = guest(Msg.Hello("Sam", h.code, speaks = Msg.VERSION, device = "x"))
+        soon("the schedule") { g.last<Msg.Schedule>() != null && g.last<Msg.People>() != null }
+        val w = g.got[0] as Msg.Welcome
+        assertEquals(2, w.version)
+        assertTrue(w.party.isNotEmpty())
+        assertTrue("the song's details come before its schedule", g.got.indexOfFirst { it is Msg.State } < g.got.indexOfFirst { it is Msg.Schedule })
+        assertEquals(a.id, g.last<Msg.Schedule>()!!.song)
+        g.link.send(Msg.Ping2(7))
+        soon("the party clock") { g.last<Msg.Pong2>() != null }
+        val p = g.last<Msg.Pong2>()!!
+        assertEquals(7L, p.t0)
+        assertTrue("from the session's start on, not since the phone was", p.t1 in 0..p.t2 && p.t2 < 3_600_000_000_000L)
+
+        // Pausing is a new schedule; nothing more is sent while it stays paused.
+        c.player.setPlaying(false)
+        soon("paused") { g.last<Msg.Schedule>()?.let { !it.playing && !it.loading } == true }
+        val rev = g.last<Msg.Schedule>()!!.rev
+        c.player.next(); c.player.refreshForTest()
+        soon("the next song") { g.last<Msg.Schedule>()!!.song == b.id }
+        assertTrue(g.last<Msg.Schedule>()!!.rev > rev)
+
+        // How it keeps up shows on the host and goes to everyone.
+        val other = guest(Msg.Hello("Alex", h.code, speaks = 2, device = "y"))
+        soon("both in") { (together.state.value as TogetherState.Hosting).guests.size == 2 }
+        g.link.send(Msg.Step(PartyStep.IN_STEP.wire))
+        soon("in step, for everyone") { other.last<Msg.People>()?.people?.any { it.name == "Sam" && it.step == PartyStep.IN_STEP.wire } == true }
+        assertEquals(0, other.last<Msg.People>()!!.people.first().id)
+        assertTrue((together.state.value as TogetherState.Hosting).people.any { it.name == "Sam" && it.step == PartyStep.IN_STEP.wire })
+    }
+
+    @Test fun whoAddedWhatIsSaid() {
+        val h = hosting()
+        val g = guest(Msg.Hello("Sam", h.code, speaks = 2, device = "x"))
+        soon("in") { g.last<Msg.State>() != null }
+        g.link.send(Msg.Add(d, next = true))
+        soon("added") { g.last<Msg.State>()!!.songs.getOrNull(1)?.id == d.id.also { c.player.refreshForTest() } }
+        assertEquals(mapOf(d.id to "Sam"), g.last<Msg.State>()!!.addedBy)
+        assertEquals("Sam", (together.state.value as TogetherState.Hosting).addedBy[d.id])
+        // Far more than anyone taps: the rest is left out.
+        repeat(300) { g.link.send(Msg.Add(d, next = false)) }
+        g.link.send(Msg.Ping2(1))
+        soon("all read") { g.last<Msg.Pong2>() != null }
+        soon("the queue settles") { c.player.refreshForTest(); c.player.queue.value.size > 5 }
+        assertTrue("${c.player.queue.value.size} songs", c.player.queue.value.size <= 3 + 60 + 60)
+    }
+
+    @Test fun aGuestThatComesBackHasItsPlaceAgain() {
+        val h = hosting()
+        val g = guest(Msg.Hello("Sam", h.code, speaks = 2, device = "x"))
+        soon("in") { (together.state.value as TogetherState.Hosting).guests == listOf("Sam") }
+        val again = guest(Msg.Hello("Sam", h.code, speaks = 2, device = "x"))
+        soon("the first connection let go") { g.closed }
+        soon("in again") { again.last<Msg.Schedule>() != null }
+        assertEquals(listOf("Sam"), (together.state.value as TogetherState.Hosting).guests)
+        assertEquals("the same party", (g.got[0] as Msg.Welcome).party, (again.got[0] as Msg.Welcome).party)
+    }
+
+    @Test fun aNewerPrismThanThisIsToldSo() {
+        val h = hosting()
+        val g = guest(Msg.Hello("Sam", h.code, version = Msg.VERSION + 1))
+        soon("an answer") { g.got.isNotEmpty() }
+        assertTrue(g.got[0] is Msg.Denied)
+        // One that also speaks version 1 is fine, at our own version.
+        val fine = guest(Msg.Hello("Alex", h.code, speaks = 9))
+        soon("in") { fine.got.isNotEmpty() }
+        assertEquals(Msg.VERSION, (fine.got[0] as Msg.Welcome).version)
+    }
+
+    /** The speed the listener picked isn't used in a session, and is there again after it. */
+    @Test fun hostingPlaysAtTheSessionsSpeed() {
+        assertNull(c.player.partySpeed)
+        c.player.setMusicSpeed(1.5f)
+        hosting()
+        soon("the session's speed") { c.player.partySpeed == 1f }
+        assertEquals("the pick stays", 1.5f, c.player.musicSpeed.value)
+        together.leave()
+        soon("the listener's again") { c.player.partySpeed == null }
+        assertEquals(1.5f, c.player.musicSpeed.value)
+        c.player.setMusicSpeed(1f)
+    }
+
+    // ------------------------------------------------------------ this phone is a guest
+
+    /** A host as the test plays it: [answer] is what it says to a hello. */
+    private fun hostedBy(answer: (Msg.Hello) -> Msg): Pair<ServerSocket, CopyOnWriteArrayList<Other>> {
+        val server = ServerSocket(0, 5, local)
+        closing += server
+        val conns = CopyOnWriteArrayList<Other>()
+        Thread {
+            while (true) {
+                val s = runCatching { server.accept() }.getOrNull() ?: break
+                val o = Other(s)
+                while (o.got.isEmpty() && !o.closed) Thread.sleep(1)
+                o.link.send(answer(o.got[0] as Msg.Hello))
+                conns += o
+            }
+        }.apply { isDaemon = true }.start()
+        return server to conns
+    }
+
+    private fun join(server: ServerSocket): String? {
+        val job = CoroutineScope(Dispatchers.IO).async { together.join("127.0.0.1", server.localPort, "1234", "Sam") }
+        soon("the answer") { job.isCompleted }
+        return runBlocking { job.await() }
+    }
+
+    private fun guestState() = together.state.value as TogetherState.Guest
+
+    @Test fun aHostOnPrism190IsFollowedAsBefore() {
+        // (1.9.0 lets in version 1 and nothing else.)
+        val (server, conns) = hostedBy { if (it.version == 1) Msg.Welcome("Sam") else Msg.Denied("no") }
+        assertNull(join(server))
+        soon("connected") { conns.isNotEmpty() }
+        val host = conns[0]
+        assertTrue(guestState().older)
+        soon("a version 1 ping") { host.last<Msg.Ping>() != null }
+        host.link.send(Msg.Pong(host.last<Msg.Ping>()!!.t0, 1_000))
+        host.link.send(Msg.State(listOf(a, b), 12_000, playing = false, sentAt = 1_000))
+        soon("the host's song") { player.currentMediaItem?.mediaId == a.id }
+        assertFalse(player.playWhenReady)
+        host.link.send(Msg.State(listOf(b), 0, playing = true, sentAt = 1_000))
+        soon("the next one, playing") { player.currentMediaItem?.mediaId == b.id && player.playWhenReady }
+        assertTrue("version 1 only: ${host.got}", host.got.all { it is Msg.Hello || it is Msg.Ping })
+        assertEquals(PartyNote.ROUGH, guestState().note)
+    }
+
+    private fun newHost(party: String = "p") = hostedBy { Msg.Welcome("Sam", 2, party, 3) }
+
+    /** Answers the guest's questions as a host whose clock reads [ahead] ns more. */
+    private fun answering(o: Other, ahead: Long = 5_000_000_000_000L) {
+        Thread {
+            var done = 0
+            while (!o.closed) {
+                val asks = o.got.filterIsInstance<Msg.Ping2>()
+                while (done < asks.size) { val q = asks[done++]; val t = q.t0 + ahead; o.link.send(Msg.Pong2(q.t0, t, t)) }
+                Thread.sleep(1)
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    @Test fun aNewHostsScheduleIsFollowed() {
+        val (server, conns) = newHost()
+        assertNull(join(server))
+        soon("connected") { conns.isNotEmpty() }
+        val host = conns[0]
+        answering(host)
+        host.link.send(Msg.State(listOf(a, b), 0, playing = false, sentAt = 0, addedBy = mapOf(b.id to "Jo", "not here" to "x")))
+        host.link.send(Msg.Schedule(1, a.id, 30_000.0, 5_000_000_000_000L, playing = false))
+        soon("the song, paused where it is") { player.currentMediaItem?.mediaId == a.id && !player.playWhenReady && player.currentPosition in 29_900..30_100 }
+        soon("in step, and told the host so") { host.last<Msg.Step>()?.step == PartyStep.IN_STEP.wire }
+        assertEquals(PartyStep.IN_STEP, guestState().step)
+        assertEquals(mapOf(b.id to "Jo"), guestState().now!!.addedBy)
+        assertEquals(1f, c.player.partySpeed)
+        assertFalse(guestState().older)
+        // The questions come often at first.
+        assertTrue(host.count<Msg.Ping2>() >= 5)
+
+        // Another song; an older schedule after it changes nothing; one that can't be true neither.
+        host.link.send(Msg.State(listOf(b), 0, playing = true, sentAt = 0))
+        host.link.send(Msg.Schedule(5, b.id, 1_000.0, 5_000_000_000_000L, playing = false))
+        host.link.send(Msg.Schedule(4, a.id, 1_000.0, 5_000_000_000_000L, playing = false))
+        host.link.send(Msg.Schedule(6, a.id, 1e300, Long.MIN_VALUE, playing = true))
+        soon("the second song") { player.currentMediaItem?.mediaId == b.id }
+        repeat(30) { idle(); Thread.sleep(5) }
+        assertEquals(b.id, player.currentMediaItem?.mediaId)
+
+        // Only adding songs: the host hears of it, the music here is the listener's.
+        together.setListenHere(false)
+        soon("told") { host.last<Msg.Step>()?.note == PartyNote.ADDING.wire }
+        soon("the listener's own speed") { c.player.partySpeed == null }
+        assertFalse(c.queue.followingHost)
+        together.setListenHere(true)
+        soon("along again") { c.player.partySpeed == 1f && c.queue.followingHost }
+
+        host.link.send(Msg.Bye("over"))
+        soon("over") { together.state.value == TogetherState.Idle }
+        soon("everything back") { c.player.partySpeed == null && !c.queue.followingHost }
+    }
+
+    @Test fun aDroppedConnectionIsLookedForAndTheMusicStays() {
+        val (server, conns) = newHost()
+        assertNull(join(server))
+        soon("connected") { conns.isNotEmpty() }
+        answering(conns[0])
+        conns[0].link.send(Msg.State(listOf(a), 0, playing = false, sentAt = 0))
+        conns[0].link.send(Msg.Schedule(1, a.id, 30_000.0, 0, playing = false))
+        soon("the song") { player.currentMediaItem?.mediaId == a.id }
+        conns[0].link.close()
+        soon("it says it's looking") { (together.state.value as? TogetherState.Guest)?.note == PartyNote.LOOKING }
+        assertEquals(a.id, player.currentMediaItem?.mediaId)
+        soon("back") { conns.size == 2 }
+        answering(conns[1])
+        soon("in step again, and says so to the new connection") { conns[1].last<Msg.Step>()?.step == PartyStep.IN_STEP.wire }
+        assertNotEquals(PartyNote.LOOKING, guestState().note)
+        assertNotNull(c.player.partySpeed)
+    }
+
+    /** The host's Prism was restarted: another code, so no. It ends with a message instead of trying on. */
+    @Test fun aHostThatSaysNoEndsIt() {
+        var n = 0
+        val (server, conns) = hostedBy { if (n++ == 0) Msg.Welcome("Sam", 2, "p", 1) else Msg.Denied("That code doesn't match") }
+        val said = CopyOnWriteArrayList<String>()
+        val listening = CoroutineScope(Dispatchers.Unconfined)
+        listening.async { together.events.collect { said += it } }
+        assertNull(join(server))
+        soon("connected") { conns.isNotEmpty() }
+        conns[0].link.close()
+        soon("the end") { together.state.value == TogetherState.Idle }
+        assertTrue("$said", said.contains(tr(R.string.lost_the_connection_to, "Sam")))
+        assertFalse(c.queue.followingHost)
+    }
+}
