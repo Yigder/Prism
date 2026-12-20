@@ -275,8 +275,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         val cutoff = SystemClock.elapsedRealtime() - FORGET_MS
         val castingTo = (state.value as? CastState.Casting)?.renderer?.id
         // Cast devices still listed by mDNS stay (they don't answer SSDP searches, so their time never moves on).
-        val listed = castListed.values.toSet()
-        if (found.entries.removeIf { it.value.second < cutoff && it.key != castingTo && it.key !in listed && it.value.first.location !in manual }) publishFound()
+        if (found.entries.removeIf { it.value.second < cutoff && it.key != castingTo && !castListed.containsValue(it.key) && it.value.first.location !in manual }) publishFound()
     }
 
     private fun publishFound() {
