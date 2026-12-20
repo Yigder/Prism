@@ -135,4 +135,31 @@ class PartySpeedServiceTest {
         repeat(8) { if (s.player.currentMediaItem?.mediaId == one.id) { s.onPlayerError(broken); shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10)) } }
         assertEquals(two.id, s.player.currentMediaItem?.mediaId)
     }
+
+    /** Review 8: a guest told to stop at the song's end does, and is moved on when the host says; the sleep timer's is kept apart. */
+    @Test fun aGuestStopsAtTheSongsEndWhenTold() {
+        val s = started()
+        s.plays(one, two)
+        c.player.partySpeed = 1f
+        c.player.partyStops = true
+        idle()
+        assertTrue(s.player.pauseAtEndOfMediaItems)
+        c.player.partyNext(5_000)
+        idle()
+        assertEquals(two.id, s.player.currentMediaItem?.mediaId)
+        assertTrue("${s.player.currentPosition}", s.player.currentPosition in 4_900..5_100)
+        assertTrue(s.player.playWhenReady)
+        c.player.partySpeed = null
+        idle()
+        assertFalse("after the session it goes on by itself again", s.player.pauseAtEndOfMediaItems)
+        c.player.setSleepEndOfSong(true)
+        c.player.partySpeed = 1f
+        c.player.partyStops = true
+        c.player.partyStops = false
+        idle()
+        assertTrue("the sleep timer's stop stays", s.player.pauseAtEndOfMediaItems)
+        c.player.setSleepEndOfSong(false)
+        idle()
+        assertFalse(s.player.pauseAtEndOfMediaItems)
+    }
 }

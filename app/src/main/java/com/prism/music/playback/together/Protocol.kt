@@ -83,9 +83,9 @@ sealed class Msg {
 
     /** Host → guests: where the music is ([PartyPlace]). Comes after the [State] that has the song in it. */
     @Serializable @SerialName("schedule")
-    data class Schedule(val rev: Long, val song: String, val positionMs: Double, val at: Long, val playing: Boolean, val loading: Boolean = false) : Msg() {
-        constructor(p: PartyPlace) : this(p.rev, p.songId, p.positionMs, p.atNs, p.playing, p.loading)
-        val place: PartyPlace get() = PartyPlace(rev, song, positionMs, at, playing, loading)
+    data class Schedule(val rev: Long, val song: String, val positionMs: Double, val at: Long, val playing: Boolean, val loading: Boolean = false, val lengthMs: Long = 0) : Msg() {
+        constructor(p: PartyPlace) : this(p.rev, p.songId, p.positionMs, p.atNs, p.playing, p.loading, p.lengthMs)
+        val place: PartyPlace get() = PartyPlace(rev, song, positionMs, at, playing, loading, lengthMs)
     }
 
     /** Guest → host: how it keeps up ([PartyStep] and [PartyNote], as they are on the wire). */
@@ -115,21 +115,33 @@ private val imageHosts = listOf(".googleusercontent.com", ".ggpht.com", ".ytimg.
 
 /**
  * A song as another phone described it, made safe to play and show: a real YouTube id (or null),
- * pictures only from YouTube's own image servers, and text of a sensible length.
+ * pictures only from YouTube's own image servers, text and a length of a sensible size, and live only where it can be.
  */
 fun Song.fromPeer(): Song? {
     if (!videoId.matches(id)) return null
     val thumb = thumbnail?.takeIf { t ->
+        if (t.length > MAX_LINK) return@takeIf false
         val u = runCatching { java.net.URI(t) }.getOrNull()
         u?.scheme == "https" && u.host?.lowercase()?.let { h -> imageHosts.any { h.endsWith(it) } } == true
     }
     return copy(
         title = title.take(300),
-        artists = artists.take(10).map { it.copy(name = it.name.take(200)) },
-        album = album?.let { it.copy(title = it.title.take(300)) },
+        artists = artists.take(10).map { it.copy(name = it.name.take(200), id = it.id?.take(MAX_ID)) },
+        album = album?.let { it.copy(title = it.title.take(300), id = it.id?.take(MAX_ID)) },
+        durationSec = durationSec.coerceIn(0, MAX_SECONDS),
         thumbnail = thumb,
+        // A live station has no length, and is neither an episode nor someone's upload.
+        isLive = isLive && durationSec <= 0 && !isEpisode && !isUpload,
+        podcastId = podcastId?.take(MAX_ID),
     )
 }
+private const val MAX_ID = 100
+private const val MAX_LINK = 2_000
+/** A week, as a handoff's queue allows (HandoffSnapshot.MAX_MS). */
+private const val MAX_SECONDS = 7 * 24 * 3600
+
+/** A guest's name as it introduced itself, made safe to show; empty when it said none. */
+internal fun guestName(said: String): String = said.filterNot { it.isISOControl() }.trim().take(32).trim()
 
 /** A host's state as another device sent it, made safe to use and show. */
 fun Msg.State.cleaned(): Msg.State {
@@ -162,15 +174,19 @@ object Wire {
 internal class LineReader(private val input: InputStream, @Volatile var max: Int = Wire.MAX_LINE) {
     private val buf = java.io.ByteArrayOutputStream()
     @Volatile var endOnTooLong = false
+    /** An over-long line was skipped; false ends the reading. */
+    var onSkipped: () -> Boolean = { true }
 
-    fun readLine(): String? {
+    /** The next line; [beforeByte] is called before each byte is waited for (it may throw, to give up). */
+    fun readLine(beforeByte: (() -> Unit)? = null): String? {
         buf.reset()
         var tooLong = false
         while (true) {
+            beforeByte?.invoke()
             val b = input.read()
             if (b < 0) return if (buf.size() > 0 && !tooLong) buf.toString(Charsets.UTF_8.name()) else null
             if (b == '\n'.code) {
-                if (tooLong) { tooLong = false; buf.reset(); continue }
+                if (tooLong) { tooLong = false; buf.reset(); if (!onSkipped()) return null; continue }
                 return buf.toString(Charsets.UTF_8.name())
             }
             if (!tooLong) {
@@ -184,9 +200,13 @@ internal class LineReader(private val input: InputStream, @Volatile var max: Int
     }
 }
 
-/** One connection between two phones: messages out with [send], in with [read]. [clock] is this device's monotonic clock, in ns. */
+/**
+ * One connection between two phones: messages out with [send], in with [read]. [clock] is this device's monotonic clock, in ns.
+ * A line now and then that isn't a message it knows is skipped (a newer Prism may have more to say); too many end the connection.
+ */
 class Link(private val socket: Socket, private val clock: () -> Long = System::nanoTime) : Closeable {
-    private val reader = LineReader(socket.getInputStream().buffered())
+    private val strange = Bucket(STRANGE, STRANGE_PER_SECOND, clock)
+    private val reader = LineReader(socket.getInputStream().buffered()).apply { onSkipped = { strange.take() } }
     private val writer = socket.getOutputStream().bufferedWriter(Charsets.UTF_8)
 
     val remote: String get() = socket.inetAddress?.hostAddress ?: "?"
@@ -203,17 +223,49 @@ class Link(private val socket: Socket, private val clock: () -> Long = System::n
         runCatching { writer.write(Wire.encode(m())); writer.write("\n"); writer.flush() }.isSuccess
     }
 
-    /** The next message, skipping lines it doesn't understand; null once the connection closes. Blocks. */
+    /** The next message, skipping a few lines it doesn't understand; null once the connection closes. Blocks. */
     fun read(): Msg? {
         while (true) {
             val line = runCatching { reader.readLine() }.getOrNull() ?: return null
             arrivedNs = clock()
-            if (line.isBlank()) continue
             Wire.decode(line)?.let { return it }
+            if (!strange.take()) { close(); return null }
         }
     }
 
+    /**
+     * The first message: whole, in one line of at most [FIRST_LINE] bytes, within [withinMs] however it trickles in; null
+     * when it isn't. Blocks for no longer than that.
+     */
+    fun first(withinMs: Long): Msg? {
+        val until = clock() + withinMs * 1_000_000
+        val (max, ends) = reader.max to reader.endOnTooLong
+        reader.max = FIRST_LINE
+        reader.endOnTooLong = true
+        val line = runCatching {
+            reader.readLine {
+                val left = (until - clock()) / 1_000_000
+                if (left <= 0) throw java.net.SocketTimeoutException()
+                socket.soTimeout = left.toInt()
+            }
+        }.getOrNull()
+        arrivedNs = clock()
+        runCatching { socket.soTimeout = 0 }
+        reader.max = max
+        reader.endOnTooLong = ends
+        return line?.let(Wire::decode)
+    }
+
+    /** From here on no line longer than [max] bytes is taken: one ends the connection. */
+    fun shortLines(max: Int) { reader.max = max; reader.endOnTooLong = true }
+
     override fun close() { runCatching { socket.close() } }
+
+    private companion object {
+        const val FIRST_LINE = 4 * 1024
+        const val STRANGE = 30.0
+        const val STRANGE_PER_SECOND = 0.5
+    }
 }
 
 /**

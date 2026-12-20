@@ -29,11 +29,17 @@ interface PartyPlayer {
     val rough: Boolean
     /** A live stream: its place means nothing to the others. */
     val live: Boolean
+    /** It plays as a session does (its own speed, no blends): nothing is asked of a guest's player before. */
+    val ready: Boolean
     fun speed(x: Double)
-    /** Guest: play [songs] from the first on, as the host does. */
-    fun load(songs: List<Song>, positionMs: Double, play: Boolean)
-    /** Guest: seek and play. */
-    fun go(positionMs: Double)
+    /** Guest: play [songs] from the first on, as the host does; with no [positionMs] (a live station) from now. */
+    fun load(songs: List<Song>, positionMs: Double?, play: Boolean)
+    /** Guest: seek and play; with no [positionMs] (a live station) just play. */
+    fun go(positionMs: Double?)
+    /** Guest: on to the next song in the queue here, and play. */
+    fun next(positionMs: Double)
+    /** Guest: whether to stop at the end of the song, and wait there for the host to say what comes next. */
+    fun stopAtEnd(on: Boolean)
     /** Guest: pause, at [positionMs] when there is one. */
     fun hold(positionMs: Double?)
     /** Guest: what comes after the current song. */
@@ -75,6 +81,7 @@ class PartyHosting(
 ) {
     /** This session's own name, so a guest that comes back knows its clock still holds. */
     val id: String = java.util.UUID.randomUUID().toString()
+    val hostName: String get() = myName().take(32)
     private val base = now()
     fun partyNow(): Long = now() - base
 
@@ -146,6 +153,13 @@ class PartyHosting(
     /** Someone came in or left. */
     fun seatsChanged() { peopleDirty = true; changed() }
 
+    /** The [seats] a guest called [wanted] may go by: two of one name, or of the host's, are told apart. */
+    fun nameFor(wanted: String): String {
+        val taken = (seats.map { it.name } + myName().take(32)).mapTo(HashSet()) { it.lowercase() }
+        if (wanted.lowercase() !in taken) return wanted
+        return (2..999).asSequence().map { "${wanted.take(28)} $it" }.first { it.lowercase() !in taken }
+    }
+
     /** Whoever was in this seat before its connection dropped, if [device] was. */
     fun before(device: String): Seat? = if (device.isEmpty()) null else seats.firstOrNull { it.device == device }
 
@@ -161,6 +175,8 @@ class PartyHosting(
         var stateNs = 0L
         var said: Msg.State? = null
         var speed = 1.0
+        // (The last nudge of a session that ended a moment ago may still be on.)
+        player.speed(1.0)
         while (isActive) {
             // (The guests as they are now, for the whole of this turn: one who comes in meanwhile has the next.)
             val here = here()
@@ -227,7 +243,8 @@ class PartyHosting(
 /**
  * A guest's side of a version 2 session: the party clock, and this device's player kept on the host's schedule
  * ([PartyGuest]) while [listening]. It outlives a dropped connection: the clock still holds, so the music plays on in step
- * while the connection is looked for ([connected] with the new one).
+ * while the connection is looked for. With the new one ([connected]) the clock is measured afresh, as either device may
+ * have slept meanwhile; the old one is gone by until that is done.
  *
  * [run] steers, in [steer]; [ask] asks the time, for as long as a connection lasts.
  */
@@ -242,12 +259,16 @@ class PartyFollowing(
     /** The listener paused or played something else here; called in [steer]. */
     private val away: () -> Unit,
 ) {
-    private val clock = PartyClock()
+    /** The party clock gone by; null until the first one is [PartyClock.ready]. */
+    @Volatile private var clock: PartyClock? = null
+    /** The one being measured over this connection, until it is ready. */
+    @Volatile private var measured: PartyClock? = PartyClock()
     private var songs: List<Song> = emptyList()
     private val guest = PartyGuest(
         known = { id -> songs.any { it.id == id } },
         lengthOf = { id -> songs.firstOrNull { it.id == id }?.durationSec?.times(1000L) ?: 0L },
         leads = leads,
+        liveOf = { id -> songs.any { it.id == id && it.isLive } },
     )
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val steps = Channel<Pair<PartyStep, PartyNote>>(Channel.CONFLATED)
@@ -255,6 +276,10 @@ class PartyFollowing(
     @Volatile private var listening = false
     @Volatile private var ownWay = false
     @Volatile private var link: Link? = null
+    /** Over [link] the host has said where the music is. */
+    @Volatile private var heard = false
+    /** The host's music runs (for [ask], which isn't in [steer]). */
+    @Volatile private var runs = false
     @Volatile private var answeredNs = 0L
     private var step = PartyStep.CATCHING_UP
     private var note = PartyNote.LOADING
@@ -263,11 +288,12 @@ class PartyFollowing(
 
     /** The answer to one of [ask]'s questions; called by the thread that reads the connection. */
     fun onPong(m: Msg.Pong2, arrivedNs: Long) {
-        if (!clock.onPong(m.t0, m.t1, m.t2, arrivedNs)) return
+        val fresh = measured
+        val c = fresh ?: clock ?: return
+        if (!c.onPong(m.t0, m.t1, m.t2, arrivedNs)) return
         answeredNs = now()
-        if (!steady && clock.ready) { steady = true; wake.trySend(Unit) }
+        if (fresh != null && fresh.ready) { clock = fresh; measured = null; wake.trySend(Unit) }
     }
-    private var steady = false
 
     /** The host's queue ([steer]). */
     fun onState(list: List<Song>) {
@@ -285,6 +311,7 @@ class PartyFollowing(
     /** Where the music is ([steer]): the newest one counts, whatever order they come in. */
     fun onSchedule(m: Msg.Schedule) {
         val p = m.place
+        heard = true
         if (waiting.let { it == null || it.rev <= p.rev }) waiting = p
         wake.trySend(Unit)
     }
@@ -301,7 +328,7 @@ class PartyFollowing(
     fun outputChanged() { guest.outputChanged(); wake.trySend(Unit) }
 
     /** In by [l] (again). */
-    fun connected(l: Link) { link = l; again = true; wake.trySend(Unit) }
+    fun connected(l: Link) { heard = false; measured = PartyClock(); link = l; again = true; wake.trySend(Unit) }
     fun dropped(l: Link) { if (link === l) link = null; wake.trySend(Unit) }
 
     private fun say(s: PartyStep, n: PartyNote) {
@@ -317,30 +344,42 @@ class PartyFollowing(
     suspend fun run() = withContext(steer) {
         var speed = 1.0
         var lastSong: String? = null
+        var stops = false
+        var by: PartyClock? = null
+        // (The last nudge of a session that ended a moment ago may still be on, and its stop at the song's end.)
+        player.speed(1.0)
+        player.stopAtEnd(false)
         while (isActive) {
-            val t = clock.partyAt(now())
+            val c = clock
+            val t = c?.partyAt(now())
             if (!listening) {
                 speed = 1.0
+                player.speed(1.0)
+                if (stops) { stops = false; player.stopAtEnd(false) }
                 say(PartyStep.OUT_OF_STEP, if (ownWay) PartyNote.AWAY else PartyNote.ADDING)
                 wake.receive()
                 continue
             }
-            if (t == null || !clock.ready) {
+            if (t == null || !player.ready) {
                 say(PartyStep.CATCHING_UP, PartyNote.LOADING)
-                wake.receive()
+                if (t == null) wake.receive() else withTimeoutOrNull(READY_EVERY_MS) { wake.receive() }
                 continue
             }
+            if (by !== c) { if (by != null) guest.retimed(); by = c }
             waiting?.let { w -> waiting = null; w.checked(t)?.let { if (guest.onPlace(it)) upcoming() } }
             val r = player.read()
             // (It may have gone on to the host's song by itself, with a queue from before.)
             if (r.songId != lastSong) { lastSong = r.songId; upcoming() }
-            val act = guest.read(t, r, player.lagMs, player.canNudge, player.rough, player.live)
+            val act = guest.read(t, r, player.lagMs, player.canNudge, player.rough, player.live, connected = link != null && heard)
+            runs = guest.place?.playing == true
             // The speed first: what's asked for next starts at 1×.
             if (guest.speed != speed) { speed = guest.speed; player.speed(speed) }
+            if (stops == guest.goesOn) { stops = !guest.goesOn; player.stopAtEnd(stops) }
             when (act) {
                 PartyGuest.Act.None, is PartyGuest.Act.Speed -> {}
                 is PartyGuest.Act.Load -> player.load(songs.dropWhile { it.id != act.songId }, act.positionMs, act.play)
                 is PartyGuest.Act.Go -> player.go(act.positionMs)
+                is PartyGuest.Act.Next -> player.next(act.positionMs)
                 is PartyGuest.Act.Hold -> player.hold(act.positionMs)
                 PartyGuest.Act.Away -> { listening = false; ownWay = true; away(); continue }
             }
@@ -351,18 +390,21 @@ class PartyFollowing(
 
     /**
      * Asks the host the time over [l]: twenty times in the first second, then once a second while the music plays here and
-     * every five otherwise, until the connection is closed. One that has gone quiet is closed, so it's looked for anew.
+     * every five otherwise (more often until the clock is sure), until the connection is closed. One that has gone quiet is
+     * closed, so it's looked for anew.
      */
     suspend fun ask(l: Link) {
         answeredNs = now()
         var n = 0
         while (currentCoroutineContext().isActive) {
-            if (!l.send { val t0 = now(); clock.onPing(t0); Msg.Ping2(t0) }) return
+            val c = measured ?: clock ?: return
+            if (!l.send { val t0 = now(); c.onPing(t0); Msg.Ping2(t0) }) return
             n++
-            if (clock.unanswered >= QUIET_ASKS && now() - answeredNs > QUIET_NS) { l.close(); return }
+            if (c.unanswered >= QUIET_ASKS && now() - answeredNs > QUIET_NS) { l.close(); return }
             delay(when {
                 n < PartyClock.BURST -> PartyClock.BURST_EVERY_MS
-                listening && guest.place?.playing == true -> PartyClock.EVERY_MS
+                measured != null -> PartyClock.UNSURE_EVERY_MS
+                listening && runs -> PartyClock.EVERY_MS
                 else -> PartyClock.IDLE_EVERY_MS
             })
         }
@@ -377,6 +419,7 @@ class PartyFollowing(
     }
 
     private companion object {
+        const val READY_EVERY_MS = 20L
         const val QUIET_ASKS = 6
         const val QUIET_NS = 6_000_000_000L
         const val TELL_EVERY_MS = 300L

@@ -10,13 +10,13 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.Player
 import com.prism.music.AppContainer
+import com.prism.music.connect.Lan
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,8 +27,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -40,7 +38,6 @@ import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
-import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.coroutines.resume
 import kotlin.math.abs
 
@@ -115,7 +112,9 @@ class Together(private val app: Application, private val c: AppContainer) {
             val pc = c.player
             val p = pc.player ?: return PlayerReading(null, 0.0, wantsPlay = false, moving = false)
             val id = p.currentMediaItem?.mediaId
-            val next = p.nextMediaItemIndex.takeIf { it in 0 until p.mediaItemCount }?.let { p.getMediaItemAt(it).mediaId }
+            // (On Repeat one, or with the sleep timer waiting for the song's end, the next song doesn't follow by itself.)
+            val alone = p.repeatMode == Player.REPEAT_MODE_ONE || pc.sleepEndOfSong.value
+            val next = p.nextMediaItemIndex.takeIf { !alone && it in 0 until p.mediaItemCount }?.let { p.getMediaItemAt(it).mediaId }
             return PlayerReading(
                 songId = id,
                 positionMs = (p.currentPosition - outputDelay()).toDouble(),
@@ -123,7 +122,7 @@ class Together(private val app: Application, private val c: AppContainer) {
                 moving = p.isPlaying,
                 durationMs = p.duration.takeIf { it > 0 } ?: 0,
                 nextId = next,
-                ended = p.playbackState == Player.STATE_ENDED,
+                ended = p.playbackState == Player.STATE_ENDED || pc.partyStopped,
                 refused = id != null && c.queue.refusedHere == id && p.playbackState == Player.STATE_IDLE,
             )
         }
@@ -132,28 +131,35 @@ class Together(private val app: Application, private val c: AppContainer) {
         override val canNudge get() = c.player.speedPlays
         override val rough get() = c.castingNow
         override val live get() = c.player.currentSong.value?.isLive == true
+        override val ready get() = c.player.partySpeed != null
         override fun speed(x: Double) { if (c.player.partySpeed != null) c.player.partySpeed = x.toFloat() }
-        override fun load(songs: List<Song>, positionMs: Double, play: Boolean) {
+        override fun load(songs: List<Song>, positionMs: Double?, play: Boolean) {
             c.queue.refusedHere = null
-            c.player.follow(songs, (positionMs + outputDelay()).toLong().coerceAtLeast(0), tr(R.string.listening_with, hostName), play)
+            c.player.follow(songs, positionMs?.let { (it + outputDelay()).toLong().coerceAtLeast(0) }, tr(R.string.listening_with, hostName), play)
         }
-        override fun go(positionMs: Double) {
-            c.player.seekTo((positionMs + outputDelay()).toLong().coerceAtLeast(0))
+        override fun go(positionMs: Double?) {
+            positionMs?.let { c.player.seekTo((it + outputDelay()).toLong().coerceAtLeast(0)) }
             if (!c.player.playWhenReady || c.player.player?.playbackState == Player.STATE_IDLE) c.player.setPlaying(true)
         }
+        override fun next(positionMs: Double) = c.player.partyNext((positionMs + outputDelay()).toLong().coerceAtLeast(0))
+        override fun stopAtEnd(on: Boolean) { c.player.partyStops = on }
         override fun hold(positionMs: Double?) {
             c.player.setPlaying(false)
             positionMs?.let { c.player.seekTo((it + outputDelay()).toLong().coerceAtLeast(0)) }
         }
         override fun upcoming(songs: List<Song>) = c.player.replaceUpcoming(songs)
     }
+    private val hostName: String get() = (_state.value as? TogetherState.Guest)?.hostName.orEmpty()
+
+    /** This phone's music is the session's: it hosts, or plays along (not a guest who only adds songs, or went their own way). */
+    val playsAlong: Boolean get() = along(_state.value)
+    private fun along(s: TogetherState) = s is TogetherState.Hosting || s is TogetherState.Guest && s.listenHere && s.inSync
 
     init {
         // In a session the music plays at 1× (moved by 1% at most), with no blends and no silence skipped; what the
         // listener picked is only not used, and back as soon as it ends ([PlaybackService.partySpeed]).
         scope.launch(Dispatchers.Main) {
-            _state.map { s -> s is TogetherState.Hosting || s is TogetherState.Guest && s.listenHere && s.inSync }
-                .distinctUntilChanged().collect { on -> c.player.partySpeed = if (on) 1f else null }
+            _state.map(::along).distinctUntilChanged().collect { on -> c.player.partySpeed = if (on) 1f else null }
         }
     }
 
@@ -173,135 +179,115 @@ class Together(private val app: Application, private val c: AppContainer) {
     @androidx.annotation.VisibleForTesting
     internal fun showForTest(state: TogetherState) { _state.value = state }
 
-    @Volatile private var server: ServerSocket? = null
-    @Volatile private var hosting: PartyHosting? = null
-    /** Who added which song, oldest first (main thread). */
-    private val addedBy = LinkedHashMap<String, String>()
-    private var registration: NsdManager.RegistrationListener? = null
-    private val hostJobs = CopyOnWriteArrayList<Job>()
-    @Volatile private var code = ""
+    /**
+     * The one session there is: [Hosted] here, or [Visiting] someone's; null: none. Whoever wants one takes this place first,
+     * under [guard], and everything a session does later asks whether the place is still its own. So what is still under way
+     * when a session ends (a connection being made, a guest coming in) can't bring it back, or touch the one after it.
+     */
+    private sealed interface Session
+    private val guard = Any()
+    private var session: Session? = null
+
+    private fun take(s: Session): Boolean = synchronized(guard) { (session == null).also { if (it) session = s } }
+    private fun holds(s: Session): Boolean = synchronized(guard) { session === s }
+    private fun show(s: Session, state: () -> TogetherState) = synchronized(guard) { if (session === s) _state.value = state() }
+    /** [s] is over; false when it was already. */
+    private fun release(s: Session): Boolean = synchronized(guard) {
+        (session === s).also { if (it) { session = null; _state.value = TogetherState.Idle } }
+    }
+
+    /** Guests may play, pause and skip here; stays as set for the next session. */
     @Volatile private var guestsControl = false
-    @Volatile private var starting = false
+
+    private inner class Hosted : Session, PartyRoom.Host {
+        val jobs = SupervisorJob(scope.coroutineContext[Job])
+        @Volatile var room: PartyRoom? = null
+        /** Who added which song, oldest first (main thread). */
+        val addedBy = LinkedHashMap<String, String>()
+        private var registration: NsdManager.RegistrationListener? = null
+        private var over = false
+
+        fun update(change: (TogetherState.Hosting) -> TogetherState.Hosting) {
+            synchronized(guard) {
+                val h = _state.value as? TogetherState.Hosting
+                if (h != null && session === this@Hosted) _state.value = change(h)
+            }
+        }
+
+        override fun guests(names: List<String>) = update { it.copy(guests = names) }
+        override fun code(code: String) = update { it.copy(code = code) }
+        override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
+        override val guestsControl get() = this@Together.guestsControl
+
+        override fun add(by: String, song: Song, next: Boolean) {
+            scope.launch(Dispatchers.Main) {
+                if (!holds(this@Hosted)) return@launch
+                // (One that's playing or coming up already stays whose it was.)
+                if (snapshot(this@Hosted, all = true).songs.none { it.id == song.id }) {
+                    addedBy.remove(song.id)
+                    addedBy[song.id] = by
+                    while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
+                    val now = addedBy.toMap()
+                    update { it.copy(addedBy = now) }
+                }
+                if (next) c.player.playNext(song) else c.player.addToQueue(song)
+            }
+        }
+
+        override fun control(m: Msg.Control) {
+            scope.launch(Dispatchers.Main) {
+                if (!holds(this@Hosted)) return@launch
+                val pc = c.player
+                when (m.action) {
+                    "play" -> pc.setPlaying(true)
+                    "pause" -> pc.setPlaying(false)
+                    "next" -> pc.next()
+                    "previous" -> pc.previous()
+                    "seek" -> {
+                        val song = pc.currentSong.value ?: return@launch
+                        val length = pc.player?.duration?.takeIf { it > 0 } ?: (song.durationSec * 1000L)
+                        if (!song.isLive) pc.seekTo(m.positionMs.coerceIn(0, length))
+                    }
+                }
+            }
+        }
+
+        fun register(port: Int) = synchronized(jobs) { if (!over) registration = advertise(port) }
+
+        fun close() {
+            synchronized(jobs) { over = true; registration?.let { l -> runCatching { nsd?.unregisterService(l) } }; registration = null }
+            room?.close(tr(R.string.ended_the_session, myName))
+            jobs.cancel()
+        }
+    }
 
     fun host() {
-        if (_state.value !is TogetherState.Idle || starting) return
-        starting = true
+        val h = Hosted()
+        if (!take(h)) return
         stopDiscovery()
         scope.launch {
-            code = (1000..9999).random().toString()
             val ss = runCatching { openServer(PORT) }.getOrNull() ?: runCatching { openServer(0) }.getOrNull()
-            starting = false
-            if (ss == null) { _events.tryEmit(tr(R.string.couldn_t_start_a_session_on)); return@launch }
-            server = ss
-            val h = PartyHosting(scope, Dispatchers.Main, nowNs, player, ::snapshot, { myName }) { list ->
-                _state.update { (it as? TogetherState.Hosting)?.copy(people = list) ?: it }
-            }
-            hosting = h
-            withContext(Dispatchers.Main) { addedBy.clear() }
-            _state.value = TogetherState.Hosting(code, localAddress(), ss.localPort, emptyList(), guestsControl)
-            register(ss.localPort)
-            hostJobs += scope.launch { acceptLoop(ss, h) }
-            hostJobs += scope.launch { watchPlayer(h) }
-            hostJobs += scope.launch { watchOutput { h.outputChanged() } }
-            hostJobs += scope.launch { h.run() }
+            if (ss == null) { if (release(h)) _events.tryEmit(tr(R.string.couldn_t_start_a_session_on)); return@launch }
+            val party = PartyHosting(scope, Dispatchers.Main, nowNs, player, { snapshot(h) }, { myName }) { list -> h.update { it.copy(people = list) } }
+            val room = PartyRoom(party, ss, MAX_GUESTS, { Lan.isLocal(it) || Lan.sameNetwork(it, Lan.ownNetworks()) }, nowNs, h)
+            h.room = room
+            show(h) { TogetherState.Hosting(room.door.code, localAddress(), room.port, emptyList(), guestsControl) }
+            // (Left again meanwhile.)
+            if (!holds(h)) { h.close(); return@launch }
+            room.open()
+            h.register(room.port)
+            val life = CoroutineScope(Dispatchers.IO + h.jobs)
+            life.launch { watchPlayer(party) }
+            life.launch { watchOutput { party.outputChanged() } }
+            life.launch { party.run() }
         }
     }
 
     fun setGuestsControl(on: Boolean) {
         guestsControl = on
-        updateHosting()
-        hosting?.changed()
-    }
-
-    private fun updateHosting() {
-        val names = hosting?.seats?.map { it.name } ?: return
-        _state.update { (it as? TogetherState.Hosting)?.copy(guests = names, guestsControl = guestsControl) ?: it }
-    }
-
-    private fun acceptLoop(ss: ServerSocket, h: PartyHosting) {
-        while (!ss.isClosed) {
-            val socket = runCatching { ss.accept() }.getOrNull() ?: break
-            if (h.seats.size >= MAX_GUESTS) { runCatching { socket.close() }; continue }
-            scope.launch { serveGuest(socket, h) }
-        }
-    }
-
-    private suspend fun serveGuest(socket: Socket, h: PartyHosting) {
-        socket.tcpNoDelay = true
-        val link = Link(socket, nowNs)
-        // First thing, within a few seconds: hello, with the right code.
-        socket.soTimeout = 8_000
-        val hello = runCatching { link.read() }.getOrNull() as? Msg.Hello
-        socket.soTimeout = 0
-        val version = hello?.common
-        when {
-            hello == null -> { link.close(); return }
-            version == null -> { link.send(Msg.Denied(tr(R.string.both_phones_need_the_latest_prism))); link.close(); return }
-            hello.code.trim() != code -> {
-                delay(700) // makes guessing codes slow
-                link.send(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)))
-                link.close()
-                return
-            }
-        }
-        val g = h.Seat(link, hello.name.trim().take(32).ifBlank { tr(R.string.a_guest) }, version, hello.device.take(64))
-        // Back after its connection dropped, before this side noticed: in its own place again, with no "left" and "joined".
-        val before = h.before(g.device)
-        if (before != null) { h.seats.remove(before); before.close() }
-        link.send(if (version >= 2) Msg.Welcome(myName, version, h.id, g.id) else Msg.Welcome(myName))
-        h.seats += g
-        // (The session ended while this one was coming in.)
-        if (hosting !== h) { h.seats.remove(g); g.close(); return }
-        updateHosting()
-        if (before == null) _events.tryEmit(tr(R.string.joined, g.name))
-        h.seatsChanged()
-        try {
-            while (true) {
-                val m = link.read() ?: break
-                if (g.take(m)) continue
-                when (m) {
-                    is Msg.Ping -> link.send(Msg.Pong(m.t0, SystemClock.elapsedRealtime()))
-                    is Msg.Add -> if (g.mayAdd()) onGuestAdd(h, g, m)
-                    is Msg.Control -> if (guestsControl && g.mayControl()) onGuestControl(m)
-                    is Msg.Bye -> break
-                    else -> Unit
-                }
-            }
-        } finally {
-            val was = h.seats.remove(g)
-            g.close()
-            if (was && hosting === h) {
-                updateHosting()
-                _events.tryEmit(tr(R.string.left_2, g.name))
-                h.seatsChanged()
-            }
-        }
-    }
-
-    private suspend fun onGuestAdd(h: PartyHosting, g: PartyHosting.Seat, m: Msg.Add) {
-        val song = m.song.fromPeer() ?: return
-        withContext(Dispatchers.Main) {
-            addedBy.remove(song.id)
-            addedBy[song.id] = g.name
-            while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
-            _state.update { (it as? TogetherState.Hosting)?.copy(addedBy = addedBy.toMap()) ?: it }
-            if (m.next) c.player.playNext(song) else c.player.addToQueue(song)
-        }
-        _events.tryEmit(tr(R.string.added_2, g.name, song.title))
-        val added = Msg.Added(song, g.name)
-        h.seats.forEach { it.send(added) }
-        h.changed()
-    }
-
-    private suspend fun onGuestControl(m: Msg.Control) = withContext(Dispatchers.Main) {
-        val pc = c.player
-        when (m.action) {
-            "play" -> pc.setPlaying(true)
-            "pause" -> pc.setPlaying(false)
-            "next" -> pc.next()
-            "previous" -> pc.previous()
-            "seek" -> pc.seekTo(m.positionMs.coerceAtLeast(0))
-        }
+        val h = synchronized(guard) { session as? Hosted } ?: return
+        h.update { it.copy(guestsControl = on) }
+        h.room?.party?.changed()
     }
 
     /** Has [h] look at the player as soon as something happens there (it looks by itself only now and then). */
@@ -311,12 +297,12 @@ class Together(private val app: Application, private val c: AppContainer) {
         launch { merge(pc.currentSong.map { 0 }, pc.queue.map { 1 }, pc.upNext.map { 2 }).collect { h.changed() } }
     }
 
-    /** What's playing here and what comes next (main thread). */
-    private fun snapshot(): Msg.State {
+    /** What's playing here and what comes next, as far as guests are told ([all]: to the end) (main thread). */
+    private fun snapshot(h: Hosted, all: Boolean = false): Msg.State {
         val pc = c.player
         val queue = pc.queue.value
         val current = queue.getOrNull(pc.currentIndex.value)?.song ?: pc.currentSong.value
-        val upcoming = pc.upNext.value.mapNotNull { queue.getOrNull(it)?.song }.take(24)
+        val upcoming = pc.upNext.value.mapNotNull { queue.getOrNull(it)?.song }.let { if (all) it else it.take(24) }
         val songs = listOfNotNull(current) + upcoming
         return Msg.State(
             songs = songs,
@@ -325,14 +311,14 @@ class Together(private val app: Application, private val c: AppContainer) {
             buffering = pc.buffering.value,
             sentAt = SystemClock.elapsedRealtime(),
             title = c.queue.source.value.title,
-            guests = hosting?.seats?.map { it.name }.orEmpty(),
+            guests = h.room?.party?.here()?.map { it.name }.orEmpty(),
             canControl = guestsControl,
-            addedBy = songs.mapNotNull { s -> addedBy[s.id]?.let { s.id to it } }.toMap(),
+            addedBy = songs.mapNotNull { s -> h.addedBy[s.id]?.let { s.id to it } }.toMap(),
         )
     }
 
-    private fun register(port: Int) {
-        val manager = nsd ?: return
+    private fun advertise(port: Int): NsdManager.RegistrationListener? {
+        val manager = nsd ?: return null
         val info = NsdServiceInfo().apply {
             serviceName = "$NAME_PREFIX$myName"
             serviceType = SERVICE
@@ -344,23 +330,7 @@ class Together(private val app: Application, private val c: AppContainer) {
             override fun onServiceUnregistered(info: NsdServiceInfo) = Unit
             override fun onUnregistrationFailed(info: NsdServiceInfo, error: Int) = Unit
         }
-        registration = listener
-        runCatching { manager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener) }.onFailure { registration = null }
-    }
-
-    private fun stopHosting(reason: String) {
-        val bye = Msg.Bye(reason)
-        val h = hosting
-        hosting = null
-        val leaving = h?.here().orEmpty()
-        h?.seats?.clear()
-        leaving.forEach { scope.launch { it.bye(bye) } }
-        registration?.let { l -> runCatching { nsd?.unregisterService(l) } }
-        registration = null
-        runCatching { server?.close() }
-        server = null
-        hostJobs.forEach { it.cancel() }
-        hostJobs.clear()
+        return listener.takeIf { runCatching { manager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener) }.isSuccess }
     }
 
     // ------------------------------------------------------------ Finding sessions
@@ -423,289 +393,112 @@ class Together(private val app: Application, private val c: AppContainer) {
 
     // ------------------------------------------------------------ Joining
 
-    @Volatile private var hostLink: Link? = null
-    private val guestJobs = CopyOnWriteArrayList<Job>()
-    private var clock = ClockSync()
-    @Volatile private var leaving = false
+    /** Play along on this phone, or only add songs to the host's queue; stays as set for the next session. */
     @Volatile private var listenHere = true
-    @Volatile private var inSync = true
-    @Volatile private var lastState: Msg.State? = null
-    @Volatile private var hostName = ""
-    /** With a host that speaks version 2: the party clock and the schedule. It stays through a dropped connection. */
-    @Volatile private var following: PartyFollowing? = null
-    private var followJobs: List<Job> = emptyList()
     /** How long this phone takes to start, seek and load, learned in every session since Prism started. */
     private val leads = PartyGuest.Leads()
-    /** Made up anew each time Prism starts: a host takes this phone back into its own place by it. */
     private val device = java.util.UUID.randomUUID().toString()
-    /** Where to reconnect after a dropped connection: host, port, code. */
-    private var target: Triple<String, Int, String>? = null
 
-    /** Joins the session at [host]:[port] with its [code]. Returns why not, or null once in. */
+    private inner class Visiting : Session, PartyVisit.Side {
+        val visit = PartyVisit(scope, Dispatchers.Main, nowNs, player, leads, device, { myName }, ::dial, RETRY_MS, listenHere, { Older() }, this)
+        override fun changed(v: PartyVisit.View) = show(this) {
+            c.queue.followingHost = v.listenHere && v.inSync
+            TogetherState.Guest(v.hostName, v.now, v.listenHere, v.inSync, v.step, v.note, v.people, v.you, v.older)
+        }
+        override fun over(news: String) { if (release(this)) { c.queue.followingHost = false; _events.tryEmit(news) } }
+        override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
+    }
+    private val visiting: PartyVisit? get() = synchronized(guard) { session as? Visiting }?.visit
+
+    private fun dial(host: String, port: Int): Socket? =
+        runCatching { Socket().apply { connect(InetSocketAddress(host, port), 5_000); tcpNoDelay = true } }.getOrNull()
+
+    /** Joins the session at [host]:[port] with its [code]. Returns why not, or null once in (or when left meanwhile). */
     suspend fun join(host: String, port: Int, code: String, label: String): String? = withContext(Dispatchers.IO) {
-        if (_state.value !is TogetherState.Idle) return@withContext tr(R.string.leave_this_session_first)
-        _state.value = TogetherState.Joining(label)
-        val (link, reply) = connect(host, port, code)
-        when (reply) {
-            is Msg.Welcome -> {
-                stopDiscovery()
-                target = Triple(host, port, code)
-                startGuest(link!!, reply)
-                null
-            }
-            is Msg.Denied -> { _state.value = TogetherState.Idle; reply.reason }
-            null -> { _state.value = TogetherState.Idle; tr(R.string.couldn_t_reach_make_sure_both, label) }
-            else -> { _state.value = TogetherState.Idle; tr(R.string.didn_t_answer, label) }
-        }
-    }
-
-    private fun connect(host: String, port: Int, code: String): Pair<Link?, Msg?> {
-        val socket = runCatching { Socket().apply { connect(InetSocketAddress(host, port), 5_000); tcpNoDelay = true } }.getOrNull()
-            ?: return null to null
-        val link = Link(socket, nowNs)
-        // (As version 1, which every host lets in; [Msg.Hello.speaks] says the rest.)
-        link.send(Msg.Hello(myName, code.trim(), speaks = Msg.VERSION, device = device))
-        socket.soTimeout = 8_000
-        val reply = runCatching { link.read() }.getOrNull()
-        socket.soTimeout = 0
-        if (reply !is Msg.Welcome) link.close()
-        return (if (reply is Msg.Welcome) link else null) to reply
-    }
-
-    private fun startGuest(link: Link, welcome: Msg.Welcome) {
-        hostLink = link
-        hostName = welcome.hostName.take(32)
-        leaving = false
-        val was = following
-        val same = was != null && was.party == welcome.party && welcome.version >= 2
-        // (Back in the same session, the listener who had gone their own way still has.)
-        if (!same) inSync = true
-        c.queue.followingHost = listenHere && inSync
-        val name = hostName
-        val old = _state.value as? TogetherState.Guest
-        if (welcome.version < 2 || welcome.party.isEmpty()) {
-            stopFollowing()
-            clock = ClockSync()
-            appliedSong = null
-            _state.value = TogetherState.Guest(name, lastState, listenHere, inSync, PartyStep.IN_STEP, PartyNote.ROUGH, older = true)
-            guestJobs += scope.launch {
-                while (isActive) {
-                    val l = hostLink ?: break
-                    l.send(Msg.Ping(SystemClock.elapsedRealtime()))
-                    delay(if (clock.samples < 5) 300 else 5_000)
-                }
-            }
-        } else {
-            _state.value = TogetherState.Guest(name, lastState, listenHere, inSync, old?.step ?: PartyStep.CATCHING_UP, old?.note ?: PartyNote.LOADING, old?.people.orEmpty(), welcome.you)
-            val f = if (same) was else {
-                stopFollowing()
-                PartyFollowing(
-                    welcome.party, Dispatchers.Main, nowNs, player, leads,
-                    said = { s, n -> _state.update { (it as? TogetherState.Guest)?.copy(step = s, note = n) ?: it } },
-                    away = {
-                        inSync = false
-                        c.queue.followingHost = false
-                        _state.update { (it as? TogetherState.Guest)?.copy(inSync = false) ?: it }
-                    },
-                ).also { f ->
-                    following = f
-                    followJobs = listOf(
-                        scope.launch(Dispatchers.Main) { f.listen(listenHere); f.run() },
-                        scope.launch { watchOutput { scope.launch(Dispatchers.Main) { f.outputChanged() } } },
-                    )
-                }
-            }
-            f.connected(link)
-            guestJobs += scope.launch { f.ask(link) }
-            guestJobs += scope.launch { f.tell(link) }
-        }
-        guestJobs += scope.launch { readHost(link) }
-    }
-
-    private fun stopFollowing() {
-        followJobs.forEach { it.cancel() }
-        followJobs = emptyList()
-        following = null
-    }
-
-    private suspend fun readHost(link: Link) {
-        while (true) {
-            when (val m = link.read() ?: break) {
-                is Msg.Pong -> clock.onPong(m, SystemClock.elapsedRealtime())
-                is Msg.Pong2 -> following?.onPong(m, link.arrivedNs)
-                is Msg.State -> {
-                    val s = m.cleaned()
-                    lastState = s
-                    val f = following
-                    withContext(Dispatchers.Main) {
-                        if (f == null) onHostState(s) else {
-                            _state.update { (it as? TogetherState.Guest)?.copy(now = s) ?: it }
-                            f.onState(s.songs)
-                        }
-                    }
-                }
-                is Msg.Schedule -> following?.let { f ->
-                    withContext(Dispatchers.Main) {
-                        f.onSchedule(m)
-                        // (What the host's play button shows.)
-                        _state.update { (it as? TogetherState.Guest)?.let { g -> g.copy(now = g.now?.copy(playing = m.playing || m.loading)) } ?: it }
-                    }
-                }
-                is Msg.People -> { val list = m.cleaned(); _state.update { (it as? TogetherState.Guest)?.copy(people = list) ?: it } }
-                is Msg.Added -> if (m.by != myName) _events.tryEmit(tr(R.string.added_2, m.by.take(32), m.song.title.take(120)))
-                is Msg.Bye -> { endGuest(tr(R.string.ended_the_session, hostName)); return }
-                else -> Unit
-            }
-        }
-        if (leaving || hostLink !== link) return
-        link.close()
-        following?.dropped(link)
-        // Dropped (Wi-Fi blip, the host's screen went off…): try to get back in. The music plays on meanwhile.
-        val t = target
-        repeat(RETRIES) { attempt ->
-            delay(1_500L * (attempt + 1))
-            if (leaving || t == null) return
-            val (again, reply) = connect(t.first, t.second, t.third)
-            if (again != null && reply is Msg.Welcome) {
-                if (leaving || hostLink !== link) { again.close(); return }
-                guestJobs.forEach { it.cancel() }
-                guestJobs.clear()
-                startGuest(again, reply)
-                return
-            }
-            // The host is there and says no: another session by now.
-            if (reply is Msg.Denied) { endGuest(tr(R.string.lost_the_connection_to, hostName)); return }
-        }
-        endGuest(tr(R.string.lost_the_connection_to, hostName))
-    }
-
-    private fun endGuest(message: String) {
-        hostLink?.close()
-        hostLink = null
-        guestJobs.forEach { it.cancel() }
-        guestJobs.clear()
-        stopFollowing()
-        c.queue.followingHost = false
-        target = null
-        lastState = null
-        _state.value = TogetherState.Idle
-        _events.tryEmit(message)
+        val v = Visiting()
+        if (!take(v)) return@withContext tr(R.string.leave_this_session_first)
+        show(v) { TogetherState.Joining(label) }
+        val why = v.visit.enter(host, port, code, label)
+        if (why != null) { v.visit.leave(); release(v); return@withContext why }
+        stopDiscovery()
+        v.visit.life.launch { watchOutput { v.visit.outputChanged() } }
+        null
     }
 
     /** Guest: play along on this phone, or only add songs to the host's queue. */
     fun setListenHere(on: Boolean) {
         listenHere = on
-        if (on) resync() else {
-            c.queue.followingHost = false
-            _state.update { (it as? TogetherState.Guest)?.copy(listenHere = false) ?: it }
-            following?.let { f -> scope.launch(Dispatchers.Main) { f.listen(false) } }
-        }
+        if (on) c.queue.refusedHere = null
+        visiting?.listenHere(on)
     }
 
     /** Guest: back in step with the host. */
     fun resync() {
-        if (_state.value !is TogetherState.Guest) return
-        inSync = true
-        appliedSong = null
-        c.queue.followingHost = listenHere
+        val v = visiting ?: return
         c.queue.refusedHere = null
-        _state.update { (it as? TogetherState.Guest)?.copy(listenHere = listenHere, inSync = true) ?: it }
-        val f = following
-        if (f != null) scope.launch(Dispatchers.Main) { f.listen(listenHere) }
-        else lastState?.let { s -> scope.launch(Dispatchers.Main) { apply(s) } }
+        v.resync()
     }
 
     /** Guest: put [song] in the host's queue. */
-    fun suggest(song: Song, next: Boolean) {
-        val l = hostLink ?: return
-        scope.launch { l.send(Msg.Add(song, next)) }
-    }
+    fun suggest(song: Song, next: Boolean) { visiting?.say(Msg.Add(song, next)) }
 
     /** Guest, when the host allows it: play, pause, next, previous or seek on the host. */
-    fun control(action: String, positionMs: Long = 0) {
-        val l = hostLink ?: return
-        scope.launch { l.send(Msg.Control(action, positionMs)) }
-    }
+    fun control(action: String, positionMs: Long = 0) { visiting?.say(Msg.Control(action, positionMs)) }
 
-    /** Ends hosting, or leaves the session. */
+    /** Ends hosting, or leaves the session (also one that's only starting). */
     fun leave() {
-        when (_state.value) {
-            is TogetherState.Hosting -> {
-                stopHosting(tr(R.string.ended_the_session, myName))
-                _state.value = TogetherState.Idle
-            }
-            is TogetherState.Guest, is TogetherState.Joining -> {
-                leaving = true
-                val l = hostLink
-                scope.launch { l?.send(Msg.Bye()); l?.close() }
-                hostLink = null
-                guestJobs.forEach { it.cancel() }
-                guestJobs.clear()
-                stopFollowing()
-                c.queue.followingHost = false
-                target = null
-                lastState = null
-                _state.value = TogetherState.Idle
-            }
-            TogetherState.Idle -> Unit
+        val s = synchronized(guard) { session.also { session = null; _state.value = TogetherState.Idle } }
+        when (s) {
+            is Hosted -> s.close()
+            is Visiting -> { s.visit.leave(); c.queue.followingHost = false }
+            null -> {}
         }
     }
 
     // ------------------------------------------------------------ Following a host on Prism 1.9.0 or older (version 1)
 
-    private var appliedSong: String? = null
-    private var appliedNext: List<String> = emptyList()
-    private var appliedPlaying = false
-    private var appliedAt = 0L
-    private var lastSeekAt = 0L
+    private inner class Older : PartyOlder {
+        private var appliedSong: String? = null
+        private var appliedNext: List<String> = emptyList()
+        private var appliedPlaying = false
+        private var appliedAt = 0L
+        private var lastSeekAt = 0L
 
-    private fun onHostState(s: Msg.State) {
-        val g = _state.value as? TogetherState.Guest ?: return
-        _state.value = g.copy(now = s)
-        if (!listenHere || !inSync) return
-        // The listener paused, skipped or played something else here: stop steering until they resync.
-        if (appliedSong != null && SystemClock.elapsedRealtime() - appliedAt > 2_000 && deviated()) {
-            inSync = false
-            c.queue.followingHost = false
-            _state.value = g.copy(now = s, inSync = false)
-            return
+        /** (Not within 2 s of what was last done here.) */
+        override fun strayed(): Boolean {
+            if (appliedSong == null || SystemClock.elapsedRealtime() - appliedAt <= 2_000) return false
+            val p = c.player.player ?: return false
+            val cur = c.player.currentSong.value?.id
+            val songOk = cur == appliedSong || cur in appliedNext
+            val playOk = p.playWhenReady == appliedPlaying || p.playbackState == Player.STATE_ENDED || p.playbackState == Player.STATE_IDLE
+            return !(songOk && playOk)
         }
-        apply(s)
-    }
 
-    private fun deviated(): Boolean {
-        val p = c.player.player ?: return false
-        val cur = c.player.currentSong.value?.id
-        val songOk = cur == appliedSong || cur in appliedNext
-        val playOk = p.playWhenReady == appliedPlaying || p.playbackState == Player.STATE_ENDED || p.playbackState == Player.STATE_IDLE
-        return !(songOk && playOk)
-    }
-
-    private fun apply(s: Msg.State) {
-        val pc = c.player
-        val target = s.songs.firstOrNull() ?: return
-        val now = SystemClock.elapsedRealtime()
-        val pos = clock.hostPosition(s, now)
-        val p = pc.player
-        if (p == null || pc.currentSong.value?.id != target.id) {
-            pc.follow(s.songs, pos, tr(R.string.listening_with, hostName), s.playing)
-            lastSeekAt = now
-            appliedAt = now
-        } else {
-            pc.replaceUpcoming(s.songs.drop(1))
-            if (p.playWhenReady != s.playing) { pc.setPlaying(s.playing); appliedAt = now }
-            val drift = p.currentPosition - pos
-            val tolerance = if (s.playing) 650 else 1_500
-            if (p.playbackState == Player.STATE_READY && now - lastSeekAt > 2_500 && abs(drift) > tolerance) {
-                // A little ahead, since the seek itself takes a moment to come back.
-                pc.seekTo(pos + if (s.playing) 180 else 0)
+        override fun follow(s: Msg.State, positionMs: Long, hostName: String) {
+            val pc = c.player
+            val target = s.songs.firstOrNull() ?: return
+            val now = SystemClock.elapsedRealtime()
+            val p = pc.player
+            if (p == null || pc.currentSong.value?.id != target.id) {
+                pc.follow(s.songs, positionMs.takeUnless { target.isLive }, tr(R.string.listening_with, hostName), s.playing)
                 lastSeekAt = now
                 appliedAt = now
+            } else {
+                pc.replaceUpcoming(s.songs.drop(1))
+                if (p.playWhenReady != s.playing) { pc.setPlaying(s.playing); appliedAt = now }
+                val drift = p.currentPosition - positionMs
+                val tolerance = if (s.playing) 650 else 1_500
+                if (!target.isLive && p.playbackState == Player.STATE_READY && now - lastSeekAt > 2_500 && abs(drift) > tolerance) {
+                    // A little ahead, since the seek itself takes a moment to come back.
+                    pc.seekTo(positionMs + if (s.playing) 180 else 0)
+                    lastSeekAt = now
+                    appliedAt = now
+                }
             }
+            appliedSong = target.id
+            appliedNext = s.songs.drop(1).take(2).map { it.id }
+            appliedPlaying = s.playing
         }
-        appliedSong = target.id
-        appliedNext = s.songs.drop(1).take(2).map { it.id }
-        appliedPlaying = s.playing
     }
 
     // ------------------------------------------------------------ Network
@@ -724,8 +517,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         const val PORT = 47312
         /** More would be a crowd, not a room (each is a connection this phone keeps up). */
         const val MAX_GUESTS = 32
-        /** Getting back in after a dropped connection: about half a minute, each wait longer than the last. */
-        private const val RETRIES = 6
+        private const val RETRY_MS = 1_500L
         private const val SERVICE_LABEL = "_prismlisten"
         private const val SERVICE = "$SERVICE_LABEL._tcp"
         private const val NAME_PREFIX = "Prism · "

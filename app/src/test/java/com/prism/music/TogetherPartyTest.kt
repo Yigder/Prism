@@ -9,6 +9,7 @@ import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
 import com.prism.music.playback.together.Link
 import com.prism.music.playback.together.Msg
+import com.prism.music.playback.together.PartyDoor
 import com.prism.music.playback.together.PartyNote
 import com.prism.music.playback.together.PartyStep
 import com.prism.music.playback.together.Together
@@ -336,5 +337,159 @@ class TogetherPartyTest {
         soon("the end") { together.state.value == TogetherState.Idle }
         assertTrue("$said", said.contains(tr(R.string.lost_the_connection_to, "Sam")))
         assertFalse(c.queue.followingHost)
+    }
+
+    // ------------------------------------------------------------ review round 2
+
+    private fun hostingNow() = together.state.value as TogetherState.Hosting
+
+    /** Review 1: leaving while the hello is still out: once the host does answer, nothing comes back of it. */
+    @Test fun leavingWhileJoiningIsFinal() {
+        val open = java.util.concurrent.atomic.AtomicBoolean(false)
+        val asked = java.util.concurrent.atomic.AtomicBoolean(false)
+        val (server, conns) = hostedBy { asked.set(true); while (!open.get()) Thread.sleep(5); Msg.Welcome("Sam", 2, "p", 1) }
+        val job = CoroutineScope(Dispatchers.IO).async { together.join("127.0.0.1", server.localPort, "1234", "Sam") }
+        soon("its hello there") { asked.get() && together.state.value is TogetherState.Joining }
+        together.leave()
+        open.set(true)
+        soon("the answer") { job.isCompleted }
+        assertNull("nothing to say: left", runBlocking { job.await() })
+        soon("its connection closed") { conns.size == 1 && conns[0].closed }
+        repeat(20) { idle(); Thread.sleep(5) }
+        assertEquals(TogetherState.Idle, together.state.value)
+        assertNull(c.player.partySpeed)
+        assertFalse(c.queue.followingHost)
+    }
+
+    /** Review 2: one session at a time: joining while hosting, or joining twice, is refused, and the first goes on. */
+    @Test fun oneSessionAtATime() {
+        hosting()
+        val (server, conns) = newHost()
+        assertEquals(tr(R.string.leave_this_session_first), join(server))
+        assertTrue(together.state.value is TogetherState.Hosting)
+        assertTrue("never asked", conns.isEmpty())
+        together.leave()
+        assertNull(join(server))
+        together.host()
+        assertEquals(tr(R.string.leave_this_session_first), join(server))
+        repeat(20) { idle(); Thread.sleep(5) }
+        assertTrue(together.state.value is TogetherState.Guest)
+        assertEquals(1, conns.size)
+    }
+
+    /** Review 16: two of one name, or one with the host's, are told apart. */
+    @Test fun sameNamesAreToldApart() {
+        val h = hosting()
+        for ((i, name) in listOf("Sam", "Sam", together.myName).withIndex()) {
+            guest(Msg.Hello(name, h.code, speaks = 2, device = "d$i"))
+            soon("in") { hostingNow().guests.size == i + 1 }
+        }
+        assertEquals(listOf("Sam", "Sam 2", "${together.myName.take(28)} 2"), hostingNow().guests)
+    }
+
+    /** Review 16: a song that's playing or coming up already stays whose it was. */
+    @Test fun anAlreadyQueuedSongKeepsWhoAddedIt() {
+        val h = hosting()
+        val g = guest(Msg.Hello("Sam", h.code, speaks = 2, device = "x"))
+        soon("in") { g.last<Msg.State>() != null }
+        g.link.send(Msg.Add(b, next = false))
+        g.link.send(Msg.Add(a, next = false))
+        g.link.send(Msg.Add(d, next = false))
+        soon("the last one added") { hostingNow().addedBy[d.id] == "Sam" }
+        assertEquals(mapOf(d.id to "Sam"), hostingNow().addedBy)
+    }
+
+    /** Review 15: a guest's seek stays inside the song. */
+    @Test fun aGuestsSeekStaysInsideTheSong() {
+        val h = hosting()
+        together.setGuestsControl(true)
+        val g = guest(Msg.Hello("Sam", h.code, speaks = 2, device = "x"))
+        soon("in") { g.last<Msg.State>()?.canControl == true }
+        g.link.send(Msg.Control("seek", Long.MAX_VALUE / 2))
+        soon("sought") { player.currentPosition > 0 }
+        assertTrue("${player.currentPosition}", player.currentPosition <= 200_000)
+        g.link.send(Msg.Control("seek", 150_000))
+        soon("sought again") { player.currentPosition in 149_000..151_000 }
+    }
+
+    /** Review 14: lines that are no message at all end the connection once there are too many; one now and then doesn't. */
+    @Test fun tooManyStrangeLinesEndTheConnection() {
+        val h = hosting()
+        val s = Socket(local, h.port)
+        val g = Other(s).also { it.link.send(Msg.Hello("Sam", h.code, speaks = 2, device = "x")) }
+        soon("in") { g.got.any { it is Msg.Welcome } }
+        val out = s.getOutputStream()
+        repeat(3) { out.write("{\"t\":\"from-a-newer-prism\"}\n".toByteArray()) }
+        g.link.send(Msg.Ping2(1))
+        soon("a newer Prism's word now and then is skipped") { g.last<Msg.Pong2>() != null }
+        assertFalse(g.closed)
+        // (It may close before all are written.)
+        runCatching { repeat(100) { out.write("not a message\n".toByteArray()) }; out.flush() }
+        soon("ended") { g.closed }
+    }
+
+    /** Review 13: a few connections from one address may wait for their hello; more are closed at once. */
+    @Test fun waitingConnectionsAreCapped() {
+        val h = hosting()
+        val sockets = (1..PartyDoor.PER_ADDRESS + 2).map { Socket(local, h.port).also { s -> s.soTimeout = 5_000; closing += s } }
+        val ended = java.util.concurrent.atomic.AtomicInteger()
+        sockets.map { s -> Thread { if (runCatching { s.getInputStream().read() }.getOrDefault(0) == -1) ended.incrementAndGet() }.apply { start() } }
+            .forEach { it.join(10_000) }
+        assertEquals(2, ended.get())
+    }
+
+    /** Review 13: an address that keeps guessing is refused for a while, also with the right code; the code stays. */
+    @Test fun anAddressThatKeepsGuessingIsRefused() {
+        val h = hosting()
+        val wrong = if (h.code == "1234") "4321" else "1234"
+        repeat(PartyDoor.MAX_WRONG) {
+            val g = guest(Msg.Hello("Guesser", wrong))
+            soon("no") { g.got.isNotEmpty() }
+            assertEquals(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)), g.got[0])
+        }
+        val g = guest(Msg.Hello("Guesser", h.code))
+        soon("no, for now") { g.got.isNotEmpty() }
+        assertEquals(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)), g.got[0])
+        assertEquals(h.code, hostingNow().code)
+    }
+
+    /** Review 15: at most 32 guests, counted as each is given a seat. */
+    @Test fun atMost32Guests() {
+        val h = hosting()
+        val all = (1..Together.MAX_GUESTS + 1).map { i ->
+            guest(Msg.Hello("G$i", h.code, speaks = 2, device = "d$i")).also { g -> soon("answered") { g.got.isNotEmpty() || g.closed } }
+        }
+        assertEquals(Together.MAX_GUESTS, all.count { it.got.firstOrNull() is Msg.Welcome })
+        assertTrue(all.last().closed)
+        assertEquals(Together.MAX_GUESTS, hostingNow().guests.size)
+    }
+
+    /** Review 5: a session left and joined again before the main thread looks starts at 1×, not at the last one's nudge. */
+    @Test fun aSessionJoinedAgainAtOnceStartsAt1x() {
+        val (server, conns) = newHost()
+        assertNull(join(server))
+        soon("along") { c.player.partySpeed == 1f }
+        c.player.partySpeed = 1.004f
+        together.leave()
+        val job = CoroutineScope(Dispatchers.IO).async { together.join("127.0.0.1", server.localPort, "1234", "Sam") }
+        // (Not idled meanwhile: the main thread sees only the new session.)
+        val until = System.nanoTime() + 60_000_000_000L
+        while (!job.isCompleted) { check(System.nanoTime() < until); Thread.sleep(2) }
+        assertNull(runBlocking { job.await() })
+        soon("1x") { c.player.partySpeed == 1f }
+        assertEquals(2, conns.size)
+    }
+
+    /** Review 4: a guest who only adds songs plays their own music, blends and all; hosting or playing along doesn't. */
+    @Test fun aGuestWhoOnlyAddsSongsMayBlend() {
+        val (server, _) = newHost()
+        assertNull(join(server))
+        soon("along") { together.playsAlong }
+        together.setListenHere(false)
+        soon("its own music") { !together.playsAlong }
+        together.leave()
+        assertFalse(together.playsAlong)
+        hosting()
+        assertTrue(together.playsAlong)
     }
 }

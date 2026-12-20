@@ -718,9 +718,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The equalizer in use now (as set, or the output's own preset). */
     private var eqNow = com.prism.music.data.prefs.EqSettings()
 
-    /** Playing along with others: following a host, or in a Listen together session. */
+    /** Playing along with others: following a host, or hosting a Listen together session (not a guest who only adds songs). */
     private fun togetherNow(): Boolean =
-        c.queue.followingHost || c.together.state.value !is com.prism.music.playback.together.TogetherState.Idle
+        c.queue.followingHost || c.together.playsAlong
 
     /**
      * Whether Mix may blend these two: not an album running into its own next track (albums are made to flow on
