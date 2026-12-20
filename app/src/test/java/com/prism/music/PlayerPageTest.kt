@@ -372,18 +372,22 @@ class PlayerPageTest {
         assertTrue(rows().getValue("In the queue").config[SettingsRowChanged])
     }
 
-    @Test fun controlsOverVideosKeepsAStoredFourthCombinationUntilChanged() {
+    @Test fun controlsOverVideosAlwaysOffersTheFourChoices() {
         prefs.setVideoButtonsHide(true)
         until("buttons wait, controls stay") { it.view.videoButtonsHide && !it.view.videoControlsHide }
         showPage()
         assertEquals(tr(R.string.settings_player_buttons_wait_only), rows().getValue("Controls over videos").config[SettingsRowValue])
         tap("Controls over videos")
-        assertEquals("the fourth is offered while it's stored", 4, tagged(SettingsTags.SHEET_OPTION).size)
+        assertEquals(4, tagged(SettingsTags.SHEET_OPTION).size)
         compose.onNode(hasTestTag(SettingsTags.SHEET_OPTION) and hasText("Hide controls and buttons")).performClick()
         until("hide both") { it.view.videoControlsHide && it.view.videoButtonsHide }
         compose.waitUntil(10_000) { tagged(SettingsTags.SHEET).isEmpty() }
         tap("Controls over videos")
-        assertEquals(3, tagged(SettingsTags.SHEET_OPTION).size)
+        // #854: "only the buttons wait" can be picked whatever is stored, with its own example card.
+        assertEquals(4, tagged(SettingsTags.SHEET_OPTION).size)
+        assertEquals(4, tagged("videoControlsSample").size)
+        compose.onNode(hasTestTag(SettingsTags.SHEET_OPTION) and hasText(tr(R.string.settings_player_buttons_wait_only))).performClick()
+        until("buttons wait again") { it.view.videoButtonsHide && !it.view.videoControlsHide }
     }
 
     // ------------------------------------------------------------------ New rows
