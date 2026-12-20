@@ -609,8 +609,9 @@ class LiveLink(
             // (Said in so many words: an error without any is an older Prism's.)
             LiveWire.Say(no = LiveWire.FAILED)
         }
-        // Forgotten while its watch was held here: it hears nothing more.
-        return LiveWire.encode(if (pairings.keyFor(device) == null) LiveWire.Say(no = LiveWire.OFF) else say)
+        // Forgotten while its watch was held here: it hears nothing more. But for what it played being stopped: told it
+        // wasn't, it would stop as well.
+        return LiveWire.encode(if (a.op != LiveWire.TAKEN && pairings.keyFor(device) == null) LiveWire.Say(no = LiveWire.OFF) else say)
     }
 
     /** Each device's watch held now. */
@@ -644,7 +645,7 @@ class LiveLink(
         }
         if (!on.value) return LiveWire.Say(no = LiveWire.OFF)
         val say = look(telling = true)
-        paces.merge(device, clock() + times.gapMs, ::maxOf)
+        paces.computeIfPresent(device) { _, next -> maxOf(next, clock() + times.gapMs) }
         // Read after the hold is let go: what starts from now on is told by [playsAgain].
         return say.copy(idle = noNews && !showing.value && !local.playing.value && say.now?.playing != true)
     }

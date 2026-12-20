@@ -834,6 +834,26 @@ class LiveLinkTest {
         until("shown") { phone.sees?.playing == true }
     }
 
+    /**
+     * Unpaired there while it fades out for this one, it has stopped all the same: the music plays on here, not nowhere.
+     * (Paired with another too, so it goes on listening and does answer.)
+     */
+    @Test fun unpairedWhileItStepsAsideTheMusicPlaysOnHere() {
+        val phone = phone()
+        val pc = Device("pc-1", SyncIds.KIND_COMPUTER, "phone-1", "Pixel", others = listOf("tablet-1"))
+        pc.start(songs("a"))
+        until("shown") { phone.sees?.playing == true }
+        pc.fadeMs = 600
+        val r = scope.async { phone.link.playHere() }
+        until("heard here") { "heard" in phone.log }
+        Thread.sleep(200)
+        pc.pairings.forget("phone-1")
+        runBlocking { r.await() }
+        assertTrue("it stopped there", "aside" in pc.log)
+        assertTrue("it plays on here", phone.playing.value)
+        assertFalse("aside" in phone.log)
+    }
+
     /** Resting on an idle phone, a computer hears it announced anew (Prism started there, or it came home) and asks again. */
     @Test fun aNewAnnouncementEndsTheRest() {
         val short = times.copy(holdMs = 300)

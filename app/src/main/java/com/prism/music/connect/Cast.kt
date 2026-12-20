@@ -469,6 +469,9 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
      */
     internal fun lyricPlace(songId: String?): CastClock.Reading? = tv?.lyricPlace(songId)
 
+    /** Whether a Prism TV has said, since [since], that it plays [songId]. Main thread. */
+    internal fun saidToPlay(songId: String?, since: Long): Boolean = tv?.saidToPlay(songId, since) == true
+
     /** Tests: plays along with [t] as [connectTv] does once connected (the phone's sound off, [t] told what plays). */
     internal fun playAlongForTest(t: TvCast) {
         casting = true
