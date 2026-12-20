@@ -66,6 +66,9 @@ class PrefetchWaitsTest {
         buffering(true)
         // The test's clock stands still, so a wait that holds its thread holds it for good.
         Thread.sleep(600)
+        // The old waits held 38 threads here, and all 64 in the run that hung.
+        val held = Thread.getAllStackTraces().values.count { s -> s.any { it.className.contains("PlaybackService\$prefetchNext") } }
+        assertTrue("threads held by songs skipped past: $held", held <= 3)
         val saved = runBlocking {
             withTimeoutOrNull(8_000) {
                 c.settings.setAddToQueue(AddToQueue.NEXT_IN_ORDER)
