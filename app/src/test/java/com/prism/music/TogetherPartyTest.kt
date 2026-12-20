@@ -492,4 +492,19 @@ class TogetherPartyTest {
         hosting()
         assertTrue(together.playsAlong)
     }
+
+    /** Review 2nd round, 9: a join left halfway leaves the scan for sessions alone (the page it was left on looks on). */
+    @Test fun aJoinLeftHalfwayLeavesANewScanAlone() {
+        val open = java.util.concurrent.atomic.AtomicBoolean(false)
+        val asked = java.util.concurrent.atomic.AtomicBoolean(false)
+        val (server, _) = hostedBy { asked.set(true); while (!open.get()) Thread.sleep(5); Msg.Welcome("Sam", 2, "p", 1) }
+        val job = CoroutineScope(Dispatchers.IO).async { together.join("127.0.0.1", server.localPort, "1234", "Sam") }
+        soon("its hello there") { asked.get() }
+        together.scanningForTest = true
+        together.leave()
+        open.set(true)
+        soon("the answer") { job.isCompleted }
+        assertTrue("still scanning", together.scanningForTest)
+        together.scanningForTest = false
+    }
 }

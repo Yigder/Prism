@@ -272,14 +272,21 @@ class PartyVisit(
 
     // ------------------------------------------------------------ Its end
 
-    /** The listener leaves. */
-    fun leave() {
+    /**
+     * The listener leaves. The host is told on a thread of its own, not in [scope] (the app may be closing it this moment),
+     * and the connection is closed within [BYE_MS] whatever happens: a host that takes nothing any more isn't waited for.
+     * With [wait] it returns once that is done.
+     */
+    fun leave(wait: Boolean = false) {
         val l = synchronized(guard) { if (over) return; over = true; link.also { link = null } }
         stop()
         if (l == null) return
-        scope.launch(Dispatchers.IO) { l.send(Msg.Bye()); l.close() }
-        // (A host that takes nothing any more isn't waited for.)
-        scope.launch { delay(BYE_MS); l.close() }
+        val going = Thread({
+            val saying = Thread({ l.send(Msg.Bye()) }, "prism-party-bye").apply { isDaemon = true; start() }
+            saying.join(BYE_MS)
+            l.close()
+        }, "prism-party-leave").apply { isDaemon = true; start() }
+        if (wait) going.join(BYE_MS + 500)
     }
 
     private fun end(news: String) {

@@ -162,4 +162,24 @@ class PartySpeedServiceTest {
         idle()
         assertFalse(s.player.pauseAtEndOfMediaItems)
     }
+
+    /** Review 2nd round, 10: waiting at the song's end is over once anything moves it from there. */
+    @Test fun waitingAtTheEndIsOverOnceItMoves() {
+        val s = started()
+        s.plays(one, two)
+        c.player.partySpeed = 1f
+        c.player.partyStops = true
+        fun stoppedAtTheEnd() { c.player.onPlayWhenReadyChanged(false, Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM); assertTrue(c.player.partyStopped) }
+        stoppedAtTheEnd()
+        c.player.follow(listOf(two), 1_000, "Made-up host", playing = false)
+        idle()
+        assertFalse("another song, loaded paused", c.player.partyStopped)
+        stoppedAtTheEnd()
+        c.player.seekTo(3_000)
+        idle()
+        assertFalse("sought while paused", c.player.partyStopped)
+        stoppedAtTheEnd()
+        c.player.partySpeed = null
+        assertFalse("the session is over", c.player.partyStopped)
+    }
 }

@@ -363,14 +363,15 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** Listen together, as a guest: the song's end is waited at for the host to say what comes next (no going on by itself). */
     var partyStops = false
-        set(v) { if (field != v) { field = v; withPlayer { it.pauseAtEndOfMediaItems = v || _sleepEndOfSong.value } } }
+        set(v) { if (!v) partyStopped = false; if (field != v) { field = v; withPlayer { it.pauseAtEndOfMediaItems = v || _sleepEndOfSong.value } } }
 
-    /** It waits there now. */
+    /** It waits there now; anything that moves it from there (another song, a seek, the session's end) says it doesn't. */
     var partyStopped = false
         private set
 
     /** Listen together, as a guest: on to the next song of the queue, at [positionMs]. */
     fun partyNext(positionMs: Long) = withPlayer { p ->
+        partyStopped = false
         val next = p.nextMediaItemIndex
         if (next !in 0 until p.mediaItemCount) return@withPlayer
         p.seekTo(next, positionMs)
@@ -1129,6 +1130,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     fun follow(songs: List<Song>, positionMs: Long?, title: String, playing: Boolean, index: Int = 0) {
         if (songs.isEmpty()) return
+        partyStopped = false
         ++playToken
         stopFill()
         c.queue.source.value = QueueSource(QueueKind.OTHER, title)
@@ -1307,7 +1309,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun afterPending(done: () -> Unit) = withPlayer { done() }
     // 1.8.8.5 check: during a skip-blend the player shows the chosen song (Q0), so a seek is in that song: the blend ends
     // on it at the place asked for. It used to move the song being left, and the blend then landed near the chosen song's start.
-    fun seekTo(ms: Long) = withPlayer { p -> if (service?.blendSeek { _, _ -> ms } != true) p.seekTo(ms) }
+    fun seekTo(ms: Long) = withPlayer { p -> partyStopped = false; if (service?.blendSeek { _, _ -> ms } != true) p.seekTo(ms) }
     /** Moves the playhead by [ms] (negative goes back), kept inside the song. */
     fun seekBy(ms: Long) = withPlayer { p ->
         if (service?.blendSeek { pos, length -> insideSong(pos + ms, length) } == true) return@withPlayer

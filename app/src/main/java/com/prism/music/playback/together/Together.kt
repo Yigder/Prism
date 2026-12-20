@@ -51,6 +51,8 @@ sealed interface TogetherState {
         val people: List<Msg.Person> = emptyList(),
         /** Who added which song, by its id (the last [KEPT_ADDS]). */
         val addedBy: Map<String, String> = emptyMap(),
+        /** Someone kept guessing the code: new guests are refused until this time (wall clock, ms); 0: they aren't. */
+        val newGuestsFrom: Long = 0,
     ) : TogetherState
 
     data class Joining(val hostName: String) : TogetherState
@@ -215,7 +217,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         }
 
         override fun guests(names: List<String>) = update { it.copy(guests = names) }
-        override fun code(code: String) = update { it.copy(code = code) }
+        override fun code(code: String, refusedMs: Long) = update { it.copy(code = code, newGuestsFrom = System.currentTimeMillis() + refusedMs) }
         override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
         override val guestsControl get() = this@Together.guestsControl
 
@@ -357,6 +359,19 @@ class Together(private val app: Application, private val c: AppContainer) {
         runCatching { manager.discoverServices(SERVICE, NsdManager.PROTOCOL_DNS_SD, listener) }.onFailure { discovery = null }
     }
 
+    /** Tests: a scan as it would be under way. */
+    @androidx.annotation.VisibleForTesting
+    internal var scanningForTest: Boolean
+        get() = discovery != null
+        set(on) { discovery = if (on) object : NsdManager.DiscoveryListener {
+            override fun onServiceFound(info: NsdServiceInfo) = Unit
+            override fun onServiceLost(info: NsdServiceInfo) = Unit
+            override fun onDiscoveryStarted(type: String) = Unit
+            override fun onDiscoveryStopped(type: String) = Unit
+            override fun onStartDiscoveryFailed(type: String, error: Int) = Unit
+            override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
+        } else null }
+
     fun stopDiscovery() {
         discovery?.let { l -> runCatching { nsd?.stopServiceDiscovery(l) } }
         discovery = null
@@ -420,6 +435,8 @@ class Together(private val app: Application, private val c: AppContainer) {
         show(v) { TogetherState.Joining(label) }
         val why = v.visit.enter(host, port, code, label)
         if (why != null) { v.visit.leave(); release(v); return@withContext why }
+        // (Left meanwhile: a scan started since is someone else's.)
+        if (!holds(v)) return@withContext null
         stopDiscovery()
         v.visit.life.launch { watchOutput { v.visit.outputChanged() } }
         null
