@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -136,6 +137,8 @@ internal class LiveViewUiTest {
         says(LiveState.Also(LiveKit.now()))
         title().assertTextEquals("Paper Harbor")
         rule.onNodeWithText(tr(R.string.live_playing_too, "Ada's phone"), useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithTag(LiveTags.ALSO, useUnmergedTree = true)
+            .assert(androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Button))
         click(LiveTags.ALSO)
         rule.onNodeWithTag("full_player_title", useUnmergedTree = true).assertTextEquals("Northern Lights")
         assertTrue(player.state.value.playing)

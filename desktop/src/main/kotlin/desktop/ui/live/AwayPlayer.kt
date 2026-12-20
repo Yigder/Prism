@@ -14,7 +14,6 @@ import androidx.compose.runtime.snapshotFlow
 import com.prism.music.R
 import com.prism.music.data.model.Song
 import com.prism.music.sync.live.LiveClock
-import com.prism.music.sync.live.LiveKind
 import com.prism.music.sync.live.LiveNow
 import com.prism.music.sync.live.LiveRemote
 import com.prism.music.sync.live.LiveResult
@@ -102,10 +101,14 @@ class AwayPlayer internal constructor(
     /**
      * Its lyrics, looked up here by [loader]. The lookup goes by the song's length too, and keeps what it finds: a song just
      * starting says its length a moment later, so it's waited for, but not longer than [LENGTH_WAIT_MS].
+     * Nothing once the phone has gone on to another song: that one is asked for by itself.
      */
     fun lyrics(loader: LyricsLoader) = LyricsLoader { asked ->
-        if (now.song.kind == LiveKind.EPISODE) return@LyricsLoader null
-        if (!lengthKnown) withTimeoutOrNull(LENGTH_WAIT_MS) { snapshotFlow { lengthKnown }.first { it } }
+        if (asked.isEpisode) return@LyricsLoader null
+        if (asked.durationSec == 0) {
+            withTimeoutOrNull(LENGTH_WAIT_MS) { snapshotFlow { lengthKnown || song.id != asked.id }.first { it } }
+            if (song.id != asked.id) return@LyricsLoader null
+        }
         loader.load(song.takeIf { it.id == asked.id } ?: asked)
     }
 

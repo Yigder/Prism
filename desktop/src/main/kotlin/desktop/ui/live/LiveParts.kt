@@ -80,7 +80,7 @@ internal fun LiveAlsoLine(device: String, modifier: Modifier = Modifier, onClick
         LiveLine(
             tr(R.string.live_playing_too, device), MaterialTheme.typography.labelMedium, colors.navText, tag = LiveTags.ALSO,
             modifier = Modifier.widthIn(max = 520.dp).clip(shape).desktopFocusRing(shape).border(1.dp, colors.chipBorder, shape)
-                .clickable(onClickLabel = tr(R.string.open_the_player), onClick = onClick).padding(horizontal = 12.dp, vertical = 4.dp),
+                .clickable(onClickLabel = tr(R.string.open_the_player), role = androidx.compose.ui.semantics.Role.Button, onClick = onClick).padding(horizontal = 12.dp, vertical = 4.dp),
         )
     }
 }
