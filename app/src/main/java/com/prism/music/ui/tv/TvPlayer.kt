@@ -253,7 +253,8 @@ fun TvChip(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
 }
 
 /** One action in a side panel (the player's ⋯). */
-data class TvAction(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val onClick: () -> Unit)
+/** [icon]: null for a plain line (a choice that isn't the one in use). */
+data class TvAction(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector?, val onClick: () -> Unit)
 
 /**
  * A panel of actions over the right side of a screen (the player's ⋯: go to the album, the artist, Sing…). Focus
