@@ -85,6 +85,8 @@ internal class OnceAnswer(
 internal object OnceWire {
     const val CAN = "can"
     const val SEND = "send"
+    /** The most a message may be, in bytes: a full one is a few KB. A bigger one isn't read at all. */
+    const val MAX = 64 * 1024
     private val json = Json { ignoreUnknownKeys = true }
     private val START = "{\"once\":".toByteArray()
 
@@ -116,6 +118,7 @@ class OnceAnswerer(private val pairings: SyncPairings, private val taker: OnceTa
     suspend fun answer(from: SyncPeer, bytes: ByteArray): ByteArray? {
         if (!OnceWire.isOnce(bytes)) return null
         if (pairings.keyFor(from.id) == null) return OnceWire.encode(OnceAnswer(error = SyncRunner.ERR_NOT_PAIRED))
+        if (bytes.size > OnceWire.MAX) return OnceWire.encode(OnceAnswer(error = SyncRunner.ERR_BAD))
         val ask = OnceWire.ask(bytes)
         return OnceWire.encode(
             when (ask?.once) {
@@ -177,10 +180,13 @@ class OnceSender(
      * device that isn't paired, never gets any of it.
      */
     suspend fun send(peer: SyncPeer, lastFm: OnceLastFm?, spotify: OnceSpotify?, settings: Map<String, String>?): Sent {
+        val key = pairings.keyFor(peer.id) ?: return Sent(problem = Can.Unreached)
         when (val c = can(peer, now = true)) {
             is Can.Yes -> Unit
             else -> return Sent(problem = c)
         }
+        // Forgotten, suspended or paired anew while it was asked: the yes was for the pairing as it stood.
+        if (pairings.keyFor(peer.id) != key) return Sent(problem = Can.Unreached)
         val a = exchange(peer, OnceAsk(OnceWire.SEND, lastFm, spotify, settings))?.takeIf { it.once != null } ?: return Sent(problem = Can.Unreached)
         return Sent(
             lastFm = lastFm?.let { a.lastFm ?: OnceResult.NO },
