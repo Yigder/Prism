@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">新发行通知</string>
     <string name="release_radar_new_music_alerts">新歌雷达 新音乐 提醒</string>
     <string name="make_my_mixes_again">重新生成我的合辑</string>
+    <string name="mixes_group">合辑</string>
+    <string name="genre_mixes_title">流派合辑</string>
+    <string name="genre_mixes_info">你最常听的流派中，有几个拥有专属合辑。歌曲不够的流派不会生成合辑。</string>
+    <string name="genre_mixes_keywords">流派 风格 合辑 更多 最常听 首页 为你打造</string>
+    <string name="mix_songs_title">每个合辑的歌曲数</string>
+    <string name="mix_songs_info">选择“最多 100 首”后，合辑会在不重复歌曲、不放回刚听过的歌曲的前提下尽量变长，所以有些会短一些。更改会在每个合辑下次生成时生效；“重新生成我的合辑”会立即重做每日合辑。</string>
+    <string name="mix_songs_usual">默认</string>
+    <string name="mix_songs_100">最多 100 首</string>
+    <string name="mix_songs_keywords">合辑 长度 更长 更多歌曲 100 每日合辑 数量</string>
     <string name="daily_mix_refresh_recommendations">每日合辑 刷新 推荐 daily mix</string>
     <string name="playlists_as">播放列表显示为</string>
     <string name="grid_list_view">网格 列表 视图</string>

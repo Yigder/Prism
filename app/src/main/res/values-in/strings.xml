@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Notifikasi rilisan baru</string>
     <string name="release_radar_new_music_alerts">release radar musik baru pemberitahuan</string>
     <string name="make_my_mixes_again">Buat ulang mix-ku</string>
+    <string name="mixes_group">Mix</string>
+    <string name="genre_mixes_title">Mix genre</string>
+    <string name="genre_mixes_info">Berapa genre teratasmu yang mendapat mix sendiri. Genre yang lagunya kurang tidak mendapat mix.</string>
+    <string name="genre_mixes_keywords">genre mix lebih banyak teratas beranda dibuat untukmu</string>
+    <string name="mix_songs_title">Lagu dalam satu mix</string>
+    <string name="mix_songs_info">Dengan hingga 100, mix dibuat sepanjang mungkin tanpa mengulang lagu atau memunculkan lagu yang baru saja kamu dengar, jadi sebagian lebih pendek. Perubahan berlaku saat tiap mix dibuat berikutnya; Buat ulang mix-ku membuat ulang Daily Mix sekarang.</string>
+    <string name="mix_songs_usual">Biasa</string>
+    <string name="mix_songs_100">Hingga 100</string>
+    <string name="mix_songs_keywords">mix panjang lebih banyak lagu 100 daily mix ukuran</string>
     <string name="daily_mix_refresh_recommendations">daily mix muat ulang rekomendasi</string>
     <string name="playlists_as">Playlist sebagai</string>
     <string name="grid_list_view">petak daftar tampilan</string>

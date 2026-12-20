@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Powiadomienia o nowych wydaniach</string>
     <string name="release_radar_new_music_alerts">release radar nowa muzyka alerty powiadomienia</string>
     <string name="make_my_mixes_again">Utwórz moje miksy od nowa</string>
+    <string name="mixes_group">Miksy</string>
+    <string name="genre_mixes_title">Miksy gatunków</string>
+    <string name="genre_mixes_info">Ile Twoich ulubionych gatunków dostaje własny miks. Gatunek, w którym brakuje utworów, nie dostaje miksu.</string>
+    <string name="genre_mixes_keywords">gatunek gatunki miks miksy więcej ulubione ekran główny stworzone dla ciebie</string>
+    <string name="mix_songs_title">Utwory w miksie</string>
+    <string name="mix_songs_info">Przy wyborze do 100 miks jest tak długi, jak się da bez powtarzania utworów i wracania do tych, których właśnie słuchałeś, więc niektóre są krótsze. Zmiana pojawi się przy następnym tworzeniu każdego miksu; Utwórz moje miksy od nowa od razu odświeża miksy dnia.</string>
+    <string name="mix_songs_usual">Jak zwykle</string>
+    <string name="mix_songs_100">Do 100</string>
+    <string name="mix_songs_keywords">miks miksy długość dłuższe więcej utworów 100 miks dnia rozmiar</string>
     <string name="daily_mix_refresh_recommendations">daily mix odśwież rekomendacje</string>
     <string name="playlists_as">Playlisty jako</string>
     <string name="grid_list_view">siatka lista widok</string>

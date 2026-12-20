@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Értesítés új megjelenésekről</string>
     <string name="release_radar_new_music_alerts">release radar új zene értesítések</string>
     <string name="make_my_mixes_again">Mixeim újrakészítése</string>
+    <string name="mixes_group">Mixek</string>
+    <string name="genre_mixes_title">Műfaji mixek</string>
+    <string name="genre_mixes_info">Hány kedvenc műfajod kapjon saját mixet. Amelyik műfajban nincs elég dal, az nem kap mixet.</string>
+    <string name="genre_mixes_keywords">műfaj műfajok mix mixek több kedvenc kezdőlap neked készült</string>
+    <string name="mix_songs_title">Dalok egy mixben</string>
+    <string name="mix_songs_info">A legfeljebb 100 választásával a mix olyan hosszú, amilyen ismétlődő és az imént hallott dalok nélkül lehet, ezért némelyik rövidebb. A változás a mixek következő elkészítésekor jelenik meg; a Mixeim újrakészítése most újra elkészíti a napi mixeidet.</string>
+    <string name="mix_songs_usual">Szokásos</string>
+    <string name="mix_songs_100">Legfeljebb 100</string>
+    <string name="mix_songs_keywords">mix mixek hossz hosszabb több dal 100 napi mix méret</string>
     <string name="daily_mix_refresh_recommendations">napi mix frissítés ajánlások daily mix</string>
     <string name="playlists_as">Lejátszási listák mint</string>
     <string name="grid_list_view">rács lista nézet</string>

@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">התראות על הוצאות חדשות</string>
     <string name="release_radar_new_music_alerts">release radar מוזיקה חדשה התראות</string>
     <string name="make_my_mixes_again">יצירה מחדש של המיקסים שלי</string>
+    <string name="mixes_group">מיקסים</string>
+    <string name="genre_mixes_title">מיקסים לפי ז\'אנר</string>
+    <string name="genre_mixes_info">לכמה מהז\'אנרים המובילים שלך יהיה מיקס משלהם. ז\'אנר בלי מספיק שירים לא מקבל מיקס.</string>
+    <string name="genre_mixes_keywords">ז\'אנר ז\'אנרים מיקס מיקסים עוד מובילים בית נוצר בשבילך</string>
+    <string name="mix_songs_title">שירים במיקס</string>
+    <string name="mix_songs_info">עם עד 100, מיקס ארוך ככל האפשר בלי לחזור על שירים או להחזיר שירים ששמעת זה עתה, ולכן חלק קצרים יותר. השינוי יגיע בפעם הבאה שכל מיקס ייווצר; „יצירה מחדש של המיקסים שלי” יוצרת עכשיו את המיקסים היומיים.</string>
+    <string name="mix_songs_usual">הרגיל</string>
+    <string name="mix_songs_100">עד 100</string>
+    <string name="mix_songs_keywords">מיקס מיקסים אורך ארוכים יותר שירים 100 מיקס יומי גודל</string>
     <string name="daily_mix_refresh_recommendations">מיקס יומי רענון המלצות</string>
     <string name="playlists_as">פלייליסטים בתור</string>
     <string name="grid_list_view">רשת רשימה תצוגה</string>

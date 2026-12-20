@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">新發行通知</string>
     <string name="release_radar_new_music_alerts">新歌雷達 新音樂 提醒</string>
     <string name="make_my_mixes_again">重新產生我的合輯</string>
+    <string name="mixes_group">合輯</string>
+    <string name="genre_mixes_title">曲風合輯</string>
+    <string name="genre_mixes_info">你最常聽的曲風中，有幾個擁有專屬合輯。歌曲不夠的曲風不會產生合輯。</string>
+    <string name="genre_mixes_keywords">曲風 類型 合輯 更多 最常聽 首頁 為你打造</string>
+    <string name="mix_songs_title">每個合輯的歌曲數</string>
+    <string name="mix_songs_info">選擇「最多 100 首」後，合輯會在不重複歌曲、不放回剛聽過的歌曲的前提下盡量加長，因此有些會短一些。變更會在每個合輯下次產生時生效；「重新產生我的合輯」會立即重做每日合輯。</string>
+    <string name="mix_songs_usual">預設</string>
+    <string name="mix_songs_100">最多 100 首</string>
+    <string name="mix_songs_keywords">合輯 長度 更長 更多歌曲 100 每日合輯 數量</string>
     <string name="daily_mix_refresh_recommendations">daily mix 每日合輯 重新整理 推薦</string>
     <string name="playlists_as">播放清單顯示方式</string>
     <string name="grid_list_view">格狀 清單 檢視</string>

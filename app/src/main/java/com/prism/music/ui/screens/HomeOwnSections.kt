@@ -173,7 +173,7 @@ object OwnSections {
                             com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, c.seasonal.mix(hid)?.songs.orEmpty(), c.library.dislikedIds.value)
                         }
                         else -> emptyList()
-                    }.take(50)
+                    }.take(if (kind == HomeSections.HOLIDAY_PIN) com.prism.music.data.foryou.MadeForYou.LONG_MIX else 50)
                 }
                 else -> emptyList()
             }

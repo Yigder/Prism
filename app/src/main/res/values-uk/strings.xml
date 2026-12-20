@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Сповіщення про нові релізи</string>
     <string name="release_radar_new_music_alerts">радар новинок нова музика сповіщення</string>
     <string name="make_my_mixes_again">Створити мої мікси заново</string>
+    <string name="mixes_group">Мікси</string>
+    <string name="genre_mixes_title">Мікси за жанрами</string>
+    <string name="genre_mixes_info">Скільки ваших головних жанрів отримують власний мікс. Жанр, у якому замало треків, міксу не отримує.</string>
+    <string name="genre_mixes_keywords">жанр жанри мікс мікси більше головні головна створено для тебе</string>
+    <string name="mix_songs_title">Треків у міксі</string>
+    <string name="mix_songs_info">Якщо вибрано «до 100», мікс стає таким довгим, наскільки це можливо без повторів і щойно прослуханих треків, тому деякі коротші. Зміна набуде чинності під час наступного створення кожного міксу; «Створити мої мікси заново» оновить мікси дня одразу.</string>
+    <string name="mix_songs_usual">Як зазвичай</string>
+    <string name="mix_songs_100">До 100</string>
+    <string name="mix_songs_keywords">мікс мікси довжина довші більше треків пісень 100 мікс дня розмір</string>
     <string name="daily_mix_refresh_recommendations">щоденний мікс оновити рекомендації</string>
     <string name="playlists_as">Плейлисти як</string>
     <string name="grid_list_view">сітка список подання</string>

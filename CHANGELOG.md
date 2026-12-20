@@ -11,6 +11,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Download quality:** downloads can have a quality of their own, apart from streaming.
 - **Output as an icon:** under the player, a small icon can stand in for the name of what the music plays on (#846).
 - **Square music videos on Home:** video cards can take the same shape as songs (#804).
+- **More and longer mixes:** Home can have mixes for up to 10 of your top genres, and mixes can run up to 100 songs (#865, #577).
 - **Canvas on a warm phone:** a switch keeps Canvas and animated covers moving when the phone gets warm (#779, #786).
 
 ### Fixes

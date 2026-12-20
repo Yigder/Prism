@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Notificações de lançamentos</string>
     <string name="release_radar_new_music_alerts">radar de novidades música nova alertas lançamentos</string>
     <string name="make_my_mixes_again">Refazer meus mixes</string>
+    <string name="mixes_group">Mixes</string>
+    <string name="genre_mixes_title">Mixes por gênero</string>
+    <string name="genre_mixes_info">Quantos dos seus gêneros favoritos ganham um mix próprio. Um gênero sem músicas suficientes não ganha mix.</string>
+    <string name="genre_mixes_keywords">gênero gêneros mix mixes mais favoritos início feito para você</string>
+    <string name="mix_songs_title">Músicas em um mix</string>
+    <string name="mix_songs_info">Com até 100, um mix fica o mais longo possível sem repetir músicas nem trazer de volta as que você acabou de ouvir, então alguns são mais curtos. A mudança chega quando cada mix for criado de novo; Refazer meus mixes refaz agora seus Daily Mixes.</string>
+    <string name="mix_songs_usual">Como sempre</string>
+    <string name="mix_songs_100">Até 100</string>
+    <string name="mix_songs_keywords">mix mixes duração mais longos mais músicas 100 daily mix tamanho</string>
     <string name="daily_mix_refresh_recommendations">daily mix atualizar recomendações</string>
     <string name="playlists_as">Playlists como</string>
     <string name="grid_list_view">grade lista visualização</string>

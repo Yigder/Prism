@@ -2098,6 +2098,15 @@
     <string name="new_release_notifications">New release notifications</string>
     <string name="release_radar_new_music_alerts">release radar new music alerts</string>
     <string name="make_my_mixes_again">Make my mixes again</string>
+    <string name="mixes_group">Mixes</string>
+    <string name="genre_mixes_title">Genre mixes</string>
+    <string name="genre_mixes_info">How many of your top genres get a mix of their own. A genre without enough songs gets no mix.</string>
+    <string name="genre_mixes_keywords">genre genres mix mixes more top home made for you</string>
+    <string name="mix_songs_title">Songs in a mix</string>
+    <string name="mix_songs_info">With up to 100, a mix is as long as it can be without repeating a song or bringing back ones you just heard, so some are shorter. The change comes as each mix is next made; Make my mixes again remakes your Daily Mixes now.</string>
+    <string name="mix_songs_usual">Usual</string>
+    <string name="mix_songs_100">Up to 100</string>
+    <string name="mix_songs_keywords">mix mixes length longer more songs 100 daily mix size</string>
     <string name="daily_mix_refresh_recommendations">daily mix refresh recommendations</string>
     <string name="playlists_as">Playlists as</string>
     <string name="grid_list_view">grid list view</string>

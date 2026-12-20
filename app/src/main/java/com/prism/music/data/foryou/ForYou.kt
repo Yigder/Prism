@@ -39,14 +39,14 @@ data class Mix(
     val songs: List<Song>,
 ) {
     /** Up to four different covers for its picture. */
-    val covers: List<String> get() = songs.mapNotNull { it.thumbnail }.distinct().take(4)
+    val covers: List<String> get() = songs.asSequence().mapNotNull { it.thumbnail }.distinct().take(4).toList()
 }
 
 /**
  * Made for you, all on the phone from the listener's own plays (nothing about them leaves it; YouTube is only asked
  * for radios to find new songs):
  * - **Daily Mixes** (up to six): the listener's artists grouped by what goes together ([MadeForYou.clusters]), each a
- *   50-song mix of songs they know by those artists and new ones like them. Made once a day, so they stay the same
+ *   50-song mix (up to 100 by choice) of songs they know by those artists and new ones like them. Made once a day, so they stay the same
  *   all day (and offline).
  * - **The time-of-day mix**: what they play at this time of day, plus more like it ("Your Tuesday evening hip-hop"),
  *   made again when the part of the day changes.
@@ -196,7 +196,7 @@ class ForYou(private val c: AppContainer) {
             // Numbered by the mixes actually made: a group without enough songs is skipped without leaving a gap.
             val n = made.size + 1
             val members = cl.artists.map { it.lowercase() }.toSet()
-            val recipe = MadeForYou.dailyRecipe(MadeForYou.daily(n), members.size)
+            val recipe = MadeForYou.dailyRecipe(MadeForYou.daily(n), members.size, c.settings.current.behavior.longMixes)
             val mix = maker.make(recipe, taste, day) { it.song.primaryArtist.lowercase() in members }
             if (mix.songs.size < 10) continue
             saveMix(MadeForYou.daily(n), tr(R.string.daily_mix, n), MadeForYou.namesLine(cl.artists), cl.artists.take(4), COLORS[(n - 1) % COLORS.size], mix.songs)
@@ -227,7 +227,8 @@ class ForYou(private val c: AppContainer) {
             base.known.map { k -> k.copy(score = k.score * (0.4 + 0.6 * (weight[k.song.id] ?: 0.0) / top)) },
             base.played, base.refused, base.artistDoubt, base.servedDaysAgo,
         )
-        val mix = MixMaker(sources()).make(MadeForYou.timeRecipe, taste, day) { it.song.id in weight }
+        val recipe = MadeForYou.timeRecipe.copy(longTo = if (c.settings.current.behavior.longMixes) MadeForYou.LONG_MIX else 0)
+        val mix = MixMaker(sources()).make(recipe, taste, day) { it.song.id in weight }
         if (mix.familiar.size < 5) { c.db.mixes().deleteOthers(MadeForYou.TIME, listOf("-")); return }
         val songs = mix.songs
         c.recFeedback.served(songs.map { it.id })

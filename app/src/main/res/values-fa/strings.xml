@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">اعلان انتشارهای جدید</string>
     <string name="release_radar_new_music_alerts">رادار انتشار موسیقی جدید هشدارها</string>
     <string name="make_my_mixes_again">ساختن دوباره میکس‌هایم</string>
+    <string name="mixes_group">میکس‌ها</string>
+    <string name="genre_mixes_title">میکس‌های ژانر</string>
+    <string name="genre_mixes_info">چند ژانر برتر شما میکس جداگانه داشته باشند. ژانری که آهنگ کافی ندارد میکس نمی‌گیرد.</string>
+    <string name="genre_mixes_keywords">ژانر ژانرها میکس میکس‌ها بیشتر برتر خانه ساخته‌شده برای شما</string>
+    <string name="mix_songs_title">آهنگ‌های هر میکس</string>
+    <string name="mix_songs_info">با «تا ۱۰۰»، میکس تا جایی بلند می‌شود که آهنگی تکرار نشود و آهنگ‌هایی که تازه شنیده‌اید برنگردند، پس بعضی کوتاه‌ترند. تغییر در ساخت بعدی هر میکس دیده می‌شود؛ «ساختن دوباره میکس‌هایم» میکس‌های روزانه را همین حالا می‌سازد.</string>
+    <string name="mix_songs_usual">معمول</string>
+    <string name="mix_songs_100">تا ۱۰۰</string>
+    <string name="mix_songs_keywords">میکس میکس‌ها طول بلندتر آهنگ‌های بیشتر ۱۰۰ میکس روزانه اندازه</string>
     <string name="daily_mix_refresh_recommendations">میکس روزانه تازه‌سازی پیشنهادها daily mix</string>
     <string name="playlists_as">فهرست‌های پخش به‌صورت</string>
     <string name="grid_list_view">شبکه فهرست نما</string>

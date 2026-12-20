@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Oznámení o novinkách</string>
     <string name="release_radar_new_music_alerts">release radar nová hudba upozornění novinky</string>
     <string name="make_my_mixes_again">Vytvořit moje mixy znovu</string>
+    <string name="mixes_group">Mixy</string>
+    <string name="genre_mixes_title">Žánrové mixy</string>
+    <string name="genre_mixes_info">Kolik tvých nejoblíbenějších žánrů dostane vlastní mix. Žánr bez dostatku skladeb mix nedostane.</string>
+    <string name="genre_mixes_keywords">žánr žánry mix mixy více oblíbené domů vytvořeno pro tebe</string>
+    <string name="mix_songs_title">Skladeb v mixu</string>
+    <string name="mix_songs_info">Při volbě až 100 je mix tak dlouhý, jak to jde bez opakování skladeb a bez návratu těch, které jsi právě slyšel, takže některé jsou kratší. Změna se projeví při příštím vytvoření každého mixu; volba Vytvořit moje mixy znovu vytvoří tvoje denní mixy hned.</string>
+    <string name="mix_songs_usual">Jako obvykle</string>
+    <string name="mix_songs_100">Až 100</string>
+    <string name="mix_songs_keywords">mix mixy délka delší více skladeb 100 denní mix velikost</string>
     <string name="daily_mix_refresh_recommendations">daily mix obnovit doporučení</string>
     <string name="playlists_as">Playlisty jako</string>
     <string name="grid_list_view">mřížka seznam zobrazení</string>

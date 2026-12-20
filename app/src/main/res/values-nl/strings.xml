@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">Meldingen voor nieuwe releases</string>
     <string name="release_radar_new_music_alerts">release radar nieuwe muziek meldingen</string>
     <string name="make_my_mixes_again">Mijn mixen opnieuw maken</string>
+    <string name="mixes_group">Mixen</string>
+    <string name="genre_mixes_title">Genremixen</string>
+    <string name="genre_mixes_info">Hoeveel van je topgenres een eigen mix krijgen. Een genre zonder genoeg nummers krijgt geen mix.</string>
+    <string name="genre_mixes_keywords">genre genres mix mixen meer top startpagina voor jou gemaakt</string>
+    <string name="mix_songs_title">Nummers in een mix</string>
+    <string name="mix_songs_info">Met maximaal 100 is een mix zo lang als kan zonder nummers te herhalen of nummers terug te halen die je net hoorde, dus sommige zijn korter. De wijziging komt als elke mix weer wordt gemaakt; Mijn mixen opnieuw maken vernieuwt je dagelijkse mixen nu.</string>
+    <string name="mix_songs_usual">Zoals gewoonlijk</string>
+    <string name="mix_songs_100">Maximaal 100</string>
+    <string name="mix_songs_keywords">mix mixen lengte langer meer nummers 100 dagelijkse mix grootte</string>
     <string name="daily_mix_refresh_recommendations">daily mix vernieuwen aanbevelingen</string>
     <string name="playlists_as">Playlists als</string>
     <string name="grid_list_view">raster lijst weergave</string>

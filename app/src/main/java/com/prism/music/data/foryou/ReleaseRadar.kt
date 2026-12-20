@@ -21,6 +21,7 @@ import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.str
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistPage
+import com.prism.music.data.model.CollectionPage
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -158,20 +159,17 @@ class ReleaseRadar(private val c: AppContainer) {
 
     /**
      * The Release Radar playlist, made once a week (the week starts on Friday, when most music comes out) or when
-     * [force]d: new singles and EPs whole, new albums' three most played songs, from the last 14 days, up to 40.
+     * [force]d: new singles and EPs whole, new albums' three most played songs, from the last 14 days, up to 40 (or
+     * 100 by choice, [radarSongs]).
      */
     suspend fun rebuildPlaylist(force: Boolean = false) {
         val today = LocalDate.now()
         val week = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.FRIDAY)).toString()
         if (!force && prefs.getString(PLAYLIST_WEEK, null) == week && c.db.mixes().get(MadeForYou.RADAR) != null) return
         val releases = c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, 14) }
-        val songs = ArrayList<Song>()
-        for (r in releases) {
-            if (songs.size >= MAX_SONGS) break
-            val page = runCatching { withContext(Dispatchers.IO) { c.ytm.album(r.id) } }.getOrNull() ?: continue
-            val tracks = page.songs.filter { !c.library.isDisliked(it.id) }
-            val picked = if (r.kind == "Album") tracks.sortedByDescending { page.trackPlays[it.id] ?: 0L }.take(3) else tracks
-            picked.forEach { if (songs.size < MAX_SONGS && songs.none { s -> s.id == it.id }) songs += it }
+        val size = if (c.settings.current.behavior.longMixes) MadeForYou.LONG_MIX else MAX_SONGS
+        val songs = radarSongs(releases, size, c.library::isDisliked) { r ->
+            runCatching { withContext(Dispatchers.IO) { c.ytm.album(r.id) } }.getOrNull()
         }
         val artists = releases.map { it.artistName }.distinct()
         c.forYou.saveMix(
@@ -245,6 +243,33 @@ class ReleaseRadar(private val c: AppContainer) {
         /** Followed and library artists looked at each time however many are starred and played. */
         private const val MIN_ROTATING = 50
         private const val MAX_SONGS = 40
+
+        /**
+         * Release Radar's songs from [releases] (newest first): [MAX_SONGS] as ever. A longer [size] carries on down the
+         * same releases, no song twice (nor another upload of it), opening at most as many again as the first
+         * [MAX_SONGS] took.
+         */
+        internal suspend fun radarSongs(
+            releases: List<ReleaseEntity>, size: Int, disliked: (String) -> Boolean, album: suspend (ReleaseEntity) -> CollectionPage?,
+        ): List<Song> {
+            val songs = ArrayList<Song>()
+            var asked = 0
+            var limit = Int.MAX_VALUE
+            for (r in releases) {
+                if (songs.size >= size || asked >= limit) break
+                asked++
+                val page = album(r) ?: continue
+                val tracks = page.songs.filter { !disliked(it.id) }
+                val picked = if (r.kind == "Album") tracks.sortedByDescending { page.trackPlays[it.id] ?: 0L }.take(3) else tracks
+                for (song in picked) {
+                    if (songs.size >= size) break
+                    val extra = songs.size >= MAX_SONGS
+                    if (songs.none { it.id == song.id } && (!extra || songs.none { LocalRadio.sameSong(it) == LocalRadio.sameSong(song) })) songs += song
+                    if (songs.size == MAX_SONGS && limit == Int.MAX_VALUE) limit = asked * 2
+                }
+            }
+            return songs
+        }
         private const val PAGE_GAP_MS = 1_000L
         private const val DEEZER_GAP_MS = 250L
         private const val NOTIFICATION_ID = 4101

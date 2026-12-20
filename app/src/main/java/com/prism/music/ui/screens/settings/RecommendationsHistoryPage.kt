@@ -101,6 +101,11 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     // What differs from how Prism comes, for the rows' dots and for Reset this page (top to bottom, as the page).
     val releasesChanged = reset.add(tr(R.string.new_release_notifications), s.releaseNotifications, d.releaseNotifications, onOff) { prefs.setReleaseNotifications(it) }
     val feedChanged = reset.add(tr(R.string.feed_setting_title), b.swipeFeed, d.behavior.swipeFeed, onOff) { prefs.setSwipeFeed(it) }
+    val genreMixText: (Int) -> String = { java.text.NumberFormat.getIntegerInstance().format(it) }
+    val longText: (Boolean) -> String = { if (it) tr(R.string.mix_songs_100) else tr(R.string.mix_songs_usual) }
+    val genreMixes = com.prism.music.data.foryou.MadeForYou.genreMixes(b.genreMixes)
+    val genreMixesChanged = reset.add(tr(R.string.genre_mixes_title), genreMixes, d.behavior.genreMixes, genreMixText) { prefs.setGenreMixes(it) }
+    val longMixesChanged = reset.add(tr(R.string.mix_songs_title), b.longMixes, d.behavior.longMixes, longText) { prefs.setLongMixes(it) }
     // The three sliders are stored together: any one's reset writes all three as they will be once all are back.
     val newnessChanged = reset.add(tr(R.string.tune_familiar_new), tune.newness, tuneAsItComes.newness, { tuneText(it, tr(R.string.tune_familiar), tr(R.string.tune_new)) }) { prefs.setRadioTune(tuneAsItComes) }
     val depthChanged = reset.add(tr(R.string.tune_hits_deep), tune.depth, tuneAsItComes.depth, { tuneText(it, tr(R.string.tune_hits), tr(R.string.tune_deep)) }) { prefs.setRadioTune(tuneAsItComes) }
@@ -127,10 +132,6 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
                 tr(R.string.new_release_notifications), s.releaseNotifications,
                 info = tr(R.string.when_a_starred_artist_puts_out), changed = releasesChanged,
             ) { prefs.setReleaseNotifications(it) }
-            LinkRow(tr(R.string.make_my_mixes_again), value = tr(R.string.fresh_daily_mixes_now), action = true) {
-                c.scope.launch { c.forYou.refresh(force = true) }
-                Toast.makeText(context, tr(R.string.making_your_mixes), Toast.LENGTH_SHORT).show()
-            }
             LinkRow(tr(R.string.exclusions), info = tr(R.string.artists_not_to_play_and_playlists)) { nav.go(Routes.EXCLUSIONS) }
             // I335 (1.9.0): AI artists left out of Prism's picks, the same way an excluded artist is.
             SwitchRow(tr(R.string.skip_ai_songs_title), b.skipAiSongs, info = tr(R.string.skip_ai_songs_info), changed = skipAiChanged) { prefs.setSkipAiSongs(it) }
@@ -140,6 +141,22 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
             LinkRow(tr(R.string.forget_skipped_suggestions), value = tr(R.string.let_every_song_be_suggested_again), info = tr(R.string.forget_skipped_suggestions_info), action = true) {
                 c.recFeedback.clear()
                 Toast.makeText(context, tr(R.string.suggestions_start_fresh), Toast.LENGTH_SHORT).show()
+            }
+        }
+        // 1.9.1: what the mixes are made of, and making them now (Made for you holds its seven rows).
+        group(tr(R.string.mixes_group)) {
+            // 1.9.1 (#865, #577): more genre mixes, and longer mixes; they take from the next making.
+            ChoiceRow(
+                tr(R.string.genre_mixes_title), com.prism.music.data.foryou.MadeForYou.GENRE_MIXES, genreMixes, genreMixText,
+                info = tr(R.string.genre_mixes_info), changed = genreMixesChanged,
+            ) { prefs.setGenreMixes(it) }
+            ChoiceRow(
+                tr(R.string.mix_songs_title), listOf(false, true), b.longMixes, longText,
+                info = tr(R.string.mix_songs_info), changed = longMixesChanged,
+            ) { prefs.setLongMixes(it) }
+            LinkRow(tr(R.string.make_my_mixes_again), value = tr(R.string.fresh_daily_mixes_now), action = true) {
+                c.scope.launch { c.forYou.refresh(force = true) }
+                Toast.makeText(context, tr(R.string.making_your_mixes), Toast.LENGTH_SHORT).show()
             }
         }
         // 1.8.2: three sliders over every radio and autoplay, each with both its ends named; each goes by what the
@@ -301,6 +318,7 @@ val recommendationsHistoryOldGroups: Map<String, String> = emptyMap()
 /** The page's lines in Settings' search (each names the group it is drawn in). */
 val recommendationsHistoryIndex: List<SettingEntry> by lazy {
     val made = tr(R.string.made_for_you)
+    val mixes = tr(R.string.mixes_group)
     val radios = tr(R.string.tune_radios)
     val history = tr(R.string.hist_title)
     val replay = tr(R.string.replay_2)
@@ -310,12 +328,14 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         // GitHub requests in 1.7.5 (#111 #115 #116).
         SettingEntry(page, made, tr(R.string.your_artists), tr(R.string.onboarding_pick_artists_favourites_starred_recom)),
         SettingEntry(page, made, tr(R.string.new_release_notifications), tr(R.string.release_radar_new_music_alerts)),
-        SettingEntry(page, made, tr(R.string.make_my_mixes_again), tr(R.string.daily_mix_refresh_recommendations)),
         SettingEntry(page, made, tr(R.string.exclusions), tr(R.string.taste_profile_exclude_artist_playlist_don)),
         SettingEntry(page, made, tr(R.string.skip_ai_songs_title), tr(R.string.skip_ai_songs_keywords)),
         // 1.9.0: the swipe feed (preview).
         SettingEntry(page, made, tr(R.string.feed_setting_title), tr(R.string.feed_keywords)),
         SettingEntry(page, made, tr(R.string.forget_skipped_suggestions), tr(R.string.skipped_suggestions_keywords) + " " + tr(R.string.let_every_song_be_suggested_again)),
+        SettingEntry(page, mixes, tr(R.string.genre_mixes_title), tr(R.string.genre_mixes_keywords)),
+        SettingEntry(page, mixes, tr(R.string.mix_songs_title), tr(R.string.mix_songs_keywords)),
+        SettingEntry(page, mixes, tr(R.string.make_my_mixes_again), tr(R.string.daily_mix_refresh_recommendations)),
         SettingEntry(page, radios, tr(R.string.tune_familiar_new), radioWords),
         SettingEntry(page, radios, tr(R.string.tune_hits_deep), radioWords),
         SettingEntry(page, radios, tr(R.string.tune_calm_energetic), radioWords),

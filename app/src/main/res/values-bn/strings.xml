@@ -1832,6 +1832,15 @@
     <string name="new_release_notifications">নতুন রিলিজের নোটিফিকেশন</string>
     <string name="release_radar_new_music_alerts">release radar নতুন গান সতর্কতা</string>
     <string name="make_my_mixes_again">আমার মিক্স আবার বানান</string>
+    <string name="mixes_group">মিক্স</string>
+    <string name="genre_mixes_title">ঘরানার মিক্স</string>
+    <string name="genre_mixes_info">আপনার সবচেয়ে প্রিয় কতটি ঘরানার নিজস্ব মিক্স থাকবে। যথেষ্ট গান না থাকলে সেই ঘরানার কোনো মিক্স হয় না।</string>
+    <string name="genre_mixes_keywords">ঘরানা জঁরা মিক্স আরও প্রিয় হোম আপনার জন্য তৈরি</string>
+    <string name="mix_songs_title">প্রতি মিক্সে গান</string>
+    <string name="mix_songs_info">১০০টি পর্যন্ত বেছে নিলে, কোনো গান পুনরাবৃত্তি না করে বা সদ্য শোনা গান ফিরিয়ে না এনে মিক্স যত বড় হতে পারে তত বড় হয়, তাই কিছু মিক্স ছোট হয়। প্রতিটি মিক্স পরের বার বানানোর সময় বদলটি আসে; আমার মিক্স আবার বানান দিলে আপনার ডেইলি মিক্স এখনই নতুন করে তৈরি হয়।</string>
+    <string name="mix_songs_usual">স্বাভাবিক</string>
+    <string name="mix_songs_100">১০০টি পর্যন্ত</string>
+    <string name="mix_songs_keywords">মিক্স দৈর্ঘ্য বড় আরও গান ১০০ ডেইলি মিক্স আকার</string>
     <string name="daily_mix_refresh_recommendations">ডেইলি মিক্স রিফ্রেশ সাজেশন daily mix</string>
     <string name="playlists_as">প্লেলিস্ট যেভাবে</string>
     <string name="grid_list_view">গ্রিড তালিকা ভিউ</string>

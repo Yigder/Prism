@@ -459,4 +459,6 @@ Lyrics & Sing	lyrics_sing_score	D		Scores your singing against the song while Si
 Player	player_cover_sharp	D		Player background cover drawn sharp, not blurred (1.9.0)	Waits for a sharp background on the desktop player
 Player	canvas_edge_cover	D		Canvas edge to edge at the top while the cover stays (1.9.0)	Canvas sheet; waits for an edge-to-edge banner on the desktop player
 Home & library	home_youtube_only	D		Home shows only YouTube's own sections (1.9.0)	Waits for the switch in the desktop's Customize Home
+Recommendations & history	genre_mixes	D		How many of your top genres get a mix (1.9.1 #865)	Waits for the mixes from your music on the desktop
+Recommendations & history	long_mixes	D		Mixes of up to 100 songs (1.9.1 #577)	Waits for the desktop's own mix making to read it
 Recommendations & history	skip_ai_songs	D		Skips songs by AI-made artists (1.9.0 I335)	Waits for AI skipping in the desktop's radio and queue (the phone does it in Exclusions)
