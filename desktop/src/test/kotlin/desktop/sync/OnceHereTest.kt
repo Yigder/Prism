@@ -4,7 +4,9 @@ import android.content.FilePrefs
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -142,7 +144,7 @@ class OnceHereTest {
     @Test fun theCardSaysWhatCameAndOpensSpotifysPageWithTheClientIdIn() {
         val sp = spotify()
         val here = OnceHere(lastFm, sp, repo)
-        var opened by androidx.compose.runtime.mutableStateOf(false)
+        var opened by mutableStateOf(false)
         rule.setContent {
             val s by repo.flow.collectAsState()
             PrismDesktopTheme(settings = s, systemDark = true) {
