@@ -262,6 +262,8 @@ const val TAG_STARTING = "tv_starting"
 fun TvPlayerPage(nav: TvNav) {
     val c = LocalContainer.current
     val now = rememberTvNow(c)
+    // #845: a music video's sync is measured ahead while the TV's player shows (a TV shows no Canvas loops).
+    com.prism.music.ui.player.TellsPlayerInSight(now != null)
     if (now == null) { TvStarting { nav.back() }; return }
     val accent = rememberTvAccent(now.art)
     val song by c.player.currentSong.collectAsState()

@@ -366,7 +366,10 @@ class AppContainer(val app: Application) {
     /** One of Prism's screens is showing (an activity is started); set by [PrismApp]. */
     val visible = MutableStateFlow(false)
 
-    /** This phone's full player is up in Prism's window ([MainActivity] says so); [playerInSight] adds whether it shows. */
+    /**
+     * The full player is up and its screen resumed, nothing of Prism's own over it ([com.prism.music.ui.player.TellsPlayerInSight]:
+     * the phone's player in [MainActivity], the TV's player page); [playerInSight] adds whether the screen is on.
+     */
     val playerShown = MutableStateFlow(false)
 
     /**
@@ -1685,7 +1688,8 @@ class AppContainer(val app: Application) {
         com.prism.music.data.canvas.CanvasAhead(scope, object : com.prism.music.data.canvas.CanvasAhead.Facts {
             override fun settings() = settings.current
             override fun metered() = network.isOfflineMode() || app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
-            override fun inSight() = playerInSight()
+            // A TV shows no Canvas loops (its player has none): nothing is fetched for them there.
+            override fun inSight() = playerInSight() && !isTv
             // The song's loop switched off (its animated cover's own switch is read in hasCover).
             override fun hidden(songId: String) = songId in canvas.hiddenLoops.value
             override fun saved(song: com.prism.music.data.model.Song) = canvas.isSaved(song)

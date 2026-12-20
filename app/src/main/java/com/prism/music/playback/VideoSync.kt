@@ -15,6 +15,7 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -50,15 +51,32 @@ class VideoSync(
     private val failed = ConcurrentHashMap.newKeySet<String>()
     private val inFlight = ConcurrentHashMap<String, Measuring>()
 
-    /**
-     * A measure under way, and what each of the callers waiting on it says about going on ([lagMs]'s `whileWanted`): it
-     * stops once none of them wants it any more.
-     */
-    private class Measuring(val wanted: MutableList<() -> Boolean>) {
-        /** Set as it's made, inside [inFlight]'s computeIfAbsent, so no caller sees it unset. */
-        lateinit var result: Deferred<Long?>
-        fun stillWanted() = synchronized(wanted) { wanted.any { it() } }
+    init {
+        // A measure's file is its own ([fingerprintOf]); one left by a measure the app was closed during goes now.
+        scope.launch(Dispatchers.IO) {
+            context.cacheDir.listFiles { f -> f.name.startsWith("sync_") && f.name.endsWith(".part") }?.forEach { it.delete() }
+        }
     }
+
+    /**
+     * A measure under way, and the callers waiting on it, each with what it says about going on ([lagMs]'s
+     * `whileWanted`). It stops once none of them wants it any more: a caller that went away (cancelled, or done) is no
+     * longer asked. Once it has stopped, nobody joins it: a caller then starts a new one ([lagMs]).
+     */
+    private class Measuring {
+        private val callers = ArrayList<Caller>()
+        private var gaveUp = false
+        /** Set as it's made, inside [inFlight]'s compute, so no caller sees it unset. */
+        lateinit var result: Deferred<Long?>
+        /** [c] waits on this measure; false when it has stopped (then [c] needs a new one). */
+        @Synchronized fun join(c: Caller): Boolean { if (gaveUp) return false; callers += c; return true }
+        @Synchronized fun leave(c: Caller) { callers.remove(c) }
+        /** Whether to go on; once not, for good. */
+        @Synchronized fun stillWanted(): Boolean { if (!gaveUp && callers.none { it.wanted() }) gaveUp = true; return !gaveUp }
+    }
+
+    /** One caller of [lagMs] (its own object: two callers passing the same function are two callers). */
+    private class Caller(val wanted: () -> Boolean)
 
     /** A measure stopped because nobody wanted it any more ([Measuring]): not remembered, asked again another time. */
     private class NoLongerWanted : java.io.IOException("no longer wanted")
@@ -101,12 +119,21 @@ class VideoSync(
         if (k in failed) return null
         // A pair that didn't line up is left alone for a week, not measured again on every launch.
         if (System.currentTimeMillis() - prefs.getLong("x:$k", 0L) < UNMATCHED_RETRY_MS) { failed += k; return null }
-        var made = false
-        val m = inFlight.computeIfAbsent(k) { Measuring(mutableListOf(whileWanted)).also { me -> me.result = measuring(k, songId, videoId, me); made = true } }
-        if (!made) synchronized(m.wanted) { m.wanted += whileWanted }
+        val me = Caller(whileWanted)
+        // Joined at once, or a new one made in its place when it has stopped: never handed a stopped one's null.
+        val m = inFlight.compute(k) { _, old ->
+            old?.takeIf { it.join(me) } ?: Measuring().also { it.join(me); it.result = measuring(k, songId, videoId, it) }
+        }!!
         m.result.start()
-        return m.result.await()
+        try {
+            return m.result.await()
+        } finally {
+            m.leave(me)
+        }
     }
+
+    /** Whether the pair has an answer kept: its lag, or "these don't line up" (asked again in a week). */
+    fun settled(songId: String, videoId: String): Boolean = cached(songId, videoId) != null || key(songId, videoId) in failed
 
     /** [m]'s measure, started by [lagMs] once it's in [inFlight]. */
     private fun measuring(k: String, songId: String, videoId: String, m: Measuring): Deferred<Long?> =
@@ -171,7 +198,8 @@ class VideoSync(
         val a = streams.analysisAudio(id, video)
         val want = if (a.durationSec > 0) (a.contentLength * (seconds + 5) / a.durationSec * 1.15).toLong() + 96_000 else 2_500_000
         val end = if (a.contentLength > 0) minOf(a.contentLength, want) - 1 else want
-        val file = File(context.cacheDir, "sync_$id.part")
+        // A file of its own: a measure that is stopping can still be writing when a new one for the same pair starts.
+        val file = File.createTempFile("sync_${id.filter { it.isLetterOrDigit() }}_", ".part", context.cacheDir)
         try {
             http.newCall(Request.Builder().url(a.url).header("Range", "bytes=0-$end").build()).execute().use { r ->
                 if (!r.isSuccessful) return null

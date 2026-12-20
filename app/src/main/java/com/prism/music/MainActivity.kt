@@ -543,9 +543,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // A song in the mini player's place: this phone's, or the other device's.
         val miniThere = song != null || live.mini
         val playerUp = playerOpen && song != null || live.open
-        // #845: loops and video sync for this phone's player wait until it's up ([AppContainer.playerInSight]).
-        LaunchedEffect(playerOpen, song != null) { c.playerShown.value = playerOpen && song != null }
-        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { c.playerShown.value = false } }
+        // #845: loops and video sync for this phone's player wait until it's up and seen ([AppContainer.playerInSight]).
+        com.prism.music.ui.player.TellsPlayerInSight(playerOpen && song != null)
         // A page is to be seen: whichever player is up makes way.
         val leavePlayers = { playerOpen = false; live.open = false }
         com.prism.music.ui.components.LyricsToFilesHost()

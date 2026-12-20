@@ -10,6 +10,8 @@ import com.prism.music.TestHooks
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.jsonObject
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -60,7 +62,12 @@ class NobodyLooking845Test {
         }
     }
 
-    @Before fun fresh() { requests.clear(); bytes.clear() }
+    @Before fun fresh() { requests.clear(); bytes.clear(); gate = java.util.concurrent.CountDownLatch(1); gateUsed.set(false) }
+
+    /** Bytes read of the googlevideo answers for ids holding [tag]. */
+    private fun total(tag: String) = bytes.filterKeys { tag in it }.values.sumOf { it.get() }
+
+    private val callers = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
 
     @After fun tearDown() {
         service?.let { runCatching { it.destroy() } }
@@ -166,12 +173,90 @@ class NobodyLooking845Test {
         pass(20_000) { began() }
         assertTrue("it began: $requests", began())
         c.visible.value = false
-        real(6_000)
-        val got = bytes.filterKeys { it.endsWith("845song3") || it.endsWith("845video3") }.values.sumOf { it.get() }
-        val asked = asksAbout("googlevideo").filter { "vs845" in it }
-        println("#845 video sync stopped after $got bytes; asked: $asked")
-        assertTrue("stopped within a read or two, not the ${asked.size} ranges asked for: $got bytes", got < 160_000)
+        // Looked at every 64 KB of each answer (16 reads here): a few seconds' grace, then nothing more comes in.
+        real(4_000)
+        val atStop = total("845song3") + total("845video3")
+        real(4_000)
+        val after = total("845song3") + total("845video3") - atStop
+        println("#845 video sync stopped after $atStop bytes; $after more after that")
+        assertEquals("nothing more fetched once it stopped", 0L, after)
         assertTrue("not remembered as unmatched: asked again when the player shows", c.videoSync.cached("vs845song3", "vs845video3") == null)
+    }
+
+    /** A caller that goes away (cancelled) no longer counts: with nobody else waiting, the measure stops. */
+    @Test(timeout = 120_000) fun aCallerThatWentAwayDoesntKeepAMeasureGoing() {
+        wifi()
+        val job = callers.launch { c.videoSync.lagMs("vs845slow4song", "vs845slow4video") }
+        real(20_000) { total("slow4") > 0 }
+        assertTrue("it began: $requests", total("slow4") > 0)
+        job.cancel()
+        // Reads here take 120 ms, so a 64 KB look comes within ~2 s.
+        real(4_000)
+        val atStop = total("slow4")
+        real(4_000)
+        assertEquals("nothing more fetched once its caller went away (stopped after $atStop bytes)", atStop, total("slow4"))
+    }
+
+    /** Another caller still waiting keeps it going when one goes away. */
+    @Test(timeout = 120_000) fun oneCallerGoingAwayLeavesItForTheOther() {
+        wifi()
+        val a = callers.launch { c.videoSync.lagMs("vs845slow5song", "vs845slow5video") }
+        val b = callers.launch { c.videoSync.lagMs("vs845slow5song", "vs845slow5video") }
+        try {
+            real(20_000) { total("slow5") > 0 }
+            a.cancel()
+            real(3_000)
+            val then = total("slow5")
+            real(3_000)
+            assertTrue("still fetched for the caller waiting: $then, then ${total("slow5")}", total("slow5") > then)
+        } finally { b.cancel() }
+    }
+
+    /**
+     * A caller that comes once a measure has stopped (its other half still winding down) gets a new measure, not the
+     * stopped one's empty answer: the video's sync was otherwise never asked again while the player stayed up.
+     */
+    @Test(timeout = 120_000) fun aCallerAfterAMeasureStoppedStartsANewOne() {
+        wifi()
+        var seen = true
+        val a = callers.launch { c.videoSync.lagMs("vs845gate6slowsong", "vs845gate6video") { seen } }
+        try {
+            // The video's answer holds after its first 4 KB (gate), so that half is still under way when the song's stops.
+            real(20_000) { total("gate6slowsong") > 0 && total("gate6video") > 0 }
+            assertTrue("both began: $requests", total("gate6slowsong") > 0 && total("gate6video") > 0)
+            seen = false
+            // The song's half stops at its next 64 KB look (its reads take 120 ms): once nothing more comes in, it has.
+            var last = -1L
+            for (i in 0 until 40) { val now = total("gate6slowsong"); if (now == last) break; last = now; real(600) }
+            val asked = asksAbout("googlevideo").count { "gate6" in it }
+            val b = callers.async { c.videoSync.lagMs("vs845gate6slowsong", "vs845gate6video") }
+            real(15_000) { asksAbout("googlevideo").count { "gate6" in it } > asked || b.isCompleted }
+            assertTrue(
+                "a new measure was started for the new caller: ${asksAbout("googlevideo").filter { "gate6" in it }}",
+                asksAbout("googlevideo").count { "gate6" in it } > asked,
+            )
+            b.cancel()
+        } finally { gate.countDown(); a.cancel() }
+    }
+
+    /** A measure that failed (the network) is asked again, even with the player still up. */
+    @Test(timeout = 120_000) fun aMeasureThatFailedIsAskedAgainWhileThePlayerShows() {
+        wifi()
+        service = Robolectric.buildService(PlaybackService::class.java).create()
+        shadowOf(Looper.getMainLooper()).idle()
+        c.videoSync.noteWatched()
+        c.visible.value = true
+        c.playerShown.value = true
+        val s = service!!.get()
+        fun tries() = asksAbout("googlevideo").count { "845video7fail" in it }
+        s.prefetchVideo(song("vs845song7"), "vs845video7fail")
+        pass(30_000) { tries() >= 1 }
+        assertEquals("$requests", 1, tries())
+        // The song's half reads on to its end (~1.5 s), then the failed measure ends.
+        real(5_000)
+        s.prefetchVideo(song("vs845song7"), "vs845video7fail")
+        pass(30_000) { tries() >= 2 }
+        assertTrue("asked again: $requests", tries() >= 2)
     }
 
     companion object {
@@ -179,15 +264,21 @@ class NobodyLooking845Test {
         private val requests = java.util.Collections.synchronizedList(mutableListOf<String>())
         /** Song or video id -> bytes of googlevideo answers read by the app. */
         private val bytes = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicLong>()
+        /** The first answer for a "gate" video holds after its first 4 KB until this opens. */
+        @Volatile private var gate = java.util.concurrent.CountDownLatch(1)
+        private val gateUsed = java.util.concurrent.atomic.AtomicBoolean(false)
 
         /** [n] bytes for [id], 4 KB at a time with a pause between (a phone's Wi-Fi, not a test's memory), counted as read. */
         private fun slowBody(id: String, n: Int): okhttp3.ResponseBody {
             val count = bytes.getOrPut(id) { java.util.concurrent.atomic.AtomicLong() }
+            val held = "gate" in id && "video" in id && gateUsed.compareAndSet(false, true)
+            val pause = if ("slow" in id) 120L else 30L
             val source = object : okio.Source {
                 var left = n.toLong()
                 override fun read(sink: okio.Buffer, byteCount: Long): Long {
                     if (left <= 0) return -1
-                    Thread.sleep(30)
+                    if (held && left < n) gate.await(60, java.util.concurrent.TimeUnit.SECONDS)
+                    Thread.sleep(pause)
                     val k = minOf(byteCount, left, 4_096L)
                     sink.write(ByteArray(k.toInt()))
                     left -= k
@@ -224,6 +315,7 @@ class NobodyLooking845Test {
                         val from = range?.substringBefore('-')?.toIntOrNull() ?: 0
                         val to = range?.substringAfter('-')?.toIntOrNull()?.coerceAtMost(LENGTH - 1) ?: (LENGTH - 1)
                         val id = req.url.queryParameter("id").orEmpty().removePrefix("o-")
+                        if ("fail" in id) throw java.io.IOException("the network dropped")
                         b.code(if (range != null) 206 else 200).header("Content-Length", "${to - from + 1}")
                             .apply { if (range != null) header("Content-Range", "bytes $from-$to/$LENGTH") }
                             .body(slowBody(id, to - from + 1)).build()

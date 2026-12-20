@@ -2256,9 +2256,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // #845: and only while someone can see the player (a tap on Video needs it then); the player coming up
             // asks again ([sightWatch]). With the player closed and the screen off, one ran for nearly five minutes.
             if (!c.playerInSight()) { prefetched -= videoId; return@launch }
-            // Stopped part-way when the player goes out of sight; asked again when it's back.
-            val lag = runCatching { c.videoSync.lagMs(song.id, videoId) { c.playerInSight() } }.getOrNull()
-            if (lag == null && !c.playerInSight()) prefetched -= videoId
+            // Stopped part-way when the player goes out of sight; asked again when it's back. Anything short of a kept
+            // answer (stopped, a network failure) leaves it to be asked again, whether the player is in sight now or not.
+            runCatching { c.videoSync.lagMs(song.id, videoId) { c.playerInSight() } }
+            if (!c.videoSync.settled(song.id, videoId)) prefetched -= videoId
         }
     }
 
