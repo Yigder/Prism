@@ -6408,4 +6408,9 @@
     <string name="live_stays">This file is only on %1$s, so it can\'t play here</string>
     <string name="live_busy">The music is already moving. Try again in a moment.</string>
     <string name="live_not_now">That isn\'t possible right now</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_look_title">Pick a look</string>
+    <string name="setup_look_hint">You can change it any time in Settings.</string>
+    <string name="setup_as_prism_comes">As Prism comes</string>
+    <string name="setup_music_title">Bring your music</string>
 </resources>

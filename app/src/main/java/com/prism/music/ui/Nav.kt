@@ -22,6 +22,8 @@ import kotlinx.coroutines.launch
 
 object Routes {
     const val WELCOME = "welcome"
+    /** 1.9.1: a new install's set-up (language, look, music), before [PICK_ARTISTS]. */
+    const val SETUP = "setup"
     const val HOME = "home"
     const val SEARCH = "search"
     const val LIBRARY = "library"

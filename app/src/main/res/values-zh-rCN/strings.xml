@@ -6239,4 +6239,9 @@
     <string name="canvas_moves_warm">手机发热时继续动</string>
     <string name="canvas_moves_warm_info">关闭时，手机发热后 Canvas 和动态封面会保持静止。开启时它们会继续动，这会更耗电、产生更多热量。当 Android 报告温度达到危急级别时，它们一律保持静止。</string>
     <string name="canvas_moves_warm_keywords">发热 热 温度 Canvas 动态封面 静止</string>
+    <string name="setup_next">下一步</string>
+    <string name="setup_look_title">选择外观</string>
+    <string name="setup_look_hint">随时可以在设置中更改。</string>
+    <string name="setup_as_prism_comes">Prism 默认外观</string>
+    <string name="setup_music_title">带上你的音乐</string>
 </resources>

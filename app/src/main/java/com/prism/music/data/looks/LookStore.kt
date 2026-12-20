@@ -346,7 +346,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         return listOfNotNull(find(s.day), find(s.night), look).any { l -> l.icons == icons && layout(settings.lookAfter(resolved(l))) == now }
     }
 
-    suspend fun apply(look: Look, label: String = tr(R.string.look_2, look.name), scheduled: Boolean = false) = withContext(Dispatchers.IO) {
+    suspend fun apply(look: Look, label: String = tr(R.string.look_2, look.name), scheduled: Boolean = false, quiet: Boolean = false) = withContext(Dispatchers.IO) {
         val latest = settings.prefsLatest()
         val from = lookNow(latest)
         // 1.8.9.6 (I274): a scheduled turn applies the new Look in full only while the listener's layout (every Look setting
@@ -375,7 +375,8 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
                 fontChanged = true
             }
         }
-        expect = Expect(settings.lookAfter(values), label = label)
+        // [quiet] (1.9.1, the first run's set-up): picking there is not a change to take back, so History starts empty.
+        expect = Expect(settings.lookAfter(values), label = label, silent = quiet)
         val yours = _mine.value.any { it.id == look.id }
         if (BuiltInLooks.of(look.id) == null && !yours) _other.value = look.copy(id = look.id.ifBlank { "shared" })
         if (!partial) setBasis(if (yours) look.id else null)

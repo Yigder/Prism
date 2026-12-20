@@ -6239,4 +6239,9 @@
     <string name="canvas_moves_warm">휴대전화가 따뜻해도 계속 움직이기</string>
     <string name="canvas_moves_warm_info">끄면 휴대전화가 뜨거워질 때 Canvas와 움직이는 커버가 멈춰요. 켜면 계속 움직이지만 배터리를 더 쓰고 열이 더 나요. Android가 열이 위험 수준이라고 알리면 항상 멈춰요.</string>
     <string name="canvas_moves_warm_keywords">열 뜨거움 따뜻함 온도 Canvas 움직이는 커버 정지</string>
+    <string name="setup_next">다음</string>
+    <string name="setup_look_title">룩 고르기</string>
+    <string name="setup_look_hint">설정에서 언제든지 바꿀 수 있어요.</string>
+    <string name="setup_as_prism_comes">Prism 기본 모습</string>
+    <string name="setup_music_title">내 음악 가져오기</string>
 </resources>

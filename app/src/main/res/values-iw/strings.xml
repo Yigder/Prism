@@ -6421,4 +6421,9 @@
     <string name="canvas_moves_warm">להמשיך לזוז כשהטלפון חם</string>
     <string name="canvas_moves_warm_info">כשהאפשרות כבויה, Canvas ועטיפות מונפשות נשארים במקום כשהטלפון מתחמם. כשהיא פועלת, הם ממשיכים לזוז, מה שצורך יותר סוללה ויוצר יותר חום. כש-Android מדווח שהחום קריטי, הם תמיד נשארים במקום.</string>
     <string name="canvas_moves_warm_keywords">חום חם טמפרטורה Canvas עטיפה מונפשת עצירה</string>
+    <string name="setup_next">הבא</string>
+    <string name="setup_look_title">בחירת מראה</string>
+    <string name="setup_look_hint">אפשר לשנות אותו בכל זמן בהגדרות.</string>
+    <string name="setup_as_prism_comes">כמו ש-Prism מגיעה</string>
+    <string name="setup_music_title">להביא את המוזיקה שלך</string>
 </resources>

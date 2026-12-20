@@ -298,6 +298,12 @@ enum class DownloadQuality(private val labelId: Int, val audioQuality: AudioQual
  * How Prism behaves, added in 1.7.8 (not part of a Look). Nested (see [ShapeLook]). Every default keeps 1.7.7's way.
  */
 data class BehaviorPrefs(
+    /**
+     * 1.9.1: the step a new install's set-up is on (`FirstRunSetup`), kept so a language change (which restarts Prism) or a
+     * killed process goes on where it was. 0 when no set-up is running: on every install that was there before, and once it
+     * is over (`setOnboarded` removes it).
+     */
+    val setupStep: Int = 0,
     /** Phones stay upright (#190); tablets keep their own layouts. */
     val lockPortrait: Boolean = false,
     /** Turning the phone's media volume all the way down pauses, turning it up again plays on (#157). */
@@ -2364,6 +2370,7 @@ class SettingsRepository(
          * Prism comes here: Prism's own Look, and any Look that doesn't set them, keeps them on ([putLook]).
          */
         val newInstallLook = booleanPreferencesKey("new_install_look")
+        val setupStep = intPreferencesKey("setup_step")
         val cookie = stringPreferencesKey("cookie")
         val visitorData = stringPreferencesKey("visitor_data")
         val dataSyncId = stringPreferencesKey("data_sync_id")
@@ -2965,7 +2972,7 @@ class SettingsRepository(
                 "player_menu_hidden", "player_menu_tiles",
                 "lyrics_file_words", "lyrics_file_translation",
                 "merge_liked_videos", "volume_control", "app_volume", "speed_dial_youtube_only", "swipe_tabs",
-                "onboarded", "new_install_look", "cookie", "visitor_data", "data_sync_id", "auth_user", "discord_presence", "account_name", "account_email",
+                "onboarded", "new_install_look", "setup_step", "cookie", "visitor_data", "data_sync_id", "auth_user", "discord_presence", "account_name", "account_email",
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
                 "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
@@ -3457,6 +3464,7 @@ class SettingsRepository(
                     brightness = (p[K.canvasBrightness] ?: d.behavior.canvas.brightness).coerceIn(0.5f, 1.5f),
                 ),
                 newInstallLook = p[K.newInstallLook] ?: d.behavior.newInstallLook,
+                setupStep = p[K.setupStep] ?: d.behavior.setupStep,
             ),
             gestures = GesturePrefs(
                 coverTap = p.enum(K.coverTap, d.gestures.coverTap),
@@ -3852,6 +3860,8 @@ class SettingsRepository(
     fun setOnboarded(v: Boolean) = edit {
         val firstRun = v && it[K.onboarded] != true
         it[K.onboarded] = v
+        // 1.9.1: set up, so there's no step to come back to.
+        if (v) it.remove(K.setupStep)
         if (!firstRun) return@edit
         val lookBefore = lookOf(it)
         if (it[K.canvasUseVideos] == null) it[K.canvasUseVideos] = true
@@ -3861,6 +3871,12 @@ class SettingsRepository(
         val lookAfter = lookOf(it)
         if (lookAfter != lookBefore) onFirstRunLook?.let { tell -> runCatching { tell(lookAfter) } }
     }
+
+    /** 1.9.1: the set-up is on [step] now (see [BehaviorPrefs.setupStep]). */
+    fun setSetupStep(step: Int) = edit { it[K.setupStep] = step }
+
+    /** [setSetupStep], in the store when this returns: before a language change restarts Prism. */
+    suspend fun keepSetupStep(step: Int) = editNow { it[K.setupStep] = step }
 
     /**
      * Told the look settings the first run leaves ([setOnboarded]) inside its write, so before the change can be read:

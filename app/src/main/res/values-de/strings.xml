@@ -6330,4 +6330,9 @@
     <string name="canvas_moves_warm">Bei warmem Handy weiter bewegen</string>
     <string name="canvas_moves_warm_info">Aus: Canvas und animierte Cover stehen still, wenn das Handy heiß wird. An: Sie bewegen sich weiter, was mehr Akku braucht und mehr Wärme erzeugt. Wenn Android die Hitze als kritisch meldet, stehen sie immer still.</string>
     <string name="canvas_moves_warm_keywords">hitze heiß warm temperatur canvas animiertes cover stillstehen</string>
+    <string name="setup_next">Weiter</string>
+    <string name="setup_look_title">Wähle einen Look</string>
+    <string name="setup_look_hint">Du kannst ihn jederzeit in den Einstellungen ändern.</string>
+    <string name="setup_as_prism_comes">Wie Prism kommt</string>
+    <string name="setup_music_title">Bring deine Musik mit</string>
 </resources>

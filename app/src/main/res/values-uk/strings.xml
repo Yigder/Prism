@@ -6512,4 +6512,9 @@
     <string name="canvas_moves_warm">Рухатися, коли телефон теплий</string>
     <string name="canvas_moves_warm_info">Вимкнено: Canvas і анімовані обкладинки завмирають, коли телефон нагрівається. Ввімкнено: вони й далі рухаються, що витрачає більше заряду та дає більше тепла. Коли Android повідомляє про критичний нагрів, вони завжди завмирають.</string>
     <string name="canvas_moves_warm_keywords">нагрів гарячий теплий температура Canvas анімована обкладинка завмирає</string>
+    <string name="setup_next">Далі</string>
+    <string name="setup_look_title">Виберіть вигляд</string>
+    <string name="setup_look_hint">Його можна будь-коли змінити в налаштуваннях.</string>
+    <string name="setup_as_prism_comes">Стандартний вигляд Prism</string>
+    <string name="setup_music_title">Перенесіть свою музику</string>
 </resources>

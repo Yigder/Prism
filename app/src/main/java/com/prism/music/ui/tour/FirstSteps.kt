@@ -80,6 +80,9 @@ object FirstSteps {
     /** The First steps tour running, if it is. */
     private var current: CoachRun? = null
 
+    /** Prism was never opened on this install: neither First steps nor the older tour was ever noted. Ask before [load]. */
+    fun neverOpened(context: Context): Boolean = !prefs(context).contains(PREF) && Tour.seenVersion(context) == 0
+
     /**
      * At each start of the activity. [returning]: Prism was set up before this run started. A new install (not
      * returning, never shown the old tour) is marked due once, and the What's new pager marked seen at this version: a

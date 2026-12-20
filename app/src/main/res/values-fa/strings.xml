@@ -6330,4 +6330,9 @@
     <string name="canvas_moves_warm">ادامهٔ حرکت وقتی گوشی گرم است</string>
     <string name="canvas_moves_warm_info">وقتی خاموش است، با داغ شدن گوشی، Canvas و کاورهای متحرک ثابت می‌مانند. وقتی روشن است، به حرکت ادامه می‌دهند که باتری بیشتری مصرف می‌کند و گرمای بیشتری تولید می‌کند. وقتی Android گرما را بحرانی اعلام کند، همیشه ثابت می‌مانند.</string>
     <string name="canvas_moves_warm_keywords">گرما داغ گرم دما Canvas کاور متحرک ثابت</string>
+    <string name="setup_next">بعدی</string>
+    <string name="setup_look_title">یک ظاهر انتخاب کنید</string>
+    <string name="setup_look_hint">هر زمان بخواهید می‌توانید آن را در تنظیمات تغییر دهید.</string>
+    <string name="setup_as_prism_comes">همان ظاهر اولیهٔ Prism</string>
+    <string name="setup_music_title">موسیقی‌تان را بیاورید</string>
 </resources>

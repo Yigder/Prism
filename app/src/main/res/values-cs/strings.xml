@@ -6512,4 +6512,9 @@
     <string name="canvas_moves_warm">Hýbat se, i když je telefon teplý</string>
     <string name="canvas_moves_warm_info">Když je vypnuto, Canvas a animované obaly stojí, když se telefon zahřeje. Když je zapnuto, hýbou se dál, což víc vybíjí baterii a víc hřeje. Když Android hlásí kritickou teplotu, stojí vždy.</string>
     <string name="canvas_moves_warm_keywords">teplo horký teplý teplota Canvas animovaný obal stát</string>
+    <string name="setup_next">Další</string>
+    <string name="setup_look_title">Vyberte si vzhled</string>
+    <string name="setup_look_hint">Kdykoli ho můžete změnit v Nastavení.</string>
+    <string name="setup_as_prism_comes">Výchozí vzhled Prism</string>
+    <string name="setup_music_title">Přeneste si hudbu</string>
 </resources>

@@ -381,6 +381,9 @@ class AppContainer(val app: Application) {
      */
     @Volatile var returningUser: Boolean? = null
 
+    /** 1.9.1: whether this run started on the first run's set-up (`FirstRunSetup`). Set once, with [returningUser]. */
+    @Volatile var setUpDue: Boolean? = null
+
     /**
      * Asks for notifications once ever, when Prism may not post them yet and is on screen to ask. Never over a coach tour
      * (1.8.8: First steps' like downloads the song, and Android's prompt covered the next step); not marked asked then,

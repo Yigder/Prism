@@ -6330,4 +6330,9 @@
     <string name="canvas_moves_warm">Patuloy na gumalaw kapag mainit-init ang phone</string>
     <string name="canvas_moves_warm_info">Kapag naka-off, hindi gumagalaw ang Canvas at mga animated cover kapag uminit ang phone. Kapag naka-on, patuloy silang gumagalaw, na mas malakas sa baterya at lalong nagpapainit. Kapag sinabi ng Android na kritikal na ang init, palagi silang tumitigil.</string>
     <string name="canvas_moves_warm_keywords">init mainit temperatura Canvas animated cover tigil</string>
+    <string name="setup_next">Susunod</string>
+    <string name="setup_look_title">Pumili ng itsura</string>
+    <string name="setup_look_hint">Puwede mo itong palitan anumang oras sa Mga Setting.</string>
+    <string name="setup_as_prism_comes">Gaya ng default ng Prism</string>
+    <string name="setup_music_title">Dalhin ang musika mo</string>
 </resources>

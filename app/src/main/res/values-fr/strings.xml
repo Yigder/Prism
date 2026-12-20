@@ -6421,4 +6421,9 @@
     <string name="canvas_moves_warm">Animer même si le téléphone est chaud</string>
     <string name="canvas_moves_warm_info">Désactivé, Canvas et les pochettes animées restent immobiles quand le téléphone chauffe. Activé, ils continuent de bouger, ce qui consomme plus de batterie et dégage plus de chaleur. Quand Android indique une chaleur critique, ils restent toujours immobiles.</string>
     <string name="canvas_moves_warm_keywords">chaleur chaud tiède température Canvas pochette animée immobile</string>
+    <string name="setup_next">Suivant</string>
+    <string name="setup_look_title">Choisissez un style</string>
+    <string name="setup_look_hint">Vous pouvez le changer à tout moment dans les Paramètres.</string>
+    <string name="setup_as_prism_comes">Prism tel quel</string>
+    <string name="setup_music_title">Apportez votre musique</string>
 </resources>

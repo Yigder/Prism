@@ -6330,4 +6330,9 @@
     <string name="canvas_moves_warm">Telefon ısındığında da hareket etsin</string>
     <string name="canvas_moves_warm_info">Kapalıyken, telefon ısınınca Canvas ve hareketli kapaklar durur. Açıkken hareket etmeye devam ederler; bu daha çok pil harcar ve daha çok ısı üretir. Android ısıyı kritik olarak bildirdiğinde her zaman dururlar.</string>
     <string name="canvas_moves_warm_keywords">ısı sıcak ılık sıcaklık Canvas hareketli kapak durur</string>
+    <string name="setup_next">İleri</string>
+    <string name="setup_look_title">Bir görünüm seçin</string>
+    <string name="setup_look_hint">Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="setup_as_prism_comes">Prism\'in kendi hâli</string>
+    <string name="setup_music_title">Müziğinizi getirin</string>
 </resources>

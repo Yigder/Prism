@@ -6330,4 +6330,9 @@
     <string name="canvas_moves_warm">Mozogjon meleg telefonnál is</string>
     <string name="canvas_moves_warm_info">Kikapcsolva a Canvas és az animált borítók mozdulatlanok maradnak, amikor a telefon felforrósodik. Bekapcsolva tovább mozognak, ami több akkumulátort fogyaszt és több hőt termel. Ha az Android kritikus hőt jelez, mindig mozdulatlanok maradnak.</string>
     <string name="canvas_moves_warm_keywords">hő forró meleg hőmérséklet Canvas animált borító mozdulatlan</string>
+    <string name="setup_next">Tovább</string>
+    <string name="setup_look_title">Válassz kinézetet</string>
+    <string name="setup_look_hint">Bármikor megváltoztathatod a Beállításokban.</string>
+    <string name="setup_as_prism_comes">Ahogy a Prism érkezik</string>
+    <string name="setup_music_title">Hozd el a zenédet</string>
 </resources>
