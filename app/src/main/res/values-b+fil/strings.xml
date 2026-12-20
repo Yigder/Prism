@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">Kalidad ng tunog para sa mga bagong download at Smart Downloads. Hindi magbabago ang mga na-download na kanta.</string>
     <string name="download_quality_keywords">bitrate tunog laki kbps</string>
     <string name="same_as_streaming">Tulad ng streaming</string>
+    <string name="party_in_step">Kasabay</string>
+    <string name="party_catching_up">Humahabol</string>
+    <string name="party_loading">Nilo-load ang kanta</string>
+    <string name="party_host_loading">Hinihintay mag-load ang musika ni %1$s</string>
+    <string name="party_wont_play">Hindi tutugtog ang kantang ito rito. Sasabay ka ulit sa susunod.</string>
+    <string name="party_wont_play_there">Hindi tutugtog ang kantang ito roon</string>
+    <string name="party_adding">Nagdaragdag lang ng mga kanta</string>
+    <string name="party_own_way">Naka-pause o may ibang pinapatugtog</string>
+    <string name="party_looking">Nawala ang koneksyon. Hinahanap si %1$s habang tuloy ang musika.</string>
+    <string name="party_roughly">Halos kasabay</string>
+    <string name="party_roughly_info">Ang pag-cast, mga live stream at mas lumang Prism ay naisasabay lang nang may pagitan na mga isang segundo.</string>
+    <string name="party_lossless">Iisa lang ang bilis ng lossless na tunog, kaya maaaring may kaunting pagitan pa rin</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">Ang device na ito</string>
+    <string name="bluetooth_delay">Delay ng Bluetooth</string>
+    <string name="bluetooth_delay_info">Madalas na medyo huli ang mga Bluetooth speaker at headphone. Kung nahuhuli ang tunog ng device na ito sa iba, ilipat ito papunta sa huli hanggang magtugma; kung nauuna, papunta sa maaga. Tinatandaan ito ng Prism para sa bawat speaker o headphone.</string>
+    <string name="party_delay_late">Huli nang %1$d ms</string>
+    <string name="party_delay_early">Maaga nang %1$d ms</string>
+    <string name="party_added_by">Idinagdag ni %1$s</string>
+    <string name="party_waits">• Habang may session, naghihintay ang Crossfade, Automix, Maghalo kapag lumaktaw, Laktawan ang katahimikan at ang sarili mong bilis at pitch para magkakasabay ang lahat. Bumabalik ang mga ito kapag natapos.</string>
 </resources>

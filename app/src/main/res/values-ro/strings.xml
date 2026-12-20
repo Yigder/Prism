@@ -6388,4 +6388,24 @@
     <string name="download_quality_info">Calitatea audio pentru descărcările noi și Descărcările inteligente. Melodiile deja descărcate rămân neschimbate.</string>
     <string name="download_quality_keywords">bitrate audio dimensiune kbps</string>
     <string name="same_as_streaming">La fel ca redarea</string>
+    <string name="party_in_step">Sincronizat</string>
+    <string name="party_catching_up">Îi ajunge din urmă pe ceilalți</string>
+    <string name="party_loading">Se încarcă melodia</string>
+    <string name="party_host_loading">Se așteaptă încărcarea muzicii de la %1$s</string>
+    <string name="party_wont_play">Melodia asta nu se redă aici. Revii alături de ceilalți la următoarea.</string>
+    <string name="party_wont_play_there">Melodia asta nu se redă acolo</string>
+    <string name="party_adding">Doar adaugă melodii</string>
+    <string name="party_own_way">În pauză sau redă altceva</string>
+    <string name="party_looking">S-a pierdut conexiunea. Se caută %1$s în timp ce muzica merge mai departe.</string>
+    <string name="party_roughly">Aproximativ sincronizat</string>
+    <string name="party_roughly_info">Proiecția pe alte dispozitive, transmisiunile în direct și un Prism mai vechi se pot sincroniza doar cu o marjă de circa o secundă.</string>
+    <string name="party_lossless">Sunetul fără pierderi se redă la o singură viteză, așa că poate rămâne o mică diferență</string>
+    <string name="party_host">Gazdă</string>
+    <string name="party_you">Acest dispozitiv</string>
+    <string name="bluetooth_delay">Întârziere Bluetooth</string>
+    <string name="bluetooth_delay_info">Boxele și căștile Bluetooth redau adesea puțin mai târziu. Dacă acest dispozitiv se aude în urma celorlalte, mută spre mai târziu până se potrivesc; dacă se aude înainte, spre mai devreme. Prism ține minte pentru fiecare boxă sau pereche de căști.</string>
+    <string name="party_delay_late">Cu %1$d ms mai târziu</string>
+    <string name="party_delay_early">Cu %1$d ms mai devreme</string>
+    <string name="party_added_by">Adăugată de %1$s</string>
+    <string name="party_waits">• În timpul unei sesiuni, Tranziție, Automix, Îmbină când omit, Sari peste liniște și viteza și tonul tău așteaptă, ca toată lumea să rămână sincronizată. Revin când se termină.</string>
 </resources>

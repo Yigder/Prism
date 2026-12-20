@@ -6479,4 +6479,24 @@
     <string name="download_quality_info">Kvalita zvuku pro nová stahování a Chytré stahování. Už stažené skladby zůstanou beze změny.</string>
     <string name="download_quality_keywords">datový tok zvuk velikost kbps</string>
     <string name="same_as_streaming">Stejná jako streamování</string>
+    <string name="party_in_step">Synchronně</string>
+    <string name="party_catching_up">Dohání ostatní</string>
+    <string name="party_loading">Načítá se skladba</string>
+    <string name="party_host_loading">Čeká se, až se načte hudba u %1$s</string>
+    <string name="party_wont_play">Tato skladba se tady nepřehraje. Připojíš se zase u další.</string>
+    <string name="party_wont_play_there">Tato skladba se tam nepřehraje</string>
+    <string name="party_adding">Jen přidává skladby</string>
+    <string name="party_own_way">Pozastaveno nebo hraje něco jiného</string>
+    <string name="party_looking">Spojení se ztratilo. Hledá se %1$s a hudba mezitím hraje dál.</string>
+    <string name="party_roughly">Přibližně synchronně</string>
+    <string name="party_roughly_info">Odesílání do jiných zařízení, živé přenosy a starší Prism lze sladit jen asi na sekundu přesně.</string>
+    <string name="party_lossless">Bezeztrátový zvuk hraje jen jednou rychlostí, takže může zůstat malý rozdíl</string>
+    <string name="party_host">Hostitel</string>
+    <string name="party_you">Toto zařízení</string>
+    <string name="bluetooth_delay">Zpoždění Bluetooth</string>
+    <string name="bluetooth_delay_info">Bluetooth reproduktory a sluchátka často hrají trochu pozdě. Pokud je toto zařízení za ostatními pozadu, posuň to k pozdějšímu, dokud nebudou hrát stejně; pokud je napřed, k dřívějšímu. Prism si to pamatuje pro každý reproduktor či sluchátka.</string>
+    <string name="party_delay_late">O %1$d ms později</string>
+    <string name="party_delay_early">O %1$d ms dříve</string>
+    <string name="party_added_by">Přidal(a) %1$s</string>
+    <string name="party_waits">• Během relace čeká prolínání, Automix, prolínání při přeskočení, přeskakování ticha i tvoje vlastní rychlost a výška tónu, aby všichni hráli synchronně. Po skončení se vrátí.</string>
 </resources>

@@ -6388,4 +6388,24 @@
     <string name="download_quality_info">Qualidade de áudio para novos downloads e Downloads inteligentes. Músicas já baixadas continuam como estão.</string>
     <string name="download_quality_keywords">taxa de bits áudio tamanho kbps</string>
     <string name="same_as_streaming">Igual ao streaming</string>
+    <string name="party_in_step">Em sincronia</string>
+    <string name="party_catching_up">Alcançando os outros</string>
+    <string name="party_loading">Carregando a música</string>
+    <string name="party_host_loading">Esperando a música de %1$s carregar</string>
+    <string name="party_wont_play">Esta música não toca aqui. Você volta a acompanhar na próxima.</string>
+    <string name="party_wont_play_there">Esta música não toca lá</string>
+    <string name="party_adding">Só adicionando músicas</string>
+    <string name="party_own_way">Em pausa ou tocando outra coisa</string>
+    <string name="party_looking">A conexão caiu. Procurando %1$s enquanto a música continua.</string>
+    <string name="party_roughly">Mais ou menos em sincronia</string>
+    <string name="party_roughly_info">Transmissões para outros aparelhos, transmissões ao vivo e um Prism mais antigo só ficam em sincronia com cerca de um segundo de margem.</string>
+    <string name="party_lossless">O som sem perdas só toca em uma velocidade, então pode sobrar uma pequena diferença</string>
+    <string name="party_host">Anfitrião</string>
+    <string name="party_you">Este aparelho</string>
+    <string name="bluetooth_delay">Atraso do Bluetooth</string>
+    <string name="bluetooth_delay_info">Caixas de som e fones Bluetooth costumam tocar um pouco atrasados. Se este aparelho soa atrás dos outros, mova para mais tarde até coincidirem; se soa adiantado, para mais cedo. O Prism lembra disso para cada caixa de som ou fone.</string>
+    <string name="party_delay_late">%1$d ms mais tarde</string>
+    <string name="party_delay_early">%1$d ms mais cedo</string>
+    <string name="party_added_by">Adicionada por %1$s</string>
+    <string name="party_waits">• Durante uma sessão, Crossfade, Automix, Misturar ao pular, Pular silêncio e a sua própria velocidade e tom esperam, para todos ficarem em sincronia. Eles voltam quando ela termina.</string>
 </resources>

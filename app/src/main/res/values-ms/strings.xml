@@ -6206,4 +6206,24 @@
     <string name="download_quality_info">Kualiti audio untuk muat turun baharu dan Muat Turun Pintar. Lagu yang sudah dimuat turun kekal seperti sedia ada.</string>
     <string name="download_quality_keywords">kadar bit audio saiz kbps</string>
     <string name="same_as_streaming">Sama seperti penstriman</string>
+    <string name="party_in_step">Seiring</string>
+    <string name="party_catching_up">Sedang mengejar</string>
+    <string name="party_loading">Memuatkan lagu</string>
+    <string name="party_host_loading">Menunggu muzik %1$s dimuatkan</string>
+    <string name="party_wont_play">Lagu ini tidak dapat dimainkan di sini. Anda akan menyertai semula pada lagu seterusnya.</string>
+    <string name="party_wont_play_there">Lagu ini tidak dapat dimainkan di sana</string>
+    <string name="party_adding">Hanya menambah lagu</string>
+    <string name="party_own_way">Dijeda atau memainkan yang lain</string>
+    <string name="party_looking">Sambungan terputus. Mencari %1$s sementara muzik terus dimainkan.</string>
+    <string name="party_roughly">Lebih kurang seiring</string>
+    <string name="party_roughly_info">Penghantaran ke peranti lain, strim langsung dan Prism yang lebih lama hanya boleh diseiringkan dalam lingkungan kira-kira satu saat.</string>
+    <string name="party_lossless">Bunyi tanpa kehilangan hanya dimainkan pada satu kelajuan, jadi mungkin masih ada sedikit beza</string>
+    <string name="party_host">Hos</string>
+    <string name="party_you">Peranti ini</string>
+    <string name="bluetooth_delay">Kelewatan Bluetooth</string>
+    <string name="bluetooth_delay_info">Pembesar suara dan fon kepala Bluetooth selalunya berbunyi sedikit lewat. Jika peranti ini kedengaran di belakang yang lain, gerakkan ke arah lewat sehingga sepadan; jika mendahului, ke arah awal. Prism mengingatinya untuk setiap pembesar suara atau fon kepala.</string>
+    <string name="party_delay_late">Lewat %1$d ms</string>
+    <string name="party_delay_early">Awal %1$d ms</string>
+    <string name="party_added_by">Ditambah oleh %1$s</string>
+    <string name="party_waits">• Semasa sesi, Pudar silang, Automix, Adun apabila saya langkau, Langkau senyap serta kelajuan dan pic anda sendiri menunggu supaya semua orang kekal seiring. Semuanya kembali apabila sesi tamat.</string>
 </resources>

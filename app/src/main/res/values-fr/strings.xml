@@ -6388,4 +6388,24 @@
     <string name="download_quality_info">Qualité audio pour les nouveaux téléchargements et les téléchargements intelligents. Les titres déjà téléchargés ne changent pas.</string>
     <string name="download_quality_keywords">débit audio taille kbps</string>
     <string name="same_as_streaming">Identique au streaming</string>
+    <string name="party_in_step">Synchronisé</string>
+    <string name="party_catching_up">Rattrape les autres</string>
+    <string name="party_loading">Chargement du titre</string>
+    <string name="party_host_loading">En attente du chargement de la musique de %1$s</string>
+    <string name="party_wont_play">Ce titre ne se lit pas ici. Vous rejoindrez les autres au suivant.</string>
+    <string name="party_wont_play_there">Ce titre ne se lit pas là-bas</string>
+    <string name="party_adding">Ajoute seulement des titres</string>
+    <string name="party_own_way">En pause ou écoute autre chose</string>
+    <string name="party_looking">Connexion perdue. Recherche de %1$s pendant que la musique continue.</string>
+    <string name="party_roughly">À peu près synchronisé</string>
+    <string name="party_roughly_info">La diffusion vers un autre appareil, les directs et un Prism plus ancien ne peuvent être synchronisés qu’à une seconde près environ.</string>
+    <string name="party_lossless">Le son sans perte ne se lit qu’à une seule vitesse, un léger décalage peut donc rester</string>
+    <string name="party_host">Hôte</string>
+    <string name="party_you">Cet appareil</string>
+    <string name="bluetooth_delay">Retard Bluetooth</string>
+    <string name="bluetooth_delay_info">Les enceintes et casques Bluetooth jouent souvent un peu en retard. Si cet appareil s’entend après les autres, déplacez le curseur vers le retard jusqu’à ce qu’ils coïncident ; s’il s’entend avant, vers l’avance. Prism s’en souvient pour chaque enceinte ou casque.</string>
+    <string name="party_delay_late">%1$d ms de retard</string>
+    <string name="party_delay_early">%1$d ms d’avance</string>
+    <string name="party_added_by">Ajouté par %1$s</string>
+    <string name="party_waits">• Pendant une session, Fondu enchaîné, Automix, Fondu quand je passe, Ignorer les silences ainsi que votre vitesse et votre tonalité attendent, pour que tout le monde reste synchronisé. Ils reviennent à la fin.</string>
 </resources>

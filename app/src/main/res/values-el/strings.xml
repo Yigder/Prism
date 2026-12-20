@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">Ποιότητα ήχου για νέες λήψεις και Έξυπνες λήψεις. Τα τραγούδια που έχουν ήδη ληφθεί παραμένουν ως έχουν.</string>
     <string name="download_quality_keywords">ρυθμός bit ήχος μέγεθος kbps</string>
     <string name="same_as_streaming">Ίδια με τη ροή</string>
+    <string name="party_in_step">Συγχρονισμένο</string>
+    <string name="party_catching_up">Προλαβαίνει τους άλλους</string>
+    <string name="party_loading">Φόρτωση τραγουδιού</string>
+    <string name="party_host_loading">Αναμονή να φορτώσει η μουσική του χρήστη %1$s</string>
+    <string name="party_wont_play">Αυτό το τραγούδι δεν παίζει εδώ. Θα συνεχίσεις μαζί τους στο επόμενο.</string>
+    <string name="party_wont_play_there">Αυτό το τραγούδι δεν παίζει εκεί</string>
+    <string name="party_adding">Προσθέτει μόνο τραγούδια</string>
+    <string name="party_own_way">Σε παύση ή παίζει κάτι άλλο</string>
+    <string name="party_looking">Η σύνδεση χάθηκε. Γίνεται αναζήτηση για %1$s ενώ η μουσική συνεχίζεται.</string>
+    <string name="party_roughly">Περίπου συγχρονισμένο</string>
+    <string name="party_roughly_info">Η μετάδοση σε άλλες συσκευές, οι ζωντανές ροές και ένα παλαιότερο Prism συγχρονίζονται μόνο με ακρίβεια περίπου ενός δευτερολέπτου.</string>
+    <string name="party_lossless">Ο ήχος χωρίς απώλειες παίζει μόνο με μία ταχύτητα, οπότε μπορεί να μείνει μικρή διαφορά</string>
+    <string name="party_host">Οικοδεσπότης</string>
+    <string name="party_you">Αυτή η συσκευή</string>
+    <string name="bluetooth_delay">Καθυστέρηση Bluetooth</string>
+    <string name="bluetooth_delay_info">Τα ηχεία και ακουστικά Bluetooth συχνά παίζουν λίγο αργότερα. Αν αυτή η συσκευή ακούγεται πίσω από τις άλλες, μετακίνησέ το προς το αργότερα μέχρι να ταιριάξουν· αν ακούγεται μπροστά, προς το νωρίτερα. Το Prism το θυμάται για κάθε ηχείο ή ακουστικά.</string>
+    <string name="party_delay_late">%1$d ms αργότερα</string>
+    <string name="party_delay_early">%1$d ms νωρίτερα</string>
+    <string name="party_added_by">Προστέθηκε από %1$s</string>
+    <string name="party_waits">• Στη διάρκεια μιας συνεδρίας, η ομαλή μετάβαση, το Automix, η ανάμειξη όταν παραλείπω, η παράλειψη σιωπής και η δική σου ταχύτητα και τονικότητα περιμένουν, ώστε όλοι να μένουν συγχρονισμένοι. Επιστρέφουν όταν τελειώσει.</string>
 </resources>

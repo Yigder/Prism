@@ -6206,4 +6206,24 @@
     <string name="download_quality_info">새 다운로드와 스마트 다운로드의 오디오 음질입니다. 이미 다운로드한 곡은 그대로 유지됩니다.</string>
     <string name="download_quality_keywords">비트레이트 오디오 용량 kbps</string>
     <string name="same_as_streaming">스트리밍과 동일</string>
+    <string name="party_in_step">싱크가 맞음</string>
+    <string name="party_catching_up">맞춰 가는 중</string>
+    <string name="party_loading">곡을 불러오는 중</string>
+    <string name="party_host_loading">%1$s님의 음악을 불러오길 기다리는 중</string>
+    <string name="party_wont_play">이 곡은 여기서 재생되지 않아요. 다음 곡부터 다시 함께해요.</string>
+    <string name="party_wont_play_there">이 곡은 그쪽에서 재생되지 않아요</string>
+    <string name="party_adding">곡만 추가하는 중</string>
+    <string name="party_own_way">일시중지했거나 다른 곡을 재생 중</string>
+    <string name="party_looking">연결이 끊겼어요. 음악은 계속 재생하면서 %1$s님을 찾고 있어요.</string>
+    <string name="party_roughly">싱크가 대략 맞음</string>
+    <string name="party_roughly_info">전송 중인 기기, 실시간 스트림, 이전 버전 Prism은 1초 정도 차이까지만 맞출 수 있어요.</string>
+    <string name="party_lossless">무손실 음원은 한 가지 속도로만 재생되어 약간 차이가 남을 수 있어요</string>
+    <string name="party_host">호스트</string>
+    <string name="party_you">이 기기</string>
+    <string name="bluetooth_delay">Bluetooth 지연</string>
+    <string name="bluetooth_delay_info">Bluetooth 스피커와 헤드폰은 소리가 조금 늦게 나오는 경우가 많아요. 이 기기가 다른 기기보다 늦게 들리면 맞을 때까지 늦음 쪽으로, 먼저 들리면 빠름 쪽으로 옮기세요. Prism이 스피커와 헤드폰마다 기억해요.</string>
+    <string name="party_delay_late">%1$d ms 늦음</string>
+    <string name="party_delay_early">%1$d ms 빠름</string>
+    <string name="party_added_by">%1$s님이 추가함</string>
+    <string name="party_waits">• 세션 중에는 모두의 싱크를 맞추기 위해 크로스페이드, Automix, 건너뛸 때 섞기, 무음 구간 건너뛰기, 내가 정한 속도와 음높이가 잠시 쉬어요. 세션이 끝나면 되돌아와요.</string>
 </resources>

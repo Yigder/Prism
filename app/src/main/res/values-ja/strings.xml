@@ -6206,4 +6206,24 @@
     <string name="download_quality_info">新しいダウンロードとスマートダウンロードの音質です。ダウンロード済みの曲はそのままです。</string>
     <string name="download_quality_keywords">ビットレート 音質 容量 kbps</string>
     <string name="same_as_streaming">ストリーミングと同じ</string>
+    <string name="party_in_step">同期しています</string>
+    <string name="party_catching_up">追いついています</string>
+    <string name="party_loading">曲を読み込んでいます</string>
+    <string name="party_host_loading">%1$s の音楽の読み込みを待っています</string>
+    <string name="party_wont_play">この曲はここでは再生できません。次の曲からまた合流します。</string>
+    <string name="party_wont_play_there">この曲は相手側で再生できません</string>
+    <string name="party_adding">曲の追加のみ</string>
+    <string name="party_own_way">一時停止中、または別の曲を再生中</string>
+    <string name="party_looking">接続が切れました。音楽を流したまま %1$s を探しています。</string>
+    <string name="party_roughly">だいたい同期しています</string>
+    <string name="party_roughly_info">キャスト、ライブ配信、古い Prism は、1 秒程度の範囲でしか同期できません。</string>
+    <string name="party_lossless">ロスレスは 1 つの速度でしか再生できないため、わずかなずれが残ることがあります</string>
+    <string name="party_host">ホスト</string>
+    <string name="party_you">このデバイス</string>
+    <string name="bluetooth_delay">Bluetooth の遅れ</string>
+    <string name="bluetooth_delay_info">Bluetooth のスピーカーやヘッドホンは、音が少し遅れることがよくあります。このデバイスがほかより遅れて聞こえるときは、そろうまで「遅い」側に動かしてください。早く聞こえるときは「早い」側へ。Prism はスピーカーやヘッドホンごとに覚えます。</string>
+    <string name="party_delay_late">%1$d ミリ秒遅い</string>
+    <string name="party_delay_early">%1$d ミリ秒早い</string>
+    <string name="party_added_by">%1$s が追加</string>
+    <string name="party_waits">• セッション中は、全員がそろうように、クロスフェード、Automix、スキップ時になじませる、無音部分をスキップ、自分で選んだ速度とピッチはお休みします。終わると元に戻ります。</string>
 </resources>

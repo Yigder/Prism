@@ -6388,4 +6388,24 @@
     <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
     <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>
     <string name="same_as_streaming">Igual que el streaming</string>
+    <string name="party_in_step">Sincronizado</string>
+    <string name="party_catching_up">Poniéndose al día</string>
+    <string name="party_loading">Cargando la canción</string>
+    <string name="party_host_loading">Esperando a que cargue la música de %1$s</string>
+    <string name="party_wont_play">Esta canción no se reproduce aquí. Te unirás de nuevo en la siguiente.</string>
+    <string name="party_wont_play_there">Esta canción no se reproduce ahí</string>
+    <string name="party_adding">Solo agrega canciones</string>
+    <string name="party_own_way">En pausa o reproduciendo otra cosa</string>
+    <string name="party_looking">Se perdió la conexión. Buscando a %1$s mientras la música sigue.</string>
+    <string name="party_roughly">Más o menos sincronizado</string>
+    <string name="party_roughly_info">Las transmisiones a otros dispositivos, las emisiones en vivo y un Prism anterior solo se pueden sincronizar con un margen de alrededor de un segundo.</string>
+    <string name="party_lossless">El sonido sin pérdida solo se reproduce a una velocidad, así que puede quedar un pequeño desfase</string>
+    <string name="party_host">Anfitrión</string>
+    <string name="party_you">Este dispositivo</string>
+    <string name="bluetooth_delay">Retraso de Bluetooth</string>
+    <string name="bluetooth_delay_info">Los altavoces y audífonos Bluetooth suelen sonar un poco tarde. Si este dispositivo suena detrás de los demás, muévelo hacia más tarde hasta que coincidan; si suena adelantado, hacia más temprano. Prism lo recuerda para cada altavoz o par de audífonos.</string>
+    <string name="party_delay_late">%1$d ms más tarde</string>
+    <string name="party_delay_early">%1$d ms más temprano</string>
+    <string name="party_added_by">Agregada por %1$s</string>
+    <string name="party_waits">• Durante una sesión, Fundido, Automix, Fundir al omitir, Omitir silencios y tu propia velocidad y tono esperan para que todos sigan sincronizados. Vuelven cuando termina.</string>
 </resources>

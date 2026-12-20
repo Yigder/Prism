@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">Audiokwaliteit voor nieuwe downloads en Slimme downloads. Reeds gedownloade nummers blijven zoals ze zijn.</string>
     <string name="download_quality_keywords">bitrate audio grootte kbps</string>
     <string name="same_as_streaming">Zelfde als streamen</string>
+    <string name="party_in_step">Gelijk</string>
+    <string name="party_catching_up">Haalt in</string>
+    <string name="party_loading">Nummer laden</string>
+    <string name="party_host_loading">Wachten tot de muziek van %1$s geladen is</string>
+    <string name="party_wont_play">Dit nummer speelt hier niet. Bij het volgende doe je weer mee.</string>
+    <string name="party_wont_play_there">Dit nummer speelt daar niet</string>
+    <string name="party_adding">Voegt alleen nummers toe</string>
+    <string name="party_own_way">Gepauzeerd of speelt iets anders</string>
+    <string name="party_looking">Verbinding verbroken. %1$s wordt gezocht terwijl de muziek doorspeelt.</string>
+    <string name="party_roughly">Ongeveer gelijk</string>
+    <string name="party_roughly_info">Casten, livestreams en een oudere Prism kunnen maar tot op ongeveer een seconde gelijk gehouden worden.</string>
+    <string name="party_lossless">Lossless geluid speelt maar op één snelheid, dus er kan een klein verschil blijven</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">Dit apparaat</string>
+    <string name="bluetooth_delay">Bluetooth-vertraging</string>
+    <string name="bluetooth_delay_info">Bluetooth-speakers en -koptelefoons spelen vaak iets te laat. Klinkt dit apparaat later dan de andere, schuif dan richting later tot ze gelijk zijn; klinkt het eerder, dan richting eerder. Prism onthoudt het voor elke speaker of koptelefoon.</string>
+    <string name="party_delay_late">%1$d ms later</string>
+    <string name="party_delay_early">%1$d ms eerder</string>
+    <string name="party_added_by">Toegevoegd door %1$s</string>
+    <string name="party_waits">• Tijdens een sessie wachten Crossfade, Automix, Overvloeien als ik oversla, Stilte overslaan en je eigen snelheid en toonhoogte, zodat iedereen gelijk blijft. Na afloop zijn ze terug.</string>
 </resources>

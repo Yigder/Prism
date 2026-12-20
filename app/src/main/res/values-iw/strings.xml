@@ -6388,4 +6388,24 @@
     <string name="download_quality_info">איכות שמע להורדות חדשות ולהורדות חכמות. שירים שכבר הורדו נשארים כפי שהם.</string>
     <string name="download_quality_keywords">קצב סיביות שמע גודל kbps</string>
     <string name="same_as_streaming">כמו בהזרמה</string>
+    <string name="party_in_step">מסונכרן</string>
+    <string name="party_catching_up">מדביק את הקצב</string>
+    <string name="party_loading">השיר נטען</string>
+    <string name="party_host_loading">ממתינים שהמוזיקה של %1$s תיטען</string>
+    <string name="party_wont_play">השיר הזה לא מתנגן כאן. החיבור יתחדש בשיר הבא.</string>
+    <string name="party_wont_play_there">השיר הזה לא מתנגן שם</string>
+    <string name="party_adding">הוספת שירים בלבד</string>
+    <string name="party_own_way">בהשהיה או מנגן משהו אחר</string>
+    <string name="party_looking">החיבור אבד. מחפשים את %1$s והמוזיקה ממשיכה בינתיים.</string>
+    <string name="party_roughly">מסונכרן בערך</string>
+    <string name="party_roughly_info">שידור למכשיר אחר, שידורים חיים וגרסה ישנה של Prism אפשר לסנכרן רק עד הפרש של כשנייה.</string>
+    <string name="party_lossless">צליל ללא אובדן מתנגן במהירות אחת בלבד, ולכן ייתכן שיישאר הפרש קטן</string>
+    <string name="party_host">מארח</string>
+    <string name="party_you">המכשיר הזה</string>
+    <string name="bluetooth_delay">השהיית Bluetooth</string>
+    <string name="bluetooth_delay_info">רמקולים ואוזניות Bluetooth מתנגנים לעיתים קרובות באיחור קל. אם המכשיר הזה נשמע אחרי האחרים, אפשר להזיז לכיוון המאוחר עד שהם תואמים; אם הוא נשמע לפניהם, לכיוון המוקדם. Prism זוכר את זה לכל רמקול או אוזניות.</string>
+    <string name="party_delay_late">מאוחר ב-%1$d מ״ש</string>
+    <string name="party_delay_early">מוקדם ב-%1$d מ״ש</string>
+    <string name="party_added_by">נוסף על ידי %1$s</string>
+    <string name="party_waits">• במהלך סשן, מעבר הדרגתי, Automix, מעבר חלק כשאני מדלג, דילוג על שקט והמהירות וגובה הצליל שלך ממתינים, כדי שכולם יישארו מסונכרנים. הם חוזרים כשהסשן מסתיים.</string>
 </resources>

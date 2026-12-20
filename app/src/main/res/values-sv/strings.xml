@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">Ljudkvalitet för nya nedladdningar och Smarta nedladdningar. Låtar som redan laddats ned ändras inte.</string>
     <string name="download_quality_keywords">bithastighet ljud storlek kbps</string>
     <string name="same_as_streaming">Samma som strömning</string>
+    <string name="party_in_step">I takt</string>
+    <string name="party_catching_up">Kommer ikapp</string>
+    <string name="party_loading">Laddar låten</string>
+    <string name="party_host_loading">Väntar på att musiken hos %1$s ska laddas</string>
+    <string name="party_wont_play">Den här låten går inte att spela här. Du är med igen vid nästa.</string>
+    <string name="party_wont_play_there">Den här låten går inte att spela där</string>
+    <string name="party_adding">Lägger bara till låtar</string>
+    <string name="party_own_way">Pausad eller spelar något annat</string>
+    <string name="party_looking">Anslutningen bröts. Letar efter %1$s medan musiken spelar vidare.</string>
+    <string name="party_roughly">Ungefär i takt</string>
+    <string name="party_roughly_info">Castning, livesändningar och ett äldre Prism kan bara hållas i takt på ungefär en sekund när.</string>
+    <string name="party_lossless">Förlustfritt ljud spelas bara i en hastighet, så en liten skillnad kan finnas kvar</string>
+    <string name="party_host">Värd</string>
+    <string name="party_you">Den här enheten</string>
+    <string name="bluetooth_delay">Bluetooth-fördröjning</string>
+    <string name="bluetooth_delay_info">Bluetooth-högtalare och hörlurar låter ofta lite sent. Om den här enheten hörs efter de andra drar du mot senare tills de stämmer; hörs den före, mot tidigare. Prism kommer ihåg det för varje högtalare och hörlur.</string>
+    <string name="party_delay_late">%1$d ms senare</string>
+    <string name="party_delay_early">%1$d ms tidigare</string>
+    <string name="party_added_by">Tillagd av %1$s</string>
+    <string name="party_waits">• Under en session väntar Övertoning, Automix, Tona över när jag hoppar, Hoppa över tystnad och din egen hastighet och tonhöjd, så att alla håller takten. De är tillbaka när den är slut.</string>
 </resources>

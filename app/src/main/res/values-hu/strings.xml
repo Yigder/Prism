@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">Hangminőség az új és az Intelligens letöltésekhez. A már letöltött dalok változatlanok maradnak.</string>
     <string name="download_quality_keywords">bitráta hang méret kbps</string>
     <string name="same_as_streaming">Mint a streamelés</string>
+    <string name="party_in_step">Szinkronban</string>
+    <string name="party_catching_up">Felzárkózik</string>
+    <string name="party_loading">A dal betöltése</string>
+    <string name="party_host_loading">Várakozás, amíg %1$s zenéje betölt</string>
+    <string name="party_wont_play">Ez a dal itt nem játszható le. A következőnél újra bekapcsolódsz.</string>
+    <string name="party_wont_play_there">Ez a dal ott nem játszható le</string>
+    <string name="party_adding">Csak dalokat ad hozzá</string>
+    <string name="party_own_way">Szünetel, vagy mást játszik le</string>
+    <string name="party_looking">Megszakadt a kapcsolat. A zene szól tovább, közben %1$s keresése folyik.</string>
+    <string name="party_roughly">Nagyjából szinkronban</string>
+    <string name="party_roughly_info">A más eszközre küldés, az élő adások és a régebbi Prism csak körülbelül egy másodperces pontossággal tarthatók szinkronban.</string>
+    <string name="party_lossless">A veszteségmentes hang csak egy sebességgel szól, ezért maradhat egy kis eltérés</string>
+    <string name="party_host">Házigazda</string>
+    <string name="party_you">Ez az eszköz</string>
+    <string name="bluetooth_delay">Bluetooth-késés</string>
+    <string name="bluetooth_delay_info">A Bluetooth-hangszórók és -fejhallgatók gyakran kicsit késve szólnak. Ha ez az eszköz a többi mögött hallatszik, húzd a későbbi felé, amíg össze nem érnek; ha előttük jár, a korábbi felé. A Prism minden hangszóróhoz és fejhallgatóhoz megjegyzi.</string>
+    <string name="party_delay_late">%1$d ms-mal később</string>
+    <string name="party_delay_early">%1$d ms-mal korábban</string>
+    <string name="party_added_by">Hozzáadta: %1$s</string>
+    <string name="party_waits">• Munkamenet közben az Áttűnés, az Automix, az Áttűnés kihagyáskor, a Csend kihagyása, valamint a saját sebességed és hangmagasságod vár, hogy mindenki szinkronban maradjon. A végén visszatérnek.</string>
 </resources>

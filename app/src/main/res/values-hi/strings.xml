@@ -6297,4 +6297,24 @@
     <string name="download_quality_info">नए डाउनलोड और स्मार्ट डाउनलोड के लिए ऑडियो गुणवत्ता। पहले से डाउनलोड किए गए गाने वैसे ही रहेंगे।</string>
     <string name="download_quality_keywords">बिटरेट ऑडियो आकार kbps</string>
     <string name="same_as_streaming">स्ट्रीमिंग जैसी ही</string>
+    <string name="party_in_step">साथ-साथ</string>
+    <string name="party_catching_up">साथ आ रहा है</string>
+    <string name="party_loading">गाना लोड हो रहा है</string>
+    <string name="party_host_loading">%1$s का संगीत लोड होने का इंतज़ार</string>
+    <string name="party_wont_play">यह गाना यहाँ नहीं चलेगा। अगले गाने से आप फिर साथ होंगे।</string>
+    <string name="party_wont_play_there">यह गाना वहाँ नहीं चलेगा</string>
+    <string name="party_adding">सिर्फ़ गाने जोड़ रहे हैं</string>
+    <string name="party_own_way">रुका हुआ है या कुछ और चल रहा है</string>
+    <string name="party_looking">कनेक्शन टूट गया। संगीत चलते हुए %1$s को ढूँढा जा रहा है।</string>
+    <string name="party_roughly">लगभग साथ</string>
+    <string name="party_roughly_info">कास्टिंग, लाइव स्ट्रीम और पुराने Prism को करीब एक सेकंड के अंतर तक ही साथ रखा जा सकता है।</string>
+    <string name="party_lossless">लॉसलेस आवाज़ एक ही स्पीड पर चलती है, इसलिए थोड़ा अंतर रह सकता है</string>
+    <string name="party_host">होस्ट</string>
+    <string name="party_you">यह डिवाइस</string>
+    <string name="bluetooth_delay">Bluetooth की देरी</string>
+    <string name="bluetooth_delay_info">Bluetooth स्पीकर और हेडफ़ोन अक्सर थोड़ी देर से बजते हैं। अगर यह डिवाइस दूसरों से पीछे सुनाई दे, तो इसे देर की तरफ़ तब तक खिसकाएँ जब तक आवाज़ मिल न जाए; आगे सुनाई दे, तो जल्दी की तरफ़। Prism इसे हर स्पीकर या हेडफ़ोन के लिए याद रखता है।</string>
+    <string name="party_delay_late">%1$d मि.से. देर</string>
+    <string name="party_delay_early">%1$d मि.से. जल्दी</string>
+    <string name="party_added_by">%1$s ने जोड़ा</string>
+    <string name="party_waits">• सेशन के दौरान क्रॉसफ़ेड, Automix, छोड़ने पर घुलाएँ, चुप्पी छोड़ें और आपकी अपनी स्पीड और पिच रुकी रहती हैं, ताकि सब साथ-साथ रहें। सेशन खत्म होने पर ये लौट आती हैं।</string>
 </resources>
