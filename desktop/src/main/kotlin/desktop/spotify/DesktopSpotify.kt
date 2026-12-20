@@ -294,6 +294,27 @@ class DesktopSpotify(
         if (_connection.value == Connection.Waiting || _connection.value == Connection.SigningIn) _connection.value = connectionNow()
     }
 
+    // ---- A paired phone uses Spotify (I378): this computer's own sign-in, offered
+
+    /** The phone's way in: the listener's own developer app ([clientId]), or (null) signed in on Spotify's page. */
+    class PhoneOffer internal constructor(val clientId: String?)
+
+    private val _opened = MutableStateFlow<PhoneOffer?>(null)
+    /** The listener said yes to a [PhoneOffer] here: Settings opens this page, its Client ID filled in. Null: nothing. */
+    val opened: StateFlow<PhoneOffer?> = _opened.asStateFlow()
+
+    /** An offer from the phone, or null when this computer can't sign in that way. Changes nothing here by itself. */
+    fun phoneOffer(clientId: String?): PhoneOffer? = when {
+        clientId != null -> PhoneOffer(clientId.trim()).takeIf { SpotifyOAuth.validClientId(clientId) }
+        canSignIn -> PhoneOffer(null)
+        else -> null
+    }
+
+    fun openFor(offer: PhoneOffer) { _opened.value = offer }
+
+    /** The page was left: the phone's Client ID is forgotten, unless the listener connected with it. */
+    fun pageClosed() { _opened.value = null }
+
     // ---- "Sign in to Spotify" (B7)
 
     /** The sign-in run now; a newer one, or Disconnect, waits for it to end (window closed, its leftovers gone). */

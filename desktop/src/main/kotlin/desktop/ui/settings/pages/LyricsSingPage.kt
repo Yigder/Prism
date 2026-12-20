@@ -33,6 +33,7 @@ import com.prism.music.data.prefs.LyricsSource
 import com.prism.music.data.prefs.LyricsStyle
 import com.prism.music.data.prefs.LyricsWeight
 import com.prism.music.data.prefs.RomanizeMode
+import com.prism.music.data.prefs.SettingLimits
 import com.prism.music.tr
 import com.prism.music.ui.screens.ShowOption
 import com.prism.music.ui.screens.settings.ChoiceRow
@@ -322,7 +323,7 @@ object LyricsSingPage : PageSpec {
                     changed = s.singAlwaysReady != d.singAlwaysReady,
                 ) { prefs.setSingAlwaysReady(it) }
                 SliderRow(
-                    tr(R.string.room_for_sung_songs), s.singCacheMb.toFloat().coerceAtMost(SING_ROOM_TOP), 256f..SING_ROOM_TOP, ::singRoomText, steps = 15,
+                    tr(R.string.room_for_sung_songs), s.singCacheMb.toFloat().coerceAtMost(SING_ROOM_TOP), SettingLimits.SING_ROOM_MB.first.toFloat()..SING_ROOM_TOP, ::singRoomText, steps = 15,
                     changed = s.singCacheMb != d.singCacheMb,
                 ) { prefs.setSingCacheMb(if (it >= SING_ROOM_TOP - 1f) com.prism.music.data.prefs.SING_ROOM_UNLIMITED else kotlin.math.round(it).toInt()) }
                 desktop.sing.LocalSing.current?.let { SingClearRow(it) }
@@ -395,7 +396,7 @@ private fun SourcesRow(ctx: PageContext) {
 // ---------------------------------------------------------------------------- desktop/sing (B44)
 
 /** The room slider's top: past 4 GB it's "Unlimited" (the phone's LS_SING_ROOM_TOP). */
-private const val SING_ROOM_TOP = 4096f + 256f
+private val SING_ROOM_TOP = SettingLimits.SING_ROOM_MB.run { last + first }.toFloat()
 
 private fun singRoomText(mb: Float): String =
     if (mb >= SING_ROOM_TOP - 1f) tr(R.string.unlimited) else (mb / 1024f).let { gb -> if (gb >= 1) tr(R.string.t_1f_gb).format(gb) else "${kotlin.math.round(mb).toInt()} MB" }

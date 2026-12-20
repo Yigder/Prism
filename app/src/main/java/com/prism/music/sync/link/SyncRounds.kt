@@ -591,12 +591,14 @@ class SyncLinkTransport(
             pairings: SyncPairings,
             scope: CoroutineScope,
             findMs: Long = FIND_MS,
+            /** Answers what a phone hands over once (the computer's [com.prism.music.sync.once.OnceAnswerer]); null leaves a request to the runner. */
+            once: suspend (com.prism.music.sync.control.SyncPeer, ByteArray) -> ByteArray? = { _, _ -> null },
             /** The live view's answers ([com.prism.music.sync.live.LiveLink]), on the same link. */
             live: SyncHandler? = null,
             log: (String) -> Unit = {},
         ): SyncLinkTransport {
             val t = SyncLinkTransport(link, gate, scope, log = log, findMs = findMs, keyOf = pairings::keyFor)
-            link.handler = SyncRounds.handler(runner::serve, gate, live)
+            link.handler = SyncRounds.handler({ peer, bytes -> once(peer, bytes) ?: runner.serve(peer, bytes) }, gate, live)
             runner.transport = t
             SyncRounds.forgetUnpaired({ runner.engine() }, pairings, scope)
             return t

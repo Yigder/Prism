@@ -1065,6 +1065,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 // Sync 1b (D2): the pairing flow's one question about Prism's playlists in the YouTube account.
                 val mirrorAsk by c.playlistMirror.offer.collectAsState()
                 if (mirrorAsk) com.prism.music.ui.screens.settings.PlaylistMirrorOfferSheet { c.playlistMirror.answer(it) }
+                // I378: what the paired computer can be given once; one question at a time.
+                else com.prism.music.ui.screens.settings.OnceSheet(c.once)
                 seasonAsk?.let { season ->
                     com.prism.music.ui.screens.HolidayModeDialog(season) { yes ->
                         com.prism.music.data.looks.SeasonPrompt.markAsked(context, season, com.prism.music.data.looks.Seasons.today())

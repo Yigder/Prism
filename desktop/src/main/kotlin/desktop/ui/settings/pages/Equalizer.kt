@@ -62,6 +62,7 @@ import com.prism.music.R
 import com.prism.music.data.prefs.EqPresetStore
 import com.prism.music.data.prefs.EqSettings
 import com.prism.music.data.prefs.SavedEq
+import com.prism.music.data.prefs.SettingLimits
 import desktop.data.EqPresetsOnDesktop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
@@ -126,7 +127,7 @@ class EqWrites(
 )
 
 /** The 10-band curve reaches this far up and down, as on the phone. */
-internal const val EQ_MAX_DB = 12f
+internal const val EQ_MAX_DB = SettingLimits.EQ_MAX_DB
 
 /** The band at [x] across a curve [width] wide (ten equal columns). */
 internal fun eqBandAt(x: Float, width: Float): Int = (x / (width / 10f)).toInt().coerceIn(0, 9)
@@ -190,13 +191,13 @@ fun EqualizerPage(
                 )
                 if (presets != null) YourPresets(presets, eq, corrections, ctx.actions.copy, ctx.actions.paste) { update(it) }
                 Group(tr(R.string.tone)) {
-                    SliderRow(tr(R.string.preamp), eq.preampDb, -12f..6f, { tr(R.string.t_1f_db).format(it) }, steps = 35) {
+                    SliderRow(tr(R.string.preamp), eq.preampDb, SettingLimits.EQ_PREAMP_DB, { tr(R.string.t_1f_db).format(it) }, steps = 35) {
                         update(eq.copy(enabled = true, preampDb = (it * 2).roundToInt() / 2f))
                     }
-                    SliderRow(tr(R.string.bass_boost), eq.bassBoost.toFloat(), 0f..1000f, { "${it.toInt() / 10}%" }) {
+                    SliderRow(tr(R.string.bass_boost), eq.bassBoost.toFloat(), SettingLimits.EQ_STRENGTH.run { first.toFloat()..last.toFloat() }, { "${it.toInt() / 10}%" }) {
                         update(eq.copy(enabled = true, bassBoost = it.toInt()))
                     }
-                    SliderRow(tr(R.string.loudness), eq.loudnessGainMb.toFloat(), 0f..1500f, { tr(R.string.t_1f_db_2).format(it / 100f) }) {
+                    SliderRow(tr(R.string.loudness), eq.loudnessGainMb.toFloat(), SettingLimits.EQ_LOUDNESS_MB.run { first.toFloat()..last.toFloat() }, { tr(R.string.t_1f_db_2).format(it / 100f) }) {
                         update(eq.copy(enabled = true, loudnessGainMb = it.toInt()))
                     }
                 }

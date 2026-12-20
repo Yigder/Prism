@@ -185,6 +185,24 @@ class SettingsIndexTest {
         org.junit.Assert.assertEquals(null, SettingsIndex.entries.first { it.page == null }.opens)
     }
 
+    /** 1.9.1 (settings walk B2): whole words in titles come first; a short word is never buried under "main" and "again". */
+    @Test
+    fun theTitleThatSaysItComesFirst() {
+        fun titles(q: String) = SettingsIndex.search(q).map { it.title }
+        val ai = titles("ai")
+        assertTrue("ai: $ai", Regex("\\bAI\\b").containsMatchIn(ai.first()))
+        for (q in listOf("ai", "sync", "eq", "car", "mix", "wi-fi", "lyrics")) {
+            val word = Regex("\\b" + Regex.escape(q) + "\\b", RegexOption.IGNORE_CASE)
+            val found = titles(q)
+            val last = found.indexOfLast { word.containsMatchIn(it) }
+            val buried = found.take(last + 1).filterNot { word.containsMatchIn(it) }
+            assertTrue("$q: $buried come before a title with the word itself: $found", buried.isEmpty())
+        }
+        // Several words, in any order, all in the title: before those only found by their page or search words.
+        val several = titles("grid covers")
+        org.junit.Assert.assertEquals(com.prism.music.tr(R.string.covers_in_a_grid), several.first())
+    }
+
     /**
      * 1.8.4: no setting is listed twice. A double is two entries that make the same result: the same page, the same
      * group and the same words shown ("Buttons in the row" was there twice, so a search showed two identical rows).
