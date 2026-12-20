@@ -75,16 +75,17 @@ class DesktopImageLoader(
     /**
      * The picture at [url]; with [squareVideo] (Settings → Text & icons → "Square covers for videos") a video's frame
      * loses its letterbox bars ([VideoCovers]). With [maxPx] (a [CoverSizes.step]) it's asked for and kept at about that
-     * size; without, it's asked for as [url] says and kept at no more than [CoverSizes.MAX].
+     * size; without, it's asked for as [url] says and kept at no more than [CoverSizes.MAX]. Not [onDisk]: never written
+     * to the disk cache (the account's own picture, which mustn't outlast signing out).
      */
-    suspend fun load(url: String, squareVideo: Boolean = false, maxPx: Int? = null): ImageBitmap? {
+    suspend fun load(url: String, squareVideo: Boolean = false, maxPx: Int? = null, onDisk: Boolean = true): ImageBitmap? {
         val trim = squareVideo && VideoCovers.isVideoFrame(url)
         val px = (maxPx ?: CoverSizes.MAX).coerceIn(1, CoverSizes.MAX)
         val sized = if (maxPx == null) url else CoverSizes.sized(url, px)
         val key = if (trim) "$sized@$px#square" else "$sized@$px"
         memory[key]?.let { return it }
         return withContext(Dispatchers.IO) {
-            runCatching { picture(url, sized, px, trim) }.getOrNull()?.also { memory[key] = it }
+            runCatching { picture(url, sized, px, trim, if (onDisk) disk else null) }.getOrNull()?.also { memory[key] = it }
         }
     }
 
@@ -92,7 +93,7 @@ class DesktopImageLoader(
     fun trim() = memory.clear()
 
     /** [url]'s picture from the disk, else from the network as [sized]. Blocking. */
-    private fun picture(url: String, sized: String, px: Int, trim: Boolean): ImageBitmap? {
+    private fun picture(url: String, sized: String, px: Int, trim: Boolean, disk: CoverDiskCache?): ImageBitmap? {
         // A picture kept in Prism's own folder (a cover or photo the listener picked): read from the disk.
         // A downloaded song's cover kept on this computer (desktop/offline) comes from the disk too, offline or not.
         val kept = desktop.offline.OfflineCovers.installed?.fileFor(url)?.let { localBytes("file:" + it.path) }

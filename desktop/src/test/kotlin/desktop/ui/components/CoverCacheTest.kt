@@ -96,6 +96,17 @@ class CoverCacheTest {
         assertEquals("from the disk, not the network", 1, asked.size)
     }
 
+    /** The account's picture isn't a cover: nothing of it stays on the computer after signing out. */
+    @Test fun theAccountsPictureIsNeverWrittenToTheDisk() {
+        val dir = tmp.newFolder("covers")
+        val loader = DesktopImageLoader(http, cacheDir = dir)
+        assertNotNull(runBlocking { loader.load(google, maxPx = 128, onDisk = false) })
+        assertEquals(emptyList<String>(), dir.list().orEmpty().toList())
+        assertNotNull(loader.get(google, 128).also { loader.trim() })
+        loader.get(google, 128)
+        assertEquals("a cover still is", 1, dir.list().orEmpty().size)
+    }
+
     @Test fun hidingTheWindowLetsThePicturesGo() {
         val loader = DesktopImageLoader(http)
         loader.get("https://covers.test/a.png")
