@@ -541,12 +541,22 @@ class AppContainer(val app: Application) {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan)
     }
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
     /** Songs' loudness outlines, for the waveform progress bar (made by the song scan). */
     val waves by lazy { com.prism.music.data.SongWaves(app) }
+
+    /**
+     * #845: at Low, a song up next was fetched twice, its smallest file to measure it and the player's, as small, to
+     * play. There it's saved whole as the player streams it, and measured and played from that one copy. The scan has
+     * made sure the network may be used, and has waited for the playing song. Blocking.
+     */
+    private fun saveForScan(id: String) {
+        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return
+        if (com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) warmUp(id, whole = true, cellular = true, waited = true)
+    }
 
     /**
      * Where a song's audio is on the phone, for scanning it without the network: a local file as it is; a download or

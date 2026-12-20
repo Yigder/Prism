@@ -15,6 +15,7 @@ import com.prism.music.TestHooks
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.AudioQuality
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonObject
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -200,6 +201,30 @@ class RefusedAhead845Test {
         c.streams.resolve(id)
         assertEquals("what was saved is still there", 200_000L, c.playerCache.getCachedBytes(id, 0, 200_000))
         assertTrue("${asksFor(id)}", asksFor(id).all { "itag=251" in it })
+    }
+
+    /** A16, 1.9.1: at Low, audio came to twice what the songs hold: each was fetched to be measured, then again to play. */
+    @Test(timeout = 120_000) fun aSongUpNextMeasuredAtLowIsFetchedOnceAndPlayedFromThatCopy() {
+        c.settings.setLossless(false)
+        c.settings.setAudioQuality(AudioQuality.LOW)
+        fun set() = c.settings.current.let { !it.lossless && it.audioQuality == AudioQuality.LOW }
+        pass(10_000) { set() }
+        assertTrue(set())
+        metered(false)
+        runBlocking { c.mixTempo.measure("r845low1", network = true, peak = true, upNext = true) }
+        assertTrue("whole on the phone: ${asksFor("r845low1")}", c.availableOffline("r845low1"))
+        read("r845low1", 0, WAV.size)
+        assertEquals("${asksFor("r845low1")}", 1, asksFor("r845low1").size)
+        // Measured for another reason (DJ mode's head start, a smart playlist), it isn't about to play: nothing is kept.
+        runBlocking { c.mixTempo.measure("r845low2", network = true, peak = true) }
+        assertEquals(1, asksFor("r845low2").size)
+        assertTrue(!c.availableOffline("r845low2"))
+    }
+
+    @Test fun onlyAFileAboutAsSmallIsWorthSavingToMeasure() {
+        assertTrue("Low: 53 kbps beside 49", MixTempo.oneCopyDoes(1_590_000, 1_470_000))
+        assertTrue("High isn't", !MixTempo.oneCopyDoes(4_200_000, 1_470_000))
+        assertTrue("an unknown length isn't", !MixTempo.oneCopyDoes(-1, 1_470_000) && !MixTempo.oneCopyDoes(1_000_000, 0))
     }
 
     @Test(timeout = 60_000) fun aSongAlreadyWholeOnThePhoneIsntLookedUpToBeGotReady() {

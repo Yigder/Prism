@@ -288,7 +288,8 @@ data class Tempo(
 /**
  * Scans songs, once each: their tempo and edges for Mix ([Tempo]) and their loudness for normalization
  * ([integratedLoudness]). The song's audio is read from the phone when it's there ([local]: a download, the song
- * cache, a local file), else its smallest stream is fetched whole (1–4 MB, on Wi-Fi unless mobile data is allowed);
+ * cache, a local file), else its smallest stream is fetched whole (1–4 MB, on Wi-Fi unless mobile data is allowed); a
+ * song up next, where the player's own file is about as small, is saved as that one, so it's fetched once ([saveAhead]);
  * it's decoded to mono ~11 kHz and measured. Results are kept per song (`mix_tempo` and `song_loudness` prefs).
  */
 class MixTempo(
@@ -305,6 +306,8 @@ class MixTempo(
     private val waves: com.prism.music.data.SongWaves? = null,
     /** Where what's measured goes too, in one table that can be filtered (1.8.3: `song_traits`). */
     private val traits: com.prism.music.data.TraitsSink? = null,
+    /** Saves a song whole as the player would stream it, when that's about as small as what a scan fetches (#845). */
+    private val saveAhead: (id: String) -> Unit = {},
 ) {
     private val prefs = context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE)
     /** Song id -> integrated loudness (LUFS; NaN when it couldn't be measured). Also marks a song as scanned. */
@@ -482,10 +485,12 @@ class MixTempo(
      * and returns its tempo; null when it has none that's clear, or it can't be scanned yet. [edges]: a song scanned
      * before its fade-out and intro were measured is scanned again (only Crossfade's automatic length needs them), and
      * with [key], one scanned before its key was (DJ mode), with [wave], one with no outline for the waveform bar, and
-     * with [peak], one scanned before its peak was (Normalize).
+     * with [peak], one scanned before its peak was (Normalize). [upNext]: the song is about to play (not playing yet), so
+     * what's fetched for it may be kept for that ([saveAhead]).
      */
     suspend fun measure(
         id: String, network: Boolean = true, edges: Boolean = true, key: Boolean = false, wave: Boolean = false, peak: Boolean = false,
+        upNext: Boolean = false,
     ): Tempo? {
         fun done() = scanned(id) && !(edges && old(id)) && !(key && !keyed(id)) && !(wave && waves?.has(id) == false) &&
             !(peak && noPeak(id))
@@ -500,7 +505,7 @@ class MixTempo(
                 runCatching { yieldToPlaying() }
                 AudioDiagnostics.log("background", "song scan of $id started (Normalize/Crossfade/DJ)")
                 val r = try {
-                    runCatching { scan(id, network) }.onFailure { Log.w(TAG, "scan of $id failed: $it") }
+                    runCatching { scan(id, network, upNext) }.onFailure { Log.w(TAG, "scan of $id failed: $it") }
                 } finally {
                     android.os.Process.setThreadPriority(before)
                     AudioDiagnostics.log("background", "song scan of $id ended after ${(System.nanoTime() - started) / 1_000_000} ms")
@@ -529,11 +534,13 @@ class MixTempo(
     }
 
     /** Null when the song's audio isn't on the phone and [network] doesn't allow fetching it. */
-    private fun scan(id: String, network: Boolean): Scan? {
+    private fun scan(id: String, network: Boolean, upNext: Boolean): Scan? {
         val file = File(context.cacheDir, "mix_$id.part")
         try {
             val uri = local(id, file) ?: run {
                 if (!network || id.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX)) return null
+                if (upNext) { saveAhead(id); local(id, file) } else null
+            } ?: run {
                 Log.d(TAG, "downloading $id to scan it")
                 val a = streams.analysisAudio(id)
                 http.newCall(Request.Builder().url(a.url).apply {
@@ -754,6 +761,12 @@ class MixTempo(
             // for a scan doesn't wait for that.
             BackgroundBudget.pace { urgentScans.get() == 0 }
         }
+
+        /**
+         * Whether the file the player would stream ([player] bytes) does for the scan too, in place of the smallest one
+         * ([smallest]): only where it's hardly bigger (Low), as a song skipped meanwhile was fetched for nothing.
+         */
+        internal fun oneCopyDoes(player: Long, smallest: Long): Boolean = player > 0 && smallest > 0 && player <= smallest + smallest / 2
 
         /**
          * Which of the songs up next get their whole-song scan: on screen, the playing one and those coming ([ahead]); out

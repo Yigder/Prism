@@ -2008,7 +2008,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.cast.casting) return@launch
                 // Asked again for each: the listener may have left since these were lined up.
                 if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize)
+                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize, upNext = song.id != playing)
                 // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
                 if (trackedSong?.id == song.id && settling()) applyNormalization()
             }
