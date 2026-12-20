@@ -92,11 +92,11 @@ class EqPresetStore(context: Context) {
             val body = text.substring(at + PREFIX.length).takeWhile { it.isLetterOrDigit() || it == '-' || it == '_' }
             val raw = runCatching { codeJson.decodeFromString<SavedEq>(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING))) }
                 .getOrNull() ?: return null
-            if (raw.bands.size != 10 || raw.bands.any { it.isNaN() }) return null
+            if (raw.bands.size != SettingLimits.EQ_BANDS || raw.bands.any { it.isNaN() }) return null
             val name = raw.name.filter { !it.isISOControl() }.trim().take(SavedEq.MAX_NAME).ifBlank { tr(R.string.shared) }
             return SavedEq(
-                name, raw.bands.map { it.coerceIn(-12f, 12f) }, raw.preampDb.takeIf { !it.isNaN() }?.coerceIn(-12f, 6f) ?: 0f,
-                raw.bassBoost.coerceIn(0, 1000), raw.loudnessGainMb.coerceIn(0, 1500),
+                name, raw.bands.map { it.coerceIn(-SettingLimits.EQ_MAX_DB, SettingLimits.EQ_MAX_DB) }, raw.preampDb.takeIf { !it.isNaN() }?.coerceIn(SettingLimits.EQ_PREAMP_DB) ?: 0f,
+                raw.bassBoost.coerceIn(SettingLimits.EQ_STRENGTH), raw.loudnessGainMb.coerceIn(SettingLimits.EQ_LOUDNESS_MB),
             )
         }
     }

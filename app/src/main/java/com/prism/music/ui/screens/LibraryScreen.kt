@@ -104,7 +104,7 @@ internal fun visibleLibraryTabs(hiddenTabs: Set<String>, hasTags: Boolean): List
         }
     }
 
-internal const val LIBRARY_START_LAST = "LAST"
+internal const val LIBRARY_START_LAST = com.prism.music.data.prefs.SettingLimits.LIBRARY_START_LAST
 
 /** I167 (#711), I285 (#799): the initial page index in [tabs] for [startTab] (or [last] when "LAST"), falling back to Playlists (0) if hidden or unknown. */
 internal fun libraryStartPage(tabs: List<LibTab>, startTab: String, last: String = "PLAYLISTS"): Int {

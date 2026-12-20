@@ -6382,6 +6382,23 @@
     <string name="download_quality_info">Audio quality for new downloads and Smart Downloads. Songs already downloaded stay as they are.</string>
     <string name="download_quality_keywords">bitrate audio size kbps</string>
     <string name="same_as_streaming">Same as streaming</string>
+    <string name="once_row">Connect accounts and copy settings</string>
+    <string name="once_title">Connect %1$s to %2$s too?</string>
+    <string name="once_title_settings">Copy your settings to %1$s?</string>
+    <string name="once_lastfm_info">Sends your Last.fm connection to the computer once, encrypted, so what you play there is scrobbled as you.</string>
+    <string name="once_spotify_info">Your Spotify sign-in stays on this phone. The computer asks you to sign in there.</string>
+    <string name="once_spotify_info_app">Your Spotify sign-in stays on this phone. The computer only gets your Client ID and asks you to connect there.</string>
+    <string name="once_settings">Copy the rest of my settings once</string>
+    <string name="once_settings_info">Copies the settings that sync keeps on each device, like the equalizer, Library\'s layout and downloads. They replace the computer\'s own this one time. Volume and anything about accounts or pairing stay here.</string>
+    <string name="once_already">Already connected on the computer</string>
+    <string name="once_replaces">Replaces %1$s, connected on the computer now</string>
+    <string name="once_nothing">There\'s nothing to send right now.</string>
+    <string name="once_send">Send</string>
+    <string name="once_done_lastfm">Last.fm is connected on %1$s.</string>
+    <string name="once_done_spotify">%1$s now asks you to sign in to Spotify.</string>
+    <string name="once_done_settings">Settings copied to %1$s: %2$d</string>
+    <string name="once_not_done">%1$s wasn\'t set up on %2$s. Try again.</string>
+    <string name="once_old">Update Prism on %1$s to use this.</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
     <string name="output_as">Show the output as</string>

@@ -92,14 +92,17 @@ object DesktopSyncLink {
     /**
      * Plugs this computer's sync ([sync]'s runner) into [node]: its requests go out over the link, the phone's come in to
      * it, every session starting with the account check, this computer's account being the sign-in's (its data sync id
-     * only); the engine forgets a pairing as it goes. [live] answers the live view's requests. The transport.
+     * only); the engine forgets a pairing as it goes. [live] answers the live view's requests; [once] takes what a phone hands over one time. The transport.
      */
     fun plug(
         sync: DesktopSync, node: SyncNode, signIn: desktop.signin.SignInController, scope: CoroutineScope,
-        live: com.prism.music.sync.live.LiveLink? = null,
+        live: com.prism.music.sync.live.LiveLink? = null, once: OnceHere? = null,
     ): com.prism.music.sync.link.SyncLinkTransport {
         seedAtPairing(node, signIn)
-        return com.prism.music.sync.link.SyncLinkTransport.plug(sync.runner, node, gate(signIn), signIn.syncPairings, scope, live = live) { System.err.println(it) }
+        val answerer = once?.let { com.prism.music.sync.once.OnceAnswerer(signIn.syncPairings, it) }
+        return com.prism.music.sync.link.SyncLinkTransport.plug(sync.runner, node, gate(signIn), signIn.syncPairings, scope, live = live,
+            once = { peer, bytes -> answerer?.answer(peer, bytes) },
+        ) { System.err.println(it) }
     }
 
     private fun gate(signIn: desktop.signin.SignInController) = signIn.store.let { store ->
