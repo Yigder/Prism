@@ -219,6 +219,7 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
     }
 
     private fun online(): Boolean {
+        if (c.network.isOfflineMode()) return false
         val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
         val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
         return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)

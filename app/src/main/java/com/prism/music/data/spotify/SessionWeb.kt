@@ -88,6 +88,9 @@ class SessionWeb(
 
         fun userAgent(context: Context): String = userAgent(WebSettings.getDefaultUserAgent(context))
 
+        fun emptyResponse(): WebResourceResponse =
+            WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+
         /**
          * For the sign-in screen's own (visible) WebView, from its `shouldInterceptRequest`: once signed in, Spotify's
          * page asks for a token to become a player. It gets an empty answer there too, so the page on screen can never

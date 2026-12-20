@@ -6387,5 +6387,5 @@
     <string name="download_quality">Calidad de descarga</string>
     <string name="download_quality_info">Calidad de audio para nuevas descargas y Descargas inteligentes. Las canciones ya descargadas no cambian.</string>
     <string name="download_quality_keywords">tasa de bits audio tamaño kbps</string>
-    <string name="same_as_streaming">Igual que la transmisión</string>
+    <string name="same_as_streaming">Igual que el streaming</string>
 </resources>

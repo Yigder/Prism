@@ -43,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -150,6 +151,14 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
             navigationIcon = { IconButton(onClick = onBack) { Icon(PrismIcons.ArrowBack, tr(R.string.back)) } },
             actions = { PrismTextButton(onClick = { pasteDialog = true }) { Text(tr(R.string.use_cookie)) } },
         )
+        val offlineMode = com.prism.music.ui.theme.LocalAppSettings.current.behavior.offlineMode ||
+            c.network.offlineMode.collectAsState().value
+        if (offlineMode) {
+            Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(tr(R.string.offline_mode_on_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            return@Column
+        }
         if (finishing) {
             Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 com.prism.music.ui.components.PrismSpinner(Modifier.size(30.dp))
@@ -176,6 +185,11 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
                         override fun onProgressChanged(view: WebView, newProgress: Int) { progress = newProgress / 100f }
                     }
                     webViewClient = object : WebViewClient() {
+                        override fun shouldInterceptRequest(view: WebView, request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? {
+                            if (com.prism.music.data.OfflineMode.active) return com.prism.music.data.spotify.SessionWeb.emptyResponse()
+                            return super.shouldInterceptRequest(view, request)
+                        }
+
                         override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {
                             checkCookies()
                             if (finishing) return true
@@ -297,6 +311,14 @@ fun DiscordLoginScreen(onBack: () -> Unit) {
             title = { Text(tr(R.string.sign_in_to_discord)) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(PrismIcons.ArrowBack, tr(R.string.back)) } },
         )
+        val offlineMode = com.prism.music.ui.theme.LocalAppSettings.current.behavior.offlineMode ||
+            c.network.offlineMode.collectAsState().value
+        if (offlineMode) {
+            Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(tr(R.string.offline_mode_on_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            return@Column
+        }
         if (progress < 1f && failed == null) com.prism.music.ui.components.PrismProgressBar({ progress }, Modifier.fillMaxWidth(), height = 2.dp)
         Box(Modifier.fillMaxSize()) {
             AndroidView(
@@ -320,6 +342,11 @@ fun DiscordLoginScreen(onBack: () -> Unit) {
                             override fun onProgressChanged(view: WebView, newProgress: Int) { progress = newProgress / 100f }
                         }
                         webViewClient = object : WebViewClient() {
+                            override fun shouldInterceptRequest(view: WebView, request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? {
+                                if (com.prism.music.data.OfflineMode.active) return com.prism.music.data.spotify.SessionWeb.emptyResponse()
+                                return super.shouldInterceptRequest(view, request)
+                            }
+
                             // Discord's links to its apps (discord://) would dead-end here.
                             override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean =
                                 request.url.scheme != "http" && request.url.scheme != "https"

@@ -491,7 +491,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     LaunchedEffect(page.id, songs.isNotEmpty()) {
         val first = songs.firstOrNull { !c.downloads.isDownloaded(it.id) } ?: return@LaunchedEffect
         val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
-        if (cm?.isActiveNetworkMetered != false || type == CollectionType.DOWNLOADS) return@LaunchedEffect
+        if (c.network.isOfflineMode() || cm?.isActiveNetworkMetered != false || type == CollectionType.DOWNLOADS) return@LaunchedEffect
         kotlinx.coroutines.delay(600) // not for pages only passed through
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.warmUp(first.id) }
     }

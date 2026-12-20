@@ -404,12 +404,14 @@ class DownloadRepository(private val context: Context, private val c: AppContain
                 }
                 publish()
                 // Lyrics come with synced songs too, like with any download (same Wi-Fi-only rule).
-                val metered = context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
-                if (!metered || !c.settings.current.downloadWifiOnly) {
-                    // One song at a time (#621): a launch per song started every synced song's look at its file at
-                    // once, at every start (the first list counts them all as new).
-                    val fresh = synced.keys.filter { it !in known }.mapNotNull { id -> synced[id]?.first }
-                    if (fresh.isNotEmpty()) c.scope.launch(Dispatchers.IO) { inTurn(fresh) { s -> ensureLyrics(s) } }
+                if (!c.network.isOfflineMode()) {
+                    val metered = context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
+                    if (!metered || !c.settings.current.downloadWifiOnly) {
+                        // One song at a time (#621): a launch per song started every synced song's look at its file at
+                        // once, at every start (the first list counts them all as new).
+                        val fresh = synced.keys.filter { it !in known }.mapNotNull { id -> synced[id]?.first }
+                        if (fresh.isNotEmpty()) c.scope.launch(Dispatchers.IO) { inTurn(fresh) { s -> ensureLyrics(s) } }
+                    }
                 }
             }
         }
@@ -852,6 +854,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
 
     private fun online(): Boolean {
+        if (c.network.isOfflineMode()) return false
         val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
         val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
         return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
@@ -881,10 +884,12 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
     /** Fills in lyrics for every downloaded song that's missing them (or only has them line by line). */
     fun backfillLyrics(force: Boolean = false) {
+        if (c.network.isOfflineMode()) return
         c.scope.launch(Dispatchers.IO) {
             val songs = completedSongs()
             // What's saved already, first (this runs at every start): kept answers, handed over in batches (I122, #679).
             val have = c.lyrics.savedLevels(songs, fresh = force) { found -> _lyricLevels.update { it + found } }
+            if (c.network.isOfflineMode()) return@launch
             // Same rule as the downloads themselves: no mobile data when they're set to Wi-Fi only.
             val metered = context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
             if (metered && c.settings.current.downloadWifiOnly && !force) return@launch
@@ -899,6 +904,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * it. True when it was saved or asked for (or nothing's needed); false when it waits for Wi-Fi.
      */
     private fun saveCanvas(song: Song): Boolean {
+        if (c.network.isOfflineMode()) return false
         val s = c.settings.current
         if (!s.behavior.canvas.enabled || !s.behavior.canvas.withDownloads || song.isLocal || c.canvas.saved.value.has(song.id, null)) return true
         val metered = context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
@@ -911,6 +917,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
     /** Saves the covers downloaded songs don't have yet (at launch, after the setting's turned on, back on Wi-Fi). */
     fun saveCanvases() {
+        if (c.network.isOfflineMode()) return
         c.scope.launch(Dispatchers.Main) { for (song in completedSongs()) if (!saveCanvas(song)) break }
     }
 

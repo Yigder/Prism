@@ -11,11 +11,11 @@ import kotlinx.coroutines.flow.StateFlow
  * Whether the phone can reach the internet right now, and over what. Offline, Prism shows what it saved (playlists,
  * covers, downloads) instead of waiting on requests that can't go anywhere; on mobile data, data saver applies.
  */
-class NetworkState(context: Context) {
+class NetworkState(context: Context, initialOffline: Boolean = OfflineMode.saved(context)) {
     private val appContext = context.applicationContext
     private val cm = context.getSystemService(ConnectivityManager::class.java)
 
-    private val _offlineMode = MutableStateFlow(OfflineMode.saved(appContext).also { OfflineMode.active = it })
+    private val _offlineMode = MutableStateFlow(initialOffline.also { OfflineMode.save(appContext, it) })
     /** True while the user's Offline mode switch is on. */
     val offlineMode: StateFlow<Boolean> = _offlineMode
 
@@ -79,17 +79,17 @@ class NetworkState(context: Context) {
         val changed = _offlineMode.value != on
         _offlineMode.value = on
         if (on) {
+            synchronized(switch) { switch.seen(null, false) }
             lostAtMs = android.os.SystemClock.elapsedRealtime() - OFFLINE_GRACE_MS
             _online.value = false
         } else if (changed) {
-            val (sysOnline, sysMetered) = read()
+            val activeNet = cm?.activeNetwork
+            val (sysOnline, sysMetered) = of(cm?.getNetworkCapabilities(activeNet))
             val back = sysOnline && !_online.value
+            if (synchronized(switch) { switch.seen(activeNet, sysOnline) }) _changes.value++
             _online.value = sysOnline
             _metered.value = sysMetered
-            if (back) {
-                _changes.value++
-                listeners.forEach { runCatching { it() } }
-            }
+            if (back) listeners.forEach { runCatching { it() } }
         }
     }
 

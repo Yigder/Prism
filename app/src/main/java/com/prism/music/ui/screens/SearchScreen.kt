@@ -235,7 +235,7 @@ fun SearchScreen(bottomPadding: Dp) {
             // The top result is the likeliest tap: when it's a song, get it ready (on Wi-Fi) so it starts at once.
             ((top as? Load.Ok)?.value?.top as? SongItem)?.song?.let { song ->
                 val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
-                if (cm?.isActiveNetworkMetered == false && !song.isLive) c.scope.launch(kotlinx.coroutines.Dispatchers.IO) { c.warmUp(song.id) }
+                if (!c.network.isOfflineMode() && cm?.isActiveNetworkMetered == false && !song.isLive) c.scope.launch(kotlinx.coroutines.Dispatchers.IO) { c.warmUp(song.id) }
             }
         } else {
             if (list == null) list = Load.Loading

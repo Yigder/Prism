@@ -370,10 +370,29 @@ class AppContainer(val app: Application) {
     /** "Customize this" (1.7.3): with it on, the mini player, tab bar, player and Home's sections open their own settings. */
     val customizing = MutableStateFlow(false)
 
-    val network = com.prism.music.data.NetworkState(app)
+    val network = com.prism.music.data.NetworkState(app, initialOffline = settings.current.behavior.offlineMode)
     init {
         scope.launch {
-            settings.flow.map { it.behavior.offlineMode }.distinctUntilChanged().collect { network.setOfflineMode(it) }
+            var wasOffline = network.isOfflineMode()
+            settings.flow.map { it.behavior.offlineMode }.distinctUntilChanged().collect { on ->
+                network.setOfflineMode(on)
+                if (wasOffline && !on) scope.launch(Dispatchers.IO) { runCatching { resumeWaitingWork() } }
+                wasOffline = on
+            }
+        }
+    }
+
+    /** Re-enqueues one-time background work that exited early while Offline mode was on, only when items are waiting. */
+    internal suspend fun resumeWaitingWork() {
+        if (network.isOfflineMode()) return
+        if (db.recognitions().pending().isNotEmpty()) {
+            com.prism.music.data.recognize.RecognitionWorker.schedule(app)
+        }
+        val week = System.currentTimeMillis() - 7L * 86_400_000L
+        if (db.imports().toMatchCount(week) > 0) {
+            val mobile = app.getSharedPreferences(com.prism.music.data.imports.HistoryImports.PREFS, android.content.Context.MODE_PRIVATE)
+                .getBoolean("match_on_mobile", false)
+            com.prism.music.data.imports.ImportMatchWorker.enqueue(app, mobile)
         }
     }
 
@@ -381,6 +400,7 @@ class AppContainer(val app: Application) {
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .addInterceptor(com.prism.music.data.OfflineMode.Interceptor { network.isOfflineMode() })
+        .addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor { network.isOfflineMode() })
         .apply { TestHooks.network?.let(::addInterceptor) }
         .build()
     /**
@@ -657,7 +677,7 @@ class AppContainer(val app: Application) {
     /** "Measure now" on a smart playlist: the songs its Sound rules can't see yet, scanned one by one (Wi-Fi for streams). */
     val smartMeasure by lazy {
         com.prism.music.data.SmartMeasure(scope, { id, network -> mixTempo.measure(id, network = network, key = true) }) {
-            app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
+            !network.isOfflineMode() && app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
         }
     }
     /** The listener's Prism Account: a name and picture kept on this phone ([com.prism.music.data.PrismAccount]). */
@@ -1274,6 +1294,7 @@ class AppContainer(val app: Application) {
     ) {
         if (id.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX)) return // a file on the phone is ready already
         if (id.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) return // an hour of a feed's audio isn't fetched on the chance
+        if (network.isOfflineMode()) return
         if (downloadCache.fullyCached(id, 0, C.LENGTH_UNSET.toLong())) return
         yieldToPlaying(if (forSing) null else id)
         val s = runCatching { streams.resolve(id) }.getOrNull() ?: return // live streams and failures: nothing to save
@@ -1512,7 +1533,7 @@ class AppContainer(val app: Application) {
     val canvasAhead by lazy {
         com.prism.music.data.canvas.CanvasAhead(scope, object : com.prism.music.data.canvas.CanvasAhead.Facts {
             override fun settings() = settings.current
-            override fun metered() = app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
+            override fun metered() = network.isOfflineMode() || app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
             // The song's loop switched off (its animated cover's own switch is read in hasCover).
             override fun hidden(songId: String) = songId in canvas.hiddenLoops.value
             override fun saved(song: com.prism.music.data.model.Song) = canvas.isSaved(song)

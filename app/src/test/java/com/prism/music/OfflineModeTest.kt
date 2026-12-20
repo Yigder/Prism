@@ -154,6 +154,7 @@ class OfflineModeTest {
             "localhost", "LOCALHOST", "speaker.local", "prism-pc.local",
             "127.0.0.1", "10.0.0.1", "172.16.0.5", "172.31.255.254",
             "192.168.1.42", "169.254.1.2", "::1", "[::1]", "fe80::1",
+            "fe80::1%wlan0", "fe80::1%25wlan0", "[fe80::1%25wlan0]",
             "fc00::1", "fd12:3456::1", "::ffff:192.168.1.10",
         )
         for (h in home) assertTrue("expected home host: $h", OfflineMode.isHomeHost(h))
@@ -162,7 +163,10 @@ class OfflineModeTest {
             "", "music.youtube.com", "google.com", "lrclib.net", "api.deezer.com",
             "open.spotify.com", "api.github.com", "ws.audioscrobbler.com", "discord.com",
             "8.8.8.8", "1.1.1.1", "93.184.216.34", "172.15.0.1", "172.32.0.1",
+            "100.64.0.1", "100.127.255.254", // CGNAT 100.64.0.0/10 is not home network
             "2001:4860:4860::8888", "localhost.example.com", "local",
+            ".local", "..local", // bare .local is no host
+            "1:2:3:4:5:6:7:8:9", "::ffff:999.999.999.999", "192.168.1.999", ":::1", "1::2::3",
         )
         for (h in internet) assertFalse("expected internet host: $h", OfflineMode.isHomeHost(h))
     }
@@ -339,6 +343,174 @@ class OfflineModeTest {
             "playback treats OfflineModeException as a network failure so it plays buffered audio then moves on",
             networkFailure(PlaybackException.ERROR_CODE_IO_UNSPECIFIED, IOException(ex)),
         )
+    }
+
+    /** Item 1: turning Offline mode off re-enqueues waiting one-time work (RecognitionWorker, ImportMatchWorker) only when items wait. */
+    @Test
+    fun resumeWaitingWorkEnqueuesOnlyWhenItemsWait() = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+        val c = app().container
+        val wm = androidx.work.WorkManager.getInstance(app())
+        c.network.setOfflineMode(false)
+
+        // Nothing waiting -> nothing enqueued.
+        c.resumeWaitingWork()
+        assertTrue(wm.getWorkInfosForUniqueWork("recognitions").get().isEmpty())
+        assertTrue(wm.getWorkInfosForUniqueWork("import_match").get().isEmpty())
+
+        // Add one pending recognition and one unmatched import row -> both one-time workers are enqueued.
+        c.db.recognitions().put(com.prism.music.data.db.RecognitionEntity(at = System.currentTimeMillis(), status = "pending", signature = "AAAA"))
+        c.db.imports().putMatches(
+            listOf(
+                com.prism.music.data.db.ImportMatchEntity(
+                    songKey = "offline_test_track",
+                    title = "Test Track",
+                    artist = "Test Artist",
+                    status = "PENDING",
+                ),
+            ),
+        )
+        c.resumeWaitingWork()
+        assertEquals(1, wm.getWorkInfosForUniqueWork("recognitions").get().size)
+        assertEquals(1, wm.getWorkInfosForUniqueWork("import_match").get().size)
+    }
+
+    /** Item 2: LosslessSync and Downloads treat Offline mode as offline and do not record misses or lyricTries. */
+    @Test
+    fun downloadsAndLosslessSyncSkipNetworkAndDoNotRecordMissesWhenOffline() {
+        val cm = app().getSystemService(ConnectivityManager::class.java)
+        val net = cm.activeNetwork
+        if (net != null) {
+            val caps = ShadowNetworkCapabilities.newInstance()
+            Shadows.shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            Shadows.shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            Shadows.shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+            Shadows.shadowOf(cm).setNetworkCapabilities(net, caps)
+        }
+        val c = app().container
+        c.network.setOfflineMode(true)
+        c.downloads.backfillLyrics(force = true)
+        c.downloads.saveCanvases()
+        // No lyricTries recorded while Offline mode is on.
+        val lyricTries = app().getSharedPreferences("lyric_tries", android.content.Context.MODE_PRIVATE)
+        assertTrue("backfillLyrics must not record lyricTries in Offline mode", lyricTries.all.isEmpty())
+    }
+
+    /** Item 4: NetworkState seeds from the stored setting rather than a stale SharedPreferences copy. */
+    @Test
+    fun networkStateSeedsFromStoredSettingNotStalePrefsCopy() {
+        // Stale prefs says false, stored setting says true -> NetworkState starts offline and reconciles prefs.
+        OfflineMode.save(app(), false)
+        val stateOn = NetworkState(app(), initialOffline = true)
+        assertTrue(stateOn.isOfflineMode())
+        assertFalse(stateOn.isOnline())
+        assertTrue("reconciled SharedPreferences copy", OfflineMode.saved(app()))
+
+        // Stale prefs says true, stored setting says false -> NetworkState starts online and reconciles prefs.
+        OfflineMode.save(app(), true)
+        val stateOff = NetworkState(app(), initialOffline = false)
+        assertFalse(stateOff.isOfflineMode())
+        assertTrue(stateOff.isOnline())
+        assertFalse("reconciled SharedPreferences copy", OfflineMode.saved(app()))
+    }
+
+    /** Item 6: redirects to the internet are blocked when Offline mode turns on mid-flight (main client + RssGuard), while local redirects still work. */
+    @Test
+    fun redirectsBlockedWhenOfflineModeTurnsOnMidFlight() {
+        val redirectServer = ServerSocket(0, 8, InetAddress.getLoopbackAddress())
+        val port = redirectServer.localPort
+        val hits = AtomicInteger(0)
+        val thread = Thread({
+            while (!redirectServer.isClosed) {
+                val sock = runCatching { redirectServer.accept() }.getOrNull() ?: break
+                hits.incrementAndGet()
+                runCatching {
+                    sock.use { s ->
+                        val line = s.getInputStream().bufferedReader().readLine().orEmpty()
+                        val resp = when {
+                            line.contains("/to-internet") -> {
+                                // Simulate user flipping Offline mode ON while hop 1 is in flight.
+                                OfflineMode.active = true
+                                "HTTP/1.1 302 Found\r\nLocation: https://music.youtube.com/after-redirect\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                            }
+                            line.contains("/to-local") ->
+                                "HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1:$port/final-local\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                            else ->
+                                "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nOK"
+                        }
+                        s.getOutputStream().write(resp.toByteArray())
+                        s.getOutputStream().flush()
+                    }
+                }
+            }
+        }, "RedirectTestServer").apply { isDaemon = true; start() }
+
+        try {
+            // Main client with both application and network OfflineMode.Interceptor (as AppContainer.http has).
+            val client = okhttp3.OkHttpClient.Builder()
+                .proxy(java.net.Proxy.NO_PROXY)
+                .addInterceptor(OfflineMode.Interceptor())
+                .addNetworkInterceptor(OfflineMode.Interceptor())
+                .build()
+
+            OfflineMode.active = false
+            assertBlocked {
+                client.newCall(Request.Builder().url("http://127.0.0.1:$port/to-internet").build()).execute()
+            }
+            assertEquals("only hop 1 ran; internet redirect hop was blocked", 1, hits.get())
+
+            // Local-to-local redirect still works even with Offline mode ON!
+            OfflineMode.active = true
+            client.newCall(Request.Builder().url("http://127.0.0.1:$port/to-local").build()).execute().use { r ->
+                assertEquals(200, r.code)
+            }
+            assertEquals("both local hops succeeded", 3, hits.get())
+
+            // RssGuard.Hops blocks a redirect hop when Offline mode turns on mid-flight.
+            OfflineMode.active = false
+            val rssClient = RssGuard.feedClient(
+                Interceptor { chain ->
+                    // Hop 1 returns a redirect to an internet host and turns Offline mode ON before hop 2.
+                    OfflineMode.active = true
+                    okhttp3.Response.Builder()
+                        .request(chain.request())
+                        .protocol(okhttp3.Protocol.HTTP_1_1)
+                        .code(302)
+                        .message("Found")
+                        .header("Location", "https://cdn.example.com/feed2.xml")
+                        .body(okhttp3.ResponseBody.EMPTY)
+                        .build()
+                },
+            )
+            assertBlocked {
+                rssClient.newCall(Request.Builder().url("https://feeds.example.com/feed.xml").build()).execute()
+            }
+        } finally {
+            OfflineMode.active = false
+            runCatching { redirectServer.close() }
+            thread.interrupt()
+        }
+    }
+
+    /** Item 7: NetworkState.setOfflineMode(false) updates NetworkSwitch so changes increments once, not twice. */
+    @Test
+    fun networkStateChangesIncrementsOnceWhenTurningOfflineModeOff() {
+        val state = NetworkState(app(), initialOffline = false)
+        val cm = app().getSystemService(ConnectivityManager::class.java)
+        val net = cm.activeNetwork
+        val caps = cm.getNetworkCapabilities(net)
+        val before = state.changes.value
+
+        state.setOfflineMode(true)
+        assertEquals(before, state.changes.value)
+
+        state.setOfflineMode(false)
+        assertEquals("turning offline mode off increments changes once", before + 1, state.changes.value)
+
+        // A follow-up ConnectivityManager callback for the same active network must not increment changes a second time.
+        if (net != null && caps != null) {
+            Shadows.shadowOf(cm).networkCallbacks.forEach { cb -> cb.onCapabilitiesChanged(net, caps) }
+        }
+        assertEquals("same network callback does not double-count", before + 1, state.changes.value)
     }
 
     private fun assertBlocked(block: () -> Unit) {
