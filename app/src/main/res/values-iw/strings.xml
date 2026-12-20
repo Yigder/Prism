@@ -6384,4 +6384,9 @@
     <string name="output_as_icon">סמל</string>
     <string name="output_as_info">מתחת לנגן: שם המכשיר שעליו המוזיקה מתנגנת, או רק סמל קטן שלו (אוזניות, רמקול, רכב, טלוויזיה או טלפון). Android לא אומר מה סוג מכשיר Bluetooth, ולכן Prism מסתמך על שמו. TalkBack עדיין מקריא את השם.</string>
     <string name="output_as_keywords">מכשיר פלט סמל שם Bluetooth אוזניות רמקול רכב</string>
+    <string name="home_video_cards">קליפים בדף הבית</string>
+    <string name="video_cards_wide">רחבים</string>
+    <string name="video_cards_square">ריבועיים</string>
+    <string name="home_video_cards_info">רחב מציג את תמונת הקליפ כמו שהיא. ריבועי חותך אותה למרכז, כך שהיא תופסת מקום כמו שיר.</string>
+    <string name="home_video_cards_keywords">תמונות ממוזערות מלבן ריבוע כרטיסים וידאו עטיפות בית</string>
 </resources>

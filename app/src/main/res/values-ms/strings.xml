@@ -6202,4 +6202,9 @@
     <string name="output_as_icon">Ikon</string>
     <string name="output_as_info">Di bawah pemain: nama peranti yang memainkan muzik, atau hanya ikon kecilnya (fon kepala, pembesar suara, kereta, TV atau telefon). Android tidak memberitahu jenis sesebuah peranti Bluetooth, jadi Prism meneka daripada namanya. TalkBack masih membacakan nama itu.</string>
     <string name="output_as_keywords">peranti output ikon nama Bluetooth fon telinga fon kepala pembesar suara kereta</string>
+    <string name="home_video_cards">Video muzik di Laman Utama</string>
+    <string name="video_cards_wide">Lebar</string>
+    <string name="video_cards_square">Segi empat sama</string>
+    <string name="home_video_cards_info">Lebar memaparkan gambar video muzik seperti asalnya. Segi empat sama memangkasnya ke bahagian tengah, jadi ruangnya sama seperti sebuah lagu.</string>
+    <string name="home_video_cards_keywords">imej kecil segi empat tepat kad video kulit laman utama</string>
 </resources>

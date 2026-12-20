@@ -6475,4 +6475,9 @@
     <string name="output_as_icon">Ikona</string>
     <string name="output_as_info">Pod odtwarzaczem: nazwa urządzenia, na którym gra muzyka, albo tylko jego mała ikona (słuchawki, głośnik, samochód, TV lub telefon). Android nie mówi, czym jest urządzenie Bluetooth, więc Prism kieruje się jego nazwą. TalkBack nadal odczytuje nazwę.</string>
     <string name="output_as_keywords">urządzenie wyjściowe ikona nazwa Bluetooth słuchawki głośnik samochód</string>
+    <string name="home_video_cards">Teledyski na ekranie głównym</string>
+    <string name="video_cards_wide">Szerokie</string>
+    <string name="video_cards_square">Kwadratowe</string>
+    <string name="home_video_cards_info">Szerokie pokazują obraz teledysku w całości. Kwadratowe przycinają go do środka, więc zajmuje tyle miejsca co utwór.</string>
+    <string name="home_video_cards_keywords">miniatury prostokąt kwadrat karty wideo okładki główny</string>
 </resources>

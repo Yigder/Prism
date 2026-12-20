@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">আইকন</string>
     <string name="output_as_info">প্লেয়ারের নিচে: যেখানে গান বাজছে তার নাম, বা শুধু তার একটি ছোট আইকন (হেডফোন, স্পিকার, গাড়ি, TV বা ফোন)। কোনো Bluetooth ডিভাইস আসলে কী তা Android বলে না, তাই Prism তার নাম দেখে ঠিক করে। TalkBack তবুও নামটি পড়ে।</string>
     <string name="output_as_keywords">আউটপুট ডিভাইস আইকন নাম Bluetooth ইয়ারবাড হেডফোন স্পিকার গাড়ি</string>
+    <string name="home_video_cards">হোমে মিউজিক ভিডিও</string>
+    <string name="video_cards_wide">চওড়া</string>
+    <string name="video_cards_square">বর্গাকার</string>
+    <string name="home_video_cards_info">চওড়ায় মিউজিক ভিডিওর ছবি যেমন আছে তেমনই দেখায়। বর্গাকারে মাঝের অংশ কেটে নেওয়া হয়, তাই এটি একটি গানের সমান জায়গা নেয়।</string>
+    <string name="home_video_cards_keywords">থাম্বনেইল আয়তক্ষেত্র বর্গাকার কার্ড ভিডিও কভার হোম</string>
 </resources>

@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Εικονίδιο</string>
     <string name="output_as_info">Κάτω από το πρόγραμμα αναπαραγωγής: το όνομα της συσκευής όπου παίζει η μουσική ή μόνο ένα μικρό εικονίδιό της (ακουστικά, ηχείο, αυτοκίνητο, TV ή τηλέφωνο). Το Android δεν λέει τι είναι μια συσκευή Bluetooth, οπότε το Prism βασίζεται στο όνομά της. Το TalkBack διαβάζει ακόμα το όνομα.</string>
     <string name="output_as_keywords">συσκευή εξόδου εικονίδιο όνομα Bluetooth ακουστικά ηχείο αυτοκίνητο</string>
+    <string name="home_video_cards">Μουσικά βίντεο στην Αρχική</string>
+    <string name="video_cards_wide">Πλατιές</string>
+    <string name="video_cards_square">Τετράγωνες</string>
+    <string name="home_video_cards_info">Οι πλατιές δείχνουν την εικόνα του μουσικού βίντεο όπως είναι. Οι τετράγωνες κρατούν το κέντρο της, ώστε να πιάνει όσο χώρο πιάνει ένα τραγούδι.</string>
+    <string name="home_video_cards_keywords">μικρογραφίες ορθογώνιο τετράγωνο κάρτες βίντεο εξώφυλλα αρχική</string>
 </resources>

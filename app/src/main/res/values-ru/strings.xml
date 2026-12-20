@@ -6475,4 +6475,9 @@
     <string name="output_as_icon">Значок</string>
     <string name="output_as_info">Под плеером: название устройства, на котором играет музыка, или только маленький значок (наушники, колонка, машина, телевизор или телефон). Android не сообщает, что за устройство Bluetooth, поэтому Prism судит по названию. TalkBack по-прежнему читает название.</string>
     <string name="output_as_keywords">устройство вывода значок название Bluetooth наушники колонка машина</string>
+    <string name="home_video_cards">Клипы на Главной</string>
+    <string name="video_cards_wide">Широкие</string>
+    <string name="video_cards_square">Квадратные</string>
+    <string name="home_video_cards_info">Широкие показывают картинку клипа как есть. Квадратные обрезают её до середины, и она занимает столько же места, сколько песня.</string>
+    <string name="home_video_cards_keywords">миниатюры прямоугольник квадрат карточки видео обложки главная</string>
 </resources>

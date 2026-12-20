@@ -6475,4 +6475,9 @@
     <string name="output_as_icon">Ikona</string>
     <string name="output_as_info">Pod přehrávačem: název zařízení, na kterém hudba hraje, nebo jen jeho malá ikona (sluchátka, reproduktor, auto, TV nebo telefon). Android neříká, co je zařízení Bluetooth zač, takže se Prism řídí jeho názvem. TalkBack název čte dál.</string>
     <string name="output_as_keywords">výstupní zařízení ikona název Bluetooth sluchátka reproduktor auto</string>
+    <string name="home_video_cards">Hudební videa na Domů</string>
+    <string name="video_cards_wide">Široké</string>
+    <string name="video_cards_square">Čtvercové</string>
+    <string name="home_video_cards_info">Široké ukazuje obrázek hudebního videa tak, jak je. Čtvercové ho ořízne na střed, takže zabere stejné místo jako skladba.</string>
+    <string name="home_video_cards_keywords">náhledy obdélník čtverec karty video obaly domů</string>
 </resources>

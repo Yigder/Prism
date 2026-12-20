@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Icon</string>
     <string name="output_as_info">Sa ilalim ng player: ang pangalan ng pinagpapatugtugan ng musika, o maliit na icon lang para rito (headphones, speaker, kotse, TV o phone). Hindi sinasabi ng Android kung ano ang isang Bluetooth device, kaya sa pangalan nito bumabatay ang Prism. Binabasa pa rin ng TalkBack ang pangalan.</string>
     <string name="output_as_keywords">output device icon pangalan Bluetooth earbuds headphones speaker kotse</string>
+    <string name="home_video_cards">Mga music video sa Home</string>
+    <string name="video_cards_wide">Malapad</string>
+    <string name="video_cards_square">Parisukat</string>
+    <string name="home_video_cards_info">Sa Malapad, buo ang larawan ng music video. Sa Parisukat, ang gitna lang ang kinukuha, kaya kasinlaki ito ng isang kanta.</string>
+    <string name="home_video_cards_keywords">thumbnail parihaba parisukat card video cover home</string>
 </resources>

@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Simge</string>
     <string name="output_as_info">Oynatıcının altında: müziğin çaldığı cihazın adı ya da yalnızca küçük bir simgesi (kulaklık, hoparlör, araba, TV veya telefon). Android bir Bluetooth cihazının ne olduğunu söylemez, bu yüzden Prism adına bakar. TalkBack adı okumaya devam eder.</string>
     <string name="output_as_keywords">çıkış cihazı simge ad Bluetooth kulak içi kulaklık hoparlör araba</string>
+    <string name="home_video_cards">Ana Sayfada müzik videoları</string>
+    <string name="video_cards_wide">Geniş</string>
+    <string name="video_cards_square">Kare</string>
+    <string name="home_video_cards_info">Geniş, müzik videosunun resmini olduğu gibi gösterir. Kare, ortasını kırpar; böylece bir şarkı kadar yer kaplar.</string>
+    <string name="home_video_cards_keywords">küçük resimler dikdörtgen kare kartlar video kapaklar ana sayfa</string>
 </resources>

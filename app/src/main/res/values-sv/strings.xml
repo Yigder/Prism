@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Ikon</string>
     <string name="output_as_info">Under spelaren: namnet på det musiken spelas på, eller bara en liten ikon för det (hörlurar, högtalare, bil, TV eller telefon). Android säger inte vad en Bluetooth-enhet är, så Prism går efter namnet. TalkBack läser fortfarande upp namnet.</string>
     <string name="output_as_keywords">uppspelningsenhet ikon namn Bluetooth öronsnäckor hörlurar högtalare bil</string>
+    <string name="home_video_cards">Musikvideor på Hem</string>
+    <string name="video_cards_wide">Breda</string>
+    <string name="video_cards_square">Kvadratiska</string>
+    <string name="home_video_cards_info">Breda visar musikvideons bild som den är. Kvadratiska beskär den till mitten, så att den tar lika stor plats som en låt.</string>
+    <string name="home_video_cards_keywords">miniatyrer rektangel kvadrat kort video omslag hem</string>
 </resources>

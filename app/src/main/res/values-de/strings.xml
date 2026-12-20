@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Symbol</string>
     <string name="output_as_info">Unter dem Player: der Name des Geräts, auf dem die Musik läuft, oder nur ein kleines Symbol dafür (Kopfhörer, Lautsprecher, Auto, TV oder Handy). Android sagt nicht, was ein Bluetooth-Gerät ist, deshalb richtet sich Prism nach seinem Namen. TalkBack liest den Namen weiterhin vor.</string>
     <string name="output_as_keywords">ausgabegerät symbol name Bluetooth ohrhörer kopfhörer lautsprecher auto</string>
+    <string name="home_video_cards">Musikvideos auf der Startseite</string>
+    <string name="video_cards_wide">Breit</string>
+    <string name="video_cards_square">Quadratisch</string>
+    <string name="home_video_cards_info">Breit zeigt das Bild eines Musikvideos, wie es ist. Quadratisch schneidet es auf die Mitte zu, sodass es so viel Platz braucht wie ein Song.</string>
+    <string name="home_video_cards_keywords">vorschaubilder rechteck quadrat karten video cover start</string>
 </resources>

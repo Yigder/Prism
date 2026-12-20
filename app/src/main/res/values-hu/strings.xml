@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Ikon</string>
     <string name="output_as_info">A lejátszó alatt: annak az eszköznek a neve, amelyen a zene szól, vagy csak egy kis ikonja (fejhallgató, hangszóró, autó, TV vagy telefon). Az Android nem mondja meg, mi egy Bluetooth-eszköz, ezért a Prism a neve alapján dönt. A TalkBack továbbra is felolvassa a nevet.</string>
     <string name="output_as_keywords">kimeneti eszköz ikon név Bluetooth fülhallgató fejhallgató hangszóró autó</string>
+    <string name="home_video_cards">Zenei videók a Kezdőlapon</string>
+    <string name="video_cards_wide">Széles</string>
+    <string name="video_cards_square">Négyzetes</string>
+    <string name="home_video_cards_info">A széles a zenei videó képét úgy mutatja, ahogy van. A négyzetes a közepére vágja, így annyi helyet foglal, mint egy dal.</string>
+    <string name="home_video_cards_keywords">bélyegképek téglalap négyzet kártyák videó borítók kezdőlap</string>
 </resources>

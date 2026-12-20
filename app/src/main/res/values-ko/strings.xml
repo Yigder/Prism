@@ -6202,4 +6202,9 @@
     <string name="output_as_icon">아이콘</string>
     <string name="output_as_info">플레이어 아래에 음악이 재생되는 기기의 이름을 보여주거나, 작은 아이콘(헤드폰, 스피커, 차, TV, 휴대전화)만 보여줘요. Android는 Bluetooth 기기의 종류를 알려주지 않아서 Prism은 이름으로 판단해요. TalkBack은 계속 이름을 읽어요.</string>
     <string name="output_as_keywords">출력 기기 아이콘 이름 Bluetooth 이어버드 헤드폰 스피커 차</string>
+    <string name="home_video_cards">홈의 뮤직비디오</string>
+    <string name="video_cards_wide">가로형</string>
+    <string name="video_cards_square">정사각형</string>
+    <string name="home_video_cards_info">가로형은 뮤직비디오 이미지를 그대로 보여줘요. 정사각형은 가운데만 잘라서 노래와 같은 크기가 돼요.</string>
+    <string name="home_video_cards_keywords">썸네일 직사각형 정사각형 카드 동영상 커버 홈</string>
 </resources>

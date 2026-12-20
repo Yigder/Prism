@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">نماد</string>
     <string name="output_as_info">زیر پخش‌کننده: نام دستگاهی که موسیقی روی آن پخش می‌شود، یا فقط نماد کوچک آن (هدفون، بلندگو، خودرو، تلویزیون یا گوشی). Android نمی‌گوید یک دستگاه Bluetooth چیست، پس Prism از روی نامش تشخیص می‌دهد. TalkBack همچنان نام را می‌خواند.</string>
     <string name="output_as_keywords">دستگاه خروجی نماد نام Bluetooth ایرباد هدفون بلندگو خودرو</string>
+    <string name="home_video_cards">موزیک‌ویدیوها در صفحهٔ اصلی</string>
+    <string name="video_cards_wide">پهن</string>
+    <string name="video_cards_square">مربع</string>
+    <string name="home_video_cards_info">حالت پهن تصویر موزیک‌ویدیو را همان‌طور که هست نشان می‌دهد. حالت مربع وسط آن را برش می‌دهد تا به اندازهٔ یک ترانه جا بگیرد.</string>
+    <string name="home_video_cards_keywords">تصویر بندانگشتی مستطیل مربع کارت ویدیو کاور صفحه اصلی</string>
 </resources>

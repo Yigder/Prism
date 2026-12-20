@@ -6202,4 +6202,9 @@
     <string name="output_as_icon">ไอคอน</string>
     <string name="output_as_info">ใต้เครื่องเล่น: ชื่ออุปกรณ์ที่กำลังเล่นเพลง หรือเฉพาะไอคอนเล็กๆ ของอุปกรณ์นั้น (หูฟัง ลำโพง รถ ทีวี หรือโทรศัพท์) Android ไม่บอกว่าอุปกรณ์ Bluetooth เป็นอะไร Prism จึงดูจากชื่อ TalkBack ยังอ่านชื่อเหมือนเดิม</string>
     <string name="output_as_keywords">อุปกรณ์เอาต์พุต ไอคอน ชื่อ Bluetooth หูฟัง ลำโพง รถ</string>
+    <string name="home_video_cards">มิวสิกวิดีโอในหน้าแรก</string>
+    <string name="video_cards_wide">แบบกว้าง</string>
+    <string name="video_cards_square">สี่เหลี่ยมจัตุรัส</string>
+    <string name="home_video_cards_info">แบบกว้างแสดงภาพของมิวสิกวิดีโอตามเดิม สี่เหลี่ยมจัตุรัสจะตัดเอาตรงกลาง จึงใช้พื้นที่เท่ากับเพลง</string>
+    <string name="home_video_cards_keywords">ภาพขนาดย่อ สี่เหลี่ยมผืนผ้า จัตุรัส การ์ด วิดีโอ ปก หน้าแรก</string>
 </resources>

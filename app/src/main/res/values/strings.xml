@@ -6371,4 +6371,9 @@
     <string name="output_as_icon">Icon</string>
     <string name="output_as_info">Under the player: the name of what the music plays on, or only a small icon for it (headphones, speaker, car, TV or phone). Android doesn\'t say what a Bluetooth device is, so Prism goes by its name. TalkBack still reads the name.</string>
     <string name="output_as_keywords">output device icon name Bluetooth earbuds headphones speaker car</string>
+    <string name="home_video_cards">Music videos on Home</string>
+    <string name="video_cards_wide">Wide</string>
+    <string name="video_cards_square">Square</string>
+    <string name="home_video_cards_info">Wide shows a music video\'s picture as it comes. Square crops it to its middle, so it takes the same room as a song.</string>
+    <string name="home_video_cards_keywords">thumbnails rectangle square cards video covers home</string>
 </resources>

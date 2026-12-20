@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">आइकन</string>
     <string name="output_as_info">प्लेयर के नीचे: जिस पर संगीत बज रहा है उसका नाम, या सिर्फ़ उसका एक छोटा आइकन (हेडफ़ोन, स्पीकर, कार, TV या फ़ोन)। Android नहीं बताता कि कोई Bluetooth डिवाइस क्या है, इसलिए Prism उसके नाम से तय करता है। TalkBack नाम फिर भी पढ़ता है।</string>
     <string name="output_as_keywords">आउटपुट डिवाइस आइकन नाम Bluetooth ईयरबड हेडफ़ोन स्पीकर कार</string>
+    <string name="home_video_cards">होम पर म्यूज़िक वीडियो</string>
+    <string name="video_cards_wide">चौड़े</string>
+    <string name="video_cards_square">चौकोर</string>
+    <string name="home_video_cards_info">चौड़े में म्यूज़िक वीडियो की तस्वीर जैसी है वैसी दिखती है। चौकोर में बीच का हिस्सा काटा जाता है, इसलिए यह एक गाने जितनी जगह लेता है।</string>
+    <string name="home_video_cards_keywords">थंबनेल आयत चौकोर कार्ड वीडियो कवर होम</string>
 </resources>

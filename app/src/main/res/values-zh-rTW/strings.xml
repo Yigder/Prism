@@ -6202,4 +6202,9 @@
     <string name="output_as_icon">圖示</string>
     <string name="output_as_info">播放器下方：顯示正在播放音樂的裝置名稱，或只顯示一個小圖示（耳機、喇叭、汽車、電視或手機）。Android 不會說明藍牙裝置是什麼，因此 Prism 依名稱判斷。TalkBack 仍會讀出名稱。</string>
     <string name="output_as_keywords">輸出裝置 圖示 名稱 藍牙 耳塞 耳機 喇叭 汽車</string>
+    <string name="home_video_cards">首頁上的音樂影片</string>
+    <string name="video_cards_wide">寬版</string>
+    <string name="video_cards_square">方形</string>
+    <string name="home_video_cards_info">寬版照原樣顯示音樂影片的畫面。方形則裁切中間部分，佔用與歌曲相同的空間。</string>
+    <string name="home_video_cards_keywords">縮圖 長方形 正方形 卡片 影片 封面 首頁</string>
 </resources>

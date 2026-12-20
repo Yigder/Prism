@@ -6293,4 +6293,9 @@
     <string name="output_as_icon">Pictogram</string>
     <string name="output_as_info">Onder de speler: de naam van waar de muziek op speelt, of alleen een klein pictogram ervan (koptelefoon, speaker, auto, tv of telefoon). Android zegt niet wat een Bluetooth-apparaat is, dus Prism gaat op de naam af. TalkBack leest de naam nog steeds voor.</string>
     <string name="output_as_keywords">uitvoerapparaat pictogram naam Bluetooth oordopjes koptelefoon speaker auto</string>
+    <string name="home_video_cards">Muziekvideo\'s op Home</string>
+    <string name="video_cards_wide">Breed</string>
+    <string name="video_cards_square">Vierkant</string>
+    <string name="home_video_cards_info">Breed toont het beeld van een muziekvideo zoals het is. Vierkant snijdt het bij tot het midden, zodat het evenveel ruimte inneemt als een nummer.</string>
+    <string name="home_video_cards_keywords">miniaturen rechthoek vierkant kaarten video covers home</string>
 </resources>
