@@ -155,6 +155,9 @@ class DesktopPlayer(
     private var error: String? = null
     /** [PlayerState.playKey]: one more for each new listen. */
     private var playKey = 0L
+    /** [PlayerState.queueKey] and [PlayerState.pickKey]. */
+    private var queueKey = 0L
+    private var pickKey = 0L
 
     /** The next song, opened ahead: joined gaplessly on the deck playing, or with [blend], crossfaded in from the other deck. */
     private class Prepared(val uid: Long, val key: Long, val blend: EndPlan? = null) { var track: Track? = null; var failed = false }
@@ -360,6 +363,7 @@ class DesktopPlayer(
         val i = queue.nextIndex(auto = false) ?: return@post
         val from = queue.current
         queue.moveTo(i)
+        pickKey++
         failuresInARow = 0
         startSkipped(from)
     }
@@ -368,7 +372,7 @@ class DesktopPlayer(
         val pos = positionNowLocked()
         val before = queue.previousIndex()
         if (pos > restartAfterMs || before == null) seekLocked(0)
-        else { val from = queue.current; queue.moveTo(before); failuresInARow = 0; startSkipped(from) }
+        else { val from = queue.current; queue.moveTo(before); pickKey++; failuresInARow = 0; startSkipped(from) }
     }
 
     /**
@@ -662,9 +666,13 @@ class DesktopPlayer(
     /** Opens the sound device again (a "sound output" button; the watch does it by itself when the device goes). */
     fun reopenOutput() { engine.dropOutput(); post { if (playWhenReady) engine.play() } }
 
-    override fun upcoming(n: Int): List<Song> {
+    override fun upcoming(n: Int): List<Song> = readAhead(n) { queue.entries[it].song }
+
+    override fun ahead(n: Int): List<Int> = readAhead(n) { it }
+
+    private fun <T> readAhead(n: Int, of: (Int) -> T): List<T> {
         if (n <= 0) return emptyList()
-        val read = { queue.ahead().take(n).map { queue.entries[it].song } }
+        val read = { queue.ahead().take(n).map(of) }
         return if (Thread.currentThread().name == "prism-player") read() else runCatching { callOnPlayer(read) }.getOrDefault(emptyList())
     }
 
@@ -811,6 +819,7 @@ class DesktopPlayer(
         val wasPlaying = playWhenReady
         queue.skipTo(index, tapSkips = pr.queueTapSkips, playedNewShuffle = pr.playedTap == PlayedTap.NEW_SHUFFLE,
             carryQueued = pr.addToQueue == AddToQueue.NEXT_IN_ORDER)
+        pickKey++
         failuresInARow = 0
         // A click on a song plays it: blended in only while music plays (from a pause it just starts).
         if (wasPlaying) startSkipped(from) else startCurrent(0, play = true)
@@ -846,6 +855,7 @@ class DesktopPlayer(
         smartLookedAt = -1
         failuresInARow = 0
         queue.set(songs, start, shuffled)
+        queueKey++
         if (note != null) error = note
         if (queue.current == null) stopAll() else startCurrent(startMs, play = true)
     }
@@ -1667,6 +1677,8 @@ class DesktopPlayer(
             error = error,
             format = format,
             playKey = playKey,
+            queueKey = queueKey,
+            pickKey = pickKey,
             skipping = failing != null,
             remaining = queue.remaining(),
             order = if (queue.shuffle) queue.playOrder() else emptyList(),

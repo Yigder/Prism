@@ -168,6 +168,7 @@ library_views|String|ALBUMS=LIST: libraryViews={ALBUMS=LIST}
 light_style|String|WHITE: lightStyle=WHITE
 liquid_glass|Boolean|true/false: liquidGlass=true/false
 list_rows|String|ALTERNATING: listRows=ALTERNATING
+live_view|Boolean|true/false: liveView=true/false
 local_sections|String|ADDED_ALBUMS: localSections=[ADDED_ALBUMS]
 local_skip_folders|String|v_local_skip_folders: localSkipFolders=[v_local_skip_folders]
 local_sort|String|v_local_sort: localSort=v_local_sort
@@ -640,6 +641,7 @@ lightStyle=WHITE
 lighter=true
 liquidGlass=true
 listRows=ALTERNATING
+liveView=true
 localSections=[ADDED_ALBUMS]
 localSkipFolders=[v_local_skip_folders]
 localSort=v_local_sort
@@ -1076,6 +1078,7 @@ library_views=s:ALBUMS=LIST
 light_style=s:WHITE
 liquid_glass=b:true
 list_rows=s:ALTERNATING
+live_view=b:true
 local_sections=s:ADDED_ALBUMS
 local_skip_folders=s:v_local_skip_folders
 local_sort=s:v_local_sort

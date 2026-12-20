@@ -15,7 +15,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.Closeable
@@ -89,17 +92,33 @@ object DesktopSyncLink {
     /**
      * Plugs this computer's sync ([sync]'s runner) into [node]: its requests go out over the link, the phone's come in to
      * it, every session starting with the account check, this computer's account being the sign-in's (its data sync id
-     * only); the engine forgets a pairing as it goes. The transport.
+     * only); the engine forgets a pairing as it goes. [live] answers the live view's requests. The transport.
      */
-    fun plug(sync: DesktopSync, node: SyncNode, signIn: desktop.signin.SignInController, scope: CoroutineScope): com.prism.music.sync.link.SyncLinkTransport {
-        val store = signIn.store
-        val gate = com.prism.music.sync.link.SyncAccountGate(
+    fun plug(
+        sync: DesktopSync, node: SyncNode, signIn: desktop.signin.SignInController, scope: CoroutineScope,
+        live: com.prism.music.sync.live.LiveLink? = null,
+    ): com.prism.music.sync.link.SyncLinkTransport {
+        seedAtPairing(node, signIn)
+        return com.prism.music.sync.link.SyncLinkTransport.plug(sync.runner, node, gate(signIn), signIn.syncPairings, scope, live = live) { System.err.println(it) }
+    }
+
+    private fun gate(signIn: desktop.signin.SignInController) = signIn.store.let { store ->
+        com.prism.music.sync.link.SyncAccountGate(
             { com.prism.music.sync.control.SyncAccount.identity(store.current() != null, store.current()?.dataSyncId) },
             signIn.syncPairings,
         )
-        seedAtPairing(node, signIn)
-        return com.prism.music.sync.link.SyncLinkTransport.plug(sync.runner, node, gate, signIn.syncPairings, scope) { System.err.println(it) }
     }
+
+    /** "Playing on your other device" on this computer (1.9.1), over [node]; [shown]: one of Prism's windows is showing. */
+    fun live(
+        node: SyncNode, signIn: desktop.signin.SignInController, player: desktop.player.PlayerController,
+        handoff: com.prism.music.connect.HandoffLocal, settings: com.prism.music.data.prefs.SettingsRepository,
+        shown: kotlinx.coroutines.flow.Flow<Boolean>, scope: CoroutineScope,
+    ) = com.prism.music.sync.live.LiveLink(
+        node, gate(signIn), signIn.syncPairings, handoff, DesktopLive(player, handoff, scope),
+        on = settings.flow.map { it.behavior.liveView }.stateIn(scope, SharingStarted.Eagerly, settings.current.behavior.liveView),
+        shown = shown, scope = scope, computers = false,
+    ).also { it.start() }
 
     /**
      * A sync pairing's first address, from the pairing itself: the QR carries this computer's sync port (`sp`), and a

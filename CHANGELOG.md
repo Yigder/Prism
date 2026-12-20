@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
+- **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over.
 - **Offline mode:** one switch that keeps Prism off the internet. Your downloads and the files on your phone play as always, and casting and sync at home keep working. Off by default.
 - **Download quality:** downloads can have a quality of their own, apart from streaming.
 - **Output as an icon:** under the player, a small icon can stand in for the name of what the music plays on (#846).
@@ -15,7 +16,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### Fixes
 
 - **Swipe feed (preview):** tapping Not for me no longer closes Prism, the songs follow your likes, your plays and your own playlists in turn, and the first card shows sooner (#878).
-- **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. Playback diagnostics now say what the network brought, by kind (#845).
+- **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. At Low, the next songs are fetched once instead of twice. Playback diagnostics now say what the network brought, by kind (#845).
 - **Library search** finds a title that writes letters as digits, like SON6FORMYD3ATH (#835).
 - **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
 - **Playlist genres** are worked out once and kept while Prism runs, until the playlist's songs change (#823).

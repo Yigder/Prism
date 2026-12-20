@@ -400,6 +400,7 @@ Car	car_lyrics_translation	C		Translation in car
 Speakers, TVs & browser	web_remote	A		Browser remote	Connect and casting
 Speakers, TVs & browser	handoff_available	A		Others can move playback here	Connect and casting
 Speakers, TVs & browser	sync_look_settings	A		Keep look and settings the same on synced devices	Phone/desktop sync (plan-sync.md D3)
+Speakers, TVs & browser	live_view	A		Playing on your other device	1.9.1 (I379): what a synced device plays, with its controls
 Accounts & sharing	discord_presence	B		Discord status	Through the Discord app on this computer (local pipe), no Discord sign-in
 Accounts & sharing	share_youtube_links	A		Share youtube.com links	
 Accounts & sharing	playlist_mirror	A		Keep Prism's playlists in the YouTube account	Sync 1b: the same switch and mirrors (PrismPlaylistMirror)
