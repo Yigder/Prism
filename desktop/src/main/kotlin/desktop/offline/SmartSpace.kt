@@ -8,7 +8,7 @@ import kotlin.math.roundToInt
 /** Smart Downloads' space for its settings rows: the phone's sizes and wording of them. */
 object SmartSpace {
     /** The phone's SMART_DOWNLOAD_SIZES, in GB. */
-    val SIZES = listOf(0.25f, 0.5f, 1f, 2f, 3f, 5f, 7.5f, 10f, 15f, 20f, 30f, 50f)
+    val SIZES get() = com.prism.music.data.prefs.SettingLimits.SMART_DOWNLOAD_SIZES
 
     /** The phone's formatGb. */
     fun format(gb: Float): String = when {

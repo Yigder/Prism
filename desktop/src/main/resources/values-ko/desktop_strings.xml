@@ -470,6 +470,9 @@
     <string name="d_sync_waiting">휴대전화를 기다리는 중입니다. 곧 동기화되지 않으면 QR 코드를 다시 스캔하세요.</string>
     <string name="d_sync_mark_failed">%1$s에 로그인했지만 동기화 페어링을 저장하지 못했습니다. QR 코드를 다시 스캔하세요.</string>
     <string name="d_sync_firewall">Windows에서 Prism이 네트워크를 사용해도 되는지 물을 수 있습니다. 허용을 선택하세요. 집 Wi-Fi는 Windows 설정에서 개인 네트워크로 지정해야 합니다.</string>
+    <string name="d_once_lastfm">Last.fm이 여기에 %1$s(으)로 연결됨, 보낸 기기: %2$s</string>
+    <string name="d_once_settings">%1$s에서 복사한 설정: %2$d</string>
+    <string name="d_once_spotify">%1$s에서 Spotify를 사용해요. 여기서도 Spotify에 로그인할까요?</string>
     <string name="d_override_offline_mode_info">모든 인터넷 요청을 막아 이 컴퓨터에 이미 저장된 음악, 가사, 커버만 사용합니다. 홈 네트워크의 캐스트, 동기화, 함께 듣기는 계속 작동합니다.</string>
     <string name="d_live_view_info">동기화용으로 페어링한 기기에서 음악이 재생되는 동안 이곳의 플레이어 바에 그 곡이 표시돼요. 여기서 조작하거나 \'여기서 재생\'을 클릭해 이 컴퓨터에서 이어 들을 수 있어요. 두 기기가 같은 Wi-Fi에 있고 Prism이 열려 있을 때 작동하며, 양쪽 모두에서 켜야 해요. 꺼져 있으면 아무것도 전송되지 않아요.</string>
 </resources>

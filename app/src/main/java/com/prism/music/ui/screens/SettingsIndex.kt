@@ -83,16 +83,32 @@ object SettingsIndex {
 
     /**
      * Settings matching [query]: every word typed has to turn up in the title, group, page (or an old page's name) or
-     * keywords. Titles that start with the query come first, then titles that contain it, then pages found by another
-     * name, then the rest.
+     * keywords. The best title comes first ([rank]), then pages found by another name, then the rest, a whole word before
+     * a piece of one: "ai" is "Skip AI songs" before everything with "main" in it.
      */
     fun search(query: String): List<SettingEntry> {
         val q = SearchRank.norm(query)
         if (q.isBlank()) return emptyList()
         val words = q.split(' ')
         return prepared.filter { p -> words.all { it in p.hay } }
-            .sortedBy { p -> when { p.title.startsWith(q) -> 0; q in p.title -> 1; p.entry.isPage -> 2; else -> 3 } }
+            .sortedBy { p -> rank(p, q, words) }
             .map { it.entry }
+    }
+
+    private fun rank(p: Prepared, q: String, words: List<String>): Int {
+        val title = " ${p.title} "
+        return when {
+            p.title == q -> 0
+            " $q " in title -> if (p.title.startsWith(q)) 1 else 2
+            " $q" in title -> if (p.title.startsWith(q)) 3 else 4
+            words.all { " $it" in title } -> 5
+            // Letters inside a title's word say something only when there are enough of them.
+            q.length > 2 && q in p.title -> 6
+            p.entry.isPage -> 7
+            words.all { " $it " in " ${p.hay} " } -> 8
+            words.all { " $it" in " ${p.hay}" } -> 9
+            else -> 10
+        }
     }
 
     /** An entry's words as [search] compares them, read once: it runs while composing, for every letter typed (#355). */

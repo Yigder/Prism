@@ -601,9 +601,11 @@ fun main(args: Array<String>) {
             // The community Looks gallery (B15): its index is downloaded from GitHub only when it's opened, kept in <data>\gallery (a
             // cache, apart from the Looks folder, whose .json files are all preference files).
             val lookGallery = remember { com.prism.music.data.looks.LookGallery(net.http, File(dataDir, "gallery"), { settingsRepo.lookKinds }) }
+            // What a paired phone hands over once, on the listener's yes there: Last.fm, Spotify's sign-in, the rest of the settings.
+            val once = remember(services, spotify) { desktop.sync.OnceHere(services.lastFm, spotify, settingsRepo) }
             // Sync with the phone on the home network (plan-sync.md, Part 2): the shared kinds on this computer's stores,
             // whenever Prism runs. Nothing goes anywhere until a phone is paired (the QR sign-in) and the transport is in.
-            remember(ownLibrary, songExtras, lookStore, signIn, connect) {
+            remember(ownLibrary, songExtras, lookStore, signIn, connect, once) {
                 desktop.sync.DesktopSync(
                     dataDir,
                     desktop.sync.DesktopSync.Parts.of(dataDir, ownLibrary.playlists, settingsRepo, database, { songExtras.bestParts }, { lookStore }, { lyricTools.userLyrics }),
@@ -622,7 +624,7 @@ fun main(args: Array<String>) {
                         // "Playing on your other device" shares sync's link: before the link answers anyone.
                         val live = desktop.sync.DesktopSyncLink.live(node, signIn, player, connect.handoff, settingsRepo, connect.shown, appScope)
                         connect.live.value = live
-                        desktop.sync.DesktopSyncLink.plug(s, node, signIn, appScope, live)
+                        desktop.sync.DesktopSyncLink.plug(s, node, signIn, appScope, live, once)
                     }
                     s.start()
                 }
@@ -809,6 +811,7 @@ fun main(args: Array<String>) {
                             desktop.ui.connect.ConnectOverlays(connect)
                             // Phone/desktop sync: "Bringing your Prism…" after a phone paired, never in the way.
                             desktop.ui.sync.SyncStatusOverlay(signIn.sync)
+                            desktop.ui.sync.OnceOverlay(once) { navigator.navigate(Route.Settings(desktop.ui.settings.SettingsPage.ACCOUNTS_SHARING.key)) }
                             // desktop/sound (B21): Mix it yourself's editor, where the player keeps transitions.
                             val mixItYourself = remember(player) { desktop.ui.mix.MixItYourself.of(player, settingsRepo) }
                             CompositionLocalProvider(

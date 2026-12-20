@@ -34,6 +34,14 @@ class ShareLinksTest {
         assertNull(ShareLinks.findIn(null))
     }
 
+    /** A link can name any number of videos: the first 500 are taken, each once. */
+    @Test
+    fun aVeryLongWatchVideosLinkIsCutShort() {
+        val ids = List(2_000) { "v$it" }
+        assertEquals(ids.take(500), ShareLinks.watchVideoIds(listOf("watch_videos"), ids.joinToString(",")))
+        assertEquals(listOf("a", "b"), ShareLinks.watchVideoIds(listOf("watch_videos"), "a, b,,a"))
+    }
+
     @Test
     fun temporaryQueueAndPlaylistWatchLinksKeepTheirQueue() {
         assertEquals(

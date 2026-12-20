@@ -280,7 +280,11 @@ class DiscordPresence(
         stop()
         if (!enabled) return
         val token = token()
-        if (token.isNullOrBlank()) return
+        if (token.isNullOrBlank()) {
+            // A sealed sign-in that doesn't open (its key is gone): said, or the switch is on and nothing ever shows. It's kept.
+            if (signedIn) { AudioDiagnostics.log("discord", "the sign-in kept doesn't open"); _state.value = State.SIGNED_OUT }
+            return
+        }
         _state.value = State.CONNECTING
         AudioDiagnostics.log("discord", "connecting (try ${failures + 1} of $MAX_TRIES)")
         val req = Request.Builder().url(gatewayUrl).build()
