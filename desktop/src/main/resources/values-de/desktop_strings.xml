@@ -471,4 +471,5 @@
     <string name="d_sync_waiting">Warte auf das Handy. Wenn es nicht bald synchronisiert, scanne den QR-Code noch mal.</string>
     <string name="d_sync_mark_failed">Auf %1$s angemeldet, aber die Kopplung zum Synchronisieren konnte nicht gespeichert werden. Scanne seinen QR-Code noch mal.</string>
     <string name="d_sync_firewall">Windows fragt eventuell, ob Prism dein Netzwerk nutzen darf. Wähle Zulassen. Dein WLAN zu Hause sollte in den Windows-Einstellungen auf Privates Netzwerk stehen.</string>
+    <string name="d_override_offline_mode_info">Stoppt alle Internetanfragen, sodass Prism nur Musik, Liedtexte und Cover nutzt, die bereits auf diesem Computer sind. Casting, Sync und Gemeinsam hören im Heimnetz funktionieren weiter.</string>
 </resources>

@@ -470,4 +470,5 @@
     <string name="d_sync_waiting">スマートフォンを待っています。すぐに同期されない場合は、QR コードをもう一度スキャンしてください。</string>
     <string name="d_sync_mark_failed">%1$s にログインしましたが、同期のペアリングを保存できませんでした。その QR コードをもう一度スキャンしてください。</string>
     <string name="d_sync_firewall">Prism がネットワークを使ってよいか Windows から確認されることがあります。「許可する」を選んでください。自宅の Wi-Fi は Windows の設定で「プライベート ネットワーク」にしておいてください。</string>
+    <string name="d_override_offline_mode_info">インターネット通信をすべて止め、このコンピューターにある曲・歌詞・カバーだけを使います。自宅ネットワーク上のキャスト、同期、一緒に聴くはそのまま使えます。</string>
 </resources>
