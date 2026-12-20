@@ -590,6 +590,8 @@ class LiveLinkTest {
     /** Unpaired here while the other one's watch is held here: what plays next isn't told. */
     @Test fun aDeviceForgottenMeanwhileHearsNothingMore() = runBlocking {
         val phone = phone(shown = false); val pc = computer(shown = false)
+        // (Another pairing, so that the computer goes on listening.)
+        pc.pairings.apply { pair("phone-2", "cd".repeat(32)); mark(Marked("phone-2", "Tablet")) }
         pc.start(songs("a"))
         raw(phone) { c ->
             val seq = c.say("""{"op":"watch"}""").seq
