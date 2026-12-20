@@ -176,6 +176,8 @@ fun main(args: Array<String>) {
     com.prism.music.playback.AudioDiagnostics.init(File(dataDir, "diagnostics"))
     // :core's words and logs (desktop.core): set before anything resolves a stream or reads a label.
     desktop.core.DesktopCore.install()
+    // Windows' proxy for every connection (#867), before the first client is built.
+    desktop.net.WindowsProxy.install()
     var bringToFront: (() -> Unit)? = null
     // desktop/finish-m9 (B49): launch arguments and single-instance handoff arguments.
     val incomingArgs = kotlinx.coroutines.flow.MutableSharedFlow<List<String>>(replay = 4, extraBufferCapacity = 16)
