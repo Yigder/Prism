@@ -110,10 +110,13 @@ class DesktopLiveTest {
         until("asked") { p.queues == 1 }
         delay(200)
         assertFalse("the same song, but not a new listen of it", r.isCompleted)
-        p.state.value = PlayerState(queue = mine, index = 1, playing = true, playKey = 8)
+        p.state.value = PlayerState(queue = songs(3), index = 2, playing = true, playKey = 8)
         delay(200)
-        assertFalse("a new listen, but not of this queue", r.isCompleted)
-        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, playKey = 9)
+        assertFalse("the song before ended by itself, and the next one is in both queues", r.isCompleted)
+        p.state.value = PlayerState(queue = mine, index = 1, playing = true, playKey = 9, queueKey = 1)
+        delay(200)
+        assertFalse("a new queue, but not this one", r.isCompleted)
+        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, playKey = 10, queueKey = 2)
         assertNull(r.await())
     }
 
@@ -123,17 +126,57 @@ class DesktopLiveTest {
         val p = ByHand(PlayerState())
         val r = scope.async { live(p, startMs = 300).takeOver(s, "Pixel") }
         until("asked") { p.queues == 1 }
-        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, buffering = true, playKey = 1)
+        p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, buffering = true, playKey = 1, queueKey = 1)
         assertEquals("", r.await())
         assertFalse(p.state.value.playing)
         val q = ByHand(PlayerState())
         val t = scope.async { live(q, startMs = 300).takeOver(s, "Pixel") }
         until("asked") { q.queues == 1 }
-        q.state.value = PlayerState(queue = listOf(Song("picked-0001", "Picked")), index = 0, playing = true, playKey = 2)
+        q.state.value = PlayerState(queue = listOf(Song("picked-0001", "Picked")), index = 0, playing = true, playKey = 2, queueKey = 1)
         assertEquals("", t.await())
         assertTrue(q.state.value.playing)
         for (bad in listOf(s.copy(index = 3), s.copy(index = -1), s.copy(songs = emptyList()))) assertEquals("", live(q).takeOver(bad, "Pixel"))
         assertEquals("never asked for", 1, q.queues)
+    }
+
+    /** A song of this queue that the listener picks while it's waited for plays on at the end of the wait, loaded or not; one skipped to by itself doesn't. */
+    @Test fun aSongPickedInItMeanwhilePlaysOn() = runBlocking {
+        val s = HandoffSnapshot(songs(3), 1, 5_000, playing = true)
+        for (picked in listOf(true, false)) {
+            val p = ByHand(PlayerState())
+            val r = scope.async { live(p, startMs = 300).takeOver(s, "Pixel") }
+            until("asked") { p.queues == 1 }
+            p.state.value = PlayerState(queue = songs(3), index = 1, playing = true, buffering = true, playKey = 1, queueKey = 1)
+            p.state.value = p.state.value.copy(index = 2, playKey = 2, pickKey = if (picked) 1 else 0)
+            assertEquals("", r.await())
+            assertEquals(picked, p.state.value.playing)
+        }
+        // It never took over (every song of it filtered out, say): what played here before plays on.
+        val p = ByHand(PlayerState(queue = songs(3), index = 0, playing = true))
+        assertEquals("", live(p, startMs = 100).takeOver(s, "Pixel"))
+        assertTrue(p.state.value.playing)
+    }
+
+    /** The real player's counts: a queue as it takes over (after the fade-out, when there's one), a pick only for the listener's own. */
+    @Test fun theRealPlayerTellsQueuesAndPicksApart() = runBlocking {
+        val sound = TestMedia.chirpWebm()
+        val list = songs(4)
+        val p = DesktopPlayer(PlayerTest.FileOpener(list.associate { it.id to sound }), NullOutput(paced = true), initialVolume = 0f, watch = false).also { closing += it }
+        fun keys() = p.state.value.let { it.queueKey to it.pickKey }
+        p.playQueue(list, 0)
+        until("playing") { p.state.value.playing && !p.state.value.buffering }
+        assertEquals(1L to 0L, keys())
+        p.next(); until("next") { p.state.value.index == 1 }
+        p.skipTo(3); until("picked") { p.state.value.index == 3 }
+        p.previous(); until("previous") { p.state.value.index == 2 }
+        assertEquals(1L to 3L, keys())
+        until("heard") { !p.state.value.buffering }
+        p.seekTo((p.state.value.durationMs - 300).coerceAtLeast(0))
+        until("the next by itself") { p.state.value.index == 3 }
+        assertEquals("nobody picked it", 1L to 3L, keys())
+        p.playQueue(list, 0)
+        until("again") { p.state.value.index == 0 }
+        assertEquals(2L to 3L, keys())
     }
 
     /** On the real player every queue started is a new listen, also of the very song that plays. */
@@ -179,7 +222,7 @@ class DesktopLiveTest {
         val p = object : PlayerController by FakePlayer() {
             override val state = state
             override fun playQueue(songs: List<Song>, startIndex: Int, startMs: Long) {
-                state.value = PlayerState(queue = songs, index = startIndex, playing = true, buffering = true, positionMs = startMs, playKey = state.value.playKey + 1)
+                state.value = PlayerState(queue = songs, index = startIndex, playing = true, buffering = true, positionMs = startMs, playKey = state.value.playKey + 1, queueKey = state.value.queueKey + 1)
             }
         }
         val s = HandoffSnapshot(songs(3), 1, 5_000, playing = true)

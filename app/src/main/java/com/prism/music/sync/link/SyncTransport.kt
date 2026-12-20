@@ -331,7 +331,8 @@ class SyncServer(
     @Synchronized fun stop() {
         runCatching { server?.close() }
         server = null
-        live.toList().forEach { runCatching { it.close() } }
+        // (As it is, not toList(): that fails when the only one left ends at this moment.)
+        for (s in live) runCatching { s.close() }
     }
 
     private fun acceptLoop(ss: ServerSocket) {

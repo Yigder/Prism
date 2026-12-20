@@ -67,18 +67,20 @@ class DesktopLive(
     override suspend fun setVolume(level: Int) = player.setVolume(level / 100f)
 
     /**
-     * The player starts in its own time: here only once a new listen of this queue's is heard. (Every queue started is a
-     * new [PlayerState.playKey], also of the song playing already; the song from before ending meanwhile is one too, so it
-     * has to be one of these songs.) Not heard in time, it's stopped; what the listener picked here since plays on.
+     * The player starts in its own time: here only once this queue has taken over ([PlayerState.queueKey]: the one before
+     * may fade out first, and move on to a song that's in this one too) and is heard. Not heard in time, it's stopped; what
+     * the listener picked here since, in this queue or another, plays on.
      */
     override suspend fun takeOver(s: HandoffSnapshot, from: String): String? {
         if (s.index !in s.songs.indices) return ""
-        val before = player.state.value.playKey
+        val before = player.state.value
         val ids = s.songs.mapTo(HashSet()) { it.id }
-        fun ours(p: PlayerState) = p.playKey != before && p.current?.id in ids
+        fun ours(p: PlayerState) = p.queueKey != before.queueKey && p.current?.id in ids
         handoff.takeOver(s, from)?.let { return it }
         if (withTimeoutOrNull(startMs) { player.state.first { ours(it) && it.playing && !it.buffering && !it.skipping } } != null) return null
-        if (player.state.value.let { it.playKey == before || ours(it) }) player.pause()
+        val p = player.state.value
+        // (It never took over, all its songs filtered out, say: what played here before plays on.)
+        if (if (ours(p)) p.pickKey == before.pickKey else p.queueKey == before.queueKey && !before.playing) player.pause()
         return ""
     }
 

@@ -8,8 +8,19 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.PrismApp
+import com.prism.music.connect.HLink
+import com.prism.music.connect.HMsg
+import com.prism.music.connect.HandoffExpect
 import com.prism.music.connect.HandoffLocal
+import com.prism.music.connect.HandoffPeer
+import com.prism.music.connect.HandoffRequest
+import com.prism.music.connect.HandoffResult
 import com.prism.music.connect.HandoffSnapshot
+import com.prism.music.connect.LinkKeys
+import com.prism.music.connect.Renderer
+import com.prism.music.connect.RendererKind
+import com.prism.music.connect.TvCast
+import com.prism.music.connect.TvWhere
 import com.prism.music.data.model.Song
 import com.prism.music.playback.HistoryShuffleOrder
 import com.prism.music.playback.PlaybackServices
@@ -34,8 +45,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Proxy
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 
 /**
  * The phone behind the live view (1.9.1): [PhoneLive] and, through it, the real take-over
@@ -247,6 +262,104 @@ class PhoneLiveTest {
         assertTrue(done.get() != "heard")
         assertTrue(player.playWhenReady)
         assertEquals(songs(2, "a")[0].id, player.currentMediaItem?.mediaId)
+    }
+
+    // ------------------------------------------------------------ The older handoff, through the same take-over
+
+    private val key = LinkKeys.hex(LinkKeys.nonce() + LinkKeys.nonce())
+
+    /** The other device, playing [queue]. */
+    private inner class Tablet(var queue: HandoffSnapshot?) : HandoffLocal {
+        override val name = "Tablet"
+        override val device = "tablet-1"
+        @Volatile var aside = 0
+        override fun secretFor(device: String) = key
+        override fun savePairing(device: String, name: String, secret: String) = Unit
+        override fun forget(device: String) = Unit
+        override fun showCode(code: String?, from: String) = Unit
+        override fun snapshot() = queue
+        override fun takeOver(s: HandoffSnapshot, from: String): String? = null
+        override fun stepAside() { aside++ }
+    }
+
+    /** This phone's own handoff, paired with it. */
+    private val mine = object : HandoffLocal by c.handoff {
+        override val device = "phone-1"
+        override fun secretFor(device: String) = key
+        override fun kindOf(device: String): String? = null
+    }
+
+    /** [caller] asks [receiver] for [what], over a real link. */
+    private fun ask(caller: HandoffLocal, receiver: HandoffLocal, what: HandoffRequest) = CompletableFuture.supplyAsync {
+        ServerSocket(0, 5, InetAddress.getLoopbackAddress()).use { server ->
+            val t = thread { runCatching { server.accept().use { s -> HLink(s).use { HandoffPeer(receiver).serve(it) } } } }
+            HLink(Socket(InetAddress.getLoopbackAddress(), server.localPort)).use { HandoffPeer(caller).request(it, what, HandoffExpect()) { null } }.also { t.join(5_000) }
+        }
+    }
+    private fun <T> CompletableFuture<T>.done(): T { until("answered") { isDone }; return get() }
+
+    /** Moved here from a tablet, and brought here from it: the tablet stops only once its song is heard here. */
+    @Test fun aMoveOrABringIsDoneOnceHeardHere() {
+        val list = songs(3, "b")
+        for (move in listOf(true, false)) for (heard in listOf(true, false)) {
+            val what = "move $move, heard $heard"
+            val tablet = Tablet(snapshot(list, 1))
+            c.player.playQueue(songs(3, "a"), 0, playlist)
+            player.playWhenReady = true
+            loaded()
+            val r = if (move) ask(tablet, mine, HandoffRequest.Move) else ask(mine, tablet, HandoffRequest.Pull)
+            until("$what: taken in") { player.currentMediaItem?.mediaId == list[1].id }
+            if (heard) {
+                run(200); Thread.sleep(100)
+                assertFalse("$what: not before it's heard", r.isDone)
+                assertEquals(what, 0, tablet.aside)
+                loaded()
+            }
+            val got = r.done()
+            assertTrue("$what: $got", if (heard) got is HandoffResult.Done else got is HandoffResult.Failed)
+            assertEquals(what, if (heard) 1 else 0, tablet.aside)
+            assertEquals("$what: given up, it won't start later", heard, player.playWhenReady)
+        }
+    }
+
+    /**
+     * Casting to a Prism TV, whose sound it is: this phone's muted player may load on while the TV plays the song already.
+     * That's heard; the TV still on the song from before isn't.
+     */
+    @Test fun whileATvPlaysItsSoundCounts() {
+        val list = songs(3, "b"); val before = songs(3, "a")
+        c.player.playQueue(before, 0, playlist)
+        player.playWhenReady = true
+        loaded()
+        val main = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+        ServerSocket(0, 5, InetAddress.getLoopbackAddress()).use { server ->
+            val phoneLink = HLink(Socket(InetAddress.getLoopbackAddress(), server.localPort))
+            val tvLink = HLink(server.accept()).also { l -> thread(isDaemon = true) { runCatching { while (l.read() != null) Unit } } }
+            val tv = TvCast(
+                c, Renderer("prism:tv", "Living room TV", "Prism", "", "prism://127.0.0.1:1", null, kind = RendererKind.PRISM_TV),
+                phoneLink, main, { player }, lost = {}, changed = {},
+            ).also { it.took(TvCast.build(player, 1, 0)) }
+            fun says(id: String, ms: Long) { tv.onMessage(HMsg.Where(TvWhere(id, ms, true, false, 200_000, 50, seq = 1_000))); loaded(false) }
+            try {
+                c.cast.playAlongForTest(tv)
+                says(before[0].id, 30_000)
+                val tablet = Tablet(snapshot(list, 1))
+                val r = ask(tablet, mine, HandoffRequest.Move)
+                until("taken in") { player.currentMediaItem?.mediaId == list[1].id }
+                says(before[0].id, 30_200)
+                run(200); Thread.sleep(100)
+                assertFalse("the TV is still on the song from before", r.isDone)
+                says(list[1].id, 5_000)
+                assertFalse("loading here", player.isPlaying)
+                val got = r.done()
+                assertTrue("$got", got is HandoffResult.Done)
+                assertEquals(1, tablet.aside)
+                assertTrue(player.playWhenReady)
+            } finally {
+                c.cast.disconnect(keepPlaying = true)
+                main.cancel(); phoneLink.close(); tvLink.close()
+            }
+        }
     }
 
     @Test fun aPlaceOutsideTheQueueIsRefused() {
