@@ -226,10 +226,7 @@ class MediaTree(private val c: AppContainer) {
 
     /** I262 (#791): the artist's Top songs shelf's "See all" playlist, up to 200 songs; none when it has none or can't load. */
     private suspend fun fullTopSongs(page: com.prism.music.data.model.ArtistPage): List<Song> {
-        val shelf = page.shelves.firstOrNull { s ->
-            s.items.isNotEmpty() && s.items.all { it is SongItem && !it.song.isVideo } && s.title.lowercase().contains("song")
-        }
-        val id = shelf?.moreBrowseId?.takeIf { it.startsWith("VL") } ?: return emptyList()
+        val id = topSongsBrowseId(page) ?: return emptyList()
         return runCatching { c.ytm.playlistAll(id, 200).songs }.getOrDefault(emptyList())
     }
 
@@ -668,6 +665,18 @@ val CAR_ROOT_FOLDERS: List<String> = listOf(MediaTree.HOME, MediaTree.MADE_FOR_Y
  */
 fun rootFolderIds(chosen: String): List<String> =
     chosen.split(',').map { it.trim() }.filter { it in CAR_ROOT_FOLDERS }.distinct().ifEmpty { CAR_ROOT_FOLDERS }
+
+/**
+ * I262 (#791, #872): the `VL…` "See all" playlist id of an artist page's top-songs shelf, matched by its non-video
+ * song items rather than an English title so non-English YouTube Music pages (e.g. Italian "Brani") load the full list.
+ */
+internal fun topSongsBrowseId(page: com.prism.music.data.model.ArtistPage): String? =
+    page.shelves.filter { s ->
+        s.items.isNotEmpty() &&
+            s.items.all { it is SongItem && !it.song.isVideo } &&
+            s.moreBrowseId?.startsWith("VL") == true
+    // The one called songs where the page is in English, should there be another list of songs before it.
+    }.let { l -> l.firstOrNull { it.title.contains("song", ignoreCase = true) } ?: l.firstOrNull() }?.moreBrowseId
 
 /** A playlist's browse folder id; mixes and stations keep their seed song and params for [MediaTree]'s "mix:" folders. */
 private fun mixOrPlaylistId(item: PlaylistItem): String =

@@ -13,8 +13,10 @@ import com.prism.music.data.model.CollectionPage
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -150,7 +152,7 @@ class YouTubeMusicSource(
         val direct = runCatching { ytm.playlist(cleanId) }
         val page = direct.getOrNull()
         if (page != null && (page.songs.isNotEmpty() || !cleanId.startsWith("RD"))) {
-            return page
+            return loadPlaylistContinuations(page)
         }
         if (cleanId.startsWith("RD")) {
             val next = runCatching { ytm.next(videoId = null, playlistId = cleanId) }.getOrNull()
@@ -167,6 +169,67 @@ class YouTubeMusicSource(
             }
         }
         return direct.getOrThrow()
+    }
+
+    /**
+     * I408 (Reddit 1yomn67): InnerTube returns playlists in ~100-song pages. Follow continuation tokens so long
+     * playlists load all their songs (and slot ids for owned-playlist edits), stopping on repeated tokens, repeated
+     * empty/duplicate pages, or the safety caps.
+     */
+    private suspend fun loadPlaylistContinuations(first: CollectionPage): CollectionPage {
+        var token = first.continuation ?: return first
+        val songs = first.songs.distinctBy { it.id }.toMutableList()
+        val seenIds = songs.mapTo(HashSet()) { it.id }
+        val setVideoIds = first.setVideoIds.toMutableMap()
+        val seenTokens = HashSet<String>()
+        var emptyPages = 0
+        var pagesLoaded = 0
+
+        while (
+            seenTokens.add(token) &&
+            songs.size < MAX_PLAYLIST_SONGS &&
+            pagesLoaded < MAX_PLAYLIST_PAGES
+        ) {
+            var chunk: YouTubeMusic.PlaylistChunk? = null
+            for (attempt in 0 until 2) {
+                try {
+                    chunk = ytm.playlistPage(token)
+                    break
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    if (attempt == 0) delay(CONTINUATION_RETRY_DELAY_MS)
+                }
+            }
+            if (chunk == null) break
+            pagesLoaded++
+
+            val fresh = chunk.songs.filter { seenIds.add(it.id) }
+            if (fresh.isEmpty()) {
+                if (chunk.next == null || ++emptyPages >= MAX_EMPTY_CONTINUATION_PAGES) break
+            } else {
+                emptyPages = 0
+                val remaining = MAX_PLAYLIST_SONGS - songs.size
+                songs += if (fresh.size <= remaining) fresh else fresh.take(remaining)
+            }
+            if (chunk.setVideoIds.isNotEmpty()) {
+                chunk.setVideoIds.forEach { (vid, slot) -> setVideoIds.putIfAbsent(vid, slot) }
+            }
+            token = chunk.next ?: break
+        }
+
+        return first.copy(
+            songs = songs,
+            continuation = null,
+            setVideoIds = setVideoIds,
+        )
+    }
+
+    private companion object {
+        const val MAX_PLAYLIST_SONGS = 5_000
+        const val MAX_PLAYLIST_PAGES = 100
+        const val MAX_EMPTY_CONTINUATION_PAGES = 3
+        const val CONTINUATION_RETRY_DELAY_MS = 400L
     }
 
     override suspend fun library(): LibraryData = coroutineScope {

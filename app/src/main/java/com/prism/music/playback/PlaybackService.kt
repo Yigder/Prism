@@ -681,6 +681,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** After [index] in the queue, as Player's own Next counts (repeat one moves on as if off): is there a song? */
     internal fun hasNextAfter(index: Int): Boolean = hasNextAfter(player.currentTimeline, index, player.repeatMode, player.shuffleModeEnabled)
 
+    /** #864: the sleep timer's "End of song" went on or off: the crossfade engine looks at once ([MixEngine.wake]). */
+    internal fun songEndChanged() { if (::mix.isInitialized) mix.wake() }
+
     internal fun blendSeek(to: (positionMs: Long, durationMs: Long) -> Long): Boolean =
         ::skipFade.isInitialized && skipFade.seekChosen(to)
 
