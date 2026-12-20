@@ -350,7 +350,9 @@ fun PlayerPartsPreview(s: com.prism.music.data.prefs.AppSettings, modifier: Modi
                 Spot(PlayerPart.OUTPUT) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(5.dp).clip(CircleShape).background(light))
-                        Text("  " + tr(R.string.this_phone) + "  ", color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1)
+                        // #846: as the player shows it, the name or only an icon.
+                        if (s.view.outputIcon) Icon(PrismIcons.Phone, tr(R.string.this_phone), Modifier.padding(horizontal = 6.dp).size(11.dp), tint = Color.White.copy(alpha = 0.6f))
+                        else Text("  " + tr(R.string.this_phone) + "  ", color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1)
                         Icon(PrismIcons.Cast, null, Modifier.size(10.dp), tint = Color.White.copy(alpha = 0.6f))
                     }
                 }

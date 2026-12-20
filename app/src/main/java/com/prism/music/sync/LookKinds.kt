@@ -3,6 +3,7 @@ package com.prism.music.sync
 import com.prism.music.data.looks.LookStore
 import com.prism.music.data.HistoryPause
 import com.prism.music.data.prefs.BackupValue
+import com.prism.music.data.prefs.DownloadQuality
 import com.prism.music.data.prefs.EqSettings
 import com.prism.music.data.prefs.LIBRARY_VIEW_TABS
 import com.prism.music.data.prefs.LibraryTile
@@ -77,9 +78,12 @@ object LookKinds {
     /** The class A settings kept on each device (see [SYNCED]). */
     val PER_DEVICE: Set<String> = setOf(
         "performance_mode", "app_volume", "audio_diagnostics", "eq", "offline_gb", "sing_cache_mb", "smart_downloads", "download_likes",
+        "offline_mode", "download_quality",
         "web_remote", "handoff_available", "queue_locked", "lossless_local", "own_lossy_files", "history_paused_until",
         // The switch itself: each device's own choice.
         "sync_look_settings",
+        // So is the live view (1.9.1).
+        "live_view",
         // How the library is laid out and sorted is each device's (orchestrator's decision 6, 14 Dec).
         "library_view", "library_views", "library_subtitles", "library_start_tab", "library_tiles", "library_playlists_first",
         "library_hidden_tabs", "library_folders_last",
@@ -164,14 +168,14 @@ object OnceSettings {
     /** What may go: name → the kind of its value ([BackupValue]), so a value of another kind is never put in place. */
     val SENT: Map<String, String> = mapOf(
         "performance_mode" to "b", "audio_diagnostics" to "b", "eq" to "s", "offline_gb" to "f", "sing_cache_mb" to "i",
-        "smart_downloads" to "b", "download_likes" to "b", "lossless_local" to "b", "own_lossy_files" to "b",
+        "smart_downloads" to "b", "download_likes" to "b", "download_quality" to "s", "lossless_local" to "b", "own_lossy_files" to "b",
         "history_paused_until" to "l", "library_view" to "s", "library_views" to "s", "library_subtitles" to "b",
         "library_start_tab" to "s", "library_tiles" to "s", "library_playlists_first" to "b", "library_hidden_tabs" to "s",
         "library_folders_last" to "b",
     )
 
-    /** What never goes: each device's own choice to sync or be reachable, its queue, and its volume (a jump mid-song). */
-    val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume")
+    /** What never goes: each device's own choice to sync, be reachable or be offline, its queue, and its volume (a jump mid-song). */
+    val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view")
 
     /** A value's longest text: all of [SENT] at it stay well under a message's size ([com.prism.music.sync.once.OnceWire.MAX]). */
     private const val LONGEST = 2_000
@@ -190,6 +194,7 @@ object OnceSettings {
             until == HistoryPause.FOREVER || until in 0..HistoryPause.Choice.entries.filter { it != HistoryPause.Choice.UNTIL_ON }.maxOf { HistoryPause.until(it, now) }
         }
         "eq" -> runCatching { json.decodeFromString(EqSettings.serializer(), text) }.getOrNull()?.let(::playable) == true
+        "download_quality" -> DownloadQuality.entries.any { it.name == text }
         "library_view" -> isView(text)
         "library_views" -> words(text, '|') { part -> LIBRARY_VIEW_TABS.any { part.startsWith("$it=") } && isView(part.substringAfter('=')) }
         "library_start_tab" -> text in SettingLimits.LIBRARY_TABS || text == SettingLimits.LIBRARY_START_LAST

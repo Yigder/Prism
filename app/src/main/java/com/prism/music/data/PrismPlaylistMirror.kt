@@ -85,7 +85,7 @@ class PrismPlaylistMirror(
         lib.addDeleteListener { engine.deleted(it) }
         scope.launch { lib.lists.drop(1).debounce(EDIT_WAIT_MS).collect { run(changedOnly = true) } }
         scope.launch {
-            settings.flow.map { (it.library.mirror && it.isLoggedIn) to accountKey(it) }.distinctUntilChanged().collect { (on, _) ->
+            settings.flow.map { (it.library.mirror && it.isLoggedIn && !it.behavior.offlineMode) to accountKey(it) }.distinctUntilChanged().collect { (on, _) ->
                 if (on) run(changedOnly = false)
             }
         }
@@ -94,11 +94,12 @@ class PrismPlaylistMirror(
     /** The account was just read: edits made to the mirrors elsewhere come in (at most every [FULL_GAP_MS]). */
     fun accountRead() {
         val s = settings.current
-        if (!s.library.mirror || !s.isLoggedIn || now() - lastFull < FULL_GAP_MS) return
+        if (!s.library.mirror || !s.isLoggedIn || s.behavior.offlineMode || OfflineMode.active || now() - lastFull < FULL_GAP_MS) return
         scope.launch { run(changedOnly = false) }
     }
 
     private suspend fun run(changedOnly: Boolean) {
+        if (settings.current.behavior.offlineMode || OfflineMode.active) return
         if (!changedOnly) lastFull = now()
         val r = runCatching { kotlinx.coroutines.withContext(Dispatchers.IO) { engine.sync(changedOnly) } }.getOrNull() ?: return
         if (r.skipped) return

@@ -227,6 +227,9 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * Android (15 and later) won't let an app in the background start playing: its request for the speaker is ignored.
      * So music only moves here while Prism is open here, or already playing (it has the speaker then); otherwise the
      * other device is told so and keeps playing, rather than going quiet with nothing playing here either.
+     *
+     * Done (null) once the music asked for is heard, whatever played here before; anything else means it won't start here
+     * later on either.
      */
     override fun takeOver(s: HandoffSnapshot, from: String): String? {
         val canPlay = runBlocking(Dispatchers.Main) { onScreen() || c.player.isPlaying.value }
@@ -234,17 +237,23 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             Log.i(TAG, "turned down a move from $from: not on screen or playing here")
             return tr(R.string.open_prism_on_first_android_only, name)
         }
-        runBlocking(Dispatchers.Main) {
+        val asked = runBlocking(Dispatchers.Main) {
             c.player.takeOver(s.songs, s.index, s.positionMs, s.playing, s.order.takeIf { s.shuffle }, s.repeat, s.title.ifBlank { tr(R.string.from, from) })
         }
         if (s.playing) {
             // Started for real (the speaker can still be refused): only then does the other device stop.
-            val started = runBlocking { withTimeoutOrNull(START_WAIT_MS) { while (!c.player.isPlaying.value) delay(100); true } } == true
+            val started = asked != null && runBlocking(Dispatchers.Main) {
+                withTimeoutOrNull(startWaitMs) { while (!asked.heard() && !asked.overtaken) delay(100) }
+                !asked.giveUp()
+            }
             if (!started) return tr(R.string.couldn_t_start_playing_open_prism, name)
         }
         _events.tryEmit(tr(R.string.playing_here_from, from))
         return null
     }
+
+    /** Tests make it shorter. */
+    internal var startWaitMs = START_WAIT_MS
 
     private fun onScreen(): Boolean {
         val info = android.app.ActivityManager.RunningAppProcessInfo()

@@ -68,6 +68,10 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/sync/link/SyncTransport.kt",
             "com/prism/music/sync/link/SyncNode.kt",
             "com/prism/music/sync/link/SyncRounds.kt",
+            // The live view ("playing on your other device", 1.9.1): the phone's own, over that link (desktop.sync.DesktopLive).
+            "com/prism/music/sync/live/LiveRemote.kt",
+            "com/prism/music/sync/live/LiveWire.kt",
+            "com/prism/music/sync/live/LiveLink.kt",
             "com/prism/music/playback/together/Protocol.kt",
             // Made for you and radio: the phone's own mixing, as it is (desktop.foryou drives it from this computer's plays).
             "com/prism/music/data/foryou/MixMaker.kt",
@@ -354,6 +358,9 @@ val copySharedTests by tasks.registering(Sync::class) {
             "com/prism/music/RewindPartsTest.kt",
             "com/prism/music/FinishLyricTest.kt",
             "com/prism/music/ReplayGridsTest.kt",
+            // The live view's two sides over the real link (1.9.1), as the phone runs them.
+            "com/prism/music/sync/live/LiveLinkTest.kt",
+            "com/prism/music/sync/live/LiveWireTest.kt",
             // desktop/sound: the phone's own tests of the shared Mix maths (Automix's moves, transitions' lengths, the scan's
             // tempo, key, energy and shape, DJ mode's order), run on the desktop's copy. (SkipFadeRulesTest and TransitionFxTest
             // need the phone's SkipFade and Media3 itself: they stay on the phone.)

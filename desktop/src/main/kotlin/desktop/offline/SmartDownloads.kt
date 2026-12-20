@@ -191,7 +191,8 @@ class DesktopSmartDownloads(
         }
         val ranked = scored.values.sortedByDescending { it.second }.map { it.first }
 
-        val sizeOf = { song: Song -> downloads.bytesOf(song.id) ?: SmartPlan.estimatedSongBytes(song.durationSec, s.audioQuality) }
+        val quality = s.behavior.downloadQuality.effective(s.audioQuality)
+        val sizeOf = { song: Song -> downloads.bytesOf(song.id) ?: SmartPlan.estimatedSongBytes(song.durationSec, quality) }
         val free = downloads.folder.let { (it.takeIf(File::exists) ?: it.parentFile ?: it).usableSpace } - 1_073_741_824L
         val budget = SmartPlan.budget(s.offlineGb, free, downloads.smartBytes())
         val canAdd = force || t - prefs.getLong(LAST_ADDED, 0) > 10 * 3_600_000L

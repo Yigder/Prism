@@ -473,4 +473,6 @@
     <string name="d_once_lastfm">ここではLast.fmに%1$sとして接続中（%2$sから）</string>
     <string name="d_once_settings">%1$sからコピーした設定: %2$d</string>
     <string name="d_once_spotify">%1$sはSpotifyを使っています。ここでもSpotifyにログインしますか？</string>
+    <string name="d_override_offline_mode_info">インターネット通信をすべて止め、このコンピューターにある曲・歌詞・カバーだけを使います。自宅ネットワーク上のキャスト、同期、一緒に聴くはそのまま使えます。</string>
+    <string name="d_live_view_info">同期用にペアリングしたデバイスで音楽を再生している間、このパソコンのプレーヤーバーにその曲が表示されます。ここから操作したり、「ここで再生」をクリックしてこのパソコンで続きを聴いたりできます。両方のデバイスが同じ Wi-Fi にあり、Prism を開いているときに使えます。両方でオンにしてください。オフの間は何も送信されません。</string>
 </resources>

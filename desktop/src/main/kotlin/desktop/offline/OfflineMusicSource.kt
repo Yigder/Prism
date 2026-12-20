@@ -37,9 +37,13 @@ class OfflineMusicSource(
     private val failed: (Throwable) -> Unit = {},
     /** Signed out, Liked songs are the likes kept on this computer ([liked]): YouTube has none to give. */
     private val signedIn: () -> Boolean = { true },
+    /** True when the user's Offline mode switch is on. */
+    private val offlineMode: () -> Boolean = { com.prism.music.data.OfflineMode.active },
 ) : MusicSource by inner {
 
-    private fun notHere(): Nothing = throw IOException(tr(R.string.d_offline_not_here))
+    private fun notHere(): Nothing =
+        if (offlineMode()) throw com.prism.music.data.OfflineModeException(com.prism.music.data.OfflineMode.message(true))
+        else throw IOException(tr(R.string.d_offline_not_here))
 
     /** [ask] when online, keeping what it gave; offline or failing, [fallback] (or the failure, or "not here"). */
     private suspend fun <T> orKept(ask: suspend () -> T, keep: (T) -> Unit, fallback: () -> T?): T {

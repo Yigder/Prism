@@ -149,8 +149,11 @@ class SettingsReachTest {
         // 450: sync 1b's switch (playlist_mirror, A) and its one question at pairing (playlist_mirror_offered, X).
         // 451: "Skip AI-made songs" (skip_ai_songs, 1.9.0 I335), D.
         // 452: phone/desktop sync's "Keep look and settings the same" (sync_look_settings, A; plan-sync.md D3).
-        // 454: Offline mode and Download quality (offline_mode, download_quality, 1.9.1 N3 and N4), D until Windows has them.
-        assertEquals("rows in the map", 454, map.size)
+        // 454: Offline mode and Download quality (offline_mode, download_quality, 1.9.1 N3 and N4), A on Windows.
+        // 457: three GitHub asks (output_icon, home_square_videos: D; canvas_moves_warm: C; 1.9.1).
+        // 458: "playing on your other device" (live_view, 1.9.1 I379), A.
+        // 460: "Genre mixes" and "Songs in a mix" (genre_mixes, long_mixes, 1.9.1 #865 and #577), D until Windows has them.
+        assertEquals("rows in the map", 460, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).
@@ -166,7 +169,9 @@ class SettingsReachTest {
         // 327: "Download liked songs automatically" (download_likes), on as on the phone (owner 2026-12-14).
         // 328: "Keep Prism's playlists in your YouTube account" (playlist_mirror), the phone's switch (sync 1b).
         // 329: phone/desktop sync's "Keep look and settings the same" (sync_look_settings), Speakers, TVs & browser → Sync.
-        assertEquals("A and B settings in the map", 329, reachable.size)
+        // 331: Offline mode and Download quality (offline_mode, download_quality; 1.9.1 N3 and N4), Downloads & data.
+        // 332: the live view's switch (live_view).
+        assertEquals("A and B settings in the map", 332, reachable.size)
         assertTrue("setters read from Settings.kt: ${setters.size}", setters.size > 300)
         // Looks holds no setting of its own (a Look is all of the look settings): the map has no rows for it.
         assertEquals("every page of the map is known", phonePages.keys - "Looks", map.map { it.page }.toSet() - "Not on a page")

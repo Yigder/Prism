@@ -351,6 +351,7 @@ class DesktopImports(
      * sees about what a person searching would send. True when nothing is left to match.
      */
     suspend fun matchSome(until: Long, stopped: () -> Boolean): Boolean = matchLock.withLock { withContext(io) {
+        if (com.prism.music.data.OfflineMode.active) return@withContext false
         val week = now() - WEEK_MS
         val total = db.read { it.imports().toMatchCount(week) }
         var done = 0

@@ -73,13 +73,13 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
     @Test fun theSettingsThatMayBeSentAreExactlyThese() {
         assertEquals(
             setOf(
-                "performance_mode", "audio_diagnostics", "eq", "offline_gb", "sing_cache_mb", "smart_downloads", "download_likes",
+                "performance_mode", "audio_diagnostics", "eq", "offline_gb", "sing_cache_mb", "smart_downloads", "download_likes", "download_quality",
                 "lossless_local", "own_lossy_files", "history_paused_until", "library_view", "library_views", "library_subtitles",
                 "library_start_tab", "library_tiles", "library_playlists_first", "library_hidden_tabs", "library_folders_last",
             ),
             OnceSettings.SENT.keys,
         )
-        assertEquals(setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume"), OnceSettings.KEPT)
+        assertEquals(setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view"), OnceSettings.KEPT)
         assertEquals("every per-device setting is in SENT or in KEPT", LookKinds.PER_DEVICE, OnceSettings.SENT.keys + OnceSettings.KEPT)
         assertTrue((OnceSettings.SENT.keys intersect OnceSettings.KEPT).isEmpty())
         // Nothing that looks like an account, a key, a folder, an address or a device.
@@ -141,6 +141,7 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
                 eq(rest = ""","preampDb":-13"""), eq(rest = ""","bassBoost":1001"""), eq(rest = ""","virtualizer":-1"""), eq(rest = ""","loudnessGainMb":1501"""),
                 eq(rest = ""","preset":"${"x".repeat(41)}""""),
             ),
+            "download_quality" to listOf("s:", "s:ULTRA"),
             "library_view" to listOf("s:", "s:CAROUSEL"),
             "library_views" to listOf("s:PLAYLISTS", "s:PLAYLISTS=CAROUSEL", "s:SONGS=LIST", "s:PLAYLISTS=LIST|PLAYLISTS=GRID"),
             "library_start_tab" to listOf("s:", "s:TAGS", "s:SETTINGS"),
@@ -155,6 +156,7 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
             "offline_gb" to listOf("f:0.25", "f:50.0"), "sing_cache_mb" to listOf("i:256", "i:4096", "i:${Int.MAX_VALUE}"),
             "history_paused_until" to listOf("l:0", "l:${now - hour}", "l:${now + 24 * hour}", "l:${Long.MAX_VALUE}"),
             "eq" to listOf("s:{}", eq(flat.drop(2) + 12f + -12f, ""","preampDb":-12,"bassBoost":1000,"loudnessGainMb":1500,"preset":"Flat"""")),
+            "download_quality" to com.prism.music.data.prefs.DownloadQuality.entries.map { "s:" + it.name },
             "library_view" to listOf("s:GRID", "s:LIST"), "library_views" to listOf("s:", "s:PLAYLISTS=LIST|ALBUMS=GRID|ARTISTS=LIST"),
             "library_start_tab" to listOf("s:PLAYLISTS", "s:DOWNLOADS", "s:LAST"), "library_tiles" to listOf("s:", "s:LIKED,ARTISTS"),
             "library_hidden_tabs" to listOf("s:", "s:DOWNLOADS,SONGS"),
@@ -166,7 +168,7 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
     @Test fun whatTheScreensStoreAllGoesAndIsSmall() = runBlocking {
         val s = container.settings
         s.setEq(com.prism.music.data.prefs.EqSettings(true, "x".repeat(40), List(10) { -11.987654f }, 1000, 1000, 1500, -11.987654f))
-        s.setOfflineGb(50f); s.setSingCacheMb(com.prism.music.data.prefs.SING_ROOM_UNLIMITED)
+        s.setOfflineGb(50f); s.setDownloadQuality(com.prism.music.data.prefs.DownloadQuality.entries.last()); s.setSingCacheMb(com.prism.music.data.prefs.SING_ROOM_UNLIMITED)
         s.setHistoryPausedUntil(com.prism.music.data.HistoryPause.until(com.prism.music.data.HistoryPause.Choice.DAY, System.currentTimeMillis()))
         s.setLibraryView(com.prism.music.data.prefs.LibraryView.LIST)
         for (t in listOf("PLAYLISTS", "ALBUMS", "ARTISTS")) s.setLibraryTabView(t, com.prism.music.data.prefs.LibraryView.GRID)

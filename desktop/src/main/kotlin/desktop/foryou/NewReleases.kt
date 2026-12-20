@@ -77,6 +77,7 @@ class NewReleases(
 
     /** Looks round [artists] when [due] (or [force]d); the number of new releases found. */
     suspend fun refresh(artists: List<Artist>, force: Boolean = false): Int = lock.withLock {
+        if (com.prism.music.data.OfflineMode.active) return@withLock 0
         if (!force && !due()) return@withLock 0
         val at = now()
         var k = kept

@@ -409,6 +409,12 @@ internal fun songRowBarColor(lightPage: Boolean, onSurface: Color): Color = if (
 
 private val STILL_BARS: List<androidx.compose.runtime.State<Float>> = listOf(0.6f, 1f, 0.75f).map { androidx.compose.runtime.mutableFloatStateOf(it) }
 
+/** #804: Home's "Square" choice for music videos; everywhere else they stay wide. */
+val LocalSquareVideoCards = androidx.compose.runtime.compositionLocalOf { false }
+
+/** Whether [item]'s card is a wide one (a music video, unless [square] cards are asked for). */
+internal fun wideCard(item: BrowseItem, square: Boolean): Boolean = !square && item is SongItem && item.song.isVideo
+
 @Composable
 fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Unspecified, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val round = item is ArtistItem
@@ -421,7 +427,7 @@ fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Uns
         when (item) {
             is MoodItem -> MoodTile(item, Modifier.fillMaxWidth().aspectRatio(1.6f), onClick)
             else -> {
-                val video = item is SongItem && item.song.isVideo
+                val video = wideCard(item, LocalSquareVideoCards.current)
                 Artwork(
                     LocalContainer.current.covers.art(item),
                     Modifier.fillMaxWidth().aspectRatio(if (video) 16f / 9f else 1f),
@@ -480,10 +486,11 @@ private fun Color.compositeOverBlack(): Color = Color(red * alpha, green * alpha
 @Composable
 fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWidth: Dp = Dp.Unspecified) {
     val w = if (cardWidth == Dp.Unspecified) com.prism.music.ui.theme.LocalUi.current.cardWidth else cardWidth
+    val square = LocalSquareVideoCards.current
     LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         // Each once: a shelf listing one twice crashed the row ("Key was already used", #346's kind).
         items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->
-            ItemCard(item, width = if (item is SongItem && item.song.isVideo) w * 1.5f else w) { onClick(item) }
+            ItemCard(item, width = if (wideCard(item, square)) w * 1.5f else w) { onClick(item) }
         }
     }
 }

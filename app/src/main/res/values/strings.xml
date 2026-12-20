@@ -2098,6 +2098,15 @@
     <string name="new_release_notifications">New release notifications</string>
     <string name="release_radar_new_music_alerts">release radar new music alerts</string>
     <string name="make_my_mixes_again">Make my mixes again</string>
+    <string name="mixes_group">Mixes</string>
+    <string name="genre_mixes_title">Genre mixes</string>
+    <string name="genre_mixes_info">How many of your top genres get a mix of their own. A genre without enough songs gets no mix.</string>
+    <string name="genre_mixes_keywords">genre genres mix mixes more top home made for you</string>
+    <string name="mix_songs_title">Songs in a mix</string>
+    <string name="mix_songs_info">With up to 100, a mix is as long as it can be without repeating a song or bringing back ones you just heard, so some are shorter. The change comes as each mix is next made; Make my mixes again remakes your Daily Mixes now.</string>
+    <string name="mix_songs_usual">Usual</string>
+    <string name="mix_songs_100">Up to 100</string>
+    <string name="mix_songs_keywords">mix mixes length longer more songs 100 daily mix size</string>
     <string name="daily_mix_refresh_recommendations">daily mix refresh recommendations</string>
     <string name="playlists_as">Playlists as</string>
     <string name="grid_list_view">grid list view</string>
@@ -6392,4 +6401,28 @@
     <string name="once_old">Update Prism on %1$s to use this.</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
+    <string name="output_as">Show the output as</string>
+    <string name="output_as_icon">Icon</string>
+    <string name="output_as_info">Under the player: the name of what the music plays on, or only a small icon for it (headphones, speaker, car, TV or phone). Android doesn\'t say what a Bluetooth device is, so Prism goes by its name. TalkBack still reads the name.</string>
+    <string name="output_as_keywords">output device icon name Bluetooth earbuds headphones speaker car</string>
+    <string name="home_video_cards">Music videos on Home</string>
+    <string name="video_cards_wide">Wide</string>
+    <string name="video_cards_square">Square</string>
+    <string name="home_video_cards_info">Wide shows a music video\'s picture as it comes. Square crops it to its middle, so it takes the same room as a song.</string>
+    <string name="home_video_cards_keywords">thumbnails rectangle square cards video covers home</string>
+    <string name="canvas_moves_warm">Keep moving when the phone is warm</string>
+    <string name="canvas_moves_warm_info">Off, Canvas and animated covers hold still when the phone gets hot. On, they keep moving, which uses more battery and makes more heat. When Android says the heat is critical, they always hold still.</string>
+    <string name="canvas_moves_warm_keywords">heat hot warm temperature thermal canvas animated cover freeze still</string>
+    <string name="live_view">Show what plays on your other device</string>
+    <string name="live_view_info">While music plays on a device you paired for sync, the mini player here shows that song. You can control it from here, or tap Play here to go on listening on this phone. It works while both devices are on the same Wi-Fi with Prism open, and this has to be on in both. Nothing is sent while it\'s off.</string>
+    <string name="live_view_keywords">playing on other device computer desktop control remote mini player live play here continue</string>
+    <string name="live_playing_too">%1$s is playing too</string>
+    <string name="live_play_here">Play here</string>
+    <string name="live_moving">Bringing the music here</string>
+    <string name="live_up_next">Up next on %1$s</string>
+    <string name="live_nothing_next">Nothing comes after this song</string>
+    <string name="live_no_answer">%1$s isn\'t answering</string>
+    <string name="live_stays">This file is only on %1$s, so it can\'t play here</string>
+    <string name="live_busy">The music is already moving. Try again in a moment.</string>
+    <string name="live_not_now">That isn\'t possible right now</string>
 </resources>

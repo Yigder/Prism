@@ -15,16 +15,9 @@ internal fun libraryMatches(query: String, vararg names: String): Boolean {
     val normed = names.map(::phoneNorm)
     val hay = normed.joinToString(" ")
     if (words.all { it in hay }) return true
-    // Only names with such a digit are read again, so real numbers ("1999", "7 rings", "24K") match as they always did.
-    val spelled = normed.filter { DIGIT_IN_A_WORD.containsMatchIn(it) }.joinToString(" ") { name ->
-        DIGIT_IN_A_WORD.replace(name) { m -> m.value.map { DIGIT_LETTERS[it] ?: it }.joinToString("") }
-    }
+    val spelled = normed.mapNotNull(com.prism.music.data.LibrarySearch::lettered).joinToString(" ")
     return spelled.isNotEmpty() && words.all { it in spelled || it in hay }
 }
-
-/** Digits with a letter on both sides: written for a letter. */
-private val DIGIT_IN_A_WORD = Regex("(?<=\\p{L})[0-9]+(?=\\p{L})")
-private val DIGIT_LETTERS = mapOf('0' to 'o', '1' to 'i', '3' to 'e', '4' to 'a', '5' to 's', '6' to 'g', '7' to 't', '8' to 'b', '9' to 'g')
 
 /** The names of an album's subtitle, without the kind it starts with ("Album • An artist • 2024": searching "album" shouldn't find them all). */
 internal fun albumNames(subtitle: String, single: String): List<String> =

@@ -630,7 +630,7 @@ private fun djBadge(key: com.prism.music.playback.MusicKey?, bpmValue: Double?):
 }
 
 @Composable
-private fun Heading(title: String, modifier: Modifier = Modifier) {
+internal fun Heading(title: String, modifier: Modifier = Modifier) {
     Text(title, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier.fillMaxWidth())
 }
 
@@ -726,7 +726,8 @@ internal fun QueueRow(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             // #328: as the version picked to play in its place, if any.
-            val shown = com.prism.music.data.SongVersions.shownOf(song)
+            // (Not for another device's song, 1.9.1: that one plays as it is there.)
+            val shown = if (com.prism.music.ui.player.live.LocalAwayPlayer.current != null) song else com.prism.music.data.SongVersions.shownOf(song)
             Text(shown.title, style = MaterialTheme.typography.titleMedium, color = if (isCurrent) Color.White else Color.White.copy(alpha = 0.92f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(shown.artistText, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

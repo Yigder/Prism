@@ -623,7 +623,8 @@ class SyncRunner(
             val held = items.values.mapNotNullTo(HashSet(appHeld)) { heldFor(it.reason) }
             // Items held for a reason of their own (the store full, a newer Prism's, too big) say so; the rest are stuck.
             val stuck = engine.quarantined().filter { q -> items.any { (k, h) -> k.kind == q.kind && heldFor(h.reason) == null } }
-            val mass = massHeld.toList()
+            // (Copied in one go, not toList(): a scan for another device may clear it at this moment.)
+            val mass: List<String> = massHeld.toMutableList()
             // A scan held back (half a kind gone at once) stays on screen until "Sync now" settles it.
             if (mass.isNotEmpty()) show(SyncStatus.Failed(null, SyncFailure.MASS, words(SyncFailure.MASS, mass), mass))
             else if (SyncFailure.FULL in held) show(SyncStatus.Failed(null, SyncFailure.FULL, words(SyncFailure.FULL)))

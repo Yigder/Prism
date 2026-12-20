@@ -50,6 +50,9 @@ class SyncSessionContext(val sessionKey: ByteArray) : kotlin.coroutines.Abstract
     companion object Key : kotlin.coroutines.CoroutineContext.Key<SyncSessionContext>
 
     @Volatile var state: Any? = null
+
+    /** Set by the handler: the session ends once this request is answered. */
+    @Volatile var over = false
 }
 
 /**
@@ -285,7 +288,7 @@ class HandshakeLimiter(
 
 /**
  * The answering side: listens ([start]) and serves each connection on a thread of its own ([LinkGate]: a few at a time,
- * at most two from one address). Takes connections only from addresses [admit] allows, and only so many handshakes a
+ * at most four from one address). Takes connections only from addresses [admit] allows, and only so many handshakes a
  * minute from one address ([HandshakeLimiter]); answers only callers that are a sync pairing now ([pairingOf], asked
  * again before every request, so a pairing forgotten mid-session gets no more answers), and hands each request to
  * [handler].
@@ -328,7 +331,8 @@ class SyncServer(
     @Synchronized fun stop() {
         runCatching { server?.close() }
         server = null
-        live.toList().forEach { runCatching { it.close() } }
+        // (As it is, not toList(): that fails when the only one left ends at this moment.)
+        for (s in live) runCatching { s.close() }
     }
 
     private fun acceptLoop(ss: ServerSocket) {
@@ -358,6 +362,7 @@ class SyncServer(
                     if (pairingOf(peer.device) == null) return
                     val (answerType, answer) = answerOf(peer, body, context)
                     runCatching { session.send(answerType, answer) }.getOrNull() ?: return
+                    if (context.over) return
                 }
             }
         } catch (_: Throwable) {
@@ -377,9 +382,12 @@ class SyncServer(
     }
 
     companion object {
-        /** Eight at a time, two from one address: it takes four addresses to fill them. */
-        const val MAX_LINKS = 8
-        const val MAX_LINKS_PER_ADDRESS = 2
+        /**
+         * A device's address needs sync's session, the live view's two (one held open) and, as one of those is opened
+         * afresh, its old one for a moment: four. Sixteen at a time, so that it still takes four addresses to fill them.
+         */
+        const val MAX_LINKS = 16
+        const val MAX_LINKS_PER_ADDRESS = 4
         const val HANDSHAKES_PER_ADDRESS = 20
         const val HANDSHAKES_ALL = 60
     }

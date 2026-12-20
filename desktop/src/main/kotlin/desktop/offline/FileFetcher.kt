@@ -22,14 +22,26 @@ data class RemoteAudio(val url: String, val length: Long, val mime: String, val 
 fun interface SongSource {
     /** [song]'s link; [refusedCode] > 0: the last link got that answer (403, 5xx), so it is forgotten first. */
     fun link(song: Song, refusedCode: Int): RemoteAudio
+
+    /** [forDownload]: true for downloads and Smart Downloads (uses Download quality); false for Load ahead cache. */
+    fun link(song: Song, refusedCode: Int, forDownload: Boolean): RemoteAudio = link(song, refusedCode)
 }
 
 /** Prism's own way (the player's): [StreamResolver] picks the stream; a refusal forgets the link and looks again. */
-class ResolverSongSource(private val resolver: () -> StreamResolver?) : SongSource {
-    override fun link(song: Song, refusedCode: Int): RemoteAudio {
+class ResolverSongSource(
+    private val resolver: () -> StreamResolver?,
+    private val downloadQuality: () -> com.prism.music.data.prefs.DownloadQuality = { com.prism.music.data.prefs.DownloadQuality.SAME_AS_STREAMING },
+    internal val resolveWith: (StreamResolver, String, com.prism.music.data.prefs.AudioQuality?) -> com.prism.music.data.stream.ResolvedStream = { r, id, q ->
+        r.resolve(id, qualityOverride = q)
+    },
+) : SongSource {
+    override fun link(song: Song, refusedCode: Int): RemoteAudio = link(song, refusedCode, forDownload = true)
+
+    override fun link(song: Song, refusedCode: Int, forDownload: Boolean): RemoteAudio {
         val r = resolver() ?: throw IOException("no stream resolver")
         if (refusedCode > 0) r.invalidate(song.id, refused = refusedCode == 403, unavailable = refusedCode in 500..599)
-        val s = r.resolve(song.id)
+        val override = if (forDownload) downloadQuality().audioQuality else null
+        val s = resolveWith(r, song.id, override)
         return RemoteAudio(s.audioUrl, s.contentLength, s.mimeType, s.itag, s.bitrate)
     }
 }
@@ -76,12 +88,13 @@ class FileFetcher(
     fun fetch(
         song: Song, targetFor: (RemoteAudio) -> File, resumeItag: Int, stop: AtomicBoolean, progress: Progress,
         started: (RemoteAudio, File) -> Unit = { _, _ -> },
+        forDownload: Boolean = true,
     ): Done {
-        var audio = source.link(song, 0)
+        var audio = source.link(song, 0, forDownload)
         var itag = resumeItag
         repeat(3) {
             try {
-                return fetchFile(song, audio, targetFor(audio), itag, stop, progress, started)
+                return fetchFile(song, audio, targetFor(audio), itag, stop, progress, started, forDownload)
             } catch (e: FormatChanged) {
                 // Another format is another file: the old part goes, and the new file starts over.
                 partOf(targetFor(audio)).delete()
@@ -97,6 +110,7 @@ class FileFetcher(
     private fun fetchFile(
         song: Song, first: RemoteAudio, target: File, resumeItag: Int, stop: AtomicBoolean, progress: Progress,
         started: (RemoteAudio, File) -> Unit,
+        forDownload: Boolean,
     ): Done {
         target.parentFile?.mkdirs()
         val part = partOf(target)
@@ -145,7 +159,7 @@ class FileFetcher(
                                 refreshes++
                                 // A moment between fresh links, longer each time, so a refusing server isn't hammered.
                                 pause(refreshPauseMs * refreshes)
-                                val fresh = source.link(song, code)
+                                val fresh = source.link(song, code, forDownload)
                                 if (fresh.itag != audio.itag) throw FormatChanged(fresh)
                                 audio = fresh
                                 started(audio, target)

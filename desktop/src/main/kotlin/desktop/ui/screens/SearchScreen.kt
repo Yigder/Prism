@@ -119,7 +119,7 @@ fun SearchScreen(
         uiState = runCatching { searchSource.search(trimmed) }
             .fold(
                 onSuccess = { SearchUiState.Ready(it) },
-                onFailure = { SearchUiState.Error(it.message ?: tr(R.string.d_search_unreachable)) },
+                onFailure = { SearchUiState.Error(desktop.offline.offlineErrorMessage(it, tr(R.string.d_search_unreachable))) },
             )
     }
 

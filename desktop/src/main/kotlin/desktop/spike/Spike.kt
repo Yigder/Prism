@@ -25,7 +25,12 @@ fun main(args: Array<String>) {
     android.util.Log.quiet = System.getenv("PRISM_LOG") == null
     val what = args.firstOrNull() ?: "all"
     val arg = args.drop(1).joinToString(" ").ifBlank { "Daft Punk Get Lucky" }
-    val http = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build()
+    val http = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(com.prism.music.data.OfflineMode.Interceptor())
+        .addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor())
+        .build()
     // Prism's defaults, in a folder of its own (never the app's settings, which a running Prism holds open).
     val settings = desktop.data.DesktopSettings.open(java.nio.file.Files.createTempDirectory("prism-cli").toFile())
     val inner = InnerTube(http, { settings.current })

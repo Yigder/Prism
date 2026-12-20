@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +58,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import desktop.ui.input.ShortcutActions
 import desktop.ui.input.handleDesktopKeyEvent
+import desktop.ui.live.AwayView
+import desktop.ui.live.LiveAlsoLine
+import desktop.ui.live.LiveFullPlayer
+import desktop.ui.live.LiveScreens
 import desktop.ui.lyrics.LyricsLoader
 import desktop.ui.screens.AlbumScreen
 import desktop.ui.screens.ArtistScreen
@@ -164,6 +169,8 @@ fun PrismDesktopShell(
     tourStore: desktop.ui.tour.DesktopTourStore? = null,
     /** Counts external requests to open What's new (e.g. from Settings → Backup & about). */
     whatsNewRequests: Int = 0,
+    /** What the paired phone plays (desktop.ui.live); null with the switch off. */
+    live: LiveScreens? = null,
 ) {
     val playerState by player.state.collectAsState()
     val sleepActions = remember(player) { desktop.ui.player.SleepTimerActions.of(player) }
@@ -184,6 +191,21 @@ fun PrismDesktopShell(
 
     var fullPlayerOpen by remember { mutableStateOf(initialFullPlayerOpen) }
     var fullPlayerTab by remember { mutableStateOf(FullPlayerTab.UP_NEXT) }
+    // The full player open is the phone's (desktop.ui.live), not this computer's own.
+    var fullPlayerTheirs by remember { mutableStateOf(false) }
+    // "Play here" done with the phone's player open: this computer's own takes its place, without flying in.
+    var handedOver by remember { mutableStateOf(false) }
+    val liveNow by rememberUpdatedState(live)
+    /** Opens the full player of what the player bar shows ([theirs]: the phone's). */
+    fun openFullPlayer(tab: FullPlayerTab, theirs: Boolean = liveNow?.bar == true) {
+        fullPlayerTab = tab
+        fullPlayerTheirs = theirs
+        fullPlayerOpen = true
+    }
+    // The phone's song is gone: its player closes.
+    val liveThere = live?.there == true
+    LaunchedEffect(liveThere) { if (!liveThere && fullPlayerTheirs) fullPlayerOpen = false }
+    LaunchedEffect(fullPlayerOpen) { if (!fullPlayerOpen) handedOver = false }
     // desktop/finish-m9: Ambient / desk screen (B50).
     var ambientOpen by remember { mutableStateOf(false) }
     // desktop/finish-m9 (B46): First steps closing card and What's new dialog.
@@ -254,7 +276,7 @@ fun PrismDesktopShell(
                     val song = runCatching { resolveVideo?.invoke(target.videoId) }.getOrNull()
                         ?: Song(id = target.videoId, title = target.videoId)
                     player.playQueue(listOf(song), 0)
-                    fullPlayerOpen = true
+                    openFullPlayer(fullPlayerTab, theirs = false)
                 }
             }
             is desktop.app.LaunchTarget.Playlist -> {
@@ -281,7 +303,7 @@ fun PrismDesktopShell(
             is desktop.app.LaunchTarget.PrismRoute -> {
                 target.replayLink?.let { replay.open(it) }
                 if (target.openPlayer) {
-                    fullPlayerOpen = true
+                    openFullPlayer(fullPlayerTab)
                 } else if (target.route != null) {
                     fullPlayerOpen = false
                     navigator.navigate(target.route)
@@ -386,10 +408,7 @@ fun PrismDesktopShell(
     LaunchedEffect(navigations) { if (navigations > 0) fullPlayerOpen = false }
     // The mini player's lyric line: open the player as the bar's Lyrics button does.
     LaunchedEffect(fullPlayerRequests) {
-        if (fullPlayerRequests > 0) {
-            fullPlayerTab = FullPlayerTab.UP_NEXT
-            fullPlayerOpen = true
-        }
+        if (fullPlayerRequests > 0) openFullPlayer(FullPlayerTab.UP_NEXT)
     }
 
     fun focusSearch() {
@@ -401,15 +420,16 @@ fun PrismDesktopShell(
     }
 
     val shortcutActions = remember(player, navigator, onToggleMiniPlayer) {
+        // This computer's player, unless it has nothing at all to play and the bar shows the phone's (LiveScreens.takesKeys).
+        fun theirs() = liveNow?.takeIf { it.takesKeys }?.away
         ShortcutActions(
-            onTogglePlay = { player.togglePlay() },
-            onNext = { player.next() },
-            onPrevious = { player.previous() },
-            onVolumeDelta = { delta -> player.setVolume((player.state.value.volume + delta).coerceIn(0f, 1f)) },
-            onToggleLyrics = {
-                fullPlayerTab = FullPlayerTab.UP_NEXT
-                fullPlayerOpen = !fullPlayerOpen
+            onTogglePlay = { theirs()?.togglePlay() ?: player.togglePlay() },
+            onNext = { theirs()?.next() ?: player.next() },
+            onPrevious = { theirs()?.previous() ?: player.previous() },
+            onVolumeDelta = { delta ->
+                theirs()?.let { it.setVolume(it.volume + delta) } ?: player.setVolume((player.state.value.volume + delta).coerceIn(0f, 1f))
             },
+            onToggleLyrics = { if (fullPlayerOpen) fullPlayerOpen = false else openFullPlayer(FullPlayerTab.UP_NEXT) },
             onToggleMiniPlayer = onToggleMiniPlayer,
             onFocusSearch = ::focusSearch,
             onBack = {
@@ -501,7 +521,15 @@ fun PrismDesktopShell(
 
         // The page's background (Screen backgrounds) behind the sidebar, the page and the player bar, as the phone's reaches
         // under its rail and bars; they frost it (DesktopScreenBackdrop). The full player draws its own, so none behind it.
-        val playerShown = fullPlayerOpen || playerLeaving
+        val theirs = live?.away
+        val playerShown = (fullPlayerOpen || playerLeaving) && !(fullPlayerTheirs && theirs == null)
+        val theirView = theirs?.let {
+            AwayView(it, live.moving) {
+                // Their player open as the music comes over: this computer's own takes its place.
+                live.playHere { if (fullPlayerTheirs && fullPlayerOpen) { handedOver = true; fullPlayerTheirs = false } }
+            }
+        }
+        val theirLiked = theirs?.song?.id?.let { it in likedIds } == true
         // The song played last (this week), for the Ambient frost when nothing plays yet.
         val lastPlayed by produceState<com.prism.music.data.model.Song?>(null, listening) {
             value = runCatching { listening.plays(System.currentTimeMillis() - 7 * 24 * 3_600_000L).maxByOrNull { it.at }?.song }.getOrNull()
@@ -509,7 +537,12 @@ fun PrismDesktopShell(
         Box(Modifier.weight(1f)) { SharedDrawing(playerState, { player.positionNow() }, { player.seekTo(it) }, lastPlayed) {
         DesktopScreenBackdrop(if (playerShown) null else backdropScreenOf(navigator.current)) {
         Column(Modifier.fillMaxSize()) {
-        if (playerShown) {
+        if (playerShown && fullPlayerTheirs && theirView != null) {
+            LiveFullPlayer(
+                theirView, theirLiked, onToggleLike = { toggleLikeFor(theirView.player.song) }, onClose = { fullPlayerOpen = false },
+                lyricsLoader = lyricsLoader, prefs = playerPrefs, leaving = playerLeaving && !fullPlayerOpen, modifier = Modifier.weight(1f),
+            )
+        } else if (playerShown) {
             FullPlayerView(
                 state = playerState,
                 liked = isCurrentLiked,
@@ -549,6 +582,7 @@ fun PrismDesktopShell(
                 onMessage = { statusMessage = it },
                 onDjMode = { player.setDjMode(it) },
                 onOpenAmbient = { ambientOpen = true },
+                flyIn = !handedOver,
             )
         } else {
             Row(Modifier.weight(1f).fillMaxWidth()) {
@@ -855,61 +889,41 @@ fun PrismDesktopShell(
                         )
                     }
 
-                    val toast = statusMessage
-                    if (toast != null) {
-                        Surface(
-                            shape = PrismDesktopTheme.shapes.pill,
-                            color = colors.chipActiveBg,
-                            contentColor = colors.chipActiveText,
-                            shadowElevation = 6.dp,
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(bottom = 16.dp)
-                                .testTag("library_status_message"),
-                        ) {
-                            Text(
-                                text = toast,
-                                style = MaterialTheme.typography.labelLarge,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            )
-                        }
-                    }
+                    (statusMessage ?: live?.message)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
                 }
             }
         }
 
+            // The phone's song has the bar: so do its buttons.
+            val inBar = theirView?.takeIf { live.bar }
+            val bar = inBar?.player
             if (!playerShown) BottomPlayerBar(
-                state = playerState,
-                liked = isCurrentLiked,
+                state = bar?.state ?: playerState,
+                liked = if (bar != null) theirLiked else isCurrentLiked,
                 lyricsActive = fullPlayerOpen,
                 queueActive = fullPlayerOpen && fullPlayerTab == FullPlayerTab.UP_NEXT,
-                onToggleLike = ::toggleLike,
+                onToggleLike = { if (bar != null) toggleLikeFor(bar.song) else toggleLike() },
                 onToggleShuffle = { player.toggleShuffle() },
-                onPrevious = { player.previous() },
-                onTogglePlay = { player.togglePlay() },
-                onNext = { player.next() },
+                onPrevious = { bar?.previous() ?: player.previous() },
+                onTogglePlay = { bar?.togglePlay() ?: player.togglePlay() },
+                onNext = { bar?.next() ?: player.next() },
                 onCycleRepeat = ::cycleRepeat,
-                onSeek = { player.seekTo(it) },
-                onVolumeChange = { player.setVolume(it) },
-                onToggleMute = ::toggleMute,
-                onOpenLyrics = {
-                    fullPlayerTab = FullPlayerTab.UP_NEXT
-                    fullPlayerOpen = true
-                },
-                onOpenQueue = {
-                    fullPlayerTab = FullPlayerTab.UP_NEXT
-                    fullPlayerOpen = true
-                },
-                onOpenFullPlayer = {
-                    // Player → Reopen on the last page: the side panel's last tab, else Up next.
-                    fullPlayerTab = desktop.ui.screens.PlayerPageMemory.tabFor(shellSettings)
-                    fullPlayerOpen = true
-                },
+                onSeek = { bar?.seekTo(it) ?: player.seekTo(it) },
+                onVolumeChange = { bar?.setVolume(it) ?: player.setVolume(it) },
+                onToggleMute = { bar?.toggleMute() ?: toggleMute() },
+                onOpenLyrics = { openFullPlayer(FullPlayerTab.UP_NEXT) },
+                onOpenQueue = { openFullPlayer(FullPlayerTab.UP_NEXT) },
+                // Player → Reopen on the last page: the side panel's last tab, else Up next.
+                onOpenFullPlayer = { openFullPlayer(desktop.ui.screens.PlayerPageMemory.tabFor(shellSettings)) },
                 modifier = Modifier.desktopTourAnchor(desktop.ui.tour.DesktopTourAnchor.PLAYER_BAR),
-                sleep = sleepActions,
+                sleep = sleepActions.takeIf { bar == null },
+                away = inBar,
+                above = theirs?.takeIf { live.also }?.let { t -> { LiveAlsoLine(t.device) { openFullPlayer(FullPlayerTab.UP_NEXT, theirs = true) } } },
             )
         } // Column
         } // DesktopScreenBackdrop
+        // Over the phone's player, what its buttons (or a like) say.
+        if (playerShown && fullPlayerTheirs) (live?.message ?: statusMessage)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
         // desktop/finish-m9 (B46): Coach tour spotlight overlay.
         desktop.ui.tour.DesktopCoach.run?.let { activeRun ->
             desktop.ui.tour.DesktopCoachLayer(
@@ -921,7 +935,7 @@ fun PrismDesktopShell(
                 ),
                 actions = desktop.ui.tour.DesktopCoachActions(
                     navigate = { navigator.navigate(it) },
-                    setFullPlayerOpen = { fullPlayerOpen = it },
+                    setFullPlayerOpen = { fullPlayerTheirs = false; fullPlayerOpen = it },
                 ),
             )
         }
@@ -1049,3 +1063,18 @@ private val LIBRARY_SOURCE = desktop.player.QueueSource(desktop.player.QueueSour
  */
 internal fun tapSource(songs: List<com.prism.music.data.model.Song>, list: desktop.player.QueueSource = desktop.player.QueueSource.NONE) =
     if (songs.size == 1) desktop.player.QueueSource(desktop.player.QueueSource.Kind.SINGLE, songs[0].id) else list
+
+/** One line for a moment at the foot of the page: what was done, or why it wasn't. */
+@Composable
+private fun StatusToast(text: String, modifier: Modifier) {
+    val colors = PrismDesktopTheme.colors
+    Surface(
+        shape = PrismDesktopTheme.shapes.pill,
+        color = colors.chipActiveBg,
+        contentColor = colors.chipActiveText,
+        shadowElevation = 6.dp,
+        modifier = modifier.padding(bottom = 16.dp).testTag("library_status_message"),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+    }
+}
