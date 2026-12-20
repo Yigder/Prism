@@ -164,6 +164,9 @@ internal class NoteVideoLegFailures(
         if (videoLeg && generateSequence(loadErrorInfo.exception as Throwable) { it.cause }.any { it is com.prism.music.data.stream.VideoNoWayLeftException }) {
             return C.TIME_UNSET
         }
+        // I419: every way YouTube can be asked just refused the song. Media3's three more tries asked them all again, and
+        // the listener watched 25 to 35 s of loading before the next song.
+        if (generateSequence(loadErrorInfo.exception as Throwable) { it.cause }.any { it is com.prism.music.data.stream.StreamException && it.refused }) return C.TIME_UNSET
         return inner.getRetryDelayMsFor(loadErrorInfo)
     }
 }
