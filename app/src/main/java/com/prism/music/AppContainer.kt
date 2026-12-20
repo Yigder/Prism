@@ -553,11 +553,16 @@ class AppContainer(val app: Application) {
     /**
      * #845: at Low, a song up next was fetched twice, its smallest file to measure it and the player's, as small, to
      * play. There it's saved whole as the player streams it, and measured and played from that one copy. The scan has
-     * made sure the network may be used, and has waited for the playing song. Blocking.
+     * made sure the network may be used, and has waited for the playing song. Blocking. True when some of it came:
+     * broken off part-way, the rest comes another time, never the other file on top.
      */
-    private fun saveForScan(id: String) {
-        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return
-        if (com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) warmUp(id, whole = true, cellular = true, waited = true)
+    private fun saveForScan(id: String): Boolean {
+        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
+        if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) return false
+        fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
+        val before = saved()
+        warmUp(id, whole = true, cellular = true, waited = true)
+        return saved() > before
     }
 
     /**
