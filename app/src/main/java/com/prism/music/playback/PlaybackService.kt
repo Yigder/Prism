@@ -131,6 +131,22 @@ internal fun resumptionOf(queueText: String?, place: QueuePlace?): Resumption? {
     return Resumption(q.songs, index.coerceIn(0, q.songs.lastIndex), position.coerceAtLeast(0), q.title, q.marked.toSet())
 }
 
+/** Reads the saved queue (`queue.json` and newer `queue-place.json`), matching [PlaybackService.onPlaybackResumption]. */
+internal fun savedResumption(context: Context): Resumption? {
+    val queueFile = File(context.filesDir, "queue.json")
+    val queueText = runCatching { queueFile.readText() }.getOrNull() ?: return null
+    val placeFile = File(context.filesDir, "queue-place.json")
+    val place = runCatching {
+        if (!placeFile.exists() || placeFile.lastModified() < queueFile.lastModified()) null
+        else InnerTube.json.decodeFromString(QueuePlace.serializer(), placeFile.readText())
+    }.getOrNull()
+    return resumptionOf(queueText, place)
+}
+
+/** A saved queue's songs as the player's items, the listener's added copies marked again. */
+internal fun queueItems(songs: List<Song>, marked: Set<Int>) =
+    songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }
+
 private val MUSIC_AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
     .setUsage(C.USAGE_MEDIA)
     .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
@@ -224,6 +240,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var netJob: Job? = null
     /** Songs that failed on this network: their stream block is lifted when the phone moves to another one. */
     private val failedHere = FailedOnThisNetwork()
+    /** #845: a song's refused link is forgotten as it comes, also while the song is read ahead, and only so often. */
+    private val refusedLinks = RefusedLinks { id, code, count ->
+        AudioDiagnostics.log("stream", "$id's link was refused ($code) as it loaded, $count of ${RefusedLinks.MAX}" + if (count < RefusedLinks.MAX) ": asking for another" else ": no more tries for now")
+        c.streams.invalidate(c.soundFrom[id] ?: id, refused = code == 403)
+        AudioDiagnostics.session.reResolve()
+    }
     /** When each music video last got its streams asked for afresh after an error ([videoRetryAllowed]). */
     private val videoRetriedAt = HashMap<String, Long>()
     private var saveJob: Job? = null
@@ -333,6 +355,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // C27: offline past the grace, a stream that can't be had is reported at once (not after 3 s of retries);
                     // a moment's loss (a handover, a flap) still gets Media3's retries.
                     offline = { c.network.offlineForMs() >= com.prism.music.data.NetworkState.OFFLINE_GRACE_MS },
+                    refusals = refusedLinks,
                 )
             )
             .setAudioAttributes(
@@ -506,6 +529,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 val ids = failedHere.take(listOf(next)).filterNot { it.startsWith(Song.LOCAL_PREFIX) || it.startsWith(Song.RSS_PREFIX) }
                 ids.forEach { c.streams.invalidate(it) }
                 c.streams.anotherNetwork()
+                refusedLinks.clear()
                 AudioDiagnostics.log("network", "another network: ${ids.size} songs' streams asked for afresh (${ids.take(5).joinToString()})")
             }
         }
@@ -984,6 +1008,17 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The queue place the last song change landed on, to tell Next from Previous ([OfflineQueue.passOver]). */
     private var lastWindow = C.INDEX_UNSET
 
+    /** #699: gone back past with Previous, a song the listener added is "Next in queue" again, and the next one added goes after it. */
+    private fun nextInQueueAgain(index: Int) {
+        val item = player.getMediaItemAt(index)
+        if (!item.queuedMark || item.mediaId in c.queue.userQueued.value) return
+        c.queue.userQueued.value = c.queue.userQueued.value + item.mediaId
+        scheduleSave()
+    }
+
+    /** A played song was tapped and the shuffled order made afresh from it: the next song change is no Previous, whatever the new order says. */
+    internal var freshOrder = false
+
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         // Song ↔ video and the like swap the item but it's still the same listen: the play time
         // keeps adding up, and nothing that starts a new song (history, lyrics, prefetch) runs again.
@@ -1050,15 +1085,28 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val before = lastWindow
         lastWindow = player.currentMediaItemIndex
         val skipping = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK
+        // Previous: the song left is the one that comes next again.
+        val mayBeBack = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !freshOrder && before >= 0 && before < player.mediaItemCount
+        freshOrder = false
+        val oneBack = mayBeBack && player.currentTimeline.getPreviousWindowIndex(before, Player.REPEAT_MODE_OFF, player.shuffleModeEnabled) == player.currentMediaItemIndex
+        // "Blend when I skip": Previous pressed twice goes straight to the song before the one before.
+        val twoBack = if (!mayBeBack || oneBack || !::skipFade.isInitialized || !skipFade.cutBack) emptyList()
+            else generateSequence(before) { i -> player.currentTimeline.getPreviousWindowIndex(i, Player.REPEAT_MODE_OFF, player.shuffleModeEnabled).takeIf { it != C.INDEX_UNSET } }
+                .toList().let { way -> way.indexOf(player.currentMediaItemIndex).let { if (it > 0) way.take(it) else emptyList() } }
+        val back = oneBack || twoBack.isNotEmpty()
+        // Two songs going round (Repeat all): Next leads to the same song as Previous, so neither counts.
+        if (oneBack && !(player.mediaItemCount == 2 && player.repeatMode == Player.REPEAT_MODE_ALL)) nextInQueueAgain(before)
+        twoBack.forEach(::nextInQueueAgain)
         if (skipping && !song.isLive && !c.network.online.value && !c.availableOffline(song.id)) {
             // Straight to the next one that is (in play order), not just the next: that one may not be here either.
             val tl = player.currentTimeline
             val shuffled = player.shuffleModeEnabled
-            val back = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && before >= 0 && before < tl.windowCount &&
-                tl.getPreviousWindowIndex(before, Player.REPEAT_MODE_OFF, shuffled) == player.currentMediaItemIndex
             val step = { i: Int -> (if (back) tl.getPreviousWindowIndex(i, Player.REPEAT_MODE_OFF, shuffled) else tl.getNextWindowIndex(i, Player.REPEAT_MODE_OFF, shuffled)).let { if (it == C.INDEX_UNSET) -1 else it } }
             val to = OfflineQueue.passOver(player.currentMediaItemIndex, step) { i -> player.getMediaItemAt(i).let { it.toSong()?.isLive == true || c.availableOffline(it.mediaId) } }
-            if (to != null) { untrack(); player.seekTo(to, 0); return }
+            if (to != null) {
+                if (back) generateSequence(player.currentMediaItemIndex) { i -> step(i).takeIf { it >= 0 } }.takeWhile { it != to }.forEach(::nextInQueueAgain)
+                untrack(); player.seekTo(to, 0); return
+            }
         }
         trackedSong = song
         // For "No repeats this session": heard, however briefly (a quick skip never reaches the history).
@@ -1438,6 +1486,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * did the moving (the remote, the notification, a car), the song there starts loading.
      */
     override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+        // Told before the song's change: the place it left as it is now, also after songs above it were taken out.
+        lastWindow = oldPosition.mediaItemIndex
         if (reason == Player.DISCONTINUITY_REASON_SEEK && player.playbackState == Player.STATE_IDLE && player.playerError != null) player.prepare()
         // 1.8.8: a seek by the listener during a skip-blend finishes it at once on the new song.
         if (::skipFade.isInitialized) skipFade.discontinuity(reason)
@@ -1460,6 +1510,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // playing song's failure, which would then have its music video looked up and be retried for what isn't its fault.
         // On to the song it's about, whose failure this then is.
         val failedSong = generateSequence(error as Throwable) { it.cause }.filterIsInstance<com.prism.music.data.stream.SongStreamException>().firstOrNull()?.songId
+            ?: refusedLinks.songOf(error)
         val nextItem = player.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET }?.let { player.getMediaItemAt(it) }
         if (readAheadFailed(failedSong, setOfNotNull(id, player.currentMediaItem?.videoModeId), setOfNotNull(nextItem?.mediaId, nextItem?.videoModeId))) {
             AudioDiagnostics.log("song", "$failedSong couldn't be had as $id ends (${(error.cause ?: error).message?.take(80)}): on to it")
@@ -1699,11 +1750,16 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             return
         }
-        if (attempts < 3 && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
+        // A song refused every way isn't asked for again here; a server's hiccup (5xx) still is.
+        val refusedEnough = (httpCode == 403 || httpCode == 410) && refusedLinks.spent(id)
+        if (attempts < 3 && !refusedEnough && (httpCode == 403 || httpCode == 410 || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)) {
             retries[id] = attempts + 1
             // #514: a 5xx after the stream's own quick retries: looked up again another way first (and played on from here).
-            c.streams.invalidate(id, refused = httpCode == 403, unavailable = com.prism.music.data.stream.serverBusy(httpCode))
-            AudioDiagnostics.session.reResolve()
+            // A refusal was told as it came (#845): told twice, the resolver would skip a way.
+            if (refusedLinks.songOf(error) == null) {
+                c.streams.invalidate(id, refused = httpCode == 403, unavailable = com.prism.music.data.stream.serverBusy(httpCode))
+                AudioDiagnostics.session.reResolve()
+            }
             val pos = player.currentPosition
             player.prepare()
             player.seekTo(pos)
@@ -1728,6 +1784,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (video != null && !fits) AudioDiagnostics.log("song", "$id isn't available here; its music video $video runs ${videoSec}s, not ${song.durationSec}s: not played in its place")
                 if (video == null || !fits) { failAndSkip(error); return@launch }
                 c.soundFrom[id] = video
+                refusedLinks.forgive(id)
                 val here = unavailableHere(error)
                 AudioDiagnostics.log("song", "$id ${if (here) "isn't available here" else "won't play (${(error.cause ?: error).message})"}: playing its music video $video's sound")
                 c.player.reportError(tr(R.string.so_its_music_video_s_sound, song.title, if (here) tr(R.string.isn_t_available_where_you_are) else tr(R.string.wouldn_t_play)))
@@ -2255,9 +2312,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             ?.takeIf { it.isNotBlank() && !it.startsWith(Song.LOCAL_PREFIX) && !it.startsWith(Song.RSS_PREFIX) && !c.downloads.isDownloaded(it) }
         scope.launch(Dispatchers.IO) {
             c.warmUp(next, cellular = c.settings.current.preloadCellular)
-            afterNext?.let { c.streams.prefetch(it) }
+            // A song whole on the phone plays from there: no link is looked up for it (#845).
+            afterNext?.takeIf { !c.availableOffline(it) }?.let { c.streams.prefetch(it) }
             // A live stream coming up is lined up as one, so it starts without a failed attempt first.
-            if (runCatching { c.streams.isLive(next) }.getOrDefault(false)) withContext(Dispatchers.Main) {
+            if (!c.availableOffline(next) && runCatching { c.streams.isLive(next) }.getOrDefault(false)) withContext(Dispatchers.Main) {
                 val at = (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == next && it != player.currentMediaItemIndex }
                 val song = at?.let { player.getMediaItemAt(it).toSong() }
                 if (at != null && song != null && !song.isLive) {
@@ -3411,10 +3469,6 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     @Synchronized private fun writeQueue(text: String) {
         runCatching { writeAtomically(queueFile, text) }
     }
-
-    /** A saved queue's songs as the player's items, the listener's added copies marked again. */
-    private fun queueItems(songs: List<Song>, marked: Set<Int>) =
-        songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }
 
     private fun restoreQueue() {
         val q = runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), queueFile.readText()) }.getOrNull() ?: return

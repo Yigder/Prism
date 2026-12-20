@@ -286,6 +286,9 @@ class MixEngine(
         abort("stopped", MixWhy.CASTING, always = true)
     }
 
+    /** The blend got ready was planned before the ending song's scan was in ([movedByScan]), and when that was last looked for. */
+    private var scanMissing = false
+    private var scanLookedAt = 0L
     /** The song a scan from the phone was last asked for (once per song as its end comes up). */
     private var scanAskedFor: String? = null
     /** When the ending song went quiet mid-blend and the next was brought in early (0 when it hasn't). */
@@ -376,7 +379,7 @@ class MixEngine(
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
         val moves = chosen != null && automixOn()
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
-        val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
+        val length = saved?.lengthMs ?: aheadMs(chosen) ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
         // from the file's end, the blend's moment had passed before it was even planned, and the song just stopped).
         val musicEnd = tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
@@ -442,11 +445,41 @@ class MixEngine(
         mainLost.reset()
         state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
         phase = Phase.PREPARED
+        scanMissing = p.saved == null && tempo.cached(item.mediaId)?.edgesUnknown != false
         soundLag = 0L
         note("planned ${p.fromId} -> ${p.toId}: blend at ${p.startMs} ms for ${p.lengthMs} ms, next from ${p.inMs} ms" +
             (if (p.beats) ", tempo ×%.3f, on the beat".format(p.ratio) else "") +
             (p.saved?.let { ", the listener's own (${it.style.key}, playlist ${it.playlistId})" } ?: "") + moveLine(p))
         return 50
+    }
+
+    /** The longest the engine's own blend may be ([chosen]: Crossfade's length), which is how early it's planned; null for none. */
+    private fun aheadMs(chosen: Long?): Long? = if (chosen != null && automixOn()) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen
+
+    /**
+     * The ending song's scan came in after [p] was got ready (1.9.0 check, S4: the blend stayed 1.3 s past the music's end):
+     * whether the blend belongs somewhere else now, with time left to get it ready there. Else [p] goes ahead as it is.
+     */
+    private fun movedByScan(p: Plan, pos: Long): Boolean {
+        if (!scanMissing) return false
+        val now = SystemClock.elapsedRealtime()
+        if (now - scanLookedAt < SCAN_LOOK_MS) return false
+        scanLookedAt = now
+        if (tempo.cached(p.fromId)?.edgesUnknown != false) return false
+        scanMissing = false
+        val item = main.currentMediaItem ?: return false
+        val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return false
+        val chosen = mixMs()
+        val why = state.why.value
+        val to = makePlan(item, dur, aheadMs(chosen) ?: return false, moves = chosen != null && automixOn())
+            // None by the scan: [p] goes ahead all the same, so the listener isn't told there's no blend.
+            ?: run { state.why.value = why; note("the blend got ready goes ahead"); return false }
+        if (abs(to.startMs - p.startMs) < SCAN_MOVES_MS && abs(to.lengthMs - p.lengthMs) < SCAN_MOVES_MS) return false
+        // Started late itself, it's only worth it when that's still clearly sooner than [p]. Reckoned from a moment on: the
+        // song plays on until it's planned again, and with the last of the time gone there'd be no blend at all.
+        val from = pos + (REPLAN_MS * main.playbackParameters.speed.coerceAtLeast(1f)).toLong()
+        val at = lateStartMs(to.startMs, to.lengthMs, from, if (to.beats) to.beatMs / to.ratio else 0.0) ?: return false
+        return at == to.startMs || p.startMs - at >= SCAN_MOVES_MS
     }
 
     /**
@@ -749,6 +782,7 @@ class MixEngine(
         watchMain(pos, "while the tail got ready")
         // I384: paused here, it was looked at ten times a second for as long as the pause lasted (Android closed Prism for it).
         if (!main.isPlaying && !main.playWhenReady) return PAUSED_LOOK_MS
+        if (movedByScan(p, pos)) return abort("the ending song's scan came in and moves it", null, again = true)
         if (pos < p.startMs - LEAD_MS) return if (p.startMs - LEAD_MS - pos > 400) 100 else 10
         if (t.playbackState != Player.STATE_READY) {
             // Still loading the ending (slow network): it can wait as long as there's time left to get in step.
@@ -832,6 +866,8 @@ class MixEngine(
             // Looked at now and then (I384): a pause can last, and [wake] says when it's over. Loading, ten times a second.
             return if (main.playWhenReady) 100 else PAUSED_LOOK_MS
         }
+        // (Not once the two players have begun to cross over.)
+        if (handoverMs == 0L && movedByScan(p, pos)) return abort("the ending song's scan came in and moves it", null, again = true)
         watchMain(pos, "as the tail played along")
         val drift = tailPosition(t) - pos
         // C9: when the main player's reported position stalls while still reporting isPlaying (e.g. an AudioTrack
@@ -1276,6 +1312,11 @@ class MixEngine(
 
         /** A move as diagnostics name it: "bass swap", "filter out", "echo out", "blend", "cut". */
         fun moveName(m: Move): String = m.name.lowercase().replace('_', ' ')
+        /** How often a scan still missing is looked for once a blend is got ready, and the least it has to move the blend by. */
+        private const val SCAN_LOOK_MS = 250L
+        private const val SCAN_MOVES_MS = 250L
+        /** What letting a blend go and planning it again takes at most, in ms of playing ([movedByScan]). */
+        private const val REPLAN_MS = 400L
         /** How far back a reading may be from the furthest seen before it counts as the song going back (readings lag). */
         private const val WENT_BACK_SLACK_MS = 1_000L
         /** The longest [idle] waits between looks: a song started over may have played this far on by the next one. */

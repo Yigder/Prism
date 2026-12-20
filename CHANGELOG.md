@@ -6,10 +6,24 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixes
 
-- **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
+- **Swipe feed (preview):** tapping Not for me no longer closes Prism, the songs follow your likes, your plays and your own playlists in turn, and the first card shows sooner (#878).
+- **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. Playback diagnostics now say what the network brought, by kind (#845).
+- **Library search** finds a title that writes letters as digits, like SON6FORMYD3ATH (#835).
+- **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
+- **Playlist genres** are worked out once and kept while Prism runs, until the playlist's songs change (#823).
+- **Music videos:** Controls over videos offers all four choices, and there's no dark line under the words on a full-screen video (#854).
+- **Search:** the song itself comes before its music video as the top result, unless you ask for the video (#872).
+- **The Play tile in Quick Settings** picks up your last queue when Prism isn't running (#868).
+- **The update message** is easier to close: its × has room of its own (#872).
+- **Full player:** no darker strip behind Android's gesture bar.
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
+- **Queue:** going back with Previous puts the songs you added back under Next in queue, so the next one you add goes after them (#699).
+- **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
+- **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
+- **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
+- **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
 - **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
 

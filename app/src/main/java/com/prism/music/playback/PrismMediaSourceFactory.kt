@@ -12,6 +12,7 @@ import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.exoplayer.source.WrappingMediaSource
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.extractor.DefaultExtractorsFactory
@@ -37,12 +38,19 @@ class PrismMediaSourceFactory(
      * try, not after Media3's three retries (0 + 1 + 2 s), so Prism moves on to a song on the phone at once.
      */
     private val offline: () -> Boolean = { false },
+    /** #845: told of each refused link of a song as it loads, also ahead of its turn, and how often one is tried. */
+    private val refusals: RefusedLinks? = null,
 ) : MediaSource.Factory {
     private val extractors = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
-    private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = false, FailFastOffline(DefaultLoadErrorHandlingPolicy(), offline)))
+    private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(audioPolicy(DefaultLoadErrorHandlingPolicy()))
     private val video = ProgressiveMediaSource.Factory(videoDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = true, FailFastOffline(DefaultLoadErrorHandlingPolicy(), offline)))
     private val local = localDsf?.let { ProgressiveMediaSource.Factory(it, extractors) }
     private val live = liveDsf?.let { HlsMediaSource.Factory(it).setPlaylistParserFactory(BestLiveAudioParserFactory()) }
+
+    private fun audioPolicy(base: LoadErrorHandlingPolicy): LoadErrorHandlingPolicy {
+        val noted = NoteVideoLegFailures(picture = false, FailFastOffline(base, offline))
+        return refusals?.let { RenewRefusedLinks(noted, it) } ?: noted
+    }
 
     override fun setDrmSessionManagerProvider(drmSessionManagerProvider: DrmSessionManagerProvider): MediaSource.Factory {
         audio.setDrmSessionManagerProvider(drmSessionManagerProvider)
@@ -53,7 +61,7 @@ class PrismMediaSourceFactory(
     }
 
     override fun setLoadErrorHandlingPolicy(loadErrorHandlingPolicy: LoadErrorHandlingPolicy): MediaSource.Factory {
-        audio.setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = false, FailFastOffline(loadErrorHandlingPolicy, offline)))
+        audio.setLoadErrorHandlingPolicy(audioPolicy(loadErrorHandlingPolicy))
         local?.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
         video.setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = true, FailFastOffline(loadErrorHandlingPolicy, offline)))
         live?.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
@@ -74,7 +82,7 @@ class PrismMediaSourceFactory(
         val videoId = mediaItem.localConfiguration?.uri?.getQueryParameter("video")
         if (videoId == null) {
             if (local != null) localAudio?.invoke(mediaItem)?.let { uri ->
-                return local.createMediaSource(mediaItem.buildUpon().setUri(uri).setCustomCacheKey(null).build())
+                return FileSource(local.createMediaSource(fileItem(mediaItem, uri)), mediaItem.mediaId, uri)
             }
             val item = if (mediaItem.localConfiguration == null) {
                 mediaItem.buildUpon().setUri("prism://audio/${mediaItem.mediaId}").setCustomCacheKey(mediaItem.mediaId).build()
@@ -93,6 +101,20 @@ class PrismMediaSourceFactory(
             .build()
         val videoItem = MediaItem.Builder().setMediaId("video:$videoId").setUri("prism://video/$videoId").build()
         return MergingMediaSource(true, false, audio.createMediaSource(audioItem), video.createMediaSource(videoItem))
+    }
+
+    private fun fileItem(item: MediaItem, file: Uri): MediaItem = item.buildUpon().setUri(file).setCustomCacheKey(null).build()
+
+    /**
+     * I413 (#831): a song played from its [file]. Its item made again (its album or cover found) still plays that file, so
+     * it's updated where it is, as a stream's is: the item's own address isn't the file's, so Media3 started it over.
+     */
+    private inner class FileSource(inner: MediaSource, private val songId: String, private val file: Uri) : WrappingMediaSource(inner) {
+        override fun canUpdateMediaItem(mediaItem: MediaItem): Boolean =
+            mediaItem.mediaId == songId && mediaItem.localConfiguration?.uri?.let { it.authority != "live" && it.getQueryParameter("video") == null } == true &&
+                localAudio?.invoke(mediaItem) == file && super.canUpdateMediaItem(fileItem(mediaItem, file))
+
+        override fun updateMediaItem(mediaItem: MediaItem) = super.updateMediaItem(fileItem(mediaItem, file))
     }
 }
 

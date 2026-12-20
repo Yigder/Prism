@@ -3,7 +3,9 @@ package com.prism.music.data.stream
 import com.prism.music.core.CoreLog
 import com.prism.music.core.CoreStrings
 import com.prism.music.core.CoreText
+import com.prism.music.core.DataKind
 import com.prism.music.core.KeyValueStore
+import com.prism.music.core.countedAs
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.describePlayerAnswer
@@ -532,7 +534,7 @@ class StreamResolver(
      * #408: the player requests go out through these: the app's client, noting each request's address family
      * ([NetFamily.Tag]) for the diagnostics, and the same over IPv4 only, for the step after a refused link.
      */
-    private val apiHttp: OkHttpClient = http.newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
+    private val apiHttp: OkHttpClient = http.countedAs(DataKind.LINKS).newBuilder().addNetworkInterceptor(NetFamily.Tag).build()
     private val apiHttp4: OkHttpClient = apiHttp.newBuilder().dns(ipv4Dns).build()
     private fun api(ipv4: Boolean) = if (ipv4) apiHttp4 else apiHttp
 
@@ -605,7 +607,7 @@ class StreamResolver(
             )
     }
 
-    private val solver = PlayerJsSolver(http, platform.jsEngine)
+    private val solver = PlayerJsSolver(http.countedAs(DataKind.LINKS), platform.jsEngine)
 
     /** The current player JS's signature timestamp, or null if it couldn't be fetched. Blocking. */
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }
@@ -621,7 +623,7 @@ class StreamResolver(
         val country = settings.current.contentCountry.uppercase().takeIf { it.matches(Regex("[A-Z]{2}")) }
             ?: Locale.getDefault().country.ifBlank { "US" }
         NewPipe.init(
-            NewPipeDownloader(apiHttp, apiHttp4),
+            NewPipeDownloader(apiHttp.countedAs(DataKind.NEWPIPE), apiHttp4.countedAs(DataKind.NEWPIPE)),
             Localization(Locale.getDefault().language.ifBlank { "en" }, Locale.getDefault().country.ifBlank { "US" }),
             org.schabi.newpipe.extractor.localization.ContentCountry(country),
         )
@@ -1643,8 +1645,11 @@ class StreamResolver(
      * [videoLeg] (#558): the sound beside a music video's picture (`prism://audio/<id>?leg=video`), a music video's lookup,
      * but only when the id looked up is the video's own: a version picked for it ([versionOf]) is a song, looked up as
      * main looks up a song.
+     *
+     * [keep] (#845): given the file picked, the one to stay with instead, when the song still comes as it (a song partly
+     * loaded reads on from the same file, whatever the quality on this network).
      */
-    fun resolve(songId: String, withVideo: Boolean = false, videoLeg: Boolean = false): ResolvedStream {
+    fun resolve(songId: String, withVideo: Boolean = false, videoLeg: Boolean = false, keep: (CachedFormat) -> CachedFormat? = { null }): ResolvedStream {
         // A picked version's sound plays under the song's own key (a song's video keeps its own picture).
         val videoId = if (withVideo) songId else versionOf(songId) ?: songId
         val leg = videoLeg && videoId == songId
@@ -1654,8 +1659,10 @@ class StreamResolver(
         // Premium quality on and its formats here (#373 #179 #148): on Wi-Fi the best of them, whatever the quality
         // setting; on mobile data the mobile data quality still holds, and Stats for nerds says it held them back.
         val quality = qualityNow(premiumInHand = settings.current.premiumStream && f.audio.any { it.itag in PREMIUM_ITAGS })
-        val audio = pickAudio(f.audio, quality.quality)
+        val picked = pickAudio(f.audio, quality.quality)
             ?: throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
+        val audio = keep(CachedFormat(picked.itag, picked.contentLength))
+            ?.let { k -> f.audio.firstOrNull { it.itag == k.itag && it.contentLength > 0 && it.contentLength == k.length } } ?: picked
         // The account's link couldn't be unlocked (GitHub #179, 1.7.7.1: the player JS sandbox ran out of memory on a
         // OnePlus) for a song that went through the account only for Premium quality: it plays as everyone gets it,
         // at once, rather than failing and falling back to its music video's sound.
@@ -1666,7 +1673,7 @@ class StreamResolver(
             cache.remove(videoId)
             CoreLog.i("PrismStream", "$videoId: the account's link couldn't be unlocked (${e.message}); playing the usual stream")
             runCatching { CoreLog.diag("stream", "$videoId: the account's link couldn't be unlocked; playing the usual stream instead") }
-            return resolve(videoId, withVideo, leg)
+            return resolve(videoId, withVideo, leg, keep)
         }
         val video = if (withVideo) {
             // Data saver on mobile data (#40): music videos at 480p at most.

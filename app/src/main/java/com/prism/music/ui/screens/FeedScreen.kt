@@ -156,16 +156,19 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
         fetching = true
         viewModelScope.launch {
             val seen = _cards.value.map { FeedPicks.key(it.song) }.toSet()
-            val got = runCatching { songs.more(seen) }.getOrDefault(emptyList())
+            // #878: the first card shows as soon as one source has it; the rest fill in behind.
+            val got = runCatching { songs.more(seen, first = { s -> viewModelScope.launch { add(listOf(s)) } }) }.getOrDefault(emptyList())
             fetching = false
-            if (got.isNotEmpty()) {
-                _cards.update { it + got.map { s -> Card(s) } }
-                _loading.value = Loading.READY
-                show(current)
-            } else if (_cards.value.isEmpty()) {
+            if (got.isNotEmpty()) add(got) else if (_cards.value.isEmpty()) {
                 _loading.value = if (c.network.isOnline()) Loading.EMPTY else Loading.OFFLINE
             }
         }
+    }
+
+    private fun add(more: List<Song>) {
+        _cards.update { it + more.map { s -> Card(s) } }
+        _loading.value = Loading.READY
+        show(current)
     }
 
     /** Works out where the card on screen and the next two start (the heat curve and lyrics: a moment each). */
