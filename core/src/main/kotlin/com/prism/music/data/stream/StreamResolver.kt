@@ -605,7 +605,7 @@ class StreamResolver(
             )
     }
 
-    private val solver = PlayerJsSolver(http, platform.jsEngine)
+    private val solver = PlayerJsSolver(http, platform.jsEngine, platform.keptPlayers)
 
     /** The current player JS's signature timestamp, or null if it couldn't be fetched. Blocking. */
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }

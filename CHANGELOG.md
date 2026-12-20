@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixes
 
+- **Songs that kept loading or stayed silent with Prism in the background (signed in):** Android could end the part of the phone that unlocks YouTube's links, and Prism then did its heaviest work again for each song. It does that work once now, keeps the result, and starts again at once when Android ends it. Songs also start faster after Prism is opened.
 - **Swipe feed (preview):** tapping Not for me no longer closes Prism (#878).
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
