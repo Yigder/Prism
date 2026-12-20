@@ -6421,5 +6421,6 @@
     <string name="canvas_moves_warm">Mișcare și când telefonul e cald</string>
     <string name="canvas_moves_warm_info">Oprit, Canvas și copertele animate stau nemișcate când telefonul se încinge. Pornit, se mișcă mai departe, ceea ce consumă mai multă baterie și produce mai multă căldură. Când Android spune că temperatura e critică, stau mereu nemișcate.</string>
     <string name="canvas_moves_warm_keywords">căldură fierbinte cald temperatură Canvas copertă animată nemișcată</string>
+    <string name="stretch">Întinde</string>
     <string name="jump_to_the_end">Mergi la sfârșit</string>
 </resources>

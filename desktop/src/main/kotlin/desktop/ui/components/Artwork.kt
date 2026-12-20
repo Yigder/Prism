@@ -231,6 +231,7 @@ fun CoverArt(
     contentDescription: String? = null,
     /** The most the picture is loaded at, for a cover that doesn't need its slot's size (one shown blurred). */
     maxPx: Int = CoverSizes.MAX,
+    contentScale: ContentScale = ContentScale.Crop,
 ) {
     val colors = PrismDesktopTheme.colors
     val loader = LocalDesktopImageLoader.current
@@ -267,7 +268,7 @@ fun CoverArt(
             Image(
                 bitmap = bmp,
                 contentDescription = contentDescription,
-                contentScale = ContentScale.Crop,
+                contentScale = contentScale,
                 modifier = Modifier.fillMaxSize(),
             )
         }

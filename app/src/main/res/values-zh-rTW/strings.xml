@@ -6239,5 +6239,6 @@
     <string name="canvas_moves_warm">手機發熱時繼續動</string>
     <string name="canvas_moves_warm_info">關閉時，手機發熱後 Canvas 和動態封面會保持靜止。開啟時它們會繼續動，這會更耗電、產生更多熱量。當 Android 回報溫度達到危急程度時，它們一律保持靜止。</string>
     <string name="canvas_moves_warm_keywords">發熱 熱 溫度 Canvas 動態封面 靜止</string>
+    <string name="stretch">延展</string>
     <string name="jump_to_the_end">跳到結尾</string>
 </resources>

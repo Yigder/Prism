@@ -254,21 +254,23 @@ fun ImmersivePlayer(
         if (!coverShown && !video) LyricsBackdrop(ground, settings, com.prism.music.data.PlaylistCovers.artOf(song), blurred, null, canvasSaved, isPlaying, Modifier.fillMaxSize())
 
         // ---- Behind a zoomed-out cover, the cover blurred, so it still fills the screen.
-        if (coverShown && art != ImmersiveArt.FILL) FullArtworkBlurBackdrop(blurred, scrim = 0.8f)
+        val fullScreen = art == ImmersiveArt.FILL || art == ImmersiveArt.STRETCH
+        val stretch = art == ImmersiveArt.STRETCH
+        if (coverShown && !fullScreen) FullArtworkBlurBackdrop(blurred, scrim = 0.8f)
 
         // ---- The cover; the animated one over it once its first frame is in.
         if (coverShown) BoxWithConstraints(Modifier.fillMaxSize()) {
-            val fill = art == ImmersiveArt.FILL
             // Zoomed out, a square from the top: as wide as the screen at most (the whole cover), as tall at least.
             val side = lerp(minOf(maxWidth, maxHeight), maxOf(maxWidth, maxHeight), art.zoom)
-            val fade = if (fill) 0f else 0.3f
+            val fade = if (fullScreen) 0f else 0.3f
             var canvasCover by remember(canvas) { mutableFloatStateOf(0f) }
             Box(
-                (if (fill) Modifier.fillMaxSize() else Modifier.align(Alignment.TopCenter).requiredSize(side))
+                (if (fullScreen) Modifier.fillMaxSize() else Modifier.align(Alignment.TopCenter).requiredSize(side))
                     .graphicsLayer { translationX = swipe * 0.35f },
             ) {
                 AsyncImage(
-                    hiRes(com.prism.music.data.PlaylistCovers.artOf(song), 1200), null, contentScale = ContentScale.Crop,
+                    hiRes(com.prism.music.data.PlaylistCovers.artOf(song), 1200), null,
+                    contentScale = if (stretch) ContentScale.FillBounds else ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer { alpha = 1f - canvasCover; compositingStrategy = CompositingStrategy.Offscreen }
@@ -281,11 +283,11 @@ fun ImmersivePlayer(
                         },
                 )
                 // Filling a phone held upright, a tall version of the clip (when there is one) fits better than the square one.
-                val clip = remember(canvas, fill) {
-                    canvas?.let { cv -> if (fill) cv.fallbackUrl?.let { tall -> cv.copy(url = tall, fallbackUrl = cv.url) } ?: cv else cv }
+                val clip = remember(canvas, fullScreen) {
+                    canvas?.let { cv -> if (fullScreen) cv.fallbackUrl?.let { tall -> cv.copy(url = tall, fallbackUrl = cv.url) } ?: cv else cv }
                 }
                 clip?.let {
-                    CanvasPlayer(it, canvasSaved, isPlaying, Modifier.fillMaxSize(), bottomFade = fade, onCoverChanged = { v -> canvasCover = v })
+                    CanvasPlayer(it, canvasSaved, isPlaying, Modifier.fillMaxSize(), bottomFade = fade, stretch = stretch, onCoverChanged = { v -> canvasCover = v })
                 }
             }
         }

@@ -67,6 +67,8 @@ fun CanvasPlayer(
     onCoverChanged: (Float) -> Unit = {},
     /** Something covers the player (a sheet): the clip holds its frame meanwhile. */
     hold: Boolean = false,
+    /** I397 (#862): stretch the whole moving cover to the view bounds with nothing cut off. */
+    stretch: Boolean = false,
 ) {
     val context = LocalContext.current
     val c = LocalContainer.current
@@ -95,14 +97,15 @@ fun CanvasPlayer(
     // Where the picture sits in the view now: for a loop from a music video, by the scene playing (each has its own crop).
     val placed = remember { floatArrayOf(Float.NaN, 0f, 0f, 0f) }
     var placedBars by remember { mutableStateOf<com.prism.music.data.canvas.Bars?>(null) }
+    var placedStretch by remember { mutableStateOf(stretch) }
     val place: (TextureView) -> Unit = { tv ->
         val loop = clip.canvas.clip
         val bars = loop?.bars ?: com.prism.music.data.canvas.Bars.NONE
         val x = loop?.let { it.cropAt(it.startMs + player.currentPosition.coerceAtLeast(0)) } ?: 0.5f
         // Only when something changed: this runs for every frame of a loop with scenes.
-        if (placed[0] != x || placed[1] != clip.aspect || placed[2] != tv.width.toFloat() || placed[3] != tv.height.toFloat() || placedBars != bars) {
-            placed[0] = x; placed[1] = clip.aspect; placed[2] = tv.width.toFloat(); placed[3] = tv.height.toFloat(); placedBars = bars
-            tv.cropTo(clip.aspect, loop, x)
+        if (placed[0] != x || placed[1] != clip.aspect || placed[2] != tv.width.toFloat() || placed[3] != tv.height.toFloat() || placedBars != bars || placedStretch != stretch) {
+            placed[0] = x; placed[1] = clip.aspect; placed[2] = tv.width.toFloat(); placed[3] = tv.height.toFloat(); placedBars = bars; placedStretch = stretch
+            tv.cropTo(clip.aspect, loop, x, stretch = stretch)
         }
     }
     // 1.8.7.6: Spotify's canvas plays from the recent cache only, never written to the saved store (plan D5).
@@ -310,7 +313,9 @@ fun CanvasPlayer(
             if (CanvasFrames.on && coverVisible != firstFrame.visibility) CanvasFrames.cover(coverVisible == android.view.View.VISIBLE, System.nanoTime())
             firstFrame.visibility = coverVisible
             if (picture != null && tv.width > 0 && clip.aspect > 0f) {
-                val t = cropTransform(tv.width.toFloat(), tv.height.toFloat(), clip.aspect, clip.canvas.clip?.bars ?: com.prism.music.data.canvas.Bars.NONE, clip.canvas.clip?.let { it.cropAt(it.startMs) } ?: 0.5f)
+                val bars = clip.canvas.clip?.bars ?: com.prism.music.data.canvas.Bars.NONE
+                val t = if (stretch) stretchTransform(tv.width.toFloat(), tv.height.toFloat(), bars)
+                    else cropTransform(tv.width.toFloat(), tv.height.toFloat(), clip.aspect, bars, clip.canvas.clip?.let { it.cropAt(it.startMs) } ?: 0.5f)
                 firstFrame.imageMatrix = Matrix().apply {
                     setScale(tv.width.toFloat() / picture.width * t[0], tv.height.toFloat() / picture.height * t[1])
                     postTranslate(t[2], t[3])
@@ -641,13 +646,29 @@ internal object CanvasPlayers {
  * Crop the video into the view (a TextureView stretches by default): centred for an animated cover; for a loop from a
  * music video ([loop]) its black bars are cut off first and the crop sits where the loop says ([VideoClip.cropX]).
  */
-internal fun TextureView.cropTo(clipAspect: Float, loop: com.prism.music.data.canvas.VideoClip? = null, cropX: Float? = null) {
+internal fun TextureView.cropTo(clipAspect: Float, loop: com.prism.music.data.canvas.VideoClip? = null, cropX: Float? = null, stretch: Boolean = false) {
     if (width <= 0 || height <= 0 || clipAspect <= 0f) { setTransform(Matrix()); return }
-    val t = cropTransform(width.toFloat(), height.toFloat(), clipAspect, loop?.bars ?: com.prism.music.data.canvas.Bars.NONE, cropX ?: loop?.cropX ?: 0.5f)
+    val bars = loop?.bars ?: com.prism.music.data.canvas.Bars.NONE
+    val t = if (stretch) stretchTransform(width.toFloat(), height.toFloat(), bars)
+        else cropTransform(width.toFloat(), height.toFloat(), clipAspect, bars, cropX ?: loop?.cropX ?: 0.5f)
     val m = Matrix()
     m.setScale(t[0], t[1])
     m.postTranslate(t[2], t[3])
     setTransform(m)
+}
+
+/**
+ * I397 (#862): scale (x, y) and shift (x, y) that stretch the active picture inside [bars] to fill the whole view with
+ * nothing cut off. Without bars, this is the identity transform (a TextureView already stretches its frame to its bounds).
+ */
+internal fun stretchTransform(viewW: Float, viewH: Float, bars: com.prism.music.data.canvas.Bars): FloatArray {
+    val across = (1f - bars.left - bars.right).takeIf { it > 0.1f } ?: 1f
+    val down = (1f - bars.top - bars.bottom).takeIf { it > 0.1f } ?: 1f
+    val left = if (across == 1f) 0f else bars.left
+    val top = if (down == 1f) 0f else bars.top
+    val sx = 1f / across
+    val sy = 1f / down
+    return floatArrayOf(sx, sy, -left * sx * viewW, -top * sy * viewH)
 }
 
 /**

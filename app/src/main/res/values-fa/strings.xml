@@ -6330,5 +6330,6 @@
     <string name="canvas_moves_warm">ادامهٔ حرکت وقتی گوشی گرم است</string>
     <string name="canvas_moves_warm_info">وقتی خاموش است، با داغ شدن گوشی، Canvas و کاورهای متحرک ثابت می‌مانند. وقتی روشن است، به حرکت ادامه می‌دهند که باتری بیشتری مصرف می‌کند و گرمای بیشتری تولید می‌کند. وقتی Android گرما را بحرانی اعلام کند، همیشه ثابت می‌مانند.</string>
     <string name="canvas_moves_warm_keywords">گرما داغ گرم دما Canvas کاور متحرک ثابت</string>
+    <string name="stretch">کشیده</string>
     <string name="jump_to_the_end">رفتن به انتها</string>
 </resources>

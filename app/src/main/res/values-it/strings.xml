@@ -6421,5 +6421,6 @@
     <string name="canvas_moves_warm">Continua a muovere con il telefono caldo</string>
     <string name="canvas_moves_warm_info">Disattivato, Canvas e le copertine animate restano ferme quando il telefono si scalda. Attivato, continuano a muoversi, consumando più batteria e producendo più calore. Quando Android segnala un calore critico, restano sempre ferme.</string>
     <string name="canvas_moves_warm_keywords">calore caldo tiepido temperatura Canvas copertina animata ferma</string>
+    <string name="stretch">Estendi</string>
     <string name="jump_to_the_end">Vai alla fine</string>
 </resources>
