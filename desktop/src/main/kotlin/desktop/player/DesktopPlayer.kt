@@ -343,6 +343,8 @@ class DesktopPlayer(
 
     override fun move(from: Int, to: Int) = post { queue.move(from, to); refreshNext(); publish() }
 
+    override fun moveShown(from: Int, to: Int) = post { queue.moveShown(from, to); refreshNext(); publish() }
+
     override fun skipTo(index: Int) = post { skipToLocked(index) }
 
     override fun play() = post { playLocked() }
@@ -1667,6 +1669,7 @@ class DesktopPlayer(
             playKey = playKey,
             skipping = failing != null,
             remaining = queue.remaining(),
+            order = if (queue.shuffle) queue.playOrder() else emptyList(),
             smartShuffle = smart,
             smartPicks = if (smart || queue.entries.any { it.smart }) queue.entries.indices.filterTo(HashSet()) { queue.entries[it].smart } else emptySet(),
             speed = speedNow.toFloat(),

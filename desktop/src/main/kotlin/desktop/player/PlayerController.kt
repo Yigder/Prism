@@ -27,6 +27,8 @@ interface PlayerController {
     fun addToQueue(songs: List<Song>)
     fun removeAt(index: Int)
     fun move(from: Int, to: Int)
+    /** A row dragged in the queue as it's shown: with Shuffle on, in the play order. */
+    fun moveShown(from: Int, to: Int) = move(from, to)
     fun skipTo(index: Int)
 
     fun play()
@@ -136,6 +138,8 @@ data class PlayerState(
      * play order's); -1 when the player doesn't say ([songsLeft] then counts from [index]).
      */
     val remaining: Int = -1,
+    /** The play order as queue indices with Shuffle on; empty when it's the queue's own. */
+    val order: List<Int> = emptyList(),
     /** Smart Shuffle is on: shuffle with recommendations slipped in (the shuffle button's third state). */
     val smartShuffle: Boolean = false,
     /** The queue indices of Smart Shuffle's picks (marked in the queue). */

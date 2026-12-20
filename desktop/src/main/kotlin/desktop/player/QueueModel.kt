@@ -331,6 +331,17 @@ class QueueModel(private val random: Random = Random.Default) {
         order = IntArray(list.size) { it }
     }
 
+    /**
+     * A row dragged in the queue as shown (the play order). Shuffled, queue index [from] takes [to]'s place in the play
+     * order and the list behind stays (the phone's moveInPlayOrder); in order, it's [move].
+     */
+    fun moveShown(from: Int, to: Int) {
+        if (!shuffle) return move(from, to)
+        val spot = order.indexOf(to)
+        if (from == to || from !in list.indices || spot < 0) return
+        order = order.toMutableList().apply { remove(from); add(spot, from) }.toIntArray()
+    }
+
     /** Drags queue index [from] to [to]; the play order keeps each song's place. */
     fun move(from: Int, to: Int) {
         if (from !in list.indices || to !in list.indices || from == to) return

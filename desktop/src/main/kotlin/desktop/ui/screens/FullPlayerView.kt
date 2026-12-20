@@ -503,7 +503,7 @@ fun FullPlayerView(
                                 Spacer(Modifier.height(10.dp))
                                 QueuePanel(
                                     state.queue, state.index, onSkipTo, onRemoveAt, onMove, Modifier.weight(1f), smartPicks = state.smartPicks,
-                                    dj = queueDj,
+                                    dj = queueDj, order = state.order,
                                 )
                             }
                             FullPlayerTab.RELATED -> if (relatedLoader != null) RelatedPanel(song, relatedLoader, onPlaySongs, onOpenArtist, Modifier.weight(1f))
