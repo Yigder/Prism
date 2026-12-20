@@ -6501,6 +6501,26 @@
     <string name="download_quality_info">Качество звука для новых и умных загрузок. Уже скачанные треки останутся без изменений.</string>
     <string name="download_quality_keywords">битрейт звук размер kbps</string>
     <string name="same_as_streaming">Как при воспроизведении</string>
+    <string name="party_in_step">Синхронно</string>
+    <string name="party_catching_up">Догоняет остальных</string>
+    <string name="party_loading">Песня загружается</string>
+    <string name="party_host_loading">Ожидание, пока загрузится музыка у %1$s</string>
+    <string name="party_wont_play">Эта песня здесь не воспроизводится. Вы присоединитесь снова на следующей.</string>
+    <string name="party_wont_play_there">Эта песня там не воспроизводится</string>
+    <string name="party_adding">Только добавляет песни</string>
+    <string name="party_own_way">На паузе или играет другое</string>
+    <string name="party_looking">Соединение потеряно. Идёт поиск %1$s, музыка продолжает играть.</string>
+    <string name="party_roughly">Примерно синхронно</string>
+    <string name="party_roughly_info">Трансляцию на другие устройства, прямые эфиры и старые версии Prism можно синхронизировать лишь с точностью около секунды.</string>
+    <string name="party_lossless">Звук без потерь играет только с одной скоростью, поэтому может остаться небольшое расхождение</string>
+    <string name="party_host">Ведущий</string>
+    <string name="party_you">Это устройство</string>
+    <string name="bluetooth_delay">Задержка Bluetooth</string>
+    <string name="bluetooth_delay_info">Колонки и наушники Bluetooth часто играют с небольшим опозданием. Если это устройство звучит позже других, сдвигайте в сторону «позже», пока звук не совпадёт; если раньше, то в сторону «раньше». Prism запоминает это для каждой колонки и каждых наушников.</string>
+    <string name="party_delay_late">На %1$d мс позже</string>
+    <string name="party_delay_early">На %1$d мс раньше</string>
+    <string name="party_added_by">Добавлено: %1$s</string>
+    <string name="party_waits">• Во время сеанса плавный переход, Automix, смешивание при пропуске, пропуск тишины и ваши скорость и тональность ждут, чтобы у всех играло синхронно. После сеанса всё вернётся.</string>
     <string name="once_row">Подключить аккаунты и скопировать настройки</string>
     <string name="once_title">Подключить %1$s также к %2$s?</string>
     <string name="once_title_settings">Скопировать ваши настройки на %1$s?</string>
@@ -6544,4 +6564,5 @@
     <string name="setup_look_hint">Его можно изменить в любой момент в настройках.</string>
     <string name="setup_as_prism_comes">Стандартный вид Prism</string>
     <string name="setup_music_title">Перенесите свою музыку</string>
+    <string name="party_guessing_seen">Кто-то раз за разом вводил неверные коды, поэтому новые гости смогут присоединиться снова в %1$s.</string>
 </resources>

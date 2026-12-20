@@ -6319,6 +6319,26 @@
     <string name="download_quality_info">کیفیت صدا برای دانلودهای جدید و دانلود هوشمند. آهنگ‌هایی که قبلاً دانلود شده‌اند تغییری نمی‌کنند.</string>
     <string name="download_quality_keywords">بیت‌ریت صدا حجم kbps</string>
     <string name="same_as_streaming">مانند پخش آنلاین</string>
+    <string name="party_in_step">هماهنگ</string>
+    <string name="party_catching_up">در حال رسیدن به بقیه</string>
+    <string name="party_loading">در حال بارگیری آهنگ</string>
+    <string name="party_host_loading">در انتظار بارگیری موسیقی %1$s</string>
+    <string name="party_wont_play">این آهنگ اینجا پخش نمی‌شود. با آهنگ بعدی دوباره همراه می‌شوید.</string>
+    <string name="party_wont_play_there">این آهنگ آنجا پخش نمی‌شود</string>
+    <string name="party_adding">فقط آهنگ اضافه می‌کند</string>
+    <string name="party_own_way">مکث کرده یا چیز دیگری پخش می‌کند</string>
+    <string name="party_looking">اتصال قطع شد. در حالی که موسیقی ادامه دارد، دنبال %1$s می‌گردیم.</string>
+    <string name="party_roughly">تقریباً هماهنگ</string>
+    <string name="party_roughly_info">پخش روی دستگاه‌های دیگر، پخش زنده و Prism قدیمی‌تر فقط با اختلاف حدود یک ثانیه هماهنگ می‌شوند.</string>
+    <string name="party_lossless">صدای بدون افت فقط با یک سرعت پخش می‌شود، پس شاید کمی اختلاف بماند</string>
+    <string name="party_host">میزبان</string>
+    <string name="party_you">این دستگاه</string>
+    <string name="bluetooth_delay">تأخیر Bluetooth</string>
+    <string name="bluetooth_delay_info">بلندگوها و هدفون‌های Bluetooth اغلب کمی دیر پخش می‌کنند. اگر صدای این دستگاه از بقیه عقب است، آن را به سمت دیرتر ببرید تا یکی شوند؛ اگر جلوتر است، به سمت زودتر. Prism این را برای هر بلندگو یا هدفون به خاطر می‌سپارد.</string>
+    <string name="party_delay_late">%1$d میلی‌ثانیه دیرتر</string>
+    <string name="party_delay_early">%1$d میلی‌ثانیه زودتر</string>
+    <string name="party_added_by">افزوده‌ی %1$s</string>
+    <string name="party_waits">• در طول جلسه، کراس‌فید، Automix، ترکیب هنگام رد کردن، رد کردن سکوت و سرعت و زیر و بمی خودتان منتظر می‌مانند تا همه هماهنگ بمانند. با پایان جلسه برمی‌گردند.</string>
     <string name="once_row">اتصال حساب‌ها و کپی تنظیمات</string>
     <string name="once_title">%1$s به %2$s هم وصل شود؟</string>
     <string name="once_title_settings">تنظیمات شما در %1$s کپی شود؟</string>
@@ -6362,4 +6382,5 @@
     <string name="setup_look_hint">هر زمان بخواهید می‌توانید آن را در تنظیمات تغییر دهید.</string>
     <string name="setup_as_prism_comes">همان ظاهر اولیهٔ Prism</string>
     <string name="setup_music_title">موسیقی‌تان را بیاورید</string>
+    <string name="party_guessing_seen">کسی پشت سر هم کدهای اشتباه وارد کرد، برای همین مهمانان جدید از ساعت %1$s دوباره می‌توانند بپیوندند.</string>
 </resources>

@@ -6319,6 +6319,26 @@
     <string name="download_quality_info">Yeni indirmeler ve Akıllı İndirmeler için ses kalitesi. Önceden indirilen şarkılar olduğu gibi kalır.</string>
     <string name="download_quality_keywords">bit hızı ses boyut kbps</string>
     <string name="same_as_streaming">Akışla aynı</string>
+    <string name="party_in_step">Senkronize</string>
+    <string name="party_catching_up">Yetişiyor</string>
+    <string name="party_loading">Şarkı yükleniyor</string>
+    <string name="party_host_loading">%1$s tarafında müziğin yüklenmesi bekleniyor</string>
+    <string name="party_wont_play">Bu şarkı burada çalmıyor. Sonraki şarkıda yeniden katılacaksın.</string>
+    <string name="party_wont_play_there">Bu şarkı orada çalmıyor</string>
+    <string name="party_adding">Yalnızca şarkı ekliyor</string>
+    <string name="party_own_way">Duraklatıldı veya başka bir şey çalıyor</string>
+    <string name="party_looking">Bağlantı koptu. Müzik çalmaya devam ederken %1$s aranıyor.</string>
+    <string name="party_roughly">Yaklaşık olarak senkronize</string>
+    <string name="party_roughly_info">Yayınlama, canlı yayınlar ve eski bir Prism yalnızca yaklaşık bir saniyelik farkla senkronize tutulabilir.</string>
+    <string name="party_lossless">Kayıpsız ses yalnızca tek hızda çalar, bu yüzden küçük bir fark kalabilir</string>
+    <string name="party_host">Ev sahibi</string>
+    <string name="party_you">Bu cihaz</string>
+    <string name="bluetooth_delay">Bluetooth gecikmesi</string>
+    <string name="bluetooth_delay_info">Bluetooth hoparlör ve kulaklıklar çoğu zaman biraz geç çalar. Bu cihaz diğerlerinin gerisinden geliyorsa eşleşene kadar geç yönüne, önden gidiyorsa erken yönüne kaydır. Prism bunu her hoparlör ve kulaklık için hatırlar.</string>
+    <string name="party_delay_late">%1$d ms geç</string>
+    <string name="party_delay_early">%1$d ms erken</string>
+    <string name="party_added_by">Ekleyen: %1$s</string>
+    <string name="party_waits">• Oturum sırasında herkes senkronize kalsın diye Çapraz geçiş, Automix, Atlarken karıştır, Sessizliği atla ve kendi hızın ile perden bekler. Oturum bitince geri gelirler.</string>
     <string name="once_row">Hesapları bağla ve ayarları kopyala</string>
     <string name="once_title">%1$s cihazı da şuna bağlansın mı: %2$s?</string>
     <string name="once_title_settings">Ayarların %1$s cihazına kopyalansın mı?</string>
@@ -6362,4 +6382,5 @@
     <string name="setup_look_hint">Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="setup_as_prism_comes">Prism\'in kendi hâli</string>
     <string name="setup_music_title">Müziğinizi getirin</string>
+    <string name="party_guessing_seen">Biri tekrar tekrar yanlış kod denedi, bu yüzden yeni misafirler %1$s itibarıyla yeniden katılabilir.</string>
 </resources>

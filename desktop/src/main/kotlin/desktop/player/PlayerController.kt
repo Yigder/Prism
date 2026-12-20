@@ -71,6 +71,28 @@ interface PlayerController {
      */
     fun setDjMode(on: Boolean) {}
     /**
+     * Listen together (1.9.1): while this computer plays along in a session, songs and episodes play at 1× (moved by 1% at
+     * most, [partySpeed]) at their own pitch, with no crossfade, skip blend or skipped silence. The listener's settings
+     * aren't touched, only not used, and are back with [on] false. [following]: a guest; a song that won't play here stays
+     * where it is ([PlayerState.skipping]), as the host decides what's next.
+     */
+    fun setParty(on: Boolean, following: Boolean = false) {}
+    /** Listen together: the speed to play at from now on, eased in without a break in the sound. Nothing outside a session. */
+    fun partySpeed(speed: Double) {}
+    /** Listen together, as a guest: stop at the song's end ([PlayerState.ended]) instead of going on to the next. Off with the session. */
+    fun partyStopAtEnd(on: Boolean) {}
+    /** Listen together, as a guest: the host's [songs] from the first, at [startMs], playing or not; as they are, no song left out. */
+    fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) { playQueue(songs, 0, startMs); if (!play) pause() }
+    /**
+     * Goes up each time a song was started or a seek made, once [state] and [positionNow] say the new place. Commands are
+     * carried out on the player's own thread, so until then both still say the old one.
+     */
+    val placed: Long get() = 0
+    /** How long a [partySpeed] takes to be heard, in ms. */
+    val speedLagMs: Long get() = 0
+    /** The sound itself comes from elsewhere (casting): [positionNow] is only a clock. */
+    val silentClock: Boolean get() = false
+    /**
      * The next [n] songs in play order after the one playing (Shuffle's order when it's on), for loading ahead
      * (desktop/offline). A player that doesn't say gives none. Any thread.
      */
@@ -131,6 +153,8 @@ data class PlayerState(
     val queueKey: Long = 0,
     /** Goes up each time the listener picks a song of the queue (a click, Next, Previous); not when songs follow by themselves. */
     val pickKey: Long = 0,
+    /** The song playing came to its end, and nothing follows by itself. */
+    val ended: Boolean = false,
     /** A song that won't play is waiting to be skipped: nothing is heard meanwhile. */
     val skipping: Boolean = false,
     /** How fast the song plays (Settings → Playback's speed; the episode speed for episodes; 1 for live): the lyric clock runs at it. */

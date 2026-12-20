@@ -6228,6 +6228,26 @@
     <string name="download_quality_info">Kualitas audio untuk unduhan baru dan Unduhan Cerdas. Lagu yang sudah diunduh tetap seperti semula.</string>
     <string name="download_quality_keywords">bitrate audio ukuran kbps</string>
     <string name="same_as_streaming">Sama seperti streaming</string>
+    <string name="party_in_step">Selaras</string>
+    <string name="party_catching_up">Sedang mengejar</string>
+    <string name="party_loading">Memuat lagu</string>
+    <string name="party_host_loading">Menunggu musik %1$s dimuat</string>
+    <string name="party_wont_play">Lagu ini tidak bisa diputar di sini. Anda akan ikut lagi di lagu berikutnya.</string>
+    <string name="party_wont_play_there">Lagu ini tidak bisa diputar di sana</string>
+    <string name="party_adding">Hanya menambahkan lagu</string>
+    <string name="party_own_way">Dijeda atau memutar yang lain</string>
+    <string name="party_looking">Koneksi terputus. Mencari %1$s sementara musik tetap diputar.</string>
+    <string name="party_roughly">Kurang lebih selaras</string>
+    <string name="party_roughly_info">Transmisi ke perangkat lain, siaran langsung, dan Prism versi lama hanya bisa diselaraskan hingga selisih sekitar satu detik.</string>
+    <string name="party_lossless">Suara lossless hanya diputar dalam satu kecepatan, jadi mungkin tetap sedikit berselisih</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">Perangkat ini</string>
+    <string name="bluetooth_delay">Jeda Bluetooth</string>
+    <string name="bluetooth_delay_info">Speaker dan headphone Bluetooth sering berbunyi sedikit terlambat. Jika perangkat ini terdengar tertinggal dari yang lain, geser ke arah lebih lambat sampai cocok; jika terdengar mendahului, ke arah lebih awal. Prism mengingatnya untuk setiap speaker atau headphone.</string>
+    <string name="party_delay_late">%1$d ms lebih lambat</string>
+    <string name="party_delay_early">%1$d ms lebih awal</string>
+    <string name="party_added_by">Ditambahkan oleh %1$s</string>
+    <string name="party_waits">• Selama sesi, Crossfade, Automix, Berbaur saat saya lewati, Lewati keheningan, serta kecepatan dan nada Anda sendiri menunggu agar semua tetap selaras. Semuanya kembali saat sesi berakhir.</string>
     <string name="once_row">Hubungkan akun dan salin setelan</string>
     <string name="once_title">Hubungkan %1$s ke %2$s juga?</string>
     <string name="once_title_settings">Salin setelan Anda ke %1$s?</string>
@@ -6271,4 +6291,5 @@
     <string name="setup_look_hint">Anda bisa mengubahnya kapan saja di Setelan.</string>
     <string name="setup_as_prism_comes">Bawaan Prism</string>
     <string name="setup_music_title">Bawa musik Anda</string>
+    <string name="party_guessing_seen">Seseorang terus mencoba kode yang salah, jadi tamu baru bisa bergabung lagi pukul %1$s.</string>
 </resources>

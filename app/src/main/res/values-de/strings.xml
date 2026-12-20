@@ -6319,6 +6319,26 @@
     <string name="download_quality_info">Audioqualität für neue Downloads und Smart Downloads. Bereits heruntergeladene Titel bleiben unverändert.</string>
     <string name="download_quality_keywords">Bitrate Audio Größe kbps</string>
     <string name="same_as_streaming">Wie beim Streaming</string>
+    <string name="party_in_step">Synchron</string>
+    <string name="party_catching_up">Holt auf</string>
+    <string name="party_loading">Song wird geladen</string>
+    <string name="party_host_loading">Warten, bis die Musik von %1$s geladen ist</string>
+    <string name="party_wont_play">Dieser Song läuft hier nicht. Beim nächsten bist du wieder dabei.</string>
+    <string name="party_wont_play_there">Dieser Song läuft dort nicht</string>
+    <string name="party_adding">Fügt nur Songs hinzu</string>
+    <string name="party_own_way">Pausiert oder spielt etwas anderes</string>
+    <string name="party_looking">Verbindung verloren. %1$s wird gesucht, die Musik läuft weiter.</string>
+    <string name="party_roughly">Ungefähr synchron</string>
+    <string name="party_roughly_info">Streamen auf andere Geräte, Livestreams und ein älteres Prism lassen sich nur auf etwa eine Sekunde genau abgleichen.</string>
+    <string name="party_lossless">Verlustfreier Ton läuft nur mit einer Geschwindigkeit, daher kann ein kleiner Versatz bleiben</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">Dieses Gerät</string>
+    <string name="bluetooth_delay">Bluetooth-Verzögerung</string>
+    <string name="bluetooth_delay_info">Bluetooth-Lautsprecher und -Kopfhörer spielen oft etwas verspätet. Klingt dieses Gerät später als die anderen, schieb den Regler Richtung später, bis es passt; klingt es früher, Richtung früher. Prism merkt sich das für jeden Lautsprecher und Kopfhörer.</string>
+    <string name="party_delay_late">%1$d ms später</string>
+    <string name="party_delay_early">%1$d ms früher</string>
+    <string name="party_added_by">Hinzugefügt von %1$s</string>
+    <string name="party_waits">• Während einer Session pausieren Crossfade, Automix, Beim Überspringen überblenden, Stille überspringen und dein eigenes Tempo samt Tonhöhe, damit alle synchron bleiben. Danach sind sie wieder da.</string>
     <string name="once_row">Konten verbinden und Einstellungen kopieren</string>
     <string name="once_title">%1$s auch mit %2$s verbinden?</string>
     <string name="once_title_settings">Deine Einstellungen auf %1$s kopieren?</string>
@@ -6362,4 +6382,5 @@
     <string name="setup_look_hint">Du kannst ihn jederzeit in den Einstellungen ändern.</string>
     <string name="setup_as_prism_comes">Wie Prism kommt</string>
     <string name="setup_music_title">Bring deine Musik mit</string>
+    <string name="party_guessing_seen">Jemand hat immer wieder falsche Codes versucht. Neue Gäste können um %1$s wieder beitreten.</string>
 </resources>

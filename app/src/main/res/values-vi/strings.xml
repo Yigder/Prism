@@ -6228,6 +6228,26 @@
     <string name="download_quality_info">Chất lượng âm thanh cho các bản tải mới và Tải xuống thông minh. Các bài đã tải sẵn vẫn giữ nguyên.</string>
     <string name="download_quality_keywords">bitrate âm thanh dung lượng kbps</string>
     <string name="same_as_streaming">Giống khi phát trực tuyến</string>
+    <string name="party_in_step">Đồng bộ</string>
+    <string name="party_catching_up">Đang bắt kịp</string>
+    <string name="party_loading">Đang tải bài hát</string>
+    <string name="party_host_loading">Đang chờ nhạc của %1$s tải xong</string>
+    <string name="party_wont_play">Bài này không phát được ở đây. Bạn sẽ nghe cùng lại từ bài tiếp theo.</string>
+    <string name="party_wont_play_there">Bài này không phát được ở đó</string>
+    <string name="party_adding">Chỉ thêm bài hát</string>
+    <string name="party_own_way">Đã tạm dừng hoặc đang phát thứ khác</string>
+    <string name="party_looking">Mất kết nối. Đang tìm %1$s trong khi nhạc vẫn phát.</string>
+    <string name="party_roughly">Gần như đồng bộ</string>
+    <string name="party_roughly_info">Truyền tới thiết bị khác, luồng trực tiếp và Prism cũ hơn chỉ có thể đồng bộ trong khoảng một giây.</string>
+    <string name="party_lossless">Âm thanh lossless chỉ phát ở một tốc độ, nên có thể vẫn lệch một chút</string>
+    <string name="party_host">Chủ phiên</string>
+    <string name="party_you">Thiết bị này</string>
+    <string name="bluetooth_delay">Độ trễ Bluetooth</string>
+    <string name="bluetooth_delay_info">Loa và tai nghe Bluetooth thường phát hơi trễ. Nếu thiết bị này nghe chậm hơn các thiết bị khác, hãy kéo về phía trễ cho đến khi khớp; nếu nghe nhanh hơn, kéo về phía sớm. Prism ghi nhớ cho từng loa hoặc tai nghe.</string>
+    <string name="party_delay_late">Trễ %1$d ms</string>
+    <string name="party_delay_early">Sớm %1$d ms</string>
+    <string name="party_added_by">Do %1$s thêm</string>
+    <string name="party_waits">• Trong một phiên, Chuyển tiếp mượt, Automix, Hòa vào nhau khi bỏ qua, Bỏ qua khoảng lặng cùng tốc độ và cao độ riêng của bạn sẽ tạm chờ để mọi người luôn đồng bộ. Chúng trở lại khi phiên kết thúc.</string>
     <string name="once_row">Kết nối tài khoản và sao chép cài đặt</string>
     <string name="once_title">Kết nối cả %1$s với %2$s?</string>
     <string name="once_title_settings">Sao chép cài đặt của bạn sang %1$s?</string>
@@ -6271,4 +6291,5 @@
     <string name="setup_look_hint">Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
     <string name="setup_as_prism_comes">Mặc định của Prism</string>
     <string name="setup_music_title">Mang nhạc của bạn theo</string>
+    <string name="party_guessing_seen">Có người liên tục thử mã sai, nên khách mới có thể tham gia lại lúc %1$s.</string>
 </resources>

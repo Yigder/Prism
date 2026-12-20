@@ -6683,6 +6683,26 @@
     <string name="download_quality_info">جودة الصوت للتنزيلات الجديدة والتنزيلات الذكية. الأغاني المنزلة سابقًا تبقى كما هي.</string>
     <string name="download_quality_keywords">معدل البت صوت حجم kbps</string>
     <string name="same_as_streaming">مثل البث</string>
+    <string name="party_in_step">متزامن</string>
+    <string name="party_catching_up">يلحق بالبقية</string>
+    <string name="party_loading">جارٍ تحميل الأغنية</string>
+    <string name="party_host_loading">بانتظار تحميل الموسيقى لدى %1$s</string>
+    <string name="party_wont_play">لا يمكن تشغيل هذه الأغنية هنا. ستنضم مجددًا مع الأغنية التالية.</string>
+    <string name="party_wont_play_there">لا يمكن تشغيل هذه الأغنية هناك</string>
+    <string name="party_adding">يضيف الأغاني فقط</string>
+    <string name="party_own_way">متوقف مؤقتًا أو يشغّل شيئًا آخر</string>
+    <string name="party_looking">انقطع الاتصال. جارٍ البحث عن %1$s بينما تستمر الموسيقى.</string>
+    <string name="party_roughly">متزامن تقريبًا</string>
+    <string name="party_roughly_info">لا يمكن مزامنة البث إلى أجهزة أخرى والبث المباشر وإصدارات Prism الأقدم إلا بفارق ثانية تقريبًا.</string>
+    <string name="party_lossless">الصوت بلا فقدان يعمل بسرعة واحدة فقط، لذا قد يبقى فارق بسيط</string>
+    <string name="party_host">المضيف</string>
+    <string name="party_you">هذا الجهاز</string>
+    <string name="bluetooth_delay">تأخير Bluetooth</string>
+    <string name="bluetooth_delay_info">غالبًا ما تتأخر مكبرات الصوت وسماعات Bluetooth قليلًا. إذا بدا هذا الجهاز متأخرًا عن الأجهزة الأخرى، فحرّك المؤشر نحو التأخير حتى تتطابق؛ وإذا بدا متقدمًا، فنحو التقديم. يتذكر Prism ذلك لكل مكبر صوت أو سماعة.</string>
+    <string name="party_delay_late">متأخر بمقدار %1$d مللي ثانية</string>
+    <string name="party_delay_early">مبكر بمقدار %1$d مللي ثانية</string>
+    <string name="party_added_by">أضافها %1$s</string>
+    <string name="party_waits">• أثناء الجلسة، يتوقف التلاشي المتداخل وAutomix والمزج عند التخطي وتخطي الصمت وسرعتك وطبقة صوتك الخاصة، ليبقى الجميع متزامنين. وتعود كلها عند انتهاء الجلسة.</string>
     <string name="once_row">ربط الحسابات ونسخ الإعدادات</string>
     <string name="once_title">هل تريد ربط %1$s بـ %2$s أيضًا؟</string>
     <string name="once_title_settings">هل تريد نسخ إعداداتك إلى %1$s؟</string>
@@ -6726,4 +6746,5 @@
     <string name="setup_look_hint">يمكنك تغييره في أي وقت من الإعدادات.</string>
     <string name="setup_as_prism_comes">كما يأتي Prism</string>
     <string name="setup_music_title">أحضر موسيقاك</string>
+    <string name="party_guessing_seen">حاول شخص ما إدخال رموز خاطئة مرارًا، لذا يمكن للضيوف الجدد الانضمام مجددًا عند %1$s.</string>
 </resources>

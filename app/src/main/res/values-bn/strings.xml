@@ -6319,6 +6319,26 @@
     <string name="download_quality_info">নতুন ডাউনলোড ও স্মার্ট ডাউনলোডের অডিও মান। আগে ডাউনলোড করা গান যেমন আছে তেমনই থাকবে।</string>
     <string name="download_quality_keywords">বিটরেট অডিও আকার kbps</string>
     <string name="same_as_streaming">স্ট্রিমিংয়ের মতোই</string>
+    <string name="party_in_step">তালে আছে</string>
+    <string name="party_catching_up">তাল ধরছে</string>
+    <string name="party_loading">গান লোড হচ্ছে</string>
+    <string name="party_host_loading">%1$s-এর গান লোড হওয়ার অপেক্ষায়</string>
+    <string name="party_wont_play">এই গানটি এখানে চলবে না। পরের গান থেকে আবার যোগ দেবেন।</string>
+    <string name="party_wont_play_there">এই গানটি ওখানে চলবে না</string>
+    <string name="party_adding">শুধু গান যোগ করছেন</string>
+    <string name="party_own_way">থামানো আছে বা অন্য কিছু চলছে</string>
+    <string name="party_looking">কানেকশন চলে গেছে। গান চলতে থাকা অবস্থায় %1$s-কে খোঁজা হচ্ছে।</string>
+    <string name="party_roughly">মোটামুটি তালে আছে</string>
+    <string name="party_roughly_info">কাস্টিং, লাইভ স্ট্রিম আর পুরোনো Prism শুধু প্রায় এক সেকেন্ডের মধ্যে তালে রাখা যায়।</string>
+    <string name="party_lossless">লসলেস সাউন্ড একটাই গতিতে চলে, তাই সামান্য তফাত থেকে যেতে পারে</string>
+    <string name="party_host">হোস্ট</string>
+    <string name="party_you">এই ডিভাইস</string>
+    <string name="bluetooth_delay">Bluetooth বিলম্ব</string>
+    <string name="bluetooth_delay_info">Bluetooth স্পিকার ও হেডফোন প্রায়ই একটু দেরিতে বাজে। এই ডিভাইস অন্যদের চেয়ে পিছিয়ে শোনালে মিলে না যাওয়া পর্যন্ত এটি দেরির দিকে সরান; এগিয়ে শোনালে আগের দিকে। প্রতিটি স্পিকার বা হেডফোনের জন্য Prism এটি মনে রাখে।</string>
+    <string name="party_delay_late">%1$d মিলিসেকেন্ড দেরি</string>
+    <string name="party_delay_early">%1$d মিলিসেকেন্ড আগে</string>
+    <string name="party_added_by">যোগ করেছেন %1$s</string>
+    <string name="party_waits">• সেশন চলাকালে ক্রসফেড, Automix, বাদ দিলে মিশে যাক, নীরবতা বাদ দিন এবং আপনার নিজের গতি ও পিচ অপেক্ষা করে, যাতে সবাই তালে থাকে। সেশন শেষ হলে সেগুলো ফিরে আসে।</string>
     <string name="once_row">অ্যাকাউন্ট যুক্ত করুন ও সেটিংস কপি করুন</string>
     <string name="once_title">%1$s-কেও %2$s-এ যুক্ত করবেন?</string>
     <string name="once_title_settings">আপনার সেটিংস %1$s-এ কপি করবেন?</string>
@@ -6362,4 +6382,5 @@
     <string name="setup_look_hint">সেটিংসে গিয়ে যে কোনো সময় এটি বদলাতে পারবেন।</string>
     <string name="setup_as_prism_comes">Prism যেমন আসে</string>
     <string name="setup_music_title">আপনার গান নিয়ে আসুন</string>
+    <string name="party_guessing_seen">কেউ বারবার ভুল কোড দিয়ে চেষ্টা করেছে, তাই নতুন অতিথিরা আবার %1$s-এ যোগ দিতে পারবেন।</string>
 </resources>

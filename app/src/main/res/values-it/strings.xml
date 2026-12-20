@@ -6410,6 +6410,26 @@
     <string name="download_quality_info">Qualità audio per i nuovi download e i Download intelligenti. I brani già scaricati restano invariati.</string>
     <string name="download_quality_keywords">bitrate audio dimensione kbps</string>
     <string name="same_as_streaming">Come lo streaming</string>
+    <string name="party_in_step">Sincronizzato</string>
+    <string name="party_catching_up">Si sta riallineando</string>
+    <string name="party_loading">Caricamento del brano</string>
+    <string name="party_host_loading">In attesa che si carichi la musica di %1$s</string>
+    <string name="party_wont_play">Questo brano non si può riprodurre qui. Ti riunirai agli altri con il prossimo.</string>
+    <string name="party_wont_play_there">Questo brano non si può riprodurre lì</string>
+    <string name="party_adding">Aggiunge solo brani</string>
+    <string name="party_own_way">In pausa o sta riproducendo altro</string>
+    <string name="party_looking">Connessione persa. Ricerca di %1$s mentre la musica continua.</string>
+    <string name="party_roughly">Più o meno sincronizzato</string>
+    <string name="party_roughly_info">La trasmissione ad altri dispositivi, le dirette e un Prism precedente si possono sincronizzare solo entro un secondo circa.</string>
+    <string name="party_lossless">L’audio senza perdita va a una sola velocità, quindi può restare un piccolo scarto</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">Questo dispositivo</string>
+    <string name="bluetooth_delay">Ritardo Bluetooth</string>
+    <string name="bluetooth_delay_info">Gli altoparlanti e le cuffie Bluetooth spesso suonano un po’ in ritardo. Se questo dispositivo si sente dopo gli altri, sposta il cursore verso il ritardo finché non coincidono; se si sente prima, verso l’anticipo. Prism lo ricorda per ogni altoparlante o cuffia.</string>
+    <string name="party_delay_late">%1$d ms in ritardo</string>
+    <string name="party_delay_early">%1$d ms in anticipo</string>
+    <string name="party_added_by">Aggiunto da %1$s</string>
+    <string name="party_waits">• Durante una sessione, Dissolvenza incrociata, Automix, Sfuma quando salto, Salta i silenzi e la tua velocità e tonalità restano in attesa, così tutti restano sincronizzati. Tornano quando finisce.</string>
     <string name="once_row">Collega account e copia impostazioni</string>
     <string name="once_title">Collegare anche %1$s a %2$s?</string>
     <string name="once_title_settings">Copiare le tue impostazioni su %1$s?</string>
@@ -6453,4 +6473,5 @@
     <string name="setup_look_hint">Puoi cambiarlo quando vuoi nelle Impostazioni.</string>
     <string name="setup_as_prism_comes">Prism così com\'è</string>
     <string name="setup_music_title">Porta la tua musica</string>
+    <string name="party_guessing_seen">Qualcuno ha continuato a provare codici sbagliati, quindi i nuovi ospiti potranno unirsi di nuovo alle %1$s.</string>
 </resources>

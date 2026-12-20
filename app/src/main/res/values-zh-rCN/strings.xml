@@ -6228,6 +6228,26 @@
     <string name="download_quality_info">新下载和智能下载的音频质量。已下载的歌曲保持不变。</string>
     <string name="download_quality_keywords">码率 音质 大小 kbps</string>
     <string name="same_as_streaming">与在线播放相同</string>
+    <string name="party_in_step">已同步</string>
+    <string name="party_catching_up">正在追上</string>
+    <string name="party_loading">正在加载歌曲</string>
+    <string name="party_host_loading">正在等待 %1$s 的音乐加载</string>
+    <string name="party_wont_play">这首歌无法在这里播放。下一首开始你会重新加入。</string>
+    <string name="party_wont_play_there">这首歌无法在对方那里播放</string>
+    <string name="party_adding">只添加歌曲</string>
+    <string name="party_own_way">已暂停或正在播放其他内容</string>
+    <string name="party_looking">连接已断开。音乐继续播放，正在寻找 %1$s。</string>
+    <string name="party_roughly">大致同步</string>
+    <string name="party_roughly_info">投放、直播和旧版 Prism 只能同步到约一秒以内。</string>
+    <string name="party_lossless">无损音质只能以一种速度播放，因此可能仍有一点偏差</string>
+    <string name="party_host">主持人</string>
+    <string name="party_you">此设备</string>
+    <string name="bluetooth_delay">蓝牙延迟</string>
+    <string name="bluetooth_delay_info">蓝牙音箱和耳机的声音往往会稍晚一些。如果这台设备听起来比其他设备慢，就往“晚”的方向移动，直到一致；如果听起来快，就往“早”的方向移动。Prism 会为每个音箱或耳机分别记住。</string>
+    <string name="party_delay_late">晚 %1$d 毫秒</string>
+    <string name="party_delay_early">早 %1$d 毫秒</string>
+    <string name="party_added_by">由 %1$s 添加</string>
+    <string name="party_waits">• 会话期间，交叉淡入淡出、Automix、跳过时融合、跳过静音以及你自己的速度和音调会暂停使用，让所有人保持同步。会话结束后会恢复。</string>
     <string name="once_row">连接账号并复制设置</string>
     <string name="once_title">也将 %1$s 连接到 %2$s？</string>
     <string name="once_title_settings">将你的设置复制到 %1$s？</string>
@@ -6271,4 +6291,5 @@
     <string name="setup_look_hint">随时可以在设置中更改。</string>
     <string name="setup_as_prism_comes">Prism 默认外观</string>
     <string name="setup_music_title">带上你的音乐</string>
+    <string name="party_guessing_seen">有人反复尝试错误的代码，新访客可在 %1$s 再次加入。</string>
 </resources>

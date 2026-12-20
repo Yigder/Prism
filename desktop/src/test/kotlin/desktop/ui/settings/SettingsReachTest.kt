@@ -155,7 +155,8 @@ class SettingsReachTest {
         // 460: "Genre mixes" and "Songs in a mix" (genre_mixes, long_mixes, 1.9.1 #865 and #577), D until Windows has them.
         // 461: "Songs only" in playlists (playlist_songs_only, 1.9.1 I395 #860), D.
         // 462: the phone's first-run step (setup_step, 1.9.1 N11), X.
-        assertEquals("rows in the map", 462, map.size)
+        // 463: Listen together's delay for each sound device (party_delays, 1.9.1 N6), A: set on this page in a session.
+        assertEquals("rows in the map", 463, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).
@@ -173,7 +174,8 @@ class SettingsReachTest {
         // 329: phone/desktop sync's "Keep look and settings the same" (sync_look_settings), Speakers, TVs & browser → Sync.
         // 331: Offline mode and Download quality (offline_mode, download_quality; 1.9.1 N3 and N4), Downloads & data.
         // 332: the live view's switch (live_view).
-        assertEquals("A and B settings in the map", 332, reachable.size)
+        // 333: Listen together's delay for each sound device (party_delays), Speakers, TVs & browser → Listen together.
+        assertEquals("A and B settings in the map", 333, reachable.size)
         assertTrue("setters read from Settings.kt: ${setters.size}", setters.size > 300)
         // Looks holds no setting of its own (a Look is all of the look settings): the map has no rows for it.
         assertEquals("every page of the map is known", phonePages.keys - "Looks", map.map { it.page }.toSet() - "Not on a page")

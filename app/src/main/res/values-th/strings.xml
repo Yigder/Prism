@@ -6228,6 +6228,26 @@
     <string name="download_quality_info">คุณภาพเสียงสำหรับการดาวน์โหลดใหม่และดาวน์โหลดอัจฉริยะ เพลงที่ดาวน์โหลดไว้แล้วจะไม่เปลี่ยนแปลง</string>
     <string name="download_quality_keywords">บิตเรต เสียง ขนาด kbps</string>
     <string name="same_as_streaming">เหมือนการสตรีม</string>
+    <string name="party_in_step">ตรงกัน</string>
+    <string name="party_catching_up">กำลังตามให้ทัน</string>
+    <string name="party_loading">กำลังโหลดเพลง</string>
+    <string name="party_host_loading">กำลังรอเพลงของ %1$s โหลด</string>
+    <string name="party_wont_play">เพลงนี้เล่นที่นี่ไม่ได้ คุณจะกลับมาฟังพร้อมกันในเพลงถัดไป</string>
+    <string name="party_wont_play_there">เพลงนี้เล่นที่นั่นไม่ได้</string>
+    <string name="party_adding">เพิ่มเพลงอย่างเดียว</string>
+    <string name="party_own_way">หยุดชั่วคราวหรือกำลังเล่นอย่างอื่น</string>
+    <string name="party_looking">ขาดการเชื่อมต่อ กำลังหา %1$s ระหว่างที่เพลงยังเล่นต่อ</string>
+    <string name="party_roughly">ตรงกันโดยประมาณ</string>
+    <string name="party_roughly_info">การแคสต์ สตรีมสด และ Prism รุ่นเก่า ทำให้ตรงกันได้ในระยะประมาณหนึ่งวินาทีเท่านั้น</string>
+    <string name="party_lossless">เสียงแบบไม่สูญเสียเล่นได้ความเร็วเดียว จึงอาจยังเหลื่อมกันเล็กน้อย</string>
+    <string name="party_host">โฮสต์</string>
+    <string name="party_you">อุปกรณ์นี้</string>
+    <string name="bluetooth_delay">ความหน่วงของ Bluetooth</string>
+    <string name="bluetooth_delay_info">ลำโพงและหูฟัง Bluetooth มักเล่นช้ากว่าเล็กน้อย ถ้าอุปกรณ์นี้ดังช้ากว่าเครื่องอื่น ให้เลื่อนไปทางช้าจนตรงกัน ถ้าดังก่อนให้เลื่อนไปทางเร็ว Prism จะจำค่านี้ไว้สำหรับลำโพงหรือหูฟังแต่ละตัว</string>
+    <string name="party_delay_late">ช้า %1$d มิลลิวินาที</string>
+    <string name="party_delay_early">เร็ว %1$d มิลลิวินาที</string>
+    <string name="party_added_by">เพิ่มโดย %1$s</string>
+    <string name="party_waits">• ระหว่างเซสชัน ครอสเฟด Automix ผสมเมื่อฉันข้ามเพลง ข้ามช่วงเงียบ และความเร็วกับคีย์ของคุณเองจะหยุดไว้ก่อน เพื่อให้ทุกคนตรงกัน แล้วกลับมาเมื่อเซสชันจบ</string>
     <string name="once_row">เชื่อมต่อบัญชีและคัดลอกการตั้งค่า</string>
     <string name="once_title">เชื่อมต่อ %1$s กับ %2$s ด้วยไหม</string>
     <string name="once_title_settings">คัดลอกการตั้งค่าของคุณไปยัง %1$s ไหม</string>
@@ -6271,4 +6291,5 @@
     <string name="setup_look_hint">คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า</string>
     <string name="setup_as_prism_comes">แบบดั้งเดิมของ Prism</string>
     <string name="setup_music_title">นำเพลงของคุณมา</string>
+    <string name="party_guessing_seen">มีคนพยายามใส่รหัสผิดซ้ำๆ แขกใหม่จึงเข้าร่วมได้อีกครั้งเวลา %1$s</string>
 </resources>

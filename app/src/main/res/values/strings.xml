@@ -6383,6 +6383,26 @@
     <string name="download_quality_info">Audio quality for new downloads and Smart Downloads. Songs already downloaded stay as they are.</string>
     <string name="download_quality_keywords">bitrate audio size kbps</string>
     <string name="same_as_streaming">Same as streaming</string>
+    <string name="party_in_step">In step</string>
+    <string name="party_catching_up">Catching up</string>
+    <string name="party_loading">Loading the song</string>
+    <string name="party_host_loading">Waiting for %1$s\'s music to load</string>
+    <string name="party_wont_play">This song won\'t play here. You\'ll join in again with the next one.</string>
+    <string name="party_wont_play_there">This song won\'t play there</string>
+    <string name="party_adding">Only adding songs</string>
+    <string name="party_own_way">Paused or playing something else</string>
+    <string name="party_looking">Lost the connection. Looking for %1$s while the music plays on.</string>
+    <string name="party_roughly">Roughly in step</string>
+    <string name="party_roughly_info">Casting, live streams and an older Prism can only be kept in step to within a second or so.</string>
+    <string name="party_lossless">Lossless sound plays at one speed only, so it may stay a little off</string>
+    <string name="party_host">Host</string>
+    <string name="party_you">This device</string>
+    <string name="bluetooth_delay">Bluetooth delay</string>
+    <string name="bluetooth_delay_info">Bluetooth speakers and headphones often play a little late. If this device sounds behind the others, move this toward late until they match; if it sounds ahead, toward early. Prism remembers it for each speaker or pair of headphones.</string>
+    <string name="party_delay_late">%1$d ms late</string>
+    <string name="party_delay_early">%1$d ms early</string>
+    <string name="party_added_by">Added by %1$s</string>
+    <string name="party_waits">• During a session, Crossfade, Automix, Blend when I skip, Skip silence and your own speed and pitch wait, so everyone stays in step. They\'re back when it ends.</string>
     <string name="once_row">Connect accounts and copy settings</string>
     <string name="once_title">Connect %1$s to %2$s too?</string>
     <string name="once_title_settings">Copy your settings to %1$s?</string>
@@ -6440,4 +6460,5 @@
     <string name="setup_look_hint">You can change it any time in Settings.</string>
     <string name="setup_as_prism_comes">As Prism comes</string>
     <string name="setup_music_title">Bring your music</string>
+    <string name="party_guessing_seen">Someone kept trying wrong codes, so new guests can join again at %1$s.</string>
 </resources>

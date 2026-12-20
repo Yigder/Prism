@@ -6319,6 +6319,26 @@
     <string name="download_quality_info">نئے ڈاؤن لوڈز اور اسمارٹ ڈاؤن لوڈز کے لیے آڈیو کوالٹی۔ پہلے سے ڈاؤن لوڈ شدہ گانے ویسے ہی رہیں گے۔</string>
     <string name="download_quality_keywords">بٹ ریٹ آڈیو سائز kbps</string>
     <string name="same_as_streaming">اسٹریمنگ جیسی</string>
+    <string name="party_in_step">ہم آہنگ</string>
+    <string name="party_catching_up">ساتھ مل رہا ہے</string>
+    <string name="party_loading">گانا لوڈ ہو رہا ہے</string>
+    <string name="party_host_loading">%1$s کی موسیقی لوڈ ہونے کا انتظار ہے</string>
+    <string name="party_wont_play">یہ گانا یہاں نہیں چلے گا۔ اگلے گانے سے آپ دوبارہ شامل ہوں گے۔</string>
+    <string name="party_wont_play_there">یہ گانا وہاں نہیں چلے گا</string>
+    <string name="party_adding">صرف گانے شامل کر رہے ہیں</string>
+    <string name="party_own_way">رکا ہوا ہے یا کچھ اور چل رہا ہے</string>
+    <string name="party_looking">کنکشن ٹوٹ گیا۔ موسیقی چلتے ہوئے %1$s کو تلاش کیا جا رہا ہے۔</string>
+    <string name="party_roughly">تقریباً ہم آہنگ</string>
+    <string name="party_roughly_info">کاسٹنگ، لائیو سٹریم اور پرانا Prism صرف تقریباً ایک سیکنڈ کے فرق تک ہم آہنگ رکھے جا سکتے ہیں۔</string>
+    <string name="party_lossless">لاس لیس آواز ایک ہی رفتار پر چلتی ہے، اس لیے تھوڑا سا فرق رہ سکتا ہے</string>
+    <string name="party_host">میزبان</string>
+    <string name="party_you">یہ ڈیوائس</string>
+    <string name="bluetooth_delay">Bluetooth کی تاخیر</string>
+    <string name="bluetooth_delay_info">Bluetooth سپیکر اور ہیڈ فون اکثر تھوڑی دیر سے بجتے ہیں۔ اگر یہ ڈیوائس دوسروں سے پیچھے سنائی دے تو اسے دیر کی طرف لے جائیں جب تک آواز مل نہ جائے؛ اگر آگے سنائی دے تو جلدی کی طرف۔ Prism اسے ہر سپیکر یا ہیڈ فون کے لیے یاد رکھتا ہے۔</string>
+    <string name="party_delay_late">%1$d ملی سیکنڈ دیر</string>
+    <string name="party_delay_early">%1$d ملی سیکنڈ جلدی</string>
+    <string name="party_added_by">%1$s نے شامل کیا</string>
+    <string name="party_waits">• سیشن کے دوران کراس فیڈ، Automix، چھوڑتے وقت گھلائیں، خاموشی چھوڑیں اور آپ کی اپنی رفتار اور پچ رکی رہتی ہیں تاکہ سب ہم آہنگ رہیں۔ سیشن ختم ہونے پر یہ واپس آ جاتی ہیں۔</string>
     <string name="once_row">اکاؤنٹس جوڑیں اور ترتیبات کاپی کریں</string>
     <string name="once_title">%1$s کو %2$s سے بھی جوڑیں؟</string>
     <string name="once_title_settings">اپنی ترتیبات %1$s پر کاپی کریں؟</string>
@@ -6362,4 +6382,5 @@
     <string name="setup_look_hint">آپ اسے کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔</string>
     <string name="setup_as_prism_comes">جیسا Prism آتا ہے</string>
     <string name="setup_music_title">اپنی موسیقی لائیں</string>
+    <string name="party_guessing_seen">کسی نے بار بار غلط کوڈ آزمائے، اس لیے نئے مہمان %1$s پر دوبارہ شامل ہو سکیں گے۔</string>
 </resources>

@@ -354,6 +354,34 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         service?.musicPitch = _musicPitch.value
     }
 
+    /**
+     * Listen together plays along on this phone at this speed (1, or within 1% of it); null when it doesn't. Kept here as
+     * well, so a service started afresh in the middle of a session has it ([PlaybackService.partySpeed]).
+     */
+    var partySpeed: Float? = null
+        set(v) { field = v; if (v == null) partyStops = false; service?.partySpeed = v }
+
+    /** Listen together, as a guest: the song's end is waited at for the host to say what comes next (no going on by itself). */
+    var partyStops = false
+        set(v) { if (!v) partyStopped = false; if (field != v) { field = v; withPlayer { it.pauseAtEndOfMediaItems = v || _sleepEndOfSong.value } } }
+
+    /** It waits there now; anything that moves it from there (another song, a seek, the session's end) says it doesn't. */
+    var partyStopped = false
+        private set
+
+    /** Listen together, as a guest: on to the next song of the queue, at [positionMs]. */
+    fun partyNext(positionMs: Long) = withPlayer { p ->
+        partyStopped = false
+        val next = p.nextMediaItemIndex
+        if (next !in 0 until p.mediaItemCount) return@withPlayer
+        p.seekTo(next, positionMs)
+        if (p.playbackState == Player.STATE_IDLE) p.prepare()
+        p.play()
+    }
+
+    /** Whether the phone's output can play at a speed other than 1× (lossless and float output can't, #510). */
+    val speedPlays: Boolean get() = service?.speedPlays ?: true
+
     /** The sheet was used before Settings' defaults were read: those don't overwrite the listener's pick. */
     private var speedTouched = false
 
@@ -388,8 +416,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         s.episodeSpeed = _episodeSpeed.value
         s.musicSpeed = _musicSpeed.value
         s.musicPitch = _musicPitch.value
+        s.partySpeed = partySpeed
         // #864: a service started afresh has a new player, which hasn't been told to stop at the song's end.
-        s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value
+        s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value || partyStops
+        partyStopped = false
         s.player.addListener(this)
         refresh()
         // #610: the hand-over's end (the next song playing, or the blend over) is the engine's to say, not a player event.
@@ -1098,8 +1128,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * Listen Together, and a TV playing along with a phone: plays [songs] in order from the one at [index] (the current
      * one first by default), from [positionMs].
      */
-    fun follow(songs: List<Song>, positionMs: Long, title: String, playing: Boolean, index: Int = 0) {
+    fun follow(songs: List<Song>, positionMs: Long?, title: String, playing: Boolean, index: Int = 0) {
         if (songs.isEmpty()) return
+        partyStopped = false
         ++playToken
         stopFill()
         c.queue.source.value = QueueSource(QueueKind.OTHER, title)
@@ -1110,7 +1141,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         withPlayer { p ->
             p.shuffleModeEnabled = false
             p.repeatMode = Player.REPEAT_MODE_OFF
-            p.setMediaItems(songs.map { it.toMediaItem() }, index.coerceIn(0, songs.lastIndex), positionMs.coerceAtLeast(0))
+            p.setMediaItems(songs.map { it.toMediaItem() }, index.coerceIn(0, songs.lastIndex), positionMs?.coerceAtLeast(0) ?: androidx.media3.common.C.TIME_UNSET)
             p.prepare()
             p.playWhenReady = playing
         }
@@ -1278,7 +1309,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun afterPending(done: () -> Unit) = withPlayer { done() }
     // 1.8.8.5 check: during a skip-blend the player shows the chosen song (Q0), so a seek is in that song: the blend ends
     // on it at the place asked for. It used to move the song being left, and the blend then landed near the chosen song's start.
-    fun seekTo(ms: Long) = withPlayer { p -> if (service?.blendSeek { _, _ -> ms } != true) p.seekTo(ms) }
+    fun seekTo(ms: Long) = withPlayer { p -> partyStopped = false; if (service?.blendSeek { _, _ -> ms } != true) p.seekTo(ms) }
     /** Moves the playhead by [ms] (negative goes back), kept inside the song. */
     fun seekBy(ms: Long) = withPlayer { p ->
         if (service?.blendSeek { pos, length -> insideSong(pos + ms, length) } == true) return@withPlayer
@@ -1625,13 +1656,15 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         _sleepEndOfSong.value = on
         if (on) _sleepAt.value = 0
         withPlayer {
-            it.pauseAtEndOfMediaItems = on
+            it.pauseAtEndOfMediaItems = on || partyStops
             // #864: a crossfade coming up is dropped now, or planned again.
             service?.songEndChanged()
         }
     }
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        // (The sleep timer's end of the song is the listener's own pause, in a session too.)
+        partyStopped = !playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && partyStops && !_sleepEndOfSong.value
         // Paused at the end of the song for the sleep timer: done; playing on from here goes on as usual.
         if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && _sleepEndOfSong.value) setSleepEndOfSong(false)
     }

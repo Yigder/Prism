@@ -50,8 +50,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.prism.music.data.model.Song
+import com.prism.music.data.prefs.PartyDelays
 import com.prism.music.playback.together.Msg
 import com.prism.music.playback.together.NearbySession
+import com.prism.music.playback.together.PartyNote
+import com.prism.music.playback.together.partyDelayWords
+import com.prism.music.playback.together.partyName
+import com.prism.music.playback.together.partyWords
 import com.prism.music.playback.together.Together
 import com.prism.music.playback.together.TogetherState
 import com.prism.music.ui.LocalNavigator
@@ -170,6 +175,8 @@ private fun Hosting(s: TogetherState.Hosting) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val song by c.player.currentSong.collectAsState()
+    val queue by c.player.queue.collectAsState()
+    val upNext by c.player.upNext.collectAsState()
     val ui = LocalUi.current
     val ink = featureInk()
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -182,6 +189,16 @@ private fun Hosting(s: TogetherState.Hosting) {
                 s.code.toCharArray().joinToString(" "), color = ink,
                 style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light, letterSpacing = 0.08.em, brush = com.prism.music.ui.theme.PrismTokens.spectrum(com.prism.music.ui.theme.LocalIsDark.current)),
             )
+            if (s.newGuestsFrom > 0) {
+                // (Looked at again every second until new guests may join.)
+                val now by androidx.compose.runtime.produceState(System.currentTimeMillis(), s.newGuestsFrom) {
+                    while (value < s.newGuestsFrom) { kotlinx.coroutines.delay(1_000); value = System.currentTimeMillis() }
+                }
+                if (now < s.newGuestsFrom) Text(
+                    tr(R.string.party_guessing_seen, android.text.format.DateFormat.getTimeFormat(androidx.compose.ui.platform.LocalContext.current).format(java.util.Date(s.newGuestsFrom))),
+                    style = MaterialTheme.typography.bodyMedium, color = ink, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
             Text(
                 tr(R.string.friends_open_listen_together_in_prism),
                 style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.85f), textAlign = TextAlign.Center,
@@ -194,12 +211,15 @@ private fun Hosting(s: TogetherState.Hosting) {
                 )
             }
         }
-        NowPlayingCard(song, if (song == null) tr(R.string.play_something_and_everyone_hears_it) else tr(R.string.everyone_in_the_session_hears_this))
+        NowPlayingCard(song, if (song == null) tr(R.string.play_something_and_everyone_hears_it) else tr(R.string.everyone_in_the_session_hears_this), song?.let { s.addedBy[it.id] })
         Group(tr(R.string.listening_2, s.guests.size)) {
-            if (s.guests.isEmpty()) Note(tr(R.string.no_one_yet))
-            s.guests.forEach { g -> Item(g, null, onClick = {}, icon = PrismIcons.Headphones) }
+            if (s.guests.isEmpty()) Note(tr(R.string.no_one_yet)) else People(s.people, you = 0, hostName = s.people.firstOrNull()?.name.orEmpty())
+            BluetoothDelay()
             Toggle(tr(R.string.guests_can_control_playback), tr(R.string.play_pause_and_skip_from_their), s.guestsControl) { c.together.setGuestsControl(it) }
         }
+        // What comes next, once a guest has added to it: who wanted which song.
+        val coming = remember(queue, upNext) { upNext.mapNotNull { queue.getOrNull(it)?.song } }
+        if (coming.any { it.id in s.addedBy }) UpNext(coming, s.addedBy)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PrismFilledTonalButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
                 Icon(PrismIcons.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.find_songs))
@@ -209,13 +229,47 @@ private fun Hosting(s: TogetherState.Hosting) {
     }
 }
 
+/** Everyone in the session and how each device keeps up, the host first. */
+@Composable
+private fun People(people: List<Msg.Person>, you: Int, hostName: String) {
+    people.forEach { p -> Item(partyName(p, you), partyWords(p, you, hostName), onClick = {}, icon = if (p.id == 0) PrismIcons.Radio else PrismIcons.Headphones) }
+}
+
+/** "Bluetooth delay" of the speaker or headphones the music goes to now, kept for each. */
+@Composable
+private fun BluetoothDelay() {
+    val c = LocalContainer.current
+    val output by c.headphoneEq.output.collectAsState()
+    val settings by c.settings.flow.collectAsState(c.settings.current)
+    val o = output ?: return
+    fun words(v: Float) = "${o.name} · ${partyDelayWords(stepped(v))}"
+    val ms = settings.behavior.partyDelays[o.key] ?: 0
+    com.prism.music.ui.screens.settings.SliderRow(
+        tr(R.string.bluetooth_delay), ms.toFloat(), -PartyDelays.MAX_MS.toFloat()..PartyDelays.MAX_MS.toFloat(), ::words,
+        info = tr(R.string.bluetooth_delay_info), changed = ms != 0,
+    ) { c.settings.setPartyDelay(o.key, stepped(it)) }
+}
+
+/** In steps of 5 ms: finer can't be heard. */
+private fun stepped(v: Float): Int = Math.round(v / 5f) * 5
+
+/** The next songs, with who added which. */
+@Composable
+private fun UpNext(songs: List<Song>, addedBy: Map<String, String>) {
+    Group(tr(R.string.up_next)) {
+        songs.take(8).forEach { song -> QueueLine(song, addedBy[song.id]) }
+        if (songs.size > 8) Note(tr(R.string.and_more_3, songs.size - 8))
+    }
+}
+
 @Composable
 private fun GuestView(s: TogetherState.Guest) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val now = s.now
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        NowPlayingCard(now?.songs?.firstOrNull(), tr(R.string.s_session, s.hostName) + (now?.guests?.size?.takeIf { it > 1 }?.let { tr(R.string.listening_3, it) } ?: ""))
+        val first = now?.songs?.firstOrNull()
+        NowPlayingCard(first, tr(R.string.s_session, s.hostName) + (now?.guests?.size?.takeIf { it > 1 }?.let { tr(R.string.listening_3, it) } ?: ""), first?.let { now.addedBy[it.id] })
         if (now?.canControl == true) HostControls(now)
         Group(tr(R.string.on_this_phone)) {
             Toggle(
@@ -226,12 +280,15 @@ private fun GuestView(s: TogetherState.Guest) {
                 tr(R.string.out_of_step), tr(R.string.you_paused_or_played_something_else, s.hostName),
                 onClick = { c.together.resync() }, icon = PrismIcons.Sync,
             )
+            if (s.listenHere && s.inSync) Item(
+                partyWords(s.step, s.note, here = true, hostName = s.hostName), null, onClick = {}, icon = PrismIcons.Headphones,
+                info = if (s.note == PartyNote.ROUGH) tr(R.string.party_roughly_info) else null,
+            )
+            if (s.listenHere && !s.older) BluetoothDelay()
         }
+        if (s.people.isNotEmpty()) Group(tr(R.string.listening_2, s.people.size - 1)) { People(s.people, s.you, s.hostName) }
         val upcoming = now?.songs?.drop(1).orEmpty()
-        if (upcoming.isNotEmpty()) Group(tr(R.string.up_next)) {
-            upcoming.take(8).forEach { song -> QueueLine(song) }
-            if (upcoming.size > 8) Note(tr(R.string.and_more_3, upcoming.size - 8))
-        }
+        if (upcoming.isNotEmpty()) UpNext(upcoming, now?.addedBy.orEmpty())
         Note(tr(R.string.add_songs_from_any_song_s_2, s.hostName))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PrismButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
@@ -262,7 +319,7 @@ private fun HostControls(now: Msg.State) {
 }
 
 @Composable
-private fun NowPlayingCard(song: Song?, caption: String) {
+private fun NowPlayingCard(song: Song?, caption: String, addedBy: String? = null) {
     val ui = LocalUi.current
     Row(
         Modifier.fillMaxWidth().pane(ui.card).padding(14.dp),
@@ -274,18 +331,25 @@ private fun NowPlayingCard(song: Song?, caption: String) {
             Eyebrow(caption)
             Text(song?.title ?: tr(R.string.nothing_playing_yet), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             song?.let { Text(it.artistText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            AddedBy(addedBy)
         }
     }
 }
 
 @Composable
-private fun QueueLine(song: Song) {
+private fun AddedBy(name: String?) {
+    if (name != null) Text(tr(R.string.party_added_by, name), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+@Composable
+private fun QueueLine(song: Song, addedBy: String? = null) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Artwork(song.thumbnail, Modifier.size(40.dp), LocalUi.current.smallArt, size = 120)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(song.artistText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            AddedBy(addedBy)
         }
     }
 }
@@ -313,6 +377,7 @@ private fun HowItWorks() {
         Note(tr(R.string.everyone_needs_prism_on_the_same))
         Note(tr(R.string.each_phone_streams_the_music_itself))
         Note(tr(R.string.phones_talk_to_each_other_directly))
+        Note(tr(R.string.party_waits))
         Note(tr(R.string.some_public_and_work_wi_fi))
         Spacer(Modifier.height(6.dp))
     }

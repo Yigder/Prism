@@ -149,6 +149,8 @@ class DesktopConnect(
         fun create(
             player: PlayerController, settings: SettingsRepository, pairings: PairingStore, dataDir: File, http: OkHttpClient,
             opener: TrackOpener, ytm: YouTubeMusic, lyrics: () -> LyricsRepository?, scope: CoroutineScope,
+            /** The sound device Windows plays to now, by its key and name (as last read). */
+            output: () -> Pair<String, String>? = { null },
         ): DesktopConnect {
             val name = ConnectReceiver.defaultName()
             val shared = SharedFinder { NetworkCard.home()?.let { JmdnsFinder(it.address, name) } }
@@ -163,7 +165,9 @@ class DesktopConnect(
             val handoff = DesktopHandoff(player, pairings, name, finder = { shared.acquire() })
             // A session introduces this computer by its own name, as a phone does by its model.
             val me = System.getenv("COMPUTERNAME")?.takeIf { it.isNotBlank() }?.lowercase()?.replaceFirstChar { it.uppercase() } ?: name
-            val together = DesktopTogether(player, { me }, finder = { shared.acquire() })
+            val together = DesktopTogether(
+                player, { me }, finder = { shared.acquire() }, output = output, delays = { settings.current.behavior.partyDelays },
+            )
             val sync = desktop.sync.DesktopSyncLink.create(pairings, scope, addresses = desktop.sync.DesktopSyncLink.addressFile(File(dataDir, "sync-addresses.txt")))
             return DesktopConnect(player, remote, cast, handoff, nearby, together, settings, scope, sync).also { it.start() }
         }

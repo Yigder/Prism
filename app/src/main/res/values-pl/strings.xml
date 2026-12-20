@@ -6501,6 +6501,26 @@
     <string name="download_quality_info">Jakość dźwięku dla nowych pobrań i Inteligentnego pobierania. Już pobrane utwory pozostają bez zmian.</string>
     <string name="download_quality_keywords">bitrate dźwięk rozmiar kbps</string>
     <string name="same_as_streaming">Taka jak przy odtwarzaniu</string>
+    <string name="party_in_step">Zsynchronizowane</string>
+    <string name="party_catching_up">Dogania pozostałych</string>
+    <string name="party_loading">Wczytywanie utworu</string>
+    <string name="party_host_loading">Czekanie, aż wczyta się muzyka: %1$s</string>
+    <string name="party_wont_play">Tego utworu nie da się tu odtworzyć. Dołączysz znowu przy następnym.</string>
+    <string name="party_wont_play_there">Tego utworu nie da się tam odtworzyć</string>
+    <string name="party_adding">Tylko dodaje utwory</string>
+    <string name="party_own_way">Wstrzymano lub gra coś innego</string>
+    <string name="party_looking">Utracono połączenie. Trwa szukanie: %1$s, a muzyka gra dalej.</string>
+    <string name="party_roughly">Mniej więcej zsynchronizowane</string>
+    <string name="party_roughly_info">Przesyłanie na inne urządzenia, transmisje na żywo i starszy Prism da się zgrać tylko z dokładnością do około sekundy.</string>
+    <string name="party_lossless">Dźwięk bezstratny gra tylko z jedną prędkością, więc może zostać mała różnica</string>
+    <string name="party_host">Gospodarz</string>
+    <string name="party_you">To urządzenie</string>
+    <string name="bluetooth_delay">Opóźnienie Bluetooth</string>
+    <string name="bluetooth_delay_info">Głośniki i słuchawki Bluetooth często grają z lekkim opóźnieniem. Jeśli to urządzenie słychać później niż inne, przesuń suwak w stronę późniejszego dźwięku, aż się zrówna; jeśli wcześniej, w stronę wcześniejszego. Prism pamięta to dla każdego głośnika i słuchawek.</string>
+    <string name="party_delay_late">%1$d ms później</string>
+    <string name="party_delay_early">%1$d ms wcześniej</string>
+    <string name="party_added_by">Dodane przez: %1$s</string>
+    <string name="party_waits">• W czasie sesji Przenikanie, Automix, Przenikaj przy pominięciu, Pomijaj ciszę oraz twoja prędkość i wysokość czekają, żeby wszyscy grali równo. Wracają po jej zakończeniu.</string>
     <string name="once_row">Połącz konta i skopiuj ustawienia</string>
     <string name="once_title">Połączyć %1$s także z: %2$s?</string>
     <string name="once_title_settings">Skopiować Twoje ustawienia na %1$s?</string>
@@ -6544,4 +6564,5 @@
     <string name="setup_look_hint">Możesz go zmienić w każdej chwili w Ustawieniach.</string>
     <string name="setup_as_prism_comes">Domyślny wygląd Prism</string>
     <string name="setup_music_title">Przenieś swoją muzykę</string>
+    <string name="party_guessing_seen">Ktoś wielokrotnie próbował błędnych kodów, więc nowi goście będą mogli dołączyć ponownie o %1$s.</string>
 </resources>

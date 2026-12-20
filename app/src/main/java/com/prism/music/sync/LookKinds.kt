@@ -87,6 +87,8 @@ object LookKinds {
         // How the library is laid out and sorted is each device's (orchestrator's decision 6, 14 Dec).
         "library_view", "library_views", "library_subtitles", "library_start_tab", "library_tiles", "library_playlists_first",
         "library_hidden_tabs", "library_folders_last",
+        // Listen together's delay per output (1.9.1, N6): each device has its own speakers and headphones.
+        "party_delays",
         // Sync 1b's "Keep Prism's playlists in your YouTube account": each device keeps its own mirrors (and asks its own
         // question); both on would mirror the same lists from two devices (sync/all merge, 15 Dec).
         "playlist_mirror",
