@@ -168,6 +168,24 @@ class PartyFollowTest {
         assertEquals("no seeks once in step", seeks, listOf(a, b, late).map { it.player.seeks })
     }
 
+    /**
+     * Up to 200 ms off is taken up by speed alone, either way; well past that, one seek. (By the time a jump shows whole in the
+     * mean, speed has taken up some of it: one a little over 200 ms may need no seek either.)
+     */
+    @Test fun onlyMoreThan200MsIsSought() {
+        for ((by, seeks) in listOf(180.0 to 0, -180.0 to 0, 100.0 to 0, 300.0 to 1, -300.0 to 1)) {
+            val d = device()
+            val p = Party(host(), d)
+            p.run(30_000.0)
+            val before = d.player.seeks
+            d.player.pos += by - (d.player.pos - p.host.pos)
+            p.run(25_000.0)
+            assertEquals("$by ms off: ${d.log}", seeks, d.player.seeks - before)
+            p.run(3_000.0, measure = true)
+            assertInStep(d)
+        }
+    }
+
     /** An emulator's (and some phones') playhead only moves every 280 ms: the mean still holds, without a seek. */
     @Test fun aPlayheadInBigStepsIsAveraged() {
         val d = device(step = 280.0, noise = 0.0)
