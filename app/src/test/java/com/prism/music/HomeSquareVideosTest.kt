@@ -47,6 +47,8 @@ class HomeSquareVideosTest {
 
     private val container = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
 
+    @org.junit.After fun close() { container.closeAfterTest() }
+
     private val song = SongItem(Song(id = "aaaaaaaaaaa", title = "A song", thumbnail = null))
     private val video = SongItem(Song(id = "bbbbbbbbbbb", title = "A music video", thumbnail = null, isVideo = true))
 
