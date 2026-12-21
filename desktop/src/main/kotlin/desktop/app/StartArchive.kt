@@ -66,8 +66,9 @@ internal class StartArchive(
                 // Last time Prism never got to its window. Whatever it was, start without the archive from the next time on.
                 // (This start may be using it: Windows lets such a file be renamed, and deleted at the next start.)
                 val away = File(folder, "$OLD${System.nanoTime()}")
-                if (archive.renameTo(away)) { away.setWritable(true); away.delete(); mark.delete() }
-                log("the start archive was put away: the last start didn't get to its window")
+                val moved = archive.renameTo(away)
+                if (moved) { away.setWritable(true); away.delete(); mark.delete() }
+                log("the last start didn't get to its window: the start archive ${if (moved) "was put away" else "couldn't be put away, tried again next time"}")
             } else mark.writeText(build)
         }
     }
@@ -104,7 +105,9 @@ internal class StartArchive(
         if (freeBytes(folder) < KEEP_FREE + ROOM) return Outcome.NO_ROOM
         val list = classList() ?: return Outcome.FAILED
         // Counted before it starts, so one that takes the whole computer down isn't tried forever.
+        // Where that can't be kept, it would be made again at every start: better not at all.
         writeTries(before + 1)
+        if (tries() != before + 1) return Outcome.FAILED
         val listFile = File(folder, LIST)
         val fresh = File(folder, NEW)
         try {
@@ -241,11 +244,14 @@ internal class StartArchive(
                 // Prism.exe starts itself once more to run Java: that one takes over the priority, or is given it here.
                 lowPriority(p.pid())
                 p.outputStream.close()
-                if (!p.waitFor(1, TimeUnit.SECONDS)) p.descendants().forEach { lowPriority(it.pid()) }
+                // (On a slow computer that takes a while.)
+                for (i in 1..10) { if (p.waitFor(1, TimeUnit.SECONDS)) break; p.descendants().forEach { lowPriority(it.pid()) } }
                 return p.waitFor(limitSeconds, TimeUnit.SECONDS) && p.exitValue() == 0
             } finally {
-                p.descendants().forEach { it.destroyForcibly() }
+                // The first one before the one it started, so it can't start another; one started in between is found after.
+                val started = p.descendants().toList()
                 p.destroyForcibly()
+                (started + p.descendants().toList()).forEach { it.destroyForcibly() }
                 // Its files can only be deleted once it's really gone.
                 runCatching { p.waitFor(2, TimeUnit.SECONDS) }
             }
