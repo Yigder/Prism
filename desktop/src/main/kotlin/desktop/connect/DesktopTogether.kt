@@ -409,7 +409,6 @@ class DesktopTogether(
             val t = now()
             val st = player.state.value
             if (st.current?.id != first.id) {
-                if (st.shuffle) player.setShuffle(false)
                 player.partyLoad(s.songs, if (first.isLive) 0 else positionMs, s.playing)
                 lastSeekAt = t
                 appliedAt = t

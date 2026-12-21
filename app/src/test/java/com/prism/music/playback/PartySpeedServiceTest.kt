@@ -182,4 +182,19 @@ class PartySpeedServiceTest {
         c.player.partySpeed = null
         assertFalse("the session is over", c.player.partyStopped)
     }
+
+    /** Review 3rd round, 3: at the end of the last song there's nowhere to go: it still waits there. A seek by a few seconds moves it. */
+    @Test fun theLastSongsEndStaysTheEnd() {
+        val s = started()
+        s.plays(one)
+        c.player.partySpeed = 1f
+        c.player.partyStops = true
+        c.player.onPlayWhenReadyChanged(false, Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM)
+        c.player.partyNext(0)
+        idle()
+        assertTrue("no next song: still at the end", c.player.partyStopped)
+        c.player.seekBy(-5_000)
+        idle()
+        assertFalse(c.player.partyStopped)
+    }
 }

@@ -371,9 +371,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** Listen together, as a guest: on to the next song of the queue, at [positionMs]. */
     fun partyNext(positionMs: Long) = withPlayer { p ->
-        partyStopped = false
         val next = p.nextMediaItemIndex
         if (next !in 0 until p.mediaItemCount) return@withPlayer
+        partyStopped = false
         p.seekTo(next, positionMs)
         if (p.playbackState == Player.STATE_IDLE) p.prepare()
         p.play()
@@ -1312,6 +1312,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun seekTo(ms: Long) = withPlayer { p -> partyStopped = false; if (service?.blendSeek { _, _ -> ms } != true) p.seekTo(ms) }
     /** Moves the playhead by [ms] (negative goes back), kept inside the song. */
     fun seekBy(ms: Long) = withPlayer { p ->
+        partyStopped = false
         if (service?.blendSeek { pos, length -> insideSong(pos + ms, length) } == true) return@withPlayer
         p.seekTo(insideSong(p.currentPosition + ms, p.duration))
     }

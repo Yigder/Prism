@@ -81,8 +81,8 @@ interface PlayerController {
     fun partySpeed(speed: Double) {}
     /** Listen together, as a guest: stop at the song's end ([PlayerState.ended]) instead of going on to the next. Off with the session. */
     fun partyStopAtEnd(on: Boolean) {}
-    /** Listen together, as a guest: the host's [songs] from the first, at [startMs], playing or not; as they are, no song left out. */
-    fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) { playQueue(songs, 0, startMs); if (!play) pause() }
+    /** Listen together, as a guest: the host's [songs] from the first, at [startMs], playing or not; as they are, in their order, no song left out. */
+    fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) { if (state.value.shuffle) setShuffle(false); playQueue(songs, 0, startMs); if (!play) pause() }
     /**
      * Goes up each time a song was started or a seek made, once [state] and [positionNow] say the new place. Commands are
      * carried out on the player's own thread, so until then both still say the old one.
