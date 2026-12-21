@@ -119,7 +119,7 @@ fun MusicVideoPicture(
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     Box(modifier.background(Color.Black).hoverable(hover).testTag(MusicVideoTags.PICTURE)) {
-        VideoSurface(stream, clock, running = playing && shown, modifier = Modifier.fillMaxSize(), fit = VideoFit.FIT, onFrame = onFrame)
+        VideoSurface(stream, clock, running = playing && shown, modifier = Modifier.fillMaxSize(), fit = VideoFit.FIT, seen = shown, onFrame = onFrame)
         if (lyrics != null) SungLine(lyrics, positionNow = { now() }, modifier = Modifier.align(Alignment.BottomCenter), reduceMotion = reduceMotion)
         if (hovered && buttons.isNotEmpty()) Row(
             Modifier.align(Alignment.TopEnd).padding(10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
