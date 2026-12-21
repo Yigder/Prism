@@ -150,6 +150,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         override fun load(songs: List<Song>, positionMs: Double?, play: Boolean) {
             c.queue.refusedHere = null
             val title = if (_state.value is TogetherState.ByLink) tr(R.string.party_link_title) else tr(R.string.listening_with, hostName)
+            if (!mayTakeQueue(title)) return
             c.player.follow(songs, positionMs?.let { (it + outputDelay()).toLong().coerceAtLeast(0) }, title, play)
         }
         override fun go(positionMs: Double?) {
@@ -162,7 +163,7 @@ class Together(private val app: Application, private val c: AppContainer) {
             c.player.setPlaying(false)
             positionMs?.let { c.player.seekTo((it + outputDelay()).toLong().coerceAtLeast(0)) }
         }
-        override fun upcoming(songs: List<Song>) = c.player.replaceUpcoming(songs)
+        override fun upcoming(songs: List<Song>) = lineUp(songs, hostName)
     }
     private val hostName: String get() = (_state.value as? TogetherState.Guest)?.hostName.orEmpty()
 
@@ -203,7 +204,7 @@ class Together(private val app: Application, private val c: AppContainer) {
     private val guard = Any()
     private var session: Session? = null
 
-    private fun take(s: Session): Boolean = synchronized(guard) { (session == null).also { if (it) session = s } }
+    private fun take(s: Session): Boolean = synchronized(guard) { (session == null).also { if (it) { session = s; _lastNews.value = null } } }
     private fun holds(s: Session): Boolean = synchronized(guard) { session === s }
     private fun show(s: Session, state: () -> TogetherState) = synchronized(guard) { if (session === s) _state.value = state() }
     /** [s] is over; false when it was already. */
@@ -516,9 +517,45 @@ class Together(private val app: Application, private val c: AppContainer) {
             c.queue.followingHost = v.listenHere && v.inSync
             TogetherState.Guest(v.hostName, v.now, v.listenHere, v.inSync, v.step, v.note, v.people, v.you, v.older)
         }
-        override fun over(news: String) { if (release(this)) { c.queue.followingHost = false; _events.tryEmit(news) } }
+        override fun over(news: String, byHost: Boolean) {
+            if (!release(this)) return
+            c.queue.followingHost = false
+            _lastNews.value = news
+            _events.tryEmit(news)
+            // (A host that is only gone: what plays goes on, and the page offers their own queue, [bringQueueBack].)
+            if (byHost) giveQueueBack(evenNone = false) else offerQueueBack()
+        }
         override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
     }
+    /** The host was gone for good, and its songs still have the place of the listener's own queue ([QueueState.partyHolds]): it is offered. */
+    val ownWaits: StateFlow<Boolean> get() = _ownWaits
+    private val _ownWaits = MutableStateFlow(false)
+
+    /** That one comes back, paused. */
+    fun bringQueueBack() { if (synchronized(guard) { session == null }) giveQueueBack(evenNone = false) }
+
+    /** How the last session ended when it ended by itself, for the page; null once another starts. */
+    val lastNews: StateFlow<String?> get() = _lastNews
+    private val _lastNews = MutableStateFlow<String?>(null)
+
+    /** What comes next is the host's. (Both had the same song on already: nothing was loaded, and the queue may still be the listener's.) */
+    private fun lineUp(songs: List<Song>, hostName: String) {
+        val holds = c.queue.partyHolds
+        if (!mayTakeQueue(tr(R.string.listening_with, hostName), load = false)) return
+        if (!holds) c.queue.partySource?.let { c.queue.source.value = it }
+        c.player.replaceUpcoming(songs)
+    }
+
+    /** Songs of the session are about to come: in someone else's, the listener's own queue is saved first. False: it is over, so they may not. */
+    private fun mayTakeQueue(title: String, load: Boolean = true): Boolean {
+        val s = synchronized(guard) { session }
+        if (s is Linked) return true
+        if (s !is Visiting) return false
+        if (c.queue.partyHolds && !load) return true
+        saveOwnQueue()
+        return synchronized(guard) { (session === s).also { if (it) c.queue.partySource = com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, title) } }
+    }
+
     private val visiting: PartyVisit? get() = synchronized(guard) { session as? Visiting }?.visit
 
     private fun dial(host: String, port: Int): Socket? =
@@ -529,6 +566,8 @@ class Together(private val app: Application, private val c: AppContainer) {
         val v = Visiting()
         if (!take(v)) return@withContext tr(R.string.leave_this_session_first)
         show(v) { TogetherState.Joining(label) }
+        // (Another session may still be giving the queue back.)
+        ending?.join()
         val why = v.visit.enter(host, port, code, label)
         if (why != null) { v.visit.leave(); release(v); return@withContext why }
         // (Left meanwhile: a scan started since is someone else's.)
@@ -569,9 +608,64 @@ class Together(private val app: Application, private val c: AppContainer) {
         val s = synchronized(guard) { session.also { session = null; _state.value = TogetherState.Idle } }
         when (s) {
             is Hosted -> s.close()
-            is Visiting -> { s.visit.leave(); c.queue.followingHost = false }
+            is Visiting -> { s.visit.leave(); c.queue.followingHost = false; giveQueueBack(evenNone = false) }
             is Linked -> { s.party.leave(); s.end() }
             null -> {}
+        }
+    }
+
+    // ------------------------------------------------------------ The listener's own queue meanwhile
+
+    /** What the listener's queue, saved as a party's or a host's songs came, was started from. */
+    private var ownSource: com.prism.music.playback.QueueSource? = null
+    /** The last session giving the queue back: a new one waits for that. */
+    @Volatile private var ending: Job? = null
+
+    /** A party's or a host's songs are about to take the queue's place: the listener's is saved (main thread). */
+    private fun saveOwnQueue() {
+        // (Loaded again after a stall: the queue is the party's already.)
+        if (c.queue.partyHolds) return
+        ownSource = c.queue.source.value.takeIf { c.player.player != null }
+        c.player.saveLineUp()
+    }
+
+    private fun savedQueue(): String? = runCatching { java.io.File(app.filesDir, "queue.json").readText() }.getOrNull()
+
+    /** One after the other: a second one finds the first done, never a newer session's songs. */
+    private fun afterSession(work: suspend () -> Unit) = synchronized(guard) {
+        val before = ending
+        ending = scope.launch(Dispatchers.Main) { before?.join(); work() }
+    }
+
+    /** The host is only gone: what plays goes on. With a queue of their own waiting, the page offers it; else what plays is theirs now. */
+    private fun offerQueueBack() {
+        if (c.queue.partySource == null) return
+        afterSession {
+            val any = c.queue.partyHolds && withContext(Dispatchers.IO) { c.player.hasSongs(savedQueue()) }
+            if (any) _ownWaits.value = true else c.queue.partySource = null
+        }
+    }
+
+    /**
+     * The listener's own queue comes back, paused, unless they have put on something else since. [evenNone]: also when they
+     * had none, so the party's songs go; else those stay, and play on.
+     */
+    private fun giveQueueBack(evenNone: Boolean, first: () -> Unit = {}) {
+        c.queue.refusedHere = null
+        // (None of a host's songs ever came: nothing to give back, or to wait for.)
+        if (!evenNone && c.queue.partySource == null) return
+        afterSession {
+            _ownWaits.value = false
+            val held = c.queue.partySource != null
+            if (evenNone && c.queue.partyHolds) c.player.setPlaying(false)
+            val text = withContext(Dispatchers.IO) { first(); if (held) savedQueue() else null }
+            if (!held) return@afterSession
+            val any = evenNone || c.player.hasSongs(text)
+            val back = kotlinx.coroutines.CompletableDeferred<Unit>()
+            c.player.afterPending { if (any && c.queue.partyHolds) c.player.bringBack(text, ownSource); c.queue.partySource = null; back.complete(Unit) }
+            // (The player may still be coming up: a party joined next must find the listener's queue there again, or its
+            // songs would be saved as theirs.)
+            withTimeoutOrNull(10_000) { back.await() }
         }
     }
 
@@ -590,13 +684,8 @@ class Together(private val app: Application, private val c: AppContainer) {
     private val kept = PartyByLink.Kept(app.noBackupFilesDir)
     private suspend fun detailsOf(ids: List<String>): List<Song>? = detailsForTest?.invoke(ids) ?: runCatching { c.ytm.queue(ids) }.getOrNull()
 
-    /** The last party by link giving the queue back: a new one waits for that. */
-    @Volatile private var ending: Job? = null
-
     private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
         val party = PartyByLink(plan, scope, Dispatchers.Main, ::partyNow, nowNs, player, leads, ::detailsOf, left, this)
-        /** What the listener's queue, saved as the party's songs came, was started from. */
-        private var ownSource: com.prism.music.playback.QueueSource? = null
 
         override fun changed(v: PartyByLink.View) = show(this) {
             c.queue.followingHost = v.along
@@ -605,10 +694,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         // (The player may still be coming up: nothing else can have been put on.)
         override val holds get() = c.queue.partyHolds || c.player.player == null
         override fun loading() {
-            // (Loaded again after a stall: the queue is the party's already.)
-            if (c.queue.partyHolds) return
-            ownSource = c.queue.source.value.takeIf { c.player.player != null }
-            c.player.saveLineUp()
+            saveOwnQueue()
             c.queue.partySource = com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.party_link_title))
         }
         override fun over() { if (release(this)) { end(); _events.tryEmit(tr(R.string.party_link_over)) } }
@@ -616,18 +702,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         /** Its place is given up: the listener's own queue comes back, paused, unless they have put on something else since. */
         fun end() {
             c.queue.followingHost = false
-            c.queue.refusedHere = null
-            ending = scope.launch(Dispatchers.Main) {
-                val held = c.queue.partySource != null
-                if (c.queue.partyHolds) c.player.setPlaying(false)
-                val text = withContext(Dispatchers.IO) { kept.clear(); if (held) runCatching { java.io.File(app.filesDir, "queue.json").readText() }.getOrNull() else null }
-                if (!held) return@launch
-                val back = kotlinx.coroutines.CompletableDeferred<Unit>()
-                c.player.afterPending { if (c.queue.partyHolds) c.player.bringBack(text, ownSource); c.queue.partySource = null; back.complete(Unit) }
-                // (The player may still be coming up: a party joined next must find the listener's queue there again, or its
-                // songs would be saved as theirs.)
-                withTimeoutOrNull(10_000) { back.await() }
-            }
+            giveQueueBack(evenNone = true) { kept.clear() }
         }
     }
 
@@ -696,11 +771,13 @@ class Together(private val app: Application, private val c: AppContainer) {
             val now = SystemClock.elapsedRealtime()
             val p = pc.player
             if (p == null || pc.currentSong.value?.id != target.id) {
-                pc.follow(s.songs, positionMs.takeUnless { target.isLive }, tr(R.string.listening_with, hostName), s.playing)
+                val title = tr(R.string.listening_with, hostName)
+                if (!mayTakeQueue(title)) return
+                pc.follow(s.songs, positionMs.takeUnless { target.isLive }, title, s.playing)
                 lastSeekAt = now
                 appliedAt = now
             } else {
-                pc.replaceUpcoming(s.songs.drop(1))
+                lineUp(s.songs.drop(1), hostName)
                 if (p.playWhenReady != s.playing) { pc.setPlaying(s.playing); appliedAt = now }
                 val drift = p.currentPosition - positionMs
                 val tolerance = if (s.playing) 650 else 1_500

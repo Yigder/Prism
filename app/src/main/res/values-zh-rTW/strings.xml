@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">你的耳機或喇叭沒有回應。請試著重新連線，或改在手機上播放</string>
     <string name="moving_on_after_refusal">「%1$s」：%2$s。接著播放下一首。</string>
     <string name="stopped_after_refusal">「%1$s」：%2$s。待播清單中它之後沒有歌曲了。</string>
-    <string name="stopped_after_many_refusals">接連多首歌曲都無法播放（%1$s），Prism 就停在這裡了。按播放鍵可重試。</string>
+    <string name="stopped_after_many_refusals">接連多首歌曲都無法播放，Prism 就停在這裡了。按播放鍵可重試。</string>
     <string name="uploads">上傳內容</string>
     <string name="uploads_tile_subtitle">你上傳的音樂</string>
     <string name="uploads_search">搜尋你的上傳內容</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">你正在另一個工作階段中。加入這場派對會離開它。</string>
     <string name="party_link_leave_and_join">離開並加入</string>
     <string name="party_link_queue_back">當你離開或派對結束時，你自己的待播清單會以暫停狀態恢復。</string>
+    <string name="queue_bring_back">恢復我自己的待播清單</string>
     <string name="party_link_catch_up">追上大家</string>
     <string name="party_link_together">正在和大家一起播放</string>
     <string name="party_link_behind">這裡的音樂停了一會兒。下一首開始你會重新和大家一起。</string>

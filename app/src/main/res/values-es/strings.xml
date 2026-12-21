@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Tus auriculares o altavoz no responden. Prueba a reconectarlos o reproduce en el teléfono</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Pasamos a la siguiente canción.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. No hay nada más en la cola.</string>
-    <string name="stopped_after_many_refusals">Una canción tras otra no se pudo reproducir (%1$s), así que Prism se detuvo aquí. Pulsa reproducir para volver a intentarlo.</string>
+    <string name="stopped_after_many_refusals">Una canción tras otra no se pudo reproducir, así que Prism se detuvo aquí. Pulsa reproducir para volver a intentarlo.</string>
     <string name="uploads">Subidas</string>
     <string name="uploads_tile_subtitle">Música que subiste</string>
     <string name="uploads_search">Buscar en tus subidas</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Estás en otra sesión. Si te unes a esta fiesta, saldrás de ella.</string>
     <string name="party_link_leave_and_join">Salir y unirme</string>
     <string name="party_link_queue_back">Tu propia cola vuelve, en pausa, cuando sales o cuando termina.</string>
+    <string name="queue_bring_back">Recuperar mi propia cola</string>
     <string name="party_link_catch_up">Ponerme al día</string>
     <string name="party_link_together">Sonando a la vez que todos</string>
     <string name="party_link_behind">La música se detuvo aquí un momento. Volverás con todos en la siguiente canción.</string>

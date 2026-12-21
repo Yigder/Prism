@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">Tai nghe hoặc loa của bạn không phản hồi. Hãy thử kết nối lại, hoặc phát trên điện thoại</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Chuyển sang bài tiếp theo.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Không còn gì sau bài này trong danh sách chờ.</string>
-    <string name="stopped_after_many_refusals">Hết bài này đến bài khác không phát được (%1$s), nên Prism dừng ở đây. Nhấn phát để thử lại.</string>
+    <string name="stopped_after_many_refusals">Hết bài này đến bài khác không phát được, nên Prism dừng ở đây. Nhấn phát để thử lại.</string>
     <string name="uploads">Tải lên</string>
     <string name="uploads_tile_subtitle">Nhạc bạn đã tải lên</string>
     <string name="uploads_search">Tìm trong nhạc đã tải lên</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">Bạn đang ở một phiên khác. Tham gia bữa tiệc này sẽ rời phiên đó.</string>
     <string name="party_link_leave_and_join">Rời đi và tham gia</string>
     <string name="party_link_queue_back">Danh sách chờ của bạn trở lại, ở trạng thái tạm dừng, khi bạn rời đi hoặc bữa tiệc kết thúc.</string>
+    <string name="queue_bring_back">Đưa danh sách chờ của tôi trở lại</string>
     <string name="party_link_catch_up">Bắt kịp</string>
     <string name="party_link_together">Đang phát cùng mọi người</string>
     <string name="party_link_behind">Nhạc ở đây đã dừng một lát. Bạn sẽ lại cùng mọi người ở bài tiếp theo.</string>

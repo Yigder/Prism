@@ -1169,6 +1169,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         else player?.let { p -> runCatching { writeAtomically(java.io.File(context.filesDir, "queue.json"), queueTextOf(p, c.queue)()) } }
     }
 
+    /** Whether the saved queue [text] has anything in it. */
+    fun hasSongs(text: String?): Boolean =
+        text != null && runCatching { com.prism.music.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), text).songs.isNotEmpty() }.getOrDefault(false)
+
     /**
      * Puts the saved queue ([text], [saveLineUp]) back where it was, paused (a party by link that has ended or was left); null:
      * there was none. [source]: what it was started from, when that is still known.
@@ -1326,7 +1330,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         c.queue.userQueued.value = emptySet()
     }
 
-    fun togglePlay() = withPlayer { p ->
+    /** [loadingCounts]: pressed where it shows that the song is loading (or the next one, after one that won't play): that's stopped then. */
+    fun togglePlay(loadingCounts: Boolean = false) = withPlayer { p ->
+        if (loadingCounts && !p.isPlaying && p.playWhenReady && _buffering.value) { p.pause(); service?.listenerPaused(); return@withPlayer }
         if (!p.isPlaying) ensureStarted()
         if (p.playbackState == Player.STATE_IDLE) p.prepare()
         if (p.playbackState == Player.STATE_ENDED) p.seekTo(0, 0)
@@ -1807,6 +1813,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** A test's player has no service to say it changed. */
     internal fun refreshForTest() = refresh()
+    /** The service moves on from a song that won't play, or no longer. */
+    internal fun movingOnChanged() = refresh()
 
     private fun refresh() {
         val p = player ?: return
@@ -1819,7 +1827,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // #610: at a crossfade's hand-over the next song loads while Mix's second player plays the ending one: playing.
         val (playing, loading) = shownPlayState(p.playbackState, p.isPlaying, p.playWhenReady, c.mixState.carrying.value.let { it != null && it == item?.mediaId })
         _isPlaying.value = playing || castPlays(p)
-        _buffering.value = loading
+        _buffering.value = loading || p.playbackState == Player.STATE_IDLE && p.playWhenReady && service?.movingOn == true
         _playAsked.value = p.playWhenReady
         _index.value = p.currentMediaItemIndex
         _shuffle.value = p.shuffleModeEnabled

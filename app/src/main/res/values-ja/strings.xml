@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">ヘッドフォンまたはスピーカーが応答していません。接続し直すか、スマホで再生してください</string>
     <string name="moving_on_after_refusal">「%1$s」：%2$s。次の曲に進みます。</string>
     <string name="stopped_after_refusal">「%1$s」：%2$s。キューにこの後の曲はありません。</string>
-    <string name="stopped_after_many_refusals">再生できない曲が続いたため（%1$s）、Prismはここで停止しました。もう一度試すには再生を押してください。</string>
+    <string name="stopped_after_many_refusals">再生できない曲が続いたため、Prismはここで停止しました。もう一度試すには再生を押してください。</string>
     <string name="uploads">アップロード</string>
     <string name="uploads_tile_subtitle">アップロードした音楽</string>
     <string name="uploads_search">アップロードを検索</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">別のセッションに参加中です。このパーティーに参加すると、そこから退出します。</string>
     <string name="party_link_leave_and_join">退出して参加</string>
     <string name="party_link_queue_back">退出したときや終了したとき、自分のキューが一時停止の状態で戻ります。</string>
+    <string name="queue_bring_back">自分のキューに戻す</string>
     <string name="party_link_catch_up">追いつく</string>
     <string name="party_link_together">みんなと一緒に再生中</string>
     <string name="party_link_behind">ここで音楽が少し止まりました。次の曲からまたみんなと一緒になります。</string>

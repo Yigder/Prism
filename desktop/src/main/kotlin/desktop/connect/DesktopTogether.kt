@@ -146,7 +146,7 @@ class DesktopTogether(
     // ------------------------------------------------------------ This computer's player in a session
 
     /** The player as the party steers it ([steer]). */
-    private val playerHere = PartyPlayerHere(player, { output()?.first?.let { delays()[it] } ?: 0 }, ::delayMoved, nowNs)
+    private val playerHere = PartyPlayerHere(player, { output()?.first?.let { delays()[it] } ?: 0 }, ::delayMoved, nowNs, ::mayTakeQueue)
 
     private fun delayMoved() {
         when (val s = synchronized(guard) { session }) {
@@ -191,7 +191,7 @@ class DesktopTogether(
     private var session: Session? = null
 
     private fun take(s: Session, state: TogetherState): Boolean =
-        synchronized(guard) { (session == null).also { if (it) { session = s; show(state) } } }
+        synchronized(guard) { (session == null).also { if (it) { session = s; _lastNews.value = null; show(state) } } }
     private fun holds(s: Session): Boolean = synchronized(guard) { session === s }
     /** [s] is over; false when it was already. */
     private fun release(s: Session): Boolean = synchronized(guard) {
@@ -433,7 +433,15 @@ class DesktopTogether(
                     show(TogetherState.Guest(v.hostName, v.now, v.listenHere, v.inSync, v.step, v.note, v.people, v.you, v.older))
             }
         }
-        override fun over(news: String) { if (release(this)) _events.tryEmit(news) }
+        override fun over(news: String, byHost: Boolean) {
+            if (!release(this)) return
+            _lastNews.value = news
+            _events.tryEmit(news)
+            // (A host that is only gone: what plays goes on, and the page offers their own queue, [bringQueueBack].)
+            if (byHost) giveQueueBack(evenNone = false)
+            // (With none of their own, what plays is theirs now.)
+            else afterSession { if (own?.songs.isNullOrEmpty()) partyKey = 0 }
+        }
         override fun news(text: String) { if (holds(this)) _events.tryEmit(text) }
     }
     private val visiting: PartyVisit? get() = synchronized(guard) { session as? Visiting }?.visit
@@ -449,6 +457,8 @@ class DesktopTogether(
     suspend fun join(host: String, port: Int, code: String, label: String): String? = withContext(Dispatchers.IO) {
         val v = Visiting()
         if (!take(v, TogetherState.Joining(label))) return@withContext tr(R.string.leave_this_session_first)
+        // (Another session may still be giving the queue back.)
+        ending?.join()
         val why = if (port in 1..65535) v.visit.enter(host, port, code, label) else tr(R.string.couldn_t_reach_make_sure_both, label)
         if (why != null) { v.visit.leave(); release(v) }
         why
@@ -476,7 +486,7 @@ class DesktopTogether(
         val s = synchronized(guard) { session.also { session = null; show(TogetherState.Idle) } }
         when (s) {
             is Hosted -> s.close(wait)
-            is Visiting -> s.visit.leave(wait)
+            is Visiting -> { s.visit.leave(wait); if (!wait) giveQueueBack(evenNone = false) }
             // (Prism is closing: the party is kept, and the listener's queue is the saved one.)
             is Linked -> { s.party.leave(); if (!wait) s.end() }
             null -> {}
@@ -511,20 +521,69 @@ class DesktopTogether(
     @Volatile private var partyKey = 0L
     val holdsQueue: Boolean get() = partyKey > 0 && player.state.value.queueKey <= partyKey
 
-    /** The last party by link giving the queue back: a new one waits for that. */
+    /** The last session giving the queue back: a new one waits for that. */
     @Volatile private var ending: Job? = null
+    /** What the listener had on before a party's or a host's songs came. */
+    @Volatile private var own: desktop.player.ResumeInfo? = null
+
+    /** Writes the listener's queue down at once: from the party's songs on, it stays the saved one. */
+    @Volatile var saveOwn: ((desktop.player.ResumeInfo?) -> Unit)? = null
+
+    /** A party's or a host's songs are about to take the queue's place: the listener's is kept. */
+    private fun keepOwnQueue() {
+        // (Loaded again after a stall: the queue is the party's already.)
+        if (!holdsQueue) own = player.keep().also { o -> runCatching { saveOwn?.invoke(o) } }
+    }
+
+    /**
+     * Songs of the session are about to come: in someone else's, the listener's own queue is kept first. False: it is over, so
+     * they may not. [loads]: as a new queue (else both had the same song on already, and only what comes after it is the host's).
+     */
+    private fun mayTakeQueue(loads: Boolean): Boolean {
+        val s = synchronized(guard) { session }
+        if (s is Linked) return true
+        if (s !is Visiting) return false
+        keepOwnQueue()
+        return synchronized(guard) { (session === s).also { if (it) partyKey = maxOf(partyKey, player.state.value.queueKey) + if (loads) 1 else 0 } }
+    }
+
+    /** One after the other, and after what the session was still doing: a second one finds the first done, never a newer session's songs. */
+    private fun afterSession(work: suspend () -> Unit) = synchronized(guard) {
+        val before = ending
+        ending = scope.launch(steer) { before?.join(); work() }
+    }
+
+    /**
+     * The listener's own queue comes back, paused, unless they have put on something else since. [evenNone]: also when they
+     * had none, so the party's songs go; else those stay, and play on.
+     */
+    private fun giveQueueBack(evenNone: Boolean) {
+        afterSession {
+            if (!holdsQueue) return@afterSession
+            if (!evenNone && own?.songs.isNullOrEmpty()) { partyKey = 0; return@afterSession }
+            val was = partyKey
+            player.putBack(own, was)
+            // (Carried out on the player's own thread: a party joined next keeps what is there then.)
+            withTimeoutOrNull(10_000) { player.state.first { it.queueKey > was } }
+        }
+    }
+
+    /** The host was gone for good, and its songs still have the place of the listener's own queue ([ownWaits]): that comes back, paused. */
+    fun bringQueueBack() { if (synchronized(guard) { session == null }) giveQueueBack(evenNone = false) }
+    val ownWaits: Boolean get() = holdsQueue && !own?.songs.isNullOrEmpty()
+
+    /** How the last session ended when it ended by itself, for the page; null once another starts. */
+    val lastNews: StateFlow<String?> get() = _lastNews
+    private val _lastNews = MutableStateFlow<String?>(null)
 
     private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
         val party = PartyByLink(plan, scope, steer, ::partyNow, nowNs, playerHere, leads, songDetails, left, this)
-        /** What the listener had on before the party's songs came. */
-        private var own: desktop.player.ResumeInfo? = null
 
         override fun changed(v: PartyByLink.View) = synchronized(guard) {
             if (session === this) show(TogetherState.ByLink(v.plan, v.pace, v.index, v.songs, v.along))
         }
         override fun loading() {
-            // (Loaded again after a stall: the queue is the party's already.)
-            if (!holdsQueue) own = player.keep()
+            keepOwnQueue()
             partyKey = maxOf(partyKey, player.state.value.queueKey) + 1
         }
         override val holds get() = holdsQueue
@@ -533,14 +592,7 @@ class DesktopTogether(
         /** Its place is given up: the listener's own queue comes back, paused, unless they have put on something else since. */
         fun end() {
             kept?.clear()
-            // (In its turn: what the party was still doing is done, or never is.)
-            ending = scope.launch(steer) {
-                if (!holdsQueue) return@launch
-                val was = partyKey
-                player.putBack(own, was)
-                // (Carried out on the player's own thread: a party joined next keeps what is there then.)
-                withTimeoutOrNull(10_000) { player.state.first { it.queueKey > was } }
-            }
+            giveQueueBack(evenNone = true)
         }
     }
 
@@ -604,10 +656,12 @@ class DesktopTogether(
             val t = now()
             val st = player.state.value
             if (st.current?.id != first.id) {
+                if (!mayTakeQueue(loads = true)) return
                 player.partyLoad(s.songs, if (first.isLive) 0 else positionMs, s.playing)
                 lastSeekAt = t
                 appliedAt = t
             } else {
+                if (!mayTakeQueue(loads = false)) return
                 player.putUpcoming(s.songs.drop(1))
                 if (st.playing != s.playing) { if (s.playing) player.play() else player.pause(); appliedAt = t }
                 val drift = player.positionNow() - positionMs

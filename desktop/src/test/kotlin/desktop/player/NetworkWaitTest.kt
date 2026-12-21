@@ -72,8 +72,7 @@ class NetworkWaitTest {
         await("the stop") { !p.state.value.playing && p.state.value.index > 0 }
         Thread.sleep(500)
         assertEquals("the tenth song", 9, p.state.value.index)
-        val said = com.prism.music.tr(com.prism.music.R.string.stopped_after_many_refusals, "|").substringBefore("|")
-        assertTrue("${p.state.value.error}", p.state.value.error.orEmpty().startsWith(said))
+        assertEquals(com.prism.music.tr(com.prism.music.R.string.stopped_after_many_refusals), p.state.value.error)
     }
 
     /** The soak of 16 Dec: the Wi-Fi went for a minute, 14 songs failed in a row, and the music stayed stopped. */

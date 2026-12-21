@@ -4866,7 +4866,7 @@
     <string name="sound_output_not_responding">Tvá sluchátka nebo reproduktor neodpovídají. Zkus je připojit znovu, nebo hraj v telefonu</string>
     <string name="moving_on_after_refusal">„%1$s“: %2$s. Přecházím na další skladbu.</string>
     <string name="stopped_after_refusal">„%1$s“: %2$s. Za ní už ve frontě nic není.</string>
-    <string name="stopped_after_many_refusals">Skladba za skladbou nešla přehrát (%1$s), takže se Prism tady zastavil. Zkusíte to znovu tlačítkem přehrávání.</string>
+    <string name="stopped_after_many_refusals">Skladba za skladbou nešla přehrát, takže se Prism tady zastavil. Zkusíte to znovu tlačítkem přehrávání.</string>
     <string name="uploads">Nahrané</string>
     <string name="uploads_tile_subtitle">Hudba, kterou jsi nahrál(a)</string>
     <string name="uploads_search">Hledat v nahraných</string>
@@ -6618,6 +6618,7 @@
     <string name="party_link_switch">Jsi v jiné relaci. Připojením k této párty ji opustíš.</string>
     <string name="party_link_leave_and_join">Odejít a připojit se</string>
     <string name="party_link_queue_back">Až odejdeš nebo párty skončí, vrátí se tvoje vlastní fronta, pozastavená.</string>
+    <string name="queue_bring_back">Vrátit mou vlastní frontu</string>
     <string name="party_link_catch_up">Dohnat ostatní</string>
     <string name="party_link_together">Hraje spolu se všemi</string>
     <string name="party_link_behind">Hudba se tu na chvíli zastavila. U další skladby budeš zase se všemi.</string>

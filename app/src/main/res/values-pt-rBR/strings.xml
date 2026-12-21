@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Seu fone ou alto-falante não está respondendo. Tente reconectá-lo, ou toque no celular</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Passando para a próxima música.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Não há mais nada na fila depois dela.</string>
-    <string name="stopped_after_many_refusals">Uma música atrás da outra não tocou (%1$s), então o Prism parou aqui. Toque em reproduzir para tentar de novo.</string>
+    <string name="stopped_after_many_refusals">Uma música atrás da outra não tocou, então o Prism parou aqui. Toque em reproduzir para tentar de novo.</string>
     <string name="uploads">Uploads</string>
     <string name="uploads_tile_subtitle">Músicas que você enviou</string>
     <string name="uploads_search">Pesquisar nos seus uploads</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Você está em outra sessão. Ao entrar nesta festa, você sai dela.</string>
     <string name="party_link_leave_and_join">Sair e entrar</string>
     <string name="party_link_queue_back">Sua própria fila volta, pausada, quando você sair ou quando a festa acabar.</string>
+    <string name="queue_bring_back">Trazer minha fila de volta</string>
     <string name="party_link_catch_up">Alcançar os outros</string>
     <string name="party_link_together">Tocando junto com todo mundo</string>
     <string name="party_link_behind">A música parou aqui por um momento. Na próxima música você volta a acompanhar todo mundo.</string>

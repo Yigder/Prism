@@ -231,6 +231,84 @@ class PartyDesktopTest {
         assertEquals("the song was never loaded again", 1, guestPlayer.playQueueCalls.size)
     }
 
+    // The guest's own queue (hands on, 21 Dec 2026: it never came back).
+
+    private val own = listOf("own-one", "own-two").map { Song(it, "Made-up $it", durationSec = 200) }
+    private var me = guestPlayer
+    private val saved = CopyOnWriteArrayList<List<String>>()
+    private fun ids() = me.state.value.queue.map { it.id }
+
+    private fun along(withOwn: Boolean, again: Boolean = true): Pair<DesktopTogether, Other> {
+        if (withOwn) me = FakePlayer(PlayerState(queue = own, index = 1, positionMs = 40_000, durationMs = 200_000, volume = 0f, queueKey = 3), System::nanoTime)
+        var n = 0
+        val (server, conns) = hostedBy { if (n++ == 0 || again) Msg.Welcome("Pixel", 2, "p", 1) else Msg.Denied("no") }
+        val guest = together(me, "Alex", retryMs = 5)
+        guest.saveOwn = { saved += it?.songs.orEmpty().map { s -> s.id } }
+        assertNull(runBlocking { guest.join("127.0.0.1", server.localPort, "1234", "Pixel") })
+        soon("connected") { conns.isNotEmpty() }
+        conns[0].link.send(Msg.State(songs, 0, playing = true, sentAt = 0))
+        Thread {
+            var done = 0
+            while (!conns[0].closed) {
+                val asks = conns[0].got.filterIsInstance<Msg.Ping2>()
+                while (done < asks.size) { val q = asks[done++]; conns[0].link.send(Msg.Pong2(q.t0, q.t0, q.t0)) }
+                Thread.sleep(1)
+            }
+        }.apply { isDaemon = true }.start()
+        conns[0].link.send(Msg.Schedule(1, songs[0].id, 30_000.0, System.nanoTime(), playing = true))
+        soon("the host's songs", ::ids) { ids() == songs.map { it.id } && me.state.value.playing }
+        assertTrue("never saved as theirs", guest.holdsQueue)
+        if (withOwn) assertEquals("written down before the host's came, once", listOf(own.map { it.id }), saved)
+        return guest to conns[0]
+    }
+
+    private fun assertOwnQueueBack(guest: DesktopTogether) {
+        soon("their own queue", ::ids) { ids() == own.map { it.id } }
+        val s = me.state.value
+        assertEquals(1, s.index)
+        assertTrue("at ${me.positionNow()}", me.positionNow() in 39_000..41_000)
+        assertFalse("paused", s.playing)
+        assertFalse("saved as theirs again", guest.holdsQueue)
+    }
+
+    @Test fun leavingBringsTheGuestsOwnQueueBack() { val (g, _) = along(true); g.leave(); assertOwnQueueBack(g) }
+
+    @Test fun soDoesTheHostEndingIt() {
+        val (g, host) = along(true)
+        host.link.send(Msg.Bye("over"))
+        assertOwnQueueBack(g)
+        assertEquals(com.prism.music.tr(com.prism.music.R.string.ended_the_session, "Pixel"), g.lastNews.value)
+    }
+
+    @Test fun aGuestWithNoQueueOfTheirOwnKeepsWhatPlays() {
+        val (g, _) = along(false)
+        g.leave()
+        soon("theirs now") { !g.holdsQueue }
+        assertEquals(songs.map { it.id }, ids())
+        assertTrue("and it plays on", me.state.value.playing)
+    }
+
+    @Test fun aHostThatIsGoneLeavesTheMusicAndTheQueueIsOffered() {
+        val (g, host) = along(true, again = false)
+        host.link.close()
+        soon("the end") { g.state.value == TogetherState.Idle }
+        Thread.sleep(50)
+        assertEquals(songs.map { it.id }, ids())
+        assertTrue(me.state.value.playing && g.ownWaits)
+        g.bringQueueBack()
+        assertOwnQueueBack(g)
+        assertFalse(g.ownWaits)
+    }
+
+    @Test fun aHostThatIsGoneAndNoQueueOfTheirOwn() {
+        val (g, host) = along(false, again = false)
+        host.link.close()
+        soon("the end") { g.state.value == TogetherState.Idle }
+        soon("what plays is theirs, and saved as that") { !g.holdsQueue }
+        assertEquals(songs.map { it.id }, ids())
+        assertFalse(g.ownWaits)
+    }
+
     /** A host that stays away: the session ends, the listener's settings are back and what plays goes on. */
     @Test fun aHostThatStaysAwayEndsTheSession() {
         val (server, conns) = hostedBy { Msg.Welcome("Pixel", 2, "p", 1) }
@@ -381,7 +459,7 @@ class PartyDesktopTest {
             { host, port -> slowSocket().also { it.connect(InetSocketAddress(host, port), 2_000); dialed = it } },
             50, false,
             { object : com.prism.music.playback.together.PartyOlder { override fun strayed() = false; override fun follow(s: Msg.State, positionMs: Long, hostName: String) {} } },
-            object : com.prism.music.playback.together.PartyVisit.Side { override fun changed(v: com.prism.music.playback.together.PartyVisit.View) {}; override fun over(news: String) {}; override fun news(text: String) {} },
+            object : com.prism.music.playback.together.PartyVisit.Side { override fun changed(v: com.prism.music.playback.together.PartyVisit.View) {}; override fun over(news: String, byHost: Boolean) {}; override fun news(text: String) {} },
         )
         assertNull(visit.enter("127.0.0.1", server.localPort, "1234", "Sam"))
         slow.set(true)

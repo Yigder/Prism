@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">หูฟังหรือลำโพงของคุณไม่ตอบสนอง ลองเชื่อมต่อใหม่ หรือเล่นบนโทรศัพท์</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s ไปเพลงถัดไป</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s ไม่มีเพลงต่อจากนี้ในคิว</string>
-    <string name="stopped_after_many_refusals">เล่นไม่ได้ติดต่อกันหลายเพลง (%1$s) Prism จึงหยุดตรงนี้ กดเล่นเพื่อลองอีกครั้ง</string>
+    <string name="stopped_after_many_refusals">เล่นไม่ได้ติดต่อกันหลายเพลง Prism จึงหยุดตรงนี้ กดเล่นเพื่อลองอีกครั้ง</string>
     <string name="uploads">อัปโหลด</string>
     <string name="uploads_tile_subtitle">เพลงที่คุณอัปโหลด</string>
     <string name="uploads_search">ค้นหาในเพลงที่อัปโหลด</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">คุณอยู่ในเซสชันอื่น ถ้าเข้าร่วมปาร์ตี้นี้จะออกจากเซสชันนั้น</string>
     <string name="party_link_leave_and_join">ออกแล้วเข้าร่วม</string>
     <string name="party_link_queue_back">คิวของคุณเองจะกลับมาแบบหยุดชั่วคราวเมื่อคุณออกหรือปาร์ตี้จบ</string>
+    <string name="queue_bring_back">นำคิวของฉันกลับมา</string>
     <string name="party_link_catch_up">ตามให้ทัน</string>
     <string name="party_link_together">กำลังเล่นพร้อมทุกคน</string>
     <string name="party_link_behind">เพลงหยุดที่นี่ไปครู่หนึ่ง คุณจะกลับมาพร้อมทุกคนในเพลงถัดไป</string>

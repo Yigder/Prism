@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Vos écouteurs ou votre enceinte ne répondent pas. Essayez de les reconnecter, ou lisez sur le téléphone</string>
     <string name="moving_on_after_refusal">« %1$s » : %2$s. On passe au titre suivant.</string>
     <string name="stopped_after_refusal">« %1$s » : %2$s. Il n’y a rien après dans la file d’attente.</string>
-    <string name="stopped_after_many_refusals">Les titres refusaient de se lancer l’un après l’autre (%1$s), Prism s’est donc arrêté ici. Appuyez sur lecture pour réessayer.</string>
+    <string name="stopped_after_many_refusals">Les titres refusaient de se lancer l’un après l’autre, Prism s’est donc arrêté ici. Appuyez sur lecture pour réessayer.</string>
     <string name="uploads">Importations</string>
     <string name="uploads_tile_subtitle">La musique que vous avez importée</string>
     <string name="uploads_search">Rechercher dans vos importations</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Vous êtes dans une autre session. Rejoindre cette soirée vous la fait quitter.</string>
     <string name="party_link_leave_and_join">Quitter et rejoindre</string>
     <string name="party_link_queue_back">Votre propre file d’attente revient, en pause, quand vous partez ou quand la soirée se termine.</string>
+    <string name="queue_bring_back">Retrouver ma propre file d’attente</string>
     <string name="party_link_catch_up">Rattraper les autres</string>
     <string name="party_link_together">Lecture avec tout le monde</string>
     <string name="party_link_behind">La musique s’est arrêtée ici un moment. Vous retrouverez tout le monde au titre suivant.</string>

@@ -14,6 +14,8 @@ internal class PartyPlayerHere(
     /** It isn't what it was at the last [read]: another device, or the slider was moved. */
     private val delayMoved: () -> Unit,
     private val now: () -> Long,
+    /** A session's songs are about to come (true: as a new queue; false: after the song that is on). False: it's over, so they may not. */
+    private val mayTake: (loads: Boolean) -> Boolean = { true },
 ) : PartyPlayer {
     /**
      * Asked to go to [at] (of [song], if it's another one), and not heard there yet. The player does as asked on a thread of
@@ -63,6 +65,7 @@ internal class PartyPlayerHere(
 
     override fun load(songs: List<Song>, positionMs: Double?, play: Boolean) {
         val at = positionMs?.let(::heardAt) ?: 0L
+        if (!mayTake(true)) return
         ask(at, 1, songs.firstOrNull()?.id)
         // (Never started to be paused: a moment of it would be heard.)
         player.partyLoad(songs, at, play)
@@ -86,7 +89,7 @@ internal class PartyPlayerHere(
         player.pause()
         positionMs?.let { player.seekTo(heardAt(it)) }
     }
-    override fun upcoming(songs: List<Song>) = player.putUpcoming(songs)
+    override fun upcoming(songs: List<Song>) { if (mayTake(false)) player.putUpcoming(songs) }
 
     private companion object {
         /** Longer than any load: never heard there, whatever the reason, isn't waited for for ever. */

@@ -5000,7 +5000,7 @@
     <string name="sound_output_not_responding">سماعتك أو مكبّر الصوت لا يستجيب. جرّب إعادة توصيله، أو شغّل على الهاتف</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. ننتقل إلى الأغنية التالية.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. لا شيء بعدها في قائمة الانتظار.</string>
-    <string name="stopped_after_many_refusals">أغنية بعد أخرى لم تعمل (%1$s)، فتوقف Prism هنا. اضغط تشغيل للمحاولة مرة أخرى.</string>
+    <string name="stopped_after_many_refusals">أغنية بعد أخرى لم تعمل، فتوقف Prism هنا. اضغط تشغيل للمحاولة مرة أخرى.</string>
     <string name="uploads">المرفوعات</string>
     <string name="uploads_tile_subtitle">الموسيقى التي رفعتها</string>
     <string name="uploads_search">ابحث في مرفوعاتك</string>
@@ -6800,6 +6800,7 @@
     <string name="party_link_switch">أنت في جلسة أخرى. الانضمام إلى هذه الحفلة يعني مغادرتها.</string>
     <string name="party_link_leave_and_join">مغادرة وانضمام</string>
     <string name="party_link_queue_back">تعود قائمة انتظارك متوقفة مؤقتًا عند مغادرتك أو عند انتهاء الحفلة.</string>
+    <string name="queue_bring_back">استرجاع قائمة الانتظار الخاصة بي</string>
     <string name="party_link_catch_up">اللحاق بالبقية</string>
     <string name="party_link_together">يشغّل مع الجميع</string>
     <string name="party_link_behind">توقفت الموسيقى هنا للحظة. ستعود مع الجميع عند الأغنية التالية.</string>

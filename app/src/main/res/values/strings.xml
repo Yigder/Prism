@@ -3234,7 +3234,7 @@
     <string name="sound_output_not_responding">Your headphones or speaker aren\'t responding. Try reconnecting them, or play on the phone</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. On to the next song.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. There\'s nothing after it in the queue.</string>
-    <string name="stopped_after_many_refusals">Song after song wouldn\'t play (%1$s), so Prism stopped here. Press play to try again.</string>
+    <string name="stopped_after_many_refusals">Song after song wouldn\'t play, so Prism stopped here. Press play to try again.</string>
     <string name="the_live_video_didn_t_load">The live video didn\'t load, so it\'s playing as audio. Tap the video button to try again.</string>
     <string name="the_music_video_didn_t_load">The music video didn\'t load, so the song is playing. Tap the video button to try again.</string>
     <string name="hide_lyrics">Hide lyrics</string>
@@ -6514,6 +6514,7 @@
     <string name="party_link_switch">You\'re in another session. Joining this party leaves it.</string>
     <string name="party_link_leave_and_join">Leave and join</string>
     <string name="party_link_queue_back">Your own queue comes back, paused, when you leave or it ends.</string>
+    <string name="queue_bring_back">Bring my own queue back</string>
     <string name="party_link_catch_up">Catch up</string>
     <string name="party_link_together">Playing along with everyone</string>
     <string name="party_link_behind">The music stopped here for a moment. You\'ll be back with everyone at the next song.</string>

@@ -57,8 +57,8 @@ class PartyVisit(
     /** The app this visit is made from. None of it is called once [leave] has returned. */
     interface Side {
         fun changed(v: View)
-        /** It ended by itself: the host ended it, or the connection is gone for good. */
-        fun over(news: String)
+        /** It ended by itself: the host ended it ([byHost]), or the connection is gone for good. */
+        fun over(news: String, byHost: Boolean)
         fun news(text: String)
     }
 
@@ -177,7 +177,7 @@ class PartyVisit(
         while (true) {
             val bye = listen(l)
             if (ended) return
-            if (bye) return end(tr(R.string.ended_the_session, hostName))
+            if (bye) return end(tr(R.string.ended_the_session, hostName), byHost = true)
             l.close()
             synchronized(guard) { following }?.dropped(l)
             l = again() ?: return
@@ -301,10 +301,10 @@ class PartyVisit(
         if (wait) going?.join(BYE_MS + 500)
     }
 
-    private fun end(news: String) {
+    private fun end(news: String, byHost: Boolean = false) {
         val l = synchronized(guard) { if (over) return; over = true; link.also { link = null } }
         l?.close()
-        side.over(news)
+        side.over(news, byHost)
         stop()
     }
 

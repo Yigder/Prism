@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">Deine Kopfhörer oder dein Lautsprecher reagieren nicht. Verbinde sie neu oder spiele auf dem Handy ab</string>
     <string name="moving_on_after_refusal">„%1$s“: %2$s. Weiter mit dem nächsten Song.</string>
     <string name="stopped_after_refusal">„%1$s“: %2$s. In der Warteschlange kommt nichts mehr danach.</string>
-    <string name="stopped_after_many_refusals">Ein Song nach dem anderen ließ sich nicht abspielen (%1$s), deshalb hat Prism hier angehalten. Zum erneuten Versuch auf Wiedergabe tippen.</string>
+    <string name="stopped_after_many_refusals">Ein Song nach dem anderen ließ sich nicht abspielen, deshalb hat Prism hier angehalten. Zum erneuten Versuch auf Wiedergabe tippen.</string>
     <string name="uploads">Uploads</string>
     <string name="uploads_tile_subtitle">Musik, die du hochgeladen hast</string>
     <string name="uploads_search">In deinen Uploads suchen</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">Du bist in einer anderen Session. Wenn du dieser Party beitrittst, verlässt du sie.</string>
     <string name="party_link_leave_and_join">Verlassen und beitreten</string>
     <string name="party_link_queue_back">Deine eigene Warteschlange kommt pausiert zurück, wenn du gehst oder die Party endet.</string>
+    <string name="queue_bring_back">Meine eigene Warteschlange zurückholen</string>
     <string name="party_link_catch_up">Aufholen</string>
     <string name="party_link_together">Spielt mit allen zusammen</string>
     <string name="party_link_behind">Die Musik hat hier kurz angehalten. Beim nächsten Song bist du wieder bei allen.</string>

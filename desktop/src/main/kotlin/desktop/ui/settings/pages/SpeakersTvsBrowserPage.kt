@@ -195,6 +195,11 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
     Group(tr(R.string.listen_together)) {
         when (val s = state) {
             TogetherState.Idle -> {
+                val news by together.lastNews.collectAsState()
+                news?.let { LinkRow(it, action = true) {} }
+                // (Known again whenever the queue is another one.)
+                val on by connect.player.state.collectAsState()
+                if (on.queueKey.let { together.ownWaits }) LinkRow(tr(R.string.queue_bring_back), action = true) { connect.inBackground { together.bringQueueBack() } }
                 LinkRow(tr(R.string.start_a_session), info = tr(R.string.friends_on_this_wi_fi_join) + "\n" + tr(R.string.party_waits), action = true) { connect.inBackground { together.host() } }
                 for (n in nearby) LinkRow(tr(R.string.join, n.name), value = tr(R.string.tap_to_join_with_their_code), action = true) { joining = n }
                 LinkRow(tr(R.string.join_with_an_address), action = true) { byAddress = true }
@@ -241,7 +246,7 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
                     LinkRow(tr(R.string.next_song), action = true) { together.control("next") }
                     LinkRow(tr(R.string.previous_song), action = true) { together.control("previous") }
                 }
-                LinkRow(tr(R.string.leave), action = true) { connect.inBackground { together.leave() } }
+                LinkRow(tr(R.string.leave), info = if (s.listenHere) tr(R.string.party_link_queue_back) else null, action = true) { connect.inBackground { together.leave() } }
             }
         }
     }

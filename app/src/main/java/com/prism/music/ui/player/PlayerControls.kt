@@ -673,7 +673,7 @@ fun TransportRow(
                 badge = if (repeat == Player.REPEAT_MODE_ONE) "1" else null,
             ) { pc.cycleRepeat() }
         },
-        onPlayPause = { pc.togglePlay() }, onPrevious = pc::previous, onPreviousSong = pc::previousSong, onNext = { pc.next() }, onSeekBy = pc::seekBy,
+        onPlayPause = { pc.togglePlay(loadingCounts = true) }, onPrevious = pc::previous, onPreviousSong = pc::previousSong, onNext = { pc.next() }, onSeekBy = pc::seekBy,
     )
 }
 
@@ -709,7 +709,7 @@ internal fun TransportButtons(
         }
         if (style == TransportStyle.GLYPHS) {
             if (isLoading) {
-                Box(Modifier.size(playTouch), contentAlignment = Alignment.Center) {
+                LoadingPause(Modifier.size(playTouch), onPlayPause) {
                     CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
                 }
             } else {
@@ -726,6 +726,13 @@ internal fun TransportButtons(
     }
 }
 
+/** The bare spinner in play's place: a tap stops what loads, as on the round buttons. */
+@Composable
+private fun LoadingPause(modifier: Modifier, onPause: () -> Unit, spinner: @Composable () -> Unit) = Box(
+    modifier.clip(CircleShape).clickable(onClickLabel = tr(R.string.widget_pause), role = androidx.compose.ui.semantics.Role.Button, onClick = onPause),
+    contentAlignment = Alignment.Center,
+) { spinner() }
+
 /** The Minimal player's one control (1.7.4): play / pause, large, in the Controls style picked; gestures do the rest. */
 @Composable
 fun MinimalPlay(isPlaying: Boolean, isLoading: Boolean) {
@@ -733,9 +740,9 @@ fun MinimalPlay(isPlaying: Boolean, isLoading: Boolean) {
     val style = LocalAppSettings.current.transportStyle
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         if (style == TransportStyle.GLYPHS) {
-            if (isLoading) CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.padding(26.dp).size(40.dp))
+            if (isLoading) LoadingPause(Modifier, { pc.togglePlay(loadingCounts = true) }) { CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.padding(26.dp).size(40.dp)) }
             else TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), 84.dp, 100.dp) { pc.togglePlay() }
-        } else PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = 88.dp) { pc.togglePlay() }
+        } else PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = 88.dp) { pc.togglePlay(loadingCounts = true) }
     }
 }
 

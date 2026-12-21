@@ -70,6 +70,8 @@ class TogetherPartyTest {
         player.release()
         c.player.partySpeed = null
         c.queue.followingHost = false
+        c.queue.partySource = null
+        java.io.File(app.filesDir, "queue.json").delete()
     }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10))
@@ -337,6 +339,142 @@ class TogetherPartyTest {
         soon("the end") { together.state.value == TogetherState.Idle }
         assertTrue("$said", said.contains(tr(R.string.lost_the_connection_to, "Sam")))
         assertFalse(c.queue.followingHost)
+    }
+
+    // ------------------------------------------------------------ the guest's own queue (hands on, 21 Dec 2026: it never came back)
+
+    private val x = song('x', "The guest's first song")
+    private val y = song('y', "The guest's second song")
+    private fun titles() = (0 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+
+    /**
+     * In the session of a host with [a] and [b]; [own]: the guest had [x] and [y] on, 40 s into the second. (Playing with an
+     * [older] one only: in step, a guest starts once it could sound, and nothing sounds here.)
+     */
+    private fun along(own: Boolean, older: Boolean = false, again: (Int) -> Boolean = { true }): Other {
+        java.io.File(app.filesDir, "queue.json").delete()
+        if (own) {
+            c.player.playQueue(listOf(x, y), 1, QueueSource(QueueKind.LIBRARY, "Songs"))
+            player.seekTo(1, 40_000)
+            c.player.refreshForTest()
+        }
+        var n = 0
+        val (server, conns) = hostedBy { h -> if (older && h.version != 1) Msg.Denied("no") else if (again(n++)) (if (older) Msg.Welcome("Sam") else Msg.Welcome("Sam", 2, "p", 3)) else Msg.Denied("no") }
+        assertNull(join(server))
+        soon("connected") { conns.isNotEmpty() }
+        val host = conns.last()
+        if (older) {
+            soon("a ping") { host.last<Msg.Ping>() != null }
+            host.link.send(Msg.Pong(host.last<Msg.Ping>()!!.t0, 1_000))
+        } else answering(host)
+        host.link.send(Msg.State(listOf(a, b), 0, playing = older, sentAt = 1_000))
+        if (!older) host.link.send(Msg.Schedule(1, a.id, 30_000.0, 5_000_000_000_000L, playing = false))
+        soon("the host's songs") { titles() == listOf(a.id, b.id) && player.playWhenReady == older }
+        c.player.refreshForTest()
+        return host
+    }
+
+    private fun assertOwnQueueBack() {
+        soon("their own queue") { titles() == listOf(x.id, y.id) }
+        assertEquals("where it was", y.id, player.currentMediaItem?.mediaId)
+        assertTrue("at ${player.currentPosition}", player.currentPosition in 39_000..41_000)
+        assertFalse("paused", player.playWhenReady)
+        assertEquals(QueueSource(QueueKind.LIBRARY, "Songs"), c.queue.source.value)
+        soon("saved as theirs again") { c.queue.partySource == null }
+    }
+
+    @Test fun leavingBringsTheGuestsOwnQueueBack() {
+        along(own = true)
+        together.leave()
+        assertOwnQueueBack()
+        assertNull("they left themselves", together.lastNews.value)
+    }
+
+    @Test fun soDoesTheHostEndingIt() {
+        val host = along(own = true)
+        // Another song of the host's: their own queue is still the one kept.
+        host.link.send(Msg.State(listOf(d, a), 0, playing = false, sentAt = 0))
+        host.link.send(Msg.Schedule(2, d.id, 0.0, 5_000_000_000_000L, playing = false))
+        soon("the host's next pick") { titles() == listOf(d.id, a.id) }
+        host.link.send(Msg.Bye("over"))
+        assertOwnQueueBack()
+        assertEquals("the page says why", tr(R.string.ended_the_session, "Sam"), together.lastNews.value)
+        together.host()
+        assertNull("not once another starts", together.lastNews.value)
+    }
+
+    @Test fun withAHostOnPrism190Too() {
+        along(own = true, older = true)
+        together.leave()
+        assertOwnQueueBack()
+    }
+
+    @Test fun aGuestWithNoQueueOfTheirOwnKeepsWhatPlays() {
+        along(own = false, older = true)
+        together.leave()
+        soon("theirs now") { c.queue.partySource == null }
+        repeat(20) { idle(); Thread.sleep(2) }
+        assertEquals(listOf(a.id, b.id), titles())
+        assertTrue("and it plays on", player.playWhenReady)
+    }
+
+    @Test fun somethingTheyPutOnMeanwhileStays() {
+        along(own = true)
+        c.player.playQueue(listOf(d), 0, QueueSource(QueueKind.LIBRARY, "Another"))
+        soon("their pick") { titles() == listOf(d.id) }
+        together.leave()
+        soon("theirs") { c.queue.partySource == null }
+        repeat(20) { idle(); Thread.sleep(2) }
+        assertEquals(listOf(d.id), titles())
+    }
+
+    /** The host is gone for good: the music isn't cut off, and the page offers the listener's own queue. */
+    @Test fun aHostThatIsGoneLeavesTheMusicAndTheQueueIsOffered() {
+        val host = along(own = true, older = true, again = { it == 0 })
+        host.link.close()
+        soon("the end") { together.state.value == TogetherState.Idle }
+        repeat(20) { idle(); Thread.sleep(2) }
+        assertEquals("what plays goes on", listOf(a.id, b.id), titles())
+        assertTrue(player.playWhenReady)
+        assertEquals(tr(R.string.lost_the_connection_to, "Sam"), together.lastNews.value)
+        assertTrue(c.queue.partyHolds)
+        soon("offered") { together.ownWaits.value }
+        // Hosting in between: still offered after it.
+        together.host()
+        soon("the session") { together.state.value is TogetherState.Hosting }
+        together.leave()
+        assertTrue(together.ownWaits.value && c.queue.partyHolds)
+        // (Pressed twice, it is still done once.)
+        together.bringQueueBack(); together.bringQueueBack()
+        assertOwnQueueBack()
+        assertFalse(together.ownWaits.value)
+    }
+
+    @Test fun aHostThatIsGoneAndNoQueueOfTheirOwn() {
+        val host = along(own = false, older = true, again = { it == 0 })
+        host.link.close()
+        soon("the end") { together.state.value == TogetherState.Idle }
+        soon("what plays is theirs, and saved as that") { c.queue.partySource == null }
+        assertFalse("nothing to offer", together.ownWaits.value)
+        assertEquals(listOf(a.id, b.id), titles())
+    }
+
+    /** Both had the same song on: nothing is loaded, only what follows changes. It is the host's queue all the same. */
+    @Test fun theSameSongOnAlready() {
+        java.io.File(app.filesDir, "queue.json").delete()
+        c.player.playQueue(listOf(a, x, y), 0, QueueSource(QueueKind.LIBRARY, "Songs"))
+        c.player.refreshForTest()
+        val (server, conns) = hostedBy { if (it.version == 1) Msg.Welcome("Sam") else Msg.Denied("no") }
+        assertNull(join(server))
+        soon("a ping") { conns.lastOrNull()?.last<Msg.Ping>() != null }
+        val host = conns.last()
+        host.link.send(Msg.Pong(host.last<Msg.Ping>()!!.t0, 1_000))
+        host.link.send(Msg.State(listOf(a, b), 0, playing = true, sentAt = 1_000))
+        soon("the host's next song") { titles() == listOf(a.id, b.id) }
+        assertTrue(c.queue.partyHolds)
+        together.leave()
+        soon("their own queue") { titles() == listOf(a.id, x.id, y.id) }
+        assertFalse(player.playWhenReady)
     }
 
     // ------------------------------------------------------------ review round 2

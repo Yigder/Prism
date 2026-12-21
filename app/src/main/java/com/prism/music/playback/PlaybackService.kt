@@ -1944,6 +1944,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     /** The move to the next song after one that wouldn't play, while it's waiting. */
     private var skipJob: kotlinx.coroutines.Job? = null
+    val movingOn: Boolean get() = skipJob?.isActive == true
 
     /** How many songs in a row wouldn't play. */
     private val refusals = RefusalRun()
@@ -1971,7 +1972,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (partySpeed != null && c.queue.followingHost) { c.queue.refusedHere = id; return }
         if (refusals.refused()) {
             AudioDiagnostics.log("error", "${RefusalRun.MOST} songs in a row wouldn't play: stopped")
-            c.player.reportError(tr(R.string.stopped_after_many_refusals, why))
+            c.player.reportError(tr(R.string.stopped_after_many_refusals))
             player.pause()
             return
         }
@@ -1995,6 +1996,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             player.seekToNextMediaItem()
             player.prepare()
         }
+        c.player.movingOnChanged()
+        skipJob?.invokeOnCompletion { scope.launch { c.player.movingOnChanged() } }
     }
 
     // ------------------------------------------------------------ Features

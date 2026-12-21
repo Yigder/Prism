@@ -149,6 +149,34 @@ class HandsOnFaultsTest {
         assertTrue("and all of it shows", at.height >= 119 * 2f && at.top >= 0f)
     }
 
+    /** At twice the text size the chip back to the cards lay over the coach's Skip. */
+    @Test fun theChipBackToWhatsNewLeavesSkipFree() {
+        Coach.start(listOf(CoachStep(TourAnchor.PARTY_LINK, "Tap it.", { false })), label = "test")
+        com.prism.music.ui.tour.WhatsNewReturn.arm(TourPlan(welcome = false, steps = Tour.allSteps.filter { it.since == Tour.V1_9_1 }, start = 1), null, Coach.run)
+        try {
+            compose.setContent {
+                val d = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(d.density, 2f)) {
+                    PrismTheme(AppSettings(), artworkColor = null) {
+                        val nav = androidx.navigation.compose.rememberNavController()
+                        CompositionLocalProvider(com.prism.music.ui.LocalNavigator provides androidx.compose.runtime.remember(nav) { com.prism.music.ui.Navigator(nav, {}) }) {
+                            Box(Modifier.fillMaxSize()) {
+                                Box(Modifier.size(300.dp, 120.dp).align(androidx.compose.ui.Alignment.Center).tourAnchor(TourAnchor.PARTY_LINK))
+                                Coach.run?.let { CoachLayer(it, TourState("together"), reduceMotion = true) }
+                                com.prism.music.ui.tour.BackToWhatsNew {}
+                            }
+                        }
+                    }
+                }
+            }
+            compose.mainClock.advanceTimeBy(2_000)
+            compose.waitForIdle()
+            val skip = compose.onNodeWithTag(com.prism.music.ui.tour.COACH_SKIP_TAG, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            val chip = compose.onNodeWithTag(com.prism.music.ui.tour.WHATS_NEW_BACK_TAG, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            assertTrue("Skip $skip, the chip $chip", chip.top >= skip.bottom || chip.right <= skip.left || chip.left >= skip.right)
+        } finally { com.prism.music.ui.tour.WhatsNewReturn.clear() }
+    }
+
     @Test fun thePartysMessageSaysWhatItIsAndWhen() {
         val app = ApplicationProvider.getApplicationContext<PrismApp>()
         val zone = ZoneId.of("America/New_York")

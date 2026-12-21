@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">헤드폰이나 스피커가 응답하지 않아요. 다시 연결하거나 휴대전화에서 재생해 보세요</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. 다음 곡으로 넘어가요.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. 대기열에 이 곡 다음 곡이 없어요.</string>
-    <string name="stopped_after_many_refusals">여러 곡이 연달아 재생되지 않아(%1$s) Prism이 여기서 멈췄어요. 다시 시도하려면 재생을 누르세요.</string>
+    <string name="stopped_after_many_refusals">여러 곡이 연달아 재생되지 않아 Prism이 여기서 멈췄어요. 다시 시도하려면 재생을 누르세요.</string>
     <string name="uploads">업로드</string>
     <string name="uploads_tile_subtitle">내가 업로드한 음악</string>
     <string name="uploads_search">업로드한 음악 검색</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">다른 세션에 참여 중이에요. 이 파티에 참여하면 그 세션에서 나가요.</string>
     <string name="party_link_leave_and_join">나가고 참여</string>
     <string name="party_link_queue_back">나가거나 파티가 끝나면 내 대기열이 일시정지된 상태로 돌아와요.</string>
+    <string name="queue_bring_back">내 대기열 되돌리기</string>
     <string name="party_link_catch_up">따라잡기</string>
     <string name="party_link_together">모두와 함께 재생 중</string>
     <string name="party_link_behind">여기서 음악이 잠시 멈췄어요. 다음 곡부터 다시 모두와 함께해요.</string>

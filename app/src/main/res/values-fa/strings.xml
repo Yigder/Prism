@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">هدفون یا بلندگوی شما پاسخ نمی‌دهد. دوباره وصلش کنید یا روی گوشی پخش کنید</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. می‌رویم سراغ آهنگ بعدی.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. چیزی بعد از آن در صف نیست.</string>
-    <string name="stopped_after_many_refusals">آهنگ‌ها یکی پس از دیگری پخش نشدند (%1$s)، پس Prism همین‌جا ایستاد. برای تلاش دوباره پخش را بزنید.</string>
+    <string name="stopped_after_many_refusals">آهنگ‌ها یکی پس از دیگری پخش نشدند، پس Prism همین‌جا ایستاد. برای تلاش دوباره پخش را بزنید.</string>
     <string name="uploads">آپلودها</string>
     <string name="uploads_tile_subtitle">موسیقی‌ای که آپلود کرده‌اید</string>
     <string name="uploads_search">جستجو در آپلودهای شما</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">در جلسه دیگری هستید. با پیوستن به این مهمانی آن را ترک می‌کنید.</string>
     <string name="party_link_leave_and_join">ترک و پیوستن</string>
     <string name="party_link_queue_back">وقتی بروید یا مهمانی تمام شود، صف خودتان به‌صورت مکث‌شده برمی‌گردد.</string>
+    <string name="queue_bring_back">برگرداندن صف خودم</string>
     <string name="party_link_catch_up">رسیدن به بقیه</string>
     <string name="party_link_together">همراه با همه پخش می‌شود</string>
     <string name="party_link_behind">موسیقی اینجا لحظه‌ای ایستاد. از آهنگ بعدی دوباره با همه هستید.</string>

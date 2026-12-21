@@ -4665,7 +4665,7 @@
     <string name="sound_output_not_responding">Fon kepala atau pembesar suara anda tidak bertindak balas. Cuba sambung semula, atau main di telefon</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Beralih ke lagu seterusnya.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Tiada apa-apa lagi selepasnya dalam baris gilir.</string>
-    <string name="stopped_after_many_refusals">Lagu demi lagu tidak dapat dimainkan (%1$s), jadi Prism berhenti di sini. Tekan main untuk cuba lagi.</string>
+    <string name="stopped_after_many_refusals">Lagu demi lagu tidak dapat dimainkan, jadi Prism berhenti di sini. Tekan main untuk cuba lagi.</string>
     <string name="uploads">Muat naik</string>
     <string name="uploads_tile_subtitle">Muzik yang anda muat naik</string>
     <string name="uploads_search">Cari dalam muat naik anda</string>
@@ -6345,6 +6345,7 @@
     <string name="party_link_switch">Anda dalam sesi lain. Menyertai parti ini bermakna keluar daripadanya.</string>
     <string name="party_link_leave_and_join">Keluar dan sertai</string>
     <string name="party_link_queue_back">Baris gilir anda sendiri kembali, dijeda, apabila anda keluar atau parti tamat.</string>
+    <string name="queue_bring_back">Kembalikan baris gilir saya sendiri</string>
     <string name="party_link_catch_up">Kejar yang lain</string>
     <string name="party_link_together">Dimainkan bersama semua orang</string>
     <string name="party_link_behind">Muzik terhenti di sini seketika. Anda akan bersama semua orang semula pada lagu seterusnya.</string>

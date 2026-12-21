@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">آپ کے ہیڈ فون یا اسپیکر جواب نہیں دے رہے۔ انہیں دوبارہ جوڑ کر دیکھیں، یا فون پر چلائیں</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s۔ اگلے گانے پر جا رہے ہیں۔</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s۔ قطار میں اس کے بعد کچھ نہیں ہے۔</string>
-    <string name="stopped_after_many_refusals">ایک کے بعد ایک گانا نہیں چلا (%1$s)، اس لیے Prism یہیں رک گیا۔ دوبارہ کوشش کے لیے پلے دبائیں۔</string>
+    <string name="stopped_after_many_refusals">ایک کے بعد ایک گانا نہیں چلا، اس لیے Prism یہیں رک گیا۔ دوبارہ کوشش کے لیے پلے دبائیں۔</string>
     <string name="uploads">اپ لوڈز</string>
     <string name="uploads_tile_subtitle">آپ کا اپ لوڈ کیا ہوا میوزک</string>
     <string name="uploads_search">اپنی اپ لوڈز میں تلاش کریں</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">آپ کسی اور سیشن میں ہیں۔ اس پارٹی میں شامل ہونے سے وہ چھوٹ جائے گا۔</string>
     <string name="party_link_leave_and_join">چھوڑیں اور شامل ہوں</string>
     <string name="party_link_queue_back">آپ کے جانے یا پارٹی ختم ہونے پر آپ کی اپنی قطار رکی ہوئی حالت میں واپس آ جاتی ہے۔</string>
+    <string name="queue_bring_back">میری اپنی قطار واپس لائیں</string>
     <string name="party_link_catch_up">ساتھ ملیں</string>
     <string name="party_link_together">سب کے ساتھ چل رہا ہے</string>
     <string name="party_link_behind">یہاں موسیقی ذرا دیر رک گئی تھی۔ اگلے گانے سے آپ پھر سب کے ساتھ ہوں گے۔</string>

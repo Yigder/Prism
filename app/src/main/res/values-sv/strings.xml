@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">Dina hörlurar eller din högtalare svarar inte. Försök ansluta dem igen, eller spela på telefonen</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Går vidare till nästa låt.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Det finns inget mer i kön efter den.</string>
-    <string name="stopped_after_many_refusals">Låt efter låt gick inte att spela (%1$s), så Prism stannade här. Tryck på spela för att försöka igen.</string>
+    <string name="stopped_after_many_refusals">Låt efter låt gick inte att spela, så Prism stannade här. Tryck på spela för att försöka igen.</string>
     <string name="uploads">Uppladdningar</string>
     <string name="uploads_tile_subtitle">Musik du har laddat upp</string>
     <string name="uploads_search">Sök i dina uppladdningar</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">Du är med i en annan session. Om du går med i festen lämnar du den.</string>
     <string name="party_link_leave_and_join">Lämna och gå med</string>
     <string name="party_link_queue_back">Din egen kö kommer tillbaka, pausad, när du lämnar eller när festen är slut.</string>
+    <string name="queue_bring_back">Hämta tillbaka min egen kö</string>
     <string name="party_link_catch_up">Kom ikapp</string>
     <string name="party_link_together">Spelar tillsammans med alla</string>
     <string name="party_link_behind">Musiken stannade här ett ögonblick. Du är med alla igen vid nästa låt.</string>

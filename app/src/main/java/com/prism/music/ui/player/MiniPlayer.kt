@@ -77,7 +77,11 @@ fun MiniPlayer(
 ) {
     val pc = LocalContainer.current.player
     val song by pc.currentSong.collectAsState()
-    val playing by pc.isPlaying.collectAsState()
+    val sounds by pc.isPlaying.collectAsState()
+    val loading by pc.buffering.collectAsState()
+    val asked by pc.playAsked.collectAsState()
+    // (Loading counts as playing on its button: a tap stops it.)
+    val playing = sounds || loading && asked
     val s = song ?: return
     // Read only in the progress drawing below, so the playhead moving redraws that line, not the whole mini player.
     val position = rememberPositionState(fast = false)
@@ -93,7 +97,7 @@ fun MiniPlayer(
             PlayerGesture.PREVIOUS -> pc.previous()
             PlayerGesture.SEEK_BACK -> pc.seekBy(-10_000L)
             PlayerGesture.SEEK_AHEAD -> pc.seekBy(10_000L)
-            PlayerGesture.PLAY_PAUSE -> pc.togglePlay()
+            PlayerGesture.PLAY_PAUSE -> pc.togglePlay(loadingCounts = true)
             PlayerGesture.LIKE -> container.library.toggleLike(s)
             PlayerGesture.SLEEP -> sleep = true
             PlayerGesture.MENU -> menu = true
@@ -109,7 +113,7 @@ fun MiniPlayer(
         // #328: as the version picked to play in its place, if any.
         shownAs = com.prism.music.data.SongVersions::shownOf,
         onOpen = onOpen, onMenu = { menu = true },
-        onPlayPause = { pc.togglePlay() }, onPrevious = { pc.previous() }, onNext = { pc.next() },
+        onPlayPause = { pc.togglePlay(loadingCounts = true) }, onPrevious = { pc.previous() }, onNext = { pc.next() },
         onGesture = ::runMiniGesture, onStop = { pc.stop() },
     )
 }
