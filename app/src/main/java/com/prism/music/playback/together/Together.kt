@@ -586,15 +586,19 @@ class Together(private val app: Application, private val c: AppContainer) {
     /** The last party by link giving the queue back: a new one waits for that. */
     @Volatile private var ending: Job? = null
 
-    private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
+    /** [cameBack]: Prism was closed while the party's songs were in the queue, and it is still theirs. */
+    private inner class Linked(plan: PartyPlan, left: Boolean, private val cameBack: Boolean = false) : Session, PartyByLink.Side {
         val party = PartyByLink(plan, scope, Dispatchers.Main, ::partyNow, nowNs, player, leads, ::detailsOf, left, this)
         private val ids = plan.songs.mapTo(HashSet()) { it.id }
         /** What the listener had on before the party's songs came, and what that was started from. */
         private var own: (() -> String)? = null
         private var ownSource: com.prism.music.playback.QueueSource? = null
         private var token = -1
-        /** The queue is still the party's, whatever was added to it; after Prism was closed, it's known by its songs. */
-        private val ours: Boolean get() = token == c.player.queueToken || c.player.holdsOnly(ids)
+        /**
+         * The queue is still the party's, whatever was added to it; after Prism was closed, it's known by its songs. (Only
+         * then: whoever made the link has the same songs lined up as their own.)
+         */
+        private val ours: Boolean get() = token == c.player.queueToken || cameBack && token == -1 && c.player.holdsOnly(ids)
 
         override fun changed(v: PartyByLink.View) = show(this) {
             c.queue.followingHost = v.along
@@ -658,7 +662,8 @@ class Together(private val app: Application, private val c: AppContainer) {
             ending?.join()
             val now = partyNow()
             val plan = kept.party(now) ?: return@launch
-            val l = Linked(plan, left = plan.where(now) !is PartyWhere.Waiting)
+            // (The listener's own queue is kept from the moment the party's takes its place.)
+            val l = Linked(plan, left = plan.where(now) !is PartyWhere.Waiting, cameBack = kept.queue() != null)
             // (One that ended meanwhile ends here: the listener's queue comes back.)
             if (take(l)) l.party.start()
         }

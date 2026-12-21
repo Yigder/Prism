@@ -224,6 +224,33 @@ class PartyByLinkTest {
         assertEquals(own.map { it.id }, line())
     }
 
+    /** Whoever makes the link has just the party's songs lined up: that queue is their own all the same. */
+    @Test fun whoMadeItFromTheirQueueKeepsThatToo() {
+        fun mine() {
+            c.player.playQueue(songs, 1, QueueSource(QueueKind.LIBRARY, "My songs"))
+            c.player.refreshForTest()
+            player.seekTo(42_000)
+            player.repeatMode = Player.REPEAT_MODE_ALL
+            player.playWhenReady = true
+            idle()
+        }
+        mine()
+        together.joinByLink(party(600_000))
+        soon("the wait") { (together.state.value as? TogetherState.ByLink)?.pace == PlanPace.WAITING }
+        together.leave()
+        repeat(60) { idle(); Thread.sleep(5) }
+        assertTrue("left before the start, their music plays on", player.playWhenReady)
+
+        mine()
+        joined(party(-410_000), songs[2])
+        assertEquals(listOf(songs[2].id), line())
+        together.leave()
+        soon("their queue, whole") { line() == songs.map { it.id } }
+        assertEquals(songs[1].id, playing())
+        assertTrue("where it was: ${player.currentPosition}", player.currentPosition in 42_000..43_000)
+        assertEquals(Player.REPEAT_MODE_ALL, player.repeatMode)
+    }
+
     @Test fun prismClosedBeforeTheStartWaitsOn() {
         together.joinByLink(party(600_000))
         soon("kept") { File(app.noBackupFilesDir, "party-link.txt").exists() }
