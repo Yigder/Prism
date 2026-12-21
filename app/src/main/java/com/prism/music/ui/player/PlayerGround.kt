@@ -34,8 +34,7 @@ internal fun PlayerGround(
     when (bg) {
         PlayerBackground.MESH -> {
             if (fullBlur < 1f) ArtworkMeshBackdrop(
-                // Faded as it's drawn, over the same dark fill as its own: no full-screen picture of it first (1.9.1).
-                mesh, Modifier.graphicsLayer { alpha = 1f - fullBlur; compositingStrategy = CompositingStrategy.ModulateAlpha }, seam = seam,
+                mesh, seam = seam, alpha = { 1f - fullBlur },
                 // Held still under a sheet, like everything else that moves here: where it is, not back at rest (#547).
                 speed = settings.meshSpeed, held = covered, intensity = settings.meshIntensity, blur = settings.player.blur,
             )

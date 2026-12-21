@@ -1409,12 +1409,13 @@ internal fun focusBlurStep(now: Float, to: Float): Float = if (now == to) to els
  * made again only when the blur changes by a visible step (1.9.1). Two things made every line on the page blur again with
  * every frame of a line change, 50 to 80 MB for a moment on a Galaxy A16: its strength was in the words' color, and Android
  * blurs again when the part of the page a line can be seen in moves, as it does while the page scrolls. The line is
- * held in a frame of its own instead, as far out as the strongest blur on the page ([most]) reaches.
+ * held in a frame of its own instead, as far out as the strongest blur on the page ([most]) reaches, or its own while that is
+ * still stronger (the setting just turned down).
  */
 internal fun Modifier.focusBlur(now: () -> Dp, to: Dp, most: Dp, alpha: () -> Float): Modifier = this
     .drawWithContent {
         if (now() <= 0.dp) drawContent() else {
-            val reach = kotlin.math.ceil(3 * blurSigma(most.toPx())) + 2f
+            val reach = kotlin.math.ceil(3 * blurSigma(maxOf(most, now()).toPx())) + 2f
             clipRect(-reach, -reach, size.width + reach, size.height + reach) { this@drawWithContent.drawContent() }
         }
     }

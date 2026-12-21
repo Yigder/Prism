@@ -12,10 +12,13 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.PlayerBackground
@@ -30,8 +33,9 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 
 /**
- * 1.9.1: the player's background fades to the blurred cover (the lyrics or the queue opening) without a full-screen
- * picture of its own for either: Android kept both, some 10 MB each on a 1080 x 2340 phone, for about 10 s.
+ * 1.9.1: the blurred cover fades in over the player's background (the lyrics or the queue opening) without a full-screen
+ * picture of its own: some 10 MB on a 1080 x 2340 phone, which Android kept for about 10 s. (That the mesh going needs
+ * none either can't be seen here, a plain canvas always asks for one: measured on a phone.)
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -116,7 +120,7 @@ class GroundFadeTest {
         assertTrue("a pixel is $most off", most <= 6)
     }
 
-    @Test fun theFadeToTheBlurredCoverAsksForNoPictureOfItsOwnAndLooksTheSame() {
+    @Test fun theBlurredCoverComingInAsksForNoPictureOfItsOwnAndLooksTheSame() {
         var open by mutableFloatStateOf(0f)
         val mesh = ArtworkMesh(picture(1, 32)); val cover = picture(2, 128)
         compose.setContent {
@@ -132,7 +136,7 @@ class GroundFadeTest {
         for (at in listOf(0.2f, 0.5f, 0.8f)) {
             open = at
             val (now, layers) = drawn()
-            // (One: a plain canvas gives the mesh's fade one whatever is asked. On a phone's it needs none.)
+            // (The one is the mesh's; it was two with the cover's.)
             assertTrue("$layers off-screen pictures at $at", layers <= 1)
             // As two pictures drawn one over the other: the mesh going, then the blurred cover coming.
             val base = PlayerFallbackBackdrop
@@ -144,5 +148,26 @@ class GroundFadeTest {
             }
             assertTrue("at $at a pixel is ${most * 255} off", most * 255 <= 3f)
         }
+    }
+
+    /** Below Android 12 the mesh is drawn in parts, its darkening over it: it fades as one picture, no brighter than before. */
+    @Test @Config(sdk = [30]) fun aMeshDrawnInPartsFadesAsOnePicture() {
+        var a by mutableFloatStateOf(1f)
+        val mesh = ArtworkMesh(picture(1, 32))
+        compose.setContent {
+            Box(Modifier.fillMaxSize().background(PlayerFallbackBackdrop)) { ArtworkMeshBackdrop(mesh, alpha = { a }) }
+        }
+        fun shot() = compose.onRoot().captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
+        settle()
+        val whole = shot()
+        a = 0.5f; compose.waitForIdle()
+        val half = shot()
+        val base = PlayerFallbackBackdrop
+        var most = 0f
+        for (y in 0 until half.height step 7) for (x in 0 until half.width step 7) {
+            val w = whole.getColor(x, y); val h = half.getColor(x, y)
+            most = maxOf(most, abs(h.red() - (w.red() + base.red) / 2), abs(h.green() - (w.green() + base.green) / 2), abs(h.blue() - (w.blue() + base.blue) / 2))
+        }
+        assertTrue("a pixel is ${most * 255} off", most * 255 <= 2f)
     }
 }

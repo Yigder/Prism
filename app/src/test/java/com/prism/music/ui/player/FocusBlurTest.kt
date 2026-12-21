@@ -37,8 +37,11 @@ class FocusBlurTest {
     @Test fun aLineChangeTakesAFewBlursAndEndsExactly() {
         // The A16's 2.8 pixels a dp: the next line but two, coming nearer, over the 30 frames of a line change.
         val from = 2.4f * 2.8125f; val to = 1f * 2.8125f
-        val drawn = (0..30).map { focusBlurStep(from + (to - from) * it / 30f, to) }
-        assertTrue("blurs drawn: ${drawn.toSet()}", drawn.toSet().size <= 10)
+        val asked = (0..30).map { from + (to - from) * it / 30f }.map { if (kotlin.math.abs(it - to) < 0.001f) to else it }
+        val drawn = asked.map { focusBlurStep(it, to) }
+        assertEquals("a new blur every frame without the steps", 31, asked.toSet().size)
+        // 4 pixels in halves: 8 steps and its end.
+        assertTrue("blurs drawn: ${drawn.toSet()}", drawn.toSet().size in 2..10)
         assertEquals("it ends at the blur set", to, drawn.last(), 0f)
         assertTrue("never further than a quarter of a pixel from its place", drawn.withIndex().all { (i, px) -> kotlin.math.abs(px - (from + (to - from) * i / 30f)) <= 0.251f })
         assertEquals("a line in focus", 0f, focusBlurStep(0f, 0f), 0f)
@@ -64,6 +67,22 @@ class FocusBlurTest {
         // And it fades by exactly its strength.
         val px = shot.toPixelMapOf(150, 180 + 30)
         assertEquals(0.5f, px, 0.02f)
+    }
+
+    /** The blur setting turned down while a line is still at the old one: its edge isn't cut where the new one would end. */
+    @Test fun aBlurStrongerThanThePagesIsNotCut() {
+        var most by mutableStateOf<Dp>(12.dp)
+        compose.setContent {
+            Box(Modifier.fillMaxSize().background(Color.Black)) {
+                Box(Modifier.offset { IntOffset(100, 300) }.focusBlur({ 12.dp }, 12.dp, most = most) { 1f }) {
+                    Box(Modifier.size(200.dp, 60.dp).drawBehind { drawRect(Color.White, topLeft = androidx.compose.ui.geometry.Offset(-20f, -20f), size = androidx.compose.ui.geometry.Size(size.width + 40f, size.height + 40f)) })
+                }
+            }
+        }
+        fun column() = compose.onRoot().captureToImage().let { s -> (270..300).map { s.toPixelMapOf(200, it) } }
+        val whole = column()
+        most = 1.dp; compose.waitForIdle()
+        assertEquals(whole, column())
     }
 
     private fun androidx.compose.ui.graphics.ImageBitmap.toPixelMapOf(x: Int, y: Int): Float =
