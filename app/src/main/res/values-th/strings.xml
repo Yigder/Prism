@@ -144,6 +144,7 @@
     <string name="show_all">แสดงทั้งหมด</string>
     <string name="clear_all">ล้างทั้งหมด</string>
     <string name="remove_from_history">นำออกจากประวัติ</string>
+    <string name="remove_all_plays_of_song">ลบประวัติการเล่นทั้งหมดของเพลงนี้</string>
     <string name="removed_from_history">นำออกจากประวัติแล้ว</string>
     <string name="search_history">ค้นหาประวัติ</string>
     <string name="your_last_changes_to_the_look">การเปลี่ยนแปลงลุค %1$s ครั้งล่าสุดของคุณจะแสดงที่นี่ เพื่อย้อนกลับไปดูได้</string>
@@ -6072,7 +6073,7 @@
     <string name="download_now">ดาวน์โหลดตอนนี้</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">กดค้างที่ถัดไปหรือก่อนหน้าในรถเพื่อกรอ</string>
-    <string name="gb_car_hold_seeks_info">การกดค้างที่ถัดไปหรือก่อนหน้าบนพวงมาลัยจะกรอภายในเพลงแทนการข้ามเพลงไปทีละเพลง โดยกรอทีละช่วงเท่ากับการกดค้างใน Prism (10 วินาทีเมื่อปิดอยู่) การกดครั้งเดียวยังเปลี่ยนเพลงได้ รถหลายรุ่นส่งการกดค้างมาเป็นการกดถี่ ๆ ครั้งแรกจึงยังเปลี่ยนเพลง และการกดสองครั้งเร็วมากก็นับเป็นการกดค้างด้วย</string>
+    <string name="gb_car_hold_seeks_info">การกดปุ่มถัดไปหรือก่อนหน้าบนพวงมาลัยค้างไว้จะเลื่อนตำแหน่งในเพลงตามช่วงเดียวกับใน Prism (10 วินาทีเมื่อปิดไว้) แทนการข้ามเพลงไปเรื่อยๆ การกดครั้งเดียวยังคงข้ามเพลงตามเดิม บน Android Auto การกดครั้งเดียวจะรอสักครู่เพื่อไม่ให้การกดค้างข้ามเพลงก่อน ส่วนผ่าน Bluetooth การกดครั้งแรกอาจยังข้ามเพลง และการกดสองครั้งติดกันเร็วๆ ก็นับเป็นการกดค้างเช่นกัน</string>
     <string name="floating_lyrics_size">ขนาดเนื้อเพลงแบบลอย</string>
     <string name="floating_lyrics_size_info">ขนาดข้อความในกรอบเนื้อเพลงแบบลอย</string>
     <string name="playlist_length_format">ความยาวเพลย์ลิสต์</string>

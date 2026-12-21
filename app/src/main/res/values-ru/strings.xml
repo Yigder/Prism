@@ -144,6 +144,7 @@
     <string name="show_all">Показать все</string>
     <string name="clear_all">Очистить все</string>
     <string name="remove_from_history">Удалить из истории</string>
+    <string name="remove_all_plays_of_song">Удалить все прослушивания этого трека</string>
     <string name="removed_from_history">Удалено из истории</string>
     <string name="search_history">Искать в истории</string>
     <string name="your_last_changes_to_the_look">Здесь показаны твои последние изменения стиля (%1$s), чтобы к ним можно было вернуться.</string>
@@ -6345,7 +6346,7 @@
     <string name="download_now">Скачать сейчас</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Удерживать «далее» или «назад» в машине для перемотки</string>
-    <string name="gb_car_hold_seeks_info">Если удерживать «далее» или «назад» на руле, песня перематывается, а не переключается одна за другой, с тем же шагом, что и при удержании в Prism (10 с, если там выключено). Одно нажатие по-прежнему переключает песню. Многие машины передают удержание как быстрые нажатия: первое всё равно переключит песню, а очень быстрое двойное нажатие тоже считается удержанием.</string>
+    <string name="gb_car_hold_seeks_info">Удержание кнопки «Далее» или «Назад» на руле перематывает трек на тот же шаг, что и в Prism (10 с, если выключено), вместо переключения треков. Одиночное нажатие по-прежнему переключает трек. В Android Auto одиночное нажатие ненадолго задерживается, чтобы удержание не переключало трек сначала; по Bluetooth первое нажатие может по-прежнему переключать трек, а быстрое двойное нажатие также считается удержанием.</string>
     <string name="floating_lyrics_size">Размер плавающего текста</string>
     <string name="floating_lyrics_size_info">Размер шрифта в окне плавающего текста песен.</string>
     <string name="playlist_length_format">Длительность плейлиста</string>

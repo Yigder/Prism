@@ -144,6 +144,7 @@
     <string name="show_all">Mostrar todo</string>
     <string name="clear_all">Borrar todo</string>
     <string name="remove_from_history">Quitar del historial</string>
+    <string name="remove_all_plays_of_song">Quitar todas las reproducciones de esta canción</string>
     <string name="removed_from_history">Quitado del historial</string>
     <string name="search_history">Buscar en el historial</string>
     <string name="your_last_changes_to_the_look">Tus últimos %1$s cambios al aspecto aparecen aquí, para volver atrás.</string>
@@ -6254,7 +6255,7 @@
     <string name="download_now">Descargar ahora</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Mantener siguiente o anterior en el coche para buscar</string>
-    <string name="gb_car_hold_seeks_info">Mantener siguiente o anterior en el volante avanza o retrocede dentro de la canción en lugar de saltar una canción tras otra, con el mismo paso que al mantenerlos en Prism (10 s si eso está desactivado). Una sola pulsación sigue saltando. Muchos coches envían una pulsación larga como pulsaciones rápidas: la primera sigue saltando y una doble pulsación muy rápida también cuenta como mantener.</string>
+    <string name="gb_car_hold_seeks_info">Mantener pulsado siguiente o anterior en el volante avanza o retrocede en la canción con el mismo paso que en Prism (10 s si está desactivado), en lugar de saltar canciones. Una pulsación corta sigue cambiando de canción. En Android Auto, una pulsación corta espera un instante para que mantener pulsado no salte primero; por Bluetooth la primera pulsación aún puede saltar, y una pulsación doble rápida también cuenta como mantener pulsado.</string>
     <string name="floating_lyrics_size">Tamaño de las letras flotantes</string>
     <string name="floating_lyrics_size_info">Qué tan grande es el texto en la burbuja de letras flotantes.</string>
     <string name="playlist_length_format">Duración de la playlist</string>

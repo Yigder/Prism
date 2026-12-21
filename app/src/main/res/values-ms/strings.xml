@@ -144,6 +144,7 @@
     <string name="show_all">Tunjukkan semua</string>
     <string name="clear_all">Kosongkan semua</string>
     <string name="remove_from_history">Alih keluar daripada sejarah</string>
+    <string name="remove_all_plays_of_song">Alih keluar semua mainan lagu ini</string>
     <string name="removed_from_history">Dialih keluar daripada sejarah</string>
     <string name="search_history">Cari sejarah</string>
     <string name="your_last_changes_to_the_look">%1$s perubahan terakhir anda pada gaya dipaparkan di sini, untuk diundur semula.</string>
@@ -6072,7 +6073,7 @@
     <string name="download_now">Muat turun sekarang</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Tahan seterusnya atau sebelumnya dalam kereta untuk mencari</string>
-    <string name="gb_car_hold_seeks_info">Menahan seterusnya atau sebelumnya pada stereng akan bergerak dalam lagu dan bukannya melangkau lagu demi lagu, dengan langkah yang sama seperti menahannya dalam Prism (10 saat jika itu dimatikan). Satu tekanan masih melangkau lagu. Banyak kereta menghantar tekanan lama sebagai tekanan pantas: yang pertama tetap melangkau, dan tekanan berganda yang sangat pantas juga dikira sebagai menahan.</string>
+    <string name="gb_car_hold_seeks_info">Menahan butang seterusnya atau sebelumnya pada stereng menggerakkan lagu mengikut langkah yang sama seperti dalam Prism (10 saat jika dimatikan), bukannya melangkau lagu demi lagu. Satu tekanan masih melangkau. Pada Android Auto, satu tekanan menunggu seketika supaya tahanan tidak melangkau dahulu; melalui Bluetooth tekanan pertama mungkin masih melangkau, dan tekanan berganda yang pantas turut dikira sebagai tahanan.</string>
     <string name="floating_lyrics_size">Saiz lirik terapung</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks dalam gelembung lirik terapung.</string>
     <string name="playlist_length_format">Tempoh senarai main</string>

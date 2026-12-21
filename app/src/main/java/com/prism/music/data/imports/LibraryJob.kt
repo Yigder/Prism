@@ -97,6 +97,13 @@ data class LibraryJob(
         albumsDone = albumsDone, artistsDone = artistsDone,
     )
 
+    /**
+     * Drops any remembered playlist matching [incoming] whose Prism playlist no longer exists ([playlistExists] is
+     * false), so explicitly re-importing that playlist from its link recreates it (I438, #865).
+     */
+    fun forgetDeleted(incoming: LibraryPlaylist, playlistExists: (String) -> Boolean): LibraryJob =
+        copy(playlists = playlists.filterNot { it.isSame(incoming) && it.prismId != null && !playlistExists(it.prismId) })
+
     /** What the listener chose to bring from a download's library. */
     data class LibraryChoice(
         val liked: Boolean = true, val playlists: Boolean = true, val albums: Boolean = true, val artists: Boolean = true,

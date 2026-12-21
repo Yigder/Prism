@@ -350,6 +350,13 @@ fun LibraryScreen(bottomPadding: Dp) {
             historyUndo = removed
         }
     }
+    fun removeAllPlaysOf(songId: String) {
+        scope.launch {
+            val removed = runCatching { com.prism.music.data.HistoryRemoval.removeAllOfSong(c.db, songId) }.getOrNull() ?: return@launch
+            forgetYearSoFar()
+            historyUndo = removed
+        }
+    }
 
     // #537: what's downloaded (a video row downloaded as its song counts, #315), for the tabs' "Downloaded" chips.
     val standIns by c.downloadStandIns.collectAsState()
@@ -1076,7 +1083,20 @@ fun LibraryScreen(bottomPadding: Dp) {
                                     Spacer(Modifier.width(8.dp))
                                 } else Spacer(Modifier.weight(1f))
                                 com.prism.music.ui.components.RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle), Modifier.testTag("historyShuffle")) {
-                                    if (pickList.isNotEmpty()) c.player.playQueue(pickList, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.LIBRARY, tr(R.string.history)), shuffle = true)
+                                    val src = com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.LIBRARY, tr(R.string.history))
+                                    if (fromAccountShown) {
+                                        val all = accountHistory?.getOrNull().orEmpty().flatMap { it.second }
+                                        val songs = (if (historyQuery.isBlank()) all else all.filter { s -> libraryMatches(historyQuery, s.title, s.artistText, s.album?.title.orEmpty()) }).distinctBy { it.id }
+                                        if (songs.isNotEmpty()) c.player.playQueue(songs, 0, src, shuffle = true)
+                                    } else {
+                                        val q = historyQuery
+                                        scope.launch {
+                                            val songs = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                                runCatching { com.prism.music.data.HistorySearch.allSongs(c.db.plays(), q) }.getOrDefault(emptyList())
+                                            }
+                                            if (songs.isNotEmpty()) c.player.playQueue(songs, 0, src, shuffle = true)
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1122,9 +1142,13 @@ fun LibraryScreen(bottomPadding: Dp) {
                                     val e = entries[i]
                                     val at = time.format(java.util.Date(e.at))
                                     // #469: the row's own plays out (a run of the same song is one row), not the song's others.
+                                    // I435 (#882): also offer removing every play of the song (Replay / stats lose it too).
                                     SongRow(
                                         e.song, trailingInfo = if (e.times > 1) "$at · ${e.times}×" else at,
-                                        extraActions = listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_from_history)) { removePlays(e.ids) }),
+                                        extraActions = listOf(
+                                            com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_from_history)) { removePlays(e.ids) },
+                                            com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_all_plays_of_song)) { removeAllPlaysOf(e.song.id) },
+                                        ),
                                         position = i,
                                     ) { c.player.playTappedSingle(e.song) }
                                 }

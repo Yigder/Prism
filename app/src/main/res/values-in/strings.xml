@@ -144,6 +144,7 @@
     <string name="show_all">Tampilkan semua</string>
     <string name="clear_all">Hapus semua</string>
     <string name="remove_from_history">Hapus dari riwayat</string>
+    <string name="remove_all_plays_of_song">Hapus semua pemutaran lagu ini</string>
     <string name="removed_from_history">Dihapus dari riwayat</string>
     <string name="search_history">Cari riwayat</string>
     <string name="your_last_changes_to_the_look">%1$s perubahan terakhirmu pada tampilan muncul di sini, untuk ditelusuri kembali.</string>
@@ -6072,7 +6073,7 @@
     <string name="download_now">Unduh sekarang</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Tahan berikutnya atau sebelumnya di mobil untuk mencari</string>
-    <string name="gb_car_hold_seeks_info">Menahan berikutnya atau sebelumnya di setir akan maju atau mundur di dalam lagu, bukan melompati lagu satu per satu, dengan langkah yang sama seperti menahannya di Prism (10 dtk jika itu nonaktif). Satu tekanan tetap melompati lagu. Banyak mobil mengirim tekanan lama sebagai tekanan cepat: yang pertama tetap melompati lagu, dan tekanan ganda yang sangat cepat juga dihitung sebagai menahan.</string>
+    <string name="gb_car_hold_seeks_info">Menahan tombol berikutnya atau sebelumnya di setir akan menggeser posisi lagu dengan langkah yang sama seperti di Prism (10 dtk jika mati), bukan melompati lagu terus-menerus. Sekali tekan tetap melompati lagu. Di Android Auto, sekali tekan menunggu sejenak agar menahan tidak melompat lebih dulu; lewat Bluetooth tekanan pertama mungkin masih melompat, dan tekan ganda cepat juga dihitung sebagai menahan.</string>
     <string name="floating_lyrics_size">Ukuran lirik mengambang</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks di gelembung lirik mengambang.</string>
     <string name="playlist_length_format">Durasi playlist</string>

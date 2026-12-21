@@ -380,6 +380,12 @@ data class HistoryRow(
     val eventId: Long,
 )
 
+/** One distinct song in Library → History with its latest play time (I437, #678: full-history shuffle). */
+data class HistorySongRow(
+    val lastAt: Long,
+    @androidx.room.Embedded val song: SongEntity,
+)
+
 /** A played song's names, all History's search (#469) reads of it. */
 data class PlayedSongNames(val id: String, val title: String, val artistName: String, val albumTitle: String?)
 
@@ -413,9 +419,31 @@ interface PlayEventDao {
     )
     fun historyOfFlow(songIds: List<String>, limit: Int, minMs: Long): Flow<List<HistoryRow>>
 
+    /** Every distinct song played on this phone, newest play first, with no row limit (I437, #678). */
+    @Query(
+        """SELECT s.* FROM songs s
+           JOIN (SELECT songId, MAX(timestamp) AS lastAt FROM play_events WHERE playedMs >= :minMs GROUP BY songId) p
+           ON s.id = p.songId
+           ORDER BY p.lastAt DESC"""
+    )
+    suspend fun allHistorySongs(minMs: Long = 0): List<SongEntity>
+
+    /** Distinct songs in [songIds] with their latest play time, newest first (at most 500 ids a call, I437, #678). */
+    @Query(
+        """SELECT p.lastAt AS lastAt, s.* FROM songs s
+           JOIN (SELECT songId, MAX(timestamp) AS lastAt FROM play_events WHERE playedMs >= :minMs AND songId IN (:songIds) GROUP BY songId) p
+           ON s.id = p.songId
+           ORDER BY p.lastAt DESC"""
+    )
+    suspend fun historySongsOf(songIds: List<String>, minMs: Long = 0): List<HistorySongRow>
+
     /** Plays by their own ids, as stored (History's "Remove from history" keeps them for Undo, #469). */
     @Query("SELECT * FROM play_events WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<PlayEventEntity>
+
+    /** Every play id of [songId] (History's "Remove all plays of this song", I435, #882). */
+    @Query("SELECT id FROM play_events WHERE songId = :songId")
+    suspend fun idsOfSong(songId: String): List<Long>
 
     /** Takes one play out of the history (not the song's other plays). */
     @Query("DELETE FROM play_events WHERE id = :id")

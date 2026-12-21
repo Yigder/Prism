@@ -144,6 +144,7 @@
     <string name="show_all">Mostrar tudo</string>
     <string name="clear_all">Limpar tudo</string>
     <string name="remove_from_history">Remover do histórico</string>
+    <string name="remove_all_plays_of_song">Remover todas as reproduções desta música</string>
     <string name="removed_from_history">Removido do histórico</string>
     <string name="search_history">Procurar no histórico</string>
     <string name="your_last_changes_to_the_look">As tuas últimas %1$s alterações ao aspeto aparecem aqui, para poderes voltar atrás.</string>
@@ -6254,7 +6255,7 @@
     <string name="download_now">Transferir agora</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Manter seguinte ou anterior premido no carro para avançar</string>
-    <string name="gb_car_hold_seeks_info">Manter seguinte ou anterior premido no volante avança ou recua dentro da música em vez de saltar música atrás de música, com o mesmo passo de os manter premidos no Prism (10 s quando isso está desativado). Um só toque continua a saltar. Muitos carros enviam o manter premido como toques rápidos: o primeiro salta na mesma, e um toque duplo muito rápido também conta como manter premido.</string>
+    <string name="gb_car_hold_seeks_info">Manter premido seguinte ou anterior no volante avança ou recua na música pelo mesmo passo usado no Prism (10 s quando desligado), em vez de saltar música após música. Um toque simples continua a saltar. No Android Auto, um toque simples aguarda um instante para que manter premido não salte primeiro; por Bluetooth o primeiro toque ainda pode saltar, e um toque duplo rápido também conta como manter premido.</string>
     <string name="floating_lyrics_size">Tamanho das letras flutuantes</string>
     <string name="floating_lyrics_size_info">O tamanho do texto na bolha de letras flutuantes.</string>
     <string name="playlist_length_format">Duração da lista</string>

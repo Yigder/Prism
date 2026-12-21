@@ -147,4 +147,33 @@ class LibraryJobTest {
         assertTrue(job.liked.isEmpty() && job.albums.isEmpty() && job.artists.isEmpty())
         assertEquals(setOf(a.key, b.key), job.keys)
     }
+
+    /** I438 (#865): a deleted imported playlist can be imported again from the same link. */
+    @Test fun aDeletedImportedPlaylistCanBeReimportedFromTheSameLink() = runBlocking {
+        val uri = "spotify:playlist:reimport123"
+        val playlist = LibraryPlaylist("Road trip", listOf(a, b), uri = uri)
+        val parsed = ParsedLibrary(playlists = listOf(playlist))
+        val choice = LibraryJob.LibraryChoice(liked = false, playlists = true, albums = false, artists = false)
+        val hands = Hands(mutableMapOf(a.key to s("a"), b.key to s("b")), mutableSetOf())
+
+        // First import creates prism:0.
+        var job = LibraryJob().plus(parsed, choice).apply(hands)
+        assertEquals(1, hands.playlists.size)
+        val firstId = hands.playlists.keys.single()
+        assertEquals(listOf("a", "b"), hands.playlists[firstId])
+
+        // Listener deletes the playlist from Prism.
+        hands.playlists.remove(firstId)
+        assertTrue(hands.playlists.isEmpty())
+
+        // Without forgetting deleted entries, news says already here; with forgetDeleted, it is new again.
+        val cleaned = job.forgetDeleted(playlist) { hands.playlistExists(it) }
+        val news = cleaned.news(parsed)
+        assertEquals("deleted playlist is treated as new on re-import", 1, news.playlists)
+
+        // Re-importing recreates the playlist with its matched songs.
+        job = cleaned.plus(parsed, choice).apply(hands)
+        assertEquals(1, hands.playlists.size)
+        assertEquals(listOf("a", "b"), hands.playlists.values.single())
+    }
 }

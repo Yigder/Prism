@@ -144,6 +144,7 @@
     <string name="show_all">Mostrar tudo</string>
     <string name="clear_all">Limpar tudo</string>
     <string name="remove_from_history">Remover do histórico</string>
+    <string name="remove_all_plays_of_song">Remover todas as reproduções desta música</string>
     <string name="removed_from_history">Removido do histórico</string>
     <string name="search_history">Buscar no histórico</string>
     <string name="your_last_changes_to_the_look">Suas últimas %1$s alterações no visual aparecem aqui, para você voltar a elas.</string>
@@ -6254,7 +6255,7 @@
     <string name="download_now">Baixar agora</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Segurar próxima ou anterior no carro para avançar</string>
-    <string name="gb_car_hold_seeks_info">Segurar próxima ou anterior no volante avança ou volta dentro da música em vez de pular uma música atrás da outra, no mesmo passo de segurar no Prism (10 s quando isso está desativado). Um toque só ainda pula. Muitos carros enviam o segurar como toques rápidos: o primeiro ainda pula, e um toque duplo muito rápido também conta como segurar.</string>
+    <string name="gb_car_hold_seeks_info">Segurar avançar ou voltar no volante percorre a música pelo mesmo passo usado no Prism (10 s quando desativado), em vez de pular música após música. Um toque simples continua pulando. No Android Auto, um toque simples aguarda um instante para que segurar não pule antes; por Bluetooth o primeiro toque ainda pode pular, e um toque duplo rápido também conta como segurar.</string>
     <string name="floating_lyrics_size">Tamanho das letras flutuantes</string>
     <string name="floating_lyrics_size_info">O tamanho do texto no balão de letras flutuantes.</string>
     <string name="playlist_length_format">Duração da playlist</string>

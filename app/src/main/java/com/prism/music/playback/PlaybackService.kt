@@ -986,6 +986,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.cast.detach(player)
         c.player.detach()
         carLyrics.stop()
+        cancelPendingCarSkip()
+        carHold.clearPendingCommand()
         // Released on the effects thread, after anything still queued there: a stalled audio server can't hold this up.
         effects.shutdown()
         c.eqRefused.value = false
@@ -3342,6 +3344,31 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     /** I297 (1.8.9.6, #812): which presses of the car's next / previous are a hold ([CarHoldSeek]). */
     private val carHold = CarHoldSeek()
+    private val carHoldHandler by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }
+    private var pendingCarSkip: Runnable? = null
+    private var pendingCarSkipCommand: Int = 0
+
+    private fun cancelPendingCarSkip() {
+        pendingCarSkip?.let { carHoldHandler.removeCallbacks(it) }
+        pendingCarSkip = null
+        pendingCarSkipCommand = 0
+    }
+
+    private fun flushPendingCarSkip() {
+        val cmd = pendingCarSkipCommand
+        cancelPendingCarSkip()
+        if (cmd != 0) performCarSkip(cmd)
+    }
+
+    private fun performCarSkip(playerCommand: Int) {
+        if (!::sessionPlayer.isInitialized) return
+        when (playerCommand) {
+            Player.COMMAND_SEEK_TO_NEXT -> sessionPlayer.seekToNext()
+            Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM -> sessionPlayer.seekToNextMediaItem()
+            Player.COMMAND_SEEK_TO_PREVIOUS -> sessionPlayer.seekToPrevious()
+            Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM -> sessionPlayer.seekToPreviousMediaItem()
+        }
+    }
 
     /**
      * I297: a hold seeks [deltaMs] in the song shown (the chosen one during a skip-blend), kept inside it ([CarHoldSeek.target]).
@@ -3362,16 +3389,18 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val seek = press.seekMs ?: 0L
         val outcome = when {
             landedMs != null -> "a hold: seek ${if (seek > 0) "+" else ""}${seek / 1000} s to ${landedMs / 1000} s, kept ${player.currentMediaItem?.mediaId}"
-            !on && press.hold ->"would be a hold, but \"Hold next or previous in the car to seek\" is off: a skip"
+            press.waitMs > 0L -> "holding ${press.waitMs} ms to check for hold"
+            !on && press.hold -> "would be a hold, but \"Hold next or previous in the car to seek\" is off: a skip"
             else -> "a skip"
         }
         AudioDiagnostics.log("control", "hold check: $what from $from, $gap (${press.why}): $outcome")
     }
 
     /**
-     * I297: a next / previous from a car controller (Android Auto's wheel and screen buttons arrive this way, as repeated
-     * commands with no repeat count). The same one again within [CarHoldSeek.WINDOW_MS] is a hold: with the switch on it
-     * seeks instead, and Media3 is told the command was skipped. Null: the command goes ahead as always.
+     * I297: a next / previous from a car controller (Android Auto's wheel and screen buttons arrive this way, as two
+     * commands ~500 ms apart for a hold and one for a press). With the switch on, the first press waits
+     * [CarHoldSeek.COMMAND_HOLD_WAIT_MS] before skipping; a second one from the same car in that time cancels the skip
+     * and seeks instead. With the switch off, returns null so Media3 skips immediately.
      */
     private fun carHoldCommand(controller: MediaSession.ControllerInfo, playerCommand: Int): Int? {
         val forward = when (playerCommand) {
@@ -3381,9 +3410,30 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
         val s = c.settings.current
         val on = s.behavior.carHoldSeeks
-        val press = carHold.command("${controller.packageName}/${controller.uid}", forward, SystemClock.uptimeMillis(), on, s.holdSeekSeconds)
+        val from = "${controller.packageName}/${controller.uid}"
+        val now = SystemClock.uptimeMillis()
+        val what = if (forward) "next" else "previous"
+        val press = carHold.command(from, forward, now, on, s.holdSeekSeconds)
+        if (press.waitMs > 0L) {
+            // A previous press from a different direction or car still waiting finishes first.
+            flushPendingCarSkip()
+            logHold(what, controller.packageName, press, on, null)
+            val runnable = Runnable {
+                pendingCarSkip = null
+                pendingCarSkipCommand = 0
+                if (carHold.takePendingCommand(from, forward, now)) {
+                    performCarSkip(playerCommand)
+                    if (AudioDiagnostics.enabled) AudioDiagnostics.log("control", "hold check: $what from ${controller.packageName}: wait elapsed, a skip")
+                }
+            }
+            pendingCarSkip = runnable
+            pendingCarSkipCommand = playerCommand
+            carHoldHandler.postDelayed(runnable, press.waitMs)
+            return SessionResult.RESULT_INFO_SKIPPED
+        }
+        cancelPendingCarSkip()
         val landed = press.seekMs?.let { holdSeek(it) }
-        logHold(if (forward) "next" else "previous", controller.packageName, press, on, landed)
+        logHold(what, controller.packageName, press, on, landed)
         return if (landed != null) SessionResult.RESULT_INFO_SKIPPED else null
     }
 

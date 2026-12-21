@@ -144,6 +144,7 @@
     <string name="show_all">すべて表示</string>
     <string name="clear_all">すべて消去</string>
     <string name="remove_from_history">履歴から削除</string>
+    <string name="remove_all_plays_of_song">この曲の再生履歴をすべて削除</string>
     <string name="removed_from_history">履歴から削除しました</string>
     <string name="search_history">履歴を検索</string>
     <string name="your_last_changes_to_the_look">見た目に加えた直近 %1$s 件の変更がここに表示され、さかのぼって戻せます。</string>
@@ -6072,7 +6073,7 @@
     <string name="download_now">今すぐダウンロード</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">車で次へ / 前へを長押ししてシーク</string>
-    <string name="gb_car_hold_seeks_info">ハンドルの次へ・前へを長押しすると、曲を次々に飛ばす代わりに曲の中をシークします。シーク幅は Prism 内で長押ししたときと同じです（そちらがオフのときは 10 秒）。1 回押すと今まで通り曲が変わります。多くの車は長押しを素早い連続押しとして送るため、最初の 1 回は曲が変わり、とても素早いダブル押しも長押しとして扱われます。</string>
+    <string name="gb_car_hold_seeks_info">ハンドルの次へ／前へを長押しすると、曲を次々スキップする代わりにPrismと同じ幅（オフ時は10秒）で曲内をシークします。1回押しは通常通りスキップします。Android Autoでは長押し時に先にスキップしないよう1回押しが少し待機します。Bluetoothでは最初の1回押しでスキップされる場合があり、素早い2回押しも長押しとして扱われます。</string>
     <string name="floating_lyrics_size">フローティング歌詞のサイズ</string>
     <string name="floating_lyrics_size_info">フローティング歌詞バブル内の文字の大きさです。</string>
     <string name="playlist_length_format">プレイリストの長さ</string>

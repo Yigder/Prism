@@ -144,6 +144,7 @@
     <string name="show_all">Ipakita lahat</string>
     <string name="clear_all">I-clear lahat</string>
     <string name="remove_from_history">Alisin sa history</string>
+    <string name="remove_all_plays_of_song">Alisin ang lahat ng play ng kantang ito</string>
     <string name="removed_from_history">Inalis sa history</string>
     <string name="search_history">Maghanap sa history</string>
     <string name="your_last_changes_to_the_look">Dito lalabas ang huling %1$s pagbabago mo sa itsura, para mabalikan mo.</string>
@@ -6163,7 +6164,7 @@
     <string name="download_now">I-download ngayon</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Pindutin nang matagal ang susunod o nakaraan sa kotse para mag-seek</string>
-    <string name="gb_car_hold_seeks_info">Kapag pinindot nang matagal ang susunod o nakaraan sa manibela, gumagalaw ito sa loob ng kanta sa halip na lumaktaw sa sunod-sunod na kanta, sa parehong hakbang ng pagpindot nang matagal sa Prism (10 s kapag naka-off iyon). Lumalaktaw pa rin ang isang pindot. Maraming kotse ang nagpapadala ng matagal na pindot bilang mabibilis na pindot: lumalaktaw pa rin ang una, at itinuturing ding matagal na pindot ang napakabilis na dobleng pindot.</string>
+    <string name="gb_car_hold_seeks_info">Ang matagal na pagpindot sa susunod o nakaraan sa manibela ay gumagalaw sa kanta gamit ang parehong hakbang tulad ng sa Prism (10 s kapag naka-off iyon), sa halip na lumaktaw nang lumaktaw ng kanta. Lumalaktaw pa rin ang isang pindot. Sa Android Auto, naghihintay sandali ang isang pindot upang hindi muna lumaktaw ang matagal na pindot; sa Bluetooth maaari pa ring lumaktaw ang unang pindot, at itinuturing ding matagal na pindot ang mabilis na dobleng pindot.</string>
     <string name="floating_lyrics_size">Laki ng floating lyrics</string>
     <string name="floating_lyrics_size_info">Gaano kalaki ang teksto sa bubble ng floating lyrics.</string>
     <string name="playlist_length_format">Haba ng playlist</string>

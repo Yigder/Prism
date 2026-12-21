@@ -144,6 +144,7 @@
     <string name="show_all">نمایش همه</string>
     <string name="clear_all">پاک کردن همه</string>
     <string name="remove_from_history">حذف از تاریخچه</string>
+    <string name="remove_all_plays_of_song">حذف همه پخش‌های این آهنگ</string>
     <string name="removed_from_history">از تاریخچه حذف شد</string>
     <string name="search_history">جستجو در تاریخچه</string>
     <string name="your_last_changes_to_the_look">%1$s تغییر آخر شما در ظاهر اینجا نشان داده می‌شود تا بتوانید به آن‌ها برگردید.</string>
@@ -6163,7 +6164,7 @@
     <string name="download_now">همین حالا دانلود کن</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">نگه داشتن بعدی یا قبلی در ماشین برای جلو و عقب رفتن</string>
-    <string name="gb_car_hold_seeks_info">نگه داشتن بعدی یا قبلی روی فرمان، به‌جای رد شدن از آهنگ‌ها یکی پس از دیگری، داخل آهنگ جلو و عقب می‌رود، با همان گامی که نگه داشتن آن‌ها در Prism دارد (اگر خاموش باشد ۱۰ ثانیه). یک فشار همچنان آهنگ را رد می‌کند. بسیاری از ماشین‌ها نگه داشتن را به‌صورت فشارهای سریع می‌فرستند: اولی همچنان رد می‌کند و دو فشار خیلی سریع هم نگه داشتن حساب می‌شود.</string>
+    <string name="gb_car_hold_seeks_info">نگه داشتن دکمه بعدی یا قبلی روی فرمان، به‌جای رد کردن پی‌درپی آهنگ‌ها، با همان گام Prism (در صورت خاموش بودن ۱۰ ثانیه) در آهنگ جابه‌جا می‌شود. یک بار فشردن همچنان آهنگ را عوض می‌کند. در Android Auto یک فشردن کوتاه لحظه‌ای صبر می‌کند تا نگه داشتن ابتدا آهنگ را رد نکند؛ از طریق Bluetooth ممکن است فشردن اول همچنان رد کند و دو بار فشردن سریع نیز به‌عنوان نگه داشتن حساب می‌شود.</string>
     <string name="floating_lyrics_size">اندازه متن شناور ترانه</string>
     <string name="floating_lyrics_size_info">اندازه نوشته در حباب متن شناور ترانه چقدر باشد.</string>
     <string name="playlist_length_format">مدت فهرست پخش</string>

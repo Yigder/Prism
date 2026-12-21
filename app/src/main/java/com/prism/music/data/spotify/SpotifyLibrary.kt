@@ -109,9 +109,10 @@ class WebLibrary(
         var offset = 0
         repeat(maxPages) {
             val page = SpotifyWebParse.playlistItems(web.read("fetchPlaylist", playlistVars(id, PAGE, offset)))
+            if (page.items.isEmpty()) return out
             out += page.items.filterNotNull()
-            offset += PAGE
-            if (page.items.isEmpty() || offset >= page.total) return out
+            offset += page.items.size
+            if (offset >= page.total) return out
         }
         return out
     }

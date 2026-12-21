@@ -144,6 +144,7 @@
     <string name="show_all">Összes megjelenítése</string>
     <string name="clear_all">Az összes törlése</string>
     <string name="remove_from_history">Eltávolítás az előzményekből</string>
+    <string name="remove_all_plays_of_song">A dal összes lejátszásának eltávolítása</string>
     <string name="removed_from_history">Eltávolítva az előzményekből</string>
     <string name="search_history">Keresés az előzményekben</string>
     <string name="your_last_changes_to_the_look">A megjelenés utolsó %1$s módosítása itt látható, hogy visszaléphess rajtuk.</string>
@@ -6163,7 +6164,7 @@
     <string name="download_now">Letöltés most</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Következő vagy előző lenyomva tartása az autóban a tekeréshez</string>
-    <string name="gb_car_hold_seeks_info">A kormányon a következő vagy előző lenyomva tartása a dalon belül teker ahelyett, hogy dalról dalra ugrana, ugyanakkora lépésekben, mint a Prismben a lenyomva tartás (10 mp, ha az ki van kapcsolva). Egy sima nyomás továbbra is dalt vált. Sok autó a lenyomva tartást gyors nyomásokként küldi: az első így is dalt vált, és egy nagyon gyors dupla nyomás is lenyomva tartásnak számít.</string>
+    <string name="gb_car_hold_seeks_info">A kormánykeréken a következő vagy előző gomb nyomva tartása a dalon belül ugrik ugyanazzal a lépéssel, mint a Prismben (10 mp, ha ki van kapcsolva), ahelyett hogy sorra átugraná a dalokat. Egy rövid gombnyomás továbbra is léptet. Android Auto esetén az egyetlen gombnyomás vár egy pillanatot, hogy a nyomva tartás ne léptessen először; Bluetoothon az első nyomás még léptethet, és a gyors dupla nyomás is nyomva tartásnak számít.</string>
     <string name="floating_lyrics_size">Lebegő dalszöveg mérete</string>
     <string name="floating_lyrics_size_info">Mekkora legyen a szöveg a lebegő dalszöveg buborékban.</string>
     <string name="playlist_length_format">Lejátszási lista hossza</string>
