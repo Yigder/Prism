@@ -930,11 +930,11 @@ fun TagScreen(
                 modifier = Modifier.weight(1f),
             )
         } else {
-            Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth().testTag("tag_songs"),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                songs.forEachIndexed { idx, song ->
+                itemsIndexed(songs) { idx, song ->
                     TrackRow(
                         index = idx,
                         song = song,
@@ -949,7 +949,7 @@ fun TagScreen(
                         modifier = Modifier.testTag("tag_song_${song.id}"),
                     )
                 }
-                Spacer(Modifier.height(spacing.lg))
+                item { Spacer(Modifier.height(spacing.lg)) }
             }
         }
     }

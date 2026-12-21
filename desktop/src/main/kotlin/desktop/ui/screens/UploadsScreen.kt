@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -225,11 +229,12 @@ fun UploadsScreen(
             }
         }
 
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val playable = remember(lists.songs) { lists.songs.filter { !it.unavailable } }
+        // Only the rows on screen are made: an account can hold 100,000 uploads. Each tab keeps its own place.
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), key(tab) { rememberLazyListState() }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             when (tab) {
                 UploadsTab.SONGS -> {
-                    val playable = remember(lists.songs) { lists.songs.filter { !it.unavailable } }
-                    if (playable.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 6.dp)) {
+                    if (playable.isNotEmpty()) item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 6.dp)) {
                         PrimaryActionButton(
                             label = tr(R.string.widget_play), icon = PrismIcons.Play, onClick = { onPlaySongs(playable, 0) }, tag = UploadsTags.PLAY,
                             outlined = PrismDesktopTheme.settings.shapes.playOutlined,
@@ -238,8 +243,8 @@ fun UploadsScreen(
                             label = tr(R.string.shuffle), icon = PrismIcons.Shuffle,
                             onClick = { onShuffleSongs?.invoke(playable) ?: onPlaySongs(playable.shuffled(), 0) }, tag = "uploads_shuffle",
                         )
-                    }
-                    lists.songs.forEachIndexed { i, song ->
+                    } }
+                    itemsIndexed(lists.songs) { i, song ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             TrackRow(
                                 index = i, song = song, showIndex = false, showCover = true,
@@ -254,19 +259,18 @@ fun UploadsScreen(
                         }
                     }
                 }
-                UploadsTab.ALBUMS -> Items(lists.albums) { onNavigate(Route.Album(it.id, it.title)) }
-                UploadsTab.ARTISTS -> Items(lists.artists) { onNavigate(Route.Artist(it.id, it.title)) }
+                UploadsTab.ALBUMS -> uploadRows(lists.albums) { onNavigate(Route.Album(it.id, it.title)) }
+                UploadsTab.ARTISTS -> uploadRows(lists.artists) { onNavigate(Route.Artist(it.id, it.title)) }
             }
-            Spacer(Modifier.height(spacing.lg))
+            item { Spacer(Modifier.height(spacing.lg)) }
         }
     }
 }
 
-@Composable
-private fun Items(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
-    val colors = PrismDesktopTheme.colors
-    val shapes = PrismDesktopTheme.shapes
-    items.forEach { item ->
+private fun LazyListScope.uploadRows(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
+    items(items) { item ->
+        val colors = PrismDesktopTheme.colors
+        val shapes = PrismDesktopTheme.shapes
         Row(
             Modifier.fillMaxWidth().clickable { open(item) }.padding(vertical = 4.dp).testTag(UploadsTags.item(item.id)),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),

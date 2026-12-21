@@ -54,7 +54,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
 - **Android Auto:** holding next or previous waits a little longer before it moves inside the song, and one hold is one jump of 10 seconds (#812).
-- **Spotify links:** long playlists come in whole, and one you deleted can be imported again (#865).
+- **Spotify links:** long playlists come in whole when you are signed in to Spotify (without it, Spotify lists only the first 100 songs), and one you deleted can be imported again (#865).
 - **Back:** tapping it twice quickly no longer leaves an empty screen.
 - **Queue:** going back with Previous puts the songs you added back under Next in queue, so the next one you add goes after them (#699).
 - **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
@@ -64,6 +64,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows starts faster:** the first page shows in about 2 seconds instead of 4 and a half on our test PC. Prism gets this ready by itself about a minute after its first start, so it counts from the second start on.
+- **Windows:** long playlists, albums and big libraries open at once and take far less memory: Prism makes only the rows and covers on screen, not all of them.
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
 - **Windows:** Library > Playlists no longer closes Prism for anyone with a smart playlist (#885), and Prism no longer closes by itself now and then when it shuts its library or takes over a phone's.
 - **Windows:** the queue comes back after a restart, paused where you left it.
