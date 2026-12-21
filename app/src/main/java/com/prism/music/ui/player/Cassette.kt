@@ -59,18 +59,22 @@ fun CassetteTape(
     val speed = remember { FloatArray(1) }
     val turning = isPlaying && !hold && !still
     val hidden by rememberUpdatedState(LocalHiddenByPlayer.current)
-    LaunchedEffect(turning) {
+    val rest = com.prism.music.ui.components.LocalFrameRest.current
+    LaunchedEffect(turning, rest) {
         if (!turning && speed[0] < 0.5f) return@LaunchedEffect
         var last = withFrameNanos { it }
         while (true) {
             // Out of sight (the desktop's window minimized), it waits as it is and turns on from there.
             if (restWhile { hidden() }) last = withFrameNanos { it }
-            val now = withFrameNanos { it }
-            val dt = ((now - last) / 1e9f).coerceIn(0f, 0.1f)
-            last = now
-            val target = if (turning) DEGREES_A_SECOND else 0f
-            speed[0] += (target - speed[0]) * min(1f, dt * if (turning) 3f else 1.6f)
-            angle.floatValue = (angle.floatValue + speed[0] * dt) % 360f
+            rest?.invoke()
+            // Moved in the frame itself: set after it, each step would ask for a second one.
+            withFrameNanos { now ->
+                val dt = ((now - last) / 1e9f).coerceIn(0f, 0.1f)
+                last = now
+                val target = if (turning) DEGREES_A_SECOND else 0f
+                speed[0] += (target - speed[0]) * min(1f, dt * if (turning) 3f else 1.6f)
+                angle.floatValue = (angle.floatValue + speed[0] * dt) % 360f
+            }
             if (!turning && speed[0] < 0.5f) { speed[0] = 0f; break }
         }
     }

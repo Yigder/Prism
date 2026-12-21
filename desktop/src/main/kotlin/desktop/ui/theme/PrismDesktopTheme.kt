@@ -430,6 +430,7 @@ fun PrismWindowLocals(content: @Composable () -> Unit) {
     val windowPx = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
     val windowDp = with(scaled) { androidx.compose.ui.unit.IntSize(windowPx.width.toDp().value.toInt(), windowPx.height.toDp().value.toInt()) }
     val uiMode = LocalConfiguration.current.uiMode
+    val rest = remember(windowPx) { desktop.ui.shared.FrameRest.between() }
     val configuration = remember(uiMode, windowDp) {
         android.content.res.Configuration(
             uiMode,
@@ -437,5 +438,8 @@ fun PrismWindowLocals(content: @Composable () -> Unit) {
             screenWidthDp = windowDp.width.takeIf { it > 0 } ?: 1280,
         )
     }
-    CompositionLocalProvider(LocalConfiguration provides configuration, LocalDensity provides scaled, content = content)
+    CompositionLocalProvider(
+        LocalConfiguration provides configuration, LocalDensity provides scaled,
+        com.prism.music.ui.components.LocalFrameRest provides rest, content = content,
+    )
 }

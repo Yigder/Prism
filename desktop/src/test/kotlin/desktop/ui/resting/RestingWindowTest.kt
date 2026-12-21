@@ -400,7 +400,11 @@ internal class RestingWindowTest {
             // Real time for the decoder to open the file and show a first picture.
             for (i in 0 until 1_000) { if (pictures > 0) break; scene.run(16, realMs = 10) }
             assertTrue("a picture is up", pictures > 0)
-            assertTrue(scene.framesIn(800, realMs = 4) >= 20)
+            // 1.9.1: drawn for each new picture, and not with every frame of the screen (50 here) beside them.
+            pictures = 0; looks = 0
+            val drawn = scene.framesIn(800, realMs = 4)
+            assertTrue("its clock is looked at ($looks)", looks >= 5)
+            assertTrue("$drawn frames for $pictures pictures", drawn <= pictures + 3)
             hidden = true
             scene.run(200, realMs = 4)
             looks = 0
@@ -409,7 +413,6 @@ internal class RestingWindowTest {
             hidden = false
             scene.run(100, realMs = 4)
             pictures = 0
-            assertTrue(scene.framesIn(800, realMs = 4) >= 20)
             for (i in 0 until 1_000) { if (pictures > 0) break; scene.run(16, realMs = 10) }
             assertTrue("and the video goes on", pictures > 0)
         }

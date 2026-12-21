@@ -201,13 +201,14 @@ internal fun rememberAwayLyricClock(away: AwayPlayer, active: Boolean, everyMs: 
     val time = remember(away) { mutableLongStateOf(away.lyricPosition()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val clock = away.clock
-    LaunchedEffect(away, clock, away.lyricShift, active, everyMs, lifecycle) {
+    val rest = com.prism.music.ui.components.LocalFrameRest.current
+    LaunchedEffect(away, clock, away.lyricShift, active, everyMs, lifecycle, rest) {
         time.longValue = away.lyricPosition()
         if (!active || clock.speed == 0f) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
-                if (everyMs > 0) delay(everyMs) else withFrameNanos { }
-                time.longValue = away.lyricPosition()
+                if (everyMs > 0) { delay(everyMs); time.longValue = away.lyricPosition() }
+                else { rest?.invoke(); withFrameNanos { time.longValue = away.lyricPosition() } }
             }
         }
     }

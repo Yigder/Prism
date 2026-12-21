@@ -102,3 +102,10 @@ suspend fun restWhile(hidden: () -> Boolean): Boolean {
  * bounce only then and stand still while it's paused (#302). Elsewhere (the settings' previews) they move.
  */
 val LocalMusicPlaying = compositionLocalOf<() -> Boolean> { { true } }
+
+/**
+ * 1.9.1: how something that moves without end (the lyrics, a turning record, the visualizer) rests before it asks for its
+ * next frame. Null, on the phone: it doesn't, and moves with every frame of the screen. On a computer each frame asked for
+ * draws the whole window again, 144 times a second on a fast screen, for a movement that looks the same at half of that.
+ */
+val LocalFrameRest = androidx.compose.runtime.staticCompositionLocalOf<(suspend () -> Unit)?> { null }

@@ -247,9 +247,13 @@ fun PlayerProgress(
     val thick = if (wave != null) 1f else s.scrubberThickness
     val (idle, held) = if (wave != null) 22.dp to 26.dp else PlayerLook.barHeights(style, thick)
     val phase = remember { mutableFloatStateOf(0f) }
-    if (style == ScrubberStyle.RIBBONS && playing && !s.reduceMotion) LaunchedEffect(Unit) {
+    val rest = com.prism.music.ui.components.LocalFrameRest.current
+    if (style == ScrubberStyle.RIBBONS && playing && !s.reduceMotion) LaunchedEffect(rest) {
         var last = 0L
-        while (true) withFrameNanos { t -> if (last != 0L) phase.floatValue += (t - last) / 1e9f; last = t }
+        while (true) {
+            rest?.invoke()
+            withFrameNanos { t -> if (last != 0L) phase.floatValue += (t - last) / 1e9f; last = t }
+        }
     }
     val muted = PrismDesktopTheme.colors.fullPlayerMuted
     val times = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
