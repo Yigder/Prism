@@ -39,7 +39,7 @@ class SteadyOffscreenTest {
                     Modifier.fillMaxSize().steadyOffscreen(800) { drawContent() }.onGloballyPositioned { at ->
                         content = at.size
                         // What it is drawn on: the room around the content.
-                        at.parentLayoutCoordinates?.let { pictures += it.size }
+                        at.parentCoordinates?.let { pictures += it.size }
                     },
                 )
             }
