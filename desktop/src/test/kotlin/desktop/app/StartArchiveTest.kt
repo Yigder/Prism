@@ -80,6 +80,14 @@ class StartArchiveTest {
         assertEquals(StartArchive.Outcome.MADE, archiveOf(maker, build = "1.9.2 b").keepNow())
     }
 
+    @Test fun notMadeWhereItsTriesCantBeKept() {
+        // Its place is taken by a folder: nothing can be written there, so every start would count as the first.
+        File(folder, StartArchive.STATE).mkdirs()
+        val maker = Fake(works = false)
+        repeat(3) { assertEquals(StartArchive.Outcome.FAILED, archiveOf(maker).keepNow()) }
+        assertEquals(0, maker.made)
+    }
+
     @Test fun nothingIsWrittenWithoutRoomOnTheDisk() {
         val maker = Fake()
         assertEquals(StartArchive.Outcome.NO_ROOM, archiveOf(maker, free = StartArchive.KEEP_FREE + StartArchive.ROOM - 1).keepNow())
