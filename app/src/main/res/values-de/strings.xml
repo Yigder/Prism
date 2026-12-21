@@ -4732,6 +4732,7 @@
     <string name="sound_output_not_responding">Deine Kopfhörer oder dein Lautsprecher reagieren nicht. Verbinde sie neu oder spiele auf dem Handy ab</string>
     <string name="moving_on_after_refusal">„%1$s“: %2$s. Weiter mit dem nächsten Song.</string>
     <string name="stopped_after_refusal">„%1$s“: %2$s. In der Warteschlange kommt nichts mehr danach.</string>
+    <string name="stopped_after_many_refusals">Ein Song nach dem anderen ließ sich nicht abspielen (%1$s), deshalb hat Prism hier angehalten. Zum erneuten Versuch auf Wiedergabe tippen.</string>
     <string name="uploads">Uploads</string>
     <string name="uploads_tile_subtitle">Musik, die du hochgeladen hast</string>
     <string name="uploads_search">In deinen Uploads suchen</string>

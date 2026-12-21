@@ -1452,7 +1452,9 @@ class DesktopPlayer(
         }
         // Repeat all wraps: a whole round of songs failing (or a lone song) stops instead of going round forever.
         val next = queue.nextIndex(auto = false)
-        val hasNext = next != null && next != queue.index && failuresInARow < queue.size
+        // So does song after song in a long queue, which Autoplay can keep adding to, as on the phone.
+        val tooMany = failuresInARow >= com.prism.music.playback.RefusalRun.MOST
+        val hasNext = next != null && next != queue.index && failuresInARow < queue.size && !tooMany
         if (hasNext) {
             error = tr(R.string.moving_on_after_refusal, title, why)
             failing = entry.uid
@@ -1465,7 +1467,7 @@ class DesktopPlayer(
                 }
             }, skipAfterFailureMs, TimeUnit.MILLISECONDS)
         } else {
-            error = tr(R.string.stopped_after_refusal, title, why)
+            error = if (tooMany) tr(R.string.stopped_after_many_refusals, why) else tr(R.string.stopped_after_refusal, title, why)
             // Stopped where it was heard; the failed song is let go, so Play opens it again from there.
             positionMs = positionNowLocked()
             playWhenReady = false

@@ -3234,6 +3234,7 @@
     <string name="sound_output_not_responding">Your headphones or speaker aren\'t responding. Try reconnecting them, or play on the phone</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. On to the next song.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. There\'s nothing after it in the queue.</string>
+    <string name="stopped_after_many_refusals">Song after song wouldn\'t play (%1$s), so Prism stopped here. Press play to try again.</string>
     <string name="the_live_video_didn_t_load">The live video didn\'t load, so it\'s playing as audio. Tap the video button to try again.</string>
     <string name="the_music_video_didn_t_load">The music video didn\'t load, so the song is playing. Tap the video button to try again.</string>
     <string name="hide_lyrics">Hide lyrics</string>

@@ -1175,7 +1175,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.nerdStats.value = NerdStats(videoId = song.id, outputDevice = AudioEffects.outputDevice(this))
         c.streamDetails[song.id]?.let { applyStreamStats(song.id) }
         // Recently played (#296: not while history is paused).
-        if (!com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) scope.launch(Dispatchers.IO) { c.library.recordPlayed(song) }
+        toRecord = song
+        if (player.isPlaying) recordHeard()
+        // (A song of the listener's own choosing starts the count of refused ones over.)
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED) refusals.over()
         scope.launch { c.bestParts.onSongStarted(song) }
         singAhead()
         djAhead()
@@ -1403,8 +1406,21 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         pauseAllPlayersAndStopSelf()
     }
 
+    /** The current song, until it's heard: one that wouldn't play isn't "recently played" (Home's tiles filled with them). */
+    private var toRecord: Song? = null
+
+    private fun recordHeard() {
+        val song = toRecord ?: return
+        toRecord = null
+        if (!com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) scope.launch(Dispatchers.IO) { c.library.recordPlayed(song) }
+    }
+
     override fun onIsPlayingChanged(isPlaying: Boolean) {
-        if (isPlaying) { setNotificationClosed(false); if (::mix.isInitialized) mix.wake() }
+        if (isPlaying) {
+            setNotificationClosed(false); if (::mix.isInitialized) mix.wake()
+            recordHeard()
+            if (refusals.over()) maybeAutoplay()
+        }
         PlayTileService.update(this)
         val now = SystemClock.elapsedRealtime()
         if (isPlaying) startedLoading?.let { (id, at) ->
@@ -1899,10 +1915,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The move to the next song after one that wouldn't play, while it's waiting. */
     private var skipJob: kotlinx.coroutines.Job? = null
 
+    /** How many songs in a row wouldn't play. */
+    private val refusals = RefusalRun()
+
     /**
      * Says why a song didn't play, and moves on to the next one (Reddit, Prism TV, 1.8.1: the player sat at 0:00 with
      * YouTube's "Video unavailable"). With nothing queued after it, Autoplay's songs are waited for; with none of those
-     * either it says so and stops. If the listener has gone somewhere else meanwhile, that stands.
+     * either it says so and stops, as it does when song after song won't play ([RefusalRun]). If the listener has gone
+     * somewhere else meanwhile, that stands.
      */
     private fun failAndSkip(error: PlaybackException) {
         val index = player.currentMediaItemIndex
@@ -1919,6 +1939,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         skipJob?.cancel()
         // A Listen together guest's song: the host decides what's next, so it's waited out here (the party screen says so).
         if (partySpeed != null && c.queue.followingHost) { c.queue.refusedHere = id; return }
+        if (refusals.refused()) {
+            AudioDiagnostics.log("error", "${RefusalRun.MOST} songs in a row wouldn't play: stopped")
+            c.player.reportError(tr(R.string.stopped_after_many_refusals, why))
+            player.pause()
+            return
+        }
         if (player.hasNextMediaItem()) c.player.reportError(tr(R.string.moving_on_after_refusal, title, why))
         else {
             maybeAutoplay()
@@ -1935,9 +1961,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 c.player.reportError(tr(R.string.stopped_after_refusal, title, why))
                 return@launch
             }
+            // (Not play(): paused meanwhile, the next song waits paused.)
             player.seekToNextMediaItem()
             player.prepare()
-            player.play()
         }
     }
 
@@ -2145,6 +2171,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // A song's radio (Quick picks, "Radio" in a song's menu) keeps going whether or not Autoplay is on: that's what it is.
         val radio = src.isSongRadio
         if ((!c.settings.current.autoplay && !radio) || player.mediaItemCount == 0 || c.queue.followingHost || c.queue.filling) return
+        // Song after song won't play: more of them wouldn't either. Looked at again once one is heard.
+        if (refusals.holdsAutoplay) return
         // No music radio after a podcast episode.
         if (player.currentMediaItem?.toSong()?.isEpisode == true) return
         if (src.kind != QueueKind.SINGLE && !radio && player.repeatMode != Player.REPEAT_MODE_OFF) return

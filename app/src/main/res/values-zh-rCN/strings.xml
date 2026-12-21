@@ -4665,6 +4665,7 @@
     <string name="sound_output_not_responding">你的耳机或扬声器没有响应。请尝试重新连接，或在手机上播放</string>
     <string name="moving_on_after_refusal">“%1$s”：%2$s。接着播放下一首。</string>
     <string name="stopped_after_refusal">“%1$s”：%2$s。队列中它之后没有歌曲了。</string>
+    <string name="stopped_after_many_refusals">接连多首歌曲都无法播放（%1$s），Prism 就停在这里了。按播放键可重试。</string>
     <string name="uploads">上传内容</string>
     <string name="uploads_tile_subtitle">你上传的音乐</string>
     <string name="uploads_search">搜索你的上传内容</string>

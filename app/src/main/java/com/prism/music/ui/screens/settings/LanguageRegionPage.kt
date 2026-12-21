@@ -81,7 +81,8 @@ internal fun LanguageRegionContent(
     onSearch: (() -> Unit)? = null,
 ) {
     // The phone's own first language, named in itself: whole for the sheet ("Deutsch (Österreich)"), short for the row.
-    val phoneLocale = remember { android.content.res.Resources.getSystem().configuration.locales[0] }
+    val here = LocalContext.current
+    val phoneLocale = remember { AppLanguage.phoneLocale(here) }
     val phoneLanguage = remember { phoneLocale.getDisplayName(phoneLocale).replaceFirstChar { it.titlecase() } }
     val phoneLanguageShort = remember { phoneLocale.getDisplayLanguage(phoneLocale).replaceFirstChar { it.titlecase() }.ifBlank { phoneLanguage } }
     // By each language's own name, as the phone's own language list does ("Deutsch", "Español", "日本語"…).

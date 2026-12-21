@@ -206,7 +206,7 @@ private fun SetupTitle(text: String) {
 private fun LanguageStep(modifier: Modifier, onPick: (String) -> Unit) {
     val context = LocalContext.current
     val picked = remember { AppLanguage.picked(context) }
-    val phone = remember { android.content.res.Resources.getSystem().configuration.locales[0] }
+    val phone = remember { AppLanguage.phoneLocale(context) }
     val phoneName = remember { phone.getDisplayName(phone).replaceFirstChar { it.titlecase() } }
     val languages = remember {
         listOf(AppLanguage.PHONE) + AppLanguage.available.sortedWith(compareBy(java.text.Collator.getInstance(java.util.Locale.ROOT)) { AppLanguage.nativeName(it) })
