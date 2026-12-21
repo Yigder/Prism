@@ -88,6 +88,22 @@ class OutputWatchTest {
         assertEquals(1, watch!!.deviceChanges)
     }
 
+    /** 1.9.1 (PC3): with no output open there is nothing to move to another device, so Java isn't asked for its list. */
+    @Test fun withNoOutputOpenTheDevicesArentListed() {
+        val asked = java.util.concurrent.atomic.AtomicInteger()
+        val list = java.util.concurrent.atomic.AtomicReference("Speakers")
+        watch = OutputWatch(engine, { synchronized(logs) { logs += it } }, periodMs = 20, devicesEveryMs = 20, devices = { asked.incrementAndGet(); list.get() })
+        Thread.sleep(400)
+        assertEquals("before anything has played", 0, asked.get())
+        list.set("Speakers|Headphones") // plugged in meanwhile: the output opens on them by itself
+        playSomething()
+        await { asked.get() >= 3 }
+        assertEquals("and that isn't taken for a change", 0, engine.reopens)
+        list.set("Speakers")
+        await { engine.reopens >= 1 }
+        assertEquals(1, watch!!.deviceChanges)
+    }
+
     /** Paused when the device goes: nothing reopens until Play, which opens it again. */
     @Test fun whilePausedItReopensOnPlay() {
         playSomething()
