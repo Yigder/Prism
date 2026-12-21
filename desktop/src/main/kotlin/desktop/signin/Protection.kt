@@ -9,12 +9,7 @@ import java.io.File
  * A tiny resolver of this branch's own; the orchestrator merges it with the shared `DesktopPaths` (same rule).
  */
 internal object SignInPaths {
-    fun dataDir(): File {
-        System.getProperty("prism.data")?.takeIf { it.isNotBlank() }?.let { return File(it) }
-        val local = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }
-            ?: File(System.getProperty("user.home", "."), "AppData/Local").path
-        return File(local, "Prism")
-    }
+    fun dataDir(): File = desktop.data.DesktopPaths.dataDir
 }
 
 /** Seals bytes so only this Windows user can open them again. */
@@ -31,10 +26,13 @@ interface Protector {
 class Dpapi(private val purpose: String) : Protector {
     private val entropy = "Prism desktop · $purpose".toByteArray()
 
-    override fun protect(plain: ByteArray): ByteArray =
+    private val linux = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
+
+    override fun protect(plain: ByteArray): ByteArray = if (linux) LinuxKeyring.protect(purpose, plain) else
         Crypt32Util.cryptProtectData(plain, entropy, WinCrypt.CRYPTPROTECT_UI_FORBIDDEN, "Prism", null)
 
     override fun unprotect(sealed: ByteArray): ByteArray? =
+        if (linux) runCatching { LinuxKeyring.unprotect(purpose, sealed) }.getOrNull() else
         runCatching { Crypt32Util.cryptUnprotectData(sealed, entropy, WinCrypt.CRYPTPROTECT_UI_FORBIDDEN, null) }.getOrNull()
 }
 

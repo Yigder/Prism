@@ -22,7 +22,7 @@ class ShippedFfmpegCheck {
 
     @Test
     fun theShippedPartsLoadAndDecode() {
-        if (shipped) {
+        if (shipped && System.getProperty("os.name").startsWith("Windows")) {
             val dir = "org/bytedeco/ffmpeg/windows-x86_64/"
             for (gone in listOf("ffmpeg.exe", "ffprobe.exe", "avfilter-11.dll", "avdevice-62.dll", "jniavfilter.dll", "jniavdevice.dll")) {
                 assertNull("$gone is left out", javaClass.classLoader.getResource(dir + gone))

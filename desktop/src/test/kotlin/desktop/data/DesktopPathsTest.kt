@@ -20,7 +20,14 @@ class DesktopPathsTest {
 
     @Test
     fun withoutLocalAppDataItStaysInTheHomeFolder() {
-        assertEquals(File("/home/someone", ".prism"), DesktopPaths.resolve(property = null, localAppData = null, home = "/home/someone"))
+        assertEquals(File("/home/someone", ".prism"), DesktopPaths.resolve(property = null, localAppData = null, home = "/home/someone", osName = "Other"))
+    }
+
+    @Test
+    fun linuxUsesXdgDataDirectory() {
+        assertEquals(File("/data/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", "/data"))
+        assertEquals(File("/home/someone/.local/share/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", null))
+        assertEquals(File("/home/someone/.local/share/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", "relative"))
     }
 
     /** The test task points prism.data into the build folder: no test writes to the real one. */

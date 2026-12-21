@@ -1,0 +1,33 @@
+name: Prism Linux preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux-preview]
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build native app
+        run: bash desktop/linux/build.sh
+      - name: Package app image
+        run: |
+          mkdir -p release/Prism-Linux
+          cp -a desktop/build/compose/binaries/main/app/Prism release/Prism-Linux/
+          cp desktop/linux/install.sh desktop/icons/prism.png LICENSE release/Prism-Linux/
+          printf 'Source: %s\nRevision: %s\nLicense: GPL-3.0-or-later\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA" > release/Prism-Linux/SOURCE.txt
+          tar -C release -czf release/Prism-Linux-x86_64.tar.gz Prism-Linux
+          git archive --format=tar.gz --prefix=Prism-source/ HEAD > release/Prism-Linux-source.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prism-Linux-x86_64
+          path: |
+            release/Prism-Linux-x86_64.tar.gz
+            release/Prism-Linux-source.tar.gz

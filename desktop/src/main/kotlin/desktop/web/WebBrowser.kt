@@ -202,6 +202,12 @@ class EdgeBrowser(
 
         /** Edge where Windows put it, else Chrome; null when neither is on this computer. */
         fun installedBrowser(): File? {
+            if (System.getProperty("os.name").startsWith("Linux", ignoreCase = true)) {
+                val dirs = System.getenv("PATH").orEmpty().split(File.pathSeparator).filter { it.isNotBlank() }
+                return listOf("chromium", "chromium-browser", "google-chrome-stable", "google-chrome", "microsoft-edge").firstNotNullOfOrNull { name ->
+                    dirs.map { File(it, name) }.firstOrNull { it.isFile && it.canExecute() }
+                }
+            }
             val roots = listOfNotNull(System.getenv("ProgramFiles(x86)"), System.getenv("ProgramFiles"), System.getenv("LOCALAPPDATA"))
             val paths = roots.map { "$it\\Microsoft\\Edge\\Application\\msedge.exe" } + roots.map { "$it\\Google\\Chrome\\Application\\chrome.exe" }
             return paths.map(::File).firstOrNull { it.isFile }

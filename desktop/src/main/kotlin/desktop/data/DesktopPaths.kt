@@ -30,9 +30,13 @@ object DesktopPaths {
         property: String? = System.getProperty(DATA_PROPERTY),
         localAppData: String? = System.getenv("LOCALAPPDATA"),
         home: String = System.getProperty("user.home", "."),
+        osName: String = System.getProperty("os.name"),
+        xdgDataHome: String? = System.getenv("XDG_DATA_HOME"),
     ): File = when {
         !property.isNullOrBlank() -> File(property)
         !localAppData.isNullOrBlank() -> File(localAppData, "Prism")
+        osName.startsWith("Linux", ignoreCase = true) -> File(
+            xdgDataHome?.takeIf { File(it).isAbsolute } ?: File(home, ".local/share").path, "prism")
         else -> File(home, ".prism")
     }
 }
