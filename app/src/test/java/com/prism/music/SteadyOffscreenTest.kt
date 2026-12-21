@@ -3,6 +3,8 @@ package com.prism.music
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -53,5 +55,16 @@ class SteadyOffscreenTest {
         tall = 900.dp
         compose.waitForIdle()
         assertEquals(IntSize(300, 900), content)
+    }
+
+    @Test fun insideAScrollingPageItIsAsTallAsItsContent() {
+        var content = IntSize.Zero
+        compose.setContent {
+            Box(Modifier.requiredSize(300.dp, 400.dp).verticalScroll(rememberScrollState())) {
+                Box(Modifier.onGloballyPositioned { content = it.size }.steadyOffscreen(800) { drawContent() }) { Box(Modifier.requiredSize(300.dp, 1000.dp)) }
+            }
+        }
+        compose.waitForIdle()
+        assertEquals(IntSize(300, 1000), content)
     }
 }

@@ -662,7 +662,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         com.prism.music.ui.components.HandoffDialogs()
         // A party by link: the sheets that make one and answer one, and the one Prism was at when it was closed.
         LaunchedEffect(Unit) { c.together.resumeParty() }
-        com.prism.music.ui.screens.PartyLinkSheets { navigator.go(Routes.TOGETHER) }
+        com.prism.music.ui.screens.PartyLinkSheets { leavePlayers(); navigator.go(Routes.TOGETHER) }
         // Desk mode (#265, 1.8.0, off unless switched on): the ambient screen while charging and playing.
         com.prism.music.ui.tv.AmbientHost(onTv = false)
         LaunchedEffect(Unit) {

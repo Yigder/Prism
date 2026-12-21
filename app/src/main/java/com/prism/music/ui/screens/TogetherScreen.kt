@@ -86,7 +86,11 @@ fun TogetherScreen(bottomPadding: Dp) {
     val queueOf by c.queue.source.collectAsState()
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
     // A session that ended by itself says why at the top: scrolled down, a guest saw only the page change.
-    LaunchedEffect(news) { if (news != null) list.animateScrollToItem(0) }
+    // Once for each: turning the phone, or coming back to the page, leaves it where it was.
+    var told by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    LaunchedEffect(news) {
+        if (news != null && news != told) { told = news; list.animateScrollToItem(0) } else told = news
+    }
     SubPage(tr(R.string.listen_together), bottomPadding, state = list, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = if (state is TogetherState.ByLink) null else tr(R.string.with_friends_on_the_same_wi)) {
         when (val s = state) {
             TogetherState.Idle -> {

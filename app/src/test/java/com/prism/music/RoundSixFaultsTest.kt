@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.unit.dp
@@ -63,6 +65,28 @@ class RoundSixFaultsTest {
         c.together.showForTest(TogetherState.Idle, news = why)
         compose.waitForIdle()
         compose.onNode(hasText(why)).assertIsDisplayed()
+    }
+
+    /** That news scrolls the page once: turning the phone while reading further down left the listener back at the top. */
+    @Test fun turningThePhoneLeavesThePageWhereItWas() {
+        val people = (0..14).map { Msg.Person(it, "Made-up $it", PartyStep.IN_STEP.wire) }
+        c.together.showForTest(TogetherState.Guest("Alex", null, listenHere = true, inSync = true, step = PartyStep.IN_STEP, people = people, you = 1), news = "Made-up news")
+        val turn = StateRestorationTester(compose)
+        turn.setContent {
+            val nav = Navigator(rememberNavController(), openPlayer = {})
+            PrismTheme(c.settings.current, artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) { Box(Modifier.fillMaxSize()) { TogetherScreen(0.dp) } }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNode(hasScrollAction()).performScrollToIndex(2)
+        compose.waitForIdle()
+        fun at() = compose.onNode(hasScrollAction()).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        val before = at()
+        assertTrue("scrolled down", before > 0f)
+        turn.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        assertEquals(before, at(), 0.5f)
     }
 
     /** A link to a page (an album's, say) opened while the full player was up opened its page behind it. */

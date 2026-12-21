@@ -1409,6 +1409,8 @@ internal fun Modifier.steadyOffscreen(tall: Int, draw: androidx.compose.ui.graph
         val shown = remember { androidx.compose.runtime.mutableIntStateOf(0) }
         Modifier
             .layout { inner, c ->
+                // (No height given, as inside a scrolling page: as tall as it is.)
+                if (!c.hasBoundedHeight) return@layout inner.measure(c).let { p -> shown.intValue = p.height; layout(p.width, p.height) { p.place(0, 0) } }
                 val h = c.maxHeight
                 shown.intValue = h
                 val p = inner.measure(c.copy(minHeight = maxOf(h, tall), maxHeight = maxOf(h, tall)))
@@ -1417,6 +1419,7 @@ internal fun Modifier.steadyOffscreen(tall: Int, draw: androidx.compose.ui.graph
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent { draw(shown.intValue.toFloat()) }
             .layout { inner, c ->
+                if (!c.hasBoundedHeight) return@layout inner.measure(c).let { p -> layout(p.width, p.height) { p.place(0, 0) } }
                 val h = minOf(shown.intValue, c.maxHeight)
                 val p = inner.measure(c.copy(minHeight = h, maxHeight = h))
                 layout(p.width, c.maxHeight) { p.place(0, 0) }
