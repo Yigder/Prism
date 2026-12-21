@@ -132,7 +132,7 @@ fun CanvasLoop(
     }
     val moving = canvasMoves(shown = !hidden(), hold = hold, reduceMotion = settings.reduceMotion, pausedLong = pausedLong)
     val clock = remember(art.url) { LoopClock() }
-    val picture = rememberVideoPicture(stream, clock::timeMs, running = moving)
+    val picture = rememberVideoPicture(stream, clock::timeMs, running = moving, seen = !hidden())
     // Held: the clock stops and nothing more is decoded once a frame is up (a first frame is still decoded to show).
     LaunchedEffect(moving, picture.ready) {
         if (moving) clock.run() else clock.hold()

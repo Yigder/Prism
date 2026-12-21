@@ -249,9 +249,11 @@ fun FullPlayerView(
     // A lyric line clicked keeps the keyboard with the player (Space, Esc and the rest reach the window's shortcuts).
     val keys = remember { FocusRequester() }
     val awayAt = away?.let { rememberAwayPosition(it.player) }
-    // Whether the song moves here: the phone's stands still while it loads, and while this window is minimized.
-    val runs = if (away == null) state.playing else away.player.moves && !LocalHiddenByPlayer.current()
-    SharedDrawing(if (away == null) state else state.copy(playing = runs), positionNow, songShiftMs = away?.player?.lyricShift ?: 0L, onSeek = { onSeek(it); runCatching { keys.requestFocus() } }) {
+    // Whether the song moves here: not while this window is minimized (its lyrics, visualizer and progress bar then ask for
+    // no frames), and the phone's stands still while it loads.
+    val hidden = LocalHiddenByPlayer.current()
+    val runs = (if (away == null) state.playing else away.player.moves) && !hidden
+    SharedDrawing(if (runs == state.playing) state else state.copy(playing = runs), positionNow, songShiftMs = away?.player?.lyricShift ?: 0L, onSeek = { onSeek(it); runCatching { keys.requestFocus() } }) {
     val colors = PrismDesktopTheme.colors
     val shapes = PrismDesktopTheme.shapes
     val song = state.current
@@ -295,8 +297,8 @@ fun FullPlayerView(
     if (singOpen && singParts != null && song != null) desktop.sing.SingDialog(singParts, song) { singOpen = false }
     val onSing: (() -> Unit)? = if (singParts != null && song != null && singParts.sing.canSing(song)) ({ singOpen = true }) else null
 
-    // Keep the screen awake while the player shows (Windows' own request, let go when it closes).
-    val awake = settings.behavior.playerScreenOn
+    // Keep the screen awake while the player shows (Windows' own request, let go when it closes or is minimized).
+    val awake = settings.behavior.playerScreenOn && !hidden
     DisposableEffect(awake) {
         if (awake) ScreenAwake.hold()
         onDispose { if (awake) ScreenAwake.release() }
@@ -347,7 +349,7 @@ fun FullPlayerView(
     Box(modifier = modifier.fillMaxSize().focusRequester(keys).focusable().testTag("full_player_view")) {
         if (settings.immersivePlayer && away == null) {
             FullWindowView(
-                state, lyrics, lyricsLoader, onPrevious, onTogglePlay, onNext, seekBy,
+                state, runs, lyrics, lyricsLoader, onPrevious, onTogglePlay, onNext, seekBy,
                 onExit = { prefs?.setImmersivePlayer(false) },
                 cover = Modifier.coverMouse(settings.gestures, onMouse),
             )
@@ -377,7 +379,8 @@ fun FullPlayerView(
         var moves by remember { mutableIntStateOf(0) }
         var controlsAway by remember { mutableStateOf(false) }
         // Over a full-window canvas the controls fade the same way, unless Canvas's "Keep the controls" is on.
-        val autoHide = runs &&
+        // (Minimized counts as before it: the controls are as they were when it's back.)
+        val autoHide = (if (away == null) state.playing else runs) &&
             ((lyricsOpen && settings.view.panelPlayer == PanelPlayer.AUTO_HIDE) || (canvasFull && !settings.behavior.canvas.keepControls))
         LaunchedEffect(moves, autoHide) {
             controlsAway = false
@@ -408,7 +411,8 @@ fun FullPlayerView(
                 ) {
                     val wide = columnWidth - 76.dp
                     // The record and the tape turn with the song; the cover eases back only when it's paused.
-                    val coverPlays = if (layout == PlayerLayout.VINYL || layout == PlayerLayout.CASSETTE) runs else state.playing
+                    // (Minimized, they stop where they are by themselves and turn on from there.)
+                    val coverPlays = if (away != null && (layout == PlayerLayout.VINYL || layout == PlayerLayout.CASSETTE)) runs else state.playing
                     val coverMouse = if (everywhere) Modifier else Modifier.coverMouse(settings.gestures, onMouse)
                     if (!bleed && settings.shows(PlayerPart.FROM_ALBUM)) song?.album?.takeIf { it.id != null }?.let { album ->
                         Text(
@@ -731,8 +735,9 @@ private fun copyLink(song: Song, youtube: Boolean) {
 /** Where the sound goes: the device's name under the controls (Output device), read now and then off the UI thread. */
 @Composable
 private fun OutputLine(read: () -> String?) {
-    val name by produceState<String?>(null, read) {
-        while (true) { value = withContext(Dispatchers.IO) { read() }; delay(5_000) }
+    val hidden = LocalHiddenByPlayer.current()
+    val name by produceState<String?>(null, read, hidden) {
+        while (!hidden) { value = withContext(Dispatchers.IO) { read() }; delay(5_000) }
     }
     val n = name ?: return
     Spacer(Modifier.height(10.dp))

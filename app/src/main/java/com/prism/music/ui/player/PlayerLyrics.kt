@@ -1452,7 +1452,11 @@ fun LyricsPanel(
             browsing = false
         }
     }
-    LaunchedEffect(lead, browsing, lines) {
+    // Out of sight (the desktop's window minimized) the clock stands still; seen again, the line sung by then is simply there,
+    // rather than the list gliding to it past all it missed.
+    val hidden = com.prism.music.ui.components.LocalHiddenByPlayer.current()
+    LaunchedEffect(lead, browsing, lines, hidden) {
+        if (hidden) { placed = false; return@LaunchedEffect }
         if (!synced || browsing || lead < 0) return@LaunchedEffect
         snapshotFlow { listState.layoutInfo.viewportSize.height }.first { it > 0 }
         val visible = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == lead }

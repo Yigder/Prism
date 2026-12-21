@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.prism.music.data.lyrics.Lyrics
+import com.prism.music.ui.components.LocalHiddenByPlayer
 import desktop.ui.lyrics.activeLineIndex
 import kotlinx.coroutines.delay
 
@@ -38,8 +39,9 @@ fun SungLine(lyrics: Lyrics?, positionNow: () -> Long, modifier: Modifier = Modi
     val lines = lyrics?.takeIf { it.synced }?.lines ?: return
     val now by rememberUpdatedState(positionNow)
     var at by remember(lyrics) { mutableIntStateOf(-1) }
-    LaunchedEffect(lyrics) {
-        while (true) { at = activeLineIndex(lines, now()); delay(LINE_CHECK_MS) }
+    val hidden = LocalHiddenByPlayer.current()
+    LaunchedEffect(lyrics, hidden) {
+        while (!hidden) { at = activeLineIndex(lines, now()); delay(LINE_CHECK_MS) }
     }
     val text = lines.getOrNull(at)?.takeIf { !it.isGap }?.text.orEmpty()
     Box(modifier.fillMaxWidth().padding(horizontal = 48.dp, vertical = 28.dp).testTag("sung_line"), contentAlignment = Alignment.BottomCenter) {
