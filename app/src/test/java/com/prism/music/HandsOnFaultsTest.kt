@@ -111,7 +111,7 @@ class HandsOnFaultsTest {
             window = (view.context as Activity).window
             PrismTheme(AppSettings(themeMode = ThemeMode.LIGHT), artworkColor = null) {
                 val nav = androidx.navigation.compose.rememberNavController()
-                CompositionLocalProvider(com.prism.music.ui.LocalNavigator provides androidx.compose.runtime.remember(nav) { com.prism.music.ui.Navigator(nav, {}) }) {
+                CompositionLocalProvider(com.prism.music.ui.theme.LocalContainer provides ApplicationProvider.getApplicationContext<PrismApp>().container, com.prism.music.ui.LocalNavigator provides androidx.compose.runtime.remember(nav) { com.prism.music.ui.Navigator(nav, {}) }) {
                     TourOverlay(TourPlan(welcome = false, steps = Tour.allSteps.filter { it.since == Tour.V1_9_1 }, start = 1), onOpen = {}, onDone = {})
                 }
             }

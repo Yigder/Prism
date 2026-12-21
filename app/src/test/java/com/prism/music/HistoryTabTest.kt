@@ -51,7 +51,11 @@ class HistoryTabTest {
         )
     }
 
-    @org.junit.After fun close() = made.closeAfterTest()
+    @org.junit.After fun close() {
+        // The shuffle's queue is still on its way to the player: its answer came in the next test, before that one was set up.
+        repeat(10) { org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); Thread.sleep(10) }
+        made.closeAfterTest()
+    }
 
     private val now = System.currentTimeMillis()
     private val filler = Song("fill", "Filler tune", listOf(ArtistRef("Someone")), album = AlbumRef("Padding"), durationSec = 200)
