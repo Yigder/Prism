@@ -436,11 +436,14 @@ internal fun SongRowSubtitle(
         val artistP = measurables[0].measure(androidx.compose.ui.unit.Constraints(maxWidth = artistMaxW, maxHeight = constraints.maxHeight))
         val trailingP = measurables[2].measure(androidx.compose.ui.unit.Constraints(maxWidth = trailingMaxW, maxHeight = constraints.maxHeight))
         val width = (artistP.width + sep.width + trailingP.width).coerceIn(constraints.minWidth, constraints.maxWidth)
-        val height = maxOf(artistP.height, sep.height, trailingP.height).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(width, height) {
-            artistP.placeRelative(0, (height - artistP.height) / 2)
-            sep.placeRelative(artistP.width, (height - sep.height) / 2)
-            trailingP.placeRelative(artistP.width + sep.width, (height - trailingP.height) / 2)
+        // On one baseline: another script's letters (a Japanese name beside a time) can make its line taller.
+        val parts = listOf(artistP, sep, trailingP)
+        fun baseOf(p: androidx.compose.ui.layout.Placeable) = p[androidx.compose.ui.layout.FirstBaseline].takeIf { it != androidx.compose.ui.layout.AlignmentLine.Unspecified } ?: p.height
+        val base = parts.maxOf(::baseOf)
+        val height = parts.maxOf { base - baseOf(it) + it.height }.coerceIn(constraints.minHeight, constraints.maxHeight)
+        layout(width, height, mapOf(androidx.compose.ui.layout.FirstBaseline to base)) {
+            var x = 0
+            for (p in parts) { p.placeRelative(x, base - baseOf(p)); x += p.width }
         }
     }
 }
