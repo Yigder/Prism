@@ -60,6 +60,7 @@ import com.prism.music.data.lyrics.LyricsSyncSession
 import com.prism.music.data.model.Song
 import com.prism.music.tr
 import com.prism.music.trp
+import com.prism.music.ui.components.LocalHiddenByPlayer
 import desktop.lyrics.LrclibPayload
 import desktop.lyrics.LrclibPublisher
 import desktop.lyrics.SyncCommand
@@ -144,8 +145,10 @@ fun LyricsSyncEditor(
     val here = player.playingId() == song.id
     var positionMs by remember { mutableLongStateOf(if (here) player.positionNow() else 0L) }
     val isPlaying = here && player.playing()
-    LaunchedEffect(here, isPlaying) {
-        while (here) {
+    // (Its window goes with Prism's when that is minimized.)
+    val hidden = LocalHiddenByPlayer.current()
+    LaunchedEffect(here, isPlaying, hidden) {
+        while (here && !hidden) {
             positionMs = player.positionNow()
             delay(if (isPlaying) PLAY_POLL_MS else PAUSED_POLL_MS)
         }

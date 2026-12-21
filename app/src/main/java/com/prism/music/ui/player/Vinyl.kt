@@ -13,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import com.prism.music.ui.components.LocalHiddenByPlayer
+import com.prism.music.ui.components.restWhile
 import kotlin.math.min
 
 /**
@@ -59,10 +62,13 @@ fun VinylRecord(
     // Degrees a second now, kept across play and pause so it eases up and down rather than jumping.
     val speed = remember { FloatArray(1) }
     val turning = isPlaying && !hold && !still
+    val hidden by rememberUpdatedState(LocalHiddenByPlayer.current)
     LaunchedEffect(turning) {
         if (!turning && speed[0] < 0.5f) return@LaunchedEffect
         var last = withFrameNanos { it }
         while (true) {
+            // Out of sight (the desktop's window minimized), it waits as it is and turns on from there.
+            if (restWhile { hidden() }) last = withFrameNanos { it }
             val now = withFrameNanos { it }
             val dt = ((now - last) / 1e9f).coerceIn(0f, 0.1f)
             last = now

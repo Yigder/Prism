@@ -5,10 +5,12 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 
 /**
@@ -84,6 +86,16 @@ val LocalPlayerCover = staticCompositionLocalOf { PlayerCover() }
  * else, the player itself included, and in the settings' previews.
  */
 val LocalHiddenByPlayer = compositionLocalOf<() -> Boolean> { { false } }
+
+/**
+ * Waits while [hidden] ([LocalHiddenByPlayer]), asking for no frames; true if it had to. For a loop that moves something
+ * by the time between two frames: after a wait it starts from a fresh frame, so what it moves goes on from where it was.
+ */
+suspend fun restWhile(hidden: () -> Boolean): Boolean {
+    if (!hidden()) return false
+    snapshotFlow { hidden() }.first { !it }
+    return true
+}
 
 /**
  * Whether the music is playing now (MainActivity reads it from the player): the playing bars beside the current song

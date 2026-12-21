@@ -52,6 +52,7 @@ import com.prism.music.R
 import com.prism.music.data.lyrics.Lyrics
 import com.prism.music.data.model.hiRes
 import com.prism.music.tr
+import com.prism.music.ui.components.LocalHiddenByPlayer
 import com.prism.music.ui.theme.LocalArtworkColor
 import com.prism.music.ui.theme.PrismTokens
 import desktop.os.ScreenAwake
@@ -140,13 +141,15 @@ fun AmbientScreen(
     val accent = (accentOverride ?: LocalArtworkColor.current)?.takeIf { !settings.performanceMode }
     val ink = Color(0xFFD8D8DE)
 
-    DisposableEffect(Unit) {
-        ScreenAwake.hold()
-        onDispose { ScreenAwake.release() }
+    // Minimized, nothing here moves and the screen may sleep; back, the clock and the line are right at once.
+    val hidden = LocalHiddenByPlayer.current()
+    DisposableEffect(hidden) {
+        if (!hidden) ScreenAwake.hold()
+        onDispose { if (!hidden) ScreenAwake.release() }
     }
 
-    val clockMs by produceState(nowMs()) {
-        while (true) {
+    val clockMs by produceState(nowMs(), hidden) {
+        while (!hidden) {
             value = nowMs()
             delay(CLOCK_TICK_MS)
         }
@@ -158,12 +161,12 @@ fun AmbientScreen(
         value = song?.let { runCatching { lyricsLoader.load(it) }.getOrNull() }
     }
     val lyricLines = lyrics?.takeIf { it.synced }?.lines.orEmpty()
-    val activeLine by produceState<String?>(null, lyricLines, state.playing, song?.id) {
+    val activeLine by produceState<String?>(null, lyricLines, state.playing, song?.id, hidden) {
         if (lyricLines.isEmpty()) {
             value = null
             return@produceState
         }
-        while (true) {
+        while (!hidden) {
             val idx = activeLineIndex(lyricLines, positionNow())
             value = lyricLines.getOrNull(idx)?.takeIf { !it.isGap && it.text.isNotBlank() }?.text
             if (!state.playing) break
