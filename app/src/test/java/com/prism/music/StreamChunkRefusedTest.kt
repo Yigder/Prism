@@ -81,7 +81,7 @@ class StreamChunkRefusedTest {
     }
 
     /**
-     * I430 (1.9.1): a refused link stays refused (live on 20 Dec, 0 of 32 repeats of one got through, 0.35 s to 6 s
+     * I430 (1.9.1): a refused link stays refused (live on 20 Dec, 0 of 21 repeats of one got through, 1 s to 10 s
      * later), so neither a refused first chunk nor a refused later one is asked for again: the 403 goes to the player at
      * once, which asks for a fresh link ([com.prism.music.playback.RenewRefusedLinks]).
      */

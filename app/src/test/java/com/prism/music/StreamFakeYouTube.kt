@@ -39,12 +39,20 @@ internal class StreamFakeYouTube(private val context: Context, account: Boolean,
     /** An answer for one request, ahead of [status] (null: [status]'s), e.g. by the asking thread. */
     @Volatile var answerAs: ((client: String, id: String) -> String?)? = null
 
+    /** I430: a new visitor id (v1, v2, ...) for each request for one, as YouTube gives; its links name it (`vis=`). */
+    @Volatile var newVisitors = false
+    private val visitor = AtomicInteger()
+
+    /** NewPipe's requests (its own web client's), which get nothing here. */
+    val newPipeAsks = AtomicInteger()
+
     /** How many playable answers were given so far. */
     fun answers(): Int = answer.get()
 
     val http: OkHttpClient = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
         val req = chain.request()
         val path = req.url.encodedPath
+        if (!path.endsWith("/player") && !path.contains("visitor_id") && req.url.host == "www.youtube.com") newPipeAsks.incrementAndGet()
         val text = when {
             path.endsWith("/player") -> {
                 val buf = okio.Buffer().also { req.body?.writeTo(it) }
@@ -55,14 +63,14 @@ internal class StreamFakeYouTube(private val context: Context, account: Boolean,
                 asked += "$name $id"
                 onAsk?.invoke(name, id)
                 when (answerAs?.invoke(name, id) ?: status[name] ?: "OK") {
-                    "OK" -> playable(id, name, answer.incrementAndGet())
+                    "OK" -> playable(id, name, answer.incrementAndGet(), if (newVisitors) req.header("X-Goog-Visitor-Id") else null)
                     BOT -> """{"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Sign in to confirm you’re not a bot"}}"""
                     UNAVAILABLE -> """{"playabilityStatus":{"status":"ERROR","reason":"This video is unavailable"}}"""
                     SIGN_IN -> """{"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Sign in to confirm your age"}}"""
                     else -> """{"playabilityStatus":{"status":"UNPLAYABLE","reason":"The page needs to be reloaded."}}"""
                 }
             }
-            path.contains("visitor_id") -> """{"responseContext":{"visitorData":"v"}}"""
+            path.contains("visitor_id") -> """{"responseContext":{"visitorData":"${if (newVisitors) "v${visitor.incrementAndGet()}" else "v"}"}}"""
             else -> "{}"
         }
         val ok = path.endsWith("/player") || path.contains("visitor_id")
@@ -97,8 +105,8 @@ internal class StreamFakeYouTube(private val context: Context, account: Boolean,
         return InnerTube.PlayerClient.entries.firstOrNull { it.clientName == cn && it.userAgent == ua && ("deviceMake" in it.extra) == samsung }?.name ?: cn
     }
 
-    private fun playable(id: String, client: String, n: Int): String {
-        fun url(itag: Int) = "https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=answer$n&itag=$itag&expire=9999999999&clen=1000&c=$client"
+    private fun playable(id: String, client: String, n: Int, vis: String?): String {
+        fun url(itag: Int) = "https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=answer$n&itag=$itag&expire=9999999999&clen=1000&c=$client${vis?.let { v -> "&vis=$v" } ?: ""}"
         return """{"playabilityStatus":{"status":"OK"},"streamingData":{"expiresInSeconds":"$expiresIn","adaptiveFormats":[""" +
             """{"itag":251,"mimeType":"audio/webm; codecs=\"opus\"","url":"${url(251)}","averageBitrate":"130000","contentLength":"1000","approxDurationMs":"200000"},""" +
             """{"itag":137,"mimeType":"video/mp4; codecs=\"avc1.640028\"","url":"${url(137)}","bitrate":"4000000","contentLength":"1000","height":1080,"width":1920,"fps":24}""" +

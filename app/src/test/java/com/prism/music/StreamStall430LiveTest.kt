@@ -32,7 +32,8 @@ import java.util.Date
 import java.util.concurrent.TimeUnit
 
 /**
- * I430 / I425 (1.9.1), live against YouTube, signed out: a song's link read the way the phone reads it after Load ahead
+ * I430 / I425 (1.9.1), live against YouTube, signed out. What came of it (20 Dec): refusals go by the visitor id a link was
+ * asked with ([refusalsPerVisitor]), not by the song or at random. The first look: a song's link read the way the phone reads it after Load ahead
  * saved its first 320 KB (bytes 0..327679 first, the rest from 327680 a moment later), beside the same link read
  * straight through. GitHub #812's log had every such link refused at byte 327680.
  */
@@ -124,4 +125,100 @@ class StreamStall430LiveTest {
             }
         }
     }
+
+    /**
+     * Are refusals random, or a song's own? 25 songs, [ROUNDS] fresh links each way and format, round by round (so one
+     * song's links are asked minutes apart), each asked for a little from 320 KB and from 1 MiB on. Printed per song.
+     */
+    @Test fun refusalsPerSongOnFreshLinks() {
+        val repo = SettingsRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        val tube = InnerTube(http, { repo.current }, repo::setVisitorData)
+        runBlocking { tube.post("browse", buildJsonObject { put("browseId", "FEmusic_home") }) }
+        StreamResolver(context, http, repo, tube) // NewPipe.init
+        val radio = runBlocking { com.prism.music.data.innertube.YouTubeMusic(tube).next("c7D0F2ACkuk", "RDAMVMc7D0F2ACkuk").songs.map { it.id } }
+        log("${radio.size} songs from the radio")
+        val ids = (songs + "kOn-HdEg6AQ" + radio).distinct().take(25)
+        val outcome = java.util.TreeMap<String, StringBuilder>()
+        fun ask(id: String, way: String, itag: Int, link: String?) {
+            val o = outcome.getOrPut("$way $itag $id") { StringBuilder() }
+            if (link == null) { o.append('-'); return }
+            val at320 = read(link, "327680-", 32_768)
+            val at1M = if ("403" in at320) "" else read(link, "1048576-", 32_768)
+            o.append(when { "403" in at320 -> 'R'; "403" in at1M -> 'r'; "206" in at320 && ("206" in at1M || "416" in at1M) -> '.'; else -> '?' })
+        }
+        repeat(ROUNDS) { round ->
+            log("round ${round + 1}, ${ids.size} songs")
+            for ((n, id) in ids.withIndex()) {
+                for (itag in listOf(251, 140)) ask(id, "visionOS", itag, runCatching { visionOsLink(tube, id, itag) }.getOrNull())
+                if (n < 20) ask(id, "NewPipe", 251, runCatching { newPipeLink(id, 251) }.getOrNull())
+            }
+        }
+        log("done; R refused at 320 KB, r refused at 1 MiB, . served, - no link, ? something else")
+        outcome.forEach { (k, v) -> log("$k $v") }
+    }
+
+    /**
+     * Is it the visitor id? Each [InnerTube] asks for its own once and keeps it. Six of them ask for the same song in
+     * turn, tick by tick, beside one made anew each tick. After a kept one's refusal: at once a fresh link from the same
+     * visitor, and one from a new visitor.
+     */
+    @Test fun refusalsPerVisitor() {
+        val repo = SettingsRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        fun tube() = InnerTube(http, { repo.current }, repo::setVisitorData)
+        val ids = songs + "kOn-HdEg6AQ"
+        fun ask(t: InnerTube, id: String): Char {
+            val link = runCatching { visionOsLink(t, id, 251) }.getOrNull() ?: return '-'
+            val r = read(link, "327680-", 32_768)
+            return if ("403" in r) 'R' else if ("206" in r) '.' else '?'
+        }
+        val kept = List(6) { tube() }
+        val seen = List(6) { StringBuilder() }
+        val fresh = StringBuilder()
+        val again = StringBuilder()
+        val anew = StringBuilder()
+        repeat(TICKS) { tick ->
+            val started = System.currentTimeMillis()
+            val id = ids[tick % ids.size]
+            kept.forEachIndexed { i, t ->
+                val o = ask(t, id)
+                seen[i].append(o)
+                if (o == 'R') { again.append(ask(t, id)); anew.append(ask(tube(), id)) }
+            }
+            fresh.append(ask(tube(), id))
+            Thread.sleep((4_000 - (System.currentTimeMillis() - started)).coerceAtLeast(0))
+        }
+        seen.forEachIndexed { i, o -> log("visitor ${i + 1} $o") }
+        log("a new one $fresh")
+        log("after a refusal, the same visitor: $again")
+        log("after a refusal, a new visitor:    $anew")
+    }
+
+    /** The resolver itself: 24 starts (a visitor id each), three songs each; a refusal is told as the player tells it. */
+    @Test fun theResolverGoesOnAsAnotherVisitor() {
+        val repo = SettingsRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        val starts = (1..24).map {
+            context.getSharedPreferences(com.prism.music.data.stream.WayMemory.PREFS, Context.MODE_PRIVATE).edit().clear().commit()
+            val streams = StreamResolver(context, http, repo, InnerTube(http, { repo.current }, repo::setVisitorData))
+            streams.networkNow = { "live-net" }
+            songs.take(3).joinToString(" ") { id ->
+                val o = StringBuilder()
+                for (n in 1..6) {
+                    val t = System.nanoTime()
+                    val url = streams.resolve(id).audioUrl
+                    val ms = (System.nanoTime() - t) / 1_000_000
+                    val clean = com.prism.music.data.stream.Ipv4Links.strip(url.toHttpUrl())
+                    val refused = "403" in read(clean.toString(), "327680-", 32_768)
+                    o.append(if (refused) "R" else ".").append(if (com.prism.music.data.stream.Ipv4Links.isMarked(url)) "(v4)" else "").append("${ms}ms ")
+                    if (!refused) break
+                    streams.fetched(clean, 403, null)
+                    streams.invalidate(id, refused = true)
+                }
+                o.toString().trim()
+            }
+        }
+        starts.forEachIndexed { i, o -> log("start ${i + 1}: $o") }
+        org.junit.Assert.assertTrue("every song ends on a link that's served", starts.all { it.count { c -> c == '.' } == 3 })
+    }
+
+    private companion object { const val ROUNDS = 4; const val TICKS = 60 }
 }

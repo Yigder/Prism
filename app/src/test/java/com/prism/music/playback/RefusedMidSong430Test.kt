@@ -35,8 +35,8 @@ import java.nio.ByteOrder
 /**
  * I430 / I425 (1.9.1): "a song stops for 5 to 10 s, then goes on by itself". GitHub #812's log (1.9.0, signed out): the
  * next song's first 320 KB were saved ahead (Load ahead), and when it played, its link was refused (403) at byte 327680,
- * the first byte not saved, again and again. Live from the PC (20 Dec), YouTube now and then refuses a link's later
- * request without a PO token, visionOS's (NewPipe's too) among them. A song whose link is refused part-way must read on
+ * the first byte not saved, again and again. Live from the PC (20 Dec), YouTube refuses every link
+ * asked for with some visitor ids, often only past its first part ([com.prism.music.VisitorRefusal430Test]). A song whose link is refused part-way must read on
  * from a fresh link at once, while what's loaded still plays: no stop, no error.
  */
 @RunWith(RobolectricTestRunner::class)

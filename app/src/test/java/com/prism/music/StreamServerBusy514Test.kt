@@ -131,7 +131,7 @@ class StreamServerBusy514Test {
         assertEquals(clen, got)
     }
 
-    /** I430 (1.9.1): a refused link stays refused (live, 0 of 32 repeats got through), so a 403 isn't asked again. */
+    /** I430 (1.9.1): a refused link stays refused (live, 0 of 21 repeats got through), so a 403 isn't asked again. */
     @Test fun a403IsNotAskedAgain() {
         val g = Googlevideo(10, 403, 403, 403)
         val http = OkHttpClient.Builder().addInterceptor(YouTubeStreamInterceptor()).addInterceptor(g.interceptor).build()

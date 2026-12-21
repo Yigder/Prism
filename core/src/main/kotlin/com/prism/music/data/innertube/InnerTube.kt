@@ -565,7 +565,7 @@ class InnerTube(
         }
     }
 
-    /** The visitor id the visionOS player requests go out with (asked for once, again after a bot check). */
+    /** The visitor id the visionOS player requests go out with (asked for once, again after a bot check or [dropVisionVisitor]). */
     @Volatile
     private var visionVisitor: String? = null
 
@@ -608,7 +608,17 @@ class InnerTube(
         }
     }
 
-    private fun visionVisitor(via: OkHttpClient? = null): String =
+    /**
+     * I430: [refused]'s links are turned away (403), so the next request asks for another visitor id. YouTube refuses all
+     * of some visitors' links and none of others' (live, 20 Dec): kept for as long as the app ran, a refused one had every
+     * song refused until Prism was started again. Nothing happens when another is in use already.
+     */
+    fun dropVisionVisitor(refused: String) {
+        if (visionVisitor == refused) visionVisitor = null
+    }
+
+    /** The visitor id in use, asked for when there's none. Blocking; never logged. */
+    internal fun visionVisitor(via: OkHttpClient? = null): String =
         visionVisitor ?: (visionOsPost("visitor_id", JsonObject(emptyMap()), null, via).str("responseContext", "visitorData")
             ?: throw InnerTubeException("No visitor id")).also { visionVisitor = it }
 
@@ -619,19 +629,22 @@ class InnerTube(
      * (ANDROID_VR's stopped after the first megabyte). Without a visitor id YouTube answers with a bot check, so one is
      * asked for once and kept; a bot check later gets one fresh id and one more try. Blocking. [via]: the client to ask
      * with (the stream resolver's, which notes the address family, or its IPv4-only one, #408); this one's by default.
+     * [askedAs]: told the visitor id the answer's links belong to ([dropVisionVisitor]).
      */
-    fun visionOsPlayer(videoId: String, via: OkHttpClient? = null): JsonObject {
+    fun visionOsPlayer(videoId: String, via: OkHttpClient? = null, askedAs: (String) -> Unit = {}): JsonObject {
         val body = buildJsonObject {
             put("videoId", videoId)
             put("contentCheckOk", true)
             put("racyCheckOk", true)
         }
-        val res = visionOsPost("player", body, visionVisitor(via), via)
+        val visitor = visionVisitor(via)
+        askedAs(visitor)
+        val res = visionOsPost("player", body, visitor, via)
         val botCheck = res.str("playabilityStatus", "status") == "LOGIN_REQUIRED" &&
             res.str("playabilityStatus", "reason")?.contains("bot", ignoreCase = true) == true
         if (!botCheck) return res
-        visionVisitor = null
-        return visionOsPost("player", body, visionVisitor(via), via)
+        dropVisionVisitor(visitor)
+        return visionOsPost("player", body, visionVisitor(via).also(askedAs), via)
     }
 
     /**
