@@ -451,6 +451,13 @@ private fun rememberLockLyrics(song: Song, art: String?): (@Composable (Modifier
         lifecycle.addObserver(watch)
         onDispose { lifecycle.removeObserver(watch) }
     }
+    // #845: these lyrics want to know how far a music video runs behind its song.
+    val container = com.prism.music.ui.theme.LocalContainer.current
+    androidx.lifecycle.compose.LifecycleStartEffect(Unit) {
+        val owner = Any()
+        container.lyricsSeen(owner, true)
+        onStopOrDispose { container.lyricsSeen(owner, false) }
+    }
     val clock = rememberLyricClock(active = started && playing)
     return { modifier -> LockLyricLines(lines, clock, look, axis, modifier) }
 }

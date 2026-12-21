@@ -287,6 +287,91 @@ class NobodyLooking845Test {
         assertTrue("asked again: $requests", tries() >= 2)
     }
 
+    /** Playing [id] as its video [video], its lyrics going by how far the video runs behind it. */
+    private fun playingAsVideo(id: String, video: String): PlaybackService {
+        val s = service!!.get()
+        s.player.setMediaItem(song(id).toMediaItem(video))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(VideoSyncState.Measuring, c.player.videoSync.value)
+        return s
+    }
+
+    private fun serviceUp() {
+        wifi()
+        service = Robolectric.buildService(PlaybackService::class.java).create()
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    /** Fourth round, Fault 1: the measure for a video that plays ran for six minutes with the screen off. */
+    @Test(timeout = 120_000) fun theVideoPlayingIsntMeasuredForNobody() {
+        serviceUp()
+        c.visible.value = false; c.playerShown.value = false
+        playingAsVideo("vs845song9", "vs845video9")
+        real(5_000)
+        assertEquals("$requests", emptyList<String>(), asksAbout("googlevideo").filter { "845song9" in it || "845video9" in it })
+        // Its lyrics over other apps (or in the car, on the lock screen) want it.
+        val owner = Any()
+        c.lyricsSeen(owner, true)
+        real(20_000) { total("845video9") > 0 }
+        assertTrue("measured for the lyrics: $requests", total("845video9") > 0)
+        // They go: it stops.
+        c.lyricsSeen(owner, false)
+        real(4_000)
+        val atStop = total("845song9") + total("845video9")
+        real(3_000)
+        assertEquals("nothing more fetched once it stopped", atStop, total("845song9") + total("845video9"))
+        val asked = asksAbout("googlevideo").count { "845video9" in it }
+        assertEquals("it isn't said not to line up", VideoSyncState.Measuring, c.player.videoSync.value)
+        // The player opened on it: asked again by itself.
+        c.visible.value = true; c.playerShown.value = true
+        real(20_000) { asksAbout("googlevideo").count { "845video9" in it } > asked }
+        assertTrue("asked again: $requests", asksAbout("googlevideo").count { "845video9" in it } > asked)
+        c.visible.value = false; c.playerShown.value = false
+        real(2_000)
+    }
+
+    /** The picture alone being seen (picture in picture) is enough. */
+    @Test fun whatWantsTheVideosSync() {
+        c.visible.value = false; c.playerShown.value = false; c.pictureSeen.value = false
+        assertTrue(!c.syncWanted())
+        c.visible.value = true
+        assertTrue("Prism on screen, its player closed", !c.syncWanted())
+        c.playerShown.value = true
+        assertTrue(c.syncWanted())
+        c.playerShown.value = false; c.pictureSeen.value = true
+        assertTrue(c.syncWanted())
+        c.pictureSeen.value = false; c.visible.value = false
+        val a = Any(); val b = Any()
+        c.lyricsSeen(a, true); c.lyricsSeen(b, true); c.lyricsSeen(a, false)
+        assertTrue("still shown by the other", c.syncWanted())
+        c.lyricsSeen(b, false)
+        assertTrue(!c.syncWanted())
+    }
+
+    /** The playback service's own player: a video with nobody looking has its sound only, and its picture once asked for on screen. */
+    @Test(timeout = 120_000) fun theServicesPlayerKeepsThePictureForSomeoneWhoLooks() {
+        serviceUp()
+        c.visible.value = false; c.playerShown.value = false
+        val s = playingAsVideo("pg845song", "pg845video")
+        s.player.prepare()
+        real(3_000) { s.pictures.made > 0 }
+        assertEquals("one video, its picture not wanted", 1 to 0, s.pictures.made to s.pictures.on)
+        // A picture that comes back has longer than Media3's 5 s to join the sound before the sound waits for it.
+        val decoder = (0 until s.player.rendererCount).map { s.player.getRenderer(it) }.first { it.trackType == androidx.media3.common.C.TRACK_TYPE_VIDEO }
+        val release = decoder.javaClass.getDeclaredField("videoFrameReleaseControl").apply { isAccessible = true }.get(decoder)!!
+        val joins = release.javaClass.getDeclaredField("allowedJoiningTimeMs").apply { isAccessible = true }.getLong(release)
+        assertEquals(PictureGate.JOIN_MS, joins)
+        c.visible.value = true
+        shadowOf(Looper.getMainLooper()).idle()
+        s.expectPicture()
+        real(3_000) { s.pictures.on == 1 }
+        assertEquals("asked for on screen", 1, s.pictures.on)
+        assertTrue(c.pictureSeen.value)
+        c.visible.value = false
+        real(3_000) { !s.pictures.isSeen }
+        assertTrue("the screen off: seen ${s.pictures.isSeen}, told ${c.pictureSeen.value}, on screen ${c.visible.value}, service ${PlaybackServices.running}", !s.pictures.isSeen && !c.pictureSeen.value)
+    }
+
     companion object {
         /** Every request, its address and body. */
         private val requests = java.util.Collections.synchronizedList(mutableListOf<String>())

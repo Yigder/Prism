@@ -387,6 +387,27 @@ class AppContainer(val app: Application) {
      */
     fun playerInSight(): Boolean = visible.value && playerShown.value
 
+    /** A music video's picture is seen: the playback service says so ([com.prism.music.playback.PictureSight]). */
+    val pictureSeen = MutableStateFlow(false)
+    /** Lyrics are shown somewhere besides the player: over other apps, in the car, on the lock screen, the web remote. */
+    val lyricsShown = MutableStateFlow(false)
+    private val lyricsSeenBy = HashSet<Any>()
+
+    /** A place that shows the playing song's lyrics ([owner]) does so now, or no longer; [lyricsShown] holds while any does. */
+    fun lyricsSeen(owner: Any, seen: Boolean) = synchronized(lyricsSeenBy) {
+        if (seen) lyricsSeenBy += owner else lyricsSeenBy -= owner
+        lyricsShown.value = lyricsSeenBy.isNotEmpty()
+    }
+
+    /**
+     * #845: whether how far the playing video runs behind its song is of use to anyone now: the player is seen (the video,
+     * a Canvas made from it, or the lyrics), or the picture or the lyrics are somewhere else. Else it isn't measured.
+     */
+    fun syncWanted(): Boolean = playerInSight() || pictureSeen.value || lyricsShown.value
+    /** [syncWanted], followed. */
+    val syncWantedNow: kotlinx.coroutines.flow.Flow<Boolean> =
+        kotlinx.coroutines.flow.combine(visible, playerShown, pictureSeen, lyricsShown) { _, _, _, _ -> syncWanted() }
+
     /** Prism's own screen ([MainActivity]) was just opened: floating lyrics' Close ends there (not at the lock screen's player). */
     val prismOpened = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 

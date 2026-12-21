@@ -376,7 +376,10 @@ class CarLyrics(
     private var place: Boolean? = null
 
     fun start() = car.start()
-    fun stop() = car.stop()
+    fun stop() {
+        car.stop()
+        c.lyricsSeen(this, false)
+    }
 
     private var songId: String? = null
     private var song: Song? = null
@@ -400,6 +403,7 @@ class CarLyrics(
             tickJob?.cancel(); tickJob = null
             translateJob?.cancel(); translateJob = null
             overlay.show(null); shown = null
+            c.lyricsSeen(this, false)
             return
         }
         val current = player.currentMediaItem?.toSong()
@@ -468,6 +472,7 @@ class CarLyrics(
     private suspend fun tick() {
         val s = song ?: return
         val l = lyrics
+        c.lyricsSeen(this, l != null)
         val settings = c.settings.current
         val style = settings.carLyricsStyle
         if (l == null || player.currentMediaItem?.mediaId != s.id) { clear(); return }
