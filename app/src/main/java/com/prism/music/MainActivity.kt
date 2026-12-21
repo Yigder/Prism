@@ -1546,10 +1546,13 @@ internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
                 is WatchLink.VideoQueue -> launchVideoQueue(c, watch.videoIds)
             }
         }
-        list != null -> nav.go(Routes.playlist(list))
+        list != null -> nav.go(
+            if (com.prism.music.data.innertube.YouTubeMusic.isAlbumPlaylistId(list)) Routes.album(list.removePrefix("VL"))
+            else Routes.playlist(list),
+        )
         path.firstOrNull() == "browse" && path.size > 1 -> {
             val id = path[1]
-            if (id.startsWith("MPRE")) nav.go(Routes.album(id))
+            if (id.startsWith("MPRE") || com.prism.music.data.innertube.YouTubeMusic.isAlbumPlaylistId(id)) nav.go(Routes.album(id.removePrefix("VL")))
             else if (id.startsWith("MPSP")) nav.go(Routes.podcast(id))
             else if (id.startsWith("VL")) nav.go(Routes.playlist(id))
             else nav.go(Routes.browse(id, null, ""))
@@ -1597,6 +1600,7 @@ internal suspend fun loadWatchQueue(
     defaultPlaylistTitle: String,
     fetchRadio: suspend (videoId: String, playlistId: String) -> com.prism.music.data.model.NextResult,
     fetchNext: suspend (videoId: String?, playlistId: String?, continuation: String?) -> com.prism.music.data.model.NextResult,
+    defaultLoadingTitle: String = "",
 ): WatchQueueStart? {
     val cleanList = playlistId.removePrefix("VL")
     val isMix = com.prism.music.data.PrismLibrary.isMix(cleanList) &&
@@ -1605,7 +1609,22 @@ internal suspend fun loadWatchQueue(
         if (isMix) fetchRadio(videoId, cleanList) else fetchNext(videoId, cleanList, null)
     }.getOrNull() ?: return null
     if (r.songs.isEmpty()) return null
-    val start = r.songs.indexOfFirst { it.id == videoId }.takeIf { it >= 0 } ?: 0
+    val foundIndex = r.songs.indexOfFirst { it.id == videoId }
+    val songs: List<Song>
+    val start: Int
+    val counterparts: Map<String, String>
+    if (!isMix && foundIndex < 0) {
+        // The linked song isn't in the list's answer: play it first, then the list.
+        val single = runCatching { fetchNext(videoId, null, null) }.getOrNull()
+        val linked = single?.songs?.firstOrNull { it.id == videoId } ?: Song(videoId, defaultLoadingTitle)
+        songs = listOf(linked) + r.songs
+        start = 0
+        counterparts = single?.counterparts.orEmpty() + r.counterparts
+    } else {
+        songs = r.songs
+        start = foundIndex.takeIf { it >= 0 } ?: 0
+        counterparts = r.counterparts
+    }
     val kind = if (isMix) com.prism.music.playback.QueueKind.RADIO else com.prism.music.playback.QueueKind.PLAYLIST
     val title = r.title?.takeIf { it.isNotBlank() } ?: if (isMix) defaultMixTitle else defaultPlaylistTitle
     val source = com.prism.music.playback.QueueSource(kind, title, originId = cleanList.takeIf { !isMix })
@@ -1625,7 +1644,7 @@ internal suspend fun loadWatchQueue(
             null
         }
     }
-    return WatchQueueStart(r.songs, start, source, r.counterparts, rest)
+    return WatchQueueStart(songs, start, source, counterparts, rest)
 }
 
 private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch {
@@ -1642,6 +1661,7 @@ private fun launchWatchQueue(c: AppContainer, videoId: String, playlistId: Strin
         defaultPlaylistTitle = tr(R.string.playlist),
         fetchRadio = { v, list -> c.radio(v, list, keepFirst = true) },
         fetchNext = { v, list, cont -> c.ytm.next(v, list, continuation = cont) },
+        defaultLoadingTitle = tr(R.string.loading_2),
     )
     if (loaded == null) {
         launchSingle(c, videoId)

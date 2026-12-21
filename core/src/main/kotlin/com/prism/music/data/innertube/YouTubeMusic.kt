@@ -73,6 +73,9 @@ class YouTubeMusic(
             return id.startsWith("TL") || (id.startsWith("RD") && !id.startsWith("RDCLAK") && !isEpisodeList(id))
         }
 
+        /** True for an album's playlist id (`OLAK5uy_…`, optionally prefixed with `VL`). */
+        fun isAlbumPlaylistId(id: String): Boolean = id.removePrefix("VL").startsWith("OLAK5uy_")
+
         /**
          * Reads a playlist page's header from a YouTube Music `browse` response.
          * Keeps the full `secondSubtitle` length (including days, e.g. "3 days, 57 minutes") and strips the duplicate
@@ -818,6 +821,7 @@ class YouTubeMusic(
 
     suspend fun album(browseId: String): CollectionPage {
         if (Parser.isUploadAlbum(browseId)) return uploadAlbum(browseId)
+        if (isAlbumPlaylistId(browseId)) return albumFromPlaylist(browseId)
         val res = browse(browseId)
         val header = res.findFirst("musicResponsiveHeaderRenderer") ?: res.findFirst("musicDetailHeaderRenderer")
         val title = header.obj("title").text() ?: "Album"
@@ -888,7 +892,7 @@ class YouTubeMusic(
      * the video it replaces ([pairAlbumTracks]). Empty when the playlist can't be read (the page then stays as listed).
      */
     private suspend fun albumSongs(listed: List<Song>, playlistId: String): Map<Int, Pair<Song, String>> {
-        val own = runCatching { playlist(playlistId).songs }.getOrNull() ?: return emptyMap()
+        val own = runCatching { playlist(playlistId, resolveAlbum = false).songs }.getOrNull() ?: return emptyMap()
         if (own.size != listed.size) log("album $playlistId: its playlist has ${own.size} tracks, the page ${listed.size}; each video matched on its own")
         return pairAlbumTracks(listed, own)
             .also { if (it.isNotEmpty()) log("album $playlistId: ${it.size} tracks listed as videos played as their songs") }
@@ -960,7 +964,7 @@ class YouTubeMusic(
         return OwnedPlaylist(base.title, base.description, songs.map { it to slots[it.id]?.removeFirstOrNull() })
     }
 
-    suspend fun playlist(playlistId: String): CollectionPage {
+    suspend fun playlist(playlistId: String, resolveAlbum: Boolean = true): CollectionPage {
         val browseId = if (playlistId.startsWith("VL")) playlistId else "VL$playlistId"
         val queueOnly = isQueueOnlyList(playlistId)
         val res = if (queueOnly) runCatching { browse(browseId) }.getOrNull() else browse(browseId)
@@ -970,6 +974,11 @@ class YouTubeMusic(
             ?: res?.findFirst("musicDetailHeaderRenderer")
         val shelf = res?.findFirst("musicPlaylistShelfRenderer") ?: res?.findFirst("musicShelfRenderer")
         val songs = playlistRows(shelf)
+        // An album link (`playlist?list=OLAK5uy_…`) returns no playlist header on `browse("VLOLAK5uy_…")`: resolve it
+        // to the real album page (`MPRE…`) so it shows the album's name, cover and artist as when opened from search.
+        if (resolveAlbum && header == null && isAlbumPlaylistId(playlistId)) {
+            return albumFromPlaylist(playlistId, preloadedRes = res, preloadedSongs = songs)
+        }
         val base = parsePlaylistHeader(res ?: JsonObject(emptyMap()), playlistId, signedIn = api.signedIn)
         // I326: temporary queues (TLGG…) and radio/mix lists (RD… except featured RDCLAK…) return an empty browse page
         // and carry their songs on `next` instead.
@@ -981,6 +990,43 @@ class YouTubeMusic(
                 ?: res?.findAll("continuationItemRenderer")?.firstOrNull()?.findFirst("continuationCommand").str("token"),
             savedToLibrary = if (base.owned || isEpisodesForLater(playlistId)) null else libraryToggle(header),
             setVideoIds = if (canEditSlots) setVideoIdsIn(shelf) else emptyMap(),
+        )
+    }
+
+    /**
+     * Resolves an album's playlist id (`OLAK5uy_…`) to its canonical album page (`MPRE…`) so an album link shows the
+     * album's own name, cover and artist. Falls back to metadata from the playlist's tracks if no `MPRE…` id is present.
+     */
+    private suspend fun albumFromPlaylist(
+        playlistId: String,
+        preloadedRes: JsonObject? = null,
+        preloadedSongs: List<Song>? = null,
+    ): CollectionPage {
+        val cleanId = playlistId.removePrefix("VL")
+        val res = preloadedRes ?: runCatching { browse("VL$cleanId") }.getOrNull()
+        val shelf = res?.findFirst("musicPlaylistShelfRenderer") ?: res?.findFirst("musicShelfRenderer")
+        val songs = preloadedSongs ?: playlistRows(shelf)
+        val mpreId = songs.firstNotNullOfOrNull { it.album?.id?.takeIf(::isAlbumBrowseId) }
+            ?: res?.findAll("browseEndpoint")?.firstNotNullOfOrNull { it.str("browseId")?.takeIf(::isAlbumBrowseId) }
+            ?: runCatching { next(null, cleanId) }.getOrNull()?.songs
+                ?.firstNotNullOfOrNull { it.album?.id?.takeIf(::isAlbumBrowseId) }
+        if (mpreId != null) {
+            val page = runCatching { album(mpreId) }.getOrNull()
+            if (page != null) return if (page.playlistId != null) page else page.copy(playlistId = cleanId)
+        }
+        val base = parsePlaylistHeader(res ?: JsonObject(emptyMap()), cleanId, signedIn = api.signedIn)
+        val firstSong = songs.firstOrNull()
+        val title = base.title.takeUnless { it == "Playlist" } ?: firstSong?.album?.title ?: "Album"
+        val artists = firstSong?.artists.orEmpty()
+        val subtitle = base.subtitle.ifBlank { firstSong?.artistText.orEmpty() }
+        val thumb = base.thumbnail ?: songs.firstNotNullOfOrNull { it.thumbnail }
+        return base.copy(
+            kind = CollectionKind.ALBUM,
+            title = title,
+            subtitle = subtitle,
+            thumbnail = thumb,
+            songs = songs,
+            artists = artists,
         )
     }
 
