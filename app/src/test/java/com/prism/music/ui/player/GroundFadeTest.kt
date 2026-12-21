@@ -78,13 +78,27 @@ class GroundFadeTest {
 
     private fun settle() = repeat(14) { compose.mainClock.advanceTimeBy(120); Thread.sleep(20); compose.waitForIdle() }
 
-    /** In one go, the cover and its darkening look as they did drawn one over the other. */
+    /** Not in one go once it's in: that isn't dithered, and its soft colors showed as bands on a phone. */
+    @Test fun atRestTheBlurredCoverIsDrawnExactlyAsItWas() {
+        val cover = picture(5, 128)
+        var isNow by mutableStateOf(true)
+        compose.setContent {
+            view = LocalView.current
+            if (isNow) FullArtworkBlurBackdrop(cover) else AsItWas(cover)
+        }
+        settle()
+        val now = drawn().first
+        isNow = false
+        assertTrue("the same picture", now.sameAs(drawn().first))
+    }
+
+    /** In one go (as it fades), the cover and its darkening look as they did drawn one over the other. */
     @Test fun theBlurredCoverInOneGoLooksAsItDid() {
         val cover = picture(5, 128)
         var oneGo by mutableStateOf(true)
         compose.setContent {
             view = LocalView.current
-            if (oneGo) FullArtworkBlurBackdrop(cover) else AsItWas(cover)
+            if (oneGo) FullArtworkBlurBackdrop(cover, alpha = 0.9999f) else AsItWas(cover)
         }
         settle()
         val now = drawn().first

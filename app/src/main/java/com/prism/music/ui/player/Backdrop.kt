@@ -692,8 +692,9 @@ private suspend fun buildSharp(context: android.content.Context, url: String): I
 @Composable
 fun FullArtworkBlurBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier, scrim: Float = 1f, alpha: Float = 1f) {
     val a by animateFloatAsState(if (image != null) 1f else 0f, tween(320), label = "blurImg")
-    if (image != null && a >= 1f) {
-        // In one go, so that a fade needs no full-screen picture of the cover and its darkening first (1.9.1).
+    if (alpha < 1f && image != null && a >= 1f) {
+        // While it fades, in one go: no full-screen picture of the cover and its darkening first (1.9.1). Only then: drawn like
+        // this it isn't dithered, and at rest its soft colors would show as bands.
         val shaded = remember(image, scrim) { ShadedCover(image.asAndroidBitmap(), scrim) }
         Canvas(modifier.fillMaxSize()) { drawRect(shaded, alpha = alpha) }
         return
