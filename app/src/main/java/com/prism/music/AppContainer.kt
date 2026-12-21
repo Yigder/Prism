@@ -62,6 +62,20 @@ private const val PREBUFFER_BYTES = 320L * 1024
 private const val YIELD_MS = 8_000L
 /** C23: cap Coil's in-memory cover cache at 12% of the app's memory class (Coil's default is 20%, ~51 MB on a 256 MB phone). */
 internal const val IMAGE_MEMORY_CACHE_PERCENT = 0.12
+/**
+ * C23 (1.9.1): the most of it on a phone with little memory ([com.prism.music.data.DevicePower.smallPhone]). Those report the
+ * same 256 MB memory class as phones with three times the memory, so 12% let a Galaxy A16 keep 30 MB of covers, most of
+ * them from album pages already closed. 16 MB holds a screen's covers, the player's and two or three full-width ones, so
+ * going back still shows them at once.
+ */
+internal const val IMAGE_MEMORY_CACHE_SMALL_PHONE = 16L * 1024 * 1024
+
+/** How much of the memory the covers may take on this device ([IMAGE_MEMORY_CACHE_PERCENT], [IMAGE_MEMORY_CACHE_SMALL_PHONE]). */
+internal fun imageMemoryCache(context: Context): coil3.memory.MemoryCache {
+    val share = coil3.memory.MemoryCache.Builder().maxSizePercent(context, IMAGE_MEMORY_CACHE_PERCENT).build()
+    if (!com.prism.music.data.DevicePower.smallPhone(context) || share.maxSize <= IMAGE_MEMORY_CACHE_SMALL_PHONE) return share
+    return coil3.memory.MemoryCache.Builder().maxSizeBytes(IMAGE_MEMORY_CACHE_SMALL_PHONE).build()
+}
 
 class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     lateinit var container: AppContainer
@@ -69,8 +83,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
 
     /**
      * Every image in Prism goes through here: covers saved on the phone are shown from their files (offline too, #54),
-     * and data saver asks for smaller pictures on mobile data (#40). Memory cache is capped at [IMAGE_MEMORY_CACHE_PERCENT]
-     * of the memory class (C23) so cover-heavy album browsing stays bounded; the rest is Coil's usual disk caching.
+     * and data saver asks for smaller pictures on mobile data (#40). The memory cache is capped (C23,
+     * [imageMemoryCache]) so cover-heavy album browsing stays bounded; the rest is Coil's usual disk caching.
      */
     override fun newImageLoader(context: coil3.PlatformContext): coil3.ImageLoader =
         coil3.ImageLoader.Builder(context)
@@ -95,11 +109,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                     ),
                 )
             }
-            .memoryCache {
-                coil3.memory.MemoryCache.Builder()
-                    .maxSizePercent(context, IMAGE_MEMORY_CACHE_PERCENT)
-                    .build()
-            }
+            .memoryCache { imageMemoryCache(context) }
             .diskCache {
                 coil3.disk.DiskCache.Builder()
                     .directory(File(context.cacheDir, "image_cache").absolutePath.toPath())
