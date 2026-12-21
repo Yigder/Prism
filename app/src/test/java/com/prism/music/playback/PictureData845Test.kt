@@ -324,6 +324,95 @@ class PictureData845Test {
         assertTrue(picture.shownUs != C.TIME_UNSET)
     }
 
+    /** Opened late, a picture of a kind the phone can't show is left out, as one is that the player picks itself. */
+    @Test fun aPictureThePhoneCantShowDoesntStopTheSound() {
+        val gate = PictureGate()
+        player(gate)
+        picture.cannot = androidx.media3.common.MimeTypes.VIDEO_H263
+        screen(false)
+        play(video("a"))
+        run(5_000)
+        val resets = sound.resets
+        val from = p.currentPosition
+        screen(true)
+        run(10_000)
+        assertEquals("the player failed", null, p.playerError)
+        soundWentOn(from, 10_000)
+        assertEquals("the sound was started over", resets, sound.resets)
+        assertFalse("it isn't waited for: the video counts as having no picture", gate.coming)
+        screen(false); run(1_000); screen(true); run(1_000)
+        assertEquals("and isn't asked for again and again: ${opened("picture")}", 1, opened("picture").size)
+    }
+
+    /** Picked by the player with someone looking, the same picture was always left out. */
+    @Test fun aPictureThePhoneCantShowSeenFromTheStart() {
+        val gate = PictureGate()
+        player(gate)
+        picture.cannot = androidx.media3.common.MimeTypes.VIDEO_H263
+        play(video("a"))
+        run(5_000)
+        screen(false); run(5_000); screen(true); run(5_000)
+        assertEquals(null, p.playerError)
+        assertEquals(0, stalls)
+        assertFalse(gate.coming)
+    }
+
+    @Test fun pausedAtTheVeryEndThePictureComes() {
+        player(PictureGate())
+        screen(false)
+        play(video("a"), video("b"))
+        p.seekTo(176_500)
+        until("the end near") { PictureRig.ready(p) && p.currentPosition > 177_500 }
+        screen(true)
+        run(200)
+        assertFalse("left to the next one's start while it plays", picture.enabled)
+        p.pause()
+        until("the picture, paused") { picture.enabled && PictureRig.ready(p) && loaded() > 0 }
+        assertEquals(0, p.currentMediaItemIndex)
+    }
+
+    /** Looked at and away again while its file opens once more: the opening stops too, for the one playing and the next. */
+    @Test fun lookingAwayWhileThePictureOpensAgainStopsIt() {
+        for (next in listOf(false, true)) {
+            if (::p.isInitialized) p.release()
+            meter.pictureStalls = false; stalls = 0; started = false
+            val s = if (next) "n" else "m"
+            player(PictureGate())
+            screen(false)
+            if (next) play(song("a"), video(s)) else play(video(s))
+            run(5_000)
+            meter.pictureUpTo = meter.pictureGiven.get() + 100
+            screen(true)
+            until("its opening") { loaded(s) > 0 }
+            run(500)
+            screen(false)
+            run(500)
+            meter.pictureUpTo = Long.MAX_VALUE
+            val then = loaded(s)
+            run(10_000)
+            assertEquals("asked for more of it unseen (the next one: $next)", then, loaded(s))
+            assertEquals(0, stalls)
+            meter.pictureUpTo = Long.MAX_VALUE
+            screen(true)
+            if (next) { p.seekTo(178_000); until("the next one") { p.currentMediaItemIndex == 1 } }
+            until("the picture after all") { picture.shownUs != C.TIME_UNSET }
+        }
+    }
+
+    /** Next in a queue and seen: its picture is there as it starts, whatever came before it (a video is never blended into). */
+    @Test fun theNextVideosPictureIsThereAsItStarts() {
+        player(PictureGate())
+        play(video("a"), video("b"))
+        p.seekTo(170_000)
+        until("the next one") { p.currentMediaItemIndex == 1 }
+        val at = p.currentPosition
+        until("its picture") { picture.shownUs in 0..1_100_000 }
+        assertTrue("only after ${p.currentPosition - at} ms", p.currentPosition - at <= 300)
+        assertTrue(loaded("b") > 0)
+        // One for the start, one for the jump: none at the change.
+        assertTrue("stopped $stalls times", stalls <= 1)
+    }
+
     /** What counts as seen: Prism on screen with the video's view there, or about to be. */
     @Test fun whatCountsAsSeen() {
         val gate = PictureGate()

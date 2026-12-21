@@ -407,7 +407,7 @@ class CarLyrics(
             return
         }
         val current = player.currentMediaItem?.toSong()
-        if (current == null) { overlay.show(null); shown = null; return }
+        if (current == null) { overlay.show(null); shown = null; c.lyricsSeen(this, false); return }
         if (current.id != songId) load(current) else translateIfNeeded()
         shown = null
         if (tickJob?.isActive != true) tickJob = scope.launch {
@@ -472,10 +472,11 @@ class CarLyrics(
     private suspend fun tick() {
         val s = song ?: return
         val l = lyrics
-        c.lyricsSeen(this, l != null)
+        val plays = player.currentMediaItem?.mediaId == s.id
+        c.lyricsSeen(this, l != null && plays)
         val settings = c.settings.current
         val style = settings.carLyricsStyle
-        if (l == null || player.currentMediaItem?.mediaId != s.id) { clear(); return }
+        if (l == null || !plays) { clear(); return }
         val pos = c.player.lyricPosition
         val lines = l.lines
         val idx = CarLyricsCard.lineAt(lines, pos)

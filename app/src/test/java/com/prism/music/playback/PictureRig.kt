@@ -150,10 +150,16 @@ internal object PictureRig {
         /** Times it was started over: a decoder there loses what it has, which is heard as a gap. */
         @Volatile var resets = 0
         @Volatile var enabled = false
+        /** A kind of picture this phone has no decoder for: as Media3's, asked first it says so, given it anyway it fails. */
+        @Volatile var cannot: String? = null
 
         override fun getName() = "Fake$trackType"
         override fun supportsFormat(format: Format): Int = RendererCapabilities.create(
-            if (MimeTypes.getTrackType(format.sampleMimeType) == trackType) C.FORMAT_HANDLED else C.FORMAT_UNSUPPORTED_TYPE,
+            when {
+                MimeTypes.getTrackType(format.sampleMimeType) != trackType -> C.FORMAT_UNSUPPORTED_TYPE
+                format.sampleMimeType == cannot -> C.FORMAT_UNSUPPORTED_SUBTYPE
+                else -> C.FORMAT_HANDLED
+            },
         )
         override fun onEnabled(joining: Boolean, mayRenderStartOfStream: Boolean) { this.joining = joining; enabled = true }
         override fun onDisabled() { enabled = false; held.clear(); shownUs = C.TIME_UNSET }
@@ -164,9 +170,12 @@ internal object PictureRig {
                 while (held.isNotEmpty() && held.first() <= positionUs) shownUs = held.removeFirst() - streamOffsetUs
                 if (ended || held.isNotEmpty() && held.last() > positionUs + takesAheadUs) return
                 buf.clear()
-                when (readSource(formatHolder, buf, 0)) {
+                // (Asked for once: the renderer empties it each time.)
+                val holder = formatHolder
+                when (readSource(holder, buf, 0)) {
                     C.RESULT_BUFFER_READ -> if (buf.isEndOfStream) ended = true else { held.addLast(buf.timeUs); joining = false }
-                    C.RESULT_FORMAT_READ -> Unit
+                    C.RESULT_FORMAT_READ -> holder.format?.takeIf { it.sampleMimeType == cannot }
+                        ?.let { throw createRendererException(IllegalStateException("no decoder"), it, androidx.media3.common.PlaybackException.ERROR_CODE_DECODER_INIT_FAILED) }
                     else -> return
                 }
             }
