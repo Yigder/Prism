@@ -366,6 +366,10 @@ class PictureData845Test {
         screen(true)
         run(200)
         assertFalse("left to the next one's start while it plays", picture.enabled)
+        // A stall says "not playing" too, and isn't a pause.
+        sight.onIsPlayingChanged(false)
+        run(200)
+        assertFalse("nor for a moment without sound", picture.enabled)
         p.pause()
         until("the picture, paused") { picture.enabled && PictureRig.ready(p) && loaded() > 0 }
         assertEquals(0, p.currentMediaItemIndex)
