@@ -4866,6 +4866,7 @@
     <string name="sound_output_not_responding">Наушники или колонка не отвечают. Попробуй подключить их заново или играй на телефоне</string>
     <string name="moving_on_after_refusal">«%1$s»: %2$s. Переходим к следующей песне.</string>
     <string name="stopped_after_refusal">«%1$s»: %2$s. После неё в очереди ничего нет.</string>
+    <string name="stopped_after_many_refusals">Песни одна за другой не включались (%1$s), поэтому Prism остановился здесь. Нажмите воспроизведение, чтобы попробовать ещё раз.</string>
     <string name="uploads">Загрузки</string>
     <string name="uploads_tile_subtitle">Музыка, которую ты загрузил</string>
     <string name="uploads_search">Поиск по загрузкам</string>

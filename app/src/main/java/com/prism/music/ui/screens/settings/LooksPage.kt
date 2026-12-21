@@ -138,8 +138,9 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     fun set(s: LookSchedule) = c.looks.setSchedule(s)
     fun time(minutes: Int): String = android.text.format.DateFormat.getTimeFormat(context)
         .format(java.util.Date(java.time.LocalDate.now().atTime(minutes / 60, minutes % 60).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()))
+    val dark = com.prism.music.ui.theme.LocalIsDark.current
     fun pickTime(at: Int, done: (Int) -> Unit) {
-        android.app.TimePickerDialog(context, { _, h, m -> done(h * 60 + m) }, at / 60, at % 60, android.text.format.DateFormat.is24HourFormat(context)).show()
+        com.prism.music.ui.components.pickTimeOfDay(context, dark, at / 60, at % 60) { h, m -> done(h * 60 + m) }
     }
 
     SettingsPageScaffold(

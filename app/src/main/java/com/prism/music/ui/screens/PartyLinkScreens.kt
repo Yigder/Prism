@@ -84,10 +84,21 @@ private fun whereNow(plan: PartyPlan): PartyWhere {
 
 private fun sizeWords(plan: PartyPlan) = songCount(plan.songs.size) + " · " + formatDuration((plan.lengthMs / 1000).toInt())
 
+/**
+ * What is sent: what it is and when it starts, by this phone's clock with its time zone (whoever gets it may be in
+ * another), then the link. On its own a long link says nothing.
+ */
+internal fun partyMessage(context: Context, plan: PartyPlan, link: String, nowMs: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
+    val locale = context.resources.configuration.locales[0]
+    val time = startWords(plan.startMs, nowMs, zone, locale, android.text.format.DateFormat.is24HourFormat(context))
+    val zoneName = java.time.format.DateTimeFormatter.ofPattern("z", locale).format(java.time.Instant.ofEpochMilli(plan.startMs).atZone(zone))
+    return "${tr(R.string.app_name)}: ${tr(R.string.party_link_title)}\n${tr(R.string.party_link_starts_at, "$time $zoneName")}\n$link"
+}
+
 /** Sends [plan]'s link with the phone's own share sheet. */
-private fun sendLink(context: Context, plan: PartyPlan) {
+private fun sendLink(context: Context, plan: PartyPlan, nowMs: Long) {
     val link = PartyLink.of(plan) ?: return
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, partyMessage(context, plan, link, nowMs))
     context.startActivity(Intent.createChooser(send, tr(R.string.party_link_send)))
 }
 
@@ -132,6 +143,7 @@ internal fun ColumnScope.MakeParty(songs: List<Song>, close: (then: () -> Unit) 
     val picked = remember(songs) { PartyLink.pick(songs) }
     var start by remember { mutableStateOf<PartyStart>(PartyStart.In(5)) }
     var details by remember { mutableStateOf(false) }
+    val dark = com.prism.music.ui.theme.LocalIsDark.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         Title(tr(R.string.party_link_title))
         InfoMark(details, tr(R.string.party_link_title)) { details = !details }
@@ -171,14 +183,14 @@ internal fun ColumnScope.MakeParty(songs: List<Song>, close: (then: () -> Unit) 
         if (o is PartyStart.In) start = o
         else {
             val t = java.time.Instant.ofEpochMilli(startMs(start)).atZone(zone)
-            android.app.TimePickerDialog(context, { _, h, m -> start = PartyStart.At(h, m) }, t.hour, t.minute, android.text.format.DateFormat.is24HourFormat(context)).show()
+            com.prism.music.ui.components.pickTimeOfDay(context, dark, t.hour, t.minute) { h, m -> start = PartyStart.At(h, m) }
         }
     }
     PrismButton(onClick = {
         // (Counted from the moment it is sent, not from when this was opened.)
         val plan = picked.plan(startMs(start))
         close {
-            sendLink(context, plan)
+            sendLink(context, plan, c.together.partyNow())
             // Whoever sends it is asked to join as everyone else is.
             c.together.opened.value = PartyLink.Found(plan)
         }
@@ -252,7 +264,7 @@ internal fun ByLinkView(s: TogetherState.ByLink, now: @Composable (Song?, String
         if (waiting == null) now(s.songs.getOrNull(s.index), tr(R.string.everyone_in_the_session_hears_this))
         val coming = s.songs.drop(if (waiting == null) s.index + 1 else 0)
         if (coming.isNotEmpty()) next(coming)
-        PrismFilledTonalButton(onClick = { sendLink(context, s.plan) }, Modifier.fillMaxWidth()) {
+        PrismFilledTonalButton(onClick = { sendLink(context, s.plan, c.together.partyNow()) }, Modifier.fillMaxWidth()) {
             Icon(PrismIcons.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.party_link_send))
         }
         PrismOutlinedButton(onClick = { c.together.leave() }, Modifier.fillMaxWidth()) { Text(tr(R.string.leave)) }

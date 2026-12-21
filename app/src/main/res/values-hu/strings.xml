@@ -4732,6 +4732,7 @@
     <string name="sound_output_not_responding">A fejhallgatód vagy a hangszóród nem válaszol. Próbáld újracsatlakoztatni, vagy játssz a telefonon</string>
     <string name="moving_on_after_refusal">„%1$s”: %2$s. Jöhet a következő dal.</string>
     <string name="stopped_after_refusal">„%1$s”: %2$s. Nincs utána semmi a lejátszási sorban.</string>
+    <string name="stopped_after_many_refusals">Egymás után több dal sem indult el (%1$s), ezért a Prism itt megállt. Az újrapróbáláshoz nyomd meg a lejátszást.</string>
     <string name="uploads">Feltöltések</string>
     <string name="uploads_tile_subtitle">Az általad feltöltött zenék</string>
     <string name="uploads_search">Keresés a feltöltéseid között</string>

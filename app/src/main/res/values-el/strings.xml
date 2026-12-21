@@ -4732,6 +4732,7 @@
     <string name="sound_output_not_responding">Τα ακουστικά ή το ηχείο σου δεν ανταποκρίνονται. Δοκίμασε να τα συνδέσεις ξανά ή παίξε στο τηλέφωνο</string>
     <string name="moving_on_after_refusal">«%1$s»: %2$s. Συνεχίζουμε στο επόμενο τραγούδι.</string>
     <string name="stopped_after_refusal">«%1$s»: %2$s. Δεν υπάρχει τίποτα μετά από αυτό στην ουρά.</string>
+    <string name="stopped_after_many_refusals">Το ένα τραγούδι μετά το άλλο δεν έπαιζε (%1$s), οπότε το Prism σταμάτησε εδώ. Πάτησε αναπαραγωγή για να δοκιμάσεις ξανά.</string>
     <string name="uploads">Μεταφορτώσεις</string>
     <string name="uploads_tile_subtitle">Μουσική που μεταφόρτωσες</string>
     <string name="uploads_search">Αναζήτηση στις μεταφορτώσεις σου</string>

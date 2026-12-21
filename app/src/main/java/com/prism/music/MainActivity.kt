@@ -179,7 +179,7 @@ open class MainActivity : ComponentActivity() {
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        prismEdgeToEdge()
         super.onCreate(savedInstanceState)
         // Prism TV (1.8.0): on a TV, Prism's screens are TvActivity's (made for a remote); whatever opened this one (a
         // link, the media notification, an old shortcut) opens that instead.
@@ -485,6 +485,26 @@ private fun rememberArtworkColor(song: Song?, settings: com.prism.music.data.pre
         stops.coverStops = made.second
     }
     return color
+}
+
+/**
+ * Edge to edge, the bars' icons being Prism's to pick ([PrismRoot], the player, a page that asks). Android sets this up
+ * again at each turn of the phone, by the phone's own light or dark mode, which put dark icons on a dark page: from
+ * then on it keeps the icons there are.
+ */
+internal fun ComponentActivity.prismEdgeToEdge() {
+    var ours = false
+    val bars = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+    fun style(lightScrim: Int, darkScrim: Int, light: () -> Boolean) = androidx.activity.SystemBarStyle.auto(lightScrim, darkScrim) { res ->
+        if (ours) !light()
+        else res.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    }
+    // (The navigation bar's two are what enableEdgeToEdge() uses itself.)
+    enableEdgeToEdge(
+        style(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { bars.isAppearanceLightStatusBars },
+        style(android.graphics.Color.argb(0xe6, 0xff, 0xff, 0xff), android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)) { bars.isAppearanceLightNavigationBars },
+    )
+    ours = true
 }
 
 @Composable
@@ -1053,7 +1073,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 val coachActions = remember(navigator) { com.prism.music.ui.tour.CoachActions(go = { r -> navigator.go(r) }, setPlayerOpen = { if (it) playerOpen = true else leavePlayers() }, tab = selectTab) }
                 // The page showing with its arguments ("settings/looks", not "settings/{section}…"), for the steps' checks.
                 val place = route?.let { r -> com.prism.music.ui.filledRoute(r) { a -> @Suppress("DEPRECATION") backStack?.arguments?.get(a)?.toString() } }
-                com.prism.music.ui.tour.CoachHost(place, playerOpen && song != null, coachActions)
+                com.prism.music.ui.tour.CoachHost(place, playerOpen && song != null, coachActions, bottomBar = bottomPadding)
                 // A step that opened the player with no song in it (none came): closed again when the tour ends.
                 com.prism.music.ui.tour.CoachPlayerReset(playerOpen, { c.player.currentSong.value != null }) { playerOpen = false }
                 // First steps' last step: Settings opens Looks; then its closing card.

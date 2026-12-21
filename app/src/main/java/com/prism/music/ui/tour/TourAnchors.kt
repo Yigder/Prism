@@ -106,6 +106,21 @@ object TourAnchors {
             tries++
         }
     }
+
+    /**
+     * Prism's bar lies over the foot of the page, so a control can be in the window and still half under it (Show me on
+     * Party by link, in large text). Scrolled up until it is clear of the bar, [bar] pixels up from [foot]; one that
+     * doesn't scroll (a tab) stays where it is.
+     */
+    suspend fun liftClearOf(anchor: TourAnchor, bar: () -> Float, foot: () -> Float?) {
+        repeat(6) {
+            val at = marks[anchor]?.bounds ?: return
+            val bottom = foot() ?: return
+            if (!running || bar() <= 0f || at.bottom <= bottom - bar() + 1f) return
+            requesters.getValue(anchor).bringIntoView(Rect(0f, 0f, at.width, at.height + bar()))
+            kotlinx.coroutines.delay(150)
+        }
+    }
 }
 
 /**

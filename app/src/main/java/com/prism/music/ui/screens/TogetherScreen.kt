@@ -88,7 +88,7 @@ fun TogetherScreen(bottomPadding: Dp) {
             is TogetherState.Guest -> item("guest") { GuestView(s) }
             is TogetherState.ByLink -> item("link") { ByLinkView(s, { song, caption -> NowPlayingCard(song, caption) }) { UpNext(it, emptyMap()) } }
         }
-        item("how") { if (state is TogetherState.ByLink) Group(tr(R.string.how_it_works)) { Note(tr(R.string.party_link_info)) } else HowItWorks() }
+        item("how") { if (state is TogetherState.ByLink) Group(tr(R.string.how_it_works)) { Note(tr(R.string.party_link_info)) } else HowItWorks(browsers = (state as? TogetherState.Hosting)?.web != null) }
     }
 }
 
@@ -387,9 +387,11 @@ private fun BigCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title
 }
 
 @Composable
-private fun HowItWorks() {
+private fun HowItWorks(browsers: Boolean) {
     Group(tr(R.string.how_it_works)) {
         Note(tr(R.string.everyone_needs_prism_on_the_same))
+        // (With the browser page on, the line above alone would say the opposite.)
+        if (browsers) Note("• " + tr(R.string.tour_191_together_point_2))
         Note(tr(R.string.each_phone_streams_the_music_itself))
         Note(tr(R.string.phones_talk_to_each_other_directly))
         Note(tr(R.string.party_waits))

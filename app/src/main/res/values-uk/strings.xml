@@ -4866,6 +4866,7 @@
     <string name="sound_output_not_responding">Навушники чи колонка не відповідають. Спробуй підключити їх знову або грай на телефоні</string>
     <string name="moving_on_after_refusal">«%1$s»: %2$s. Переходимо до наступної пісні.</string>
     <string name="stopped_after_refusal">«%1$s»: %2$s. Після неї в черзі нічого немає.</string>
+    <string name="stopped_after_many_refusals">Пісні одна за одною не вмикалися (%1$s), тому Prism зупинився тут. Натисніть відтворення, щоб спробувати ще раз.</string>
     <string name="uploads">Завантаження</string>
     <string name="uploads_tile_subtitle">Музика, яку ти завантажив</string>
     <string name="uploads_search">Пошук у завантаженнях</string>
