@@ -19,8 +19,8 @@ import java.nio.file.Files
 
 /**
  * I433: Windows desktop keeps the queue (songs, order, shuffle state, current song, position) in `queue.json`
- * debounced on change plus on close, and restores it paused at start; skips Listen Together guest and unresumable
- * radio/live station queues.
+ * debounced on change plus on close, and restores it paused at start; a radio is kept as its list of songs;
+ * a Listen Together guest's queue and a live station aren't saved.
  */
 class QueueStoreTest {
     private lateinit var dir: File
@@ -119,7 +119,7 @@ class QueueStoreTest {
         }
     }
 
-    @Test fun skipsListenTogetherGuestRadioAndLiveStations() {
+    @Test fun skipsListenTogetherGuestAndLiveStations() {
         val file = File(dir, QueueStore.FILE_NAME)
         val ownSongs = listOf(song("own1"), song("own2"))
         val own = ResumeInfo(ownSongs, 0, 2_000L, false, listOf(0, 1), RepeatMode.OFF, 1f)
@@ -134,16 +134,31 @@ class QueueStoreTest {
         assertFalse(store.saveNow(guestQueue))
         assertEquals(listOf("own1", "own2"), QueueStore(file).load()!!.songs.map { it.id })
 
-        // Radio queue is skipped.
-        guest = false
-        val radioQueue = ResumeInfo(listOf(song("r1"), song("r2")), 0, 3_000L, false, listOf(0, 1), RepeatMode.OFF, 1f)
-        assertFalse(store.saveNow(radioQueue, QueueSource.Kind.RADIO))
-        assertEquals(listOf("own1", "own2"), QueueStore(file).load()!!.songs.map { it.id })
-
         // Live station queue is skipped.
+        guest = false
         val liveQueue = ResumeInfo(listOf(song("live1", sec = 0, live = true)), 0, 0L, false, listOf(0), RepeatMode.OFF, 1f)
-        assertFalse(store.saveNow(liveQueue, QueueSource.Kind.OTHER))
+        assertFalse(store.saveNow(liveQueue))
         assertEquals(listOf("own1", "own2"), QueueStore(file).load()!!.songs.map { it.id })
+    }
+
+    /** A radio left out of the file brought back the queue from before it: an old list the listener had moved on from. */
+    @Test fun aRadiosSongsComeBackNotTheQueueBeforeIt() {
+        val file = File(dir, QueueStore.FILE_NAME)
+        val c = TestMedia.chirpWebm()
+        val p = makePlayer(PlayerTest.FileOpener(listOf("a", "b", "r1", "r2").associateWith { c }))
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val store = QueueStore(file, debounceMs = 50L)
+        try {
+            store.watch(p, scope)
+            p.playQueue(listOf(song("a"), song("b")))
+            await("the first queue is written") { QueueStore(file).load()?.songs?.map { it.id } == listOf("a", "b") }
+            p.playList(listOf(song("r1"), song("r2")), 0, QueueSource(QueueSource.Kind.RADIO, "r1"))
+            await("the radio plays") { p.state.value.queue.map { it.id } == listOf("r1", "r2") }
+            store.close()
+            assertEquals(listOf("r1", "r2"), QueueStore(file).load()!!.songs.map { it.id })
+        } finally {
+            scope.cancel()
+        }
     }
 
     @Test fun missingOrCorruptFileReturnsNull() {

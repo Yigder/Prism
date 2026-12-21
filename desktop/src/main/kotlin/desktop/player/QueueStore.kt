@@ -16,8 +16,8 @@ import java.io.File
  * JSON file in the app's data folder (`queue.json`), written debounced on changes and flushed on close, so quitting
  * and opening Prism again brings the queue back paused where it left off.
  *
- * Skips saving for a Listen Together guest's queue ([isGuest]) and for unresumable radio / live station queues
- * ([QueueSource.Kind.RADIO] or live streams where `song.isLive` is true).
+ * A radio's queue is kept as the plain list of its songs. A Listen Together guest's queue ([isGuest]) and a live
+ * station (`song.isLive`) aren't saved: the listener's own queue from before them stays in the file.
  */
 class QueueStore(
     private val file: File,
@@ -45,7 +45,6 @@ class QueueStore(
     private var watchJob: Job? = null
     private var debounceJob: Job? = null
     @Volatile private var watchedPlayer: PlayerController? = null
-    @Volatile private var watchedSourceKind: () -> QueueSource.Kind = { QueueSource.Kind.OTHER }
 
     /** Reads the last saved queue from disk, or null if absent, empty, or unreadable. */
     fun load(): ResumeInfo? {
@@ -82,10 +81,8 @@ class QueueStore(
     fun watch(
         player: PlayerController,
         scope: CoroutineScope,
-        sourceKind: () -> QueueSource.Kind = { (player as? DesktopPlayer)?.queueSource?.kind ?: QueueSource.Kind.OTHER },
     ) {
         watchedPlayer = player
-        watchedSourceKind = sourceKind
         watchJob?.cancel()
         watchJob = scope.launch(Dispatchers.IO) {
             var lastKey: StructuralKey? = null
@@ -94,8 +91,7 @@ class QueueStore(
             player.state.collect { s ->
                 if (closed) return@collect
                 if (isGuest()) return@collect
-                val kind = sourceKind()
-                if (!canPersist(s.queue, s.index, kind)) return@collect
+                if (!canPersist(s.queue, s.index)) return@collect
                 if (s.queue.isEmpty() && !hadQueue) return@collect
                 val key = StructuralKey(s.queue, s.index, s.shuffle, s.order, s.repeat, s.volume)
                 val posBucket = s.positionMs / POSITION_STEP_MS
@@ -122,8 +118,8 @@ class QueueStore(
         }
     }
 
-    /** Writes [info] right now (skips guest, radio, and live-station queues). Returns true if written. */
-    fun saveNow(info: ResumeInfo?, sourceKind: QueueSource.Kind = QueueSource.Kind.OTHER): Boolean {
+    /** Writes [info] right now (skips guest and live-station queues). Returns true if written. */
+    fun saveNow(info: ResumeInfo?): Boolean {
         if (isGuest()) return false
         if (info == null || info.songs.isEmpty()) {
             synchronized(lock) {
@@ -135,7 +131,7 @@ class QueueStore(
             }
             return false
         }
-        if (!canPersist(info.songs, info.index, sourceKind)) return false
+        if (!canPersist(info.songs, info.index)) return false
         val index = info.index.coerceIn(0, info.songs.lastIndex)
         val saved = SavedQueue(
             songs = info.songs,
@@ -158,7 +154,7 @@ class QueueStore(
     private fun flushFromPlayer() {
         val player = watchedPlayer ?: return
         val info = snapshotOf(player)
-        runCatching { saveNow(info, watchedSourceKind()) }
+        runCatching { saveNow(info) }
     }
 
     private fun snapshotOf(player: PlayerController): ResumeInfo? {
@@ -207,9 +203,8 @@ class QueueStore(
         const val DEFAULT_DEBOUNCE_MS = 2_000L
         private const val POSITION_STEP_MS = 5_000L
 
-        /** True when this queue can be saved and resumed later (not a radio or live station). */
-        fun canPersist(songs: List<Song>, index: Int, sourceKind: QueueSource.Kind): Boolean {
-            if (sourceKind == QueueSource.Kind.RADIO) return false
+        /** True when this queue can be saved and resumed later (not a live station). */
+        fun canPersist(songs: List<Song>, index: Int): Boolean {
             if (songs.isEmpty()) return true
             val current = songs.getOrNull(index.coerceIn(0, songs.lastIndex))
             if (current?.isLive == true) return false

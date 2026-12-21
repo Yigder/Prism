@@ -337,7 +337,7 @@ fun main(args: Array<String>) {
             }
             val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing).also { shutdown.player.set(it as? AutoCloseable) } }
             val connectRef = remember { java.util.concurrent.atomic.AtomicReference<desktop.connect.DesktopConnect?>(null) }
-            // I433: keep the queue across restarts (paused at start; skipped for Listen Together guest and radio/live stations).
+            // I433: keep the queue across restarts (paused at start; not a Listen Together guest's or a live station's).
             val queueStore = remember(player) {
                 desktop.player.QueueStore(
                     File(dataDir, desktop.player.QueueStore.FILE_NAME),
@@ -347,7 +347,9 @@ fun main(args: Array<String>) {
             LaunchedEffect(player, queueStore) {
                 if (player is desktop.player.DesktopPlayer && player.state.value.queue.isEmpty()) {
                     val saved = withContext(Dispatchers.IO) { queueStore.load() }
-                    if (saved != null && player.state.value.queue.isEmpty()) player.restore(saved)
+                    // (A run started at a set volume, silent for the checks, stays at it.)
+                    val volume = System.getProperty("prism.volume")?.toFloatOrNull()?.coerceIn(0f, 1f)
+                    if (saved != null && player.state.value.queue.isEmpty()) player.restore(saved.copy(volume = volume ?: saved.volume))
                 }
                 queueStore.watch(player, this)
             }
