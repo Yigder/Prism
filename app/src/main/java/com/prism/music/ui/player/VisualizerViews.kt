@@ -59,9 +59,11 @@ fun rememberVisualizer(running: Boolean): VisualizerState? {
         if (!hidden) VisualizerTap.listen()
         onDispose { if (!hidden) VisualizerTap.stop() }
     }
-    if (!hidden) LaunchedEffect(state) {
+    val rest = com.prism.music.ui.components.LocalFrameRest.current
+    if (!hidden) LaunchedEffect(state, rest) {
         var last = 0L
         while (true) {
+            rest?.invoke()
             withFrameNanos { now ->
                 val dt = if (last == 0L) 16f else ((now - last) / 1_000_000f).coerceIn(1f, 100f)
                 last = now

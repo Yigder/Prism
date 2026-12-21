@@ -185,6 +185,7 @@ internal fun SettingsRootContent(
                 SettingsSearchResults(query, results, settings) { e ->
                     // The keyboard goes with the search: left up, the page's first Back only closed it.
                     keyboard?.hide()
+                    SettingsSearchTarget.set(e.group.ifBlank { null }, e.title)
                     when {
                         // A page outside Settings' own (Customize Home) opens as itself, beside the root or not.
                         e.route != null -> onRoute(e.route)
@@ -350,6 +351,7 @@ internal fun SettingsSearchOverlay(bottomPadding: Dp, onClose: () -> Unit) {
             if (query.isNotBlank()) SettingsSearchResults(query, results, settings) { e ->
                 keyboard?.hide()
                 onClose()
+                SettingsSearchTarget.set(e.group.ifBlank { null }, e.title)
                 // The root's own (the account, Performance mode) are on the root.
                 nav.go(e.opens ?: Routes.SETTINGS)
             }

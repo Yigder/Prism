@@ -179,6 +179,8 @@ fun SongRow(
     extraActions: List<SheetItem> = emptyList(),
     /** The album's name after the artist when there's no [trailingInfo] (#310: Downloads can leave it out). */
     showAlbum: Boolean = true,
+    /** Optional album name shown between the artist and [trailingInfo]; yields before the artist when tight. */
+    albumInfo: String? = null,
     /** #488, #559: the row's place in its list, for "Rows in lists" (null: drawn plain whatever it says). */
     position: Int? = null,
     onClick: () -> Unit,
@@ -206,7 +208,7 @@ fun SongRow(
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     SongRowLayout(
         song, modifier, index, playing, trailingInfo, starred,
-        liked = liked, downloaded = downloaded, videoSaved = videoSaved, showAlbum = showAlbum,
+        liked = liked, downloaded = downloaded, videoSaved = videoSaved, showAlbum = showAlbum, albumInfo = albumInfo,
         onLongClick = when {
             pick != null -> ({ selection!!.toggle(song) })
             pickable -> ({ haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); selection!!.start(song, selectScope) })
@@ -265,6 +267,7 @@ fun SongRowLayout(
     downloaded: Boolean = false,
     videoSaved: Boolean = false,
     showAlbum: Boolean = true,
+    albumInfo: String? = null,
     onLongClick: (() -> Unit)? = null,
     onMore: () -> Unit = {},
     onClick: () -> Unit = {},
@@ -329,17 +332,19 @@ fun SongRowLayout(
                 if (videoSaved) Icon(PrismIcons.Video, tr(R.string.video_saved), mark, tint = scheme.ink3)
                 val artist = song.artistText
                 val trailing = trailingInfo?.takeIf { it.isNotBlank() }
-                if (trailing != null && artist.isNotBlank()) {
+                val album = (albumInfo ?: if (trailing == null && showAlbum) song.album?.title else null)?.takeIf { it.isNotBlank() }
+                if (artist.isNotBlank() && (trailing != null || album != null)) {
                     SongRowSubtitle(
                         artist = artist,
-                        trailing = trailing,
+                        trailing = trailing.orEmpty(),
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
+                        album = album,
                     )
                 } else {
                     Text(
-                        listOfNotNull(artist.takeIf { it.isNotBlank() }, trailing ?: song.album?.title?.takeIf { showAlbum }).joinToString(" · "),
+                        listOfNotNull(artist.takeIf { it.isNotBlank() }, album, trailing).joinToString(" · "),
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                     )
@@ -382,9 +387,58 @@ internal fun splitSubtitleWidths(
 }
 
 /**
- * I447: Single-line `"artist · trailing"` subtitle where the artist ellipsizes before `trailingInfo` does.
- * Child text nodes are cleared from accessibility and replaced by one combined text property on the container so
- * TalkBack still reads the line once.
+ * Splits the available subtitle width between artist, optional album, and optional trailing info.
+ * - Without an album, behaves like [splitSubtitleWidths] (short trailing stays whole, artist gives way first).
+ * - With an album, the album gives way first (cut with "…"), then the artist, while a short trailing genre or time
+ *   stays whole when there is room for it. When there isn't room for an album stub alongside artist and trailing, the
+ *   album is dropped (width 0) so its separator isn't shown and artist + trailing share the full width.
+ */
+internal fun splitSubtitleWidths(
+    available: Int,
+    sep: Int,
+    artistNatural: Int,
+    albumNatural: Int,
+    trailingNatural: Int,
+): Triple<Int, Int, Int> {
+    if (albumNatural <= 0) {
+        if (trailingNatural <= 0) return Triple(minOf(artistNatural, available).coerceAtLeast(0), 0, 0)
+        val (a, t) = splitSubtitleWidths(available, sep, artistNatural, trailingNatural)
+        return Triple(a, 0, t)
+    }
+    if (trailingNatural <= 0) {
+        val budget = (available - sep).coerceAtLeast(0)
+        if (artistNatural + albumNatural <= budget) return Triple(artistNatural, albumNatural, 0)
+        val minAlbum = minOf(albumNatural, (budget * 0.20f).toInt())
+        if (artistNatural <= budget - minAlbum) return Triple(artistNatural, (budget - artistNatural).coerceAtLeast(0), 0)
+        val artistW = (budget - minAlbum).coerceAtLeast(0)
+        return Triple(artistW, minAlbum, 0)
+    }
+    val budget = (available - 2 * sep).coerceAtLeast(0)
+    if (artistNatural + albumNatural + trailingNatural <= budget) {
+        return Triple(artistNatural, albumNatural, trailingNatural)
+    }
+    val minArtist = minOf(artistNatural, (budget * 0.30f).toInt())
+    val minAlbum = minOf(albumNatural, (budget * 0.12f).toInt())
+    if (trailingNatural <= budget - minArtist) {
+        val rem = budget - trailingNatural
+        if (artistNatural + minAlbum <= rem) {
+            return Triple(artistNatural, (rem - artistNatural).coerceAtLeast(0), trailingNatural)
+        }
+        if (rem >= minArtist + minAlbum) {
+            return Triple((rem - minAlbum).coerceAtLeast(0), minAlbum, trailingNatural)
+        }
+        val (a, t) = splitSubtitleWidths(available, sep, artistNatural, trailingNatural)
+        return Triple(a, 0, t)
+    }
+    val (a, t) = splitSubtitleWidths(available, sep, artistNatural, trailingNatural)
+    return Triple(a, 0, t)
+}
+
+/**
+ * I447: Single-line `"artist · [album · ]trailing"` subtitle. Without [album], the artist ellipsizes before [trailing]
+ * does; with [album], the album ellipsizes first, then the artist, while a short [trailing] (genre or time) stays whole
+ * when there's room. Child text nodes are cleared from accessibility and replaced by one combined text property on the
+ * container so TalkBack still reads the line once.
  */
 @Composable
 internal fun SongRowSubtitle(
@@ -395,8 +449,12 @@ internal fun SongRowSubtitle(
     modifier: Modifier = Modifier,
     onArtistLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
     onTrailingLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
+    album: String? = null,
+    onAlbumLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
 ) {
-    val full = "$artist · $trailing"
+    val cleanAlbum = album?.takeIf { it.isNotBlank() }
+    val cleanTrailing = trailing.takeIf { it.isNotBlank() }
+    val full = listOfNotNull(artist.takeIf { it.isNotBlank() }, cleanAlbum, cleanTrailing).joinToString(" · ")
     androidx.compose.ui.layout.Layout(
         modifier = modifier.semantics { text = androidx.compose.ui.text.AnnotatedString(full) },
         content = {
@@ -418,7 +476,24 @@ internal fun SongRowSubtitle(
                 modifier = Modifier.clearAndSetSemantics {},
             )
             Text(
-                trailing,
+                cleanAlbum.orEmpty(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = style,
+                color = color,
+                onTextLayout = onAlbumLayout,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+            Text(
+                " · ",
+                maxLines = 1,
+                softWrap = false,
+                style = style,
+                color = color,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+            Text(
+                cleanTrailing.orEmpty(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = style,
@@ -428,16 +503,25 @@ internal fun SongRowSubtitle(
             )
         },
     ) { measurables, constraints ->
-        val sep = measurables[1].measure(androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight))
+        val sep1 = measurables[1].measure(androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight))
         val artistNatural = measurables[0].maxIntrinsicWidth(constraints.maxHeight)
-        val trailingNatural = measurables[2].maxIntrinsicWidth(constraints.maxHeight)
-        val available = if (constraints.hasBoundedWidth) constraints.maxWidth else artistNatural + sep.width + trailingNatural
-        val (artistMaxW, trailingMaxW) = splitSubtitleWidths(available, sep.width, artistNatural, trailingNatural)
+        val albumNatural = if (cleanAlbum != null) measurables[2].maxIntrinsicWidth(constraints.maxHeight) else 0
+        val trailingNatural = if (cleanTrailing != null) measurables[4].maxIntrinsicWidth(constraints.maxHeight) else 0
+        val sepCount = (if (albumNatural > 0) 1 else 0) + (if (trailingNatural > 0) 1 else 0)
+        val available = if (constraints.hasBoundedWidth) constraints.maxWidth else artistNatural + albumNatural + trailingNatural + sep1.width * sepCount
+        val (artistMaxW, albumMaxW, trailingMaxW) = splitSubtitleWidths(available, sep1.width, artistNatural, albumNatural, trailingNatural)
         val artistP = measurables[0].measure(androidx.compose.ui.unit.Constraints(maxWidth = artistMaxW, maxHeight = constraints.maxHeight))
-        val trailingP = measurables[2].measure(androidx.compose.ui.unit.Constraints(maxWidth = trailingMaxW, maxHeight = constraints.maxHeight))
-        val width = (artistP.width + sep.width + trailingP.width).coerceIn(constraints.minWidth, constraints.maxWidth)
+        val parts = mutableListOf<androidx.compose.ui.layout.Placeable>(artistP)
+        if (cleanAlbum != null && albumMaxW > 0) {
+            parts += sep1
+            parts += measurables[2].measure(androidx.compose.ui.unit.Constraints(maxWidth = albumMaxW, maxHeight = constraints.maxHeight))
+        }
+        if (cleanTrailing != null && trailingMaxW > 0) {
+            parts += measurables[3].measure(androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight))
+            parts += measurables[4].measure(androidx.compose.ui.unit.Constraints(maxWidth = trailingMaxW, maxHeight = constraints.maxHeight))
+        }
+        val width = parts.sumOf { it.width }.coerceIn(constraints.minWidth, constraints.maxWidth)
         // On one baseline: another script's letters (a Japanese name beside a time) can make its line taller.
-        val parts = listOf(artistP, sep, trailingP)
         fun baseOf(p: androidx.compose.ui.layout.Placeable) = p[androidx.compose.ui.layout.FirstBaseline].takeIf { it != androidx.compose.ui.layout.AlignmentLine.Unspecified } ?: p.height
         val base = parts.maxOf(::baseOf)
         val height = parts.maxOf { base - baseOf(it) + it.height }.coerceIn(constraints.minHeight, constraints.maxHeight)

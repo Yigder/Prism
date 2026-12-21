@@ -453,7 +453,8 @@ fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
     // Every seek starts it again from the new place: a paused song's clock isn't running ([active] is false), so a line
     // tapped while paused moved the music but not the lyrics (#308; the TV had the same, fixed in 1.8.0).
     val jumps by pc.jumps.collectAsState()
-    LaunchedEffect(active, shift, jumps, everyMs) {
+    val rest = com.prism.music.ui.components.LocalFrameRest.current
+    LaunchedEffect(active, shift, jumps, everyMs, rest) {
         val smooth = SmoothLyricClock()
         var shown = pc.lyricPosition.toDouble()
         clock.longValue = smooth.reset(pc.lyricPosition)
@@ -483,6 +484,7 @@ fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
                 clock.longValue = shown.toLong()
                 continue
             }
+            rest?.invoke()
             withFrameNanos { now ->
                 val actual = pc.lyricPosition
                 clock.longValue = if (last < 0 || !pc.lyricMoving) smooth.reset(actual)
