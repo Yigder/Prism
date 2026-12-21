@@ -198,22 +198,6 @@ private const val TITLE_KEY = "settings:page:title"
 private const val PREVIEW_KEY = "settings:page:preview"
 private const val JUMP_KEY = "settings:page:jump"
 
-/**
- * A settings page: a large [title] that scrolls away into the top bar (where it shows small), the bar's back, search
- * and ⋯ buttons, an optional pinned preview, jump chips, then the groups.
- *
- * - [onSearch]: shows the search button (every page has one); the caller opens Settings search.
- * - [reset] / [menu]: what ⋯ holds. "Reset this page" asks first, listing [PageReset.changes].
- * - [preview]: a live example pinned at the top, [previewHeight] tall (at most 200 dp), that shrinks to a 72 dp strip
- *   as the page scrolls and stays under the bar; a tap on the strip opens it again until the next scroll. It's told
- *   when it is a strip, to draw itself smaller.
- * - Pages with four or more titled groups get a row of jump chips under the title; a tap scrolls to that group.
- * - [find]: a group's key or title to open the page at (a search result), ringed for a moment.
- * - [showBack] false: no back button (the page beside the list on a wide window). [onBack] replaces the navigator's
- *   back.
- *
- * Motion follows Reduce motion (jumps and the bar's title don't animate); nothing here blurs.
- */
 /** The specific row title a Settings search tap is opening, so the page can scroll it clear of the mini player. */
 internal object SettingsSearchTarget {
     @Volatile private var pendingGroup: String? = null
@@ -246,6 +230,22 @@ internal fun searchRowScrollDelta(rowTop: Float, rowBottom: Float, freeTop: Floa
     }
 }
 
+/**
+ * A settings page: a large [title] that scrolls away into the top bar (where it shows small), the bar's back, search
+ * and ⋯ buttons, an optional pinned preview, jump chips, then the groups.
+ *
+ * - [onSearch]: shows the search button (every page has one); the caller opens Settings search.
+ * - [reset] / [menu]: what ⋯ holds. "Reset this page" asks first, listing [PageReset.changes].
+ * - [preview]: a live example pinned at the top, [previewHeight] tall (at most 200 dp), that shrinks to a 72 dp strip
+ *   as the page scrolls and stays under the bar; a tap on the strip opens it again until the next scroll. It's told
+ *   when it is a strip, to draw itself smaller.
+ * - Pages with four or more titled groups get a row of jump chips under the title; a tap scrolls to that group.
+ * - [find]: a group's key or title to open the page at (a search result), ringed for a moment.
+ * - [showBack] false: no back button (the page beside the list on a wide window). [onBack] replaces the navigator's
+ *   back.
+ *
+ * Motion follows Reduce motion (jumps and the bar's title don't animate); nothing here blurs.
+ */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun SettingsPageScaffold(
