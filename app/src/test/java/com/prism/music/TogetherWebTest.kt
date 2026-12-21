@@ -204,6 +204,26 @@ class TogetherWebTest {
         soon("off") { hosting().web == null && !listening(last) }
     }
 
+    /** The host's yes was on its way to the player when the page was switched off: the song doesn't go in any more. */
+    @Test fun nothingGoesInOnceThePageIsOff() {
+        host()
+        val w = webOn()
+        val key = join(w, "Sam")
+        ask(w.port, "POST", "/api/search", """{"q":"a"}""", key)
+        ask(w.port, "POST", "/api/suggest", """{"id":"${d.id}"}""", key)
+        soon("the host to see it") { hosting().web!!.waiting.size == 1 }
+        // (The main thread, this one, is busy until the port is closed.)
+        together.answerSuggestion(hosting().web!!.waiting.single().id, yes = true)
+        Thread.sleep(300)
+        together.setWebGuests(false)
+        val until = System.nanoTime() + 20_000_000_000L
+        while (listening(w.port)) { check(System.nanoTime() < until) { "still open" }; Thread.sleep(5) }
+        repeat(20) { idle(); Thread.sleep(10) }
+        c.player.refreshForTest()
+        assertFalse(d.id in upNext())
+        assertNull(hosting().addedBy[d.id])
+    }
+
     @Test fun theHostsPageShowsTheWayInAndWhatWaits() {
         val web = PartyWebView("192.168.1.2", PartyWeb.PORT, "123456", "ab".repeat(16), waiting = listOf(WebSuggestion(7, d, "Sam"), WebSuggestion(8, e, "Jo")), guessed = true)
         fun state(web: PartyWebView?) = TogetherState.Hosting("1234", "192.168.1.2", 47312, emptyList(), false, web = web)
