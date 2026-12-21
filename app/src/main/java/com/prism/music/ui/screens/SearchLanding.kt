@@ -322,7 +322,7 @@ internal fun ArrangeSearchSheet(onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val settings = LocalAppSettings.current
     val shown = settings.searchSections
-    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+    com.prism.music.ui.components.PrismSheet(onDismiss = onDismiss) { _ ->
         Text(tr(R.string.arrange_search), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
         Column(Modifier.verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 28.dp)) {
             com.prism.music.ui.components.ReorderList(shown, { it }, { c.settings.setSearchSections(it) }) { s, _, _, mod ->
