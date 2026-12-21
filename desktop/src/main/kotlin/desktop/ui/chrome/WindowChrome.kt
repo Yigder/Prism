@@ -61,6 +61,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -248,11 +249,13 @@ fun DesktopSidebar(
     modifier: Modifier = Modifier,
     /** The account signed in (its name), or null: the foot's account item says "Sign in" then. */
     accountName: String? = null,
+    /** A narrow window: the icon rail whatever the settings say (each name is its tooltip). */
+    forceRail: Boolean = false,
 ) {
     val s = PrismDesktopTheme.settings
     val colors = PrismDesktopTheme.colors
     val dark = LocalIsDark.current
-    val rail = sidebarIsRail(s)
+    val rail = sidebarIsRail(s) || forceRail
     val m = sidebarMetrics(s.navBarSize)
     val joined = chromeJoined(s)
     val width = if (rail) m.railWidth else m.width
@@ -295,7 +298,9 @@ fun DesktopSidebar(
                         else -> null
                     }
                     Box(Modifier.desktopTourAnchor(anchor)) {
-                        SidebarNavItem(tabName(s, tab), ChromeIcons.tab(tab, selected), selected, tabTag(tab), look) { onNavigate(route) }
+                        RailTip(tabName(s, tab), rail) {
+                            SidebarNavItem(tabName(s, tab), ChromeIcons.tab(tab, selected), selected, tabTag(tab), look) { onNavigate(route) }
+                        }
                     }
                 }
                 SidebarPlaylists(playlists, currentRoute, rail, onNavigate)
@@ -598,6 +603,22 @@ private fun SidebarPlaylists(playlists: List<PlaylistItem>, currentRoute: Route,
             )
         }
     }
+}
+
+/** In the icon rail a name is only a tooltip (it is also each icon's content description). */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun RailTip(text: String, rail: Boolean, content: @Composable () -> Unit) {
+    if (!rail) { content(); return }
+    androidx.compose.foundation.TooltipArea(
+        tooltip = {
+            Surface(shape = RoundedCornerShape(6.dp), color = PrismDesktopTheme.colors.material.inverseSurface, shadowElevation = 4.dp) {
+                Text(text, color = PrismDesktopTheme.colors.material.inverseOnSurface, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+            }
+        },
+        delayMillis = 400,
+        content = content,
+    )
 }
 
 /**

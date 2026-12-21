@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.SubcomposeMeasureScope
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,8 +67,10 @@ internal fun FitCoverColumn(
         val scroll = rememberScrollState()
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             // A new holder for each window height, setting or layout: the cover then finds its size again.
-            val least = remember(key, room, natural) { intArrayOf(Int.MAX_VALUE) }
-            val measure: SubcomposeMeasureScope.(Constraints) -> MeasureResult = remember(least, room, natural, naturalWidth, bottomLeast) {
+            // (Pixels, so a window that moves to a screen with another scaling, or a font size that changes, asks again.)
+            val density = LocalDensity.current
+            val least = remember(key, room, natural, density) { intArrayOf(Int.MAX_VALUE) }
+            val measure: SubcomposeMeasureScope.(Constraints) -> MeasureResult = remember(least, room, natural, naturalWidth, bottomLeast, density) {
                 { c ->
                     val width = c.maxWidth
                     val roomPx = room.roundToPx()

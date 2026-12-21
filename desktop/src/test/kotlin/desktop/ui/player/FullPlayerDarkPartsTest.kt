@@ -47,8 +47,12 @@ class FullPlayerDarkPartsTest {
             waitForIdle()
             val bmp = onNodeWithTag("queue_dj_switch", useUnmergedTree = true).captureToImage().asSkiaBitmap()
             var r = 0.0; var g = 0.0; var b = 0.0; var n = 0
-            // The 44 × 26 dp track in the middle of the node's 48 dp touch area.
-            for (y in 0 until bmp.height) for (x in 0 until bmp.width) {
+            // Only the 44 × 26 dp track in the middle of the node's 48 dp touch area (its inner 40 × 22 dp: the edge is anti-aliased).
+            // The test's density is 1, so a dp is a pixel.
+            val trackW = 40; val trackH = 22
+            assertTrue("the node is ${bmp.width} × ${bmp.height}", bmp.width >= trackW && bmp.height >= trackH)
+            val x0 = (bmp.width - trackW) / 2; val y0 = (bmp.height - trackH) / 2
+            for (y in y0 until y0 + trackH) for (x in x0 until x0 + trackW) {
                 val c = bmp.getColor(x, y)
                 r += (c shr 16) and 0xFF; g += (c shr 8) and 0xFF; b += c and 0xFF; n++
             }

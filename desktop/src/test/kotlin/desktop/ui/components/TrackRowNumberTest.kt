@@ -13,6 +13,7 @@ import desktop.test.TestSettings
 import desktop.ui.theme.PrismDesktopTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import androidx.compose.ui.unit.sp
 import org.junit.Test
 
 /**
@@ -73,5 +74,18 @@ class TrackRowNumberTest {
         assertEquals(5, trackNumberDigits(0, 12_345))
         // Not told the size: the row's own number.
         assertEquals(3, trackNumberDigits(399, 0))
+    }
+
+    @Test fun aNumbersWidthIsMeasuredOncePerStyleAndScaling() {
+        val resolver = androidx.compose.ui.text.font.createFontFamilyResolver()
+        val style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp)
+        val one = androidx.compose.ui.unit.Density(1f)
+        val a = trackNumberWidth(4, style, one, resolver, androidx.compose.ui.unit.LayoutDirection.Ltr)
+        // Again (a thousand rows ask): the same width, from the keeper.
+        repeat(1_000) { assertEquals(a, trackNumberWidth(4, style, one, resolver, androidx.compose.ui.unit.LayoutDirection.Ltr)) }
+        assertTrue("4 digits are wider than 3 (${a.value})", a > trackNumberWidth(3, style, one, resolver, androidx.compose.ui.unit.LayoutDirection.Ltr))
+        // A larger font scale (the same dp size, wider text): its own width, not the other's.
+        val big = trackNumberWidth(4, style, androidx.compose.ui.unit.Density(1f, fontScale = 2f), resolver, androidx.compose.ui.unit.LayoutDirection.Ltr)
+        assertTrue("font scale 2 is wider (${big.value} against ${a.value})", big > a)
     }
 }

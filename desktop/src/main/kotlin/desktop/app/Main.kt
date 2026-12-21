@@ -668,8 +668,10 @@ fun main(args: Array<String>) {
             var fullPlayerRequests by remember { mutableStateOf(0) }
             var miniPlayerOpen by remember { mutableStateOf(false) }
 
+            // 1200 × 760 dp, or the work area of the screen it opens on if that is smaller.
+            val opening = remember { openingSize(screens().firstOrNull()) }
             val windowState = rememberWindowState(
-                size = DpSize(1200.dp, 760.dp),
+                size = DpSize(opening.width.dp, opening.height.dp),
                 position = WindowPosition(Alignment.Center),
             )
             // Maximize keeps to the work area (#875); it outlives the window, which the tray closes and reopens.
@@ -808,11 +810,14 @@ fun main(args: Array<String>) {
                                 onDispose { window.removeWindowStateListener(listener) }
                             }
 
-                            // No smaller than 900 × 600 dp (never more than the screen's work area), on whichever screen it is: the
+                            // No smaller than 640 × 500 dp (never more than the screen's work area), on whichever screen it is: the
                             // window's own minimum, so dragging an edge, coming out of maximized and Windows' snapping all keep to it.
+                            // Windows is asked about the screens once, and again only if the window is found on another screen.
+                            val screenWatch = remember { ScreenWatch() }
                             DisposableEffect(window) {
                                 fun apply() {
-                                    val least = minimumWindowSize(window.bounds, screens())
+                                    screenWatch.seen(placeOf(window))
+                                    val least = minimumWindowSize(window.bounds, screenWatch.current())
                                     if (window.minimumSize != least) window.minimumSize = least
                                 }
                                 apply()
@@ -978,7 +983,7 @@ fun main(args: Array<String>) {
                             }
                             // Read the window's place and size so the strips come and go as it's maximized and restored.
                             windowState.position; windowState.size
-                            ResizeGrips(window, maximizer.isMaximized(window.bounds))
+                            ResizeGrips(window, maximizer.isMaximized(window.bounds), screenWatch)
                         } } }
                     }
 

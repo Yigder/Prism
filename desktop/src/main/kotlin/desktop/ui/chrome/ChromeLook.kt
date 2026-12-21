@@ -89,6 +89,12 @@ fun tabTag(tab: NavTab): String = when (tab) {
  * Icons only, a narrow rail: the Minimal style (the phone's small pill of icons), or labels set to Never or Selected
  * (Selected: only the current item's name, under its icon, as the phone's rail shows it).
  */
+/** Under this window width (dp) the sidebar is the icon rail whatever the settings say: a 640 dp window can't spare 230 dp for names. */
+val SIDEBAR_RAIL_BELOW = 880.dp
+
+/** [width] is the window's width (dp), 0 when not known yet: not forced then. */
+fun sidebarForcedRail(width: Dp): Boolean = width > 0.dp && width < SIDEBAR_RAIL_BELOW
+
 fun sidebarIsRail(s: AppSettings): Boolean =
     s.navStyle == NavBarStyle.MINIMAL || s.navLabels == NavLabels.NEVER || s.navLabels == NavLabels.SELECTED
 

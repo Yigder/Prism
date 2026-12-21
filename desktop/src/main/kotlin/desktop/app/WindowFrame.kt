@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
@@ -131,12 +132,54 @@ internal fun gripZones(width: Int, height: Int): List<Pair<Grip, Rectangle>> {
     )
 }
 
-/** The smallest the main window goes, in dp (a window's bounds are in dp too: Java scales them by Windows' scaling). */
-internal const val MIN_WINDOW_WIDTH = 900
-internal const val MIN_WINDOW_HEIGHT = 600
+/**
+ * The smallest the main window goes, in dp (a window's bounds are in dp too: Java scales them by Windows' scaling). 640 dp
+ * is half of a 1280 dp screen: half of 1920 × 1080 is 768 dp at 125% and 640 dp at 150%, of 1366 × 768 it is 683 dp.
+ */
+internal const val MIN_WINDOW_WIDTH = 640
+internal const val MIN_WINDOW_HEIGHT = 500
+
+/** The size Prism opens at, in dp. */
+internal const val OPENING_WIDTH = 1200
+internal const val OPENING_HEIGHT = 760
+
+/** The opening size on [screen]: 1200 × 760 dp, or the screen's work area if that is smaller (1366 × 768 at 125% has 1093 × 614 dp). */
+internal fun openingSize(screen: Screen?): Dimension {
+    val work = screen?.let { workArea(it) } ?: return Dimension(OPENING_WIDTH, OPENING_HEIGHT)
+    return Dimension(minOf(OPENING_WIDTH, work.width.coerceAtLeast(1)), minOf(OPENING_HEIGHT, work.height.coerceAtLeast(1)))
+}
 
 /**
- * The smallest size of the main window on [screen]: 900 × 600 dp, and never larger than the screen's work area (a small
+ * The screens, asked of Windows once and kept: [screens] is not cheap and the window asks about them on every move and resize.
+ * They are asked again at the start of a drag ([refresh]) and when the window is found on another screen or one whose size or
+ * scaling changed ([seen]), which is what a plugged-in or changed display looks like from the window.
+ */
+internal class ScreenWatch(private val ask: () -> List<Screen> = ::screens) {
+    private var known: List<Screen>? = null
+    private var where: Any? = null
+
+    /** How many times Windows was asked (for the tests). */
+    var asked = 0
+        private set
+
+    fun current(): List<Screen> = known ?: refresh()
+
+    fun refresh(): List<Screen> = ask().also { known = it; asked++ }
+
+    /** The window is on [place] now (its screen, size and scaling as one value): asked again only if that is not where it was. */
+    fun seen(place: Any?) {
+        if (place != where) { where = place; if (known != null) refresh() }
+    }
+}
+
+/** Where [window] is, for [ScreenWatch.seen]: its screen's id, bounds and scaling. */
+internal fun placeOf(window: Window): Any? = runCatching {
+    val c = window.graphicsConfiguration
+    listOf(c.device.iDstring, c.bounds, c.defaultTransform.scaleX)
+}.getOrNull()
+
+/**
+ * The smallest size of the main window on [screen]: 640 × 500 dp, and never larger than the screen's work area (a small
  * screen's own size is then the least it can be). With no screen known, the plain 900 × 600.
  */
 internal fun minimumWindowSize(screen: Screen?): Dimension {
@@ -195,7 +238,7 @@ internal fun Modifier.titleBarDrag(window: Window, maximizer: WindowMaximizer): 
 
 /** The resize strips, over everything else in the window; none while it's maximized. */
 @Composable
-internal fun ResizeGrips(window: Window, maximized: Boolean) {
+internal fun ResizeGrips(window: Window, maximized: Boolean, watch: ScreenWatch = remember { ScreenWatch() }) {
     if (maximized) return
     BoxWithConstraints(Modifier.fillMaxSize()) {
         gripZones(maxWidth.value.toInt(), maxHeight.value.toInt()).forEach { (grip, at) ->
@@ -206,12 +249,14 @@ internal fun ResizeGrips(window: Window, maximized: Boolean) {
                     .pointerInput(window, grip) {
                         var start: Rectangle? = null
                         var from: Point? = null
-                        detectDragGestures(onDragStart = { start = window.bounds; from = pointer() }) { change, _ ->
+                        var least = Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+                        // The screens are asked once as the drag starts, not at every move of it.
+                        detectDragGestures(onDragStart = { start = window.bounds; from = pointer(); least = minimumWindowSize(window.bounds, watch.refresh()) }) { change, _ ->
                             change.consume()
                             val s = start ?: return@detectDragGestures
                             val f = from ?: return@detectDragGestures
                             val now = pointer() ?: return@detectDragGestures
-                            window.bounds = resized(s, grip, now.x - f.x, now.y - f.y, minimumWindowSize(s, screens()))
+                            window.bounds = resized(s, grip, now.x - f.x, now.y - f.y, least)
                             window.validate()
                         }
                     },

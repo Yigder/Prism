@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -312,10 +313,14 @@ fun FullPlayerView(
         else if (flight.value < 1f) flight.animateTo(1f, tween(COVER_FLIGHT_MS, easing = FastOutSlowInEasing))
     }
 
+    // Narrow window (see TWO_OF_THREE_WIDTH): the side panel and the lyrics share one place; this says the panel has it.
+    var panelOpen by remember { mutableStateOf(false) }
+    var twoNow by remember { mutableStateOf(false) }
     val seekBy: (Long) -> Unit = { d -> onSeek((positionNow() + d).coerceIn(0, state.durationMs.coerceAtLeast(0))) }
     val gestureActions = PlayerGestureActions(
         next = onNext, previous = onPrevious, seekBy = seekBy, togglePlay = onTogglePlay, like = { if (away?.player?.canLike != false) onToggleLike() },
-        queue = { onSelectTab(FullPlayerTab.UP_NEXT) }, lyrics = { lyricsOpen = !lyricsOpen },
+        queue = { if (twoNow) panelOpen = true; onSelectTab(FullPlayerTab.UP_NEXT) },
+        lyrics = { if (panelOpen && twoNow) { panelOpen = false; lyricsOpen = true } else lyricsOpen = !lyricsOpen },
         fullBleed = { if (PlayerLookBleed.shows(settings.player.layout)) prefs?.setFullBleedArtwork(!settings.fullBleedArtwork) },
         immersive = { if (away == null) prefs?.setImmersivePlayer(!settings.immersivePlayer) },
         menu = { if (away == null) menuOpen = true },
@@ -350,6 +355,17 @@ fun FullPlayerView(
     BoxWithConstraints(modifier = modifier.fillMaxSize().focusRequester(keys).focusable().testTag("full_player_view")) {
         // A window under 1000 dp wide (900 is the least): a narrower column and side panel, so the lyrics keep room between them.
         val narrow = maxWidth < NARROW_PLAYER_WIDTH
+        // Under 844 dp the column, the lyrics (about 200 dp) and the side panel don't fit side by side: two of the three show.
+        // The side panel, once opened, takes the lyrics' place; closing it brings them back. Neither choice is saved: this is
+        // only what the window has room for.
+        val twoOfThree = maxWidth < TWO_OF_THREE_WIDTH
+        // Only a narrow window uses it; widening the window lets it go (the saved choices were never touched).
+        SideEffect { twoNow = twoOfThree }
+        val panelTakesLyrics = twoOfThree && panelOpen
+        val lyricsShown = lyricsOpen && !panelTakesLyrics
+        val showPanel = !twoOfThree || panelTakesLyrics
+        val toggleLyrics: () -> Unit = { if (panelTakesLyrics) { panelOpen = false; lyricsOpen = true } else lyricsOpen = !lyricsOpen }
+        val openQueue: () -> Unit = { if (twoOfThree) { panelOpen = !panelTakesLyrics || activeTab != FullPlayerTab.UP_NEXT }; onSelectTab(FullPlayerTab.UP_NEXT) }
         if (settings.immersivePlayer && away == null) {
             FullWindowView(
                 state, runs, lyrics, lyricsLoader, onPrevious, onTogglePlay, onNext, seekBy,
@@ -362,22 +378,22 @@ fun FullPlayerView(
             PlayerBackground(song?.let { desktop.data.extras.OwnCovers.artOf(it) })
             if (canvasFull && canvasArt != null) desktop.canvas.CanvasLoop(
                 canvasArt, state.playing, Modifier.fillMaxSize(), desktop.canvas.CanvasPlace.WINDOW,
-                panelX = if (lyricsOpen) 0f else 0.5f, brightness = settings.behavior.canvas.brightness,
+                panelX = if (lyricsShown) 0f else 0.5f, brightness = settings.behavior.canvas.brightness,
             )
             if (viz != null && vizStyle == VisualizerStyle.GLOW) VisualizerGlow(viz, vizColor, Modifier.fillMaxSize())
         }
         if (viz != null && vizStyle == VisualizerStyle.BARS) VisualizerBars(
             viz, vizBrush,
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = sidePanelWidth(narrow) + 12.dp).testTag("full_player_viz_bars"),
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = (if (twoOfThree) 0.dp else sidePanelWidth(narrow)) + 12.dp).testTag("full_player_viz_bars"),
         )
 
         val layout = settings.player.layout
         val bleed = settings.fullBleedArtwork && PlayerLookBleed.shows(layout) && settings.shows(PlayerPart.COVER)
         val roomy = bleed && settings.view.bleedRoomy
         val columnWidth = PlayerLook.narrowColumn(
-            if (bleed) maxOf(480.dp, PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen)) else PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen), narrow,
+            if (bleed) maxOf(480.dp, PlayerLook.columnWidth(layout, settings.coverSize, lyricsShown)) else PlayerLook.columnWidth(layout, settings.coverSize, lyricsShown), narrow,
         )
-        val coverSide = PlayerLook.coverSide(layout, settings.coverSize, lyricsOpen).let { if (narrow) minOf(it, columnWidth - 80.dp) else it }
+        val coverSide = PlayerLook.coverSide(layout, settings.coverSize, lyricsShown).let { if (narrow) minOf(it, columnWidth - 80.dp) else it }
         val everywhere = settings.behavior.gesturesEverywhere
 
         // While the lyrics are open, "Hide after a moment" fades the controls when the mouse rests (they stay where they are).
@@ -386,7 +402,7 @@ fun FullPlayerView(
         // Over a full-window canvas the controls fade the same way, unless Canvas's "Keep the controls" is on.
         // (Minimized counts as before it: the controls are as they were when it's back.)
         val autoHide = (if (away == null) state.playing else runs) &&
-            ((lyricsOpen && settings.view.panelPlayer == PanelPlayer.AUTO_HIDE) || (canvasFull && !settings.behavior.canvas.keepControls))
+            ((lyricsShown && settings.view.panelPlayer == PanelPlayer.AUTO_HIDE) || (canvasFull && !settings.behavior.canvas.keepControls))
         LaunchedEffect(moves, autoHide) {
             controlsAway = false
             if (autoHide) { delay(PANEL_CONTROLS_HIDE_MS); controlsAway = true }
@@ -403,7 +419,7 @@ fun FullPlayerView(
         }
         Row(Modifier.fillMaxSize().onPointerEvent(PointerEventType.Move) { moves++ }) {
             // Lyrics closed: the player sits in the middle of the room they leave.
-            if (!lyricsOpen) Spacer(Modifier.weight(1f))
+            if (!lyricsShown && !panelTakesLyrics) Spacer(Modifier.weight(1f))
             // Left column: the cover, the title and the deck under it.
             Box(
                 Modifier.width(columnWidth).fillMaxHeight().testTag("full_player_column")
@@ -411,7 +427,7 @@ fun FullPlayerView(
             ) {
                 if (bleed) BleedCover(song, settings.view.bleedFit, roomy, flight.value, Modifier.matchParentSize())
                 val coverShown = settings.shows(PlayerPart.COVER) && !bleed && layout != PlayerLayout.MINIMAL
-                val smallCoverBeside = layout == PlayerLayout.LYRICS && lyricsOpen
+                val smallCoverBeside = layout == PlayerLayout.LYRICS && lyricsShown
                 val wide = columnWidth - 76.dp
                 // The record and the tape turn with the song; the cover eases back only when it's paused.
                 // (Minimized, they stop where they are by themselves and turn on from there.)
@@ -463,22 +479,22 @@ fun FullPlayerView(
                     }
                     if (menuOpen) Box {
                         PlayerMenu(menuOpen, { menuOpen = false }, settings, PlayerMenuActions(menuActions(
-                            settings, song, onAddToPlaylist, onStartRadio, onOpenAlbum, onOpenArtist, { lyricsOpen = true }, { onSelectTab(FullPlayerTab.UP_NEXT) },
+                            settings, song, onAddToPlaylist, onStartRadio, onOpenAlbum, onOpenArtist, { panelOpen = false; lyricsOpen = true }, openQueue,
                             onPrevious, onNext, prefs, onSleep = if (sleep != null) ({ sleepOpen = true }) else null,
                             onExtra = if (extras != null) ({ extraOpen = it }) else null, onBestPart = if (extras != null) ({ bestPartOpen = true }) else null,
                             onSing = onSing,
                         ) + lyricToolActions(lyricTools, tools, song, lyrics, state.durationMs) + desktop.canvas.canvasMenuActions(canvasHub, song, canvasArt, settings)), onAmbient = onOpenAmbient)
                     }
                     Spacer(Modifier.height(if (roomy) 8.dp else 16.dp))
-                    if (!PlayerLook.controlsHidden(settings, lyricsOpen)) Column(
+                    if (!PlayerLook.controlsHidden(settings, lyricsShown)) Column(
                         Modifier.width(wide).graphicsLayer { alpha = deckAlpha * flight.value }.testTag("full_player_deck"),
                     ) {
                         Deck(
-                            settings, state, song, lyrics, lyricsOpen, liked, activeTab, small = PlayerLook.smallDeck(settings, lyricsOpen) || roomy,
+                            settings, state, song, lyrics, lyricsShown, liked, activeTab, small = PlayerLook.smallDeck(settings, lyricsShown) || roomy,
                             bestMs = bestMs, positionNow = positionNow, onSeek = onSeek, seekBy = seekBy, prefs = prefs,
                             onPrevious = onPrevious, onTogglePlay = onTogglePlay, onNext = onNext, onToggleShuffle = onToggleShuffle,
-                            onCycleRepeat = onCycleRepeat, onVolumeChange = onVolumeChange, onToggleLyrics = { lyricsOpen = !lyricsOpen },
-                            onQueue = { onSelectTab(FullPlayerTab.UP_NEXT) }, onToggleLike = onToggleLike, onAddToPlaylist = onAddToPlaylist,
+                            onCycleRepeat = onCycleRepeat, onVolumeChange = onVolumeChange, onToggleLyrics = toggleLyrics,
+                            onQueue = openQueue, queueOn = showPanel && activeTab == FullPlayerTab.UP_NEXT, onToggleLike = onToggleLike, onAddToPlaylist = onAddToPlaylist,
                             onStartRadio = onStartRadio,
                             onShare = if (tools != null) ({ lyricTools.shareOpen = true }) else null,
                             onSing = onSing, singOn = singOn, runs = runs, away = away?.player, awayAt = awayAt,
@@ -490,7 +506,7 @@ fun FullPlayerView(
                 if (coverShown && !smallCoverBeside) {
                     // A big cover gives way to the height there is, so the title and the deck are always whole.
                     FitCoverColumn(
-                        key = Triple(settings, lyricsOpen, videoInCover),
+                        key = Triple(settings, lyricsShown, videoInCover),
                         natural = if (videoInCover) wide * 9f / 16f else coverSide, naturalWidth = if (videoInCover) wide else coverSide,
                         modifier = padding, above = albumLabel, cover = bigCover, below = underCover,
                     )
@@ -504,7 +520,7 @@ fun FullPlayerView(
             }
 
             // Center column: the lyrics, drawn by the phone's renderer (closed: the room goes to the cover and the deck).
-            if (lyricsOpen) Box(Modifier.weight(1f).fillMaxHeight()) {
+            if (lyricsShown) Box(Modifier.weight(1f).fillMaxHeight().testTag("full_player_lyrics")) {
                 FullPlayerLyricsPane(
                     song = song, playing = runs, lyricsLoader = lyricsLoader, loaded = lyrics,
                     modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 52.dp, end = 24.dp, bottom = 24.dp).graphicsLayer { alpha = flight.value },
@@ -513,12 +529,13 @@ fun FullPlayerView(
                 if (onSing != null && settings.lyrics.singButton && com.prism.music.data.prefs.PlayerButton.SING !in PlayerLook.buttons(settings)) {
                     desktop.sing.SingLyricsButton(singOn, onSing, Modifier.align(Alignment.BottomEnd).padding(end = 28.dp, bottom = 28.dp).graphicsLayer { alpha = flight.value })
                 }
-            } else Spacer(Modifier.weight(1f))
+            } else if (!panelTakesLyrics) Spacer(Modifier.weight(1f))
 
             // Right column: Up next / Related / About.
-            CompositionLocalProvider(LocalHazeState provides haze) {
+            if (showPanel) CompositionLocalProvider(LocalHazeState provides haze) {
                 GlassSurface(
-                    modifier = Modifier.width(sidePanelWidth(narrow)).fillMaxHeight().padding(top = 44.dp, end = 12.dp, bottom = 12.dp)
+                    modifier = (if (panelTakesLyrics) Modifier.weight(1f).padding(start = 8.dp) else Modifier.width(sidePanelWidth(narrow)))
+                        .fillMaxHeight().padding(top = 44.dp, end = 12.dp, bottom = 12.dp)
                         .graphicsLayer { alpha = flight.value }.testTag("full_player_panel"),
                     shape = shapes.card, onMedia = true, elevation = 8.dp,
                 ) {
@@ -526,7 +543,8 @@ fun FullPlayerView(
                     desktop.ui.player.OnDarkPlayer {
                     if (away != null) AwayComing(away.player)
                     else Column(Modifier.fillMaxSize().background(colors.fullPlayerPanelBg).padding(16.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
                             FullPlayerTab.entries.filter { it != FullPlayerTab.RELATED || relatedLoader != null }.forEach { tab ->
                                 val selected = activeTab == tab
                                 // Each name on one line; if the panel is too narrow for them they share it, never wrapping a letter at a time.
@@ -541,6 +559,14 @@ fun FullPlayerView(
                                         maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                                     )
                                 }
+                            }
+                        }
+                            // In a narrow window the panel stands where the lyrics were: this gives the place back.
+                            if (panelTakesLyrics) {
+                                Box(
+                                    Modifier.size(28.dp).clip(shapes.pill).clickable { panelOpen = false }.testTag("full_player_panel_close"),
+                                    contentAlignment = Alignment.Center,
+                                ) { Icon(PrismIcons.Close, tr(R.string.close), tint = colors.fullPlayerOnBg, modifier = Modifier.size(16.dp)) }
                             }
                         }
                         Spacer(Modifier.height(14.dp))
@@ -690,6 +716,8 @@ private fun Deck(
     onPrevious: () -> Unit, onTogglePlay: () -> Unit, onNext: () -> Unit, onToggleShuffle: () -> Unit, onCycleRepeat: () -> Unit,
     onVolumeChange: (Float) -> Unit, onToggleLyrics: () -> Unit, onQueue: () -> Unit, onToggleLike: () -> Unit,
     onAddToPlaylist: (() -> Unit)?, onStartRadio: (() -> Unit)?,
+    /** The Queue button reads "on" while the Up next panel is showing. */
+    queueOn: Boolean = tab == FullPlayerTab.UP_NEXT,
     /** The Share button: the song's share card (null: its link is copied). */
     onShare: (() -> Unit)? = null,
     onSing: (() -> Unit)? = null,
@@ -721,7 +749,7 @@ private fun Deck(
             DeckPart.BUTTONS -> ButtonRow(
                 buttons, s.view.buttonsPill,
                 ButtonRowState(
-                    lyricsOpen, tab == FullPlayerTab.UP_NEXT, liked, onToggleLyrics, onQueue, onToggleLike, onAddToPlaylist,
+                    lyricsOpen, queueOn, liked, onToggleLyrics, onQueue, onToggleLike, onAddToPlaylist,
                     onShare = song?.let { sg -> onShare ?: { copyLink(sg, s.shareYoutubeLinks) } }, onRadio = onStartRadio,
                     onSing = onSing, singOn = singOn,
                 ),
@@ -784,6 +812,9 @@ private val SIDE_PANEL_WIDTH = 310.dp
 
 /** Under this width (dp) the full player's column and side panel are narrower. */
 internal val NARROW_PLAYER_WIDTH = 1000.dp
+
+/** Under this width (dp) the column, the lyrics and the side panel can't all sit side by side: the panel takes the lyrics' place. */
+internal val TWO_OF_THREE_WIDTH = 844.dp
 
 /** The side panel's width: 310 dp, 264 in a narrow window. */
 internal fun sidePanelWidth(narrow: Boolean): Dp = if (narrow) 264.dp else SIDE_PANEL_WIDTH

@@ -111,14 +111,55 @@ class WindowFrameTest {
         assertEquals(Rectangle(700, 500, 200, 200), resized(start, Grip.TOP_LEFT, 5000, 5000, small))
     }
 
-    @Test fun theLeastSizeIs900x600OrTheScreensWorkAreaIfThatIsSmaller() {
-        // 1920 × 1080 with a 48 px taskbar (the work area is 1920 × 1032), and a small screen: 1093 × 614 dp and one of 800 × 480.
-        assertEquals(Dimension(900, 600), minimumWindowSize(main))
-        assertEquals(Dimension(900, 566), minimumWindowSize(Screen(Rectangle(0, 0, 1093, 614), Insets(0, 0, 48, 0))))
-        assertEquals(Dimension(800, 480), minimumWindowSize(Screen(Rectangle(0, 0, 800, 480))))
-        assertEquals(Dimension(900, 600), minimumWindowSize(null))
+    @Test fun theLeastSizeIs640x500OrTheScreensWorkAreaIfThatIsSmaller() {
+        // 1920 × 1080 with a 48 px taskbar (the work area is 1920 × 1032), and a small screen: 1093 × 614 dp and one of 560 × 420.
+        assertEquals(Dimension(640, 500), minimumWindowSize(main))
+        assertEquals(Dimension(640, 500), minimumWindowSize(Screen(Rectangle(0, 0, 1093, 614), Insets(0, 0, 48, 0))))
+        assertEquals(Dimension(560, 420), minimumWindowSize(Screen(Rectangle(0, 0, 560, 420))))
+        assertEquals(Dimension(640, 500), minimumWindowSize(null))
         // The screen the window is on: the scaled one beside the first.
-        assertEquals(Dimension(900, 600), minimumWindowSize(Rectangle(2200, 100, 1000, 700), screens))
-        assertEquals(Dimension(900, 600), minimumWindowSize(Rectangle(10, 10, 1000, 700), emptyList()))
+        assertEquals(Dimension(640, 500), minimumWindowSize(Rectangle(2200, 100, 1000, 700), screens))
+        assertEquals(Dimension(640, 500), minimumWindowSize(Rectangle(10, 10, 1000, 700), emptyList()))
+    }
+
+    @Test fun halfAScreenIsNeverUnderTheLeast() {
+        // Snapped to half of the screen (Win + arrow): 1920 px at 125% is 1536 dp, so 768 dp; at 150% 1280 dp, so 640; 1366 px at 100% is 683.
+        for ((screenWidth, half) in listOf(1536 to 768, 1280 to 640, 1366 to 683)) {
+            val screen = Screen(Rectangle(0, 0, screenWidth, 768), Insets(0, 0, 40, 0))
+            val least = minimumWindowSize(screen)
+            assertTrue("$half dp is allowed on a $screenWidth dp screen (the least is ${least.width})", least.width <= half)
+            val snapped = Rectangle(0, 0, half, 728)
+            assertEquals("a snapped half is not made bigger", snapped, resized(snapped, Grip.RIGHT, 0, 0, least))
+        }
+        // And it can't be pulled under 640 × 500.
+        assertEquals(Rectangle(100, 100, 640, 500), resized(Rectangle(100, 100, 800, 600), Grip.BOTTOM_RIGHT, -5000, -5000, minimumWindowSize(main)))
+    }
+
+    @Test fun theOpeningSizeFitsTheScreenItOpensOn() {
+        // The usual: 1200 × 760. A 1366 × 768 screen at 125% (1093 × 614 dp, a 40 px taskbar leaves less): clamped to its work area.
+        assertEquals(Dimension(1200, 760), openingSize(main))
+        assertEquals(Dimension(1093, 574), openingSize(Screen(Rectangle(0, 0, 1093, 614), Insets(0, 0, 40, 0))))
+        assertEquals(Dimension(1093, 614), openingSize(Screen(Rectangle(0, 0, 1093, 614))))
+        assertEquals(Dimension(1200, 760), openingSize(null))
+        // Never under the least, either (a tiny screen still gets the least that fits it).
+        assertEquals(Dimension(560, 420), openingSize(Screen(Rectangle(0, 0, 560, 420))))
+    }
+
+    @Test fun screensAreOnlyAskedAgainWhenTheWindowMovedToAnother() {
+        var asked = 0
+        val watch = ScreenWatch { asked++; screens }
+        assertEquals(screens, watch.current())
+        assertEquals(1, asked)
+        // Moving and resizing events on the same screen: no new question.
+        repeat(50) { watch.seen(listOf("A", Rectangle(0, 0, 800, 600), 1.0)) }
+        assertEquals("the first place is the one asked for", 2, asked)
+        repeat(50) { watch.seen(listOf("A", Rectangle(0, 0, 800, 600), 1.0)) }
+        assertEquals(2, asked)
+        // Another screen or another scale: asked once more. A drag's start always asks.
+        watch.seen(listOf("B", Rectangle(0, 0, 800, 600), 1.0)); assertEquals(3, asked)
+        watch.seen(listOf("B", Rectangle(0, 0, 800, 600), 1.25)); assertEquals(4, asked)
+        watch.refresh(); assertEquals(5, asked)
+        repeat(20) { watch.current() }
+        assertEquals(5, asked)
     }
 }

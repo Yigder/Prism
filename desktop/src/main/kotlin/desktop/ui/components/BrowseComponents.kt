@@ -39,7 +39,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -462,6 +469,18 @@ fun MoodTile(
     }
 }
 
+private val numberWidths = HashMap<List<Any>, Dp>()
+
+/** The width of [digits] digits in [style]: measured once for each style, size and scaling, then kept. */
+internal fun trackNumberWidth(
+    digits: Int, style: TextStyle, density: Density, resolver: FontFamily.Resolver, direction: LayoutDirection,
+): Dp = synchronized(numberWidths) {
+    if (numberWidths.size > 48) numberWidths.clear()
+    numberWidths.getOrPut(listOf(digits, style, density, resolver)) {
+        with(density) { TextMeasurer(resolver, density, direction).measure("0".repeat(digits), style).size.width.toDp() }
+    }
+}
+
 /** The digits the row numbers of a list need: the longest number in it ([listSize] rows), or this row's own when the size isn't known. */
 internal fun trackNumberDigits(index: Int, listSize: Int): Int = maxOf(index + 1, listSize).toString().length
 
@@ -520,13 +539,12 @@ fun TrackRow(
     ) {
         if (showIndex) {
             val numberStyle = MaterialTheme.typography.labelMedium
-            val measurer = rememberTextMeasurer()
-            val density = LocalDensity.current
             val digits = trackNumberDigits(index, listSize)
-            // 24 dp holds two digits (lists under 100 are as they were); more digits widen the column, on one line.
-            val numberWidth = remember(digits, numberStyle, density) {
-                with(density) { measurer.measure("0".repeat(digits), numberStyle).size.width.toDp() }
-            }
+            // 24 dp holds two digits (lists under 100 are as they were, and nothing is measured); more digits widen the column,
+            // on one line, by a width worked out once for all the rows of that many digits.
+            val numberWidth = if (digits <= 2) 24.dp else trackNumberWidth(
+                digits, numberStyle, LocalDensity.current, LocalFontFamilyResolver.current, LocalLayoutDirection.current,
+            )
             Text(
                 text = "${index + 1}",
                 style = numberStyle,

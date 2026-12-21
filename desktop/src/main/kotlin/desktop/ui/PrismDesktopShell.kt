@@ -332,6 +332,8 @@ fun PrismDesktopShell(
     val accountPull = remember { desktop.data.AccountPull() }
     var pullTick by remember { mutableIntStateOf(0) }
     val windowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    // The window's width in dp (0 until it is known): a narrow window gets the sidebar as its icon rail.
+    val windowWidthDp = with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() }
     LaunchedEffect(windowFocused, signedIn) { if (signedIn && windowFocused && accountPull.onFocus()) pullTick++ }
     LaunchedEffect(signedIn) {
         while (signedIn) { delay(60_000); if (accountPull.onTimer()) pullTick++ }
@@ -620,6 +622,7 @@ fun PrismDesktopShell(
                     },
                     playlists = sidebarPlaylists,
                     accountName = account?.let { it.name.ifBlank { SignInStrings.SIGNED_IN } },
+                    forceRail = desktop.ui.chrome.sidebarForcedRail(windowWidthDp),
                 )
 
                 Box(Modifier.weight(1f).fillMaxHeight().joinedPageCorner()) {

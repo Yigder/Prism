@@ -119,21 +119,24 @@ class WindowPagesShotsTest {
         }
     }
 
-    @Test fun picturesAt900x600() {
-        shot("home", Route.Home)
-        shot("library", Route.Library)
-        shot("playlist", Route.PlaylistPage("pl1", "A long made-up playlist"), scrollNotches = 14)
-        // Far down the list: the rows numbered 3 digits (the row numbers stood on two lines before 1.9.1).
-        shot("playlist-400", Route.PlaylistPage("pl1", "A long made-up playlist"), scrollNotches = 1_700)
-        shot("artist", Route.Artist("ar1", "Made-up Artist"), scrollNotches = 8)
-        shot("search", Route.Search("made"))
-        shot("settings", Route.Settings())
-        shot("settings-player", Route.Settings("player"))
-        shot("player-lyrics", fullPlayer = true, lyricsOpen = true)
-        shot("player-no-lyrics", fullPlayer = true, lyricsOpen = false)
-        // The window a 1366 × 768 screen at 125% maximizes to, and the one Prism opens as, with the light theme too.
-        shot("player-1093x614-lyrics", fullPlayer = true, lyricsOpen = true, w = 1093, h = 614)
-        shot("player-1093x614-no-lyrics", fullPlayer = true, lyricsOpen = false, w = 1093, h = 614)
+    /** The pages and the full player at each size a window can be, for a person to look at (640 × 520 is just over the least). */
+    @Test fun picturesAtEachSize() {
+        for ((w, h) in listOf(640 to 520, 768 to 600, 900 to 600, 1093 to 614)) {
+            val n = "${w}x$h"
+            shot("$n-home", Route.Home, w = w, h = h)
+            shot("$n-library", Route.Library, w = w, h = h)
+            shot("$n-playlist", Route.PlaylistPage("pl1", "A long made-up playlist"), scrollNotches = 14, w = w, h = h)
+            if (w == 900) {
+                // Far down the list: the rows numbered 3 digits (the row numbers stood on two lines before 1.9.1).
+                shot("$n-playlist-400", Route.PlaylistPage("pl1", "A long made-up playlist"), scrollNotches = 1_700, w = w, h = h)
+                shot("$n-artist", Route.Artist("ar1", "Made-up Artist"), scrollNotches = 8, w = w, h = h)
+            }
+            shot("$n-search", Route.Search("made"), w = w, h = h)
+            shot("$n-settings", Route.Settings(), w = w, h = h)
+            shot("$n-settings-player", Route.Settings("player"), w = w, h = h)
+            shot("$n-player-lyrics", fullPlayer = true, lyricsOpen = true, w = w, h = h)
+            shot("$n-player-no-lyrics", fullPlayer = true, lyricsOpen = false, w = w, h = h)
+        }
         shot("player-1200x760", fullPlayer = true, lyricsOpen = true, w = 1200, h = 760)
         shot("player-light-1200x760", fullPlayer = true, lyricsOpen = true, w = 1200, h = 760, light = true)
         shot("player-light-900x600", fullPlayer = true, lyricsOpen = true, light = true)
