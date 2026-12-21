@@ -43,7 +43,12 @@ class RoundFiveFaultsTest {
         try {
             val until = System.nanoTime() + 20_000_000_000L
             while (!downloads.manager.downloadsPaused) { check(System.nanoTime() < until) { "never held" }; looper.idle(); Thread.sleep(5) }
+            // (Everything that holds or lets go at the start has had its turn.)
+            repeat(20) { looper.idle(); Thread.sleep(5) }
+            // As in a Prism just opened: Media3 keeps what it knows of the manager for as long as the process lives.
+            (androidx.media3.exoplayer.offline.DownloadService::class.java.getDeclaredField("downloadManagerHelpers").apply { isAccessible = true }.get(null) as MutableMap<*, *>).clear()
             service.create()
+            assertTrue("held again before anything else runs", downloads.manager.downloadsPaused)
             looper.idle()
             assertTrue("still held", downloads.manager.downloadsPaused)
             c.network.setOfflineMode(false)

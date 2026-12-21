@@ -563,7 +563,7 @@ class MetaRepository(
     fun startRefining(scope: kotlinx.coroutines.CoroutineScope) {
         scope.launch(Dispatchers.IO) {
             for ((name, mine) in refineQueue) {
-                metered.first { !it }
+                if (dao.genre(itunesSongsKey(name)) == null) metered.first { !it }
                 val songs = runCatching { itunesArtistSongs(name) }.getOrNull()
                 queued.remove(key(name))
                 if (songs == null) { delay(30_000); continue } // offline or resting: it's asked again when next needed
