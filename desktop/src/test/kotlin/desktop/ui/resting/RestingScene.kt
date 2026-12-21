@@ -3,6 +3,9 @@ package desktop.ui.resting
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.graphics.PixelMap
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -58,5 +61,7 @@ internal class RestingScene(width: Int = 1200, height: Int = 760, content: @Comp
         n.config.getOrNull(SemanticsProperties.Text)?.any { it.text == text } == true || n.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == text } == true
     }
     fun click(tag: String) { checkNotNull(tagged(tag)?.config?.getOrNull(SemanticsActions.OnClick)?.action) { "nothing to click at $tag" }.invoke() }
+    /** The scene as it's drawn now (counted nowhere). */
+    fun picture(): PixelMap = scene.render(now * 1_000_000L).use { it.toComposeImageBitmap().toPixelMap() }
     override fun close() = scene.close()
 }

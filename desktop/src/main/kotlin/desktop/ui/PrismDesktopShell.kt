@@ -175,7 +175,7 @@ fun PrismDesktopShell(
     /** What the paired phone plays (desktop.ui.live); null with the switch off. */
     live: LiveScreens? = null,
 ) {
-    // Everything here but the playhead; the player bar and the full player, which draw it, take [ticking] by themselves.
+    // Everything here but the playhead; the player bar, the full player and the Ambient screen, which draw it, take [ticking] by themselves.
     val playerState by player.steadyState()
     val ticking = player.seenState()
     val sleepActions = remember(player) { desktop.ui.player.SleepTimerActions.of(player) }
@@ -477,13 +477,13 @@ fun PrismDesktopShell(
             },
     ) {
         if (ambientOpen) {
-            desktop.ui.player.AmbientScreen(
-                state = playerState,
+            WithPlayhead(ticking) { now -> desktop.ui.player.AmbientScreen(
+                state = now,
                 lyricsLoader = lyricsLoader,
                 positionNow = { player.positionNow() },
                 onExit = { ambientOpen = false },
                 modifier = Modifier.fillMaxSize(),
-            )
+            ) }
             return@Column
         }
         titleBarWrapper {

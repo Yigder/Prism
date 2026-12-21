@@ -318,6 +318,28 @@ internal class RestingWindowTest {
         } finally { ScreenAwake.call = before }
     }
 
+    /** Its hairline goes on with the song in the window itself, where the pages around it are not told the playhead. */
+    @Test fun theAmbientScreensHairlineGoesOnInTheWindow() {
+        player = song()
+        shell(lyrics = Lyrics(LyricsSource.LYRICSPLUS, synced = false, lines = emptyList()))
+        scene.click("player_bar_lyrics"); scene.run(1_500, realMs = 2, each = ::tick)
+        scene.click("full_player_menu"); scene.run(500, each = ::tick)
+        scene.click("player_menu_ambient")
+        scene.run(2_000, realMs = 2, each = ::tick)
+        assertNotNull("the Ambient screen is up", scene.tagged("ambient_progress"))
+        // How far the bright part of the bottom line reaches, across a window 1200 wide and a song of 200 seconds.
+        fun reach(): Int { val p = scene.picture(); return (0 until p.width).last { x -> p[x, p.height - 1].let { maxOf(it.red, it.green, it.blue) } > 0.3f } }
+        fun right() = (player.state.value.positionMs * 6 / 1_000).toInt()
+        assertEquals("where the song is", right().toFloat(), reach().toFloat(), 4f)
+        scene.run(20_000, each = ::tick)
+        assertEquals("and twenty seconds on", right().toFloat(), reach().toFloat(), 4f)
+        minimize(::tick)
+        assertEquals(0, scene.framesIn(5_000, each = ::tick))
+        hidden = false
+        scene.run(48)
+        assertEquals("right at once when it's back", right().toFloat(), reach().toFloat(), 4f)
+    }
+
     @Test fun theLineUnderAVideo() {
         player = song()
         var places = 0
