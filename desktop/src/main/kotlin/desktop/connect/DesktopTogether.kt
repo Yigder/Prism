@@ -49,6 +49,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.first
 
 /** Where this computer is in a Listen Together session (the phone's TogetherState). */
 sealed interface TogetherState {
@@ -495,6 +497,9 @@ class DesktopTogether(
     /** A party link that was pasted or opened, to be answered (its plan is null when it can't be read). */
     val opened = MutableStateFlow<PartyLink.Found?>(null)
 
+    /** [text] was pasted, or handed to Prism: the party in it is asked about (anything else, as one that can't be read). */
+    fun open(text: String) { opened.value = PartyLink.findIn(text, partyNow()) ?: PartyLink.Found(null) }
+
     /** The time parties go by. */
     fun partyNow(): Long = partyClock()
     private val kept = keptIn?.let { PartyByLink.Kept(it) }
@@ -505,6 +510,9 @@ class DesktopTogether(
      */
     @Volatile private var partyKey = 0L
     val holdsQueue: Boolean get() = partyKey > 0 && player.state.value.queueKey <= partyKey
+
+    /** The last party by link giving the queue back: a new one waits for that. */
+    @Volatile private var ending: Job? = null
 
     private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
         val party = PartyByLink(plan, scope, steer, ::partyNow, nowNs, playerHere, leads, songDetails, left, this)
@@ -519,15 +527,20 @@ class DesktopTogether(
             if (!holdsQueue) own = player.keep()
             partyKey = maxOf(partyKey, player.state.value.queueKey) + 1
         }
-        override fun loaded() {}
+        override val holds get() = holdsQueue
         override fun over() { if (release(this)) { end(); _events.tryEmit(tr(R.string.party_link_over)) } }
 
         /** Its place is given up: the listener's own queue comes back, paused, unless they have put on something else since. */
         fun end() {
             kept?.clear()
-            if (!holdsQueue) return
-            player.pause()
-            own?.let { player.putBack(it, partyKey) } ?: run { partyKey = 0 }
+            // (In its turn: what the party was still doing is done, or never is.)
+            ending = scope.launch(steer) {
+                if (!holdsQueue) return@launch
+                val was = partyKey
+                player.putBack(own, was)
+                // (Carried out on the player's own thread: a party joined next keeps what is there then.)
+                withTimeoutOrNull(10_000) { player.state.first { it.queueKey > was } }
+            }
         }
     }
 
@@ -540,7 +553,7 @@ class DesktopTogether(
         val l = Linked(plan, left = false)
         if (!take(l, TogetherState.ByLink(plan, PlanPace.WAITING, 0, emptyList(), along = false))) return
         kept?.keep(plan)
-        l.party.start()
+        scope.launch { ending?.join(); if (holds(l)) l.party.start() }
     }
 
     private val linked: PartyByLink? get() = synchronized(guard) { session as? Linked }?.party

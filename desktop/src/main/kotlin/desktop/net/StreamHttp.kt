@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
  */
 class StreamHttp {
     /** The time for a party by link, from the dates of YouTube's answers (nothing is asked for it). */
-    val networkTime = com.prism.music.playback.together.NetworkTime(System::currentTimeMillis) { System.nanoTime() / 1_000_000 }
+    val networkTime = com.prism.music.playback.together.NetworkTime(System::currentTimeMillis, { System.nanoTime() / 1_000_000 }, sleeps = true)
 
     val http: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)

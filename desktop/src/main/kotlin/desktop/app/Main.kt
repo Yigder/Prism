@@ -355,6 +355,11 @@ fun main(args: Array<String>) {
                     if (saved != null && player.state.value.queue.isEmpty()) player.restore(saved.copy(volume = volume ?: saved.volume))
                 }
                 queueStore.watch(player, this)
+                // The party by link Prism was at when it was closed, once the queue above is really there (it is kept from then on).
+                withContext(Dispatchers.IO) {
+                    runCatching { (player as? desktop.player.DesktopPlayer)?.callOnPlayer {} }
+                    connectRef.get()?.together?.resumeParty()
+                }
             }
             LaunchedEffect(player, offline) { offline.watch(player, this) }
             // desktop/sing (B44, B45): Sing on the player's decks, and song recognition by the search box (the microphone

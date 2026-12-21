@@ -47,8 +47,8 @@ class PartyByLink(
         fun changed(v: View)
         /** The party's songs are about to take the queue's place. */
         fun loading()
-        /** They have been asked for. */
-        fun loaded()
+        /** What is lined up is still what was last loaded here (the listener may have put on something else, from anywhere). */
+        val holds: Boolean
         fun over()
     }
 
@@ -92,6 +92,7 @@ class PartyByLink(
 
     private suspend fun run() {
         var stops = false
+        var loaded = false
         var asked = 0L
         side.changed(view)
         while (life.isActive) {
@@ -107,6 +108,7 @@ class PartyByLink(
             // A voice speaks over the music here and it plays on by itself after: nothing is asked of it meanwhile.
             if (player.held) { delay(500); continue }
             val r = player.read()
+            if (loaded && !side.holds) { loaded = false; guest.away() }
             val act = guest.read(wall, now(), r, player.rough)
             if (guest.pace == PlanPace.OVER) {
                 say(PlanPace.OVER)
@@ -125,34 +127,31 @@ class PartyByLink(
                     player.speed(1.0)
                     // (As they are, as for a session's guest: everyone hears the same.)
                     player.load(songs.drop(guest.index), act.positionMs, act.play)
-                    side.loaded()
+                    loaded = true
                 }
                 is PartyGuest.Act.Go -> player.go(act.positionMs)
                 is PartyGuest.Act.Next -> player.next(act.positionMs)
+                is PartyGuest.Act.Hold -> player.hold(act.positionMs)
                 else -> {}
             }
             withTimeoutOrNull(guest.nextMs(wall)) { wake.receive() }
         }
     }
 
-    /** What outlasts Prism being closed: the party, and (on the phone) the queue the listener had. */
+    /** What outlasts Prism being closed: the party. (The queue the listener had is the saved one meanwhile.) */
     class Kept(private val dir: File) {
         private val party = File(dir, "party-link.txt")
-        private val queue = File(dir, "party-link-queue.json")
 
         @Synchronized fun party(nowMs: Long): PartyPlan? = runCatching { party.readText() }.getOrNull()?.let { PartyLink.read(it, nowMs) }
-        @Synchronized fun queue(): String? = runCatching { queue.readText() }.getOrNull()?.takeIf { it.isNotBlank() }
-        @Synchronized fun keep(plan: PartyPlan) { queue.delete(); PartyLink.pack(plan)?.let { write(party, it) } }
-        /** (Only while the party is still kept: written a moment late, it mustn't outlast it.) */
-        @Synchronized fun keepQueue(text: String) { if (party.exists()) write(queue, text) }
-        @Synchronized fun clear() { party.delete(); queue.delete() }
+        @Synchronized fun keep(plan: PartyPlan) { PartyLink.pack(plan)?.let(::write) }
+        @Synchronized fun clear() { party.delete() }
 
-        private fun write(to: File, text: String) {
+        private fun write(text: String) {
             runCatching {
                 dir.mkdirs()
-                val t = File(dir, to.name + ".new")
+                val t = File(dir, party.name + ".new")
                 t.writeText(text)
-                if (!t.renameTo(to)) { to.delete(); t.renameTo(to) }
+                if (!t.renameTo(party)) { party.delete(); t.renameTo(party) }
             }
         }
     }

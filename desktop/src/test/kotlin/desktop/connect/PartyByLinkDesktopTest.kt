@@ -48,7 +48,7 @@ class PartyByLinkDesktopTest {
     private val base = 1_800_000_000_000L
     private fun clock() = base + shift + (System.nanoTime() - t0) / 1_000_000
 
-    private fun together(player: FakePlayer = this.player, known: List<Song> = songs) = DesktopTogether(
+    private fun together(player: desktop.player.PlayerController = this.player, known: List<Song> = songs) = DesktopTogether(
         player, { "Sam" }, home = { NetworkCard.Home(InetAddress.getLoopbackAddress() as Inet4Address, 8) }, allowLoopback = true, port = 0,
         partyClock = ::clock, songDetails = { ids -> known.filter { it.id in ids } }, keptIn = dir,
     ).also { closing += it }
@@ -78,6 +78,7 @@ class PartyByLinkDesktopTest {
         assertTrue(t.holdsQueue)
 
         t.leave()
+        soon("the queue") { !t.holdsQueue }
         assertEquals("their own queue", own.map { it.id }, player.state.value.queue.map { it.id })
         assertEquals(own[1].id, playing())
         assertTrue("where it was: ${player.positionNow()}", player.positionNow() in 42_000..60_000)
@@ -124,7 +125,7 @@ class PartyByLinkDesktopTest {
         soon("along again", { t.state.value }) { at(t).pace == PlanPace.TOGETHER && player.state.value.playing }
         assertTrue(abs(player.positionNow() - (clock() - at(t).plan.startMs)) < 1_500)
         t.leave()
-        assertEquals("still their own queue from before", own[1].id, playing())
+        soon("still their own queue from before") { playing() == own[1].id }
     }
 
     @Test fun neverTwoSessionsAtOnce() {
@@ -202,7 +203,7 @@ class PartyByLinkDesktopTest {
         t2.catchUp()
         soon("along") { at(t2).pace == PlanPace.TOGETHER && later.state.value.current?.id == songs[0].id }
         t2.leave()
-        assertEquals("their queue", own[1].id, later.state.value.current?.id)
+        soon("their queue") { later.state.value.current?.id == own[1].id }
         val t3 = together(later)
         t3.resumeParty()
         assertEquals("left for good", TogetherState.Idle, t3.state.value)
@@ -226,5 +227,63 @@ class PartyByLinkDesktopTest {
         t.playSongsOf(party(-9_000_000))
         soon("its songs") { playing() == songs[0].id && player.state.value.queue.map { it.title } == songs.map { it.title } }
         assertEquals(TogetherState.Idle, t.state.value)
+    }
+
+    /** The real player carries things out a moment later: the queue of before two parties in a row is still the listener's. */
+    @Test fun aSecondPartyKeepsTheQueueFromBeforeTheFirst() {
+        val real = desktop.player.DesktopPlayer(
+            object : desktop.player.TrackOpener {
+                override fun open(song: Song, startMs: Long, key: Long): desktop.player.Track = throw java.io.IOException("nothing to play here")
+                override fun forget(song: Song, refused: Boolean, unavailable: Boolean) {}
+            },
+            desktop.player.NullOutput(paced = true, bufferFrames = 4800, speed = 1.0), initialVolume = 0f, watch = false,
+        ).also { closing += it }
+        real.playQueue(own, 1)
+        soon("their queue") { real.state.value.current?.id == own[1].id }
+        val t = together(real)
+        fun ids() = real.state.value.queue.map { it.id }
+        for (round in 1..5) {
+            t.joinByLink(party(-10_000))
+            soon("the first party") { ids() == songs.map { it.id } }
+            // Something else keeps the player's thread busy as the first is left for the second.
+            Thread { real.callOnPlayer { Thread.sleep(150) } }.start()
+            Thread.sleep(20)
+            t.joinByLink(party(-10_000, songs.reversed()))
+            soon("the second party") { ids() == songs.reversed().map { it.id } }
+            assertTrue("the saved queue stays the listener's", t.holdsQueue)
+            t.leave()
+            soon("their queue, round $round", { ids() }) { ids() == own.map { it.id } && !t.holdsQueue }
+        }
+    }
+
+    /** Left in the very moment the party's songs are being loaded: the load is not the last word. */
+    @Test fun leavingWhileItLoadsStillBringsTheirQueueBack() {
+        val loading = java.util.concurrent.CountDownLatch(1); val go = java.util.concurrent.CountDownLatch(1)
+        val slow = object : desktop.player.PlayerController by player {
+            override fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) { loading.countDown(); go.await(); player.partyLoad(songs, startMs, play) }
+        }
+        val t = together(slow)
+        t.joinByLink(party(-10_000))
+        assertTrue(loading.await(60, java.util.concurrent.TimeUnit.SECONDS))
+        t.leave()
+        go.countDown()
+        soon("their queue", { player.state.value }) { !t.holdsQueue && playing() == own[1].id && !player.state.value.playing }
+        Thread.sleep(300)
+        assertEquals(own.map { it.id }, player.state.value.queue.map { it.id })
+    }
+
+    @Test fun whoHadNothingOnHasNothingOnAgain() {
+        val empty = FakePlayer(PlayerState(volume = 0f, repeat = RepeatMode.ALL), System::nanoTime)
+        val file = File(dir, "queue.json")
+        val t = together(empty)
+        val store = QueueStore(file, debounceMs = 1, isGuest = { t.holdsQueue }).also { closing += it }
+        store.watch(empty, scope)
+        t.joinByLink(party(-10_000))
+        soon("the party") { empty.state.value.current?.id == songs[0].id }
+        t.leave()
+        soon("nothing") { empty.state.value.queue.isEmpty() && !t.holdsQueue }
+        assertEquals(RepeatMode.ALL, empty.state.value.repeat)
+        Thread.sleep(200)
+        assertNull("nor saved", QueueStore(file).load())
     }
 }

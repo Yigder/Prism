@@ -186,8 +186,7 @@ private fun PasteParty(together: DesktopTogether, done: () -> Unit) {
         text = { OutlinedTextField(text, { text = it.take(PartyLink.MAX_TEXT) }, label = { Text(tr(R.string.party_link_title)) }, singleLine = true) },
         confirmButton = {
             TextButton({
-                // (Anything else than a party link is answered as one that can't be read.)
-                together.opened.value = PartyLink.findIn(text, together.partyNow()) ?: PartyLink.Found(null)
+                together.open(text)
                 done()
             }, enabled = text.isNotBlank()) { Text(tr(R.string.open)) }
         },

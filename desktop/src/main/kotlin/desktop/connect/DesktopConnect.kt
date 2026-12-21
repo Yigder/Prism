@@ -87,7 +87,6 @@ class DesktopConnect(
     /** Follows the two switches (the web remote, being available) from now on. */
     fun start() {
         sync?.start()
-        inBackground { together.resumeParty() }
         watch = scope.launch(Dispatchers.IO) {
             launch {
                 settings.flow.map { it.webRemote }.distinctUntilChanged().collect { on ->

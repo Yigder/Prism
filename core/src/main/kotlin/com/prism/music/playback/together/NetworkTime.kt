@@ -10,16 +10,30 @@ import kotlin.math.abs
  * clock that nobody sets ([monotonicMs], which must go on while the device sleeps). So a listener who puts the device's
  * clock right later changes nothing here.
  */
-class NetworkTime(private val wallMs: () -> Long, private val monotonicMs: () -> Long) : Interceptor {
+class NetworkTime(
+    private val wallMs: () -> Long, private val monotonicMs: () -> Long,
+    /** [monotonicMs] may stand still while the device sleeps (Windows): what it was set by before says nothing after that. */
+    private val sleeps: Boolean = false,
+) : Interceptor {
     /** The true time less [monotonicMs], as the last answers had it. */
     private val seen = ArrayDeque<Long>()
     private var correcting = false
+    private var between: Long? = null
+
+    private fun slept() {
+        if (!sleeps) return
+        val now = wallMs() - monotonicMs()
+        if (between.let { it != null && now - it > OFF_MS }) seen.clear()
+        between = now
+    }
 
     @Synchronized fun now(): Long {
+        slept()
         val wall = wallMs()
-        // (One answer alone could be wrong.)
-        if (seen.size < ENOUGH) return wall
-        val network = monotonicMs() + seen.sorted()[seen.size / 2]
+        // (One answer alone could be wrong: another has to say the same.)
+        val middle = seen.sorted().getOrNull(seen.size / 2) ?: return wall
+        if (seen.count { abs(it - middle) <= OFF_MS } < ENOUGH) return wall
+        val network = monotonicMs() + middle
         val off = abs(network - wall)
         // (A clock right on the limit isn't believed one moment and put right the next.)
         correcting = off > if (correcting) OFF_MS - 500 else OFF_MS
@@ -28,6 +42,7 @@ class NetworkTime(private val wallMs: () -> Long, private val monotonicMs: () ->
 
     /** An answer dated [dateMs] (whole seconds, cut off) to a question asked at [askedMs] and answered by [gotMs] ([monotonicMs]). */
     @Synchronized fun onDate(dateMs: Long, askedMs: Long, gotMs: Long) {
+        slept()
         // (A slow one says too little; no server lives before Prism.)
         if (gotMs - askedMs !in 0..SLOW_MS || dateMs < EARLIEST_MS) return
         seen.addLast(dateMs + 500 - (askedMs + (gotMs - askedMs) / 2))

@@ -62,6 +62,7 @@ class PlanGuestTest {
                 is PartyGuest.Act.Load -> { queue = plan.songs.map { it.id }.dropWhile { it != act.songId }; at = 0; pos = act.positionMs!!; play = act.play; stopped = false; readyNs = ns + loadMs * 1_000_000 }
                 is PartyGuest.Act.Go -> { pos = act.positionMs!!; play = true; stopped = false; readyNs = ns + 150_000_000 }
                 is PartyGuest.Act.Next -> { at++; pos = act.positionMs; play = true; stopped = false; readyNs = ns + 150_000_000 }
+                is PartyGuest.Act.Hold -> play = false
                 else -> {}
             }
         }
@@ -222,7 +223,10 @@ class PlanGuestTest {
             val acts = w.acts.size
             w.wall += by
             w.run(5_000)
-            assertEquals("$by: nothing jumps", acts, w.acts.size)
+            // (Before the start again: the party's song falls silent, once.)
+            val early = plan.where(w.wall) is PartyWhere.Waiting
+            assertEquals("$by: nothing jumps: ${w.acts}", acts + if (early) 1 else 0, w.acts.size)
+            assertEquals("$by", !early, w.play)
             when (val at = plan.where(w.wall)) {
                 is PartyWhere.On -> {
                     assertEquals("$by", PlanPace.BEHIND, w.guest.pace)
@@ -255,8 +259,40 @@ class PlanGuestTest {
         g.read(twice.startMs, 0, reading(0.0))
         for (s in 1..98) g.read(twice.startMs + s * 1000L, s * 1_000_000_000L, reading(s * 1000.0))
         assertEquals(PlanPace.TOGETHER, g.pace)
+        assertFalse("never by itself: its start again would look like a seek back", g.goesOn)
         assertEquals(PartyGuest.Act.None, g.read(twice.startMs + 99_900, 99_900_000_000, reading(99_900.0)))
         assertTrue(g.read(twice.startMs + 100_100, 100_100_000_000, reading(99_990.0)) is PartyGuest.Act.Next)
         assertEquals(1, g.index)
+    }
+
+    /** Joined in the last seconds of a song whose copy here is over already: silence, then the next one at its time. */
+    @Test fun joinedAtTheVeryEndOfAShorterCopy() {
+        val w = World(95_000).apply { extraMs = -6_000 }
+        w.run(4_500)
+        assertEquals("the next one hasn't begun", plan.songs[0].id, w.song)
+        assertTrue("${w.guest.pace}", w.guest.pace != PlanPace.LEFT)
+        w.run(5_000)
+        w.together("the next song")
+        assertTrue(w.off >= -500)
+    }
+
+    /** The listener's own music is never paused because of the clock. */
+    @Test fun aClockPutRightWhileWaitingLeavesTheirMusicAlone() {
+        val w = World(-60_000)
+        w.run(1_000)
+        w.wall -= 300_000
+        w.run(2_000)
+        assertTrue(w.acts.isEmpty() && w.play && w.song == "own-song-01")
+    }
+
+    @Test fun musicFromElsewhereIsTheListenersAtOnce() {
+        val w = World(20_000)
+        w.run(1_000)
+        w.queue = listOf("own-song-01", "own-song-02"); w.at = 0; w.pos = 0.0
+        w.guest.away()
+        val acts = w.acts.size
+        w.run(200_000)
+        assertEquals(acts, w.acts.size)
+        assertTrue(w.guest.goesOn)
     }
 }

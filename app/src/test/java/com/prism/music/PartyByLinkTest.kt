@@ -99,6 +99,8 @@ class PartyByLinkTest {
         player.release()
         c.player.partySpeed = null
         c.queue.followingHost = false
+        c.queue.partySource = null
+        File(app.filesDir, "queue.json").delete()
     }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10))
@@ -208,10 +210,16 @@ class PartyByLinkTest {
     @Test fun prismClosedAtAPartyComesBackToItWithoutPlaying() {
         ownQueue()
         joined(party(-10_000), songs[0])
-        soon("their queue is kept") { File(app.noBackupFilesDir, "party-link-queue.json").exists() }
-        // Killed: nothing of it was told. Prism opens again with the party's songs as its saved queue, paused.
-        val again = Together(app, c).also(::using)
+        // Killed: nothing of it was told. Whatever brings Prism back (its window, a car, a headset) has the listener's queue.
+        val saved = com.prism.music.playback.savedResumption(app)!!
+        assertEquals(own.map { it.id } to 1, saved.songs.map { it.id } to saved.index)
+        assertTrue("${saved.positionMs}", saved.positionMs in 42_000..43_000)
+        together.showForTest(TogetherState.Idle)
+        c.queue.partySource = null
+        player.clearMediaItems()
+        c.player.resumeSaved(saved)
         player.pause()
+        val again = Together(app, c).also(::using)
         again.resumeParty()
         soon("the party") { again.state.value is TogetherState.ByLink }
         repeat(60) { idle(); Thread.sleep(5) }
@@ -222,6 +230,63 @@ class PartyByLinkTest {
         again.leave()
         soon("their own queue, from before") { playing() == own[1].id }
         assertEquals(own.map { it.id }, line())
+    }
+
+    /** After Prism was closed at a party, one of its songs that the listener puts on is their music. */
+    @Test fun aSongOfThePartyPutOnAfterARestartIsTheirs() {
+        ownQueue()
+        joined(party(-10_000), songs[0])
+        c.queue.partySource = null
+        val again = Together(app, c).also(::using)
+        again.resumeParty()
+        soon("the party") { again.state.value is TogetherState.ByLink }
+        c.player.playQueue(listOf(songs[1]), 0, QueueSource(QueueKind.SINGLE, "Second made-up song"))
+        c.player.refreshForTest()
+        again.leave()
+        repeat(60) { idle(); Thread.sleep(5) }
+        assertEquals(listOf(songs[1].id), line())
+        assertTrue("and plays on", player.playWhenReady)
+    }
+
+    /** A car, a spoken request or the notification's "Start radio" line songs up without the app's own calls. */
+    @Test fun musicPutOnFromACarIsTheirs() {
+        ownQueue()
+        joined(party(-10_000), songs[0])
+        val theirs = listOf(songs[0], song('q', "From the car"))
+        c.queue.source.value = QueueSource(QueueKind.PLAYLIST, "The car's list")
+        player.setMediaItems(com.prism.music.playback.queueItems(theirs, emptySet()))
+        together.lookAtParty()
+        soon("left") { at().pace == PlanPace.LEFT }
+        assertFalse(c.queue.followingHost)
+        together.leave()
+        repeat(60) { idle(); Thread.sleep(5) }
+        assertEquals(theirs.map { it.id }, line())
+        assertTrue("and plays on", player.playWhenReady)
+    }
+
+    @Test fun whoHadNothingOnHasNothingOnAgain() {
+        player.repeatMode = Player.REPEAT_MODE_ALL
+        player.shuffleModeEnabled = true
+        joined(party(-10_000), songs[0])
+        assertEquals(Player.REPEAT_MODE_OFF, player.repeatMode)
+        together.leave()
+        soon("nothing") { line().isEmpty() }
+        assertEquals(Player.REPEAT_MODE_ALL, player.repeatMode)
+        assertTrue(player.shuffleModeEnabled)
+    }
+
+    /** The device's clock was fast and is put right after the start: silence until the real start. */
+    @Test fun aClockPutRightToBeforeTheStartIsSilentUntilThen() {
+        ownQueue()
+        joined(party(-10_000), songs[0])
+        now -= 600_000
+        together.lookAtParty()
+        soon("the wait") { at().pace == PlanPace.WAITING && !player.playWhenReady }
+        now += 590_000
+        together.lookAtParty()
+        soon("the start") { player.playWhenReady && playing() == songs[0].id && at().along }
+        together.leave()
+        soon("their own queue") { playing() == own[1].id }
     }
 
     /** Whoever makes the link has just the party's songs lined up: that queue is their own all the same. */

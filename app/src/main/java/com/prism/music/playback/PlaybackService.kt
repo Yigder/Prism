@@ -3572,7 +3572,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     private fun currentPlace(): QueuePlace? {
-        if (!::player.isInitialized) return null
+        if (!::player.isInitialized || c.queue.partyHolds) return null
         val id = player.currentMediaItem?.mediaId ?: return null
         return QueuePlace(id, player.currentMediaItemIndex, player.currentPosition)
     }
@@ -3595,8 +3595,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * before came back; the in-app test PlaybackModesTest failed on it about every other run). Other saves go through
      * one writer, in order, and every write goes to a temporary file first, then takes the real one's place.
      */
-    private fun saveQueue(now: Boolean = false) {
-        if (!::player.isInitialized) return
+    internal fun saveQueue(now: Boolean = false) {
+        // (A party by link's songs aren't the listener's queue: that stays saved, [QueueState.partyHolds].)
+        if (!::player.isInitialized || c.queue.partyHolds) return
         val count = player.mediaItemCount
         // 1.8.9.5 (I203, #741): the car disconnecting ends a service that came up empty (the car started it, nothing was
         // restored or played yet). No save of it (the last one, or a delayed one after the car changes shuffle or repeat)
@@ -3867,6 +3868,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         private fun forgetOldQueue() {
             c.queue.autoplayStart.value = -1
             c.queue.userQueued.value = emptySet()
+            c.queue.partySource = null
         }
 
         override fun onAddMediaItems(

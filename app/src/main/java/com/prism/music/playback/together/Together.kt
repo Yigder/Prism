@@ -593,34 +593,24 @@ class Together(private val app: Application, private val c: AppContainer) {
     /** The last party by link giving the queue back: a new one waits for that. */
     @Volatile private var ending: Job? = null
 
-    /** [cameBack]: Prism was closed while the party's songs were in the queue, and it is still theirs. */
-    private inner class Linked(plan: PartyPlan, left: Boolean, private val cameBack: Boolean = false) : Session, PartyByLink.Side {
+    private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
         val party = PartyByLink(plan, scope, Dispatchers.Main, ::partyNow, nowNs, player, leads, ::detailsOf, left, this)
-        private val ids = plan.songs.mapTo(HashSet()) { it.id }
-        /** What the listener had on before the party's songs came, and what that was started from. */
-        private var own: (() -> String)? = null
+        /** What the listener's queue, saved as the party's songs came, was started from. */
         private var ownSource: com.prism.music.playback.QueueSource? = null
-        private var token = -1
-        /**
-         * The queue is still the party's, whatever was added to it; after Prism was closed, it's known by its songs. (Only
-         * then: whoever made the link has the same songs lined up as their own.)
-         */
-        private val ours: Boolean get() = token == c.player.queueToken || cameBack && token == -1 && c.player.holdsOnly(ids)
 
         override fun changed(v: PartyByLink.View) = show(this) {
             c.queue.followingHost = v.along
             TogetherState.ByLink(v.plan, v.pace, v.index, v.songs, v.along)
         }
+        // (The player may still be coming up: nothing else can have been put on.)
+        override val holds get() = c.queue.partyHolds || c.player.player == null
         override fun loading() {
-            // (Loaded again after a stall, or after Prism was closed: the queue is the party's already.)
-            if (ours) return
-            val line = c.player.lineUp()
-            val text = line?.let { l -> lazy { l() } }
-            own = text?.let { t -> { t.value } }
-            ownSource = c.queue.source.value
-            if (text != null) scope.launch { kept.keepQueue(text.value) }
+            // (Loaded again after a stall: the queue is the party's already.)
+            if (c.queue.partyHolds) return
+            ownSource = c.queue.source.value.takeIf { c.player.player != null }
+            c.player.saveLineUp()
+            c.queue.partySource = com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.party_link_title))
         }
-        override fun loaded() { token = c.player.queueToken }
         override fun over() { if (release(this)) { end(); _events.tryEmit(tr(R.string.party_link_over)) } }
 
         /** Its place is given up: the listener's own queue comes back, paused, unless they have put on something else since. */
@@ -628,9 +618,10 @@ class Together(private val app: Application, private val c: AppContainer) {
             c.queue.followingHost = false
             c.queue.refusedHere = null
             ending = scope.launch(Dispatchers.Main) {
-                if (ours) c.player.setPlaying(false)
-                val text = withContext(Dispatchers.IO) { (own?.invoke() ?: kept.queue()).also { kept.clear() } } ?: return@launch
-                c.player.afterPending { if (ours) c.player.bringBack(text, ownSource) }
+                val held = c.queue.partySource != null
+                if (c.queue.partyHolds) c.player.setPlaying(false)
+                val text = withContext(Dispatchers.IO) { kept.clear(); if (held) runCatching { java.io.File(app.filesDir, "queue.json").readText() }.getOrNull() else null }
+                if (held) c.player.afterPending { if (c.queue.partyHolds) c.player.bringBack(text, ownSource); c.queue.partySource = null }
             }
         }
     }
@@ -669,9 +660,8 @@ class Together(private val app: Application, private val c: AppContainer) {
             ending?.join()
             val now = partyNow()
             val plan = kept.party(now) ?: return@launch
-            // (The listener's own queue is kept from the moment the party's takes its place.)
-            val l = Linked(plan, left = plan.where(now) !is PartyWhere.Waiting, cameBack = kept.queue() != null)
-            // (One that ended meanwhile ends here: the listener's queue comes back.)
+            val l = Linked(plan, left = plan.where(now) !is PartyWhere.Waiting)
+            // (One that ended meanwhile ends here.)
             if (take(l)) l.party.start()
         }
     }

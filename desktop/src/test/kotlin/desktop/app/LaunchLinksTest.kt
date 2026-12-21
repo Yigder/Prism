@@ -68,8 +68,8 @@ class LaunchLinksTest {
         val now = System.currentTimeMillis()
         val plan = com.prism.music.playback.together.PartyLink.pick(songs).plan(now)
         val link = com.prism.music.playback.together.PartyLink.of(plan)!!
-        for (text in listOf(link, "Listen with me: $link", "\"$link\"")) assertEquals(text, plan, (LaunchLinks.parseArgs(listOf(text)).single() as LaunchTarget.Party).found.plan)
-        assertNull((LaunchLinks.parseLink(link.dropLast(4)) as LaunchTarget.Party).found.plan)
+        for (text in listOf(link, "Listen with me: $link", "\"$link\"")) assertEquals(text, plan, com.prism.music.playback.together.PartyLink.findIn((LaunchLinks.parseArgs(listOf(text)).single() as LaunchTarget.Party).text, now)!!.plan)
+        assertTrue(LaunchLinks.parseLink(link.dropLast(4)) is LaunchTarget.Party)
         assertEquals(LaunchTarget.Song(songs[0].id), LaunchLinks.parseLink(link.substringBefore('#')))
     }
 

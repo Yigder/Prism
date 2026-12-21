@@ -317,7 +317,7 @@ fun PrismDesktopShell(
             }
             is desktop.app.LaunchTarget.Files -> desktop.app.openFiles(target.paths)
             // (Asked about first, over any screen: desktop.ui.connect.ConnectOverlays.)
-            is desktop.app.LaunchTarget.Party -> connect?.together?.opened?.value = target.found
+            is desktop.app.LaunchTarget.Party -> connect?.together?.open(target.text)
         }
     }
 

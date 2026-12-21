@@ -63,10 +63,21 @@ class PlanGuest(private val plan: PartyPlan, private val leads: PartyGuest.Leads
         pace = PlanPace.LOADING
     }
 
+    /** The listener put on something else, as far as the app knows. */
+    fun away() { leave() }
+
     /** [wallMs] the party's clock, [ns] a clock nobody sets; [rough]: the place is only known to a second or so (casting). */
     fun read(wallMs: Long, ns: Long, r: PlayerReading, rough: Boolean = false): PartyGuest.Act {
         val w = when (val w = plan.where(wallMs)) {
-            is PartyWhere.Waiting -> { if (pace != PlanPace.LEFT) { pace = PlanPace.WAITING; asked = NOBODY }; goesOn = true; return NOTHING }
+            is PartyWhere.Waiting -> {
+                goesOn = true
+                if (pace == PlanPace.LEFT) return NOTHING
+                // (The clock was put right to before the start: a song of the party's that plays already falls silent.)
+                val early = asked != NOBODY && r.wantsPlay && plan.songs.any { it.id == r.songId }
+                pace = PlanPace.WAITING
+                asked = NOBODY
+                return if (early) PartyGuest.Act.Hold(null) else NOTHING
+            }
             PartyWhere.Over -> { pace = PlanPace.OVER; goesOn = true; return NOTHING }
             is PartyWhere.On -> w
         }
@@ -95,7 +106,9 @@ class PlanGuest(private val plan: PartyPlan, private val leads: PartyGuest.Leads
         if (pace == PlanPace.LEFT) return act
         // How much sooner this copy ends than the clock says. (Songs' lengths are known to the second only.)
         val early = if (r.durationMs > 0) w.leftMs - (r.durationMs - r.positionMs) else 0.0
-        goesOn = w.index == plan.songs.lastIndex || r.nextId == id(w.index + 1) && abs(early) <= EDGE_MS
+        // (The same song twice in a row is asked for: its start again would look like the listener's doing.)
+        goesOn = if (w.index == plan.songs.lastIndex) r.nextId == null
+            else r.nextId == id(w.index + 1) && r.nextId != r.songId && (r.durationMs > 0 || r.moving) && abs(early) <= EDGE_MS
         return act
     }
 
@@ -179,6 +192,8 @@ class PlanGuest(private val plan: PartyPlan, private val leads: PartyGuest.Leads
         landing = true
         fixes = 0
         jumped = false
+        // (Until its length is known: joined at its very end, a shorter copy is over at once.)
+        goesOn = false
         moved()
         pace = PlanPace.LOADING
     }

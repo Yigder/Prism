@@ -238,13 +238,14 @@ class FakePlayer(
     @Volatile var stopsAtEnd = false
         private set
     override fun partyStopAtEnd(on: Boolean) { stopsAtEnd = on }
-    override fun keep() = state.value.takeIf { it.queue.isNotEmpty() && it.index >= 0 }
-        ?.let { desktop.player.ResumeInfo(it.queue, it.index, positionNow(), it.shuffle, it.places, it.repeat, it.volume) }
-    override fun putBack(kept: desktop.player.ResumeInfo, queueKey: Long) {
+    override val followsOthers get() = partyGuest
+    override fun keep() = state.value
+        .let { desktop.player.ResumeInfo(it.queue, it.index, positionNow(), it.shuffle, it.places, it.repeat, it.volume) }
+    override fun putBack(kept: desktop.player.ResumeInfo?, queueKey: Long) {
         if (state.value.queueKey > queueKey) return
         edit {
-            it.copy(queue = kept.songs, index = kept.index, positionMs = kept.positionMs, durationMs = kept.songs[kept.index].durationSec * 1000L,
-                playing = false, shuffle = kept.shuffle, repeat = kept.repeat, queueKey = it.queueKey + 1)
+            it.copy(queue = kept?.songs.orEmpty(), index = kept?.index ?: -1, positionMs = kept?.positionMs ?: 0, durationMs = (kept?.songs?.getOrNull(kept.index)?.durationSec ?: 0) * 1000L,
+                playing = false, shuffle = kept?.shuffle == true, repeat = kept?.repeat ?: it.repeat, queueKey = it.queueKey + 1)
         }
     }
     @Volatile override var placed = 0L

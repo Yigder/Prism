@@ -187,4 +187,27 @@ class PartyLinkTest {
         repeat(5) { t.onDate(now + 900_000, 50_001, 50_000) }
         assertEquals(now, t.now())
     }
+
+    @Test fun twoAnswersThatDisagreeAreNotBelieved() {
+        var mono = 50_000L
+        val t = NetworkTime({ now }, { mono })
+        fun answer(ms: Long) = t.onDate(ms / 1000 * 1000, mono - 100, mono)
+        answer(now); answer(now + 3_600_000)
+        assertEquals(now, t.now())
+        answer(now)
+        assertEquals("one bad among good ones", now, t.now())
+        val bad = NetworkTime({ now }, { mono })
+        repeat(2) { bad.onDate(now + 3_600_000, mono - 100, mono) }
+        assertTrue("two that agree are", bad.now() - now in 3_598_000..3_602_000)
+    }
+
+    /** Windows' clock that nobody sets can stand still while the computer sleeps. */
+    @Test fun whatWasKnownBeforeASleepIsForgotten() {
+        var wall = now; var mono = 50_000L
+        val t = NetworkTime({ wall }, { mono }, sleeps = true)
+        repeat(3) { t.onDate(wall / 1000 * 1000, mono - 100, mono) }
+        assertEquals(wall, t.now())
+        wall += 8 * 3_600_000L
+        assertEquals("not eight hours ago", wall, t.now())
+    }
 }
