@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.awt.Dimension
 import java.awt.Insets
 import java.awt.Point
 import java.awt.Rectangle
@@ -104,8 +105,20 @@ class WindowFrameTest {
 
     @Test fun resizingKeepsTheOtherSidesPut() {
         val start = Rectangle(100, 100, 800, 600)
-        assertEquals(Rectangle(100, 100, 850, 570), resized(start, Grip.BOTTOM_RIGHT, 50, -30))
-        assertEquals(Rectangle(60, 100, 840, 600), resized(start, Grip.LEFT, -40, 99))
-        assertEquals(Rectangle(700, 500, 200, 200), resized(start, Grip.TOP_LEFT, 5000, 5000))
+        val small = Dimension(200, 200)
+        assertEquals(Rectangle(100, 100, 850, 570), resized(start, Grip.BOTTOM_RIGHT, 50, -30, small))
+        assertEquals(Rectangle(60, 100, 840, 600), resized(start, Grip.LEFT, -40, 99, small))
+        assertEquals(Rectangle(700, 500, 200, 200), resized(start, Grip.TOP_LEFT, 5000, 5000, small))
+    }
+
+    @Test fun theLeastSizeIs900x600OrTheScreensWorkAreaIfThatIsSmaller() {
+        // 1920 × 1080 with a 48 px taskbar (the work area is 1920 × 1032), and a small screen: 1093 × 614 dp and one of 800 × 480.
+        assertEquals(Dimension(900, 600), minimumWindowSize(main))
+        assertEquals(Dimension(900, 566), minimumWindowSize(Screen(Rectangle(0, 0, 1093, 614), Insets(0, 0, 48, 0))))
+        assertEquals(Dimension(800, 480), minimumWindowSize(Screen(Rectangle(0, 0, 800, 480))))
+        assertEquals(Dimension(900, 600), minimumWindowSize(null))
+        // The screen the window is on: the scaled one beside the first.
+        assertEquals(Dimension(900, 600), minimumWindowSize(Rectangle(2200, 100, 1000, 700), screens))
+        assertEquals(Dimension(900, 600), minimumWindowSize(Rectangle(10, 10, 1000, 700), emptyList()))
     }
 }

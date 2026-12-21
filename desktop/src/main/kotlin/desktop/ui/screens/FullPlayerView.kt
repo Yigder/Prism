@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -346,14 +347,16 @@ fun FullPlayerView(
     val vizColor: Color = (vizBrush as? SolidColor)?.value ?: PrismTokens.spectrumColors(true).let { it[it.size / 2].second }
 
     CompositionLocalProvider(LocalVisualizer provides viz) {
-    Box(modifier = modifier.fillMaxSize().focusRequester(keys).focusable().testTag("full_player_view")) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize().focusRequester(keys).focusable().testTag("full_player_view")) {
+        // A window under 1000 dp wide (900 is the least): a narrower column and side panel, so the lyrics keep room between them.
+        val narrow = maxWidth < NARROW_PLAYER_WIDTH
         if (settings.immersivePlayer && away == null) {
             FullWindowView(
                 state, runs, lyrics, lyricsLoader, onPrevious, onTogglePlay, onNext, seekBy,
                 onExit = { prefs?.setImmersivePlayer(false) },
                 cover = Modifier.coverMouse(settings.gestures, onMouse),
             )
-            return@Box
+            return@BoxWithConstraints
         }
         Box(Modifier.fillMaxSize().glassSource(haze, glassOn, PlayerFallbackBackdrop).testTag("full_player_backdrop")) {
             PlayerBackground(song?.let { desktop.data.extras.OwnCovers.artOf(it) })
@@ -365,14 +368,16 @@ fun FullPlayerView(
         }
         if (viz != null && vizStyle == VisualizerStyle.BARS) VisualizerBars(
             viz, vizBrush,
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = SIDE_PANEL_WIDTH + 12.dp).testTag("full_player_viz_bars"),
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = sidePanelWidth(narrow) + 12.dp).testTag("full_player_viz_bars"),
         )
 
         val layout = settings.player.layout
         val bleed = settings.fullBleedArtwork && PlayerLookBleed.shows(layout) && settings.shows(PlayerPart.COVER)
         val roomy = bleed && settings.view.bleedRoomy
-        val coverSide = PlayerLook.coverSide(layout, settings.coverSize, lyricsOpen)
-        val columnWidth = if (bleed) maxOf(480.dp, PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen)) else PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen)
+        val columnWidth = PlayerLook.narrowColumn(
+            if (bleed) maxOf(480.dp, PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen)) else PlayerLook.columnWidth(layout, settings.coverSize, lyricsOpen), narrow,
+        )
+        val coverSide = PlayerLook.coverSide(layout, settings.coverSize, lyricsOpen).let { if (narrow) minOf(it, columnWidth - 80.dp) else it }
         val everywhere = settings.behavior.gesturesEverywhere
 
         // While the lyrics are open, "Hide after a moment" fades the controls when the mouse rests (they stay where they are).
@@ -405,15 +410,15 @@ fun FullPlayerView(
                     .then(if (everywhere) Modifier.coverMouse(settings.gestures, onMouse) else Modifier),
             ) {
                 if (bleed) BleedCover(song, settings.view.bleedFit, roomy, flight.value, Modifier.matchParentSize())
-                Column(
-                    Modifier.fillMaxSize().padding(start = 52.dp, top = if (bleed) 0.dp else 56.dp, end = 24.dp, bottom = 24.dp),
-                    verticalArrangement = if (layout == PlayerLayout.MINIMAL || bleed) Arrangement.Bottom else Arrangement.Top,
-                ) {
-                    val wide = columnWidth - 76.dp
-                    // The record and the tape turn with the song; the cover eases back only when it's paused.
-                    // (Minimized, they stop where they are by themselves and turn on from there.)
-                    val coverPlays = if (away != null && (layout == PlayerLayout.VINYL || layout == PlayerLayout.CASSETTE)) runs else state.playing
-                    val coverMouse = if (everywhere) Modifier else Modifier.coverMouse(settings.gestures, onMouse)
+                val coverShown = settings.shows(PlayerPart.COVER) && !bleed && layout != PlayerLayout.MINIMAL
+                val smallCoverBeside = layout == PlayerLayout.LYRICS && lyricsOpen
+                val wide = columnWidth - 76.dp
+                // The record and the tape turn with the song; the cover eases back only when it's paused.
+                // (Minimized, they stop where they are by themselves and turn on from there.)
+                val coverPlays = if (away != null && (layout == PlayerLayout.VINYL || layout == PlayerLayout.CASSETTE)) runs else state.playing
+                val coverMouse = if (everywhere) Modifier else Modifier.coverMouse(settings.gestures, onMouse)
+                val videoInCover = videos != null && videoOn && videoWhere == desktop.video.MusicVideos.Where.PLAYER && (videoFound != null || videoMissing)
+                val albumLabel: @Composable () -> Unit = {
                     if (!bleed && settings.shows(PlayerPart.FROM_ALBUM)) song?.album?.takeIf { it.id != null }?.let { album ->
                         Text(
                             tr(R.string.from_the_album_2, album.title), style = MaterialTheme.typography.labelMedium, color = colors.fullPlayerMuted,
@@ -422,8 +427,22 @@ fun FullPlayerView(
                                 .testTag("full_player_from_album"),
                         )
                     }
-                    val coverShown = settings.shows(PlayerPart.COVER) && !bleed && layout != PlayerLayout.MINIMAL
-                    if (layout == PlayerLayout.LYRICS && lyricsOpen) {
+                }
+                // The cover (the video, the record, the tape), [side] dp high: in a short window it is less than its size.
+                val bigCover: @Composable (Dp) -> Unit = { side ->
+                    if (videoInCover) {
+                        // desktop/picture (B28): the video in the cover's place, as wide as the column (a 16:9 picture [side] high).
+                        val box = Modifier.size(side * 16f / 9f, side).clip(RoundedCornerShape(settings.player.artCorners.dp))
+                        if (videoFound != null) desktop.video.MusicVideoPicture(
+                            videos, videoFound, positionNow, state.playing, box, videoLyrics, settings.reduceMotion, desktop.video.playerVideoButtons(videos),
+                        ) else desktop.video.NoMusicVideo(colors.fullPlayerMuted, box)
+                    } else {
+                        PlayerCover(song, layout, side, coverPlays, viz, vizStyle, vizBrush, coverMouse, flight.value, canvasArt.takeIf { !canvasFull })
+                    }
+                }
+                // Everything from the title down (with the small cover beside the lyrics, that one too).
+                val underCover: @Composable () -> Unit = {
+                    if (smallCoverBeside) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (coverShown) {
                                 // The small cover beside the lyrics: Keys & mouse → Click the small cover plays or pauses.
@@ -435,18 +454,7 @@ fun FullPlayerView(
                             Column(Modifier.weight(1f)) { TitleBlock(song, runs, liked, onToggleLike, { menuOpen = true }, onOpenArtist, viz, vizStyle, vizBrush, away) }
                         }
                     } else {
-                        if (coverShown) {
-                            if (videos != null && videoOn && videoWhere == desktop.video.MusicVideos.Where.PLAYER && (videoFound != null || videoMissing)) {
-                                // desktop/picture (B28): the video in the cover's place, as wide as the column.
-                                val box = Modifier.width(wide).aspectRatio(16f / 9f).clip(RoundedCornerShape(settings.player.artCorners.dp))
-                                if (videoFound != null) desktop.video.MusicVideoPicture(
-                                    videos, videoFound, positionNow, state.playing, box, videoLyrics, settings.reduceMotion, desktop.video.playerVideoButtons(videos),
-                                ) else desktop.video.NoMusicVideo(colors.fullPlayerMuted, box)
-                            } else {
-                                PlayerCover(song, layout, coverSide, coverPlays, viz, vizStyle, vizBrush, coverMouse, flight.value, canvasArt.takeIf { !canvasFull })
-                            }
-                            Spacer(Modifier.height(22.dp))
-                        }
+                        if (coverShown) Spacer(Modifier.height(22.dp))
                         Box(Modifier.width(wide)) { TitleBlock(song, runs, liked, onToggleLike, { menuOpen = true }, onOpenArtist, viz, vizStyle, vizBrush, away) }
                     }
                     if (sleep != null && desktop.ui.player.SleepTimer.isSet(state)) {
@@ -478,6 +486,21 @@ fun FullPlayerView(
                         if (settings.shows(PlayerPart.OUTPUT) && outputDevice != null) OutputLine(outputDevice)
                     }
                 }
+                val padding = Modifier.padding(start = 52.dp, top = if (bleed) 0.dp else 56.dp, end = 24.dp)
+                if (coverShown && !smallCoverBeside) {
+                    // A big cover gives way to the height there is, so the title and the deck are always whole.
+                    FitCoverColumn(
+                        key = Triple(settings, lyricsOpen, videoInCover),
+                        natural = if (videoInCover) wide * 9f / 16f else coverSide, naturalWidth = if (videoInCover) wide else coverSide,
+                        modifier = padding, above = albumLabel, cover = bigCover, below = underCover,
+                    )
+                } else Column(
+                    Modifier.fillMaxSize().then(padding).padding(bottom = 24.dp),
+                    verticalArrangement = if (layout == PlayerLayout.MINIMAL || bleed) Arrangement.Bottom else Arrangement.Top,
+                ) {
+                    albumLabel()
+                    underCover()
+                }
             }
 
             // Center column: the lyrics, drawn by the phone's renderer (closed: the room goes to the cover and the deck).
@@ -495,21 +518,28 @@ fun FullPlayerView(
             // Right column: Up next / Related / About.
             CompositionLocalProvider(LocalHazeState provides haze) {
                 GlassSurface(
-                    modifier = Modifier.width(SIDE_PANEL_WIDTH).fillMaxHeight().padding(top = 44.dp, end = 12.dp, bottom = 12.dp)
+                    modifier = Modifier.width(sidePanelWidth(narrow)).fillMaxHeight().padding(top = 44.dp, end = 12.dp, bottom = 12.dp)
                         .graphicsLayer { alpha = flight.value }.testTag("full_player_panel"),
                     shape = shapes.card, onMedia = true, elevation = 8.dp,
                 ) {
+                    // The panel is a dark one under any theme: the shared controls in it (DJ mode's switch) draw their dark values.
+                    desktop.ui.player.OnDarkPlayer {
                     if (away != null) AwayComing(away.player)
                     else Column(Modifier.fillMaxSize().background(colors.fullPlayerPanelBg).padding(16.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
                             FullPlayerTab.entries.filter { it != FullPlayerTab.RELATED || relatedLoader != null }.forEach { tab ->
                                 val selected = activeTab == tab
+                                // Each name on one line; if the panel is too narrow for them they share it, never wrapping a letter at a time.
                                 Box(
-                                    Modifier.clip(shapes.pill)
+                                    Modifier.weight(1f, fill = false).clip(shapes.pill)
                                         .then(if (selected) Modifier.background(colors.fullPlayerButtonBg) else Modifier.border(1.dp, colors.fullPlayerOnBg.copy(alpha = 0.22f), shapes.pill))
-                                        .clickable { onSelectTab(tab) }.padding(horizontal = 12.dp, vertical = 5.dp).testTag("queue_tab_${tab.name.lowercase()}"),
+                                        .clickable { onSelectTab(tab) }.padding(horizontal = if (narrow) 8.dp else 12.dp, vertical = 5.dp).testTag("queue_tab_${tab.name.lowercase()}"),
+                                    contentAlignment = Alignment.Center,
                                 ) {
-                                    Text(tab.label, style = MaterialTheme.typography.labelMedium, color = if (selected) colors.fullPlayerButtonIcon else colors.fullPlayerOnBg)
+                                    Text(
+                                        tab.label, style = MaterialTheme.typography.labelMedium, color = if (selected) colors.fullPlayerButtonIcon else colors.fullPlayerOnBg,
+                                        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                             }
                         }
@@ -538,6 +568,7 @@ fun FullPlayerView(
                                 onColor = colors.fullPlayerOnBg, mutedColor = colors.fullPlayerMuted, modifier = Modifier.weight(1f),
                             )
                         }
+                    }
                     }
                 }
             }
@@ -750,6 +781,12 @@ private fun OutputLine(read: () -> String?) {
 
 /** The full player's side panel (Up next, Related, About), its end gap included. */
 private val SIDE_PANEL_WIDTH = 310.dp
+
+/** Under this width (dp) the full player's column and side panel are narrower. */
+internal val NARROW_PLAYER_WIDTH = 1000.dp
+
+/** The side panel's width: 310 dp, 264 in a narrow window. */
+internal fun sidePanelWidth(narrow: Boolean): Dp = if (narrow) 264.dp else SIDE_PANEL_WIDTH
 
 /**
  * The title and artist as Player → Title sets them (alignment, size, weight, long titles scrolling while the song plays),

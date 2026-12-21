@@ -37,7 +37,9 @@ import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -242,6 +244,9 @@ fun SecondaryActionButton(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             color = colors.material.onSurface,
+            // A button's name stays whole: in a narrow page the buttons go to another line (the page's header), never a word broken in two.
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
@@ -457,6 +462,9 @@ fun MoodTile(
     }
 }
 
+/** The digits the row numbers of a list need: the longest number in it ([listSize] rows), or this row's own when the size isn't known. */
+internal fun trackNumberDigits(index: Int, listSize: Int): Int = maxOf(index + 1, listSize).toString().length
+
 @Composable
 fun TrackRow(
     index: Int,
@@ -477,6 +485,8 @@ fun TrackRow(
      * phone's LocalPageColor): its title takes it. Null draws the row as it is.
      */
     playingMark: Color? = null,
+    /** How many rows the list has, so every row's number column is as wide as the longest number needs (titles stay in one column). */
+    listSize: Int = 0,
 ) {
     val colors = PrismDesktopTheme.colors
     val shapes = PrismDesktopTheme.shapes
@@ -509,12 +519,22 @@ fun TrackRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (showIndex) {
+            val numberStyle = MaterialTheme.typography.labelMedium
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val digits = trackNumberDigits(index, listSize)
+            // 24 dp holds two digits (lists under 100 are as they were); more digits widen the column, on one line.
+            val numberWidth = remember(digits, numberStyle, density) {
+                with(density) { measurer.measure("0".repeat(digits), numberStyle).size.width.toDp() }
+            }
             Text(
                 text = "${index + 1}",
-                style = MaterialTheme.typography.labelMedium,
+                style = numberStyle,
                 color = colors.material.onSurfaceVariant,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(24.dp),
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.width(maxOf(24.dp, numberWidth)).testTag("track_row_number"),
             )
         }
         if (showCover) {

@@ -571,6 +571,7 @@ private fun CollectionDetailScreen(
                                         ?.let { next -> { transitionOpen = desktop.ui.mix.TransitionPair(pid, song, next) } }
                                 },
                                 playingMark = pageMark?.takeIf { song.id == playingId },
+                                listSize = shownSongs.size,
                                 modifier = Modifier.padding(bottom = if (idx < shownSongs.lastIndex) 6.dp else 0.dp).testTag("${tagPrefix}_track_${song.id}"),
                             )
                         }

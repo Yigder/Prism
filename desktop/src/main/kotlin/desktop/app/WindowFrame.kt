@@ -17,6 +17,7 @@ import com.sun.jna.platform.win32.Shell32
 import com.sun.jna.platform.win32.ShellAPI
 import com.sun.jna.platform.win32.WinDef.DWORD
 import java.awt.Cursor
+import java.awt.Dimension
 import java.awt.GraphicsEnvironment
 import java.awt.Insets
 import java.awt.MouseInfo
@@ -130,10 +131,26 @@ internal fun gripZones(width: Int, height: Int): List<Pair<Grip, Rectangle>> {
     )
 }
 
-/** [start] with [grip] pulled by ([dx], [dy]); never smaller than [min] × [min], the far side staying put. */
-internal fun resized(start: Rectangle, grip: Grip, dx: Int, dy: Int, min: Int = 200): Rectangle {
-    val width = if (grip.dx == 0) start.width else maxOf(min, start.width + dx * grip.dx)
-    val height = if (grip.dy == 0) start.height else maxOf(min, start.height + dy * grip.dy)
+/** The smallest the main window goes, in dp (a window's bounds are in dp too: Java scales them by Windows' scaling). */
+internal const val MIN_WINDOW_WIDTH = 900
+internal const val MIN_WINDOW_HEIGHT = 600
+
+/**
+ * The smallest size of the main window on [screen]: 900 × 600 dp, and never larger than the screen's work area (a small
+ * screen's own size is then the least it can be). With no screen known, the plain 900 × 600.
+ */
+internal fun minimumWindowSize(screen: Screen?): Dimension {
+    val work = screen?.let { workArea(it) } ?: return Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+    return Dimension(minOf(MIN_WINDOW_WIDTH, work.width.coerceAtLeast(1)), minOf(MIN_WINDOW_HEIGHT, work.height.coerceAtLeast(1)))
+}
+
+/** The minimum for the window as it is now: on the screen most of it is on. */
+internal fun minimumWindowSize(window: Rectangle, screens: List<Screen>): Dimension = minimumWindowSize(screenOf(window, screens))
+
+/** [start] with [grip] pulled by ([dx], [dy]); never smaller than [min], the far side staying put. */
+internal fun resized(start: Rectangle, grip: Grip, dx: Int, dy: Int, min: Dimension = Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)): Rectangle {
+    val width = if (grip.dx == 0) start.width else maxOf(min.width, start.width + dx * grip.dx)
+    val height = if (grip.dy == 0) start.height else maxOf(min.height, start.height + dy * grip.dy)
     return Rectangle(
         if (grip.dx < 0) start.x + start.width - width else start.x,
         if (grip.dy < 0) start.y + start.height - height else start.y,
@@ -194,7 +211,7 @@ internal fun ResizeGrips(window: Window, maximized: Boolean) {
                             val s = start ?: return@detectDragGestures
                             val f = from ?: return@detectDragGestures
                             val now = pointer() ?: return@detectDragGestures
-                            window.bounds = resized(s, grip, now.x - f.x, now.y - f.y)
+                            window.bounds = resized(s, grip, now.x - f.x, now.y - f.y, minimumWindowSize(s, screens()))
                             window.validate()
                         }
                     },

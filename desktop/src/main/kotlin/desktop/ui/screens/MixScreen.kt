@@ -211,6 +211,7 @@ fun MixScreen(
                             song = song,
                             onClick = { playable.indexOfFirst { it.id == song.id }.takeIf { it >= 0 }?.let { (onPlayTapped ?: onPlaySongs)(playable, it) } },
                             onArtistClick = { ref -> ref.id?.takeIf { it.isNotBlank() }?.let { onNavigate(Route.Artist(it, ref.name)) } },
+                            listSize = m.songs.size,
                             modifier = Modifier.testTag("mix_track_${song.id}"),
                         )
                     }

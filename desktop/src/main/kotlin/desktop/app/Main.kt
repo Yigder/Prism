@@ -808,6 +808,22 @@ fun main(args: Array<String>) {
                                 onDispose { window.removeWindowStateListener(listener) }
                             }
 
+                            // No smaller than 900 × 600 dp (never more than the screen's work area), on whichever screen it is: the
+                            // window's own minimum, so dragging an edge, coming out of maximized and Windows' snapping all keep to it.
+                            DisposableEffect(window) {
+                                fun apply() {
+                                    val least = minimumWindowSize(window.bounds, screens())
+                                    if (window.minimumSize != least) window.minimumSize = least
+                                }
+                                apply()
+                                val listener = object : java.awt.event.ComponentAdapter() {
+                                    override fun componentMoved(e: java.awt.event.ComponentEvent) = apply()
+                                    override fun componentResized(e: java.awt.event.ComponentEvent) = apply()
+                                }
+                                window.addComponentListener(listener)
+                                onDispose { window.removeComponentListener(listener) }
+                            }
+
                             // desktop/finish-m9 (B49): accept dropped music files and YouTube Music / prism:// links on the window.
                             DisposableEffect(window) {
                                 val prev = window.dropTarget

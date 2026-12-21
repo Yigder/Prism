@@ -199,8 +199,14 @@ fun LibraryScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(text = tr(R.string.library), style = MaterialTheme.typography.displaySmall, color = colors.material.onSurface)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(text = tr(R.string.library), style = MaterialTheme.typography.displaySmall, color = colors.material.onSurface, maxLines = 1, softWrap = false)
+            // In a narrow page the buttons wrap to a second line (at the end), with a gap after the heading, instead of squeezing.
+            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+            androidx.compose.foundation.layout.FlowRow(
+                modifier = Modifier.weight(1f, fill = false).padding(start = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (onOpenPodcasts != null) {
                     SecondaryActionButton(label = tr(R.string.podcasts), icon = PhoneIcons.named("Podcasts"), onClick = onOpenPodcasts, tag = "library_podcasts")
                 }
@@ -395,6 +401,7 @@ private fun LikedSongsList(
                 },
                 onArtistClick = { ref -> ref.id?.takeIf { it.isNotBlank() }?.let { aid -> onNavigate(Route.Artist(aid, ref.name)) } },
                 songActions = songActions,
+                listSize = likedSongs.size,
                 modifier = Modifier.testTag("library_song_${song.id}"),
             )
         }

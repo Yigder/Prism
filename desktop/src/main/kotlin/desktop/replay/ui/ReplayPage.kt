@@ -483,7 +483,7 @@ private fun TopSongs(replay: Replay, d: ReplayData, period: Period, onPlaySongs:
     Section(tr(R.string.top_songs_3)) {
         Column {
             listed.forEachIndexed { i, s ->
-                TrackRow(i, songs[i], onClick = { onPlaySongs(songs, i) }, modifier = Modifier.testTag(ReplayPageTags.SONG))
+                TrackRow(i, songs[i], onClick = { onPlaySongs(songs, i) }, listSize = songs.size, modifier = Modifier.testTag(ReplayPageTags.SONG))
             }
             if (all == null && ReplaySections.hasMoreSongs(d.songs.size, d.songCount)) TextButton(
                 onClick = { scope.launch { val (a, b) = range(period, replay.now()); all = runCatching { replayEverySong(replay.stats, a, b) }.getOrNull() } },

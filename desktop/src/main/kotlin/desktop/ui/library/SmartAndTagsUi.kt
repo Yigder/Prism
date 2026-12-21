@@ -690,6 +690,7 @@ fun SmartPlaylistScreen(
                         song = song,
                         showIndex = true,
                         showCover = true,
+                        listSize = songs.size,
                         onClick = {
                             val playIdx = playable.indexOfFirst { it.id == song.id }
                             if (playIdx >= 0) tap(playable, playIdx)
@@ -940,6 +941,7 @@ fun TagScreen(
                         song = song,
                         showIndex = true,
                         showCover = true,
+                        listSize = songs.size,
                         onClick = {
                             val playIdx = playable.indexOfFirst { it.id == song.id }
                             if (playIdx >= 0) tap(playable, playIdx)
