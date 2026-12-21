@@ -1,6 +1,7 @@
 package com.prism.music.data.stream
 
 import com.prism.music.core.KeyValueStore
+import com.prism.music.data.innertube.InnerTube
 import okhttp3.Dns
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -117,36 +118,50 @@ data class StreamWay(val name: String, val ipv4: Boolean) {
 }
 
 /**
+ * I430: how many links one song may be asked for, sized from the ways there are, for all that read one (the phone's
+ * player and downloads, Windows' player, downloads and music videos). The other visitors came on top of the ways: three
+ * numbers of their own ran out before NewPipe and the account, which some songs only play by (#101, "Beat It"), had a turn.
+ */
+object LinkTries {
+    /** Visitor ids a song is refused on before it goes on to the next way ([VisitorRefusals]). */
+    const val VISITORS = 3
+
+    /** Fresh links after a refused one: the other visitors', then over IPv4 only, NewPipe's and the account's. */
+    const val FRESH = VISITORS - 1 + 3
+}
+
+/**
  * I430 (1.9.1): what YouTube refuses the visionOS app's links by. Measured live on 20 Dec: it's the visitor id they were
  * asked with. About one new visitor id in four has every link refused, for every song, for as long as it was watched
  * (4 minutes, 60 asks each); the others none (240 asks). So a refused link says "another visitor id", not "another way":
- * only a song refused on [PER_SONG] of them in a row (1.6 % by chance) goes on to the next way.
+ * only a song refused on [LinkTries.VISITORS] of them in a row (1.6 % by chance) goes on to the next way.
  */
 internal class VisitorRefusals(private val now: () -> Long = System::currentTimeMillis) {
     private class Count(val n: Int, val at: Long)
 
-    private val visitors = LinkedHashSet<String>()
+    private val visitors = LinkedHashSet<InnerTube.VisionVisitor>()
     private val songs = HashMap<String, Count>()
     private val left = HashMap<String, MutableMap<String, Long>>()
 
-    @Synchronized fun refuse(visitor: String) {
+    /**
+     * [visitor]'s links are refused, those of lookups under way with it too. Handed out again since, the same id is the
+     * only one YouTube has for us: that is another [InnerTube.VisionVisitor], and its links are taken as they come.
+     */
+    @Synchronized fun refuse(visitor: InnerTube.VisionVisitor) {
         visitors += visitor
-        while (visitors.size > VISITORS) visitors.remove(visitors.first())
+        while (visitors.size > KEPT) visitors.remove(visitors.first())
     }
 
-    /** [visitor] is the only one YouTube gives: its links are taken after all. */
-    @Synchronized fun allow(visitor: String) { visitors -= visitor }
-
     /** Links asked for as [visitor] are refused; null: a link that has none. */
-    @Synchronized fun isRefused(visitor: String?): Boolean = visitor != null && visitor in visitors
+    @Synchronized fun isRefused(visitor: InnerTube.VisionVisitor?): Boolean = visitor != null && visitor in visitors
 
     /** [song]'s link was refused again; true while it's worth asking the same way with another visitor id. */
     @Synchronized fun askAgain(song: String): Boolean {
         val at = now()
-        songs.values.removeAll { at - it.at > SONG_MS }
+        songs.values.removeAll { at - it.at !in 0..SONG_MS } // a time ahead of now: the clock was set back
         val n = (songs[song]?.n ?: 0) + 1
         songs[song] = Count(n, at)
-        return n < PER_SONG
+        return n < LinkTries.VISITORS
     }
 
     /** [song] went on from the visionOS app's own links on [network]. */
@@ -158,7 +173,7 @@ internal class VisitorRefusals(private val now: () -> Long = System::currentTime
     @Synchronized fun networkRefuses(network: String): Boolean {
         val at = now()
         val songs = left[network] ?: return false
-        songs.values.removeAll { at - it > NETWORK_MS }
+        songs.values.removeAll { at - it !in 0..NETWORK_MS }
         return songs.size >= PER_NETWORK
     }
 
@@ -166,11 +181,10 @@ internal class VisitorRefusals(private val now: () -> Long = System::currentTime
     @Synchronized fun anotherNetwork() = songs.clear()
 
     companion object {
-        const val PER_SONG = 3
         const val PER_NETWORK = 3
         const val SONG_MS = 10 * 60_000L
         const val NETWORK_MS = 60 * 60_000L
-        private const val VISITORS = 16
+        private const val KEPT = 16
     }
 }
 
@@ -195,7 +209,7 @@ class WayMemory(private val prefs: KeyValueStore?, private val cap: Int = CAP, p
 
     @Synchronized fun get(network: String): StreamWay? {
         val kept = ways[network] ?: return null
-        if (now() - kept.since <= KEEP_MS) return kept.way
+        if (now() - kept.since in 0..KEEP_MS) return kept.way
         forget(network)
         return null
     }

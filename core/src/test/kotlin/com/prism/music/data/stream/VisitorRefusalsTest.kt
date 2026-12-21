@@ -1,6 +1,7 @@
 package com.prism.music.data.stream
 
 import com.prism.music.core.MemoryStore
+import com.prism.music.data.innertube.InnerTube
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -32,12 +33,33 @@ class VisitorRefusalsTest {
         assertFalse(v.networkRefuses("net"))
     }
 
-    @Test fun aRefusedVisitorIsKnownUntilItsTheOnlyOne() {
+    @Test fun aRefusedVisitorIsRefusedUntilItsHandedOutAgain() {
         assertFalse(v.isRefused(null))
-        v.refuse("x")
-        assertTrue(v.isRefused("x"))
-        v.allow("x")
-        assertFalse(v.isRefused("x"))
+        val first = InnerTube.VisionVisitor("x")
+        v.refuse(first)
+        assertTrue(v.isRefused(first))
+        assertFalse("the same id again: the only one there is", v.isRefused(InnerTube.VisionVisitor("x")))
+        assertTrue("a lookup still under way with the first isn't", v.isRefused(first))
+    }
+
+    /** The phone's clock set back (or put right after a start in 1970): what lies ahead of now has run out. */
+    @Test fun aClockSetBackEndsTheTimeWindows() {
+        val store = MemoryStore()
+        val m = WayMemory(store, now = { now })
+        repeat(2) { v.askAgain("a") }
+        listOf("a", "b", "c").forEach { v.leftDirect("net", it) }
+        m.worked("net", StreamWay(StreamWay.NEWPIPE, ipv4 = false))
+        now -= 24 * 60 * 60_000L
+        assertTrue("the song's count starts over", v.askAgain("a"))
+        assertFalse(v.networkRefuses("net"))
+        assertNull(m.get("net"))
+    }
+
+    /** One place says how many links a song may be asked for: every way must fit in it. */
+    @Test fun theLinksASongMayHaveCoverEveryWay() {
+        var others = 0
+        while (v.askAgain("a")) others++
+        assertEquals("the other visitors, IPv4 only, NewPipe, the account", others + 3, LinkTries.FRESH)
     }
 
     @Test fun aKeptWayRunsOutHoweverOftenItPlays() {

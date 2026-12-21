@@ -11,6 +11,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -173,4 +174,145 @@ class VisitorRefusal430Test {
         assertEquals("two lookups: ${yt.asked}", 2, yt.asked.size)
         assertEquals("and songs go on as that visitor", "v2", visitor(yt.streams.resolve("songA").audioUrl))
     }
+
+    // ------------------------------------------------------------------ the second read's points (fixes 2)
+
+    private fun newPipe(url: String) = Uri.parse(url).getQueryParameter("np") != null
+    /** What a link is: its client, "NewPipe" for NewPipe's, and whether it's over IPv4 only. */
+    private fun way(url: String) = (if (newPipe(url)) "NewPipe" else client(url)) + if (v4(url)) " v4" else ""
+
+    /** 1: another song's lookup is under way as the visitor whose links are refused meanwhile. */
+    @Test fun aLookupUnderWayAsTheRefusedVisitorIsAskedAgain() {
+        val yt = fake()
+        val saved = yt.streams.resolve("songC").audioUrl
+        val a = yt.streams.resolve("songA").audioUrl
+        assertEquals(listOf("v1", "v1"), listOf(saved, a).map(::visitor))
+        var once = true
+        yt.onAsk = { _, id -> if (id == "songB" && once) { once = false; refuse(yt, "songA", a); yt.streams.resolve("songA") } }
+        assertEquals("its answer as v1 isn't used", "v2", visitor(yt.streams.resolve("songB").audioUrl))
+        assertEquals("nor does it bring v1 back for the songs looked up before", "v2", visitor(yt.streams.resolve("songC").audioUrl))
+        assertEquals("one more ask for the song under way: ${yt.asked}", 2, yt.asked.count { it.endsWith(" songB") })
+    }
+
+    /** 1: the same id handed out again after the refusal is the only one there is: its links are taken. */
+    @Test fun theSameVisitorHandedOutAgainIsTaken() {
+        val yt = fake().also { it.newVisitors = false }
+        val a = yt.streams.resolve("songA").audioUrl
+        var once = true
+        yt.onAsk = { _, id -> if (id == "songB" && once) { once = false; refuse(yt, "songA", a); yt.streams.resolve("songA") } }
+        val b = yt.streams.resolve("songB").audioUrl
+        assertEquals("kept, not looked up over and over", b, yt.streams.resolve("songB").audioUrl)
+        assertEquals("${yt.asked}", 2, yt.asked.count { it.endsWith(" songB") })
+    }
+
+    /** The links [id] is given when all but the account's are refused, [most] at most; [ask] looks it up. */
+    private fun accountOnly(yt: StreamFakeYouTube, id: String, most: Int, ask: () -> String): List<String> {
+        val links = mutableListOf<String>()
+        while (links.size < most) {
+            val url = ask()
+            links += url
+            if (client(url) == "TV_SAMSUNG") break
+            refuse(yt, id, url)
+        }
+        return links.map(::way)
+    }
+
+    private val everyWay = listOf("VISIONOS", "VISIONOS", "VISIONOS", "VISIONOS v4", "NewPipe", "TV_SAMSUNG")
+
+    /** 2: as the player loads it ([com.prism.music.playback.RefusedLinks]): the account isn't the last try there is. */
+    @Test fun aSongOnlyTheAccountPlaysGetsThereWithTriesLeft() {
+        val yt = fake(account = true).also { it.newPipe = true }
+        val refusals = com.prism.music.playback.RefusedLinks(now = { 0 }) { id, code, _ -> yt.streams.invalidate(id, refused = code == 403) }
+        val links = mutableListOf<String>()
+        var more = true
+        while (more) {
+            val url = yt.streams.resolve(ACCOUNT_ONLY).audioUrl
+            links += url
+            if (client(url) == "TV_SAMSUNG") break
+            yt.streams.fetched(url.toHttpUrl(), 403, null)
+            more = refusals.refused(ACCOUNT_ONLY, 403, 0, java.io.IOException("403"))
+        }
+        assertEquals(everyWay, links.map(::way))
+        assertTrue("a refusal of the account's link too isn't the end yet", refusals.refused(ACCOUNT_ONLY, 403, 0, java.io.IOException("403")))
+    }
+
+    /** 2: a download has one link and Media3's retries. */
+    @Test @Config(application = PrismApp::class) fun aDownloadOnlyTheAccountPlaysGetsThere() {
+        val retries = ApplicationProvider.getApplicationContext<PrismApp>().container.downloads.manager.minRetryCount
+        val yt = fake(account = true).also { it.newPipe = true }
+        assertEquals(everyWay, accountOnly(yt, ACCOUNT_ONLY, 1 + retries) { yt.streams.resolve(ACCOUNT_ONLY).audioUrl })
+    }
+
+    /** 2: a music video has Media3's four links twice (the player's one more go). */
+    @Test fun aMusicVideoOnlyTheAccountPlaysGetsThere() {
+        val yt = fake(account = true).also { it.newPipe = true }
+        assertEquals(everyWay, accountOnly(yt, ACCOUNT_ONLY, 8) { yt.streams.resolve(ACCOUNT_ONLY, withVideo = true).videoUrl!! })
+    }
+
+    /** 3: a refusal told again while nothing is in hand isn't kept for later, when it would give a refused link back. */
+    @Test fun anOldRefusalNeverBringsARefusedLinkBack() {
+        val yt = fake()
+        val first = yt.streams.resolve("songA").audioUrl
+        refuse(yt, "songA", first)
+        refuse(yt, "songA", first)
+        val second = yt.streams.resolve("songA").audioUrl
+        yt.streams.invalidate("songA", refused = true) // the player's report alone, as after a music video's error
+        assertNotEquals(second, yt.streams.resolve("songA").audioUrl)
+    }
+
+    /** 3: a link over IPv4 only refused on one network, and the song asked for on the next (Windows isn't told of it). */
+    @Test fun ipv4OnlyIsntTakenAlongToAnotherNetwork() {
+        for (told in listOf(true, false)) {
+            yt?.close()
+            val yt = fake()
+            play(yt, "songA") { !v4(it) }
+            refuse(yt, "songB", yt.streams.resolve("songB").audioUrl.also { assertTrue(v4(it)) })
+            yt.streams.networkNow = { "net-2" }
+            if (told) yt.streams.anotherNetwork()
+            assertEquals("told: $told", listOf(false), play(yt, "songB") { false }.map(::v4))
+            assertNull("nor kept for it", WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE).asStore()).get("net-2"))
+        }
+        // The step itself, asked for and not taken yet.
+        yt?.close()
+        val yt = fake()
+        repeat(3) { refuse(yt, "songC", yt.streams.resolve("songC").audioUrl) }
+        yt.streams.networkNow = { "net-2" }
+        yt.streams.anotherNetwork()
+        assertFalse(v4(yt.streams.resolve("songC").audioUrl))
+    }
+
+    /** 4: NewPipe's link, where the direct way gets a bot check: nobody else to ask as, so on to the next way at once. */
+    @Test fun aNewPipeRefusalMovesOnAtOnceWhereTheDirectWayCantAnswer() {
+        for (answer in listOf(StreamFakeYouTube.BOT, StreamFakeYouTube.UNPLAYABLE)) {
+            yt?.close()
+            val yt = fake().also { it.newPipe = true; it.status["VISIONOS"] = answer; it.status["TV_SAMSUNG"] = answer }
+            val links = play(yt, ACCOUNT_ONLY) { !v4(it) }
+            assertEquals(answer, listOf("NewPipe", "NewPipe v4"), links.map(::way))
+        }
+    }
+
+    /** 4: NewPipe kept as this network's first way: the direct way, not asked yet, is; NewPipe's next step if it has nothing. */
+    @Test fun aKeptNewPipesRefusalAsksTheDirectWayOnce() {
+        for (direct in listOf("OK", StreamFakeYouTube.UNPLAYABLE)) {
+            yt?.close()
+            val yt = fake().also { it.newPipe = true; it.status["VISIONOS"] = direct; it.status["TV_SAMSUNG"] = direct }
+            WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE).asStore()).worked("net-1", StreamWay(StreamWay.NEWPIPE, ipv4 = false))
+            val links = play(yt, ACCOUNT_ONLY) { newPipe(it) && !v4(it) }
+            assertEquals(direct, listOf("NewPipe", if (direct == "OK") "VISIONOS" else "NewPipe v4"), links.map(::way))
+            assertEquals("the direct way once: ${yt.asked}", 1, yt.asked.count { it.startsWith("VISIONOS ") })
+        }
+    }
+
+    /** 5: one refusal told by two (the stream and the player), and YouTube hands the same visitor out: it's one refusal. */
+    @Test fun aRefusalToldTwiceIsOneThoughTheVisitorStays() {
+        val yt = fake(account = true).also { it.newPipe = true; it.newVisitors = false }
+        val links = (1..3).map {
+            val url = yt.streams.resolve(ACCOUNT_ONLY).audioUrl
+            if (it < 3) { refuse(yt, ACCOUNT_ONLY, url); yt.streams.invalidate(ACCOUNT_ONLY, refused = true) }
+            url
+        }
+        assertEquals("NewPipe has its turn before the account", listOf("VISIONOS", "VISIONOS v4", "NewPipe"), links.map(::way))
+    }
+
+    private companion object { const val ACCOUNT_ONLY = "acc0unt0nly" }
 }

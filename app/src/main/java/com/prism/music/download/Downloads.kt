@@ -129,9 +129,9 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         Executors.newFixedThreadPool(4),
     ).apply {
         maxParallelDownloads = 4
-        // Media3 tries a failing download 5 times by itself, each with a fresh link; 3 is plenty (#185's log: the same
-        // refused songs fetched and refused all day long).
-        minRetryCount = 3
+        // Each of Media3's tries has a fresh link: as many as there are ways to get one, no more (#185's log: the same
+        // refused songs fetched and refused all day long). It was 3 while there were three.
+        minRetryCount = com.prism.music.data.stream.LinkTries.FRESH
         requirements = Requirements(if (c.settings.current.downloadWifiOnly) Requirements.NETWORK_UNMETERED else Requirements.NETWORK)
     }
 

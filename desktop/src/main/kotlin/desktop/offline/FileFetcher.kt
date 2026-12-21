@@ -1,6 +1,7 @@
 package desktop.offline
 
 import com.prism.music.data.model.Song
+import com.prism.music.data.stream.LinkTries
 import com.prism.music.data.stream.StreamResolver
 import okhttp3.Call
 import okhttp3.OkHttpClient
@@ -63,7 +64,7 @@ class FileFetcher(
     private val source: SongSource,
     private val rangeBytes: Long = 1L shl 20,
     private val retryPausesMs: List<Long> = listOf(1000, 2000, 4000),
-    private val maxRefreshes: Int = 3,
+    private val maxRefreshes: Int = LinkTries.FRESH,
     private val refreshPauseMs: Long = 500,
 ) {
     private fun pause(ms: Long) {
@@ -157,8 +158,8 @@ class FileFetcher(
                             code == 403 || code in 500..599 || code == 404 || code == 410 -> {
                                 if (code == 404 || code == 410 || refreshes >= maxRefreshes) throw FetchRefusedException(code)
                                 refreshes++
-                                // A moment between fresh links, longer each time, so a refusing server isn't hammered.
-                                pause(refreshPauseMs * refreshes)
+                                // A moment between fresh links, longer each time up to three, so a refusing server isn't hammered.
+                                pause(refreshPauseMs * minOf(refreshes, 3))
                                 val fresh = source.link(song, code, forDownload)
                                 if (fresh.itag != audio.itag) throw FormatChanged(fresh)
                                 audio = fresh

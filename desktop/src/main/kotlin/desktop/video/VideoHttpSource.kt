@@ -1,5 +1,6 @@
 package desktop.video
 
+import com.prism.music.data.stream.LinkTries
 import desktop.player.ByteSource
 import desktop.player.LinkSource
 import desktop.player.StreamLink
@@ -22,7 +23,7 @@ class VideoHttpSource(
     private val chunk: Int = CHUNK,
     private val ahead: Int = 3,
     private val keep: Int = 8,
-    private val maxRefreshes: Int = 3,
+    private val maxRefreshes: Int = LinkTries.FRESH,
 ) : ByteSource {
     private val lock = Object()
     private val chunks = LinkedHashMap<Long, ByteArray>(16, 0.75f, true)
@@ -31,6 +32,7 @@ class VideoHttpSource(
     private var len = link.length
     private var failure: IOException? = null
     private var refreshes = 0
+    private val renewing = Any()
     @Volatile private var closed = false
     private val calls = java.util.Collections.synchronizedSet(HashSet<Call>())
     private val pool = Executors.newFixedThreadPool(2) { r -> Thread(r, "PrismVideoNet").apply { isDaemon = true } }
@@ -112,12 +114,17 @@ class VideoHttpSource(
                 }
                 return
             } catch (e: Refused) {
-                val again = synchronized(lock) { refreshes++ < maxRefreshes }
-                if (!again) { fail(StreamRefusedException(e.code, "HTTP ${e.code}, still after $maxRefreshes new links"), index); return }
-                try {
-                    val fresh = links.refresh(e.code)
-                    synchronized(lock) { link = fresh }
-                } catch (x: Exception) { fail(x as? IOException ?: IOException(x), index); return }
+                // Two chunks are fetched at once: a link both were refused on is renewed once, by the first to say so.
+                val renewed = synchronized(renewing) {
+                    if (synchronized(lock) { link.url } != url) return@synchronized true
+                    if (refreshes++ >= maxRefreshes) { fail(StreamRefusedException(e.code, "HTTP ${e.code}, still after $maxRefreshes new links"), index); return@synchronized false }
+                    try {
+                        val fresh = links.refresh(e.code)
+                        synchronized(lock) { link = fresh }
+                        true
+                    } catch (x: Exception) { fail(x as? IOException ?: IOException(x), index); false }
+                }
+                if (!renewed) return
             } catch (e: IOException) {
                 if (closed) return
                 if (++tries >= 3) { fail(e, index); return }
