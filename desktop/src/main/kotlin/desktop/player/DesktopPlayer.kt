@@ -732,8 +732,19 @@ class DesktopPlayer(
     /** What to save to pick up where the listener left off. */
     @Volatile var resumeInfo: ResumeInfo? = null; private set
 
+    override fun keep(): ResumeInfo? = resumeInfo?.takeIf { it.songs.isNotEmpty() && it.index in it.songs.indices }?.copy(positionMs = positionNow().coerceAtLeast(0))
+
+    override fun putBack(kept: ResumeInfo, queueKey: Long) = post {
+        if (this.queueKey > queueKey) return@post
+        this.queueKey++
+        djOn = false; djLead = null
+        restoreLocked(kept.copy(volume = engine.volume))
+    }
+
     /** Puts a saved queue back, at its position, without playing. */
-    fun restore(info: ResumeInfo) = post {
+    fun restore(info: ResumeInfo) = post { restoreLocked(info) }
+
+    private fun restoreLocked(info: ResumeInfo) {
         queue.restore(info.songs, info.index, info.shuffle, info.order)
         source = QueueSource.NONE
         smart = false

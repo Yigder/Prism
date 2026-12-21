@@ -21,6 +21,8 @@ sealed interface LaunchTarget {
         val replayLink: String? = null,
     ) : LaunchTarget
     data class Files(val paths: List<Path>) : LaunchTarget
+    /** A party by link (1.9.1); its plan is null when the link can't be read. */
+    data class Party(val found: com.prism.music.playback.together.PartyLink.Found) : LaunchTarget
 }
 
 /** Supported music file extensions registered by the Windows installer and accepted by drag-and-drop / CLI. */
@@ -36,6 +38,7 @@ object LaunchLinks {
     fun parseLink(raw: String?): LaunchTarget? {
         val trimmed = raw?.trim().orEmpty()
         if (trimmed.isEmpty()) return null
+        com.prism.music.playback.together.PartyLink.findIn(trimmed, System.currentTimeMillis())?.let { return LaunchTarget.Party(it) }
         val url = extractUrl(trimmed) ?: return null
         val uri = runCatching { URI(url) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase() ?: return null

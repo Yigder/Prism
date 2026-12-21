@@ -268,6 +268,7 @@ fun PrismDesktopShell(
         onDispose { desktop.app.openFilesNoticeSink = null }
     }
 
+    val connect = desktop.connect.LocalConnect.current
     fun openLaunchTarget(target: desktop.app.LaunchTarget) {
         when (target) {
             is desktop.app.LaunchTarget.Song -> {
@@ -310,6 +311,8 @@ fun PrismDesktopShell(
                 }
             }
             is desktop.app.LaunchTarget.Files -> desktop.app.openFiles(target.paths)
+            // (Asked about first, over any screen: desktop.ui.connect.ConnectOverlays.)
+            is desktop.app.LaunchTarget.Party -> connect?.together?.opened?.value = target.found
         }
     }
 

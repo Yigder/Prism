@@ -16,11 +16,15 @@ import java.util.concurrent.TimeUnit
  * retries) and the resolver hears how each link fared. Never fetch a stream with a plain client.
  */
 class StreamHttp {
+    /** The time for a party by link, from the dates of YouTube's answers (nothing is asked for it). */
+    val networkTime = com.prism.music.playback.together.NetworkTime(System::currentTimeMillis) { System.nanoTime() / 1_000_000 }
+
     val http: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .addInterceptor(OfflineMode.Interceptor())
         .addNetworkInterceptor(OfflineMode.Interceptor())
+        .addNetworkInterceptor(networkTime)
         .build()
 
     @Volatile var resolver: StreamResolver? = null

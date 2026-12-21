@@ -83,6 +83,13 @@ interface PlayerController {
     fun partyStopAtEnd(on: Boolean) {}
     /** Listen together, as a guest: the host's [songs] from the first, at [startMs], playing or not; as they are, in their order, no song left out. */
     fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) { if (state.value.shuffle) setShuffle(false); playQueue(songs, 0, startMs); if (!play) pause() }
+    /** What is lined up, with its place, to be put back by [putBack]; null with nothing on. */
+    fun keep(): ResumeInfo? = null
+    /**
+     * Puts back what [keep] kept, where it was and paused, in place of the queue there is; not when that is newer than
+     * [queueKey] ([PlayerState.queueKey]): something else was put on since. The volume stays as it is.
+     */
+    fun putBack(kept: ResumeInfo, queueKey: Long) {}
     /**
      * Goes up each time a song was started or a seek made, once [state] and [positionNow] say the new place. Commands are
      * carried out on the player's own thread, so until then both still say the old one.

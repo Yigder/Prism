@@ -198,7 +198,9 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
                 LinkRow(tr(R.string.start_a_session), info = tr(R.string.friends_on_this_wi_fi_join) + "\n" + tr(R.string.party_waits), action = true) { connect.inBackground { together.host() } }
                 for (n in nearby) LinkRow(tr(R.string.join, n.name), value = tr(R.string.tap_to_join_with_their_code), action = true) { joining = n }
                 LinkRow(tr(R.string.join_with_an_address), action = true) { byAddress = true }
+                desktop.ui.connect.PartyLinkRows(together) { desktop.ui.connect.lineUpOf(connect.player.state.value) }
             }
+            is TogetherState.ByLink -> desktop.ui.connect.ByLinkRows(together, s, connect::inBackground, ::copy)
             is TogetherState.Joining -> LinkRow(tr(R.string.joining, s.hostName), action = true) {}
             is TogetherState.Hosting -> {
                 LinkRow(tr(R.string.session_code), value = listOfNotNull(s.code, s.address).joinToString(" · "), action = true) { copy(s.code) }
