@@ -67,17 +67,17 @@ Colors, fonts, backgrounds and player layouts. Save them as a Look, share it, or
 </tr>
 </table>
 
-## New in 1.9.0
+## New in 1.9.1
 
-Prism, everywhere: Prism comes to your computer, and your music follows you.
+Together: hear the same music as your friends, next to you or far away.
 
-- **Prism for Windows (preview):** your library, lyrics and downloads on a computer, signed in from your phone.
-- **Phone and computer in sync at home:** pair them once with a QR code, and your playlists, Looks, settings and Replay stay the same on both, straight over your Wi-Fi.
-- **Your playlists on every device:** Prism can keep its playlists in your YouTube account (off until you turn it on).
-- **Swipe feed (preview):** songs new to you, each starting at its best part.
-- **Score my singing (preview):** Sing scores how close you are to the song's own voice.
-- **Skip AI-made songs:** leave AI artists out of the music Prism picks for you (off until you turn it on).
-- **More for your car, TV and speakers:** choose Android Auto's folders, all of an artist's top songs in the car, lyrics over the blurred cover on TV.
+- **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and computers.
+- **Party by link:** send friends anywhere a link with your songs and a start time. Everyone's Prism plays them together, about a second or two apart.
+- **Guests without Prism:** friends on your Wi-Fi scan a code and suggest songs from their browser. You say yes or no.
+- **What's playing on your other device:** with your phone and computer paired, each shows the other's music and can take it over.
+- **Offline mode:** one switch keeps Prism off the internet. Your downloads still play.
+- **Less mobile data:** at Low quality with the screen off, songs use less than half the data they did.
+- **Lighter on Windows:** what you can't see stops while Prism is minimized, and covers are sharp and kept for next time.
 
 There's still no Prism server: it all runs on your phone and computer. See every change in the [changelog](CHANGELOG.md).
 
@@ -119,7 +119,7 @@ On an Android TV or Google TV, type code **8986606** into the Downloader app. Or
 
 ### On a computer (preview)
 
-Download **Prism-Setup-1.9.0-preview.msi** from the [latest release](../../releases/latest) and run it. The preview isn't signed yet, so Windows may warn you: choose More info, then Run anyway. Then sign it in from your phone with Prism Connect.
+Download **Prism-Setup-1.9.1-preview.msi** from the [latest release](../../releases/latest) and run it. The preview isn't signed yet, so Windows may warn you: choose More info, then Run anyway. Then sign it in from your phone with Prism Connect.
 
 <details>
 <summary><b>Android says "App was denied access"</b></summary>
@@ -150,11 +150,11 @@ Android Auto hides apps that don't come from the Play Store. Open Android Auto's
 | | |
 |---|---|
 | **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
-| **Offline** | Download songs with their lyrics and covers. Prism can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
+| **Offline** | Download songs with their lyrics and covers. Prism can also download songs you'll likely play next, and it plays your own music files. Offline mode keeps Prism off the internet altogether. |
 | **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |
 | **DJ mode** | Puts your queue in an order where each song blends into the next. |
 | **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Prism from a browser, or move playback to another phone. |
-| **Listen together** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code. |
+| **Listen together** | Phones and computers on the same Wi-Fi play in step, and friends can add songs, even from a browser. A party link does it for friends far away. Make a shared Blend playlist with a friend from a QR code. |
 | **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
 | **Find songs** | Find out what song is playing around you. |
 | **Podcasts** | Speed control, skip buttons, a memory of where you stopped, and video where the show has it. |
@@ -181,7 +181,7 @@ Prism connects directly from your phone to YouTube Music, to lyric services, and
 - **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
 - **Extras you turn on,** such as Last.fm, Spotify, Discord, Wikipedia bios and RSS podcasts, talk to those services.
 
-Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
+Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open. A party link holds only the songs and the start time, and goes only to the people you send it to.
 
 The only thing Prism draws over other apps is the floating lyrics bubble, and only while you have that setting on (it's off until you turn it on). Turn it off and the bubble goes at once.
 </details>
