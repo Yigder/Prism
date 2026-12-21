@@ -387,36 +387,29 @@ class HistoryImports(private val c: AppContainer) {
      * Reads a public Spotify playlist from its link (no sign-in needed: the link page's first 100 songs). Signed in to
      * Spotify in Prism, the listener's own session reads the whole playlist instead.
      */
-    suspend fun fetchSpotifyLink(raw: String): SpotifyLink.Outcome =
-        SpotifyLink.fetch(
-            rawInput = raw,
-            http = c.http,
-            fullRead = if (signedInToSpotify()) { id -> runCatching { ownSessionPlaylist(id) }.getOrNull() } else null,
-        )
-
-    private fun signedInToSpotify(): Boolean = com.prism.music.data.spotify.SpotifyStore.sessionIn(
-        c.app.getSharedPreferences(com.prism.music.data.spotify.SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE),
-    )
+    suspend fun fetchSpotifyLink(raw: String): SpotifyLink.Outcome {
+        val auth = c.app.getSharedPreferences(com.prism.music.data.spotify.SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE)
+        val fullRead: (suspend (String) -> List<com.prism.music.data.spotify.SpotifyTrack>?)? = when {
+            com.prism.music.data.spotify.SpotifyStore.sessionIn(auth) -> { id -> runCatching { ownSessionPlaylist(id) }.getOrNull() }
+            com.prism.music.data.spotify.SpotifyStore.connectedIn(auth) -> { id -> runCatching { com.prism.music.data.spotify.ApiLibrary(c.spotify.api).playlistItems(id, 200) }.getOrNull() }
+            else -> null
+        }
+        return SpotifyLink.fetch(rawInput = raw, http = c.http, fullRead = fullRead)
+    }
 
     /** The whole playlist, read with the listener's own Spotify session (read only, the same reads Library uses). */
-    private suspend fun ownSessionPlaylist(id: String): List<com.prism.music.data.spotify.SpotifyTrack> {
-        val out = ArrayList<com.prism.music.data.spotify.SpotifyTrack>()
-        var offset = 0
-        val page = com.prism.music.data.spotify.WebLibrary.PAGE
-        repeat(200) {
-            val read = com.prism.music.data.spotify.SpotifyWebParse.playlistItems(
-                c.spotify.web.read("fetchPlaylist", com.prism.music.data.spotify.WebLibrary.playlistVars(id, page, offset)),
+    private suspend fun ownSessionPlaylist(id: String): List<com.prism.music.data.spotify.SpotifyTrack> =
+        SpotifyLink.readPages(pageSize = com.prism.music.data.spotify.WebLibrary.PAGE, maxPages = 200) { offset, limit ->
+            com.prism.music.data.spotify.SpotifyWebParse.playlistItems(
+                c.spotify.web.read("fetchPlaylist", com.prism.music.data.spotify.WebLibrary.playlistVars(id, limit, offset)),
             )
-            out += read.items.filterNotNull()
-            offset += page
-            if (read.items.isEmpty() || offset >= read.total) return out
         }
-        return out
-    }
 
     /** What bringing [playlist] would add (a new playlist, or new songs on one brought earlier). */
     suspend fun previewPlaylistLink(playlist: LibraryPlaylist): LibraryNews = withContext(Dispatchers.IO) {
-        LibraryJob.load(jobFile).news(ParsedLibrary(playlists = listOf(playlist)))
+        LibraryJob.load(jobFile)
+            .forgetDeleted(playlist) { c.prismLibrary.list(it) != null }
+            .news(ParsedLibrary(playlists = listOf(playlist)))
     }
 
     /**
@@ -426,6 +419,10 @@ class HistoryImports(private val c: AppContainer) {
     suspend fun bringPlaylistLink(loaded: SpotifyLink.Outcome.Loaded): LibraryNews = lock.withLock {
         withContext(Dispatchers.IO) {
             com.prism.music.data.spotify.SpotifyQueue.remember(c.db, loaded.tracks)
+            // I438 (#865): if the listener deleted this imported playlist earlier, forget the stale entry so re-importing recreates it.
+            val before = LibraryJob.load(jobFile)
+            val cleaned = before.forgetDeleted(loaded.playlist) { c.prismLibrary.list(it) != null }
+            if (cleaned != before) LibraryJob.save(jobFile, cleaned)
             val news = addLibrary(
                 ParsedLibrary(playlists = listOf(loaded.playlist)),
                 LibraryJob.LibraryChoice(liked = false, playlists = true, albums = false, artists = false),
