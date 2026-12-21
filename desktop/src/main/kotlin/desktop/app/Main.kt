@@ -6,6 +6,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +56,7 @@ import desktop.ui.lyrics.RepositoryLyricsLoader
 import desktop.ui.mini.MiniPlayerWindow
 import desktop.ui.state.DesktopNavigator
 import desktop.ui.state.Route
+import desktop.ui.state.steadyState
 import desktop.ui.state.YouTubeMusicSearchSource
 import desktop.ui.theme.PrismDesktopTheme
 import java.awt.AWTEvent
@@ -659,10 +661,12 @@ fun main(args: Array<String>) {
             val maximizer = remember { WindowMaximizer() }
             desktop.ui.components.TrimCoversWhenHidden(imageLoader) { !mainVisible || windowState.isMinimized }
             // The live view looks at the phone only while the window (or the mini player) shows.
+            val seen by remember { derivedStateOf { (mainVisible && !windowState.isMinimized) || miniPlayerOpen } }
             LaunchedEffect(connect) {
-                snapshotFlow { (mainVisible && !windowState.isMinimized) || miniPlayerOpen }.collect { connect?.shown?.value = it }
+                snapshotFlow { seen }.collect { connect?.shown?.value = it }
             }
-            val playerState by player.state.collectAsState()
+            // Not the playhead: here, above the windows, five states a second had everything below composed again, in the tray too.
+            val playerState by player.steadyState()
             // "Playing on your other device" (desktop.ui.live): null with its switch off, when nothing follows the phone.
             val liveRemote by remember(connect) { connect?.live ?: MutableStateFlow(null) }.collectAsState()
             val songShifts = remember(dataDir) { android.content.FilePrefsContext.shared(File(dataDir, "prefs")).getSharedPreferences(desktop.sync.DesktopSync.LYRIC_OFFSETS, 0) }
@@ -673,7 +677,7 @@ fun main(args: Array<String>) {
             // The phone's player while its song has the bar: the mini player and the accent go by it too.
             val away = live?.takeIf { it.bar }?.away
             // The playing cover's color, for an accent that follows the artwork (and the light "From the cover").
-            val artworkColor = desktop.ui.theme.rememberArtworkColor(away?.song ?: playerState.current, appSettings, imageLoader)
+            val artworkColor = desktop.ui.theme.rememberArtworkColor(away?.song ?: playerState.current, appSettings, imageLoader, seen)
             val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
             val dark = desktop.ui.theme.isDesktopDark(appSettings, systemDark)
             val miniPositionFile = remember(dataDir) { File(dataDir, "window-state.properties") }
@@ -733,7 +737,7 @@ fun main(args: Array<String>) {
             )
 
             CompositionLocalProvider(LocalDesktopImageLoader provides imageLoader, desktop.ui.shared.LocalSharedParts provides sharedParts, desktop.support.LocalSupport provides support, desktop.connect.LocalConnect provides connect, desktop.offline.LocalOffline provides offline) {
-                PrismDesktopTheme(settings = appSettings, artworkColor = artworkColor, systemDark = systemDark, inWindow = false) {
+                PrismDesktopTheme(settings = appSettings, artworkColor = artworkColor, systemDark = systemDark, inWindow = false, seen = seen) {
                     if (mainVisible) {
                         Window(
                             onCloseRequest = ::closeMainWindow,
