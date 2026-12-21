@@ -560,12 +560,13 @@ class AppContainer(val app: Application) {
     }
     val videoSync by lazy { com.prism.music.playback.VideoSync(app, streamHttp, streams, scope) }
     /** Songs' tempo and edges, for Mix, and their loudness, for normalization. */
-    val mixTempo by lazy {
+    private val mixTempoMade = lazy {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline, ::stopSavingAhead)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline)
     }
+    val mixTempo by mixTempoMade
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
     /** Songs' loudness outlines, for the waveform progress bar (made by the song scan). */
@@ -576,39 +577,29 @@ class AppContainer(val app: Application) {
      * player's, as small, to play. There it's saved whole as the player streams it, and measured and played from that one
      * copy. (The songs the player streams now and next are never saved here: the player has them open, and their scans
      * wait for its copy, [com.prism.music.playback.MixTempo.measure].) The scan has made sure the network may be used, and
-     * has waited for the playing song. Blocking. True when some of it came: broken off part-way, the rest comes another
-     * time, never the other file on top.
+     * has waited for the playing song. Blocking. Broken off part-way, the rest comes another time, never the other file on
+     * top; nor does it when it's stopped, whether or not anything had come yet.
      */
-    private fun saveForScan(id: String): Boolean {
-        val save = AheadSave()
-        savingAhead[id] = save
-        try {
-            val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
-            if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest) || save.stopped) return false
-            fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
-            val before = saved()
-            warmUp(id, whole = true, cellular = true, waited = true) { w -> save.writer = w; if (save.stopped) w.cancel() }
-            return saved() > before
-        } finally {
-            savingAhead.remove(id, save)
+    private fun saveForScan(fetch: com.prism.music.playback.MixTempo.Fetch): com.prism.music.playback.MixTempo.Saved {
+        val id = fetch.id
+        val sizes = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull()
+        if (fetch.stopped) return com.prism.music.playback.MixTempo.Saved.STOPPED
+        if (sizes == null || !com.prism.music.playback.MixTempo.oneCopyDoes(sizes.first, sizes.second)) return com.prism.music.playback.MixTempo.Saved.NOT_SUITED
+        fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
+        val before = saved()
+        warmUp(id, whole = true, cellular = true, waited = true) { w -> fetch.stopsWith(w::cancel) }
+        return when {
+            fetch.stopped -> com.prism.music.playback.MixTempo.Saved.STOPPED
+            saved() > before -> com.prism.music.playback.MixTempo.Saved.SAVED
+            else -> com.prism.music.playback.MixTempo.Saved.NOT_SUITED
         }
     }
 
-    /** A song being saved whole for its scan ([saveForScan]): its writer, once it starts, and whether it was stopped. */
-    private class AheadSave {
-        @Volatile var writer: androidx.media3.datasource.cache.CacheWriter? = null
-        @Volatile var stopped = false
-        fun stop() { stopped = true; writer?.cancel() }
-    }
-
-    /** Songs being saved whole for their scans now ([saveForScan]). */
-    private val savingAhead = ConcurrentHashMap<String, AheadSave>()
-
     /**
-     * #845: [id]'s save for its scan stops at once (what came of it stays): its scan was let go (a newer queue), or the
-     * song became the player's own to fetch (playing or next), which saving beside it would fetch twice.
+     * #845: song [id] became the player's own to fetch (playing or next): what the queue's scan was fetching of it stops
+     * at once (what's saved of it stays), or it would come twice ([com.prism.music.playback.MixTempo.letGo]).
      */
-    fun stopSavingAhead(id: String) { savingAhead[id]?.stop() }
+    fun stopSavingAhead(id: String) { if (mixTempoMade.isInitialized()) mixTempo.letGo(id) }
 
     /**
      * Where a song's audio is on the phone, for scanning it without the network: a local file as it is; a download or
