@@ -1,7 +1,11 @@
 package desktop.ui.settings.pages
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -16,11 +20,17 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.connect.RemoteKey
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.PartyDelays
 import com.prism.music.playback.together.PartyNote
+import com.prism.music.playback.together.PartyWebView
 import com.prism.music.playback.together.partyDelayWords
 import com.prism.music.playback.together.partyName
 import com.prism.music.playback.together.partyWords
@@ -40,6 +50,7 @@ import desktop.ui.settings.PageContext
 import desktop.ui.settings.PageSpec
 import desktop.ui.settings.SettingsPage
 import desktop.ui.settings.SettingsPageFrame
+import desktop.ui.signin.Qr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -207,6 +218,7 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
                 AddedSongs(connect, s.addedBy)
                 BluetoothDelay(connect, ctx)
                 SwitchRow(tr(R.string.guests_can_control_playback), s.guestsControl, info = tr(R.string.play_pause_and_skip_from_their)) { together.setGuestsControl(it) }
+                WebGuests(together, s.web)
                 LinkRow(tr(R.string.end_session), action = true) { connect.inBackground { together.leave() } }
             }
             is TogetherState.Guest -> {
@@ -233,6 +245,42 @@ private fun Together(connect: DesktopConnect, ctx: PageContext) {
     }
     if (joining != null || byAddress) {
         JoinDialog(together, joining) { joining = null; byAddress = false }
+    }
+}
+
+/**
+ * "Let guests suggest songs from a browser" (1.9.1; [web] null: it's off): the switch, how friends get in (the QR code, the
+ * address and the guest code), "Add suggestions without asking", and what waits for a yes or a no.
+ */
+@Composable
+internal fun WebGuests(together: DesktopTogether, web: PartyWebView?) {
+    SwitchRow(tr(R.string.party_web_switch), web != null, info = tr(R.string.party_web_info)) { together.setWebGuests(it) }
+    web ?: return
+    val link = web.link
+    val page = web.page
+    if (link == null || page == null) LinkRow(tr(R.string.connect_to_wi_fi_to_use), action = true) {}
+    else {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Qr(link, Modifier)
+            Text(tr(R.string.party_web_scan), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
+        }
+        LinkRow(tr(R.string.address), value = page, action = true) { copy(page) }
+        LinkRow(tr(R.string.party_web_code), value = "${web.code.take(3)} ${web.code.drop(3)}", action = true) { copy(web.code) }
+        if (web.guessed) LinkRow(tr(R.string.party_web_new_code), action = true) {}
+    }
+    SwitchRow(tr(R.string.party_web_auto), web.auto) { together.setWebAuto(it) }
+    if (web.waiting.isNotEmpty()) Text(tr(R.string.party_web_waiting, web.waiting.size), Modifier.padding(horizontal = 16.dp, vertical = 6.dp), style = MaterialTheme.typography.titleSmall)
+    for (s in web.waiting) Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        val add = tr(R.string.add)
+        val no = tr(R.string.party_web_no_button)
+        Column(Modifier.weight(1f)) {
+            Text(s.song.title, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+            Text(s.song.artistText, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+            Text(tr(R.string.party_web_from, s.by), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+        }
+        // (Several songs may wait: a screen reader says which one each button is about.)
+        TextButton({ together.answerSuggestion(s.id, false) }, Modifier.semantics { contentDescription = "$no: ${s.song.title}" }) { Text(no) }
+        TextButton({ together.answerSuggestion(s.id, true) }, Modifier.semantics { contentDescription = "$add: ${s.song.title}" }) { Text(add) }
     }
 }
 

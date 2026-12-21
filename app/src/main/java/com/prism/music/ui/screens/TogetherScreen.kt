@@ -216,6 +216,7 @@ private fun Hosting(s: TogetherState.Hosting) {
             if (s.guests.isEmpty()) Note(tr(R.string.no_one_yet)) else People(s.people, you = 0, hostName = s.people.firstOrNull()?.name.orEmpty())
             BluetoothDelay()
             Toggle(tr(R.string.guests_can_control_playback), tr(R.string.play_pause_and_skip_from_their), s.guestsControl) { c.together.setGuestsControl(it) }
+            WebGuests(s.web)
         }
         // What comes next, once a guest has added to it: who wanted which song.
         val coming = remember(queue, upNext) { upNext.mapNotNull { queue.getOrNull(it)?.song } }
