@@ -15,6 +15,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -178,6 +179,11 @@ class MetaRepository(
     private val http: OkHttpClient,
     private val dao: MetaDao,
     private val lastFmKey: String = com.prism.music.BuildConfig.LASTFM_API_KEY,
+    /**
+     * On mobile data, or another network that is paid for. An artist's songs on iTunes ([itunesArtistSongs]) are about 25 KB,
+     * and a long playlist asks for hundreds of artists (#845: 31 MB an hour): those wait for Wi-Fi, and Deezer's genres stand in.
+     */
+    private val metered: kotlinx.coroutines.flow.StateFlow<Boolean> = kotlinx.coroutines.flow.MutableStateFlow(false),
 ) {
     /** #823: a playlist page's genres, as far as they're worked out ([done]: the songs seen through to the end). */
     class PageGenres {
@@ -557,6 +563,7 @@ class MetaRepository(
     fun startRefining(scope: kotlinx.coroutines.CoroutineScope) {
         scope.launch(Dispatchers.IO) {
             for ((name, mine) in refineQueue) {
+                metered.first { !it }
                 val songs = runCatching { itunesArtistSongs(name) }.getOrNull()
                 queued.remove(key(name))
                 if (songs == null) { delay(30_000); continue } // offline or resting: it's asked again when next needed
@@ -732,6 +739,8 @@ class MetaRepository(
         val byArtist = songs.filter { it.primaryArtist.isNotBlank() }.groupBy { it.primaryArtist }.entries.sortedByDescending { it.value.size }
         for ((artist, list) in byArtist) {
             val cached = dao.genre(itunesSongsKey(artist)) != null
+            // (Left as Deezer has it: the page asks again the next time it's opened.)
+            if (!cached && metered.value) continue
             val its = runCatching { itunesArtistSongs(artist) }.getOrNull()?.takeIf { it.isNotEmpty() } ?: continue
             val changed = list.mapNotNull { s ->
                 val songKey = "song3:${s.id}"

@@ -97,14 +97,26 @@ class PrismMediaSourceFactory(
         if (videoId.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) {
             return video.createMediaSource(mediaItem.buildUpon().setUri(Uri.parse("prism://video/$videoId")).setCustomCacheKey(null).build())
         }
-        // A distinct URI marks the audio leg so toggling back rebuilds the source.
-        val audioItem = mediaItem.buildUpon()
-            .setUri(Uri.parse("prism://audio/$videoId?leg=video"))
-            .setCustomCacheKey(videoId)
-            .build()
         val videoItem = MediaItem.Builder().setMediaId("video:$videoId").setUri("prism://video/$videoId").build()
         val picture = video.createMediaSource(videoItem)
-        return MergingMediaSource(true, false, audio.createMediaSource(audioItem), pictures?.wrap(picture) ?: picture)
+        return VideoSource(MergingMediaSource(true, false, audio.createMediaSource(soundItem(mediaItem, videoId)), pictures?.wrap(picture) ?: picture), mediaItem.mediaId, videoId)
+    }
+
+    /** The sound of music video [videoId]. A distinct URI marks the audio leg so toggling back rebuilds the source. */
+    private fun soundItem(item: MediaItem, videoId: String): MediaItem =
+        item.buildUpon().setUri(Uri.parse("prism://audio/$videoId?leg=video")).setCustomCacheKey(videoId).build()
+
+    /**
+     * A music video. Its item made again (its song's cover found, a second or two in) is still the same video, so it is
+     * updated where it is, as a song's is: the item's address isn't its sound's, so Media3 started the video over, and
+     * its sound was heard twice (hands on, 21 Dec 2026).
+     */
+    private inner class VideoSource(inner: MediaSource, private val songId: String, private val videoId: String) : WrappingMediaSource(inner) {
+        override fun canUpdateMediaItem(mediaItem: MediaItem): Boolean =
+            mediaItem.mediaId == songId && mediaItem.localConfiguration?.uri?.let { it.authority != "live" && it.getQueryParameter("video") == videoId } == true &&
+                super.canUpdateMediaItem(soundItem(mediaItem, videoId))
+
+        override fun updateMediaItem(mediaItem: MediaItem) = super.updateMediaItem(soundItem(mediaItem, videoId))
     }
 
     private fun fileItem(item: MediaItem, file: Uri): MediaItem = item.buildUpon().setUri(file).setCustomCacheKey(null).build()

@@ -172,6 +172,7 @@ class VideoSync(
         val s = song.await() ?: return@coroutineScope null
         val v = video.await() ?: return@coroutineScope null
         ensureActive()
+        if (!wanted()) throw NoLongerWanted()
         val lag = withContext(analysis) { align(s, v, frameMs) }
         val kept = lag?.takeIf { fits(it, songSec, videoSec) }
         Log.i(TAG, "sync $songId -> $videoId: ${lag}ms${if (lag != null && kept == null) " (doesn't fit their lengths)" else ""}")
@@ -217,9 +218,9 @@ class VideoSync(
                     }
                 }
             }
-            val pcm = decodePcm(file, seconds) ?: return null
+            val pcm = decodePcm(file, seconds, wanted) ?: return null
             frameMs = (pcm.rate / 100) * 1000.0 / pcm.rate
-            return bandFeatures(pcm.samples, pcm.rate, pcm.count)
+            return bandFeatures(pcm.samples, pcm.rate, pcm.count) { if (!wanted()) throw NoLongerWanted() }
         } finally {
             file.delete()
         }
@@ -300,7 +301,8 @@ class VideoSync(
      * The first [seconds] of audio as mono PCM, decimated to roughly 11–12 kHz. One array for it (it used to be made
      * twice over and copied once more: 27 MB for a 190-second video).
      */
-    private fun decodePcm(file: File, seconds: Int): Pcm? {
+    /** (Decoding and matching stop as well once nobody wants it: they are minutes of work at the lowest priority.) */
+    private fun decodePcm(file: File, seconds: Int, wanted: () -> Boolean): Pcm? {
         val ex = MediaExtractor()
         var codec: MediaCodec? = null
         try {
@@ -322,6 +324,7 @@ class VideoSync(
             val info = MediaCodec.BufferInfo()
             var inputDone = false
             while (count < out.size) {
+                if (!wanted()) throw NoLongerWanted()
                 if (!inputDone) {
                     val i = dec.dequeueInputBuffer(5_000)
                     if (i >= 0) {
@@ -448,7 +451,7 @@ class VideoSync(
         }
 
         /** Log energy in 16 log-spaced bands (80 Hz – 5 kHz), every 10 ms. Indexed [band][frame]. */
-        fun bandFeatures(pcm: FloatArray, sr: Int, count: Int = pcm.size): Array<FloatArray> {
+        fun bandFeatures(pcm: FloatArray, sr: Int, count: Int = pcm.size, onward: () -> Unit = {}): Array<FloatArray> {
             val hop = sr / 100
             val frames = max(0, (count - WINDOW) / hop)
             val edges = IntArray(BANDS + 1) { b ->
@@ -459,6 +462,8 @@ class VideoSync(
             val outBands = Array(BANDS) { FloatArray(frames) }
             val re = FloatArray(WINDOW); val im = FloatArray(WINDOW)
             for (t in 0 until frames) {
+                // (Every 5 s of the sound.)
+                if (t % 500 == 0) onward()
                 val off = t * hop
                 for (i in 0 until WINDOW) { re[i] = pcm[off + i] * hann[i]; im[i] = 0f }
                 fft(re, im)

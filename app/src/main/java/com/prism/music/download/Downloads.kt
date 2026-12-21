@@ -448,6 +448,9 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         }
     }
 
+    /** Media3's service sets the downloads going each time it first comes up, held or not (Offline mode on: an album's songs all failed, one by one). */
+    internal fun holdStill() { if (heldOffline || heldInBackground) manager.pauseDownloads() }
+
     /**
      * Android 12+ only lets the download service put up its notification (become a foreground service) while Prism is
      * on screen. A download that started or restarted with Prism in the background (Wi-Fi coming back, a stalled one
@@ -943,6 +946,7 @@ class PrismDownloadService : DownloadService(
         ensureDownloadChannel(this)
         if (!container.visible.value) container.downloads.holdInBackgroundNow()
         super.onCreate()
+        container.downloads.holdStill()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

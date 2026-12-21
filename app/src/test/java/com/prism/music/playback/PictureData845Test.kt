@@ -441,6 +441,32 @@ class PictureData845Test {
     }
 
     /** A song without a video isn't touched by any of it. */
+    /** Hands on (21 Dec 2026): each video's sound started, cut out and started again, as its song's cover came in a second or two later. */
+    @Test fun aVideosCoverComingInLateDoesntStartItOver() {
+        player(PictureGate())
+        play(video("a"), video("b"))
+        run(3_000)
+        val resets = sound.resets
+        val from = p.currentPosition
+        val jumps = ArrayList<Int>()
+        p.addListener(object : Player.Listener {
+            override fun onPositionDiscontinuity(old: Player.PositionInfo, new: Player.PositionInfo, reason: Int) { jumps += reason }
+        })
+        fun titled(item: MediaItem) = item.buildUpon().setMediaMetadata(androidx.media3.common.MediaMetadata.Builder().setTitle("With its cover").build()).build()
+        p.replaceMediaItem(0, titled(video("a")))
+        // The one coming up, too: what is loaded of it stays.
+        p.replaceMediaItem(1, titled(video("b")))
+        run(3_000)
+        assertEquals("With its cover", p.currentMediaItem?.mediaMetadata?.title)
+        assertEquals("not started again", emptyList<Int>(), jumps)
+        assertEquals(resets, sound.resets)
+        assertEquals("its sound was asked for once", 1, opened("sound va").size)
+        soundWentOn(from, 3_000)
+        // Another video, or the song itself, is another thing to play.
+        p.replaceMediaItem(0, titled(song("a")))
+        until("the song") { opened("sound a").isNotEmpty() }
+    }
+
     @Test fun songsAreLeftAlone() {
         player(PictureGate())
         play(song("a"), song("b"))

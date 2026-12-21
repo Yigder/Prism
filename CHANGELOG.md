@@ -31,6 +31,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Songs that stopped for a few seconds and went on:** YouTube refuses some of the anonymous visitor numbers it hands out, and Prism kept using a refused one until it was closed. It asks for another at once now. Where a network has no IPv4, a refused song goes on to the next way to play it.
 - **Mobile data, moving covers:** each song is fetched once and used for everything Prism needs from it, and Canvas and music videos load only while the player is on screen (#845).
 - **Mobile data, music videos:** a video's picture loads only while someone can see it, and a little ahead instead of minutes. With the screen off, only its sound does (#845).
+- **Mobile data, genres:** on mobile data, the artists of a long playlist are no longer looked up one by one. That waits for Wi-Fi (#845).
+- **Music videos:** the next video's sound no longer starts, cuts out and starts again when its song's cover comes in.
+- **Downloads in Offline mode** wait until it's off. Before, an album's songs could fail one by one.
 - **When song after song won't play:** Prism stops after ten and says so, instead of skipping through your whole queue and adding more to it. Play tries again, and Pause works while it goes from one to the next. Songs you never heard no longer show up as recently played.
 - **Large text:** a setting's long value goes under its name instead of squeezing it, and What's new's "Show me" brings its row clear of Prism's bar.
 - **Light mode:** the time picker is light too, and the status bar's icons can be read on dark pages, also after you turn the phone.
