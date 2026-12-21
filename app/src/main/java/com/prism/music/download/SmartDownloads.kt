@@ -14,7 +14,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.prism.music.container
 import com.prism.music.data.db.PlayEventEntity
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.model.Song
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -166,7 +165,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
             }
         }
         toAdd.forEach { song ->
-            c.db.songs().upsert(song.toEntity(c.db.songs().get(song.id)).copy(smartDownload = true))
+            c.db.songs().put(song) { it.copy(smartDownload = true) }
             c.downloads.download(song)
         }
         if (toAdd.isNotEmpty()) prefs.edit().putLong("last_added", now).apply()

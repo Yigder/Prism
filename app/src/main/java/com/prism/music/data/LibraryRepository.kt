@@ -4,7 +4,6 @@ import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.trp
 import com.prism.music.AppContainer
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.BrowseItem
@@ -216,8 +215,7 @@ class LibraryRepository(private val c: AppContainer) {
     private suspend fun likeNow(song: Song, liked: Boolean) {
         // Liked or unliked here: the listener's own from now on, not another device's.
         com.prism.music.sync.PhoneSync.noteReceivedLikes(receivedLikesPrefs, remove = listOf(song.id))
-        val existing = songs.get(song.id)
-        songs.upsert(song.toEntity(existing).copy(liked = liked, likedAt = if (liked) System.currentTimeMillis() else 0))
+        songs.put(song) { it.copy(liked = liked, likedAt = if (liked) System.currentTimeMillis() else 0) }
         // Home sync carries it in a few seconds (signed out; signed in, the like kind stays out of sync).
         com.prism.music.sync.SyncSignal.changed()
         // "Love on Last.fm when I like a song" (#133), local files included.
@@ -253,8 +251,7 @@ class LibraryRepository(private val c: AppContainer) {
     suspend fun recordPlayed(song: Song) {
         // The song list doesn't keep what makes one an episode: a feed's would come back as a song, with no way to play.
         if (song.isRss) return
-        val existing = songs.get(song.id)
-        songs.upsert(song.toEntity(existing).copy(lastPlayed = System.currentTimeMillis()))
+        songs.put(song) { it.copy(lastPlayed = System.currentTimeMillis()) }
     }
 
     /** Pulls liked songs, playlists, albums and artists from the account. */
@@ -276,13 +273,9 @@ class LibraryRepository(private val c: AppContainer) {
             changeWaiting { now -> settled.still + now.filter { (id, w) -> asked[id] != w } }
             val unlikedHere = LikeWaiting.keepUnliked(settled.still)
             val remote = fetched.filter { it.id !in unlikedHere }
-            // Chunked: SQLite caps bound parameters at 999 on older Android versions.
-            val existing = remote.map { it.id }.chunked(500).flatMap { songs.getAll(it) }.associateBy { it.id }
             // YouTube's order, newest like first, every time (#99): songs Prism already had kept their first like time,
             // so one liked again (or re-liked in another app) stayed where it was instead of moving to the top.
-            songs.upsertAll(remote.mapIndexed { i, s ->
-                s.toEntity(existing[s.id]).copy(liked = true, likedAt = now - i)
-            })
+            songs.putAll(remote) { i, row -> row.copy(liked = true, likedAt = now - i) }
             // On the account: the listener's own, not only another device's.
             com.prism.music.sync.PhoneSync.noteReceivedLikes(receivedLikesPrefs, remove = remote.map { it.id })
             if (!read.complete) com.prism.music.playback.AudioDiagnostics.log("likes", "read ${fetched.size} likes, not all of them: none taken away")

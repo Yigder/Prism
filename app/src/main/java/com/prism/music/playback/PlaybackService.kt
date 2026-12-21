@@ -44,7 +44,6 @@ import com.prism.music.MainActivity
 import com.prism.music.R
 import com.prism.music.container
 import com.prism.music.data.db.PlayEventEntity
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.CoroutineScope
@@ -2683,7 +2682,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val current = now.toSong() ?: return@launch
             val filled = AlbumFill.withAlbum(current, found) ?: return@launch
             swapInPlace(player.currentMediaItemIndex, filled.toMediaItem(now.videoModeId))
-            withContext(Dispatchers.IO) { runCatching { c.db.songs().upsert(filled.toEntity(c.db.songs().get(filled.id))) } }
+            withContext(Dispatchers.IO) { runCatching { c.db.songs().put(filled) } }
         }
     }
 

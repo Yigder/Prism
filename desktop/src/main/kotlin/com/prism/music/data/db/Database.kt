@@ -10,6 +10,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
 import androidx.room.migration.Migration
@@ -274,6 +275,22 @@ interface SongDao {
 
     @Upsert
     suspend fun upsertAll(songs: List<SongEntity>)
+
+    /**
+     * [song]'s details go in its row, which keeps what's the listener's (liked, last played) as [change] leaves it. Read
+     * and written as one: between a separate [get] and [upsert] another part of Prism can change the row, and the whole
+     * row written back undid that (an unlike right after a like was lost to the download the like had started).
+     */
+    @Transaction
+    suspend fun put(song: Song, change: (SongEntity) -> SongEntity = { it }) = upsert(change(song.toEntity(get(song.id))))
+
+    /** [put] for many, all in one transaction; [change] also gets each song's place in [songs]. */
+    @Transaction
+    suspend fun putAll(songs: List<Song>, change: (Int, SongEntity) -> SongEntity = { _, row -> row }) {
+        // Chunked: SQLite caps bound parameters at 999 on older Android versions.
+        val have = songs.map { it.id }.chunked(500).flatMap { getAll(it) }.associateBy { it.id }
+        upsertAll(songs.mapIndexed { i, s -> change(i, s.toEntity(have[s.id])) })
+    }
 
     @Query("SELECT * FROM songs WHERE liked = 1 ORDER BY likedAt DESC")
     fun likedFlow(): Flow<List<SongEntity>>

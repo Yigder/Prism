@@ -4,7 +4,6 @@ import com.prism.music.data.db.PrismDatabase
 import com.prism.music.data.db.SongEntity
 import com.prism.music.data.db.SongTagEntity
 import com.prism.music.data.db.TagSummary
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.CoroutineScope
@@ -105,10 +104,7 @@ class TagStore(private val db: PrismDatabase, scope: CoroutineScope, private val
 
     /** Songs a tag shows come from the songs table: each tagged one goes in (keeping what's known of one there). */
     private suspend fun keepSongs(songs: List<Song>) {
-        songs.chunked(500).forEach { part ->
-            val have = db.songs().getAll(part.map { it.id }).associateBy { it.id }
-            db.songs().upsertAll(part.map { it.toEntity(have[it.id]) })
-        }
+        songs.chunked(500).forEach { db.songs().putAll(it) }
     }
 
     companion object {
