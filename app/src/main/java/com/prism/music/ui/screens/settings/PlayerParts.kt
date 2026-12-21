@@ -153,18 +153,27 @@ internal fun canvasPlaceWords(fills: Boolean): String = if (fills) tr(R.string.f
 internal fun canvasBothWords(videoFirst: Boolean): String = if (videoFirst) tr(R.string.music_video_3) else tr(R.string.animated_cover)
 
 /**
- * The Canvas row's line: Off while its switch is off, else where it shows; #550 (1.8.8.5): and "Still in battery saver"
- * while battery saver is on ([powerSave]) and is what holds it ("Move in battery saver" off).
+ * The Canvas row's line: Off while its switch is off, else where it shows; I367: names Reduce motion while it holds
+ * Canvas still, and #550 (1.8.8.5): "Still in battery saver" while battery saver is on ([powerSave]) and holds it
+ * ("Move in battery saver" off).
  */
 internal fun canvasWords(s: AppSettings, powerSave: Boolean = false): String {
     if (!CanvasKinds.shown(s).videos) return tr(R.string.off)
     val place = canvasPlaceWords(s.behavior.canvas.fillsBackground)
-    return if (com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver)) "$place · ${tr(R.string.canvas_still_in_saver)}" else place
+    return when {
+        s.reduceMotion -> "$place · ${tr(R.string.reduce_motion_is_on_so_it)}"
+        com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver) -> "$place · ${tr(R.string.canvas_still_in_saver)}"
+        else -> place
+    }
 }
 
-/** #550: the Animated covers row's line while battery saver holds them still (null otherwise: the row says nothing). */
-internal fun animatedCoversHeldWords(s: AppSettings, powerSave: Boolean): String? =
-    if (CanvasKinds.shown(s).covers && com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver)) tr(R.string.canvas_still_in_saver) else null
+/** #550, I367: the Animated covers row's line while Reduce motion or battery saver holds them still (null otherwise). */
+internal fun animatedCoversHeldWords(s: AppSettings, powerSave: Boolean): String? = when {
+    !CanvasKinds.shown(s).covers -> null
+    s.reduceMotion -> tr(R.string.reduce_motion_is_on_so_it)
+    com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver) -> tr(R.string.canvas_still_in_saver)
+    else -> null
+}
 
 /**
  * Hide controls over videos + Video buttons wait for a tap. Stored: (controlsHide, buttonsHide), so four choices; in
