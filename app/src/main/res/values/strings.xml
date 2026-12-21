@@ -6517,4 +6517,16 @@
     <string name="party_link_together">Playing along with everyone</string>
     <string name="party_link_behind">The music stopped here for a moment. You\'ll be back with everyone at the next song.</string>
     <string name="party_link_left">You\'re not playing along right now. Catch up to hear what everyone hears.</string>
+    <!-- 1.9.1's What's new (TourSteps.V1_9_1): "Together", then "Also new" -->
+    <string name="tour_191_together_title">Together</string>
+    <string name="tour_191_together_about">Hear the same music as your friends, next to you or far away.</string>
+    <string name="tour_191_together_point_1">%1$s: phones and computers on the same Wi-Fi play the same moment of the song</string>
+    <string name="tour_191_together_point_2">Friends without Prism scan a code and suggest songs from their browser</string>
+    <string name="tour_191_together_point_3">%1$s: a link plays your songs for friends anywhere, starting when you say</string>
+    <string name="tour_191_together_point_4">%1$s: your phone and computer show each other\'s music and can take it over</string>
+    <string name="tour_191_together_coach">Tap %1$s to send friends your songs.</string>
+    <string name="tour_191_also_offline">%1$s: one switch keeps Prism off the internet; your downloads still play</string>
+    <string name="tour_191_also_quality">%1$s: downloads can have a quality of their own</string>
+    <string name="tour_191_also_dial">%1$s: put songs, albums, artists and playlists on Home</string>
+    <string name="tour_191_also_data">Low quality with the screen off uses less than half the data it did</string>
 </resources>

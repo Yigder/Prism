@@ -47,6 +47,8 @@ enum class TourAnchor {
     SYNC,
     /** Settings → Accounts & sharing: the "Keep Prism's playlists in your YouTube account" row (1.9.0's Show me). */
     PLAYLIST_MIRROR,
+    /** Listen together: the "Party by link" row (1.9.1's Show me). */
+    PARTY_LINK,
     ;
 
     /** `Modifier.tourAnchor(this)`, for a file that would rather not import it (one line to merge). */
