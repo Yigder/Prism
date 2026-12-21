@@ -43,6 +43,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
 - **Playlist genres** are worked out once and kept while Prism runs, until the playlist's songs change (#823).
 - **Music videos:** Controls over videos offers all four choices, and there's no dark line under the words on a full-screen video (#854).
+- **Music videos for Japanese songs:** a song shown with its reading ("夏霞 - Summer haze") finds its music video, also when the video names it in 【】 (thanks, rakesh-mahapatro-456, #894).
 - **Search:** the song itself comes before its music video as the top result, unless you ask for the video (#872).
 - **The Play tile in Quick Settings** picks up your last queue when Prism isn't running (#868).
 - **Skipping quickly on a slow connection** no longer makes Prism look up every song you skipped past, or hold up the rest of the app.
