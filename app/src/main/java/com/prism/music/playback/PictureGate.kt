@@ -9,12 +9,16 @@ import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.common.TrackGroup
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.decoder.DecoderInputBuffer
+import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.FormatHolder
 import androidx.media3.exoplayer.LoadingInfo
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.RendererCapabilities
 import androidx.media3.exoplayer.SeekParameters
 import androidx.media3.exoplayer.source.MediaPeriod
 import androidx.media3.exoplayer.source.MediaSource
@@ -65,6 +69,19 @@ class PictureGate(
     private val periods = ConcurrentHashMap<Int, PicturePeriod>()
     private val numbers = AtomicInteger()
     @Volatile private var selector: Selector? = null
+    /** What the player shows pictures with, to ask whether it can show one opened after its tracks were picked. */
+    @Volatile private var screens: List<Renderer> = emptyList()
+
+    /** The player this gate's pictures play in. Main thread. */
+    fun attach(player: ExoPlayer) {
+        screens = (0 until player.rendererCount).map(player::getRenderer).filter { it.trackType == C.TRACK_TYPE_VIDEO }
+    }
+
+    /** As Media3 judges a track it picks: beyond what the phone promises is tried, a kind it has no decoder for isn't. */
+    private fun canShow(format: Format): Boolean = screens.isEmpty() || screens.any {
+        val how = runCatching { RendererCapabilities.getFormatSupport(it.capabilities.supportsFormat(format)) }.getOrDefault(C.FORMAT_HANDLED)
+        how == C.FORMAT_HANDLED || how == C.FORMAT_EXCEEDS_CAPABILITIES
+    }
 
     /** Whether someone can see the picture. */
     val isSeen: Boolean get() = seen
@@ -141,9 +158,12 @@ class PictureGate(
         @Volatile var on = false
             private set
         @Volatile private var given = false
-        val coming: Boolean get() = !on || plays && !given
+        val coming: Boolean get() = !never && (!on || plays && !given)
+        /** Its file, opened late, has no picture this phone can show: the sound plays without it. */
+        @Volatile private var never = false
 
-        private lateinit var handler: Handler
+        // Written before [prepare] looks at [seen], read after [setSeen] wrote it: one of the two always sees the other.
+        @Volatile private lateinit var handler: Handler
         private lateinit var callback: MediaPeriod.Callback
         private var released = false
         private var prerollFlags = false
@@ -167,7 +187,7 @@ class PictureGate(
         fun seenChanged() = onPlaybackThread { check(); if (seen) carryOn() }
 
         fun bringBack() = onPlaybackThread {
-            if (on || !seen) return@onPlaybackThread
+            if (on || never || !seen) return@onPlaybackThread
             // One that failed for good (its link refused every way) starts over with a new one.
             if (child?.let { c -> runCatching { c.maybeThrowPrepareError() }.isFailure } == true) dropChild()
             on = true
@@ -206,12 +226,13 @@ class PictureGate(
                 return
             }
             if (stream == null || !childReady) {
-                if (!seen && plays) letGo()
+                // Still opening once more as the listener looks away: nothing more is asked for, its turn or not.
+                if (!seen) { if (!childReady) dropChild(); letGo() }
                 return
             }
             val ahead = aheadNowUs()
             if (joining && (!playing || ahead >= CUSHION_US)) joining = false
-            if (!seen) { if (plays && ahead < LET_GO_US) letGo() }
+            if (!seen) { if (ahead < LET_GO_US) letGo() }
             else if (enough && ahead < aheadUs() - RESUME_US) { enough = false; carryOn() }
         }
 
@@ -271,9 +292,13 @@ class PictureGate(
                 val picture = pictureOf(mediaPeriod)
                 groups = if (picture == null) TrackGroupArray.EMPTY else TrackGroupArray(TrackGroup("$GROUP$number", picture.getFormat(0)))
                 callback.onPrepared(this)
-            } else if (stream != null) {
-                if (connect(positionUs)) callback.onContinueLoadingRequested(this) else letGo()
-            }
+            } else if (pictureOf(mediaPeriod)?.let { canShow(it.getFormat(0)) } != true) {
+                // The player picked the stand-in; the real one its decoder would refuse, and the sound would stop with it.
+                never = true
+                dropChild()
+                letGo()
+                return
+            } else if (stream != null && connect(positionUs)) callback.onContinueLoadingRequested(this)
             check()
         }
 
@@ -281,7 +306,7 @@ class PictureGate(
             if (released || source !== child) return
             // Opened after the player had its tracks: it's asked for nothing until it's ready, so it is seen to here.
             if (!childReady && groups != null) {
-                source.continueLoading(LoadingInfo.Builder().setPlaybackPositionUs(positionUs).build())
+                if (seen) source.continueLoading(LoadingInfo.Builder().setPlaybackPositionUs(positionUs).build()) else check()
                 return
             }
             callback.onContinueLoadingRequested(this)
@@ -427,7 +452,7 @@ class PictureGate(
 @OptIn(UnstableApi::class)
 class PictureSight(
     private val gate: PictureGate,
-    private val player: Player,
+    private val player: ExoPlayer,
     private val visible: StateFlow<Boolean>,
     private val scope: CoroutineScope,
     private val shown: () -> Boolean = { player.surfaceSize.width > 0 },
@@ -439,6 +464,7 @@ class PictureSight(
     private fun now() = android.os.SystemClock.elapsedRealtime()
 
     fun start() {
+        gate.attach(player)
         player.addListener(this)
         scope.launch { visible.collect { look() } }
     }
@@ -474,13 +500,22 @@ class PictureSight(
     }
 
     override fun onSurfaceSizeChanged(width: Int, height: Int) = look()
-    override fun onIsPlayingChanged(isPlaying: Boolean) = gate.setPlaying(isPlaying)
-    override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) = bringBack()
+    override fun onIsPlayingChanged(isPlaying: Boolean) {
+        gate.setPlaying(isPlaying)
+        // Paused at the very end: there's no sound to leave alone, and no next song's start to wait for.
+        if (!isPlaying) bringBack()
+    }
+    override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) = look()
+    override fun onTimelineChanged(timeline: Timeline, reason: Int) = look()
     override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) = bringBack()
 
     companion object {
         /** How long a video just asked for is loaded before its view is there. */
         const val EXPECT_MS = 5_000L
         const val CHANGING_MS = 1_500L
+
+        /** A song plays and the next one is lined up as its video: with the player up, that one's picture is wanted at its start. */
+        fun videoNext(player: Player): Boolean = player.currentMediaItem.let { it != null && it.videoModeId == null } &&
+            player.nextMediaItemIndex.let { it != C.INDEX_UNSET && player.getMediaItemAt(it).videoModeId != null }
     }
 }

@@ -372,6 +372,65 @@ class NobodyLooking845Test {
         assertTrue("the screen off: seen ${s.pictures.isSeen}, told ${c.pictureSeen.value}, on screen ${c.visible.value}, service ${PlaybackServices.running}", !s.pictures.isSeen && !c.pictureSeen.value)
     }
 
+    /** The car's or the notification's lyrics are of the song that plays: none plays, none are shown. */
+    @Test(timeout = 120_000) fun theCarsLyricsEndWithTheQueue() {
+        serviceUp()
+        c.settings.setCarLyricsOnPhone(true)
+        try {
+            pass(10_000) { c.settings.current.carLyricsOnPhone }
+            val s = service!!.get()
+            s.player.setMediaItem(song("cl845song").toMediaItem())
+            real(3_000)
+            val lyrics = PlaybackService::class.java.getDeclaredField("carLyrics").apply { isAccessible = true }.get(s)
+            CarLyrics::class.java.getDeclaredField("lyrics").apply { isAccessible = true }.set(
+                lyrics,
+                com.prism.music.data.lyrics.Lyrics(com.prism.music.data.prefs.LyricsSource.LRCLIB, true, listOf(com.prism.music.data.lyrics.LyricLine(0, "a line"))),
+            )
+            real(5_000) { c.lyricsShown.value }
+            assertTrue("shown while its song plays", c.lyricsShown.value)
+            s.player.clearMediaItems()
+            real(2_000)
+            assertTrue("still said to be shown", !c.lyricsShown.value)
+        } finally {
+            c.settings.setCarLyricsOnPhone(false)
+            pass(10_000) { !c.settings.current.carLyricsOnPhone }
+        }
+    }
+
+    /** The web remote switched off with a page open: its lyrics are gone at once, and an old page's wait ends nothing later. */
+    @Test(timeout = 120_000) fun theWebRemoteSwitchedOffShowsNoLyrics() {
+        c.webRemote.awaitChange(0, 0)
+        assertTrue("a page is open", c.lyricsShown.value)
+        c.webRemote.setEnabled(false)
+        assertTrue("it's off", !c.lyricsShown.value)
+        c.webRemote.awaitChange(0, 0)
+        assertTrue(c.lyricsShown.value)
+        c.webRemote.setEnabled(false)
+    }
+
+    /** A song plays with the player up and the next one is lined up as its video: its picture is there when it starts. */
+    @Test(timeout = 120_000) fun theNextSongsVideoIsLoadedWhileThePlayerIsUp() {
+        serviceUp()
+        c.visible.value = true; c.playerShown.value = false
+        val s = service!!.get()
+        s.player.setMediaItems(listOf(song("nv845a").toMediaItem(), song("nv845b").toMediaItem("nv845bv")))
+        real(500)
+        assertTrue("the player is closed", !s.pictures.isSeen)
+        c.playerShown.value = true
+        real(500)
+        assertTrue("wanted for the next one", s.pictures.isSeen)
+        s.player.removeMediaItem(1)
+        real(2_500)
+        assertTrue("no video next", !s.pictures.isSeen)
+        s.player.addMediaItem(song("nv845b").toMediaItem("nv845bv"))
+        real(500)
+        assertTrue(s.pictures.isSeen)
+        c.playerShown.value = false
+        real(2_500)
+        assertTrue("the player closed", !s.pictures.isSeen)
+        c.visible.value = false
+    }
+
     companion object {
         /** Every request, its address and body. */
         private val requests = java.util.Collections.synchronizedList(mutableListOf<String>())

@@ -420,10 +420,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // (Its position already counts the silence left out.)
         mainTap?.let { OutputTap.recorder?.watch(it, player) { 0L } }
         applySkipSilence()
-        pictureSight = PictureSight(pictures, player, c.visible, scope) { seen ->
+        pictureSight = PictureSight(
+            pictures, player, c.visible, scope,
+            shown = { player.surfaceSize.width > 0 || c.playerInSight() && PictureSight.videoNext(player) },
+        ) { seen ->
             c.pictureSeen.value = seen
             if (player.currentMediaItem?.videoModeId != null) AudioDiagnostics.log("video", if (seen) "the picture is seen: it's loaded again" else "nobody can see the picture: no more of it is loaded")
         }.also { it.start() }
+        scope.launch { c.playerShown.collect { pictureSight.look() } }
         lockScreen = com.prism.music.ui.lockscreen.LockScreenGate(this, c.settings.flow, player, scope).also { it.start() }
         // L2 floating lyrics (off by default): taken down with [scope] as the service ends.
         floatingLyrics = com.prism.music.ui.floating.FloatingLyrics.startFor(this, c, player, scope)

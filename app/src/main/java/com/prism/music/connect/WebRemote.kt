@@ -117,6 +117,7 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
         watch = null
         server.stop()
         _running.value = false
+        pageLeft()
     }
 
     // ------------------------------------------------------------ Changes
@@ -127,12 +128,25 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
     private fun bump() = synchronized(lock) { version++; lock.notifyAll() }
 
     private var pageGone: kotlinx.coroutines.Job? = null
+    private var asks = 0
 
     /** A page is open: it shows the lyrics ([AppContainer.lyricsSeen]) until it has asked for nothing for a while. */
     private fun pageAsks() = synchronized(this) {
         pageGone?.cancel()
         c.lyricsSeen(this, true)
-        pageGone = scope.launch { kotlinx.coroutines.delay(PAGE_GONE_MS); c.lyricsSeen(this@WebRemote, false) }
+        val ask = ++asks
+        pageGone = scope.launch {
+            kotlinx.coroutines.delay(PAGE_GONE_MS)
+            // Asked again just now: that one's own wait counts.
+            synchronized(this@WebRemote) { if (ask == asks) pageLeft() }
+        }
+    }
+
+    private fun pageLeft() = synchronized(this) {
+        asks++
+        pageGone?.cancel()
+        pageGone = null
+        c.lyricsSeen(this, false)
     }
 
     override fun awaitChange(seen: Long, timeoutMs: Long): Long {
