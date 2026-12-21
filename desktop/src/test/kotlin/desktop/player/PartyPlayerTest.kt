@@ -225,4 +225,23 @@ class PartyPlayerTest {
         assertEquals("x", p.state.value.current?.id)
         assertNull(p.state.value.error)
     }
+
+    /** Review 3rd round, 2: a guest's player takes the host's queue in its order, even with Shuffle just turned on and "Keep shuffle on". */
+    @Test fun theHostsQueueIsNeverShuffledHere() {
+        prefs = PlayerPrefs(spatial = false, keepShuffle = true)
+        val ids = listOf("a", "b", "c", "d", "e", "f")
+        val p = player(CrossfadePlayerTest.SideOpener(ids.associateWith { left }))
+        p.setParty(true, following = true)
+        p.playQueue(ids.map { song(it) })
+        await("playing") { p.state.value.playing }
+        // Shuffle asked for while the player is busy: on by the time the load is carried out, not yet in what it shows.
+        val busy = Thread { p.callOnPlayer { Thread.sleep(400) } }.apply { start() }
+        Thread.sleep(100)
+        p.setShuffle(true)
+        desktop.connect.PartyPlayerHere(p, { 0 }, {}, System::nanoTime).load(ids.map { song(it) }, 0.0, play = true)
+        busy.join()
+        await("the host's first song") { p.state.value.current?.id == "a" && p.state.value.queueKey > 1 && !p.state.value.buffering }
+        assertFalse(p.state.value.shuffle)
+        assertEquals(listOf(1, 2, 3, 4, 5), p.state.value.coming)
+    }
 }

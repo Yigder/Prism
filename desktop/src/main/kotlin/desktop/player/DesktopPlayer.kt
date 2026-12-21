@@ -909,9 +909,11 @@ class DesktopPlayer(
      * start; the explicit filter leaves explicit songs out (saying so); the shuffle carries on from the last list with
      * "Keep shuffle on" (a list, not a single song or a radio), or is its own Shuffle ([asked]).
      */
-    override fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) = post { newQueue { startList(songs, 0, startMs, QueueSource.NONE, asked = false, play = play) } }
+    override fun partyLoad(songs: List<Song>, startMs: Long, play: Boolean) =
+        post { newQueue { startList(songs, 0, startMs, QueueSource.NONE, asked = false, play = play, asIs = true) } }
 
-    private fun startList(listed: List<Song>, startIndex: Int, startMs: Long, source: QueueSource, asked: Boolean, play: Boolean = true) {
+    /** [asIs]: the host's queue, in its order (no shuffle carried on, whatever was on before). */
+    private fun startList(listed: List<Song>, startIndex: Int, startMs: Long, source: QueueSource, asked: Boolean, play: Boolean = true, asIs: Boolean = false) {
         val pr = freshPrefs()
         // DJ mode is for the queue it was turned on in.
         djOn = false; djLead = null
@@ -925,7 +927,7 @@ class DesktopPlayer(
             if (!asked && songs.getOrNull(start)?.explicit == true) note = tr(R.string.explicit_skipped)
             songs = kept; start = at
         }
-        val mode = carryShuffleMode(
+        val mode = if (asIs) ShuffleMode.OFF else carryShuffleMode(
             shuffleMode(), pr.keepShuffle || source.sameList(this.source), startKind(source, songs, start), asked, pr.shuffleButton, source.smartAllowed,
         )
         val shuffled = mode != ShuffleMode.OFF
