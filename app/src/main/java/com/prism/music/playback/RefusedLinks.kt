@@ -7,6 +7,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import com.prism.music.data.model.Song
 import com.prism.music.data.stream.ForgetOnForbidden
+import com.prism.music.data.stream.LinkTries
 import com.prism.music.data.stream.SongStreamException
 import java.util.WeakHashMap
 
@@ -56,8 +57,8 @@ class RefusedLinks(
     @Synchronized fun clear() = songs.clear()
 
     companion object {
-        /** The resolver's ways (direct, over IPv4 only, NewPipe, the account), each with its turn. */
-        const val MAX = 6
+        /** The resolver's ways each with its turn ([LinkTries]), and two more: the account's link can be refused too. */
+        const val MAX = 1 + LinkTries.FRESH + 2
         const val FORGIVEN_MS = 5 * 60_000L
     }
 }

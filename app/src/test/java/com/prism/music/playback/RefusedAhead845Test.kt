@@ -97,14 +97,16 @@ class RefusedAhead845Test {
     @Test(timeout = 120_000) fun aRefusedNextSongIsAskedForAFewTimesNotForAsLongAsTheSongNowPlays() {
         refuse = { true }
         val s = readingAhead("r845now1", "r845next1")
-        pass(30_000)
+        // Every try ([RETRIES_AT_MOST]) has come by then: Media3 waits 0 to 5 s before each, 20 s in all, and the lookups' own.
+        pass(45_000)
         // (The loudness is asked of WEB_REMIX once, on its own: no link.)
         fun lookups() = synchronized(players) { players.count { it.endsWith(" r845next1") && !it.startsWith("WEB_REMIX") } }
         val lookedUp = lookups()
         pass(60_000)
         val asks = asksFor("r845next1")
         assertTrue("it was read ahead", asks.isNotEmpty())
-        assertTrue("asked ${asks.size} times in 90 s", asks.size <= RETRIES_AT_MOST)
+        println("[845] asked ${asks.size} times, $lookedUp lookups at 45 s, ${lookups()} at 105 s")
+        assertTrue("asked ${asks.size} times in 105 s", asks.size <= RETRIES_AT_MOST)
         assertEquals("and not looked up over and over either: $players", lookedUp, lookups())
         assertNull("the song now isn't touched by it", s.player.playerError)
         assertEquals("r845now1", s.player.currentMediaItem?.mediaId)
@@ -260,7 +262,7 @@ class RefusedAhead845Test {
 
     companion object {
         /** A refused link's tries: its ways in the resolver's order, and no more. */
-        private const val RETRIES_AT_MOST = 6
+        private const val RETRIES_AT_MOST = RefusedLinks.MAX
 
         private val links = java.util.Collections.synchronizedList(mutableListOf<String>())
         private val players = java.util.Collections.synchronizedList(mutableListOf<String>())

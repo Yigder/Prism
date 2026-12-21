@@ -1,5 +1,6 @@
 package desktop.player
 
+import com.prism.music.data.stream.LinkTries
 import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -50,7 +51,7 @@ class HttpSource(
     /** How far ahead of the reader to fetch. */
     private val aheadBytes: Long = 8L shl 20,
     private val retryPausesMs: List<Long> = listOf(500, 1000, 2000),
-    private val maxRefreshes: Int = 3,
+    private val maxRefreshes: Int = LinkTries.FRESH,
     name: String = "song",
 ) : ByteSource {
     companion object { const val PAGE = 64 * 1024 }

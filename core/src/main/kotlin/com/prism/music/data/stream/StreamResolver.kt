@@ -152,14 +152,13 @@ class YouTubeStreamInterceptor(
         return builder.build()
     }
 
-    /** googlevideo occasionally rejects a request transiently; one quick retry usually succeeds. */
-    private inline fun withRetry(request: okhttp3.Request, send: (okhttp3.Request) -> Response): Response {
-        val resp = send(request)
-        if (resp.code != 403) return whileBusy(resp, { false }) { send(renumbered(request)) }
-        resp.close()
-        Thread.sleep(350)
-        return send(request.newBuilder().url(request.url.newBuilder().setQueryParameter("rn", requestNumber.incrementAndGet().toString()).build()).build())
-    }
+    /**
+     * [request], asked again quickly while its server is busy (5xx, [whileBusy]). A 403 is not asked again (I430, 1.9.1):
+     * a link YouTube refuses stays refused. Live on 20 Dec, 0 of 21 repeats of a refused link got through, 1 s to 10 s
+     * later, so the repeat (and its 350 ms pause) only held up the fresh link the player asks for next ([fetched]).
+     */
+    private inline fun withRetry(request: okhttp3.Request, send: (okhttp3.Request) -> Response): Response =
+        whileBusy(send(request), { false }) { send(renumbered(request)) }
 
     /** [request] again, with the next request number. */
     private fun renumbered(request: okhttp3.Request): okhttp3.Request =
@@ -271,11 +270,8 @@ class YouTubeStreamInterceptor(
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) { f.completeExceptionally(e) }
                 override fun onResponse(call: Call, response: Response) {
-                    if (response.code == 403) {
-                        response.close()
-                        runCatching { chunkClient.newCall(streamRequest(base, from, to, true)).execute() }
-                            .onSuccess { if (!f.complete(it)) it.close() }.onFailure { f.completeExceptionally(it) }
-                    } else if (serverBusy(response.code)) {
+                    // A refused (403) later chunk isn't asked again either ([withRetry], I430): it fails as refused.
+                    if (serverBusy(response.code)) {
                         // #514: a later chunk's 5xx is asked again quickly too, as the first chunk's is.
                         runCatching { whileBusy(response, { f.isDone }) { chunkClient.newCall(streamRequest(base, from, to, true)).execute() } }
                             .onSuccess { if (!f.complete(it)) it.close() }.onFailure { f.completeExceptionally(it) }
@@ -587,6 +583,10 @@ class StreamResolver(
         /** #558: the account ([account]) and network ([networkNow]) it was looked up on, so a refusal is held against them. */
         val account: String = "",
         val net: String = "",
+        /** I430: the visitor id the visionOS app's links were asked with, which a refusal is about ([VisitorRefusals]); never logged. */
+        val visitor: InnerTube.VisionVisitor? = null,
+        /** I430: NewPipe's, asked first as the way kept for this network ([remembered]), so the direct way wasn't asked. */
+        val directUnasked: Boolean = false,
         /** #558: came by a refused music video's own ways ([videoWays], its IPv4-only step): never kept as this network's way. */
         val byVideoWays: Boolean = false,
     ) {
@@ -653,6 +653,7 @@ class StreamResolver(
         val videoId = versionOf(songId) ?: songId
         refusedSongs.forget(videoId)
         val was = cache.remove(videoId)
+        val from = refusedLookups.remove(videoId)
         if (unavailable) {
             // Told by the stream already, as a rule ([fetched]): the same way noted twice is noted once.
             was?.let { busyWays.note(videoId, it.way.name) }
@@ -669,12 +670,85 @@ class StreamResolver(
             if (was.forVideoOnly && videoRefusals.ways(videoId, was.account).isNotEmpty()) {
                 videoGone += videoId
                 if (refused && videoRefusals.refusedFrom(videoId, was) &&
-                    (!was.way.name.startsWith(StreamWay.ACCOUNT) || !was.via.startsWith("signed out") && settings.current.isLoggedIn)
+                    (!was.way.name.startsWith(StreamWay.ACCOUNT) || !was.via.startsWith("signed out") && settings.current.isLoggedIn) &&
+                    !renew(videoId, was, video = true)
                 ) ipv4Step(videoId, was, video = true)
                 return
             }
             videoGone -= videoId
         } else if (videoId in videoGone) return
+        if (refused && was == null && renewals.containsKey(videoId)) return // the same refusal, told again
+        if (refused && was != null) {
+            // The refused link was an earlier lookup's, whose visitor id is known for it: the one in hand is its renewal.
+            if (from != null && from !== was && visitors.isRefused(from.visitor)) { cache.putIfAbsent(videoId, was); return }
+            if (renew(videoId, was)) return
+        }
+        moveOn(videoId, was, refused)
+    }
+
+    /** Songs whose link was refused, with the lookup it came from: asked for directly as another visitor ([renewed]). */
+    private val renewals = ConcurrentHashMap<String, Formats>()
+    /** The same for music videos' lookups, kept apart as [videoIpv4Retry] is. */
+    private val videoRenewals = ConcurrentHashMap<String, Formats>()
+    private val visitors = VisitorRefusals()
+    /** The lookup each song's last refused link came from ([fetched]), until that refusal is dealt with. */
+    private val refusedLookups = ConcurrentHashMap<String, Formats>()
+
+    /**
+     * I430: [was]'s link, one of the visionOS app's (NewPipe's are too, each with a visitor id of its own), was refused.
+     * Its visitor id is given up for every song, and the next lookup asks the same way with a new one (true), unless
+     * [videoId] was refused with several already ([LinkTries.VISITORS]): then it's the song's or the network's
+     * doing, and the ladder goes on as it always did (#408's IPv4-only step, NewPipe, the account). So it does at once
+     * after NewPipe's link when the direct way had no answer for the song, or can't be asked now.
+     */
+    private fun renew(videoId: String, was: Formats, video: Boolean = false): Boolean {
+        val visitor = was.visitor
+        if (was.live || visitor == null && !(was.directUnasked && directCanBeAsked(videoId, video))) return false
+        if (visitor != null) { innerTube.dropVisionVisitor(visitor); visitors.refuse(visitor) }
+        if (!visitors.askAgain(if (video) "video:$videoId" else videoId)) return false
+        // As ever: the way kept for this network isn't first any more once refused. It's kept again if it plays.
+        if (!video) ways.refused(networkNow(), was.way)
+        (if (video) videoRenewals else renewals)[videoId] = was
+        diag("$videoId: the link from ${was.way} was refused; asking for another as a new visitor")
+        return true
+    }
+
+    /** Whether the direct way may be asked for [videoId] now: no bot check, and its links not refused or busy before. */
+    private fun directCanBeAsked(videoId: String, video: Boolean): Boolean =
+        System.currentTimeMillis() >= directOffUntil && (video || videoId !in directRefused) && StreamWay.DIRECT !in busyWays.of(videoId)
+
+    /** The lookup [renew] asked for, or null when the usual order should go on (it has nothing, or needn't be asked). */
+    private fun renewed(videoId: String, signedIn: Boolean, video: Boolean): Formats? {
+        val was = (if (video) videoRenewals else renewals).remove(videoId) ?: return null
+        // Over IPv4 only as before, but not for a link got on another network: this one may not need it.
+        val ipv4 = was.ipv4 && was.way.name == StreamWay.DIRECT && was.net == networkNow()
+        if (was.visitor != null) {
+            val now = try {
+                innerTube.visionVisitor(api(ipv4))
+            } catch (e: Exception) {
+                CoreLog.w("StreamResolver", "No new visitor for $videoId: $e")
+                return null
+            }
+            // The same visitor id again would have the same refusals: the refusal counts as it did before I430.
+            if (now.id == was.visitor.id) { otherwise(videoId, was, video); return null }
+        }
+        val f = if (!directCanBeAsked(videoId, video)) null
+        else directFormats(videoId, signedIn, ipv4, accountClients = if (video) emptyList() else AccountClients.order)
+        if (f == null) {
+            // The direct way has nothing for this song: NewPipe's refusal counts now, so NewPipe isn't asked the same again.
+            if (was.visitor == null) otherwise(videoId, was, video)
+            return null
+        }
+        return if (ipv4) f.copy(ipv4 = true, afterRefusal = true) else f
+    }
+
+    /** [renewed] had nobody else to ask as: [was]'s refusal is told once, as it was before I430. */
+    private fun otherwise(videoId: String, was: Formats, video: Boolean) {
+        if (video) ipv4Step(videoId, was, video = true) else moveOn(videoId, was, refused = true)
+    }
+
+    /** A refusal that isn't the visitor id's: on to the song's next way. */
+    private fun moveOn(videoId: String, was: Formats?, refused: Boolean) {
         // The same refusal told twice (a video's data source and the player both do): the step it started stands.
         if (refused && was == null && ipv4Retry.containsKey(videoId)) return
         if (refused && was != null && ipv4Step(videoId, was)) return
@@ -691,7 +765,9 @@ class StreamResolver(
         }
         // Turned away a second time (the direct link and then NewPipe's): a song only the account may play, such as
         // music the listener uploaded themselves (GitHub #101, "response code: 403"). Asked for as the account from then on.
-        if (refused && !directRefused.add(videoId) && settings.current.isLoggedIn && videoId !in accountRefused) {
+        if (!refused) return
+        if (directRefused.add(videoId)) visitors.leftDirect(networkNow(), videoId)
+        else if (settings.current.isLoggedIn && videoId !in accountRefused) {
             needsAccount += videoId
             CoreLog.i("PrismStream", "$videoId refused twice: asking as the signed-in account from now on")
         }
@@ -757,7 +833,10 @@ class StreamResolver(
         if (code == 403 || code == 410) {
             diag("${e?.songId ?: url.queryParameter("id") ?: "?"}: refused (HTTP $code), link from ${e?.way ?: "?"}: $families")
             // #558: a music video's link: that way isn't asked again for it for a while ([VideoRefusals]).
-            if (e != null) (e.formats as? Formats)?.let { videoRefused(e, it, code) }
+            if (e != null) (e.formats as? Formats)?.let {
+                videoRefused(e, it, code)
+                if (code == 403 && !it.forVideoOnly) refusedLookups[e.songId] = it
+            }
             return
         }
         if (serverBusy(code)) { busyLink(e, url, code); return }
@@ -766,6 +845,8 @@ class StreamResolver(
         diag("${e.songId}: first bytes, link from ${e.way}: $families")
         if (!e.remember) return
         val net = networkNow()
+        // I430: NewPipe's links are the visionOS app's too, some 2 s slower to get: first only where songs keep needing it.
+        if (e.way.name == StreamWay.NEWPIPE && !visitors.networkRefuses(net)) return
         if (ways.get(net) != e.way) diag("${e.songId}: ${e.way} plays here after a refusal; it's tried first on this network from now on")
         ways.worked(net, e.way)
     }
@@ -840,6 +921,12 @@ class StreamResolver(
         busyWays.clear()
         videoRefusals.clear()
         videoIpv4Retry.clear()
+        // I430: nor asked for as the old network's refusals said (over IPv4 only, say, which would then be kept here).
+        ipv4Retry.clear()
+        renewals.clear()
+        videoRenewals.clear()
+        refusedLookups.clear()
+        visitors.anotherNetwork()
     }
 
     /** Music videos whose links YouTube refused lately, and the ways those links came by (#558). */
@@ -865,7 +952,8 @@ class StreamResolver(
         // through here). It plays through AppContainer's own route; a prefetch or a scan asking for it just gets nothing.
         if (videoId.startsWith(com.prism.music.data.model.Song.RSS_PREFIX)) throw StreamException(CoreStrings.text(CoreText.NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND))
         val video = forVideo || videoLeg
-        cache[videoId]?.let { if (System.currentTimeMillis() < it.expiresAtMs) return it.takenBy(videoId, video) }
+        // I430: not one asked for as a visitor whose links are refused since: it would be refused too.
+        cache[videoId]?.let { if (System.currentTimeMillis() < it.expiresAtMs && !visitors.isRefused(it.visitor)) return it.takenBy(videoId, video) }
         refusedSongs.reasonFor(videoId, asker())?.let { throw StreamException(it, refused = true) }
         val mine = CompletableFuture<Formats>()
         val running = inflight.putIfAbsent(videoId, mine)
@@ -1018,6 +1106,7 @@ class StreamResolver(
         // #558: a music video YouTube lately refused links for: its refused way once more over IPv4 only (that way alone),
         // then the ways it hasn't refused, then an end. None of it writes a song's state, nor the way kept for the network.
         if (video) {
+            renewed(videoId, signedIn, video = true)?.let { return it.copy(byVideoWays = true) }
             val step = videoIpv4Retry.remove(videoId)
             val refused = videoRefusals.ways(videoId, who)
             if (refused.isNotEmpty()) {
@@ -1025,6 +1114,7 @@ class StreamResolver(
                 return videoWays(videoId, signedIn, refused).copy(byVideoWays = true)
             }
         }
+        if (!video) renewed(videoId, signedIn, video = false)?.let { return it }
         // #408: the way whose link was just refused, asked once more over IPv4 only, so the link and its stream leave by
         // the same family; when it can't answer, the ladder goes on as before.
         ipv4Retry.remove(videoId)?.let { way -> tryWay(videoId, StreamWay(way, ipv4 = true), signedIn)?.let { return it } }
@@ -1067,7 +1157,7 @@ class StreamResolver(
         if (way.name in busy) return null
         if (way.name == StreamWay.DIRECT && videoId in directRefused) return null
         if (way.name.startsWith(StreamWay.ACCOUNT) && (videoId in accountRefused || !signedIn)) return null
-        return tryWay(videoId, way, signedIn)
+        return tryWay(videoId, way, signedIn)?.let { if (way.name == StreamWay.NEWPIPE) it.copy(directUnasked = true) else it }
     }
 
     /** The ladder as it was before 1.8.7, with the way remembered for this network after Premium quality's ask. */
@@ -1241,8 +1331,11 @@ class StreamResolver(
         accountClients: List<InnerTube.PlayerClient> = AccountClients.order,
     ): Formats? {
         if (System.currentTimeMillis() < directOffUntil) return null
+        var visitor: InnerTube.VisionVisitor? = null
+        fun ask() = innerTube.visionOsPlayer(videoId, api(ipv4)) { visitor = it }
         val res = try {
-            innerTube.visionOsPlayer(videoId, api(ipv4))
+            // I430: refused while this was under way (another song's link was): asked again, as the next visitor.
+            ask().let { if (visitors.isRefused(visitor)) ask() else it }
         } catch (e: Exception) {
             CoreLog.w("StreamResolver", "Direct lookup of $videoId failed: $e")
             return null
@@ -1262,7 +1355,7 @@ class StreamResolver(
         // Every format plain (music videos' pictures come from the same answer).
         val adaptive = res.obj("streamingData")?.arr("adaptiveFormats").orEmpty().mapNotNull { it as? JsonObject }
         if (adaptive.any { o -> o.str("url").let { it == null || Regex("[?&]n=").containsMatchIn(it) } }) return null
-        val f = parsePlayer(res, null)
+        val f = parsePlayer(res, null).copy(visitor = visitor)
         if (f.live) return f.takeIf { it.hlsUrl != null }
         return f.takeIf { it.audio.isNotEmpty() }?.also { CoreLog.i("PrismStream", "$videoId resolved directly (visionOS)") }
     }
