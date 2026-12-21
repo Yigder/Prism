@@ -6448,6 +6448,6 @@
     <string name="tour_191_together_coach">Tippe auf %1$s, um Freunden deine Songs zu schicken.</string>
     <string name="tour_191_also_offline">%1$s: Ein Schalter hält Prism vom Internet fern; deine Downloads laufen weiter</string>
     <string name="tour_191_also_quality">%1$s: Downloads können eine eigene Qualität haben</string>
-    <string name="tour_191_also_dial">%1$s: Leg Songs, Alben, Künstler und Playlists auf Start</string>
+    <string name="tour_191_also_dial">%1$s: Leg Songs, Alben, Künstler und Playlists auf die Startseite</string>
     <string name="tour_191_also_data">Niedrige Qualität bei ausgeschaltetem Display braucht weniger als die Hälfte der Daten von früher</string>
 </resources>
