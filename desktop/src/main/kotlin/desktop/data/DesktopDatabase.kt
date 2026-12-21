@@ -242,7 +242,7 @@ class DesktopDatabase private constructor(val file: File, @Volatile private var 
         Files.move(back.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
     }
 
-    /** Closes it for good, after the writes in progress; a swap can't start after this. */
+    /** Closes it for good, after the writes in progress; a swap can't start after this. Live queries still running are cut short. */
     override fun close() {
         gate.write {
             if (closed) return
@@ -287,10 +287,13 @@ class DesktopDatabase private constructor(val file: File, @Volatile private var 
          */
         private val databaseThreads = Dispatchers.IO.limitedParallelism(8, "prism-db")
 
-        /** Room on the bundled SQLite, with the phone's migrations and none of its fallbacks: nothing is ever wiped. */
+        /**
+         * Room on the bundled SQLite, with the phone's migrations and none of its fallbacks: nothing is ever wiped.
+         * It can be closed while queries run ([SafeCloseDriver]): [live]'s queries, and those on [db], don't hold the gate.
+         */
         internal fun build(file: File): PrismDatabase =
             Room.databaseBuilder<PrismDatabase>(name = file.absolutePath)
-                .setDriver(BundledSQLiteDriver())
+                .setDriver(SafeCloseDriver(BundledSQLiteDriver()))
                 .setQueryCoroutineContext(databaseThreads)
                 .addMigrations(*PrismDatabase.MIGRATIONS)
                 .build()
