@@ -6348,4 +6348,15 @@
     <string name="party_link_together">みんなと一緒に再生中</string>
     <string name="party_link_behind">ここで音楽が少し止まりました。次の曲からまたみんなと一緒になります。</string>
     <string name="party_link_left">今は一緒に再生していません。追いつくと、みんなと同じ曲が聞こえます。</string>
+    <string name="tour_191_together_title">いっしょに</string>
+    <string name="tour_191_together_about">友だちと同じ音楽を、そばにいても離れていても聴けます。</string>
+    <string name="tour_191_together_point_1">%1$s: 同じ Wi-Fi のスマホとパソコンが曲の同じ場所を再生します</string>
+    <string name="tour_191_together_point_2">Prism がない友だちは、コードを読み取ってブラウザーから曲をリクエストできます</string>
+    <string name="tour_191_together_point_3">%1$s: リンクひとつで、どこにいる友だちにもあなたの曲を再生。始めるタイミングも思いのままです</string>
+    <string name="tour_191_together_point_4">%1$s: スマホとパソコンがお互いの音楽を表示し、再生を引き継げます</string>
+    <string name="tour_191_together_coach">%1$s をタップして、友だちに曲を送ろう。</string>
+    <string name="tour_191_also_offline">%1$s: スイッチひとつで Prism はインターネットを使いません。ダウンロードした曲は再生できます</string>
+    <string name="tour_191_also_quality">%1$s: ダウンロードに専用の音質を設定できます</string>
+    <string name="tour_191_also_dial">%1$s: 曲、アルバム、アーティスト、プレイリストをホームに置けます</string>
+    <string name="tour_191_also_data">画面オフ時の低音質は、以前の半分以下のデータ量で済みます</string>
 </resources>

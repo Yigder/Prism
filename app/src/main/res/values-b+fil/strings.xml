@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Sumasabay sa lahat</string>
     <string name="party_link_behind">Sandaling huminto ang musika rito. Makakasabay ka ulit sa lahat sa susunod na kanta.</string>
     <string name="party_link_left">Hindi ka sumasabay ngayon. Humabol para marinig ang naririnig ng lahat.</string>
+    <string name="tour_191_together_title">Magkasama</string>
+    <string name="tour_191_together_about">Pakinggan ang parehong musika ng mga kaibigan mo, katabi mo man o malayo.</string>
+    <string name="tour_191_together_point_1">%1$s: nagpapatugtog ng parehong bahagi ng kanta ang mga phone at computer na nasa iisang Wi-Fi</string>
+    <string name="tour_191_together_point_2">Ang mga kaibigang walang Prism ay mag-scan ng code at magmungkahi ng mga kanta mula sa kanilang browser</string>
+    <string name="tour_191_together_point_3">%1$s: isang link ang magpapatugtog ng mga kanta mo sa mga kaibigan saanman, at magsisimula kapag sinabi mo</string>
+    <string name="tour_191_together_point_4">%1$s: makikita ng phone at computer mo ang musika ng isa\'t isa at puwedeng pumalit sa pagpapatugtog</string>
+    <string name="tour_191_together_coach">I-tap ang %1$s para ipadala sa mga kaibigan ang mga kanta mo.</string>
+    <string name="tour_191_also_offline">%1$s: isang switch lang para hindi gumamit ng internet ang Prism; tumutugtog pa rin ang mga download mo</string>
+    <string name="tour_191_also_quality">%1$s: puwedeng magkaroon ng sariling kalidad ang mga download</string>
+    <string name="tour_191_also_dial">%1$s: ilagay ang mga kanta, album, artist, at playlist sa Home</string>
+    <string name="tour_191_also_data">Ang mababang kalidad kapag patay ang screen ay gumagamit ng wala pang kalahati ng data na dati</string>
 </resources>

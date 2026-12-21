@@ -6621,4 +6621,15 @@
     <string name="party_link_together">Играет вместе со всеми</string>
     <string name="party_link_behind">Музыка здесь ненадолго остановилась. Со следующей песни вы снова будете со всеми.</string>
     <string name="party_link_left">Сейчас вы слушаете не вместе со всеми. Догоните остальных, чтобы слышать то же, что и все.</string>
+    <string name="tour_191_together_title">Вместе</string>
+    <string name="tour_191_together_about">Слушай ту же музыку, что и друзья, рядом с тобой или далеко.</string>
+    <string name="tour_191_together_point_1">%1$s: телефоны и компьютеры в одной сети Wi-Fi играют один и тот же момент песни</string>
+    <string name="tour_191_together_point_2">Друзья без Prism сканируют код и предлагают песни из браузера</string>
+    <string name="tour_191_together_point_3">%1$s: по ссылке твои песни играют у друзей где угодно, и начинаются, когда ты скажешь</string>
+    <string name="tour_191_together_point_4">%1$s: твои телефон и компьютер показывают друг другу музыку и могут перехватить воспроизведение</string>
+    <string name="tour_191_together_coach">Нажми «%1$s», чтобы отправить друзьям свои песни.</string>
+    <string name="tour_191_also_offline">%1$s: один переключатель отключает Prism от интернета; скачанные песни по-прежнему играют</string>
+    <string name="tour_191_also_quality">%1$s: у загрузок может быть своё качество</string>
+    <string name="tour_191_also_dial">%1$s: помести песни, альбомы, исполнителей и плейлисты на главную</string>
+    <string name="tour_191_also_data">Низкое качество при выключенном экране тратит меньше половины прежнего трафика</string>
 </resources>

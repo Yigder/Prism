@@ -6348,4 +6348,15 @@
     <string name="party_link_together">กำลังเล่นพร้อมทุกคน</string>
     <string name="party_link_behind">เพลงหยุดที่นี่ไปครู่หนึ่ง คุณจะกลับมาพร้อมทุกคนในเพลงถัดไป</string>
     <string name="party_link_left">ตอนนี้คุณไม่ได้ฟังพร้อมคนอื่น ตามให้ทันเพื่อฟังสิ่งที่ทุกคนได้ยิน</string>
+    <string name="tour_191_together_title">ด้วยกัน</string>
+    <string name="tour_191_together_about">ฟังเพลงเดียวกับเพื่อน ไม่ว่าจะอยู่ข้างๆ หรืออยู่ไกลกัน</string>
+    <string name="tour_191_together_point_1">%1$s: โทรศัพท์และคอมพิวเตอร์ใน Wi-Fi เดียวกันเล่นเพลงช่วงเดียวกัน</string>
+    <string name="tour_191_together_point_2">เพื่อนที่ไม่มี Prism สแกนโค้ดแล้วแนะนำเพลงจากเบราว์เซอร์ของตัวเองได้</string>
+    <string name="tour_191_together_point_3">%1$s: ลิงก์เดียวเล่นเพลงของคุณให้เพื่อนที่ไหนก็ได้ฟัง และเริ่มเมื่อคุณสั่ง</string>
+    <string name="tour_191_together_point_4">%1$s: โทรศัพท์และคอมพิวเตอร์ของคุณแสดงเพลงของกันและกัน และรับช่วงการเล่นได้</string>
+    <string name="tour_191_together_coach">แตะ %1$s เพื่อส่งเพลงของคุณให้เพื่อน</string>
+    <string name="tour_191_also_offline">%1$s: สวิตช์เดียวทำให้ Prism ไม่ใช้อินเทอร์เน็ต เพลงที่ดาวน์โหลดไว้ยังเล่นได้</string>
+    <string name="tour_191_also_quality">%1$s: การดาวน์โหลดมีคุณภาพของตัวเองได้</string>
+    <string name="tour_191_also_dial">%1$s: วางเพลง อัลบั้ม ศิลปิน และเพลย์ลิสต์ไว้ที่หน้าแรก</string>
+    <string name="tour_191_also_data">คุณภาพต่ำตอนปิดหน้าจอใช้ข้อมูลน้อยกว่าครึ่งหนึ่งของเดิม</string>
 </resources>

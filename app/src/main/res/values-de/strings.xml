@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Spielt mit allen zusammen</string>
     <string name="party_link_behind">Die Musik hat hier kurz angehalten. Beim nächsten Song bist du wieder bei allen.</string>
     <string name="party_link_left">Du hörst gerade nicht mit. Hol auf, um zu hören, was alle hören.</string>
+    <string name="tour_191_together_title">Zusammen</string>
+    <string name="tour_191_together_about">Hör dieselbe Musik wie deine Freunde, ob neben dir oder weit weg.</string>
+    <string name="tour_191_together_point_1">%1$s: Handys und Computer im selben WLAN spielen dieselbe Stelle des Songs</string>
+    <string name="tour_191_together_point_2">Freunde ohne Prism scannen einen Code und schlagen Songs aus ihrem Browser vor</string>
+    <string name="tour_191_together_point_3">%1$s: Ein Link spielt deine Songs für Freunde überall ab, und es geht los, wenn du es sagst</string>
+    <string name="tour_191_together_point_4">%1$s: Dein Handy und dein Computer zeigen sich gegenseitig ihre Musik und können sie übernehmen</string>
+    <string name="tour_191_together_coach">Tippe auf %1$s, um Freunden deine Songs zu schicken.</string>
+    <string name="tour_191_also_offline">%1$s: Ein Schalter hält Prism vom Internet fern; deine Downloads laufen weiter</string>
+    <string name="tour_191_also_quality">%1$s: Downloads können eine eigene Qualität haben</string>
+    <string name="tour_191_also_dial">%1$s: Leg Songs, Alben, Künstler und Playlists auf Start</string>
+    <string name="tour_191_also_data">Niedrige Qualität bei ausgeschaltetem Display braucht weniger als die Hälfte der Daten von früher</string>
 </resources>

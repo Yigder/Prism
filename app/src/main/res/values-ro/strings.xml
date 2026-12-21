@@ -6530,4 +6530,15 @@
     <string name="party_link_together">Se redă împreună cu toți</string>
     <string name="party_link_behind">Muzica s-a oprit aici un moment. Vei fi din nou cu toți la melodia următoare.</string>
     <string name="party_link_left">Acum nu asculți împreună cu ceilalți. Ajunge-i din urmă ca să auzi ce aud toți.</string>
+    <string name="tour_191_together_title">Împreună</string>
+    <string name="tour_191_together_about">Ascultă aceeași muzică ca prietenii tăi, fie că sunt lângă tine, fie departe.</string>
+    <string name="tour_191_together_point_1">%1$s: telefoanele și computerele de pe același Wi-Fi redau același moment din melodie</string>
+    <string name="tour_191_together_point_2">Prietenii fără Prism scanează un cod și sugerează melodii din browserul lor</string>
+    <string name="tour_191_together_point_3">%1$s: un link redă melodiile tale pentru prieteni oriunde, începând când spui tu</string>
+    <string name="tour_191_together_point_4">%1$s: telefonul și computerul tău își arată reciproc muzica și o pot prelua</string>
+    <string name="tour_191_together_coach">Atinge %1$s ca să trimiți prietenilor melodiile tale.</string>
+    <string name="tour_191_also_offline">%1$s: un singur comutator ține Prism departe de internet; descărcările tale se redau în continuare</string>
+    <string name="tour_191_also_quality">%1$s: descărcările pot avea o calitate proprie</string>
+    <string name="tour_191_also_dial">%1$s: pune melodii, albume, artiști și playlisturi pe Acasă</string>
+    <string name="tour_191_also_data">Calitatea redusă cu ecranul oprit folosește mai puțin de jumătate din datele de dinainte</string>
 </resources>

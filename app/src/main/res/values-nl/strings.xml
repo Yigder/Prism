@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Speelt mee met iedereen</string>
     <string name="party_link_behind">De muziek stopte hier even. Bij het volgende nummer ben je weer bij iedereen.</string>
     <string name="party_link_left">Je luistert nu niet mee. Haal in om te horen wat iedereen hoort.</string>
+    <string name="tour_191_together_title">Samen</string>
+    <string name="tour_191_together_about">Hoor dezelfde muziek als je vrienden, naast je of ver weg.</string>
+    <string name="tour_191_together_point_1">%1$s: telefoons en computers op hetzelfde wifi spelen hetzelfde moment van het nummer</string>
+    <string name="tour_191_together_point_2">Vrienden zonder Prism scannen een code en stellen nummers voor vanuit hun browser</string>
+    <string name="tour_191_together_point_3">%1$s: een link speelt je nummers af voor vrienden overal, en begint wanneer jij dat zegt</string>
+    <string name="tour_191_together_point_4">%1$s: je telefoon en computer tonen elkaars muziek en kunnen die overnemen</string>
+    <string name="tour_191_together_coach">Tik op %1$s om je nummers naar vrienden te sturen.</string>
+    <string name="tour_191_also_offline">%1$s: één schakelaar houdt Prism van het internet af; je downloads spelen gewoon door</string>
+    <string name="tour_191_also_quality">%1$s: downloads kunnen een eigen kwaliteit hebben</string>
+    <string name="tour_191_also_dial">%1$s: zet nummers, albums, artiesten en afspeellijsten op Home</string>
+    <string name="tour_191_also_data">Lage kwaliteit met het scherm uit gebruikt minder dan de helft van de data van eerst</string>
 </resources>

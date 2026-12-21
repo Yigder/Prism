@@ -6439,4 +6439,15 @@
     <string name="party_link_together">সবার সঙ্গে চলছে</string>
     <string name="party_link_behind">এখানে গান একটু থেমে গিয়েছিল। পরের গান থেকে আবার সবার সঙ্গে থাকবেন।</string>
     <string name="party_link_left">আপনি এখন সবার সঙ্গে শুনছেন না। সবাই যা শুনছে তা শুনতে মিলিয়ে নিন।</string>
+    <string name="tour_191_together_title">একসাথে</string>
+    <string name="tour_191_together_about">বন্ধুদের সঙ্গে একই গান শুনুন, পাশে থাকুক বা অনেক দূরে।</string>
+    <string name="tour_191_together_point_1">%1$s: একই Wi-Fi-তে থাকা ফোন ও কম্পিউটার গানের একই মুহূর্ত চালায়</string>
+    <string name="tour_191_together_point_2">Prism ছাড়া বন্ধুরা একটি কোড স্ক্যান করে তাদের ব্রাউজার থেকে গান সাজেস্ট করতে পারে</string>
+    <string name="tour_191_together_point_3">%1$s: একটি লিঙ্ক আপনার গান যেকোনো জায়গার বন্ধুদের শোনায়, আপনি বললেই শুরু হয়</string>
+    <string name="tour_191_together_point_4">%1$s: আপনার ফোন ও কম্পিউটার একে অপরের গান দেখায় এবং চালানোর দায়িত্ব নিতে পারে</string>
+    <string name="tour_191_together_coach">বন্ধুদের আপনার গান পাঠাতে %1$s ট্যাপ করুন।</string>
+    <string name="tour_191_also_offline">%1$s: একটি সুইচ Prism-কে ইন্টারনেট থেকে দূরে রাখে; আপনার ডাউনলোড তবুও চলে</string>
+    <string name="tour_191_also_quality">%1$s: ডাউনলোডের নিজস্ব মান থাকতে পারে</string>
+    <string name="tour_191_also_dial">%1$s: গান, অ্যালবাম, শিল্পী ও প্লেলিস্ট হোমে রাখুন</string>
+    <string name="tour_191_also_data">স্ক্রিন বন্ধ থাকলে কম মান আগের অর্ধেকেরও কম ডেটা খরচ করে</string>
 </resources>

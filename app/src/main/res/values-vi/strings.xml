@@ -6348,4 +6348,15 @@
     <string name="party_link_together">Đang phát cùng mọi người</string>
     <string name="party_link_behind">Nhạc ở đây đã dừng một lát. Bạn sẽ lại cùng mọi người ở bài tiếp theo.</string>
     <string name="party_link_left">Bạn hiện không nghe cùng mọi người. Hãy bắt kịp để nghe điều mọi người đang nghe.</string>
+    <string name="tour_191_together_title">Cùng nhau</string>
+    <string name="tour_191_together_about">Nghe cùng một bản nhạc với bạn bè, dù họ ở cạnh bạn hay ở xa.</string>
+    <string name="tour_191_together_point_1">%1$s: điện thoại và máy tính trên cùng một Wi-Fi phát cùng một đoạn của bài hát</string>
+    <string name="tour_191_together_point_2">Bạn bè không có Prism quét mã và đề xuất bài hát từ trình duyệt của họ</string>
+    <string name="tour_191_together_point_3">%1$s: một liên kết phát bài hát của bạn cho bạn bè ở bất kỳ đâu, bắt đầu khi bạn nói</string>
+    <string name="tour_191_together_point_4">%1$s: điện thoại và máy tính của bạn hiển thị nhạc của nhau và có thể tiếp quản việc phát</string>
+    <string name="tour_191_together_coach">Nhấn %1$s để gửi bài hát của bạn cho bạn bè.</string>
+    <string name="tour_191_also_offline">%1$s: một công tắc giữ Prism không dùng internet; các bài đã tải vẫn phát bình thường</string>
+    <string name="tour_191_also_quality">%1$s: các bài tải xuống có thể có chất lượng riêng</string>
+    <string name="tour_191_also_dial">%1$s: đặt bài hát, album, nghệ sĩ và danh sách phát lên Trang chủ</string>
+    <string name="tour_191_also_data">Chất lượng thấp khi tắt màn hình dùng ít hơn một nửa dữ liệu so với trước</string>
 </resources>

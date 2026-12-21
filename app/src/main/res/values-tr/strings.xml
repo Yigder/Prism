@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Herkesle birlikte çalıyor</string>
     <string name="party_link_behind">Müzik burada bir an durdu. Sonraki şarkıda yeniden herkesle birlikte olacaksın.</string>
     <string name="party_link_left">Şu an diğerleriyle birlikte dinlemiyorsun. Herkesin duyduğunu duymak için yetiş.</string>
+    <string name="tour_191_together_title">Birlikte</string>
+    <string name="tour_191_together_about">Arkadaşlarınla aynı müziği dinle, yanında da olsalar uzakta da.</string>
+    <string name="tour_191_together_point_1">%1$s: aynı Wi-Fi\'daki telefonlar ve bilgisayarlar şarkının aynı anını çalar</string>
+    <string name="tour_191_together_point_2">Prism\'i olmayan arkadaşlar bir kodu tarar ve tarayıcılarından şarkı önerir</string>
+    <string name="tour_191_together_point_3">%1$s: bir bağlantı şarkılarını her yerdeki arkadaşlarına çalar ve sen söylediğinde başlar</string>
+    <string name="tour_191_together_point_4">%1$s: telefonun ve bilgisayarın birbirinin müziğini gösterir ve çalmayı devralabilir</string>
+    <string name="tour_191_together_coach">Arkadaşlarına şarkılarını göndermek için %1$s öğesine dokun.</string>
+    <string name="tour_191_also_offline">%1$s: tek bir anahtar Prism\'i internetten uzak tutar; indirdiklerin yine de çalar</string>
+    <string name="tour_191_also_quality">%1$s: indirmelerin kendi kalitesi olabilir</string>
+    <string name="tour_191_also_dial">%1$s: şarkıları, albümleri, sanatçıları ve çalma listelerini Ana sayfaya koy</string>
+    <string name="tour_191_also_data">Ekran kapalıyken düşük kalite, eskisinin yarısından azını veri kullanır</string>
 </resources>

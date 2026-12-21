@@ -113,14 +113,16 @@ private fun Idle() {
         )
         // Friends somewhere else: no session, a link with the songs and the time.
         Group(tr(R.string.party_link_far)) {
-            Item(
-                tr(R.string.party_link_title), tr(R.string.party_link_about), info = tr(R.string.party_link_info), icon = PrismIcons.Link,
-                onClick = {
-                    val queue = c.player.queue.value
-                    val current = queue.getOrNull(c.player.currentIndex.value)?.song ?: c.player.currentSong.value
-                    c.together.making.value = listOfNotNull(current) + c.player.upNext.value.mapNotNull { queue.getOrNull(it)?.song }
-                },
-            )
+            androidx.compose.foundation.layout.Box(com.prism.music.ui.tour.TourAnchor.PARTY_LINK.mark) {
+                Item(
+                    tr(R.string.party_link_title), tr(R.string.party_link_about), info = tr(R.string.party_link_info), icon = PrismIcons.Link,
+                    onClick = {
+                        val queue = c.player.queue.value
+                        val current = queue.getOrNull(c.player.currentIndex.value)?.song ?: c.player.currentSong.value
+                        c.together.making.value = listOfNotNull(current) + c.player.upNext.value.mapNotNull { queue.getOrNull(it)?.song }
+                    },
+                )
+            }
         }
         Group(tr(R.string.sessions_nearby)) {
             if (nearby.isEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
