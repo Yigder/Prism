@@ -22,6 +22,9 @@ internal object FrameRest {
         return ((every - 1 + 0.25f) * 1000f / hz).roundToInt().toLong()
     }
 
+    /** Whether every frame of this screen counts (up to about 100 Hz). */
+    fun everyFrame(): Boolean = restMs(fastestHz()) == 0L
+
     /** The rest for the fastest screen there is (a slower one beside it still gets each of its frames), or null for none. */
     fun between(hz: Int = fastestHz()): (suspend () -> Unit)? = restMs(hz).takeIf { it > 0 }?.let { ms -> rests.getOrPut(ms) { { rest(ms) } } }
 
@@ -29,7 +32,7 @@ internal object FrameRest {
     private val rests = java.util.concurrent.ConcurrentHashMap<Long, suspend () -> Unit>()
 
     // When the last frame was that something rested after, and for how long (the window's thread only).
-    private var lastNs = 0L
+    private var lastNs = System.nanoTime() - 60_000 * MS
     private var stepMs = 0L
 
     /**
@@ -40,32 +43,33 @@ internal object FrameRest {
         val now = System.nanoTime()
         if (now - lastNs > ms * MS / 2) lastNs = now
         stepMs = ms
-        untilTogether()
+        // (Twice at most: another's frame may have come while this waited.)
+        repeat(2) { if (!untilNext()) return }
     }
 
-    private suspend fun untilTogether() {
-        // (Twice at most: another's frame may have come while this waited.)
-        repeat(2) {
-            val left = lastNs + stepMs * MS - System.nanoTime()
-            if (left <= 0) return
-            sleep((left + MS - 1) / MS)
-        }
+    /** Until [stepMs] past the last frame; false if that has gone by already. */
+    private suspend fun untilNext(): Boolean {
+        val left = lastNs + stepMs * MS - System.nanoTime()
+        if (left <= 0) return false
+        sleep((left + MS - 1) / MS)
+        return true
     }
 
     /** [sleep], and then until the frame the others wake for, if anything else is moving: a video's next picture comes with it. */
     suspend fun sleepAndJoin(ms: Long) {
         sleep(ms)
-        if (System.nanoTime() - lastNs < 3 * stepMs * MS) untilTogether()
+        // (Once: held for longer, a picture of a fast video would miss its turn.)
+        if (System.nanoTime() - lastNs < 3 * stepMs * MS) untilNext()
     }
 
-    private var hzRead = 0L
+    private var hzRead: Long? = null
     private var hz = 0
 
     /** The fastest screen's frames a second; asked of Windows once in a while (a window being resized asks at every step). */
     @Synchronized
     private fun fastestHz(): Int {
         val now = System.nanoTime()
-        if (hzRead == 0L || now - hzRead > HZ_KEPT_NS) {
+        if (hzRead.let { it == null || now - it > HZ_KEPT_NS }) {
             hzRead = now
             // (0: not known, or no screen at all.)
             hz = runCatching { GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.maxOf { it.displayMode.refreshRate } }.getOrDefault(0)
@@ -79,7 +83,7 @@ internal object FrameRest {
         delay(ms)
     }
 
-    @Volatile private var until = 0L
+    private val until = java.util.concurrent.atomic.AtomicLong(System.nanoTime())
     private var keeper: Thread? = null
 
     /**
@@ -88,15 +92,15 @@ internal object FrameRest {
      */
     private fun fine() {
         val now = System.nanoTime()
-        val asleep = until - now < 0
-        until = now + KEEP_NS
-        if (asleep) LockSupport.unpark(thread())
+        // Set first, then woken: the keeper looks again after each wake, so it never goes to sleep on an old time.
+        val before = until.getAndSet(now + KEEP_NS)
+        if (before - now <= FINE_SLEEP_MS * MS) LockSupport.unpark(thread())
     }
 
     @Synchronized
     private fun thread(): Thread = keeper ?: Thread({
         while (true) {
-            if (until - System.nanoTime() > 0) Thread.sleep(FINE_SLEEP_MS) else LockSupport.park(this)
+            if (until.get() - System.nanoTime() > 0) Thread.sleep(FINE_SLEEP_MS) else LockSupport.park(this)
         }
     }, "prism-fine-waits").apply { isDaemon = true; keeper = this; start() }
 

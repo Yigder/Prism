@@ -46,14 +46,18 @@ object FramePicker {
 
     /**
      * How long (ms) until there is something to [pick] while the clock runs: the next frame's time, or a short look for
-     * one when nothing is decoded yet. Never long: a clock that jumped is noticed within [MAX_WAIT_MS].
+     * one when nothing is decoded yet. Never long: a clock that jumped is noticed within [MAX_WAIT_MS], also past the
+     * video's end ([ended]), where its last picture stays.
      */
-    fun waitMs(queued: List<Long>, clockMs: Long): Long {
-        val next = queued.firstOrNull() ?: return NOTHING_YET_MS
+    fun waitMs(queued: List<Long>, clockMs: Long, ended: Boolean = false): Long {
+        val next = queued.firstOrNull() ?: return if (ended) MAX_WAIT_MS else NOTHING_YET_MS
         return (next - EARLY_MS - clockMs).coerceIn(1, MAX_WAIT_MS)
     }
 
-    private const val NOTHING_YET_MS = 5L
+    /** A video with a picture for (nearly) every frame of an ordinary screen: 50 or 60 a second. */
+    fun fast(queued: List<Long>): Boolean = queued.size >= 2 && queued[1] - queued[0] in 1..21
+
+    private const val NOTHING_YET_MS = 10L
     const val MAX_WAIT_MS = 40L
 }
 

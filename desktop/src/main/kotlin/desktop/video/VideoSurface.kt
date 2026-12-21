@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -98,7 +99,12 @@ fun rememberVideoPicture(stream: VideoStream, clock: () -> Long, running: Boolea
             if (!seen && (picture.ready || stream.paused)) break
             // Not every screen frame: each one asked for draws the whole window again, 144 times a second on a fast screen
             // for a video that has 30 pictures in it (a core's worth of work, 1.9.1). A new picture asks for its own.
-            if (running) FrameRest.sleepAndJoin(FramePicker.waitMs(stream.queuedTimes(), clockNow())) else delay(IDLE_CHECK_MS)
+            if (!running) delay(IDLE_CHECK_MS) else {
+                val queued = stream.queuedTimes()
+                // 60 pictures a second on a 60 Hz screen: in step with the screen, which draws each time anyway.
+                if (FramePicker.fast(queued) && FrameRest.everyFrame()) withFrameNanos { }
+                else FrameRest.sleepAndJoin(FramePicker.waitMs(queued, clockNow(), stream.ended))
+            }
             // The frame on screen is the picture's (it outlives this loop, which starts again when the song pauses or
             // plays): a paused song moved while nothing is decoded still finds the picture's frame and seeks.
             val shownMs = picture.shownMs.takeIf { picture.ready }
