@@ -98,6 +98,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.composed
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -1397,6 +1399,30 @@ internal fun displayedLyricLines(
     displayed.copy(line = look.shown(displayed.line))
 }
 
+/**
+ * Drawn off-screen (for a fade at its edges), on a picture that stays [tall] px high however the height it is shown at
+ * changes: [draw] is told that one. As the controls fold away the lyrics grow frame by frame, and Android made a new picture
+ * for every size and held on to the old ones: some 140 MB for a few seconds each time the lyrics were opened (1.9.1).
+ */
+internal fun Modifier.steadyOffscreen(tall: Int, draw: androidx.compose.ui.graphics.drawscope.ContentDrawScope.(shown: Float) -> Unit): Modifier =
+    composed {
+        val shown = remember { androidx.compose.runtime.mutableIntStateOf(0) }
+        Modifier
+            .layout { inner, c ->
+                val h = c.maxHeight
+                shown.intValue = h
+                val p = inner.measure(c.copy(minHeight = maxOf(h, tall), maxHeight = maxOf(h, tall)))
+                layout(p.width, h) { p.place(0, 0) }
+            }
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent { draw(shown.intValue.toFloat()) }
+            .layout { inner, c ->
+                val h = minOf(shown.intValue, c.maxHeight)
+                val p = inner.measure(c.copy(minHeight = h, maxHeight = h))
+                layout(p.width, c.maxHeight) { p.place(0, 0) }
+            }
+    }
+
 /** Full lyrics inside the player: big tight type, the sung line crisp, the rest falling out of focus. */
 @Composable
 fun LyricsPanel(
@@ -1551,10 +1577,12 @@ fun LyricsPanel(
             .fillMaxSize()
             .nestedScroll(controlsOnScroll)
             .pointerInput(controlsOpen) { if (!controlsOpen) detectTapGestures { onRevealControls() } }
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawWithContent {
+            .steadyOffscreen(androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height) { shown ->
                 drawContent()
-                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.06f to Color.Black, 0.88f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                drawRect(
+                    Brush.verticalGradient(0f to Color.Transparent, 0.06f to Color.Black, 0.88f to Color.Black, 1f to Color.Transparent, startY = 0f, endY = shown),
+                    blendMode = BlendMode.DstIn,
+                )
             },
         // Lower down, room for the last line to settle (lifted, #341, it needs a little more than the rest of the page).
         contentPadding = PaddingValues(top = settleAt, bottom = if (look.position == 0f) 400.dp else maxOf(400.dp, maxHeight)),
