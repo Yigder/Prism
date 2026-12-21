@@ -791,6 +791,12 @@ class StreamResolver(
     /** Networks where a link asked for over IPv4 only was refused too: no IPv4-only step there for the rest of the session. */
     private val ipv4NoHelp = ConcurrentHashMap.newKeySet<String>()
 
+    /**
+     * Songs, and the network, whose IPv4-only step had no link (a network without IPv4): their next refusal goes on to the
+     * next way. It asked for that step again each time, so NewPipe and the account never had a turn there.
+     */
+    private val ipv4Nothing = ConcurrentHashMap.newKeySet<String>()
+
     /** The way that last worked on each network after the usual one was refused ([WayMemory]). */
     private val ways by lazy { WayMemory(runCatching { platform.store(WayMemory.PREFS) }.getOrNull()) }
 
@@ -816,7 +822,7 @@ class StreamResolver(
             if (ipv4NoHelp.add(net)) diag("$videoId: refused over IPv4 only too; no more IPv4-only tries on this network")
             return false
         }
-        if (net in ipv4NoHelp || was.live) return false
+        if (net in ipv4NoHelp || was.live || !video && "$videoId@$net" in ipv4Nothing) return false
         (if (video) videoIpv4Retry else ipv4Retry)[videoId] = way.name
         diag("$videoId: the link from $way was refused; asking that way once more over IPv4 only")
         return true
@@ -923,6 +929,7 @@ class StreamResolver(
         videoIpv4Retry.clear()
         // I430: nor asked for as the old network's refusals said (over IPv4 only, say, which would then be kept here).
         ipv4Retry.clear()
+        ipv4Nothing.clear()
         renewals.clear()
         videoRenewals.clear()
         refusedLookups.clear()
@@ -1117,7 +1124,10 @@ class StreamResolver(
         if (!video) renewed(videoId, signedIn, video = false)?.let { return it }
         // #408: the way whose link was just refused, asked once more over IPv4 only, so the link and its stream leave by
         // the same family; when it can't answer, the ladder goes on as before.
-        ipv4Retry.remove(videoId)?.let { way -> tryWay(videoId, StreamWay(way, ipv4 = true), signedIn)?.let { return it } }
+        ipv4Retry.remove(videoId)?.let { way ->
+            tryWay(videoId, StreamWay(way, ipv4 = true), signedIn)?.let { return it }
+            ipv4Nothing += "$videoId@${networkNow()}"
+        }
         val afterRefusal = videoId in directRefused || videoId in accountRefused
         return inOrder(videoId, forVideo, signedIn).let { if (afterRefusal && !it.afterRefusal) it.copy(afterRefusal = true) else it }
     }
