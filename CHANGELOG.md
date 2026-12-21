@@ -30,6 +30,10 @@ What changed in each release. Older releases are described on the [Releases page
 - **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. At Low, the next songs are fetched once instead of twice. Playback diagnostics now say what the network brought, by kind (#845).
 - **Songs that stopped for a few seconds and went on:** YouTube refuses some of the anonymous visitor numbers it hands out, and Prism kept using a refused one until it was closed. It asks for another at once now. Where a network has no IPv4, a refused song goes on to the next way to play it.
 - **Mobile data, moving covers:** each song is fetched once and used for everything Prism needs from it, and Canvas and music videos load only while the player is on screen (#845).
+- **Mobile data, music videos:** a video's picture loads only while someone can see it, and a little ahead instead of minutes. With the screen off, only its sound does (#845).
+- **When song after song won't play:** Prism stops after ten and says so, instead of skipping through your whole queue and adding more to it. Play tries again. Songs you never heard no longer show up as recently played.
+- **Large text:** a setting's long value goes under its name instead of squeezing it, and What's new's "Show me" brings its row clear of Prism's bar.
+- **Light mode:** the time picker is light too, and the status bar's icons can be read on dark pages, also after you turn the phone.
 - **Likes:** a like or unlike no longer comes undone when a download, a play or an account sync touches the song at the same moment.
 - **Library search** finds a title that writes letters as digits, like SON6FORMYD3ATH (#835).
 - **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
