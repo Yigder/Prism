@@ -536,14 +536,14 @@ private fun SectionNameDialog(cfg: HomeSectionConfig, onDismiss: () -> Unit, onS
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddSectionSheet(available: List<HomeSectionConfig>, notLoaded: Boolean, onDismiss: () -> Unit, onAdd: (HomeSectionConfig) -> Unit) {
+internal fun AddSectionSheet(available: List<HomeSectionConfig>, notLoaded: Boolean, onDismiss: () -> Unit, onAdd: (HomeSectionConfig) -> Unit) {
     val c = LocalContainer.current
     val settings = LocalAppSettings.current
     // Sections from your own listening (1.7.6), not on Home yet.
     val rules by androidx.compose.runtime.produceState(emptyList<HomeSectionConfig>()) {
         value = OwnSections.rules(c).filter { r -> settings.home.layout.none { it.key == r.key } }
     }
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    com.prism.music.ui.components.PrismSheet(onDismiss = onDismiss) { _ ->
         Text(tr(R.string.add_a_section), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp))
         val (prism, youtube) = available.partition { !it.key.startsWith(HomeSections.YT_PREFIX) }
         LazyColumn(Modifier.padding(bottom = 24.dp)) {
@@ -573,7 +573,7 @@ private fun AddSectionSheet(available: List<HomeSectionConfig>, notLoaded: Boole
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PinPlaylistsSheet(onDismiss: () -> Unit) {
+internal fun PinPlaylistsSheet(onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val settings = LocalAppSettings.current
     val library by c.library.playlists.collectAsState()
@@ -587,7 +587,7 @@ private fun PinPlaylistsSheet(onDismiss: () -> Unit) {
     val prismOptions = mine.filter { it.id !in pinnedIds }.map { it.id to it.title }
     val youtubeOptions = playlists.filter { it.id !in pinnedIds && mine.none { m -> m.id == it.id } }.map { it.id to it.title }
     val options = pinned + prismOptions + youtubeOptions
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    com.prism.music.ui.components.PrismSheet(onDismiss = onDismiss) { _ ->
         Text(tr(R.string.pinned_playlists), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
         Text(
             tr(R.string.shown_as_tiles_after_the_shortcuts), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

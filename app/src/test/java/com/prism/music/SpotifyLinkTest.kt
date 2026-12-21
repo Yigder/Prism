@@ -305,6 +305,26 @@ class SpotifyLinkTest {
         assertFalse(outcome.truncated)
     }
 
+    /** I438 (#890): signed out, a 100-item embed where one song has no artist name (99 kept) still marks truncated. */
+    @Test fun signedOutEmbedAtCapWithMissingArtistStillMarksTruncated() = runBlocking {
+        val id = "5siKKcOnuhWQdX4RHe3Zbb"
+        val items = (1..99).map { i ->
+            """{"uri":"spotify:track:t$i","title":"Track $i","subtitle":"Artist $i","duration":200000,"entityType":"track"}"""
+        } + """{"uri":"spotify:track:t100","title":"Mystery Song","subtitle":"","duration":200000,"entityType":"track"}"""
+        val html = """
+            <html><body><script id="__NEXT_DATA__" type="application/json">
+            {"props":{"pageProps":{"state":{"data":{"entity":{"type":"playlist","id":"$id","name":"Long 143","trackList":[${items.joinToString(",")}]}}}}}}
+            </script></body></html>
+        """.trimIndent()
+        val outcome = SpotifyLink.fetch(
+            "https://open.spotify.com/playlist/$id",
+            embedOnlyClient(id, html),
+            fullRead = null,
+        ) as SpotifyLink.Outcome.Loaded
+        assertEquals("dropped artistless song leaves 99 tracks", 99, outcome.tracks.size)
+        assertTrue("dropped song must not hide the truncation notice", outcome.truncated)
+    }
+
     /** I438 (#865): readPages reads every page and advances by actual returned items so short pages never skip tracks. */
     @Test fun readPagesReadsEveryPageIncludingShortPagesWithoutSkipping() = runBlocking {
         val total = 135

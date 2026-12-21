@@ -1985,7 +1985,7 @@ internal fun AddSongsSheet(
             addingIds = addingIds - song.id
         }
     }
-    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+    com.prism.music.ui.components.PrismSheet(onDismiss = onDismiss) { _ ->
         Column(Modifier.fillMaxHeight(0.85f).padding(bottom = 28.dp)) {
             Text(tr(R.string.add_songs), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
             Spacer(Modifier.height(8.dp))
