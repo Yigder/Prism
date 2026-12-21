@@ -115,9 +115,12 @@ object TourAnchors {
     suspend fun liftClearOf(anchor: TourAnchor, bar: () -> Float, foot: () -> Float?) {
         repeat(6) {
             val at = marks[anchor]?.bounds ?: return
-            val bottom = foot() ?: return
-            if (!running || bar() <= 0f || at.bottom <= bottom - bar() + 1f) return
-            requesters.getValue(anchor).bringIntoView(Rect(0f, 0f, at.width, at.height + bar()))
+            if (!running || bar() <= 0f) return
+            // (The layer isn't placed yet on the first frame.)
+            foot()?.let { bottom ->
+                if (at.bottom <= bottom - bar() + 1f) return
+                requesters.getValue(anchor).bringIntoView(Rect(0f, 0f, at.width, at.height + bar()))
+            }
             kotlinx.coroutines.delay(150)
         }
     }
