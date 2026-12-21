@@ -7,6 +7,7 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -36,24 +37,54 @@ class LikeKeptTest {
 
     @Test fun anUnlikeStaysBesideATag() { unlikedBeside { c.tags.add("Made-up tag", listOf(song)) } }
 
+    /** Signed in: the account's likes, read just before, are written at the same moment as an unlike of one of them. */
+    @Test fun anUnlikeStaysBesideAnAccountSync() = signedIn {
+        unlikedBeside { delay(300); c.library.takeLikes(listOf(song), complete = true, before = setOf(song.id)) }
+        assertEquals("still to land on the account", false, c.library.waitingLikes()[song.id]?.liked)
+    }
+
+    /** The same for a like the account doesn't have yet: the sync doesn't take it away. */
+    @Test fun aLikeStaysBesideAnAccountSync() = signedIn {
+        runBlocking {
+            c.db.songs().upsert(SongEntity(song.id, song.title, "Made-up Artist", "UCmadeup", null, null, 200, null))
+            val row = beside(true) { delay(300); c.library.takeLikes(listOf(song.copy(id = "vid_another1")), complete = true, before = setOf(song.id)) }
+            assertTrue("liked", row.liked)
+        }
+    }
+
+    private fun signedIn(test: () -> Unit) {
+        runBlocking { c.settings.saveAccount("SAPISID=made-up; __Secure-3PAPISID=made-up", "visitor", "user||"); withTimeoutOrNull(10_000) { while (!c.settings.current.isLoggedIn) delay(20) } }
+        assertTrue("signed in", c.settings.current.isLoggedIn)
+        try { test() } finally { runBlocking { c.settings.logout(); withTimeoutOrNull(10_000) { while (c.settings.current.isLoggedIn) delay(20) } } }
+    }
+
     /** The song's row after [other] and an unlike at the same moment. */
     private fun unlikedBeside(other: suspend () -> Unit): SongEntity = runBlocking {
         val db = c.db
         db.songs().upsert(SongEntity(song.id, song.title, "Made-up Artist", "UCmadeup", null, null, 200, null, liked = true, likedAt = 5))
+        val row = beside(false, other)
+        assertEquals("unliked", false to 0L, row.liked to row.likedAt)
+        row
+    }
+
+    /** The song's row after [other] and a like or unlike, held apart from the database until both are under way. */
+    private suspend fun beside(liked: Boolean, other: suspend () -> Unit): SongEntity = coroutineScope {
+        val db = c.db
         val held = CompletableDeferred<Unit>()
         val letGo = CompletableDeferred<Unit>()
         val writes = launch(Dispatchers.IO) { db.withTransaction { held.complete(Unit); letGo.await() } }
         held.await()
         val beside = launch(Dispatchers.IO) { other() }
-        c.library.setLiked(song, false)
+        c.library.setLiked(song, liked)
         delay(700)
+        // Signed in, a sync must see what was tapped before the row has it, whichever of the two is written first.
+        val said = c.library.waitingLikes()[song.id]?.liked
         letGo.complete(Unit)
+        if (c.settings.current.isLoggedIn) assertEquals("said before the row has it", liked, said)
         writes.join(); beside.join()
-        withTimeoutOrNull(5_000) { while (db.songs().get(song.id)?.liked != false) delay(20) }
+        withTimeoutOrNull(5_000) { while (db.songs().get(song.id)?.liked != liked) delay(20) }
         // A write still on its way would put the like back after that.
         delay(500)
-        val row = db.songs().get(song.id)!!
-        assertEquals("unliked", false to 0L, row.liked to row.likedAt)
-        row
+        db.songs().get(song.id)!!
     }
 }
