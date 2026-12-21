@@ -97,7 +97,11 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
     @Test fun onlyTheListedOnesSetHereAreSentAndNoAccountEver() = runBlocking {
         container.settings.editNow { p ->
             p[stringPreferencesKey("eq")] = "{}"; p[floatPreferencesKey("offline_gb")] = 8f; p[booleanPreferencesKey("library_subtitles")] = false
-            for (n in OnceSettings.KEPT) if (n == "app_volume") p[floatPreferencesKey(n)] = 0.5f else p[booleanPreferencesKey(n)] = true
+            for (n in OnceSettings.KEPT) when (n) {
+                "app_volume" -> p[floatPreferencesKey(n)] = 0.5f
+                "party_delays" -> p[stringPreferencesKey(n)] = "made-up earbuds=120"
+                else -> p[booleanPreferencesKey(n)] = true
+            }
             p[stringPreferencesKey("cookie")] = "SAPISID=made-up"; p[stringPreferencesKey("account_name")] = "Made-up Name"
             p[intPreferencesKey("accent")] = 7
             // One added later, that nobody decided about.
