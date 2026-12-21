@@ -74,15 +74,18 @@ class SleepTimerPlayerTest {
 
     @Test fun turningTheTimerOffMidFadeBringsTheSoundBack() {
         prefs = PlayerPrefs(sleepFadeSeconds = 4)
-        val p = player(mapOf("a" to tone("a", 30.0)))
-        p.playQueue(listOf(song("a", 30)))
+        // (Long: the stand-in output plays four times as fast, and a song of 30 seconds was over before the check on a busy computer.)
+        val p = player(mapOf("a" to tone("a", 120.0)))
+        p.playQueue(listOf(song("a", 120)))
         await("playing") { p.state.value.playing && p.positionNow() > 200 }
         p.sleepAfterMs(4_500)
         // The fade starts half a second in and takes four.
         await("fading", 8_000) { p.engine.fadeGain < 0.9f }
+        val before = p.state.value
+        assertTrue("the timer hasn't ended yet", before.playing && before.sleepAtMs - System.currentTimeMillis() > 500)
         p.setSleepTimer(0)
         await("full again") { p.engine.fadeGain == 1f }
-        Thread.sleep(5_000)
+        Thread.sleep((before.sleepAtMs - System.currentTimeMillis()).coerceAtLeast(0) + 1_000)
         assertTrue("not paused by the old timer", p.state.value.playing)
         assertEquals(0L, p.state.value.sleepAtMs)
         assertEquals(1f, p.engine.fadeGain)
