@@ -6592,4 +6592,6 @@
     <string name="party_web_enough">Čeká 5 tvých návrhů. Nech na ně hostitele nejdřív odpovědět.</string>
     <string name="party_web_many">Hostitel má hodně návrhů k vyřízení. Zkus to za chvíli.</string>
     <string name="party_web_queued">Tato skladba už je ve frontě.</string>
+    <string name="downloads_stop_them">Přestat stahovat</string>
+    <string name="downloads_keep_going">Stahovat dál</string>
 </resources>

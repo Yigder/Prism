@@ -6488,4 +6488,6 @@
     <string name="party_web_enough">You have 5 suggestions waiting. Let the host answer them first.</string>
     <string name="party_web_many">The host has a lot of suggestions to answer. Try again in a while.</string>
     <string name="party_web_queued">That song is already in the queue.</string>
+    <string name="downloads_stop_them">Stop downloading</string>
+    <string name="downloads_keep_going">Keep downloading</string>
 </resources>

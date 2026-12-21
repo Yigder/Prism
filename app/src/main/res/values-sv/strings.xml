@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">Du har 5 förslag som väntar. Låt värden svara på dem först.</string>
     <string name="party_web_many">Värden har många förslag att svara på. Försök igen om en stund.</string>
     <string name="party_web_queued">Låten finns redan i kön.</string>
+    <string name="downloads_stop_them">Sluta ladda ner</string>
+    <string name="downloads_keep_going">Fortsätt ladda ner</string>
 </resources>

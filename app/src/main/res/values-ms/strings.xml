@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">Anda ada 5 cadangan yang menunggu. Biarkan hos menjawabnya dahulu.</string>
     <string name="party_web_many">Hos ada banyak cadangan untuk dijawab. Cuba lagi sebentar nanti.</string>
     <string name="party_web_queued">Lagu itu sudah ada dalam baris gilir.</string>
+    <string name="downloads_stop_them">Berhenti memuat turun</string>
+    <string name="downloads_keep_going">Teruskan memuat turun</string>
 </resources>

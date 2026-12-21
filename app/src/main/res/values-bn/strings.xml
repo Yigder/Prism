@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">আপনার ৫টি প্রস্তাব অপেক্ষায় আছে। আগে হোস্টকে সেগুলোর উত্তর দিতে দিন।</string>
     <string name="party_web_many">হোস্টের কাছে অনেক প্রস্তাব জমে আছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।</string>
     <string name="party_web_queued">গানটি আগে থেকেই সারিতে আছে।</string>
+    <string name="downloads_stop_them">ডাউনলোড বন্ধ করুন</string>
+    <string name="downloads_keep_going">ডাউনলোড চালিয়ে যান</string>
 </resources>

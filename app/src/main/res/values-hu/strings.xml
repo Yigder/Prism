@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">5 javaslatod vár. Előbb hagyd, hogy a házigazda válaszoljon rájuk.</string>
     <string name="party_web_many">A házigazdának sok javaslatra kell válaszolnia. Próbáld újra később.</string>
     <string name="party_web_queued">Ez a dal már a lejátszási sorban van.</string>
+    <string name="downloads_stop_them">Letöltés leállítása</string>
+    <string name="downloads_keep_going">Letöltés folytatása</string>
 </resources>

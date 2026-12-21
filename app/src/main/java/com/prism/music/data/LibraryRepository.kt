@@ -524,7 +524,10 @@ class LibraryRepository(private val c: AppContainer) {
 
     fun isPinnedToSpeedDial(id: String): Boolean = speedDialPinned.value.any { it.id == id }
 
-    /** Pins [pin] to Speed dial (in order pinned, up to [maxTiles]). Returns false if Speed dial is already full. */
+    /**
+     * Pins [pin] to Speed dial (in order pinned, up to [maxTiles]), and has Home show the section. Returns false if Speed
+     * dial is already full.
+     */
     @Synchronized fun pinToSpeedDial(pin: SpeedDialPin, maxTiles: Int): Boolean {
         // (A Prism playlist deleted on another device leaves no empty place behind.)
         val cur = currentSpeedDialPins(speedDialPinned.value, emptyList(), c.prismLibrary.lists.value)
@@ -539,6 +542,8 @@ class LibraryRepository(private val c: AppContainer) {
         val now = cur + pin
         speedDialPinned.value = now
         saveSpeedDialPinned(now)
+        // (Speed dial isn't on a new Home: "Added to Speed dial" would show nothing there. Round 4, A16.)
+        c.settings.showSpeedDial()
         return true
     }
 

@@ -6501,4 +6501,6 @@
     <string name="party_web_enough">Vous avez 5 propositions en attente. Laissez d’abord l’hôte y répondre.</string>
     <string name="party_web_many">L’hôte a beaucoup de propositions à traiter. Réessayez plus tard.</string>
     <string name="party_web_queued">Ce titre est déjà dans la file d’attente.</string>
+    <string name="downloads_stop_them">Arrêter le téléchargement</string>
+    <string name="downloads_keep_going">Continuer le téléchargement</string>
 </resources>

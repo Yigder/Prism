@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">คุณมีเพลงที่เสนอรออยู่ 5 เพลง ให้โฮสต์ตอบก่อน</string>
     <string name="party_web_many">โฮสต์มีเพลงที่เสนอรอตอบอยู่มาก ลองอีกครั้งในภายหลัง</string>
     <string name="party_web_queued">เพลงนั้นอยู่ในคิวแล้ว</string>
+    <string name="downloads_stop_them">หยุดดาวน์โหลด</string>
+    <string name="downloads_keep_going">ดาวน์โหลดต่อ</string>
 </resources>

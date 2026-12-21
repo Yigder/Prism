@@ -6592,4 +6592,6 @@
     <string name="party_web_enough">Czeka 5 twoich propozycji. Niech gospodarz najpierw na nie odpowie.</string>
     <string name="party_web_many">Gospodarz ma dużo propozycji do rozpatrzenia. Spróbuj za chwilę.</string>
     <string name="party_web_queued">Ten utwór jest już w kolejce.</string>
+    <string name="downloads_stop_them">Przestań pobierać</string>
+    <string name="downloads_keep_going">Pobieraj dalej</string>
 </resources>

@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">你有 5 首推薦在等待。請先等主持人回覆。</string>
     <string name="party_web_many">主持人還有很多推薦要處理。請稍後再試。</string>
     <string name="party_web_queued">這首歌已在待播清單中。</string>
+    <string name="downloads_stop_them">停止下載</string>
+    <string name="downloads_keep_going">繼續下載</string>
 </resources>

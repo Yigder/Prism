@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">기다리는 제안이 5개 있어요. 먼저 호스트가 답하게 해 주세요.</string>
     <string name="party_web_many">호스트가 답할 제안이 많아요. 잠시 후 다시 시도하세요.</string>
     <string name="party_web_queued">이미 대기열에 있는 곡이에요.</string>
+    <string name="downloads_stop_them">다운로드 그만하기</string>
+    <string name="downloads_keep_going">계속 다운로드</string>
 </resources>

@@ -171,7 +171,7 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
     }
 
     @Test fun manageDownloadsSaysWhyNothingMovesInOfflineMode() {
-        setUi(offline()) { DownloadsInfo(emptyList()) { _, _ -> } }
+        setUi(offline()) { DownloadsInfo(emptyList()) }
         queueSixtyFour()
         compose.waitForIdle()
         compose.onNodeWithText(tr(R.string.downloads_wait_offline)).assertExists()
@@ -179,7 +179,7 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
     }
 
     @Test fun manageDownloadsStillSaysDownloadingWithOfflineModeOff() {
-        setUi(online()) { DownloadsInfo(emptyList()) { _, _ -> } }
+        setUi(online()) { DownloadsInfo(emptyList()) }
         queueSixtyFour()
         compose.waitForIdle()
         compose.onNodeWithText(tr(R.string.downloading_4, 64)).assertExists()

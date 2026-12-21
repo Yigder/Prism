@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">你有 5 首推荐在等待。请先等主持人回复。</string>
     <string name="party_web_many">主持人还有很多推荐要处理。请稍后再试。</string>
     <string name="party_web_queued">这首歌已在队列中。</string>
+    <string name="downloads_stop_them">停止下载</string>
+    <string name="downloads_keep_going">继续下载</string>
 </resources>

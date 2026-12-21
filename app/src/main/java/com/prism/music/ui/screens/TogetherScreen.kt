@@ -80,7 +80,7 @@ import kotlinx.coroutines.launch
 fun TogetherScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val state by c.together.state.collectAsState()
-    SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = tr(R.string.with_phones_on_the_same_wi)) {
+    SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = tr(R.string.with_friends_on_the_same_wi)) {
         when (val s = state) {
             TogetherState.Idle -> item("idle") { Idle() }
             is TogetherState.Joining -> item("joining") { Joining(s.hostName) }

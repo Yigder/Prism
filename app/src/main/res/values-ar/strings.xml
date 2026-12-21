@@ -6774,4 +6774,6 @@
     <string name="party_web_enough">لديك 5 اقتراحات في الانتظار. دع المضيف يرد عليها أولًا.</string>
     <string name="party_web_many">لدى المضيف اقتراحات كثيرة للرد عليها. حاول مجددًا بعد قليل.</string>
     <string name="party_web_queued">هذه الأغنية موجودة بالفعل في قائمة الانتظار.</string>
+    <string name="downloads_stop_them">إيقاف التنزيل</string>
+    <string name="downloads_keep_going">متابعة التنزيل</string>
 </resources>

@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">Bạn có 5 đề xuất đang chờ. Hãy để chủ phiên trả lời trước.</string>
     <string name="party_web_many">Chủ phiên có nhiều đề xuất cần trả lời. Hãy thử lại sau ít phút.</string>
     <string name="party_web_queued">Bài hát đó đã có trong danh sách chờ.</string>
+    <string name="downloads_stop_them">Dừng tải xuống</string>
+    <string name="downloads_keep_going">Tiếp tục tải xuống</string>
 </resources>

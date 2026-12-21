@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">Von dir warten 5 Vorschläge. Lass den Host erst darauf antworten.</string>
     <string name="party_web_many">Beim Host warten viele Vorschläge. Versuch es später noch mal.</string>
     <string name="party_web_queued">Dieser Song ist schon in der Warteschlange.</string>
+    <string name="downloads_stop_them">Nicht weiter herunterladen</string>
+    <string name="downloads_keep_going">Weiter herunterladen</string>
 </resources>

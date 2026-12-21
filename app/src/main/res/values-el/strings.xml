@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">Έχεις 5 προτάσεις σε αναμονή. Άφησε πρώτα τον οικοδεσπότη να απαντήσει.</string>
     <string name="party_web_many">Ο οικοδεσπότης έχει πολλές προτάσεις να απαντήσει. Δοκίμασε ξανά σε λίγο.</string>
     <string name="party_web_queued">Αυτό το τραγούδι είναι ήδη στην ουρά.</string>
+    <string name="downloads_stop_them">Διακοπή λήψης</string>
+    <string name="downloads_keep_going">Συνέχιση λήψης</string>
 </resources>

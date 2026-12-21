@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">۵ پیشنهاد شما در انتظار است. بگذارید اول میزبان به آن‌ها پاسخ دهد.</string>
     <string name="party_web_many">میزبان پیشنهادهای زیادی برای پاسخ دادن دارد. کمی بعد دوباره امتحان کنید.</string>
     <string name="party_web_queued">این آهنگ از قبل در صف است.</string>
+    <string name="downloads_stop_them">توقف دانلود</string>
+    <string name="downloads_keep_going">ادامهٔ دانلود</string>
 </resources>

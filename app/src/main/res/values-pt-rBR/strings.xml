@@ -6501,4 +6501,6 @@
     <string name="party_web_enough">Você tem 5 sugestões esperando. Deixe o anfitrião responder primeiro.</string>
     <string name="party_web_many">O anfitrião tem muitas sugestões para responder. Tente de novo daqui a pouco.</string>
     <string name="party_web_queued">Essa música já está na fila.</string>
+    <string name="downloads_stop_them">Parar de baixar</string>
+    <string name="downloads_keep_going">Continuar baixando</string>
 </resources>

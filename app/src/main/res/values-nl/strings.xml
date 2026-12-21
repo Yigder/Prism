@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">Er wachten 5 voorstellen van jou. Laat de host die eerst beantwoorden.</string>
     <string name="party_web_many">De host heeft veel voorstellen te beantwoorden. Probeer het straks opnieuw.</string>
     <string name="party_web_queued">Dat nummer staat al in de wachtrij.</string>
+    <string name="downloads_stop_them">Stoppen met downloaden</string>
+    <string name="downloads_keep_going">Doorgaan met downloaden</string>
 </resources>

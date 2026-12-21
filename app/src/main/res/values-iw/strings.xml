@@ -6501,4 +6501,6 @@
     <string name="party_web_enough">יש לך 5 הצעות בהמתנה. כדאי לתת למארח לענות עליהן קודם.</string>
     <string name="party_web_many">למארח יש הרבה הצעות לענות עליהן. אפשר לנסות שוב עוד מעט.</string>
     <string name="party_web_queued">השיר הזה כבר בתור.</string>
+    <string name="downloads_stop_them">להפסיק להוריד</string>
+    <string name="downloads_keep_going">להמשיך להוריד</string>
 </resources>

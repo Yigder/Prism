@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">返事待ちのリクエストが 5 件あります。先にホストの返事をお待ちください。</string>
     <string name="party_web_many">ホストの返事待ちのリクエストがたくさんあります。しばらくしてからお試しください。</string>
     <string name="party_web_queued">その曲はすでにキューにあります。</string>
+    <string name="downloads_stop_them">ダウンロードをやめる</string>
+    <string name="downloads_keep_going">ダウンロードを続ける</string>
 </resources>

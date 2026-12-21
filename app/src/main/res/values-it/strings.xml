@@ -6501,4 +6501,6 @@
     <string name="party_web_enough">Hai 5 suggerimenti in attesa. Lascia prima che l\'host risponda.</string>
     <string name="party_web_many">L\'host ha molti suggerimenti a cui rispondere. Riprova tra un po\'.</string>
     <string name="party_web_queued">Questo brano è già nella coda.</string>
+    <string name="downloads_stop_them">Interrompi il download</string>
+    <string name="downloads_keep_going">Continua il download</string>
 </resources>

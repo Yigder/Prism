@@ -6501,4 +6501,6 @@
     <string name="party_web_enough">Ai 5 sugestii în așteptare. Lasă gazda să răspundă mai întâi la ele.</string>
     <string name="party_web_many">Gazda are multe sugestii la care să răspundă. Încearcă din nou mai târziu.</string>
     <string name="party_web_queued">Melodia este deja în coadă.</string>
+    <string name="downloads_stop_them">Oprește descărcarea</string>
+    <string name="downloads_keep_going">Continuă descărcarea</string>
 </resources>

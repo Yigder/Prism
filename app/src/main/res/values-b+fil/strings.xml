@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">May 5 mungkahi kang naghihintay. Hayaan munang sagutin ng host ang mga iyon.</string>
     <string name="party_web_many">Marami pang mungkahing sasagutin ang host. Subukan ulit mamaya.</string>
     <string name="party_web_queued">Nasa queue na ang kantang iyon.</string>
+    <string name="downloads_stop_them">Itigil ang pag-download</string>
+    <string name="downloads_keep_going">Ituloy ang pag-download</string>
 </resources>

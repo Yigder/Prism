@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">आपके 5 सुझाव इंतज़ार में हैं। पहले होस्ट को उनका जवाब देने दें।</string>
     <string name="party_web_many">होस्ट के पास बहुत सारे सुझाव हैं। थोड़ी देर बाद फिर से कोशिश करें।</string>
     <string name="party_web_queued">यह गाना पहले से कतार में है।</string>
+    <string name="downloads_stop_them">डाउनलोड रोकें</string>
+    <string name="downloads_keep_going">डाउनलोड जारी रखें</string>
 </resources>

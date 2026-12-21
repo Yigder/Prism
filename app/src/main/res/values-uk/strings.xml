@@ -6592,4 +6592,6 @@
     <string name="party_web_enough">5 твоїх пропозицій чекають. Нехай ведучий спершу відповість на них.</string>
     <string name="party_web_many">У ведучого багато пропозицій без відповіді. Спробуй трохи згодом.</string>
     <string name="party_web_queued">Ця пісня вже в черзі.</string>
+    <string name="downloads_stop_them">Припинити завантаження</string>
+    <string name="downloads_keep_going">Продовжити завантаження</string>
 </resources>

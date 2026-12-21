@@ -6410,4 +6410,6 @@
     <string name="party_web_enough">Bekleyen 5 önerin var. Önce ev sahibi onları yanıtlasın.</string>
     <string name="party_web_many">Ev sahibinin yanıtlayacağı çok öneri var. Biraz sonra yeniden dene.</string>
     <string name="party_web_queued">Bu şarkı zaten sırada.</string>
+    <string name="downloads_stop_them">İndirmeyi durdur</string>
+    <string name="downloads_keep_going">İndirmeye devam et</string>
 </resources>

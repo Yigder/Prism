@@ -6319,4 +6319,6 @@
     <string name="party_web_enough">Ada 5 saranmu yang menunggu. Biarkan host menjawabnya dulu.</string>
     <string name="party_web_many">Host punya banyak saran untuk dijawab. Coba lagi nanti.</string>
     <string name="party_web_queued">Lagu itu sudah ada di antrean.</string>
+    <string name="downloads_stop_them">Berhenti mendownload</string>
+    <string name="downloads_keep_going">Lanjutkan mendownload</string>
 </resources>

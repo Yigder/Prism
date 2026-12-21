@@ -17,7 +17,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Square music videos on Home:** video cards can take the same shape as songs (#804).
 - **More and longer mixes:** Home can have mixes for up to 10 of your top genres, and mixes can run up to 100 songs (#865, #577).
 - **Canvas on a warm phone:** a switch keeps Canvas and animated covers moving when the phone gets warm (#779, #786).
-- **Speed dial:** pin songs, albums, artists and playlists to it.
+- **Speed dial:** pin songs, albums, artists and playlists to it. The first pin puts Speed dial on Home.
 - **Songs only:** a playlist can leave out its music videos, and remembers that (#860).
 - **Immersive artwork** can stretch the cover to fill the screen (#862).
 - **History:** "Remove all plays of this song" in a song's menu, with Undo (#882), and Shuffle takes your whole history or search, not only the part on screen (#678).
