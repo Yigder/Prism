@@ -74,6 +74,8 @@ class PartyVisit(
     private var followJobs = Job()
     private var following: PartyFollowing? = null
     private var old: Old? = null
+    /** Telling the host goodbye and closing, once [leave] was called. */
+    private var leaving: Thread? = null
 
     /** Version 1's way, over one connection. */
     private inner class Old {
@@ -278,15 +280,25 @@ class PartyVisit(
      * With [wait] it returns once that is done.
      */
     fun leave(wait: Boolean = false) {
-        val l = synchronized(guard) { if (over) return; over = true; link.also { link = null } }
-        stop()
-        if (l == null) return
-        val going = Thread({
-            val saying = Thread({ l.send(Msg.Bye()) }, "prism-party-bye").apply { isDaemon = true; start() }
-            saying.join(BYE_MS)
-            l.close()
-        }, "prism-party-leave").apply { isDaemon = true; start() }
-        if (wait) going.join(BYE_MS + 500)
+        var first = false
+        val going = synchronized(guard) {
+            if (!over) {
+                over = true
+                first = true
+                // (Made here, under the lock: a later leave(wait = true) finds it and waits for it.)
+                leaving = link?.let { l ->
+                    Thread({
+                        val saying = Thread({ l.send(Msg.Bye()) }, "prism-party-bye").apply { isDaemon = true; start() }
+                        saying.join(BYE_MS)
+                        l.close()
+                    }, "prism-party-leave").apply { isDaemon = true; start() }
+                }
+                link = null
+            }
+            leaving
+        }
+        if (first) stop()
+        if (wait) going?.join(BYE_MS + 500)
     }
 
     private fun end(news: String) {

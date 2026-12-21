@@ -9,9 +9,11 @@ import java.net.ServerSocket
 import java.net.Socket
 
 /**
- * Who may come in: the session's four-digit [code], and what guessing it costs. Until it has said the right code a
- * connection only waits, [WAITING] of them at once and [PER_ADDRESS] from one address; when all places are taken the one
- * that has waited longest gives its place up, so idle connections never keep out someone who says hello.
+ * Who may come in: the session's four-digit [code], and what guessing it costs. Until it has said its hello a connection
+ * only waits, [WAITING] of them at once and [PER_ADDRESS] from one address; when all places are taken the one that has
+ * waited longest gives its place up, so idle connections never keep out someone who says hello. A wrong code is answered
+ * a moment later, to make guessing slow: [ANSWERING] connections at most wait for that, one from each address, and the
+ * rest are answered at once. So no place or thread is ever held by a guesser that a newcomer can't have.
  *
  * After [MAX_WRONG] wrong codes an address is refused, whatever it says, for a minute, then for two, four… up to an hour.
  * After [MAX_WRONG_ALL] from anyone there is a new code and everyone new is refused for half a minute, then for one, two…
@@ -37,8 +39,10 @@ class PartyDoor(
     private val tries = LinkedHashMap<String, Tries>()
     private var wrongAll = 0
     private var refusedUntil = Long.MIN_VALUE
-    /** Oldest first. */
+    /** Oldest first: they haven't said their hello. */
     private val waiting = ArrayList<Waiter>()
+    /** They said a wrong code, and are answered a moment later. */
+    private val answering = ArrayList<Waiter>()
 
     /**
      * A connection from [who] (see [placeOf]) may wait here until it has said hello: its place, to give back with [leave];
@@ -54,8 +58,20 @@ class PartyDoor(
         return mine
     }
 
+    /**
+     * [place] said a wrong code: whether it may wait for its answer (no one else from its address does, and there is room),
+     * keeping its place till then. Either way it has said its hello and isn't let go to make room any more.
+     */
+    @Synchronized fun answerLater(place: Any?): Boolean {
+        val w = place as? Waiter ?: return false
+        if (!waiting.remove(w)) return false
+        if (answering.size >= ANSWERING || answering.any { it.who == w.who }) return false
+        answering += w
+        return true
+    }
+
     /** It waits no longer: it is in, or gone. */
-    @Synchronized fun leave(place: Any?) { waiting.remove(place) }
+    @Synchronized fun leave(place: Any?) { waiting.remove(place); answering.remove(place) }
 
     /** Whether [typed] lets [who] in, as [device] (made up by each Prism as it starts; empty when it doesn't say). */
     fun knock(who: String, typed: String, device: String): Boolean {
@@ -87,6 +103,7 @@ class PartyDoor(
 
     companion object {
         const val WAITING = 6
+        const val ANSWERING = 6
         const val PER_ADDRESS = 3
         const val MAX_WRONG = 5
         const val MAX_WRONG_ALL = 10
@@ -139,8 +156,9 @@ class PartyRoom(
     /** Connections that aren't in (yet). */
     private val outside = HashSet<Socket>()
     /** (How many may wait from one address is the [door]'s to say; guests that are in may share one, behind a router.) */
-    // (One more than may be in or wait: there is always a thread to let in a newcomer, and the longest waiting one go.)
-    private val gate = LinkGate(maxGuests + PartyDoor.WAITING + 1, maxGuests + PartyDoor.WAITING + 1) { s ->
+    // (One more than may be in, wait or be answered: there is always a thread to let in a newcomer, and the longest waiting one go.)
+    private val threads = maxGuests + PartyDoor.WAITING + PartyDoor.ANSWERING + 1
+    private val gate = LinkGate(threads, threads) { s ->
         synchronized(guard) { if (over) return@LinkGate; outside += s }
         try { serve(s) } finally { synchronized(guard) { outside -= s } }
     }
@@ -157,7 +175,7 @@ class PartyRoom(
     private fun serve(socket: Socket) {
         val who = PartyDoor.placeOf(socket.inetAddress)
         val place = door.enter(who) { runCatching { socket.close() } } ?: return
-        val asked = try { atTheDoor(socket, who) } finally { door.leave(place) }
+        val asked = try { atTheDoor(socket, who, place) } finally { door.leave(place) }
         val (link, hello) = asked ?: return
         val version = hello.common ?: return
         val device = hello.device.take(64)
@@ -196,13 +214,13 @@ class PartyRoom(
     }
 
     /** The hello of a connection with the right code, and the connection; null (answered, where there's an answer) without. */
-    private fun atTheDoor(socket: Socket, who: String): Pair<Link, Msg.Hello>? {
+    private fun atTheDoor(socket: Socket, who: String, place: Any): Pair<Link, Msg.Hello>? {
         socket.tcpNoDelay = true
         val link = Link(socket, now)
         val hello = link.first(HELLO_MS) as? Msg.Hello ?: return null
         if (hello.common == null) { link.send(Msg.Denied(tr(R.string.both_phones_need_the_latest_prism))); return null }
         if (!door.knock(who, hello.code.trim(), hello.device.take(64))) {
-            Thread.sleep(wrongDelayMs) // makes guessing codes slow
+            if (door.answerLater(place)) Thread.sleep(wrongDelayMs) // makes guessing codes slow
             link.send(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)))
             return null
         }

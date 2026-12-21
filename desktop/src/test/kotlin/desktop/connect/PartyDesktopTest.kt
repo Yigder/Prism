@@ -292,4 +292,104 @@ class PartyDesktopTest {
         assertNull(runBlocking { guest.join("127.0.0.1", h.port, h.code, "Sam") })
         soon("1x", { guestPlayer.state.value.speed }) { guestPlayer.party && guestPlayer.state.value.speed == 1f }
     }
+
+    private fun quietHost() = object : com.prism.music.playback.together.PartyRoom.Host {
+        override fun guests(names: List<String>) {}
+        override fun code(code: String, refusedMs: Long) {}
+        override fun news(text: String) {}
+        override val guestsControl = false
+        override fun add(by: String, song: Song, next: Boolean) {}
+        override fun control(m: Msg.Control) {}
+    }
+
+    /**
+     * Review 3rd round, 1: three addresses that keep sending wrong codes hold no place or thread a newcomer can't have: a
+     * guest let in before comes back, and once everyone new may join again a newcomer gets in too. The door's clock is the
+     * test's; the wrong codes' slow answer is real.
+     */
+    @Test fun guessersCantFillTheDoor() {
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        closing += AutoCloseable { scope.cancel() }
+        val clock = java.util.concurrent.atomic.AtomicLong(1_000_000_000_000L)
+        val h = PartyHosting(scope, kotlinx.coroutines.Dispatchers.IO, System::nanoTime, PartyPlayerHere(guestPlayer, { 0 }, {}, System::nanoTime),
+            { Msg.State(emptyList(), 0, playing = false, sentAt = 0) }, { "Sam" }) {}
+        val room = com.prism.music.playback.together.PartyRoom(h, ServerSocket(0, 200, loopback), 16, { true }, { clock.get() }, quietHost(), wrongDelayMs = 700)
+        room.open()
+        closing += AutoCloseable { room.close("over") }
+        fun hello(from: String, code: String, device: String): Msg? = runCatching {
+            java.net.Socket().use { s ->
+                s.bind(InetSocketAddress(from, 0))
+                s.connect(InetSocketAddress(loopback, room.port), 2_000)
+                s.soTimeout = 4_000
+                val l = Link(s)
+                l.send(Msg.Hello("Made-up", code, speaks = 2, device = device))
+                l.read()
+            }
+        }.getOrNull()
+        // (A few tries in three seconds, as a guest's Prism tries again.)
+        fun getsIn(code: () -> String, device: String): Boolean {
+            val until = System.nanoTime() + 3_000_000_000L
+            while (System.nanoTime() < until) { if (hello("127.0.0.1", code(), device) is Msg.Welcome) return true; Thread.sleep(20) }
+            return false
+        }
+        val first = room.door.code
+        assertTrue(hello("127.0.0.1", first, "known") is Msg.Welcome)
+        val going = java.util.concurrent.atomic.AtomicBoolean(true)
+        val guessers = listOf("127.0.0.2", "127.0.0.3", "127.0.0.4").flatMap { from ->
+            (1..30).map { Thread { while (going.get()) if (hello(from, "0000", "") == null) Thread.sleep(5) }.apply { isDaemon = true; start() } }
+        }
+        try {
+            soon("the guessing seen") { room.door.code != first }
+            Thread.sleep(1_500)
+            assertTrue("a guest let in before comes back", getsIn({ first }, "known"))
+            // Half a minute on: everyone new may join again; the guessers' own addresses are still refused.
+            clock.addAndGet(31_000_000_000L)
+            assertTrue("a newcomer gets in", getsIn({ room.door.code }, "new"))
+        } finally {
+            going.set(false)
+            guessers.forEach { it.join(10_000) }
+        }
+    }
+
+    /** Review 3rd round, 4: leaving again, waiting, waits for the goodbye already on its way. */
+    @Test fun leavingAgainWaitsForTheGoodbye() {
+        val server = ServerSocket(0, 5, loopback).also { closing += it }
+        Thread {
+            val s = runCatching { server.accept() }.getOrNull() ?: return@Thread
+            val l = Link(s).also { closing += it }
+            if (l.read() is Msg.Hello) l.send(Msg.Welcome("Sam"))
+            while (l.read() != null) Unit
+        }.apply { isDaemon = true; start() }
+        val slow = java.util.concurrent.atomic.AtomicBoolean(false)
+        var dialed: java.net.Socket? = null
+        fun slowSocket(): java.net.Socket = object : java.net.Socket() {
+            override fun getOutputStream(): java.io.OutputStream {
+                val out = super.getOutputStream()
+                return object : java.io.OutputStream() {
+                    override fun write(b: Int) { if (slow.get()) Thread.sleep(300); out.write(b) }
+                    override fun write(b: ByteArray, off: Int, len: Int) { if (slow.get()) Thread.sleep(300); out.write(b, off, len) }
+                    override fun flush() = out.flush()
+                    override fun close() = out.close()
+                }
+            }
+        }
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        closing += AutoCloseable { scope.cancel() }
+        val visit = com.prism.music.playback.together.PartyVisit(
+            scope, kotlinx.coroutines.Dispatchers.IO, System::nanoTime, PartyPlayerHere(guestPlayer, { 0 }, {}, System::nanoTime),
+            com.prism.music.playback.together.PartyGuest.Leads(), "d", { "Alex" },
+            { host, port -> slowSocket().also { it.connect(InetSocketAddress(host, port), 2_000); dialed = it } },
+            50, false,
+            { object : com.prism.music.playback.together.PartyOlder { override fun strayed() = false; override fun follow(s: Msg.State, positionMs: Long, hostName: String) {} } },
+            object : com.prism.music.playback.together.PartyVisit.Side { override fun changed(v: com.prism.music.playback.together.PartyVisit.View) {}; override fun over(news: String) {}; override fun news(text: String) {} },
+        )
+        assertNull(visit.enter("127.0.0.1", server.localPort, "1234", "Sam"))
+        slow.set(true)
+        visit.leave()
+        val t0 = System.nanoTime()
+        visit.leave(wait = true)
+        val tookMs = (System.nanoTime() - t0) / 1_000_000
+        assertTrue("waited for it: $tookMs ms", tookMs >= 250)
+        assertTrue("and it's closed", dialed!!.isClosed)
+    }
 }
