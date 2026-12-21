@@ -759,18 +759,19 @@ class YouTubeMusic(
     /**
      * A search request read by [read]: without the account (signed in, YouTube keeps every search in the account's
      * history, #27), unless [SearchAccount] says it goes with it, or asks it again with it when nothing was found.
+     * [others]: somebody else's search (a party guest's, 1.9.1): what they type never brings the account in.
      */
-    private suspend fun <T> searchAsked(query: String, filter: SearchFilter, body: JsonObject, read: (JsonObject) -> T, nextPage: Boolean = false, urlQuery: String = "", empty: (T) -> Boolean): T {
+    private suspend fun <T> searchAsked(query: String, filter: SearchFilter, body: JsonObject, read: (JsonObject) -> T, nextPage: Boolean = false, urlQuery: String = "", others: Boolean = false, empty: (T) -> Boolean): T {
         if (SearchAccount.withAccount(api.signedIn, searchWithAccount)) return read(api.post("search", body, urlQuery))
         val found = read(api.postAnonymous("search", body, urlQuery))
-        if (!SearchAccount.askAgain(api.signedIn, query, filter, empty(found), nextPage)) return found
+        if (others || !SearchAccount.askAgain(api.signedIn, query, filter, empty(found), nextPage)) return found
         val again = try { read(api.post("search", body, urlQuery)) } catch (e: java.io.IOException) { return found }
         if (empty(again)) return found
         searchWithAccount = true
         return again
     }
 
-    suspend fun search(query: String, filter: SearchFilter, continuation: String? = null): SearchResult {
+    suspend fun search(query: String, filter: SearchFilter, continuation: String? = null, others: Boolean = false): SearchResult {
         if (filter == SearchFilter.LIVE) return searchLive(query, continuation)
         val body = if (continuation != null) buildJsonObject { put("continuation", continuation) } else buildJsonObject {
             put("query", query)
@@ -780,7 +781,7 @@ class YouTubeMusic(
         return searchAsked(query, filter, body, { res ->
             val items = res.findAll("musicResponsiveListItemRenderer").mapNotNull { Parser.responsive(it) }
             SearchResult(items, Parser.continuation(res.obj("contents") ?: res.obj("continuationContents")))
-        }, nextPage = continuation != null, urlQuery = urlQuery) { it.items.isEmpty() }
+        }, nextPage = continuation != null, urlQuery = urlQuery, others = others) { it.items.isEmpty() }
     }
 
     private suspend fun searchLive(query: String, continuation: String?): SearchResult {

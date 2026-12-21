@@ -289,7 +289,8 @@ class Together(private val app: Application, private val c: AppContainer) {
             override fun queued(songId: String) = runBlocking(Dispatchers.Main) { this@Hosted.queued(songId) }
             override suspend fun add(by: String, song: Song): PartyWeb.Added = withContext(Dispatchers.Main) {
                 when {
-                    !holds(this@Hosted) || !mayPlay(song) -> PartyWeb.Added.NO
+                    // (The page switched off while this was on its way: too late.)
+                    !holds(this@Hosted) || web == null || !mayPlay(song) -> PartyWeb.Added.NO
                     this@Hosted.queued(song.id) -> PartyWeb.Added.THERE
                     else -> {
                         isBy(song, by)
@@ -372,9 +373,9 @@ class Together(private val app: Application, private val c: AppContainer) {
     /** Host: yes or no to the suggestion [id]. */
     fun answerSuggestion(id: Long, yes: Boolean) { web?.let { w -> scope.launch { if (yes) w.approve(id) else w.decline(id) } } }
 
-    /** The host's own search, as the web remote asks it. */
+    /** The host's own search, as the web remote asks it (but a guest's words never bring the host's account in). */
     private suspend fun searchSongs(query: String): List<Song>? = searchForTest?.invoke(query) ?: runCatching {
-        c.ytm.search(query, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
+        c.ytm.search(query, SearchFilter.SONGS, others = true).items.filterIsInstance<SongItem>().map { it.song }
     }.getOrNull()
 
     private fun webFile(name: String): ByteArray? = runCatching {
@@ -556,6 +557,12 @@ class Together(private val app: Application, private val c: AppContainer) {
 
     /** Guest, when the host allows it: play, pause, next, previous or seek on the host. */
     fun control(action: String, positionMs: Long = 0) { visiting?.say(Msg.Control(action, positionMs)) }
+
+    /** Prism was swiped away with nothing playing on: a session this phone hosts is over (its ports close), one it's a guest of isn't touched. */
+    fun endHosting() {
+        val hosted = synchronized(guard) { (session as? Hosted)?.also { session = null; _state.value = TogetherState.Idle } }
+        hosted?.close()
+    }
 
     /** Ends hosting, or leaves the session (also one that's only starting). */
     fun leave() {

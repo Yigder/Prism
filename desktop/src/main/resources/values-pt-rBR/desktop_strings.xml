@@ -477,6 +477,8 @@
     <string name="d_once_spotify">%1$s usa o Spotify. Fazer login no Spotify aqui também?</string>
     <string name="d_override_offline_mode_info">Interrompe todas as conexões com a internet para que o Prism use apenas músicas, letras e capas já salvas neste computador. Transmitir, sincronizar e Ouvir juntos na rede local continuam funcionando.</string>
     <string name="d_live_view_info">Enquanto a música toca em um dispositivo que você pareou para sincronizar, a barra do player daqui mostra essa música. Você pode controlá-la daqui ou clicar em «Tocar aqui» para continuar ouvindo neste computador. Funciona enquanto os dois dispositivos estão no mesmo Wi-Fi com o Prism aberto, e precisa estar ativado nos dois. Nada é enviado enquanto está desativado.</string>
+    <string name="d_pause_canvas_hidden">Pausar o Canvas com o Prism oculto</string>
+    <string name="d_pause_canvas_hidden_info">Enquanto o Prism está minimizado ou na bandeja, nenhum Canvas é buscado ou baixado. Ele pode levar alguns segundos para aparecer quando você abrir o Prism de novo.</string>
     <string name="d_party_paste">Colar um link de festa</string>
     <string name="d_party_copied">Link copiado. Cole em uma mensagem para seus amigos.</string>
     <string name="d_party_waits">Ela começa sozinha se o Prism estiver em execução na hora.</string>

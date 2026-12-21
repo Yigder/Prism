@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.graphics.Color
@@ -47,10 +48,11 @@ object ArtworkColors {
 /**
  * The playing [song]'s cover color for the theme (the accent when it follows the artwork), loaded through [loader] at
  * a tile's size; null until a cover has given one. Also moves the light "From the cover" to the new cover's
- * colors, fading at the accent's pace unless motion is reduced (the phone's #254).
+ * colors, fading at the accent's pace unless motion is reduced (the phone's #254) or no window is [seen].
  */
 @Composable
-fun rememberArtworkColor(song: Song?, settings: AppSettings, loader: DesktopImageLoader?): Color? {
+fun rememberArtworkColor(song: Song?, settings: AppSettings, loader: DesktopImageLoader?, seen: Boolean = true): Color? {
+    val seenNow by rememberUpdatedState(seen)
     var color by remember { mutableStateOf<Color?>(null) }
     val swatch = settings.artworkSwatch
     val vivid = settings.artworkVivid
@@ -65,7 +67,7 @@ fun rememberArtworkColor(song: Song?, settings: AppSettings, loader: DesktopImag
             ?: return@LaunchedEffect
         made.accent?.let { color = it }
         val old = SpectrumPresets.coverStops
-        val ms = if (settings.reduceMotion) 0 else settings.artworkChange.ms
+        val ms = if (settings.reduceMotion || !seenNow) 0 else settings.artworkChange.ms
         if (ms <= 0 || old.size < 2 || settings.spectrumPreset != SpectrumPresets.COVER) {
             SpectrumPresets.coverStops = made.coverStops
             return@LaunchedEffect

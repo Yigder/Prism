@@ -476,6 +476,8 @@
     <string name="d_once_spotify">%1$s använder Spotify. Logga in på Spotify här också?</string>
     <string name="d_override_offline_mode_info">Stoppar alla internetförfrågningar så att Prism bara använder musik, texter och omslag som redan finns på den här datorn. Cast, synkning och Lyssna tillsammans i hemnätverket fungerar fortfarande.</string>
     <string name="d_live_view_info">När musik spelas på en enhet som du har parat ihop för synk visar spelarfältet här den låten. Du kan styra den härifrån eller klicka på Spela här för att fortsätta lyssna på den här datorn. Det fungerar när båda enheterna är på samma Wi-Fi med Prism öppet, och det måste vara på i båda. Inget skickas när det är av.</string>
+    <string name="d_pause_canvas_hidden">Pausa Canvas när Prism är dolt</string>
+    <string name="d_pause_canvas_hidden_info">När Prism är minimerat eller i meddelandefältet söks och laddas ingen Canvas ned. Det kan ta några sekunder innan den visas när du öppnar Prism igen.</string>
     <string name="d_party_paste">Klistra in en festlänk</string>
     <string name="d_party_copied">Länken är kopierad. Klistra in den i ett meddelande till dina vänner.</string>
     <string name="d_party_waits">Den börjar av sig själv om Prism körs då.</string>

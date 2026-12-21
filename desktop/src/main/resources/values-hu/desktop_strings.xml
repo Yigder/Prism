@@ -476,6 +476,8 @@
     <string name="d_once_spotify">%1$s használja a Spotifyt. Itt is bejelentkezel a Spotifyba?</string>
     <string name="d_override_offline_mode_info">Minden internetes kérést leállít, így a Prism csak ezen a számítógépen már meglévő zenéket, dalszövegeket és borítókat használja. Az otthoni hálózaton az átküldés, a szinkronizálás és a Közös hallgatás továbbra is működik.</string>
     <string name="d_live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni lejátszósáv azt a számot mutatja. Innen vezérelheted, vagy kattints a „Lejátszás itt” gombra, hogy ezen a számítógépen hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>
+    <string name="d_pause_canvas_hidden">Canvas szüneteltetése, amíg rejtve van</string>
+    <string name="d_pause_canvas_hidden_info">Amíg a Prism kis méretben vagy az értesítési területen van, nem keres és nem tölt le Canvast. Amikor újra megnyitod a Prismet, néhány másodpercbe telhet, mire megjelenik.</string>
     <string name="d_party_paste">Bulilink beillesztése</string>
     <string name="d_party_copied">Link másolva. Illeszd be egy üzenetbe a barátaidnak.</string>
     <string name="d_party_waits">Magától elindul, ha a Prism akkor fut.</string>

@@ -964,6 +964,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             saveEpisodePosition()
             pauseAllPlayersAndStopSelf()
             player.stop()
+            c.together.endHosting()
             return
         }
         // Paused (#274): the notification goes too. stopSelf alone left it, and the service, while anything else was
@@ -978,6 +979,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             setNotificationClosed(true)
             player.stop()
             stopSelf()
+            // A Listen together session hosted here is over with it: nobody could see it, and its ports stayed open.
+            c.together.endHosting()
         }
     }
 

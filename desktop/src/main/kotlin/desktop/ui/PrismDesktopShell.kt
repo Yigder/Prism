@@ -58,6 +58,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import desktop.ui.input.ShortcutActions
 import desktop.ui.input.handleDesktopKeyEvent
+import desktop.ui.state.WithPlayhead
+import desktop.ui.state.seenState
+import desktop.ui.state.steadyState
 import desktop.ui.live.AwayView
 import desktop.ui.live.LiveAlsoLine
 import desktop.ui.live.LiveFullPlayer
@@ -172,7 +175,9 @@ fun PrismDesktopShell(
     /** What the paired phone plays (desktop.ui.live); null with the switch off. */
     live: LiveScreens? = null,
 ) {
-    val playerState by player.state.collectAsState()
+    // Everything here but the playhead; the player bar, the full player and the Ambient screen, which draw it, take [ticking] by themselves.
+    val playerState by player.steadyState()
+    val ticking = player.seenState()
     val sleepActions = remember(player) { desktop.ui.player.SleepTimerActions.of(player) }
     val account = signIn?.account?.collectAsState()?.value
     // With a sign-in controller the account decides: Library, the sidebar's playlists and every "Sign in" follow it.
@@ -475,13 +480,13 @@ fun PrismDesktopShell(
             },
     ) {
         if (ambientOpen) {
-            desktop.ui.player.AmbientScreen(
-                state = playerState,
+            WithPlayhead(ticking) { now -> desktop.ui.player.AmbientScreen(
+                state = now,
                 lyricsLoader = lyricsLoader,
                 positionNow = { player.positionNow() },
                 onExit = { ambientOpen = false },
                 modifier = Modifier.fillMaxSize(),
-            )
+            ) }
             return@Column
         }
         titleBarWrapper {
@@ -546,8 +551,8 @@ fun PrismDesktopShell(
                 lyricsLoader = lyricsLoader, prefs = playerPrefs, leaving = playerLeaving && !fullPlayerOpen, modifier = Modifier.weight(1f),
             )
         } else if (playerShown) {
-            FullPlayerView(
-                state = playerState,
+            WithPlayhead(ticking) { now -> FullPlayerView(
+                state = now,
                 liked = isCurrentLiked,
                 activeTab = fullPlayerTab,
                 onSelectTab = { fullPlayerTab = it },
@@ -586,7 +591,7 @@ fun PrismDesktopShell(
                 onDjMode = { player.setDjMode(it) },
                 onOpenAmbient = { ambientOpen = true },
                 flyIn = !handedOver,
-            )
+            ) }
         } else {
             Row(Modifier.weight(1f).fillMaxWidth()) {
                 DesktopSidebar(
@@ -900,8 +905,8 @@ fun PrismDesktopShell(
             // The phone's song has the bar: so do its buttons.
             val inBar = theirView?.takeIf { live.bar }
             val bar = inBar?.player
-            if (!playerShown) BottomPlayerBar(
-                state = bar?.state ?: playerState,
+            if (!playerShown) WithPlayhead(ticking) { now -> BottomPlayerBar(
+                state = bar?.state ?: now,
                 liked = if (bar != null) theirLiked else isCurrentLiked,
                 lyricsActive = fullPlayerOpen,
                 queueActive = fullPlayerOpen && fullPlayerTab == FullPlayerTab.UP_NEXT,
@@ -922,7 +927,7 @@ fun PrismDesktopShell(
                 sleep = sleepActions.takeIf { bar == null },
                 away = inBar,
                 above = theirs?.takeIf { live.also }?.let { t -> { LiveAlsoLine(t.device) { openFullPlayer(FullPlayerTab.UP_NEXT, theirs = true) } } },
-            )
+            ) }
         } // Column
         } // DesktopScreenBackdrop
         // Over the phone's player, what its buttons (or a like) say.

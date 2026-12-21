@@ -475,6 +475,8 @@
     <string name="d_once_spotify">%1$s menggunakan Spotify. Log masuk ke Spotify di sini juga?</string>
     <string name="d_override_offline_mode_info">Menghentikan semua permintaan internet supaya Prism hanya menggunakan muzik, lirik dan kulit album yang sudah ada pada komputer ini. Hantaran, penyegerakan dan Dengar Bersama di rangkaian rumah masih berfungsi.</string>
     <string name="d_live_view_info">Semasa muzik dimainkan pada peranti yang anda pasangkan untuk penyegerakan, bar pemain di sini menunjukkan lagu itu. Anda boleh mengawalnya dari sini, atau klik Main di sini untuk terus mendengar pada komputer ini. Ia berfungsi apabila kedua-dua peranti berada pada Wi-Fi yang sama dengan Prism dibuka, dan perlu dihidupkan pada kedua-duanya. Tiada apa-apa dihantar semasa ia dimatikan.</string>
+    <string name="d_pause_canvas_hidden">Jeda Canvas semasa tersembunyi</string>
+    <string name="d_pause_canvas_hidden_info">Semasa Prism diminimumkan atau berada dalam dulang, tiada Canvas dicari atau dimuat turun. Canvas mungkin mengambil beberapa saat untuk muncul apabila anda membuka Prism semula.</string>
     <string name="d_party_paste">Tampal pautan parti</string>
     <string name="d_party_copied">Pautan disalin. Tampalkannya dalam mesej kepada kawan-kawan anda.</string>
     <string name="d_party_waits">Ia bermula sendiri jika Prism sedang berjalan ketika itu.</string>

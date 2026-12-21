@@ -480,6 +480,8 @@
     <string name="d_once_spotify">يستخدم %1$s خدمة Spotify. هل تريد تسجيل الدخول إلى Spotify هنا أيضًا؟</string>
     <string name="d_override_offline_mode_info">يوقف كل طلبات الإنترنت ليستخدم Prism الموسيقى والكلمات والأغلفة المحفوظة على هذا الكمبيوتر فقط. الإرسال والمزامنة والاستماع معًا على شبكتك المنزلية تبقى تعمل.</string>
     <string name="d_live_view_info">أثناء تشغيل الموسيقى على جهاز قرنته للمزامنة، يعرض شريط المشغّل هنا تلك الأغنية. يمكنك التحكم بها من هنا، أو انقر «التشغيل هنا» لمتابعة الاستماع على هذا الكمبيوتر. يعمل هذا عندما يكون الجهازان على شبكة Wi-Fi نفسها وPrism مفتوح، ويجب تفعيله في كليهما. لا يُرسَل أي شيء وهو متوقف.</string>
+    <string name="d_pause_canvas_hidden">إيقاف Canvas أثناء الإخفاء</string>
+    <string name="d_pause_canvas_hidden_info">عندما يكون Prism مصغّرًا أو في علبة النظام، لا يُبحث عن أي Canvas ولا يُنزَّل. وقد يستغرق ظهوره بضع ثوانٍ عند فتح Prism من جديد.</string>
     <string name="d_party_paste">لصق رابط حفلة</string>
     <string name="d_party_copied">تم نسخ الرابط. الصقه في رسالة إلى أصدقائك.</string>
     <string name="d_party_waits">تبدأ تلقائيًا إذا كان Prism قيد التشغيل حينها.</string>

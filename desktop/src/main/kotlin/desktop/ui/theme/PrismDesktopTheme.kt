@@ -1,5 +1,6 @@
 package desktop.ui.theme
 
+import androidx.compose.animation.Animatable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -13,7 +14,10 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MonotonicFrameClock
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -51,6 +55,8 @@ import com.prism.music.ui.theme.dynamicSchemes
 import com.prism.music.ui.theme.isNeutralSeed
 import com.prism.music.ui.theme.seedFor
 import com.prism.music.ui.theme.themeColors
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * Prism Desktop's colors, type, shapes and spacing, made from the phone's own theme (ui/theme/Theme.kt, Tokens.kt,
@@ -318,7 +324,8 @@ fun PrismDesktopTheme(
  * color ([rememberArtworkColor]) and [systemDark] Windows' dark mode. Mirrors the phone's PrismTheme.
  *
  * [inWindow] false is for the app level, above the windows (Main.kt): there is no window to measure yet, and each
- * window puts its own density back, so every window's content is wrapped in [PrismWindowLocals] instead.
+ * window puts its own density back, so every window's content is wrapped in [PrismWindowLocals] instead. [seen] false:
+ * no window can be seen (the tray, minimized), so a new accent is simply there instead of fading in.
  */
 @Composable
 fun PrismDesktopTheme(
@@ -326,6 +333,7 @@ fun PrismDesktopTheme(
     artworkColor: Color? = null,
     systemDark: Boolean = isSystemInDarkTheme(),
     inWindow: Boolean = true,
+    seen: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val dark = isDesktopDark(settings, systemDark)
@@ -341,8 +349,8 @@ fun PrismDesktopTheme(
     if (PrismTokens.contrast != contrastStep) PrismTokens.contrast = contrastStep
 
     val seedTarget = seedFor(settings, dark, artworkColor)
-    val fadeMs = if (settings.reduceMotion) 0 else if (settings.colorSource == ColorSource.ARTWORK) settings.artworkChange.ms else 900
-    val seed by animateColorAsState(seedTarget, tween(fadeMs), label = "seed")
+    val fadeMs = if (settings.reduceMotion || !seen) 0 else if (settings.colorSource == ColorSource.ARTWORK) settings.artworkChange.ms else 900
+    val seed by if (inWindow) animateColorAsState(seedTarget, tween(fadeMs), label = "seed") else rememberPacedColor(seedTarget, fadeMs)
     val context = LocalContext.current
     val dynamic = dynamicSchemes(settings, context)
     val theme = remember(settings, seed, dark) { themeColors(settings, dark, seed, dynamic) }
@@ -380,6 +388,29 @@ fun PrismDesktopTheme(
                 if (inWindow) PrismWindowLocals(content) else content()
             }
         }
+    }
+}
+
+/**
+ * [target], faded to over [fadeMs] as animateColorAsState does, for the app level: there Compose's frames wait for no
+ * screen (its application clock only yields), so an animation ran as fast as the computer could, making the whole theme
+ * again each time, a core's worth of work for as long as each song's fade. Here a step waits for the last to be shown.
+ */
+@Composable
+internal fun rememberPacedColor(target: Color, fadeMs: Int, stepMs: Long = 8): State<Color> {
+    val color = remember { Animatable(target) }
+    LaunchedEffect(target, fadeMs <= 0) {
+        if (fadeMs <= 0) color.snapTo(target)
+        else if (color.value != target) withContext(PacedFrames(stepMs)) { color.animateTo(target, tween(fadeMs)) }
+    }
+    return color.asState()
+}
+
+/** A frame every [stepMs] (or as often as Windows' timer allows), for animations with no window's screen to wait for. */
+private class PacedFrames(private val stepMs: Long) : MonotonicFrameClock {
+    override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R {
+        delay(stepMs)
+        return onFrame(System.nanoTime())
     }
 }
 

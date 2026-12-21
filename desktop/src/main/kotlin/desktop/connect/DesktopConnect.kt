@@ -170,7 +170,7 @@ class DesktopConnect(
             val me = System.getenv("COMPUTERNAME")?.takeIf { it.isNotBlank() }?.lowercase()?.replaceFirstChar { it.uppercase() } ?: name
             val together = DesktopTogether(
                 player, { me }, finder = { shared.acquire() }, output = output, delays = { settings.current.behavior.partyDelays },
-                searchSongs = { q -> ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } },
+                searchSongs = { q -> ytm.search(q, SearchFilter.SONGS, others = true).items.filterIsInstance<SongItem>().map { it.song } },
                 mayPlay = { com.prism.music.data.ExplicitFilter.plays(settings.current.behavior.explicitContent, it) },
                 partyClock = partyClock, songDetails = { ids -> runCatching { ytm.queue(ids) }.getOrNull() }, keptIn = dataDir,
             )

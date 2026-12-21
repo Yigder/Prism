@@ -475,6 +475,8 @@
     <string name="d_once_spotify">%1$s 使用 Spotify。也在这里登录 Spotify？</string>
     <string name="d_override_offline_mode_info">停止所有联网请求，仅使用这台电脑上已有的音乐、歌词和封面。家庭网络中的投屏、同步和一起听仍可正常使用。</string>
     <string name="d_live_view_info">当音乐在你为同步而配对的设备上播放时，这里的播放栏会显示那首歌。你可以在这里控制它，或点击“在这里播放”，在这台电脑上接着听。两台设备连接同一 Wi-Fi 且都打开 Prism 时才有效，两边都需开启此项。关闭时不会发送任何内容。</string>
+    <string name="d_pause_canvas_hidden">隐藏时暂停 Canvas</string>
+    <string name="d_pause_canvas_hidden_info">Prism 最小化或在托盘中时，不会查找或下载 Canvas。重新打开 Prism 后，可能需要几秒才会显示。</string>
     <string name="d_party_paste">粘贴派对链接</string>
     <string name="d_party_copied">链接已复制。粘贴到发给朋友的消息里吧。</string>
     <string name="d_party_waits">如果到时 Prism 正在运行，派对会自动开始。</string>

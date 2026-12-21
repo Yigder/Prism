@@ -8,6 +8,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 - **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over.
 - **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and in Prism for Windows. The page says who keeps up and who added which song, and each speaker or pair of headphones can have its own Bluetooth delay.
+- **Party guests without Prism:** friends on the same Wi-Fi scan a code, see what's playing and what's next in their browser, and suggest songs. You say yes or no, or let them in without asking. Off until you turn it on, for each session.
 - **Last.fm, Spotify and your settings on the computer:** after pairing, Prism offers once to connect the computer to Last.fm and Spotify too, and to copy your phone's other settings.
 - **A short set-up for new installs:** pick the language and a look, and bring your music. Every step can be skipped.
 - **Offline mode:** one switch that keeps Prism off the internet. Your downloads and the files on your phone play as always, and casting and sync at home keep working. Off by default.
@@ -60,6 +61,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Windows:** Prism follows the proxy set in Windows, so it works behind a VPN or company network that uses one (#867).
 - **Windows window:** maximizing leaves the taskbar in view, a maximized window can be dragged back down, and the corners are easier to grab (#875).
 - **Windows queue:** with Shuffle on, it shows the songs in the order they'll play.
+- **Windows, minimized or in the tray:** what nobody can see now stops: lyrics, moving backgrounds, visualizer, Canvas and video. It is all in the right place when you open the window again. Canvas is still found for each song, so it is ready when you come back; "Pause Canvas while hidden", in Player > Canvas, stops that too.
 - **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
 
 ## 1.9.0

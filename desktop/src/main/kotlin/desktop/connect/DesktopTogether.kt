@@ -296,7 +296,8 @@ class DesktopTogether(
             override fun queued(songId: String) = this@Hosted.queued(songId)
             override suspend fun add(by: String, song: Song): PartyWeb.Added = synchronized(adding) {
                 when {
-                    !holds(this@Hosted) || !mayPlay(song) -> PartyWeb.Added.NO
+                    // (The page switched off while this was on its way: too late.)
+                    !holds(this@Hosted) || web == null || !mayPlay(song) -> PartyWeb.Added.NO
                     this@Hosted.queued(song.id) -> PartyWeb.Added.THERE
                     else -> { add(by, song, next = false); PartyWeb.Added.YES }
                 }
