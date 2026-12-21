@@ -74,7 +74,7 @@ class SleepTimerPlayerTest {
 
     @Test fun turningTheTimerOffMidFadeBringsTheSoundBack() {
         prefs = PlayerPrefs(sleepFadeSeconds = 4)
-        // (Long: the stand-in output plays four times as fast, and a song of 30 seconds was over before the check on a busy computer.)
+        // (Long: the stand-in output plays four times as fast, and a song of 20 seconds is over before the last check.)
         val p = player(mapOf("a" to tone("a", 120.0)))
         p.playQueue(listOf(song("a", 120)))
         await("playing") { p.state.value.playing && p.positionNow() > 200 }
