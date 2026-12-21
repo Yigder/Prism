@@ -16,7 +16,7 @@ import java.io.File
  * JSON file in the app's data folder (`queue.json`), written debounced on changes and flushed on close, so quitting
  * and opening Prism again brings the queue back paused where it left off.
  *
- * A radio's queue is kept as the plain list of its songs. A Listen Together guest's queue ([isGuest]) and a live
+ * A radio's queue is kept as the plain list of its songs. A Listen Together guest's queue or a party by link's ([isGuest]) and a live
  * station (`song.isLive`) aren't saved: the listener's own queue from before them stays in the file.
  */
 class QueueStore(

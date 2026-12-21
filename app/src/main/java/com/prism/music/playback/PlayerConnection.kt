@@ -1133,17 +1133,64 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         partyStopped = false
         ++playToken
         stopFill()
-        c.queue.source.value = QueueSource(QueueKind.OTHER, title)
+        val source = QueueSource(QueueKind.OTHER, title)
+        c.queue.source.value = source
         c.queue.autoplayContinuation = null
         c.queue.autoplayStart.value = -1
         c.queue.userQueued.value = emptySet()
         ensureStarted()
         withPlayer { p ->
+            // (A service that only came up now has put the saved queue's back.)
+            c.queue.source.value = source
             p.shuffleModeEnabled = false
             p.repeatMode = Player.REPEAT_MODE_OFF
             p.setMediaItems(songs.map { it.toMediaItem() }, index.coerceIn(0, songs.lastIndex), positionMs?.coerceAtLeast(0) ?: androidx.media3.common.C.TIME_UNSET)
             p.prepare()
             p.playWhenReady = playing
+        }
+    }
+
+    /** A navigation voice has the music paused for a moment. */
+    val heldForVoice: Boolean get() = service?.heldForVoice == true
+
+    /** The queue there is, saved now: a party by link's songs are about to take its place. (With no player yet, the saved one is it.) */
+    fun saveLineUp() {
+        val s = service
+        if (s != null) s.saveQueue(now = true)
+        else player?.let { p -> runCatching { writeAtomically(java.io.File(context.filesDir, "queue.json"), queueTextOf(p, c.queue)()) } }
+    }
+
+    /**
+     * Puts the saved queue ([text], [saveLineUp]) back where it was, paused (a party by link that has ended or was left); null:
+     * there was none. [source]: what it was started from, when that is still known.
+     */
+    fun bringBack(text: String?, source: QueueSource?) {
+        val q = text?.let { runCatching { com.prism.music.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), it) }.getOrNull() } ?: SavedQueue(emptyList(), 0, 0, "")
+        val token = ++playToken
+        stopFill()
+        withPlayer { p ->
+            // (Something else was asked for before the player was there.)
+            if (token != playToken) return@withPlayer
+            partyStopped = false
+            c.queue.source.value = source ?: QueueSource(QueueKind.OTHER, q.title)
+            c.queue.autoplayContinuation = null
+            p.playWhenReady = false
+            if (q.songs.isEmpty()) {
+                p.stop()
+                p.clearMediaItems()
+                p.shuffleModeEnabled = q.shuffle
+                p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
+                return@withPlayer
+            }
+            p.setMediaItems(queueItems(q.songs, q.marked.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
+            if (shuffled) p.setShuffleOrder(HistoryShuffleOrder(q.shuffleOrder.toIntArray()) { p.currentMediaItemIndex })
+            p.shuffleModeEnabled = shuffled
+            p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
+            c.queue.autoplayStart.value = q.autoplayStart.takeIf { it in 0..q.songs.size } ?: -1
+            c.queue.userQueued.value = q.queued.toSet()
+            c.queue.smartPicks.value = q.smartPicks.toSet()
+            p.prepare()
         }
     }
 

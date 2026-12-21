@@ -76,6 +76,7 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/playback/together/Party.kt",
             "com/prism/music/playback/together/PartyRoom.kt",
             "com/prism/music/playback/together/PartyVisit.kt",
+            "com/prism/music/playback/together/PartyByLink.kt",
             "com/prism/music/playback/together/PartyWords.kt",
             // The party's page for guests without Prism (1.9.1), served on the home network card as the web remote is.
             "com/prism/music/playback/together/PartyWeb.kt",

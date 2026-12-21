@@ -8,17 +8,22 @@ import com.prism.music.data.model.Song
 import com.prism.music.playback.together.ClockSync
 import com.prism.music.playback.together.Link
 import com.prism.music.playback.together.Msg
+import com.prism.music.playback.together.PartyByLink
 import com.prism.music.playback.together.PartyDoor
 import com.prism.music.playback.together.PartyFollowing
 import com.prism.music.playback.together.PartyGuest
 import com.prism.music.playback.together.PartyHosting
+import com.prism.music.playback.together.PartyLink
 import com.prism.music.playback.together.PartyNote
 import com.prism.music.playback.together.PartyOlder
+import com.prism.music.playback.together.PartyPlan
 import com.prism.music.playback.together.PartyRoom
 import com.prism.music.playback.together.PartyStep
 import com.prism.music.playback.together.PartyVisit
 import com.prism.music.playback.together.PartyWeb
 import com.prism.music.playback.together.PartyWebView
+import com.prism.music.playback.together.PartyWhere
+import com.prism.music.playback.together.PlanPace
 import com.prism.music.tr
 import desktop.player.PlayerController
 import java.io.Closeable
@@ -44,6 +49,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.first
 
 /** Where this computer is in a Listen Together session (the phone's TogetherState). */
 sealed interface TogetherState {
@@ -70,6 +77,12 @@ sealed interface TogetherState {
         val step: PartyStep = PartyStep.CATCHING_UP, val note: PartyNote = PartyNote.NONE,
         val people: List<Msg.Person> = emptyList(), val you: Int = 0, val older: Boolean = false,
     ) : TogetherState
+
+    /**
+     * At a party by link (1.9.1, #423): no host and nobody to see, only [plan] and the clock. [songs] is what it plays, song
+     * [index] now; [along]: the music here is the party's (not while it waits for the start, or the listener has left it).
+     */
+    data class ByLink(val plan: PartyPlan, val pace: PlanPace, val index: Int, val songs: List<Song>, val along: Boolean) : TogetherState
 }
 
 /** A session found on the home network. */
@@ -107,6 +120,12 @@ class DesktopTogether(
     /** Whether the explicit filter lets a song play. */
     private val mayPlay: (Song) -> Boolean = { true },
     private val webPort: Int = PartyWeb.PORT,
+    /** The time parties by link go by, and a clock nobody sets, in ns. */
+    private val partyClock: () -> Long = System::currentTimeMillis,
+    /** What YouTube says of these songs, those it knows; null when it didn't answer. */
+    private val songDetails: suspend (List<String>) -> List<Song>? = { null },
+    /** Where the party by link this computer is at outlasts Prism being closed; null: it doesn't. */
+    keptIn: java.io.File? = null,
 ) : Closeable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     /** Following the host happens here, one step at a time. */
@@ -118,6 +137,8 @@ class DesktopTogether(
     private val _events = MutableSharedFlow<String>(extraBufferCapacity = 8)
     /** One-off news ("Sam joined", "Alex added Espresso"). */
     val events = _events.asSharedFlow()
+    /** Said where the sessions' news is. */
+    fun say(text: String) { _events.tryEmit(text) }
 
     private val nowNs: () -> Long = System::nanoTime
     private fun now(): Long = nowNs() / 1_000_000
@@ -131,7 +152,8 @@ class DesktopTogether(
         when (val s = synchronized(guard) { session }) {
             is Hosted -> s.room.party.outputChanged()
             is Visiting -> s.visit.outputChanged()
-            null -> {}
+            // (To a second or two is near enough there.)
+            is Linked, null -> {}
         }
     }
 
@@ -147,6 +169,7 @@ class DesktopTogether(
         val a = when {
             state is TogetherState.Hosting -> Along.LEADING
             state is TogetherState.Guest && state.listenHere && state.inSync -> Along.FOLLOWING
+            state is TogetherState.ByLink && state.along -> Along.FOLLOWING
             else -> Along.NO
         }
         if (a == along) return
@@ -159,7 +182,7 @@ class DesktopTogether(
     // ------------------------------------------------------------ Hosting
 
     /**
-     * The one session there is: [Hosted] here, or [Visiting] someone's; null: none. Whoever wants one takes this place first,
+     * The one session there is: [Hosted] here, [Visiting] someone's, or [Linked] (a party by link); null: none. Whoever wants one takes this place first,
      * under [guard], and everything a session does later asks whether the place is still its own. So what is still under way
      * when a session ends (a connection being made, a guest coming in) can't bring it back, or touch the one after it.
      */
@@ -454,6 +477,8 @@ class DesktopTogether(
         when (s) {
             is Hosted -> s.close(wait)
             is Visiting -> s.visit.leave(wait)
+            // (Prism is closing: the party is kept, and the listener's queue is the saved one.)
+            is Linked -> { s.party.leave(); if (!wait) s.end() }
             null -> {}
         }
     }
@@ -463,6 +488,96 @@ class DesktopTogether(
         leave(wait = true)
         player.setParty(false)
         scope.cancel()
+    }
+
+    // ------------------------------------------------------------ A party by link
+
+    /** Songs a link is being made of ("Party by link"); null: none is. */
+    val making = MutableStateFlow<List<Song>?>(null)
+    /** A party link that was pasted or opened, to be answered (its plan is null when it can't be read). */
+    val opened = MutableStateFlow<PartyLink.Found?>(null)
+
+    /** [text] was pasted, or handed to Prism: the party in it is asked about (anything else, as one that can't be read). */
+    fun open(text: String) { opened.value = PartyLink.findIn(text, partyNow()) ?: PartyLink.Found(null) }
+
+    /** The time parties go by. */
+    fun partyNow(): Long = partyClock()
+    private val kept = keptIn?.let { PartyByLink.Kept(it) }
+
+    /**
+     * The newest [desktop.player.PlayerState.queueKey] that is a party's songs, not the listener's own queue; 0: none is. The
+     * listener's stays the saved one meanwhile (desktop.player.QueueStore), so it is back after a restart too.
+     */
+    @Volatile private var partyKey = 0L
+    val holdsQueue: Boolean get() = partyKey > 0 && player.state.value.queueKey <= partyKey
+
+    /** The last party by link giving the queue back: a new one waits for that. */
+    @Volatile private var ending: Job? = null
+
+    private inner class Linked(plan: PartyPlan, left: Boolean) : Session, PartyByLink.Side {
+        val party = PartyByLink(plan, scope, steer, ::partyNow, nowNs, playerHere, leads, songDetails, left, this)
+        /** What the listener had on before the party's songs came. */
+        private var own: desktop.player.ResumeInfo? = null
+
+        override fun changed(v: PartyByLink.View) = synchronized(guard) {
+            if (session === this) show(TogetherState.ByLink(v.plan, v.pace, v.index, v.songs, v.along))
+        }
+        override fun loading() {
+            // (Loaded again after a stall: the queue is the party's already.)
+            if (!holdsQueue) own = player.keep()
+            partyKey = maxOf(partyKey, player.state.value.queueKey) + 1
+        }
+        override val holds get() = holdsQueue
+        override fun over() { if (release(this)) { end(); _events.tryEmit(tr(R.string.party_link_over)) } }
+
+        /** Its place is given up: the listener's own queue comes back, paused, unless they have put on something else since. */
+        fun end() {
+            kept?.clear()
+            // (In its turn: what the party was still doing is done, or never is.)
+            ending = scope.launch(steer) {
+                if (!holdsQueue) return@launch
+                val was = partyKey
+                player.putBack(own, was)
+                // (Carried out on the player's own thread: a party joined next keeps what is there then.)
+                withTimeoutOrNull(10_000) { player.state.first { it.queueKey > was } }
+            }
+        }
+    }
+
+    /**
+     * Joins the party [plan]: it plays where the clock says, or waits for its start. Whatever session there was is left (who
+     * asks says so first).
+     */
+    fun joinByLink(plan: PartyPlan) {
+        leave()
+        val l = Linked(plan, left = false)
+        if (!take(l, TogetherState.ByLink(plan, PlanPace.WAITING, 0, emptyList(), along = false))) return
+        kept?.keep(plan)
+        scope.launch { ending?.join(); if (holds(l)) l.party.start() }
+    }
+
+    private val linked: PartyByLink? get() = synchronized(guard) { session as? Linked }?.party
+
+    /** At a party by link: back to where everyone is. */
+    fun catchUp() { linked?.catchUp() }
+    /** Its page is open. */
+    fun lookAtParty() { linked?.touch() }
+
+    /** A party that is over: its songs, from the first. */
+    fun playSongsOf(plan: PartyPlan) {
+        scope.launch {
+            player.playQueue(PartyByLink.named(plan, runCatching { songDetails(plan.songs.map { it.id }.distinct()) }.getOrNull().orEmpty()), 0)
+        }
+    }
+
+    /** Prism was closed at a party and is open again: its wait goes on; one that is under way waits for a click. */
+    fun resumeParty() {
+        val now = partyNow()
+        val plan = kept?.party(now) ?: return
+        val where = plan.where(now)
+        if (where == PartyWhere.Over) { kept.clear(); return }
+        val l = Linked(plan, left = where !is PartyWhere.Waiting)
+        if (take(l, TogetherState.ByLink(plan, if (where is PartyWhere.On) PlanPace.LEFT else PlanPace.WAITING, 0, emptyList(), along = false))) l.party.start()
     }
 
     // ------------------------------------------------------------ Following a host on Prism 1.9.0 or older (version 1)

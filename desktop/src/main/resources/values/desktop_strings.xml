@@ -491,4 +491,8 @@
     <string name="d_live_view_info">While music plays on a device you paired for sync, the player bar here shows that song. You can control it from here, or click Play here to go on listening on this computer. It works while both devices are on the same Wi-Fi with Prism open, and this has to be on in both. Nothing is sent while it\'s off.</string>
     <string name="d_pause_canvas_hidden">Pause Canvas while hidden</string>
     <string name="d_pause_canvas_hidden_info">While Prism is minimized or in the tray, no Canvas is looked up or downloaded. It can take a few seconds to show when you open Prism again.</string>
+    <!-- A party by link (#423) -->
+    <string name="d_party_paste">Paste a party link</string>
+    <string name="d_party_copied">Link copied. Paste it in a message to your friends.</string>
+    <string name="d_party_waits">It starts by itself if Prism is running then.</string>
 </resources>

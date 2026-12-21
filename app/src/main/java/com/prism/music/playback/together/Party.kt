@@ -31,6 +31,8 @@ interface PartyPlayer {
     val live: Boolean
     /** It plays as a session does (its own speed, no blends): nothing is asked of a guest's player before. */
     val ready: Boolean
+    /** The system has the music paused for a moment (a navigation voice), and it plays on by itself: no pause of the listener's. */
+    val held: Boolean get() = false
     fun speed(x: Double)
     /** Guest: play [songs] from the first on, as the host does; with no [positionMs] (a live station) from now. */
     fun load(songs: List<Song>, positionMs: Double?, play: Boolean)

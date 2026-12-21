@@ -477,4 +477,7 @@
     <string name="d_live_view_info">Saat musik diputar di perangkat yang kamu sambungkan untuk sinkronisasi, bilah pemutar di sini menampilkan lagu itu. Kamu bisa mengontrolnya dari sini, atau klik Putar di sini untuk lanjut mendengarkan di komputer ini. Ini berfungsi selama kedua perangkat ada di Wi-Fi yang sama dengan Prism terbuka, dan harus aktif di keduanya. Tidak ada yang dikirim selama nonaktif.</string>
     <string name="d_pause_canvas_hidden">Jeda Canvas saat tersembunyi</string>
     <string name="d_pause_canvas_hidden_info">Selama Prism diminimalkan atau berada di tray, tidak ada Canvas yang dicari atau diunduh. Saat Prism dibuka lagi, Canvas mungkin perlu beberapa detik untuk muncul.</string>
+    <string name="d_party_paste">Tempel tautan pesta</string>
+    <string name="d_party_copied">Tautan disalin. Tempelkan di pesan untuk teman-teman Anda.</string>
+    <string name="d_party_waits">Pesta mulai sendiri jika saat itu Prism berjalan.</string>
 </resources>

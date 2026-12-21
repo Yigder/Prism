@@ -322,6 +322,12 @@ open class MainActivity : ComponentActivity() {
 
     /** A music.youtube.com link opened in Prism, or a YouTube / YouTube Music link shared to it. */
     private fun linkIn(intent: Intent?): Uri? {
+        // A party by link (1.9.1, #423), opened or shared to Prism: it is shown first, and nothing plays without a tap.
+        val partyText = if (intent?.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else intent?.dataString
+        com.prism.music.playback.together.PartyLink.findIn(partyText, container.together.partyNow())?.let {
+            container.together.opened.value = it
+            return Uri.parse("prism://party")
+        }
         // A friend's Blend code, shared to Prism from a chat: Blend asks whether to make it.
         val blendCode = if (intent?.action == Intent.ACTION_SEND) com.prism.music.data.blend.BlendCode.findIn(intent.getStringExtra(Intent.EXTRA_TEXT)) else null
         if (blendCode != null) {
@@ -574,7 +580,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
         val together by c.together.state.collectAsState()
-        val inSession = together is com.prism.music.playback.together.TogetherState.Hosting || together is com.prism.music.playback.together.TogetherState.Guest
+        val inSession = together is com.prism.music.playback.together.TogetherState.Hosting || together is com.prism.music.playback.together.TogetherState.Guest ||
+            together is com.prism.music.playback.together.TogetherState.ByLink
         // Wide windows (tablets, foldables, a phone on its side) put the tabs in a rail down the start edge.
         val window = com.prism.music.ui.theme.LocalWindowLayout.current
         // #264 (1.8.0): on a tablet the listener picks bottom or side; phones (compact) always have the tabs at the bottom.
@@ -633,6 +640,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
             c.handoff.events.collect { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
         }
         com.prism.music.ui.components.HandoffDialogs()
+        // A party by link: the sheets that make one and answer one, and the one Prism was at when it was closed.
+        LaunchedEffect(Unit) { c.together.resumeParty() }
+        com.prism.music.ui.screens.PartyLinkSheets { navigator.go(Routes.TOGETHER) }
         // Desk mode (#265, 1.8.0, off unless switched on): the ambient screen while charging and playing.
         com.prism.music.ui.tv.AmbientHost(onTv = false)
         LaunchedEffect(Unit) {
@@ -1112,6 +1122,13 @@ private fun TogetherPill(state: com.prism.music.playback.together.TogetherState,
                 !state.inSync -> tr(R.string.out_of_step_2)
                 else -> ""
             }
+        // (Its Catch up and Leave are a tap away, on the page it opens.)
+        is com.prism.music.playback.together.TogetherState.ByLink ->
+            PrismIcons.Groups to tr(R.string.party_link_title) + " · " + when (state.pace) {
+                com.prism.music.playback.together.PlanPace.WAITING -> tr(R.string.party_link_starts_at, com.prism.music.ui.screens.partyStart(state.plan.startMs))
+                com.prism.music.playback.together.PlanPace.LEFT, com.prism.music.playback.together.PlanPace.BEHIND -> tr(R.string.party_link_catch_up)
+                else -> tr(R.string.party_link_song_of, state.index + 1, state.plan.songs.size)
+            }
         else -> return
     }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -1468,6 +1485,8 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)
         // Bring your history's matching notification (1.8.1).
         uri.scheme == "prism" && uri.host == "bring" -> nav.go(Routes.BRING_HISTORY)
+        // A party link ([Together.opened]) shows over whatever is open.
+        uri.scheme == "prism" && uri.host == "party" -> {}
         // A Spotify playlist link shared to Prism.
         uri.scheme == "prism" && uri.host == "import" -> nav.go(Routes.IMPORT)
         // A Look shared to Prism: Appearance → Looks, which shows it first.

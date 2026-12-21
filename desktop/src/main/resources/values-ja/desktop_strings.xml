@@ -477,4 +477,7 @@
     <string name="d_live_view_info">同期用にペアリングしたデバイスで音楽を再生している間、このパソコンのプレーヤーバーにその曲が表示されます。ここから操作したり、「ここで再生」をクリックしてこのパソコンで続きを聴いたりできます。両方のデバイスが同じ Wi-Fi にあり、Prism を開いているときに使えます。両方でオンにしてください。オフの間は何も送信されません。</string>
     <string name="d_pause_canvas_hidden">非表示中は Canvas を一時停止</string>
     <string name="d_pause_canvas_hidden_info">Prism が最小化中またはトレイにある間は、Canvas を探したりダウンロードしたりしません。Prism をもう一度開いたとき、表示まで数秒かかることがあります。</string>
+    <string name="d_party_paste">パーティーのリンクを貼り付け</string>
+    <string name="d_party_copied">リンクをコピーしました。友だちへのメッセージに貼り付けてください。</string>
+    <string name="d_party_waits">そのとき Prism が起動していれば、自動で始まります。</string>
 </resources>

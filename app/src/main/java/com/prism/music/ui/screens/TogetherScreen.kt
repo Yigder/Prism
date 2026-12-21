@@ -80,14 +80,15 @@ import kotlinx.coroutines.launch
 fun TogetherScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val state by c.together.state.collectAsState()
-    SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = tr(R.string.with_friends_on_the_same_wi)) {
+    SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = if (state is TogetherState.ByLink) null else tr(R.string.with_friends_on_the_same_wi)) {
         when (val s = state) {
             TogetherState.Idle -> item("idle") { Idle() }
             is TogetherState.Joining -> item("joining") { Joining(s.hostName) }
             is TogetherState.Hosting -> item("hosting") { Hosting(s) }
             is TogetherState.Guest -> item("guest") { GuestView(s) }
+            is TogetherState.ByLink -> item("link") { ByLinkView(s, { song, caption -> NowPlayingCard(song, caption) }) { UpNext(it, emptyMap()) } }
         }
-        item("how") { HowItWorks() }
+        item("how") { if (state is TogetherState.ByLink) Group(tr(R.string.how_it_works)) { Note(tr(R.string.party_link_info)) } else HowItWorks() }
     }
 }
 
@@ -110,6 +111,17 @@ private fun Idle() {
             tr(R.string.friends_on_this_wi_fi_join),
             tr(R.string.start), onClick = { c.together.host() },
         )
+        // Friends somewhere else: no session, a link with the songs and the time.
+        Group(tr(R.string.party_link_far)) {
+            Item(
+                tr(R.string.party_link_title), tr(R.string.party_link_about), info = tr(R.string.party_link_info), icon = PrismIcons.Link,
+                onClick = {
+                    val queue = c.player.queue.value
+                    val current = queue.getOrNull(c.player.currentIndex.value)?.song ?: c.player.currentSong.value
+                    c.together.making.value = listOfNotNull(current) + c.player.upNext.value.mapNotNull { queue.getOrNull(it)?.song }
+                },
+            )
+        }
         Group(tr(R.string.sessions_nearby)) {
             if (nearby.isEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 com.prism.music.ui.components.PrismSpinner(Modifier.size(18.dp), stroke = 2.dp)
