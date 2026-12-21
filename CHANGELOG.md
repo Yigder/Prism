@@ -23,6 +23,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Immersive artwork** can stretch the cover to fill the screen (#862).
 - **History:** "Remove all plays of this song" in a song's menu, with Undo (#882), and Shuffle takes your whole history or search, not only the part on screen (#678).
 - **Android Auto:** long lists have a "Jump to the end" row.
+- A new community Look, Bruma, by jesusmabas (#857).
 
 ### Fixes
 
