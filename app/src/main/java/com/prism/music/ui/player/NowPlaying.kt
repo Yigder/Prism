@@ -1518,7 +1518,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             lyricsState, isPlaying && !covered, lyricsControlsOpen,
                             onRevealControls = { lyricsControlsOpen = true },
                             onHideControls = { if (!controlsStay) lyricsControlsOpen = false },
-                            modifier = Modifier.fillMaxSize().padding(top = HEADER_HEIGHT).graphicsLayer { alpha = panelFade },
+                            modifier = Modifier.fillMaxSize().padding(top = HEADER_HEIGHT).graphicsLayer { alpha = panelFade; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha },
                             onChangeSource = { showProviders = true },
                         )
                     }

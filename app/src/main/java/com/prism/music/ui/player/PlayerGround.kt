@@ -34,11 +34,11 @@ internal fun PlayerGround(
     when (bg) {
         PlayerBackground.MESH -> {
             if (fullBlur < 1f) ArtworkMeshBackdrop(
-                mesh, Modifier.graphicsLayer { alpha = 1f - fullBlur }, seam = seam,
+                mesh, seam = seam, alpha = { 1f - fullBlur },
                 // Held still under a sheet, like everything else that moves here: where it is, not back at rest (#547).
                 speed = settings.meshSpeed, held = covered, intensity = settings.meshIntensity, blur = settings.player.blur,
             )
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
+            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
         }
         // "Show background" lifts the darkening: about as before at its default, down to a light veil at full.
         PlayerBackground.BLUR -> {
@@ -49,7 +49,7 @@ internal fun PlayerGround(
         PlayerBackground.APPEARANCE -> {
             AppearanceBackdrop(settings.player.backdropShow.coerceAtLeast(0f))
             backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
+            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
         }
         PlayerBackground.THEME -> ThemeBackdrop()
         PlayerBackground.BLACK -> Box(Modifier.fillMaxSize().background(Color.Black))
@@ -57,7 +57,7 @@ internal fun PlayerGround(
         // mesh does. A wide player keeps the mesh (its two panes are drawn for a dark ground).
         PlayerBackground.WHITE -> if (wide) ArtworkMeshBackdrop(mesh, speed = 0f, intensity = settings.meshIntensity, blur = settings.player.blur) else {
             Box(Modifier.fillMaxSize().background(PlayerWhiteBackdrop))
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, Modifier.graphicsLayer { alpha = fullBlur })
+            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
         }
         // #232 ("not blurry at all"): the lyrics and the queue stay on the gradient, a little darker under their lines.
         PlayerBackground.GRADIENT -> {

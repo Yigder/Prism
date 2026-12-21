@@ -253,6 +253,8 @@ fun CanvasPlayer(
             val tv = TextureView(ctx).apply {
                 layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 isOpaque = false
+                // One picture, nothing over itself: faded as it's drawn, not through a full-screen copy of it (1.9.1).
+                forceHasOverlappingRendering(false)
                 this.alpha = 0f
                 player.setVideoTextureView(this)
                 val delegate = surfaceTextureListener

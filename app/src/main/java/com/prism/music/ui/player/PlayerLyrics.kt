@@ -83,8 +83,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -115,6 +113,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prism.music.data.lyrics.LyricLine
@@ -1402,6 +1401,34 @@ internal fun displayedLyricLines(
 }
 
 /**
+ * The focus blur's radius to draw with, on its way to [to] (both in pixels): half pixels until it is there. A change too
+ * small to see isn't worth blurring the words again for: each blur is several off-screen pictures.
+ */
+internal fun focusBlurStep(now: Float, to: Float): Float = if (now == to) to else kotlin.math.round(now * 2) / 2
+
+/**
+ * A line out of focus: [now] is its blur, on its way to [to], and [alpha] its strength, all drawn from one blurred picture that is
+ * made again only when the blur changes by a visible step (1.9.1). Two things made every line on the page blur again with
+ * every frame of a line change, 50 to 80 MB for a moment on a Galaxy A16: its strength was in the words' color, and Android
+ * blurs again when the part of the page a line can be seen in moves, as it does while the page scrolls. The line is
+ * held in a frame of its own instead, as far out as the strongest blur on the page ([most]) reaches, or its own while that is
+ * still stronger (the setting just turned down).
+ */
+internal fun Modifier.focusBlur(now: () -> Dp, to: Dp, most: Dp, alpha: () -> Float): Modifier = this
+    .drawWithContent {
+        if (now() <= 0.dp) drawContent() else {
+            val reach = kotlin.math.ceil(3 * blurSigma(maxOf(most, now()).toPx())) + 2f
+            clipRect(-reach, -reach, size.width + reach, size.height + reach) { this@drawWithContent.drawContent() }
+        }
+    }
+    .graphicsLayer {
+        val px = focusBlurStep(now().toPx(), to.toPx())
+        // As Modifier.blur is made, unbounded.
+        renderEffect = if (px > 0f) androidx.compose.ui.graphics.BlurEffect(px, px, androidx.compose.ui.graphics.TileMode.Decal) else null
+        this.alpha = alpha()
+    }
+
+/**
  * Drawn off-screen (for a fade at its edges), on a picture that stays [tall] px high however the height it is shown at
  * changes: [draw] is told that one. As the controls fold away the lyrics grow frame by frame, and Android made a new picture
  * for every size and held on to the old ones: some 140 MB for a few seconds each time the lyrics were opened (1.9.1).
@@ -1610,12 +1637,19 @@ fun LyricsPanel(
             val step = distance.coerceAtMost(FALLOFF_ALPHA.lastIndex)
             // "Lines ahead": lines further on than that wait out of sight until they're near (not while browsing).
             val hidden = synced && !browsing && active >= 0 && look.ahead < Int.MAX_VALUE && index > active + look.ahead
-            val blur by animateDpAsState(
-                if (!synced || !canBlur || browsing || isActive) 0.dp else FALLOFF_BLUR[step] * look.blur, tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING), label = "blur",
+            val blurTo = if (!synced || !canBlur || browsing || isActive) 0.dp else FALLOFF_BLUR[step] * look.blur
+            val blurNow = animateDpAsState(
+                blurTo, tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING), label = "blur",
             )
-            val alpha by animateFloatAsState(
+            val alphaNow = animateFloatAsState(
                 when { !synced -> 0.95f; isActive -> 1f; hidden -> 0f; browsing -> 0.8f; else -> FALLOFF_ALPHA[step] }, tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING), label = "alpha",
             )
+            // Out of focus, its strength is the blurred picture's ([focusBlur]), and its words don't change with it. (Not with
+            // something in it that keeps its own strength: a picked line's light, the card's dark extras. Nor a line waiting
+            // out of sight, which TalkBack would no longer find.)
+            val softens = synced && !isActive && !hidden && !onCard && index !in picked
+            val blurred by remember(softens) { androidx.compose.runtime.derivedStateOf { softens && blurNow.value > 0.dp } }
+            val alpha = if (blurred && !line.isGap) 1f else alphaNow.value
             if (line.isGap) {
                 GapDots(
                     line, lines.getOrNull(index + 1)?.timeMs ?: line.endMs, clock, isActive, alpha,
@@ -1662,7 +1696,7 @@ fun LyricsPanel(
                             when { centred && !line.alignEnd -> 0.5f; line.alignEnd != rtl -> 1f; else -> 0f }, 0.5f,
                         )
                     }
-                    .blur(blur, BlurredEdgeTreatment.Unbounded)
+                    .focusBlur({ blurNow.value }, blurTo, most = FALLOFF_BLUR.last() * look.blur) { if (blurred) alphaNow.value else 1f }
                     // The line being sung reads as selected (TalkBack, and the tests: #308).
                     .semantics { selected = isActive }
                     .then(
@@ -1690,7 +1724,7 @@ fun LyricsPanel(
                     if (!displayed.showsTranslationOnly) translated?.let { t ->
                         Text(
                             t, style = look.extraStyle(style, 0.52f, 0.56f),
-                            color = (if (onCard) Color.Black else look.extraColor).copy(alpha = if (onCard) 0.7f else extraAlpha.coerceAtMost(0.75f)),
+                            color = (if (onCard) Color.Black else look.extraColor).copy(alpha = if (onCard) 0.7f else extraAlpha.coerceAtMost(if (blurred) 1f else 0.75f)),
                             modifier = Modifier.fillMaxWidth().padding(top = if (padTop) 4.dp else 0.dp, bottom = if (padTop) 0.dp else 4.dp),
                         )
                     }
