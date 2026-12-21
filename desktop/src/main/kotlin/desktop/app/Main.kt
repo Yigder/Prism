@@ -362,7 +362,7 @@ fun main(args: Array<String>) {
                 onDispose { attached.close() }
             }
             val recognize = remember(player) {
-                desktop.sing.SingSetup.recognize(net.http, ytm, { database?.db?.recognitions() }, player, appScope) { desktop.services.DesktopServices.browse(it) }
+                desktop.sing.SingSetup.recognize(net.http, ytm, { database?.recognitions }, player, appScope) { desktop.services.DesktopServices.browse(it) }
             }
             LaunchedEffect(recognize) { kotlinx.coroutines.delay(10_000); runCatching { recognize.recognizer.lookUpPending() } }
             LaunchedEffect(player, podcasts) {
