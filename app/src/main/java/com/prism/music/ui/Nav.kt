@@ -219,6 +219,17 @@ class LoaderViewModel : ViewModel() {
 
 class Loaded<T>(val state: Load<T>, val refreshing: Boolean, val reload: (silent: Boolean) -> Unit)
 
+/**
+ * A page that didn't load loads again by itself when the phone is back online ([online] turns true), as Home does (1.9.1:
+ * an album link opened offline kept saying "You're offline" after Wi-Fi came back, until Try again was tapped).
+ */
+@Composable
+fun Loaded<*>?.reloadWhenBackOnline(online: Boolean) {
+    val failed = this?.state is Load.Err
+    val reload = this?.reload
+    LaunchedEffect(online) { if (online && failed) reload?.invoke(false) }
+}
+
 /** Loads data once per back-stack entry (survives recomposition and tab switches). */
 @Suppress("UNCHECKED_CAST")
 @Composable

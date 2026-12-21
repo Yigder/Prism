@@ -135,6 +135,7 @@ import com.prism.music.ui.components.frostFill
 import com.prism.music.ui.components.rememberArtPalette
 import com.prism.music.ui.components.rememberFrost
 import com.prism.music.ui.rememberLoad
+import com.prism.music.ui.reloadWhenBackOnline
 import com.prism.music.ui.theme.GlassSurface
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
@@ -282,6 +283,8 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
         else -> remote!!.state
     }
 
+    val onlineNow by c.network.online.collectAsState()
+    remote.reloadWhenBackOnline(onlineNow)
     when (page) {
         Load.Loading -> Box(Modifier.fillMaxSize().statusBarsPadding()) { LoadingState(Modifier.align(Alignment.Center)) }
         is Load.Err -> Box(Modifier.fillMaxSize().statusBarsPadding()) { ErrorState(page.message, Modifier.align(Alignment.Center)) { remote?.reload(false) } }
