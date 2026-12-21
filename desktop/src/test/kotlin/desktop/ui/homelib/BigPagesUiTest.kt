@@ -110,5 +110,8 @@ class BigPagesUiTest {
         rule.onNodeWithTag("library_tab_history").performClick(); rule.waitForIdle()
         onlyWhatShows("library_history_")
         rule.onNodeWithTag("library_history_0").assertIsDisplayed()
+        // And back: where it was.
+        rule.onNodeWithTag("library_tab_albums").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("library_albums_item_alb2001").assertIsDisplayed()
     }
 }

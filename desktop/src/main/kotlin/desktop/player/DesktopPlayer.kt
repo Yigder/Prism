@@ -1784,6 +1784,8 @@ class DesktopPlayer(
         val buffering = playWhenReady && !ended && failing == null && (currentTrack == null || engine.position()?.first != currentKey ||
             deck.readyFrames == 0 && (recovering || !deck.drained))
         val blendNow = engine.blendNow
+        // (Before the state: whoever waits for the queue to be there, a party about to keep it, reads this next.)
+        resumeInfo = ResumeInfo(queue.songs(), queue.index, positionMs, queue.shuffle, queue.playOrder(), repeatAfter ?: queue.repeat, engine.volume)
         _state.value = PlayerState(
             queue = queue.songs(),
             index = queue.index,
@@ -1814,7 +1816,6 @@ class DesktopPlayer(
             djOn = djOn,
             djProgress = djProgress(),
         )
-        resumeInfo = ResumeInfo(queue.songs(), queue.index, positionMs, queue.shuffle, queue.playOrder(), repeatAfter ?: queue.repeat, engine.volume)
         if (placing > 0) { placed += placing; placing = 0 }
     }
 

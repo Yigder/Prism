@@ -278,6 +278,7 @@ fun LibraryScreen(
                     val shown = if (!songActions.enabled) data.likedSongs else data.likedSongs.filter { it.id in likedIds || it.id !in seenLiked }
                     mergeLikedVideos(shown, settings.mergeLikedVideos)
                 }
+                val places = LibraryTab.entries.associateWith { key(it) { rememberLazyListState() } }
                 val empty = when (selectedTab) {
                     LibraryTab.PLAYLISTS -> data.isEmpty && spotifyItems.isEmpty() && !(isLoggedIn && hasUploads) && smartLists.isEmpty()
                     LibraryTab.SONGS -> likedSongs.isEmpty()
@@ -303,7 +304,7 @@ fun LibraryScreen(
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                         val across = rememberAcross(maxWidth.value)
                         // Only what's on screen is made, covers included: a library can hold thousands. Each tab keeps its own place.
-                        LazyColumn(Modifier.fillMaxSize().testTag("library_${selectedTab.name.lowercase()}"), key(selectedTab) { rememberLazyListState() }) {
+                        LazyColumn(Modifier.fillMaxSize().testTag("library_${selectedTab.name.lowercase()}"), places.getValue(selectedTab)) {
                             when (selectedTab) {
                                 LibraryTab.PLAYLISTS -> {
                                     val asList = libraryAsList(settings, LibraryTab.PLAYLISTS)

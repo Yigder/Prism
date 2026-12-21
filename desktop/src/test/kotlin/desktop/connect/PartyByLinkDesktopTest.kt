@@ -256,6 +256,27 @@ class PartyByLinkDesktopTest {
         }
     }
 
+    /** What is kept is never older than what is said to be on: a party joined the moment the queue is back would keep the last one's songs. */
+    @Test fun theQueueToKeepIsThereAsSoonAsItIsSaidToBe() {
+        val real = desktop.player.DesktopPlayer(
+            object : desktop.player.TrackOpener {
+                override fun open(song: Song, startMs: Long, key: Long): desktop.player.Track = throw java.io.IOException("nothing to play here")
+                override fun forget(song: Song, refused: Boolean, unavailable: Boolean) {}
+            },
+            desktop.player.NullOutput(paced = true, bufferFrames = 4800, speed = 1.0), initialVolume = 0f, watch = false,
+        ).also { closing += it }
+        val kept = java.util.concurrent.CopyOnWriteArrayList<Pair<List<String>, List<String>>>()
+        // (Unconfined: looked at in the very moment the state changes.)
+        scope.launch(Dispatchers.Unconfined) { real.state.collect { s -> kept += s.queue.map { it.id } to real.keep()?.songs.orEmpty().map { it.id } } }
+        real.playQueue(own, 1)
+        soon("their queue") { real.state.value.current?.id == own[1].id }
+        real.partyLoad(songs, 0, false)
+        soon("the party's") { real.state.value.queue.size == songs.size && real.state.value.current?.id == songs[0].id }
+        real.callOnPlayer {}
+        assertTrue("some were looked at", kept.size >= 2)
+        for ((said, there) in kept) assertEquals(said, there)
+    }
+
     /** Left in the very moment the party's songs are being loaded: the load is not the last word. */
     @Test fun leavingWhileItLoadsStillBringsTheirQueueBack() {
         val loading = java.util.concurrent.CountDownLatch(1); val go = java.util.concurrent.CountDownLatch(1)

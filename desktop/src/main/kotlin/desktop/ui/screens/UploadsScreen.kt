@@ -231,7 +231,8 @@ fun UploadsScreen(
 
         val playable = remember(lists.songs) { lists.songs.filter { !it.unavailable } }
         // Only the rows on screen are made: an account can hold 100,000 uploads. Each tab keeps its own place.
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), key(tab) { rememberLazyListState() }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val places = UploadsTab.entries.associateWith { key(it) { rememberLazyListState() } }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), places.getValue(tab), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             when (tab) {
                 UploadsTab.SONGS -> {
                     if (playable.isNotEmpty()) item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 6.dp)) {
