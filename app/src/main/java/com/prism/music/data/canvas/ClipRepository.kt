@@ -277,9 +277,10 @@ class ClipRepository(private val dao: CanvasClipDao, private val finder: ClipFin
 
         /**
          * Songs titled with a reading after a dash ("夏霞 - Summer haze") and videos naming the song in 【】 now match
-         * (MusicVideoMatch): a "no video" given before then is asked again once, not kept a week.
+         * (MusicVideoMatch): a "no video" given before then is asked again once, not kept a week. Sat 2 Jan 2027 00:00 UTC,
+         * a week after 1.9.1's release, so a "no video" that 1.9.0 gave in the days before someone updates is asked again too.
          */
-        const val TITLES_CHANGED_AT = 1797865419000L
+        const val TITLES_CHANGED_AT = 1798848000000L
 
         /**
          * The loop inside a kept file: it must start on a key frame (the phone decodes everything since the last one
