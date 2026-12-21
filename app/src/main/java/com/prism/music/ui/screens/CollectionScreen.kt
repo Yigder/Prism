@@ -1184,7 +1184,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                                 com.prism.music.ui.components.SwipeToQueue(s, Modifier.locatePulse(locate, s.id)) {
                                     SongRow(
                                         s, dim(s), playing = playingRowId == s.id,
-                                        trailingInfo = if (type != CollectionType.DOWNLOADS) listOfNotNull(formatDuration(s.durationSec).takeIf { it.isNotEmpty() }, s.album?.title?.takeIf { showAlbums }).joinToString(" · ").ifEmpty { null } else null,
+                                        albumInfo = if (type != CollectionType.DOWNLOADS && showAlbums) s.album?.title else null,
+                                        trailingInfo = if (type != CollectionType.DOWNLOADS) formatDuration(s.durationSec).ifEmpty { null } else null,
                                         extraActions = removeAction(s) + skipAction(s), showAlbum = showAlbums, position = gi,
                                     ) {
                                         playFrom(songs, s, source.copy(title = "$title · $g"))
@@ -1206,15 +1207,21 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                                 starred = s.id in popular,
                                 playing = playingRowId == s.id,
                                 // #314: a song playing from one of your own files says so ("MP3 · 320 kbps, from your file").
+                                albumInfo = when {
+                                    skippedCount > 0 && type != CollectionType.DOWNLOADS && com.prism.music.download.PlaylistDownloads.isSkipped(s.id, skipped, standIns) -> null
+                                    type == CollectionType.ALBUM -> null
+                                    type == CollectionType.DOWNLOADS && downloads[s.id]?.ownFile != null -> null
+                                    showAlbums -> s.album?.title
+                                    else -> null
+                                },
                                 trailingInfo = if (skippedCount > 0 && type != CollectionType.DOWNLOADS && com.prism.music.download.PlaylistDownloads.isSkipped(s.id, skipped, standIns)) tr(R.string.skipped_in_downloads)
                                 else if (type == CollectionType.ALBUM) formatDuration(s.durationSec)
                                 else if (type == CollectionType.DOWNLOADS && downloads[s.id]?.ownFile != null) tr(R.string.x_from_your_file, downloads[s.id]?.ownFile)
                                 else if (type != CollectionType.DOWNLOADS) listOfNotNull(
                                     formatDuration(s.durationSec).takeIf { it.isNotEmpty() },
-                                    s.album?.title?.takeIf { showAlbums },
                                     genreVersion.let { genres[s.id] }?.takeIf { sort == SortMode.GENRE || genreFilter == null && showGenres }?.let { com.prism.music.data.meta.Genres.shown(it) },
                                 ).joinToString(" · ").ifEmpty { null }
-                                else genreVersion.let { genres[s.id] }?.takeIf { sort == SortMode.GENRE || genreFilter == null && showGenres }?.let { g -> listOfNotNull(s.album?.title?.takeIf { showAlbums }, com.prism.music.data.meta.Genres.shown(g)).joinToString(" • ") },
+                                else genreVersion.let { genres[s.id] }?.takeIf { sort == SortMode.GENRE || genreFilter == null && showGenres }?.let { com.prism.music.data.meta.Genres.shown(it) },
                                 extraActions = removeAction(s) + skipAction(s) + transitionAction(i),
                                 showAlbum = showAlbums,
                                 position = i,

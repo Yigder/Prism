@@ -1134,7 +1134,7 @@ internal fun SongSection(
                 },
             )
             LazyHorizontalGrid(
-                GridCells.Fixed(songs.size.coerceIn(1, 4)), Modifier.height(64.dp * songs.size.coerceIn(1, 4)),
+                GridCells.Fixed(songs.size.coerceIn(1, 4)), Modifier.height(homeListRowHeight() * songs.size.coerceIn(1, 4)),
                 state = grid,
                 contentPadding = PaddingValues(horizontal = 4.dp),
                 flingBehavior = if (snap) snapping else androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior(),
@@ -1587,15 +1587,16 @@ private fun TopGenresSection(cfg: HomeSectionConfig) {
         })
         return
     }
+    val tileHeight = homeListRowHeight()
     LazyHorizontalGrid(
-        GridCells.Fixed(2), Modifier.height(140.dp), contentPadding = PaddingValues(horizontal = 16.dp),
+        GridCells.Fixed(2), Modifier.height(tileHeight * 2 + 12.dp), contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         items(genres.size) { i ->
             val (g, n) = genres[i]
             val col = Color(palette[i % palette.size]).lit()
             Box(
-                Modifier.width(160.dp).height(64.dp).clip(ui.tile)
+                Modifier.width(160.dp).height(tileHeight).clip(ui.tile)
                     .background(Brush.linearGradient(listOf(col, col.copy(alpha = 0.6f))))
                     .clickable { nav.go(Routes.liked(g)) }.padding(12.dp),
             ) {

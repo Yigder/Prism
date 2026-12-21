@@ -161,4 +161,56 @@ class WatchQueueLinkTest {
         )
         assertNull(loaded)
     }
+
+    @Test
+    fun loadWatchQueuePrependsLinkedSongWhenMissingFromPlaylist() = runBlocking {
+        val loaded = loadWatchQueue(
+            videoId = "v_linked",
+            playlistId = "PL123",
+            defaultMixTitle = "Mix",
+            defaultPlaylistTitle = "Playlist",
+            fetchRadio = { _, _ -> error("playlist should not use radio") },
+            fetchNext = { v, list, cont ->
+                assertNull(cont)
+                if (list == "PL123") {
+                    NextResult(listOf(song("v1"), song("v2")), null, null, mapOf("v1" to "mv1"), title = "My List", isInfinite = false)
+                } else {
+                    assertEquals("v_linked", v)
+                    assertNull(list)
+                    NextResult(listOf(song("v_linked")), null, null, mapOf("v_linked" to "mv_linked"))
+                }
+            },
+        )
+        assertNotNull(loaded)
+        assertEquals(listOf("v_linked", "v1", "v2"), loaded!!.songs.map { it.id })
+        assertEquals(0, loaded.startIndex)
+        assertEquals(mapOf("v_linked" to "mv_linked", "v1" to "mv1"), loaded.counterparts)
+    }
+
+    @Test
+    fun loadWatchQueueLeavesMixUnchangedWhenVideoNotInAnswer() = runBlocking {
+        val loaded = loadWatchQueue(
+            videoId = "v_missing",
+            playlistId = "RDAMPLmix",
+            defaultMixTitle = "Mix",
+            defaultPlaylistTitle = "Playlist",
+            fetchRadio = { _, _ ->
+                NextResult(listOf(song("r1"), song("r2")), "more", null, emptyMap(), title = "AI Mix", isInfinite = true)
+            },
+            fetchNext = { _, _, _ -> error("mixes must remain unchanged and not fetch single") },
+        )
+        assertNotNull(loaded)
+        assertEquals(listOf("r1", "r2"), loaded!!.songs.map { it.id })
+        assertEquals(0, loaded.startIndex)
+        assertEquals(QueueKind.RADIO, loaded.source.kind)
+    }
+
+    @Test
+    fun tvLinkForRoutesOlakAlbumPlaylistLinkAsAlbum() {
+        val link = tvLinkFor(Uri.parse("https://music.youtube.com/playlist?list=OLAK5uy_abc123"))
+        assertEquals(
+            TvLink.Page(com.prism.music.ui.tv.TvRoute.Collection(com.prism.music.data.model.AlbumItem("OLAK5uy_abc123", "", "", null))),
+            link,
+        )
+    }
 }

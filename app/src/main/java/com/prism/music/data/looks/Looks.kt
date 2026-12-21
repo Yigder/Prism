@@ -435,11 +435,32 @@ object LookLabels {
     /** Whether [name] has its own words (LookTest: every look setting does). */
     fun named(name: String): Boolean = name in titles
 
+    /** Boolean settings whose row shows words instead of On / Off: key -> (false label, true label). */
+    private val boolChoices: Map<String, Pair<String, String>> by lazy {
+        mapOf(
+            "output_icon" to (tr(R.string.name) to tr(R.string.output_as_icon)),
+            "home_square_videos" to (tr(R.string.video_cards_wide) to tr(R.string.video_cards_square)),
+            "player_cover_sharp" to (tr(R.string.cover_picture_blurred) to tr(R.string.cover_picture_sharp)),
+            "player_buttons_pill" to (tr(R.string.apart) to tr(R.string.in_a_capsule)),
+            "player_artist_links" to (tr(R.string.one_tap_asks_which) to tr(R.string.each_name_opens_its_artist)),
+            "canvas_fills_background" to (tr(R.string.settings_player_on_the_cover) to tr(R.string.full_screen)),
+            "replay_story_font" to (tr(R.string.replay_story_font_poster) to tr(R.string.replay_story_font_own)),
+            "type_classic" to (tr(R.string.prism_s_own) to tr(R.string.classic)),
+            "play_outlined" to (tr(R.string.filled) to tr(R.string.outlined)),
+            "controls_classic" to (tr(R.string.prism_s_own) to tr(R.string.classic)),
+            "spectrum_bands" to (tr(R.string.smooth) to tr(R.string.bands)),
+            "accent_exact" to (tr(R.string.softened) to tr(R.string.exactly_as_picked)),
+            "page_picture_accent" to (tr(R.string.your_accent) to tr(R.string.picture_s_color)),
+            "show_track_length" to (tr(R.string.time_left) to tr(R.string.song_length)),
+        )
+    }
+
     /** [tagged] as it reads ("Sharp", "On", "110%", "#3A86FF"); null is the setting's default. */
     fun value(name: String, tagged: String?): String {
         val v = LookValue.text(tagged) ?: return tr(R.string.default_text)
         return when (tagged!![0]) {
-            'b' -> if (v == "1") tr(R.string.on_2) else tr(R.string.off)
+            'b' -> boolChoices[name]?.let { (off, on) -> if (v == "1") on else off }
+                ?: if (v == "1") tr(R.string.on_2) else tr(R.string.off)
             // "Show background" reads as its slider does (#309: its 0% is below the stored 0).
             'f' -> v.toFloatOrNull()?.let { f ->
                 if (name == "player_backdrop_show") "${kotlin.math.round(com.prism.music.ui.player.backdropShowOnSlider(f) * 100).toInt()}%"

@@ -202,4 +202,90 @@ class SongRowTrailingInfoTest {
         // Marks remain accessible.
         compose.onAllNodesWithText("Countdown", useUnmergedTree = true).fetchSemanticsNodes().let { assertEquals(1, it.size) }
     }
+
+    @Test fun splitSubtitleWidthsWithAlbumTruncatesAlbumBeforeArtistWhileKeepingTrailingWhole() {
+        // Two-word artist (140), long album (280), short trailing genre+time (220), available 600, sep 20 -> budget 560.
+        val (artist, album, trailing) = splitSubtitleWidths(
+            available = 600, sep = 20, artistNatural = 140, albumNatural = 280, trailingNatural = 220,
+        )
+        assertEquals("two-word artist stays whole", 140, artist)
+        assertEquals("trailing genre/time stays whole", 220, trailing)
+        assertEquals("album gives way first", 200, album)
+
+        // Very long artist (350) + long album (280) + short trailing (150): album yields to min stub, then artist yields, trailing stays whole.
+        val (artist2, album2, trailing2) = splitSubtitleWidths(
+            available = 600, sep = 20, artistNatural = 350, albumNatural = 280, trailingNatural = 150,
+        )
+        assertEquals("trailing still stays whole", 150, trailing2)
+        assertTrue("album yields more than artist ($album2 vs $artist2)", album2 < artist2 && album2 > 0)
+        assertTrue("artist also gives way ($artist2 < 350)", artist2 < 350)
+    }
+
+    @Test fun playlistRowTruncatesAlbumFirstKeepingTwoWordArtistAndGenreWhole() {
+        var artistLayout: TextLayoutResult? = null
+        var albumLayout: TextLayoutResult? = null
+        var trailingLayout: TextLayoutResult? = null
+        val twoWordArtist = "Arctic Monkeys"
+        val longAlbum = "Whatever People Say I Am, That's What I'm Not"
+        val genreTrailing = "3:29 · Indie & alternative"
+        compose.setContent {
+            val settings = AppSettings()
+            CompositionLocalProvider(LocalAppSettings provides settings) {
+                PrismTheme(settings, artworkColor = null) {
+                    Box(Modifier.width(280.dp)) {
+                        SongRowSubtitle(
+                            artist = twoWordArtist,
+                            album = longAlbum,
+                            trailing = genreTrailing,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            onArtistLayout = { artistLayout = it },
+                            onAlbumLayout = { albumLayout = it },
+                            onTrailingLayout = { trailingLayout = it },
+                        )
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        assertNotNull(artistLayout)
+        assertNotNull(albumLayout)
+        assertNotNull(trailingLayout)
+        assertFalse("two-word artist stays whole", artistLayout!!.isLineEllipsized(0))
+        assertTrue("album gives way first with ellipsis", albumLayout!!.isLineEllipsized(0))
+        assertFalse("genre and time at the end stay whole", trailingLayout!!.isLineEllipsized(0))
+        assertEquals(1, artistLayout!!.lineCount)
+        assertEquals(1, albumLayout!!.lineCount)
+        assertEquals(1, trailingLayout!!.lineCount)
+    }
+
+    @Test fun playlistRowWithAlbumWorksInRtlAndTalkBackReadsFullTextOnce() {
+        val song = Song(
+            "s2", "Do I Wanna Know?", listOf(ArtistRef("Arctic Monkeys")),
+            album = com.prism.music.data.model.AlbumRef("A Very Long Album Name For Testing", "MPREb_1"),
+        )
+        compose.setContent {
+            val settings = AppSettings()
+            CompositionLocalProvider(
+                LocalAppSettings provides settings,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                PrismTheme(settings, artworkColor = null) {
+                    Box(Modifier.width(360.dp)) {
+                        SongRowLayout(
+                            song,
+                            modifier = Modifier.testTag("row"),
+                            albumInfo = song.album?.title,
+                            trailingInfo = "4:32 · Indie",
+                        )
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        val expected = "Arctic Monkeys · A Very Long Album Name For Testing · 4:32 · Indie"
+        val mergedTexts = compose.onNodeWithTag("row").fetchSemanticsNode()
+            .config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
+        assertEquals(listOf("Do I Wanna Know?", expected), mergedTexts)
+    }
 }
