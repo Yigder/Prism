@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -283,10 +284,15 @@ fun ArtworkMeshBackdrop(
         else MeshBakeKey(m, at.width, at.height, seamPx.coerceIn(0f, at.height.toFloat()).roundToInt(), radiusPx, intensity)
     val shownBake = rememberMeshBake(keyOf(shown))
     val incomingBake = rememberMeshBake(keyOf(incoming))
-    // The pictures are used only once both are made at the size it's drawn at; until then (a moment after a new cover, a
-    // turn of the phone) it's drawn under the system's blur, which looks the same.
+    // Pictures are used from the first one made at the size it's drawn at; until then (the first cover, a turn of the phone)
+    // it's drawn under the system's blur, which looks the same. The next song's colors wait for their own picture, a few
+    // hundredths of a second into their fade, with the last one kept till then (1.9.1): the whole screen under the system's
+    // blur meanwhile cost some 37 MB of pictures that Android then kept for about 10 s, at every skip.
+    val lastBake = remember { arrayOfNulls<MeshBake>(1) }
+    androidx.compose.runtime.SideEffect { shownBake?.let { lastBake[0] = it } }
+    val ground = shownBake ?: lastBake[0]
     fun bakedFor(w: Int, h: Int): Boolean = blurs && baked &&
-        (shown == null || shownBake?.fits(w, h) == true) && (incoming == null || incomingBake?.fits(w, h) == true)
+        (shown == null || ground?.fits(w, h) == true)
     Canvas(
         modifier
             .fillMaxSize()
@@ -312,12 +318,13 @@ fun ArtworkMeshBackdrop(
         val w = size.width.roundToInt(); val h = size.height.roundToInt()
         if (bakedFor(w, h)) {
             val whole = IntSize(w, h)
-            shownBake?.let { drawImage(it.image, IntOffset.Zero, IntSize(it.image.width, it.image.height), IntOffset.Zero, whole, filterQuality = FilterQuality.Low) }
-            incomingBake?.let { drawImage(it.image, IntOffset.Zero, IntSize(it.image.width, it.image.height), IntOffset.Zero, whole, alpha = fade.value, filterQuality = FilterQuality.Low) }
+            ground?.let { drawImage(it.image, IntOffset.Zero, IntSize(it.image.width, it.image.height), IntOffset.Zero, whole, filterQuality = FilterQuality.Low) }
+            incomingBake?.takeIf { it.fits(w, h) }?.let { drawImage(it.image, IntOffset.Zero, IntSize(it.image.width, it.image.height), IntOffset.Zero, whole, alpha = fade.value, filterQuality = FilterQuality.Low) }
             // No cover yet: only the deepening, which a blur leaves as it is.
             if (shown == null) drawDeepening(size)
             return@Canvas
         }
+        if (blurs && (shown != null || incoming != null)) meshLiveBlurs.incrementAndGet()
         val seamY = seam.toPx().coerceIn(0f, size.height)
         shown?.let { drawMesh(it, seamY, 1f, tone) }
         incoming?.let { drawMesh(it, seamY, fade.value, tone) }
@@ -346,6 +353,9 @@ private val meshBakes = object : LinkedHashMap<MeshBakeKey, MeshBake>(0, 0.75f, 
 
 /** How many blurred mesh pictures have been made (the tests count them). */
 internal val meshBakeCount = java.util.concurrent.atomic.AtomicInteger()
+
+/** How many times a mesh was drawn under the system's blur instead (the tests count them). */
+internal val meshLiveBlurs = java.util.concurrent.atomic.AtomicInteger()
 
 /** [key]'s picture: from the last few made, else made off the main thread (null until it is). */
 @Composable
@@ -678,19 +688,44 @@ private suspend fun buildSharp(context: android.content.Context, url: String): I
     return withContext(Dispatchers.Default) { capLuminance(bmp.copy(Bitmap.Config.ARGB_8888, true), BLUR_CEILING) }.asImageBitmap()
 }
 
+/** [alpha]: how far it has come in, over what's behind it. */
 @Composable
-fun FullArtworkBlurBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier, scrim: Float = 1f) {
+fun FullArtworkBlurBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier, scrim: Float = 1f, alpha: Float = 1f) {
     val a by animateFloatAsState(if (image != null) 1f else 0f, tween(320), label = "blurImg")
-    Box(modifier.fillMaxSize().background(PlayerFallbackBackdrop)) {
+    if (image != null && a >= 1f) {
+        // In one go, so that a fade needs no full-screen picture of the cover and its darkening first (1.9.1).
+        val shaded = remember(image, scrim) { ShadedCover(image.asAndroidBitmap(), scrim) }
+        Canvas(modifier.fillMaxSize()) { drawRect(shaded, alpha = alpha) }
+        return
+    }
+    Box((if (alpha < 1f) modifier.graphicsLayer { this.alpha = alpha } else modifier).fillMaxSize().background(PlayerFallbackBackdrop)) {
         image?.let {
             val painter = remember(it) { BitmapPainter(it) }
-            Image(painter, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = a; scaleX = 1.15f; scaleY = 1.15f })
+            Image(painter, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = a; scaleX = BLUR_COVER_ZOOM; scaleY = BLUR_COVER_ZOOM })
         }
         Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(
-                0f to Color.Black.copy(alpha = 0.34f * scrim), 0.55f to Color.Black.copy(alpha = 0.48f * scrim), 1f to Color.Black.copy(alpha = (0.64f * scrim).coerceAtMost(0.9f)),
-            ))
+            drawRect(Brush.verticalGradient(*blurScrim(scrim).map { (at, dark) -> at to Color.Black.copy(alpha = dark) }.toTypedArray()))
         }
+    }
+}
+
+/** How much the blurred cover is enlarged, past filling the screen. */
+private const val BLUR_COVER_ZOOM = 1.15f
+
+/** The blurred cover's darkening, down the screen, at [scrim] times its usual strength. */
+private fun blurScrim(scrim: Float) = listOf(0f to 0.34f * scrim, 0.55f to 0.48f * scrim, 1f to (0.64f * scrim).coerceAtMost(0.9f))
+
+/** [FullArtworkBlurBackdrop]'s cover and its darkening as one brush. */
+private class ShadedCover(private val cover: Bitmap, private val scrim: Float) : androidx.compose.ui.graphics.ShaderBrush() {
+    override fun createShader(size: androidx.compose.ui.geometry.Size): android.graphics.Shader {
+        val k = maxOf(size.width / cover.width, size.height / cover.height) * BLUR_COVER_ZOOM
+        val picture = android.graphics.BitmapShader(cover, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
+        picture.setLocalMatrix(android.graphics.Matrix().apply { setScale(k, k); postTranslate((size.width - cover.width * k) / 2f, (size.height - cover.height * k) / 2f) })
+        val down = blurScrim(scrim)
+        val dark = android.graphics.LinearGradient(
+            0f, 0f, 0f, size.height, down.map { Color.Black.copy(alpha = it.second).toArgb() }.toIntArray(), down.map { it.first }.toFloatArray(), android.graphics.Shader.TileMode.CLAMP,
+        )
+        return android.graphics.ComposeShader(picture, dark, android.graphics.PorterDuff.Mode.SRC_OVER)
     }
 }
 

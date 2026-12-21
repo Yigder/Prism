@@ -15,6 +15,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -165,6 +166,31 @@ class MeshBakeTest {
         big = true
         settle()
         assertEquals("the last few are kept", start + 3, meshBakeCount.get())
+    }
+
+    /**
+     * 1.9.1: the next song's colors wait for their picture, the last song's kept till then. The whole screen was drawn under
+     * the system's blur meanwhile, whose pictures (some 37 MB on a 1080 × 2340 phone) Android kept for about 10 s.
+     */
+    @Test fun theNextSongsColorsNeverBlurTheWholeScreen() {
+        var m by mutableStateOf(mesh(41))
+        val first = meshBakeCount.get()
+        compose.setContent { ArtworkMeshBackdrop(m, Modifier.fillMaxSize()) }
+        settle { meshBakeCount.get() > first }
+        settle()
+        for (seed in 42..45) {
+            val live = meshLiveBlurs.get(); val made = meshBakeCount.get()
+            // The threads that make the picture are kept busy, so the fade is drawn before it's there.
+            val busy = java.util.concurrent.CountDownLatch(1)
+            repeat(64) { kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch { busy.await() } }
+            m = mesh(seed)
+            repeat(6) { compose.mainClock.advanceTimeByFrame(); compose.onRoot().captureToImage() }
+            assertEquals("the picture isn't made yet", made, meshBakeCount.get())
+            busy.countDown()
+            settle { meshBakeCount.get() > made }
+            settle()
+            assertEquals("frames drawn under the system's blur", live, meshLiveBlurs.get())
+        }
     }
 
     /** A 1080 × 2340 phone at 2.625 (the A16): 135 × 293 pixels, about 160 KB, rather than a full-screen layer. */
