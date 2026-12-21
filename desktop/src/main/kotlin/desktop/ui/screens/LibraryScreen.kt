@@ -315,7 +315,7 @@ fun LibraryScreen(
                                                     onClick = { onNavigate(Route.SmartPlaylist(smart.id, smart.title)) },
                                                 ) {
                                                     Box(Modifier.size(52.dp).clip(PrismDesktopTheme.shapes.smallArt).background(colors.tileSurface), contentAlignment = Alignment.Center) {
-                                                        Icon(PhoneIcons.named("AutoAwesome"), null, Modifier.size(22.dp), tint = colors.material.primary)
+                                                        Icon(PhoneIcons.named("SmartShuffle"), null, Modifier.size(22.dp), tint = colors.material.primary)
                                                     }
                                                 }
                                             }
