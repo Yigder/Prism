@@ -239,6 +239,34 @@ class NobodyLooking845Test {
         } finally { gate.countDown(); a.cancel() }
     }
 
+    /**
+     * Third read, 2: the clean-up of files left by a closed app ran beside the first measure and could take its new file.
+     * The folder here is slow to list: it waits for a measure's file to turn up, 5 s at most.
+     */
+    @Test(timeout = 120_000) fun theCleanUpAtTheStartNeverTakesANewMeasuresFile() {
+        wifi()
+        val folder = java.io.File(app.cacheDir, "sync845").apply { mkdirs() }
+        java.io.File(folder, "sync_left.part").writeText("old")
+        val seen = java.util.concurrent.atomic.AtomicReference<List<String>>()
+        val slow = object : java.io.File(folder.path) {
+            override fun listFiles(filter: java.io.FileFilter?): Array<java.io.File>? {
+                val end = System.nanoTime() + 5_000_000_000
+                while (System.nanoTime() < end && (list()?.size ?: 0) < 2) Thread.sleep(20)
+                return super.listFiles(filter).also { l -> seen.set(l.orEmpty().map { it.name }) }
+            }
+        }
+        val there = object : android.content.ContextWrapper(app) { override fun getCacheDir(): java.io.File = slow }
+        val sync = VideoSync(there, c.streamHttp, c.streams, callers)
+        val job = callers.launch { sync.lagMs("vs845slow8song", "vs845slow8video") }
+        try {
+            real(20_000) { total("slow8") > 0 }
+            assertTrue("the measure goes ahead: $requests", total("slow8") > 0)
+            real(8_000) { seen.get() != null }
+            assertEquals("only what was left before is taken", listOf("sync_left.part"), seen.get())
+            assertTrue("and it's gone", !java.io.File(folder, "sync_left.part").exists())
+        } finally { job.cancel() }
+    }
+
     /** A measure that failed (the network) is asked again, even with the player still up. */
     @Test(timeout = 120_000) fun aMeasureThatFailedIsAskedAgainWhileThePlayerShows() {
         wifi()

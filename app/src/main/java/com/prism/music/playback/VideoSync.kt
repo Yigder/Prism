@@ -51,11 +51,12 @@ class VideoSync(
     private val failed = ConcurrentHashMap.newKeySet<String>()
     private val inFlight = ConcurrentHashMap<String, Measuring>()
 
-    init {
-        // A measure's file is its own ([fingerprintOf]); one left by a measure the app was closed during goes now.
-        scope.launch(Dispatchers.IO) {
-            context.cacheDir.listFiles { f -> f.name.startsWith("sync_") && f.name.endsWith(".part") }?.forEach { it.delete() }
-        }
+    /**
+     * A measure's file is its own ([fingerprintOf]); one left by a measure the app was closed during goes at the start.
+     * Every measure waits for this ([measuring]), so it never takes a new one's file.
+     */
+    private val cleaned = scope.launch(Dispatchers.IO) {
+        runCatching { context.cacheDir.listFiles { f -> f.name.startsWith("sync_") && f.name.endsWith(".part") }?.forEach { it.delete() } }
     }
 
     /**
@@ -141,6 +142,7 @@ class VideoSync(
             val started = System.nanoTime()
             AudioDiagnostics.log("background", "video sync of $songId → $videoId started")
             try {
+                cleaned.join()
                 val lag = measure(songId, videoId, m::stillWanted)
                 // Only a real "these don't line up" is remembered; network errors can be retried.
                 if (lag == null) { failed += k; prefs.edit().putLong("x:$k", System.currentTimeMillis()).apply() }
