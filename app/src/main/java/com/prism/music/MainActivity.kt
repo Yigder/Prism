@@ -1103,7 +1103,9 @@ private fun LiveAlsoLine(live: com.prism.music.ui.player.live.LiveScreens, shown
 private fun TogetherPill(state: com.prism.music.playback.together.TogetherState, modifier: Modifier, onClick: () -> Unit) {
     val (icon, text) = when (state) {
         is com.prism.music.playback.together.TogetherState.Hosting ->
-            PrismIcons.Radio to tr(R.string.hosting_code, state.code) + when (state.guests.size) { 0 -> ""; 1 -> tr(R.string.t_1_listening); else -> tr(R.string.listening_3, state.guests.size) }
+            PrismIcons.Radio to tr(R.string.hosting_code, state.code) + when (state.guests.size) { 0 -> ""; 1 -> tr(R.string.t_1_listening); else -> tr(R.string.listening_3, state.guests.size) } +
+                // (Songs guests suggested from a browser that wait for a yes or a no.)
+                (state.web?.waiting?.size?.takeIf { it > 0 }?.let { " · " + tr(R.string.party_web_waiting, it) } ?: "")
         is com.prism.music.playback.together.TogetherState.Guest ->
             PrismIcons.Groups to tr(R.string.with, state.hostName) + when {
                 !state.listenHere -> tr(R.string.adding_songs)

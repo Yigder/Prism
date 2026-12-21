@@ -2,6 +2,7 @@ package desktop.connect
 
 import com.prism.music.R
 import com.prism.music.connect.ClosingServerSocket
+import com.prism.music.connect.DesktopBind
 import com.prism.music.connect.Lan
 import com.prism.music.data.model.Song
 import com.prism.music.playback.together.ClockSync
@@ -16,6 +17,8 @@ import com.prism.music.playback.together.PartyOlder
 import com.prism.music.playback.together.PartyRoom
 import com.prism.music.playback.together.PartyStep
 import com.prism.music.playback.together.PartyVisit
+import com.prism.music.playback.together.PartyWeb
+import com.prism.music.playback.together.PartyWebView
 import com.prism.music.tr
 import desktop.player.PlayerController
 import java.io.Closeable
@@ -53,6 +56,8 @@ sealed interface TogetherState {
         val addedBy: Map<String, String> = emptyMap(),
         /** Someone kept guessing the code: new guests are refused until this time (wall clock, ms); 0: they aren't. */
         val newGuestsFrom: Long = 0,
+        /** "Let guests suggest songs from a browser" (1.9.1): null while it's off, as each session starts. */
+        val web: PartyWebView? = null,
     ) : TogetherState
     data class Joining(val hostName: String) : TogetherState
     /**
@@ -97,6 +102,11 @@ class DesktopTogether(
     val output: () -> Pair<String, String>? = { null },
     /** "Bluetooth delay" of each sound device, by its key (`party_delays`), in ms. */
     private val delays: () -> Map<String, Int> = { emptyMap() },
+    /** Songs for a guest's search from a browser (YouTube Music's songs); null when it didn't answer. */
+    private val searchSongs: suspend (String) -> List<Song>? = { null },
+    /** Whether the explicit filter lets a song play. */
+    private val mayPlay: (Song) -> Boolean = { true },
+    private val webPort: Int = PartyWeb.PORT,
 ) : Closeable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     /** Following the host happens here, one step at a time. */
@@ -168,7 +178,7 @@ class DesktopTogether(
     /** Guests may play, pause and skip here; stays as set for the next session. */
     @Volatile private var guestsControl = false
 
-    private inner class Hosted(server: ServerSocket, home: NetworkCard.Home) : Session, PartyRoom.Host {
+    private inner class Hosted(server: ServerSocket, private val home: NetworkCard.Home) : Session, PartyRoom.Host {
         /** Who added which song, oldest first (under its own lock). */
         private val addedBy = LinkedHashMap<String, String>()
         private val jobs = SupervisorJob(scope.coroutineContext[Job])
@@ -206,18 +216,75 @@ class DesktopTogether(
 
         override fun add(by: String, song: Song, next: Boolean) {
             if (!holds(this)) return
-            val s = player.state.value
             // (One that's playing or coming up already stays whose it was.)
-            if (s.current?.id != song.id && s.coming.none { s.queue.getOrNull(it)?.id == song.id }) {
-                val all = synchronized(addedBy) {
-                    addedBy.remove(song.id)
-                    addedBy[song.id] = by
-                    while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
-                    addedBy.toMap()
-                }
-                update { it.copy(addedBy = all) }
-            }
+            if (!queued(song.id)) isBy(song, by)
             if (next) player.playNext(listOf(song)) else player.addToQueue(listOf(song))
+        }
+
+        /** Whether [id] is playing or still to come. */
+        fun queued(id: String): Boolean {
+            val s = player.state.value
+            return s.current?.id == id || s.coming.any { s.queue.getOrNull(it)?.id == id }
+        }
+
+        private fun isBy(song: Song, by: String) {
+            val all = synchronized(addedBy) {
+                addedBy.remove(song.id)
+                addedBy[song.id] = by
+                while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
+                addedBy.toMap()
+            }
+            update { it.copy(addedBy = all) }
+        }
+
+        // ---- "Let guests suggest songs from a browser"
+
+        /** What the listener wants, and the page there is (both under [jobs]). */
+        private var wantsWeb = false
+        @Volatile var web: PartyWeb? = null
+
+        /** Opens or closes the page, off the caller's thread. */
+        fun setWeb(on: Boolean) {
+            synchronized(jobs) { wantsWeb = on && !over }
+            scope.launch {
+                synchronized(jobs) {
+                    val want = wantsWeb && !over
+                    if (want == (web != null)) return@launch
+                    if (!want) { endWeb(); return@launch }
+                    // On the home network card, as the session itself.
+                    DesktopBind.address = home.address
+                    val w = PartyWeb(webHost, ::webFile, webPort, { DesktopHandoff.admits(it, home.networks, allowLoopback) }, wrongDelayMs = wrongDelayMs)
+                    web = w
+                    if (!w.start()) { web = null; wantsWeb = false; news(tr(R.string.couldn_t_start_try_switching_it)) }
+                }
+            }
+        }
+
+        private fun endWeb() {
+            val w = web ?: return
+            web = null
+            w.close()
+            update { it.copy(web = null) }
+        }
+
+        private val adding = Any()
+        private val webHost = object : PartyWeb.Host {
+            override fun playing() = snapshot(this@Hosted)
+            override suspend fun search(query: String) = runCatching { searchSongs(query) }.getOrNull()
+            override fun mayPlay(song: Song) = this@DesktopTogether.mayPlay(song)
+            override fun queued(songId: String) = this@Hosted.queued(songId)
+            override suspend fun add(by: String, song: Song): PartyWeb.Added = synchronized(adding) {
+                when {
+                    !holds(this@Hosted) || !mayPlay(song) -> PartyWeb.Added.NO
+                    this@Hosted.queued(song.id) -> PartyWeb.Added.THERE
+                    else -> { add(by, song, next = false); PartyWeb.Added.YES }
+                }
+            }.also { if (it == PartyWeb.Added.YES) room.added(by, song) }
+            override fun names() = listOf(myName()) + names
+            override fun address() = home.host
+            override fun language(): String = com.prism.music.Strings.activeLocale().toLanguageTag()
+            // (Whether this page is still the one is asked where [endWeb]'s change is made too: the last word is that it's gone.)
+            override fun changed(view: PartyWebView) = update { if (web?.invite == view.invite) it.copy(web = view) else it }
         }
 
         override fun control(m: Msg.Control) {
@@ -238,6 +305,7 @@ class DesktopTogether(
         fun close(wait: Boolean) {
             synchronized(jobs) {
                 over = true
+                endWeb()
                 runCatching { ad?.close() }
                 ad = null
                 runCatching { adFinder?.close() }
@@ -267,6 +335,17 @@ class DesktopTogether(
         h.update { it.copy(guestsControl = on) }
         h.party.changed()
     }
+
+    /** Host: guests without Prism may suggest songs from a browser on this network ([PartyWeb]); off again with every new session. */
+    fun setWebGuests(on: Boolean) { synchronized(guard) { session as? Hosted }?.setWeb(on) }
+
+    private val web: PartyWeb? get() = synchronized(guard) { session as? Hosted }?.web
+
+    /** Host: what they suggest goes in the queue without asking. */
+    fun setWebAuto(on: Boolean) { web?.let { w -> scope.launch { w.auto = on } } }
+
+    /** Host: yes or no to the suggestion [id]. */
+    fun answerSuggestion(id: Long, yes: Boolean) { web?.let { w -> scope.launch { if (yes) w.approve(id) else w.decline(id) } } }
 
     /** Has [h] look at the player as soon as something happens there (it looks by itself only now and then). */
     private suspend fun watchPlayer(h: PartyHosting) {
@@ -438,5 +517,11 @@ class DesktopTogether(
         const val MAX_GUESTS = 16
         /** How many songs the host remembers who added. */
         private const val KEPT_ADDS = 200
+
+        /** The guests' page (resources party/), its icon and Prism's Outfit font. */
+        fun webFile(name: String): ByteArray? = runCatching {
+            val path = if (name == "outfit.ttf") "/fonts/outfit.ttf" else "/" + PartyWeb.assetPath(name)
+            DesktopTogether::class.java.getResourceAsStream(path)?.use { it.readBytes() }
+        }.getOrNull()
     }
 }

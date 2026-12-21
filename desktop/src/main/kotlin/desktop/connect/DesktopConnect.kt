@@ -167,6 +167,8 @@ class DesktopConnect(
             val me = System.getenv("COMPUTERNAME")?.takeIf { it.isNotBlank() }?.lowercase()?.replaceFirstChar { it.uppercase() } ?: name
             val together = DesktopTogether(
                 player, { me }, finder = { shared.acquire() }, output = output, delays = { settings.current.behavior.partyDelays },
+                searchSongs = { q -> ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } },
+                mayPlay = { com.prism.music.data.ExplicitFilter.plays(settings.current.behavior.explicitContent, it) },
             )
             val sync = desktop.sync.DesktopSyncLink.create(pairings, scope, addresses = desktop.sync.DesktopSyncLink.addressFile(File(dataDir, "sync-addresses.txt")))
             return DesktopConnect(player, remote, cast, handoff, nearby, together, settings, scope, sync).also { it.start() }

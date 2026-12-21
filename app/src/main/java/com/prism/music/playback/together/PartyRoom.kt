@@ -235,8 +235,13 @@ class PartyRoom(
 
     private fun add(seat: PartyHosting.Seat, song: Song, next: Boolean) {
         host.add(seat.name, song, next)
-        host.news(tr(R.string.added_2, seat.name, song.title))
-        val added = Msg.Added(song, seat.name)
+        added(seat.name, song)
+    }
+
+    /** [by] added [song] to the host's queue: everyone is told. */
+    fun added(by: String, song: Song) {
+        host.news(tr(R.string.added_2, by, song.title))
+        val added = Msg.Added(song, by)
         party.here().forEach { it.send(added) }
         party.changed()
     }

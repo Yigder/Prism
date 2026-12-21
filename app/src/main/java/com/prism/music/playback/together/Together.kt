@@ -11,7 +11,9 @@ import android.util.Log
 import androidx.media3.common.Player
 import com.prism.music.AppContainer
 import com.prism.music.connect.Lan
+import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.model.Song
+import com.prism.music.data.model.SongItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,6 +30,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -53,6 +56,8 @@ sealed interface TogetherState {
         val addedBy: Map<String, String> = emptyMap(),
         /** Someone kept guessing the code: new guests are refused until this time (wall clock, ms); 0: they aren't. */
         val newGuestsFrom: Long = 0,
+        /** "Let guests suggest songs from a browser" (1.9.1): null while it's off, as each session starts. */
+        val web: PartyWebView? = null,
     ) : TogetherState
 
     data class Joining(val hostName: String) : TogetherState
@@ -225,15 +230,71 @@ class Together(private val app: Application, private val c: AppContainer) {
             scope.launch(Dispatchers.Main) {
                 if (!holds(this@Hosted)) return@launch
                 // (One that's playing or coming up already stays whose it was.)
-                if (snapshot(this@Hosted, all = true).songs.none { it.id == song.id }) {
-                    addedBy.remove(song.id)
-                    addedBy[song.id] = by
-                    while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
-                    val now = addedBy.toMap()
-                    update { it.copy(addedBy = now) }
-                }
+                if (!queued(song.id)) isBy(song, by)
                 if (next) c.player.playNext(song) else c.player.addToQueue(song)
             }
+        }
+
+        /** Whether [id] is playing or still to come (main thread). */
+        fun queued(id: String): Boolean = snapshot(this, all = true).songs.any { it.id == id }
+
+        private fun isBy(song: Song, by: String) {
+            addedBy.remove(song.id)
+            addedBy[song.id] = by
+            while (addedBy.size > KEPT_ADDS) addedBy.remove(addedBy.keys.first())
+            val now = addedBy.toMap()
+            update { it.copy(addedBy = now) }
+        }
+
+        // ---- "Let guests suggest songs from a browser"
+
+        /** What the listener wants, and the page there is (both under [jobs]). */
+        private var wantsWeb = false
+        @Volatile var web: PartyWeb? = null
+
+        /** Opens or closes the page, off the main thread. */
+        fun setWeb(on: Boolean) {
+            synchronized(jobs) { wantsWeb = on && !over }
+            scope.launch {
+                synchronized(jobs) {
+                    val want = wantsWeb && !over
+                    if (want == (web != null)) return@launch
+                    if (!want) { endWeb(); return@launch }
+                    val w = PartyWeb(webHost, ::webFile, webPort, webAllows)
+                    web = w
+                    if (!w.start()) { web = null; wantsWeb = false; news(tr(R.string.couldn_t_start_try_switching_it)) }
+                }
+            }
+        }
+
+        private fun endWeb() {
+            val w = web ?: return
+            web = null
+            w.close()
+            update { it.copy(web = null) }
+        }
+
+        private val webHost = object : PartyWeb.Host {
+            override fun playing() = runBlocking(Dispatchers.Main) { snapshot(this@Hosted) }
+            override suspend fun search(query: String) = searchSongs(query)
+            override fun mayPlay(song: Song) = com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, song)
+            override fun queued(songId: String) = runBlocking(Dispatchers.Main) { this@Hosted.queued(songId) }
+            override suspend fun add(by: String, song: Song): PartyWeb.Added = withContext(Dispatchers.Main) {
+                when {
+                    !holds(this@Hosted) || !mayPlay(song) -> PartyWeb.Added.NO
+                    this@Hosted.queued(song.id) -> PartyWeb.Added.THERE
+                    else -> {
+                        isBy(song, by)
+                        c.player.addToQueue(song)
+                        PartyWeb.Added.YES
+                    }
+                }
+            }.also { if (it == PartyWeb.Added.YES) room?.added(by, song) }
+            override fun names() = listOf(myName) + room?.party?.here()?.map { it.name }.orEmpty()
+            override fun address() = localAddress()
+            override fun language(): String = app.resources.configuration.locales[0].toLanguageTag()
+            // (Whether this page is still the one is asked where [endWeb]'s change is made too: the last word is that it's gone.)
+            override fun changed(view: PartyWebView) = update { if (web?.invite == view.invite) it.copy(web = view) else it }
         }
 
         override fun control(m: Msg.Control) {
@@ -257,7 +318,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         fun register(port: Int) = synchronized(jobs) { if (!over) registration = advertise(port) }
 
         fun close() {
-            synchronized(jobs) { over = true; registration?.let { l -> runCatching { nsd?.unregisterService(l) } }; registration = null }
+            synchronized(jobs) { over = true; endWeb(); registration?.let { l -> runCatching { nsd?.unregisterService(l) } }; registration = null }
             room?.close(tr(R.string.ended_the_session, myName))
             jobs.cancel()
         }
@@ -291,6 +352,32 @@ class Together(private val app: Application, private val c: AppContainer) {
         h.update { it.copy(guestsControl = on) }
         h.room?.party?.changed()
     }
+
+    /** Host: guests without Prism may suggest songs from a browser on this Wi-Fi ([PartyWeb]); off again with every new session. */
+    fun setWebGuests(on: Boolean) { synchronized(guard) { session as? Hosted }?.setWeb(on) }
+
+    private val web: PartyWeb? get() = synchronized(guard) { session as? Hosted }?.web
+
+    /** Host: what they suggest goes in the queue without asking. */
+    fun setWebAuto(on: Boolean) { web?.let { w -> scope.launch { w.auto = on } } }
+
+    /** Host: yes or no to the suggestion [id]. */
+    fun answerSuggestion(id: Long, yes: Boolean) { web?.let { w -> scope.launch { if (yes) w.approve(id) else w.decline(id) } } }
+
+    /** The host's own search, as the web remote asks it. */
+    private suspend fun searchSongs(query: String): List<Song>? = searchForTest?.invoke(query) ?: runCatching {
+        c.ytm.search(query, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
+    }.getOrNull()
+
+    private fun webFile(name: String): ByteArray? = runCatching {
+        if (name == "outfit.ttf") app.resources.openRawResource(R.font.outfit).use { it.readBytes() }
+        else app.assets.open(PartyWeb.assetPath(name)).use { it.readBytes() }
+    }.getOrNull()
+
+    /** Tests: songs in place of YouTube Music's, the port, and who may connect. */
+    @androidx.annotation.VisibleForTesting internal var searchForTest: ((String) -> List<Song>?)? = null
+    @androidx.annotation.VisibleForTesting internal var webPort = PartyWeb.PORT
+    @androidx.annotation.VisibleForTesting internal var webAllows: (java.net.InetAddress) -> Boolean = Lan::isLocal
 
     /** Has [h] look at the player as soon as something happens there (it looks by itself only now and then). */
     private suspend fun watchPlayer(h: PartyHosting) = coroutineScope {

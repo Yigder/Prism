@@ -77,6 +77,8 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/playback/together/PartyRoom.kt",
             "com/prism/music/playback/together/PartyVisit.kt",
             "com/prism/music/playback/together/PartyWords.kt",
+            // The party's page for guests without Prism (1.9.1), served on the home network card as the web remote is.
+            "com/prism/music/playback/together/PartyWeb.kt",
             // Made for you and radio: the phone's own mixing, as it is (desktop.foryou drives it from this computer's plays).
             "com/prism/music/data/foryou/MixMaker.kt",
             "com/prism/music/data/foryou/Variety.kt",
@@ -365,6 +367,8 @@ val copySharedTests by tasks.registering(Sync::class) {
             // The live view's two sides over the real link (1.9.1), as the phone runs them.
             "com/prism/music/sync/live/LiveLinkTest.kt",
             "com/prism/music/sync/live/LiveWireTest.kt",
+            // The party's page for guests without Prism (1.9.1), as the phone runs it.
+            "com/prism/music/playback/together/PartyWebTest.kt",
             // desktop/sound: the phone's own tests of the shared Mix maths (Automix's moves, transitions' lengths, the scan's
             // tempo, key, energy and shape, DJ mode's order), run on the desktop's copy. (SkipFadeRulesTest and TransitionFxTest
             // need the phone's SkipFade and Media3 itself: they stay on the phone.)
@@ -405,7 +409,7 @@ tasks.processResources {
     // Prism's icon drawings, read by the desktop's PrismIcons (com.prism.music.ui.theme) as the phone's generator reads them.
     from("../design/icons") { include("*.svg"); into("icons/prism") }
     // desktop/devices: the web remote's page, as the phone serves it (read only).
-    from("../app/src/main/assets") { include("remote/**") }
+    from("../app/src/main/assets") { include("remote/**", "party/**") }
 }
 
 val graalSpike by configurations.creating
