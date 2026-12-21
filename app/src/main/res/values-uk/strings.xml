@@ -144,6 +144,7 @@
     <string name="show_all">Показати все</string>
     <string name="clear_all">Очистити все</string>
     <string name="remove_from_history">Видалити з історії</string>
+    <string name="remove_all_plays_of_song">Видалити всі прослуховування цього треку</string>
     <string name="removed_from_history">Видалено з історії</string>
     <string name="search_history">Шукати в історії</string>
     <string name="your_last_changes_to_the_look">Тут показано твої останні зміни вигляду (%1$s), щоб до них можна було повернутися.</string>

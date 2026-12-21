@@ -144,6 +144,7 @@
     <string name="show_all">সব দেখান</string>
     <string name="clear_all">সব মুছুন</string>
     <string name="remove_from_history">ইতিহাস থেকে সরান</string>
+    <string name="remove_all_plays_of_song">এই গানের সব প্লে সরান</string>
     <string name="removed_from_history">ইতিহাস থেকে সরানো হয়েছে</string>
     <string name="search_history">ইতিহাস খুঁজুন</string>
     <string name="your_last_changes_to_the_look">লুকে আপনার শেষ %1$sটি পরিবর্তন এখানে দেখা যায়, যাতে ফিরে যেতে পারেন।</string>

@@ -144,6 +144,7 @@
     <string name="show_all">سب دکھائیں</string>
     <string name="clear_all">سب صاف کریں</string>
     <string name="remove_from_history">ہسٹری سے ہٹائیں</string>
+    <string name="remove_all_plays_of_song">اس گانے کے تمام پلے ہٹائیں</string>
     <string name="removed_from_history">ہسٹری سے ہٹا دیا گیا</string>
     <string name="search_history">ہسٹری تلاش کریں</string>
     <string name="your_last_changes_to_the_look">لُک میں آپ کی آخری %1$s تبدیلیاں یہاں دکھائی دیتی ہیں، تاکہ آپ ان میں واپس جا سکیں۔</string>

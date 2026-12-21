@@ -144,6 +144,7 @@
     <string name="show_all">Tümünü göster</string>
     <string name="clear_all">Tümünü temizle</string>
     <string name="remove_from_history">Geçmişten kaldır</string>
+    <string name="remove_all_plays_of_song">Bu şarkının tüm çalınmalarını kaldır</string>
     <string name="removed_from_history">Geçmişten kaldırıldı</string>
     <string name="search_history">Geçmişte ara</string>
     <string name="your_last_changes_to_the_look">Görünüme yaptığın son %1$s değişiklik geri dönebilmen için burada görünür.</string>

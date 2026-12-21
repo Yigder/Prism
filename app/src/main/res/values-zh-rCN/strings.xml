@@ -144,6 +144,7 @@
     <string name="show_all">显示全部</string>
     <string name="clear_all">全部清除</string>
     <string name="remove_from_history">从历史记录中移除</string>
+    <string name="remove_all_plays_of_song">移除此歌曲的所有播放记录</string>
     <string name="removed_from_history">已从历史记录中移除</string>
     <string name="search_history">搜索历史记录</string>
     <string name="your_last_changes_to_the_look">你对外观的最近 %1$s 次更改会显示在这里，方便你回退。</string>

@@ -144,6 +144,7 @@
     <string name="show_all">Zobrazit vše</string>
     <string name="clear_all">Vymazat vše</string>
     <string name="remove_from_history">Odebrat z historie</string>
+    <string name="remove_all_plays_of_song">Odebrat všechna přehrání této skladby</string>
     <string name="removed_from_history">Odebráno z historie</string>
     <string name="search_history">Hledat v historii</string>
     <string name="your_last_changes_to_the_look">Tady je tvých posledních %1$s změn vzhledu, ke kterým se můžeš vrátit.</string>

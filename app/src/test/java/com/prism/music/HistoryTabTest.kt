@@ -195,4 +195,22 @@ class HistoryTabTest {
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("zzqx")
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("zzqx", substring = true)).fetchSemanticsNodes().size >= 2 }
     }
+
+    /** I435 (#882): "Remove all plays of this song" removes every play of that song (not just one row) with Undo. */
+    @Test fun removingAllPlaysOfSongRemovesEveryPlayAndUndoRestoresAll() {
+        seedTurns()
+        showTurns()
+        val before = events()
+        val haloCount = before.count { it.songId == halo.id }
+        assert(haloCount > 1)
+        compose.onAllNodesWithContentDescription("More")[0].performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove all plays of this song").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Remove all plays of this song")[0].performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.waitUntil(5_000) { events().none { it.songId == halo.id } }
+        assertEquals(before.filter { it.songId != halo.id }, events())
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Undo").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Undo")[0].performClick()
+        compose.waitUntil(5_000) { events().size == before.size }
+        assertEquals(before, events())
+    }
 }

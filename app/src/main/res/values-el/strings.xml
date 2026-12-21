@@ -144,6 +144,7 @@
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="clear_all">Διαγραφή όλων</string>
     <string name="remove_from_history">Αφαίρεση από το ιστορικό</string>
+    <string name="remove_all_plays_of_song">Αφαίρεση όλων των αναπαραγωγών αυτού του τραγουδιού</string>
     <string name="removed_from_history">Αφαιρέθηκε από το ιστορικό</string>
     <string name="search_history">Αναζήτηση στο ιστορικό</string>
     <string name="your_last_changes_to_the_look">Οι τελευταίες %1$s αλλαγές σου στην εμφάνιση εμφανίζονται εδώ, για να γυρίσεις πίσω.</string>

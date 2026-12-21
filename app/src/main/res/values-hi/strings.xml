@@ -144,6 +144,7 @@
     <string name="show_all">सभी दिखाएं</string>
     <string name="clear_all">सभी साफ़ करें</string>
     <string name="remove_from_history">इतिहास से हटाएं</string>
+    <string name="remove_all_plays_of_song">इस गाने के सभी प्ले हटाएँ</string>
     <string name="removed_from_history">इतिहास से हटाया गया</string>
     <string name="search_history">इतिहास खोजें</string>
     <string name="your_last_changes_to_the_look">लुक में आपके आखिरी %1$s बदलाव यहां दिखते हैं, वापस जाने के लिए।</string>

@@ -144,6 +144,7 @@
     <string name="show_all">Alles tonen</string>
     <string name="clear_all">Alles wissen</string>
     <string name="remove_from_history">Verwijderen uit geschiedenis</string>
+    <string name="remove_all_plays_of_song">Alle weergaven van dit nummer verwijderen</string>
     <string name="removed_from_history">Verwijderd uit geschiedenis</string>
     <string name="search_history">Geschiedenis doorzoeken</string>
     <string name="your_last_changes_to_the_look">Je laatste %1$s wijzigingen aan de stijl verschijnen hier, om er weer naar terug te gaan.</string>

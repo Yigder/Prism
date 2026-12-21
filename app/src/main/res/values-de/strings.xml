@@ -144,6 +144,7 @@
     <string name="show_all">Alle anzeigen</string>
     <string name="clear_all">Alle löschen</string>
     <string name="remove_from_history">Aus dem Verlauf entfernen</string>
+    <string name="remove_all_plays_of_song">Alle Wiedergaben dieses Songs entfernen</string>
     <string name="removed_from_history">Aus dem Verlauf entfernt</string>
     <string name="search_history">Verlauf durchsuchen</string>
     <string name="your_last_changes_to_the_look">Deine letzten %1$s Änderungen am Aussehen stehen hier, damit du zurückgehen kannst.</string>

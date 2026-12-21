@@ -144,6 +144,7 @@
     <string name="show_all">عرض الكل</string>
     <string name="clear_all">محو الكل</string>
     <string name="remove_from_history">إزالة من السجلّ</string>
+    <string name="remove_all_plays_of_song">إزالة كل مرات تشغيل هذه الأغنية</string>
     <string name="removed_from_history">أُزيل من السجلّ</string>
     <string name="search_history">البحث في السجلّ</string>
     <string name="your_last_changes_to_the_look">تظهر هنا آخر %1$s من تغييراتك على المظهر، لتعود إليها.</string>

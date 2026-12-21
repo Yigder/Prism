@@ -441,6 +441,10 @@ interface PlayEventDao {
     @Query("SELECT * FROM play_events WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<PlayEventEntity>
 
+    /** Every play id of [songId] (History's "Remove all plays of this song", I435, #882). */
+    @Query("SELECT id FROM play_events WHERE songId = :songId")
+    suspend fun idsOfSong(songId: String): List<Long>
+
     /** Takes one play out of the history (not the song's other plays). */
     @Query("DELETE FROM play_events WHERE id = :id")
     suspend fun deleteById(id: Long): Int

@@ -144,6 +144,7 @@
     <string name="show_all">Tampilkan semua</string>
     <string name="clear_all">Hapus semua</string>
     <string name="remove_from_history">Hapus dari riwayat</string>
+    <string name="remove_all_plays_of_song">Hapus semua pemutaran lagu ini</string>
     <string name="removed_from_history">Dihapus dari riwayat</string>
     <string name="search_history">Cari riwayat</string>
     <string name="your_last_changes_to_the_look">%1$s perubahan terakhirmu pada tampilan muncul di sini, untuk ditelusuri kembali.</string>

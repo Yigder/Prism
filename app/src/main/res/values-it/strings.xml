@@ -144,6 +144,7 @@
     <string name="show_all">Mostra tutto</string>
     <string name="clear_all">Cancella tutto</string>
     <string name="remove_from_history">Rimuovi dalla cronologia</string>
+    <string name="remove_all_plays_of_song">Rimuovi tutte le riproduzioni di questo brano</string>
     <string name="removed_from_history">Rimosso dalla cronologia</string>
     <string name="search_history">Cerca nella cronologia</string>
     <string name="your_last_changes_to_the_look">Le tue ultime %1$s modifiche all\'aspetto compaiono qui, per poter tornare indietro.</string>

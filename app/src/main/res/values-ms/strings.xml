@@ -144,6 +144,7 @@
     <string name="show_all">Tunjukkan semua</string>
     <string name="clear_all">Kosongkan semua</string>
     <string name="remove_from_history">Alih keluar daripada sejarah</string>
+    <string name="remove_all_plays_of_song">Alih keluar semua mainan lagu ini</string>
     <string name="removed_from_history">Dialih keluar daripada sejarah</string>
     <string name="search_history">Cari sejarah</string>
     <string name="your_last_changes_to_the_look">%1$s perubahan terakhir anda pada gaya dipaparkan di sini, untuk diundur semula.</string>

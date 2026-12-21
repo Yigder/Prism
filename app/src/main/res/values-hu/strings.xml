@@ -144,6 +144,7 @@
     <string name="show_all">Összes megjelenítése</string>
     <string name="clear_all">Az összes törlése</string>
     <string name="remove_from_history">Eltávolítás az előzményekből</string>
+    <string name="remove_all_plays_of_song">A dal összes lejátszásának eltávolítása</string>
     <string name="removed_from_history">Eltávolítva az előzményekből</string>
     <string name="search_history">Keresés az előzményekben</string>
     <string name="your_last_changes_to_the_look">A megjelenés utolsó %1$s módosítása itt látható, hogy visszaléphess rajtuk.</string>

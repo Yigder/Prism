@@ -144,6 +144,7 @@
     <string name="show_all">نمایش همه</string>
     <string name="clear_all">پاک کردن همه</string>
     <string name="remove_from_history">حذف از تاریخچه</string>
+    <string name="remove_all_plays_of_song">حذف همه پخش‌های این آهنگ</string>
     <string name="removed_from_history">از تاریخچه حذف شد</string>
     <string name="search_history">جستجو در تاریخچه</string>
     <string name="your_last_changes_to_the_look">%1$s تغییر آخر شما در ظاهر اینجا نشان داده می‌شود تا بتوانید به آن‌ها برگردید.</string>

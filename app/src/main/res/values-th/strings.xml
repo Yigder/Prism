@@ -144,6 +144,7 @@
     <string name="show_all">แสดงทั้งหมด</string>
     <string name="clear_all">ล้างทั้งหมด</string>
     <string name="remove_from_history">นำออกจากประวัติ</string>
+    <string name="remove_all_plays_of_song">ลบประวัติการเล่นทั้งหมดของเพลงนี้</string>
     <string name="removed_from_history">นำออกจากประวัติแล้ว</string>
     <string name="search_history">ค้นหาประวัติ</string>
     <string name="your_last_changes_to_the_look">การเปลี่ยนแปลงลุค %1$s ครั้งล่าสุดของคุณจะแสดงที่นี่ เพื่อย้อนกลับไปดูได้</string>

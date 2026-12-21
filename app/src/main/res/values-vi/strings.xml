@@ -144,6 +144,7 @@
     <string name="show_all">Hiện tất cả</string>
     <string name="clear_all">Xóa tất cả</string>
     <string name="remove_from_history">Xóa khỏi lịch sử</string>
+    <string name="remove_all_plays_of_song">Xóa tất cả lượt phát của bài hát này</string>
     <string name="removed_from_history">Đã xóa khỏi lịch sử</string>
     <string name="search_history">Tìm trong lịch sử</string>
     <string name="your_last_changes_to_the_look">%1$s thay đổi giao diện gần nhất của bạn hiện ở đây để bạn quay lại.</string>

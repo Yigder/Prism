@@ -144,6 +144,7 @@
     <string name="show_all">Afișează tot</string>
     <string name="clear_all">Șterge tot</string>
     <string name="remove_from_history">Elimină din istoric</string>
+    <string name="remove_all_plays_of_song">Elimină toate redările acestei melodii</string>
     <string name="removed_from_history">Eliminat din istoric</string>
     <string name="search_history">Caută în istoric</string>
     <string name="your_last_changes_to_the_look">Ultimele tale %1$s modificări ale aspectului apar aici, ca să te poți întoarce prin ele.</string>

@@ -144,6 +144,7 @@
     <string name="show_all">すべて表示</string>
     <string name="clear_all">すべて消去</string>
     <string name="remove_from_history">履歴から削除</string>
+    <string name="remove_all_plays_of_song">この曲の再生履歴をすべて削除</string>
     <string name="removed_from_history">履歴から削除しました</string>
     <string name="search_history">履歴を検索</string>
     <string name="your_last_changes_to_the_look">見た目に加えた直近 %1$s 件の変更がここに表示され、さかのぼって戻せます。</string>

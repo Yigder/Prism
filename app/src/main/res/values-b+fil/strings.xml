@@ -144,6 +144,7 @@
     <string name="show_all">Ipakita lahat</string>
     <string name="clear_all">I-clear lahat</string>
     <string name="remove_from_history">Alisin sa history</string>
+    <string name="remove_all_plays_of_song">Alisin ang lahat ng play ng kantang ito</string>
     <string name="removed_from_history">Inalis sa history</string>
     <string name="search_history">Maghanap sa history</string>
     <string name="your_last_changes_to_the_look">Dito lalabas ang huling %1$s pagbabago mo sa itsura, para mabalikan mo.</string>

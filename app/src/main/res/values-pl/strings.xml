@@ -144,6 +144,7 @@
     <string name="show_all">Pokaż wszystko</string>
     <string name="clear_all">Wyczyść wszystko</string>
     <string name="remove_from_history">Usuń z historii</string>
+    <string name="remove_all_plays_of_song">Usuń wszystkie odtworzenia tego utworu</string>
     <string name="removed_from_history">Usunięto z historii</string>
     <string name="search_history">Szukaj w historii</string>
     <string name="your_last_changes_to_the_look">Tu widać ostatnie zmiany wyglądu (%1$s), by móc do nich wrócić.</string>

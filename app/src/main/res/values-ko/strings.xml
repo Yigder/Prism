@@ -144,6 +144,7 @@
     <string name="show_all">모두 보기</string>
     <string name="clear_all">모두 지우기</string>
     <string name="remove_from_history">기록에서 삭제</string>
+    <string name="remove_all_plays_of_song">이 곡의 모든 재생 기록 삭제</string>
     <string name="removed_from_history">기록에서 삭제됨</string>
     <string name="search_history">기록 검색</string>
     <string name="your_last_changes_to_the_look">최근 %1$s개의 모양 변경 사항이 여기에 표시돼요. 되돌아갈 수 있어요.</string>
