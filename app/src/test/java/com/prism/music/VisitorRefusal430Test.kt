@@ -236,6 +236,14 @@ class VisitorRefusal430Test {
         assertTrue("a refusal of the account's link too isn't the end yet", refusals.refused(ACCOUNT_ONLY, 403, 0, java.io.IOException("403")))
     }
 
+    /** A network without IPv4: its step has no link, and the song goes on to NewPipe and the account all the same. */
+    @Test fun aNetworkWithoutIpv4StillGetsToTheAccount() {
+        val yt = fake(account = true).also { it.newPipe = true }
+        val asks = java.util.concurrent.atomic.AtomicInteger()
+        yt.onAsk = { client, _ -> if (client == "VISIONOS" && asks.incrementAndGet() == 4) throw java.io.IOException("no IPv4 here") }
+        assertEquals(listOf("VISIONOS", "VISIONOS", "VISIONOS", "VISIONOS", "NewPipe", "TV_SAMSUNG"), accountOnly(yt, ACCOUNT_ONLY, 8) { yt.streams.resolve(ACCOUNT_ONLY).audioUrl })
+    }
+
     /** 2: a download has one link and Media3's retries. */
     @Test @Config(application = PrismApp::class) fun aDownloadOnlyTheAccountPlaysGetsThere() {
         val retries = ApplicationProvider.getApplicationContext<PrismApp>().container.downloads.manager.minRetryCount
