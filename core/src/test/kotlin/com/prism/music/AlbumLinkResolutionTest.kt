@@ -126,4 +126,12 @@ class AlbumLinkResolutionTest {
         assertEquals("https://img/album-cover.jpg", page.thumbnail)
         assertEquals(2, sent.size)
     }
+
+    /** With no connection an album link fails, as a playlist's does: an empty "Album" hid what was saved on the phone. */
+    @Test fun withNoConnectionAnAlbumLinkFailsInsteadOfComingBackEmpty() = runBlocking {
+        for (read in listOf<suspend (YouTubeMusic) -> Any>({ it.album("OLAK5uy_abc") }, { it.playlist("OLAK5uy_abc") })) {
+            val yt = ytm(mutableListOf()) { throw java.io.IOException("no connection") }
+            assertTrue(runCatching { read(yt) }.isFailure)
+        }
+    }
 }

@@ -213,4 +213,46 @@ class WatchQueueLinkTest {
             link,
         )
     }
+
+    @Test
+    fun aLinkedSongPlayedFirstIsNotPlayedAgainFurtherDownTheList() = runBlocking {
+        val loaded = loadWatchQueue(
+            videoId = "v_linked", playlistId = "PL123", defaultMixTitle = "Mix", defaultPlaylistTitle = "Playlist",
+            fetchRadio = { _, _ -> error("playlist should not use radio") },
+            fetchNext = { _, list, cont ->
+                when {
+                    cont == "p2" -> NextResult(listOf(song("v_linked")), "p3", null, emptyMap())
+                    cont == "p3" -> NextResult(listOf(song("v3"), song("v_linked"), song("v4")), null, null, emptyMap())
+                    list == "PL123" -> NextResult(listOf(song("v1")), "p2", null, emptyMap(), title = "My List", isInfinite = false)
+                    else -> NextResult(listOf(song("v_linked")), null, null, emptyMap())
+                }
+            },
+        )!!
+        assertEquals(listOf("v_linked", "v1"), loaded.songs.map { it.id })
+        assertEquals(listOf("v3", "v4"), loaded.rest!!()!!.map { it.id })
+        assertNull(loaded.rest!!())
+    }
+
+    /** The link has a song's video, the list the song itself: it starts there, and nothing is put in front. */
+    @Test
+    fun aLinkedVideoWhoseSongIsInTheListStartsAtThatSong() = runBlocking {
+        val loaded = loadWatchQueue(
+            videoId = "video2", playlistId = "PL123", defaultMixTitle = "Mix", defaultPlaylistTitle = "Playlist",
+            fetchRadio = { _, _ -> error("playlist should not use radio") },
+            fetchNext = { _, list, _ ->
+                assertEquals("PL123", list)
+                NextResult(listOf(song("v1"), song("v2")), null, null, mapOf("v2" to "video2"), title = "My List", isInfinite = false)
+            },
+        )!!
+        assertEquals(listOf("v1", "v2"), loaded.songs.map { it.id })
+        assertEquals(1, loaded.startIndex)
+    }
+
+    @Test
+    fun tvLinkForRoutesAnAlbumsPlaylistOpenedAsAPageAsAlbum() {
+        assertEquals(
+            TvLink.Page(com.prism.music.ui.tv.TvRoute.Collection(com.prism.music.data.model.AlbumItem("OLAK5uy_abc123", "", "", null))),
+            tvLinkFor(Uri.parse("https://music.youtube.com/browse/VLOLAK5uy_abc123")),
+        )
+    }
 }

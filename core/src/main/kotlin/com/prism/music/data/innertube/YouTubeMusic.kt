@@ -996,6 +996,7 @@ class YouTubeMusic(
     /**
      * Resolves an album's playlist id (`OLAK5uy_…`) to its canonical album page (`MPRE…`) so an album link shows the
      * album's own name, cover and artist. Falls back to metadata from the playlist's tracks if no `MPRE…` id is present.
+     * With no connection it fails as [playlist] does, so what's kept on the device is shown instead of an empty album.
      */
     private suspend fun albumFromPlaylist(
         playlistId: String,
@@ -1003,18 +1004,19 @@ class YouTubeMusic(
         preloadedSongs: List<Song>? = null,
     ): CollectionPage {
         val cleanId = playlistId.removePrefix("VL")
-        val res = preloadedRes ?: runCatching { browse("VL$cleanId") }.getOrNull()
-        val shelf = res?.findFirst("musicPlaylistShelfRenderer") ?: res?.findFirst("musicShelfRenderer")
+        val res = preloadedRes ?: browse("VL$cleanId")
+        val shelf = res.findFirst("musicPlaylistShelfRenderer") ?: res.findFirst("musicShelfRenderer")
         val songs = preloadedSongs ?: playlistRows(shelf)
         val mpreId = songs.firstNotNullOfOrNull { it.album?.id?.takeIf(::isAlbumBrowseId) }
-            ?: res?.findAll("browseEndpoint")?.firstNotNullOfOrNull { it.str("browseId")?.takeIf(::isAlbumBrowseId) }
-            ?: runCatching { next(null, cleanId) }.getOrNull()?.songs
+            ?: res.findAll("browseEndpoint").firstNotNullOfOrNull { it.str("browseId")?.takeIf(::isAlbumBrowseId) }
+            ?: runCatching { next(null, cleanId) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()?.songs
                 ?.firstNotNullOfOrNull { it.album?.id?.takeIf(::isAlbumBrowseId) }
         if (mpreId != null) {
-            val page = runCatching { album(mpreId) }.getOrNull()
+            // (Its own page can't be had: the songs already read, or the failure if there are none.)
+            val page = runCatching { album(mpreId) }.onFailure { if (it is kotlinx.coroutines.CancellationException || songs.isEmpty()) throw it }.getOrNull()
             if (page != null) return if (page.playlistId != null) page else page.copy(playlistId = cleanId)
         }
-        val base = parsePlaylistHeader(res ?: JsonObject(emptyMap()), cleanId, signedIn = api.signedIn)
+        val base = parsePlaylistHeader(res, cleanId, signedIn = api.signedIn)
         val firstSong = songs.firstOrNull()
         val title = base.title.takeUnless { it == "Playlist" } ?: firstSong?.album?.title ?: "Album"
         val artists = firstSong?.artists.orEmpty()

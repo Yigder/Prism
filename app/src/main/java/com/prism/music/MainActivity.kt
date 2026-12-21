@@ -1609,13 +1609,15 @@ internal suspend fun loadWatchQueue(
         if (isMix) fetchRadio(videoId, cleanList) else fetchNext(videoId, cleanList, null)
     }.getOrNull() ?: return null
     if (r.songs.isEmpty()) return null
-    val foundIndex = r.songs.indexOfFirst { it.id == videoId }
+    // (Or its other half: a list with the song where the link has its video.)
+    val foundIndex = r.songs.indexOfFirst { it.id == videoId }.takeIf { it >= 0 } ?: r.songs.indexOfFirst { r.counterparts[it.id] == videoId }
+    val prepended = !isMix && foundIndex < 0
     val songs: List<Song>
     val start: Int
     val counterparts: Map<String, String>
-    if (!isMix && foundIndex < 0) {
+    if (prepended) {
         // The linked song isn't in the list's answer: play it first, then the list.
-        val single = runCatching { fetchNext(videoId, null, null) }.getOrNull()
+        val single = runCatching { fetchNext(videoId, null, null) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
         val linked = single?.songs?.firstOrNull { it.id == videoId } ?: Song(videoId, defaultLoadingTitle)
         songs = listOf(linked) + r.songs
         start = 0
@@ -1638,7 +1640,9 @@ internal suspend fun loadWatchQueue(
                 token = more.continuation
                 if (more.songs.isNotEmpty()) {
                     count += more.songs.size
-                    return@rest more.songs
+                    // Played first already, it isn't played again where the list has it.
+                    val page = if (prepended) more.songs.filter { it.id != videoId } else more.songs
+                    if (page.isNotEmpty()) return@rest page
                 }
             }
             null

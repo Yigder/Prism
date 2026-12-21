@@ -106,6 +106,7 @@ object TvPlay {
                 defaultPlaylistTitle = tr(R.string.playlist),
                 fetchRadio = { v, list -> c.radio(v, list, keepFirst = true) },
                 fetchNext = { v, list, cont -> c.ytm.next(v, list, continuation = cont) },
+                defaultLoadingTitle = tr(R.string.loading_2),
             )
         }
         if (loaded == null) { single(c, videoId); return }
