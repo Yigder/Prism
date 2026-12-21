@@ -57,6 +57,15 @@ class DesktopBackupTest {
         rel.startsWith("prism.db") || rel.startsWith("datastore/") || rel.startsWith("kept/") || rel.startsWith("work/")
     }
 
+    /** 1.9.1: the start archive (90 MB, right for this computer only) is Prism's, not the listener's. */
+    @Test fun theStartArchiveStaysOutOfABackup() {
+        val a = desktop("a-start")
+        File(a.dir, "${desktop.app.StartArchive.FOLDER}/${desktop.app.StartArchive.NAME}").apply { parentFile.mkdirs(); writeText("archive") }
+        java.util.zip.ZipFile(a.backup()).use { zip ->
+            assertTrue(zip.entries().asSequence().none { it.name.contains(".jsa") || it.name.split('/').contains(desktop.app.StartArchive.FOLDER) })
+        }
+    }
+
     @Test fun desktopToZipToDesktopIsIdentical() {
         val a = desktop("a")
         val zip = a.backup()
