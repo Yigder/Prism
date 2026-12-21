@@ -138,6 +138,10 @@ class WindowFrameTest {
     @Test fun theOpeningSizeFitsTheScreenItOpensOn() {
         // The usual: 1200 × 760. A 1366 × 768 screen at 125% (1093 × 614 dp, a 40 px taskbar leaves less): clamped to its work area.
         assertEquals(Dimension(1200, 760), openingSize(main))
+        // The window opens on the main screen (its corner is 0, 0), wherever Windows lists it.
+        val left = Screen(Rectangle(-1093, 0, 1093, 614)); val home = Screen(Rectangle(0, 0, 1920, 1080))
+        assertEquals(home, mainScreen(listOf(left, home)))
+        assertEquals(left, mainScreen(listOf(left)))
         assertEquals(Dimension(1093, 574), openingSize(Screen(Rectangle(0, 0, 1093, 614), Insets(0, 0, 40, 0))))
         assertEquals(Dimension(1093, 614), openingSize(Screen(Rectangle(0, 0, 1093, 614))))
         assertEquals(Dimension(1200, 760), openingSize(null))

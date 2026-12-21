@@ -143,6 +143,9 @@ internal const val MIN_WINDOW_HEIGHT = 500
 internal const val OPENING_WIDTH = 1200
 internal const val OPENING_HEIGHT = 760
 
+/** Of [all] screens, the one a window opens in the middle of: Windows' main screen, whose corner is always 0, 0. */
+internal fun mainScreen(all: List<Screen>): Screen? = all.firstOrNull { it.bounds.x == 0 && it.bounds.y == 0 } ?: all.firstOrNull()
+
 /** The opening size on [screen]: 1200 × 760 dp, or the screen's work area if that is smaller (1366 × 768 at 125% has 1093 × 614 dp). */
 internal fun openingSize(screen: Screen?): Dimension {
     val work = screen?.let { workArea(it) } ?: return Dimension(OPENING_WIDTH, OPENING_HEIGHT)
@@ -180,7 +183,7 @@ internal fun placeOf(window: Window): Any? = runCatching {
 
 /**
  * The smallest size of the main window on [screen]: 640 × 500 dp, and never larger than the screen's work area (a small
- * screen's own size is then the least it can be). With no screen known, the plain 900 × 600.
+ * screen's own size is then the least it can be). With no screen known, the plain 640 × 500.
  */
 internal fun minimumWindowSize(screen: Screen?): Dimension {
     val work = screen?.let { workArea(it) } ?: return Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)

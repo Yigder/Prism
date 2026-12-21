@@ -95,6 +95,9 @@ class FullPlayerNarrowLayoutTest {
         assertTrue("$label: the play button $play is outside its deck $deck", play.bottom <= deck.bottom + 0.5f)
     }
 
+    /** The panel's tabs in the first window looked at. */
+    private var tabWidths: List<Float>? = null
+
     @Test fun at640And768TheLyricsAndTheColumnShowAndTheQueueButtonSwapsTheLyricsForThePanel() {
         for ((w, h) in listOf(640 to 520, 768 to 600, 843 to 600)) {
             at(w, h) {
@@ -121,6 +124,11 @@ class FullPlayerNarrowLayoutTest {
                 assertEquals("$label: the saved lyrics choice is untouched", true, PlayerPageMemory.lyricsOpen)
                 assertWhole(w, h, "$label (panel)")
                 assertEquals("$label: the column is where it was", column, rect("full_player_column"))
+                // The close button stands at the panel's end (16 dp of padding), and "Up next" has its whole width.
+                assertEquals("$label: the close button is at the panel's end", panel.right - 16f, rect("full_player_panel_close")!!.right, 1.5f)
+                val tabs = FullPlayerTab.entries.mapNotNull { rect("queue_tab_${it.name.lowercase()}") }
+                val own = tabs.map { it.width }.also { if (tabWidths == null) tabWidths = it }
+                assertEquals("$label: every name keeps its own width, however wide the window", tabWidths, own)
                 picture("$label-panel")
 
                 // Closing it brings the lyrics back.

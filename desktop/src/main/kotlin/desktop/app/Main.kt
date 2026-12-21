@@ -669,7 +669,7 @@ fun main(args: Array<String>) {
             var miniPlayerOpen by remember { mutableStateOf(false) }
 
             // 1200 × 760 dp, or the work area of the screen it opens on if that is smaller.
-            val opening = remember { openingSize(screens().firstOrNull()) }
+            val opening = remember { openingSize(mainScreen(screens())) }
             val windowState = rememberWindowState(
                 size = DpSize(opening.width.dp, opening.height.dp),
                 position = WindowPosition(Alignment.Center),

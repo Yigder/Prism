@@ -310,17 +310,22 @@ fun DesktopSidebar(
                 Modifier.fillMaxWidth().padding(start = side, end = side, bottom = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                SidebarNavItem(accountName?.ifBlank { null } ?: SignInStrings.SIGN_IN, ChromeIcons.Person, currentRoute is Route.SignIn, "nav_signin", look) {
-                    onNavigate(Route.SignIn)
+                val person = accountName?.ifBlank { null } ?: SignInStrings.SIGN_IN
+                RailTip(person, rail) {
+                    SidebarNavItem(person, ChromeIcons.Person, currentRoute is Route.SignIn, "nav_signin", look) { onNavigate(Route.SignIn) }
                 }
                 if (NavTab.SETTINGS !in tabs) {
                     Box(Modifier.desktopTourAnchor(desktop.ui.tour.DesktopTourAnchor.SIDEBAR_SETTINGS)) {
-                        SidebarNavItem(tr(R.string.settings), ChromeIcons.Settings, currentRoute is Route.Settings, "nav_settings", look) {
-                            onNavigate(Route.Settings())
+                        RailTip(tr(R.string.settings), rail) {
+                            SidebarNavItem(tr(R.string.settings), ChromeIcons.Settings, currentRoute is Route.Settings, "nav_settings", look) {
+                                onNavigate(Route.Settings())
+                            }
                         }
                     }
                 }
-                SidebarNavItem(AboutStrings.ABOUT, ChromeIcons.Info, currentRoute is Route.About, "nav_about", look) { onNavigate(Route.About) }
+                RailTip(AboutStrings.ABOUT, rail) {
+                    SidebarNavItem(AboutStrings.ABOUT, ChromeIcons.Info, currentRoute is Route.About, "nav_about", look) { onNavigate(Route.About) }
+                }
             }
         }
     }

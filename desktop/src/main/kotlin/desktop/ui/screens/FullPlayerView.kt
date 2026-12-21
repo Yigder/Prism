@@ -10,6 +10,8 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -353,14 +355,14 @@ fun FullPlayerView(
 
     CompositionLocalProvider(LocalVisualizer provides viz) {
     BoxWithConstraints(modifier = modifier.fillMaxSize().focusRequester(keys).focusable().testTag("full_player_view")) {
-        // A window under 1000 dp wide (900 is the least): a narrower column and side panel, so the lyrics keep room between them.
+        // A window under 1000 dp wide (640 is the least): a narrower column and side panel, so the lyrics keep room between them.
         val narrow = maxWidth < NARROW_PLAYER_WIDTH
         // Under 844 dp the column, the lyrics (about 200 dp) and the side panel don't fit side by side: two of the three show.
         // The side panel, once opened, takes the lyrics' place; closing it brings them back. Neither choice is saved: this is
         // only what the window has room for.
         val twoOfThree = maxWidth < TWO_OF_THREE_WIDTH
         // Only a narrow window uses it; widening the window lets it go (the saved choices were never touched).
-        SideEffect { twoNow = twoOfThree }
+        SideEffect { twoNow = twoOfThree; if (!twoOfThree) panelOpen = false }
         val panelTakesLyrics = twoOfThree && panelOpen
         val lyricsShown = lyricsOpen && !panelTakesLyrics
         val showPanel = !twoOfThree || panelTakesLyrics
@@ -541,10 +543,17 @@ fun FullPlayerView(
                 ) {
                     // The panel is a dark one under any theme: the shared controls in it (DJ mode's switch) draw their dark values.
                     desktop.ui.player.OnDarkPlayer {
-                    if (away != null) AwayComing(away.player)
+                    if (away != null) Box(Modifier.fillMaxSize()) {
+                        AwayComing(away.player, end = if (panelTakesLyrics) 28.dp else 0.dp)
+                        if (panelTakesLyrics) Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) { PanelClose { panelOpen = false } }
+                    }
                     else Column(Modifier.fillMaxSize().background(colors.fullPlayerPanelBg).padding(16.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
+                        // Beside the close button the names keep their own width, and a long one is scrolled to, never cut.
+                        Row(
+                            Modifier.weight(1f).then(if (panelTakesLyrics) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+                            horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp),
+                        ) {
                             FullPlayerTab.entries.filter { it != FullPlayerTab.RELATED || relatedLoader != null }.forEach { tab ->
                                 val selected = activeTab == tab
                                 // Each name on one line; if the panel is too narrow for them they share it, never wrapping a letter at a time.
@@ -562,12 +571,7 @@ fun FullPlayerView(
                             }
                         }
                             // In a narrow window the panel stands where the lyrics were: this gives the place back.
-                            if (panelTakesLyrics) {
-                                Box(
-                                    Modifier.size(28.dp).clip(shapes.pill).clickable { panelOpen = false }.testTag("full_player_panel_close"),
-                                    contentAlignment = Alignment.Center,
-                                ) { Icon(PrismIcons.Close, tr(R.string.close), tint = colors.fullPlayerOnBg, modifier = Modifier.size(16.dp)) }
-                            }
+                            if (panelTakesLyrics) PanelClose { panelOpen = false }
                         }
                         Spacer(Modifier.height(14.dp))
                         when (activeTab) {
@@ -632,14 +636,23 @@ fun FullPlayerView(
     }
 }
 
+/** Closes the side panel where it stands in the lyrics' place (a narrow window). */
+@Composable
+private fun PanelClose(onClose: () -> Unit) {
+    Box(
+        Modifier.size(28.dp).clip(PrismDesktopTheme.shapes.pill).clickable(onClick = onClose).testTag("full_player_panel_close"),
+        contentAlignment = Alignment.Center,
+    ) { Icon(PrismIcons.Close, tr(R.string.close), tint = PrismDesktopTheme.colors.fullPlayerOnBg, modifier = Modifier.size(16.dp)) }
+}
+
 /** What comes next on the phone, in the side panel: a click plays it there. */
 @Composable
-private fun AwayComing(p: AwayPlayer) {
+private fun AwayComing(p: AwayPlayer, /** Room kept free at the first line's end. */ end: Dp = 0.dp) {
     val colors = PrismDesktopTheme.colors
     Column(Modifier.fillMaxSize().background(colors.fullPlayerPanelBg).padding(16.dp).testTag("live_coming")) {
         Text(
             tr(R.string.live_up_next, p.device), style = MaterialTheme.typography.labelLarge, color = colors.fullPlayerOnBg,
-            maxLines = 2, overflow = TextOverflow.Ellipsis,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = end),
         )
         Spacer(Modifier.height(10.dp))
         QueuePanel(
