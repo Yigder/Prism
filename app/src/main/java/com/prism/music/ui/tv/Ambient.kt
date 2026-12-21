@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.prism.music.AppContainer
 import com.prism.music.playback.CarLyricsCard
 import com.prism.music.ui.player.rememberLyricsState
@@ -204,6 +205,11 @@ fun AmbientNow(c: AppContainer, modifier: Modifier = Modifier, black: Boolean = 
     val line = song?.let { s ->
         val lyrics = rememberLyricsState(s)
         val lines = lyrics.lines
+        LifecycleStartEffect(lines.isEmpty()) {
+            val owner = Any()
+            if (lines.isNotEmpty()) c.lyricsSeen(owner, true)
+            onStopOrDispose { c.lyricsSeen(owner, false) }
+        }
         val at by produceState(-1, lines) { while (true) { value = CarLyricsCard.lineAt(lines, c.player.lyricPosition); delay(500) } }
         lines.getOrNull(at)?.text?.takeIf { it.isNotBlank() }
     }

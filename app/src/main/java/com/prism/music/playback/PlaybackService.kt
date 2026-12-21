@@ -275,6 +275,17 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var extrasJob: Job? = null
 
     private lateinit var lockScreen: com.prism.music.ui.lockscreen.LockScreenGate
+    /** How far ahead a picture is loaded on this network, kept as the settings or the network change: it's asked often. */
+    @Volatile private var pictureAheadUs = PictureGate.AHEAD_US
+    /** #845: how much of a music video's picture is loaded: a little ahead while it's seen, none while it isn't. */
+    internal val pictures = PictureGate(
+        aheadUs = { pictureAheadUs },
+        soundRunsAhead = PlayerBuffers.mainBytes() >= PlayerBuffers.MAIN_MAX_BYTES,
+    )
+    internal lateinit var pictureSight: PictureSight
+
+    /** A video was just asked for with Prism on screen: the player opens on it. */
+    internal fun expectPicture() { if (::pictureSight.isInitialized) pictureSight.expect() }
     /** L2's bubble: stopped by hand in [onDestroy], before the player goes, not left to the scope's end. */
     private var floatingLyrics: com.prism.music.ui.floating.FloatingLyrics? = null
 
@@ -359,15 +370,18 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 FlacFloatGuardRenderer.install(out, context, mediaCodecSelector, enableDecoderFallback, audioSink, eventHandler, eventListener)
             }
         }
+        // #845: a picture that comes back joins the sound when it's there; the sound doesn't stop for it.
+        renderers.setAllowedVideoJoiningTimeMs(PictureGate.JOIN_MS)
         // One reading of "Pause for navigation voice" for both the builder and [focusRoute], so they can't disagree (I41).
         val pauseOnDuckAtStart = c.settings.current.behavior.pauseOnDuck
         player = ExoPlayer.Builder(this, renderers)
             // Start (and resume after a switch to video) once 1 s is buffered rather than 2.5 s. Ahead of that, the whole
             // song: it used to keep only 30–60 s, so a signal drop longer than that (a tunnel, a lift, a weak spot) stalled
             // a streamed song even though the rest of it is only a few MB. Kept loading in one go (min = max), and the
-            // song cache keeps what's loaded. 32 MB at most, so a music video (far bigger per minute) stays a minute or two;
+            // song cache keeps what's loaded. 32 MB at most (a music video's picture has a limit of its own, [pictures]);
             // a quarter of the heap on a phone with a small one (I75: a 48 MB heap ran out with a blend's player beside it).
             .setLoadControl(PlayerBuffers.mainLoadControl(WHOLE_SONG_MS))
+            .setTrackSelector(pictures.selector(this))
             .setMediaSourceFactory(
                 PrismMediaSourceFactory(
                     c.playbackDataSourceFactory(), c.videoDataSourceFactory(),
@@ -379,6 +393,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // a moment's loss (a handover, a flap) still gets Media3's retries.
                     offline = { c.network.offlineForMs() >= com.prism.music.data.NetworkState.OFFLINE_GRACE_MS },
                     refusals = refusedLinks,
+                    pictures = pictures,
                 )
             )
             .setAudioAttributes(
@@ -405,6 +420,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // (Its position already counts the silence left out.)
         mainTap?.let { OutputTap.recorder?.watch(it, player) { 0L } }
         applySkipSilence()
+        pictureSight = PictureSight(pictures, player, c.visible, scope) { seen ->
+            c.pictureSeen.value = seen
+            if (player.currentMediaItem?.videoModeId != null) AudioDiagnostics.log("video", if (seen) "the picture is seen: it's loaded again" else "nobody can see the picture: no more of it is loaded")
+        }.also { it.start() }
         lockScreen = com.prism.music.ui.lockscreen.LockScreenGate(this, c.settings.flow, player, scope).also { it.start() }
         // L2 floating lyrics (off by default): taken down with [scope] as the service ends.
         floatingLyrics = com.prism.music.ui.floating.FloatingLyrics.startFor(this, c, player, scope)
@@ -490,6 +509,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // The buttons beside play follow Settings → Player → Buttons as soon as they're changed.
         scope.launch { c.settings.flow.map { it.sessionButtons }.distinctUntilChanged().drop(1).collect { updateButtons() } }
         sightWatch()
+        scope.launch {
+            kotlinx.coroutines.flow.combine(c.settings.flow, c.network.metered) { s, metered ->
+                val q = com.prism.music.data.stream.AudioPick.quality(s.audioQuality, s.cellularQuality, s.lossless, s.dataSaver, metered, premiumInHand = false)
+                PictureGate.aheadUs(low = q.quality == com.prism.music.data.prefs.AudioQuality.LOW, saving = s.dataSaver && metered)
+            }.collect { pictureAheadUs = it }
+        }
         // The waveform progress bar picked: the playing song (and what's next) get their outlines now, not at the next song.
         scope.launch {
             c.settings.flow.map { it.scrubberStyle == com.prism.music.data.prefs.ScrubberStyle.WAVE }.distinctUntilChanged().drop(1).collect { on ->
@@ -991,6 +1016,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // (each session has its own id now, so the two can't collide, #569).
         if (PlaybackServices.running == this::class.java) PlaybackServices.running = null
         lockScreen.stop()
+        c.pictureSeen.value = false
         // Before player.release() and the scope's end: the window and the receiver go now, whatever a busy child still does.
         floatingLyrics?.stop()
         floatingLyrics = null
@@ -2713,6 +2739,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val now = player.currentPosition
         val pos = (now + (known ?: 0L)).coerceAtLeast(0)
         val playWhenReady = player.playWhenReady
+        // #845: its view comes with it when the player is up; closed, only its sound is loaded.
+        if (c.playerInSight()) expectPicture()
         swapInPlace(idx, song.toMediaItem(vid))
         player.seekTo(idx, pos)
         player.playWhenReady = playWhenReady
@@ -2721,7 +2749,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.videoSync.noteWatched()
         val switchedAt = android.os.SystemClock.elapsedRealtime()
         if (known == null && vid != song.id && now > 1_500) scope.launch {
-            val lag = c.videoSync.lagMs(song.id, vid) ?: return@launch
+            // #845: wanted here only for as long as the video may still be moved by it (below), and only if it's seen.
+            val lag = c.videoSync.lagMs(song.id, vid) {
+                c.syncWanted() && android.os.SystemClock.elapsedRealtime() - switchedAt < LATE_VIDEO_SEEK_MS
+            } ?: return@launch
             val current = player.currentMediaItem
             // Only if the listener is still on this video, and only right after switching: later, it's a jump in
             // the middle of the video (#203: the measure took 14 s and moved it 7.9 s on). The lyrics follow the
@@ -2819,8 +2850,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 val cur = player.currentMediaItem
                 if (cur?.mediaId != songId || cur.videoModeId == null) return@launch
                 // A picture can only be expected with the screen on and a video view attached (the player's own).
-                val canShow = player.surfaceSize.width > 0 && getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
-                when (videoWatchVerdict(player.videoSize.width > 0, player.playbackState == Player.STATE_BUFFERING, waited, canShow)) {
+                val canShow = player.surfaceSize.width > 0 && pictures.isSeen && getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
+                // (A picture on its way back is loading too, while the sound plays on, #845.)
+                val loading = player.playbackState == Player.STATE_BUFFERING || pictures.coming
+                when (videoWatchVerdict(player.videoSize.width > 0, loading, waited, canShow)) {
                     VideoWatch.FINE -> return@launch
                     VideoWatch.WAIT -> Unit
                     VideoWatch.UNSEEN -> waited = 0L

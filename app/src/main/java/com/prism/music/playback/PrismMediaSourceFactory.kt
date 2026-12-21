@@ -40,10 +40,13 @@ class PrismMediaSourceFactory(
     private val offline: () -> Boolean = { false },
     /** #845: told of each refused link of a song as it loads, also ahead of its turn, and how often one is tried. */
     private val refusals: RefusedLinks? = null,
+    /** #845: how much of a music video's picture is loaded, and when none is. Null: as Media3 does it. */
+    private val pictures: PictureGate? = null,
 ) : MediaSource.Factory {
     private val extractors = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
     private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(audioPolicy(DefaultLoadErrorHandlingPolicy()))
     private val video = ProgressiveMediaSource.Factory(videoDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = true, FailFastOffline(DefaultLoadErrorHandlingPolicy(), offline)))
+        .also { if (pictures != null) it.setContinueLoadingCheckIntervalBytes(PictureGate.STEP_BYTES) }
     private val local = localDsf?.let { ProgressiveMediaSource.Factory(it, extractors) }
     private val live = liveDsf?.let { HlsMediaSource.Factory(it).setPlaylistParserFactory(BestLiveAudioParserFactory()) }
 
@@ -100,7 +103,8 @@ class PrismMediaSourceFactory(
             .setCustomCacheKey(videoId)
             .build()
         val videoItem = MediaItem.Builder().setMediaId("video:$videoId").setUri("prism://video/$videoId").build()
-        return MergingMediaSource(true, false, audio.createMediaSource(audioItem), video.createMediaSource(videoItem))
+        val picture = video.createMediaSource(videoItem)
+        return MergingMediaSource(true, false, audio.createMediaSource(audioItem), pictures?.wrap(picture) ?: picture)
     }
 
     private fun fileItem(item: MediaItem, file: Uri): MediaItem = item.buildUpon().setUri(file).setCustomCacheKey(null).build()

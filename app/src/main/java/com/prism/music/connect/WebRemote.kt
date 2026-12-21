@@ -126,9 +126,21 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
 
     private fun bump() = synchronized(lock) { version++; lock.notifyAll() }
 
-    override fun awaitChange(seen: Long, timeoutMs: Long): Long = synchronized(lock) {
-        if (version == seen && timeoutMs > 0) lock.wait(timeoutMs)
-        version
+    private var pageGone: kotlinx.coroutines.Job? = null
+
+    /** A page is open: it shows the lyrics ([AppContainer.lyricsSeen]) until it has asked for nothing for a while. */
+    private fun pageAsks() = synchronized(this) {
+        pageGone?.cancel()
+        c.lyricsSeen(this, true)
+        pageGone = scope.launch { kotlinx.coroutines.delay(PAGE_GONE_MS); c.lyricsSeen(this@WebRemote, false) }
+    }
+
+    override fun awaitChange(seen: Long, timeoutMs: Long): Long {
+        pageAsks()
+        return synchronized(lock) {
+            if (version == seen && timeoutMs > 0) lock.wait(timeoutMs)
+            version
+        }
     }
 
     // ------------------------------------------------------------ What the page sees
@@ -283,5 +295,5 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
         return "image/jpeg" to bytes
     }
 
-    private companion object { const val TAG = "PrismRemote" }
+    private companion object { const val TAG = "PrismRemote"; const val PAGE_GONE_MS = 15_000L }
 }

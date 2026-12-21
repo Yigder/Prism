@@ -296,7 +296,14 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 else {
                     _videoSync.value = VideoSyncState.Measuring
                     syncJob = scope.launch {
-                        val lag = c.videoSync.lagMs(song.id, vid)
+                        // #845: only while something wants the answer (the video or its lyrics seen); stopped when that
+                        // ends, and asked again when it's back. The A16 measured one for six minutes, its screen off.
+                        var lag: Long?
+                        do {
+                            c.syncWantedNow.first { it }
+                            val stopped = java.util.concurrent.atomic.AtomicBoolean()
+                            lag = c.videoSync.lagMs(song.id, vid) { c.syncWanted().also { if (!it) stopped.set(true) } }
+                        } while (lag == null && stopped.get() && syncKey == key && !c.videoSync.settled(song.id, vid))
                         if (syncKey == key) {
                             _videoSync.value = lag?.let { VideoSyncState.Synced(it) } ?: VideoSyncState.Unmatched
                             updateShift()
@@ -850,6 +857,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 else QueueEdit.listBesideKept(songs.map { it.id }, start, keep.mapTo(HashSet()) { it.id }, shuffled)
             val list = listed.map { songs[it] }
             val first = listed.indexOf(start)
+            // #845: the player opens on it, so its picture is loaded with its sound.
+            if (startVideo != null) service?.expectPicture()
             p.setMediaItems(list.mapIndexed { i, s -> s.toMediaItem(if (i == first) startVideo else null) }, first, startMs.coerceAtLeast(0))
             // The song it starts on first, the rest in a new order.
             if (shuffled) reshuffle(p)
