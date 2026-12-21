@@ -38,6 +38,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **The Play tile in Quick Settings** picks up your last queue when Prism isn't running (#868).
 - **Skipping quickly on a slow connection** no longer makes Prism look up every song you skipped past, or hold up the rest of the app.
 - **Small cover screens:** the player's close-fitting layout is used on a Razr's whole cover screen too, not only in its smaller mode, so nothing overlaps with the buttons row on (#809).
+- **Phones with 4 GB of memory or less:** Prism keeps half as many covers in memory, so a long session leaves more room for everything else. Covers look the same.
 - **The update message** is easier to close: its × has room of its own (#872).
 - **Full player:** no darker strip behind Android's gesture bar.
 - **Songs YouTube doesn't play where you are (signed in):** Prism moves on to the next song at once, instead of loading for about half a minute.
