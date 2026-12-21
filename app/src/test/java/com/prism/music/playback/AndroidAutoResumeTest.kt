@@ -92,6 +92,25 @@ class AndroidAutoResumeTest {
         assertTrue(r.startPositionMs != C.TIME_UNSET)
     }
 
+    /** A party by link (1.9.1): its songs are never the saved queue, whatever ends Prism; a queue put on by the car is again. */
+    @Test fun aPartysSongsAreNeverTheSavedQueue() {
+        queueFile.writeText(saved())
+        val s = startService()
+        val q = app.container.queue
+        try {
+            s.saveQueue(now = true)
+            val before = queueFile.readText()
+            q.partySource = QueueSource(QueueKind.OTHER, "Party by link")
+            q.source.value = q.partySource!!
+            s.player.setMediaItems(queueItems(listOf(Song("party000001", "Made-up party song", durationSec = 200)), emptySet()))
+            s.saveQueue(now = true)
+            assertEquals(before, queueFile.readText())
+            q.source.value = QueueSource(QueueKind.PLAYLIST, "From the car")
+            s.saveQueue(now = true)
+            assertTrue(queueFile.readText().contains("party000001"))
+        } finally { q.partySource = null; q.source.value = QueueSource(QueueKind.OTHER, "") }
+    }
+
     /**
      * The car started the service, nothing was restored or played, then the car left and the service ended: its last
      * save used to write an empty queue over the saved one, so the next reconnect found nothing.

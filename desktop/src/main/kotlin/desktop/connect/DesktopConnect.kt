@@ -151,6 +151,8 @@ class DesktopConnect(
             opener: TrackOpener, ytm: YouTubeMusic, lyrics: () -> LyricsRepository?, scope: CoroutineScope,
             /** The sound device Windows plays to now, by its key and name (as last read). */
             output: () -> Pair<String, String>? = { null },
+            /** The time parties by link go by ([desktop.net.StreamHttp.networkTime]). */
+            partyClock: () -> Long = System::currentTimeMillis,
         ): DesktopConnect {
             val name = ConnectReceiver.defaultName()
             val shared = SharedFinder { NetworkCard.home()?.let { JmdnsFinder(it.address, name) } }
@@ -169,6 +171,7 @@ class DesktopConnect(
                 player, { me }, finder = { shared.acquire() }, output = output, delays = { settings.current.behavior.partyDelays },
                 searchSongs = { q -> ytm.search(q, SearchFilter.SONGS, others = true).items.filterIsInstance<SongItem>().map { it.song } },
                 mayPlay = { com.prism.music.data.ExplicitFilter.plays(settings.current.behavior.explicitContent, it) },
+                partyClock = partyClock, songDetails = { ids -> runCatching { ytm.queue(ids) }.getOrNull() }, keptIn = dataDir,
             )
             val sync = desktop.sync.DesktopSyncLink.create(pairings, scope, addresses = desktop.sync.DesktopSyncLink.addressFile(File(dataDir, "sync-addresses.txt")))
             return DesktopConnect(player, remote, cast, handoff, nearby, together, settings, scope, sync).also { it.start() }

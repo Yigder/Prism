@@ -340,11 +340,11 @@ fun main(args: Array<String>) {
             }
             val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing).also { shutdown.player.set(it as? AutoCloseable) } }
             val connectRef = remember { java.util.concurrent.atomic.AtomicReference<desktop.connect.DesktopConnect?>(null) }
-            // I433: keep the queue across restarts (paused at start; not a Listen Together guest's or a live station's).
+            // I433: keep the queue across restarts (paused at start; not a Listen Together guest's, a party by link's or a live station's).
             val queueStore = remember(player) {
                 desktop.player.QueueStore(
                     File(dataDir, desktop.player.QueueStore.FILE_NAME),
-                    isGuest = { connectRef.get()?.together?.state?.value is desktop.connect.TogetherState.Guest },
+                    isGuest = { connectRef.get()?.together?.let { it.state.value is desktop.connect.TogetherState.Guest || it.holdsQueue } == true },
                 ).also { shutdown.queue.set(it) }
             }
             LaunchedEffect(player, queueStore) {
@@ -355,6 +355,11 @@ fun main(args: Array<String>) {
                     if (saved != null && player.state.value.queue.isEmpty()) player.restore(saved.copy(volume = volume ?: saved.volume))
                 }
                 queueStore.watch(player, this)
+                // The party by link Prism was at when it was closed, once the queue above is really there (it is kept from then on).
+                withContext(Dispatchers.IO) {
+                    runCatching { (player as? desktop.player.DesktopPlayer)?.callOnPlayer {} }
+                    connectRef.get()?.together?.resumeParty()
+                }
             }
             LaunchedEffect(player, offline) { offline.watch(player, this) }
             // desktop/sing (B44, B45): Sing on the player's decks, and song recognition by the search box (the microphone
@@ -483,7 +488,7 @@ fun main(args: Array<String>) {
                 net.resolver?.let { r ->
                     desktop.connect.DesktopConnect.create(
                         player, settingsRepo, signIn.pairings, dataDir, net.http, desktop.player.StreamTrackOpener(r, net.streamHttp),
-                        ytm, { lyricsRepo }, appScope, output = { corrections.outputNow()?.let { it.key to it.name } },
+                        ytm, { lyricsRepo }, appScope, output = { corrections.outputNow()?.let { it.key to it.name } }, partyClock = net.networkTime::now,
                     )
                 }
             }.also { connectRef.set(it) }

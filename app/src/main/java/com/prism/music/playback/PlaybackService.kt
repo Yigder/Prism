@@ -116,6 +116,29 @@ internal fun savedQueueText(
     return InnerTube.json.encodeToString(SavedQueue.serializer(), q)
 }
 
+/**
+ * What the player holds as queue.json's text ([savedQueueText]). Here only what the player has to be asked for is read (the
+ * main thread): each item's stored song as it is, the place, and the play order while shuffled, walked from its first song.
+ * The text itself is put together by whoever calls the result.
+ */
+internal fun queueTextOf(player: ExoPlayer, q: QueueState): () -> String {
+    val count = player.mediaItemCount
+    val songJson = List(count) { player.getMediaItemAt(it).mediaMetadata.extras?.getString(EXTRA_SONG) }
+    val shuffle = player.shuffleModeEnabled
+    val order = if (shuffle) player.shuffleOrder.let { so ->
+        generateSequence(so.firstIndex.takeIf { it != androidx.media3.common.C.INDEX_UNSET }) { i -> so.getNextIndex(i).takeIf { it != androidx.media3.common.C.INDEX_UNSET } }
+            .take(count).toList()
+    } else emptyList()
+    val index = player.currentMediaItemIndex; val position = player.currentPosition
+    val title = q.source.value.title; val repeat = player.repeatMode
+    val autoplayStart = q.autoplayStart.value; val queued = q.userQueued.value
+    val marked = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).queuedMark }
+    // I257: Smart Shuffle only while it's really on for this queue.
+    val smart = q.source.value.takeIf { shuffle && q.smartShuffle.value && q.smartAllowed() }
+    val smartPicks = q.smartPicks.value
+    return { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks) }
+}
+
 /** What a resumed Prism plays ([resumptionOf]): the saved queue's songs, from [index] at [positionMs]. */
 internal data class Resumption(val songs: List<Song>, val index: Int, val positionMs: Long, val title: String, val marked: Set<Int> = emptySet())
 
@@ -1255,6 +1278,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val speed = speedFor(song)
             if (speed == 1f || speedPlays) player.setPlaybackSpeed(speed)
         }
+
+    /** A navigation voice has the music paused, and it plays on when the voice ends ([PauseOnDuckFocus]). */
+    val heldForVoice: Boolean get() = pauseOnDuck?.waitingToResume == true
 
     /** The speed [song] plays at now: 1× live or casting, the session's in Listen together, else the listener's own. */
     private fun speedFor(song: Song): Float = when {
@@ -3579,7 +3605,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     private fun currentPlace(): QueuePlace? {
-        if (!::player.isInitialized) return null
+        if (!::player.isInitialized || c.queue.partyHolds) return null
         val id = player.currentMediaItem?.mediaId ?: return null
         return QueuePlace(id, player.currentMediaItemIndex, player.currentPosition)
     }
@@ -3602,30 +3628,16 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * before came back; the in-app test PlaybackModesTest failed on it about every other run). Other saves go through
      * one writer, in order, and every write goes to a temporary file first, then takes the real one's place.
      */
-    private fun saveQueue(now: Boolean = false) {
-        if (!::player.isInitialized) return
-        // On this thread only what the player has to be asked for: each item's stored song as it is (not read), the
-        // place, and the play order while shuffled, walked from its first song. The file is put together by the writer.
+    internal fun saveQueue(now: Boolean = false) {
+        // (A party by link's songs aren't the listener's queue: that stays saved, [QueueState.partyHolds].)
+        if (!::player.isInitialized || c.queue.partyHolds) return
         val count = player.mediaItemCount
         // 1.8.9.5 (I203, #741): the car disconnecting ends a service that came up empty (the car started it, nothing was
         // restored or played yet). No save of it (the last one, or a delayed one after the car changes shuffle or repeat)
         // may replace the queue on disk with an empty one: the next reconnect's resume would find nothing. A queue the
         // listener cleared is still saved: the player held songs before (see [heldSongs], also set as the timeline fills).
         if (count > 0) heldSongs = true else if (!heldSongs) return
-        val songJson = List(count) { player.getMediaItemAt(it).mediaMetadata.extras?.getString(EXTRA_SONG) }
-        val shuffle = player.shuffleModeEnabled
-        val order = if (shuffle) player.shuffleOrder.let { so ->
-            generateSequence(so.firstIndex.takeIf { it != androidx.media3.common.C.INDEX_UNSET }) { i -> so.getNextIndex(i).takeIf { it != androidx.media3.common.C.INDEX_UNSET } }
-                .take(count).toList()
-        } else emptyList()
-        val index = player.currentMediaItemIndex; val position = player.currentPosition
-        val title = c.queue.source.value.title; val repeat = player.repeatMode
-        val autoplayStart = c.queue.autoplayStart.value; val queued = c.queue.userQueued.value
-        val marked = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).queuedMark }
-        // I257: Smart Shuffle only while it's really on for this queue.
-        val smart = c.queue.source.value.takeIf { shuffle && c.queue.smartShuffle.value && c.queue.smartAllowed() }
-        val smartPicks = c.queue.smartPicks.value
-        val text = { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks) }
+        val text = queueTextOf(player, c.queue)
         placeKeeper.saved(currentPlace())
         if (now) writeQueue(text()) else scope.launch(queueWriter) { writeQueue(text()) }
     }
@@ -3889,6 +3901,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         private fun forgetOldQueue() {
             c.queue.autoplayStart.value = -1
             c.queue.userQueued.value = emptySet()
+            c.queue.partySource = null
         }
 
         override fun onAddMediaItems(
@@ -4027,6 +4040,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (r == null) {
                 MediaSession.MediaItemsWithStartPosition(emptyList(), 0, C.TIME_UNSET)
             } else {
+                // (What they had on, whatever it is called: never a party by link's songs.)
+                c.queue.partySource = null
                 c.queue.source.value = QueueSource(QueueKind.OTHER, r.title)
                 MediaSession.MediaItemsWithStartPosition(queueItems(r.songs, r.marked), r.index, r.positionMs)
             }

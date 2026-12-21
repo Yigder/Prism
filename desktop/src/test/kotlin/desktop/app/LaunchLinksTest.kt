@@ -61,6 +61,18 @@ class LaunchLinksTest {
         assertNull(LaunchLinks.parseLink("https://example.com/watch?v=abc123XYZ01"))
     }
 
+    /** A party by link (#423): never its first song played at once, and one that can't be read is said to be one. */
+    @Test
+    fun aPartyLinkIsAParty() {
+        val songs = listOf('a', 'b').map { com.prism.music.data.model.Song(it.toString().repeat(10) + "A", "Made-up $it", durationSec = 200) }
+        val now = System.currentTimeMillis()
+        val plan = com.prism.music.playback.together.PartyLink.pick(songs).plan(now)
+        val link = com.prism.music.playback.together.PartyLink.of(plan)!!
+        for (text in listOf(link, "Listen with me: $link", "\"$link\"")) assertEquals(text, plan, com.prism.music.playback.together.PartyLink.findIn((LaunchLinks.parseArgs(listOf(text)).single() as LaunchTarget.Party).text, now)!!.plan)
+        assertTrue(LaunchLinks.parseLink(link.dropLast(4)) is LaunchTarget.Party)
+        assertEquals(LaunchTarget.Song(songs[0].id), LaunchLinks.parseLink(link.substringBefore('#')))
+    }
+
     @Test
     fun parsesPrismProtocolLinks() {
         assertEquals(

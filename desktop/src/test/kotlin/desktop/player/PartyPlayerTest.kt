@@ -244,4 +244,40 @@ class PartyPlayerTest {
         assertFalse(p.state.value.shuffle)
         assertEquals(listOf(1, 2, 3, 4, 5), p.state.value.coming)
     }
+
+    /** A party by link (#423) takes the queue's place: the listener's comes back as it was, order and all, paused. */
+    @Test fun theListenersQueueIsPutBackAsItWas() {
+        val ids = listOf("a", "b", "c", "d", "e")
+        val p = player(CrossfadePlayerTest.SideOpener(ids.associateWith { left } + mapOf("x" to right, "y" to right)))
+        assertNull("nothing on", p.keep())
+        p.playQueue(ids.map { song(it) }, 2)
+        p.setShuffle(true); p.setRepeat(RepeatMode.ALL)
+        await("playing") { p.state.value.shuffle && p.state.value.repeat == RepeatMode.ALL && p.positionNow() > 1_000 }
+        val order = p.playOrder()
+        val kept = p.keep()!!
+        assertTrue("${kept.positionMs}", kept.positionMs >= 1_000)
+        val key = p.state.value.queueKey
+        p.setParty(true, following = true)
+        p.partyLoad(listOf(song("x"), song("y")), 0, play = true)
+        await("the party's song") { p.state.value.current?.id == "x" && p.positionNow() > 300 }
+        assertEquals("one newer", key + 1, p.state.value.queueKey)
+        p.setParty(false)
+        p.putBack(kept, key + 1)
+        await("their own again") { p.state.value.current?.id == "c" }
+        assertEquals(ids, p.state.value.queue.map { it.id })
+        assertEquals(order, p.playOrder())
+        assertEquals(RepeatMode.ALL, p.state.value.repeat)
+        assertFalse(p.state.value.playing)
+        await("where it was") { p.positionNow() in kept.positionMs - 50..kept.positionMs + 50 }
+        // Something put on since stays.
+        p.playQueue(listOf(song("y")))
+        await("the listener's choice") { p.state.value.current?.id == "y" }
+        p.putBack(kept, key + 1)
+        assertEquals("y", p.callOnPlayer { p.state.value.current?.id })
+        // Asked for more queues than there were: the one put back is newer than all of them.
+        val far = p.state.value.queueKey + 3
+        p.putBack(kept, far)
+        await("their own once more") { p.state.value.current?.id == "c" }
+        assertEquals(far + 1, p.state.value.queueKey)
+    }
 }

@@ -66,6 +66,19 @@ class QueueEndRadioTest {
         assertEquals(1, asked.get())
     }
 
+    /** In someone's session, or at a party by link, what plays after the last song isn't Autoplay's to say. */
+    @Test
+    fun nothingIsAddedWhilePlayingAlongWithOthers() {
+        player.playQueue(queue, 4)
+        val w = watcher()
+        player.setParty(true, following = true)
+        feed(w, { at(4) })
+        assertEquals(0, asked.get())
+        player.setParty(false)
+        feed(w, { at(4) })
+        assertEquals("their own queue goes on as ever", queue + more, player.state.value.queue)
+    }
+
     @Test
     fun aLookInProgressIsNotStartedAgain() {
         player.playQueue(queue, 4)

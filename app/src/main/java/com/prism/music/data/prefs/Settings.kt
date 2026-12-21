@@ -1875,6 +1875,13 @@ object HomeSections {
         return layout.toMutableList().apply { addAll(at, add) }
     }
 
+    /** [layout] with Speed dial showing: turned on where it is, or put at the top, where YouTube Music has it (#53). */
+    fun withSpeedDial(layout: List<HomeSectionConfig>): List<HomeSectionConfig> = when {
+        layout.any { it.key == SPEED_DIAL && it.visible } -> layout
+        layout.any { it.key == SPEED_DIAL } -> layout.map { if (it.key == SPEED_DIAL) it.copy(visible = true) else it }
+        else -> defaults.filter { it.key == SPEED_DIAL } + layout
+    }
+
     /**
      * "Mixes from your music" is part of Made for you now: a layout with both keeps Made for you where it was; one with
      * only the old section gets Made for you in its place (shown or hidden, in its style, as it was).
@@ -4186,6 +4193,12 @@ class SettingsRepository(
     fun setEq(v: EqSettings) = edit { it[K.eq] = json.encodeToString(EqSettings.serializer(), v) }
     fun setHomeLayout(v: List<HomeSectionConfig>) = edit {
         it[K.homeLayout] = json.encodeToString(kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()), v)
+    }
+    /** Something was pinned to Speed dial: Home shows it (1.9.1), also where the section wasn't on Home yet. */
+    fun showSpeedDial() = edit { p ->
+        val layout = p[K.homeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull() } ?: HomePrefs().layout
+        val now = HomeSections.withSpeedDial(layout)
+        if (now != layout) p[K.homeLayout] = json.encodeToString(kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()), now)
     }
     fun setAutoAddSections(v: Boolean) = edit { it[K.autoAddSections] = v }
     fun setSearchSections(v: List<SearchSection>) = edit { it[K.searchSections] = v.joinToString(",") { s -> s.name } }

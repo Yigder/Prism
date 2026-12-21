@@ -480,4 +480,7 @@
     <string name="d_live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, סרגל הנגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או ללחוץ על «השמעה כאן» כדי להמשיך להאזין במחשב הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
     <string name="d_pause_canvas_hidden">השהיית Canvas כשהחלון מוסתר</string>
     <string name="d_pause_canvas_hidden_info">כל עוד Prism ממוזער או במגש המערכת, לא מחפשים ולא מורידים Canvas. כשפותחים שוב את Prism, ייתכן שיעברו כמה שניות עד שהוא יופיע.</string>
+    <string name="d_party_paste">הדבקת קישור למסיבה</string>
+    <string name="d_party_copied">הקישור הועתק. אפשר להדביק אותו בהודעה לחברים.</string>
+    <string name="d_party_waits">היא מתחילה מעצמה אם Prism פועל אז.</string>
 </resources>

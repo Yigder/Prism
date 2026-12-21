@@ -250,6 +250,14 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
                 adding = loaded.first
             }
         })
+        // The same songs at the same time for friends anywhere (1.9.1, #423): a link made of these songs.
+        val party = if (item is ArtistItem) emptyList() else listOf(ActionItem(PrismIcons.Link, tr(R.string.party_link_title)) {
+            c.scope.launch(Dispatchers.Main) {
+                val loaded = runCatching { whileLoading(context, title) { songsFor(c, target, shuffle = false, mix = false) } }.getOrNull()
+                if (loaded == null) Toast.makeText(context, tr(R.string.couldn_t_load, title), Toast.LENGTH_SHORT).show()
+                else c.together.making.value = loaded.first
+            }
+        })
         // A YouTube playlist, copied whole into a Prism playlist of your own (H7; signed in or not).
         val copyable: Pair<String, String>? = when {
             item is PlaylistItem && !item.isMix -> item.id to item.title
@@ -301,9 +309,9 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             coverFor = CoverFor.OfAlbum(item.id, item.title, item.thumbnail, c.covers.albumKey(item.id))
         }) else emptyList()
         if (extraTitle != null) {
-            ActionGroup(null, addTo + djSet + copy + pin + speedDial + home + cover + remove) { runAction(it, close) }
+            ActionGroup(null, addTo + djSet + party + copy + pin + speedDial + home + cover + remove) { runAction(it, close) }
             ActionGroup(extraTitle, extra.map { it.toAction() }) { runAction(it, close) }
-        } else ActionGroup(null, addTo + djSet + copy + pin + speedDial + home + cover + extra.map { it.toAction() } + remove) { runAction(it, close) }
+        } else ActionGroup(null, addTo + djSet + party + copy + pin + speedDial + home + cover + extra.map { it.toAction() } + remove) { runAction(it, close) }
     }
 }
 

@@ -478,4 +478,7 @@
     <string name="d_live_view_info">Habang may tumutugtog sa device na ipinares mo para mag-sync, ipinapakita ng player bar dito ang kantang iyon. Makokontrol mo ito mula rito, o i-click ang I-play dito para ituloy ang pakikinig sa computer na ito. Gumagana ito habang nasa iisang Wi-Fi ang dalawang device at bukas ang Prism, at dapat naka-on ito sa pareho. Walang ipinapadala habang naka-off ito.</string>
     <string name="d_pause_canvas_hidden">I-pause ang Canvas habang nakatago</string>
     <string name="d_pause_canvas_hidden_info">Habang naka-minimize ang Prism o nasa tray, walang Canvas na hahanapin o ida-download. Maaaring ilang segundo bago ito lumabas kapag binuksan mo ulit ang Prism.</string>
+    <string name="d_party_paste">I-paste ang link ng party</string>
+    <string name="d_party_copied">Nakopya ang link. I-paste ito sa mensahe sa mga kaibigan mo.</string>
+    <string name="d_party_waits">Kusa itong magsisimula kung tumatakbo ang Prism noon.</string>
 </resources>

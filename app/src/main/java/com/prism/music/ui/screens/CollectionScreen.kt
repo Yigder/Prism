@@ -601,7 +601,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val standIns by c.downloadStandIns.collectAsState()
     val downloadedCount = page.songs.count { downloads.forRow(it.id, standIns)?.state == Download.STATE_COMPLETED }
     val downloadingCount = page.songs.count { downloads.forRow(it.id, standIns)?.let { d -> d.state != Download.STATE_COMPLETED && d.state != Download.STATE_FAILED } == true }
-    val totalSec = visible.sumOf { it.durationSec }
+    // The footer counts what can play, as the header does: a dimmed row isn't a song you can hear (round 4, A16).
+    val counted = playableCollectionSongs(visible, ready = null)
+    val totalSec = counted.sumOf { it.durationSec }
     val popular = remember(live.page) { if (type == CollectionType.ALBUM) live.page.popularIds else emptySet() }
     // Playlists (and Liked songs) can have a picture of the listener's choosing.
     val coverKey = when (type) { CollectionType.PLAYLIST, CollectionType.PRISM -> page.id; CollectionType.LIKED -> "liked"; CollectionType.DOWNLOADS -> "downloads"; else -> null }
@@ -970,6 +972,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             val headerPlayableCount = remember(loadingMore, songs, songsOnly) {
                 if (!loadingMore && songs.isNotEmpty()) playableCollectionSongs(filterPlaylistSongs(songs, songsOnly), ready = null).size else null
             }
+            // With "Songs only" hiding some, the header's length is of the songs shown too (YouTube's is the whole list's).
+            val headerShownSec = remember(loadingMore, songs, songsOnly) {
+                if (!songsOnly || loadingMore) null
+                else filterPlaylistSongs(songs, true).takeIf { it.size < songs.size }?.let { shown -> playableCollectionSongs(shown, ready = null).sumOf { it.durationSec } }
+            }
             val header: @Composable () -> Unit = {
                 if (emptyDownloads) {
                     Column(
@@ -989,7 +996,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         shown, centred = !hero, privacy = privacy,
                         saved = if (localAlbum) savedHere else saved.takeIf { savableId != null },
                         onSaved = if (localAlbum) toggleSavedHere else toggleSaved,
-                        playableCount = headerPlayableCount,
+                        playableCount = headerPlayableCount, shownSec = headerShownSec,
                     )
                 }
             }
@@ -1027,7 +1034,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             ) { with(com.prism.music.ui.components.CountingLazyListScope(this)) {
                 // Counted as it's built (D54): what's above the songs differs by page, and a song's row is found by its place.
                 if (!sideBySide) item("header") { header() }
-                if (type == CollectionType.DOWNLOADS) item { DownloadsInfo(page.songs) { text, action -> confirm = text to action } }
+                if (type == CollectionType.DOWNLOADS) item { DownloadsInfo(page.songs) }
                 if (type == CollectionType.DOWNLOADS) item("downloaded-collections") {
                     DownloadedCollections(visible, sort, query, filtered = genreFilter != null || query.isNotBlank() || downloadKind != DownloadKind.ALL)
                 }
@@ -1224,7 +1231,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                     Text(
                         listOfNotNull(
                             page.year?.toString(),
-                            trp(R.plurals.n_songs, visible.size) + (if (totalSec > 0) ", ${durationText(totalSec)}" else ""),
+                            trp(R.plurals.n_songs, counted.size) + (if (totalSec > 0) ", ${durationText(totalSec)}" else ""),
                             if (downloadedCount > 0) tr(R.string.downloaded_2, downloadedCount) else null,
                             if (skippedCount > 0 && type != CollectionType.DOWNLOADS) tr(R.string.n_skipped, skippedCount) else null,
                         ).joinToString(" · ") + if (loadingMore) tr(R.string.loading_more) else "",
@@ -1466,16 +1473,35 @@ private val daysLengthRegex = Regex(
 private val playlistCountPartRegex = Regex("""^([\d,.\s]+)\s+(?:songs?|tracks?|videos?)$""", RegexOption.IGNORE_CASE)
 
 /**
+ * Whether the last of a header line's [parts] is the playlist's length, in any language: YouTube puts it after the views
+ * and the song count, and it has a time word or two numbers ("3 Stunden, 12 Minuten"). A line that ends with the count
+ * or the views has no length to change.
+ */
+private fun endsWithLength(parts: List<String>): Boolean {
+    val last = parts.last()
+    return Regex("""\b(?:days?|hours?|minutes?|seconds?)\b""", RegexOption.IGNORE_CASE).containsMatchIn(last) ||
+        parts.size >= 3 || Regex("""\d+(?:[.,\s]\d+)*""").findAll(last).count() >= 2
+}
+
+/**
  * Formats a playlist header's `secondSubtitle` length line according to [format] (I318, #659, #750) and replaces
- * YouTube's song count with Prism's [playableCount] once the full list is loaded and differs (I309, #823).
+ * YouTube's song count with Prism's [playableCount] once the full list is loaded and differs (I309, #823). [shownSec] is
+ * the length of the songs shown when some are hidden: it takes the place of YouTube's, which comes last on the line
+ * (0, none to play: no length).
  */
 internal fun formatPlaylistLength(
     secondSubtitle: String,
     format: com.prism.music.data.prefs.PlaylistLengthFormat,
     playableCount: Int? = null,
+    shownSec: Int? = null,
 ): String {
     val normalized = secondSubtitle.replace(" • ", " · ")
     if (normalized.isBlank()) return normalized
+    val parts = normalized.split(" · ")
+    if (shownSec != null && endsWithLength(parts)) {
+        val kept = parts.dropLast(1).joinToString(" · ")
+        return listOf(formatPlaylistLength(kept, format, playableCount), if (shownSec > 0) durationText(shownSec) else "").filter { it.isNotEmpty() }.joinToString(" · ")
+    }
     val withCount = if (playableCount == null) normalized else {
         normalized.split(" · ").joinToString(" · ") { part ->
             val m = playlistCountPartRegex.matchEntire(part.trim()) ?: return@joinToString part
@@ -1647,7 +1673,7 @@ private fun Header(type: CollectionType, page: CollectionPage, art: String?, cov
  * (release type and year, explicit, visibility), the library bookmark, and the description.
  */
 @Composable
-internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: String?, saved: Boolean?, onSaved: () -> Unit, playableCount: Int? = null) {
+internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: String?, saved: Boolean?, onSaved: () -> Unit, playableCount: Int? = null, shownSec: Int? = null) {
     val scheme = MaterialTheme.colorScheme
     val align = if (centred) TextAlign.Center else TextAlign.Start
     val nav = LocalNavigator.current
@@ -1691,7 +1717,7 @@ internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: Stri
         // A playlist's length ("3 days, 1 hour, 16 minutes") has its own line and wraps whole: it never shares a
         // line that cuts it short (#750, #659).
         val lengthFormat = LocalAppSettings.current.library.playlistLength
-        val length = if (page.kind == CollectionKind.ALBUM) "" else formatPlaylistLength(page.secondSubtitle, lengthFormat, playableCount)
+        val length = if (page.kind == CollectionKind.ALBUM) "" else formatPlaylistLength(page.secondSubtitle, lengthFormat, playableCount, shownSec)
         if (facts.isNotEmpty() || privacyLabel != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
             if (privacyLabel != null) {
                 Icon(if (privacy == "PUBLIC") PrismIcons.Globe else if (privacy == "UNLISTED") PrismIcons.Link else PrismIcons.Lock, null, Modifier.size(14.dp), tint = scheme.onSurfaceVariant)
@@ -2324,7 +2350,8 @@ private fun sizeText(bytes: Long): String =
 
 /** Under the Downloads header: space used, saved lyrics, and anything still downloading. */
 @Composable
-internal fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
+internal fun DownloadsInfo(songs: List<Song>) {
+    var asking by remember { mutableStateOf(false) }
     val c = LocalContainer.current
     val scheme = MaterialTheme.colorScheme
     val all by c.downloadState.collectAsState()
@@ -2373,7 +2400,14 @@ internal fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit)
             // Offline mode holds every download: say that, not "Downloading 64…" while nothing moves (round 3, A16).
             val offlineMode = com.prism.music.ui.theme.LocalAppSettings.current.behavior.offlineMode
             Text(if (offlineMode) tr(R.string.downloads_wait_offline) else tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
-            PrismTextButton(onClick = { ask(trp(R.plurals.cancel_n_downloads, active.size)) { c.downloads.removeMany(active.keys) } }) { Text(tr(R.string.cancel)) }
+            PrismTextButton(onClick = { asking = true }) { Text(tr(R.string.cancel)) }
+            // Its own question: under "Delete downloads", with a "Cancel" that did the opposite, it was easy to misread (round 4, A16).
+            if (asking) AlertDialog(
+                onDismissRequest = { asking = false },
+                title = { Text(trp(R.plurals.cancel_n_downloads, active.size)) },
+                confirmButton = { PrismTextButton(onClick = { asking = false; c.downloads.removeMany(active.keys) }) { Text(tr(R.string.downloads_stop_them)) } },
+                dismissButton = { PrismTextButton(onClick = { asking = false }) { Text(tr(R.string.downloads_keep_going)) } },
+            )
         }
         val unfinished = remember(all) { all.values.filter { it.state != Download.STATE_COMPLETED } }
         if (unfinished.isNotEmpty()) DownloadQueueStatus(unfinished)

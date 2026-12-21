@@ -65,6 +65,8 @@ class QueueEndRadio(
     /** One state of the player; a look for more starts in [scope] when it's due. */
     @Synchronized
     fun onState(s: PlayerState, scope: CoroutineScope) {
+        // (In a session, or at a party by link, what comes next isn't this computer's to add to.)
+        if (player.followsOthers) return
         val queue = s.queue
         val ids = queue.map { it.id }
         val r = run
@@ -101,7 +103,7 @@ class QueueEndRadio(
                 if (job !== me || !isActive) return@launch
                 // Replaced, or Autoplay switched off, while it looked.
                 if (!isRadios(player.state.value.queue.map { it.id }, asked)) return@launch
-                if (!autoplay() && !songRadio) return@launch
+                if (!autoplay() && !songRadio || player.followsOthers) return@launch
                 if (answer == null || answer.add.isEmpty()) return@launch
                 run = Run((current?.songs ?: asked) + answer.add.map { it.id }, answer.seed, answer.continuation, songRadio)
                 player.addAutoplay(answer.add)

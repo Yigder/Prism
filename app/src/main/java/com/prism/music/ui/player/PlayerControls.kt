@@ -535,7 +535,14 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
                         .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
                 )
             }
-            centerLabel()
+            // What's between the times keeps clear of both, at the largest font too (round 4, A16: "Downloaded · Opus 160
+            // kbps" lay over them). The room is the song's own length, the widest a time gets, so nothing moves as it plays.
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val timeRoom = if (!elapsed && !left) 0.dp else remember(measurer, density, times, duration) {
+                with(density) { measurer.measure("−" + formatTime(duration), times, maxLines = 1).size.width.toDp() } + 4.dp
+            }
+            Box(Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = timeRoom), content = centerLabel)
         }
     }
 }
@@ -599,7 +606,7 @@ fun BoxScope.BestPartChip(): Boolean {
     ) {
         Icon(if (now.mine) PrismIcons.FlameFilled else PrismIcons.Flame, null, tint = Color.White.copy(alpha = 0.92f), modifier = Modifier.size(12.dp))
         Spacer(Modifier.width(5.dp))
-        Text(if (now.mine) tr(R.string.your_best_part) else tr(R.string.best_part), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.92f))
+        Text(if (now.mine) tr(R.string.your_best_part) else tr(R.string.best_part), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.92f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
     return true
 }
@@ -1893,6 +1900,7 @@ fun QualityLabel(modifier: Modifier = Modifier, selected: Boolean = false, onCli
     Text(
         text,
         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         color = Color.White.copy(alpha = if (selected) 0.95f else 0.55f),
         modifier = modifier.clip(CircleShape)
             .background(Color.White.copy(alpha = if (selected) 0.14f else 0f))

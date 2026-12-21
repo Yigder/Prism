@@ -187,7 +187,8 @@ class DesktopPlayer(
 
     /** Playing along in a Listen together session ([setParty]), as a guest ([partyGuest]), at [partyNow]. */
     @Volatile private var party = false
-    private var partyGuest = false
+    @Volatile private var partyGuest = false
+    override val followsOthers get() = partyGuest
     private var partyNow = 1.0
     /** As a guest: the song's end is waited at ([partyStopAtEnd]). */
     private var partyStops = false
@@ -732,8 +733,20 @@ class DesktopPlayer(
     /** What to save to pick up where the listener left off. */
     @Volatile var resumeInfo: ResumeInfo? = null; private set
 
+    override fun keep(): ResumeInfo? = resumeInfo?.copy(positionMs = positionNow().coerceAtLeast(0))
+
+    override fun putBack(kept: ResumeInfo?, queueKey: Long) = post {
+        if (this.queueKey > queueKey) return@post
+        // (Newer than all that was asked for, also when some of it never came to a queue.)
+        this.queueKey = queueKey + 1
+        djOn = false; djLead = null
+        restoreLocked((kept ?: ResumeInfo(emptyList(), -1, 0, false, emptyList(), queue.repeat, 0f)).copy(volume = engine.volume))
+    }
+
     /** Puts a saved queue back, at its position, without playing. */
-    fun restore(info: ResumeInfo) = post {
+    fun restore(info: ResumeInfo) = post { restoreLocked(info) }
+
+    private fun restoreLocked(info: ResumeInfo) {
         queue.restore(info.songs, info.index, info.shuffle, info.order)
         source = QueueSource.NONE
         smart = false

@@ -9,6 +9,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over.
 - **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and in Prism for Windows. The page says who keeps up and who added which song, and each speaker or pair of headphones can have its own Bluetooth delay.
 - **Party guests without Prism:** friends on the same Wi-Fi scan a code, see what's playing and what's next in their browser, and suggest songs. You say yes or no, or let them in without asking. Off until you turn it on, for each session.
+- **Party by link:** send friends anywhere a link with your songs and a start time. Everyone's Prism, on phones and Windows, plays the same songs at the same time, about a second or two apart, and nothing goes through a server. Your own queue comes back when you leave or it ends (#423, #727).
 - **Last.fm, Spotify and your settings on the computer:** after pairing, Prism offers once to connect the computer to Last.fm and Spotify too, and to copy your phone's other settings.
 - **A short set-up for new installs:** pick the language and a look, and bring your music. Every step can be skipped.
 - **Offline mode:** one switch that keeps Prism off the internet. Your downloads and the files on your phone play as always, and casting and sync at home keep working. Off by default.
@@ -17,7 +18,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Square music videos on Home:** video cards can take the same shape as songs (#804).
 - **More and longer mixes:** Home can have mixes for up to 10 of your top genres, and mixes can run up to 100 songs (#865, #577).
 - **Canvas on a warm phone:** a switch keeps Canvas and animated covers moving when the phone gets warm (#779, #786).
-- **Speed dial:** pin songs, albums, artists and playlists to it.
+- **Speed dial:** pin songs, albums, artists and playlists to it. The first pin puts Speed dial on Home.
 - **Songs only:** a playlist can leave out its music videos, and remembers that (#860).
 - **Immersive artwork** can stretch the cover to fill the screen (#862).
 - **History:** "Remove all plays of this song" in a song's menu, with Undo (#882), and Shuffle takes your whole history or search, not only the part on screen (#678).
