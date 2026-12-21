@@ -99,6 +99,9 @@ object MusicVideoMatch {
         val reading = title.substring(dash + 3).trim()
         fun latin(c: Char) = !c.isLetter() || Character.UnicodeScript.of(c.code) == Character.UnicodeScript.LATIN
         if (native.all(::latin) || !reading.all(::latin) || reading.none { it.isLetter() }) return listOf(title)
+        // A version after the dash ("夏霞 - Live", "曲 - Instrumental") is no reading: another upload titled just that
+        // word would match.
+        if ((OTHER_TAKE + NEVER).any { it.containsMatchIn(reading.lowercase()) }) return listOf(title)
         return listOf(title, native, reading)
     }
 

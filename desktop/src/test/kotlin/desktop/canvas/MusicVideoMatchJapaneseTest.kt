@@ -61,4 +61,17 @@ class MusicVideoMatchJapaneseTest {
         assertTrue(ClipRepository.needsFinding(clipRow("s", null, NoClip.NO_VIDEO, null, before), after))
         assertFalse(ClipRepository.needsFinding(clipRow("s", null, NoClip.NO_VIDEO, null, after), after + 60_000))
     }
+
+    @Test fun aVersionAfterTheDashIsNoReading() {
+        val live = song("夏霞 - Live", "Some Band", "UCband", 240)
+        assertFalse(MusicVideoMatch.sameTitle(live, video("Live", "Some Band", "UCband", 250, "x")))
+        val inst = song("夏霞 - Instrumental", "Some Band", "UCband", 240)
+        assertFalse(MusicVideoMatch.sameTitle(inst, video("Instrumental", "Some Band", "UCband", 240, "y")))
+        assertTrue(MusicVideoMatch.sameTitle(song("夏霞 - Summer Haze", "Some Band", "UCband", 240), video("Summer Haze (Official Video)", "Some Band", "UCband", 240, "z")))
+    }
+
+    /** A later time would ask again at every play until then: a row's checkedAt is its last ask. */
+    @Test fun theRecheckTimeIsNoLaterThanTheRelease() {
+        assertTrue(ClipRepository.TITLES_CHANGED_AT <= 1798290000000L) // Sat 26 Dec 2026 13:00 UTC, 1.9.1's release
+    }
 }
