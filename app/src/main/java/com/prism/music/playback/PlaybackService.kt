@@ -422,7 +422,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         applySkipSilence()
         pictureSight = PictureSight(
             pictures, player, c.visible, scope,
-            shown = { player.surfaceSize.width > 0 || c.playerInSight() && PictureSight.videoNext(player) },
+            shown = { player.surfaceSize.width > 0 || !c.cast.casting && c.playerInSight() && PictureSight.videoNext(player) },
         ) { seen ->
             c.pictureSeen.value = seen
             if (player.currentMediaItem?.videoModeId != null) AudioDiagnostics.log("video", if (seen) "the picture is seen: it's loaded again" else "nobody can see the picture: no more of it is loaded")

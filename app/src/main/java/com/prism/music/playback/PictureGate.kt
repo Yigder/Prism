@@ -495,7 +495,8 @@ class PictureSight(
     private fun bringBack() {
         if (!gate.isSeen) return
         // The next song's start does it instead ([PictureGate.NEAR_END_MS]).
-        if (player.isPlaying && player.hasNextMediaItem() && PictureGate.nearEnd(player.currentPosition, player.duration)) return
+        // (A stall there isn't a pause: the sound is about to go on.)
+        if (player.playWhenReady && player.hasNextMediaItem() && PictureGate.nearEnd(player.currentPosition, player.duration)) return
         gate.bringBack(player.isPlaying)
     }
 
