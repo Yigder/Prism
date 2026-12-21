@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Spelar tillsammans med alla</string>
     <string name="party_link_behind">Musiken stannade här ett ögonblick. Du är med alla igen vid nästa låt.</string>
     <string name="party_link_left">Du lyssnar inte med de andra just nu. Kom ikapp för att höra det alla hör.</string>
+    <string name="tour_191_together_title">Tillsammans</string>
+    <string name="tour_191_together_about">Lyssna på samma musik som dina vänner, bredvid dig eller långt borta.</string>
+    <string name="tour_191_together_point_1">%1$s: mobiler och datorer på samma Wi-Fi spelar samma ögonblick i låten</string>
+    <string name="tour_191_together_point_2">Vänner utan Prism skannar en kod och föreslår låtar från sin webbläsare</string>
+    <string name="tour_191_together_point_3">%1$s: en länk spelar dina låtar för vänner var som helst, och startar när du säger till</string>
+    <string name="tour_191_together_point_4">%1$s: din mobil och din dator visar varandras musik och kan ta över</string>
+    <string name="tour_191_together_coach">Tryck på %1$s för att skicka dina låtar till vänner.</string>
+    <string name="tour_191_also_offline">%1$s: en enda knapp håller Prism borta från internet; dina nedladdningar spelas ändå</string>
+    <string name="tour_191_also_quality">%1$s: nedladdningar kan ha en egen kvalitet</string>
+    <string name="tour_191_also_dial">%1$s: lägg låtar, album, artister och spellistor på Hem</string>
+    <string name="tour_191_also_data">Låg kvalitet med skärmen av använder mindre än hälften så mycket data som förut</string>
 </resources>

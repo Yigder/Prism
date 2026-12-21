@@ -6530,4 +6530,15 @@
     <string name="party_link_together">מתנגן יחד עם כולם</string>
     <string name="party_link_behind">המוזיקה נעצרה כאן לרגע. בשיר הבא החיבור עם כולם יחזור.</string>
     <string name="party_link_left">כרגע זה לא מתנגן עם כולם. אפשר להדביק את הקצב כדי לשמוע מה שכולם שומעים.</string>
+    <string name="tour_191_together_title">ביחד</string>
+    <string name="tour_191_together_about">האזן לאותה מוזיקה כמו החברים שלך, בין אם הם לידך ובין אם רחוק.</string>
+    <string name="tour_191_together_point_1">%1$s: טלפונים ומחשבים באותה רשת Wi-Fi מנגנים את אותו רגע בשיר</string>
+    <string name="tour_191_together_point_2">חברים בלי Prism סורקים קוד ומציעים שירים מהדפדפן שלהם</string>
+    <string name="tour_191_together_point_3">%1$s: קישור מנגן את השירים שלך לחברים בכל מקום, ומתחיל כשתגיד</string>
+    <string name="tour_191_together_point_4">%1$s: הטלפון והמחשב שלך מציגים זה לזה את המוזיקה ויכולים להשתלט על ההשמעה</string>
+    <string name="tour_191_together_coach">הקש על %1$s כדי לשלוח לחברים את השירים שלך.</string>
+    <string name="tour_191_also_offline">%1$s: מתג אחד משאיר את Prism מחוץ לאינטרנט; ההורדות שלך ימשיכו להתנגן</string>
+    <string name="tour_191_also_quality">%1$s: להורדות יכולה להיות איכות משלהן</string>
+    <string name="tour_191_also_dial">%1$s: שים שירים, אלבומים, אמנים ורשימות השמעה בדף הבית</string>
+    <string name="tour_191_also_data">איכות נמוכה כשהמסך כבוי משתמשת בפחות ממחצית הנתונים מאשר קודם</string>
 </resources>

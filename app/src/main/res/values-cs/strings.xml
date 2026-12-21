@@ -6621,4 +6621,15 @@
     <string name="party_link_together">Hraje spolu se všemi</string>
     <string name="party_link_behind">Hudba se tu na chvíli zastavila. U další skladby budeš zase se všemi.</string>
     <string name="party_link_left">Teď neposloucháš s ostatními. Dožeň je a uslyšíš to, co všichni.</string>
+    <string name="tour_191_together_title">Společně</string>
+    <string name="tour_191_together_about">Poslouchej stejnou hudbu jako tví přátelé, ať jsou vedle tebe, nebo daleko.</string>
+    <string name="tour_191_together_point_1">%1$s: telefony a počítače na stejné Wi-Fi přehrávají stejné místo v písni</string>
+    <string name="tour_191_together_point_2">Přátelé bez Prism naskenují kód a navrhují písně ze svého prohlížeče</string>
+    <string name="tour_191_together_point_3">%1$s: odkaz přehraje tvé písně přátelům kdekoli a začne, až řekneš</string>
+    <string name="tour_191_together_point_4">%1$s: tvůj telefon a počítač si navzájem ukazují hudbu a umí ji převzít</string>
+    <string name="tour_191_together_coach">Klepni na %1$s a pošli přátelům své písně.</string>
+    <string name="tour_191_also_offline">%1$s: jeden přepínač udrží Prism mimo internet; tvoje stažené písně se přehrají dál</string>
+    <string name="tour_191_also_quality">%1$s: stahování může mít vlastní kvalitu</string>
+    <string name="tour_191_also_dial">%1$s: dej písně, alba, interprety a playlisty na Domů</string>
+    <string name="tour_191_also_data">Nízká kvalita při vypnuté obrazovce spotřebuje méně než polovinu dat než dřív</string>
 </resources>

@@ -6439,4 +6439,15 @@
     <string name="party_link_together">همراه با همه پخش می‌شود</string>
     <string name="party_link_behind">موسیقی اینجا لحظه‌ای ایستاد. از آهنگ بعدی دوباره با همه هستید.</string>
     <string name="party_link_left">الان همراه بقیه نیستید. به آن‌ها برسید تا همان را بشنوید که همه می‌شنوند.</string>
+    <string name="tour_191_together_title">با هم</string>
+    <string name="tour_191_together_about">همان موسیقی دوستانتان را بشنوید، چه کنارتان باشند چه دور.</string>
+    <string name="tour_191_together_point_1">%1$s: گوشی‌ها و رایانه‌های متصل به یک Wi-Fi همان لحظه‌ی آهنگ را پخش می‌کنند</string>
+    <string name="tour_191_together_point_2">دوستان بدون Prism یک کد را اسکن می‌کنند و از مرورگر خود آهنگ پیشنهاد می‌دهند</string>
+    <string name="tour_191_together_point_3">%1$s: یک پیوند آهنگ‌هایتان را برای دوستان در هر جا پخش می‌کند و هر وقت بگویید شروع می‌شود</string>
+    <string name="tour_191_together_point_4">%1$s: گوشی و رایانه‌تان موسیقی یکدیگر را نشان می‌دهند و می‌توانند پخش را به دست بگیرند</string>
+    <string name="tour_191_together_coach">برای فرستادن آهنگ‌هایتان به دوستان، %1$s را بزنید.</string>
+    <string name="tour_191_also_offline">%1$s: یک کلید Prism را از اینترنت دور نگه می‌دارد؛ دانلودهایتان همچنان پخش می‌شوند</string>
+    <string name="tour_191_also_quality">%1$s: دانلودها می‌توانند کیفیت جداگانه‌ای داشته باشند</string>
+    <string name="tour_191_also_dial">%1$s: آهنگ‌ها، آلبوم‌ها، هنرمندان و پلی‌لیست‌ها را در خانه بگذارید</string>
+    <string name="tour_191_also_data">کیفیت پایین با صفحه‌ی خاموش کمتر از نصف داده‌ی قبل مصرف می‌کند</string>
 </resources>

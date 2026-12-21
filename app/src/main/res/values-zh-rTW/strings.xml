@@ -6348,4 +6348,15 @@
     <string name="party_link_together">正在和大家一起播放</string>
     <string name="party_link_behind">這裡的音樂停了一會兒。下一首開始你會重新和大家一起。</string>
     <string name="party_link_left">你現在沒有和大家一起聽。追上大家，聽聽大家正在聽的歌。</string>
+    <string name="tour_191_together_title">一起</string>
+    <string name="tour_191_together_about">和朋友聽同樣的音樂，無論他們在身邊還是在遠方。</string>
+    <string name="tour_191_together_point_1">%1$s：同一 Wi-Fi 下的手機和電腦播放歌曲的同一時刻</string>
+    <string name="tour_191_together_point_2">沒有 Prism 的朋友掃描 QR 碼，就能在瀏覽器裡推薦歌曲</string>
+    <string name="tour_191_together_point_3">%1$s：一個連結就能把你的歌播放給任何地方的朋友，由你決定何時開始</string>
+    <string name="tour_191_together_point_4">%1$s：你的手機和電腦會顯示彼此的音樂，還能接管播放</string>
+    <string name="tour_191_together_coach">輕觸「%1$s」，把你的歌曲傳送給朋友。</string>
+    <string name="tour_191_also_offline">%1$s：一個開關就能讓 Prism 不連網，已下載的歌曲照常播放</string>
+    <string name="tour_191_also_quality">%1$s：下載可以有自己的音質</string>
+    <string name="tour_191_also_dial">%1$s：把歌曲、專輯、藝人和播放清單放到首頁</string>
+    <string name="tour_191_also_data">螢幕關閉時的低音質，用的流量不到以前的一半</string>
 </resources>

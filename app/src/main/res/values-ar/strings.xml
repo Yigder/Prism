@@ -6803,4 +6803,15 @@
     <string name="party_link_together">يشغّل مع الجميع</string>
     <string name="party_link_behind">توقفت الموسيقى هنا للحظة. ستعود مع الجميع عند الأغنية التالية.</string>
     <string name="party_link_left">أنت لا تستمع مع البقية الآن. الحق بهم لتسمع ما يسمعه الجميع.</string>
+    <string name="tour_191_together_title">معًا</string>
+    <string name="tour_191_together_about">استمع إلى الموسيقى نفسها مع أصدقائك، بجانبك أو بعيدًا عنك.</string>
+    <string name="tour_191_together_point_1">%1$s: الهواتف والحواسيب على شبكة Wi-Fi نفسها تشغّل اللحظة نفسها من الأغنية</string>
+    <string name="tour_191_together_point_2">الأصدقاء الذين لا يملكون Prism يمسحون رمزًا ويقترحون الأغاني من متصفحهم</string>
+    <string name="tour_191_together_point_3">%1$s: رابط يشغّل أغانيك لأصدقائك في أي مكان، وتبدأ عندما تقول</string>
+    <string name="tour_191_together_point_4">%1$s: يعرض هاتفك وحاسوبك موسيقى بعضهما ويمكن لأي منهما تولّيها</string>
+    <string name="tour_191_together_coach">انقر على %1$s لإرسال أغانيك إلى الأصدقاء.</string>
+    <string name="tour_191_also_offline">%1$s: مفتاح واحد يُبقي Prism بعيدًا عن الإنترنت، وتنزيلاتك تعمل كالمعتاد</string>
+    <string name="tour_191_also_quality">%1$s: يمكن أن يكون للتنزيلات جودة خاصة بها</string>
+    <string name="tour_191_also_dial">%1$s: ضع الأغاني والألبومات والفنانين وقوائم التشغيل في الرئيسية</string>
+    <string name="tour_191_also_data">الجودة المنخفضة مع إطفاء الشاشة تستهلك أقل من نصف البيانات التي كانت تستهلكها</string>
 </resources>

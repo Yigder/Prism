@@ -6348,4 +6348,15 @@
     <string name="party_link_together">Diputar bersama semua orang</string>
     <string name="party_link_behind">Musik sempat berhenti di sini. Anda akan bersama semua orang lagi di lagu berikutnya.</string>
     <string name="party_link_left">Anda sedang tidak ikut mendengarkan. Kejar yang lain untuk mendengar apa yang didengar semua orang.</string>
+    <string name="tour_191_together_title">Bersama</string>
+    <string name="tour_191_together_about">Dengarkan musik yang sama dengan teman-temanmu, baik di sebelahmu maupun jauh.</string>
+    <string name="tour_191_together_point_1">%1$s: ponsel dan komputer di Wi-Fi yang sama memutar bagian lagu yang sama</string>
+    <string name="tour_191_together_point_2">Teman tanpa Prism memindai kode dan menyarankan lagu dari browser mereka</string>
+    <string name="tour_191_together_point_3">%1$s: satu tautan memutar lagumu untuk teman di mana saja, dimulai saat kamu bilang</string>
+    <string name="tour_191_together_point_4">%1$s: ponsel dan komputermu saling menampilkan musik dan bisa mengambil alih pemutaran</string>
+    <string name="tour_191_together_coach">Ketuk %1$s untuk mengirim lagumu ke teman.</string>
+    <string name="tour_191_also_offline">%1$s: satu sakelar membuat Prism tidak memakai internet; unduhanmu tetap diputar</string>
+    <string name="tour_191_also_quality">%1$s: unduhan bisa punya kualitas sendiri</string>
+    <string name="tour_191_also_dial">%1$s: taruh lagu, album, artis, dan playlist di Beranda</string>
+    <string name="tour_191_also_data">Kualitas rendah saat layar mati memakai kurang dari separuh data dibanding sebelumnya</string>
 </resources>

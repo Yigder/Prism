@@ -6348,4 +6348,15 @@
     <string name="party_link_together">Dimainkan bersama semua orang</string>
     <string name="party_link_behind">Muzik terhenti di sini seketika. Anda akan bersama semua orang semula pada lagu seterusnya.</string>
     <string name="party_link_left">Anda tidak mendengar bersama sekarang. Kejar yang lain untuk mendengar apa yang semua orang dengar.</string>
+    <string name="tour_191_together_title">Bersama</string>
+    <string name="tour_191_together_about">Dengar muzik yang sama dengan rakan anda, sama ada di sebelah anda atau jauh.</string>
+    <string name="tour_191_together_point_1">%1$s: telefon dan komputer pada Wi-Fi yang sama memainkan detik lagu yang sama</string>
+    <string name="tour_191_together_point_2">Rakan tanpa Prism mengimbas kod dan mencadangkan lagu daripada pelayar mereka</string>
+    <string name="tour_191_together_point_3">%1$s: satu pautan memainkan lagu anda untuk rakan di mana-mana, bermula apabila anda beritahu</string>
+    <string name="tour_191_together_point_4">%1$s: telefon dan komputer anda saling menunjukkan muzik dan boleh mengambil alih pemainan</string>
+    <string name="tour_191_together_coach">Ketik %1$s untuk menghantar lagu anda kepada rakan.</string>
+    <string name="tour_191_also_offline">%1$s: satu suis memastikan Prism tidak menggunakan internet; muat turun anda masih dimainkan</string>
+    <string name="tour_191_also_quality">%1$s: muat turun boleh mempunyai kualiti tersendiri</string>
+    <string name="tour_191_also_dial">%1$s: letakkan lagu, album, artis dan senarai main di Laman Utama</string>
+    <string name="tour_191_also_data">Kualiti rendah semasa skrin mati menggunakan kurang separuh data berbanding dahulu</string>
 </resources>

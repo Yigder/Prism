@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Mindenkivel együtt szól</string>
     <string name="party_link_behind">A zene itt egy pillanatra megállt. A következő dalnál újra együtt leszel a többiekkel.</string>
     <string name="party_link_left">Most nem a többiekkel együtt hallgatod. Zárkózz fel, hogy azt halld, amit mindenki.</string>
+    <string name="tour_191_together_title">Együtt</string>
+    <string name="tour_191_together_about">Hallgasd ugyanazt a zenét, mint a barátaid, akár melletted vannak, akár messze.</string>
+    <string name="tour_191_together_point_1">%1$s: az ugyanazon a Wi-Fi-n lévő telefonok és számítógépek a dal ugyanazon pontját játsszák</string>
+    <string name="tour_191_together_point_2">A Prism nélküli barátok beolvasnak egy kódot, és a böngészőjükből javasolnak dalokat</string>
+    <string name="tour_191_together_point_3">%1$s: egy link lejátssza a dalaidat a barátaidnak bárhol, és akkor indul, amikor te mondod</string>
+    <string name="tour_191_together_point_4">%1$s: a telefonod és a számítógéped megmutatja egymás zenéjét, és át is veheti a lejátszást</string>
+    <string name="tour_191_together_coach">Koppints a(z) %1$s elemre, hogy elküldd a dalaidat a barátaidnak.</string>
+    <string name="tour_191_also_offline">%1$s: egyetlen kapcsoló távol tartja a Prismet az internettől; a letöltéseid tovább szólnak</string>
+    <string name="tour_191_also_quality">%1$s: a letöltéseknek saját minőségük lehet</string>
+    <string name="tour_191_also_dial">%1$s: tedd a dalokat, albumokat, előadókat és lejátszási listákat a Kezdőlapra</string>
+    <string name="tour_191_also_data">Az alacsony minőség kikapcsolt képernyőnél a korábbi adatmennyiség felénél is kevesebbet használ</string>
 </resources>

@@ -6439,4 +6439,15 @@
     <string name="party_link_together">Παίζει μαζί με όλους</string>
     <string name="party_link_behind">Η μουσική σταμάτησε εδώ για λίγο. Θα είσαι ξανά με όλους στο επόμενο τραγούδι.</string>
     <string name="party_link_left">Δεν ακούς μαζί με τους άλλους τώρα. Πρόλαβέ τους για να ακούσεις ό,τι ακούν όλοι.</string>
+    <string name="tour_191_together_title">Μαζί</string>
+    <string name="tour_191_together_about">Άκου την ίδια μουσική με τους φίλους σου, δίπλα σου ή μακριά.</string>
+    <string name="tour_191_together_point_1">%1$s: τα τηλέφωνα και οι υπολογιστές στο ίδιο Wi-Fi παίζουν την ίδια στιγμή του τραγουδιού</string>
+    <string name="tour_191_together_point_2">Φίλοι χωρίς Prism σαρώνουν έναν κωδικό και προτείνουν τραγούδια από το πρόγραμμα περιήγησής τους</string>
+    <string name="tour_191_together_point_3">%1$s: ένας σύνδεσμος παίζει τα τραγούδια σου σε φίλους οπουδήποτε, ξεκινώντας όταν πεις</string>
+    <string name="tour_191_together_point_4">%1$s: το τηλέφωνο και ο υπολογιστής σου δείχνουν ο ένας τη μουσική του άλλου και μπορούν να την αναλάβουν</string>
+    <string name="tour_191_together_coach">Πάτα %1$s για να στείλεις τα τραγούδια σου σε φίλους.</string>
+    <string name="tour_191_also_offline">%1$s: ένας διακόπτης κρατά το Prism εκτός διαδικτύου· οι λήψεις σου συνεχίζουν να παίζουν</string>
+    <string name="tour_191_also_quality">%1$s: οι λήψεις μπορούν να έχουν δική τους ποιότητα</string>
+    <string name="tour_191_also_dial">%1$s: βάλε τραγούδια, άλμπουμ, καλλιτέχνες και playlist στην Αρχική</string>
+    <string name="tour_191_also_data">Η χαμηλή ποιότητα με κλειστή οθόνη χρησιμοποιεί λιγότερα από τα μισά δεδομένα από πριν</string>
 </resources>
