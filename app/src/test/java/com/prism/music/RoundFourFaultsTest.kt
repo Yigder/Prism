@@ -132,6 +132,7 @@ class RoundFourFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BRO
         assertEquals("in another language too", "40 Titel · 1 hr 3 min", shown("40 Titel • 3 Stunden, 12 Minuten", 12, 3_780))
         assertEquals("no length given, none added", "12 songs", shown("40 tracks", 12, 3_780))
         assertEquals("none to play", "0 songs", shown("40 tracks • 5 hours, 43 minutes", 0, 0))
+        for (line in listOf("40 Titel", "1.200 Aufrufe", "1,2 k vues", "12 Aufrufe · 40 Titel")) assertEquals("no length given in another language", line, shown(line, 12, 3_780))
         assertEquals("1.2K views", shown("1.2K views", 12, 3_780))
         assertEquals("nothing hidden: YouTube's own", "40 tracks · 3 hours, 12 minutes", formatPlaylistLength("40 tracks • 3 hours, 12 minutes", PlaylistLengthFormat.entries.first(), 40))
     }

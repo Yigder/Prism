@@ -1472,7 +1472,16 @@ private val daysLengthRegex = Regex(
 
 private val playlistCountPartRegex = Regex("""^([\d,.\s]+)\s+(?:songs?|tracks?|videos?)$""", RegexOption.IGNORE_CASE)
 
-private val playlistViewsPartRegex = Regex("""^[\d,.\s]+[KMB]?\s+views?$""", RegexOption.IGNORE_CASE)
+/**
+ * Whether the last of a header line's [parts] is the playlist's length, in any language: YouTube puts it after the views
+ * and the song count, and it has a time word or two numbers ("3 Stunden, 12 Minuten"). A line that ends with the count
+ * or the views has no length to change.
+ */
+private fun endsWithLength(parts: List<String>): Boolean {
+    val last = parts.last()
+    return Regex("""\b(?:days?|hours?|minutes?|seconds?)\b""", RegexOption.IGNORE_CASE).containsMatchIn(last) ||
+        parts.size >= 3 || Regex("""\d+(?:[.,\s]\d+)*""").findAll(last).count() >= 2
+}
 
 /**
  * Formats a playlist header's `secondSubtitle` length line according to [format] (I318, #659, #750) and replaces
@@ -1489,8 +1498,7 @@ internal fun formatPlaylistLength(
     val normalized = secondSubtitle.replace(" • ", " · ")
     if (normalized.isBlank()) return normalized
     val parts = normalized.split(" · ")
-    val length = parts.last()
-    if (shownSec != null && length.any { it.isDigit() } && !playlistCountPartRegex.matches(length.trim()) && !playlistViewsPartRegex.matches(length.trim())) {
+    if (shownSec != null && endsWithLength(parts)) {
         val kept = parts.dropLast(1).joinToString(" · ")
         return listOf(formatPlaylistLength(kept, format, playableCount), if (shownSec > 0) durationText(shownSec) else "").filter { it.isNotEmpty() }.joinToString(" · ")
     }

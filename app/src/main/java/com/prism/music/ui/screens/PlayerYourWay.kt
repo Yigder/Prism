@@ -305,14 +305,14 @@ fun PlayerPartsPreview(s: com.prism.music.data.prefs.AppSettings, modifier: Modi
                                     }
                                 }
                                 Spacer(Modifier.width(6.dp))
-                                Spot(PlayerPart.QUALITY) { Text(tr(R.string.sample_stream_quality), color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1) }
+                                Spot(PlayerPart.QUALITY) { Text(tr(R.string.sample_stream_quality), color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
                                 // With Crossfade on: the mark where the next song comes in.
                                 if (s.mix.on) {
                                     Spacer(Modifier.width(6.dp))
                                     Spot(PlayerPart.CROSSFADE_MARK) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Box(Modifier.size(2.dp, 10.dp).background(Color.White.copy(alpha = 0.85f)))
-                                            Text(" " + tr(R.string.crossfade_mark), color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1)
+                                            Text(" " + tr(R.string.crossfade_mark), color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                         }
                                     }
                                 }
