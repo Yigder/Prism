@@ -482,9 +482,22 @@ dependencies {
     testImplementation(compose.desktop.uiTestJUnit4)
 }
 
+/**
+ * The packaged app's Java options (Prism.cfg). Memory: Java would take up to a quarter of the computer's (12 GB of 48),
+ * starting at a 64th. Prism starts small and gives memory back sooner (the free ratios). 2 GB is a limit, not what it takes: a
+ * library of 20,000 songs needs about 200 MB, but a playlist's page draws every row at once, and 10,000 likes took 680 MB.
+ * START_ARCHIVE is the class data archive Prism makes for itself after its first start (desktop.app.StartArchive): named
+ * from the app's folder (%LOCALAPPDATA%\PrismApp) into the data folder beside it. Not there, or not right for these jars:
+ * Java starts without it (forward slashes: jpackage drops the others). VerifySharedSpaces checks its contents first (no
+ * measurable time), so a damaged one is passed over.
+ */
+val HEAP_OPTIONS = listOf("-Xms64m", "-Xmx2g", "-XX:MinHeapFreeRatio=20", "-XX:MaxHeapFreeRatio=40")
+val START_ARCHIVE = listOf("-XX:SharedArchiveFile=\$ROOTDIR/../Prism/start/prism.jsa", "-XX:+VerifySharedSpaces")
+
 compose.desktop {
     application {
         mainClass = "desktop.app.MainKt"
+        jvmArgs += HEAP_OPTIONS + START_ARCHIVE
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe)
             packageName = "Prism"
@@ -492,8 +505,9 @@ compose.desktop {
             vendor = "Yigder"
             description = "Prism"
             licenseFile.set(file("../LICENSE"))
+            // jdk.management: whether Java runs on the start archive (desktop.app.StartArchive.javaUsesIt).
             // I405 (#877): jdk.accessibility is required when Windows has Java Access Bridge enabled, or the JVM fails to launch.
-            modules("java.instrument", "java.management", "java.net.http", "jdk.accessibility", "jdk.dynalink", "jdk.unsupported", "java.naming", "jdk.crypto.ec", "java.sql")
+            modules("java.instrument", "java.management", "jdk.management", "java.net.http", "jdk.accessibility", "jdk.dynalink", "jdk.unsupported", "java.naming", "jdk.crypto.ec", "java.sql")
             // B49: no installer file associations (they can take a music type over); the installed app adds itself to
             // "Open with" and registers prism:// links instead (desktop.app.WindowsRegistration).
             // The program goes to %LOCALAPPDATA%\PrismApp. Uninstalling, and so every update, deletes the whole install
@@ -508,6 +522,8 @@ compose.desktop {
 // -Dprism.volume / -Dprism.autoplay (only for `run`; nothing is baked into the packaged app).
 afterEvaluate {
     tasks.withType<JavaExec>().matching { it.name == "run" }.configureEach {
+        // $ROOTDIR means something to the packaged Prism.exe only.
+        jvmArgs = jvmArgs.orEmpty() - START_ARCHIVE.toSet()
         project.properties.filterKeys { it.startsWith("prism.") }.forEach { (k, v) -> systemProperty(k, v.toString()) }
     }
 }

@@ -136,11 +136,12 @@ object DesktopSyncLink {
     /** The home card as it is, looked at again every [pollMs] (Windows says nothing when it changes). */
     fun homeFlow(scope: CoroutineScope, homeNow: () -> NetworkCard.Home?, pollMs: Long): StateFlow<SyncHome?> {
         fun now() = runCatching { homeNow() }.getOrNull()?.let { SyncHome(it.address, it.prefix) }
-        val flow = MutableStateFlow(now())
+        // The first look too: listing Windows' network cards takes 100 ms and more, and this is called as the window opens.
+        val flow = MutableStateFlow<SyncHome?>(null)
         scope.launch(Dispatchers.IO) {
             while (isActive) {
-                delay(pollMs)
                 flow.value = now()
+                delay(pollMs)
             }
         }
         return flow

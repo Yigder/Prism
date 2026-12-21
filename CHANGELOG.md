@@ -63,6 +63,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **On TV:** lyrics follow "Show only the translation" (#842).
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
+- **Windows starts faster:** the first page shows in about 2 seconds instead of 4 and a half on our test PC. Prism gets this ready by itself about a minute after its first start, so it counts from the second start on.
 - **Windows:** Prism starts on computers with Java Access Bridge turned on (#877), and playlists longer than 100 songs load in full.
 - **Windows:** Library > Playlists no longer closes Prism for anyone with a smart playlist (#885), and Prism no longer closes by itself now and then when it shuts its library or takes over a phone's.
 - **Windows:** the queue comes back after a restart, paused where you left it.

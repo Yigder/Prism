@@ -174,7 +174,7 @@ internal fun windowCloseAction(keepPlayingInTray: Boolean): WindowCloseAction =
 
 fun main(args: Array<String>) {
     // Before any window: RivaTuner's frame counter in Prism's process made its memory grow without end (OverlayHooks).
-    desktop.os.OverlayHooks.keepOut()
+    val hooksOut = Beside("prism-hooks") { desktop.os.OverlayHooks.keepOut() }
     val dataDir = SingleInstance.defaultDataDir()
     // An error nothing catches is written to <data>\crashes first thing (Backup & about → Diagnostics shows the last),
     // and the diagnostics log (off until its switch is on) is kept in <data>\diagnostics.
@@ -202,12 +202,18 @@ fun main(args: Array<String>) {
         incomingArgs.tryEmit(initialArgs)
     }
     val primaryHandle = instance as SingleInstance.AcquireResult.Primary
+    // The start archive (StartArchive): marks this start until its window shows, so one that never does is started without it.
+    val startArchive = StartArchive.here(dataDir)?.also { it.begin() }
     // prism:// links and "Open with" for music files, from the installed app only (never takes over a file type).
     WindowsRegistration.registerIfInstalled()
     // A restore picked last time (Settings → Backup & about) goes in place first, before anything opens its files.
     val restored = desktop.data.backup.PendingRestore.apply(dataDir)
     // Read Offline mode synchronously before any HTTP client, database, or background worker is constructed.
     desktop.data.DesktopSettings.initOfflineMode(dataDir)
+    // Beside the database, what the first page waits for next: the HTTP clients, the settings and Prism's words (1.9.1, PC1).
+    val netBeside = Beside("prism-net") { StreamHttp() }
+    val settingsBeside = Beside("prism-settings") { desktop.data.DesktopSettings.open().also(::applyFirstRunDefaults) }
+    Beside("prism-words") { com.prism.music.tr(com.prism.music.R.string.app_name) }
     // The database (%LOCALAPPDATA%\Prism\prism.db): opened once here, closed at exit. Without it (a file from a newer
     // Prism, a broken file) Prism still plays, keeping nothing.
     val opened = runCatching { desktop.data.DesktopDatabase.open() }
@@ -221,11 +227,13 @@ fun main(args: Array<String>) {
     // Quitting in order (desktop.app.AppShutdown): player, history, database, then the lock.
     val shutdown = AppShutdown(database, primaryHandle).apply { runAtJvmExit() }
 
+    // Asked for first thing in main; done before there can be a window.
+    hooksOut.get()
     try {
         // Not exitProcessOnExit: that would end the process before the history and the database are closed below.
         application(exitProcessOnExit = false) {
-            val net = remember { StreamHttp() }
-            val settingsRepo = remember { desktop.data.DesktopSettings.open().also(::applyFirstRunDefaults) }
+            val net = remember { netBeside.get() }
+            val settingsRepo = remember { settingsBeside.get() }
             val inner = remember { InnerTube(net.http, { settingsRepo.current }) }
             // "Songs instead of videos everywhere": an album's tracks listed as videos are its songs (the phone's AppContainer).
             val ytm = remember { YouTubeMusic(inner, songsEverywhere = { settingsRepo.current.let { it.radioSongsOnly && it.songsEverywhere } }) }
@@ -654,6 +662,8 @@ fun main(args: Array<String>) {
                 }
             }
             var mainVisible by remember { mutableStateOf(true) }
+            // The first page is drawn: the tray icon and the rest that can wait until then.
+            var pageDrawn by remember { mutableStateOf(false) }
             // The mini player's lyric line asks the main window to open the full player (each ask counts up).
             var fullPlayerRequests by remember { mutableStateOf(0) }
             var miniPlayerOpen by remember { mutableStateOf(false) }
@@ -720,7 +730,7 @@ fun main(args: Array<String>) {
                 appScope.launch { likeActions.toggleLike(song) }
             }
 
-            DesktopTray(
+            if (pageDrawn || !mainVisible) DesktopTray(
                 state = playerState,
                 notifier = services.notifier,
                 liked = currentLiked,
@@ -766,6 +776,20 @@ fun main(args: Array<String>) {
                                     window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
                                     window.toFront()
                                     window.requestFocus()
+                                }
+                            }
+
+                            // The first page is drawn: a good start. Once things are quiet, the next one is made quicker (StartArchive).
+                            LaunchedEffect(Unit) {
+                                repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+                                // Once a run, not each time the tray opens the window again.
+                                if (pageDrawn) return@LaunchedEffect
+                                pageDrawn = true
+                                if (startArchive == null) return@LaunchedEffect
+                                appScope.launch {
+                                    withContext(Dispatchers.IO) { startArchive.shown() }
+                                    kotlinx.coroutines.delay(StartArchive.quietMs())
+                                    startArchive.keep(calm = { !player.state.value.buffering && StartArchive.computerCalm() })
                                 }
                             }
 
