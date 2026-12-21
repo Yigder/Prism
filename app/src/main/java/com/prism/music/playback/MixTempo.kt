@@ -8,6 +8,8 @@ import android.media.MediaFormat
 import android.util.Log
 import com.prism.music.data.stream.StreamResolver
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
@@ -288,9 +290,10 @@ data class Tempo(
 /**
  * Scans songs, once each: their tempo and edges for Mix ([Tempo]) and their loudness for normalization
  * ([integratedLoudness]). The song's audio is read from the phone when it's there ([local]: a download, the song
- * cache, a local file), else its smallest stream is fetched whole (1–4 MB, on Wi-Fi unless mobile data is allowed); a
- * song up next, where the player's own file is about as small, is saved as that one, so it's fetched once ([saveAhead]);
- * it's decoded to mono ~11 kHz and measured. Results are kept per song (`mix_tempo` and `song_loudness` prefs).
+ * cache, a local file), else its smallest stream is fetched whole (1–4 MB, on Wi-Fi unless mobile data is allowed). A
+ * song the player streams now or next is never fetched for it: its scan waits for the player's own copy to be whole in
+ * the song cache and reads that ([measure]'s upNext, #845). A song further up the queue, where the player's own file is
+ * about as small, is saved as that one, so it's fetched once ([saveAhead]); it's decoded to mono ~11 kHz and measured. Results are kept per song (`mix_tempo` and `song_loudness` prefs).
  */
 class MixTempo(
     private val context: Context,
@@ -306,9 +309,50 @@ class MixTempo(
     private val waves: com.prism.music.data.SongWaves? = null,
     /** Where what's measured goes too, in one table that can be filtered (1.8.3: `song_traits`). */
     private val traits: com.prism.music.data.TraitsSink? = null,
-    /** Saves a song whole as the player would stream it, when that's about as small as what a scan fetches (#845); true when some of it came. */
-    private val saveAhead: (id: String) -> Boolean = { false },
+    /** Saves a song whole as the player would stream it, when that's about as small as what a scan fetches (#845). */
+    private val saveAhead: (Fetch) -> Saved = { Saved.NOT_SUITED },
+    /** The song's audio is all on the phone now (a local file, a download, the song cache): quick, nothing copied. */
+    private val onPhone: (id: String) -> Boolean = { false },
 ) {
+    /** What came of saving a song whole for its scan ([saveAhead]). */
+    enum class Saved {
+        /** It's in the song cache, or as much as came before the connection broke: the rest another time. */
+        SAVED,
+        /** The player's file is much bigger than a scan's, or none of it could be kept: the scan fetches its own. */
+        NOT_SUITED,
+        /** Stopped ([Fetch.stop]): nothing more is fetched for this scan. */
+        STOPPED,
+    }
+
+    /**
+     * A song's audio being fetched for its scan (#845): saved whole, or its own smallest file. Both block on the
+     * network, where cancelling a coroutine doesn't reach; [stop] does. [ahead]: for the queue's scan, which gives way
+     * when the song becomes the player's own ([letGo]); a scan the listener asked for goes on.
+     */
+    class Fetch internal constructor(val id: String, internal val ahead: Boolean) {
+        @Volatile var stopped = false
+            private set
+        private var cancel: (() -> Unit)? = null
+
+        /** [cancel] ends the request about to start; at once when this has been stopped already. */
+        fun stopsWith(cancel: () -> Unit) {
+            if (synchronized(this) { this.cancel = cancel; stopped }) cancel()
+        }
+
+        fun stop() { synchronized(this) { stopped = true; cancel }?.invoke() }
+    }
+
+    /** Songs being fetched for their scans, or waiting to be. */
+    private val fetches = ConcurrentHashMap.newKeySet<Fetch>()
+    /** One song is fetched at a time, apart from [lock]: a scan with its audio on the phone never waits for a download. */
+    private val fetching = Mutex()
+
+    /**
+     * [id] is the player's own to fetch now (playing, or next): what the queue's scan was fetching of it stops at once
+     * (a saved part stays), and isn't held against the song. It can be scanned later, from the player's copy.
+     */
+    fun letGo(id: String) { for (f in fetches) if (f.ahead && f.id == id) f.stop() }
+
     private val prefs = context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE)
     /** Song id -> integrated loudness (LUFS; NaN when it couldn't be measured). Also marks a song as scanned. */
     private val loudPrefs = context.getSharedPreferences("song_loudness", Context.MODE_PRIVATE)
@@ -317,7 +361,7 @@ class MixTempo(
     /** Song id -> its key ([MusicKey.encode], or "none" when it has no clear one); DJ mode's harmonic ordering. */
     private val keyPrefs = context.getSharedPreferences("song_key", Context.MODE_PRIVATE)
     private val failed = ConcurrentHashMap.newKeySet<String>()
-    /** One song at a time: decoding a whole song is the heaviest thing Prism does in the background. */
+    /** One song is decoded at a time: a whole song's decoding is the heaviest thing Prism does in the background. */
     private val lock = Mutex()
 
     /** Forgets what was measured of [id] (another version of it plays now), so it's measured again. */
@@ -485,72 +529,179 @@ class MixTempo(
      * and returns its tempo; null when it has none that's clear, or it can't be scanned yet. [edges]: a song scanned
      * before its fade-out and intro were measured is scanned again (only Crossfade's automatic length needs them), and
      * with [key], one scanned before its key was (DJ mode), with [wave], one with no outline for the waveform bar, and
-     * with [peak], one scanned before its peak was (Normalize). [upNext]: the song is about to play (not playing yet), so
-     * what's fetched for it may be kept for that ([saveAhead]).
+     * with [peak], one scanned before its peak was (Normalize).
+     *
+     * [upNext]: the player streams the song now or next. Nothing is fetched for its scan: it waits (without holding the
+     * scans' lock) for the player's own copy to be whole in the song cache, and reads that ([playersCopy]); with no copy
+     * whole in time, the song isn't scanned this time. A16, 1.9.1's third reading (#845): the player loads five minutes
+     * ahead, so it holds the next song open while the one before plays, and Media3's cache keeps the part not yet loaded
+     * locked to that read. Saved "whole" for the scan beside it, the locked part came from the network again and wasn't
+     * kept, so nothing new was saved and the scan fetched its own smallest file as well: three copies of each song.
+     * Mobile data needs no permission for it either: the player fetches it anyway. [ahead]: a song further up the
+     * queue, about to play but not by the player's hand yet: what's fetched for it may be kept for that ([saveAhead]),
+     * and stops once it is in the player's hand ([letGo]). Songs are fetched one at a time and decoded one at a time, each
+     * on its own lock, so one whose audio is here never waits for another's download.
      */
     suspend fun measure(
         id: String, network: Boolean = true, edges: Boolean = true, key: Boolean = false, wave: Boolean = false, peak: Boolean = false,
-        upNext: Boolean = false,
+        upNext: Boolean = false, ahead: Boolean = false,
     ): Tempo? {
         fun done() = scanned(id) && !(edges && old(id)) && !(key && !keyed(id)) && !(wave && waves?.has(id) == false) &&
             !(peak && noPeak(id))
         if (done() || id in failed) return cached(id)
-        return lock.withLock {
-            if (done()) return@withLock cached(id)
-            withContext(Dispatchers.IO) {
-                val started = System.nanoTime()
-                // Decoding a whole song is heavy: at background priority, so the playing song's own loading comes first.
-                val before = android.os.Process.getThreadPriority(android.os.Process.myTid())
-                android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
-                runCatching { yieldToPlaying() }
-                AudioDiagnostics.log("background", "song scan of $id started (Normalize/Crossfade/DJ)")
-                val r = try {
-                    runCatching { scan(id, network, upNext) }.onFailure { Log.w(TAG, "scan of $id failed: $it") }
-                } finally {
-                    android.os.Process.setThreadPriority(before)
-                    AudioDiagnostics.log("background", "song scan of $id ended after ${(System.nanoTime() - started) / 1_000_000} ms")
+        // The player's own copy, waited for, or what's on the phone: nothing is fetched, so nothing else's download is
+        // waited for either (the waveform bar and Crossfade's ending need the playing song's scan soon).
+        if (upNext) return if (playersCopy(id)) decoded(id, ::done, fromPlayer = true) else cached(id)
+        if (!network || id.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX)) return decoded(id, ::done)
+        val fetch = Fetch(id, ahead)
+        fetches += fetch
+        try {
+            return stopsIfLetGo(fetch) {
+                if (withContext(Dispatchers.IO) { onPhone(id) }) {
+                    var found = false
+                    val t = decoded(id, ::done) { scratch -> local(id, scratch)?.also { found = true } }
+                    // (A download whose file is gone isn't here after all: fetched, below.)
+                    if (found || done()) return@stopsIfLetGo t
                 }
-                val s = r.getOrNull()
-                when {
-                    r.isFailure -> { failed += id; cached(id) }
-                    s == null -> cached(id) // not on the phone, and no network for it now
-                    else -> {
-                        prefs.edit().putString(id, s.tempo?.encode() ?: "none").apply()
-                        loudPrefs.edit().putFloat(id, s.lufs ?: Float.NaN).apply()
-                        peakPrefs.edit().putFloat(id, s.peakDb ?: Float.NaN).apply()
-                        keyPrefs.edit().putString(id, s.key?.encode() ?: "none:${MusicKey.VERSION}").apply()
-                        traits?.record(com.prism.music.data.SongTraits(id, s.tempo, s.key, s.lufs, Energy.of(s.lufs, s.tempo?.confidence, s.brightness), whole = true))
-                        val ms = (System.nanoTime() - started) / 1_000_000
-                        val t = s.tempo
-                        Log.i(TAG, "scanned $id in $ms ms: loudness ${s.lufs?.let { "%.1f LUFS".format(it) } ?: "unknown"}, " +
-                            (if (t == null) "no clear music" else "%.1f BPM (confidence %.1f), music %d–%d ms, first beat %d ms"
-                                .format(t.bpm, t.confidence, t.firstSoundMs, t.lastSoundMs, t.firstBeatMs)) +
-                            ", key ${s.key?.let { "${it.name} (${it.camelot}, confidence %.3f)".format(it.confidence) } ?: "unclear"}")
-                        t
+                fetching.withLock {
+                    if (done() || id in failed || fetch.stopped) return@withLock cached(id)
+                    val file = File(context.cacheDir, "mix_$id.fetched.part")
+                    try {
+                        val uri = fetched(fetch, file) ?: return@withLock cached(id) // stopped, or not all of it came
+                        decoded(id, ::done) { uri }
+                    } finally {
+                        file.delete()
                     }
+                }
+            }
+        } finally {
+            fetches -= fetch
+        }
+    }
+
+    /** [fetch]'s song, for its scan ([audioFor]), at background priority; a real failure is remembered, a stop isn't. */
+    private suspend fun fetched(fetch: Fetch, file: File): android.net.Uri? = withContext(Dispatchers.IO) {
+        val before = android.os.Process.getThreadPriority(android.os.Process.myTid())
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+        try {
+            runCatching { yieldToPlaying() }
+            runCatching { audioFor(fetch, file) }.getOrElse {
+                if (isActive && !fetch.stopped) { failed += fetch.id; Log.w(TAG, "scan of ${fetch.id} failed: $it") }
+                null
+            }
+        } finally {
+            android.os.Process.setThreadPriority(before)
+            if (fetch.stopped) AudioDiagnostics.log("background", "song scan of ${fetch.id} let go: nothing more is fetched for it")
+        }
+    }
+
+    /**
+     * Fetches the song (blocking): saved whole as the player would stream it when that does ([saveAhead]), else its own
+     * smallest file into [file]. Null when it was stopped, or only part of it could be saved.
+     */
+    private fun audioFor(fetch: Fetch, file: File): android.net.Uri? {
+        val id = fetch.id
+        if (fetch.stopped) return null
+        local(id, file)?.let { return it }
+        if (fetch.ahead) when (saveAhead(fetch)) {
+            Saved.SAVED -> return local(id, file)
+            Saved.STOPPED -> return null
+            Saved.NOT_SUITED -> {}
+        }
+        if (fetch.stopped) return null
+        val a = streams.analysisAudio(id)
+        if (fetch.stopped) return null
+        Log.d(TAG, "downloading $id to scan it")
+        val call = http.newCall(Request.Builder().url(a.url).apply {
+            if (a.contentLength > 0) header("Range", "bytes=0-${a.contentLength - 1}")
+        }.build())
+        fetch.stopsWith(call::cancel)
+        call.execute().use { r ->
+            if (!r.isSuccessful) throw java.io.IOException("audio returned HTTP ${r.code}")
+            file.outputStream().use { out -> r.body.byteStream().copyTo(out) }
+        }
+        return android.net.Uri.fromFile(file)
+    }
+
+    /**
+     * Decodes and measures the song, one at a time, unless [done] meanwhile. [audio]: where its sound is (it may be
+     * copied to the file given); null when it isn't on the phone.
+     */
+    private suspend fun decoded(
+        id: String, done: () -> Boolean, fromPlayer: Boolean = false, audio: (File) -> android.net.Uri? = { local(id, it) },
+    ): Tempo? = lock.withLock {
+        if (done()) return@withLock cached(id)
+        withContext(Dispatchers.IO) {
+            val started = System.nanoTime()
+            // Decoding a whole song is heavy: at background priority, so the playing song's own loading comes first.
+            val before = android.os.Process.getThreadPriority(android.os.Process.myTid())
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+            runCatching { yieldToPlaying() }
+            AudioDiagnostics.log("background", "song scan of $id started (Normalize/Crossfade/DJ)")
+            val r = try {
+                runCatching { scan(id, fromPlayer, audio) }.onFailure { Log.w(TAG, "scan of $id failed: $it") }
+            } finally {
+                android.os.Process.setThreadPriority(before)
+                AudioDiagnostics.log("background", "song scan of $id ended after ${(System.nanoTime() - started) / 1_000_000} ms")
+            }
+            val s = r.getOrNull()
+            when {
+                r.isFailure -> { failed += id; cached(id) }
+                s == null -> cached(id) // not on the phone, and no network for it now
+                else -> {
+                    prefs.edit().putString(id, s.tempo?.encode() ?: "none").apply()
+                    loudPrefs.edit().putFloat(id, s.lufs ?: Float.NaN).apply()
+                    peakPrefs.edit().putFloat(id, s.peakDb ?: Float.NaN).apply()
+                    keyPrefs.edit().putString(id, s.key?.encode() ?: "none:${MusicKey.VERSION}").apply()
+                    traits?.record(com.prism.music.data.SongTraits(id, s.tempo, s.key, s.lufs, Energy.of(s.lufs, s.tempo?.confidence, s.brightness), whole = true))
+                    val ms = (System.nanoTime() - started) / 1_000_000
+                    val t = s.tempo
+                    Log.i(TAG, "scanned $id in $ms ms: loudness ${s.lufs?.let { "%.1f LUFS".format(it) } ?: "unknown"}, " +
+                        (if (t == null) "no clear music" else "%.1f BPM (confidence %.1f), music %d–%d ms, first beat %d ms"
+                            .format(t.bpm, t.confidence, t.firstSoundMs, t.lastSoundMs, t.firstBeatMs)) +
+                        ", key ${s.key?.let { "${it.name} (${it.camelot}, confidence %.3f)".format(it.confidence) } ?: "unclear"}")
+                    t
                 }
             }
         }
     }
 
-    /** Null when the song's audio isn't on the phone and [network] doesn't allow fetching it. */
-    private fun scan(id: String, network: Boolean, upNext: Boolean): Scan? {
+    /**
+     * Runs [block]; this coroutine let go meanwhile (a newer queue, the page closed) stops [fetch] at once (#845): it
+     * blocks on the network, and a cancelled coroutine alone doesn't stop it, so it went on fetching beside the player's
+     * own read of the song.
+     */
+    private suspend fun <T> stopsIfLetGo(fetch: Fetch, block: suspend () -> T): T = kotlinx.coroutines.coroutineScope {
+        var done = false
+        val watch = launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+            try { kotlinx.coroutines.awaitCancellation() } finally { if (!done) fetch.stop() }
+        }
+        try { block() } finally { done = true; watch.cancel() }
+    }
+
+    /**
+     * Waits until [id] is whole on the phone ([onPhone]), at most [playersCopyWaitMs]; true when it is. A newer queue or
+     * song cancels the scans waiting for it ([PlaybackService.scanAhead]).
+     */
+    private suspend fun playersCopy(id: String): Boolean = withContext(Dispatchers.IO) { waitForCopy(id) }
+
+    private suspend fun waitForCopy(id: String): Boolean {
+        if (onPhone(id)) return true
+        AudioDiagnostics.log("background", "song scan of $id waits for the player's own copy")
+        val whole = kotlinx.coroutines.withTimeoutOrNull(playersCopyWaitMs) {
+            while (!onPhone(id)) kotlinx.coroutines.delay(PLAYERS_COPY_POLL_MS)
+            true
+        } == true
+        if (!whole) AudioDiagnostics.log("background", "song scan of $id: the player's copy wasn't whole in time; not scanned this time")
+        return whole
+    }
+
+    /** Null when [audio] has none. [fromPlayer]: it's the player's own copy, waited for ([playersCopy]). */
+    private fun scan(id: String, fromPlayer: Boolean, audio: (File) -> android.net.Uri?): Scan? {
         val file = File(context.cacheDir, "mix_$id.part")
         try {
-            val uri = local(id, file) ?: run {
-                if (!network || id.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX)) return null
-                if (upNext && saveAhead(id)) local(id, file) ?: return null else null
-            } ?: run {
-                Log.d(TAG, "downloading $id to scan it")
-                val a = streams.analysisAudio(id)
-                http.newCall(Request.Builder().url(a.url).apply {
-                    if (a.contentLength > 0) header("Range", "bytes=0-${a.contentLength - 1}")
-                }.build()).execute().use { r ->
-                    if (!r.isSuccessful) throw java.io.IOException("audio returned HTTP ${r.code}")
-                    file.outputStream().use { out -> r.body.byteStream().copyTo(out) }
-                }
-                android.net.Uri.fromFile(file)
-            }
+            val uri = audio(file) ?: return null
+            if (fromPlayer) Log.i(TAG, "scanning $id from the player's own copy")
             var dumpOut: java.io.BufferedOutputStream? = null
             var dumpFile: File? = null
             var scanned = false
@@ -676,6 +827,10 @@ class MixTempo(
 
     companion object {
         private const val TAG = "PrismMix"
+        /** How long a scan waits for the player's own copy of a song it streams ([playersCopy]); tests shorten it. */
+        @Volatile internal var playersCopyWaitMs = 20 * 60_000L
+        /** How often it looks: a cheap look at the cache's index. */
+        private const val PLAYERS_COPY_POLL_MS = 1_000L
         /** DJ mode's quick scans running at once. */
         private const val QUICK_AT_ONCE = 3
         /** Samples per streaming decode chunk (~16 KB of floats). */
@@ -767,6 +922,15 @@ class MixTempo(
          * ([smallest]): only where it's hardly bigger (Low), as a song skipped meanwhile was fetched for nothing.
          */
         internal fun oneCopyDoes(player: Long, smallest: Long): Boolean = player > 0 && smallest > 0 && player <= smallest + smallest / 2
+
+        /**
+         * The songs the player streams itself out of the queue ([queue]: the playing item, then the ones after it in play
+         * order): the one playing and the very next, which it loads ahead of its turn (#845). Their scans read its copy.
+         */
+        internal fun playersOwn(queue: List<String?>, playing: String?): Set<String> {
+            if (playing == null || queue.firstOrNull() != playing) return setOfNotNull(playing)
+            return setOfNotNull(playing, queue.getOrNull(1))
+        }
 
         /**
          * Which of the songs up next get their whole-song scan: on screen, the playing one and those coming ([ahead]); out

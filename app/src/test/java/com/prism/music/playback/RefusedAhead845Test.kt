@@ -205,7 +205,10 @@ class RefusedAhead845Test {
         assertTrue("${asksFor(id)}", asksFor(id).all { "itag=251" in it })
     }
 
-    /** A16, 1.9.1: at Low, audio came to twice what the songs hold: each was fetched to be measured, then again to play. */
+    /**
+     * A16, 1.9.1: at Low, audio came to twice what the songs hold: each was fetched to be measured, then again to play.
+     * (A song further up the queue; the ones the player streams now and next wait for its copy, [PlayersCopy845Test].)
+     */
     @Test(timeout = 120_000) fun aSongUpNextMeasuredAtLowIsFetchedOnceAndPlayedFromThatCopy() {
         c.settings.setLossless(false)
         c.settings.setAudioQuality(AudioQuality.LOW)
@@ -213,7 +216,7 @@ class RefusedAhead845Test {
         pass(10_000) { set() }
         assertTrue(set())
         metered(false)
-        runBlocking { c.mixTempo.measure("r845low1", network = true, peak = true, upNext = true) }
+        runBlocking { c.mixTempo.measure("r845low1", network = true, peak = true, ahead = true) }
         assertTrue("whole on the phone: ${asksFor("r845low1")}", c.availableOffline("r845low1"))
         read("r845low1", 0, WAV.size)
         assertEquals("${asksFor("r845low1")}", 1, asksFor("r845low1").size)
@@ -231,13 +234,13 @@ class RefusedAhead845Test {
         assertTrue(set())
         metered(false)
         breaksAfter = 100_000
-        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, upNext = true) }
+        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, ahead = true) }
         val saved = c.playerCache.getCachedBytes("r845cut", 0, Long.MAX_VALUE)
         assertTrue("part of it is kept: $saved", saved in 1L until WAV.size)
         assertEquals("no other file was fetched after it: ${asksFor("r845cut")}", 1, asksFor("r845cut").size)
         // The next time it's up next, only the rest is fetched.
         breaksAfter = Int.MAX_VALUE
-        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, upNext = true) }
+        runBlocking { c.mixTempo.measure("r845cut", network = true, peak = true, ahead = true) }
         assertTrue(c.availableOffline("r845cut"))
         assertEquals(2, asksFor("r845cut").size)
         assertEquals("from where it stopped", saved, froms.last().toLong())

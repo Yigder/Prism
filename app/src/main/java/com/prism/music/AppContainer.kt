@@ -366,6 +366,27 @@ class AppContainer(val app: Application) {
     /** One of Prism's screens is showing (an activity is started); set by [PrismApp]. */
     val visible = MutableStateFlow(false)
 
+    /**
+     * The full player is up and its screen resumed, nothing of Prism's own over it ([com.prism.music.ui.player.TellsPlayerInSight]:
+     * the phone's player in [MainActivity], the TV's player page); [playerInSight] adds whether the screen is on.
+     */
+    val playerShown = MutableStateFlow(false)
+    /** The player screens seen now, each by its owner: an activity made anew overlaps the one it takes over from. */
+    private val playersSeen = HashSet<Any>()
+
+    /** A player screen ([owner]) is seen, or no longer; [playerShown] holds while any of them is. */
+    fun playerSeen(owner: Any, seen: Boolean) = synchronized(playersSeen) {
+        if (seen) playersSeen += owner else playersSeen -= owner
+        playerShown.value = playersSeen.isNotEmpty()
+    }
+
+    /**
+     * #845 (A16, third reading): someone can see the player: Prism on screen (the screen is on) with its full player up.
+     * Canvas loops for the songs ahead and music videos' sync measures wait for it: with the player closed and the
+     * screen off they came to 38 MB an hour nobody saw. A download's loop ("Save with downloads") doesn't wait.
+     */
+    fun playerInSight(): Boolean = visible.value && playerShown.value
+
     /** Prism's own screen ([MainActivity]) was just opened: floating lyrics' Close ends there (not at the lock screen's player). */
     val prismOpened = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -542,31 +563,46 @@ class AppContainer(val app: Application) {
     }
     val videoSync by lazy { com.prism.music.playback.VideoSync(app, streamHttp, streams, scope) }
     /** Songs' tempo and edges, for Mix, and their loudness, for normalization. */
-    val mixTempo by lazy {
+    private val mixTempoMade = lazy {
         // Phones with few cores (or little memory, or Performance mode on): scans make way while the listener scrolls (#343).
         val slow = com.prism.music.playback.MixTempo.isSlowPhone(Runtime.getRuntime().availableProcessors(), com.prism.music.data.DevicePower.mayBeSlow(app), false)
         com.prism.music.playback.MixTempo.slowPhone = { slow || settings.current.performanceMode }
-        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan)
+        com.prism.music.playback.MixTempo(app, streamHttp, streams, ::audioOnPhone, { yieldToPlaying(null) }, { player.isPlaying.value }, waves, traits, ::saveForScan, ::availableOffline)
     }
+    val mixTempo by mixTempoMade
     /** What's measured of songs (tempo, key, loudness, energy), in one table that smart playlists filter on (1.8.3). */
     val traits by lazy { com.prism.music.data.TraitsStore(db.traits(), scope) }
     /** Songs' loudness outlines, for the waveform progress bar (made by the song scan). */
     val waves by lazy { com.prism.music.data.SongWaves(app) }
 
     /**
-     * #845: at Low, a song up next was fetched twice, its smallest file to measure it and the player's, as small, to
-     * play. There it's saved whole as the player streams it, and measured and played from that one copy. The scan has
-     * made sure the network may be used, and has waited for the playing song. Blocking. True when some of it came:
-     * broken off part-way, the rest comes another time, never the other file on top.
+     * #845: at Low, a song further up the queue (on screen) was fetched twice, its smallest file to measure it and the
+     * player's, as small, to play. There it's saved whole as the player streams it, and measured and played from that one
+     * copy. (The songs the player streams now and next are never saved here: the player has them open, and their scans
+     * wait for its copy, [com.prism.music.playback.MixTempo.measure].) The scan has made sure the network may be used, and
+     * has waited for the playing song. Blocking. Broken off part-way, the rest comes another time, never the other file on
+     * top; nor does it when it's stopped, whether or not anything had come yet.
      */
-    private fun saveForScan(id: String): Boolean {
-        val (player, smallest) = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull() ?: return false
-        if (!com.prism.music.playback.MixTempo.oneCopyDoes(player, smallest)) return false
+    private fun saveForScan(fetch: com.prism.music.playback.MixTempo.Fetch): com.prism.music.playback.MixTempo.Saved {
+        val id = fetch.id
+        val sizes = runCatching { streams.resolve(id).contentLength to streams.analysisAudio(id).contentLength }.getOrNull()
+        if (fetch.stopped) return com.prism.music.playback.MixTempo.Saved.STOPPED
+        if (sizes == null || !com.prism.music.playback.MixTempo.oneCopyDoes(sizes.first, sizes.second)) return com.prism.music.playback.MixTempo.Saved.NOT_SUITED
         fun saved() = playerCache.getCachedBytes(songCacheKey(id), 0, Long.MAX_VALUE)
         val before = saved()
-        warmUp(id, whole = true, cellular = true, waited = true)
-        return saved() > before
+        warmUp(id, whole = true, cellular = true, waited = true) { w -> fetch.stopsWith(w::cancel) }
+        return when {
+            fetch.stopped -> com.prism.music.playback.MixTempo.Saved.STOPPED
+            saved() > before -> com.prism.music.playback.MixTempo.Saved.SAVED
+            else -> com.prism.music.playback.MixTempo.Saved.NOT_SUITED
+        }
     }
+
+    /**
+     * #845: song [id] became the player's own to fetch (playing or next): what the queue's scan was fetching of it stops
+     * at once (what's saved of it stays), or it would come twice ([com.prism.music.playback.MixTempo.letGo]).
+     */
+    fun stopSavingAhead(id: String) { if (mixTempoMade.isInitialized()) mixTempo.letGo(id) }
 
     /**
      * Where a song's audio is on the phone, for scanning it without the network: a local file as it is; a download or
@@ -1655,6 +1691,8 @@ class AppContainer(val app: Application) {
         com.prism.music.data.canvas.CanvasAhead(scope, object : com.prism.music.data.canvas.CanvasAhead.Facts {
             override fun settings() = settings.current
             override fun metered() = network.isOfflineMode() || app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
+            // A TV shows no Canvas loops (its player has none): nothing is fetched for them there.
+            override fun inSight() = playerInSight() && !isTv
             // The song's loop switched off (its animated cover's own switch is read in hasCover).
             override fun hidden(songId: String) = songId in canvas.hiddenLoops.value
             override fun saved(song: com.prism.music.data.model.Song) = canvas.isSaved(song)

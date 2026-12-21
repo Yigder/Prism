@@ -467,6 +467,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch { c.settings.flow.map { it.audioDiagnostics }.distinctUntilChanged().collect { on -> AudioDiagnostics.setEnabled(on) { AudioDiagnostics.about(c) } } }
         // The buttons beside play follow Settings → Player → Buttons as soon as they're changed.
         scope.launch { c.settings.flow.map { it.sessionButtons }.distinctUntilChanged().drop(1).collect { updateButtons() } }
+        sightWatch()
         // The waveform progress bar picked: the playing song (and what's next) get their outlines now, not at the next song.
         scope.launch {
             c.settings.flow.map { it.scrubberStyle == com.prism.music.data.prefs.ScrubberStyle.WAVE }.distinctUntilChanged().drop(1).collect { on ->
@@ -2015,6 +2016,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Asked again for each song: by its turn the phone may have left the Wi-Fi.
         fun network() = !c.network.isOfflineMode() && (c.settings.current.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false)
         val playing = player.currentMediaItem?.mediaId
+        // #845: the songs the player itself streams, now and next (it loads minutes ahead): scanned from its own copy.
+        val streamed = MixTempo.playersOwn(items.map { it?.mediaId }, playing)
         val all = items.mapNotNull { it?.toSong() }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
         val worth = MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)
         val songs = all.filter { it.id in worth }
@@ -2036,13 +2039,27 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Then measured, the queued songs first (their volume is set as they start); the playing one last (only
             // Crossfade needs it, near its end).
             // With the waveform bar, the playing song goes first: its bar is waiting for it.
-            for (song in songs.sortedBy { if (wave) it.id != playing else it.id == playing }) {
-                if (c.cast.casting) return@launch
-                // Asked again for each: the listener may have left since these were lined up.
-                if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network(), edges, wave = wave, peak = s.normalize, upNext = song.id != playing)
-                // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
-                if (trackedSong?.id == song.id && settling()) applyNormalization()
+            val order = songs.sortedBy { if (wave) it.id != playing else it.id == playing }
+            // The player's by now, too: it may have moved on since (a skip onto the queue's last song lines up no new scans).
+            fun owned(id: String) = id in streamed || id == player.currentMediaItem?.mediaId ||
+                player.nextMediaItemIndex.let { it != C.INDEX_UNSET && player.getMediaItemAt(it).mediaId == id }
+            kotlinx.coroutines.coroutineScope {
+                suspend fun scan(song: Song) {
+                    if (c.cast.casting) return
+                    // Asked again for each: the listener may have left since these were lined up.
+                    if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave, QUEUE_AHEAD)) return
+                    val own = owned(song.id)
+                    c.mixTempo.measure(song.id, network(), edges, wave = wave, peak = s.normalize, upNext = own, ahead = !own)
+                    // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
+                    if (trackedSong?.id == song.id && settling()) applyNormalization()
+                    // It became the player's while it was fetched, which stopped that ([prefetchNext]): from its copy, then.
+                    if (!own && owned(song.id)) launch { scan(song) }
+                }
+                // #845: each song the player streams waits for its own copy, side by side, so one that's whole is never
+                // held up by another's wait (Crossfade needs the playing song's ending while the next one still loads).
+                // The scans themselves still go one at a time, in this order ([MixTempo]'s lock).
+                for (song in order.filter { it.id in streamed }) launch { scan(song) }
+                launch { for (song in order.filter { it.id !in streamed }) scan(song) }
             }
         }
     }
@@ -2273,7 +2290,28 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Measured once the song is under way: a long video ("Alright" runs three minutes past its song) means
             // minutes of audio to fetch and analyse, which slowed the song's own start when it ran at once.
             withContext(Dispatchers.Main) { untilUnderWay(song.id) }
-            runCatching { c.videoSync.lagMs(song.id, videoId) }
+            // #845: and only while someone can see the player (a tap on Video needs it then); the player coming up
+            // asks again ([sightWatch]). With the player closed and the screen off, one ran for nearly five minutes.
+            if (!c.playerInSight()) { prefetched -= videoId; return@launch }
+            // Stopped part-way when the player goes out of sight; asked again when it's back. Anything short of a kept
+            // answer (stopped, a network failure) leaves it to be asked again, whether the player is in sight now or not.
+            runCatching { c.videoSync.lagMs(song.id, videoId) { c.playerInSight() } }
+            if (!c.videoSync.settled(song.id, videoId)) prefetched -= videoId
+        }
+    }
+
+    /**
+     * #845: the player coming into sight (the screen on and the full player up), what waited for it starts: the loops of
+     * the songs ahead and the playing song's music-video sync measure.
+     */
+    private fun sightWatch() {
+        scope.launch {
+            kotlinx.coroutines.flow.combine(c.visible, c.playerShown) { v, p -> v && p }.distinctUntilChanged().drop(1).collect { inSight ->
+                if (!inSight || !::player.isInitialized) return@collect
+                c.canvasAhead.ahead(upcoming(com.prism.music.data.canvas.CanvasAhead.AHEAD).mapNotNull { if (it.videoModeId == null) it.toSong() else null })
+                val song = player.currentMediaItem?.takeIf { it.videoModeId == null }?.toSong() ?: return@collect
+                c.queue.counterparts[song.id]?.let { prefetchVideo(song, it) }
+            }
         }
     }
 
@@ -2315,6 +2353,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private fun prefetchNext() {
         nextJob?.cancel()
+        // #845: the song now playing is the player's own to fetch: the queue's scan fetches no more of it, though with no
+        // next song (below) its job goes on.
+        player.currentMediaItem?.mediaId?.let(c::stopSavingAhead)
         // 1.8.6 Canvas: the next two songs' loops, on Wi-Fi, once this one has played a few seconds (a newer queue cancels).
         // (One lined up as its video shows the video, not a canvas.)
         c.canvasAhead.ahead(upcoming(com.prism.music.data.canvas.CanvasAhead.AHEAD).mapNotNull { if (it.videoModeId == null) it.toSong() else null })
@@ -2323,6 +2364,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         songForNextVideo(player.getMediaItemAt(i))
         val next = player.getMediaItemAt(i).mediaId.takeIf { it.isNotBlank() } ?: return
         warmedNext = next
+        // #845: the next song is the player's own to fetch now: not saved beside it for a scan any more.
+        c.stopSavingAhead(next)
         // The next few queued songs' loudness (for normalization) and edges (for Crossfade), ready well before they
         // play, so each starts at its own volume from its first second. Once this song is under way ([scanAhead]).
         scanAhead(player.currentMediaItem, *upcoming(QUEUE_AHEAD).toTypedArray())

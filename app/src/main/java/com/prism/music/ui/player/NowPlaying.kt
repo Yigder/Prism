@@ -678,7 +678,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     val want = com.prism.music.data.canvas.canvasWant(if (spotifys) com.prism.music.data.canvas.spotifyBeforeVideo(settings) else settings, metered, hasCover = hasCover, songChoice = choice, hidden = loopHidden, isSong = isSong)
                     if (want.video) c.canvasClips.artworkFor(song, want.height, saved = c.canvas.isSaved(song), allowed = {
                         val onData = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
-                        com.prism.music.data.canvas.canvasNetworkAllowed(settings, onData)
+                        // #845: the screen gone off meanwhile, nothing more is fetched for it.
+                        c.visible.value && com.prism.music.data.canvas.canvasNetworkAllowed(settings, onData)
                     }, run = loopWait)
                     else { loopWait?.endNotAsked(want.notAsked?.text); null }
                 }
@@ -926,7 +927,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                 com.prism.music.data.prefs.ImmersiveCanvasSource.VIDEO ->
                     if (!loopHidden && com.prism.music.data.canvas.ClipGate.isSong(song)) c.canvasClips.artworkFor(
                         song, com.prism.music.data.canvas.canvasHeight(settings), saved = c.canvas.isSaved(song),
-                        allowed = { com.prism.music.data.canvas.canvasNetworkAllowed(settings, context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true) },
+                        allowed = { c.visible.value && com.prism.music.data.canvas.canvasNetworkAllowed(settings, context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true) },
                     ) else null
                 com.prism.music.data.prefs.ImmersiveCanvasSource.SAME -> null
             }
