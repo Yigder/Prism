@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">האוזניות או הרמקול לא מגיבים. נסה לחבר אותם מחדש, או השמע בטלפון</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. ממשיכים לשיר הבא.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. אין אחריו שום דבר בתור.</string>
-    <string name="stopped_after_many_refusals">שיר אחרי שיר לא התנגן (%1$s), ולכן Prism עצר כאן. לחצו על הפעלה כדי לנסות שוב.</string>
+    <string name="stopped_after_many_refusals">שיר אחרי שיר לא התנגן, ולכן Prism עצר כאן. לחצו על הפעלה כדי לנסות שוב.</string>
     <string name="uploads">העלאות</string>
     <string name="uploads_tile_subtitle">מוזיקה שהעלית</string>
     <string name="uploads_search">חיפוש בהעלאות שלך</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">יש סשן אחר פעיל. הצטרפות למסיבה הזאת יוצאת ממנו.</string>
     <string name="party_link_leave_and_join">יציאה והצטרפות</string>
     <string name="party_link_queue_back">התור האישי חוזר, בהשהיה, אחרי היציאה או כשהמסיבה נגמרת.</string>
+    <string name="queue_bring_back">להחזיר את התור שלי</string>
     <string name="party_link_catch_up">להדביק את הקצב</string>
     <string name="party_link_together">מתנגן יחד עם כולם</string>
     <string name="party_link_behind">המוזיקה נעצרה כאן לרגע. בשיר הבא החיבור עם כולם יחזור.</string>

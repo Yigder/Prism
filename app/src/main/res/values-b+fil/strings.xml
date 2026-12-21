@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">Hindi tumutugon ang headphones o speaker mo. Subukang ikonekta ulit, o mag-play sa phone</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Lilipat sa susunod na kanta.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Wala nang kasunod sa queue.</string>
-    <string name="stopped_after_many_refusals">Sunod-sunod na kanta ang ayaw tumugtog (%1$s), kaya huminto rito ang Prism. Pindutin ang play para subukan ulit.</string>
+    <string name="stopped_after_many_refusals">Sunod-sunod na kanta ang ayaw tumugtog, kaya huminto rito ang Prism. Pindutin ang play para subukan ulit.</string>
     <string name="uploads">Mga Upload</string>
     <string name="uploads_tile_subtitle">Musikang ini-upload mo</string>
     <string name="uploads_search">Hanapin sa mga upload mo</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">Nasa ibang session ka. Aalis ka roon kapag sumali ka sa party na ito.</string>
     <string name="party_link_leave_and_join">Umalis at sumali</string>
     <string name="party_link_queue_back">Babalik ang sarili mong queue, naka-pause, kapag umalis ka o natapos ito.</string>
+    <string name="queue_bring_back">Ibalik ang sarili kong queue</string>
     <string name="party_link_catch_up">Humabol</string>
     <string name="party_link_together">Sumasabay sa lahat</string>
     <string name="party_link_behind">Sandaling huminto ang musika rito. Makakasabay ka ulit sa lahat sa susunod na kanta.</string>

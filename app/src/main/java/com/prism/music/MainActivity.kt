@@ -648,10 +648,10 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         )
 
         LaunchedEffect(Unit) {
-            c.player.errors.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+            c.player.errors.collect { Toast.makeText(context, it, if (it.length > 60) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show() }
         }
         LaunchedEffect(Unit) {
-            c.together.events.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+            c.together.events.collect { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
         }
         LaunchedEffect(Unit) {
             c.cast.events.collect { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }

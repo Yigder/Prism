@@ -80,9 +80,24 @@ import kotlinx.coroutines.launch
 fun TogetherScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val state by c.together.state.collectAsState()
+    val news by c.together.lastNews.collectAsState()
+    val waits by c.together.ownWaits.collectAsState()
+    val queueOf by c.queue.source.collectAsState()
     SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = if (state is TogetherState.ByLink) null else tr(R.string.with_friends_on_the_same_wi)) {
         when (val s = state) {
-            TogetherState.Idle -> item("idle") { Idle() }
+            TogetherState.Idle -> {
+                // (Known again whenever the queue is another one.)
+                val offered = waits && queueOf.let { c.queue.partyHolds }
+                if (news != null || offered) {
+                    item("news") {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            news?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+                            if (offered) PrismOutlinedButton(onClick = { c.together.bringQueueBack() }) { Text(tr(R.string.queue_bring_back)) }
+                        }
+                    }
+                }
+                item("idle") { Idle() }
+            }
             is TogetherState.Joining -> item("joining") { Joining(s.hostName) }
             is TogetherState.Hosting -> item("hosting") { Hosting(s) }
             is TogetherState.Guest -> item("guest") { GuestView(s) }
@@ -226,7 +241,7 @@ private fun Hosting(s: TogetherState.Hosting) {
             }
         }
         NowPlayingCard(song, if (song == null) tr(R.string.play_something_and_everyone_hears_it) else tr(R.string.everyone_in_the_session_hears_this), song?.let { s.addedBy[it.id] })
-        Group(tr(R.string.listening_2, s.guests.size)) {
+        Group(tr(R.string.listening_2, s.people.size.coerceAtLeast(s.guests.size + 1))) {
             if (s.guests.isEmpty()) Note(tr(R.string.no_one_yet)) else People(s.people, you = 0, hostName = s.people.firstOrNull()?.name.orEmpty())
             BluetoothDelay()
             Toggle(tr(R.string.guests_can_control_playback), tr(R.string.play_pause_and_skip_from_their), s.guestsControl) { c.together.setGuestsControl(it) }
@@ -301,7 +316,7 @@ private fun GuestView(s: TogetherState.Guest) {
             )
             if (s.listenHere && !s.older) BluetoothDelay()
         }
-        if (s.people.isNotEmpty()) Group(tr(R.string.listening_2, s.people.size - 1)) { People(s.people, s.you, s.hostName) }
+        if (s.people.isNotEmpty()) Group(tr(R.string.listening_2, s.people.size)) { People(s.people, s.you, s.hostName) }
         val upcoming = now?.songs?.drop(1).orEmpty()
         if (upcoming.isNotEmpty()) UpNext(upcoming, now?.addedBy.orEmpty())
         Note(tr(R.string.add_songs_from_any_song_s_2, s.hostName))
@@ -311,6 +326,7 @@ private fun GuestView(s: TogetherState.Guest) {
             }
             PrismOutlinedButton(onClick = { c.together.leave() }, Modifier.weight(1f)) { Text(tr(R.string.leave)) }
         }
+        if (s.listenHere) Note(tr(R.string.party_link_queue_back))
     }
 }
 

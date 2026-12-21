@@ -340,7 +340,7 @@ Open **Listen together** from a song's **⋯** menu in the player, or from Libra
 - **Start a session,** and friends with Prism find it under Listen together on their phone or computer. Everyone hears the same moment of the song.
 - The page shows who is in step and who added which song. **Guests can control playback** is your choice.
 - **Bluetooth delay:** wireless headphones and speakers often play a little late. If yours sound behind the others, move it toward late until they match. Prism remembers it for each one.
-- Crossfade, Automix and your own speed wait during a session, and come back when it ends.
+- Crossfade, Automix and your own speed wait during a session, and come back when it ends. So does your own queue, paused, if you joined someone else's.
 
 ### Friends without Prism (new in 1.9.1)
 

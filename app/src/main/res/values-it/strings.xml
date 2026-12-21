@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Le tue cuffie o il tuo altoparlante non rispondono. Prova a ricollegarli, oppure riproduci sul telefono</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Si passa al brano successivo.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Non c\'è altro dopo in coda.</string>
-    <string name="stopped_after_many_refusals">Un brano dopo l\'altro non partiva (%1$s), quindi Prism si è fermato qui. Premi play per riprovare.</string>
+    <string name="stopped_after_many_refusals">Un brano dopo l\'altro non partiva, quindi Prism si è fermato qui. Premi play per riprovare.</string>
     <string name="uploads">Caricamenti</string>
     <string name="uploads_tile_subtitle">La musica che hai caricato</string>
     <string name="uploads_search">Cerca nei tuoi caricamenti</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Sei in un\'altra sessione. Unendoti a questa festa ne esci.</string>
     <string name="party_link_leave_and_join">Esci e unisciti</string>
     <string name="party_link_queue_back">La tua coda torna, in pausa, quando esci o quando la festa finisce.</string>
+    <string name="queue_bring_back">Ripristina la mia coda</string>
     <string name="party_link_catch_up">Riallineati</string>
     <string name="party_link_together">In riproduzione insieme a tutti</string>
     <string name="party_link_behind">La musica si è fermata qui per un momento. Tornerai con tutti al prossimo brano.</string>

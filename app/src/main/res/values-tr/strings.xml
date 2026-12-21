@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">Kulaklığın veya hoparlörün yanıt vermiyor. Yeniden bağlamayı dene ya da telefonda çal</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Sıradaki şarkıya geçiliyor.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Sırada bundan sonra bir şey yok.</string>
-    <string name="stopped_after_many_refusals">Şarkılar art arda çalmadı (%1$s), bu yüzden Prism burada durdu. Yeniden denemek için oynat\'a basın.</string>
+    <string name="stopped_after_many_refusals">Şarkılar art arda çalmadı, bu yüzden Prism burada durdu. Yeniden denemek için oynat\'a basın.</string>
     <string name="uploads">Yüklemeler</string>
     <string name="uploads_tile_subtitle">Yüklediğin müzikler</string>
     <string name="uploads_search">Yüklemelerinde ara</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">Başka bir oturumdasın. Bu partiye katılırsan ondan ayrılırsın.</string>
     <string name="party_link_leave_and_join">Ayrıl ve katıl</string>
     <string name="party_link_queue_back">Ayrıldığında ya da parti bittiğinde kendi sıran duraklatılmış olarak geri gelir.</string>
+    <string name="queue_bring_back">Kendi sıramı geri getir</string>
     <string name="party_link_catch_up">Yetiş</string>
     <string name="party_link_together">Herkesle birlikte çalıyor</string>
     <string name="party_link_behind">Müzik burada bir an durdu. Sonraki şarkıda yeniden herkesle birlikte olacaksın.</string>

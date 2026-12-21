@@ -158,9 +158,11 @@ fun BackToWhatsNew(modifier: Modifier = Modifier, onReturn: (TourPlan) -> Unit) 
         }
     }
     val scheme = MaterialTheme.colorScheme
+    // In large text the two don't fit side by side: under the coach's Skip then.
+    val under = p.run != null && Coach.run === p.run && androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
     Box(modifier.fillMaxSize()) {
         Row(
-            Modifier.align(Alignment.TopStart).statusBarsPadding().padding(top = 8.dp, start = 12.dp)
+            Modifier.align(Alignment.TopStart).statusBarsPadding().padding(top = if (under) 68.dp else 8.dp, start = 12.dp)
                 .shadow(8.dp, CircleShape).clip(CircleShape).background(scheme.primaryContainer)
                 .clickable {
                     WhatsNewReturn.clear()

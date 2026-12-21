@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Căștile sau boxa nu răspund. Încearcă să le reconectezi sau redă pe telefon</string>
     <string name="moving_on_after_refusal">„%1$s”: %2$s. Trecem la melodia următoare.</string>
     <string name="stopped_after_refusal">„%1$s”: %2$s. Nu mai urmează nimic în coadă.</string>
-    <string name="stopped_after_many_refusals">Melodie după melodie nu s-a putut reda (%1$s), așa că Prism s-a oprit aici. Apasă pe redare ca să încerci din nou.</string>
+    <string name="stopped_after_many_refusals">Melodie după melodie nu s-a putut reda, așa că Prism s-a oprit aici. Apasă pe redare ca să încerci din nou.</string>
     <string name="uploads">Încărcări</string>
     <string name="uploads_tile_subtitle">Muzica pe care ai încărcat-o</string>
     <string name="uploads_search">Caută în încărcările tale</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Ești în altă sesiune. Dacă te alături petrecerii, ieși din ea.</string>
     <string name="party_link_leave_and_join">Ieși și alătură-te</string>
     <string name="party_link_queue_back">Coada ta revine, în pauză, când ieși sau când petrecerea se încheie.</string>
+    <string name="queue_bring_back">Adu înapoi coada mea</string>
     <string name="party_link_catch_up">Ajunge-i din urmă</string>
     <string name="party_link_together">Se redă împreună cu toți</string>
     <string name="party_link_behind">Muzica s-a oprit aici un moment. Vei fi din nou cu toți la melodia următoare.</string>

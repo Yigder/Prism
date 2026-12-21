@@ -66,7 +66,7 @@ class RefusedRunServiceTest {
         assertEquals("the tenth song", 9, p.currentMediaItemIndex)
         repeat(300) { pass(50) }
         assertEquals("and there it stays", 9, p.currentMediaItemIndex)
-        assertTrue("says so: $said", said.last().startsWith(tr(R.string.stopped_after_many_refusals, "|").substringBefore("|")))
+        assertTrue("says so: $said", said.last() == tr(R.string.stopped_after_many_refusals))
         // Play: ten more tries.
         p.prepare(); p.play()
         soon("the next stop") { !p.playWhenReady }
@@ -80,6 +80,25 @@ class RefusedRunServiceTest {
         soon("the next song") { p.currentMediaItemIndex >= 1 }
         repeat(20) { pass() }
         assertFalse("paused by the listener, still paused", p.playWhenReady)
+    }
+
+    /** Hands on: the button said Play while Prism went from one refused song to the next, so it couldn't be stopped. */
+    @Test fun thePlayersButtonPausesWhileItMovesOn() {
+        val p = started()
+        c.player.testPlayer = p as androidx.media3.exoplayer.ExoPlayer
+        try {
+            soon("the first one refused") { p.playbackState == Player.STATE_IDLE && p.playerError != null }
+            c.player.refreshForTest()
+            assertTrue("shown as loading, so its button is Pause", c.player.buffering.value && c.player.playAsked.value)
+            c.player.togglePlay(loadingCounts = true)
+            assertFalse(p.playWhenReady)
+            soon("the next song") { p.currentMediaItemIndex >= 1 }
+            repeat(20) { pass() }
+            assertFalse("and it stays paused", p.playWhenReady)
+            assertFalse("not loading any more: Play", c.player.buffering.value && c.player.playAsked.value)
+            c.player.togglePlay(loadingCounts = true)
+            assertTrue("Play plays", p.playWhenReady)
+        } finally { c.player.testPlayer = null }
     }
 
     @Test fun songsNeverHeardArentRecentlyPlayed() {

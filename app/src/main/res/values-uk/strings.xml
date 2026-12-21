@@ -4866,7 +4866,7 @@
     <string name="sound_output_not_responding">Навушники чи колонка не відповідають. Спробуй підключити їх знову або грай на телефоні</string>
     <string name="moving_on_after_refusal">«%1$s»: %2$s. Переходимо до наступної пісні.</string>
     <string name="stopped_after_refusal">«%1$s»: %2$s. Після неї в черзі нічого немає.</string>
-    <string name="stopped_after_many_refusals">Пісні одна за одною не вмикалися (%1$s), тому Prism зупинився тут. Натисніть відтворення, щоб спробувати ще раз.</string>
+    <string name="stopped_after_many_refusals">Пісні одна за одною не вмикалися, тому Prism зупинився тут. Натисніть відтворення, щоб спробувати ще раз.</string>
     <string name="uploads">Завантаження</string>
     <string name="uploads_tile_subtitle">Музика, яку ти завантажив</string>
     <string name="uploads_search">Пошук у завантаженнях</string>
@@ -6618,6 +6618,7 @@
     <string name="party_link_switch">Ви в іншому сеансі. Якщо приєднатися до цієї вечірки, ви вийдете з нього.</string>
     <string name="party_link_leave_and_join">Вийти і приєднатися</string>
     <string name="party_link_queue_back">Ваша черга повернеться на паузі, коли ви вийдете або вечірка закінчиться.</string>
+    <string name="queue_bring_back">Повернути мою чергу</string>
     <string name="party_link_catch_up">Наздогнати інших</string>
     <string name="party_link_together">Грає разом з усіма</string>
     <string name="party_link_behind">Музика тут ненадовго зупинилася. З наступної пісні ви знову будете з усіма.</string>

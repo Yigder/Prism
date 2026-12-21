@@ -7,7 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over.
-- **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and in Prism for Windows. The page says who keeps up and who added which song, and each speaker or pair of headphones can have its own Bluetooth delay.
+- **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and in Prism for Windows. The page says who keeps up and who added which song, and each speaker or pair of headphones can have its own Bluetooth delay. When you leave, or it ends, your own queue comes back, paused.
 - **Party guests without Prism:** friends on the same Wi-Fi scan a code, see what's playing and what's next in their browser, and suggest songs. You say yes or no, or let them in without asking. Off until you turn it on, for each session.
 - **Party by link:** send friends anywhere a link with your songs and a start time. Everyone's Prism, on phones and Windows, plays the same songs at the same time, about a second or two apart, and nothing goes through a server. Your own queue comes back when you leave or it ends (#423, #727).
 - **Last.fm, Spotify and your settings on the computer:** after pairing, Prism offers once to connect the computer to Last.fm and Spotify too, and to copy your phone's other settings.
@@ -31,7 +31,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Songs that stopped for a few seconds and went on:** YouTube refuses some of the anonymous visitor numbers it hands out, and Prism kept using a refused one until it was closed. It asks for another at once now. Where a network has no IPv4, a refused song goes on to the next way to play it.
 - **Mobile data, moving covers:** each song is fetched once and used for everything Prism needs from it, and Canvas and music videos load only while the player is on screen (#845).
 - **Mobile data, music videos:** a video's picture loads only while someone can see it, and a little ahead instead of minutes. With the screen off, only its sound does (#845).
-- **When song after song won't play:** Prism stops after ten and says so, instead of skipping through your whole queue and adding more to it. Play tries again. Songs you never heard no longer show up as recently played.
+- **When song after song won't play:** Prism stops after ten and says so, instead of skipping through your whole queue and adding more to it. Play tries again, and Pause works while it goes from one to the next. Songs you never heard no longer show up as recently played.
 - **Large text:** a setting's long value goes under its name instead of squeezing it, and What's new's "Show me" brings its row clear of Prism's bar.
 - **Light mode:** the time picker is light too, and the status bar's icons can be read on dark pages, also after you turn the phone.
 - **Likes:** a like or unlike no longer comes undone when a download, a play or an account sync touches the song at the same moment.

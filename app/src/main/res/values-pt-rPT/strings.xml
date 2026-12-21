@@ -4799,7 +4799,7 @@
     <string name="sound_output_not_responding">Os teus auscultadores ou altifalante não respondem. Tenta ligá-los de novo, ou reproduz no telemóvel</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. A passar à música seguinte.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Não há mais nada na fila depois dela.</string>
-    <string name="stopped_after_many_refusals">Uma música atrás da outra não tocou (%1$s), por isso o Prism parou aqui. Toque em reproduzir para tentar de novo.</string>
+    <string name="stopped_after_many_refusals">Uma música atrás da outra não tocou, por isso o Prism parou aqui. Toque em reproduzir para tentar de novo.</string>
     <string name="uploads">Carregamentos</string>
     <string name="uploads_tile_subtitle">Música que carregaste</string>
     <string name="uploads_search">Pesquisar nos teus carregamentos</string>
@@ -6527,6 +6527,7 @@
     <string name="party_link_switch">Estás noutra sessão. Ao entrar nesta festa, sais dela.</string>
     <string name="party_link_leave_and_join">Sair e entrar</string>
     <string name="party_link_queue_back">A tua própria fila volta, em pausa, quando saíres ou quando a festa terminar.</string>
+    <string name="queue_bring_back">Recuperar a minha fila</string>
     <string name="party_link_catch_up">Apanhar os outros</string>
     <string name="party_link_together">A tocar com todos</string>
     <string name="party_link_behind">A música parou aqui por um momento. Na próxima música voltas a estar com todos.</string>

@@ -4732,7 +4732,7 @@
     <string name="sound_output_not_responding">A fejhallgatód vagy a hangszóród nem válaszol. Próbáld újracsatlakoztatni, vagy játssz a telefonon</string>
     <string name="moving_on_after_refusal">„%1$s”: %2$s. Jöhet a következő dal.</string>
     <string name="stopped_after_refusal">„%1$s”: %2$s. Nincs utána semmi a lejátszási sorban.</string>
-    <string name="stopped_after_many_refusals">Egymás után több dal sem indult el (%1$s), ezért a Prism itt megállt. Az újrapróbáláshoz nyomd meg a lejátszást.</string>
+    <string name="stopped_after_many_refusals">Egymás után több dal sem indult el, ezért a Prism itt megállt. Az újrapróbáláshoz nyomd meg a lejátszást.</string>
     <string name="uploads">Feltöltések</string>
     <string name="uploads_tile_subtitle">Az általad feltöltött zenék</string>
     <string name="uploads_search">Keresés a feltöltéseid között</string>
@@ -6436,6 +6436,7 @@
     <string name="party_link_switch">Egy másik munkamenetben vagy. Ha csatlakozol ehhez a bulihoz, kilépsz belőle.</string>
     <string name="party_link_leave_and_join">Kilépés és csatlakozás</string>
     <string name="party_link_queue_back">A saját lejátszási sorod szüneteltetve visszatér, amikor kilépsz, vagy a buli véget ér.</string>
+    <string name="queue_bring_back">Saját lejátszási sorom visszahozása</string>
     <string name="party_link_catch_up">Felzárkózás</string>
     <string name="party_link_together">Mindenkivel együtt szól</string>
     <string name="party_link_behind">A zene itt egy pillanatra megállt. A következő dalnál újra együtt leszel a többiekkel.</string>

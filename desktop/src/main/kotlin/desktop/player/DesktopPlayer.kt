@@ -1467,7 +1467,7 @@ class DesktopPlayer(
                 }
             }, skipAfterFailureMs, TimeUnit.MILLISECONDS)
         } else {
-            error = if (tooMany) tr(R.string.stopped_after_many_refusals, why) else tr(R.string.stopped_after_refusal, title, why)
+            error = if (tooMany) tr(R.string.stopped_after_many_refusals) else tr(R.string.stopped_after_refusal, title, why)
             // Stopped where it was heard; the failed song is let go, so Play opens it again from there.
             positionMs = positionNowLocked()
             playWhenReady = false

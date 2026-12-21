@@ -210,7 +210,7 @@ fun LyricsSyncDialog(
                         if (here) {
                             pc.seekTo(videoLagMs.coerceAtLeast(0L))
                             positionMs = 0L
-                            if (!isPlaying) pc.togglePlay()
+                            if (!isPlaying) pc.setPlaying(true)
                         }
                     },
                     onSeekBy = { delta ->

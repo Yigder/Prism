@@ -340,11 +340,11 @@ fun main(args: Array<String>) {
             }
             val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing).also { shutdown.player.set(it as? AutoCloseable) } }
             val connectRef = remember { java.util.concurrent.atomic.AtomicReference<desktop.connect.DesktopConnect?>(null) }
-            // I433: keep the queue across restarts (paused at start; not a Listen Together guest's, a party by link's or a live station's).
+            // I433: keep the queue across restarts (paused at start; not a Listen Together host's or a party by link's songs, or a live station).
             val queueStore = remember(player) {
                 desktop.player.QueueStore(
                     File(dataDir, desktop.player.QueueStore.FILE_NAME),
-                    isGuest = { connectRef.get()?.together?.let { it.state.value is desktop.connect.TogetherState.Guest || it.holdsQueue } == true },
+                    isGuest = { connectRef.get()?.together?.holdsQueue == true },
                 ).also { shutdown.queue.set(it) }
             }
             LaunchedEffect(player, queueStore) {
@@ -491,7 +491,7 @@ fun main(args: Array<String>) {
                         ytm, { lyricsRepo }, appScope, output = { corrections.outputNow()?.let { it.key to it.name } }, partyClock = net.networkTime::now,
                     )
                 }
-            }.also { connectRef.set(it) }
+            }.also { connectRef.set(it); it?.together?.saveOwn = { own -> queueStore.saveNow(own) } }
             DisposableEffect(connect) { onDispose { connect?.close() } }
             // Song extras (milestone 4, B12): own covers and artist photos, versions, credits, details, own best parts.
             val songExtras = remember(player) {
