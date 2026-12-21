@@ -489,4 +489,8 @@
     <string name="d_once_spotify">%1$s uses Spotify. Sign in to Spotify here too?</string>
     <string name="d_override_offline_mode_info">Stops all internet requests so Prism only uses music, lyrics, and covers already on this computer. Casting, sync, and Listen Together on your home network still work.</string>
     <string name="d_live_view_info">While music plays on a device you paired for sync, the player bar here shows that song. You can control it from here, or click Play here to go on listening on this computer. It works while both devices are on the same Wi-Fi with Prism open, and this has to be on in both. Nothing is sent while it\'s off.</string>
+    <!-- A party by link (#423) -->
+    <string name="d_party_paste">Paste a party link</string>
+    <string name="d_party_copied">Link copied. Paste it in a message to your friends.</string>
+    <string name="d_party_waits">It starts by itself if Prism is running then.</string>
 </resources>

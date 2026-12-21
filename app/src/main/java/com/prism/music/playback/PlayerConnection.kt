@@ -1147,6 +1147,45 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         }
     }
 
+    /** A navigation voice has the music paused for a moment. */
+    val heldForVoice: Boolean get() = service?.heldForVoice == true
+
+    /** Another one each time a new queue takes the last one's place (songs added to one, or taken out, leave it the same). */
+    val queueToken: Int get() = playToken
+
+    /** What is lined up, as a text [bringBack] takes; null with nothing on. Put together by whoever calls it (not on the main thread). */
+    fun lineUp(): (() -> String)? = player?.takeIf { it.mediaItemCount > 0 }?.let { queueTextOf(it, c.queue) }
+
+    /** Whether everything in the queue is one of [ids]. */
+    fun holdsOnly(ids: Set<String>): Boolean = player?.let { p -> p.mediaItemCount > 0 && (0 until p.mediaItemCount).all { p.getMediaItemAt(it).mediaId in ids } } == true
+
+    /**
+     * Puts a queue from [lineUp] back where it was, paused (a party by link that has ended or was left). [source]: what it
+     * was started from, when that is still known.
+     */
+    fun bringBack(text: String, source: QueueSource?) {
+        val q = runCatching { com.prism.music.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), text) }.getOrNull()?.takeIf { it.songs.isNotEmpty() } ?: return
+        val token = ++playToken
+        stopFill()
+        withPlayer { p ->
+            // (Something else was asked for before the player was there.)
+            if (token != playToken) return@withPlayer
+            partyStopped = false
+            c.queue.source.value = source ?: QueueSource(QueueKind.OTHER, q.title)
+            c.queue.autoplayContinuation = null
+            p.playWhenReady = false
+            p.setMediaItems(queueItems(q.songs, q.marked.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
+            if (shuffled) p.setShuffleOrder(HistoryShuffleOrder(q.shuffleOrder.toIntArray()) { p.currentMediaItemIndex })
+            p.shuffleModeEnabled = shuffled
+            p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
+            c.queue.autoplayStart.value = q.autoplayStart.takeIf { it in 0..q.songs.size } ?: -1
+            c.queue.userQueued.value = q.queued.toSet()
+            c.queue.smartPicks.value = q.smartPicks.toSet()
+            p.prepare()
+        }
+    }
+
     /**
      * First steps (1.8.8, plan-tour.md D12): [song] in the mini player, paused, as if it had been tapped and paused at
      * once (its Play plays it, then autoplay as after any song tapped).

@@ -456,6 +456,9 @@ class AppContainer(val app: Application) {
         }
     }
 
+    /** The time for a party by link: the dates of YouTube's answers put a wrong clock right (nothing is asked for it). */
+    val networkTime = com.prism.music.playback.together.NetworkTime(System::currentTimeMillis, android.os.SystemClock::elapsedRealtime)
+
     val http: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
@@ -463,6 +466,7 @@ class AppContainer(val app: Application) {
         .addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor { network.isOfflineMode() })
         .apply { TestHooks.network?.let(::addInterceptor) }
         .addNetworkInterceptor(dataUse)
+        .addNetworkInterceptor(networkTime)
         .build()
     /**
      * googlevideo's links. 1.8.7 (#408): each fetch notes its connection's address family (never the address), the

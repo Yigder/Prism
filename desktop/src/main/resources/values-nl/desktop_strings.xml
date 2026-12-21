@@ -476,4 +476,7 @@
     <string name="d_once_spotify">%1$s gebruikt Spotify. Hier ook inloggen bij Spotify?</string>
     <string name="d_override_offline_mode_info">Stopt alle internetverzoeken zodat Prism alleen muziek, songteksten en hoezen gebruikt die al op deze computer staan. Casten, synchroniseren en Samen luisteren op je thuisnetwerk blijven werken.</string>
     <string name="d_live_view_info">Als er muziek speelt op een apparaat dat je hebt gekoppeld om te synchroniseren, toont de spelerbalk hier dat nummer. Je kunt het van hieruit bedienen, of klik op Hier afspelen om op deze computer verder te luisteren. Dit werkt als beide apparaten op dezelfde wifi zitten met Prism open, en het moet op allebei aanstaan. Zolang het uitstaat, wordt er niets verstuurd.</string>
+    <string name="d_party_paste">Feestlink plakken</string>
+    <string name="d_party_copied">Link gekopieerd. Plak hem in een bericht aan je vrienden.</string>
+    <string name="d_party_waits">Het begint vanzelf als Prism dan draait.</string>
 </resources>

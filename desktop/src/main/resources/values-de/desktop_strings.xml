@@ -476,4 +476,7 @@
     <string name="d_once_spotify">%1$s nutzt Spotify. Auch hier bei Spotify anmelden?</string>
     <string name="d_override_offline_mode_info">Stoppt alle Internetanfragen, sodass Prism nur Musik, Liedtexte und Cover nutzt, die bereits auf diesem Computer sind. Casting, Sync und Gemeinsam hören im Heimnetz funktionieren weiter.</string>
     <string name="d_live_view_info">Während auf einem zum Synchronisieren gekoppelten Gerät Musik läuft, zeigt die Player-Leiste hier diesen Song. Du kannst ihn von hier aus steuern oder auf „Hier abspielen“ klicken, um auf diesem Computer weiterzuhören. Das geht, solange beide Geräte im selben WLAN sind und Prism offen ist, und es muss auf beiden eingeschaltet sein. Solange es aus ist, wird nichts gesendet.</string>
+    <string name="d_party_paste">Party-Link einfügen</string>
+    <string name="d_party_copied">Link kopiert. Füge ihn in eine Nachricht an deine Freunde ein.</string>
+    <string name="d_party_waits">Sie beginnt von selbst, wenn Prism dann läuft.</string>
 </resources>

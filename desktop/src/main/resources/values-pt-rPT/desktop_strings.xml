@@ -477,4 +477,7 @@
     <string name="d_once_spotify">%1$s usa o Spotify. Iniciar sessão no Spotify aqui também?</string>
     <string name="d_override_offline_mode_info">Bloqueia todos os pedidos à internet para que o Prism use apenas música, letras e capas já guardadas neste computador. Transmitir, sincronizar e Ouvir em conjunto na rede local continuam a funcionar.</string>
     <string name="d_live_view_info">Enquanto há música a tocar num dispositivo que emparelhaste para sincronizar, a barra do leitor aqui mostra essa música. Podes controlá-la daqui ou clicar em «Reproduzir aqui» para continuares a ouvir neste computador. Funciona enquanto os dois dispositivos estiverem na mesma rede Wi-Fi com o Prism aberto, e tem de estar ativado nos dois. Nada é enviado enquanto estiver desativado.</string>
+    <string name="d_party_paste">Colar uma ligação de festa</string>
+    <string name="d_party_copied">Ligação copiada. Cola-a numa mensagem aos teus amigos.</string>
+    <string name="d_party_waits">Começa sozinha se o Prism estiver em execução nessa altura.</string>
 </resources>
