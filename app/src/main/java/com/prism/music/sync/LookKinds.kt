@@ -176,8 +176,8 @@ object OnceSettings {
         "library_folders_last" to "b",
     )
 
-    /** What never goes: each device's own choice to sync, be reachable or be offline, its queue, and its volume (a jump mid-song). */
-    val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view")
+    /** What never goes: each device's own choice to sync, be reachable or be offline, its queue, its volume (a jump mid-song), and its own speakers' delays. */
+    val KEPT: Set<String> = setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view", "party_delays")
 
     /** A value's longest text: all of [SENT] at it stay well under a message's size ([com.prism.music.sync.once.OnceWire.MAX]). */
     private const val LONGEST = 2_000

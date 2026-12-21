@@ -79,7 +79,7 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
             ),
             OnceSettings.SENT.keys,
         )
-        assertEquals(setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view"), OnceSettings.KEPT)
+        assertEquals(setOf("sync_look_settings", "playlist_mirror", "queue_locked", "handoff_available", "web_remote", "app_volume", "offline_mode", "live_view", "party_delays"), OnceSettings.KEPT)
         assertEquals("every per-device setting is in SENT or in KEPT", LookKinds.PER_DEVICE, OnceSettings.SENT.keys + OnceSettings.KEPT)
         assertTrue((OnceSettings.SENT.keys intersect OnceSettings.KEPT).isEmpty())
         // Nothing that looks like an account, a key, a folder, an address or a device.
