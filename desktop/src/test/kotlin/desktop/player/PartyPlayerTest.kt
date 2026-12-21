@@ -274,5 +274,10 @@ class PartyPlayerTest {
         await("the listener's choice") { p.state.value.current?.id == "y" }
         p.putBack(kept, key + 1)
         assertEquals("y", p.callOnPlayer { p.state.value.current?.id })
+        // Asked for more queues than there were: the one put back is newer than all of them.
+        val far = p.state.value.queueKey + 3
+        p.putBack(kept, far)
+        await("their own once more") { p.state.value.current?.id == "c" }
+        assertEquals(far + 1, p.state.value.queueKey)
     }
 }

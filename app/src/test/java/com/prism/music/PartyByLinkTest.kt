@@ -186,6 +186,26 @@ class PartyByLinkTest {
         soon("their own queue") { playing() == own[1].id }
     }
 
+    /** Two parties one after the other while the player is still coming up: the saved queue stays the listener's. */
+    @Test fun aSecondPartyBeforeThePlayerIsUpKeepsTheirQueue() {
+        ownQueue()
+        joined(party(-10_000), songs[0])
+        together.leave()
+        soon("their own queue, saved") { playing() == own[1].id }
+        c.player.testPlayer = null
+        together.joinByLink(party(-10_000))
+        soon("the first party's songs, asked for") { c.queue.partyHolds }
+        val other = PartyLink.pick(songs.reversed()).plan(now - 10_000)
+        together.joinByLink(other)
+        repeat(60) { idle(); Thread.sleep(5) }
+        c.player.attachForTest(player)
+        soon("the second party") { playing() == songs[2].id && at().along }
+        assertTrue("the saved queue is not to be written over", c.queue.partyHolds)
+        together.leave()
+        soon("their own queue") { playing() == own[1].id }
+        assertEquals(own.map { it.id }, line())
+    }
+
     @Test fun musicPutOnSinceIsLeftAlone() {
         ownQueue()
         joined(party(-10_000), songs[0])

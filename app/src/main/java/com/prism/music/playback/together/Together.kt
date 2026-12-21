@@ -621,7 +621,12 @@ class Together(private val app: Application, private val c: AppContainer) {
                 val held = c.queue.partySource != null
                 if (c.queue.partyHolds) c.player.setPlaying(false)
                 val text = withContext(Dispatchers.IO) { kept.clear(); if (held) runCatching { java.io.File(app.filesDir, "queue.json").readText() }.getOrNull() else null }
-                if (held) c.player.afterPending { if (c.queue.partyHolds) c.player.bringBack(text, ownSource); c.queue.partySource = null }
+                if (!held) return@launch
+                val back = kotlinx.coroutines.CompletableDeferred<Unit>()
+                c.player.afterPending { if (c.queue.partyHolds) c.player.bringBack(text, ownSource); c.queue.partySource = null; back.complete(Unit) }
+                // (The player may still be coming up: a party joined next must find the listener's queue there again, or its
+                // songs would be saved as theirs.)
+                withTimeoutOrNull(10_000) { back.await() }
             }
         }
     }

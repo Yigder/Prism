@@ -4007,6 +4007,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (r == null) {
                 MediaSession.MediaItemsWithStartPosition(emptyList(), 0, C.TIME_UNSET)
             } else {
+                // (What they had on, whatever it is called: never a party by link's songs.)
+                c.queue.partySource = null
                 c.queue.source.value = QueueSource(QueueKind.OTHER, r.title)
                 MediaSession.MediaItemsWithStartPosition(queueItems(r.songs, r.marked), r.index, r.positionMs)
             }

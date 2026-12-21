@@ -737,7 +737,8 @@ class DesktopPlayer(
 
     override fun putBack(kept: ResumeInfo?, queueKey: Long) = post {
         if (this.queueKey > queueKey) return@post
-        this.queueKey++
+        // (Newer than all that was asked for, also when some of it never came to a queue.)
+        this.queueKey = queueKey + 1
         djOn = false; djLead = null
         restoreLocked((kept ?: ResumeInfo(emptyList(), -1, 0, false, emptyList(), queue.repeat, 0f)).copy(volume = engine.volume))
     }
