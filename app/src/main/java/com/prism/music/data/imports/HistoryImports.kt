@@ -3,10 +3,10 @@ package com.prism.music.data.imports
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.room.withTransaction
 import com.prism.music.AppContainer
 import com.prism.music.data.FavoriteArtist
 import com.prism.music.data.SavedAlbum
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
@@ -565,9 +565,10 @@ class HistoryImports(private val c: AppContainer) {
             likeAll(
                 songs,
                 likeHere = { i, s ->
-                    val existing = c.db.songs().get(s.id)
-                    // The download's order, first newest.
-                    (existing?.liked != true).also { if (it) c.db.songs().upsert(s.toEntity(existing).copy(liked = true, likedAt = now - i)) }
+                    c.db.withTransaction {
+                        // The download's order, first newest.
+                        (c.db.songs().get(s.id)?.liked != true).also { if (it) c.db.songs().put(s) { row -> row.copy(liked = true, likedAt = now - i) } }
+                    }
                 },
                 onAccount = c.settings.current.isLoggedIn && _likeOnAccount.value,
                 likeThere = { id -> runCatching { c.ytm.like(id, true) }.isSuccess },

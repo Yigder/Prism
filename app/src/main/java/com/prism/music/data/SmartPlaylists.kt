@@ -2,7 +2,6 @@ package com.prism.music.data
 
 import com.prism.music.data.db.PrismDatabase
 import com.prism.music.data.db.SongEntity
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -268,7 +267,7 @@ class SmartPlaylists(
         // deleted, so ones seen once needn't be looked up again).
         (down + files).distinctBy { it.id }.filter { it.id !in hasRow }.chunked(500).forEach { part ->
             val have = db.songs().getAll(part.map { it.id }).map { it.id }.toHashSet()
-            part.filter { it.id !in have }.takeIf { it.isNotEmpty() }?.let { db.songs().upsertAll(it.map { s -> s.toEntity() }) }
+            part.filter { it.id !in have }.takeIf { it.isNotEmpty() }?.let { db.songs().putAll(it) }
             part.forEach { hasRow += it.id }
         }
         // Genres come from what Prism saved of them (several lookups per song): worked out before the query, for the

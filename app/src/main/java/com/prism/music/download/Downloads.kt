@@ -25,7 +25,6 @@ import androidx.work.WorkerParameters
 import com.prism.music.AppContainer
 import com.prism.music.R
 import com.prism.music.container
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
@@ -742,7 +741,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
             .setData(InnerTube.json.encodeToString(Song.serializer(), song).toByteArray())
             .build()
         c.scope.launch(Dispatchers.IO) {
-            c.db.songs().upsert(song.toEntity(c.db.songs().get(song.id)))
+            c.db.songs().put(song)
             // Lyrics come down with the song (karaoke if any source has it), so they're there offline too.
             ensureLyrics(song, force = true)
             // ...and its loudness, so normalization works offline.

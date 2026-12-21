@@ -3,8 +3,8 @@ package com.prism.music.data
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.trp
+import androidx.room.withTransaction
 import com.prism.music.AppContainer
-import com.prism.music.data.db.toEntity
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.BrowseItem
@@ -216,8 +216,11 @@ class LibraryRepository(private val c: AppContainer) {
     private suspend fun likeNow(song: Song, liked: Boolean) {
         // Liked or unliked here: the listener's own from now on, not another device's.
         com.prism.music.sync.PhoneSync.noteReceivedLikes(receivedLikesPrefs, remove = listOf(song.id))
-        val existing = songs.get(song.id)
-        songs.upsert(song.toEntity(existing).copy(liked = liked, likedAt = if (liked) System.currentTimeMillis() else 0))
+        // L1 (1.8.8.5, #609): kept as it is here until a sync sees it on the account, whatever YouTube answered. Said before
+        // the row has it, so an account sync writing its likes at the same moment never undoes it ([takeLikes]).
+        val forAccount = !song.isLocal && c.settings.current.isLoggedIn
+        if (forAccount) changeWaiting { it + (song.id to WaitingLike(liked, System.currentTimeMillis())) }
+        songs.put(song) { it.copy(liked = liked, likedAt = if (liked) System.currentTimeMillis() else 0) }
         // Home sync carries it in a few seconds (signed out; signed in, the like kind stays out of sync).
         com.prism.music.sync.SyncSignal.changed()
         // "Love on Last.fm when I like a song" (#133), local files included.
@@ -225,11 +228,7 @@ class LibraryRepository(private val c: AppContainer) {
         // A file on the phone is liked in Prism only: there's nothing to download or tell YouTube.
         if (song.isLocal) return
         if (downloadsOnLike(liked, c.settings.current.downloadLikes, c.isTv)) c.downloads.download(song)
-        if (c.settings.current.isLoggedIn) {
-            // L1 (1.8.8.5, #609): kept as it is here until a sync sees it on the account, whatever YouTube answered.
-            changeWaiting { it + (song.id to WaitingLike(liked, System.currentTimeMillis())) }
-            runCatching { c.ytm.like(song.id, liked) }.onFailure { lastError.value = tr(R.string.couldn_t_sync_like, it.friendlyMessage()) }
-        }
+        if (forAccount) runCatching { c.ytm.like(song.id, liked) }.onFailure { lastError.value = tr(R.string.couldn_t_sync_like, it.friendlyMessage()) }
     }
 
     private val waitingPrefs = c.app.getSharedPreferences("like_waiting", android.content.Context.MODE_PRIVATE)
@@ -248,13 +247,40 @@ class LibraryRepository(private val c: AppContainer) {
     private fun changeWaiting(change: (Map<String, WaitingLike>) -> Map<String, WaitingLike>) = synchronized(waitingLock) {
         val next = change(waitingLikes())
         waitingPrefs.edit().putString("all", waitingJson.encodeToString(next)).apply()
+        next
     }
 
     suspend fun recordPlayed(song: Song) {
         // The song list doesn't keep what makes one an episode: a feed's would come back as a song, with no way to play.
         if (song.isRss) return
-        val existing = songs.get(song.id)
-        songs.upsert(song.toEntity(existing).copy(lastPlayed = System.currentTimeMillis()))
+        songs.put(song) { it.copy(lastPlayed = System.currentTimeMillis()) }
+    }
+
+    /**
+     * The account's liked songs ([fetched]; [complete]: read to the end) put in place of [before], those Prism knew: what
+     * waits still or again, and the likes taken. What waits is read and the rows are written as one, and [likeNow] says what
+     * it does before its row has it: a like or unlike made at the same moment is seen here, or its row is written after.
+     */
+    internal suspend fun takeLikes(fetched: List<Song>, complete: Boolean, before: Set<String>): Pair<LikeWaiting.Settle, List<Song>> = c.db.withTransaction {
+        val now = System.currentTimeMillis()
+        val fetchedIds = fetched.mapTo(HashSet()) { it.id }
+        // L1 (1.8.8.5, #609): what was liked or unliked here and hasn't shown on the account yet stays as it is here,
+        // and is sent again (three times at most; then the listener is told once).
+        val asked = waitingLikes()
+        val settled = LikeWaiting.settle(asked, fetchedIds, now, complete)
+        // A like or unlike made while this sync ran is kept as it was made.
+        val waiting = changeWaiting { current -> settled.still + current.filter { (id, w) -> asked[id] != w } }
+        val unlikedHere = LikeWaiting.keepUnliked(waiting)
+        val remote = fetched.filter { it.id !in unlikedHere }
+        // YouTube's order, newest like first, every time (#99): songs Prism already had kept their first like time,
+        // so one liked again (or re-liked in another app) stayed where it was instead of moving to the top.
+        songs.putAll(remote) { i, row -> row.copy(liked = true, likedAt = now - i) }
+        if (fetched.isNotEmpty()) {
+            // Local songs' likes are Prism's own, and so are imported likes kept off the account (1.8.1): YouTube
+            // doesn't know them, so it can't take them away. Nor likes still on their way to it (L1).
+            likesToDrop(before, fetchedIds, c.imports.keptLikes() + LikeWaiting.keepLiked(waiting), complete).forEach { songs.setLiked(it, false, 0) }
+        }
+        settled to remote
     }
 
     /** Pulls liked songs, playlists, albums and artists from the account. */
@@ -267,31 +293,10 @@ class LibraryRepository(private val c: AppContainer) {
             val read = c.ytm.likedSongs()
             val fetched = read.songs
             val before = likedIds.value
-            val now = System.currentTimeMillis()
-            // L1 (1.8.8.5, #609): what was liked or unliked here and hasn't shown on the account yet stays as it is here,
-            // and is sent again (three times at most; then the listener is told once).
-            val asked = waitingLikes()
-            val settled = LikeWaiting.settle(asked, fetched.mapTo(HashSet()) { it.id }, now, read.complete)
-            // A like or unlike made while this sync ran is kept as it was made.
-            changeWaiting { now -> settled.still + now.filter { (id, w) -> asked[id] != w } }
-            val unlikedHere = LikeWaiting.keepUnliked(settled.still)
-            val remote = fetched.filter { it.id !in unlikedHere }
-            // Chunked: SQLite caps bound parameters at 999 on older Android versions.
-            val existing = remote.map { it.id }.chunked(500).flatMap { songs.getAll(it) }.associateBy { it.id }
-            // YouTube's order, newest like first, every time (#99): songs Prism already had kept their first like time,
-            // so one liked again (or re-liked in another app) stayed where it was instead of moving to the top.
-            songs.upsertAll(remote.mapIndexed { i, s ->
-                s.toEntity(existing[s.id]).copy(liked = true, likedAt = now - i)
-            })
+            val (settled, remote) = takeLikes(fetched, read.complete, before)
             // On the account: the listener's own, not only another device's.
             com.prism.music.sync.PhoneSync.noteReceivedLikes(receivedLikesPrefs, remove = remote.map { it.id })
             if (!read.complete) com.prism.music.playback.AudioDiagnostics.log("likes", "read ${fetched.size} likes, not all of them: none taken away")
-            if (fetched.isNotEmpty()) {
-                val remoteIds = fetched.map { it.id }.toSet()
-                // Local songs' likes are Prism's own, and so are imported likes kept off the account (1.8.1): YouTube
-                // doesn't know them, so it can't take them away. Nor likes still on their way to it (L1).
-                likesToDrop(before, remoteIds, c.imports.keptLikes() + LikeWaiting.keepLiked(settled.still), read.complete).forEach { songs.setLiked(it, false, 0) }
-            }
             if (settled.resend.isNotEmpty()) com.prism.music.playback.AudioDiagnostics.log("likes", "${settled.resend.size} not on the account yet: sent again")
             settled.resend.forEach { (id, liked) -> runCatching { c.ytm.like(id, liked) } }
             likesToDownload(c.settings.current.downloadLikes, c.isTv, before, remote).forEach { c.downloads.download(it) }
