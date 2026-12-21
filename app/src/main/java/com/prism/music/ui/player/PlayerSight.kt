@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.Lifecycle
 import com.prism.music.ui.theme.LocalContainer
 
@@ -19,12 +20,16 @@ object PlayerSight {
         pip && state.isAtLeast(Lifecycle.State.STARTED) || shown && state.isAtLeast(Lifecycle.State.RESUMED)
 }
 
-/** Tells the app whether this player screen is seen ([PlayerSight.seen]); it's not, once the screen leaves. */
+/**
+ * Tells the app whether this player screen is seen ([PlayerSight.seen]); it's not, once the screen leaves. Each screen
+ * speaks for itself only: one going away doesn't hide another that has taken its place (an activity made anew).
+ */
 @Composable
 fun TellsPlayerInSight(shown: Boolean) {
     val c = LocalContainer.current
+    val owner = remember { Any() }
     val state by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val seen = PlayerSight.seen(shown, state, LocalPip.current)
-    LaunchedEffect(seen) { c.playerShown.value = seen }
-    DisposableEffect(Unit) { onDispose { c.playerShown.value = false } }
+    LaunchedEffect(seen) { c.playerSeen(owner, seen) }
+    DisposableEffect(Unit) { onDispose { c.playerSeen(owner, false) } }
 }

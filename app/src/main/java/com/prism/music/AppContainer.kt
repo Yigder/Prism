@@ -371,6 +371,14 @@ class AppContainer(val app: Application) {
      * the phone's player in [MainActivity], the TV's player page); [playerInSight] adds whether the screen is on.
      */
     val playerShown = MutableStateFlow(false)
+    /** The player screens seen now, each by its owner: an activity made anew overlaps the one it takes over from. */
+    private val playersSeen = HashSet<Any>()
+
+    /** A player screen ([owner]) is seen, or no longer; [playerShown] holds while any of them is. */
+    fun playerSeen(owner: Any, seen: Boolean) = synchronized(playersSeen) {
+        if (seen) playersSeen += owner else playersSeen -= owner
+        playerShown.value = playersSeen.isNotEmpty()
+    }
 
     /**
      * #845 (A16, third reading): someone can see the player: Prism on screen (the screen is on) with its full player up.

@@ -70,4 +70,33 @@ class PlayerSight845Test {
         compose.waitForIdle()
         assertFalse("closed", c.playerShown.value)
     }
+
+    /** Third read, 4: an activity made anew overlaps the old one; the old one leaving hid the new one's player. */
+    @Test fun oneScreenLeavingDoesntHideTheOneThatTookItsPlace() {
+        fun screen() = object : LifecycleOwner {
+            val registry = LifecycleRegistry.createUnsafe(this).also { it.currentState = Lifecycle.State.RESUMED }
+            override val lifecycle: Lifecycle get() = registry
+        }
+        val old = screen()
+        val new = screen()
+        val oldUp = mutableStateOf(true)
+        val newUp = mutableStateOf(false)
+        val newShown = mutableStateOf(true)
+        compose.setContent {
+            CompositionLocalProvider(LocalContainer provides c) {
+                if (oldUp.value) CompositionLocalProvider(androidx.lifecycle.compose.LocalLifecycleOwner provides old) { TellsPlayerInSight(true) }
+                if (newUp.value) CompositionLocalProvider(androidx.lifecycle.compose.LocalLifecycleOwner provides new) { TellsPlayerInSight(newShown.value) }
+            }
+        }
+        compose.waitForIdle()
+        assertTrue(c.playerShown.value)
+        newUp.value = true
+        compose.waitForIdle()
+        oldUp.value = false
+        compose.waitForIdle()
+        assertTrue("the new one is still seen", c.playerShown.value)
+        newShown.value = false
+        compose.waitForIdle()
+        assertFalse("until it goes too", c.playerShown.value)
+    }
 }
