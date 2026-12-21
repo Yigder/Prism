@@ -152,14 +152,13 @@ class YouTubeStreamInterceptor(
         return builder.build()
     }
 
-    /** googlevideo occasionally rejects a request transiently; one quick retry usually succeeds. */
-    private inline fun withRetry(request: okhttp3.Request, send: (okhttp3.Request) -> Response): Response {
-        val resp = send(request)
-        if (resp.code != 403) return whileBusy(resp, { false }) { send(renumbered(request)) }
-        resp.close()
-        Thread.sleep(350)
-        return send(request.newBuilder().url(request.url.newBuilder().setQueryParameter("rn", requestNumber.incrementAndGet().toString()).build()).build())
-    }
+    /**
+     * [request], asked again quickly while its server is busy (5xx, [whileBusy]). A 403 is not asked again (I430, 1.9.1):
+     * a link YouTube refuses stays refused. Live on 20 Dec, 0 of 32 repeats of a refused link got through, 0.35 s to 6 s
+     * later, so the repeat (and its 350 ms pause) only held up the fresh link the player asks for next ([fetched]).
+     */
+    private inline fun withRetry(request: okhttp3.Request, send: (okhttp3.Request) -> Response): Response =
+        whileBusy(send(request), { false }) { send(renumbered(request)) }
 
     /** [request] again, with the next request number. */
     private fun renumbered(request: okhttp3.Request): okhttp3.Request =
@@ -271,11 +270,8 @@ class YouTubeStreamInterceptor(
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) { f.completeExceptionally(e) }
                 override fun onResponse(call: Call, response: Response) {
-                    if (response.code == 403) {
-                        response.close()
-                        runCatching { chunkClient.newCall(streamRequest(base, from, to, true)).execute() }
-                            .onSuccess { if (!f.complete(it)) it.close() }.onFailure { f.completeExceptionally(it) }
-                    } else if (serverBusy(response.code)) {
+                    // A refused (403) later chunk isn't asked again either ([withRetry], I430): it fails as refused.
+                    if (serverBusy(response.code)) {
                         // #514: a later chunk's 5xx is asked again quickly too, as the first chunk's is.
                         runCatching { whileBusy(response, { f.isDone }) { chunkClient.newCall(streamRequest(base, from, to, true)).execute() } }
                             .onSuccess { if (!f.complete(it)) it.close() }.onFailure { f.completeExceptionally(it) }
