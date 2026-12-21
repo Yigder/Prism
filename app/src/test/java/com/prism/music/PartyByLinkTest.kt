@@ -192,6 +192,7 @@ class PartyByLinkTest {
         joined(party(-10_000), songs[0])
         together.leave()
         soon("their own queue, saved") { playing() == own[1].id }
+        shadowOf(app).declareComponentUnbindable(android.content.ComponentName(app, com.prism.music.playback.PlaybackServices.target(app)))
         c.player.testPlayer = null
         together.joinByLink(party(-10_000))
         soon("the first party's songs, asked for") { c.queue.partyHolds }
