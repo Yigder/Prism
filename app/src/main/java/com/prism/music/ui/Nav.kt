@@ -145,13 +145,18 @@ fun NavController.popBackFromCode(): Boolean {
 }
 
 /** Everything a screen needs to move around the app. */
-class Navigator(val nav: NavController, val openPlayer: () -> Unit, private val playMix: (PlaylistItem) -> Unit = {}) {
+class Navigator(
+    val nav: NavController, val openPlayer: () -> Unit, private val playMix: (PlaylistItem) -> Unit = {},
+    /** A page is about to be seen (also one that is showing already): what covers it makes way. */
+    private val onGo: () -> Unit = {},
+) {
     /**
      * Opens [route] on top. Only the very page that's showing is not opened twice (a double tap): launchSingleTop alone
      * compared the destination ("artist/{id}"), so a similar artist, another album or Licenses from About replaced the
      * page it was opened from, and Back skipped it.
      */
     fun go(route: String) {
+        onGo()
         if (currentRoute() == normalized(route)) return
         nav.navigate(route)
     }

@@ -193,7 +193,7 @@ class Together(private val app: Application, private val c: AppContainer) {
 
     /** Tests of the page: a session as it would look. */
     @androidx.annotation.VisibleForTesting
-    internal fun showForTest(state: TogetherState) { _state.value = state }
+    internal fun showForTest(state: TogetherState, news: String? = null) { _lastNews.value = news; _state.value = state }
 
     /**
      * The one session there is: [Hosted] here, or [Visiting] someone's; null: none. Whoever wants one takes this place first,

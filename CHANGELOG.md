@@ -56,6 +56,11 @@ What changed in each release. Older releases are described on the [Releases page
 - **Android Auto:** holding next or previous waits a little longer before it moves inside the song, and one hold is one jump of 10 seconds (#812).
 - **Spotify links:** long playlists come in whole when you are signed in to Spotify (without it, Spotify lists only the first 100 songs), and one you deleted can be imported again (#865).
 - **Back:** tapping it twice quickly no longer leaves an empty screen.
+- **Links:** a page opened from a link while the full player is up shows in front, not behind the player.
+- **History:** a long artist name no longer cuts off the time a song played.
+- **Customize Home:** in Add a section and Pinned playlists, dragging scrolls the list instead of moving the sheet (#888). The same goes for adding songs to a playlist, arranging Search and making a cover.
+- **Settings → Player:** Animated covers and Canvas say so when Reduce motion is what keeps them still.
+- **Opening the lyrics** takes less memory, which helps on phones with little of it.
 - **Queue:** going back with Previous puts the songs you added back under Next in queue, so the next one you add goes after them (#699).
 - **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
 - **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.

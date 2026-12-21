@@ -32,6 +32,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -83,7 +84,10 @@ fun TogetherScreen(bottomPadding: Dp) {
     val news by c.together.lastNews.collectAsState()
     val waits by c.together.ownWaits.collectAsState()
     val queueOf by c.queue.source.collectAsState()
-    SubPage(tr(R.string.listen_together), bottomPadding, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = if (state is TogetherState.ByLink) null else tr(R.string.with_friends_on_the_same_wi)) {
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    // A session that ended by itself says why at the top: scrolled down, a guest saw only the page change.
+    LaunchedEffect(news) { if (news != null) list.animateScrollToItem(0) }
+    SubPage(tr(R.string.listen_together), bottomPadding, state = list, horizontalPadding = 16.dp, spacing = 18.dp, subtitle = if (state is TogetherState.ByLink) null else tr(R.string.with_friends_on_the_same_wi)) {
         when (val s = state) {
             TogetherState.Idle -> {
                 // (Known again whenever the queue is another one.)

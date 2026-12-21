@@ -666,7 +666,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Desk mode (#265, 1.8.0, off unless switched on): the ambient screen while charging and playing.
         com.prism.music.ui.tv.AmbientHost(onTv = false)
         LaunchedEffect(Unit) {
-            deepLink.collect { uri -> if (uri != null) { handleDeepLink(uri, navigator, c); deepLink.value = null } }
+            // A page opened from outside Prism is there to be seen: over the full player it opened behind it.
+            val linked = Navigator(navController, openPlayer = { playerOpen = true }, onGo = leavePlayers)
+            deepLink.collect { uri -> if (uri != null) { handleDeepLink(uri, linked, c); deepLink.value = null } }
         }
 
         val selectTab: (String) -> Unit = { r ->
@@ -1474,7 +1476,7 @@ internal fun MinimalTab(tab: Tab, selected: Boolean, height: Dp = 44.dp, onClick
 }
 
 /** Opens music.youtube.com links shared into the app. */
-private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
+internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
     val list = uri.getQueryParameter("list")
     val path = uri.pathSegments
     val watch = watchLinkOf(uri)
