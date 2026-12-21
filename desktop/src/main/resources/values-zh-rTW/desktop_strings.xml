@@ -475,4 +475,6 @@
     <string name="d_once_spotify">%1$s 使用 Spotify。也要在這裡登入 Spotify 嗎？</string>
     <string name="d_override_offline_mode_info">停止所有網路連線請求，僅使用這台電腦上已有的音樂、歌詞與封面。家用網路中的投放、同步與一起聽仍可正常運作。</string>
     <string name="d_live_view_info">當音樂在你為同步而配對的裝置上播放時，這裡的播放列會顯示那首歌。你可以在這裡控制它，或按一下「在這裡播放」，在這台電腦上接著聽。兩台裝置連到同一個 Wi-Fi 且都開啟 Prism 時才有效，兩邊都需開啟此項。關閉時不會傳送任何內容。</string>
+    <string name="d_pause_canvas_hidden">隱藏時暫停 Canvas</string>
+    <string name="d_pause_canvas_hidden_info">Prism 最小化或在系統匣中時，不會尋找或下載 Canvas。重新開啟 Prism 後，可能需要幾秒才會顯示。</string>
 </resources>

@@ -478,4 +478,6 @@
     <string name="d_once_spotify">%1$s používá Spotify. Přihlásit se ke Spotify i tady?</string>
     <string name="d_override_offline_mode_info">Zastaví všechny požadavky na internet, takže Prism používá jen hudbu, texty a obaly uložené v tomto počítači. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
     <string name="d_live_view_info">Když hraje hudba na zařízení spárovaném pro synchronizaci, lišta přehrávače tady ukazuje tu skladbu. Můžeš ji odsud ovládat, nebo klikni na Hrát tady a poslouchej dál na tomto počítači. Funguje to, když jsou obě zařízení na stejné Wi-Fi a mají otevřený Prism, a zapnuté to musí být na obou. Dokud je to vypnuté, nic se neposílá.</string>
+    <string name="d_pause_canvas_hidden">Pozastavit Canvas, když je Prism skrytý</string>
+    <string name="d_pause_canvas_hidden_info">Když je Prism minimalizovaný nebo v oznamovací oblasti, žádný Canvas se nevyhledává ani nestahuje. Po otevření Prismu se může objevit až za pár sekund.</string>
 </resources>

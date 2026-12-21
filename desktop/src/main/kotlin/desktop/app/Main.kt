@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.drop
@@ -384,7 +385,6 @@ fun main(args: Array<String>) {
                     if (database != null) c.clips = desktop.canvas.DesktopClips(net.http, net.streamHttp, inner, ytm, database, File(dataDir, "canvas"), { settingsRepo.current.effective() })
                 }
             }
-            LaunchedEffect(player, canvas) { desktop.canvas.followPlayer(canvas, player, settingsRepo.flow) }
             // desktop/picture (B28): music videos, a picture on the player's clock (the sound stays the player's).
             val musicVideos = remember {
                 desktop.video.MusicVideos(ytm, { net.resolver }, net.streamHttp, net.http, File(dataDir, "video"), appScope, { settingsRepo.current })
@@ -660,6 +660,11 @@ fun main(args: Array<String>) {
             // Maximize keeps to the work area (#875); it outlives the window, which the tray closes and reopens.
             val maximizer = remember { WindowMaximizer() }
             desktop.ui.components.TrimCoversWhenHidden(imageLoader) { !mainVisible || windowState.isMinimized }
+            LaunchedEffect(player, canvas) {
+                val hides = settingsRepo.prefsNow.map { it[desktop.data.DesktopSettings.pauseCanvasHidden] == true }
+                // The mini player draws no Canvas: only the main window counts.
+                desktop.canvas.followPlayer(canvas, player, settingsRepo.flow, looks = snapshotFlow { mainVisible && !windowState.isMinimized }.combine(hides) { seen, pauses -> seen || !pauses })
+            }
             // The live view looks at the phone only while the window (or the mini player) shows.
             val seen by remember { derivedStateOf { (mainVisible && !windowState.isMinimized) || miniPlayerOpen } }
             LaunchedEffect(connect) {

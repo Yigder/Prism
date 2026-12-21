@@ -61,6 +61,8 @@ object DesktopSettings {
      * keeps its own meaning and stays the phone's.
      */
     val keepPlayingInTray = booleanPreferencesKey("desktop_keep_playing_in_tray")
+    /** 1.9.1 (owner, 2026-12-20): with the main window minimized or in the tray, no Canvas is looked up or downloaded. Off by default. */
+    val pauseCanvasHidden = booleanPreferencesKey("desktop_pause_canvas_hidden")
 }
 
 /** Closing the main window keeps Prism playing in the tray (off by default: closing quits). */
@@ -68,3 +70,6 @@ val SettingsRepository.keepPlayingInTray: Boolean get() = prefsNow.value[Desktop
 
 /** Writes "Keep playing in the tray" (waits for it to land). */
 fun SettingsRepository.setKeepPlayingInTray(on: Boolean) = runBlocking { editNow { it[DesktopSettings.keepPlayingInTray] = on } }
+
+/** Writes "Pause Canvas while hidden" (waits for it to land). */
+fun SettingsRepository.setPauseCanvasHidden(on: Boolean) = runBlocking { editNow { it[DesktopSettings.pauseCanvasHidden] = on } }

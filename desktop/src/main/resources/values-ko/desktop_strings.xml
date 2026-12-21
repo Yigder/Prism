@@ -475,4 +475,6 @@
     <string name="d_once_spotify">%1$s에서 Spotify를 사용해요. 여기서도 Spotify에 로그인할까요?</string>
     <string name="d_override_offline_mode_info">모든 인터넷 요청을 막아 이 컴퓨터에 이미 저장된 음악, 가사, 커버만 사용합니다. 홈 네트워크의 캐스트, 동기화, 함께 듣기는 계속 작동합니다.</string>
     <string name="d_live_view_info">동기화용으로 페어링한 기기에서 음악이 재생되는 동안 이곳의 플레이어 바에 그 곡이 표시돼요. 여기서 조작하거나 \'여기서 재생\'을 클릭해 이 컴퓨터에서 이어 들을 수 있어요. 두 기기가 같은 Wi-Fi에 있고 Prism이 열려 있을 때 작동하며, 양쪽 모두에서 켜야 해요. 꺼져 있으면 아무것도 전송되지 않아요.</string>
+    <string name="d_pause_canvas_hidden">숨겨진 동안 Canvas 일시중지</string>
+    <string name="d_pause_canvas_hidden_info">Prism이 최소화되어 있거나 트레이에 있는 동안에는 Canvas를 찾거나 다운로드하지 않아요. Prism을 다시 열면 표시되기까지 몇 초 걸릴 수 있어요.</string>
 </resources>

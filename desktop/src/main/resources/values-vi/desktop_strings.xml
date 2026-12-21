@@ -475,4 +475,6 @@
     <string name="d_once_spotify">%1$s dùng Spotify. Đăng nhập Spotify ở đây luôn?</string>
     <string name="d_override_offline_mode_info">Chặn mọi yêu cầu internet để Prism chỉ dùng nhạc, lời bài hát và ảnh bìa đã có trên máy tính này. Truyền phát, đồng bộ và Nghe cùng nhau trong mạng gia đình vẫn hoạt động.</string>
     <string name="d_live_view_info">Khi nhạc đang phát trên thiết bị bạn đã ghép nối để đồng bộ, thanh phát ở đây sẽ hiện bài hát đó. Bạn có thể điều khiển từ đây, hoặc nhấp “Phát ở đây” để nghe tiếp trên máy tính này. Tính năng hoạt động khi cả hai thiết bị cùng Wi-Fi và đang mở Prism, và phải được bật trên cả hai. Khi tắt, không có gì được gửi đi.</string>
+    <string name="d_pause_canvas_hidden">Tạm dừng Canvas khi đang ẩn</string>
+    <string name="d_pause_canvas_hidden_info">Khi Prism được thu nhỏ hoặc nằm trong khay hệ thống, sẽ không tìm hay tải Canvas nào. Khi bạn mở lại Prism, có thể mất vài giây để Canvas hiện ra.</string>
 </resources>

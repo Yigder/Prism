@@ -478,4 +478,6 @@
     <string name="d_once_spotify">%1$s משתמש ב-Spotify. להתחבר ל-Spotify גם כאן?</string>
     <string name="d_override_offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות במחשב הזה. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
     <string name="d_live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, סרגל הנגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או ללחוץ על «השמעה כאן» כדי להמשיך להאזין במחשב הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
+    <string name="d_pause_canvas_hidden">השהיית Canvas כשהחלון מוסתר</string>
+    <string name="d_pause_canvas_hidden_info">כל עוד Prism ממוזער או במגש המערכת, לא מחפשים ולא מורידים Canvas. כשפותחים שוב את Prism, ייתכן שיעברו כמה שניות עד שהוא יופיע.</string>
 </resources>
