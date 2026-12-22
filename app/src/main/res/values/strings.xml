@@ -5291,6 +5291,11 @@
     <string name="section_new_to_you">New to you</string>
     <string name="section_deep_cuts">Deep cuts</string>
     <string name="section_on_this_day">On this day</string>
+    <string name="section_continue">Continue</string>
+    <string name="continue_song_of">Song %1$d of %2$d</string>
+    <string name="continue_min_left">%1$d min left</string>
+    <string name="continue_remove">Remove from Continue</string>
+    <string name="continue_offer_body">Albums, playlists and podcasts you stopped halfway, in a row on Home.</string>
     <string name="new_to_you_line">Songs you\'ve never played, new every Monday</string>
     <string name="deep_cuts_line">Never played, by artists you love</string>
     <string name="on_this_day_line">What you played on %1$s</string>

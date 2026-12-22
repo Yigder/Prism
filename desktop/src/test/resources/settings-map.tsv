@@ -412,6 +412,7 @@ Backup & about	supported	A		"I've supported Prism"	Turns support asks off
 Not on a page	onboarded	X		First run done	
 Not on a page	new_install_look	X		New-install defaults written	
 Not on a page	setup_step	X		Step of the phone's first-run set-up under way (1.9.1)	The computer has its own first run
+Not on a page	home_continue_offered	X		Home's one offer of the Continue row was answered (1.9.2)	The computer's Home has no such offer
 Not on a page	cookie	X		YouTube sign-in cookie	
 Not on a page	visitor_data	X		Visitor token	
 Not on a page	data_sync_id	X		Account request id	

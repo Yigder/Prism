@@ -4879,6 +4879,11 @@
     <string name="section_new_to_you">Nieuw voor jou</string>
     <string name="section_deep_cuts">Verborgen parels</string>
     <string name="section_on_this_day">Op deze dag</string>
+    <string name="section_continue">Doorgaan</string>
+    <string name="continue_song_of">Nummer %1$d van %2$d</string>
+    <string name="continue_min_left">Nog %1$d min.</string>
+    <string name="continue_remove">Verwijderen uit Doorgaan</string>
+    <string name="continue_offer_body">Albums, playlists en podcasts waar je halverwege bent gestopt, in een rij op Home.</string>
     <string name="new_to_you_line">Nummers die je nog nooit hebt afgespeeld, elke maandag nieuw</string>
     <string name="deep_cuts_line">Nooit afgespeeld, van artiesten van wie je houdt</string>
     <string name="on_this_day_line">Wat je afspeelde op %1$s</string>

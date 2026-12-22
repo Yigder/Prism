@@ -4812,6 +4812,11 @@
     <string name="section_new_to_you">Mới với bạn</string>
     <string name="section_deep_cuts">Bài ít người biết</string>
     <string name="section_on_this_day">Ngày này năm xưa</string>
+    <string name="section_continue">Nghe tiếp</string>
+    <string name="continue_song_of">Bài %1$d/%2$d</string>
+    <string name="continue_min_left">Còn %1$d phút</string>
+    <string name="continue_remove">Xóa khỏi Nghe tiếp</string>
+    <string name="continue_offer_body">Album, danh sách phát và podcast bạn nghe dở, xếp thành một hàng trên Trang chủ.</string>
     <string name="new_to_you_line">Bài hát bạn chưa từng nghe, mới mỗi thứ Hai</string>
     <string name="deep_cuts_line">Chưa từng nghe, của các nghệ sĩ bạn yêu thích</string>
     <string name="on_this_day_line">Những gì bạn nghe vào %1$s</string>

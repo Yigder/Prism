@@ -5013,6 +5013,11 @@
     <string name="section_new_to_you">Новое для тебя</string>
     <string name="section_deep_cuts">Малоизвестные треки</string>
     <string name="section_on_this_day">В этот день</string>
+    <string name="section_continue">Продолжить</string>
+    <string name="continue_song_of">Песня %1$d из %2$d</string>
+    <string name="continue_min_left">Осталось %1$d мин</string>
+    <string name="continue_remove">Убрать из «Продолжить»</string>
+    <string name="continue_offer_body">Альбомы, плейлисты и подкасты, остановленные на середине, в одном ряду на главной.</string>
     <string name="new_to_you_line">Песни, которые ты ещё не слушал, каждый понедельник новые</string>
     <string name="deep_cuts_line">Ещё не слушал, от любимых исполнителей</string>
     <string name="on_this_day_line">Что ты слушал %1$s</string>

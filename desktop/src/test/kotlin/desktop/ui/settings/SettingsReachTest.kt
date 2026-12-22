@@ -157,7 +157,8 @@ class SettingsReachTest {
         // 462: the phone's first-run step (setup_step, 1.9.1 N11), X.
         // 463: Listen together's delay for each sound device (party_delays, 1.9.1 N6), A: set on this page in a session.
         // 465: the TV's "Back stops the music" (tv_stop_on_back, 1.9.1 #887), C; "Show on Replay" (replay_hide_milestones, I446), D.
-        assertEquals("rows in the map", 465, map.size)
+        // 466: whether Home's offer of the Continue row was answered (home_continue_offered, 1.9.2 R4), X.
+        assertEquals("rows in the map", 466, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).

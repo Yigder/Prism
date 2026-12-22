@@ -465,6 +465,14 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     // Whether Smart Downloads was ever answered (#339): its card shows until it is, and no other offer shows beside it.
     var smartAnswered by remember { mutableStateOf<Boolean?>(null) }
     LaunchedEffect(Unit) { smartAnswered = c.settings.smartDownloadsChosen() }
+    // 1.9.2: the Continue row, from what's on the phone. Whether there is one is settled as Home is first drawn, so the
+    // page never moves down under a finger when a list gets its place while Home is open.
+    val continueCards = rememberContinueCards()
+    val continueThere = remember { continueCards.isNotEmpty() }
+    val continueOffer = continueThere && settings.onboarded && !settings.home.continueOffered && !settings.home.youtubeOnly &&
+        settings.home.layout.none { it.key == HomeSections.CONTINUE } && !com.prism.music.ui.tour.FirstSteps.offersWait() &&
+        // One ask at a time.
+        !performanceOfferShows() && (smartAnswered == true || smartAnswered == false && settings.behavior.offlineMode)
     // Content melts away under the status bar once the greeting has scrolled off.
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 24 } }
     val edge by animateFloatAsState(if (scrolled) 1f else 0f, tween(220), label = "edge")
@@ -481,9 +489,10 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
             // 1.8.8 (plan-tour.md D11): neither offer while a new install's First steps is still to come.
             item(key = "performance") { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
             item(key = "smartDownloads") { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) SmartDownloadsOffer(smartAnswered) { smartAnswered = true } }
+            item(key = "continueOffer") { if (continueOffer) ContinueOffer() }
             // 1.8.7.6: the 100-hour card, never beside another offer (one ask at a time).
             item(key = "support") {
-                com.prism.music.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded)
+                com.prism.music.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded || continueOffer)
             }
             if (!online) item(key = "offline") { OfflineNote() }
             if (online && home.state is Load.Loading && shelves.isEmpty()) item { LoadingState() }
@@ -498,6 +507,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                     Column(Modifier.customizable(com.prism.music.ui.components.CustomizeTarget.HOME_SECTION, cfg.key)) {
                     when (cfg.key) {
                         HomeSections.GREETING -> GreetingSection(cfg, recent)
+                        HomeSections.CONTINUE -> if (continueThere) ContinueSection(cfg, continueCards)
                         HomeSections.QUICK_PICKS -> {
                             // When YouTube serves no picks, songs like your latest play stand in (from its radio, less
                             // what you've just heard). Your recent plays themselves never do: that's Recently played.

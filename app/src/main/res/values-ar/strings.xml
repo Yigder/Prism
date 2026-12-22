@@ -5147,6 +5147,11 @@
     <string name="section_new_to_you">جديد لك</string>
     <string name="section_deep_cuts">جواهر الألبومات</string>
     <string name="section_on_this_day">في مثل هذا اليوم</string>
+    <string name="section_continue">المتابعة</string>
+    <string name="continue_song_of">الأغنية %1$d من %2$d</string>
+    <string name="continue_min_left">بقي %1$d د</string>
+    <string name="continue_remove">إزالة من «المتابعة»</string>
+    <string name="continue_offer_body">الألبومات وقوائم التشغيل والبودكاست التي توقفت عندها في المنتصف، في صف واحد على الشاشة الرئيسية.</string>
     <string name="new_to_you_line">أغانٍ لم تشغّلها قط، جديدة كل اثنين</string>
     <string name="deep_cuts_line">لم تشغّلها قط، لفنانين تحبهم</string>
     <string name="on_this_day_line">ما شغّلته في %1$s</string>

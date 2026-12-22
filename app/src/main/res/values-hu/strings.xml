@@ -4879,6 +4879,11 @@
     <string name="section_new_to_you">Neked új</string>
     <string name="section_deep_cuts">Rejtett kincsek</string>
     <string name="section_on_this_day">Ezen a napon</string>
+    <string name="section_continue">Folytatás</string>
+    <string name="continue_song_of">%1$d. dal (összesen %2$d)</string>
+    <string name="continue_min_left">%1$d perc van hátra</string>
+    <string name="continue_remove">Eltávolítás a Folytatás sorból</string>
+    <string name="continue_offer_body">A félbehagyott albumok, lejátszási listák és podcastok egy sorban a Kezdőlapon.</string>
     <string name="new_to_you_line">Dalok, amiket még soha nem játszottál le, minden hétfőn újak</string>
     <string name="deep_cuts_line">Még nem hallgatott dalok a kedvenc előadóidtól</string>
     <string name="on_this_day_line">Amit ekkor hallgattál: %1$s</string>

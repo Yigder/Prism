@@ -711,6 +711,8 @@ data class HomePrefs(
      * sections below stay stored as the listener set them, so turning it off puts everything back. Off by default.
      */
     val youtubeOnly: Boolean = false,
+    /** 1.9.2: Home's one offer of the Continue row was answered (or there is nothing to offer: it came with the app). */
+    val continueOffered: Boolean = false,
 )
 
 /** Library's views, columns, tabs and tiles (1.8.7: moved out of [AppSettings] into a group of their own). */
@@ -1770,6 +1772,11 @@ object HomeSections {
     const val LOCAL_FILES = "local:local_files"
     /** A search bar on Home that opens Search (1.8.9.6, #791). Not on anyone's Home until added from Customize Home. */
     const val SEARCH = "local:search"
+    /**
+     * Albums, playlists and podcasts left half-way (1.9.2). On a new install's Home; offered once to everyone else
+     * ([HomePrefs.continueOffered]), whose Home doesn't change by itself.
+     */
+    const val CONTINUE = "local:continue"
     /** A holiday mix pinned on its own: "pin:holiday:<mix key>". */
     const val HOLIDAY_PIN = "holiday"
     const val YT_PREFIX = "yt:shelf:"
@@ -1806,6 +1813,7 @@ object HomeSections {
             ON_THIS_DAY -> com.prism.music.R.string.section_on_this_day
             LOCAL_FILES -> com.prism.music.R.string.local_files
             SEARCH -> com.prism.music.R.string.search
+            CONTINUE -> com.prism.music.R.string.section_continue
             else -> return s
         }
         return s.copy(title = com.prism.music.tr(id))
@@ -1831,6 +1839,7 @@ object HomeSections {
     val defaults = listOf(
         HomeSectionConfig(REPLAY, "Replay teaser", style = SectionStyle.HERO),
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
+        HomeSectionConfig(CONTINUE, "Continue"),
         HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
         HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),
@@ -1855,6 +1864,7 @@ object HomeSections {
     val initial = listOf(
         HomeSectionConfig(REPLAY, "Replay teaser", style = SectionStyle.HERO),
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
+        HomeSectionConfig(CONTINUE, "Continue"),
         HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
         HomeSectionConfig(SEASONAL, "Holiday music"),
         HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
@@ -2935,6 +2945,7 @@ class SettingsRepository(
         val speedDialRows = intPreferencesKey("speed_dial_rows")
         // 1.9.0 (I316, #826, [HomePrefs.youtubeOnly]).
         val homeYoutubeOnly = booleanPreferencesKey("home_youtube_only")
+        val homeContinueOffered = booleanPreferencesKey("home_continue_offered")
         val lockScreenPlayerLook = booleanPreferencesKey("lock_screen_player_look")
         val albumHeroCover = booleanPreferencesKey("album_hero_cover")
         // 1.8.0 player editor ([PlayerParts]): the hidden parts are part of a Look, the menu's choices aren't.
@@ -3146,6 +3157,8 @@ class SettingsRepository(
                 // refresh (I139, like smooth_scrolling), Library's tabs and folders (I167, I168), Home's contents (I196).
                 "floating_lyrics", "floating_lyrics_place", "floating_lyrics_size", "car_lyrics_translation", "eq_compatible", "screen_speed",
                 "library_hidden_tabs", "library_hide_buttons", "library_folders_last", "speed_dial_rows", "pause_on_duck", "home_youtube_only",
+                // 1.9.2: whether Home's offer of the Continue row was answered.
+                "home_continue_offered",
                 // 1.8.9.6 (I297, #812): what the car's held buttons do is how you use Prism, not a look.
                 "car_hold_seeks",
                 // 1.8.9.6 (I318, #659, #750): how a playlist's total length is formatted is a display preference, not a look.
@@ -3579,6 +3592,7 @@ class SettingsRepository(
                 customizeTopButton = p[K.homeCustomizeTopButton] ?: d.home.customizeTopButton,
                 podcastsButton = p[K.homePodcastsButton] ?: d.home.podcastsButton,
                 youtubeOnly = p[K.homeYoutubeOnly] ?: d.home.youtubeOnly,
+                continueOffered = p[K.homeContinueOffered] ?: d.home.continueOffered,
                 speedDialRows = (p[K.speedDialRows] ?: d.home.speedDialRows).let { if (it in listOf(3, 5, 6)) it else d.home.speedDialRows },
             ),
             library = LibraryPrefs(
@@ -3995,6 +4009,23 @@ class SettingsRepository(
         once("home_holiday_1_8") { HomeSections.withNewSections(it, listOf(HomeSectionConfig(HomeSections.SEASONAL, "Holiday music"))) }
         keepSmartDownloads(p)
         splitLyricsOnPhone(p)
+        continueForNewInstalls(p)
+    }
+
+    /**
+     * Once (1.9.2): the Continue row is on a new install's Home. A Home from before doesn't get it by itself, also one
+     * never customized (it's stored as it was); [HomePrefs.continueOffered] stays false there, for Home's one offer.
+     */
+    private fun continueForNewInstalls(p: MutablePreferences) {
+        val name = "home_continue_192"
+        val flag = booleanPreferencesKey(name)
+        if (p[flag] == true) return
+        if (p[K.onboarded] != true) p[K.homeContinueOffered] = true
+        else if (p[K.homeLayout] == null) p[K.homeLayout] = json.encodeToString(
+            kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()),
+            HomeSections.initial.filterNot { it.key == HomeSections.CONTINUE },
+        )
+        p[flag] = true
     }
 
     companion object {
@@ -4200,7 +4231,23 @@ class SettingsRepository(
     fun setSmartDownloadsCellular(v: Boolean) = edit { it[K.smartDownloadsCellular] = v }
     fun setEq(v: EqSettings) = edit { it[K.eq] = json.encodeToString(EqSettings.serializer(), v) }
     fun setHomeLayout(v: List<HomeSectionConfig>) = edit {
+        noteContinueHad(it, v + storedHomeLayout(it))
         it[K.homeLayout] = json.encodeToString(kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()), v)
+    }
+    /** The listener has had the Continue row on Home (added or removed there): it isn't offered to them. */
+    private fun noteContinueHad(p: MutablePreferences, layouts: List<HomeSectionConfig>) {
+        if (layouts.any { it.key == HomeSections.CONTINUE }) p[K.homeContinueOffered] = true
+    }
+    private fun storedHomeLayout(p: Preferences): List<HomeSectionConfig> =
+        p[K.homeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull() } ?: HomePrefs().layout
+    /** Home's one offer of the Continue row, answered: [add] puts it under the shortcut tiles. */
+    fun setContinueOffered(add: Boolean) = edit { p ->
+        p[K.homeContinueOffered] = true
+        if (!add) return@edit
+        val now = HomeSections.withNewSections(
+            storedHomeLayout(p), HomeSections.defaults.filter { it.key == HomeSections.CONTINUE }, after = HomeSections.GREETING,
+        )
+        p[K.homeLayout] = json.encodeToString(kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()), now)
     }
     /** Something was pinned to Speed dial: Home shows it (1.9.1), also where the section wasn't on Home yet. */
     fun showSpeedDial() = edit { p ->

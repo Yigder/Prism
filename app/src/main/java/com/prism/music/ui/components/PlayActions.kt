@@ -97,6 +97,22 @@ fun playPlayable(c: AppContainer, context: android.content.Context, target: Play
     c.player.playQueue(start.songs, 0, start.source, shuffle = shuffle && !artist, rest = start.rest)
 }
 
+/** Home's Continue row (1.9.2): [item]'s songs again, from where [place] left them, in the list's own order. */
+fun continueList(c: AppContainer, context: android.content.Context, item: BrowseItem, place: com.prism.music.data.ContinuePlaces.Place) =
+    c.scope.launch(Dispatchers.Main) {
+        val token = c.player.queueStarting()
+        val start = runCatching { whileLoading(context, item.title) { songsFor(c, Playable.Of(item), shuffle = false, mix = false) } }.getOrNull()
+        if (!c.player.stillStarting(token)) return@launch
+        if (start == null || start.first.isEmpty()) {
+            // A list that is there and empty has nothing to carry on with.
+            if (start != null) c.continuePlaces.remove(item.id)
+            Toast.makeText(context, if (start == null) tr(R.string.couldn_t_load, item.title) else tr(R.string.nothing_to_play_in, item.title), Toast.LENGTH_SHORT).show()
+            return@launch
+        }
+        val (songs, source) = start
+        c.player.playQueue(songs, com.prism.music.data.ContinueRow.resumeAt(songs.map { it.id }, place), source)
+    }
+
 /** How long a lookup may take before the listener is told something's happening (a list on the phone needs no note). */
 private const val LOADING_NOTE_MS = 150L
 

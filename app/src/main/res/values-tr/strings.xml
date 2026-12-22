@@ -4879,6 +4879,11 @@
     <string name="section_new_to_you">Senin için yeni</string>
     <string name="section_deep_cuts">Albüm incileri</string>
     <string name="section_on_this_day">Bugün</string>
+    <string name="section_continue">Devam et</string>
+    <string name="continue_song_of">%2$d şarkıdan %1$d.</string>
+    <string name="continue_min_left">%1$d dk kaldı</string>
+    <string name="continue_remove">Devam et satırından kaldır</string>
+    <string name="continue_offer_body">Yarıda bıraktığınız albümler, oynatma listeleri ve podcast\'ler, ana sayfada tek satırda.</string>
     <string name="new_to_you_line">Hiç dinlemediğin şarkılar, her pazartesi yenilenir</string>
     <string name="deep_cuts_line">Sevdiğin sanatçılardan, hiç dinlemediklerin</string>
     <string name="on_this_day_line">%1$s tarihinde dinlediklerin</string>

@@ -4879,6 +4879,11 @@
     <string name="section_new_to_you">आपके लिए नया</string>
     <string name="section_deep_cuts">अनसुने रत्न</string>
     <string name="section_on_this_day">इस दिन</string>
+    <string name="section_continue">जारी रखें</string>
+    <string name="continue_song_of">%2$d में से गाना %1$d</string>
+    <string name="continue_min_left">%1$d मिनट बाकी</string>
+    <string name="continue_remove">“जारी रखें” से हटाएँ</string>
+    <string name="continue_offer_body">बीच में छोड़े गए एल्बम, प्लेलिस्ट और पॉडकास्ट, होम पर एक पंक्ति में।</string>
     <string name="new_to_you_line">वे गाने जो आपने कभी नहीं सुने, हर सोमवार नए</string>
     <string name="deep_cuts_line">कभी नहीं सुने, आपके पसंदीदा कलाकारों के</string>
     <string name="on_this_day_line">%1$s को आपने क्या सुना</string>

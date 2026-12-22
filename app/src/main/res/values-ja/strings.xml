@@ -4812,6 +4812,11 @@
     <string name="section_new_to_you">あなたにとって新しい曲</string>
     <string name="section_deep_cuts">隠れた名曲</string>
     <string name="section_on_this_day">この日の思い出</string>
+    <string name="section_continue">続きから</string>
+    <string name="continue_song_of">%2$d曲中%1$d曲目</string>
+    <string name="continue_min_left">残り%1$d分</string>
+    <string name="continue_remove">「続きから」から削除</string>
+    <string name="continue_offer_body">途中で止めたアルバム、プレイリスト、ポッドキャストをホームに一列で表示します。</string>
     <string name="new_to_you_line">まだ再生していない曲を毎週月曜に更新</string>
     <string name="deep_cuts_line">好きなアーティストの未再生の曲</string>
     <string name="on_this_day_line">%1$s に再生した曲</string>

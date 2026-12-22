@@ -4879,6 +4879,11 @@
     <string name="section_new_to_you">Neu für dich</string>
     <string name="section_deep_cuts">Geheimtipps</string>
     <string name="section_on_this_day">An diesem Tag</string>
+    <string name="section_continue">Weiterhören</string>
+    <string name="continue_song_of">Titel %1$d von %2$d</string>
+    <string name="continue_min_left">Noch %1$d Min.</string>
+    <string name="continue_remove">Aus „Weiterhören“ entfernen</string>
+    <string name="continue_offer_body">Alben, Playlists und Podcasts, die du mittendrin beendet hast, in einer Reihe auf der Startseite.</string>
     <string name="new_to_you_line">Songs, die du noch nie gehört hast, jeden Montag neu</string>
     <string name="deep_cuts_line">Noch nie gehört, von Künstlern, die du liebst</string>
     <string name="on_this_day_line">Was du am %1$s gehört hast</string>

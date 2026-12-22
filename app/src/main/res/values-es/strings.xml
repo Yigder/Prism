@@ -4946,6 +4946,11 @@
     <string name="section_new_to_you">Nuevo para ti</string>
     <string name="section_deep_cuts">Joyas escondidas</string>
     <string name="section_on_this_day">Un día como hoy</string>
+    <string name="section_continue">Continuar</string>
+    <string name="continue_song_of">Canción %1$d de %2$d</string>
+    <string name="continue_min_left">Quedan %1$d min</string>
+    <string name="continue_remove">Quitar de Continuar</string>
+    <string name="continue_offer_body">Álbumes, listas y pódcast que dejaste a medias, en una fila en Inicio.</string>
     <string name="new_to_you_line">Canciones que nunca has escuchado, nuevas cada lunes</string>
     <string name="deep_cuts_line">Sin escuchar, de artistas que te encantan</string>
     <string name="on_this_day_line">Lo que escuchaste el %1$s</string>

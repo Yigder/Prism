@@ -4812,6 +4812,11 @@
     <string name="section_new_to_you">Baru untukmu</string>
     <string name="section_deep_cuts">Lagu pilihan tersembunyi</string>
     <string name="section_on_this_day">Pada hari ini</string>
+    <string name="section_continue">Lanjutkan</string>
+    <string name="continue_song_of">Lagu %1$d dari %2$d</string>
+    <string name="continue_min_left">Sisa %1$d mnt</string>
+    <string name="continue_remove">Hapus dari Lanjutkan</string>
+    <string name="continue_offer_body">Album, playlist, dan podcast yang Anda hentikan di tengah jalan, dalam satu baris di Beranda.</string>
     <string name="new_to_you_line">Lagu yang belum pernah kamu putar, baru setiap Senin</string>
     <string name="deep_cuts_line">Belum pernah diputar, dari artis yang kamu suka</string>
     <string name="on_this_day_line">Yang kamu putar pada %1$s</string>
