@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">Kies eerst Je eigen voor het licht</string>
     <string name="tl_pick_a_split_light">Kies eerst een ander licht dan Wit</string>
     <string name="tl_history_and_editing">Geschiedenis en bewerken</string>
+    <string name="same_look_in_all_prism_apps">Dezelfde Look in alle Prism-apps</string>
+    <string name="same_look_in_all_prism_apps_info">Prism-apps op deze telefoon delen licht, kleuren, lettertype, tekstgrootte, hoeken, pictogramdikte, glas en beweging. Een wijziging in de ene zie je in de andere, en aan- of uitzetten in de ene doet dat in alle.</string>
     <string name="tl_reset_everything">Alles herstellen</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Hele looks, dag en nacht</string>

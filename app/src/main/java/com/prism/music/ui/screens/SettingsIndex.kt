@@ -28,6 +28,8 @@ data class SettingEntry(
     val needs: Needs? = null,
     /** Found only while a computer or phone is paired for sync: the row it names shows only then (the live view's). */
     val needsPairedDevice: Boolean = false,
+    /** Found only while another Prism app is installed: the row it names shows only then (Same look in all Prism apps). */
+    val needsFamilyApp: Boolean = false,
     /**
      * For a setting on a page that isn't one of Settings' own (Customize Home): that page's route, which the result opens
      * in place of [page], and its title ([routeTitle]) for the result's line.

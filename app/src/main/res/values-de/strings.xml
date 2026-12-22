@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">Wähl zuerst Deine eigenen für das Licht</string>
     <string name="tl_pick_a_split_light">Wähl zuerst ein anderes Licht als Weiß</string>
     <string name="tl_history_and_editing">Verlauf und Bearbeiten</string>
+    <string name="same_look_in_all_prism_apps">Gleicher Look in allen Prism-Apps</string>
+    <string name="same_look_in_all_prism_apps_info">Prism-Apps auf diesem Handy teilen sich Licht, Farben, Schrift, Textgröße, Ecken, Symbolstärke, Glas und Bewegung. Eine Änderung in einer App zeigt sich auch in den anderen, und Ein- oder Ausschalten in einer gilt für alle.</string>
     <string name="tl_reset_everything">Alles zurücksetzen</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Ganze Looks, Tag und Nacht</string>

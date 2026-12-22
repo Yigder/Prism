@@ -5610,6 +5610,8 @@
     <string name="tl_pick_your_own_light">اختر «الخاص بك» للضوء أولًا</string>
     <string name="tl_pick_a_split_light">اختر ضوءًا غير الأبيض أولًا</string>
     <string name="tl_history_and_editing">السجلّ والتعديل</string>
+    <string name="same_look_in_all_prism_apps">المظهر نفسه في كل تطبيقات Prism</string>
+    <string name="same_look_in_all_prism_apps_info">تتشارك تطبيقات Prism على هذا الهاتف الضوء والألوان والخط وحجم النص والزوايا وسماكة الأيقونات والزجاج والحركة. أي تغيير في أحدها يظهر في البقية، وتشغيل هذا الخيار أو إيقافه في أحدها يطبَّق عليها كلها.</string>
     <string name="tl_reset_everything">إعادة ضبط كل شيء</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">مظاهر كاملة، نهارًا وليلًا</string>

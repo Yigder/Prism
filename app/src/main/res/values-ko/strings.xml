@@ -5230,6 +5230,8 @@
     <string name="tl_pick_your_own_light">먼저 빛에서 내 항목을 선택하세요</string>
     <string name="tl_pick_a_split_light">먼저 흰색이 아닌 빛을 선택하세요</string>
     <string name="tl_history_and_editing">기록 및 편집</string>
+    <string name="same_look_in_all_prism_apps">모든 Prism 앱에서 같은 룩</string>
+    <string name="same_look_in_all_prism_apps_info">이 휴대전화의 Prism 앱은 빛, 색상, 글꼴, 텍스트 크기, 모서리, 아이콘 굵기, 유리, 모션을 함께 씁니다. 한 앱에서 바꾸면 다른 앱에도 반영되고, 한 앱에서 켜거나 끄면 모든 앱에 적용됩니다.</string>
     <string name="tl_reset_everything">모두 초기화</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">낮과 밤을 위한 전체 룩</string>

@@ -5382,6 +5382,8 @@
     <string name="tl_pick_your_own_light">Escolhe primeiro As tuas para a luz</string>
     <string name="tl_pick_a_split_light">Escolhe primeiro uma luz que não seja Branco</string>
     <string name="tl_history_and_editing">Histórico e edição</string>
+    <string name="same_look_in_all_prism_apps">O mesmo Visual em todas as apps Prism</string>
+    <string name="same_look_in_all_prism_apps_info">As apps Prism neste telemóvel partilham luz, cores, tipo de letra, tamanho do texto, cantos, espessura dos ícones, vidro e movimento. Uma alteração numa aparece nas outras, e ligar ou desligar isto numa fá-lo em todas.</string>
     <string name="tl_reset_everything">Repor tudo</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Visuais completos, dia e noite</string>

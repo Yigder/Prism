@@ -5230,6 +5230,8 @@
     <string name="tl_pick_your_own_light">先に光で「あなたのもの」を選んでください</string>
     <string name="tl_pick_a_split_light">先にホワイト以外の光を選んでください</string>
     <string name="tl_history_and_editing">履歴と編集</string>
+    <string name="same_look_in_all_prism_apps">すべての Prism アプリで同じルック</string>
+    <string name="same_look_in_all_prism_apps_info">このスマートフォンの Prism アプリは、光、色、フォント、文字サイズ、角、アイコンの太さ、ガラス、動きを共有します。1 つで変えるとほかにも反映され、1 つでオンやオフにするとすべてに適用されます。</string>
     <string name="tl_reset_everything">すべてリセット</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">昼も夜も、まるごとのルック</string>

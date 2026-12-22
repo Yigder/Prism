@@ -499,6 +499,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         queueOpen = opening
         if (opening) { closeLyrics(); statsOpen = false; queueControlsOpen = controlsAtOpen }
     }
+    LaunchedEffect(PlayerAsks.open) {
+        when (PlayerAsks.open ?: return@LaunchedEffect) {
+            "lyrics" -> if (!playing.isEpisode) openLyrics()
+            "queue" -> if (!queueOpen) toggleQueue()
+            "timer" -> showSleep = true
+        }
+        PlayerAsks.open = null
+    }
     val toggleStats = {
         val opening = !statsOpen
         statsOpen = opening

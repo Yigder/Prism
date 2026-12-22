@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">Piliin muna ang Sarili mo para sa liwanag</string>
     <string name="tl_pick_a_split_light">Pumili muna ng liwanag na hindi Puti</string>
     <string name="tl_history_and_editing">History at pag-edit</string>
+    <string name="same_look_in_all_prism_apps">Iisang Look sa lahat ng Prism app</string>
+    <string name="same_look_in_all_prism_apps_info">Magkakapareho ang ilaw, mga kulay, font, laki ng text, mga sulok, kapal ng icon, salamin at galaw ng mga Prism app sa teleponong ito. Ang pagbabago sa isa ay makikita sa iba, at ang pag-on o pag-off nito sa isa ay nangyayari sa lahat.</string>
     <string name="tl_reset_everything">I-reset lahat</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Buong look, araw at gabi</string>

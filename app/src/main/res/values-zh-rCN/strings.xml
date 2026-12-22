@@ -5230,6 +5230,8 @@
     <string name="tl_pick_your_own_light">请先为光线选择“你自己的”</string>
     <string name="tl_pick_a_split_light">请先选择白色以外的光线</string>
     <string name="tl_history_and_editing">历史记录和编辑</string>
+    <string name="same_look_in_all_prism_apps">所有 Prism 应用使用相同风格</string>
+    <string name="same_look_in_all_prism_apps_info">本手机上的 Prism 应用共用光线、颜色、字体、文字大小、圆角、图标粗细、玻璃效果和动效。在一个应用中更改，其他应用也会跟着变；在一个应用中开启或关闭，所有应用都会同步。</string>
     <string name="tl_reset_everything">全部重置</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">整套风格，白天和夜间</string>

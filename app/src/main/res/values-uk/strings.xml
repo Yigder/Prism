@@ -5458,6 +5458,8 @@
     <string name="tl_pick_your_own_light">Спершу вибери «Твої власні» для світла</string>
     <string name="tl_pick_a_split_light">Спершу вибери світло, відмінне від білого</string>
     <string name="tl_history_and_editing">Історія й редагування</string>
+    <string name="same_look_in_all_prism_apps">Один Стиль в усіх застосунках Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Застосунки Prism на цьому телефоні мають спільні світло, кольори, шрифт, розмір тексту, кути, товщину значків, скло й рух. Зміна в одному видна в інших, а ввімкнення чи вимкнення в одному діє в усіх.</string>
     <string name="tl_reset_everything">Скинути все</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Цілі стилі, вдень і вночі</string>

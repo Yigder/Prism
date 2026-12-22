@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">पहले रोशनी के लिए आपके अपने चुनें</string>
     <string name="tl_pick_a_split_light">पहले सफ़ेद के अलावा कोई रोशनी चुनें</string>
     <string name="tl_history_and_editing">इतिहास और एडिटिंग</string>
+    <string name="same_look_in_all_prism_apps">सभी Prism ऐप में एक जैसा लुक</string>
+    <string name="same_look_in_all_prism_apps_info">इस फ़ोन के Prism ऐप रोशनी, रंग, फ़ॉन्ट, टेक्स्ट का आकार, कोने, आइकन की मोटाई, ग्लास और मोशन साझा करते हैं। एक में किया बदलाव बाकी में भी दिखता है, और एक में इसे चालू या बंद करने पर सभी में हो जाता है।</string>
     <string name="tl_reset_everything">सब कुछ रीसेट करें</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">पूरे लुक, दिन और रात</string>

@@ -134,6 +134,9 @@ data class ArtPalette(
     }
 }
 
+/** Told of a cover's colors when a screen has worked them out. The phone's family door listens; the Windows app has nobody to tell. */
+@Volatile var onArtPalette: ((url: String, palette: ArtPalette) -> Unit)? = null
+
 private val paletteCache = object : LinkedHashMap<String, ArtPalette>(0, 0.75f, true) {
     override fun removeEldestEntry(eldest: Map.Entry<String, ArtPalette>) = size > 48
 }
@@ -166,7 +169,10 @@ fun rememberArtPalette(url: String?): ArtPalette? {
                 val p = Palette.from(bmp).maximumColorCount(16).generate()
                 val dominant = (p.dominantSwatch ?: p.mutedSwatch ?: p.vibrantSwatch)?.rgb?.let { Color(it) } ?: return@runCatching null
                 val vibrant = (p.vibrantSwatch ?: p.lightVibrantSwatch ?: p.darkVibrantSwatch)?.rgb?.let { Color(it) } ?: dominant
-                ArtPalette(vibrant, dominant).also { synchronized(paletteCache) { paletteCache[u] = it } }
+                ArtPalette(vibrant, dominant).also {
+                    synchronized(paletteCache) { paletteCache[u] = it }
+                    onArtPalette?.invoke(u, it)
+                }
             }.getOrNull()
         }
     }

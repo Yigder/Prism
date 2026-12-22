@@ -5771,6 +5771,8 @@
     <string name="tl_pick_your_own_light">Pick Your own for the light first</string>
     <string name="tl_pick_a_split_light">Pick a light other than White first</string>
     <string name="tl_history_and_editing">History and editing</string>
+    <string name="same_look_in_all_prism_apps">Same look in all Prism apps</string>
+    <string name="same_look_in_all_prism_apps_info">Prism apps on this phone share light, colors, font, text size, corners, icon weight, glass and motion. A change in one shows in the others, and turning this on or off in one does it in all.</string>
     <string name="tl_reset_everything">Reset everything</string>
     <!-- 1.8.4 root lines -->
     <!-- old_cleanup -->

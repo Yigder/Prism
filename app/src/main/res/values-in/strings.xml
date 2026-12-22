@@ -5230,6 +5230,8 @@
     <string name="tl_pick_your_own_light">Pilih Milikmu untuk cahaya dulu</string>
     <string name="tl_pick_a_split_light">Pilih cahaya selain Putih dulu</string>
     <string name="tl_history_and_editing">Riwayat dan pengeditan</string>
+    <string name="same_look_in_all_prism_apps">Look yang sama di semua aplikasi Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Aplikasi Prism di ponsel ini berbagi cahaya, warna, font, ukuran teks, sudut, ketebalan ikon, kaca, dan gerakan. Perubahan di satu aplikasi muncul di yang lain, dan menyalakan atau mematikannya di satu aplikasi berlaku untuk semua.</string>
     <string name="tl_reset_everything">Reset semuanya</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Look lengkap, siang dan malam</string>

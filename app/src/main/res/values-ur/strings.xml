@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">پہلے روشنی کے لیے آپ کا اپنا منتخب کریں</string>
     <string name="tl_pick_a_split_light">پہلے سفید کے علاوہ کوئی روشنی منتخب کریں</string>
     <string name="tl_history_and_editing">ہسٹری اور ترمیم</string>
+    <string name="same_look_in_all_prism_apps">تمام Prism ایپس میں ایک جیسا لُک</string>
+    <string name="same_look_in_all_prism_apps_info">اس فون کی Prism ایپس روشنی، رنگ، فونٹ، متن کا سائز، کونے، آئیکن کی موٹائی، گلاس اور حرکت آپس میں شیئر کرتی ہیں۔ ایک میں کی گئی تبدیلی باقیوں میں بھی دکھتی ہے، اور ایک میں اسے آن یا آف کرنے سے سب میں ہو جاتا ہے۔</string>
     <string name="tl_reset_everything">سب کچھ ری سیٹ کریں</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">پوری لُکس، دن اور رات</string>

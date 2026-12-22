@@ -249,6 +249,7 @@ fun NewReleasesScreen(bottomPadding: Dp) {
     val scope = rememberCoroutineScope()
     val today = remember { LocalDate.now() }
     val running by c.releaseRadar.running.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(running) { c.releaseRadar.pageSeen() }
     val releases by remember { c.db.releases().freshFlow(today.year - 1).map { list -> list.filter { ReleaseRadar.isRecent(it, today, 90) } } }
         .collectAsState(initial = null)
     fun age(r: ReleaseEntity): Long {

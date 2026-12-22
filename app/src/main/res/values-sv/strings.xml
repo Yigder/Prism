@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">Välj Dina egna för ljuset först</string>
     <string name="tl_pick_a_split_light">Välj ett annat ljus än Vit först</string>
     <string name="tl_history_and_editing">Historik och redigering</string>
+    <string name="same_look_in_all_prism_apps">Samma Look i alla Prism-appar</string>
+    <string name="same_look_in_all_prism_apps_info">Prism-apparna på den här telefonen delar ljus, färger, typsnitt, textstorlek, hörn, ikontjocklek, glas och rörelse. En ändring i en syns i de andra, och att slå på eller av detta i en gör det i alla.</string>
     <string name="tl_reset_everything">Återställ allt</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Hela looks, dag och natt</string>

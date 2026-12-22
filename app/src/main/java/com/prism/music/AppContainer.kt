@@ -81,6 +81,9 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
+    /** [container], or null while Prism is still starting: a content provider is asked before [onCreate] is done. */
+    val containerOrNull: AppContainer? get() = if (::container.isInitialized) container else null
+
     /**
      * Every image in Prism goes through here: covers saved on the phone are shown from their files (offline too, #54),
      * and data saver asks for smaller pictures on mobile data (#40). The memory cache is capped (C23,
@@ -202,6 +205,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             override fun onActivityDestroyed(activity: android.app.Activity) {}
         })
         runCatching { com.prism.music.data.Notifications.createChannels(this) }
+        // Other Prism apps to share the Look with, looked up off the main thread.
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { container.familyLooks.look() } }
         // Long-press the app icon: Search, Recognize a song, Liked songs, Downloads (Reddit 1.7).
         // Off the main thread: it talks to the launcher's service and loads their icons, and start-up shouldn't wait.
         Thread({ runCatching { com.prism.music.AppShortcuts.publish(this) } }, "PrismShortcuts").start()
@@ -221,6 +226,9 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             // was imported; a restored backup brings the dates with it).
             runCatching { com.prism.music.data.imports.ImportReminders.schedule(this@PrismApp) }
         }
+        // The family door: another Prism app, if there is one, hears when the rows it shows change.
+        runCatching { com.prism.music.family.DoorLists.watch(container) }
+        com.prism.music.ui.components.onArtPalette = { url, palette -> com.prism.music.family.DoorNow.palette(this, url, palette) }
         // YouTube Music (live), 1.8.1: its job only while signed in and turned on; signing out stops it (read from its
         // preferences, so nothing is built for the many who never turn it on).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -453,6 +461,8 @@ class AppContainer(val app: Application) {
     val settings = SettingsRepository(app, scope)
     /** Looks (1.7.3): saved, Prism's own and shared looks, Undo for look changes, the day / night schedule. */
     val looks = com.prism.music.data.looks.LookStore(app, settings, scope)
+    /** "Same look in all Prism apps" (the family door): idle until another Prism app is installed. */
+    val familyLooks by lazy { com.prism.music.family.FamilyLooks(app, com.prism.music.family.PrismLookSide(settings, looks), visible, scope) }
     /** Looks people shared on GitHub (themes/ in Prism's repository), fetched only when the listener opens the list. */
     val lookGallery by lazy { com.prism.music.data.looks.LookGallery(http, java.io.File(app.filesDir, "looks"), { settings.lookKinds }) }
     /** "Customize this" (1.7.3): with it on, the mini player, tab bar, player and Home's sections open their own settings. */

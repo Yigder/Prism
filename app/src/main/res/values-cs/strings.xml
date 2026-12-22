@@ -5458,6 +5458,8 @@
     <string name="tl_pick_your_own_light">Nejdřív vyber pro světlo Vlastní</string>
     <string name="tl_pick_a_split_light">Nejdřív vyber jiné světlo než Bílá</string>
     <string name="tl_history_and_editing">Historie a úpravy</string>
+    <string name="same_look_in_all_prism_apps">Stejný vzhled ve všech aplikacích Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Aplikace Prism v tomto telefonu sdílejí světlo, barvy, písmo, velikost textu, rohy, tloušťku ikon, sklo a pohyb. Změna v jedné se projeví i v ostatních a zapnutí nebo vypnutí v jedné platí pro všechny.</string>
     <string name="tl_reset_everything">Obnovit vše</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Celé vzhledy, ve dne i v noci</string>

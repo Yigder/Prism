@@ -410,6 +410,14 @@ fun PlayheadScrubber(position: androidx.compose.runtime.State<Long>, durationMs:
 internal fun waveformFor(style: ScrubberStyle, scanned: FloatArray?): FloatArray? =
     if (style == ScrubberStyle.WAVE) scanned ?: com.prism.music.data.SongWaves.CALM else null
 
+/** The length to measure the bar by: the player's own, else (a song not opened yet) the one [song] came with; 0 = neither. */
+internal fun songLength(durationMs: Long, song: com.prism.music.data.model.Song?): Long =
+    durationMs.takeIf { it > 0 } ?: ((song?.durationSec ?: 0) * 1000L)
+
+/** How much of the bar is played at [positionMs]: none of it while the length isn't known (1.9.1; it was all of it). */
+internal fun playedPart(positionMs: Long, lengthMs: Long): Float =
+    if (lengthMs <= 0) 0f else (positionMs.toFloat() / lengthMs).coerceIn(0f, 1f)
+
 /** Seek bar with elapsed / remaining under it and a centre label between them. */
 @Composable
 fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable BoxScope.() -> Unit = {}) {
@@ -434,8 +442,10 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         return
     }
     var scrub by remember { mutableStateOf<Float?>(null) }
-    val duration = durationMs.coerceAtLeast(1)
-    val shown = scrub ?: (positionMs.toFloat() / duration).coerceIn(0f, 1f)
+    // A song put back after a restart isn't opened yet, so the player has no length for it: the bar was full at 0:00.
+    val length = songLength(durationMs, current.takeIf { away == null })
+    val duration = length.coerceAtLeast(1)
+    val shown = scrub ?: playedPart(positionMs, length)
     val style = LocalAppSettings.current.scrubberStyle
     // The song's length or the time left (#82): tapping the time switches, and it stays that way.
     val showLength = LocalAppSettings.current.showTrackLength
@@ -526,7 +536,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                if (elapsed) Text(formatTime((shown * duration).toLong()), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
+                if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
                 if (left) Text(
                     if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
                     style = times, color = Color.White.copy(alpha = 0.55f),

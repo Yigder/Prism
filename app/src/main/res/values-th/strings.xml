@@ -5230,6 +5230,8 @@
     <string name="tl_pick_your_own_light">เลือกของคุณเองสำหรับแสงก่อน</string>
     <string name="tl_pick_a_split_light">เลือกแสงอื่นที่ไม่ใช่ขาวก่อน</string>
     <string name="tl_history_and_editing">ประวัติและการแก้ไข</string>
+    <string name="same_look_in_all_prism_apps">ลุคเดียวกันในแอป Prism ทั้งหมด</string>
+    <string name="same_look_in_all_prism_apps_info">แอป Prism ในโทรศัพท์เครื่องนี้ใช้แสง สี แบบอักษร ขนาดข้อความ มุม ความหนาของไอคอน กระจก และการเคลื่อนไหวร่วมกัน การเปลี่ยนในแอปหนึ่งจะแสดงในแอปอื่นด้วย และการเปิดหรือปิดในแอปหนึ่งจะมีผลกับทุกแอป</string>
     <string name="tl_reset_everything">รีเซ็ตทั้งหมด</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">ลุคทั้งชุด ทั้งกลางวันและกลางคืน</string>

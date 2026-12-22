@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -118,6 +119,9 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     var renaming by remember { mutableStateOf<Look?>(null) }
     var clearing by remember { mutableStateOf(false) }
     var resetting by remember { mutableStateOf(false) }
+    val family by c.familyLooks.installed.collectAsState()
+    val sameLook by c.familyLooks.on.collectAsState()
+    LaunchedEffect(Unit) { c.familyLooks.look() }
 
     fun apply(look: Look) = scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
@@ -201,6 +205,10 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
             }
         }
         group(tr(R.string.tl_history_and_editing)) {
+            // Only with another Prism app on the phone: nobody else has anything to share a Look with.
+            if (family) SwitchRow(
+                tr(R.string.same_look_in_all_prism_apps), sameLook, info = tr(R.string.same_look_in_all_prism_apps_info), changed = sameLook,
+            ) { c.familyLooks.set(it) }
             // The last changes to the look, newest first: a tap goes back to before it.
             if (steps.isEmpty()) StateLine(tr(R.string.your_last_changes_to_the_look, LookStore.MAX_STEPS))
             steps.forEachIndexed { i, step ->
@@ -377,6 +385,7 @@ val looksIndex: List<SettingEntry> by lazy {
         SettingEntry(page, tr(R.string.day_and_night), tr(R.string.switch_text), tr(R.string.schedule_sunrise_sunset_set_times)),
         SettingEntry(page, tr(R.string.day_and_night), tr(R.string.day_starts_at), tr(R.string.schedule_time)),
         SettingEntry(page, tr(R.string.day_and_night), tr(R.string.night_starts_at), tr(R.string.schedule_time)),
+        SettingEntry(page, history, tr(R.string.same_look_in_all_prism_apps), tr(R.string.same_look_in_all_prism_apps_info), needsFamilyApp = true),
         SettingEntry(page, history, tr(R.string.history), tr(R.string.undo_go_back_changes_revert)),
         SettingEntry(page, history, tr(R.string.clear_history), tr(R.string.delete_forget_look_changes_history)),
         SettingEntry(page, history, tr(R.string.customize_by_tapping), tr(R.string.edit_mode_customise_tap_long_press) + " " + tr(R.string.customize_this)),

@@ -5306,6 +5306,8 @@
     <string name="tl_pick_your_own_light">Önce ışık için Kendi seçimin\'i seç</string>
     <string name="tl_pick_a_split_light">Önce Beyaz dışında bir ışık seç</string>
     <string name="tl_history_and_editing">Geçmiş ve düzenleme</string>
+    <string name="same_look_in_all_prism_apps">Tüm Prism uygulamalarında aynı görünüm</string>
+    <string name="same_look_in_all_prism_apps_info">Bu telefondaki Prism uygulamaları ışığı, renkleri, yazı tipini, metin boyutunu, köşeleri, simge kalınlığını, camı ve hareketi paylaşır. Birinde yapılan değişiklik diğerlerinde de görünür; birinde açıp kapatmak hepsinde geçerli olur.</string>
     <string name="tl_reset_everything">Her şeyi sıfırla</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Tüm görünümler, gece ve gündüz</string>
