@@ -4826,6 +4826,8 @@
     <string name="section_deep_cuts">Lagu pilihan tersembunyi</string>
     <string name="section_on_this_day">Pada hari ini</string>
     <string name="section_continue">Lanjutkan</string>
+    <string name="section_for_now">Untuk saat ini</string>
+    <string name="for_now_strapline">Sering diputar sekitar jam ini</string>
     <string name="continue_song_of">Lagu %1$d dari %2$d</string>
     <string name="continue_min_left">Sisa %1$d mnt</string>
     <string name="continue_remove">Hapus dari Lanjutkan</string>

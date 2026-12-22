@@ -4894,6 +4894,8 @@
     <string name="section_deep_cuts">Albüm incileri</string>
     <string name="section_on_this_day">Bugün</string>
     <string name="section_continue">Devam et</string>
+    <string name="section_for_now">Şu an için</string>
+    <string name="for_now_strapline">Genelde bu saatlerde çalınıyor</string>
     <string name="continue_song_of">%2$d şarkıdan %1$d.</string>
     <string name="continue_min_left">%1$d dk kaldı</string>
     <string name="continue_remove">Devam et satırından kaldır</string>

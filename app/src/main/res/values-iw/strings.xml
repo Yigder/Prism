@@ -4962,6 +4962,8 @@
     <string name="section_deep_cuts">פנינים מהאלבומים</string>
     <string name="section_on_this_day">ביום הזה</string>
     <string name="section_continue">המשך</string>
+    <string name="section_for_now">לרגע זה</string>
+    <string name="for_now_strapline">מושמעים לעתים קרובות בשעה הזאת</string>
     <string name="continue_song_of">שיר %1$d מתוך %2$d</string>
     <string name="continue_min_left">נותרו %1$d דק\'</string>
     <string name="continue_remove">הסרה מ״המשך״</string>

@@ -4894,6 +4894,8 @@
     <string name="section_deep_cuts">अनसुने रत्न</string>
     <string name="section_on_this_day">इस दिन</string>
     <string name="section_continue">जारी रखें</string>
+    <string name="section_for_now">अभी के लिए</string>
+    <string name="for_now_strapline">अक्सर इसी समय चलाए जाते हैं</string>
     <string name="continue_song_of">%2$d में से गाना %1$d</string>
     <string name="continue_min_left">%1$d मिनट बाकी</string>
     <string name="continue_remove">“जारी रखें” से हटाएँ</string>

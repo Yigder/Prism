@@ -1789,6 +1789,9 @@ object HomeSections {
      * ([HomePrefs.continueOffered]), whose Home doesn't change by itself.
      */
     const val CONTINUE = "local:continue"
+    /** 1.9.2: what's usually played at about this hour ([com.prism.music.data.foryou.ForNow]); only when added. */
+    const val FOR_NOW = "local:for_now"
+    const val FOR_NOW_TITLE = "For now"
     /** A holiday mix pinned on its own: "pin:holiday:<mix key>". */
     const val HOLIDAY_PIN = "holiday"
     const val YT_PREFIX = "yt:shelf:"
@@ -1826,6 +1829,7 @@ object HomeSections {
             LOCAL_FILES -> com.prism.music.R.string.local_files
             SEARCH -> com.prism.music.R.string.search
             CONTINUE -> com.prism.music.R.string.section_continue
+            FOR_NOW -> com.prism.music.R.string.section_for_now
             else -> return s
         }
         return s.copy(title = com.prism.music.tr(id))
@@ -1870,6 +1874,7 @@ object HomeSections {
         HomeSectionConfig(ON_THIS_DAY, "On this day"),
         HomeSectionConfig(LOCAL_FILES, "Local files"),
         HomeSectionConfig(SEARCH, "Search"),
+        HomeSectionConfig(FOR_NOW, FOR_NOW_TITLE, style = SectionStyle.LIST),
     )
 
     /** What a fresh install's Home shows (and what Reset goes back to). */

@@ -4826,6 +4826,8 @@
     <string name="section_deep_cuts">隠れた名曲</string>
     <string name="section_on_this_day">この日の思い出</string>
     <string name="section_continue">続きから</string>
+    <string name="section_for_now">今の時間に</string>
+    <string name="for_now_strapline">この時間帯によく再生する曲</string>
     <string name="continue_song_of">%2$d曲中%1$d曲目</string>
     <string name="continue_min_left">残り%1$d分</string>
     <string name="continue_remove">「続きから」から削除</string>

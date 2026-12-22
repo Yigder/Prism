@@ -105,7 +105,7 @@ object OwnSections {
 
     /**
      * What Customize Home's "Add a section" offers (the phone's sheet): Prism's own sections not on Home yet (New from
-     * your artists, Holiday music, the Replay card, New to you…; Downloads waits for downloads on the desktop, Continue is the phone's), then the
+     * your artists, Holiday music, the Replay card, New to you…; Downloads waits for downloads on the desktop, Continue and For now are the phone's), then the
      * rule sections not on Home yet ([rules] of [years]). YouTube's own shelves come by themselves with "Add new
      * sections automatically".
      */
@@ -113,7 +113,7 @@ object OwnSections {
         val on = layout.map { it.key }.toSet()
         return Addable(
             own = rules(years).filter { it.key !in on },
-            prism = HomeSections.defaults.filter { it.key !in on && it.key != HomeSections.DOWNLOADS && it.key != HomeSections.CONTINUE }.map(HomeSections::inYourLanguage),
+            prism = HomeSections.defaults.filter { it.key !in on && it.key != HomeSections.DOWNLOADS && it.key != HomeSections.CONTINUE && it.key != HomeSections.FOR_NOW }.map(HomeSections::inYourLanguage),
         )
     }
 

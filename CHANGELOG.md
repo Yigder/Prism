@@ -13,6 +13,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
 - **Suggested songs under your playlists:** a few songs that fit, each added with one tap, at the end of a playlist you can change. Off until you turn it on under Recommendations & history (#880).
 - **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
+- **For now on Home:** a row of what you usually play around this hour, on weekdays or weekends, from the history on your phone. Add it in Customize Home.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.

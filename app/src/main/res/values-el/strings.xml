@@ -4894,6 +4894,8 @@
     <string name="section_deep_cuts">Κρυμμένα διαμάντια</string>
     <string name="section_on_this_day">Σαν σήμερα</string>
     <string name="section_continue">Συνέχεια</string>
+    <string name="section_for_now">Για τώρα</string>
+    <string name="for_now_strapline">Παίζουν συχνά τέτοια ώρα</string>
     <string name="continue_song_of">Τραγούδι %1$d από %2$d</string>
     <string name="continue_min_left">Απομένουν %1$d λεπ.</string>
     <string name="continue_remove">Αφαίρεση από τη Συνέχεια</string>

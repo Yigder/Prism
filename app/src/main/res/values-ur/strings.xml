@@ -4894,6 +4894,8 @@
     <string name="section_deep_cuts">البم کے چھپے ہیرے</string>
     <string name="section_on_this_day">آج کے دن</string>
     <string name="section_continue">جاری رکھیں</string>
+    <string name="section_for_now">ابھی کے لیے</string>
+    <string name="for_now_strapline">اکثر اسی وقت چلائے جاتے ہیں</string>
     <string name="continue_song_of">%2$d میں سے گانا %1$d</string>
     <string name="continue_min_left">%1$d منٹ باقی</string>
     <string name="continue_remove">\"جاری رکھیں\" سے ہٹائیں</string>

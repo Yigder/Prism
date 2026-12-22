@@ -463,6 +463,9 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (!online) value = runCatching { c.yourMusic.offlinePicks() }.getOrDefault(emptyList())
     }
 
+    // 1.9.2: the "For now" row, read from the play history only while the section is on Home.
+    val forNow = rememberForNow(layout.any { it.key == HomeSections.FOR_NOW }, refreshes, online, recent.isEmpty())
+
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     val openItem: (BrowseItem) -> Unit = { nav.open(it, onSong) }
 
@@ -516,6 +519,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                     when (cfg.key) {
                         HomeSections.GREETING -> GreetingSection(cfg, recent)
                         HomeSections.CONTINUE -> if (continueThere) ContinueSection(cfg, continueCards)
+                        HomeSections.FOR_NOW -> if (forNow.isNotEmpty()) SongSection(cfg, cfg.titled(), tr(R.string.for_now_strapline), forNow)
                         HomeSections.QUICK_PICKS -> {
                             // When YouTube serves no picks, songs like your latest play stand in (from its radio, less
                             // what you've just heard). Your recent plays themselves never do: that's Recently played.

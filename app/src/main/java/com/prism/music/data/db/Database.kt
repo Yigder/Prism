@@ -418,6 +418,13 @@ interface PlayEventDao {
     )
     fun historyFlow(limit: Int, minMs: Long): Flow<List<HistoryRow>>
 
+    /** The latest [limit] kept plays after [since] of at least [minMs] that count towards taste, with their songs ("For now"). */
+    @Query(
+        """SELECT e.id AS eventId, e.timestamp AS playedAt, e.playedMs AS playedFor, s.* FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.timestamp > :since AND e.playedMs >= :minMs AND e.excluded = 0 ORDER BY e.timestamp DESC LIMIT :limit"""
+    )
+    suspend fun keptSince(since: Long, minMs: Long, limit: Int): List<HistoryRow>
+
     /** Every song played on this phone once, by its names (History's search, #469): matched in Kotlin, without accents. */
     @Query("SELECT id, title, artistName, albumTitle FROM songs WHERE id IN (SELECT DISTINCT songId FROM play_events WHERE playedMs >= :minMs)")
     suspend fun playedSongNames(minMs: Long): List<PlayedSongNames>

@@ -4962,6 +4962,8 @@
     <string name="section_deep_cuts">Faixas escondidas</string>
     <string name="section_on_this_day">Neste dia</string>
     <string name="section_continue">Continuar</string>
+    <string name="section_for_now">Para agora</string>
+    <string name="for_now_strapline">Costumam tocar neste horário</string>
     <string name="continue_song_of">Música %1$d de %2$d</string>
     <string name="continue_min_left">Faltam %1$d min</string>
     <string name="continue_remove">Remover de Continuar</string>

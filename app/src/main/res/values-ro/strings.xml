@@ -4962,6 +4962,8 @@
     <string name="section_deep_cuts">Piese de album</string>
     <string name="section_on_this_day">În această zi</string>
     <string name="section_continue">Continuă</string>
+    <string name="section_for_now">Pentru acum</string>
+    <string name="for_now_strapline">Ascultate des la această oră</string>
     <string name="continue_song_of">Melodia %1$d din %2$d</string>
     <string name="continue_min_left">%1$d min rămase</string>
     <string name="continue_remove">Elimină din Continuă</string>

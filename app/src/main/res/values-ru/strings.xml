@@ -5030,6 +5030,8 @@
     <string name="section_deep_cuts">Малоизвестные треки</string>
     <string name="section_on_this_day">В этот день</string>
     <string name="section_continue">Продолжить</string>
+    <string name="section_for_now">Сейчас в самый раз</string>
+    <string name="for_now_strapline">Часто играют в это время</string>
     <string name="continue_song_of">Песня %1$d из %2$d</string>
     <string name="continue_min_left">Осталось %1$d мин</string>
     <string name="continue_remove">Убрать из «Продолжить»</string>
