@@ -48,7 +48,8 @@ class PairOnMobileDataTest {
 
     /** What's said after a yes to pairing with a computer that doesn't answer (a port nothing listens on). */
     private fun said(): String = runBlocking {
-        val handoff = AppContainer(app).handoff
+        val container = lazyOf(AppContainer(app))
+        val handoff = container.value.handoff
         val port = ServerSocket(0).use { it.localPort }
         val field = Handoff::class.java.getDeclaredField("_linkPair").apply { isAccessible = true }
         @Suppress("UNCHECKED_CAST")
@@ -59,7 +60,7 @@ class PairOnMobileDataTest {
             handoff.events.collect { if (it != tr(R.string.connecting_to, "DESK")) heard.value = it }
         }
         handoff.answerLinkPair(true)
-        try { withTimeout(20_000) { heard.first { it != null }!! } } finally { listening.cancel() }
+        try { withTimeout(20_000) { heard.first { it != null }!! } } finally { listening.cancel(); container.closeAfterTest() }
     }
 
     private val cellular = listOf(NetworkCapabilities.TRANSPORT_CELLULAR)
