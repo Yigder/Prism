@@ -224,7 +224,11 @@ class AutoPodcastsExploreTest {
     /** The car isn't told to read a list again when nothing in it changed, nor for a network gone a moment. */
     @Test fun theCarReadsAgainOnlyWhatChanged() = runBlocking {
         val c = app.container
+        // The usual tabs, whatever a test before this one stored.
+        c.settings.setCarFolders("home,foryou,recent,library")
+        waitFor { c.settings.current.behavior.carFolders == "home,foryou,recent,library" }
         val tree = tree()
+        assertEquals(usual, ids(tree, MediaTree.ROOT))
         val told = java.util.concurrent.CopyOnWriteArrayList<String>()
         val job = launch(Dispatchers.Default) { tree.tabChanges(settle = 50, away = 1_500).collect { told += it } }
         try {
