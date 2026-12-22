@@ -142,7 +142,9 @@ class ReviewFixesShellUiTest {
     fun movingAHandleKeepsWhatWasChangedSince() {
         val book = TransitionBook(desktop.player.MixItYourselfTest.MemoryRows())
         val preview = TransitionPreview(desktop.player.CrossfadePlayerTest.SideOpener(emptyMap()), { error("nothing plays here") }, { 0f })
-        val mix = MixItYourself(book, scans = null, outline = { null }, preview = preview, curve = { CrossfadeCurve.EQUAL_POWER }, pauseQueue = { false }, resumeQueue = {})
+        // The rule resumes effects on the thread they waited on: the editor's reading waits until the dialog is drawn (the app comes back on its own thread).
+        val drawn = java.util.concurrent.CountDownLatch(1)
+        val mix = MixItYourself(book, scans = null, outline = { drawn.await(5, java.util.concurrent.TimeUnit.SECONDS); null }, preview = preview, curve = { CrossfadeCurve.EQUAL_POWER }, pauseQueue = { false }, resumeQueue = {})
         val pair = TransitionPair("PLmadeup", Song("a", "Made-up a", durationSec = 200), Song("b", "Made-up b", durationSec = 200))
         fun saved() = book.get("PLmadeup", "a", "b")
         fun press(share: Float) = rule.onNodeWithTag(TransitionEditorTags.OUT).performTouchInput {
@@ -150,6 +152,8 @@ class ReviewFixesShellUiTest {
             up()
         }
         rule.setContent { PrismDesktopTheme { TransitionEditorDialog(pair, mix, onClose = {}) } }
+        rule.waitForIdle()
+        drawn.countDown()
         rule.waitUntil(5_000) { rule.onAllNodes(androidx.compose.ui.test.hasTestTag(TransitionEditorTags.OUT)).fetchSemanticsNodes().isNotEmpty() }
         press(0.5f)
         rule.waitUntil(5_000) { saved() != null }
