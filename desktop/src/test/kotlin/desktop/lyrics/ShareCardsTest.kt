@@ -19,6 +19,7 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.ThemeMode
+import com.prism.music.ui.player.LyricCardChoice
 import com.prism.music.ui.player.LyricCardGround
 import com.prism.music.ui.player.LyricCardShape
 import com.prism.music.ui.player.LyricShare
@@ -37,6 +38,22 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertArrayEquals
+import desktop.lyrics.ui.contrast
+import desktop.lyrics.ui.colorsOf
+import desktop.lyrics.ui.LyricCardTags
+import desktop.lyrics.ui.LyricCardDialog
+import desktop.lyrics.ui.CardText
+import com.prism.music.ui.player.LyricCardContent
+import com.prism.music.R
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.graphics.compositeOver
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -44,7 +61,7 @@ import java.io.File
 import javax.imageio.ImageIO
 
 /**
- * The share cards (B33): the lyric card in both shapes and grounds and the song's story card, drawn as PNG at the
+ * The share cards (B33): the lyric card in both shapes and its five styles, the window that shows it, and the song's story card, drawn as PNG at the
  * phone's sizes, their colors' rules, and the buttons that save or copy them (through fakes: no dialog, no clipboard).
  * Pictures of the cards and the sync editor go to `desktop/build/shots/lyric-tools/` for judging by eye. Made-up lines.
  */
@@ -80,6 +97,16 @@ class ShareCardsTest {
         File(dir, "lyric-square-long.png").writeBytes(long)
     }
 
+    @Test fun theStyleAndShapeAreRemembered() {
+        assertEquals(listOf("COLORS", "BLUR", "INSET", "PAPER", "COVER"), LyricCardGround.entries.map { it.name })
+        val folder = File("build/tmp/lyric-card-choice").apply { deleteRecursively(); mkdirs() }
+        val context = android.content.FilePrefsContext(folder)
+        LyricCardChoice(context).apply { pick(LyricCardGround.BLUR); pick(LyricCardShape.SQUARE) }
+        val again = LyricCardChoice(context)
+        assertEquals(LyricCardGround.BLUR, again.ground)
+        assertEquals(LyricCardShape.SQUARE, again.shape)
+    }
+
     @Test fun songCardIsAStoryPicture() {
         val song = Song("v1", "Made-up Song", listOf(ArtistRef("Made-up Artist")), durationSec = 200)
         val png = ShareCards.songPng(songCardOf(song, youtubeLinks = false), cover)
@@ -101,12 +128,147 @@ class ShareCardsTest {
         assertTrue(top.luminance() <= 0.18f && bottom.luminance() <= 0.18f)
     }
 
-    @Test fun linesShrinkUntilTheyFit() {
-        // A made-up measure: each line is as tall as its size, twice over for a long one.
-        val measure = { t: String, sp: Float -> (sp * if (t.length > 20) 2 else 1).toInt() }
-        assertEquals(42f, ShareCards.fitSize(measure, listOf("short"), 100, 10, 42f, 15f))
-        assertEquals(30f, ShareCards.fitSize(measure, listOf("a much longer made-up line", "short"), 100, 10, 42f, 15f))
-        assertEquals(15f, ShareCards.fitSize(measure, List(5) { "a much longer made-up line" }, 100, 10, 42f, 15f))
+    private val fiveLong = List(5) { "a long made-up line that goes on about the night and the made-up morning after it" }
+    private val words = mapOf(
+        "short" to listOf("A made-up line"),
+        "long" to fiveLong,
+        "arabic" to listOf("سطر مختلق يغني عن الليل الطويل", "وسطر آخر مختلق يملأ البطاقة", "وثالث قصير"),
+        "japanese" to listOf("夜について歌う、作られた長い一行がここにあります", "もう一つの作られた行がカードを埋めます", "短い三行目"),
+    )
+
+    /** A made-up cover that is nearly all one light or dark color. */
+    private fun flat(rgb: Int): ImageBitmap {
+        val img = BufferedImage(120, 120, BufferedImage.TYPE_INT_RGB)
+        for (x in 0 until 120) for (y in 0 until 120) img.setRGB(x, y, rgb)
+        return ShareCards.decode(ByteArrayOutputStream().also { ImageIO.write(img, "png", it) }.toByteArray())!!
+    }
+
+    private val covers: Map<String, ImageBitmap?> get() = mapOf("light" to flat(0xFFF4D0), "dark" to flat(0x0A1030), "orange" to cover, "none" to null)
+
+    @Test fun nothingIsCutOffInAnyStyleOrShape() {
+        for ((set, lines) in words) for (ground in LyricCardGround.entries) for (shape in LyricCardShape.entries) {
+            var seen: CardText? = null
+            ShareCards.lyricPng(lines, "Made-up Song", "Made-up Artist", cover, shape, ground, onText = { seen = it })
+            val where = "$set $ground $shape"
+            val text = requireNotNull(seen) { where }
+            assertTrue("$where: the words don't fit", text.fits)
+            assertEquals(where, lines.size, text.layouts.size)
+            text.layouts.forEachIndexed { i, l ->
+                assertTrue("$where: line $i is cut", !l.hasVisualOverflow && l.getLineEnd(l.lineCount - 1) == lines[i].length)
+            }
+        }
+    }
+
+    @Test fun wordsReadOnEveryStyle() {
+        for ((name, art) in covers) for (ground in LyricCardGround.entries) {
+            val c = colorsOf(art, ground)
+            // The phone's rule: the artist's quieter white may be large-text contrast on the two full-bleed styles.
+            val quiet = if (ground == LyricCardGround.COLORS || ground == LyricCardGround.BLUR) 3.0f else 4.5f
+            for (g in c.grounds) {
+                assertTrue("$name $ground words ${contrast(c.ink, g)}", contrast(c.ink, g) >= 4.5f)
+                assertTrue("$name $ground artist ${contrast(c.quiet.compositeOver(g), g)}", contrast(c.quiet.compositeOver(g), g) >= quiet)
+            }
+        }
+    }
+
+    /** Every style and shape with every set of words, on light and dark covers, as sheets to judge by eye. */
+    @Test fun cardSheets() {
+        for (shape in LyricCardShape.entries) for ((set, lines) in words) for ((name, art) in covers) {
+            if (name == "none") continue
+            val cards = LyricCardGround.entries.map {
+                ImageIO.read(ByteArrayInputStream(ShareCards.lyricPng(lines, "Made-up Song", "Made-up Artist", art, shape, it)))
+            }
+            val w = 360
+            val h = w * shape.height / shape.width
+            val sheet = BufferedImage(cards.size * (w + 16) + 16, h + 32, BufferedImage.TYPE_INT_RGB)
+            val g = sheet.createGraphics()
+            g.color = java.awt.Color(0x80, 0x80, 0x80)
+            g.fillRect(0, 0, sheet.width, sheet.height)
+            g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+            cards.forEachIndexed { i, img -> g.drawImage(img.getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH), 16 + i * (w + 16), 16, null) }
+            g.dispose()
+            ImageIO.write(sheet, "png", File(dir, "sheet-${shape.name.lowercase()}-$set-$name.png"))
+        }
+    }
+
+    private fun says(id: Int) = com.prism.music.tr(id)
+
+    @Test fun theCardIsShownWithItsStylesAndSavedOrCopied() {
+        val folder = File("build/tmp/lyric-card-window").apply { deleteRecursively(); mkdirs() }
+        val choice = LyricCardChoice(android.content.FilePrefsContext(folder))
+        val saved = ArrayList<Pair<ByteArray, String>>()
+        val copied = ArrayList<ByteArray>()
+        var answer: String? = null
+        var closed = 0
+        var shared = 0
+        rule.setContent {
+            PrismDesktopTheme(settings = AppSettings()) {
+                LyricCardDialog(
+                    LyricCardContent(lines, "Made-up Song", "Made-up Artist", "https://example.test/cover.png"), choice,
+                    onDismiss = { closed++ }, onShared = { shared++ }, cover = { coverBytes() },
+                    save = { png, name -> saved += png to name; answer }, copy = { copied += it },
+                )
+            }
+        }
+        fun seen() = rule.waitUntil(30_000) { runCatching { rule.onNodeWithTag(LyricCardTags.SAVE).assertIsEnabled() }.isSuccess }
+        seen()
+        rule.onNodeWithTag(LyricCardTags.NAME).assertTextEquals(says(R.string.lyric_share_colors))
+        rule.onNodeWithTag(LyricCardTags.style(LyricCardGround.COLORS)).assertIsSelected()
+        rule.onNodeWithTag(LyricCardTags.PREVIOUS).assertContentDescriptionEquals(says(R.string.widget_previous)).performClick()
+        rule.onNodeWithTag(LyricCardTags.NAME).assertTextEquals(says(R.string.lyric_share_cover))
+        rule.onNodeWithTag(LyricCardTags.NEXT).assertContentDescriptionEquals(says(R.string.widget_next)).performClick()
+        rule.onNodeWithTag(LyricCardTags.NAME).assertTextEquals(says(R.string.lyric_share_colors))
+        rule.onNodeWithTag(LyricCardTags.NEXT).performKeyInput { pressKey(Key.DirectionRight) }
+        assertEquals(LyricCardGround.BLUR, choice.ground)
+        rule.onNodeWithTag(LyricCardTags.NEXT).performKeyInput { pressKey(Key.DirectionLeft); pressKey(Key.DirectionLeft) }
+        assertEquals(LyricCardGround.COVER, choice.ground)
+        rule.onNodeWithTag(LyricCardTags.style(LyricCardGround.PAPER)).performClick().assertIsSelected()
+        rule.onNodeWithTag(LyricCardTags.shape(LyricCardShape.SQUARE)).performClick().assertIsSelected()
+        seen()
+        // A save dialog closed without saving: the card stays.
+        rule.onNodeWithTag(LyricCardTags.SAVE).performClick()
+        assertEquals(0 to 0, closed to shared)
+        answer = "Made-up Song.png"
+        rule.onNodeWithTag(LyricCardTags.SAVE).performClick()
+        assertEquals(1 to 1, closed to shared)
+        assertEquals(com.prism.music.tr(R.string.d_share_saved, "Made-up Song.png"), LyricShare.done.value)
+        assertEquals("Made-up Song - Made-up Artist", saved.last().second)
+        rule.onNodeWithTag(LyricCardTags.COPY).performClick()
+        assertEquals(says(R.string.d_share_copied), LyricShare.done.value)
+        assertEquals(1080 to 1080, size(copied.single()))
+        // Saved and copied as seen: the picture picked, not an earlier one.
+        val expected = ShareCards.lyricPng(lines, "Made-up Song", "Made-up Artist", cover, LyricCardShape.SQUARE, LyricCardGround.PAPER)
+        assertArrayEquals(expected, copied.single())
+        rule.onNodeWithTag(LyricCardTags.NEXT).performKeyInput { pressKey(Key.Escape) }
+        assertEquals(3, closed)
+        LyricShare.done.value = null
+    }
+
+    /** The window itself, drawn off screen (no window is opened), light and dark. */
+    @Test fun cardWindowPictures() {
+        for (dark in listOf(false, true)) for (ground in listOf(LyricCardGround.INSET, LyricCardGround.COVER)) {
+            val folder = File("build/tmp/lyric-card-shot").apply { deleteRecursively(); mkdirs() }
+            val choice = LyricCardChoice(android.content.FilePrefsContext(folder)).apply { pick(ground) }
+            var drawn: ByteArray? = null
+            val scene = ImageComposeScene(900, 900, Density(1f)) {
+                PrismDesktopTheme(settings = AppSettings().copy(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), systemDark = dark) {
+                    Box(Modifier.fillMaxSize().background(PrismDesktopTheme.colors.material.background)) {
+                        LyricCardDialog(
+                            LyricCardContent(lines, "Made-up Song", "Made-up Artist", "https://example.test/cover.png"), choice, {}, {},
+                            cover = { coverBytes() }, save = { _, _ -> null }, copy = {},
+                        )
+                    }
+                }
+            }
+            try {
+                var t = 0L
+                repeat(80) { scene.render(t).close(); t += 50_000_000L; Thread.sleep(50) }
+                scene.render(t).use { img -> img.encodeToData(EncodedImageFormat.PNG)!!.use { drawn = it.bytes } }
+            } finally {
+                scene.close()
+            }
+            File(dir, "window-${ground.name.lowercase()}-${if (dark) "dark" else "light"}.png").writeBytes(drawn!!)
+        }
     }
 
     @Test fun theLyricBarsButtonsPickWhatShareDoes() {
@@ -114,16 +276,14 @@ class ShareCardsTest {
         var cancelled = false
         rule.setContent {
             PrismDesktopTheme(settings = AppSettings()) {
-                LyricShareBar(2, LyricCardShape.STORY, {}, LyricCardGround.COLORS, {}, onShare = { shares++ }, onCancel = { cancelled = true })
+                LyricShareBar(2, onShare = { shares++ }, onCancel = { cancelled = true })
             }
         }
-        rule.onNodeWithTag("lyric_pick_copy_picture").performClick()
-        assertEquals(LyricShare.Action.COPY_PICTURE, LyricShare.action)
         rule.onNodeWithTag("lyric_pick_copy").performClick()
         assertEquals(LyricShare.Action.COPY_TEXT, LyricShare.action)
-        rule.onNodeWithTag("lyric_pick_save").performClick()
-        assertEquals(LyricShare.Action.SAVE, LyricShare.action)
-        assertEquals(3, shares)
+        rule.onNodeWithTag("lyric_pick_share").performClick()
+        assertEquals(LyricShare.Action.SHOW, LyricShare.action)
+        assertEquals(2, shares)
         rule.onNodeWithTag("lyric_pick_cancel").performClick()
         assertTrue(cancelled)
         assertEquals(listOf("one made-up", "two made-up"), LyricShare.texts(listOf(LyricLine(0, " one made-up "), LyricLine(1, "x"), LyricLine(2, "two made-up")), listOf(2, 0)))
@@ -153,27 +313,15 @@ class ShareCardsTest {
     }
 
     @Test fun lyricShareRethrowsCancellationDuringCoverFetch() {
-        val prevCover = com.prism.music.ui.player.LyricShare.cover
-        val prevAction = com.prism.music.ui.player.LyricShare.action
+        var cancelled = false
         try {
-            com.prism.music.ui.player.LyricShare.action = com.prism.music.ui.player.LyricShare.Action.COPY_PICTURE
-            com.prism.music.ui.player.LyricShare.cover = { throw kotlinx.coroutines.CancellationException("closed") }
-            var cancelled = false
-            try {
-                kotlinx.coroutines.runBlocking {
-                    com.prism.music.ui.player.LyricShare.share(
-                        android.content.Context(), listOf("A made-up line"), "Made-up Song", "Made-up Artist",
-                        "https://example.invalid/cover.png", LyricCardShape.STORY, LyricCardGround.COLORS, "Share",
-                    )
-                }
-            } catch (_: kotlinx.coroutines.CancellationException) {
-                cancelled = true
+            kotlinx.coroutines.runBlocking {
+                LyricShare.loadCover("https://example.invalid/cover.png") { throw kotlinx.coroutines.CancellationException("closed") }
             }
-            org.junit.Assert.assertTrue("CancellationException during cover fetch must propagate", cancelled)
-        } finally {
-            com.prism.music.ui.player.LyricShare.cover = prevCover
-            com.prism.music.ui.player.LyricShare.action = prevAction
+        } catch (_: kotlinx.coroutines.CancellationException) {
+            cancelled = true
         }
+        assertTrue("CancellationException during cover fetch must propagate", cancelled)
     }
 
     /** The sync editor and the LRCLIB screen, light and dark, as pictures. */

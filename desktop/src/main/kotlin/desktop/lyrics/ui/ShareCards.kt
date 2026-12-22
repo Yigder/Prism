@@ -1,6 +1,5 @@
 package desktop.lyrics.ui
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -22,30 +21,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
@@ -75,10 +64,12 @@ object ShareCards {
     }
 
     /** [lines] of [title] by [artist] on a card of [shape] and [ground], as PNG bytes (1080 px wide). */
-    fun lyricPng(lines: List<String>, title: String, artist: String, cover: ImageBitmap?, shape: LyricCardShape, ground: LyricCardGround): ByteArray =
-        SharePicture.render((shape.width / LYRIC_SCALE).toInt(), (shape.height / LYRIC_SCALE).toInt(), LYRIC_SCALE) {
-            LyricCard(lines, title, artist, cover, shape, ground)
-        }
+    fun lyricPng(
+        lines: List<String>, title: String, artist: String, cover: ImageBitmap?, shape: LyricCardShape, ground: LyricCardGround,
+        onText: (CardText) -> Unit = {},
+    ): ByteArray = SharePicture.render((shape.width / LYRIC_SCALE).toInt(), (shape.height / LYRIC_SCALE).toInt(), LYRIC_SCALE) {
+        LyricCard(lines, title, artist, cover, shape, ground, onText = onText)
+    }
 
     /** A song's story card as PNG bytes, 1080 × 1920. */
     fun songPng(card: SongCard, cover: ImageBitmap?): ByteArray =
@@ -112,7 +103,7 @@ object ShareCards {
         return c or 0xFF000000.toInt()
     }
 
-    private fun shade(color: Int, v: Float): Int {
+    internal fun shade(color: Int, v: Float): Int {
         val hsv = FloatArray(3)
         java.awt.Color.RGBtoHSB((color shr 16) and 0xFF, (color shr 8) and 0xFF, color and 0xFF, hsv)
         return java.awt.Color.HSBtoRGB(hsv[0], minOf(1f, hsv[1] * 1.05f), (hsv[2] * v).coerceIn(0.12f, 0.8f))
@@ -124,103 +115,7 @@ object ShareCards {
         return Color(readable(shade(base, 0.62f))) to Color(readable(shade(base, 0.22f)))
     }
 
-    /**
-     * The biggest size (from [startSp] down in 1 sp steps, never under [minSp]) at which [lines], each wrapped to
-     * [widthPx], fit [roomPx] with [gapPx] between them: the phone's fitting, in the card's own units.
-     */
-    fun fitSize(measure: (String, Float) -> Int, lines: List<String>, roomPx: Int, gapPx: Int, startSp: Float, minSp: Float): Float {
-        var size = startSp
-        while (true) {
-            val total = lines.sumOf { measure(it, size) } + gapPx * (lines.size - 1).coerceAtLeast(0)
-            if (total <= roomPx || size <= minSp) return size
-            size -= 1f
-        }
-    }
-
     private const val VIOLET = 0xFF6C4BD8.toInt()
-}
-
-/**
- * The lyric card, as the phone draws it (in dp at half the phone's pixels): the lines as big as fit between the top
- * margin and the song's footer, the cover and the song at the foot, on the cover's colors or the cover blurred. Always
- * in Outfit, Prism's own typeface, never the optional dyslexia-friendly one.
- */
-@Composable
-fun LyricCard(lines: List<String>, title: String, artist: String, cover: ImageBitmap?, shape: LyricCardShape, ground: LyricCardGround) {
-    val story = shape == LyricCardShape.STORY
-    val font = PrismDesktopFonts.outfit
-    val measurer = rememberTextMeasurer()
-    Box(Modifier.fillMaxSize()) {
-        // The ground.
-        if (ground == LyricCardGround.BLUR && cover != null) {
-            Image(cover, null, Modifier.fillMaxSize().blur(36.dp), contentScale = ContentScale.Crop)
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 150f / 255f)))
-        } else {
-            val (top, bottom) = ShareCards.groundColors(cover)
-            Canvas(Modifier.fillMaxSize()) {
-                drawRect(Brush.linearGradient(listOf(top, bottom), start = Offset.Zero, end = Offset(size.width * 0.35f, size.height)))
-            }
-        }
-        // The lines (the phone's px halved: margin 96 → 48, footer 190 → 95, Story's top 280 → 140, gap 34 → 17).
-        Canvas(Modifier.fillMaxSize()) {
-            val margin = 48.dp.toPx()
-            val textW = (size.width - 2 * margin).toInt().coerceAtLeast(1)
-            val footerH = 95.dp.toPx()
-            val top = if (story) 140.dp.toPx() else margin
-            val bottom = size.height - margin - footerH - 20.dp.toPx()
-            val room = (bottom - top).toInt()
-            val gap = 17.dp.toPx().toInt()
-            fun style(sp: Float) = TextStyle(color = Color.White, fontSize = sp.sp, fontFamily = font, fontWeight = FontWeight.Bold, lineHeight = (sp * 1.08f * 1.2f).sp, textDirection = TextDirection.Content)
-            fun layout(text: String, sp: Float): TextLayoutResult = measurer.measure(text, style(sp), constraints = Constraints(minWidth = textW, maxWidth = textW))
-            val sp = ShareCards.fitSize({ t, s -> layout(t, s).size.height }, lines, room, gap, if (story) 42f else 34f, 15f)
-            val layouts = lines.map { layout(it, sp) }
-            val total = layouts.sumOf { it.size.height } + gap * (layouts.size - 1).coerceAtLeast(0)
-            var y = top + ((room - total) / 2).coerceAtLeast(0)
-            for (l in layouts) {
-                // Past the room (one very long line at the smallest size), the rest is cut, not drawn over the footer.
-                clipRect(margin, y, margin + textW, maxOf(y, bottom)) { drawText(l, topLeft = Offset(margin, y)) }
-                y += l.size.height + gap
-            }
-        }
-        // The footer: the cover (rounded) and the song.
-        LyricFooter(title, artist, cover, measurer, font)
-    }
-}
-
-@Composable
-private fun LyricFooter(title: String, artist: String, cover: ImageBitmap?, measurer: TextMeasurer, font: androidx.compose.ui.text.font.FontFamily) {
-    Canvas(Modifier.fillMaxSize()) {
-        val margin = 48.dp.toPx()
-        val footerH = 95.dp.toPx()
-        val width = size.width - 2 * margin
-        val top = size.height - margin - footerH
-        val art = 75.dp.toPx()
-        val artTop = top + (footerH - art) / 2f
-        val rtl = isRtl(title)
-        val artLeft = if (rtl) margin + width - art else margin
-        val corner = 11.dp.toPx()
-        val clip = androidx.compose.ui.graphics.Path().apply {
-            addRoundRect(androidx.compose.ui.geometry.RoundRect(artLeft, artTop, artLeft + art, artTop + art, corner, corner))
-        }
-        clipPath(clip) {
-            if (cover != null) drawImage(
-                cover, srcOffset = androidx.compose.ui.unit.IntOffset.Zero, srcSize = androidx.compose.ui.unit.IntSize(cover.width, cover.height),
-                dstOffset = androidx.compose.ui.unit.IntOffset(artLeft.toInt(), artTop.toInt()), dstSize = androidx.compose.ui.unit.IntSize(art.toInt(), art.toInt()),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
-            ) else drawRect(Color.White.copy(alpha = 60f / 255f), Offset(artLeft, artTop), Size(art, art))
-        }
-        val textLeft = if (rtl) margin else artLeft + art + 16.dp.toPx()
-        val textW = (width - art - 16.dp.toPx()).toInt().coerceAtLeast(1)
-        val t = measurer.measure(title, TextStyle(color = Color.White, fontSize = 23.sp, fontFamily = font, fontWeight = FontWeight.Bold, textDirection = TextDirection.Content),
-            overflow = TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(minWidth = textW, maxWidth = textW))
-        val a = measurer.measure(artist, TextStyle(color = Color.White.copy(alpha = 190f / 255f), fontSize = 18.sp, fontFamily = font, textDirection = TextDirection.Content),
-            overflow = TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(minWidth = textW, maxWidth = textW))
-        val gap = 5.dp.toPx()
-        var y = artTop + (art - (t.size.height + gap + a.size.height)) / 2f
-        drawText(t, topLeft = Offset(textLeft, y))
-        y += t.size.height + gap
-        drawText(a, topLeft = Offset(textLeft, y))
-    }
 }
 
 /** Whether [text] starts in a right-to-left script (its first strong letter), as the phone's text direction picks. */

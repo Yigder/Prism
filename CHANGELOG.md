@@ -20,6 +20,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **For now on Home:** a row of what you usually play around this hour, on weekdays or weekends, from the history on your phone. Add it in Customize Home.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
 - **See a lyric card before you share it:** after picking lines, Share shows the card. Swipe through five styles (Cover colors, Blurred cover, Inset, Paper and Cover) and pick Story or Square.
+- **Lyric cards on Windows too:** the same five styles, shown before you save or copy the card.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 - **Download episodes from shows added by RSS:** save one to play without internet, with the same Download button, Downloads page and Wi-Fi rules as songs. An episode's video isn't saved.
