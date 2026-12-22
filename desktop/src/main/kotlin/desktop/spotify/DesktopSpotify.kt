@@ -420,6 +420,9 @@ class DesktopSpotify(
             web?.signOut()
             canvasForget()
             running.withLock {
+                // Again: a run that was fetching its token meanwhile kept it, and the cookies that came with it.
+                store.wipe(clientIdToo)
+                web?.signOut()
                 playlists()?.let { runCatching { it.forget(keep = false) } }
                 // Whatever the mirror didn't name (a shelf without a database this run) goes too.
                 shelf.lists.value.forEach { shelf.delete(it.id) }
