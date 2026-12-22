@@ -177,3 +177,7 @@ fun localDigits(text: String): String {
     val zero = java.text.DecimalFormatSymbols.getInstance(java.util.Locale.getDefault()).zeroDigit
     return if (zero == '0') text else text.map { if (it in '0'..'9') zero + (it - '0') else it }.joinToString("")
 }
+
+/** What was typed, with every language's digits (Arabic's, Persian's) as 0–9 and the Arabic decimal mark as a point. */
+fun plainDigits(text: String): String =
+    text.map { if (it.isDigit()) '0' + it.digitToInt() else if (it == '\u066B') '.' else it }.joinToString("")

@@ -1,5 +1,6 @@
 package com.prism.music.ui.components
 
+import com.prism.music.plainDigits
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -378,7 +379,7 @@ private fun NumberField(value: Double?, onValue: (Double?) -> Unit, modifier: Mo
     PrismTextField(
         text, { t ->
             text = t.take(8)
-            onValue(text.replace(',', '.').toDoubleOrNull())
+            onValue(plainDigits(text).replace(',', '.').toDoubleOrNull())
         },
         modifier, singleLine = true, label = label?.let { { Text(it) } },
         keyboardOptions = KeyboardOptions(keyboardType = if (signed) KeyboardType.Text else if (whole) KeyboardType.Number else KeyboardType.Decimal),
