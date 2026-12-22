@@ -113,6 +113,15 @@ object FeedPicks {
         }
         return out
     }
+
+    /**
+     * When nothing new is left (I455): cards from those of [sources] the feed showed before ([shown]: key → when), the
+     * longest ago first, still under the rules and still none of [seen] (this visit's cards).
+     */
+    fun again(sources: List<List<Song>>, rules: Rules, seen: Set<String>, shown: Map<String, Long>, limit: Int, before: List<Song> = emptyList()): List<Song> {
+        val oldest = sources.flatten().filter { key(it) in shown }.sortedBy { shown.getValue(key(it)) }
+        return pick(listOf(oldest), rules, seen, limit, before)
+    }
 }
 
 /**
