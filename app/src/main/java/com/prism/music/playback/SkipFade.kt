@@ -11,6 +11,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import com.prism.music.data.prefs.CrossfadeCurve
+import kotlin.math.abs
 
 /**
  * 1.8.8 "Blend when I skip" (#481, plan-mix §2): Next, Previous and a tap in the queue no longer cut. The song playing
@@ -151,6 +152,7 @@ class SkipFade(
      */
     fun press(kind: SkipKind, index: Int): Boolean {
         if (!rules.active && !on()) return false
+        findChosen()
         val target = aimed(kind, index)
         val count = main.mediaItemCount
         val current = main.currentMediaItemIndex
@@ -191,7 +193,8 @@ class SkipFade(
                 dropMix()
                 begin(kind, from, to)
                 rules.fadeOut(clock(), target)
-                then = { if (target in 0 until main.mediaItemCount) main.seekToDefaultPosition(target) }
+                val id = to!!.mediaId
+                then = { val at = placeOf(id, target); if (at >= 0) main.seekToDefaultPosition(at) }
                 wake()
                 true
             }
@@ -261,6 +264,8 @@ class SkipFade(
      * run at once on the new song; the run's own seeks are told apart by count.
      */
     fun discontinuity(reason: Int) {
+        // (The same song again, with repeat one or twice in a row, looks like no change of song: [read].)
+        if (reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION) ranOn = true
         if (reason != Player.DISCONTINUITY_REASON_SEEK || !rules.active) return
         if (ownSeeks > 0) { ownSeeks--; return }
         apply(rules.seeked(read()))
@@ -317,14 +322,34 @@ class SkipFade(
         headPlayoutWall = 0L
         ownSeeks = 0
         nudged = false
+        ranOn = false
     }
 
+    /**
+     * The queue may change while a run is under way (Play next, a song moved or taken out): the chosen song is found again,
+     * nearest to where it was, before anything goes by its place. The move used to go to whatever song had come to be there.
+     */
+    private fun findChosen() {
+        val id = toId ?: return
+        if (!rules.active) return
+        val at = rules.target
+        // Moved already: it's the one playing.
+        if (!rules.pending && main.currentMediaItem?.mediaId == id) { rules.retarget(main.currentMediaItemIndex); return }
+        if (at in 0 until main.mediaItemCount && main.getMediaItemAt(at).mediaId == id) return
+        rules.retarget(placeOf(id, at))
+    }
+
+    /** Where song [id] is in the queue, nearest to [near]; -1 when it isn't. */
+    private fun placeOf(id: String, near: Int): Int =
+        (0 until main.mediaItemCount).filter { main.getMediaItemAt(it).mediaId == id }.minByOrNull { abs(it - near) } ?: -1
+
     private fun read(): SkipNow {
+        findChosen()
         val h = head
         return SkipNow(
             now = clock(),
             mainPlaying = main.isPlaying,
-            mainWants = main.playWhenReady,
+            mainWants = main.wantsSound,
             mainIndex = main.currentMediaItemIndex,
             mainPos = main.currentPosition,
             headPlaying = h?.isPlaying == true,
@@ -336,6 +361,7 @@ class SkipFade(
             headDb = if (h == null) Float.NaN else runCatching { headDb() }.getOrDefault(Float.NaN),
             mainPeak = runCatching { mainPeak() }.getOrDefault(Float.NaN),
             headPeak = if (h == null) Float.NaN else runCatching { headPeak() }.getOrDefault(Float.NaN),
+            ranOn = ranOn || main.currentMediaItem?.mediaId != fromId || main.playbackState == Player.STATE_ENDED,
         )
     }
 
@@ -387,6 +413,9 @@ class SkipFade(
         nudged = share != 1f
         main.playbackParameters = PlaybackParameters(speed() * share, pitch())
     }
+
+    /** The main player reached the end of the song left, and went on by itself, during this run. */
+    private var ranOn = false
 
     /** The main player's speed was nudged off the listener's. */
     private var nudged = false
