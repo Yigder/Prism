@@ -115,8 +115,8 @@ class RssFileChanged : IOException("The podcast's file changed: starting over")
 /**
  * One episode on its way into Downloads: the feed's own link ([link]), read by [http], [RssGuard]'s client. A file can
  * change between tries (a new ad stitched in, another tracking link), and two versions glued together play as noise: a
- * part-way download goes on only while the server says the same length and ETag as when it began ([marks]), else what
- * came goes ([discard]) and the next try starts over.
+ * part-way download goes on only while the server says the same length, date and ETag as when it began ([marks]), else
+ * what came goes ([discard]) and the download starts over.
  */
 class RssDownloadSource(
     private val http: HttpDataSource,
@@ -142,17 +142,15 @@ class RssDownloadSource(
         // The whole file's length: after the "/" of a partial answer, else a whole answer's own.
         val total = header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
             ?: header("Content-Length")?.toLongOrNull()?.takeIf { header("Content-Range") == null }
-        val etag = header("ETag")?.removePrefix("W/")
+        // What tells one version of the file from another. The ETag goes last: it may hold a "|" of its own.
+        val now = listOf(total?.toString().orEmpty(), header("Last-Modified").orEmpty(), header("ETag")?.removePrefix("W/").orEmpty())
         if (dataSpec.position == 0L) {
-            marks.edit().putString(MARK + id, "${total ?: ""}|${etag.orEmpty()}").apply()
+            marks.edit().putString(MARK + id, now.joinToString("|")).apply()
         } else {
-            val before = marks.getString(MARK + id, null)
-            val was = before?.substringBefore('|')?.toLongOrNull()
-            val tag = before?.substringAfter('|')?.takeIf { it.isNotEmpty() }
-            val differs = (was != null && total != null && was != total) || (tag != null && etag != null && tag != etag)
+            val was = marks.getString(MARK + id, null)?.split('|', limit = now.size).orEmpty()
+            val both = was.zip(now).filter { (a, b) -> a.isNotEmpty() && b.isNotEmpty() }
             // Nothing to compare is as good as different.
-            val same = (was != null && total != null) || (tag != null && etag != null)
-            if (differs || !same) startOver(id)
+            if (both.isEmpty() || both.any { (a, b) -> a != b }) startOver(id)
         }
         return length
     }
