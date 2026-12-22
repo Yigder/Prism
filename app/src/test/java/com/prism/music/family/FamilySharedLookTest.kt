@@ -103,6 +103,10 @@ class FamilySharedLookTest : ThemeLooksPageHarness() {
         // The phone's own font is nothing to pass on.
         container.settings.applyLook(look() + (Look.FONT_CHOICE to "s:${FontChoice.SYSTEM.name}"))
         assertNull(side.values()[FamilyLook.FONT])
+        // And another app's change doesn't take it away, while the rest is taken.
+        side.apply(mapOf(FamilyLook.FONT to "SERIF", FamilyLook.CORNERS to "sharp"))
+        assertEquals(FontChoice.SYSTEM, settings().fontChoice)
+        assertEquals("sharp", side.values()[FamilyLook.CORNERS])
     }
 
     @Test fun undoTakesTheirLookBackAndThatGoesOut() {

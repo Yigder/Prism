@@ -139,7 +139,9 @@ object FamilyTable {
 
     /** What has to change here for [theirs] to be on, given that this app would now say [mine]. */
     fun edit(theirs: Map<String, String>, mine: Map<String, String>): Edit {
-        val news = rows.filter { r -> theirs[r.key]?.let { v -> mine[r.key]?.let { r.same(it, v) } != true } == true }
+        // With a font no other app can have, this app keeps it: a change of corners over there mustn't take it away.
+        val keepsFont = FamilyLook.FONT !in mine
+        val news = rows.filterNot { it.key == FamilyLook.FONT && keepsFont }.filter { r -> theirs[r.key]?.let { v -> mine[r.key]?.let { r.same(it, v) } != true } == true }
         val prefs = news.fold(emptyMap<String, String?>()) { all, r -> all + r.take(theirs.getValue(r.key), theirs) }
         val weight = news.firstOrNull { it.key == FamilyLook.ICONS }?.let { named<IconWeight>(theirs.getValue(it.key)) }
         return Edit(prefs, weight)
