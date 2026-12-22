@@ -83,9 +83,6 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import com.prism.music.ui.theme.PrismIcons as PhoneIcons
 
-/** The greeting for [hour] (the phone's hours), with no words of the listener's own. */
-fun greetingForHour(hour: Int): String = homeGreeting(com.prism.music.data.prefs.AppSettings(), hour)
-
 /** YouTube's Home shelves as shown: without explicit songs when "Hide them" is set (#216), and none left empty. */
 internal fun homeShelves(shelves: List<Shelf>, explicit: com.prism.music.data.prefs.ExplicitContent): List<Shelf> =
     shelves.map { it.copy(items = ExplicitFilter.items(explicit, it.items)) }.filter { it.items.isNotEmpty() }

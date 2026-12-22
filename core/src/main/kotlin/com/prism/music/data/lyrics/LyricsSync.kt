@@ -31,7 +31,6 @@ data class LyricsSyncSession(
     val isComplete: Boolean get() = lines.isNotEmpty() && cursor >= lines.size
     val canUndo: Boolean get() = cursor > 0
     val canSave: Boolean get() = lines.any { it.timeMs != null }
-    val currentLine: SyncLine? get() = lines.getOrNull(cursor)
 
     /** Stamps [positionMs] (clamped >= 0) onto the line at [cursor] and advances [cursor]. */
     fun tap(positionMs: Long): LyricsSyncSession {

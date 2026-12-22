@@ -71,17 +71,6 @@ object EqPresets {
     }?.let { com.prism.music.tr(it) } ?: name
 }
 
-data class SpatialInfo(
-    val dolbyDetected: Boolean,
-    val dolbyEffects: List<String>,
-    val hasEffectPanel: Boolean,
-    val spatializerAvailable: Boolean,
-    val spatializerEnabled: Boolean,
-    val spatializerLevel: String,
-    val headTracking: Boolean,
-    val output: String,
-)
-
 /**
  * The order audio-effect work runs in, on one thread of its own ([executor]). Every effect call is a round trip to
  * Android's audio server, which can stall for seconds (a stuck audioserver after a reboot, a Bluetooth route change,
@@ -504,33 +493,6 @@ class AudioEffects(
          * equalizer off.
          */
         fun tailOwnSession(eq: EqSettings): Boolean = Asks.of(eq, 0f).let { it.equalizer || it.bass || it.loudness }
-
-        fun spatialInfo(context: Context): SpatialInfo {
-            val effects = runCatching { AudioEffect.queryEffects().toList() }.getOrDefault(emptyList())
-            val dolby = effects.filter {
-                it.implementor.contains("dolby", true) || it.name.contains("dolby", true) ||
-                    it.name.contains("atmos", true) || it.name.contains("DAP", false)
-            }.map { it.name }.distinct()
-            val panel = Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL)
-                .resolveActivity(context.packageManager) != null
-            val am = context.getSystemService(AudioManager::class.java)
-            var available = false
-            var enabled = false
-            var level = "Not supported"
-            var head = false
-            if (Build.VERSION.SDK_INT >= 32 && am != null) {
-                val sp = am.spatializer
-                available = sp.isAvailable
-                enabled = sp.isEnabled
-                level = when (sp.immersiveAudioLevel) {
-                    android.media.Spatializer.SPATIALIZER_IMMERSIVE_LEVEL_MULTICHANNEL -> "Multichannel"
-                    android.media.Spatializer.SPATIALIZER_IMMERSIVE_LEVEL_NONE -> "None"
-                    else -> "Other"
-                }
-                if (Build.VERSION.SDK_INT >= 33) head = sp.isHeadTrackerAvailable
-            }
-            return SpatialInfo(dolby.isNotEmpty(), dolby, panel, available, enabled, level, head, outputDevice(context))
-        }
 
         fun outputDevice(context: Context): String {
             val am = context.getSystemService(AudioManager::class.java) ?: return "Unknown"

@@ -225,7 +225,6 @@ class AudioEngine(
      * [rampSec] (the phone's two seconds mid-song; a tenth before its sound starts).
      */
     fun setSongGain(key: Long, db: Float, rampSec: Float = 0.1f) { levels[key] = Level(Leveling.linear(db), rampSec); levelsVersion++ }
-    fun forgetSongGain(key: Long) { levels.remove(key); levelsVersion++ }
     /** Forgets every song's leveling but [keys]'. */
     fun keepSongGains(keys: Set<Long>) { levels.keys.retainAll(keys); levelsVersion++ }
     /** The leveling gain being applied now to the song heard (diagnostics, tests). */
@@ -367,8 +366,7 @@ class AudioEngine(
         changed.signalAll()
     }
 
-    /** A blend is armed (waiting for its moment) or being heard. */
-    val blendArmed: Boolean get() = lock.withLock { blend?.phase == BlendPhase.ARMED }
+    /** A blend is being heard (not only armed, waiting for its moment). */
     val blendHeard: Boolean get() = lock.withLock { blend.let { it != null && it.phase != BlendPhase.ARMED } }
 
     private fun dropBlend(b: Blend) {

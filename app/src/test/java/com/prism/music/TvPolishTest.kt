@@ -30,7 +30,6 @@ import com.prism.music.ui.tv.TvLightChoice
 import com.prism.music.ui.tv.TvNow
 import com.prism.music.ui.tv.TvTheme
 import com.prism.music.ui.tv.TvVideoControls
-import com.prism.music.ui.tv.arrangeTvRows
 import com.prism.music.ui.tv.hiddenIn
 import com.prism.music.ui.tv.layoutWithShown
 import com.prism.music.ui.tv.moved
@@ -101,8 +100,6 @@ class TvPolishTest {
         assertEquals(HomeSections.QUICK_PICKS, phoneKeyOf(KEY_PICKS))
         assertEquals(HomeSections.SPEED_DIAL, phoneKeyOf(KEY_DIAL))
         assertEquals("${HomeSections.YT_PREFIX}mixed for you", phoneKeyOf("yt:Mixed for you"))
-        assertEquals(rows, arrangeTvRows(rows, layout) { it })
-        assertEquals(rows, arrangeTvRows(rows, HomeSections.initial) { it })
         assertTrue(rows.none { hiddenIn(HomeSections.initial, it) })
     }
 

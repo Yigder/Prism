@@ -696,12 +696,6 @@ class YouTubeMusic(
 
     // ---------------------------------------------------------------- Search
 
-    suspend fun searchSuggestions(query: String): List<String> {
-        if (query.isBlank()) return emptyList()
-        val res = api.post("music/get_search_suggestions", buildJsonObject { put("input", query) })
-        return res.findAll("searchSuggestionRenderer").mapNotNull { it.obj("suggestion").text() }.distinct()
-    }
-
     /**
      * Typing suggestions (1.7.6 Search): the completions, and the artists, songs and albums YouTube Music offers beside
      * them (with their pictures), in one request. Asked without the account, as searches are (#27).
@@ -739,9 +733,6 @@ class YouTubeMusic(
             page.thumbnail, page.playlistId,
         ))
     }
-
-    /** The card at the top of YouTube Music's unfiltered search, if it shows one. */
-    suspend fun youtubeTopResult(query: String): BrowseItem? = youtubeTop(query).first
 
     /**
      * That card, and the songs (not videos) on the same page: they sometimes hold the song a title is known for when

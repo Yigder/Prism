@@ -240,9 +240,6 @@ interface ImportDao {
            FROM play_events e JOIN songs s ON s.id = e.songId WHERE e.timestamp BETWEEN :from AND :to"""
     )
     suspend fun prismPlays(from: Long, to: Long): List<PrismPlayName>
-
-    @Query("SELECT COUNT(*) FROM imported_plays WHERE matchedId IS NOT NULL AND playedMs >= 10000 AND origin IN (:origins)")
-    suspend fun countedCount(origins: List<String>): Int
 }
 
 /**

@@ -133,12 +133,6 @@ class DesktopSync(
     suspend fun replacing(swap: () -> File?): File? =
         runner.replacing({ store.set(null); File(dataDir, DIR).deleteRecursively() }) { swap() }
 
-    /** Starts sync afresh after another library was put in place of this computer's ([DesktopDatabase.replaceWith]). */
-    suspend fun libraryReplaced() {
-        runner.reset { File(dataDir, DIR).deleteRecursively() }
-        store.set(null)
-    }
-
     private fun runnerHeld() = runner.held(com.prism.music.sync.SyncFailure.FULL)
 
     /** A play this computer just wrote: recorded for the other devices (desktop.data.PlayHistory's onPlay), off its thread. */

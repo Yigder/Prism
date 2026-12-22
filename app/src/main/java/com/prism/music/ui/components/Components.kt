@@ -19,7 +19,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -766,17 +765,6 @@ fun EmptyState(icon: ImageVector, title: String, body: String, modifier: Modifie
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
-}
-
-@Composable
-fun MarqueeText(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle, color: Color = Color.Unspecified) {
-    Text(
-        text,
-        modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 2500),
-        style = com.prism.music.ui.player.marqueeTextStyle(text, style),
-        color = color,
-        maxLines = 1,
-    )
 }
 
 /** A search pill for filtering a list in place ("Search in playlist"), as you type. [container] defaults to the theme's. */

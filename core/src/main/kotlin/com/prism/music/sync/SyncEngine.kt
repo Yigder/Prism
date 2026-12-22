@@ -219,8 +219,6 @@ class SyncEngine(val store: SyncStore, kinds: List<DataKind>) {
      * arrived keeps the app's value (written as this device's newer change). Returns true when nothing is left
      * waiting for a registered kind.
      */
-    fun deliverPending(): Boolean = store.oneAtATime { deliverNow() }
-
     private fun deliverNow(): Boolean {
         val keys = store.pending()
         if (keys.isEmpty()) { failures.clear(); return true }

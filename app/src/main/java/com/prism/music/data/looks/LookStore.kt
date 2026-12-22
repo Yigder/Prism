@@ -91,11 +91,6 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
      */
     val keptBySchedule = MutableStateFlow(prefs.getString(KEPT, null))
 
-    private fun noteKept(name: String) {
-        keptBySchedule.value = name
-        prefs.edit().putString(KEPT, name).apply()
-    }
-
     fun dismissKept() {
         keptBySchedule.value = null
         prefs.edit().remove(KEPT).apply()
@@ -449,9 +444,6 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
 
     /** [look] as a code to send or show as a QR code (no photos or own font: those need a file, [writeFile]). */
     fun code(look: Look): String = LookCode.encode(forCode(look))
-
-    /** Whether [look] has photos or a font a code would leave out. */
-    fun hasFiles(look: Look): Boolean = look.photoAssets.isNotEmpty() || look.font != null
 
     /** A shared Look in [text] (a code), checked, or null. */
     fun decode(text: String?): Look? = LookCode.decode(text, settings.lookKinds)

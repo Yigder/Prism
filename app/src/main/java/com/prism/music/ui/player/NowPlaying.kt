@@ -329,9 +329,6 @@ internal fun Modifier.measuredBox(width: () -> Dp, height: () -> Dp): Modifier =
     layout(minOf(p.width, constraints.maxWidth), p.height) { p.placeRelative(0, 0) }
 }
 
-@Composable
-fun rememberPosition(fast: Boolean, hold: Boolean = false): Long = rememberPositionState(fast, hold).value
-
 /**
  * The playhead as state, refreshed four times a second ([fast]: about 16). Read it where it's drawn (a draw block,
  * `graphicsLayer`) and only that redraws as the song plays, rather than everything around it recomposing (1.7.4: the

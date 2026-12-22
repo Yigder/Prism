@@ -649,9 +649,6 @@ interface ReleaseDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(releases: List<ReleaseEntity>)
 
-    @Query("UPDATE releases SET releaseDate = :date WHERE id = :id")
-    suspend fun setDate(id: String, date: String)
-
     @Query("UPDATE releases SET notifiedAt = :at WHERE id IN (:ids)")
     suspend fun setNotified(ids: List<String>, at: Long)
 
@@ -661,9 +658,6 @@ interface ReleaseDao {
 
     @Query("SELECT * FROM releases WHERE baseline = 0 AND year >= :minYear ORDER BY COALESCE(releaseDate, '') DESC, firstSeenAt DESC")
     fun freshFlow(minYear: Int): Flow<List<ReleaseEntity>>
-
-    @Query("DELETE FROM releases WHERE artistId NOT IN (:keep)")
-    suspend fun forgetArtistsExcept(keep: List<String>)
 }
 
 @Dao

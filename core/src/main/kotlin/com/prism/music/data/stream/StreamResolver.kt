@@ -910,9 +910,6 @@ class StreamResolver(
     /** Songs whose account link was turned away: the anonymous ways come first for them ([invalidate]). */
     private val accountRefused = ConcurrentHashMap.newKeySet<String>()
 
-    /** Whether [videoId]'s account link was turned away this session ([invalidate]); playback falls back sooner then. */
-    fun accountWasRefused(videoId: String): Boolean = videoId in accountRefused
-
     /** Resolves a song ahead of time (e.g. the next one in the queue) so it starts straight away. */
     fun prefetch(videoId: String) {
         runCatching { formats(versionOf(videoId) ?: videoId) }

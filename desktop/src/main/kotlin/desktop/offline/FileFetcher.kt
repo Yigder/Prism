@@ -10,10 +10,8 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InterruptedIOException
-import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
-import java.nio.file.StandardOpenOption
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** A song's audio file out there: its link, length (-1 when not known), type and which of YouTube's formats it is. */
@@ -222,8 +220,5 @@ class FileFetcher(
             "mp3" -> "audio/mpeg"
             else -> null
         }
-
-        /** Flushes a finished file's bytes to the disk (FileChannel.force), so a rename after it never points at holes. */
-        internal fun syncFile(f: File) = FileChannel.open(f.toPath(), StandardOpenOption.WRITE).use { it.force(true) }
     }
 }

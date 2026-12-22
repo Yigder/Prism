@@ -110,7 +110,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.prism.music.ui.components.pane
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -1916,24 +1915,6 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawNote(color: Co
         canvas.restore()
     } else {
         drawParts(color)
-    }
-}
-
-/** "Lyrics from X  Change" — shown above the scrubber while lyrics are open. */
-@Composable
-fun LyricsStatusWithChange(state: LyricsState, onChange: () -> Unit) {
-    val status = when {
-        state.loading -> tr(R.string.looking_for_lyrics)
-        state.lyrics == null -> tr(R.string.no_lyrics_found)
-        else -> tr(R.string.lyrics_from, state.lyrics!!.source.label)
-    }
-    Row(Modifier.fillMaxWidth().offset(y = 6.dp).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(status, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-        Spacer(Modifier.width(8.dp))
-        Text(
-            tr(R.string.change), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.72f), textDecoration = TextDecoration.Underline,
-            modifier = Modifier.clickable(remember { MutableInteractionSource() }, indication = null, onClick = onChange),
-        )
     }
 }
 

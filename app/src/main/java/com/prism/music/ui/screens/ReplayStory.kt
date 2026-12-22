@@ -840,7 +840,6 @@ private fun Modifier.reveal(delayMs: Int): Modifier {
     return graphicsLayer { alpha = a.value.coerceIn(0f, 1f); translationY = (1f - a.value) * 90f }
 }
 
-private fun minutesOf(ms: Long) = ms / 60_000
 private fun fmt(n: Long) = "%,d".format(n)
 
 @Composable

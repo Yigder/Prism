@@ -20,7 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -128,19 +127,6 @@ private fun MixCover(mix: Mix, modifier: Modifier) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-    }
-}
-
-/** Home's mix sections: Made for you (when there are mixes), then New to you and Deep cuts when they're on Home. */
-@Composable
-fun ForYouSections(forYou: ForYouHome, onNavigate: (Route) -> Unit) {
-    val mixes by forYou.mixes.collectAsState()
-    val discovered by forYou.discovered.collectAsState()
-    val open: (Mix) -> Unit = { onNavigate(Route.Mix(it.id, it.title)) }
-    MixShelf(tr(R.string.made_for_you), mixes.orEmpty(), "home_made_for_you", open)
-    if (forYou.discoverOnHome) {
-        discovered[com.prism.music.data.foryou.Discover.NEW]?.let { MixShelf(tr(R.string.section_new_to_you), listOf(it), "home_new_to_you", open) }
-        discovered[com.prism.music.data.foryou.Discover.DEEP]?.let { MixShelf(tr(R.string.section_deep_cuts), listOf(it), "home_deep_cuts", open) }
     }
 }
 

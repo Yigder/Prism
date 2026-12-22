@@ -280,10 +280,6 @@ object PrismDesktopFonts {
     val outfit: FontFamily get() = AppFonts.family(FontChoice.PRISM)
 }
 
-/** Prism's type scale on Outfit, for the defaults (the phone's [com.prism.music.ui.theme.prismTypography]). */
-fun prismDesktopTypography(family: FontFamily = PrismDesktopFonts.outfit): Typography =
-    com.prism.music.ui.theme.prismTypography(family)
-
 val LocalPrismDesktopColors = staticCompositionLocalOf { desktopColorsOf(themeColors(AppSettings(), false, Color(AppSettings().accent), null), Color(AppSettings().accent)) }
 val LocalPrismDesktopShapes = staticCompositionLocalOf { PrismDesktopShapes() }
 val LocalPrismDesktopSpacing = staticCompositionLocalOf { PrismDesktopSpacing() }
