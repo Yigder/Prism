@@ -109,6 +109,9 @@ class SpotifyStore(private val auth: SharedPreferences, val prefs: SharedPrefere
         }.putLong(EXPIRES, t.expiresAt).putString(SCOPE, t.scope).putBoolean(REVOKED, false).commit()
     }
 
+    /** Own-key tokens are stored, whether or not they can still be unsealed. */
+    val keptTokens: Boolean get() = auth.contains(ACCESS)
+
     var userId: String?
         get() = auth.getString(USER_ID, null)
         set(v) { auth.edit().putString(USER_ID, v).apply() }
