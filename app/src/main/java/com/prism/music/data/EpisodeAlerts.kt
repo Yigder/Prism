@@ -144,15 +144,4 @@ class EpisodeAlerts(context: Context, private val schedule: (anyOn: Boolean) -> 
         write(id, show)
         return true
     }
-
-    /** A show saved on YouTube has been seen, so Settings has its row even with no show added by a feed. */
-    val followsYouTube: Boolean get() = prefs.getBoolean(YOUTUBE, false)
-
-    fun noteYouTubeShows() {
-        if (!followsYouTube) prefs.edit().putBoolean(YOUTUBE, true).apply()
-    }
-
-    private companion object {
-        const val YOUTUBE = "_youtube"
-    }
 }

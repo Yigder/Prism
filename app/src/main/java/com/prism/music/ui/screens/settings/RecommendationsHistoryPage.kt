@@ -84,10 +84,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val b = s.behavior
     val tune = b.radioTune
     val tuneAsItComes = d.behavior.radioTune
-    // 1.9.2: "New episode notifications" shows once there is a show to follow.
     val alerts by c.episodeAlerts.shows.collectAsState()
-    val rss by remember { com.prism.music.ui.screens.rssShowsFlow(c) }.collectAsState(null)
-    val follows = alerts.isNotEmpty() || !rss.isNullOrEmpty() || c.episodeAlerts.followsYouTube
     val storyType: (Boolean) -> String = { if (it) tr(R.string.replay_story_font_own) else tr(R.string.replay_story_font_poster) }
     val countAfter = b.playCountSeconds.takeIf { it in PlayCount.CHOICES } ?: PlayCount.DEFAULT_SEC
     val pausedUntil = b.historyPausedUntil.takeIf { HistoryPause.isPaused(it) } ?: 0L
@@ -159,8 +156,8 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
                 Toast.makeText(context, tr(R.string.suggestions_start_fresh), Toast.LENGTH_SHORT).show()
             }
         }
-        // 1.9.2: its own group (Made for you is full).
-        if (follows) group(tr(R.string.podcasts)) { RhEpisodeAlerts(alerts) }
+        // 1.9.2: its own group (Made for you is full), always there: with no show yet, its sheet says where to turn one on.
+        group(tr(R.string.podcasts)) { RhEpisodeAlerts(alerts) }
         // 1.9.1: what the mixes are made of, and making them now (Made for you holds its seven rows).
         group(tr(R.string.mixes_group)) {
             // 1.9.1 (#865, #577): more genre mixes, and longer mixes; they take from the next making.

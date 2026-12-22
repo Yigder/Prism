@@ -113,10 +113,6 @@ fun PodcastsScreen(bottomPadding: Dp) {
         }
     }
     val resume by c.episodes.inProgress.collectAsState()
-    // Settings offers "New episode notifications" once there is a show to follow.
-    androidx.compose.runtime.LaunchedEffect(load.state) {
-        if ((load.state as? Load.Ok<PodcastsHome>)?.value?.yourShows?.isNotEmpty() == true) c.episodeAlerts.noteYouTubeShows()
-    }
     val rssShows by remember { rssShowsFlow(c) }.collectAsState(null)
     var addingRss by remember { mutableStateOf(false) }
     val opml = rememberOpmlActions()
@@ -249,7 +245,6 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
 
     val page = (load.state as? Load.Ok<PodcastPage>)?.value
     if (page != null && !nextReady) { next = page.continuation; saved = page.savedToLibrary; nextReady = true }
-    androidx.compose.runtime.LaunchedEffect(saved) { if (saved == true) c.episodeAlerts.noteYouTubeShows() }
     val show = page?.let { PodcastItem(it.id, it.title, it.author?.name ?: "", it.thumbnail) }
     androidx.compose.runtime.LaunchedEffect(query, want, nextReady) {
         val pg = page

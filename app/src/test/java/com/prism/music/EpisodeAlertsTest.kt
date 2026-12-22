@@ -57,13 +57,6 @@ class EpisodeAlertsTest {
         assertEquals(BackupPart.HISTORY, Backup.prefsPart("episode_alerts"))
     }
 
-    @Test fun theYouTubeNoteIsNotAShow() {
-        val a = alerts()
-        a.noteYouTubeShows()
-        assertTrue(a.followsYouTube)
-        assertFalse(a.any())
-    }
-
     @Test fun theJobIsSixHourlyNeedsANetworkAndSparesALowBattery() {
         val spec = EpisodeAlertsWorker.request().workSpec
         assertEquals(6 * 60 * 60 * 1000L, spec.intervalDuration)

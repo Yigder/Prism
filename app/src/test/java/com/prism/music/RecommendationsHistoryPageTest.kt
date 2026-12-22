@@ -116,8 +116,8 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         show()
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings ("Bring your history" is a row of History: its group was named as its row).
-        assertEquals(listOf(gMade, gMixes, gRadios, gHistory, gReplay), groupTitles())
-        assertEquals(listOf(7, 3, 3, 3, 6), groupSizes())
+        assertEquals(listOf(gMade, t(R.string.podcasts), gMixes, gRadios, gHistory, gReplay), groupTitles())
+        assertEquals(listOf(7, 1, 3, 3, 3, 6), groupSizes())
         // 1.9.1 (#865, #577): both as Prism always made them.
         for (row in listOf(genreMixes, mixSongs)) assertEquals(SettingsTags.ROW_CHOICE, typeOf(row))
         assertEquals("3", valueOf(genreMixes))
@@ -166,7 +166,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertTrue(SettingsIndex.entries.none { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.title == t(R.string.a_song_and_its_video_as) })
     }
 
-    /** 1.9.2: "New episode notifications" is there once there is a show, names the ones on, and turns them all off. */
+    /** 1.9.2: "New episode notifications" names the shows that are on, and turns them all off. */
     @Test fun newEpisodeNotificationsListsTheShowsThatAreOn() {
         container.episodeAlerts.turnOn("show", "The Show", emptyList())
         try {
@@ -186,7 +186,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     @Test fun everyStoredSettingHasItsControl() {
         show(over = signedIn)
         val d = AppSettings()
-        assertEquals("signed in, History has its third setting", listOf(7, 3, 3, 4, 6), groupSizes())
+        assertEquals("signed in, History has its third setting", listOf(7, 1, 3, 3, 4, 6), groupSizes())
 
         // release_notifications
         tap(releases)
@@ -264,7 +264,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
 
         // Every row with a setting now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(7, 3, 3, 4, 6), groupSizes())
+        assertEquals(listOf(7, 1, 3, 3, 4, 6), groupSizes())
         assertEquals(18, changedRows())
 
         // Reset this page lists each of them and puts them all back (history is recorded again).
@@ -321,7 +321,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         show()
         addRoutes(Routes.BRING_HISTORY)
         compose.waitUntil(5_000) { hasRow(shapeMixes) }
-        assertEquals("with a history brought in, its switch shows", listOf(7, 3, 3, 4, 6), groupSizes())
+        assertEquals("with a history brought in, its switch shows", listOf(7, 1, 3, 3, 4, 6), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(shapeMixes))
         assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
 
@@ -367,8 +367,6 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gRadios), to(gRadios))
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gMade), to(gMade))
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gReplay), to(gReplay))
-        // 1.9.2: the Podcasts group is there only once there is a show to follow.
-        container.episodeAlerts.turnOn("show", "The Show", emptyList())
         show(over = signedIn)
         val drawn = groupTitles().toSet()
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.group.isNotBlank() }
