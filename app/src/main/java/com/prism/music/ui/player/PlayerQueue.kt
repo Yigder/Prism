@@ -82,7 +82,6 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     val played = remember(queue, playedIdx) { playedIdx.takeLast(MAX_PLAYED).mapNotNull { queue.getOrNull(it) } }
     val nowItem = if (played.isEmpty()) 0 else played.size + 1
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = nowItem)
-    LaunchedEffect(index) { if (listState.firstVisibleItemIndex != nowItem) listState.animateScrollToItem(nowItem) }
 
     val now = queue.getOrNull(index)
     val autoplayFrom = if (autoplayStart > 0) autoplayStart else queue.size
@@ -293,9 +292,22 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
         // A dropped song shows where it was dropped until the queue comes back with it moved (or a moment has passed).
         LaunchedEffect(queue, upNext, userQueued) { if (dragging.value?.settled == true) dragging.value = null }
         LaunchedEffect(dragging.value) { if (dragging.value?.settled == true) { kotlinx.coroutines.delay(1_000); dragging.value = null } }
+        val holding = remember { mutableStateOf(false) }
+        // A new song takes the list to Now Playing only if it was there: asked before the list is laid out anew, so it
+        // is what was on screen. Never while the listener scrolls, carries a song or is picking songs.
+        val atNow = remember(index) {
+            androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation {
+                listState.layoutInfo.visibleItemsInfo.let { seen -> seen.isEmpty() || seen.any { (it.key as? String)?.startsWith("now-") == true } }
+            }
+        }
+        LaunchedEffect(index) {
+            if (atNow && selected == null && !holding.value && !listState.isScrollInProgress && listState.firstVisibleItemIndex != nowItem) {
+                listState.animateScrollToItem(nowItem)
+            }
+        }
         LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().nestedScroll(controlsOnScroll), contentPadding = PaddingValues(bottom = 24.dp)) {
             if (!headings) item(key = "h-gap") { Spacer(Modifier.height(8.dp)) }
-            val rows = SectionRows(selected, toggle, startSelecting, { menuFor = it }, locked, onDragStart = onHidePlayer, settings.view.queueLengths, settings.view.queueTidy, dragging, listState)
+            val rows = SectionRows(selected, toggle, startSelecting, { menuFor = it }, locked, onDragStart = onHidePlayer, settings.view.queueLengths, settings.view.queueTidy, dragging, listState, holding)
             if (played.isNotEmpty()) {
                 if (headings) item(key = "h-played") { Heading(tr(R.string.played), Modifier.padding(top = 12.dp, bottom = 6.dp)) }
                 // #294, #331: "Move songs you've played": handles here too, moving only among themselves.
@@ -365,6 +377,8 @@ private class SectionRows(
     val drag: androidx.compose.runtime.MutableState<com.prism.music.playback.QueueDrag?>,
     /** I116 (1.8.9): the queue's list, scrolled while a row is held at its top or bottom. */
     val list: androidx.compose.foundation.lazy.LazyListState,
+    /** A finger has a row by its handle. */
+    val holding: androidx.compose.runtime.MutableState<Boolean>,
 )
 
 /** The "Next from" heading's place among the rows being dragged (I113). */
@@ -511,13 +525,13 @@ private fun LazyListScope.queueSection(
                             drag += dy
                             // The player's controls go once it is a drag and not a tap (R11); until then a tap, a long
                             // press or a sideways swipe on the row still reaches the row.
-                            if (!started && travelled >= dragStartPx) { started = true; held = true; rows.onDragStart() }
+                            if (!started && travelled >= dragStartPx) { started = true; held = true; rows.holding.value = true; rows.onDragStart() }
                             if (started) change.consume()
                             cross()
                         }
                     } finally {
                         // Also when the gesture is cancelled (the queue locked, picking songs): nothing stays lifted.
-                        held = false; drag = 0f; commit()
+                        held = false; rows.holding.value = false; drag = 0f; commit()
                     }
                 }
             },
