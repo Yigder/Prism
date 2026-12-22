@@ -48,6 +48,16 @@ class ArtistPrefs(context: Context) {
         prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply().also { com.prism.music.sync.SyncSignal.changed() }
     }
 
+    /** Stars [artists] in one go, the last one first (as when they're starred one by one). */
+    fun star(artists: List<FavoriteArtist>) {
+        if (artists.isEmpty()) return
+        val now = System.currentTimeMillis()
+        val ids = artists.mapTo(HashSet()) { it.id }
+        val next = artists.asReversed().distinctBy { it.id }.map { it.copy(at = now) } + favorites.value.filterNot { it.id in ids }
+        favorites.value = next
+        prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply().also { com.prism.music.sync.SyncSignal.changed() }
+    }
+
     /** Takes [ids] off the starred list in one go. */
     fun unstar(ids: Set<String>) {
         if (ids.isEmpty()) return

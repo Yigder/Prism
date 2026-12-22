@@ -565,10 +565,11 @@ class LibraryRepository(private val c: AppContainer) {
         saveSpeedDialPinned(now)
     }
 
-    /** A playlist was deleted: its tile goes too (not "removed": there's nothing left to keep away). */
+    /** A playlist was deleted: its tile and its place in a folder go too (not "removed": there's nothing left to keep away). */
     fun playlistDeleted(id: String) {
         val key = id.removePrefix("VL")
         speedDialPinned.value.filter { it.kind == "playlist" && it.id.removePrefix("VL") == key }.forEach { unpinFromSpeedDial(it.id) }
+        c.prismLibrary.leaveFolder(id)
     }
 
     /** Every "Remove from Speed dial": unpinned, and away for good, also where it was among the most played (#521), until it's pinned. */

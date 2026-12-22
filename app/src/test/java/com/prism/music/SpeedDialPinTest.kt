@@ -119,7 +119,9 @@ class SpeedDialPinTest {
         // Deleted: unpinned, and nothing is kept away for good.
         c.prismLibrary.delete(mineId)
         assertEquals(listOf("VLPL1", "VLPL2"), c.library.speedDialPinned.value.map { it.id })
-        c.library.playlistDeleted("PL1")
+        c.prismLibrary.createFolder("Weekend", "PL1")
+        c.library.playlistDeleted("VLPL1")
+        assertTrue("out of its folder too", c.prismLibrary.folders.value.single().playlists.isEmpty())
         assertEquals(listOf("VLPL2"), LibraryRepository(c).speedDialPinned.value.map { it.id })
         assertTrue(c.library.speedDialRemoved.value.isEmpty())
     }

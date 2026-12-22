@@ -293,8 +293,10 @@ internal fun AccountCard() {
                 c.scope.launch {
                     val r = runCatching { c.account.bringOver() }.getOrNull()
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        signOut()
-                        android.widget.Toast.makeText(context, if (r != null) tr(R.string.signed_out_playlists_and_albums_kept, trp(R.plurals.n_playlists, r.playlists), trp(R.plurals.n_albums, r.albums)) else tr(R.string.signed_out), android.widget.Toast.LENGTH_LONG).show()
+                        val kept = r != null && r.failed == 0
+                        // Not all of it could be read: signing out would lose the rest, so it says so and asks again.
+                        if (kept) signOut() else confirmSignOut = c.settings.current.isLoggedIn
+                        android.widget.Toast.makeText(context, if (r != null && kept) tr(R.string.signed_out_playlists_and_albums_kept, trp(R.plurals.n_playlists, r.playlists), trp(R.plurals.n_albums, r.albums)) else broughtText(r), android.widget.Toast.LENGTH_LONG).show()
                     }
                 }
             }) { Text(tr(R.string.keep_a_copy)) }
