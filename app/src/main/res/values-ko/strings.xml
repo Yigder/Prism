@@ -257,6 +257,8 @@
     <string name="single">싱글</string>
     <string name="podcast">팟캐스트</string>
     <string name="song_credits">곡 크레딧</string>
+    <string name="chapters">챕터</string>
+    <string name="chapter_named">챕터: %s</string>
     <string name="couldn_t_load_the_credits_check">크레딧을 불러올 수 없어요. 연결을 확인하고 다시 시도하세요.</string>
     <string name="music_videos_don_t_come_with">뮤직비디오에는 크레딧이 없어요. 보통 곡 버전에는 있어요.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music에 이 곡의 크레딧이 없어요.</string>

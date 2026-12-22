@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Credits ng kanta</string>
+    <string name="chapters">Mga kabanata</string>
+    <string name="chapter_named">Kabanata: %s</string>
     <string name="couldn_t_load_the_credits_check">Hindi ma-load ang credits. Tingnan ang koneksyon mo at subukan ulit.</string>
     <string name="music_videos_don_t_come_with">Walang credits ang mga music video. Kadalasan, mayroon nito ang sariling bersyon ng kanta.</string>
     <string name="youtube_music_has_no_credits_for">Walang credits ang YouTube Music para dito.</string>

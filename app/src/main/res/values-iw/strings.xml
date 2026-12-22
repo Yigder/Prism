@@ -257,6 +257,8 @@
     <string name="single">סינגל</string>
     <string name="podcast">פודקאסט</string>
     <string name="song_credits">קרדיטים לשיר</string>
+    <string name="chapters">פרקים</string>
+    <string name="chapter_named">פרק: %s</string>
     <string name="couldn_t_load_the_credits_check">לא ניתן לטעון את הקרדיטים. בדוק את החיבור ונסה שוב.</string>
     <string name="music_videos_don_t_come_with">לקליפים אין קרדיטים. לגרסת השיר עצמה בדרך כלל יש.</string>
     <string name="youtube_music_has_no_credits_for">אין ב-YouTube Music קרדיטים לזה.</string>

@@ -257,6 +257,8 @@
     <string name="single">Singolo</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Riconoscimenti del brano</string>
+    <string name="chapters">Capitoli</string>
+    <string name="chapter_named">Capitolo: %s</string>
     <string name="couldn_t_load_the_credits_check">Impossibile caricare i riconoscimenti. Controlla la connessione e riprova.</string>
     <string name="music_videos_don_t_come_with">I video musicali non hanno riconoscimenti. Di solito la versione audio del brano li ha.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music non ha riconoscimenti per questo brano.</string>

@@ -257,6 +257,8 @@
     <string name="single">ซิงเกิล</string>
     <string name="podcast">พอดแคสต์</string>
     <string name="song_credits">เครดิตเพลง</string>
+    <string name="chapters">ตอน</string>
+    <string name="chapter_named">ตอน: %s</string>
     <string name="couldn_t_load_the_credits_check">โหลดเครดิตไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="music_videos_don_t_come_with">มิวสิกวิดีโอไม่มีเครดิต แต่เวอร์ชันเพลงมักจะมี</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music ไม่มีเครดิตของเพลงนี้</string>

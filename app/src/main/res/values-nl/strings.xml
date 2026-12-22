@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Credits van het nummer</string>
+    <string name="chapters">Hoofdstukken</string>
+    <string name="chapter_named">Hoofdstuk: %s</string>
     <string name="couldn_t_load_the_credits_check">Kan de credits niet laden. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="music_videos_don_t_come_with">Muziekvideo\'s hebben geen credits. De versie van het nummer zelf heeft ze meestal wel.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music heeft geen credits voor deze.</string>

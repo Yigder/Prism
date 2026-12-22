@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Kredit lagu</string>
+    <string name="chapters">Bab</string>
+    <string name="chapter_named">Bab: %s</string>
     <string name="couldn_t_load_the_credits_check">Tidak dapat memuatkan kredit. Semak sambungan anda dan cuba lagi.</string>
     <string name="music_videos_don_t_come_with">Video muzik tidak disertakan dengan kredit. Versi lagu itu sendiri biasanya ada.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music tiada kredit untuk lagu ini.</string>

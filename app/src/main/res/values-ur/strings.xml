@@ -257,6 +257,8 @@
     <string name="single">سنگل</string>
     <string name="podcast">پوڈکاسٹ</string>
     <string name="song_credits">گانے کے کریڈٹس</string>
+    <string name="chapters">ابواب</string>
+    <string name="chapter_named">باب: %s</string>
     <string name="couldn_t_load_the_credits_check">کریڈٹس لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔</string>
     <string name="music_videos_don_t_come_with">میوزک ویڈیوز کے ساتھ کریڈٹس نہیں آتے۔ عموماً گانے کے اپنے ورژن میں ہوتے ہیں۔</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music کے پاس اس کے کریڈٹس نہیں ہیں۔</string>

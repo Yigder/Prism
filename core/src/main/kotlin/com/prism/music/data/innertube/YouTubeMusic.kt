@@ -1659,6 +1659,18 @@ class YouTubeMusic(
         return (web.getOrNull() ?: SongFacts()).orElse(music.getOrNull() ?: SongFacts())
     }
 
+    /** #168: a video's description, asked without the account, for its chapters; null when the answer has none. */
+    suspend fun description(videoId: String): String? {
+        val body = buildJsonObject {
+            put("videoId", videoId)
+            put("racyCheckOk", true)
+            put("contentCheckOk", true)
+        }
+        val details = api.webPost("player", body).obj("videoDetails")
+        if (details.str("videoId") != videoId) return null
+        return details.str("shortDescription")
+    }
+
     /** Only the artists the account subscribes to (follows) on YouTube Music. */
     suspend fun librarySubscriptions(): List<com.prism.music.data.model.ArtistItem> =
         libraryItems("FEmusic_library_corpus_artists").filterIsInstance<com.prism.music.data.model.ArtistItem>().distinctBy { it.id }

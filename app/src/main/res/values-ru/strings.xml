@@ -257,6 +257,8 @@
     <string name="single">Сингл</string>
     <string name="podcast">Подкаст</string>
     <string name="song_credits">Авторы песни</string>
+    <string name="chapters">Главы</string>
+    <string name="chapter_named">Глава: %s</string>
     <string name="couldn_t_load_the_credits_check">Не удалось загрузить сведения об авторах. Проверь подключение и попробуй ещё раз.</string>
     <string name="music_videos_don_t_come_with">У клипов нет сведений об авторах. Обычно они есть у самой песни.</string>
     <string name="youtube_music_has_no_credits_for">В YouTube Music нет сведений об авторах для этого трека.</string>

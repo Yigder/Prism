@@ -257,6 +257,8 @@
     <string name="single">Singel</string>
     <string name="podcast">Podd</string>
     <string name="song_credits">Medverkande</string>
+    <string name="chapters">Kapitel</string>
+    <string name="chapter_named">Kapitel: %s</string>
     <string name="couldn_t_load_the_credits_check">Det gick inte att läsa in medverkande. Kontrollera anslutningen och försök igen.</string>
     <string name="music_videos_don_t_come_with">Musikvideor har inga uppgifter om medverkande. Låtens egen version brukar ha det.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music har inga uppgifter om medverkande för den här.</string>

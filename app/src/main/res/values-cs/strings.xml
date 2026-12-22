@@ -257,6 +257,8 @@
     <string name="single">Singl</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Autoři skladby</string>
+    <string name="chapters">Kapitoly</string>
+    <string name="chapter_named">Kapitola: %s</string>
     <string name="couldn_t_load_the_credits_check">Autory se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.</string>
     <string name="music_videos_don_t_come_with">Hudební videa nemají uvedené autory. Vlastní verze skladby je obvykle má.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music u této skladby autory nemá.</string>

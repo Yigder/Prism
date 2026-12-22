@@ -263,6 +263,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Song credits</string>
+    <string name="chapters">Chapters</string>
+    <string name="chapter_named">Chapter: %s</string>
     <string name="song_details">Song details</string>
     <string name="song_details_plays">Plays on YouTube Music</string>
     <string name="song_details_views">Views on YouTube</string>

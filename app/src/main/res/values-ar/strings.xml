@@ -257,6 +257,8 @@
     <string name="single">أغنية منفردة</string>
     <string name="podcast">بودكاست</string>
     <string name="song_credits">شارة الأغنية</string>
+    <string name="chapters">الفصول</string>
+    <string name="chapter_named">الفصل: %s</string>
     <string name="couldn_t_load_the_credits_check">تعذّر تحميل الشارة. تحقق من اتصالك وأعد المحاولة.</string>
     <string name="music_videos_don_t_come_with">لا تأتي الفيديوهات الموسيقية بشارة. عادةً ما تتضمنها نسخة الأغنية نفسها.</string>
     <string name="youtube_music_has_no_credits_for">لا تتوفر لدى YouTube Music شارة لهذه.</string>

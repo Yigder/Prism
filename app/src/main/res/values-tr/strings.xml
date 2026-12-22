@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Şarkı künyesi</string>
+    <string name="chapters">Bölümler</string>
+    <string name="chapter_named">Bölüm: %s</string>
     <string name="couldn_t_load_the_credits_check">Künye yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="music_videos_don_t_come_with">Müzik videolarının künyesi olmaz. Şarkının kendi sürümünde genellikle bulunur.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music\'te bunun için künye yok.</string>

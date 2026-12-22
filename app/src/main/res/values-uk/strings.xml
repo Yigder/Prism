@@ -257,6 +257,8 @@
     <string name="single">Сингл</string>
     <string name="podcast">Подкаст</string>
     <string name="song_credits">Автори пісні</string>
+    <string name="chapters">Розділи</string>
+    <string name="chapter_named">Розділ: %s</string>
     <string name="couldn_t_load_the_credits_check">Не вдалося завантажити авторів. Перевір з\'єднання і спробуй ще раз.</string>
     <string name="music_videos_don_t_come_with">У музичних відео немає даних про авторів. Зазвичай вони є в самій пісні.</string>
     <string name="youtube_music_has_no_credits_for">У YouTube Music немає даних про авторів для цього.</string>
