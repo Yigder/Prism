@@ -86,7 +86,16 @@ internal fun sungParts(layout: Layout, sung: Float): List<RectF> {
         }
         from = to
     }
-    if (sung > at) letters(at, at + 1)?.let {
+    // A row's last letter ends at the row's edge: asked for by itself, its box would be the whole row. (A row mostly ends
+    // with the space it wraps at, which has no width there.)
+    val last = at + 1 == layout.getLineEnd(row) && at + 1 < layout.text.length
+    val letter = when {
+        sung <= at -> null
+        !last -> letters(at, at + 1)
+        layout.isRtlCharAt(at) -> RectF(layout.getLineLeft(row), top, layout.getPrimaryHorizontal(at), bottom)
+        else -> RectF(layout.getPrimaryHorizontal(at), top, layout.getLineRight(row), bottom)
+    }
+    if (letter != null && letter.width() > 0f) letter.let {
         val part = it.width() * (sung - at)
         if (layout.isRtlCharAt(at)) it.left = it.right - part else it.right = it.left + part
         parts += it

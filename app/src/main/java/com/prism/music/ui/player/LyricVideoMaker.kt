@@ -2,7 +2,7 @@ package com.prism.music.ui.player
 
 import android.graphics.Bitmap
 import android.os.Process
-import com.prism.music.core.CoreLog
+import com.prism.music.playback.AudioDiagnostics
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -57,7 +57,7 @@ internal object LyricVideoMaker {
                         throw e
                     } catch (e: Throwable) {
                         // No encoder that fits, a refused setting, a full disk, no memory: a message, never a crash.
-                        CoreLog.diag("lyrics", "video not made: $e${e.cause?.let { " ($it)" }.orEmpty()}")
+                        runCatching { AudioDiagnostics.log("lyrics", "video not made: $e, ${e.cause}") }
                         false
                     } finally {
                         part.delete()

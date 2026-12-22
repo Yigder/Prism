@@ -102,6 +102,13 @@ class LyricCardFramesTest {
         val grown = (0..long.length * 4).map { i -> i / 4f to sungParts(layout, i / 4f).sumOf { (minOf(it.right, layout.width.toFloat()) - maxOf(it.left, 0f)) * it.height().toDouble() } }
         val back = grown.zipWithNext().filter { (a, b) -> b.second < a.second - layout.getLineBottom(0) / 2 }
         assertTrue("never less: $back", back.isEmpty())
+        // Rows that end without a space, in the middle of the words: the last letter fills from its own side.
+        val han = LyricShare.fit(ctx, listOf("\u7D19".repeat(40)), 700, 900, 72f).layouts.single()
+        val end = han.getLineEnd(0)
+        assertTrue(han.lineCount > 1)
+        val lastLetter = sungParts(han, end - 0.5f).last()
+        assertEquals(han.getPrimaryHorizontal(end - 1), lastLetter.left, 0.5f)
+        assertTrue("$lastLetter", lastLetter.width() > 1f && lastLetter.right < han.getLineRight(0) - 1f)
         // English inside a Hebrew line fills left to right, the Hebrew around it right to left.
         val mixed = LyricShare.fit(ctx, listOf("\u05E9\u05DC\u05D5\u05DD hello \u05E2\u05D5\u05DC\u05DD"), 900, 400, 60f).layouts.single()
         val hebrew = sungParts(mixed, 2f).single()

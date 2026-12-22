@@ -40,7 +40,7 @@ internal class CodecLyricVideoEncoder : LyricVideoEncoder {
                 releaseCodec()
             }
         }
-        if (codec == null) throw IllegalStateException("no encoder for $width x $height", why)
+        if (codec == null) throw IllegalStateException("no-encoder-${width}x$height", why)
         muxer = MediaMuxer(file.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
     }
 
@@ -89,19 +89,19 @@ internal class CodecLyricVideoEncoder : LyricVideoEncoder {
             val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
             if (i == MediaCodec.INFO_TRY_AGAIN_LATER) {
                 if (!end) return
-                check(SystemClock.elapsedRealtime() - heard < STUCK_MS) { "the encoder stopped answering" }
+                check(SystemClock.elapsedRealtime() - heard < STUCK_MS) { "encoder-stuck" }
                 continue
             }
             heard = SystemClock.elapsedRealtime()
             if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                check(track < 0) { "the encoder changed its format halfway" }
+                check(track < 0) { "format-changed-halfway" }
                 track = muxer.addTrack(codec.outputFormat)
                 muxer.start()
             } else if (i >= 0) {
                 val data = codec.getOutputBuffer(i)
                 // The codec's own setup is already in the format the track was made from.
                 if (data != null && info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
-                    check(track >= 0) { "a picture before the format" }
+                    check(track >= 0) { "picture-before-format" }
                     data.position(info.offset)
                     data.limit(info.offset + info.size)
                     info.presentationTimeUs = maxOf(info.presentationTimeUs, lastUs + 1)
@@ -215,7 +215,7 @@ private class Glass(private val width: Int, private val height: Int) {
         GLES20.glLinkProgram(program)
         val linked = IntArray(1)
         GLES20.glGetProgramiv(program, GLES20.GL_LINK_STATUS, linked, 0)
-        check(linked[0] == GLES20.GL_TRUE) { "the drawing program: ${GLES20.glGetProgramInfoLog(program)}" }
+        check(linked[0] == GLES20.GL_TRUE) { "draw-program:${GLES20.glGetProgramInfoLog(program)}" }
         GLES20.glUseProgram(program)
         // x, y on the Surface (up is +1), then x, y in the picture (its first row is its top).
         val corners = floatArrayOf(-1f, -1f, 0f, 1f, 1f, -1f, 1f, 1f, -1f, 1f, 0f, 0f, 1f, 1f, 1f, 0f)
@@ -246,7 +246,7 @@ private class Glass(private val width: Int, private val height: Int) {
         sized = true
         GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         val error = GLES20.glGetError()
-        check(error == GLES20.GL_NO_ERROR) { "drawing a picture: $error" }
+        check(error == GLES20.GL_NO_ERROR) { "draw-picture:$error" }
         EGLExt.eglPresentationTimeANDROID(display, window, timeNs)
         if (!EGL14.eglSwapBuffers(display, window)) fail("eglSwapBuffers")
     }
