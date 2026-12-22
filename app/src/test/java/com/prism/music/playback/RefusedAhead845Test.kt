@@ -260,6 +260,22 @@ class RefusedAhead845Test {
         assertEquals("asked YouTube for: $players", emptyList<String>(), players.toList())
     }
 
+    /** A download looked up at another quality dropped the start saved ahead, even of the song then playing from it. */
+    @Test(timeout = 60_000) fun aDownloadAtAnotherQualityLeavesWhatWasSavedAhead() {
+        lowOnMobileData()
+        c.settings.setDownloadQuality(com.prism.music.data.prefs.DownloadQuality.LOW)
+        pass(10_000) { c.settings.current.behavior.downloadQuality == com.prism.music.data.prefs.DownloadQuality.LOW }
+        metered(false)
+        val id = "r845saved"
+        c.warmUp(id, whole = true)
+        assertEquals(WAV.size.toLong(), c.playerCache.getCachedBytes(id, 0, WAV.size.toLong()))
+        val download = c.downloadDataSourceFactory().createDataSource()
+        download.open(DataSpec.Builder().setUri("prism://audio/$id").setKey(id).build())
+        download.close()
+        assertTrue("the download is the other file: ${asksFor(id)}", "itag=249" in asksFor(id).last())
+        assertEquals("what was saved is still there", WAV.size.toLong(), c.playerCache.getCachedBytes(id, 0, WAV.size.toLong()))
+    }
+
     companion object {
         /** A refused link's tries: its ways in the resolver's order, and no more. */
         private const val RETRIES_AT_MOST = RefusedLinks.MAX
