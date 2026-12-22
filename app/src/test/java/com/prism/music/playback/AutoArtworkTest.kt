@@ -68,10 +68,8 @@ class AutoArtworkTest {
             "ic_auto_playlist" to R.drawable.ic_auto_playlist,
             "ic_auto_shuffle" to R.drawable.ic_auto_shuffle,
             "ic_auto_dj" to R.drawable.ic_auto_dj,
-            // I262 / I271: the root's four folders and Library's Local files.
-            "ic_auto_home" to R.drawable.ic_auto_home,
+            // I262 / I271: Made for you, Library and Library's Local files.
             "ic_auto_foryou" to R.drawable.ic_auto_foryou,
-            "ic_auto_recent" to R.drawable.ic_auto_recent,
             "ic_auto_library" to R.drawable.ic_auto_library,
             "ic_auto_local" to R.drawable.ic_auto_local,
         )
@@ -89,5 +87,25 @@ class AutoArtworkTest {
             val channels = listOf<(Int) -> Int>({ Color.red(it) }, { Color.green(it) }, { Color.blue(it) })
             assertTrue("$name corner", channels.all { f -> kotlin.math.abs(f(corner) - f(edge)) < 24 })
         }
+    }
+
+    /** #900: the car colors a tab icon by its see-through parts; the filled tiles came out as four white squares. */
+    @Test
+    fun theRootsTabsAreWhiteLinesOnNothing() {
+        val provider = org.robolectric.Robolectric.buildContentProvider(ArtworkProvider::class.java).create().get()
+        val dir = File("build/auto-tiles").apply { mkdirs() }
+        for (name in listOf("home", "foryou", "recent", "library").map { "ic_auto_tab_$it" }) {
+            val uri = ArtworkProvider.contentUri(ArtworkProvider.RES + name)
+            assertEquals("$name type", "image/png", provider.getType(uri))
+            val bytes = java.io.FileInputStream(provider.openFile(uri, "r")!!.fileDescriptor).use { it.readBytes() }
+            File(dir, "$name.png").writeBytes(bytes)
+            val b = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            val pixels = IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }
+            for ((x, y) in listOf(0 to 0, b.width - 1 to 0, 0 to b.height - 1, b.width - 1 to b.height - 1)) assertEquals("$name corner", 0, Color.alpha(b.getPixel(x, y)))
+            val drawn = pixels.filter { Color.alpha(it) > 200 }
+            assertTrue("$name is drawn as lines: ${drawn.size} of ${pixels.size}", drawn.size > pixels.size / 50 && drawn.size < pixels.size / 3)
+            assertTrue("$name is white", drawn.all { Color.red(it) > 240 && Color.green(it) > 240 && Color.blue(it) > 240 })
+        }
+        assertEquals("a tile stays a JPEG", "image/jpeg", provider.getType(ArtworkProvider.contentUri(ArtworkProvider.RES + "ic_auto_library")))
     }
 }

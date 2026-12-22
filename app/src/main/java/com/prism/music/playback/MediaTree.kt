@@ -239,13 +239,13 @@ class MediaTree(private val c: AppContainer) {
         return runCatching { c.ytm.playlistAll(id, 200).songs }.getOrDefault(emptyList())
     }
 
-    /** The root's folders for [chosen] ([rootFolderIds]): each with its own tile picture, in the listener's order. */
+    /** The root's folders for [chosen] ([rootFolderIds]): each with its own tab icon, in the listener's order. */
     private fun rootFolders(chosen: String): List<MediaItem> = rootFolderIds(chosen).map { id ->
         when (id) {
-            HOME -> folder(HOME, tr(R.string.home), extras = styled(browsableGrid = true, playableGrid = true), fallback = "ic_auto_home")
-            MADE_FOR_YOU -> folder(MADE_FOR_YOU, tr(R.string.made_for_you), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_foryou")
-            RECENT -> folder(RECENT, tr(R.string.recents), type = MediaMetadata.MEDIA_TYPE_PLAYLIST, fallback = "ic_auto_recent")
-            else -> folder(LIBRARY, tr(R.string.library), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_library")
+            HOME -> folder(HOME, tr(R.string.home), extras = styled(browsableGrid = true, playableGrid = true), fallback = "ic_auto_tab_home")
+            MADE_FOR_YOU -> folder(MADE_FOR_YOU, tr(R.string.made_for_you), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_tab_foryou")
+            RECENT -> folder(RECENT, tr(R.string.recents), type = MediaMetadata.MEDIA_TYPE_PLAYLIST, fallback = "ic_auto_tab_recent")
+            else -> folder(LIBRARY, tr(R.string.library), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_tab_library")
         }
     }
 
@@ -565,9 +565,7 @@ class ArtworkProvider : ContentProvider() {
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
         val ctx = context ?: return null
-        val url = runCatching {
-            String(Base64.decode(uri.lastPathSegment ?: return null, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING))
-        }.getOrNull() ?: return null
+        val url = target(uri) ?: return null
         return runCatching { picture(ctx, url) }.getOrNull()
             ?: uri.getQueryParameter(OR)?.let { runCatching { tile(ctx, it) }.getOrNull() }
     }
@@ -608,12 +606,15 @@ class ArtworkProvider : ContentProvider() {
         }
     }
 
-    /** One of Prism's own `ic_auto_` tiles, drawn once per version of the app. */
+    /**
+     * One of Prism's own `ic_auto_` pictures, drawn once per version of the app: a tile as a JPEG, a tab's icon
+     * (`ic_auto_tab_`) as a PNG. The car colors a tab icon by its see-through parts: a tile there was a white square (#900).
+     */
     private fun tile(ctx: android.content.Context, name: String): ParcelFileDescriptor? {
         if (!name.matches(Regex("ic_auto_[a-z_]+"))) return null
         @Suppress("DiscouragedApi")
         val id = ctx.resources.getIdentifier(name, "drawable", ctx.packageName).takeIf { it != 0 } ?: return null
-        return cached(ctx, "$RES$name@${BuildConfig.VERSION_CODE}") {
+        return cached(ctx, "$RES$name@${BuildConfig.VERSION_CODE}", seeThrough = name.startsWith(TAB)) {
             val d = androidx.core.content.ContextCompat.getDrawable(ctx, id) ?: return@cached null
             val bitmap = android.graphics.Bitmap.createBitmap(TILE_PX, TILE_PX, android.graphics.Bitmap.Config.ARGB_8888)
             d.setBounds(0, 0, TILE_PX, TILE_PX)
@@ -623,17 +624,18 @@ class ArtworkProvider : ContentProvider() {
     }
 
     /**
-     * The picture for [key] from the cache, else made by [make] and kept as a JPEG. Every picture goes to the car as
-     * a JPEG, as [getType] says: YouTube's own mixes and "Liked Music" come as PNGs, and those were left blank.
+     * The picture for [key] from the cache, else made by [make] and kept as a JPEG. Every cover and tile goes to the car
+     * as a JPEG, as [getType] says: YouTube's own mixes and "Liked Music" come as PNGs, and those were left blank.
+     * [seeThrough]: a PNG kept as it is.
      */
-    private fun cached(ctx: android.content.Context, key: String, make: () -> ByteArray?): ParcelFileDescriptor? {
+    private fun cached(ctx: android.content.Context, key: String, seeThrough: Boolean = false, make: () -> ByteArray?): ParcelFileDescriptor? {
         val name = MessageDigest.getInstance("SHA-1").digest(key.toByteArray()).joinToString("") { "%02x".format(it) }
         val dir = File(ctx.cacheDir, "auto_art2").apply { mkdirs() }
-        val file = File(dir, "$name.jpg")
+        val file = File(dir, if (seeThrough) "$name.png" else "$name.jpg")
         if (!file.exists()) {
-            val jpeg = make()?.let(::asJpeg) ?: return null
+            val bytes = make()?.let { if (seeThrough) it else asJpeg(it) } ?: return null
             val tmp = File(dir, "$name.${Thread.currentThread().id}.tmp")
-            tmp.writeBytes(jpeg)
+            tmp.writeBytes(bytes)
             if (!tmp.renameTo(file)) { tmp.delete(); if (!file.exists()) return null }
         }
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
@@ -642,6 +644,8 @@ class ArtworkProvider : ContentProvider() {
     companion object {
         /** In place of an address: one of Prism's own `ic_auto_` tiles ([MediaTree]'s Downloads, Shuffle play…). */
         const val RES = "res:"
+        /** Those of them that are a tab's icon: white lines on nothing. */
+        const val TAB = "ic_auto_tab_"
         /** The query parameter naming the tile shown when the picture can't be had. */
         const val OR = "or"
         const val LOCAL_ALBUM_ART = "content://media/external/audio/albumart/"
@@ -654,7 +658,11 @@ class ArtworkProvider : ContentProvider() {
         }
     }
 
-    override fun getType(uri: Uri) = "image/jpeg"
+    private fun target(uri: Uri): String? = runCatching {
+        String(Base64.decode(uri.lastPathSegment, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING))
+    }.getOrNull()
+
+    override fun getType(uri: Uri) = if (target(uri)?.startsWith(RES + TAB) == true) "image/png" else "image/jpeg"
     override fun query(uri: Uri, p: Array<out String>?, s: String?, a: Array<out String>?, o: String?): Cursor? = null
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
     override fun delete(uri: Uri, s: String?, a: Array<out String>?) = 0

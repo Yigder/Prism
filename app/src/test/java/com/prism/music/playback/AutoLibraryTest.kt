@@ -115,7 +115,7 @@ class AutoLibraryTest {
         val tiles = tree.children(MediaTree.ROOT).map { item ->
             String(android.util.Base64.decode(item.mediaMetadata.artworkUri!!.lastPathSegment!!, android.util.Base64.URL_SAFE))
         }
-        assertEquals(listOf("res:ic_auto_home", "res:ic_auto_foryou", "res:ic_auto_recent", "res:ic_auto_library"), tiles)
+        assertEquals(listOf("res:ic_auto_tab_home", "res:ic_auto_tab_foryou", "res:ic_auto_tab_recent", "res:ic_auto_tab_library"), tiles)
 
         // With Recent hidden: three folders.
         c.settings.setCarFolders("home,foryou,library")
