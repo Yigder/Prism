@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
+- **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
@@ -16,7 +17,6 @@ What changed in each release. Older releases are described on the [Releases page
 ### Fixed
 
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
-- **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
 
 ## 1.9.1
 
