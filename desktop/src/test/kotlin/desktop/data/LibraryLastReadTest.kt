@@ -89,12 +89,19 @@ class LibraryLastReadTest {
         assertFalse(other.whole)
     }
 
+    @Test fun aFirstReadCutShortShowsThePartThatCame() = runBlocking {
+        val kept = OfflineLibrary(android.content.Context(tmp.root))
+        val offline = OfflineMusicSource(source, kept, { emptyList() }, { true }, { emptyList() })
+        fails = "albums2"
+        assertEquals(listOf("MPREb_1"), offline.library().albumIds())
+    }
+
     @Test fun aLibraryThatIsntWholeIsNotKept() = runBlocking {
         val kept = OfflineLibrary(android.content.Context(tmp.root))
         kept.saveLibrary(emptyList(), (1..3).map { AlbumItem("MPREb_$it", "Made-up $it", "", null) }, emptyList())
         val offline = OfflineMusicSource(source, kept, { emptyList() }, { true }, { emptyList() })
         fails = "albums2"
-        assertEquals("the part that came is shown", listOf("MPREb_1"), offline.library().albumIds())
+        assertEquals("the kept list stands in for half a list", listOf("MPREb_1", "MPREb_2", "MPREb_3"), offline.library().albumIds())
         assertEquals("and the kept copy stays", 3, kept.library()!!.albums.size)
         fails = "nothing"
         offline.library()

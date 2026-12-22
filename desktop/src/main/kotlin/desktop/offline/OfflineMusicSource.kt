@@ -108,12 +108,16 @@ class OfflineMusicSource(
         if (l.failed.isEmpty()) return l
         val had = kept.library()
         return l.copy(
-            playlists = if (LibraryPart.PLAYLISTS in l.failed) had?.playlists.orEmpty().filterIsInstance<PlaylistItem>() else l.playlists,
-            albums = if (LibraryPart.ALBUMS in l.failed) had?.albums.orEmpty().filterIsInstance<AlbumItem>() else l.albums,
-            artists = if (LibraryPart.ARTISTS in l.failed) had?.artists.orEmpty().filterIsInstance<ArtistItem>() else l.artists,
+            playlists = if (LibraryPart.PLAYLISTS in l.failed) fuller(had?.playlists, l.playlists) else l.playlists,
+            albums = if (LibraryPart.ALBUMS in l.failed) fuller(had?.albums, l.albums) else l.albums,
+            artists = if (LibraryPart.ARTISTS in l.failed) fuller(had?.artists, l.artists) else l.artists,
             likedSongs = if (LibraryPart.LIKES in l.failed) liked() else l.likedSongs,
         )
     }
+
+    /** The kept list, or the [part] that did come when it holds more: a first read cut short isn't an empty library. */
+    private inline fun <reified T : Any> fuller(kept: List<Any>?, part: List<T>): List<T> =
+        kept.orEmpty().filterIsInstance<T>().takeIf { it.size >= part.size } ?: part
 
     /** An album's page from its songs here (the phone's albumFromPhone); null when none are. */
     fun albumFromHere(id: String): CollectionPage? {
