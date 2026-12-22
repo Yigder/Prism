@@ -5287,6 +5287,8 @@
     <string name="tl_pick_your_own_light">Előbb válaszd a Saját lehetőséget a fényhez</string>
     <string name="tl_pick_a_split_light">Előbb válassz a Fehértől eltérő fényt</string>
     <string name="tl_history_and_editing">Előzmények és szerkesztés</string>
+    <string name="same_look_in_all_prism_apps">Azonos arculat minden Prism alkalmazásban</string>
+    <string name="same_look_in_all_prism_apps_info">A telefonon lévő Prism alkalmazások közösen használják a fényt, a színeket, a betűtípust, a szövegméretet, a sarkokat, az ikonvastagságot, az üveget és a mozgást. Az egyikben végzett módosítás a többiben is megjelenik, és ha az egyikben be- vagy kikapcsolod, mindegyikben úgy lesz.</string>
     <string name="tl_reset_everything">Minden visszaállítása</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Teljes arculatok, éjjel-nappal</string>

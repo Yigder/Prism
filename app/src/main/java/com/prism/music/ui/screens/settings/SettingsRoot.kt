@@ -122,6 +122,8 @@ fun SettingsRoot(
 ) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
+    // "Same look in all Prism apps" shows (and is found) only with another Prism app: looked up as Settings opens.
+    LaunchedEffect(Unit) { c.familyLooks.look() }
     // #336: whether this screen has a mode faster than its slowest (90 or 120 Hz); read once, it doesn't change.
     val view = androidx.compose.ui.platform.LocalView.current
     val fastScreen = remember(view) {
@@ -295,7 +297,8 @@ internal fun RootRow(pageKey: String, icon: ImageVector, tile: Color, title: Str
 internal fun SettingsSearchResults(query: String, found: List<SettingEntry>, settings: AppSettings, onOpen: (SettingEntry) -> Unit) {
     // A row that shows only with a device paired is offered only then: a result must lead to what it names.
     val paired by com.prism.music.ui.theme.LocalContainer.current.sync.pairedPeers.collectAsState()
-    val results = if (paired.isEmpty()) found.filterNot { it.needsPairedDevice } else found
+    val family by com.prism.music.ui.theme.LocalContainer.current.familyLooks.installed.collectAsState()
+    val results = found.filterNot { (it.needsPairedDevice && paired.isEmpty()) || (it.needsFamilyApp && !family) }
     if (results.isEmpty()) {
         Text(
             tr(R.string.no_settings_match, query.trim()),

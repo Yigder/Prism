@@ -5287,6 +5287,8 @@
     <string name="tl_pick_your_own_light">Διάλεξε πρώτα Δικά σου για το φως</string>
     <string name="tl_pick_a_split_light">Διάλεξε πρώτα φως διαφορετικό από το Λευκό</string>
     <string name="tl_history_and_editing">Ιστορικό και επεξεργασία</string>
+    <string name="same_look_in_all_prism_apps">Ίδιο στυλ σε όλες τις εφαρμογές Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Οι εφαρμογές Prism σε αυτό το τηλέφωνο μοιράζονται φως, χρώματα, γραμματοσειρά, μέγεθος κειμένου, γωνίες, πάχος εικονιδίων, γυαλί και κίνηση. Μια αλλαγή στη μία φαίνεται και στις άλλες, και η ενεργοποίηση ή απενεργοποίηση στη μία ισχύει σε όλες.</string>
     <string name="tl_reset_everything">Επαναφορά όλων</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Ολόκληρα στυλ, μέρα και νύχτα</string>

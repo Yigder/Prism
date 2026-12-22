@@ -5287,6 +5287,8 @@
     <string name="tl_pick_your_own_light">اول برای نور «مال خودتان» را انتخاب کنید</string>
     <string name="tl_pick_a_split_light">اول نوری به‌جز سفید انتخاب کنید</string>
     <string name="tl_history_and_editing">تاریخچه و ویرایش</string>
+    <string name="same_look_in_all_prism_apps">پوستهٔ یکسان در همهٔ برنامه‌های Prism</string>
+    <string name="same_look_in_all_prism_apps_info">برنامه‌های Prism در این گوشی نور، رنگ‌ها، قلم، اندازهٔ متن، گوشه‌ها، ضخامت آیکون‌ها، شیشه و حرکت را با هم به اشتراک می‌گذارند. تغییر در یکی در بقیه هم دیده می‌شود و روشن یا خاموش کردن این گزینه در یکی برای همه اعمال می‌شود.</string>
     <string name="tl_reset_everything">بازنشانی همه</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">پوسته‌های کامل، روز و شب</string>

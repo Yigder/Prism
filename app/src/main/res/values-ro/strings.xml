@@ -5363,6 +5363,8 @@
     <string name="tl_pick_your_own_light">Alege mai întâi Al tău pentru lumină</string>
     <string name="tl_pick_a_split_light">Alege mai întâi o lumină alta decât Alb</string>
     <string name="tl_history_and_editing">Istoric și editare</string>
+    <string name="same_look_in_all_prism_apps">Același Look în toate aplicațiile Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Aplicațiile Prism de pe acest telefon au în comun lumina, culorile, fontul, dimensiunea textului, colțurile, grosimea pictogramelor, sticla și mișcarea. O schimbare într-una apare și în celelalte, iar activarea sau dezactivarea într-una se aplică tuturor.</string>
     <string name="tl_reset_everything">Resetează tot</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Look-uri întregi, zi și noapte</string>

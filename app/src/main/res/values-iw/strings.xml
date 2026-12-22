@@ -5363,6 +5363,8 @@
     <string name="tl_pick_your_own_light">יש לבחור קודם ״משלך״ עבור האור</string>
     <string name="tl_pick_a_split_light">יש לבחור קודם אור שאינו לבן</string>
     <string name="tl_history_and_editing">היסטוריה ועריכה</string>
+    <string name="same_look_in_all_prism_apps">אותו מראה בכל אפליקציות Prism</string>
+    <string name="same_look_in_all_prism_apps_info">אפליקציות Prism בטלפון הזה משתפות אור, צבעים, גופן, גודל טקסט, פינות, עובי סמלים, זכוכית ותנועה. שינוי באחת מופיע גם באחרות, והפעלה או כיבוי באחת חלים על כולן.</string>
     <string name="tl_reset_everything">איפוס הכול</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">מראות שלמים, ביום ובלילה</string>

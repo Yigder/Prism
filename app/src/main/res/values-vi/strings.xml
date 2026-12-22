@@ -5211,6 +5211,8 @@
     <string name="tl_pick_your_own_light">Hãy chọn Của riêng bạn cho dải sáng trước</string>
     <string name="tl_pick_a_split_light">Hãy chọn dải sáng khác Trắng trước</string>
     <string name="tl_history_and_editing">Lịch sử và chỉnh sửa</string>
+    <string name="same_look_in_all_prism_apps">Cùng một Phong cách trong mọi ứng dụng Prism</string>
+    <string name="same_look_in_all_prism_apps_info">Các ứng dụng Prism trên điện thoại này dùng chung ánh sáng, màu sắc, phông chữ, cỡ chữ, góc, độ đậm biểu tượng, kính và chuyển động. Thay đổi ở một ứng dụng sẽ hiện ở các ứng dụng khác, và bật hoặc tắt ở một ứng dụng sẽ áp dụng cho tất cả.</string>
     <string name="tl_reset_everything">Đặt lại tất cả</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Cả phong cách, ngày và đêm</string>
