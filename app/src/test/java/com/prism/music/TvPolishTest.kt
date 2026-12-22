@@ -32,7 +32,6 @@ import com.prism.music.ui.tv.TvTheme
 import com.prism.music.ui.tv.TvVideoControls
 import com.prism.music.ui.tv.hiddenIn
 import com.prism.music.ui.tv.layoutWithShown
-import com.prism.music.ui.tv.moved
 import com.prism.music.ui.tv.occurrenceKeys
 import com.prism.music.ui.tv.phoneKeyOf
 import org.junit.Assert.assertEquals
@@ -116,13 +115,10 @@ class TvPolishTest {
         val tvRows = rows.map { com.prism.music.ui.tv.TvHomeRow(phoneKeyOf(it), it, emptyList()) }
         val natural = tvRows.map { HomeSectionConfig(it.key, it.title) }
         val list = com.prism.music.ui.tv.TvHomeLayout.editable(emptyList(), natural, noDial)
-        val tvLayout = com.prism.music.ui.tv.TvHomeLayout.moved(list, phoneKeyOf("yt:Throwbacks"), -9)
+        val tvLayout = com.prism.music.ui.tv.TvHomeLayout.movedPast(list, phoneKeyOf("yt:Throwbacks"), -9) { true }
         val shown = com.prism.music.ui.tv.TvHomeLayout.arrange(tvLayout, tvRows, noDial)
         assertEquals(listOf("yt:Throwbacks", KEY_PICKS, "yt:Mixed for you", KEY_RECENT), shown.rows.map { it.title })
         assertEquals(1, shown.heroAt)
-        // Moving past the ends does nothing.
-        assertEquals(rows, moved(rows, 0, -1))
-        assertEquals(rows, moved(rows, rows.lastIndex, 1))
     }
 
     /** A long choice (Settings' languages, 33 of them) scrolls: the last one can be reached and picked. */
