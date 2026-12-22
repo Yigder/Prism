@@ -55,7 +55,7 @@ class ReviewFixesUiTest {
         val played = mutableListOf<List<String>>()
         val listening = FakeListening(genres = mapOf("s1" to "jazz", "s2" to "rock", "s3" to "jazz"))
         rule.setContent {
-            PrismDesktopTheme(systemDark = false) {
+            PrismDesktopTheme(darkTheme = false) {
                 PlaylistScreen("pl1", "Made-up list", FakeSource(onPlaylist = { page(songs) }), onPlaySongs = { l, _ -> played += l.map { it.id } },
                     onNavigate = {}, listening = listening, initialGenre = "jazz")
             }
@@ -77,7 +77,7 @@ class ReviewFixesUiTest {
             }
         }
         rule.setContent {
-            PrismDesktopTheme(systemDark = false) {
+            PrismDesktopTheme(darkTheme = false) {
                 PlaylistScreen("pl1", "Made-up list", source, onPlaySongs = { _, _ -> }, onNavigate = {}, playlistsVersion = version)
             }
         }

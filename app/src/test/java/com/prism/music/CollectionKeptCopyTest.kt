@@ -30,7 +30,7 @@ import org.robolectric.RobolectricTestRunner
 class CollectionKeptCopyTest {
     private val songs = (1..5).map { Song("song000000$it", "Song $it") }
     private fun page(list: List<Song>, token: String? = null) =
-        CollectionPage("PLkept", CollectionKind.PLAYLIST, "Kept", songs = list, continuation = token)
+        CollectionPage("PLkept", CollectionKind.PLAYLIST, "Kept", "", thumbnail = null, songs = list, continuation = token)
 
     @Test fun aCutShortListKeepsTheFullerCopyOnThePhone() = runBlocking {
         val offline = OfflineLibrary(ApplicationProvider.getApplicationContext())

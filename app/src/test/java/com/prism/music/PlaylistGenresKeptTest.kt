@@ -124,7 +124,7 @@ class PlaylistGenresKeptTest {
     /** 1.9.1: the first, still empty frame of a page turned "Group by genre" off for good. */
     @Test fun anEmptyFirstFrameKeepsGroupByGenre() {
         c.library.setSort("playlist:PRempty:genre", "on")
-        val live = LiveCollection(CollectionPage("PRempty", CollectionKind.PLAYLIST, "Empty", "", songs = emptyList(), owned = true, playlistId = "PRempty"), c.scope, null)
+        val live = LiveCollection(CollectionPage("PRempty", CollectionKind.PLAYLIST, "Empty", "", thumbnail = null, songs = emptyList(), owned = true, playlistId = "PRempty"), c.scope, null)
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
@@ -139,7 +139,7 @@ class PlaylistGenresKeptTest {
     /** 1.9.1: switching "Show genres" on showed no chips until the page was opened again. */
     @Test fun switchingGenresOnShowsTheChipsAtOnce() {
         stored(songs.associate { it.id to "Rock" })
-        val live = LiveCollection(CollectionPage("PRswitch", CollectionKind.PLAYLIST, "Switch", "", songs = songs, owned = true, playlistId = "PRswitch"), c.scope, null)
+        val live = LiveCollection(CollectionPage("PRswitch", CollectionKind.PLAYLIST, "Switch", "", thumbnail = null, songs = songs, owned = true, playlistId = "PRswitch"), c.scope, null)
         var settings by mutableStateOf(AppSettings().let { it.copy(behavior = it.behavior.copy(playlistGenres = false)) })
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})

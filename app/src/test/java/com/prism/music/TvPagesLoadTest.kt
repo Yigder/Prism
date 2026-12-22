@@ -97,7 +97,7 @@ class TvPagesLoadTest {
 
     /** B5: a playlist that won't load shows the copy kept from the last visit, as on the phone. */
     @Test fun aPlaylistThatWontLoadShowsTheKeptCopy() = runBlocking {
-        c.offline.savePage("PLkept", CollectionPage("PLkept", CollectionKind.PLAYLIST, "Kept", "", songs = listOf(Song("k1", "Kept song"))))
+        c.offline.savePage("PLkept", CollectionPage("PLkept", CollectionKind.PLAYLIST, "Kept", "", thumbnail = null, songs = listOf(Song("k1", "Kept song"))))
         val live = tvCollection(c, PlaylistItem("PLkept", "Kept", "", null), FakeYouTube { _, _ -> 500 to "{}" }.ytm)
         assertTrue(live.offline)
         assertEquals(listOf("k1"), live.songs.value.map { it.id })

@@ -173,7 +173,7 @@ class TourTest {
         freshInstall()
         com.prism.music.ui.tour.FirstSteps.load(context, returning = false)
         assertTrue(com.prism.music.ui.tour.FirstSteps.pending)
-        assertEquals(5, com.prism.music.ui.tour.FirstSteps.steps {}.size)
+        assertEquals(5, com.prism.music.ui.tour.FirstSteps.steps(loadPick = {}).size)
         assertNull("no history pager for a new install", com.prism.music.ui.tour.pendingTour(context, returning = false))
         // Prism closed before First steps came up: the next start (set up by then) still gives First steps, no pager.
         com.prism.music.ui.tour.FirstSteps.load(context, returning = true)
