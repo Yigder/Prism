@@ -6265,7 +6265,7 @@
     <string name="playlist_length_days_hours">ימים ושעות</string>
     <string name="playlist_length_hours_minutes">שעות ודקות</string>
     <string name="car_folders">תיקיות ברכב</string>
-    <string name="car_folders_info">בחרו אילו תיקיות Android Auto יציג במסך הבית, לפי הסדר שבו תסמנו אותן. לפחות אחת נשארת מסומנת.</string>
+    <string name="car_folders_info">בחרו אילו תיקיות Android Auto יציג במסך הבית, לפי הסדר שבו תסמנו אותן. לפחות אחת נשארת מסומנת. ברכב מוצגות ארבע, לכן בטלו סימון של אחת כדי להוסיף אחרת.</string>
     <string name="car_folders_keywords">android auto רכב תיקיות מסך הבית לשוניות אחרונים ספרייה בשבילך</string>
     <string name="ls_tools">כלים למילים</string>
     <string name="ls_tools_value">בנגן: ⋯ ← מילים</string>

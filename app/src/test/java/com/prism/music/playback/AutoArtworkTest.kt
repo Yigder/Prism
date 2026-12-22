@@ -74,6 +74,7 @@ class AutoArtworkTest {
             "ic_auto_recent" to R.drawable.ic_auto_recent,
             "ic_auto_library" to R.drawable.ic_auto_library,
             "ic_auto_local" to R.drawable.ic_auto_local,
+            "ic_auto_podcasts" to R.drawable.ic_auto_podcasts,
         )
         for ((name, id) in tiles) {
             val d = ContextCompat.getDrawable(context, id)!!

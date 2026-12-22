@@ -4,6 +4,10 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+### New
+
+- **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
+
 ## 1.9.1
 
 ### New

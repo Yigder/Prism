@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">日と時間</string>
     <string name="playlist_length_hours_minutes">時間と分</string>
     <string name="car_folders">車のフォルダ</string>
-    <string name="car_folders_info">Android Auto のホーム画面に表示するフォルダを、チェックした順に選びます。少なくとも 1 つはチェックされたままになります。</string>
+    <string name="car_folders_info">Android Auto のホーム画面に表示するフォルダを、チェックした順に選びます。少なくとも 1 つはチェックされたままになります。車に表示されるのは 4 つまでなので、追加するには 1 つのチェックを外してください。</string>
     <string name="car_folders_keywords">android auto 車 フォルダ ホーム画面 タブ 最近 ライブラリ あなたへ</string>
     <string name="ls_tools">歌詞ツール</string>
     <string name="ls_tools_value">プレーヤー内：⋯ → 歌詞</string>

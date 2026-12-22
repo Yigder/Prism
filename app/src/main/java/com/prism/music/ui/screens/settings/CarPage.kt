@@ -65,17 +65,20 @@ internal fun carKeepsTitle(s: AppSettings): Boolean = s.carLyricsKeepTitle && s.
  */
 internal fun carLongLinesApply(s: AppSettings): Boolean = !carKeepsTitle(s)
 
-/** A root folder's name in the car ([CAR_ROOT_FOLDERS]), as the car lists it. */
+/** A root folder's name in the car ([com.prism.music.playback.CAR_TAB_CHOICES]), as the car lists it. */
 internal fun carFolderLabel(id: String): String = when (id) {
     MediaTree.HOME -> tr(R.string.home)
     MediaTree.MADE_FOR_YOU -> tr(R.string.made_for_you)
     MediaTree.RECENT -> tr(R.string.recents)
+    MediaTree.PODCASTS -> tr(R.string.podcasts)
     else -> tr(R.string.library)
 }
 
 /** The stored list after [id] is ticked or unticked: appended in the order ticked, and the last one can't be unticked. */
 internal fun carFoldersAfter(stored: String, id: String, show: Boolean): String {
     val now = rootFolderIds(stored)
+    // A car shows four: one is unticked before another is ticked.
+    if (show && id !in now && now.size >= com.prism.music.playback.CAR_TABS) return stored
     val next = if (show) (now + id).distinct() else now - id
     // Nothing left would be the usual four again, which is not what unticking meant: keep the last one.
     if (next.isEmpty()) return stored
@@ -150,7 +153,7 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
             val shownFolders = rootFolderIds(s.behavior.carFolders)
             ShowChipsRow(
                 tr(R.string.car_folders),
-                CAR_ROOT_FOLDERS.map { id ->
+                com.prism.music.playback.CAR_TAB_CHOICES.map { id ->
                     ShowOption(carFolderLabel(id), id in shownFolders) { show -> prefs.setCarFolders(carFoldersAfter(s.behavior.carFolders, id, show)) }
                 },
                 info = tr(R.string.car_folders_info), changed = foldersChanged,

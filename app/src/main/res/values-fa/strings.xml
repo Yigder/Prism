@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">روز و ساعت</string>
     <string name="playlist_length_hours_minutes">ساعت و دقیقه</string>
     <string name="car_folders">پوشه‌ها در خودرو</string>
-    <string name="car_folders_info">انتخاب کنید Android Auto کدام پوشه‌ها را در صفحه اصلی خود نشان دهد، به ترتیبی که علامت می‌زنید. دست‌کم یکی علامت‌دار می‌ماند.</string>
+    <string name="car_folders_info">انتخاب کنید Android Auto کدام پوشه‌ها را در صفحه اصلی خود نشان دهد، به ترتیبی که علامت می‌زنید. دست‌کم یکی علامت‌دار می‌ماند. خودروها چهار پوشه نشان می‌دهند، پس برای افزودن پوشه‌ای دیگر علامت یکی را بردارید.</string>
     <string name="car_folders_keywords">اندروید اوتو خودرو پوشه‌ها صفحه اصلی زبانه‌ها اخیر کتابخانه برای شما</string>
     <string name="ls_tools">ابزارهای متن آهنگ</string>
     <string name="ls_tools_value">در پخش‌کننده: ⋯ ← متن آهنگ</string>

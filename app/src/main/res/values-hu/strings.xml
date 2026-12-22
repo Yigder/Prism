@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Napok és órák</string>
     <string name="playlist_length_hours_minutes">Órák és percek</string>
     <string name="car_folders">Mappák az autóban</string>
-    <string name="car_folders_info">Válaszd ki, mely mappákat listázza az Android Auto a kezdőképernyőjén, abban a sorrendben, ahogy bejelölöd őket. Legalább egy bejelölve marad.</string>
+    <string name="car_folders_info">Válaszd ki, mely mappákat listázza az Android Auto a kezdőképernyőjén, abban a sorrendben, ahogy bejelölöd őket. Legalább egy bejelölve marad. Az autók négyet mutatnak, ezért újabb hozzáadásához vedd ki az egyik pipát.</string>
     <string name="car_folders_keywords">android auto autó mappák kezdőképernyő fülek legutóbbi könyvtár neked</string>
     <string name="ls_tools">Dalszöveg-eszközök</string>
     <string name="ls_tools_value">A lejátszóban: ⋯ → Dalszöveg</string>

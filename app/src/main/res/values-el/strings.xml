@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Ημέρες και ώρες</string>
     <string name="playlist_length_hours_minutes">Ώρες και λεπτά</string>
     <string name="car_folders">Φάκελοι στο αυτοκίνητο</string>
-    <string name="car_folders_info">Επιλέξτε ποιους φακέλους θα εμφανίζει το Android Auto στην αρχική οθόνη, με τη σειρά που τους επιλέγετε. Τουλάχιστον ένας παραμένει επιλεγμένος.</string>
+    <string name="car_folders_info">Επιλέξτε ποιους φακέλους θα εμφανίζει το Android Auto στην αρχική οθόνη, με τη σειρά που τους επιλέγετε. Τουλάχιστον ένας παραμένει επιλεγμένος. Τα αυτοκίνητα εμφανίζουν τέσσερις, οπότε αποεπιλέξτε έναν για να προσθέσετε άλλον.</string>
     <string name="car_folders_keywords">android auto αυτοκίνητο φάκελοι αρχική οθόνη καρτέλες πρόσφατα βιβλιοθήκη για εσάς</string>
     <string name="ls_tools">Εργαλεία στίχων</string>
     <string name="ls_tools_value">Στην αναπαραγωγή: ⋯ → Στίχοι</string>

@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Dagar och timmar</string>
     <string name="playlist_length_hours_minutes">Timmar och minuter</string>
     <string name="car_folders">Mappar i bilen</string>
-    <string name="car_folders_info">Välj vilka mappar Android Auto visar på startskärmen, i den ordning du bockar för dem. Minst en förblir ibockad.</string>
+    <string name="car_folders_info">Välj vilka mappar Android Auto visar på startskärmen, i den ordning du bockar för dem. Minst en förblir ibockad. Bilar visar fyra, så avmarkera en för att lägga till en annan.</string>
     <string name="car_folders_keywords">android auto bil mappar startskärm flikar senaste bibliotek för dig</string>
     <string name="ls_tools">Låttextverktyg</string>
     <string name="ls_tools_value">I spelaren: ⋯ → Låttext</string>

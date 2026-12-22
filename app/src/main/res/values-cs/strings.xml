@@ -6356,7 +6356,7 @@
     <string name="playlist_length_days_hours">Dny a hodiny</string>
     <string name="playlist_length_hours_minutes">Hodiny a minuty</string>
     <string name="car_folders">Složky v autě</string>
-    <string name="car_folders_info">Vyberte, které složky Android Auto zobrazí na úvodní obrazovce, v pořadí, v jakém je zaškrtnete. Alespoň jedna zůstane zaškrtnutá.</string>
+    <string name="car_folders_info">Vyberte, které složky Android Auto zobrazí na úvodní obrazovce, v pořadí, v jakém je zaškrtnete. Alespoň jedna zůstane zaškrtnutá. Auta zobrazují čtyři, takže pro přidání další jednu odškrtněte.</string>
     <string name="car_folders_keywords">android auto auto složky úvodní obrazovka karty nedávné knihovna pro vás</string>
     <string name="ls_tools">Nástroje pro texty</string>
     <string name="ls_tools_value">V přehrávači: ⋯ → Texty</string>

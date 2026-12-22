@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">Ngày và giờ</string>
     <string name="playlist_length_hours_minutes">Giờ và phút</string>
     <string name="car_folders">Thư mục trên xe</string>
-    <string name="car_folders_info">Chọn thư mục mà Android Auto liệt kê trên màn hình chính, theo thứ tự bạn đánh dấu. Luôn còn ít nhất một thư mục được đánh dấu.</string>
+    <string name="car_folders_info">Chọn thư mục mà Android Auto liệt kê trên màn hình chính, theo thứ tự bạn đánh dấu. Luôn còn ít nhất một thư mục được đánh dấu. Xe hiển thị bốn mục, nên hãy bỏ đánh dấu một mục để thêm mục khác.</string>
     <string name="car_folders_keywords">android auto xe thư mục màn hình chính tab gần đây thư viện dành cho bạn</string>
     <string name="ls_tools">Công cụ lời bài hát</string>
     <string name="ls_tools_value">Trong trình phát: ⋯ → Lời bài hát</string>

@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Mga araw at oras</string>
     <string name="playlist_length_hours_minutes">Mga oras at minuto</string>
     <string name="car_folders">Mga folder sa kotse</string>
-    <string name="car_folders_info">Piliin kung aling mga folder ang ililista ng Android Auto sa home screen nito, ayon sa pagkakasunod ng pag-tick mo. Hindi bababa sa isa ang mananatiling naka-tick.</string>
+    <string name="car_folders_info">Piliin kung aling mga folder ang ililista ng Android Auto sa home screen nito, ayon sa pagkakasunod ng pag-tick mo. Hindi bababa sa isa ang mananatiling naka-tick. Apat ang ipinapakita ng sasakyan, kaya mag-untick ng isa para makapagdagdag ng iba.</string>
     <string name="car_folders_keywords">android auto kotse mga folder home screen tab kamakailan library para sa iyo</string>
     <string name="ls_tools">Mga tool ng lyrics</string>
     <string name="ls_tools_value">Sa player: ⋯ → Lyrics</string>

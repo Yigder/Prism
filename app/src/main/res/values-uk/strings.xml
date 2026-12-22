@@ -6356,7 +6356,7 @@
     <string name="playlist_length_days_hours">Дні та години</string>
     <string name="playlist_length_hours_minutes">Години та хвилини</string>
     <string name="car_folders">Папки в автомобілі</string>
-    <string name="car_folders_info">Виберіть, які папки Android Auto показує на головному екрані, у порядку, в якому ви їх позначите. Принаймні одна залишається позначеною.</string>
+    <string name="car_folders_info">Виберіть, які папки Android Auto показує на головному екрані, у порядку, в якому ви їх позначите. Принаймні одна залишається позначеною. У машині вміщуються чотири, тож зніміть одну позначку, щоб додати іншу.</string>
     <string name="car_folders_keywords">android auto автомобіль папки головний екран вкладки нещодавні бібліотека для вас</string>
     <string name="ls_tools">Інструменти тексту</string>
     <string name="ls_tools_value">У плеєрі: ⋯ → Текст</string>

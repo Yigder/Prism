@@ -6265,7 +6265,7 @@
     <string name="playlist_length_days_hours">Giorni e ore</string>
     <string name="playlist_length_hours_minutes">Ore e minuti</string>
     <string name="car_folders">Cartelle in auto</string>
-    <string name="car_folders_info">Scegli quali cartelle mostra Android Auto nella schermata iniziale, nell\'ordine in cui le selezioni. Almeno una resta selezionata.</string>
+    <string name="car_folders_info">Scegli quali cartelle mostra Android Auto nella schermata iniziale, nell\'ordine in cui le selezioni. Almeno una resta selezionata. Le auto ne mostrano quattro: deselezionane una per aggiungerne un\'altra.</string>
     <string name="car_folders_keywords">android auto auto cartelle schermata iniziale schede recenti libreria per te</string>
     <string name="ls_tools">Strumenti per i testi</string>
     <string name="ls_tools_value">Nel lettore: ⋯ → Testi</string>

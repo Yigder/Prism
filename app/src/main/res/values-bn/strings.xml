@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">দিন ও ঘণ্টা</string>
     <string name="playlist_length_hours_minutes">ঘণ্টা ও মিনিট</string>
     <string name="car_folders">গাড়িতে ফোল্ডার</string>
-    <string name="car_folders_info">Android Auto তার হোম স্ক্রিনে কোন ফোল্ডারগুলো দেখাবে তা বেছে নিন, আপনি যে ক্রমে টিক দেবেন সেই ক্রমে। অন্তত একটি টিক দেওয়া থাকবে।</string>
+    <string name="car_folders_info">Android Auto তার হোম স্ক্রিনে কোন ফোল্ডারগুলো দেখাবে তা বেছে নিন, আপনি যে ক্রমে টিক দেবেন সেই ক্রমে। অন্তত একটি টিক দেওয়া থাকবে। গাড়িতে চারটি দেখায়, তাই আরেকটি যোগ করতে একটির টিক তুলে দিন।</string>
     <string name="car_folders_keywords">android auto গাড়ি ফোল্ডার হোম স্ক্রিন ট্যাব সাম্প্রতিক লাইব্রেরি আপনার জন্য</string>
     <string name="ls_tools">লিরিক্স টুল</string>
     <string name="ls_tools_value">প্লেয়ারে: ⋯ → লিরিক্স</string>

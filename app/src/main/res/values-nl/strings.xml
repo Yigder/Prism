@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Dagen en uren</string>
     <string name="playlist_length_hours_minutes">Uren en minuten</string>
     <string name="car_folders">Mappen in de auto</string>
-    <string name="car_folders_info">Kies welke mappen Android Auto op het startscherm toont, in de volgorde waarin je ze aanvinkt. Minstens één blijft aangevinkt.</string>
+    <string name="car_folders_info">Kies welke mappen Android Auto op het startscherm toont, in de volgorde waarin je ze aanvinkt. Minstens één blijft aangevinkt. Auto\'s tonen er vier, dus vink er een uit om een andere toe te voegen.</string>
     <string name="car_folders_keywords">android auto auto mappen startscherm tabs recent bibliotheek voor jou</string>
     <string name="ls_tools">Songtekst-hulpmiddelen</string>
     <string name="ls_tools_value">In de speler: ⋯ → Songtekst</string>
