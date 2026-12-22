@@ -12,6 +12,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -402,18 +403,24 @@ internal fun ArtistContent(
     val density = androidx.compose.ui.platform.LocalDensity.current
     // The page's own width (beside the navigation rail on wide windows), not the screen's.
     var pageWidth by remember { mutableStateOf(config.screenWidthDp.dp) }
-    val heroHeight = minOf(pageWidth * 1.1f, config.screenHeightDp.dp * 0.6f)
+    // A wide landscape window keeps the picture and its facts beside the rest, as an album's page does (1.9.2).
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    val side = window.coverBeside && !window.shortLandscape
+    val sideWidth = (pageWidth * 0.4f).coerceIn(320.dp, 460.dp)
+    val statusTop = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val heroHeight = if (side) statusTop + 160.dp else minOf(pageWidth * 1.1f, config.screenHeightDp.dp * 0.6f)
     val heroPx = with(density) { heroHeight.toPx() }
     val heroScroll = { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else heroPx }
     // How far the bar has taken over from the hero (0 at the top of the page, 1 once the photo has gone).
-    val solid by remember {
+    // (Side by side the list starts right under the bar, so the bar takes over at once.)
+    val solid by remember(side, heroPx) {
         derivedStateOf {
             if (list.firstVisibleItemIndex > 0) 1f
+            else if (side) (list.firstVisibleItemScrollOffset / (heroPx * 0.16f)).coerceIn(0f, 1f)
             else ((list.firstVisibleItemScrollOffset - heroPx * 0.72f) / (heroPx * 0.16f)).coerceIn(0f, 1f)
         }
     }
     var pageHeight by remember { mutableStateOf(0.dp) }
-    val statusTop = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
     var pageColor by remember { mutableStateOf(false) }
     val ownColors by c.artistPrefs.colors.collectAsState()
@@ -422,17 +429,25 @@ internal fun ArtistContent(
     ArtworkAccent(palette, override = ownColor) {
         Box(Modifier.fillMaxSize().onSizeChanged { with(density) { pageHeight = it.height.toDp(); pageWidth = it.width.toDp() } }) {
             FrostedBackdrop(frost, palette, heroHeight, heroScroll, bleed = true)
-            LazyColumn(state = list, modifier = Modifier.testTag("artistList"), contentPadding = PaddingValues(bottom = bottomPadding + 32.dp)) {
-                item("hero") {
-                    Hero(
-                        page, type, typeReady, heroHeight, { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset else 0 },
-                        favorite = favorite,
-                        onInfo = { showInfo = true },
-                        onPlay = playTop,
-                        onShuffle = shuffle,
-                        onFavorite = toggleFavorite,
-                        onSignature = { showSignature = true },
-                    )
+            // The header is composed once: at the top of the list, or (side by side) in its own column.
+            val hero: @Composable (Dp, () -> Int, Modifier) -> Unit = { height, scroll, photo ->
+                Hero(
+                    page, type, typeReady, height, scroll,
+                    favorite = favorite,
+                    onInfo = { showInfo = true },
+                    onPlay = playTop,
+                    onShuffle = shuffle,
+                    onFavorite = toggleFavorite,
+                    onSignature = { showSignature = true },
+                    photo = photo,
+                )
+            }
+            LazyColumn(
+                state = list, modifier = (if (side) Modifier.padding(start = sideWidth) else Modifier).testTag("artistList"),
+                contentPadding = PaddingValues(top = if (side) statusTop + 60.dp else 0.dp, bottom = bottomPadding + 32.dp),
+            ) {
+                if (!side) item("hero") {
+                    hero(heroHeight, { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset else 0 }, Modifier)
                 }
                 // Says what this page is when it isn't YouTube's answer of a moment ago.
                 if (offline && opened.kept) item("offlineNote") {
@@ -488,11 +503,21 @@ internal fun ArtistContent(
                 }
                 sections.similar?.let { s -> item("similar") { AppleHeader(tr(R.string.similar_artists), more(s)); CardRow(s.items, 128.dp, round = true, open = open, dim = dimmed) } }
                 bio?.let { b -> item("bio") { ArtistBioPanel(b) } }
-                item("about") { AboutCard(page, genre) { showInfo = true } }
+                if (!side) item("about") { AboutCard(page, genre) { showInfo = true } }
             }
 
             // Content melts away under the bar into the page's own frost.
             ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m -> FrostedBackdrop(frost, palette, heroHeight, heroScroll, m, bleed = true) }
+            // Over the edge, so the list melts away under the bar and the picture doesn't. It stays put: no parallax.
+            if (side) Column(
+                Modifier.width(sideWidth).fillMaxHeight().testTag("artistSide").verticalScroll(rememberScrollState())
+                    .padding(bottom = bottomPadding + 24.dp),
+            ) {
+                // A card below the bar, its sides its own (the photo across a phone has none to show).
+                val across = minOf(sideWidth - 32.dp, config.screenHeightDp.dp * 0.55f)
+                hero(across, { 0 }, Modifier.padding(start = 16.dp, top = statusTop + 60.dp, end = 16.dp).clip(RoundedCornerShape(24.dp)))
+                AboutCard(page, genre) { showInfo = true }
+            }
             ArtistTopBar(page, { solid }, hasMix = page.radioPlaylistId != null && !offline, favorite = favorite,
                 onMix = mix, onShare = { sharing = true }, onSignature = { showSignature = true }, onFavorite = toggleFavorite,
                 onColor = { pageColor = true }, shareable = !uploads)
@@ -540,9 +565,11 @@ private fun latestRelease(s: ArtistSections): AlbumItem? {
 private fun Hero(
     page: ArtistPage, type: com.prism.music.ui.theme.ArtistType, typeReady: Boolean, height: Dp, scroll: () -> Int,
     favorite: Boolean, onInfo: () -> Unit, onPlay: () -> Unit, onShuffle: () -> Unit, onFavorite: () -> Unit, onSignature: () -> Unit,
+    /** Around the photo: nothing across the page, a card beside it. */
+    photo: Modifier = Modifier,
 ) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(height)) {
+    Column(Modifier.fillMaxWidth().testTag("artistHero"), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(photo.fillMaxWidth().height(height)) {
             // The photo frosts over into the backdrop below (a blurred copy of it, lined up exactly).
             Box(Modifier.matchParentSize().clipToBounds().dissolveBottom(0.5f)) {
                 AsyncImage(
