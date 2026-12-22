@@ -161,6 +161,34 @@ class QueueStoreTest {
         }
     }
 
+    /** 1.9.2: the list isn't written again for the position; the position has a small file of its own. */
+    @Test fun thePositionAloneDoesntWriteTheQueueAgain() {
+        val file = File(dir, QueueStore.FILE_NAME)
+        val place = File(dir, QueueStore.PLACE_FILE_NAME)
+        fun at(index: Int, ms: Long) = ResumeInfo(listOf(song("a"), song("b")), index, ms, false, listOf(0, 1), RepeatMode.OFF, 1f)
+        val store = QueueStore(file)
+        store.saveNow(at(0, 1_000))
+        val first = file.readText()
+        assertTrue(store.saveNow(at(0, 6_000)))
+        assertEquals(first, file.readText())
+        assertEquals(6_000L, QueueStore(file).load()!!.positionMs)
+
+        // A crash after the next song's queue was written, before its place: the last song's place isn't taken.
+        val stale = place.readText()
+        store.saveNow(at(1, 0))
+        place.writeText(stale)
+        assertEquals(0L, QueueStore(file).load()!!.positionMs)
+        // Nor a place of the same song from an earlier writing of the queue.
+        store.saveNow(at(0, 500))
+        place.writeText(stale)
+        assertEquals(500L, QueueStore(file).load()!!.positionMs)
+        // A file from before 1.9.2 (no stamp, no place file) still opens.
+        place.delete()
+        file.writeText(file.readText().replace(Regex(",\\s*\"stamp\":\\d+"), ""))
+        assertFalse(file.readText().contains("stamp"))
+        assertEquals(500L, QueueStore(file).load()!!.positionMs)
+    }
+
     @Test fun missingOrCorruptFileReturnsNull() {
         val file = File(dir, QueueStore.FILE_NAME)
         assertNull(QueueStore(file).load())
