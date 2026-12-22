@@ -238,12 +238,25 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     /**
      * A tap on a Download button (the ⋯ menu, the player's button, its options). Downloads like [download], and when
      * the song has to wait because the phone is on mobile data with "Wi-Fi only" on, says so once a minute, with a way
-     * to download this one song now (I296, #810).
+     * to download this one song now (I296, #810). An episode its feed has dropped can't come down, and a tap says so
+     * ([download] from a list or a backup stays quiet).
      */
     fun wouldHint(song: Song): Boolean =
         !song.isLocal && wifiHint.peek(c.settings.current.downloadWifiOnly, c.network.online.value, c.network.metered.value)
 
     fun downloadFromTap(song: Song) {
+        if (!song.isRss || isDownloaded(song.id)) return tapped(song)
+        // Off the main thread: the first look at a feed reads its file.
+        c.scope.launch(Dispatchers.IO) {
+            val gone = c.rssPodcasts.audioUrl(song.id) == null
+            withContext(Dispatchers.Main) {
+                if (gone) android.widget.Toast.makeText(c.app, tr(R.string.rss_episode_gone), android.widget.Toast.LENGTH_LONG).show()
+                else tapped(song)
+            }
+        }
+    }
+
+    private fun tapped(song: Song) {
         download(song)
         if (song.isLocal) return
         if (!wifiHint.take(c.settings.current.downloadWifiOnly, c.network.online.value, c.network.metered.value)) return

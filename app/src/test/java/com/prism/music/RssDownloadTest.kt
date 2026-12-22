@@ -310,6 +310,21 @@ class RssDownloadTest {
         assertEquals(tr(R.string.the_phone_ran_out_of_space), com.prism.music.download.DownloadFailures.describe(IOException("write failed: ENOSPC"), feed = true))
     }
 
+    @Test fun onlyATapSaysThatAnEpisodeLeftItsFeed() {
+        val song = episode()
+        episodeInFeed = false
+        runBlocking { c.rssPodcasts.refresh(song.podcastId!!) }
+        c.downloads.manager.requirements = Requirements(0)
+        c.downloads.download(song)
+        c.downloads.downloadAll(listOf(song))
+        Thread.sleep(500)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(null, org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+        c.downloads.downloadFromTap(song)
+        waitFor("said") { org.robolectric.shadows.ShadowToast.getTextOfLatestToast() == tr(R.string.rss_episode_gone) }
+        assertEquals(null, c.downloads.downloads.value[song.id])
+    }
+
     @Test fun anEpisodeWhoseShowIsGoneIsNotQueued() {
         val song = Song("rss:nothing:here", "Gone", isEpisode = true, podcastId = "rss:nothing")
         c.downloads.manager.requirements = Requirements(0)
