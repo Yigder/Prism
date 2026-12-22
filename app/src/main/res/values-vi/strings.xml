@@ -4837,6 +4837,10 @@
     <string name="no_repeats_detail">Tự động phát và các đài bỏ qua bài bạn đã nghe</string>
     <string name="no_repeats_info">Mọi bài đã bắt đầu đều được tính, kể cả bài bạn đã bỏ qua. Một phiên kết thúc sau 6 giờ không phát gì. Khi một đài hết bài mới, Prism chuyển sang đài của một bài khác bạn đã nghe, rồi đến nhạc của chính bạn. Chỉ khi hết cả những thứ đó, các bài bạn nghe cách đây lâu nhất mới quay lại, và Prism sẽ báo cho bạn.</string>
     <string name="no_repeats_ran_out">Không còn bài mới để phát: một số bài đang quay lại</string>
+    <string name="adapt_radio_title">Thích ứng khi tôi nghe</string>
+    <string name="adapt_radio_detail">Các đài và Tự động phát theo những bài bạn bỏ qua và thích</string>
+    <string name="adapt_radio_info">Bỏ qua ngay từ đầu hai bài của một nghệ sĩ và các bài của họ sẽ lùi về sau trong các đài và Tự động phát, xa hơn sau mỗi lần bỏ qua. Nghe hết một bài và chúng trở lại. Thích một bài và vài bài tiếp theo sẽ gần với bài đó. Chỉ những bài Prism chọn mới bị dời, không bao giờ là bài của bạn, và mọi thứ được quên khi phiên kết thúc.</string>
+    <string name="adapt_radio_language_info">Khi phần lớn các bài gần đây cùng một ngôn ngữ, những bài rõ ràng thuộc ngôn ngữ khác cũng lùi về sau. Prism dựa vào chữ trong tên bài, lời bài hát đã có trên điện thoại và các thể loại mà nó biết, nên không phải lúc nào cũng nhận ra.</string>
     <string name="tune_radios">Chỉnh các đài của bạn</string>
     <string name="tune_radios_info">Cho mọi đài và cho tự động phát. Ở giữa, đài phát đúng như nó đến. Mỗi thanh trượt chỉ dựa vào những gì điện thoại của bạn thực sự biết về một bài hát, và bài hát mà nó không biết gì thì không bị dịch chuyển.</string>
     <string name="tune_as_it_comes">Như nó đến</string>

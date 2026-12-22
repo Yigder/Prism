@@ -5041,6 +5041,10 @@
     <string name="no_repeats_detail">Automatické přehrávání a rádia vynechávají skladby, které už hrály</string>
     <string name="no_repeats_info">Počítá se každá skladba, která začala, i ta přeskočená. Relace skončí po 6 hodinách, kdy nic nehrálo. Když rádiu dojde něco nového, Prism přejde na rádio jiné skladby, kterou jsi hrál(a), a pak na tvou vlastní hudbu. Teprve když dojde i to, vrátí se skladby, které jsi slyšel(a) nejdéle zpátky, a Prism ti to řekne.</string>
     <string name="no_repeats_ran_out">Došly nové skladby: některé se vrací</string>
+    <string name="adapt_radio_title">Přizpůsobit při poslechu</string>
+    <string name="adapt_radio_detail">Rádia a automatické přehrávání se řídí tím, co přeskočíš a co se ti líbí</string>
+    <string name="adapt_radio_info">Přeskoč hned na začátku dvě skladby jednoho interpreta a jeho skladby se v rádiích a automatickém přehrávání přesunou dozadu, s každým přeskočením dál. Poslechni si jednu celou a vrátí se. Dej skladbě To se mi líbí a některé z dalších jí budou blízké. Přesouvají se jen skladby, které vybral Prism, nikdy ty tvoje, a po skončení relace se vše zapomene.</string>
+    <string name="adapt_radio_language_info">Když má většina posledních skladeb stejný jazyk, přesunou se dozadu i skladby zjevně v jiném jazyce. Prism se řídí písmem v názvech, texty, které už máš v telefonu, a žánry, které zná, takže to vždy nepozná.</string>
     <string name="tune_radios">Lad svá rádia</string>
     <string name="tune_radios_info">Pro každé rádio i pro automatické přehrávání. Uprostřed rádio hraje, jak přichází. Každý posuvník se řídí jen tím, co telefon o skladbě opravdu ví, a skladba, o které neví nic, se neposouvá.</string>
     <string name="tune_as_it_comes">Jak přichází</string>

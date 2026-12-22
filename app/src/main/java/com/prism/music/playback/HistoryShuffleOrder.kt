@@ -142,6 +142,17 @@ class HistoryShuffleOrder(private val order: IntArray, private val current: () -
         return HistoryShuffleOrder(list.toIntArray(), current)
     }
 
+    /**
+     * 1.9.2: the order with the songs at [places] (queue indices, in play order) dealt out again among those same places
+     * as [songs] says; every other song stays where it plays. Nothing moves unless [songs] are the same ones.
+     */
+    fun dealt(places: List<Int>, songs: List<Int>): HistoryShuffleOrder {
+        if (places.any { it !in order.indices } || places.toSet().size != places.size || places.toSet() != songs.toSet() || places.size != songs.size) return this
+        val list = order.copyOf()
+        places.forEachIndexed { k, i -> list[positions[i]] = songs[k] }
+        return HistoryShuffleOrder(list, current)
+    }
+
     /** Whether [other] plays the queue in the same order. */
     fun sameOrderAs(other: HistoryShuffleOrder) = order.contentEquals(other.order)
 
@@ -167,10 +178,12 @@ fun ExoPlayer.replaceKeepingOrder(index: Int, item: MediaItem) {
     val before = shuffleOrder as? HistoryShuffleOrder
     // I111: another form of a song the listener queued is still the one they queued.
     val keep = getMediaItemAt(index).queuedMark && item.mediaMetadata.extras?.containsKey(EXTRA_QUEUED) != true
+    val placed = getMediaItemAt(index).placedMark
+    val marked = (if (keep) item.withQueuedMark(true) else item).let { if (placed) it.withPlacedMark() else it }
     val repeatsOne = index == currentMediaItemIndex && repeatMode == Player.REPEAT_MODE_ONE
     if (repeatsOne) repeatMode = Player.REPEAT_MODE_OFF
     try {
-        replaceMediaItem(index, if (keep) item.withQueuedMark(true) else item)
+        replaceMediaItem(index, marked)
     } finally {
         if (repeatsOne) repeatMode = Player.REPEAT_MODE_ONE
     }

@@ -418,6 +418,11 @@ data class BehaviorPrefs(
      * Off, as before: only what's in the queue and what was heard in the last hours is left out.
      */
     val autoplayNoRepeats: Boolean = false,
+    /**
+     * 1.9.2: radios and autoplay go along with this session's skips and likes ([com.prism.music.data.foryou.SessionTaste]).
+     * On for everyone (the owner's decision); off, they play as they did before.
+     */
+    val adaptRadio: Boolean = true,
     /** #461 (1.8.8.5): with "When the queue ends" on Both, how much of the listener's own music goes in (Some, as before). */
     val ownInMix: OwnInMix = OwnInMix.SOME,
     /** 1.8.2: how radios and autoplay are tuned ([com.prism.music.data.foryou.RadioTune]); all at 0, as before. */
@@ -2793,6 +2798,7 @@ class SettingsRepository(
         val speedDialYoursFirst = booleanPreferencesKey("speed_dial_yours_first")
         val accountSavedAt = longPreferencesKey("account_saved_at")
         val autoplayNoRepeats = booleanPreferencesKey("autoplay_no_repeats")
+        val adaptRadio = booleanPreferencesKey("adapt_radio")
         /** #461 (1.8.8.5): [BehaviorPrefs.ownInMix]. */
         val ownInMix = stringPreferencesKey("own_in_mix")
         val radioNewness = floatPreferencesKey("radio_tune_newness")
@@ -3114,7 +3120,7 @@ class SettingsRepository(
                 // 1.8.2 (#349): where Home's Quick picks come from.
                 "quick_picks_source", "speed_dial_yours_first", "account_saved_at",
                 // 1.8.2 (#159): what radios play, not a look.
-                "autoplay_no_repeats", "own_in_mix", "radio_tune_newness", "radio_tune_depth", "radio_tune_energy",
+                "autoplay_no_repeats", "adapt_radio", "own_in_mix", "radio_tune_newness", "radio_tune_depth", "radio_tune_energy",
                 // 1.8.2 (#299, #281, #282, #280): how Prism behaves, not how it looks.
                 "autoplay_max_minutes", "no_video_on_data", "player_gestures_under_lyrics", "player_remembers_page", "lyrics_steady",
                 // 1.8.2 (#344): where lyrics come from.
@@ -3486,6 +3492,7 @@ class SettingsRepository(
                 speedDialYoursFirst = p[K.speedDialYoursFirst] ?: d.behavior.speedDialYoursFirst,
                 accountSavedAt = p[K.accountSavedAt] ?: 0,
                 autoplayNoRepeats = p[K.autoplayNoRepeats] ?: d.behavior.autoplayNoRepeats,
+                adaptRadio = p[K.adaptRadio] ?: d.behavior.adaptRadio,
                 ownInMix = p.enum(K.ownInMix, d.behavior.ownInMix),
                 radioTune = com.prism.music.data.foryou.RadioTune(
                     (p[K.radioNewness] ?: 0f).coerceIn(-1f, 1f), (p[K.radioDepth] ?: 0f).coerceIn(-1f, 1f), (p[K.radioEnergy] ?: 0f).coerceIn(-1f, 1f),
@@ -4462,6 +4469,7 @@ class SettingsRepository(
     fun setQuickPicksSource(v: QuickPicksSource) = edit { it[K.quickPicksSource] = v.name }
     fun setSpeedDialYoursFirst(v: Boolean) = edit { it[K.speedDialYoursFirst] = v }
     fun setAutoplayNoRepeats(v: Boolean) = edit { it[K.autoplayNoRepeats] = v }
+    fun setAdaptRadio(v: Boolean) = edit { it[K.adaptRadio] = v }
     fun setOwnInMix(v: OwnInMix) = edit { it[K.ownInMix] = v.name }
     fun setRadioTune(v: com.prism.music.data.foryou.RadioTune) = edit {
         it[K.radioNewness] = v.newness

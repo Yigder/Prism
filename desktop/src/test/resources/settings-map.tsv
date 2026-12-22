@@ -299,6 +299,7 @@ Playback	mix_keep_albums	A		No blend inside albums	Mix
 Playback	mix_automix	A		Automix	Mix
 Playback	pause_on_mute	B		Volume at zero pauses	Pause when Windows volume is muted
 Playback	autoplay_no_repeats	A		No repeats this session	
+Playback	adapt_radio	D		Adapt as I listen	Windows judges no skips yet
 Playback	own_in_mix	A		How much of your own music	
 Playback	autoplay_max_minutes	A		Skip long songs in autoplay	
 Playback	explicit_content	A		Show, skip or hide explicit	

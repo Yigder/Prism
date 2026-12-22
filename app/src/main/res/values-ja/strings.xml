@@ -4837,6 +4837,10 @@
     <string name="no_repeats_detail">自動再生とラジオで、すでに再生した曲をスキップします</string>
     <string name="no_repeats_info">再生が始まった曲はすべて数えられます。スキップした曲も含みます。何も再生しない状態が 6 時間続くとセッションが終わります。ラジオに新しい曲がなくなると、Prism は再生した別の曲のラジオ、次にあなた自身の音楽へと移ります。それも尽きたときだけ、最も前に聴いた曲が再び流れ、Prism がお知らせします。</string>
     <string name="no_repeats_ran_out">再生できる新しい曲がありません。一部の曲を再び再生します</string>
+    <string name="adapt_radio_title">聴き方に合わせる</string>
+    <string name="adapt_radio_detail">ラジオと自動再生が、スキップした曲や高評価した曲に合わせます</string>
+    <string name="adapt_radio_info">同じアーティストの曲を始まってすぐに 2 曲スキップすると、ラジオと自動再生でそのアーティストの曲が後ろに回ります。スキップするたびにさらに後ろになり、1 曲を最後まで聴くと元に戻ります。曲を高評価すると、次の曲のいくつかがそれに近いものになります。動くのは Prism が選んだ曲だけで、あなたが追加した曲は動きません。セッションが終わるとすべて忘れます。</string>
+    <string name="adapt_radio_language_info">最近聴いた曲のほとんどが同じ言語のときは、明らかに別の言語の曲も後ろに回ります。Prism は曲名の文字、スマートフォンにある歌詞、わかっているジャンルから推測するため、いつも判断できるとは限りません。</string>
     <string name="tune_radios">ラジオを調整</string>
     <string name="tune_radios_info">すべてのラジオと自動再生に適用されます。真ん中では、ラジオはそのまま再生されます。各スライダーは、スマホが曲について実際に把握している情報だけを使い、何もわからない曲は動かしません。</string>
     <string name="tune_as_it_comes">そのまま</string>

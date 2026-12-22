@@ -78,6 +78,7 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
     val queueEndChanged = reset.add(tr(R.string.when_the_queue_ends), queueEnd, SoundChoices.queueEnd(d), { it.label }) { SoundChoices.setQueueEnd(prefs, it) }
     val ownInMixChanged = reset.add(tr(R.string.own_in_mix), s.behavior.ownInMix, d.behavior.ownInMix, { it.label }) { prefs.setOwnInMix(it) }
     val noRepeatsChanged = reset.add(tr(R.string.no_repeats_title), s.behavior.autoplayNoRepeats, d.behavior.autoplayNoRepeats, onOff) { prefs.setAutoplayNoRepeats(it) }
+    val adaptChanged = reset.add(tr(R.string.adapt_radio_title), s.behavior.adaptRadio, d.behavior.adaptRadio, onOff) { prefs.setAdaptRadio(it) }
     val longestChanged = reset.add(tr(R.string.longest_song_for_autoplay), s.behavior.autoplayMaxMinutes, d.behavior.autoplayMaxMinutes, minutes) { prefs.setAutoplayMaxMinutes(it) }
     val videosChanged = reset.add(tr(R.string.music_videos_label), videos, SoundChoices.videoPolicy(d), { it.label }) { SoundChoices.setVideoPolicy(prefs, it) }
     val keepVideosChanged = reset.add(tr(R.string.keep_playing_videos), s.videoContinues, d.videoContinues, onOff) { prefs.setVideoContinues(it) }
@@ -139,6 +140,8 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
             ) { prefs.setOwnInMix(it) }
             // #159: off, what's left out is what's in the queue and what was heard in the last hours.
             SwitchRow(tr(R.string.no_repeats_title), s.behavior.autoplayNoRepeats, info = tr(R.string.no_repeats_info), changed = noRepeatsChanged) { prefs.setAutoplayNoRepeats(it) }
+            // 1.9.2: with Autoplay off too, since a song's radio goes on by itself.
+            SwitchRow(tr(R.string.adapt_radio_title), s.behavior.adaptRadio, info = tr(R.string.adapt_radio_info) + "\n\n" + tr(R.string.adapt_radio_language_info), changed = adaptChanged) { prefs.setAdaptRadio(it) }
             // #299: long mixes and compilations stay out of Autoplay.
             if (s.autoplay) SliderRow(
                 tr(R.string.longest_song_for_autoplay), s.behavior.autoplayMaxMinutes.toFloat(), 0f..AutoplayLength.MAX_MINUTES.toFloat(),
@@ -399,6 +402,7 @@ val playbackIndex: List<SettingEntry> by lazy {
             SettingEntry(page, next, tr(R.string.own_in_mix), tr(R.string.own_in_mix_keywords) + " " + tr(R.string.own_in_mix_little),
                 needs = com.prism.music.ui.screens.Needs(tr(R.string.own_in_mix_needs)) { com.prism.music.ui.screens.SoundChoices.queueEnd(it) == QueueEnd.MIXED }),
             SettingEntry(page, next, tr(R.string.no_repeats_title), tr(R.string.no_repeats_detail)),
+            SettingEntry(page, next, tr(R.string.adapt_radio_title), tr(R.string.adapt_radio_detail)),
             SettingEntry(page, next, tr(R.string.longest_song_for_autoplay), tr(R.string.longest_song_for_autoplay_keywords), needs = turnOn(tr(R.string.autoplay)) { it.autoplay }),
             SettingEntry(page, songsVideos, tr(R.string.music_videos_label), tr(R.string.music_videos_audio) + " " + tr(R.string.songs_not_videos) + " " + tr(R.string.songs_not_videos_everywhere)),
             SettingEntry(page, songsVideos, tr(R.string.keep_playing_videos), tr(R.string.music_video_2)),

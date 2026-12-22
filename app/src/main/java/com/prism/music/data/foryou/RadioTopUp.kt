@@ -18,6 +18,11 @@ object RadioTopUp {
     const val ENOUGH = 8
     /** How many more answers it may ask YouTube for in one top-up. */
     const val MAX_ASKS = 4
+    /** 1.9.2: how many artists just pushed down keep a song at the back of a batch. */
+    const val BACK = 3
+    /** 1.9.2: after a like, this many songs from near it in the next batch, one in [NEAR_EVERY]. */
+    const val NEAR = 5
+    const val NEAR_EVERY = 5
     /** #461: YouTube's share of a batch with "Your music in the mix: A little" (one song in five yours). */
     const val LITTLE_FRESH = 0.8
 
@@ -33,12 +38,30 @@ object RadioTopUp {
         val allowed: (Song) -> Boolean,
     )
 
+    /**
+     * 1.9.2: [page] with a few songs near one just liked ([near]: that song's own radio) taken in, one in [NEAR_EVERY]:
+     * the radio leans that way for a batch and stays the radio it is ([Page.continuation] is still its own). Only songs
+     * [ok] to play, so the ones taken in really come; a song on both lists moves up rather than coming twice.
+     */
+    fun leaning(page: Page, near: List<Song>, ok: (Song) -> Boolean): Page {
+        // At most two by one artist (the liked song's own, most likely): near it, not all of it.
+        val count = HashMap<String, Int>()
+        val lean = near.filter(ok).distinctBy { it.id }.filter { count.merge(it.primaryArtist.lowercase(), 1, Int::plus)!! <= 2 }.take(NEAR)
+        if (lean.isEmpty()) return page
+        val ids = lean.mapTo(HashSet()) { it.id }
+        val out = page.songs.filterTo(ArrayList()) { it.id !in ids }
+        lean.forEachIndexed { k, s -> out.add((1 + k * NEAR_EVERY).coerceAtMost(out.size), s) }
+        return Page(out, page.continuation)
+    }
+
     /** The batch as 1.8.1 made it, tuned when a [tune] is set. */
     fun batch(
         mine: List<Song>, youtube: List<Song>, songRadio: Boolean, rules: Rules,
         tune: RadioTune = RadioTune(), signals: RadioSignals = RadioSignals(), seed: Long = 0,
         /** #461 (1.8.8.5): "Your music in the mix: A little": about one in five of yours instead of two in five. */
         littleOwn: Boolean = false,
+        /** 1.9.2: how far this session pushes a song down ([SessionTaste.pushedDown]); 0 for all of them is the batch as it was. */
+        pushedDown: (Song) -> Int = { 0 },
     ): List<Song> {
         // Not what was heard in the last few hours, nor what the listener turned down (skipped at once when a
         // suggestion): YouTube's radio for a favourite brings the same songs back day after day otherwise.
@@ -52,9 +75,37 @@ object RadioTopUp {
             else -> if (littleOwn) LITTLE_FRESH else 0.6
         }
         // An artist a few times a batch at most, never twice running.
-        return Variety.arrange(own, theirs, BATCH, RadioTuner.freshShare(base, tune), PER_ARTIST) { it.primaryArtist.lowercase() }
-            .distinctBy { it.id }
-            .filter { it.id !in rules.inQueue && rules.allowed(it) }
+        fun arranged(own: List<Song>, theirs: List<Song>) =
+            Variety.arrange(own, theirs, BATCH, RadioTuner.freshShare(base, tune), PER_ARTIST) { it.primaryArtist.lowercase() }
+                .distinctBy { it.id }
+                .filter { it.id !in rules.inQueue && rules.allowed(it) }
+        val level = (own + theirs).associate { it.id to pushedDown(it) }
+        if (level.values.all { it == 0 }) return arranged(own, theirs)
+        fun down(s: Song) = level.getValue(s.id) > 0
+        return withPushedDown(arranged(own.filterNot(::down), theirs.filterNot(::down)), arranged(own.filter(::down), theirs.filter(::down))) { level.getValue(it.id) }
+    }
+
+    /**
+     * 1.9.2: a batch of [good] songs and [down] ones the session pushes down (each arranged already). An artist just
+     * pushed down (level 1) keeps one song, at the back of the batch; further down, their songs only come when there's
+     * little else. Pushed down, never shut out: a radio with nothing but them still goes on.
+     */
+    internal fun withPushedDown(good: List<Song>, down: List<Song>, level: (Song) -> Int): List<Song> {
+        val back = down.filter { level(it) == 1 }.distinctBy { it.primaryArtist.lowercase() }.take(BACK)
+        val front = good.take(BATCH - back.size)
+        val filler = down.filter { it !in back }.sortedBy(level).take((ENOUGH - front.size - back.size).coerceAtLeast(0))
+        return spread(front + back + filler, fixed = front.size)
+    }
+
+    /** [songs] with those after the first [fixed] taken in turn, so an artist doesn't come twice running if it can be helped. */
+    private fun spread(songs: List<Song>, fixed: Int): List<Song> {
+        val out = songs.take(fixed).toMutableList()
+        val left = songs.drop(fixed).toMutableList()
+        while (left.isNotEmpty()) {
+            val last = out.lastOrNull()?.primaryArtist?.lowercase()
+            out += left.removeAt(left.indexOfFirst { it.primaryArtist.lowercase() != last }.coerceAtLeast(0))
+        }
+        return out
     }
 
     /** No repeats: a session's heard songs, and how to ask for more. */
@@ -94,8 +145,10 @@ object RadioTopUp {
         tune: RadioTune = RadioTune(), signals: RadioSignals = RadioSignals(), shuffle: Long = 0,
         noRepeats: NoRepeats? = null,
         littleOwn: Boolean = false,
+        /** Asked last, once the songs are here: what was skipped while they loaded counts too. */
+        pushedDown: (Song) -> Int = { 0 },
     ): Answer {
-        if (noRepeats == null) return Answer(batch(mine, first?.songs.orEmpty(), songRadio, rules, tune, signals, shuffle, littleOwn), if (first != null) first.continuation else continuation, seed)
+        if (noRepeats == null) return Answer(batch(mine, first?.songs.orEmpty(), songRadio, rules, tune, signals, shuffle, littleOwn, pushedDown), if (first != null) first.continuation else continuation, seed)
         val fresh: (Song) -> Boolean = { !noRepeats.heard(it) && it.id !in rules.inQueue && it.id !in rules.heardLately && !rules.turnedDown(it) && rules.allowed(it) }
         val found = LinkedHashMap<String, Song>()
         var page = first
@@ -121,10 +174,10 @@ object RadioTopUp {
             if (page == null) failed++ else { from = asking; answered = true }
         }
         val own = mine.filter { !noRepeats.heard(it) }
-        val add = batch(own, found.values.toList(), songRadio, rules, tune, signals, shuffle, littleOwn)
+        val add = batch(own, found.values.toList(), songRadio, rules, tune, signals, shuffle, littleOwn, pushedDown)
         if (add.isNotEmpty()) return Answer(add, token, from)
         val more = noRepeats.ownRadio().filter(fresh)
-        val ownBatch = batch(more, emptyList(), false, rules, tune, signals, shuffle)
+        val ownBatch = batch(more, emptyList(), false, rules, tune, signals, shuffle, pushedDown = pushedDown)
         if (ownBatch.isNotEmpty()) return Answer(ownBatch, token, from)
         // YouTube wasn't reached at all: not a reason to start repeating (the next song tries again).
         if (ask != null && !answered) return Answer(emptyList(), token, from)

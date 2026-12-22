@@ -57,6 +57,10 @@ class QueueState {
     val userQueued = MutableStateFlow<Set<String>>(emptySet())
     /** Playing along with a Listen Together host: their queue decides what's next (no autoplay or skipping here). */
     @Volatile var followingHost = false
+    /** The song the listener just picked ([listenerPicked]), until the player gets to it: going there is no "Previous". */
+    @Volatile var listenerPick: String? = null
+    /** The song Prism is about to move on from itself: leaving it is no skip of the listener's. */
+    @Volatile var leftByPrism: String? = null
     /**
      * What a party by link's songs were lined up as ([source]); null when none are. While they are lined up, the listener's
      * own queue stays the saved one (queue.json), so it is back whatever happens to Prism meanwhile.

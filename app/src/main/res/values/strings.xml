@@ -5317,6 +5317,10 @@
     <string name="no_repeats_detail">Autoplay and radios skip songs you\'ve already played</string>
     <string name="no_repeats_info">Every song that started counts, even one you skipped. A session ends after 6 hours with nothing playing. When a radio has nothing new left, Prism moves on to the radio of another song you played, then your own music. Only if that runs out too do the songs you heard longest ago come round again, and Prism tells you.</string>
     <string name="no_repeats_ran_out">No new songs left to play: some are coming round again</string>
+    <string name="adapt_radio_title">Adapt as I listen</string>
+    <string name="adapt_radio_detail">Radios and Autoplay follow what you skip and like</string>
+    <string name="adapt_radio_info">Skip two songs by one artist right away and their songs go to the back in radios and Autoplay, further with each skip. Hear one through and they\'re back. Like a song and some of the next ones are close to it. Only songs Prism picked move, never yours, and it\'s all forgotten when the session ends.</string>
+    <string name="adapt_radio_language_info">When most of the last few songs share a language, songs clearly in another one go to the back too. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can\'t always tell.</string>
     <string name="tune_radios">Tune your radios</string>
     <string name="tune_radios_info">For every radio and for autoplay. In the middle, a radio plays as it comes. Each slider only goes by what your phone really knows about a song, and a song it knows nothing about isn\'t moved.</string>
     <string name="tune_as_it_comes">As it comes</string>

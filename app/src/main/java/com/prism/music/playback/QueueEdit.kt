@@ -18,6 +18,40 @@ object QueueEdit {
         return "$count · $length"
     }
 
+    /**
+     * 1.9.2: the recommended songs still waiting, with those this session pushes down behind the others: places in
+     * [artists] (the songs' artists, in play order), in their new order. [level]: how far each is pushed down, 0 for not
+     * at all. The others keep their order, an artist not twice running where that can be helped ([after]: the artist
+     * before them); a few of the last ones go in between when one artist's songs would otherwise end the queue in a
+     * row. Unchanged when nothing, or everything, is pushed down. Asked again with the same levels, the same order.
+     */
+    fun pushedBack(artists: List<String>, level: List<Int>, after: String? = null): List<Int> {
+        val (good, down) = artists.indices.partition { level[it] <= 0 }
+        if (good.isEmpty() || down.isEmpty()) return artists.indices.toList()
+        fun turns(of: List<Int>, start: String?): List<Int> {
+            val left = of.toMutableList()
+            val out = ArrayList<Int>(of.size)
+            var last = start
+            while (left.isNotEmpty()) {
+                val at = left.indexOfFirst { artists[it].isBlank() || artists[it] != last }.coerceAtLeast(0)
+                out += left.removeAt(at)
+                last = artists[out.last()]
+            }
+            return out
+        }
+        val first = turns(good, after)
+        val back = down.groupBy { level[it] }.toSortedMap().values.flatMap { turns(it, null) }
+        val rows = (listOf(first.last()) + back).zipWithNext().count { (a, b) -> artists[a].isNotBlank() && artists[a] == artists[b] }
+        val between = ArrayDeque(first.takeLast(minOf(rows, first.size / 3)))
+        val out = first.dropLast(between.size).toMutableList()
+        for (i in back) {
+            if (between.isNotEmpty() && artists[i] == artists[out.last()]) out += between.removeFirst()
+            out += i
+        }
+        out += between
+        return out
+    }
+
     /** What "Save the queue" sends to YouTube Music: [ids], and how many of the queue's phone files stayed out. */
     class ForYouTube(val ids: List<String>, val phoneFilesLeftOut: Int)
 

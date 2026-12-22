@@ -510,11 +510,14 @@ class MetaRepository(
         songs.values.mapNotNull { Genres.normalize(it.substringBefore('|')) }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
     /** The categories Apple files [song] under (from its artist's songs on iTunes); empty if it isn't among them. */
-    private fun ownCategories(song: Song, songs: Map<String, String>): List<String> {
+    private fun ownCategories(song: Song, songs: Map<String, String>): List<String> =
+        ownRaw(song, songs)?.split('|')?.mapNotNull { Genres.normalize(it) }?.distinct().orEmpty()
+
+    /** The same in Apple's own words ("K-Pop|Pop"), or null. */
+    private fun ownRaw(song: Song, songs: Map<String, String>): String? {
         val t = key(cleanTitle(song.title))
-        if (t.isBlank()) return emptyList()
-        val raw = songs[t] ?: songs.entries.firstOrNull { (k, _) -> t.length >= 4 && (k.startsWith("$t ") || t.startsWith("$k ")) }?.value
-        return raw?.split('|')?.mapNotNull { Genres.normalize(it) }?.distinct().orEmpty()
+        if (t.isBlank()) return null
+        return songs[t] ?: songs.entries.firstOrNull { (k, _) -> t.length >= 4 && (k.startsWith("$t ") || t.startsWith("$k ")) }?.value
     }
 
     /**
@@ -691,6 +694,23 @@ class MetaRepository(
                 ?: itunesSongs[itunesSongsKey(s.primaryArtist)]?.let { fromItunes(s, it) }
                 ?: byArtist[exactArtistKey(s.primaryArtist)] ?: byArtist[artistKey(s.primaryArtist)]
             g?.let { s.id to it }
+        }.toMap()
+    }
+
+    /**
+     * What Apple files each song under, in its own words ("K-Pop", "Bollywood"), before [Genres.normalize] folds them into
+     * Prism's: for telling a song's language (1.9.2). The song's own, else what most of its artist's songs are under. Only
+     * from what's here already, no network.
+     */
+    suspend fun cachedGenreNames(songs: List<Song>): Map<String, List<String>> = withContext(Dispatchers.IO) {
+        // A name with no Latin letters has an empty key, one for all of them: not theirs.
+        val keys = songs.map { it.primaryArtist }.filter { key(it).isNotBlank() }.distinct().associateWith { itunesSongsKey(it) }
+        val theirs = keys.values.distinct().chunked(500).flatMap { dao.genres(it) }.associate { it.key to decodeSongs(it.genre) }
+        songs.mapNotNull { s ->
+            val filed = theirs[keys[s.primaryArtist] ?: return@mapNotNull null]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val own = ownRaw(s, filed)?.split('|')
+            val most = filed.values.map { it.substringBefore('|') }.groupingBy { it }.eachCount().maxBy { it.value }
+            (own ?: listOfNotNull(most.key.takeIf { most.value * 2 > filed.size })).takeIf { it.isNotEmpty() }?.let { s.id to it }
         }.toMap()
     }
 

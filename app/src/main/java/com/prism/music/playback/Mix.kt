@@ -576,7 +576,8 @@ class MixEngine(
             refuse(item.mediaId)
             return 1000
         }
-        main.seekTo(p.toIndex, p.inMs)
+        handingOver = true
+        try { main.seekTo(p.toIndex, p.inMs) } finally { handingOver = false }
         state.mark.value = null
         state.why.value = null
         state.into.value = null

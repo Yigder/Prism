@@ -866,6 +866,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             val first = listed.indexOf(start)
             // #845: the player opens on it, so its picture is loaded with its sound.
             if (startVideo != null) service?.expectPicture()
+            c.listenerPicked(list[first])
             p.setMediaItems(list.mapIndexed { i, s -> s.toMediaItem(if (i == first) startVideo else null) }, first, startMs.coerceAtLeast(0))
             // The song it starts on first, the rest in a new order.
             if (shuffled) reshuffle(p)
@@ -954,6 +955,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val now = order.indexOf(p.currentMediaItemIndex).coerceAtLeast(0)
         val heard = order.take(if (other) now + 1 else now).map { p.getMediaItemAt(it) }
         p.shuffleModeEnabled = false
+        c.listenerPicked(start ?: song)
         if (start != null) {
             p.setMediaItems(heard + start.toMediaItem(), heard.size, 0)
         } else {
@@ -1202,7 +1204,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
                 return@withPlayer
             }
-            p.setMediaItems(queueItems(q.songs, q.marked.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            p.setMediaItems(queueItems(q.songs, q.marked.toSet(), q.placed.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
             val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
             if (shuffled) p.setShuffleOrder(HistoryShuffleOrder(q.shuffleOrder.toIntArray()) { p.currentMediaItemIndex })
             p.shuffleModeEnabled = shuffled
@@ -1227,6 +1229,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         c.queue.userQueued.value = emptySet()
         ensureStarted()
         withPlayer { p ->
+            c.listenerPicked(song)
             p.setMediaItems(listOf(song.toMediaItem()), 0, 0)
             p.prepare()
             p.playWhenReady = false
@@ -1356,7 +1359,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     internal fun resumeSaved(resumption: Resumption) = withPlayer { p ->
         if (p.mediaItemCount == 0) {
             c.queue.source.value = QueueSource(QueueKind.OTHER, resumption.title)
-            p.setMediaItems(queueItems(resumption.songs, resumption.marked), resumption.index, resumption.positionMs)
+            p.setMediaItems(queueItems(resumption.songs, resumption.marked, resumption.placed), resumption.index, resumption.positionMs)
         }
         ensureStarted()
         if (p.playbackState == Player.STATE_IDLE) p.prepare()
@@ -1391,6 +1394,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     }
     fun skipTo(picked: Int) = withPlayer { p ->
         var index = picked
+        if (picked != p.currentMediaItemIndex && picked in 0 until p.mediaItemCount) c.listenerPicked(p.getMediaItemAt(picked).toSong())
         // Shuffled, the song picked plays next in the order, so Previous comes back to the one playing now (and the
         // listener's queued songs, after the playing one, follow it).
         // Q3 (1.8.8.5, #604): a song already played starts the queue again from it, every other song after it in a
@@ -1501,7 +1505,16 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             }
         }
     }
-    fun move(from: Int, to: Int) = withPlayer { it.moveMediaItem(from, to) }
+    fun move(from: Int, to: Int) = withPlayer {
+        if (from != to && from in 0 until it.mediaItemCount) markPlaced(it, from)
+        it.moveMediaItem(from, to)
+    }
+
+    /** 1.9.2: a song the listener moved stays where they put it ([placedMark]): "Adapt as I listen" leaves it alone. */
+    private fun markPlaced(p: ExoPlayer, index: Int) {
+        val item = p.getMediaItemAt(index)
+        if (index != p.currentMediaItemIndex && !item.placedMark) p.replaceKeepingOrder(index, item.withPlacedMark())
+    }
 
     // ---- Editing several songs at once (R11, #159): what the queue's selection and its rows' ⋯ menus do.
 
@@ -1518,6 +1531,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     private fun shift(p: ExoPlayer, indices: List<Int>, to: (MutableList<Int>, Int) -> Int) {
         val plan = QueueEdit.plan(p.mediaItemCount, indices, c.queue.autoplayStart.value, to)
+        indices.forEach { markPlaced(p, it) }
         plan.moves.forEach { (from, at) -> p.moveMediaItem(from, at) }
         c.queue.autoplayStart.value = plan.autoplayStart
     }
@@ -1616,6 +1630,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     fun moveInPlayOrder(index: Int, beside: Int, after: Boolean) = withPlayer { p ->
         if (!p.shuffleModeEnabled) return@withPlayer
+        if (index in 0 until p.mediaItemCount) markPlaced(p, index)
         val order = p.shuffleOrder as? HistoryShuffleOrder ?: HistoryShuffleOrder(playOrder(p).toIntArray()) { p.currentMediaItemIndex }
         p.setShuffleOrder(order.placed(index, beside, after))
     }

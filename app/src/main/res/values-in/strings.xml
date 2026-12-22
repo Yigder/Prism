@@ -4837,6 +4837,10 @@
     <string name="no_repeats_detail">Putar otomatis dan radio melewati lagu yang sudah kamu putar</string>
     <string name="no_repeats_info">Setiap lagu yang dimulai dihitung, termasuk yang kamu lewati. Sesi berakhir setelah 6 jam tanpa pemutaran. Jika sebuah radio kehabisan lagu baru, Prism beralih ke radio lagu lain yang kamu putar, lalu ke musikmu sendiri. Hanya jika itu juga habis, lagu yang terakhir kamu dengar paling lama lalu akan diputar lagi, dan Prism memberi tahu kamu.</string>
     <string name="no_repeats_ran_out">Tidak ada lagu baru lagi: sebagian diputar ulang</string>
+    <string name="adapt_radio_title">Menyesuaikan saat saya mendengarkan</string>
+    <string name="adapt_radio_detail">Radio dan Putar otomatis mengikuti yang kamu lewati dan sukai</string>
+    <string name="adapt_radio_info">Lewati dua lagu dari satu artis di awal, dan lagu-lagunya pindah ke belakang di radio dan Putar otomatis, makin jauh setiap kali dilewati. Dengarkan satu sampai habis dan mereka kembali. Sukai sebuah lagu dan beberapa lagu berikutnya akan mirip dengannya. Hanya lagu pilihan Prism yang berpindah, bukan milikmu, dan semuanya dilupakan saat sesi berakhir.</string>
+    <string name="adapt_radio_language_info">Jika sebagian besar lagu terakhir berbahasa sama, lagu yang jelas berbahasa lain juga pindah ke belakang. Prism melihat huruf pada judul, lirik yang sudah ada di ponselmu, dan genre yang dikenalnya, jadi tidak selalu bisa tahu.</string>
     <string name="tune_radios">Atur radiomu</string>
     <string name="tune_radios_info">Untuk setiap radio dan untuk putar otomatis. Di tengah, radio diputar apa adanya. Setiap penggeser hanya menurut apa yang benar-benar diketahui ponselmu tentang sebuah lagu, dan lagu yang tidak diketahuinya tidak digeser.</string>
     <string name="tune_as_it_comes">Apa adanya</string>

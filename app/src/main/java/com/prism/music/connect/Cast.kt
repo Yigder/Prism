@@ -936,7 +936,10 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             resetAnchor(s)
             if (p.currentMediaItem?.mediaId != next.song.id) {
                 val idx = p.nextMediaItemIndex
-                if (idx != C.INDEX_UNSET && p.getMediaItemAt(idx).mediaId == next.song.id) p.seekTo(idx, 0)
+                if (idx != C.INDEX_UNSET && p.getMediaItemAt(idx).mediaId == next.song.id) {
+                    c.queue.leftByPrism = p.currentMediaItem?.mediaId
+                    p.seekTo(idx, 0)
+                }
             }
             armNext(s)
             return

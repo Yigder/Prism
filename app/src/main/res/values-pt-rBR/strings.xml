@@ -4973,6 +4973,10 @@
     <string name="no_repeats_detail">A reprodução automática e as rádios pulam músicas que você já tocou</string>
     <string name="no_repeats_info">Toda música que começou conta, até uma que você pulou. Uma sessão termina após 6 horas sem nada tocando. Quando uma rádio não tem mais nada novo, o Prism passa para a rádio de outra música que você tocou, depois para a sua própria música. Só se isso também acabar é que as músicas que você ouviu há mais tempo voltam, e o Prism avisa.</string>
     <string name="no_repeats_ran_out">Não há mais músicas novas: algumas estão voltando</string>
+    <string name="adapt_radio_title">Adaptar enquanto ouço</string>
+    <string name="adapt_radio_detail">As rádios e a reprodução automática seguem o que você pula e curte</string>
+    <string name="adapt_radio_info">Pule logo no início duas músicas de um artista e as dele vão para o fim nas rádios e na reprodução automática, mais longe a cada pulo. Ouça uma até o fim e elas voltam. Curta uma música e algumas das próximas serão próximas dela. Só se movem as músicas que o Prism escolheu, nunca as suas, e tudo é esquecido quando a sessão termina.</string>
+    <string name="adapt_radio_language_info">Quando a maioria das últimas músicas tem o mesmo idioma, as que estão claramente em outro também vão para o fim. O Prism se baseia nas letras dos títulos, nas letras de músicas que já estão no seu celular e nos gêneros que conhece, então nem sempre dá para saber.</string>
     <string name="tune_radios">Ajustar suas rádios</string>
     <string name="tune_radios_info">Para todas as rádios e para a reprodução automática. No meio, a rádio toca do jeito que vem. Cada controle só considera o que o celular realmente sabe sobre uma música, e uma música sobre a qual ele não sabe nada não é movida.</string>
     <string name="tune_as_it_comes">Do jeito que vem</string>

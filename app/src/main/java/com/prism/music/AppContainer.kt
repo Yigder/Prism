@@ -995,6 +995,15 @@ class AppContainer(val app: Application) {
             },
         )
     }
+    /** What this session's songs are sung in, as far as the phone can tell (1.9.2). */
+    val songLanguages by lazy {
+        com.prism.music.data.foryou.SongLanguages(
+            lyrics = { song -> runCatching { lyrics.savedOnly(song)?.plain }.getOrNull() },
+            genres = { songs -> runCatching { meta.cachedGenreNames(songs) }.getOrDefault(emptyMap()) },
+        )
+    }
+    /** What the listener makes of a radio while it plays, for this session only (1.9.2). */
+    val sessionTaste by lazy { com.prism.music.data.foryou.SessionTaste(on = { settings.current.behavior.adaptRadio }, languageOf = { songLanguages.of(it) }) }
     /** Prism's holiday mixes, Thanksgiving and Christmas (1.8.0), made when first opened in their season, or ahead on Wi-Fi. */
     val seasonal by lazy { com.prism.music.data.seasonal.SeasonalMixes(this) }
     /** Sends a Blend's other half back over Wi-Fi, so both phones have it ([com.prism.music.data.blend.BlendExchange]). */
