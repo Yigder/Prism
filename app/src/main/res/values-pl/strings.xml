@@ -6356,7 +6356,7 @@
     <string name="playlist_length_days_hours">Dni i godziny</string>
     <string name="playlist_length_hours_minutes">Godziny i minuty</string>
     <string name="car_folders">Foldery w samochodzie</string>
-    <string name="car_folders_info">Wybierz, które foldery Android Auto pokazuje na ekranie głównym, w kolejności zaznaczania. Co najmniej jeden pozostaje zaznaczony.</string>
+    <string name="car_folders_info">Wybierz, które foldery Android Auto pokazuje na ekranie głównym, w kolejności zaznaczania. Co najmniej jeden pozostaje zaznaczony. Samochody pokazują cztery, więc odznacz jeden, aby dodać inny.</string>
     <string name="car_folders_keywords">android auto samochód foldery ekran główny karty ostatnie biblioteka dla ciebie</string>
     <string name="ls_tools">Narzędzia tekstów</string>
     <string name="ls_tools_value">W odtwarzaczu: ⋯ → Tekst</string>

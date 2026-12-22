@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">일 및 시간</string>
     <string name="playlist_length_hours_minutes">시간 및 분</string>
     <string name="car_folders">차량 폴더</string>
-    <string name="car_folders_info">Android Auto 홈 화면에 표시할 폴더를 선택한 순서대로 고릅니다. 적어도 하나는 선택된 채로 남습니다.</string>
+    <string name="car_folders_info">Android Auto 홈 화면에 표시할 폴더를 선택한 순서대로 고릅니다. 적어도 하나는 선택된 채로 남습니다. 차량에는 4개가 표시되므로 다른 폴더를 추가하려면 하나를 해제하세요.</string>
     <string name="car_folders_keywords">android auto 차 폴더 홈 화면 탭 최근 라이브러리 맞춤</string>
     <string name="ls_tools">가사 도구</string>
     <string name="ls_tools_value">플레이어에서: ⋯ → 가사</string>

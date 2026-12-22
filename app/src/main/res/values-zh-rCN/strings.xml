@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">天和小时</string>
     <string name="playlist_length_hours_minutes">小时和分钟</string>
     <string name="car_folders">车内文件夹</string>
-    <string name="car_folders_info">选择 Android Auto 主屏幕上列出的文件夹，顺序按你勾选的先后。至少保留一个勾选。</string>
+    <string name="car_folders_info">选择 Android Auto 主屏幕上列出的文件夹，顺序按你勾选的先后。至少保留一个勾选。车机显示四个，要添加其他文件夹请先取消勾选一个。</string>
     <string name="car_folders_keywords">android auto 车 文件夹 主屏幕 标签 最近 资料库 为你推荐</string>
     <string name="ls_tools">歌词工具</string>
     <string name="ls_tools_value">在播放器中：⋯ → 歌词</string>

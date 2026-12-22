@@ -6265,7 +6265,7 @@
     <string name="playlist_length_days_hours">Dias e horas</string>
     <string name="playlist_length_hours_minutes">Horas e minutos</string>
     <string name="car_folders">Pastas no carro</string>
-    <string name="car_folders_info">Escolha as pastas que o Android Auto lista no ecrã inicial, pela ordem em que as assinalar. Pelo menos uma fica assinalada.</string>
+    <string name="car_folders_info">Escolha as pastas que o Android Auto lista no ecrã inicial, pela ordem em que as assinalar. Pelo menos uma fica assinalada. Os carros mostram quatro, por isso desmarque uma para adicionar outra.</string>
     <string name="car_folders_keywords">android auto carro pastas ecrã inicial separadores recentes biblioteca para si</string>
     <string name="ls_tools">Ferramentas de letra</string>
     <string name="ls_tools_value">No leitor: ⋯ → Letra</string>

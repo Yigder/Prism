@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">دن اور گھنٹے</string>
     <string name="playlist_length_hours_minutes">گھنٹے اور منٹ</string>
     <string name="car_folders">کار میں فولڈرز</string>
-    <string name="car_folders_info">منتخب کریں کہ Android Auto اپنی ہوم اسکرین پر کون سے فولڈر دکھائے، اسی ترتیب سے جس میں آپ نشان لگاتے ہیں۔ کم از کم ایک نشان زد رہتا ہے۔</string>
+    <string name="car_folders_info">منتخب کریں کہ Android Auto اپنی ہوم اسکرین پر کون سے فولڈر دکھائے، اسی ترتیب سے جس میں آپ نشان لگاتے ہیں۔ کم از کم ایک نشان زد رہتا ہے۔ گاڑی میں چار دکھائی دیتے ہیں، اس لیے دوسرا شامل کرنے کے لیے کسی ایک کا نشان ہٹائیں۔</string>
     <string name="car_folders_keywords">android auto کار فولڈرز ہوم اسکرین ٹیبز حالیہ لائبریری آپ کے لیے</string>
     <string name="ls_tools">بول کے ٹولز</string>
     <string name="ls_tools_value">پلیئر میں: ⋯ ← بول</string>

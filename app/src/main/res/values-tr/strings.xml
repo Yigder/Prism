@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Gün ve saat</string>
     <string name="playlist_length_hours_minutes">Saat ve dakika</string>
     <string name="car_folders">Arabadaki klasörler</string>
-    <string name="car_folders_info">Android Auto\'nun ana ekranında hangi klasörleri göstereceğini, işaretlediğiniz sırayla seçin. En az biri işaretli kalır.</string>
+    <string name="car_folders_info">Android Auto\'nun ana ekranında hangi klasörleri göstereceğini, işaretlediğiniz sırayla seçin. En az biri işaretli kalır. Arabalar dört klasör gösterir, bu yüzden başka birini eklemek için birinin işaretini kaldırın.</string>
     <string name="car_folders_keywords">android auto araba klasörler ana ekran sekmeler son kütüphane sizin için</string>
     <string name="ls_tools">Söz araçları</string>
     <string name="ls_tools_value">Oynatıcıda: ⋯ → Şarkı sözleri</string>

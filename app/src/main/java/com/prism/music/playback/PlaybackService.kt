@@ -3995,6 +3995,15 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     return@future MediaSession.MediaItemsWithStartPosition(list.map { it.toMediaItem() }, 0, C.TIME_UNSET)
                 }
             }
+            // An episode from Podcasts: on its own, from where it was left.
+            if (single != null && single.toSong() == null) {
+                tree.episodePick(single.mediaId)?.let { (episode, at) ->
+                    c.queue.source.value = QueueSource(QueueKind.OTHER, episode.artistText)
+                    forgetOldQueue()
+                    c.queue.autoplayContinuation = null
+                    return@future MediaSession.MediaItemsWithStartPosition(listOf(episode.toMediaItem()), 0, at)
+                }
+            }
             // One song tapped in a list: play the list from that song.
             if (single != null && single.toSong() == null) {
                 tree.folderOf(single.mediaId)?.let { (title, list) ->

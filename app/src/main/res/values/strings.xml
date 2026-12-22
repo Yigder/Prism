@@ -6249,7 +6249,7 @@
     <string name="playlist_length_days_hours">Days and hours</string>
     <string name="playlist_length_hours_minutes">Hours and minutes</string>
     <string name="car_folders">Folders in the car</string>
-    <string name="car_folders_info">Choose which folders Android Auto lists on its home screen, in the order you tick them. At least one stays ticked.</string>
+    <string name="car_folders_info">Choose which folders Android Auto lists on its home screen, in the order you tick them. At least one stays ticked. Cars show four, so untick one to add another.</string>
     <string name="car_folders_keywords">android auto car folders home screen tabs root recents library made for you</string>
     <string name="ls_tools">Lyrics tools</string>
     <string name="ls_tools_value">In the player: ⋯ → Lyrics</string>

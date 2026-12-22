@@ -6538,7 +6538,7 @@
     <string name="playlist_length_days_hours">الأيام والساعات</string>
     <string name="playlist_length_hours_minutes">الساعات والدقائق</string>
     <string name="car_folders">المجلدات في السيارة</string>
-    <string name="car_folders_info">اختر المجلدات التي يعرضها Android Auto على شاشته الرئيسية، بالترتيب الذي تحدده. يبقى مجلد واحد على الأقل محددًا.</string>
+    <string name="car_folders_info">اختر المجلدات التي يعرضها Android Auto على شاشته الرئيسية، بالترتيب الذي تحدده. يبقى مجلد واحد على الأقل محددًا. تعرض السيارات أربعة، فألغِ تحديد أحدها لإضافة آخر.</string>
     <string name="car_folders_keywords">أندرويد أوتو السيارة المجلدات الشاشة الرئيسية علامات التبويب الأخيرة المكتبة مصنوع لك</string>
     <string name="ls_tools">أدوات الكلمات</string>
     <string name="ls_tools_value">في المشغّل: ⋯ ← الكلمات</string>

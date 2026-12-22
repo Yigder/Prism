@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">Hari dan jam</string>
     <string name="playlist_length_hours_minutes">Jam dan menit</string>
     <string name="car_folders">Folder di mobil</string>
-    <string name="car_folders_info">Pilih folder yang ditampilkan Android Auto di layar beranda, sesuai urutan yang Anda centang. Minimal satu tetap tercentang.</string>
+    <string name="car_folders_info">Pilih folder yang ditampilkan Android Auto di layar beranda, sesuai urutan yang Anda centang. Minimal satu tetap tercentang. Mobil menampilkan empat, jadi hapus centang satu untuk menambahkan yang lain.</string>
     <string name="car_folders_keywords">android auto mobil folder layar beranda tab terbaru pustaka untuk anda</string>
     <string name="ls_tools">Alat lirik</string>
     <string name="ls_tools_value">Di pemutar: ⋯ → Lirik</string>

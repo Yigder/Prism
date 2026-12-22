@@ -6083,7 +6083,7 @@
     <string name="playlist_length_days_hours">Hari dan jam</string>
     <string name="playlist_length_hours_minutes">Jam dan minit</string>
     <string name="car_folders">Folder dalam kereta</string>
-    <string name="car_folders_info">Pilih folder yang disenaraikan Android Auto pada skrin utamanya, mengikut urutan anda menandakannya. Sekurang-kurangnya satu kekal ditanda.</string>
+    <string name="car_folders_info">Pilih folder yang disenaraikan Android Auto pada skrin utamanya, mengikut urutan anda menandakannya. Sekurang-kurangnya satu kekal ditanda. Kereta memaparkan empat, jadi nyahtanda satu untuk menambah yang lain.</string>
     <string name="car_folders_keywords">android auto kereta folder skrin utama tab terkini pustaka untuk anda</string>
     <string name="ls_tools">Alat lirik</string>
     <string name="ls_tools_value">Dalam pemain: ⋯ → Lirik</string>

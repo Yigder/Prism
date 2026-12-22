@@ -18,18 +18,25 @@ import com.prism.music.data.openArtist
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.PlaylistItem
+import com.prism.music.data.model.PodcastItem
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
 import com.prism.music.data.model.hiRes
+import com.prism.music.data.podcast.song
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.Request
 import java.io.File
 import java.security.MessageDigest
@@ -39,8 +46,24 @@ import java.util.concurrent.ConcurrentHashMap
  * The browse tree Android Auto (and other media browsers) see:
  * Home · Liked songs · Library · Recently played, plus search.
  */
-class MediaTree(private val c: AppContainer) {
+class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFeeds(c)) {
     companion object {
+        /** 1.9.2 (#459): episodes under way and the listener's shows, in Library and, when chosen, as a tab. */
+        const val PODCASTS = "podcasts"
+        /** One show's episodes, newest first. */
+        const val SHOW = "pod:"
+        private const val EPISODES_EACH = 200
+        /** How long the account's shows are kept before they're asked for again. */
+        private const val KEPT_MS = 10 * 60_000L
+        /** 1.9.2: YouTube Music's new releases, moods and genres, and charts, read only when opened. */
+        const val EXPLORE = "explore"
+        const val NEW_RELEASES = "xp:new"
+        const val MOODS = "xp:moods"
+        const val CHARTS = "xp:charts"
+        /** One mood or genre: its page's id, then "|" and what that page is asked with. */
+        const val MOOD = "xm:"
+        private const val EXPLORE_KEPT_MS = 30 * 60_000L
+        private const val SHELF_EACH = 25
         const val ROOT = "root"
         const val HOME = "home"
         const val LIKED = "liked"
@@ -87,6 +110,10 @@ class MediaTree(private val c: AppContainer) {
     /** Songs per browsed folder, so tapping one song plays the whole list from there. */
     private val folders = ConcurrentHashMap<String, Pair<String, List<Song>>>()
     private var homeShelves: List<Shelf> = emptyList()
+    /** Episodes listed under Podcasts: one tapped plays on its own, from where it was left. */
+    private val listedEpisodes: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    /** The account's shows: whose (the sign-in), when they were read, and what they were. */
+    @Volatile private var accountKept: Triple<String, Long, List<PodcastItem>>? = null
     /** Search results by query (lower case), oldest first. */
     private val searches = LinkedHashMap<String, List<MediaItem>>()
 
@@ -122,6 +149,9 @@ class MediaTree(private val c: AppContainer) {
     /** Settings → Lyrics → Android Auto → "Covers in a grid" (Reddit 1.7: "a home like Spotify's"). */
     private val grid get() = c.settings.current.autoGrid
 
+    /** Explore's pages as last read, and when. */
+    private val explored = ConcurrentHashMap<String, Pair<Long, List<Shelf>>>()
+
     /** A folder whose contents show as cover tiles ([androidx.media3.session.MediaConstants]), when the grid's on. */
     private fun styled(browsableGrid: Boolean, playableGrid: Boolean): android.os.Bundle? = if (!grid) null else android.os.Bundle().apply {
         putInt(androidx.media3.session.MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
@@ -145,7 +175,18 @@ class MediaTree(private val c: AppContainer) {
     suspend fun children(parentId: String): List<MediaItem> = when {
         // Four tabs, as cars show a root's first four folders along the top (Liked songs and Downloads open Library).
         // The listener may pick which and in what order (Settings > Car, I262); nothing picked is these four.
-        parentId == ROOT -> rootFolders(c.settings.current.behavior.carFolders)
+        parentId == ROOT -> {
+            val chosen = c.settings.current.behavior.carFolders
+            if (PODCASTS in rootFolderIds(chosen)) readShows()
+            rootFolders(chosen)
+        }
+        parentId == PODCASTS -> podcasts()
+        parentId == EXPLORE -> explore()
+        parentId == NEW_RELEASES -> newReleases()
+        parentId == MOODS -> moods()
+        parentId.startsWith(MOOD) -> mood(parentId)
+        parentId == CHARTS -> shelfRows(CHARTS, tr(R.string.explore_charts), kept(CHARTS) { feeds.charts() })
+        parentId.startsWith(SHOW) -> show(parentId.removePrefix(SHOW))
         // Home: every section's albums, playlists and songs as tiles under its heading (with the grid), like Spotify's
         // home; without the grid, the sections as folders, as before.
         parentId == HOME -> {
@@ -185,6 +226,7 @@ class MediaTree(private val c: AppContainer) {
         parentId == LIBRARY -> {
             var playlists = c.library.playlists.value
             if (playlists.isEmpty() && c.settings.current.isLoggedIn) playlists = runCatching { c.ytm.libraryPlaylists() }.getOrDefault(emptyList())
+            readShows()
             libraryTop() + libraryLists(playlists).map { (folderId, it) ->
                 folder(folderId, it.title, it.subtitle, c.covers.art(it), MediaMetadata.MEDIA_TYPE_PLAYLIST)
             }
@@ -240,8 +282,10 @@ class MediaTree(private val c: AppContainer) {
     }
 
     /** The root's folders for [chosen] ([rootFolderIds]): each with its own tile picture, in the listener's order. */
-    private fun rootFolders(chosen: String): List<MediaItem> = rootFolderIds(chosen).map { id ->
+    private fun rootFolders(chosen: String): List<MediaItem> = rootIds(chosen).map { id ->
         when (id) {
+            PODCASTS -> podcastsFolder()
+            EXPLORE -> exploreFolder()
             HOME -> folder(HOME, tr(R.string.home), extras = styled(browsableGrid = true, playableGrid = true), fallback = "ic_auto_home")
             MADE_FOR_YOU -> folder(MADE_FOR_YOU, tr(R.string.made_for_you), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_foryou")
             RECENT -> folder(RECENT, tr(R.string.recents), type = MediaMetadata.MEDIA_TYPE_PLAYLIST, fallback = "ic_auto_recent")
@@ -251,6 +295,149 @@ class MediaTree(private val c: AppContainer) {
 
     /** I169: an album's tracks YouTube greys out stay out of the car's lists and voice picks (all of them, if every one is greyed). */
     private fun withoutGreyed(songs: List<Song>): List<Song> = songs.filter { !it.unavailable }.ifEmpty { songs }
+
+    private fun rootIds(chosen: String): List<String> =
+        rootFolderIds(chosen).filter { (it != PODCASTS || hasPodcasts()) && (it != EXPLORE || !feeds.offline()) }.ifEmpty { CAR_ROOT_FOLDERS }
+
+    private fun podcastsFolder() =
+        folder(PODCASTS, tr(R.string.podcasts), type = MediaMetadata.MEDIA_TYPE_FOLDER_PODCASTS, fallback = "ic_auto_podcasts")
+
+    /** The RSS shows are read from their file the first time they're asked for: off the main thread. */
+    private suspend fun readShows() = withContext(Dispatchers.IO) { c.rssPodcasts.shows.value }
+
+    /** Whether Podcasts has anything to open: offline, only what can play from the phone. */
+    private fun hasPodcasts(): Boolean {
+        val away = feeds.offline()
+        fun can(id: String) = !away || c.availableOffline(id)
+        return c.episodes.inProgress.value.any { can(it.song.id) } ||
+            c.rssPodcasts.shows.value.any { show -> !away || show.episodes.any { can(it.id) } } ||
+            (!away && feeds.signedIn())
+    }
+
+    /** Continue listening, then Your shows: the RSS ones and the account's. */
+    private suspend fun podcasts(): List<MediaItem> = withContext(Dispatchers.IO) {
+        val away = feeds.offline()
+        val listening = c.episodes.inProgress.value.filter { !away || c.availableOffline(it.song.id) }
+            .map { episode(it.song, tr(R.string.continue_listening)) }
+        val yours = tr(R.string.your_shows)
+        val rss = c.rssPodcasts.shows.value.filter { show -> !away || show.episodes.any { c.availableOffline(it.id) } }
+            .map { showFolder(it.id, it.title, it.author, it.image, yours) }
+        val account = if (away || !feeds.signedIn()) emptyList() else accountShows().map { showFolder(it.id, it.title, it.subtitle, it.thumbnail, yours) }
+        listening + (rss + account).take(LIBRARY_EACH)
+    }
+
+    private fun showFolder(id: String, title: String, subtitle: String?, art: String?, group: String) =
+        folder(SHOW + id, title, subtitle, art, MediaMetadata.MEDIA_TYPE_PODCAST, grouped(group), "ic_auto_podcasts")
+
+    private suspend fun accountShows(): List<PodcastItem> {
+        val who = c.settings.current.cookie
+        val kept = accountKept?.takeIf { it.first == who }
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (kept != null && now - kept.second < KEPT_MS) return kept.third
+        return orNull { feeds.accountShows() }?.also { accountKept = Triple(who, now, it) } ?: kept?.third.orEmpty()
+    }
+
+    private suspend fun show(id: String): List<MediaItem> = withContext(Dispatchers.IO) {
+        val away = feeds.offline()
+        val rss = c.rssPodcasts.show(id)
+        val episodes = when {
+            rss != null -> rss.episodes.take(EPISODES_EACH).map { it.song(rss) }
+            // A feed that's been removed, or an account's show with no network: nothing to ask.
+            away || id.startsWith(Song.RSS_PREFIX) -> emptyList()
+            else -> orNull { feeds.episodes(id) }.orEmpty().take(EPISODES_EACH)
+        }
+        episodes.filter { !away || c.availableOffline(it.id) }.map { episode(it) }
+    }
+
+    /** An episode's row, marked as played, part played or new, as a car draws them. */
+    private fun episode(song: Song, group: String? = null): MediaItem {
+        listedEpisodes += song.id
+        val extras = group?.let(::grouped) ?: android.os.Bundle()
+        val entry = c.episodes.inProgress.value.firstOrNull { it.song.id == song.id }
+        extras.putInt(
+            androidx.media3.session.MediaConstants.EXTRAS_KEY_COMPLETION_STATUS,
+            when {
+                entry != null -> androidx.media3.session.MediaConstants.EXTRAS_VALUE_COMPLETION_STATUS_PARTIALLY_PLAYED
+                song.id in c.episodes.played.value -> androidx.media3.session.MediaConstants.EXTRAS_VALUE_COMPLETION_STATUS_FULLY_PLAYED
+                else -> androidx.media3.session.MediaConstants.EXTRAS_VALUE_COMPLETION_STATUS_NOT_PLAYED
+            },
+        )
+        if (entry != null && entry.durationMs > 0) {
+            extras.putDouble(androidx.media3.session.MediaConstants.EXTRAS_KEY_COMPLETION_PERCENTAGE, (entry.positionMs.toDouble() / entry.durationMs).coerceIn(0.0, 1.0))
+        }
+        return playable(song, extras)
+    }
+
+    /**
+     * An episode tapped in the car, and where to start it: it plays on its own, as in the app, from where it was left.
+     * Null for anything else (an episode in a music list plays on through that list).
+     */
+    suspend fun episodePick(mediaId: String): Pair<Song, Long>? {
+        if (mediaId !in listedEpisodes && folderOf(mediaId) != null) return null
+        val song = song(mediaId)?.takeIf { it.isEpisode } ?: return null
+        return song to (c.episodes.positionOf(mediaId).takeIf { it > 0 } ?: androidx.media3.common.C.TIME_UNSET)
+    }
+
+    /** An episode the car still remembers after Prism was closed: one under way, or one of an RSS show's. */
+    private suspend fun rememberedEpisode(id: String): Song? = c.episodes.inProgress.value.firstOrNull { it.song.id == id }?.song
+        ?: if (!id.startsWith(Song.RSS_PREFIX)) null else withContext(Dispatchers.IO) {
+            c.rssPodcasts.show(id.substringBeforeLast(':'))?.let { show -> show.episodes.firstOrNull { it.id == id }?.song(show) }
+        }
+
+    private inline fun <T> orNull(block: () -> T): T? = try {
+        block()
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun exploreFolder() = folder(EXPLORE, tr(R.string.explore), fallback = "ic_auto_explore")
+
+    /** Explore's three folders. Offline there's nothing to show, so none. Opening this asks nothing yet. */
+    private fun explore(): List<MediaItem> = if (feeds.offline()) emptyList() else listOf(
+        folder(NEW_RELEASES, tr(R.string.new_releases), type = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_explore"),
+        folder(MOODS, tr(R.string.moods_genres), type = MediaMetadata.MEDIA_TYPE_FOLDER_GENRES, fallback = "ic_auto_explore"),
+        folder(CHARTS, tr(R.string.explore_charts), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_explore"),
+    )
+
+    /** An Explore page, kept for half an hour. One that can't be read isn't kept: asked again, it tries again. */
+    private suspend fun kept(key: String, load: suspend () -> List<Shelf>): List<Shelf> {
+        if (feeds.offline()) return emptyList()
+        val before = explored[key]
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (before != null && now - before.first < EXPLORE_KEPT_MS) return before.second
+        val fresh = orNull { load() }?.takeIf { it.isNotEmpty() } ?: return before?.second.orEmpty()
+        explored[key] = now to fresh
+        return fresh
+    }
+
+    /** The albums and singles on YouTube Music's Explore page (told by what they are: the titles are in any language). */
+    private suspend fun newReleases(): List<MediaItem> = kept(NEW_RELEASES) { feeds.explore() }
+        .flatMap { it.items }.filterIsInstance<com.prism.music.data.model.AlbumItem>().distinctBy { it.id }.take(LIBRARY_EACH)
+        .mapNotNull { tile(it, null) }
+
+    private suspend fun moods(): List<MediaItem> = kept(MOODS) { feeds.moods() }.flatMap { shelf ->
+        shelf.items.filterIsInstance<com.prism.music.data.model.MoodItem>()
+            .filter { !com.prism.music.data.meta.Genres.isRegional(it.title) }
+            .map { folder(MOOD + it.id + "|" + it.params.orEmpty(), it.title, extras = grouped(shelf.title), fallback = "ic_auto_explore") }
+    }.distinctBy { it.mediaId }.take(LIBRARY_EACH)
+
+    private suspend fun mood(folderId: String): List<MediaItem> {
+        val (id, params) = folderId.removePrefix(MOOD).split('|', limit = 2).let { it[0] to it.getOrNull(1)?.takeIf(String::isNotEmpty) }
+        return shelfRows(folderId, tr(R.string.moods_genres), kept(folderId) { feeds.mood(id, params) })
+    }
+
+    /** A page's shelves as tiles under their headings; a song tapped plays on through the page's songs. */
+    private fun shelfRows(folderId: String, title: String, shelves: List<Shelf>): List<MediaItem> {
+        val rows = shelves.flatMap { shelf ->
+            val group = grouped(shelf.title)
+            shelf.items.take(SHELF_EACH).mapNotNull { tile(it, group) }
+        }.distinctBy { it.mediaId }.take(LIBRARY_EACH)
+        val songs = shelves.flatMap { it.items.take(SHELF_EACH) }.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id }
+        if (songs.isNotEmpty()) folders[folderId] = title to songs
+        return rows
+    }
 
     /** One of Home's items for the car: a song to play, or an album, playlist or artist to open; [extras] its heading. */
     private fun tile(item: com.prism.music.data.model.BrowseItem, extras: android.os.Bundle?): MediaItem? = when (item) {
@@ -272,6 +459,8 @@ class MediaTree(private val c: AppContainer) {
         else folder(LOCAL, tr(R.string.local_files), type = MediaMetadata.MEDIA_TYPE_PLAYLIST, fallback = "ic_auto_local"),
         folder(ALBUMS, tr(R.string.albums), type = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, extras = styled(browsableGrid = true, playableGrid = false)),
         folder(ARTISTS, tr(R.string.artists), type = MediaMetadata.MEDIA_TYPE_FOLDER_ARTISTS, extras = styled(browsableGrid = true, playableGrid = false)),
+        if (hasPodcasts()) podcastsFolder() else null,
+        if (feeds.offline()) null else exploreFolder(),
         if (recentSearches().isEmpty()) null
         else folder(RECENT_SEARCHES, tr(R.string.recent_searches), type = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED, fallback = "ic_auto_search"),
     )
@@ -310,6 +499,9 @@ class MediaTree(private val c: AppContainer) {
     private fun countOf(id: String): Int = when (id) {
         LIBRARY -> libraryTop().size + libraryLists().size
         ALBUMS -> libraryAlbums().size
+        ROOT -> rootIds(c.settings.current.behavior.carFolders).size
+        PODCASTS -> c.episodes.inProgress.value.size + c.rssPodcasts.shows.value.size + accountKept?.third.orEmpty().size
+        EXPLORE -> explore().size
         ARTISTS -> libraryArtists().size
         LIKED -> c.library.likedShown.value.size.let { if (it > 1) it + 2 + (if (it > JUMP_TO_END_MIN) 1 else 0) else it }
         else -> 0
@@ -332,8 +524,26 @@ class MediaTree(private val c: AppContainer) {
             combine(c.library.albums, c.prismLibrary.albums) { a, b -> a to b }.changes(ALBUMS),
             combine(c.library.artists, c.artistPrefs.favorites) { a, b -> a to b }.changes(ARTISTS),
             c.library.likedShown.changes(LIKED),
+            tabChanges(settle),
+            // Episodes started, finished or dropped, and shows added or removed (their places alone change too often).
+            combine(
+                c.episodes.inProgress.map { list -> list.map { it.song.id } }.distinctUntilChanged(),
+                c.episodes.played,
+                kotlinx.coroutines.flow.flow { emitAll(c.rssPodcasts.shows) }.flowOn(Dispatchers.IO),
+            ) { a, b, s -> Triple(a, b, s.map { it.id to it.episodes.size }) }.changes(PODCASTS),
         )
     }
+
+    /** Podcasts or Explore appearing or going (a first episode, the network lost or back): read their places again. */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    private fun tabChanges(settle: Long): kotlinx.coroutines.flow.Flow<String> = combine(
+        c.episodes.inProgress,
+        kotlinx.coroutines.flow.flow { emitAll(c.rssPodcasts.shows) },
+        c.settings.flow.map { it.isLoggedIn }.distinctUntilChanged(),
+        c.network.online,
+    ) { _, _, _, _ -> hasPodcasts() to feeds.offline() }
+        .flowOn(Dispatchers.IO).distinctUntilChanged().drop(1).debounce(settle)
+        .transform { emit(ROOT); emit(LIBRARY); emit(PODCASTS); emit(EXPLORE) }
 
     /** Calls [notify] with each Library folder that changed and its item count, in [scope] (the session's), until it ends. */
     fun watchLibrary(scope: kotlinx.coroutines.CoroutineScope, settle: Long = 400L, notify: (parentId: String, count: Int) -> Unit) =
@@ -521,7 +731,7 @@ class MediaTree(private val c: AppContainer) {
 
     /** Turns whatever a controller sent back into a playable song. */
     suspend fun song(mediaId: String, fallback: MediaItem? = null): Song? =
-        songs[mediaId] ?: fallback?.toSong() ?: c.db.songs().get(mediaId)?.toSong()
+        songs[mediaId] ?: fallback?.toSong() ?: rememberedEpisode(mediaId) ?: c.db.songs().get(mediaId)?.toSong()
             ?: fallback?.mediaMetadata?.title?.let { Song(mediaId, it.toString()) }
 
     /** The folder a tapped song was listed in, for playing the rest of it after. */
@@ -539,6 +749,36 @@ class MediaTree(private val c: AppContainer) {
         val uri = ArtworkProvider.contentUri(target)
         return if (u != null && fallback != null) uri.buildUpon().appendQueryParameter(ArtworkProvider.OR, fallback).build() else uri
     }
+}
+
+/** What the car's Podcasts and Explore ask of the phone and of YouTube Music. */
+class CarFeeds(
+    c: AppContainer,
+    val offline: () -> Boolean = { !c.network.online.value },
+    val signedIn: () -> Boolean = { c.settings.current.isLoggedIn },
+    val accountShows: suspend () -> List<PodcastItem> = { c.ytm.libraryPodcasts() },
+    /** A show's episodes on YouTube Music, newest first, a page more at a time up to the car's 200. */
+    val episodes: suspend (showId: String) -> List<Song> = { youTubeEpisodes(c, it) },
+    val explore: suspend () -> List<Shelf> = { c.ytm.explore() },
+    val moods: suspend () -> List<Shelf> = { c.ytm.moodsAndGenres() },
+    /** The charts of the country YouTube picks, as Explore opens with. */
+    val charts: suspend () -> List<Shelf> = { c.ytm.charts().shelves },
+    val mood: suspend (browseId: String, params: String?) -> List<Shelf> = { id, params -> c.ytm.browseShelves(id, params) },
+)
+
+private suspend fun youTubeEpisodes(c: AppContainer, id: String): List<Song> {
+    val page = c.ytm.podcast(id)
+    val show = PodcastItem(page.id, page.title, page.author?.name.orEmpty(), page.thumbnail)
+    val all = page.episodes.toMutableList()
+    var next = page.continuation
+    while (next != null && all.size < 200) {
+        // A later page that can't be had leaves what's there.
+        val (more, after) = runCatching { c.ytm.podcastEpisodes(next!!, show) }.getOrNull() ?: break
+        if (more.isEmpty()) break
+        all += more
+        next = after
+    }
+    return all.map { it.song }.distinctBy { it.id }
 }
 
 /** The tile for a playlist, mix or album whose cover is missing. */
@@ -596,8 +836,12 @@ class ArtworkProvider : ContentProvider() {
         }
         val parsed = Uri.parse(url)
         val host = parsed.host ?: return null
-        if (!url.startsWith("https://") || (allowedHosts.none { host.endsWith(it) } && !youTubeImage(host, parsed.path))) return null
+        if (!url.startsWith("https://")) return null
         val container = runCatching { (ctx.applicationContext as? com.prism.music.PrismApp)?.container }.getOrNull()
+        if (allowedHosts.none { host.endsWith(it) } && !youTubeImage(host, parsed.path)) {
+            if (container == null || !isShowArt(container, url)) return null
+            return cached(ctx, url) { feedArt(container, url) }
+        }
         return cached(ctx, url) {
             // A cover already kept on the phone (what the app itself shows, offline too), else from the network.
             container?.artwork?.fileFor(url)?.takeIf { it.exists() }?.readBytes()
@@ -606,6 +850,32 @@ class ArtworkProvider : ContentProvider() {
                         if (r.isSuccessful) r.body.bytes() else null
                     }
         }
+    }
+
+    /** Whether [url] is the cover of an RSS show the listener added, of one of its episodes, or of one under way. */
+    private fun isShowArt(c: AppContainer, url: String): Boolean =
+        c.rssPodcasts.shows.value.any { show -> show.image == url || show.episodes.any { it.image == url } } ||
+            c.episodes.inProgress.value.any { it.song.isRss && it.song.thumbnail == url }
+
+    /** A feed's picture through the same guarded client its feed is read with, no larger than a car needs. */
+    private fun feedArt(c: AppContainer, url: String): ByteArray? =
+        c.artwork.fileFor(url)?.takeIf { it.exists() }?.readBytes()?.let(::smallArt)
+            ?: com.prism.music.data.podcast.RssGuard.feedClient(com.prism.music.TestHooks.network)
+                .newCall(Request.Builder().url(url).build()).execute().use { r ->
+                    val source = r.body.source()
+                    if (!r.isSuccessful || source.request(MAX_ART_BYTES + 1)) null else smallArt(source.readByteArray())
+                }
+
+    /** Podcast covers are often 3000 pixels across: halved until a car's size. */
+    private fun smallArt(bytes: ByteArray): ByteArray? {
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= ART_PX) sample *= 2
+        if (sample == 1) return bytes
+        val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+            ?: return null
+        return java.io.ByteArrayOutputStream().also { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
     }
 
     /** One of Prism's own `ic_auto_` tiles, drawn once per version of the app. */
@@ -646,6 +916,8 @@ class ArtworkProvider : ContentProvider() {
         const val OR = "or"
         const val LOCAL_ALBUM_ART = "content://media/external/audio/albumart/"
         private const val TILE_PX = 288
+        private const val ART_PX = 512
+        private const val MAX_ART_BYTES = 8L * 1024 * 1024
 
         /** [url] served through this provider (a car can't open the app's own files, nor every web address). */
         fun contentUri(url: String): Uri {
@@ -678,12 +950,18 @@ internal fun asJpeg(bytes: ByteArray): ByteArray? {
 /** What the car's root can list, by folder id, in the usual order. */
 val CAR_ROOT_FOLDERS: List<String> = listOf(MediaTree.HOME, MediaTree.MADE_FOR_YOU, MediaTree.RECENT, MediaTree.LIBRARY)
 
+/** Everything that can be chosen as a tab: the usual four, and since 1.9.2 Podcasts and Explore. */
+val CAR_TAB_CHOICES: List<String> = CAR_ROOT_FOLDERS + MediaTree.PODCASTS + MediaTree.EXPLORE
+
+/** Cars show a root's first four folders along the top. */
+const val CAR_TABS = 4
+
 /**
  * The ids the car's root lists for the stored [chosen] comma list: only known folders, each once, in the listener's order.
  * Nothing (or nothing known) chosen is the usual four.
  */
 fun rootFolderIds(chosen: String): List<String> =
-    chosen.split(',').map { it.trim() }.filter { it in CAR_ROOT_FOLDERS }.distinct().ifEmpty { CAR_ROOT_FOLDERS }
+    chosen.split(',').map { it.trim() }.filter { it in CAR_TAB_CHOICES }.distinct().take(CAR_TABS).ifEmpty { CAR_ROOT_FOLDERS }
 
 /**
  * I262 (#791, #872): the `VL…` "See all" playlist id of an artist page's top-songs shelf, matched by its non-video

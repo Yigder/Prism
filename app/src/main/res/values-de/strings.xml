@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">Tage und Stunden</string>
     <string name="playlist_length_hours_minutes">Stunden und Minuten</string>
     <string name="car_folders">Ordner im Auto</string>
-    <string name="car_folders_info">Wähle, welche Ordner Android Auto auf dem Startbildschirm anzeigt, in der Reihenfolge, in der du sie anhakst. Mindestens einer bleibt angehakt.</string>
+    <string name="car_folders_info">Wähle, welche Ordner Android Auto auf dem Startbildschirm anzeigt, in der Reihenfolge, in der du sie anhakst. Mindestens einer bleibt angehakt. Autos zeigen vier, also entferne einen Haken, um einen anderen hinzuzufügen.</string>
     <string name="car_folders_keywords">android auto auto ordner startbildschirm tabs zuletzt bibliothek für dich</string>
     <string name="ls_tools">Songtext-Werkzeuge</string>
     <string name="ls_tools_value">Im Player: ⋯ → Songtext</string>

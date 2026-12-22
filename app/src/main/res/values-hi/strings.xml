@@ -6174,7 +6174,7 @@
     <string name="playlist_length_days_hours">दिन और घंटे</string>
     <string name="playlist_length_hours_minutes">घंटे और मिनट</string>
     <string name="car_folders">कार में फ़ोल्डर</string>
-    <string name="car_folders_info">चुनें कि Android Auto अपनी होम स्क्रीन पर कौन-से फ़ोल्डर दिखाए, उसी क्रम में जिसमें आप उन्हें चुनते हैं। कम से कम एक चुना हुआ रहता है।</string>
+    <string name="car_folders_info">चुनें कि Android Auto अपनी होम स्क्रीन पर कौन-से फ़ोल्डर दिखाए, उसी क्रम में जिसमें आप उन्हें चुनते हैं। कम से कम एक चुना हुआ रहता है। कार में चार दिखते हैं, इसलिए दूसरा जोड़ने के लिए किसी एक का निशान हटाएँ।</string>
     <string name="car_folders_keywords">android auto कार फ़ोल्डर होम स्क्रीन टैब हाल के लाइब्रेरी आपके लिए</string>
     <string name="ls_tools">बोल के टूल</string>
     <string name="ls_tools_value">प्लेयर में: ⋯ → बोल</string>
