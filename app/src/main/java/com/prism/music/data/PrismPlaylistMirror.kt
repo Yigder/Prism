@@ -34,8 +34,8 @@ class PrismLists(private val lib: PrismLibrary, private val leaveOut: (String) -
         .filter { it.smart == null && PrismLibrary.isPrismList(it.id) && !leaveOut(it.id) }
         .map { OwnList(it.id, it.title, it.description, it.songs) }
 
-    /** Any playlist at all, smart ones and copies too: with only those, the library did load. */
-    override fun loaded(): Boolean = lib.lists.value.isNotEmpty()
+    /** Any playlist at all, smart ones and copies too: with only those, the library did load. Not after a file that didn't read. */
+    override fun loaded(): Boolean = lib.readable && lib.lists.value.isNotEmpty()
 
     override fun replace(before: OwnList, title: String, description: String, songs: List<Song>): Boolean =
         lib.fromMirrorIf(before.id, { it.title == before.title && it.description == before.description && it.songs.map { s -> s.id } == before.songs.map { s -> s.id } }, title, description, songs)

@@ -92,6 +92,7 @@ class PrismLibrary(private val dir: File) {
     @Volatile var readable: Boolean = true
         private set
     private val file = File(dir, "prism.json")
+    private val damaged = File(dir, DAMAGED)
     /**
      * Every change is read, applied once and written under this lock (review B1, 1.9.0): home sync and the YouTube
      * mirror write from background threads while the UI writes too. Without it a change could be applied twice (a
@@ -134,6 +135,12 @@ class PrismLibrary(private val dir: File) {
             if (f.id == folderId) f.copy(playlists = without + playlistId) else f.copy(playlists = without)
         })
     }
+
+    private fun List<PlaylistFolder>.without(ids: Set<String>): List<PlaylistFolder> =
+        map { f -> f.copy(playlists = f.playlists.filterNot { p -> ids.any { samePlaylist(it, p) } }) }
+
+    /** A YouTube playlist was deleted: out of its folder, which would go on counting it. */
+    fun leaveFolder(playlistId: String) { if (folderOf(playlistId) != null) moveToFolder(playlistId, null) }
 
     /** Newest change first. */
     val lists: StateFlow<List<PrismList>> = _lists
@@ -178,7 +185,7 @@ class PrismLibrary(private val dir: File) {
     fun rename(id: String, title: String, description: String) = edit(id) { it.copy(title = title.trim().ifBlank { it.title }, description = description.trim()) }
 
     fun delete(id: String) {
-        change { it.copy(lists = it.lists.filterNot { l -> l.id == id }) }
+        change { it.copy(lists = it.lists.filterNot { l -> l.id == id }, folders = it.folders.without(setOf(id))) }
         onDeleted(id)
         deleteListeners.forEach { runCatching { it(id) } }
     }
@@ -248,6 +255,14 @@ class PrismLibrary(private val dir: File) {
     fun replace(id: String, songs: List<Song>) = edit(id) { l -> l.copy(songs = songs.distinctBy { it.id }) }
 
     fun saveAlbum(album: SavedAlbum) = change { it.copy(albums = listOf(album) + it.albums.filterNot { a -> a.id == album.id }) }
+
+    /** Saves [albums] in one write, the last one first (as when they're saved one by one). */
+    fun saveAlbums(albums: List<SavedAlbum>) {
+        if (albums.isEmpty()) return
+        val ids = albums.mapTo(HashSet()) { it.id }
+        change { it.copy(albums = albums.asReversed().distinctBy { a -> a.id } + it.albums.filterNot { a -> a.id in ids }) }
+    }
+
     fun unsaveAlbum(id: String) = change { it.copy(albums = it.albums.filterNot { a -> a.id == id }) }
 
     fun savePlaylist(p: SavedPlaylist) = change { it.copy(playlists = listOf(p) + it.playlists.filterNot { s -> samePlaylist(s.id, p.id) }) }
@@ -342,7 +357,7 @@ class PrismLibrary(private val dir: File) {
                     title = title, description = description, createdAt = l.createdAt, smart = l.smart, updatedAt = at,
                 )
             }
-            lib.copy(lists = front + byId.values)
+            lib.copy(lists = front + byId.values, folders = if (gone.isEmpty()) lib.folders else lib.folders.without(gone.toSet()))
         }
         gone.forEach { onDeleted(it) }
     }
@@ -453,21 +468,31 @@ class PrismLibrary(private val dir: File) {
         com.prism.music.sync.SyncSignal.changed()
     }
 
-    private fun read(): PrismLibraryFile = runCatching {
-        if (!file.isFile) PrismLibraryFile()
-        else InnerTube.json.decodeFromString(PrismLibraryFile.serializer(), file.readText())
-    }.getOrElse { readable = false; PrismLibraryFile() }
+    private fun read(): PrismLibraryFile {
+        // A library that didn't read was put aside in an earlier run ([write]): what was made since isn't all of it, and
+        // sync would send the rest out as deleted.
+        if (damaged.isFile) readable = false
+        return runCatching {
+            if (!file.isFile) PrismLibraryFile()
+            else InnerTube.json.decodeFromString(PrismLibraryFile.serializer(), file.readText())
+        }.getOrElse { readable = false; PrismLibraryFile() }
+    }
 
     /**
      * The whole library to prism.json, through a temporary file beside it moved over it in one step (called under
      * [lock]). Only the atomic move: a plain one may delete the old file first. If it fails, prism.json stays as it was
-     * and the next change writes it again.
+     * and the next change writes it again. The new file is on the disk before the move: a power cut right after it left
+     * an empty one. A file that didn't read is kept as [DAMAGED], not written over.
      */
     private fun write(lib: PrismLibraryFile) {
         runCatching {
             dir.mkdirs()
             val tmp = File(dir, "prism.json.tmp")
-            tmp.writeText(InnerTube.json.encodeToString(PrismLibraryFile.serializer(), lib))
+            java.io.FileOutputStream(tmp).use {
+                it.write(InnerTube.json.encodeToString(PrismLibraryFile.serializer(), lib).toByteArray())
+                it.fd.sync()
+            }
+            if (!readable && file.isFile && !damaged.isFile) Files.move(file.toPath(), damaged.toPath(), StandardCopyOption.ATOMIC_MOVE)
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
         }
     }
@@ -475,6 +500,8 @@ class PrismLibrary(private val dir: File) {
     companion object {
         /** Prism playlists' ids start with this. */
         const val PREFIX = "prism:"
+        /** A library file that didn't read, kept beside the new one. While it's there, sync leaves the library alone. */
+        const val DAMAGED = "prism.json.bad"
         /** The most playlists, albums or folders, and songs in one playlist, another device's library brings. */
         private const val MAX_BROUGHT = 5_000
         private const val MAX_SONGS = 20_000

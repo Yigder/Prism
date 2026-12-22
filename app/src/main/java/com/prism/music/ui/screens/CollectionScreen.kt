@@ -788,7 +788,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             scope.launch { c.tags.remove(page.title, picked.map { it.id }) }
         }
         type == CollectionType.PRISM -> com.prism.music.ui.components.SelectionRemover(page.title, asks = false) { picked ->
-            picked.forEach { c.prismLibrary.remove(page.id, it.id) }
+            c.prismLibrary.removeAll(page.id, picked.mapTo(HashSet()) { it.id })
             Toast.makeText(context, tr(R.string.removed_from, page.title), Toast.LENGTH_SHORT).show()
         }
         canEditPlaylistItems -> com.prism.music.ui.components.SelectionRemover(page.title, asks = true) { picked ->
