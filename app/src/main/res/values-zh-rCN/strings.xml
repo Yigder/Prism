@@ -3004,6 +3004,7 @@
     <string name="midnight">午夜</string>
     <string name="pure_black_thin_icons_a_deep">纯黑、细图标、深蓝色</string>
     <string name="neon">霓虹</string>
+    <string name="gradient">渐变</string>
     <string name="mono_type_neon_light_sharp_corners">等宽字体、霓虹光线、锐利转角</string>
     <string name="rounded_type_extra_round_corners_pastels">圆润字体、超圆转角、粉彩色</string>
     <string name="studio">工作室</string>

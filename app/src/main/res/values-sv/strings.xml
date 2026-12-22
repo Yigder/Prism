@@ -3004,6 +3004,7 @@
     <string name="midnight">Midnatt</string>
     <string name="pure_black_thin_icons_a_deep">Helsvart, tunna ikoner, en djup blå</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradient</string>
     <string name="mono_type_neon_light_sharp_corners">Monospace-typsnitt, neonljus, skarpa hörn</string>
     <string name="rounded_type_extra_round_corners_pastels">Rundat typsnitt, extra rundade hörn, pasteller</string>
     <string name="studio">Studio</string>

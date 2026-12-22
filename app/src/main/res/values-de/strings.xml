@@ -3004,6 +3004,7 @@
     <string name="midnight">Mitternacht</string>
     <string name="pure_black_thin_icons_a_deep">Reines Schwarz, dünne Symbole, ein tiefes Blau</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Verlauf</string>
     <string name="mono_type_neon_light_sharp_corners">Monospace-Schrift, Neonlicht, scharfe Ecken</string>
     <string name="rounded_type_extra_round_corners_pastels">Abgerundete Schrift, extra runde Ecken, Pastelltöne</string>
     <string name="studio">Studio</string>

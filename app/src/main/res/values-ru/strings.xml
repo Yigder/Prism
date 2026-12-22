@@ -3004,6 +3004,7 @@
     <string name="midnight">Полночь</string>
     <string name="pure_black_thin_icons_a_deep">Чистый чёрный, тонкие значки, глубокий синий</string>
     <string name="neon">Неон</string>
+    <string name="gradient">Градиент</string>
     <string name="mono_type_neon_light_sharp_corners">Моноширинный шрифт, неоновый свет, острые углы</string>
     <string name="rounded_type_extra_round_corners_pastels">Округлый шрифт, очень круглые углы, пастель</string>
     <string name="studio">Студия</string>

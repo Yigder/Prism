@@ -3004,6 +3004,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Nero puro, icone sottili, un blu profondo</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradiente</string>
     <string name="mono_type_neon_light_sharp_corners">Carattere mono, luce al neon, angoli netti</string>
     <string name="rounded_type_extra_round_corners_pastels">Carattere arrotondato, angoli extra arrotondati, colori pastello</string>
     <string name="studio">Studio</string>
