@@ -15,6 +15,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import com.prism.music.ui.components.customizable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -105,6 +106,10 @@ import androidx.compose.runtime.derivedStateOf
 import com.prism.music.ui.components.LoadingState
 import com.prism.music.ui.components.MoodTile
 import com.prism.music.ui.components.SectionHeader
+import com.prism.music.ui.components.LocalWideRoom
+import com.prism.music.ui.components.cardRoom
+import com.prism.music.ui.components.tilesAcross
+import com.prism.music.ui.components.wideRoom
 import com.prism.music.ui.components.SongRow
 import com.prism.music.ui.components.Playable
 import com.prism.music.ui.components.playable
@@ -476,25 +481,28 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     // Content melts away under the status bar once the greeting has scrolled off.
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 24 } }
     val edge by animateFloatAsState(if (scrolled) 1f else 0f, tween(220), label = "edge")
-    Box(Modifier.fillMaxSize()) {
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val room = maxWidth.takeIf { window.wideRoom(it) }
     PullToRefreshBox(
         isRefreshing = home.refreshing,
         onRefresh = { standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true) },
         // (Your own sections load again too: they're keyed on [refreshes].)
         modifier = Modifier.fillMaxSize(),
     ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalWideRoom provides room) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
-            item(key = "update") { UpdateBanner() }
+            item(key = "update") { Column(Modifier.cardRoom()) { UpdateBanner() } }
             // 1.8.8 (plan-tour.md D11): neither offer while a new install's First steps is still to come.
-            item(key = "performance") { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
-            item(key = "smartDownloads") { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) SmartDownloadsOffer(smartAnswered) { smartAnswered = true } }
-            item(key = "continueOffer") { if (continueOffer) ContinueOffer() }
+            item(key = "performance") { Column(Modifier.cardRoom()) { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) PerformanceOffer() } }
+            item(key = "smartDownloads") { Column(Modifier.cardRoom()) { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) SmartDownloadsOffer(smartAnswered) { smartAnswered = true } } }
+            item(key = "continueOffer") { Column(Modifier.cardRoom()) { if (continueOffer) ContinueOffer() } }
             // 1.8.7.6: the 100-hour card, never beside another offer (one ask at a time).
             item(key = "support") {
-                com.prism.music.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded || continueOffer)
+                Column(Modifier.cardRoom()) { com.prism.music.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded || continueOffer) }
             }
-            if (!online) item(key = "offline") { OfflineNote() }
+            if (!online) item(key = "offline") { Column(Modifier.cardRoom()) { OfflineNote() } }
             if (online && home.state is Load.Loading && shelves.isEmpty()) item { LoadingState() }
             // With the last Home on show, a failed refresh leaves it there (pull to refresh tries again).
             (home.state as? Load.Err)?.takeIf { online && shelves.isEmpty() }?.let { e -> item { ErrorState(e.message) { home.reload(false) } } }
@@ -636,6 +644,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                 }
             }
         }
+        }
     }
     TopScrollEdge({ edge })
     }
@@ -653,7 +662,7 @@ internal fun HomeSearchSection(
 ) {
     val ui = com.prism.music.ui.theme.LocalUi.current
     com.prism.music.ui.theme.GlassSurface(
-        Modifier.padding(horizontal = 16.dp, vertical = ui.gap(10.dp)).fillMaxWidth().height(54.dp).testTag("homeSearchBar"),
+        Modifier.cardRoom().padding(horizontal = 16.dp, vertical = ui.gap(10.dp)).fillMaxWidth().height(54.dp).testTag("homeSearchBar"),
         shape = ui.shape(27.dp), elevation = 6.dp, inPage = true,
     ) {
         Row(
@@ -1076,12 +1085,14 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
         Spacer(Modifier.height(ui.gap(8.dp)))
         return
     }
+    // Two across, or as many of about 240 dp as a wide page fits (1.9.2).
+    val across = tilesAcross(LocalWideRoom.current, 240.dp, 8.dp)
     Column(Modifier.padding(horizontal = 16.dp, vertical = ui.gap(16.dp)), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        tiles.chunked(2).forEach { row ->
+        tiles.chunked(across).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { t ->
                     Row(
-                        Modifier.weight(1f).height(58.dp).pane(ui.tile, scheme.surfaceContainerHigh.copy(alpha = 0.9f))
+                        Modifier.weight(1f).height(58.dp).testTag("quickTile").pane(ui.tile, scheme.surfaceContainerHigh.copy(alpha = 0.9f))
                             .combinedClickable(onClick = t.onClick, onLongClick = t.playable?.let { p -> { menu(p) } }),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -1100,7 +1111,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
                         )
                     }
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+                if (row.size < across) Spacer(Modifier.weight((across - row.size).toFloat()))
             }
         }
     }
@@ -1426,7 +1437,7 @@ internal fun ReplaySection(cfg: HomeSectionConfig, recap: RecapCardState, now: L
     Column {
         ReplayTeaser(cfg, now)
         recap.card?.let { r ->
-            RecapHomeCard(r, onOpen = { c.recapRequest.value = r.month; nav.go(Routes.REPLAY) }, onDismiss = recap::dismiss)
+            Column(Modifier.cardRoom()) { RecapHomeCard(r, onOpen = { c.recapRequest.value = r.month; nav.go(Routes.REPLAY) }, onDismiss = recap::dismiss) }
         }
     }
 }
@@ -1487,7 +1498,7 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
         ReplayCard(
             look,
             ReplayCardData(year, total.full, months, top.first?.title, top.first?.artistName, top.second?.artistName, yearDone, 0, soFar.graph, rewind = rewind),
-            art, Modifier.padding(vertical = ui.gap(16.dp)),
+            art, Modifier.cardRoom().padding(vertical = ui.gap(16.dp)),
         ) {
             if (rewind) c.rewindRequest.value = year
             nav.go(Routes.REPLAY)
@@ -1501,7 +1512,7 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
             c.rewindRequest.value = year
             nav.go(Routes.REPLAY)
         },
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = ui.gap(16.dp)),
+        modifier = Modifier.cardRoom().padding(horizontal = 16.dp, vertical = ui.gap(16.dp)),
     )
 }
 

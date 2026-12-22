@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -68,6 +69,8 @@ import com.prism.music.ui.components.ItemCard
 import com.prism.music.ui.components.PrismChip
 import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.components.SectionHeader
+import com.prism.music.ui.components.tilesAcross
+import com.prism.music.ui.components.wideRoom
 import com.prism.music.ui.theme.BackdropKind
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
@@ -183,6 +186,10 @@ internal fun SearchLanding(
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     com.prism.music.ui.components.KeepAtTopUntilScrolled(listState)
 
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Two tiles across, or as many of about 180 dp as a wide page fits (1.9.2).
+    val across = tilesAcross(maxWidth.takeIf { window.wideRoom(it) }, 180.dp, 10.dp)
     LazyColumn(Modifier.fillMaxSize().testTag("searchLanding"), state = listState, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
         settings.searchSections.forEach { section ->
             when (section) {
@@ -213,7 +220,7 @@ internal fun SearchLanding(
                 }
                 SearchSection.MOODS -> {
                     val ranked = (moods.state as? Load.Ok)?.value ?: return@forEach
-                    moodSections(moodGroups(ranked, tr(R.string.for_you)), onMore = { nav.go(Routes.MOODS) }, onMood = onMood)
+                    moodSections(moodGroups(ranked, tr(R.string.for_you)), onMore = { nav.go(Routes.MOODS) }, onMood = onMood, across = across)
                 }
                 // One line, so the page people know stays as it is: it can be moved or hidden with the rest (Arrange).
                 SearchSection.EXPLORE -> item(key = "explore") {
@@ -228,6 +235,7 @@ internal fun SearchLanding(
                 }
             }
         }
+    }
     }
 }
 
@@ -244,22 +252,23 @@ internal fun moodGroups(ranked: com.prism.music.data.RankedCategories, forYou: S
 }
 
 /**
- * The mood groups as rows of two tiles under their headings. Keyed by the group's place, not its title (#346: two
+ * The mood groups as rows of tiles ([across] in each) under their headings. Keyed by the group's place, not its title (#346: two
  * groups both titled "Per te" crashed Search with "Key was already used").
  */
 internal fun androidx.compose.foundation.lazy.LazyListScope.moodSections(
     groups: List<Pair<String, List<MoodItem>>>,
     onMore: () -> Unit,
     onMood: (MoodItem) -> Unit,
+    across: Int = 2,
 ) {
     groups.forEachIndexed { g, (title, tiles) ->
         if (tiles.isEmpty()) return@forEachIndexed
         item(key = "mh:$g") { SectionHeader(if (g == 0) tr(R.string.moods_genres_for_you) else title, onMore = onMore) }
-        tiles.chunked(2).forEachIndexed { i, pair ->
+        tiles.chunked(across).forEachIndexed { i, line ->
             item(key = "m:$g:$i") {
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    pair.forEach { mood -> PrismMoodTile(mood, Modifier.weight(1f)) { onMood(mood) } }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    line.forEach { mood -> PrismMoodTile(mood, Modifier.weight(1f)) { onMood(mood) } }
+                    if (line.size < across) repeat(across - line.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
