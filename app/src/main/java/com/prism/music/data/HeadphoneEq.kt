@@ -182,6 +182,7 @@ class HeadphoneEq(
         private const val SETTLE_MS = 1_000L
         /** AutoEq's own recommendation order for measurement sources. */
         private val SOURCE_RANK = listOf("oratory1990", "crinacle", "Rtings", "Innerfidelity", "Headphone.com Legacy")
+        private val NOT_LETTERS = Regex("[^\\p{L}\\p{N}]+")
         private val LINE = Regex("""^- \[(.+?)]\(\./(.+?)\) by (.+?)(?: on (.+))?\s*$""")
 
         fun parseIndex(text: String): List<Entry> = text.lineSequence().mapNotNull { line ->
@@ -191,7 +192,7 @@ class HeadphoneEq(
             Entry(m.groupValues[1], m.groupValues[3].trim(), m.groupValues[4].takeIf { it.isNotBlank() }?.trim(), segments)
         }.toList()
 
-        private fun normalize(s: String) = s.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+        private fun normalize(s: String) = s.lowercase().replace(NOT_LETTERS, " ").trim()
 
         fun isHeadphones(d: AudioDeviceInfo): Boolean = d.type in setOf(
             AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_USB_HEADSET,

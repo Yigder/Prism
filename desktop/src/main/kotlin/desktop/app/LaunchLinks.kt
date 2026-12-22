@@ -129,6 +129,7 @@ object LaunchLinks {
             v != null -> LaunchTarget.Song(v)
             path.firstOrNull() == "shorts" && path.size > 1 -> LaunchTarget.Song(path[1])
             list != null -> LaunchTarget.Playlist(list)
+            path.firstOrNull() in setOf("live", "embed") && path.size > 1 && path[1] !in setOf("videoseries", "live_stream") -> LaunchTarget.Song(path[1])
             path.firstOrNull() == "browse" && path.size > 1 -> {
                 val id = path[1]
                 when {

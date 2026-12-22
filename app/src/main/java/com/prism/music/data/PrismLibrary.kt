@@ -147,18 +147,17 @@ class PrismLibrary(private val dir: File) {
     fun isPlaylistSaved(id: String) = _playlists.value.any { samePlaylist(it.id, id) }
 
     /** A new playlist named [title] (with [songs] in it); its id. */
-    fun create(title: String, songs: List<Song> = emptyList(), description: String = ""): String {
-        val now = System.currentTimeMillis()
-        val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { s -> s.id }, now, now)) + it.lists) }
-        return id
-    }
+    fun create(title: String, songs: List<Song> = emptyList(), description: String = ""): String =
+        add(title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { it.id })
 
     /** A new smart playlist (1.8.3); its id. Its songs come when it's first worked out. */
-    fun createSmart(title: String, rules: SmartRules): String {
+    fun createSmart(title: String, rules: SmartRules): String =
+        add(title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), rules)
+
+    private fun add(title: String, description: String, songs: List<Song>, smart: SmartRules? = null): String {
         val now = System.currentTimeMillis()
         val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), now, now, smart = rules)) + it.lists) }
+        change { it.copy(lists = listOf(PrismList(id, title, description, songs, now, now, smart = smart)) + it.lists) }
         return id
     }
 
@@ -426,7 +425,6 @@ class PrismLibrary(private val dir: File) {
         lib.copy(lists = listOf(changed) + lib.lists.filterNot { it.id == id })
     }
 
-    @Synchronized
     /** Sync never writes a library file that didn't read (it would replace the listener's playlists with nothing). */
     private fun checkReadable() = check(readable) { "the library file couldn't be read" }
 
