@@ -144,7 +144,6 @@ class DesktopSync(
         }
     }
 
-    /** Starts syncing for this run: at start and every [PERIOD_MS], and after each change. */
     /**
      * The sign-in changed ([now]: signed in). Signed in, likes are off at once, before the account's likes are read in
      * (that drops the ones that aren't the account's); either way the runner looks again.
@@ -154,6 +153,7 @@ class DesktopSync(
         runner.changed()
     }
 
+    /** Starts syncing for this run: at start and every [PERIOD_MS], and after each change. */
     fun start(): Job {
         SyncSignal.listener = runner::changed
         scope.launch {

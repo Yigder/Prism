@@ -336,8 +336,12 @@ class SyncServer(
     }
 
     private fun acceptLoop(ss: ServerSocket) {
+        var pause = 200L
         while (!ss.isClosed) {
-            val s = runCatching { ss.accept() }.getOrNull() ?: break
+            // Any failure but its own closing (too many files open…) may pass: it goes on after a while, longer each time.
+            val s = runCatching { ss.accept() }.getOrNull()
+            if (s == null) { if (!ss.isClosed) Thread.sleep(pause); pause = (pause * 2).coerceAtMost(30_000); continue }
+            pause = 200
             val from = s.inetAddress
             if (from == null || !admit(from) || !limiter.allow(from.hostAddress ?: "?")) { runCatching { s.close() }; continue }
             gate.take(s)
@@ -361,7 +365,9 @@ class SyncServer(
                     // Forgotten since (on either side's word): nothing more for it.
                     if (pairingOf(peer.device) == null) return
                     val (answerType, answer) = answerOf(peer, body, context)
-                    runCatching { session.send(answerType, answer) }.getOrNull() ?: return
+                    // A caller gone without a word takes nothing: its place is free again after as long as a read may take.
+                    val whole = SyncDeadlines.after(limits.messageMs) { session.close() }
+                    try { session.send(answerType, answer) } catch (_: Exception) { return } finally { whole.cancel(false) }
                     if (context.over) return
                 }
             }

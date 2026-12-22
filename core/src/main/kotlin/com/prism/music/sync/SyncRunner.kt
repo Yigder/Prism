@@ -618,7 +618,15 @@ class SyncRunner(
                 val f = _status.value as? SyncStatus.Failed
                 if (f?.reason == SyncFailure.TIMEOUT && round < MAX_CARRY_ON) {
                     show(SyncStatus.Syncing(peer))
-                    scope.launch { delay(carryOnMs); exchangeWith(peer, scanFirst = false, yields = yields, first = first, round = round + 1, retry = retry) }
+                    scope.launch {
+                        delay(carryOnMs)
+                        // Unpaired meanwhile: nothing to go on with, and nothing to say went wrong.
+                        if (pairedPeers.value.none { it.id == peer.id }) {
+                            if ((_status.value as? SyncStatus.Syncing)?.peer?.id == peer.id) show(SyncStatus.Idle)
+                            return@launch
+                        }
+                        exchangeWith(peer, scanFirst = false, yields = yields, first = first, round = round + 1, retry = retry)
+                    }
                 }
                 return@withLock false
             }
@@ -780,7 +788,12 @@ class SyncRunner(
             }
         } catch (e: CancellationException) {
             // Out of time: with pages landed, the next exchange carries on from there ("Still syncing"), else no answer.
-            if (e is kotlinx.coroutines.TimeoutCancellationException) fail(peer, if (landed > 0) SyncFailure.TIMEOUT else SyncFailure.UNREACHABLE, e) else throw e
+            if (e is kotlinx.coroutines.TimeoutCancellationException) fail(peer, if (landed > 0) SyncFailure.TIMEOUT else SyncFailure.UNREACHABLE, e)
+            else {
+                // Stopped from outside (the phone's background work, when Wi-Fi goes): not "Syncing" until the next one.
+                show(if (before is SyncStatus.Syncing) SyncStatus.Idle else before)
+                throw e
+            }
         } catch (e: SyncWaitException) {
             // The transport isn't trying this device now (a wait after a failure): what showed before stays.
             waited = true
@@ -873,12 +886,6 @@ class SyncRunner(
     private fun isListChange(kind: String) = kind.substringBefore('#') in listKinds
 
     /**
-     * Every page this device takes in goes through here, with the pairing it came through. [peerKey] is that pairing's
-     * stable key ([SyncPairings.keyFor]), never the other device's sync id (which can change after a clone is found):
-     * core round 3 adds it to [SyncEngine.receive], and this is the one call to pass it in.
-     */
-
-    /**
      * The pairing's stable identity for the store's per-peer records: a digest of its key ([SyncPairings.keyFor]), at
      * most 64 characters; null (the store then uses the batch's device id) only for a pairing without a key.
      */
@@ -925,7 +932,11 @@ class SyncRunner(
      * it through. Members on their way in (pending) aren't counted, as in [Guarded].
      */
     private inner class GuardedLists(private val inner: ListKind, private val store: SyncStore) : ListKind by inner {
+        override var heldBack: Set<String> = emptySet()
+            private set
+
         override fun lists(): Map<String, List<Member>>? {
+            heldBack = emptySet()
             val lists = inner.lists() ?: return null
             if (allowMass) return lists
             val coming = store.pendingIds(name)
@@ -942,6 +953,7 @@ class SyncRunner(
                     (out ?: LinkedHashMap(lists).also { out = it }).remove(listId)
                 }
             }
+            out?.let { heldBack = lists.keys - it.keys }
             return out ?: lists
         }
     }

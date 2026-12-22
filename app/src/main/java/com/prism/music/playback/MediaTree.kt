@@ -594,7 +594,7 @@ class ArtworkProvider : ContentProvider() {
         }
         val parsed = Uri.parse(url)
         val host = parsed.host ?: return null
-        if (!url.startsWith("https://") || (allowedHosts.none { host.endsWith(it) } && !youTubeImage(host, parsed.path))) return null
+        if (!url.startsWith("https://") || (allowedHosts.none { host == it || host.endsWith(".$it") } && !youTubeImage(host, parsed.path))) return null
         val container = runCatching { (ctx.applicationContext as? com.prism.music.PrismApp)?.container }.getOrNull()
         return cached(ctx, url) {
             // A cover already kept on the phone (what the app itself shows, offline too), else from the network.
@@ -637,8 +637,20 @@ class ArtworkProvider : ContentProvider() {
             val tmp = File(dir, "$name.${Thread.currentThread().id}.tmp")
             tmp.writeBytes(bytes)
             if (!tmp.renameTo(file)) { tmp.delete(); if (!file.exists()) return null }
+            trim(dir, keep = file)
         }
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+    }
+
+    /** Past [CACHE_BYTES] the oldest pictures go, down to three quarters of it (so not at every new one). */
+    private fun trim(dir: File, keep: File) {
+        val files = dir.listFiles { f -> !f.name.endsWith(".tmp") }?.map { Triple(it, it.length(), it.lastModified()) } ?: return
+        var left = files.sumOf { it.second }
+        if (left <= CACHE_BYTES) return
+        for ((f, size, _) in files.sortedBy { it.third }) {
+            if (left <= CACHE_BYTES / 4 * 3) break
+            if (f != keep && f.delete()) left -= size
+        }
     }
 
     companion object {
@@ -650,6 +662,8 @@ class ArtworkProvider : ContentProvider() {
         const val OR = "or"
         const val LOCAL_ALBUM_ART = "content://media/external/audio/albumart/"
         private const val TILE_PX = 288
+        /** The most the pictures kept for the car take. */
+        internal const val CACHE_BYTES = 40L * 1024 * 1024
 
         /** [url] served through this provider (a car can't open the app's own files, nor every web address). */
         fun contentUri(url: String): Uri {

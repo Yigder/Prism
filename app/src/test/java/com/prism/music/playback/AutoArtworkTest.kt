@@ -89,6 +89,41 @@ class AutoArtworkTest {
         }
     }
 
+    private fun provider() = org.robolectric.Robolectric.buildContentProvider(ArtworkProvider::class.java).create().get()
+    private val kept get() = File(context.cacheDir, "auto_art2").apply { mkdirs() }
+
+    /** Audit B6: only YouTube's own picture servers, not any name that ends the same. */
+    @Test
+    fun onlyTheRealPictureServersAreRead() {
+        val provider = provider()
+        // Both already kept, so nothing goes to the network.
+        fun opens(url: String): Boolean {
+            val name = java.security.MessageDigest.getInstance("SHA-1").digest(url.toByteArray()).joinToString("") { "%02x".format(it) }
+            File(kept, "$name.jpg").writeBytes(byteArrayOf(1))
+            return provider.openFile(ArtworkProvider.contentUri(url), "r")?.also { it.close() } != null
+        }
+        assertTrue(opens("https://i.ytimg.com/x.jpg"))
+        assertTrue(opens("https://lh3.googleusercontent.com/x"))
+        assertEquals(false, opens("https://evilytimg.com/x.jpg"))
+    }
+
+    /** Audit B6: the pictures kept for the car have a limit, and the oldest go first. */
+    @Test
+    fun theKeptPicturesHaveALimit() {
+        val files = (1..3).map { n ->
+            File(kept, "old$n.jpg").also { f ->
+                java.io.RandomAccessFile(f, "rw").use { it.setLength(15L * 1024 * 1024) }
+                f.setLastModified(1_700_000_000_000L + n * 60_000L)
+            }
+        }
+        provider().openFile(ArtworkProvider.contentUri(ArtworkProvider.RES + "ic_auto_library"), "r")!!.close()
+        assertEquals("the oldest went", false, files[0].exists())
+        assertTrue("the newest stayed", files[2].exists())
+        val left = kept.listFiles().orEmpty()
+        assertTrue(left.sumOf { it.length() } <= ArtworkProvider.CACHE_BYTES)
+        assertTrue("and the one just made", left.any { it.name != "old2.jpg" && it.name != "old3.jpg" })
+    }
+
     /** #900: the car colors a tab icon by its see-through parts; the filled tiles came out as four white squares. */
     @Test
     fun theRootsTabsAreWhiteLinesOnNothing() {
