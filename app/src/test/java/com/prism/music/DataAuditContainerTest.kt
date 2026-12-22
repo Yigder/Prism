@@ -67,6 +67,8 @@ class DataAuditContainerTest {
         val yt = FakeYouTube { endpoint, _ -> 200 to if (endpoint == "browse") row else "{}" }
         answerWith(yt.ytm)
         c.settings.saveAccount("SAPISID=abc; __Secure-3PAPISID=abc", "visitor", "")
+        val until = System.currentTimeMillis() + 10_000
+        while (!c.settings.current.isLoggedIn && System.currentTimeMillis() < until) Thread.sleep(10)
         c.uploads.load()
         assertEquals(listOf("upVid123"), c.uploads.lists.value.songs.map { it.id })
         c.uploads.delete(Song("upVid123", "Test upload")).getOrThrow()

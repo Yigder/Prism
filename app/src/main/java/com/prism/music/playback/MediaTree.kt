@@ -192,7 +192,7 @@ class MediaTree(private val c: AppContainer) {
         parentId == LOCAL -> songList(parentId, tr(R.string.local_files), localSongs())
         parentId == LIBRARY -> {
             var playlists = c.library.playlists.value
-            if (playlists.isEmpty() && c.settings.current.isLoggedIn) playlists = runCatching { c.ytm.libraryPlaylists() }.getOrDefault(emptyList())
+            if (playlists.isEmpty() && c.settings.current.isLoggedIn) playlists = runCatching { c.ytm.libraryPlaylistsToShow() }.getOrDefault(emptyList())
             libraryTop() + libraryLists(playlists).map { (folderId, it) ->
                 folder(folderId, it.title, it.subtitle, c.covers.art(it), MediaMetadata.MEDIA_TYPE_PLAYLIST)
             }

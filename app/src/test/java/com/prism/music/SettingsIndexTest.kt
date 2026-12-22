@@ -50,7 +50,9 @@ class SettingsIndexTest {
     fun everyRowIsSearchable() {
         val rows = rows(rowCalls)
         assertTrue("the pages' rows were read (${rows.size})", rows.size > 250)
-        val missing = rows.filter { row -> SettingsIndex.entries.none { it.title == row || row.startsWith(it.title) } }
+        // Shown in the scan row's place while the phone's permission is off: found by that row's line.
+        val instead = strings.getValue("allow_access_to_music_files")
+        val missing = (rows - instead).filter { row -> SettingsIndex.entries.none { it.title == row || row.startsWith(it.title) } }
         assertTrue("Not in SettingsIndex: $missing", missing.isEmpty())
         // The kit's rows are read, and the pages' own rows built on them.
         for (id in listOf(R.string.content_country, R.string.performance_mode, R.string.what_s_on_the_player, R.string.songs_covers)) {

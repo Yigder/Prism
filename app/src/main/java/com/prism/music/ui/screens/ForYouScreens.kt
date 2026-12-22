@@ -466,8 +466,13 @@ fun PickArtistsScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Unit
     var query by remember { mutableStateOf("") }
     var searched by remember { mutableStateOf<String?>(null) }
     val forGenres = remember { HashMap<String, List<Pickable>>() }
+    val shownFor = remember { mutableStateOf<Any?>(null) }
     val artists by produceState<List<Pickable>?>(null, picked.toList(), searched, genres, online) {
         val q = searched
+        // The connection came or went: what's shown for this search or these genres stays.
+        val asked = Triple(picked.toList(), q, genres)
+        if (shownFor.value == asked && !value.isNullOrEmpty()) return@produceState
+        shownFor.value = asked
         value = null
         value = if (!q.isNullOrBlank()) {
             attempt { withContext(Dispatchers.IO) { c.ytm.search(q, SearchFilter.ARTISTS) } }?.items

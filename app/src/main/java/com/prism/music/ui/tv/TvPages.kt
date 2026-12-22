@@ -46,6 +46,7 @@ import com.prism.music.ui.Load
 import com.prism.music.ui.Loaded
 import com.prism.music.ui.reloadWhenBackOnline
 import com.prism.music.ui.screens.LiveCollection
+import com.prism.music.ui.screens.keepForOffline
 import com.prism.music.ui.screens.orSaved
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
@@ -424,7 +425,7 @@ fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
     // Kept with all its songs to open offline later, as the phone does.
     live?.takeIf { !it.offline && !PrismLibrary.isPrismList(item.id) }?.let { l ->
         val more by l.loadingMore.collectAsState()
-        LaunchedEffect(l, more) { if (!more) withContext(Dispatchers.IO) { c.offline.savePage(item.id, l.page.copy(songs = l.songs.value)) } }
+        LaunchedEffect(l, more) { if (!more) withContext(Dispatchers.IO) { keepForOffline(c.offline, item.id, l) } }
     }
     val current by c.player.currentSong.collectAsState()
     val disliked by c.library.dislikedIds.collectAsState()

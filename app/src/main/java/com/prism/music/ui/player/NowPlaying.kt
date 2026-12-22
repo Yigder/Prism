@@ -587,7 +587,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         }
     }
     // A song without a video ends full screen: the next video doesn't open in it by itself, and Back is Back.
-    LaunchedEffect(videoMode) { if (!videoMode) fullscreenVideo = false }
+    // (After a moment: with "videos continue" the next song starts as audio until its video is found.)
+    LaunchedEffect(videoMode) { if (!videoMode) { delay(5_000); fullscreenVideo = false } }
     BackHandler {
         when {
             videoMode && (fullscreenVideo || sidewaysFull) -> leaveFullscreenVideo()

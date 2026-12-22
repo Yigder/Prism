@@ -263,6 +263,6 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         until("29%") { it.spatial && it.spatialAmount == 0.29f }
         show()
         val lines = resetLines(confirm = false)
-        assertTrue("$lines", lines.any { intensity in it && "29%" in it })
+        assertTrue("$lines", lines.any { t(R.string.prism_spatial_intensity) in it && "29%" in it })
     }
 }

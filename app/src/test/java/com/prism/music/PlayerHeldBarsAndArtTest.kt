@@ -192,6 +192,7 @@ class PlayerHeldBarsAndArtTest {
             player.seekTo(i, 0)
             c.player.refreshForTest()
             compose.waitForIdle()
+            pass(6_000) // a short gap between two videos keeps it; a whole song doesn't
         }
         assertEquals("full screen came back by itself", 0, leaveButtons())
     }

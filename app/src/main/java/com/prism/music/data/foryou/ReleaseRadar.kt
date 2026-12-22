@@ -201,8 +201,8 @@ class ReleaseRadar(private val c: AppContainer) {
         val name = norm(artist)
         val key = "dz:$name"
         // "Not on Deezer" ("") is asked again after a while: artists join.
-        val known = prefs.getString(key, null)?.takeUnless { it.isEmpty() && System.currentTimeMillis() - prefs.getLong("dzAt:$name", 0) > NOT_ON_DEEZER_MS }
-        val id = known ?: (Deezer.artistId(c.http, artist) ?: "").also { prefs.edit().putString(key, it).putLong("dzAt:$name", System.currentTimeMillis()).apply() }
+        val known = prefs.getString(key, null)?.takeUnless { it.isEmpty() && System.currentTimeMillis() - prefs.getLong("dz_at:$name", 0) > NOT_ON_DEEZER_MS }
+        val id = known ?: (Deezer.artistId(c.http, artist) ?: "").also { prefs.edit().putString(key, it).putLong("dz_at:$name", System.currentTimeMillis()).apply() }
         return if (id.isEmpty()) emptyMap() else Deezer.releaseDates(c.http, id)
     }
 

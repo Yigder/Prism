@@ -68,7 +68,7 @@ class ForYouOfflineTest {
         c.releaseRadar.deezerDates("X")
         assertEquals("not again within the month", first, asked.size)
         val prefs = app.getSharedPreferences("release_radar", Context.MODE_PRIVATE)
-        prefs.edit().putLong("dzAt:x", System.currentTimeMillis() - 31 * 86_400_000L).commit()
+        prefs.edit().putLong("dz_at:x", System.currentTimeMillis() - 31 * 86_400_000L).commit()
         c.releaseRadar.deezerDates("X")
         assertTrue("asked again: $asked", asked.size > first)
     }

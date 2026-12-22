@@ -505,10 +505,12 @@ class Spotify(private val c: AppContainer) {
 
     /** A Spotify playlist's Prism playlist was opened: kept in step (read again when Spotify says it changed). */
     fun opened(prismId: String) {
-        if (!store.connected || !_options.value.playlists || !playlists.isMirror(prismId)) return
+        if (!store.connected || !_options.value.playlists) return
         val guard = guards.getValue(SpotifyFeature.PLAYLISTS)
         if (!guard.mayRun()) return
         c.scope.launch {
+            // The saved list itself: right after the start [SpotifyPlaylists.isMirror] doesn't know them yet.
+            if (withContext(Dispatchers.IO) { prismId !in playlists.prismIds() }) return@launch
             running.getValue(SpotifyFeature.PLAYLISTS).withLock {
                 try {
                     playlists.refreshOne(prismId, readAgain = _options.value.keepInStep)
@@ -535,6 +537,9 @@ class Spotify(private val c: AppContainer) {
 
     /** Library's mark: this Prism playlist shows a Spotify one. */
     fun isSpotifyPlaylist(prismId: String): Boolean = _options.value.playlists && playlists.isMirror(prismId)
+
+    /** [isSpotifyPlaylist] from the saved list, also right after the start, before it was read (not on the main thread). */
+    fun keepsFromSpotify(prismId: String): Boolean = _options.value.playlists && prismId in playlists.prismIds()
 
     /** Prism's library, as the playlists' mirror needs it. */
     private class LibraryHands(private val lib: PrismLibrary) : SpotifyPlaylists.Hands {

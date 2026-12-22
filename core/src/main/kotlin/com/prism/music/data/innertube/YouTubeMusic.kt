@@ -1535,6 +1535,12 @@ class YouTubeMusic(
     /** A page of a library list didn't come: [read] is only its start, never to be taken as all that's in the library. */
     class LibraryCutShort(val read: List<BrowseItem>, cause: java.io.IOException) : java.io.IOException(cause.message, cause)
 
+    /** What came of a library list, for a page that only shows it: all of it, or the start of one cut short. */
+    private inline fun whatCame(ask: () -> List<BrowseItem>): List<BrowseItem> = try { ask() } catch (e: LibraryCutShort) { e.read }
+
+    /** [libraryPlaylists] to show in a list that nothing is compared with: the start of it when a later page failed. */
+    suspend fun libraryPlaylistsToShow(): List<BrowseItem> = whatCame { libraryPlaylists() }
+
     /**
      * A library page plus its continuations (they come 25 at a time). A page that fails throws ([LibraryCutShort], or
      * with [whole] the failure itself): a short list looked like the rest had left the library. [whole] throws at
@@ -1707,7 +1713,7 @@ class YouTubeMusic(
 
     /** Shows saved to the account's library. */
     suspend fun libraryPodcasts(): List<com.prism.music.data.model.PodcastItem> =
-        libraryItems("FEmusic_library_non_music_audio_list").filterIsInstance<com.prism.music.data.model.PodcastItem>()
+        whatCame { libraryItems("FEmusic_library_non_music_audio_list") }.filterIsInstance<com.prism.music.data.model.PodcastItem>()
 
     /** The account's "Episodes for later" (YouTube's "SE" list), newest saved first. */
     suspend fun savedEpisodes(): List<Song> = playlistAll("SE").songs.filter { it.isEpisode }

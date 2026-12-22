@@ -771,7 +771,7 @@ class AppContainer(val app: Application) {
      * Bring over's copies of the account's own playlists ([com.prism.music.data.PrismAccount.Profile.brought]) and
      * Spotify's playlists kept in Prism.
      */
-    fun mirrorLeavesOut(id: String): Boolean = id in account.profile.value?.brought?.values.orEmpty() || spotify.isSpotifyPlaylist(id)
+    fun mirrorLeavesOut(id: String): Boolean = id in account.profile.value?.brought?.values.orEmpty() || spotify.keepsFromSpotify(id)
     /**
      * The listener's own transitions between two songs of a playlist (1.8.8, Mix it yourself): read when the queue's
      * playlist is asked about, never at start. Made once, it clears out rows unused for a year.

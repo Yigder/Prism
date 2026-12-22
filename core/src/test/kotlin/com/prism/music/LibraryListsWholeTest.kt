@@ -74,8 +74,16 @@ class LibraryListsWholeTest {
         val cut = thrownBy<LibraryCutShort> { yt.libraryAlbums() }
         assertEquals("what did come is told", listOf("MPREb_1", "MPREb_2"), cut.read.map { it.id })
         thrownBy<LibraryCutShort> { yt.libraryPlaylists() }
-        thrownBy<LibraryCutShort> { yt.libraryPodcasts() }
         Unit
+    }
+
+    /** A page that only shows a list keeps what came: a failed second page left "Your shows" and the car's list empty. */
+    @Test fun aListThatIsOnlyShownKeepsWhatCame() = runBlocking {
+        val yt = ytm { _, body -> if ("\"c2\"" in body) 500 to "{}" else 200 to page("MUSIC_PAGE_TYPE_PODCAST_SHOW_DETAIL_PAGE", listOf("MPSPone", "MPSPtwo"), "c2") }
+        assertEquals(listOf("MPSPone", "MPSPtwo"), yt.libraryPodcasts().map { it.id })
+        assertEquals(2, yt.libraryPlaylistsToShow().size)
+        val none = ytm { _, _ -> 500 to "{}" }
+        assertTrue("nothing at all still fails", runCatching { none.libraryPlaylistsToShow() }.isFailure)
     }
 
     /** It stopped at 20 pages of 25: 500 playlists or albums. */

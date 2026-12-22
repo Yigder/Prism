@@ -792,7 +792,7 @@ fun BottomPlayerBar(
         if (s.view.miniCoverColor && cover != null) Box(
             Modifier.matchParentSize().drawBehind { drawRect(cover, alpha = tintAlpha) }.testTag("player_bar_cover_tint"),
         )
-        var drag by remember { mutableStateOf<Float?>(null) }
+        var drag by remember(duration) { mutableStateOf<Float?>(null) } // a drag cut off by the next song ends with it
         if (s.miniProgress == MiniProgress.FILL) Box(
             Modifier.matchParentSize()
                 .drawBehind {

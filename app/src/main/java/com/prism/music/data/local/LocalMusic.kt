@@ -303,7 +303,7 @@ class LocalMusic(
         if (bytes != null) {
             // Written aside and moved in, so a view asking meanwhile never reads half a picture.
             val part = java.io.File(artDir, "$key.${System.nanoTime()}.part")
-            val ok = runCatching { part.writeBytes(bytes); part.renameTo(file) }.getOrDefault(false)
+            val ok = runCatching { part.writeBytes(bytes); part.renameTo(file) || (file.delete() && part.renameTo(file)) }.getOrDefault(false)
             part.delete()
             if (!ok) return
             notes.remove(key)

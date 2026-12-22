@@ -518,8 +518,9 @@ class PlayerTest {
             await("the last song chosen") { p.state.value.index == 5 }
         } finally { go.countDown() }
         await("the last song plays") { p.state.value.current?.id == "f" && p.positionNow() > 300 }
-        // The two loaders held one song each; the rest were passed by before their turn came.
-        val passed = inner.opens.map { it.substringBefore('@') }.filter { it in setOf("c", "d", "e") }
-        assertEquals("opened for nothing", emptyList<String>(), passed)
+        // The two loaders held one song each (the first, and whichever was next when the second looked); the rest were
+        // passed by before their turn came.
+        val passed = inner.opens.map { it.substringBefore('@') }.filter { it in setOf("b", "c", "d", "e") }.distinct()
+        assertTrue("opened for nothing: $passed", passed.size <= 1)
     }
 }

@@ -298,7 +298,7 @@ class SettingsReachTest {
         assertEquals("the keys read from Settings.kt are the repository's", prefs.allKeyNames, stored.keys)
         assertTrue("setters read: ${stored.setters.size}", stored.setters.size > 300)
         val named = byName.values.flatMap { it.values }.toSet()
-        assertEquals("keys no function writes by their own name are exactly the ones set by name (a new one: add it to byName)", named, stored.keys - stored.writtenByAnything)
+        assertEquals("keys no function writes by their own name are exactly the ones set by name (a new one: add it to byName)", named, stored.keys - stored.writtenByAnything - allowed.filter { it.why in setOf(Why.DEAD, Why.LEGACY) }.map { it.key }.toSet())
         // What only something other than a setter writes (signing in and out), or nothing writes, says so on the allow-list.
         val noSetter = stored.keys - stored.setters.values.flatten().toSet() - named
         assertEquals("keys without a setter are the account's, or nothing sets them any more", emptySet<String>(), noSetter - allowed.filter { it.why in setOf(Why.ACCOUNT, Why.DEAD, Why.LEGACY) }.map { it.key }.toSet())

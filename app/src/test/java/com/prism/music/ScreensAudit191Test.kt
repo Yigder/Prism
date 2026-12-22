@@ -97,6 +97,7 @@ class ScreensAudit191Test {
     // B2: signing out of YouTube left the listener signed out of Spotify too.
     @Test fun signingOutOfYouTubeKeepsTheSpotifySignIn() {
         val jar = CookieManager.getInstance()
+        jar.removeAllCookies(null) // another class's: one that stays has them all cleared
         jar.setCookie("https://music.youtube.com", "SID=made-up")
         jar.setCookie("https://accounts.google.com", "SAPISID=made-up")
         jar.setCookie("https://open.spotify.com", "sp_dc=made-up")

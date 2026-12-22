@@ -291,10 +291,13 @@ class OfflineModeTest {
             assertEquals("home-network request got through", 1, localHits.get())
             assertEquals("still zero internet hits", 0, internetHits.get())
             // So does a home server's cover, with its bytes counted (#845).
-            val counted = c.dataUse.requests(DataKind.COVERS, false)
+            // (The app's own container counts them: the image loader is the app's.)
+            val use = app().container.dataUse
+            fun covers() = use.requests(DataKind.COVERS, false) + use.requests(DataKind.COVERS, true)
+            val counted = covers()
             loader.execute(ImageRequest.Builder(app()).data("http://127.0.0.1:$port/lan-check/cover.png").build())
             assertEquals("a home cover is fetched", 2, localHits.get())
-            assertEquals("and counted", counted + 1, c.dataUse.requests(DataKind.COVERS, false))
+            assertEquals("and counted", counted + 1, covers())
 
             // Turning Offline mode OFF restores internet requests without a restart!
             c.network.setOfflineMode(false)

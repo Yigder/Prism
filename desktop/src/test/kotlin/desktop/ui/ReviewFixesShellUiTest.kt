@@ -86,10 +86,11 @@ class ReviewFixesShellUiTest {
     }
 
     @Test
-    fun theSungLineOverAVideoFollowsTheTimingSetting() {
+    fun theSungLineLeavesTheTimingToItsCallers() {
+        // The full player and the video window add the lyric timing to the place they give it: added here too, it counted twice.
         rule.setContent { PrismDesktopTheme(settings = later) { SungLine(lyrics, { 15_000L }, reduceMotion = true) } }
         rule.waitForIdle()
-        rule.onNodeWithText("Third made-up line").assertExists()
+        rule.onNodeWithText("Second made-up line").assertExists()
     }
 
     @Test
