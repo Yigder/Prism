@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Cadangan ini tidak berisi info login</string>
     <string name="d_signin_not_a_backup">Itu bukan cadangan Prism</string>
     <string name="d_signin_could_not_save">Prism tidak bisa menyimpan info login di komputer ini</string>
+    <string name="d_signin_keyring_locked">Prism tidak bisa membaca keyring komputer ini sekarang, jadi tidak bisa membuka login yang tersimpan. Tidak ada yang dihapus: buka kunci keyring, lalu jalankan Prism lagi.</string>
     <string name="d_signin_signed_in">Sudah login</string>
     <string name="d_signin_signed_in_as">Login sebagai %1$s</string>
     <string name="d_signin_sign_out_note">Logout akan menghapus info login dari komputer ini.</string>

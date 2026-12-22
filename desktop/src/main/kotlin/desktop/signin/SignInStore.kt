@@ -144,6 +144,9 @@ class SignInStore(
 
     val file: File get() = sealed.file
 
+    /** Linux: a sign-in is kept, but the keyring couldn't be read at start. It's left as it is. */
+    val keyringUnreadable: Boolean get() = sealed.unread
+
     /** At start: the kept sign-in, if there's one this user can open, into [settings]. Whether there was. */
     @Synchronized fun load(): Boolean {
         val s = sealed.read()?.let { runCatching { json.decodeFromString(SignIn.serializer(), it.decodeToString()) }.getOrNull() }

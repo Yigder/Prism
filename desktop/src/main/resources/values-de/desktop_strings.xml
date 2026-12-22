@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Dieses Backup enthält keine Anmeldung</string>
     <string name="d_signin_not_a_backup">Das ist kein Prism-Backup</string>
     <string name="d_signin_could_not_save">Prism konnte die Anmeldung nicht auf diesem Computer speichern</string>
+    <string name="d_signin_keyring_locked">Prism kann den Schlüsselbund dieses Computers gerade nicht lesen und deshalb deine gespeicherte Anmeldung nicht öffnen. Nichts wurde gelöscht: Entsperre den Schlüsselbund und starte Prism neu.</string>
     <string name="d_signin_signed_in">Angemeldet</string>
     <string name="d_signin_signed_in_as">Angemeldet als %1$s</string>
     <string name="d_signin_sign_out_note">Beim Abmelden wird die Anmeldung von diesem Computer entfernt.</string>

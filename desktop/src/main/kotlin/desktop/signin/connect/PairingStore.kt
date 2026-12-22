@@ -3,6 +3,7 @@ package desktop.signin.connect
 import com.prism.music.sync.control.SyncAccount
 import com.prism.music.sync.control.SyncPairings
 import com.prism.music.sync.control.SyncPeer
+import desktop.app.Os
 import desktop.signin.Dpapi
 import desktop.signin.Protector
 import desktop.signin.SealedFile
@@ -49,7 +50,11 @@ class PairingStore(
         ?.let { runCatching { json.decodeFromString(Data.serializer(), it.decodeToString()) }.getOrNull() }
         ?.takeIf { it.me.isNotBlank() }
         ?.let { d -> if (d.syncAccount == null) d else d.copy(pairs = d.pairs.mapValues { (_, p) -> if (p.sync && p.account == null) p.copy(account = d.syncAccount) else p }, syncAccount = null) }
-        ?: Data(UUID.randomUUID().toString()).also { fresh -> runCatching { sealed.write(json.encodeToString(Data.serializer(), fresh).toByteArray()) } }
+        ?: Data(UUID.randomUUID().toString()).also { fresh ->
+            // Linux: a file that doesn't open now may open once the keyring is unlocked. Only a pairing replaces it.
+            if (Os.isLinux && sealed.file.isFile) return@also
+            runCatching { sealed.write(json.encodeToString(Data.serializer(), fresh).toByteArray()) }
+        }
 
     private val _phones = MutableStateFlow(data.pairs.mapValues { it.value.name })
     /** Paired phones (id → name) as they change, for the sign-in page's list. */

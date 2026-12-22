@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">এই ব্যাকআপে কোনো সাইন-ইন নেই</string>
     <string name="d_signin_not_a_backup">এটি Prism ব্যাকআপ নয়</string>
     <string name="d_signin_could_not_save">Prism এই কম্পিউটারে সাইন-ইন রাখতে পারেনি</string>
+    <string name="d_signin_keyring_locked">Prism এই মুহূর্তে এই কম্পিউটারের কিরিং পড়তে পারছে না, তাই আপনার সেভ করা সাইন-ইন খুলতে পারছে না। কিছুই মুছে যায়নি: কিরিং আনলক করুন, তারপর Prism আবার চালু করুন।</string>
     <string name="d_signin_signed_in">সাইন ইন করা</string>
     <string name="d_signin_signed_in_as">%1$s হিসেবে সাইন ইন</string>
     <string name="d_signin_sign_out_note">সাইন আউট করলে সাইন-ইন এই কম্পিউটার থেকে মুছে যায়।</string>

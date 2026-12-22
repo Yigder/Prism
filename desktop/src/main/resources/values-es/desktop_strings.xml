@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Esta copia de seguridad no tiene ningún inicio de sesión</string>
     <string name="d_signin_not_a_backup">Eso no es una copia de seguridad de Prism</string>
     <string name="d_signin_could_not_save">Prism no pudo guardar el inicio de sesión en esta computadora</string>
+    <string name="d_signin_keyring_locked">Prism no puede leer ahora el depósito de claves de este ordenador, así que no puede abrir tu inicio de sesión guardado. No se ha borrado nada: desbloquea el depósito de claves y vuelve a abrir Prism.</string>
     <string name="d_signin_signed_in">Sesión iniciada</string>
     <string name="d_signin_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="d_signin_sign_out_note">Al cerrar sesión se borra el inicio de sesión de esta computadora.</string>

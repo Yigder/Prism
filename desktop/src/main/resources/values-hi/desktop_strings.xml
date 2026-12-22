@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">इस बैकअप में कोई साइन-इन नहीं है</string>
     <string name="d_signin_not_a_backup">यह Prism बैकअप नहीं है</string>
     <string name="d_signin_could_not_save">Prism इस कंप्यूटर पर साइन-इन नहीं रख सका</string>
+    <string name="d_signin_keyring_locked">Prism अभी इस कंप्यूटर की कीरिंग नहीं पढ़ पा रहा है, इसलिए आपका सहेजा गया साइन-इन नहीं खोल सकता। कुछ भी हटाया नहीं गया है: कीरिंग अनलॉक करें, फिर Prism दोबारा शुरू करें।</string>
     <string name="d_signin_signed_in">साइन इन है</string>
     <string name="d_signin_signed_in_as">%1$s के रूप में साइन इन</string>
     <string name="d_signin_sign_out_note">साइन आउट करने से साइन-इन इस कंप्यूटर से हट जाता है।</string>

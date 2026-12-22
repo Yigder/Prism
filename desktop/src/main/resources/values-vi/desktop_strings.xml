@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Bản sao lưu này không có thông tin đăng nhập</string>
     <string name="d_signin_not_a_backup">Đó không phải bản sao lưu Prism</string>
     <string name="d_signin_could_not_save">Prism không lưu được thông tin đăng nhập trên máy tính này</string>
+    <string name="d_signin_keyring_locked">Lúc này Prism không đọc được chùm khóa của máy tính này nên không mở được thông tin đăng nhập đã lưu. Không có gì bị xóa: hãy mở khóa chùm khóa rồi khởi động lại Prism.</string>
     <string name="d_signin_signed_in">Đã đăng nhập</string>
     <string name="d_signin_signed_in_as">Đã đăng nhập là %1$s</string>
     <string name="d_signin_sign_out_note">Đăng xuất sẽ xóa thông tin đăng nhập khỏi máy tính này.</string>

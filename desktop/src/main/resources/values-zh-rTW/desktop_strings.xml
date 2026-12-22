@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">此備份中沒有登入資訊</string>
     <string name="d_signin_not_a_backup">這不是 Prism 備份</string>
     <string name="d_signin_could_not_save">Prism 無法在這台電腦上保存登入資訊</string>
+    <string name="d_signin_keyring_locked">Prism 目前無法讀取這台電腦的鑰匙圈，因此無法開啟已儲存的登入資訊。沒有刪除任何內容：請解鎖鑰匙圈，然後重新啟動 Prism。</string>
     <string name="d_signin_signed_in">已登入</string>
     <string name="d_signin_signed_in_as">已登入為 %1$s</string>
     <string name="d_signin_sign_out_note">登出後會從這台電腦移除登入資訊。</string>

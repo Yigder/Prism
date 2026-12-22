@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Bu yedekte oturum yok</string>
     <string name="d_signin_not_a_backup">Bu bir Prism yedeği değil</string>
     <string name="d_signin_could_not_save">Prism oturumu bu bilgisayarda saklayamadı</string>
+    <string name="d_signin_keyring_locked">Prism şu anda bu bilgisayarın anahtarlığını okuyamıyor, bu yüzden kayıtlı oturumunu açamıyor. Hiçbir şey silinmedi: anahtarlığın kilidini açıp Prism’i yeniden başlat.</string>
     <string name="d_signin_signed_in">Oturum açıldı</string>
     <string name="d_signin_signed_in_as">%1$s olarak oturum açıldı</string>
     <string name="d_signin_sign_out_note">Çıkış yapmak oturumu bu bilgisayardan kaldırır.</string>

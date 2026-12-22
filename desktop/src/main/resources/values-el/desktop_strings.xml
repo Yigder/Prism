@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Αυτό το αντίγραφο ασφαλείας δεν έχει σύνδεση</string>
     <string name="d_signin_not_a_backup">Αυτό δεν είναι αντίγραφο ασφαλείας του Prism</string>
     <string name="d_signin_could_not_save">Το Prism δεν μπόρεσε να κρατήσει τη σύνδεση σε αυτόν τον υπολογιστή</string>
+    <string name="d_signin_keyring_locked">Το Prism δεν μπορεί αυτή τη στιγμή να διαβάσει την κλειδοθήκη αυτού του υπολογιστή, οπότε δεν μπορεί να ανοίξει την αποθηκευμένη σύνδεσή σας. Δεν διαγράφηκε τίποτα: ξεκλειδώστε την κλειδοθήκη και ανοίξτε ξανά το Prism.</string>
     <string name="d_signin_signed_in">Έγινε σύνδεση</string>
     <string name="d_signin_signed_in_as">Σύνδεση ως %1$s</string>
     <string name="d_signin_sign_out_note">Η αποσύνδεση αφαιρεί τη σύνδεση από αυτόν τον υπολογιστή.</string>

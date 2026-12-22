@@ -33,6 +33,8 @@ object SignInStrings {
     val NO_SIGN_IN: String get() = tr(R.string.d_signin_no_sign_in)
     val NOT_A_BACKUP: String get() = tr(R.string.d_signin_not_a_backup)
     val COULD_NOT_SAVE: String get() = tr(R.string.d_signin_could_not_save)
+    /** Linux: the saved sign-in is there, but the keyring can't be read now ([KeyringUnavailable]). */
+    val KEYRING_LOCKED: String get() = tr(R.string.d_signin_keyring_locked)
 
     val SIGNED_IN: String get() = tr(R.string.d_signin_signed_in)
     val SIGNED_IN_AS: String get() = tr(R.string.d_signin_signed_in_as)

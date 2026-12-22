@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Den här säkerhetskopian har ingen inloggning</string>
     <string name="d_signin_not_a_backup">Det där är ingen Prism-säkerhetskopia</string>
     <string name="d_signin_could_not_save">Prism kunde inte spara inloggningen på den här datorn</string>
+    <string name="d_signin_keyring_locked">Prism kan inte läsa den här datorns nyckelring just nu och kan därför inte öppna din sparade inloggning. Inget har raderats: lås upp nyckelringen och starta Prism igen.</string>
     <string name="d_signin_signed_in">Inloggad</string>
     <string name="d_signin_signed_in_as">Inloggad som %1$s</string>
     <string name="d_signin_sign_out_note">När du loggar ut tas inloggningen bort från den här datorn.</string>

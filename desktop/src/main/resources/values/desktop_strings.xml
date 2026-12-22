@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">This backup has no sign-in in it</string>
     <string name="d_signin_not_a_backup">That isn\'t a Prism backup</string>
     <string name="d_signin_could_not_save">Prism couldn\'t keep the sign-in on this computer</string>
+    <string name="d_signin_keyring_locked">Prism can\'t read this computer\'s keyring right now, so it can\'t open your saved sign-in. Nothing was deleted: unlock the keyring, then start Prism again.</string>
     <string name="d_signin_signed_in">Signed in</string>
     <string name="d_signin_signed_in_as">Signed in as %1$s</string>
     <string name="d_signin_sign_out_note">Signing out removes the sign-in from this computer.</string>

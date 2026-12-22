@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">V této záloze není žádné přihlášení</string>
     <string name="d_signin_not_a_backup">Tohle není záloha Prismu</string>
     <string name="d_signin_could_not_save">Prismu se nepodařilo uložit přihlášení v tomto počítači</string>
+    <string name="d_signin_keyring_locked">Prism teď nemůže přečíst klíčenku tohoto počítače, a tak nemůže otevřít uložené přihlášení. Nic se nesmazalo: odemkněte klíčenku a spusťte Prism znovu.</string>
     <string name="d_signin_signed_in">Přihlášeno</string>
     <string name="d_signin_signed_in_as">Přihlášeno jako %1$s</string>
     <string name="d_signin_sign_out_note">Odhlášením se přihlášení z tohoto počítače odstraní.</string>

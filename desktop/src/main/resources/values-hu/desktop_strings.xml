@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Ebben a mentésben nincs bejelentkezés</string>
     <string name="d_signin_not_a_backup">Ez nem Prism biztonsági mentés</string>
     <string name="d_signin_could_not_save">A Prism nem tudta eltárolni a bejelentkezést ezen a számítógépen</string>
+    <string name="d_signin_keyring_locked">A Prism most nem tudja olvasni a számítógép kulcstartóját, ezért nem tudja megnyitni a mentett bejelentkezést. Semmi sem törlődött: oldja fel a kulcstartót, majd indítsa újra a Prismet.</string>
     <string name="d_signin_signed_in">Bejelentkezve</string>
     <string name="d_signin_signed_in_as">Bejelentkezve mint %1$s</string>
     <string name="d_signin_sign_out_note">Kijelentkezéskor a bejelentkezés törlődik erről a számítógépről.</string>

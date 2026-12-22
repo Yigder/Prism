@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">このバックアップにはログイン情報がありません</string>
     <string name="d_signin_not_a_backup">Prism のバックアップではありません</string>
     <string name="d_signin_could_not_save">Prism はログイン情報をこのパソコンに保存できませんでした</string>
+    <string name="d_signin_keyring_locked">Prism は今このパソコンのキーリングを読み取れないため、保存したログイン情報を開けません。何も削除されていません。キーリングのロックを解除してから、Prism を起動し直してください。</string>
     <string name="d_signin_signed_in">ログイン済み</string>
     <string name="d_signin_signed_in_as">%1$s としてログイン中</string>
     <string name="d_signin_sign_out_note">ログアウトすると、ログイン情報はこのパソコンから削除されます。</string>

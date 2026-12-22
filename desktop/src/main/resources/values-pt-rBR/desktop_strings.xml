@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Este backup não tem nenhum login</string>
     <string name="d_signin_not_a_backup">Isso não é um backup do Prism</string>
     <string name="d_signin_could_not_save">O Prism não conseguiu guardar o login neste computador</string>
+    <string name="d_signin_keyring_locked">O Prism não consegue ler o chaveiro deste computador agora e, por isso, não pode abrir o seu login salvo. Nada foi apagado: desbloqueie o chaveiro e abra o Prism de novo.</string>
     <string name="d_signin_signed_in">Conectado</string>
     <string name="d_signin_signed_in_as">Conectado como %1$s</string>
     <string name="d_signin_sign_out_note">Sair remove o login deste computador.</string>

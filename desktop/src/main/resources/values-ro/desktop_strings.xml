@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Acest backup nu conține nicio conectare</string>
     <string name="d_signin_not_a_backup">Acesta nu e un backup Prism</string>
     <string name="d_signin_could_not_save">Prism nu a putut păstra conectarea pe acest computer</string>
+    <string name="d_signin_keyring_locked">Prism nu poate citi acum inelul de chei al acestui computer, așa că nu poate deschide autentificarea salvată. Nu s-a șters nimic: deblocați inelul de chei, apoi porniți din nou Prism.</string>
     <string name="d_signin_signed_in">Conectat</string>
     <string name="d_signin_signed_in_as">Conectat ca %1$s</string>
     <string name="d_signin_sign_out_note">Deconectarea șterge datele de conectare de pe acest computer.</string>

@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Sandaran ini tiada maklumat log masuk</string>
     <string name="d_signin_not_a_backup">Itu bukan sandaran Prism</string>
     <string name="d_signin_could_not_save">Prism tidak dapat menyimpan maklumat log masuk pada komputer ini</string>
+    <string name="d_signin_keyring_locked">Prism tidak dapat membaca keyring komputer ini sekarang, jadi ia tidak dapat membuka log masuk yang disimpan. Tiada apa yang dipadamkan: buka kunci keyring, kemudian mulakan Prism semula.</string>
     <string name="d_signin_signed_in">Telah log masuk</string>
     <string name="d_signin_signed_in_as">Log masuk sebagai %1$s</string>
     <string name="d_signin_sign_out_note">Log keluar mengalih keluar maklumat log masuk daripada komputer ini.</string>

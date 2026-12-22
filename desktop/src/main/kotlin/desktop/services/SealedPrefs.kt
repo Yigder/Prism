@@ -40,7 +40,9 @@ class SealedPrefs(file: File, protector: Protector) : SharedPreferences {
             if (clear) map.clear()
             puts.forEach { (k, v) -> if (v == null) map.remove(k) else map[k] = v }
             runCatching {
-                if (map.isEmpty()) sealed.delete() else sealed.write(JSON.encodeToString(SERIALIZER, HashMap(map)).encodeToByteArray())
+                // (Empty because the keyring couldn't be read is no reason to delete; a clear() is the listener's own.)
+                if (map.isEmpty()) { if (!sealed.unread || clear) sealed.delete() }
+                else sealed.write(JSON.encodeToString(SERIALIZER, HashMap(map)).encodeToByteArray())
                 true
             }.getOrElse {
                 System.err.println("prefs: couldn't save a sealed prefs file: ${it.javaClass.simpleName}")

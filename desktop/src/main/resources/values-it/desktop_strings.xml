@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Questo backup non contiene nessun accesso</string>
     <string name="d_signin_not_a_backup">Quello non è un backup di Prism</string>
     <string name="d_signin_could_not_save">Prism non è riuscito a conservare l'accesso su questo computer</string>
+    <string name="d_signin_keyring_locked">Prism in questo momento non riesce a leggere il portachiavi di questo computer, quindi non può aprire l’accesso salvato. Non è stato eliminato nulla: sblocca il portachiavi e riavvia Prism.</string>
     <string name="d_signin_signed_in">Accesso eseguito</string>
     <string name="d_signin_signed_in_as">Accesso eseguito come %1$s</string>
     <string name="d_signin_sign_out_note">Uscendo, l'accesso viene rimosso da questo computer.</string>

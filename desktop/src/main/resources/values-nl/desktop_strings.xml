@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">In deze back-up zit geen login</string>
     <string name="d_signin_not_a_backup">Dat is geen Prism-back-up</string>
     <string name="d_signin_could_not_save">Prism kon de login niet op deze computer bewaren</string>
+    <string name="d_signin_keyring_locked">Prism kan de sleutelbos van deze computer nu niet lezen en daarom je opgeslagen aanmelding niet openen. Er is niets verwijderd: ontgrendel de sleutelbos en start Prism opnieuw.</string>
     <string name="d_signin_signed_in">Ingelogd</string>
     <string name="d_signin_signed_in_as">Ingelogd als %1$s</string>
     <string name="d_signin_sign_out_note">Uitloggen verwijdert de login van deze computer.</string>
