@@ -110,6 +110,7 @@ internal fun WidePlayerContent(
     onPane: (PlayerPane) -> Unit,
     dismissGesture: Modifier,
     onMore: () -> Unit,
+    onArtFailed: () -> Unit = {},
     onLyricsSource: () -> Unit,
     onCollapse: () -> Unit,
     onSing: () -> Unit = {},
@@ -175,7 +176,7 @@ internal fun WidePlayerContent(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(foldTop).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
-                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onArtFailed = onArtFailed)
                 }
             }
             Spacer(Modifier.height(foldBottom - foldTop))
@@ -208,14 +209,14 @@ internal fun WidePlayerContent(
                     // A phone on its side: a small cover beside the title, so the controls still fit underneath.
                     Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), contentAlignment = Alignment.Center) {
-                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onArtFailed = onArtFailed)
                         }
                         Spacer(Modifier.width(16.dp))
                         Box(Modifier.weight(1f)) { PlayerCredits(song, onMore, onCollapse) }
                     }
                 } else {
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onArtFailed = onArtFailed)
                     }
                     Spacer(Modifier.height(16.dp))
                     PlayerCredits(song, onMore, onCollapse)
@@ -259,6 +260,7 @@ internal fun WideCover(
     maxSide: Dp = Dp.Unspecified,
     lyricsState: LyricsState? = null,
     onOpenLyrics: () -> Unit = {},
+    onArtFailed: () -> Unit = {},
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -317,7 +319,7 @@ internal fun WideCover(
             Box(Modifier.fillMaxSize().shadow(10.dp, shape).clip(shape).background(Color.Black.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
                 if (song.isLocal || away != null && song.thumbnail == null) com.prism.music.ui.components.LocalCoverFill(song)
                 else Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
-                AsyncImage(artRequest, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - canvasCover })
+                AsyncImage(artRequest, null, onError = { onArtFailed() }, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - canvasCover })
                 canvas?.let { clip -> CanvasPlayer(clip, canvasSaved, isPlaying, Modifier.fillMaxSize(), onCoverChanged = { canvasCover = it }, hold = covered) }
             }
         }

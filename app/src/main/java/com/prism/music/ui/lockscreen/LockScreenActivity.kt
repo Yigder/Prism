@@ -65,6 +65,7 @@ import com.prism.music.ui.player.outputLabel
 import com.prism.music.ui.player.rememberLyricClock
 import com.prism.music.ui.player.rememberLyricsLook
 import com.prism.music.ui.player.rememberLyricsState
+import com.prism.music.ui.player.FollowVolume
 import com.prism.music.ui.player.rememberPlayerVolume
 import com.prism.music.ui.player.rememberPositionState
 import com.prism.music.ui.screens.LookTheme
@@ -263,6 +264,7 @@ private fun LockScreenHost(settings: AppSettings, close: () -> Unit, unlock: (((
     val position = rememberPositionState(fast = false)
     val duration by remember { derivedStateOf { position.value.let { pc.duration } } }
     val volume = rememberPlayerVolume()
+    if (settings.behavior.lockScreenVolume) FollowVolume(volume)
     val art = remember(current.id) { PlaylistCovers.artOf(current) }
     // 1.8.4 (D53): the player's look, when that's on. The waveform is read only for the Waveform style.
     val wantsWave = settings.view.lockScreenPlayerLook && settings.scrubberStyle == com.prism.music.data.prefs.ScrubberStyle.WAVE && !hide

@@ -336,7 +336,7 @@ fun ImmersivePlayer(
         val dark = true
         Box(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp).drawBehind {
-                val duration = c.player.duration.coerceAtLeast(1L)
+                val duration = c.player.shownDuration.coerceAtLeast(1L)
                 drawRect(Color.White.copy(alpha = 0.12f))
                 drawRect(
                     com.prism.music.ui.theme.PrismTokens.spectrum(dark, 0f, size.width),
@@ -391,8 +391,8 @@ fun ImmersivePlayer(
         }
     }
 
-    if (menu) ActionSheet(song.thumbnail, { menu = false; button = false }) { close ->
-        ActionHeader(song.thumbnail, song.title, song.artistText)
+    if (menu) ActionSheet(c.covers.art(song), { menu = false; button = false }) { close ->
+        ActionHeader(c.covers.art(song), song.title, song.artistText)
         ActionGroup(
             tr(R.string.immersive_mode),
             listOf(

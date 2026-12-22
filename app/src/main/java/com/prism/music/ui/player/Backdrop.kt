@@ -188,9 +188,11 @@ internal fun playerSlideOut(reduceMotion: Boolean): androidx.compose.animation.E
 internal fun playerCoverPx(widthPx: Int, heightPx: Int, fullBleed: Boolean): Int =
     minOf(1200, if (fullBleed) maxOf(widthPx, heightPx) else minOf(widthPx, heightPx))
 
-internal fun playerCoverRequest(context: android.content.Context, url: String?, fullBleed: Boolean): ImageRequest {
+internal fun playerCoverRequest(context: android.content.Context, url: String?, fullBleed: Boolean, attempt: Int = 0): ImageRequest {
     val m = context.resources.displayMetrics
-    return ImageRequest.Builder(context).data(url).size(playerCoverPx(m.widthPixels, m.heightPixels, fullBleed)).build()
+    return ImageRequest.Builder(context).data(url).size(playerCoverPx(m.widthPixels, m.heightPixels, fullBleed))
+        // An equal request isn't loaded again: a retry has to differ.
+        .apply { if (attempt > 0) memoryCacheKeyExtra("try", "$attempt") }.build()
 }
 
 /**

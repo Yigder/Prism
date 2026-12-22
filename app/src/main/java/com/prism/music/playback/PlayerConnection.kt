@@ -7,6 +7,8 @@ import android.content.Context
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -1813,6 +1815,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     }
 
     // ------------------------------------------------------------ State mirroring
+
+    /** A finger is on the progress bar: the player's controls don't hide by themselves meanwhile. */
+    var scrubbing by androidx.compose.runtime.mutableStateOf(false)
 
     /** A test's player has no service to say it changed. */
     internal fun refreshForTest() = refresh()
