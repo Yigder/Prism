@@ -25,6 +25,7 @@ import com.prism.music.tr
 import com.prism.music.ui.screens.settings.LinkRow
 import com.prism.music.ui.screens.settings.PickCardsRow
 import com.prism.music.ui.screens.settings.SwitchRow
+import desktop.app.Os
 import desktop.services.DesktopLastFm
 import desktop.services.DiscordStatus
 import desktop.ui.settings.Group
@@ -88,7 +89,8 @@ object AccountsSharingPage : PageSpec {
             if (a.services != null || spotify != null) Group(tr(R.string.cn_other_services)) {
                 a.services?.let { services ->
                     LastFmRows(services.lastFm)
-                    DiscordRow(services.discord, s.discordPresence, changed = s.discordPresence != ctx.d.discordPresence) { ctx.prefs.setDiscordPresence(it) }
+                    // (Discord's own pipe is Windows': desktop.services.DiscordIpc.)
+                    if (!Os.isLinux) DiscordRow(services.discord, s.discordPresence, changed = s.discordPresence != ctx.d.discordPresence) { ctx.prefs.setDiscordPresence(it) }
                 }
                 if (spotify != null) {
                     val connection by spotify.connection.collectAsState()

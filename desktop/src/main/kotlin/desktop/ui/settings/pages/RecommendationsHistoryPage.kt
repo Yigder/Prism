@@ -11,6 +11,7 @@ import com.prism.music.ui.screens.settings.PickListRow
 import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.screens.worded
+import desktop.app.Os
 import desktop.ui.settings.DesktopWords
 import desktop.ui.settings.Group
 import desktop.ui.settings.PageContext
@@ -64,7 +65,8 @@ object RecommendationsHistoryPage : PageSpec {
         val b = s.behavior
         val tune = b.radioTune
         SettingsPageFrame(SettingsPage.RECOMMENDATIONS_HISTORY, ctx, keys) {
-            Group(tr(R.string.made_for_you)) {
+            // Notices come from the tray icon: without a tray (some Linux desktops) there's nothing to switch.
+            if (Os.trayWorks) Group(tr(R.string.made_for_you)) {
                 SwitchRow(
                     DesktopWords.WINDOWS_NOTIFICATION, s.releaseNotifications,
                     info = tr(R.string.when_a_starred_artist_puts_out), changed = s.releaseNotifications != d.releaseNotifications,
@@ -117,15 +119,15 @@ object RecommendationsHistoryPage : PageSpec {
                     info = tr(R.string.replay_story_font_info), changed = s.view.replayStoryFont != d.view.replayStoryFont,
                 ) { prefs.setReplayStoryFont(it) }
                 // The phone keeps the three notices in one row's sheet; a window has the room for them side by side.
-                SwitchRow(
+                if (Os.trayWorks) SwitchRow(
                     tr(R.string.rewind_notification), s.rewindNotification, info = tr(R.string.on_december_1_when_your_year),
                     changed = s.rewindNotification != d.rewindNotification,
                 ) { prefs.setRewindNotification(it) }
-                SwitchRow(
+                if (Os.trayWorks) SwitchRow(
                     tr(R.string.recap_notification), b.recapNotify, info = tr(R.string.recap_notification_info),
                     changed = b.recapNotify != d.behavior.recapNotify,
                 ) { prefs.setRecapNotify(it) }
-                SwitchRow(
+                if (Os.trayWorks) SwitchRow(
                     tr(R.string.milestone_notification), b.milestoneNotify, info = tr(R.string.milestone_notification_info),
                     changed = b.milestoneNotify != d.behavior.milestoneNotify,
                 ) { prefs.setMilestoneNotify(it) }

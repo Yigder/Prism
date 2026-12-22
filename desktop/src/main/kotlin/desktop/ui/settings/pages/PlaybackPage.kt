@@ -2,6 +2,7 @@ package desktop.ui.settings.pages
 
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import desktop.app.Os
 import desktop.data.setKeepPlayingInTray
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -249,7 +250,7 @@ object PlaybackPage : PageSpec {
                 // The desktop's own key (desktop.data.DesktopSettings.keepPlayingInTray), not the phone's swipe-away one.
                 val raw by prefs.prefsNow.collectAsState()
                 val inTray = raw[desktop.data.DesktopSettings.keepPlayingInTray] == true
-                SwitchRow(
+                if (Os.trayWorks) SwitchRow(
                     DesktopWords.CLOSE_BUTTON, inTray, info = DesktopWords.CLOSE_BUTTON_INFO, changed = inTray,
                 ) { prefs.setKeepPlayingInTray(it) }
                 SwitchRow(
