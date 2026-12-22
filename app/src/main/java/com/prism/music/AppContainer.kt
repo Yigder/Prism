@@ -81,6 +81,9 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
+    /** [container], or null while Prism is still starting: a content provider is asked before [onCreate] is done. */
+    val containerOrNull: AppContainer? get() = if (::container.isInitialized) container else null
+
     /**
      * Every image in Prism goes through here: covers saved on the phone are shown from their files (offline too, #54),
      * and data saver asks for smaller pictures on mobile data (#40). The memory cache is capped (C23,

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import com.prism.family.FamilyDoor
 import com.prism.family.FamilyDoorProvider
+import com.prism.music.AppContainer
 import com.prism.music.PrismApp
 import com.prism.music.R
 import com.prism.music.tr
@@ -11,7 +12,11 @@ import com.prism.music.tr
 /** Prism Music's family door ([FamilyDoor]): what other Prism apps, and only they, may see of it. */
 class MusicDoor : FamilyDoorProvider() {
     override fun answer(context: Context, method: String, arg: String?): Bundle? {
-        val c = (context.applicationContext as? PrismApp)?.container ?: return null
+        val app = context.applicationContext as? PrismApp ?: return null
+        return DoorReady.answer(method, { app.containerOrNull }, { FamilyDoor.changed(app, method) }) { c -> answer(c, method, arg) }
+    }
+
+    private fun answer(c: AppContainer, method: String, arg: String?): Bundle? {
         DoorLists.tell(c)
         return when (method) {
             FamilyDoor.HELLO -> Bundle().apply {
