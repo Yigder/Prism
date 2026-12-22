@@ -97,7 +97,8 @@ class WindowsRegistrationTest {
     @Test fun aPathWithLettersRegExeGarblesIsNotWrittenAgain() {
         val exe = "C:\\Users\\Jos\u00e9\\AppData\\Local\\Prism\\Prism.exe"
         val printed = "    (Default)    REG_SZ    \"C:\\Users\\Jos\u00c3\u00a9\\AppData\\Local\\Prism\\Prism.exe\" \"%1\""
-        assertFalse(WindowsRegistration.needsWrite(printed, openWithQuery = "x", exe = exe))
-        assertTrue(WindowsRegistration.needsWrite(printed.replace("Prism.exe", "Old.exe"), "x", exe))
+        val named = "    (Default)    REG_SZ    Prism Music"
+        assertFalse(WindowsRegistration.needsWrite(printed, openWithQuery = "x", nameQuery = named, exe = exe))
+        assertTrue(WindowsRegistration.needsWrite(printed.replace("Prism.exe", "Old.exe"), "x", named, exe))
     }
 }

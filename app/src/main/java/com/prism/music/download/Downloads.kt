@@ -372,7 +372,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
             // Downloads that failed (a stream link that ran out, a dropped connection) try again by themselves (#55).
             retryFailedWhenQuiet()
             _waiting.value = manager.notMetRequirements != 0
-        }.invokeOnCompletion { loaded.complete(Unit) }
+        }.also { it.invokeOnCompletion { loaded.complete(Unit) } }
         c.network.onReconnect { retryFailedWhenQuiet(); saveCovers() }
         watchStalls(scope)
         manager.addListener(object : DownloadManager.Listener {
