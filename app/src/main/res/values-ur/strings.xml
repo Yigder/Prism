@@ -2968,6 +2968,11 @@
     <string name="couldn_t_get_this_song_ready">یہ گانا تیار نہیں ہو سکا</string>
     <string name="isn_t_available_where_you_are">آپ کے علاقے میں دستیاب نہیں</string>
     <string name="wouldn_t_play">نہیں چلا</string>
+    <string name="video_is_private">یہ ویڈیو نجی ہے</string>
+    <string name="video_not_in_your_country">یہ ویڈیو آپ کے ملک میں دستیاب نہیں ہے</string>
+    <string name="video_is_age_restricted">اس ویڈیو پر عمر کی پابندی ہے</string>
+    <string name="video_was_removed">یہ ویڈیو ہٹا دی گئی ہے</string>
+    <string name="video_is_not_available">یہ ویڈیو دستیاب نہیں ہے</string>
     <string name="min">%1$s منٹ</string>
     <string name="downloaded_2">%1$s ڈاؤن لوڈ شدہ</string>
     <string name="pages_2">"%1$s صفحات: "</string>

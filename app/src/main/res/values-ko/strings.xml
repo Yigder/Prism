@@ -2967,6 +2967,11 @@
     <string name="couldn_t_get_this_song_ready">이 곡을 준비할 수 없어요</string>
     <string name="isn_t_available_where_you_are">이 지역에서 사용할 수 없어요</string>
     <string name="wouldn_t_play">재생되지 않아요</string>
+    <string name="video_is_private">비공개 동영상입니다</string>
+    <string name="video_not_in_your_country">거주 국가에서 볼 수 없는 동영상입니다</string>
+    <string name="video_is_age_restricted">연령 제한이 있는 동영상입니다</string>
+    <string name="video_was_removed">삭제된 동영상입니다</string>
+    <string name="video_is_not_available">볼 수 없는 동영상입니다</string>
     <string name="min">%1$s분</string>
     <string name="downloaded_2">%1$s 다운로드됨</string>
     <string name="pages_2">"%1$s 페이지: "</string>

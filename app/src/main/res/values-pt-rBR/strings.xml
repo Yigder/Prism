@@ -2969,6 +2969,11 @@
     <string name="couldn_t_get_this_song_ready">Não foi possível preparar esta música</string>
     <string name="isn_t_available_where_you_are">não está disponível onde você está</string>
     <string name="wouldn_t_play">não tocou</string>
+    <string name="video_is_private">Este vídeo é privado</string>
+    <string name="video_not_in_your_country">Este vídeo não está disponível no seu país</string>
+    <string name="video_is_age_restricted">Este vídeo tem restrição de idade</string>
+    <string name="video_was_removed">Este vídeo foi removido</string>
+    <string name="video_is_not_available">Este vídeo não está disponível</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s baixadas</string>
     <string name="pages_2">"%1$s páginas: "</string>

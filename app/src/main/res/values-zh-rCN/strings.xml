@@ -2967,6 +2967,11 @@
     <string name="couldn_t_get_this_song_ready">无法准备这首歌</string>
     <string name="isn_t_available_where_you_are">在你所在的地区不可用</string>
     <string name="wouldn_t_play">无法播放</string>
+    <string name="video_is_private">此视频为私享视频</string>
+    <string name="video_not_in_your_country">此视频在你所在的国家/地区无法观看</string>
+    <string name="video_is_age_restricted">此视频有年龄限制</string>
+    <string name="video_was_removed">此视频已被移除</string>
+    <string name="video_is_not_available">此视频无法观看</string>
     <string name="min">%1$s 分钟</string>
     <string name="downloaded_2">已下载 %1$s</string>
     <string name="pages_2">"%1$s 个页面： "</string>

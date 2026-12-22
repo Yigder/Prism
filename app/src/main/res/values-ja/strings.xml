@@ -2967,6 +2967,11 @@
     <string name="couldn_t_get_this_song_ready">この曲を準備できませんでした</string>
     <string name="isn_t_available_where_you_are">お住まいの地域で利用できない</string>
     <string name="wouldn_t_play">再生できなかった</string>
+    <string name="video_is_private">この動画は非公開です</string>
+    <string name="video_not_in_your_country">この動画はお住まいの国では再生できません</string>
+    <string name="video_is_age_restricted">この動画には年齢制限があります</string>
+    <string name="video_was_removed">この動画は削除されました</string>
+    <string name="video_is_not_available">この動画は再生できません</string>
     <string name="min">%1$s 分</string>
     <string name="downloaded_2">%1$s ダウンロード済み</string>
     <string name="pages_2">"%1$s ページ： "</string>

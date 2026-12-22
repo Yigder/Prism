@@ -2967,6 +2967,11 @@
     <string name="couldn_t_get_this_song_ready">Không chuẩn bị được bài này</string>
     <string name="isn_t_available_where_you_are">không có ở nơi bạn đang ở</string>
     <string name="wouldn_t_play">không phát được</string>
+    <string name="video_is_private">Video này ở chế độ riêng tư</string>
+    <string name="video_not_in_your_country">Video này không xem được ở quốc gia của bạn</string>
+    <string name="video_is_age_restricted">Video này bị giới hạn độ tuổi</string>
+    <string name="video_was_removed">Video này đã bị xóa</string>
+    <string name="video_is_not_available">Video này không xem được</string>
     <string name="min">%1$s phút</string>
     <string name="downloaded_2">Đã tải xuống %1$s</string>
     <string name="pages_2">"%1$s trang: "</string>
