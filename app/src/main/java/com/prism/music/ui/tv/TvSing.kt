@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.tv.material3.MaterialTheme
 import com.prism.music.AppContainer
 import com.prism.music.R
-import com.prism.music.playback.CarLyricsCard
 import com.prism.music.playback.sing.Separation
 import com.prism.music.playback.sing.SingPace
 import com.prism.music.playback.sing.words
@@ -153,7 +151,7 @@ fun TvSingPage(nav: TvNav) {
     val clock = androidx.compose.runtime.key(jumps) { rememberLyricClock(now.playing) }
     val accent = rememberTvAccent(now.art)
     val lines = state.lines
-    val current by remember(lines) { derivedStateOf { CarLyricsCard.lineAt(lines, clock.value).coerceAtLeast(0) } }
+    val current = tvCurrentLine(lines, clock)
     val progress by c.sing.progress.collectAsState()
     val problem by c.sing.problem.collectAsState()
     val method by c.sing.method.collectAsState()

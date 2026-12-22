@@ -571,7 +571,9 @@ fun TvLyricsPlace(
                     Key.DirectionDown -> { picked = ((picked ?: current) + 1).coerceAtMost(lines.lastIndex); true }
                     Key.DirectionCenter, Key.Enter -> {
                         val p = picked
-                        if (p != null) { onSeek(lines[p].timeMs); picked = null } else onPlayPause()
+                        // Plain lyrics' lines have no time: OK plays or pauses there, rather than starting the song over.
+                        if (p != null && lines[p].timeMs >= 0) onSeek(lines[p].timeMs) else onPlayPause()
+                        picked = null
                         true
                     }
                     else -> false

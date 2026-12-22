@@ -152,6 +152,27 @@ class TvLyricsReturnTest {
         assertTrue("kept when the same lyrics come again", chip())
     }
 
+    /** OK on a picked line of lyrics without timing plays or pauses: it seeked to the start of the song. */
+    @Test fun okOnAPickedPlainLineDoesNotRestartTheSong() {
+        var seekedTo = -1L
+        var plays = 0
+        val plain = (0 until 10).map { i -> LyricLine(-1, "Plain line ${i + 1}") }
+        compose.setContent {
+            TvTheme(AppSettings()) {
+                val memory = remember { TvFocusMemory() }
+                CompositionLocalProvider(LocalTvFocusMemory provides memory, LocalTvScreen provides "lyrics") {
+                    TvLyricsPlace(now, plain, 0, remember { mutableLongStateOf(8_500L) }, loading = false, unavailable = false, source = null, accent = null, onPlayPause = { plays++ }) { seekedTo = it }
+                }
+            }
+        }
+        pick()
+        compose.onNode(hasTestTag("$TAG_LYRICS/lines")).performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.waitForIdle()
+        assertEquals("no seek", -1L, seekedTo)
+        assertEquals(1, plays)
+        assertTrue("the pick is let go", !chip())
+    }
+
     @Test fun aPickedLineLetsGoAfterAMoment() {
         show()
         pick()

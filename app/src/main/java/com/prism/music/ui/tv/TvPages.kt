@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -32,6 +33,20 @@ import coil3.request.allowHardware
 import coil3.toBitmap
 import com.prism.music.AppContainer
 import com.prism.music.R
+import com.prism.music.data.PrismLibrary
+import com.prism.music.data.foryou.MadeForYou
+import com.prism.music.data.friendlyMessage
+import com.prism.music.data.innertube.YouTubeMusic
+import com.prism.music.data.keepArtist
+import com.prism.music.data.model.CollectionKind
+import com.prism.music.data.model.CollectionPage
+import com.prism.music.data.model.Song
+import com.prism.music.data.openArtist
+import com.prism.music.ui.Load
+import com.prism.music.ui.Loaded
+import com.prism.music.ui.reloadWhenBackOnline
+import com.prism.music.ui.screens.LiveCollection
+import com.prism.music.ui.screens.orSaved
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.BrowseItem
@@ -49,6 +64,7 @@ import com.prism.music.ui.player.rememberLyricsState
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.pickSwatch
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Calendar
@@ -100,21 +116,15 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
     val owner = settings.accountName.takeIf { it.isNotBlank() }
     // The account's own (signing in or out loads Home again; the disk's copy goes with the account, forgetAccount).
     val account = settings.accountEmail.ifBlank { settings.accountName }.takeIf { settings.isLoggedIn }
-    val shelves by produceState(TvHomeShelves.of(account, System.currentTimeMillis()).first, account) {
-        val (kept, fresh) = TvHomeShelves.of(account, System.currentTimeMillis())
-        value = kept
-        if (value.isEmpty()) c.homeCache.read()?.let { value = it }
-        if (fresh) return@produceState
+    val online by c.network.online.collectAsState()
+    val shelves = rememberTvHomeShelves(account, online, cached = { c.homeCache.read() }) {
         val got = runCatching {
             withContext(Dispatchers.IO) {
                 c.ytm.fullHomePages(pages = 3, maxPages = 8) { got -> owner == null || got.quickPicks(owner) != null }
             }
         }.getOrNull()
-        if (got != null && got.first.isNotEmpty()) {
-            c.scope.launch { c.homeCache.write(got.second) }
-            TvHomeShelves.keep(account, got.first, System.currentTimeMillis())
-            value = got.first
-        }
+        if (got != null && got.first.isNotEmpty()) c.scope.launch { c.homeCache.write(got.second) }
+        got?.first
     }
     val recent by c.library.recent.collectAsState()
     val mostPlayed by produceState(emptyList<BrowseItem>(), recent.firstOrNull()?.id) {
@@ -127,7 +137,6 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
     val phoneLayout = settings.home.layout
     // Every phone Home section the TV can show, from the same places the phone reads them (TvHomeSources): Prism's
     // mixes, your own lists, the Replay card, moods, tiles, pins… Only the rows Home shows are worked out.
-    val online by c.network.online.collectAsState()
     val own = rememberTvOwnRows(c, settings, online, recent, shelves, owner, account)
     val plays = remember(own) { own.flatMap { it.plays.entries }.associate { it.key to it.value } }
     val arranged = remember(shelves, recent, mostPlayed, owner, settings.tv.homeLayout, phoneLayout, own, settings.autoAddSections) {
@@ -188,6 +197,26 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
 }
 
 /**
+ * Home's shelves: this run's (else the disk's copy, [cached]), then [fetch]ed again unless still fresh. Asked again as
+ * the TV gets back [online]: opened before Wi-Fi was up, Home stayed without YouTube's rows.
+ */
+@Composable
+internal fun rememberTvHomeShelves(account: String?, online: Boolean, cached: suspend () -> List<Shelf>?, fetch: suspend () -> List<Shelf>?): List<Shelf> {
+    val shelves by produceState(TvHomeShelves.of(account, System.currentTimeMillis()).first, account, online) {
+        val (kept, fresh) = TvHomeShelves.of(account, System.currentTimeMillis())
+        value = kept
+        if (value.isEmpty()) cached()?.let { value = it }
+        if (fresh) return@produceState
+        val got = fetch()
+        if (!got.isNullOrEmpty()) {
+            TvHomeShelves.keep(account, got, System.currentTimeMillis())
+            value = got
+        }
+    }
+    return shelves
+}
+
+/**
  * What's playing, with its progress, for [content] alone: the progress moves twice a second, and only what's drawn
  * here is drawn again for it (the release check: Home's rows, with their offline checks, were worked out each time).
  */
@@ -207,7 +236,9 @@ internal fun open(
 ): Boolean {
     when (item) {
         is SongItem -> { TvPlay.song(c, row, index, rowTitle, radio); nav.go(TvRoute.Player) }
-        is PlaylistItem -> if (item.isMix) launch { if (TvPlay.mix(c, item)) nav.go(TvRoute.Player) } else nav.go(TvRoute.Collection(item))
+        is PlaylistItem -> if (item.isMix) launch {
+            if (TvPlay.mix(c, item)) nav.go(TvRoute.Player) else Toast.makeText(c.app, tr(R.string.couldn_t_start, item.title), Toast.LENGTH_SHORT).show()
+        } else nav.go(TvRoute.Collection(item))
         is AlbumItem -> nav.go(TvRoute.Collection(item))
         is ArtistItem -> nav.go(TvRoute.Artist(item.id))
         is com.prism.music.data.model.MoodItem -> nav.go(TvRoute.Mood(item))
@@ -359,41 +390,80 @@ internal fun songActions(c: AppContainer, nav: TvNav, s: com.prism.music.data.mo
     if (singReady && s != null && c.sing.canSing(s)) add(TvAction(tr(R.string.sing), com.prism.music.ui.theme.PrismIcons.Mic) { close(); nav.go(TvRoute.Sing) })
 }
 
+/**
+ * An album's or playlist's songs, as the phone reads them: a long playlist's later pages load behind the first one, and
+ * the copy kept from the last visit stands in when it won't load.
+ */
+internal suspend fun tvCollection(c: AppContainer, item: BrowseItem, ytm: YouTubeMusic = c.ytm): LiveCollection = orSaved(c, item.id) {
+    when {
+        item is AlbumItem -> LiveCollection(ytm.album(item.id), c.scope, null)
+        PrismLibrary.isPrismList(item.id) -> {
+            val l = c.prismLibrary.list(item.id) ?: throw IllegalStateException(tr(R.string.this_playlist_isn_t_on_this))
+            LiveCollection(CollectionPage(l.id, CollectionKind.PLAYLIST, l.title, "", thumbnail = l.songs.firstOrNull()?.thumbnail, songs = l.songs), c.scope, null)
+        }
+        else -> LiveCollection(ytm.playlist(item.id), c.scope, ytm::playlistPage)
+    }
+}
+
+/** A TV page's load: waiting, loaded, or failed (with why); asked again by Try again, and as the TV gets back online. */
+@Composable
+internal fun <T> rememberTvLoad(key: String, online: Boolean, block: suspend () -> T): Loaded<T> {
+    var tries by remember(key) { mutableIntStateOf(0) }
+    val state by produceState<Load<T>>(Load.Loading, key, tries) {
+        value = Load.Loading
+        value = try {
+            Load.Ok(withContext(Dispatchers.IO) { block() })
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Load.Err(e.friendlyMessage())
+        }
+    }
+    val load = Loaded(state, false) { tries++ }
+    load.reloadWhenBackOnline(online)
+    return load
+}
+
 /** An album or playlist: its songs from YouTube (or Prism's own list), Play and Shuffle, a song plays from there. */
 @Composable
 fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
     val c = LocalContainer.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val page by produceState<com.prism.music.data.model.CollectionPage?>(null, item.id) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                when {
-                    item is AlbumItem -> c.ytm.album(item.id)
-                    com.prism.music.data.PrismLibrary.isPrismList(item.id) -> c.prismLibrary.list(item.id)?.let { l ->
-                        com.prism.music.data.model.CollectionPage(l.id, com.prism.music.data.model.CollectionKind.PLAYLIST, l.title, "", thumbnail = l.songs.firstOrNull()?.thumbnail, songs = l.songs)
-                    }
-                    else -> c.ytm.playlist(item.id)
-                }
-            }.getOrNull()
-        }
+    val online by c.network.online.collectAsState()
+    val load = rememberTvLoad(item.id, online) { tvCollection(c, item) }
+    val live = (load.state as? Load.Ok)?.value
+    val none = remember { MutableStateFlow(emptyList<Song>()) }
+    val loaded by (live?.songs ?: none).collectAsState()
+    // Kept with all its songs to open offline later, as the phone does.
+    live?.takeIf { !it.offline && !PrismLibrary.isPrismList(item.id) }?.let { l ->
+        val more by l.loadingMore.collectAsState()
+        LaunchedEffect(l, more) { if (!more) withContext(Dispatchers.IO) { c.offline.savePage(item.id, l.page.copy(songs = l.songs.value)) } }
     }
     val current by c.player.currentSong.collectAsState()
     val disliked by c.library.dislikedIds.collectAsState()
-    val p = page
-    val songs = if (item is PlaylistItem) com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, p?.songs.orEmpty(), disliked) else p?.songs.orEmpty()
+    val p = live?.page
+    val songs = remember(loaded, disliked) { if (item is PlaylistItem) MadeForYou.filterDisliked(item.id, loaded, disliked) else loaded }
+    val rows = remember(songs) { songs.map { s -> TvSong(s.id, s.title, s.artistText, if (s.isLive || s.durationSec <= 0) null else tvTime(s.durationSec * 1000L)) } }
     val kind = if (item is AlbumItem) QueueKind.ALBUM else QueueKind.PLAYLIST
-    val play: (Int, Boolean) -> Unit = { from, shuffle ->
+    val play: (Int, Boolean) -> Unit = play@{ from, shuffle ->
+        // Still loading, or failed (the page says so): nothing to play yet.
+        if (live == null) return@play
         if (songs.isEmpty()) Toast.makeText(context, tr(R.string.couldn_t_start, item.title), Toast.LENGTH_SHORT).show()
-        else { c.player.playQueue(songs, from, QueueSource(kind, p?.title ?: item.title, originId = item.id, page = item), shuffle = shuffle); nav.go(TvRoute.Player) }
+        else {
+            val rest = live.restAfter(songs) { if (item is PlaylistItem) MadeForYou.filterDisliked(item.id, it, c.library.dislikedIds.value) else it }
+            c.player.playQueue(songs, from, QueueSource(kind, p?.title ?: item.title, originId = item.id, page = item), shuffle = shuffle, rest = rest)
+            nav.go(TvRoute.Player)
+        }
     }
     val details = listOfNotNull(p?.subtitle?.takeIf { it.isNotBlank() }, p?.secondSubtitle?.takeIf { it.isNotBlank() }).joinToString(" · ").ifBlank { item.subtitle }
+    val failed = (load.state as? Load.Err)?.message
     val accent = rememberTvAccent(p?.thumbnail ?: item.thumbnail)
     TvCollectionScreen(
-        p?.title ?: item.title.ifBlank { tr(R.string.one_moment) }, details, p?.thumbnail ?: item.thumbnail,
-        songs.map { s -> TvSong(s.id, s.title, s.artistText, if (s.isLive || s.durationSec <= 0) null else tvTime(s.durationSec * 1000L)) },
+        p?.title ?: item.title.ifBlank { if (failed != null) "" else tr(R.string.one_moment) }, details, p?.thumbnail ?: item.thumbnail,
+        rows,
         onPlay = { play(0, false) }, onShuffle = { play(0, true) }, onSong = { i -> play(i, false) },
         playing = songs.indexOfFirst { it.id == current?.id }, accent = accent,
+        failed = failed, onRetry = { load.reload(false) },
     )
 }
 
@@ -403,27 +473,31 @@ fun TvArtistPage(id: String, nav: TvNav) {
     val c = LocalContainer.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val page by produceState<com.prism.music.data.model.ArtistPage?>(null, id) {
-        value = withContext(Dispatchers.IO) { runCatching { c.ytm.artist(id) }.getOrNull() }
-    }
-    val p = page
+    val online by c.network.online.collectAsState()
+    val load = rememberTvLoad(id, online) { c.openArtist(id) }
+    val opened = (load.state as? Load.Ok)?.value
+    LaunchedEffect(opened) { if (opened != null && !opened.kept) c.keepArtist(opened.page) }
+    val p = opened?.page
+    val failed = (load.state as? Load.Err)?.message
     val shelves = p?.shelves.orEmpty().map { s -> s to s.items.filter { it !is com.prism.music.data.model.MoodItem } }.filter { it.second.isNotEmpty() }
     val fail = { Toast.makeText(context, tr(R.string.couldn_t_start, p?.name ?: ""), Toast.LENGTH_SHORT).show() }
     val accent = rememberTvAccent(p?.thumbnail)
     TvArtistScreen(
-        p?.name ?: tr(R.string.one_moment), p?.subscribers, p?.thumbnail,
+        p?.name ?: if (failed != null) "" else tr(R.string.one_moment), p?.subscribers, p?.thumbnail,
         shelves.map { (s, items) -> TvShelf(s.title, items.map { it.toTvItem() }) },
-        onPlay = {
+        onPlay = play@{
+            if (p == null) return@play
             val top = shelves.firstOrNull { (_, items) -> items.any { it is SongItem } }
             if (top == null) scope.launch { if (TvPlay.artist(c, id)) nav.go(TvRoute.Player) else fail() }
             else { TvPlay.song(c, top.second, top.second.indexOfFirst { it is SongItem }, top.first.title, radio = false); nav.go(TvRoute.Player) }
         },
-        onShuffle = { scope.launch { if (TvPlay.artist(c, id)) nav.go(TvRoute.Player) else fail() } },
-        onRadio = { scope.launch { if (TvPlay.artist(c, id, radio = true)) nav.go(TvRoute.Player) else fail() } },
+        onShuffle = { if (p != null) scope.launch { if (TvPlay.artist(c, id)) nav.go(TvRoute.Player) else fail() } },
+        onRadio = { if (p != null) scope.launch { if (TvPlay.artist(c, id, radio = true)) nav.go(TvRoute.Player) else fail() } },
         onItem = { r, i ->
             val (shelf, items) = shelves.getOrNull(r) ?: return@TvArtistScreen
             open(c, nav, items.getOrNull(i) ?: return@TvArtistScreen, items, i, shelf.title, radio = false) { scope.launch { it() } }
         },
         accent = accent,
+        failed = failed, onRetry = { load.reload(false) },
     )
 }
