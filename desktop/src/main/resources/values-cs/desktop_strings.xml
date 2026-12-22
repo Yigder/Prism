@@ -388,7 +388,7 @@
     <string name="d_tour_step_player">Kliknutím na lištu přehrávače otevřeš celé texty a svou frontu.</string>
     <string name="d_tour_step_library">V Knihovně najdeš oblíbené skladby, playlisty, podcasty a Blendy.</string>
     <string name="d_tour_step_settings">V Nastavení vybereš Vzhled, upravíš zvuk nebo si přečteš Průvodce.</string>
-    <string name="d_guide_playing_body">Mezerník spustí nebo pozastaví přehrávání, Ctrl+šipka vlevo/vpravo přeskočí skladbu, Ctrl+šipka nahoru/dolů mění hlasitost a Ctrl+M otevře minipřehrávač.</string>
+    <string name="d_guide_playing_body">Mezerník spustí nebo pozastaví přehrávání, Ctrl+šipka vlevo/vpravo přeskočí skladbu, Ctrl+šipka nahoru/dolů mění hlasitost a Ctrl+M otevře minipřehrávač. Shift+šipka vlevo/vpravo posune o 10 sekund a M ztlumí zvuk.</string>
     <string name="d_guide_lyrics_body">Ctrl+L otevře texty na celé okno a tvou frontu, Ctrl+Shift+A klidnou obrazovku Ambient (zavře ji Esc).</string>
     <string name="d_guide_library_body">Oblíbené skladby a playlisty zůstávají synchronizované s YouTube Music. V Knihovně použij Blend a smíchej vkus s kamarádem přes QR kód nebo vložený kód.</string>
     <string name="d_guide_looks_body">Barvy, sklo, pozadí a písma upravíš v Nastavení → Vzhledy, nebo vlož kód Vzhledu z telefonu.</string>

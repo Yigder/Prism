@@ -388,7 +388,7 @@
     <string name="d_tour_step_player">לחצו על סרגל הנגן כדי לפתוח את המילים במלואן ואת התור שלכם.</string>
     <string name="d_tour_step_library">פתחו את הספרייה לשירים שאהבתם, פלייליסטים, פודקאסטים ו-Blend.</string>
     <string name="d_tour_step_settings">פתחו את ההגדרות כדי לבחור מראה, לכוונן את הצליל או לקרוא את המדריך.</string>
-    <string name="d_guide_playing_body">לחצו על רווח להשמעה או להשהיה, Ctrl+שמאלה/ימינה לדילוג, Ctrl+למעלה/למטה לעוצמת הקול, ו-Ctrl+M למיני-נגן.</string>
+    <string name="d_guide_playing_body">לחצו על רווח להשמעה או להשהיה, Ctrl+שמאלה/ימינה לדילוג, Ctrl+למעלה/למטה לעוצמת הקול, ו-Ctrl+M למיני-נגן. Shift+שמאלה/ימינה קופץ 10 שניות, ו-M משתיק.</string>
     <string name="d_guide_lyrics_body">לחצו Ctrl+L למילים בחלון מלא ולתור שלכם, או Ctrl+Shift+A למסך השולחן השקט, אווירה (Esc סוגר אותו).</string>
     <string name="d_guide_library_body">השירים שאהבתם והפלייליסטים שלכם נשארים מסונכרנים עם YouTube Music. השתמשו ב-Blend בספרייה כדי לשלב טעמים עם חבר באמצעות קוד QR או קוד מודבק.</string>
     <string name="d_guide_looks_body">התאימו צבעים, זכוכית, רקעים וגופנים ב-הגדרות ← מראות, או הדביקו קוד מראה מהטלפון.</string>

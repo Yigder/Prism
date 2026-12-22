@@ -387,7 +387,7 @@
     <string name="d_tour_step_player">Haz clic en la barra del reproductor para abrir la letra completa y tu cola.</string>
     <string name="d_tour_step_library">Abre la Biblioteca para ver tus canciones que te gustan, playlists, podcasts y Blends.</string>
     <string name="d_tour_step_settings">Abre Configuración para elegir un Look, ajustar el sonido o leer la Guía.</string>
-    <string name="d_guide_playing_body">Pulsa Espacio para reproducir o pausar, Ctrl+Izquierda/Derecha para saltar, Ctrl+Arriba/Abajo para el volumen y Ctrl+M para el minirreproductor.</string>
+    <string name="d_guide_playing_body">Pulsa Espacio para reproducir o pausar, Ctrl+Izquierda/Derecha para saltar, Ctrl+Arriba/Abajo para el volumen y Ctrl+M para el minirreproductor. Mayús+Izquierda/Derecha salta 10 segundos y M silencia.</string>
     <string name="d_guide_lyrics_body">Pulsa Ctrl+L para ver la letra a pantalla completa y tu cola, o Ctrl+Mayús+A para la pantalla de escritorio Ambiente, tranquila (Esc la cierra).</string>
     <string name="d_guide_library_body">Tus canciones que te gustan y tus playlists se mantienen sincronizadas con YouTube Music. Usa Blend en la Biblioteca para mezclar gustos con un amigo mediante un código QR o un código pegado.</string>
     <string name="d_guide_looks_body">Personaliza colores, cristal, fondos y fuentes en Configuración → Looks, o pega un código de Look desde tu teléfono.</string>

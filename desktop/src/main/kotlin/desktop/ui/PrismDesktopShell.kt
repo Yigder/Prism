@@ -405,11 +405,14 @@ fun PrismDesktopShell(
     }
 
     fun toggleMute() {
-        if (playerState.volume > 0.001f) {
-            volumeBeforeMute = playerState.volume
+        // The player's own, not the composed state: the key's actions are remembered.
+        val volume = player.state.value.volume
+        if (volume > 0.001f) {
+            volumeBeforeMute = volume
             player.setVolume(0f)
         } else {
-            player.setVolume(volumeBeforeMute.coerceAtLeast(0.25f))
+            // Back to the very volume it was muted at (the start's 0.65 if it was turned to nothing some other way).
+            player.setVolume(volumeBeforeMute.takeIf { it > 0.001f } ?: 0.65f)
         }
     }
 
@@ -461,9 +464,19 @@ fun PrismDesktopShell(
                 }
             },
             onToggleAmbient = { ambientOpen = !ambientOpen },
+            onSeekBy = { delta ->
+                theirs()?.let { if (it.lengthKnown) it.seekBy(delta) } ?: run {
+                    val length = player.state.value.durationMs
+                    if (length > 0) player.seekTo((player.positionNow() + delta).coerceIn(0L, length))
+                }
+            },
+            onToggleMute = { theirs()?.toggleMute() ?: toggleMute() },
         )
     }
 
+    // Any text field with the keyboard, not the sidebar's search alone. (The page below isn't indented for this.)
+    var typing by remember { mutableStateOf(false) }
+    desktop.ui.input.WatchTyping({ typing = it }) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -478,7 +491,7 @@ fun PrismDesktopShell(
                 )
             }
             .onPreviewKeyEvent { event ->
-                handleDesktopKeyEvent(event, isSearchFocused, shortcutActions)
+                handleDesktopKeyEvent(event, isSearchFocused || typing, shortcutActions)
             },
     ) {
         if (ambientOpen) {
@@ -952,6 +965,7 @@ fun PrismDesktopShell(
         }
         } } // SharedDrawing, Box
     }
+    } // WatchTyping
 
     if (tourClosingOpen) {
         desktop.ui.tour.DesktopFirstStepsClosingDialog(

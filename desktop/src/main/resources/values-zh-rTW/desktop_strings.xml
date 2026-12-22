@@ -385,7 +385,7 @@
     <string name="d_tour_step_player">點一下播放列，開啟完整歌詞和你的待播清單。</string>
     <string name="d_tour_step_library">開啟音樂庫，查看喜歡的歌曲、播放清單、Podcast 和 Blend。</string>
     <string name="d_tour_step_settings">開啟設定，選擇風格、調整音效或閱讀指南。</string>
-    <string name="d_guide_playing_body">按空白鍵播放或暫停，Ctrl+左/右鍵切歌，Ctrl+上/下鍵調整音量，Ctrl+M 開啟迷你播放器。</string>
+    <string name="d_guide_playing_body">按空白鍵播放或暫停，Ctrl+左/右鍵切歌，Ctrl+上/下鍵調整音量，Ctrl+M 開啟迷你播放器。Shift+左/右鍵倒退或快轉 10 秒，M 靜音。</string>
     <string name="d_guide_lyrics_body">按 Ctrl+L 查看全視窗歌詞和待播清單，按 Ctrl+Shift+A 開啟安靜的氛圍螢幕（按 Esc 關閉）。</string>
     <string name="d_guide_library_body">你喜歡的歌曲和播放清單會與 YouTube Music 保持同步。在音樂庫裡使用 Blend，透過 QR 碼或貼上的代碼與朋友混合口味。</string>
     <string name="d_guide_looks_body">在設定 → 風格中自訂顏色、玻璃效果、背景和字型，或貼上手機上的風格代碼。</string>

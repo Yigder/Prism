@@ -386,7 +386,7 @@
     <string name="d_tour_step_player">Klicke auf die Player-Leiste, um den vollständigen Songtext und deine Warteschlange zu öffnen.</string>
     <string name="d_tour_step_library">Öffne die Mediathek für deine Lieblingssongs, Playlists, Podcasts und Blends.</string>
     <string name="d_tour_step_settings">Öffne die Einstellungen, um einen Look zu wählen, den Klang anzupassen oder den Guide zu lesen.</string>
-    <string name="d_guide_playing_body">Mit der Leertaste startest oder pausierst du, mit Strg+Links/Rechts springst du weiter, mit Strg+Hoch/Runter änderst du die Lautstärke und mit Strg+M öffnest du den Miniplayer.</string>
+    <string name="d_guide_playing_body">Mit der Leertaste startest oder pausierst du, mit Strg+Links/Rechts springst du weiter, mit Strg+Hoch/Runter änderst du die Lautstärke und mit Strg+M öffnest du den Miniplayer. Umschalt+Links/Rechts springt 10 Sekunden, und M schaltet stumm.</string>
     <string name="d_guide_lyrics_body">Drücke Strg+L für den Songtext im Vollbild und deine Warteschlange oder Strg+Umschalt+A für den ruhigen Ambient-Schreibtischbildschirm (Esc schließt ihn).</string>
     <string name="d_guide_library_body">Deine Likes und Playlists bleiben mit YouTube Music synchron. Nutze Blend in der Mediathek, um den Geschmack mit einer Freundin oder einem Freund per QR-Code oder eingefügtem Code zu mischen.</string>
     <string name="d_guide_looks_body">Passe Farben, Glas, Hintergründe und Schriften unter Einstellungen → Looks an oder füge einen Look-Code von deinem Handy ein.</string>

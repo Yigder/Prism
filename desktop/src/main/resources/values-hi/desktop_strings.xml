@@ -386,7 +386,7 @@
     <string name="d_tour_step_player">पूरे बोल और अपनी कतार खोलने के लिए प्लेयर बार पर क्लिक करें।</string>
     <string name="d_tour_step_library">पसंद किए गए गाने, प्लेलिस्ट, पॉडकास्ट और Blend देखने के लिए लाइब्रेरी खोलें।</string>
     <string name="d_tour_step_settings">लुक चुनने, आवाज़ ठीक करने या गाइड पढ़ने के लिए सेटिंग खोलें।</string>
-    <string name="d_guide_playing_body">चलाने या रोकने के लिए Space, आगे बढ़ने के लिए Ctrl+बायां/दायां, वॉल्यूम के लिए Ctrl+ऊपर/नीचे और मिनी प्लेयर के लिए Ctrl+M दबाएं।</string>
+    <string name="d_guide_playing_body">चलाने या रोकने के लिए Space, आगे बढ़ने के लिए Ctrl+बायां/दायां, वॉल्यूम के लिए Ctrl+ऊपर/नीचे और मिनी प्लेयर के लिए Ctrl+M दबाएं। Shift+बायां/दायां 10 सेकंड पीछे/आगे ले जाता है, और M आवाज़ बंद करता है।</string>
     <string name="d_guide_lyrics_body">पूरी विंडो में बोल और अपनी कतार के लिए Ctrl+L दबाएं, या शांत Ambient डेस्क स्क्रीन के लिए Ctrl+Shift+A दबाएं (Esc से बंद होती है)।</string>
     <string name="d_guide_library_body">आपके पसंद किए गए गाने और प्लेलिस्ट YouTube Music के साथ सिंक रहते हैं। QR कोड या पेस्ट किए गए कोड से किसी दोस्त के साथ पसंद मिलाने के लिए लाइब्रेरी में Blend इस्तेमाल करें।</string>
     <string name="d_guide_looks_body">सेटिंग → लुक में रंग, ग्लास, बैकग्राउंड और फ़ॉन्ट अपने हिसाब से बदलें, या अपने फ़ोन से लुक कोड पेस्ट करें।</string>

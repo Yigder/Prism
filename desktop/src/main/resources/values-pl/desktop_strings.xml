@@ -388,7 +388,7 @@
     <string name="d_tour_step_player">Kliknij pasek odtwarzacza, aby otworzyć pełny tekst i kolejkę.</string>
     <string name="d_tour_step_library">Otwórz Bibliotekę, aby zobaczyć polubione utwory, playlisty, podcasty i Blendy.</string>
     <string name="d_tour_step_settings">Otwórz Ustawienia, aby wybrać Look, dostroić dźwięk albo przeczytać Przewodnik.</string>
-    <string name="d_guide_playing_body">Naciśnij Spację, aby odtwarzać lub wstrzymać, Ctrl+Lewo/Prawo, aby przeskakiwać, Ctrl+Góra/Dół, aby zmienić głośność, i Ctrl+M dla miniodtwarzacza.</string>
+    <string name="d_guide_playing_body">Naciśnij Spację, aby odtwarzać lub wstrzymać, Ctrl+Lewo/Prawo, aby przeskakiwać, Ctrl+Góra/Dół, aby zmienić głośność, i Ctrl+M dla miniodtwarzacza. Shift+Lewo/Prawo przewija o 10 sekund, a M wycisza.</string>
     <string name="d_guide_lyrics_body">Naciśnij Ctrl+L, aby zobaczyć tekst na całym oknie i kolejkę, albo Ctrl+Shift+A dla spokojnego ekranu biurkowego Ambient (Esc go zamyka).</string>
     <string name="d_guide_library_body">Twoje polubione utwory i playlisty są zsynchronizowane z YouTube Music. Użyj Blenda w Bibliotece, aby połączyć gusta ze znajomym przez kod QR lub wklejony kod.</string>
     <string name="d_guide_looks_body">Dostosuj kolory, szkło, tła i czcionki w Ustawienia → Looki albo wklej kod Looka z telefonu.</string>

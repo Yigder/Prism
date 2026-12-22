@@ -387,7 +387,7 @@
     <string name="d_tour_step_player">Clicca sulla barra del player per aprire i testi a schermo intero e la tua coda.</string>
     <string name="d_tour_step_library">Apri Raccolta per i brani che ti piacciono, le playlist, i podcast e i Blend.</string>
     <string name="d_tour_step_settings">Apri Impostazioni per scegliere un Look, regolare l\'audio o leggere la Guida.</string>
-    <string name="d_guide_playing_body">Premi Spazio per riprodurre o mettere in pausa, Ctrl+Sinistra/Destra per saltare, Ctrl+Su/Giù per il volume e Ctrl+M per il mini player.</string>
+    <string name="d_guide_playing_body">Premi Spazio per riprodurre o mettere in pausa, Ctrl+Sinistra/Destra per saltare, Ctrl+Su/Giù per il volume e Ctrl+M per il mini player. Maiusc+Sinistra/Destra salta di 10 secondi e M disattiva l\'audio.</string>
     <string name="d_guide_lyrics_body">Premi Ctrl+L per i testi a tutta finestra e la tua coda, oppure Ctrl+Maiusc+A per la schermata Ambiente da scrivania, più calma (Esc la chiude).</string>
     <string name="d_guide_library_body">I brani che ti piacciono e le tue playlist restano sincronizzati con YouTube Music. Usa Blend in Raccolta per unire i gusti con un amico tramite codice QR o codice incollato.</string>
     <string name="d_guide_looks_body">Personalizza colori, vetro, sfondi e caratteri in Impostazioni → Look, oppure incolla un codice Look dal tuo telefono.</string>
