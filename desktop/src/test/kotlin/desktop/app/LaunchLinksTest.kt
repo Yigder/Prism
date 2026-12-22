@@ -85,6 +85,17 @@ class LaunchLinksTest {
         assertEquals(LaunchTarget.Song(songs[0].id), LaunchLinks.parseLink(link.substringBefore('#')))
     }
 
+    /** #800: a Spotify song or album link is opened; plain words and playlist links are still searched for. */
+    @Test
+    fun aSpotifySongOrAlbumLinkIsOneToOpen() {
+        val id = "a".repeat(22)
+        for (text in listOf("https://open.spotify.com/track/$id?si=1", "open.spotify.com/intl-de/album/$id", "spotify:track:$id")) {
+            assertTrue(text, LaunchLinks.parseLink(text) is LaunchTarget.Spotify)
+        }
+        assertNull(LaunchLinks.parseLink("https://open.spotify.com/playlist/$id"))
+        assertNull(LaunchLinks.parseLink("spotify track"))
+    }
+
     @Test
     fun parsesPrismProtocolLinks() {
         assertEquals(

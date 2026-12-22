@@ -1,5 +1,6 @@
 package desktop.app
 
+import com.prism.music.data.imports.SpotifyItem
 import com.prism.music.data.model.NextResult
 import com.prism.music.data.model.Song
 import desktop.ui.state.Route
@@ -32,6 +33,8 @@ sealed interface LaunchTarget {
     data class Files(val paths: List<Path>) : LaunchTarget
     /** A party by link (1.9.1), in [text]; read by the party's clock (desktop.connect.DesktopTogether.open). */
     data class Party(val text: String) : LaunchTarget
+    /** A Spotify song or album link (#800), read and found on YouTube Music (the phone's [SpotifyItem]). */
+    data class Spotify(val link: String) : LaunchTarget
 }
 
 /** Supported music file extensions registered by the Windows installer and accepted by drag-and-drop / CLI. */
@@ -58,6 +61,7 @@ object LaunchLinks {
         val trimmed = raw?.trim().orEmpty()
         if (trimmed.isEmpty()) return null
         com.prism.music.playback.together.PartyLink.findIn(trimmed, System.currentTimeMillis())?.let { return LaunchTarget.Party(trimmed) }
+        SpotifyItem.findIn(trimmed)?.let { return LaunchTarget.Spotify(it) }
         val url = extractUrl(trimmed) ?: return null
         val uri = runCatching { URI(url) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase() ?: return null

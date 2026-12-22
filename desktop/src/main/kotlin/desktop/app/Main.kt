@@ -958,6 +958,14 @@ fun main(args: Array<String>) {
                                         runCatching { ytm.next(id).songs.firstOrNull { it.id == id } }.getOrNull()
                                     }
                                 },
+                                findSpotify = { link ->
+                                    com.prism.music.data.imports.SpotifyItem.find(
+                                        link,
+                                        net.http,
+                                        searchSongs = { q -> ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items.filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song } },
+                                        searchAlbums = { q -> ytm.search(q, com.prism.music.data.innertube.SearchFilter.ALBUMS).items.filterIsInstance<com.prism.music.data.model.AlbumItem>() },
+                                    )
+                                },
                                 blends = blends,
                                 tourStore = tourStore,
                                 whatsNewRequests = whatsNewRequests,
