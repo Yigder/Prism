@@ -32,6 +32,7 @@ import com.prism.music.data.prefs.SettingsRepository
 import com.prism.music.data.prefs.ThemeMode
 import desktop.data.YouTubeLibraryActions
 import desktop.signin.followLikes
+import desktop.signin.onAccountLeft
 import desktop.data.YouTubeLibraryRemote
 import desktop.data.YouTubeMusicSource
 import kotlinx.coroutines.launch
@@ -343,6 +344,8 @@ fun main(args: Array<String>) {
                 ).also { o ->
                     o.likedSongs = { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
                     likeDownloads.set(o.downloads)
+                    // The library and pages kept for offline are the account's: they go with it, as on the phone.
+                    signIn.onAccountLeft { appScope.launch(kotlinx.coroutines.Dispatchers.IO) { o.pages.clear() } }
                 }
             }
             DisposableEffect(offline) { openFilesTarget = offline; onDispose { openFilesTarget = null; offline.close() } }
@@ -415,7 +418,7 @@ fun main(args: Array<String>) {
             }
             // Made for you and radio (desktop.foryou): mixes from this computer's plays, radio when the queue ends.
             val forYou = remember(player) {
-                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness) }
+                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness, network = offline.network) }
             }
             // Home & library's own music: plays, likes, the songs' genres (the phone's lookups, kept in the database) and
             // artist pages' Wikipedia bios (kept in <data>\bios; asked for only while that switch is on).

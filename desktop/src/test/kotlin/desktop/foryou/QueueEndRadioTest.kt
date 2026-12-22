@@ -130,6 +130,23 @@ class QueueEndRadioTest {
         assertEquals(queue, player.state.value.queue)
     }
 
+    /** The internet away as the queue neared its end: asked again a while later, not never. */
+    @Test
+    fun aLookWithoutAnAnswerIsMadeAgainAWhileLater() {
+        answer = null
+        player.playQueue(queue, 4)
+        var clock = 1_000L
+        val w = QueueEndRadio(player, { _, _, _, _ -> asked.incrementAndGet(); answer }, clock = { clock })
+        feed(w, { at(4) })
+        feed(w, { at(4, positionMs = 1_000) })
+        assertEquals("not at every state", 1, asked.get())
+        clock += QueueEndRadio.RETRY_MS
+        answer = RadioTopUp.Answer(more, "next-page", "q5")
+        feed(w, { at(4, positionMs = 31_000) })
+        assertEquals(2, asked.get())
+        assertEquals(queue + more, player.state.value.queue)
+    }
+
     @Test
     fun aQueueReplacedWhileLookingDoesNotGetTheSongs() {
         player.playQueue(queue, 4)

@@ -61,11 +61,13 @@ object DesktopSyncLink {
         addresses: com.prism.music.sync.link.SyncAddressBook = com.prism.music.sync.link.SyncAddressBook.Memory(),
         /** The port a phone that called in is taken to listen on, until one is known. */
         peerPort: Int = SyncIds.PORT,
+        /** The home card as another part already follows it (one look for both); null: it's followed here. */
+        card: StateFlow<SyncHome?>? = null,
     ): SyncNode = SyncNode(
         me = { pairings.device },
         kind = SyncIds.KIND_COMPUTER,
         pairings = syncPairings,
-        home = homeFlow(scope, homeNow, pollMs),
+        home = card ?: homeFlow(scope, homeNow, pollMs),
         discovery = { h -> finder(h.address)?.let(::FinderSyncDiscovery) },
         scope = scope,
         limits = limits,
