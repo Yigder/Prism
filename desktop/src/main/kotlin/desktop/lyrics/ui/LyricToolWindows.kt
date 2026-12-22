@@ -117,8 +117,18 @@ fun SongShareDialog(
     /** Where pictures go (Replay's: Windows' save dialog, the clipboard); tests give their own. */
     save: (ByteArray, String) -> String? = { png, title -> SharePicture.saveAs(png, title)?.name },
     copy: (ByteArray) -> Unit = SharePicture::copy,
+    /** I449: looks the song's Spotify link up (null: the usual [link] is shared); given when that's on and connected. */
+    spotify: (suspend () -> String?)? = null,
 ) {
-    val card = remember(song.id, youtubeLinks) { songCardOf(song, youtubeLinks) }
+    var found by remember(song.id) { mutableStateOf<String?>(null) }
+    var looking by remember(song.id) { mutableStateOf(spotify != null) }
+    LaunchedEffect(song.id, spotify != null) {
+        if (spotify != null) { found = spotify(); looking = false }
+    }
+    val shared = found ?: link
+    val card = remember(song.id, youtubeLinks, found) {
+        songCardOf(song, youtubeLinks).let { if (found != null) it.copy(footer = tr(R.string.listen_on_spotify)) else it }
+    }
     val art by produceState<ImageBitmap?>(null, song.thumbnail) {
         value = null
         value = song.thumbnail?.let {
@@ -142,14 +152,18 @@ fun SongShareDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OutlinedButton(onClick = { onCopyLink(link); done = tr(R.string.link_copied) }, modifier = Modifier.testTag(SongShareTags.COPY_LINK)) { Text(tr(R.string.copy_link)) }
-                    OutlinedButton(onClick = {
+                    OutlinedButton(enabled = !looking, onClick = { onCopyLink(shared); done = tr(R.string.link_copied) }, modifier = Modifier.testTag(SongShareTags.COPY_LINK)) { Text(tr(R.string.copy_link)) }
+                    OutlinedButton(enabled = !looking, onClick = {
                         done = runCatching { save(ShareCards.songPng(card, art), title)?.let { tr(R.string.d_share_saved, it) } }.getOrElse { tr(R.string.d_share_failed) }
                     }, modifier = Modifier.testTag(SongShareTags.SAVE)) { Text(tr(R.string.d_share_save)) }
-                    OutlinedButton(onClick = {
+                    OutlinedButton(enabled = !looking, onClick = {
                         done = runCatching { copy(ShareCards.songPng(card, art)); tr(R.string.d_share_copied) }.getOrElse { tr(R.string.d_share_failed) }
                     }, modifier = Modifier.testTag(SongShareTags.COPY_PICTURE)) { Text(tr(R.string.d_share_copy)) }
                 }
+                if (spotify != null && (looking || found == null)) Text(
+                    tr(if (looking) R.string.share_spotify_looking else R.string.share_spotify_none),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 done?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag(SongShareTags.DONE)) }
             }
         },

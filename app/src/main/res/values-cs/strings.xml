@@ -1726,6 +1726,12 @@
     <string name="share_link">sdílet odkaz</string>
     <string name="links_you_share">Odkazy, které sdílíš</string>
     <string name="share_link_youtube_youtu_be_youtube">sdílet odkaz youtube youtu.be youtube music url poslat kopírovat</string>
+    <string name="share_spotify_title">Sdílet skladby jako odkazy na Spotify</string>
+    <string name="share_spotify_needs">Nejdřív výše připojte Spotify</string>
+    <string name="share_spotify_info">Pro přátele, kteří používají Spotify: při sdílení se skladba vyhledá přes vaše připojení ke Spotify a pošle se odkaz na Spotify. Bez jisté shody, bez internetu nebo při pomalé odpovědi dostanete obvyklý odkaz.</string>
+    <string name="share_spotify_looking">Hledá se na Spotify…</string>
+    <string name="share_spotify_none">Na Spotify nenalezeno, tohle je tedy obvyklý odkaz</string>
+    <string name="listen_on_spotify">Poslechnout na Spotify</string>
     <string name="open_youtube_music_links_in_prism">Otevírat odkazy YouTube Music v Prismu</string>
     <string name="open_by_default_supported_links_music">otevírat ve výchozím nastavení podporované odkazy music.youtube.com výchozí aplikace</string>
     <string name="manage_downloads">Spravovat stažené</string>

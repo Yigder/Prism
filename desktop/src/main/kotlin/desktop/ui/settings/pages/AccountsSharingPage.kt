@@ -42,7 +42,7 @@ private fun sharedLinkLabel(youtube: Boolean): String = if (youtube) tr(R.string
  * Spotify (own developer app) opens its own page; Prism's own account and the Spotify sign-in wait for the desktop.
  */
 object AccountsSharingPage : PageSpec {
-    override val keys = listOf("share_youtube_links", "discord_presence", "playlist_mirror")
+    override val keys = listOf("share_youtube_links", "share_spotify_links", "discord_presence", "playlist_mirror")
 
     override fun value(s: AppSettings): String = sharedLinkLabel(s.shareYoutubeLinks)
 
@@ -117,6 +117,14 @@ object AccountsSharingPage : PageSpec {
                         )
                     }
                 }
+                // I449: only while Spotify is connected (the phone's row).
+                val link = spotify?.connection?.collectAsState()?.value
+                val canShare = link is desktop.spotify.DesktopSpotify.Connection.Connected
+                SwitchRow(
+                    tr(R.string.share_spotify_title), s.behavior.shareSpotifyLinks && canShare,
+                    value = if (canShare) null else tr(R.string.share_spotify_needs),
+                    info = tr(R.string.share_spotify_info), changed = s.behavior.shareSpotifyLinks != ctx.d.behavior.shareSpotifyLinks, enabled = canShare,
+                ) { ctx.prefs.setShareSpotifyLinks(it) }
             }
         }
     }

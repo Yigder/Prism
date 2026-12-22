@@ -42,6 +42,10 @@ interface ImportDao {
     @Query("SELECT * FROM import_matches WHERE songKey = :key")
     suspend fun match(key: String): ImportMatchEntity?
 
+    /** I449: the Spotify URI of an imported track that was surely matched (or picked) to this song, for sharing it. */
+    @Query("SELECT sourceId FROM import_matches WHERE matchedId = :songId AND status IN ('SURE', 'FIXED') AND sourceId LIKE 'spotify:track:%' LIMIT 1")
+    suspend fun spotifyUriFor(songId: String): String?
+
     @Upsert
     suspend fun putMatches(m: List<ImportMatchEntity>)
 

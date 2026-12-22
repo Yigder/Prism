@@ -1724,6 +1724,12 @@
     <string name="share_link">κοινοποίηση σύνδεσμος</string>
     <string name="links_you_share">Σύνδεσμοι που κοινοποιείς</string>
     <string name="share_link_youtube_youtu_be_youtube">κοινοποίηση σύνδεσμος youtube youtu.be youtube music url αποστολή αντιγραφή</string>
+    <string name="share_spotify_title">Κοινοποίηση τραγουδιών ως συνδέσμων Spotify</string>
+    <string name="share_spotify_needs">Συνδέστε το Spotify παραπάνω για να το χρησιμοποιήσετε</string>
+    <string name="share_spotify_info">Για φίλους που χρησιμοποιούν Spotify: όταν κοινοποιείτε ένα τραγούδι, αναζητείται μέσω της σύνδεσής σας στο Spotify και στέλνεται ο σύνδεσμος του Spotify. Χωρίς σίγουρη αντιστοίχιση, χωρίς internet ή με αργή απόκριση, παίρνετε τον συνηθισμένο σύνδεσμο.</string>
+    <string name="share_spotify_looking">Αναζήτηση στο Spotify…</string>
+    <string name="share_spotify_none">Δεν βρέθηκε στο Spotify, οπότε αυτός είναι ο συνηθισμένος σύνδεσμος</string>
+    <string name="listen_on_spotify">Ακούστε στο Spotify</string>
     <string name="open_youtube_music_links_in_prism">Άνοιγμα συνδέσμων YouTube Music στο Prism</string>
     <string name="open_by_default_supported_links_music">άνοιγμα από προεπιλογή υποστηριζόμενοι σύνδεσμοι music.youtube.com προεπιλεγμένη εφαρμογή</string>
     <string name="manage_downloads">Διαχείριση λήψεων</string>

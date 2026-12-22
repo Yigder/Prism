@@ -1723,6 +1723,12 @@
     <string name="share_link">chia sẻ đường liên kết link</string>
     <string name="links_you_share">Đường liên kết bạn chia sẻ</string>
     <string name="share_link_youtube_youtu_be_youtube">chia sẻ đường liên kết youtube youtu.be youtube music url gửi sao chép link</string>
+    <string name="share_spotify_title">Chia sẻ bài hát bằng liên kết Spotify</string>
+    <string name="share_spotify_needs">Kết nối Spotify ở trên để dùng mục này</string>
+    <string name="share_spotify_info">Dành cho bạn bè dùng Spotify: khi chia sẻ, bài hát được tìm qua kết nối Spotify của bạn và liên kết Spotify được gửi đi. Nếu không có kết quả chắc chắn, không có mạng hoặc phản hồi chậm, bạn nhận liên kết như thường.</string>
+    <string name="share_spotify_looking">Đang tìm trên Spotify…</string>
+    <string name="share_spotify_none">Không tìm thấy trên Spotify nên đây là liên kết như thường</string>
+    <string name="listen_on_spotify">Nghe trên Spotify</string>
     <string name="open_youtube_music_links_in_prism">Mở liên kết YouTube Music trong Prism</string>
     <string name="open_by_default_supported_links_music">mở theo mặc định liên kết được hỗ trợ music.youtube.com ứng dụng mặc định xử lý</string>
     <string name="manage_downloads">Quản lý nội dung tải xuống</string>

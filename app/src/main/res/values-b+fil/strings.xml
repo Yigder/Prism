@@ -1724,6 +1724,12 @@
     <string name="share_link">i-share link</string>
     <string name="links_you_share">Mga link na ishe-share mo</string>
     <string name="share_link_youtube_youtu_be_youtube">i-share link youtube youtu.be youtube music url ipadala kopyahin</string>
+    <string name="share_spotify_title">Ibahagi ang mga kanta bilang link ng Spotify</string>
+    <string name="share_spotify_needs">Ikonekta ang Spotify sa itaas para magamit ito</string>
+    <string name="share_spotify_info">Para sa mga kaibigang gumagamit ng Spotify: kapag nagbahagi ka ng kanta, hinahanap ito gamit ang koneksyon mo sa Spotify at ipinapadala ang link ng Spotify. Kung walang siguradong tugma, walang internet o mabagal ang sagot, ang karaniwang link ang makukuha mo.</string>
+    <string name="share_spotify_looking">Hinahanap ito sa Spotify…</string>
+    <string name="share_spotify_none">Hindi nakita sa Spotify, kaya ito ang karaniwang link</string>
+    <string name="listen_on_spotify">Makinig sa Spotify</string>
     <string name="open_youtube_music_links_in_prism">Buksan ang mga link ng YouTube Music sa Prism</string>
     <string name="open_by_default_supported_links_music">buksan bilang default mga suportadong link music.youtube.com default app</string>
     <string name="manage_downloads">Pamahalaan ang mga download</string>

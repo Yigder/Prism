@@ -1724,6 +1724,12 @@
     <string name="share_link">شیئر لنک</string>
     <string name="links_you_share">آپ کے شیئر کردہ لنکس</string>
     <string name="share_link_youtube_youtu_be_youtube">شیئر لنک youtube youtu.be youtube music url بھیجیں کاپی</string>
+    <string name="share_spotify_title">گانے Spotify لنک کے طور پر شیئر کریں</string>
+    <string name="share_spotify_needs">اسے استعمال کرنے کے لیے اوپر Spotify منسلک کریں</string>
+    <string name="share_spotify_info">Spotify استعمال کرنے والے دوستوں کے لیے: گانا شیئر کرنے پر اسے آپ کے Spotify کنکشن سے تلاش کیا جاتا ہے اور Spotify کا لنک بھیجا جاتا ہے۔ یقینی مماثلت نہ ہو، انٹرنیٹ نہ ہو یا جواب دیر سے آئے تو آپ کو عام لنک ملتا ہے۔</string>
+    <string name="share_spotify_looking">Spotify پر تلاش جاری ہے…</string>
+    <string name="share_spotify_none">Spotify پر نہیں ملا، اس لیے یہ عام لنک ہے</string>
+    <string name="listen_on_spotify">Spotify پر سنیں</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music لنکس Prism میں کھولیں</string>
     <string name="open_by_default_supported_links_music">بطور ڈیفالٹ کھولیں معاون لنکس music.youtube.com ڈیفالٹ ایپ</string>
     <string name="manage_downloads">ڈاؤن لوڈز کا انتظام کریں</string>

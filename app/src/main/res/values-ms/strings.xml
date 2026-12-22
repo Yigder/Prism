@@ -1723,6 +1723,12 @@
     <string name="share_link">kongsi pautan</string>
     <string name="links_you_share">Pautan yang anda kongsi</string>
     <string name="share_link_youtube_youtu_be_youtube">kongsi pautan youtube youtu.be youtube music url hantar salin</string>
+    <string name="share_spotify_title">Kongsi lagu sebagai pautan Spotify</string>
+    <string name="share_spotify_needs">Sambungkan Spotify di atas untuk menggunakannya</string>
+    <string name="share_spotify_info">Untuk rakan yang menggunakan Spotify: apabila anda berkongsi lagu, ia dicari melalui sambungan Spotify anda dan pautan Spotify dihantar. Jika tiada padanan yang pasti, tiada internet atau jawapan lambat, anda mendapat pautan biasa.</string>
+    <string name="share_spotify_looking">Mencari di Spotify…</string>
+    <string name="share_spotify_none">Tidak ditemui di Spotify, jadi ini pautan biasa</string>
+    <string name="listen_on_spotify">Dengar di Spotify</string>
     <string name="open_youtube_music_links_in_prism">Buka pautan YouTube Music dalam Prism</string>
     <string name="open_by_default_supported_links_music">buka secara lalai pautan disokong music.youtube.com apl lalai kendali</string>
     <string name="manage_downloads">Urus muat turun</string>

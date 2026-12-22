@@ -1939,6 +1939,12 @@
     <string name="share_link">share link</string>
     <string name="links_you_share">Links you share</string>
     <string name="share_link_youtube_youtu_be_youtube">share link youtube youtu.be youtube music url send copy</string>
+    <string name="share_spotify_title">Share songs as Spotify links</string>
+    <string name="share_spotify_needs">Connect Spotify above to use this</string>
+    <string name="share_spotify_info">For friends who use Spotify: sharing a song looks it up with your Spotify connection and sends Spotify’s link. With no sure match, no internet or a slow answer, you get the usual link.</string>
+    <string name="share_spotify_looking">Looking for it on Spotify…</string>
+    <string name="share_spotify_none">Not found on Spotify, so this is the usual link</string>
+    <string name="listen_on_spotify">Listen on Spotify</string>
     <string name="open_youtube_music_links_in_prism">Open YouTube Music links in Prism</string>
     <string name="open_by_default_supported_links_music">open by default supported links music.youtube.com default app handle</string>
     <string name="manage_downloads">Manage downloads</string>

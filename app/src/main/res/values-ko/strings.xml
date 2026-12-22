@@ -1723,6 +1723,12 @@
     <string name="share_link">공유 링크</string>
     <string name="links_you_share">공유하는 링크</string>
     <string name="share_link_youtube_youtu_be_youtube">공유 링크 유튜브 youtube youtu.be 유튜브 뮤직 url 보내기 복사</string>
+    <string name="share_spotify_title">노래를 Spotify 링크로 공유</string>
+    <string name="share_spotify_needs">사용하려면 위에서 Spotify를 연결하세요</string>
+    <string name="share_spotify_info">Spotify를 쓰는 친구를 위한 기능: 노래를 공유하면 연결된 Spotify에서 찾아 Spotify 링크를 보냅니다. 확실히 일치하는 곡이 없거나, 인터넷이 없거나, 응답이 느리면 평소 링크가 공유됩니다.</string>
+    <string name="share_spotify_looking">Spotify에서 찾는 중…</string>
+    <string name="share_spotify_none">Spotify에서 찾지 못해 평소 링크입니다</string>
+    <string name="listen_on_spotify">Spotify에서 듣기</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music 링크를 Prism에서 열기</string>
     <string name="open_by_default_supported_links_music">기본으로 열기 지원되는 링크 music.youtube.com 기본 앱</string>
     <string name="manage_downloads">다운로드 관리</string>

@@ -579,7 +579,10 @@ fun main(args: Array<String>) {
                     }
                 }
             }
-            DisposableEffect(spotify) { onDispose { spotify?.cancelConnect() } }
+            DisposableEffect(spotify) {
+                desktop.spotify.shareSpotify = spotify
+                onDispose { spotify?.cancelConnect(); desktop.spotify.shareSpotify = null }
+            }
             // desktop/picture (B31): Spotify's canvas through the connection's finder, first while "Spotify's canvas first"
             // (Canvas's sheet, the phone's canvas_spotify_first) is on and the web-player session is signed in. The
             // connection's own switch follows Canvas's (off forgets what it found).

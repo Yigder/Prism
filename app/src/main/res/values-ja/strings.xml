@@ -1723,6 +1723,12 @@
     <string name="share_link">共有 リンク</string>
     <string name="links_you_share">共有するリンク</string>
     <string name="share_link_youtube_youtu_be_youtube">共有 リンク youtube youtu.be youtube music url 送る コピー</string>
+    <string name="share_spotify_title">曲をSpotifyのリンクで共有</string>
+    <string name="share_spotify_needs">使うには上でSpotifyに接続してください</string>
+    <string name="share_spotify_info">Spotifyを使う友だち向け：曲を共有すると、接続中のSpotifyでその曲を探してSpotifyのリンクを送ります。確かな一致がない、インターネットがない、応答が遅い場合は、いつものリンクになります。</string>
+    <string name="share_spotify_looking">Spotifyで検索中…</string>
+    <string name="share_spotify_none">Spotifyで見つからないため、いつものリンクです</string>
+    <string name="listen_on_spotify">Spotifyで聴く</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music のリンクを Prism で開く</string>
     <string name="open_by_default_supported_links_music">デフォルトで開く 対応リンク music.youtube.com デフォルトアプリ</string>
     <string name="manage_downloads">ダウンロードを管理</string>

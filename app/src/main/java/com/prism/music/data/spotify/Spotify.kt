@@ -74,6 +74,25 @@ class Spotify(private val c: AppContainer) {
     private val webLibrary by lazy {
         WebLibrary(web) { p -> SpotifyPlaylists.isYours(p, store.userId.orEmpty()) || p.id in playlists.mirror().brought }
     }
+    /**
+     * I449: a song's Spotify link for sharing ([SpotifyShare]): the id its import brought, else a search through this
+     * connection (the sign-in's reads, or the developer app's Web API).
+     */
+    val share = SpotifyShare(
+        c.scope,
+        imported = { id -> c.db.imports().spotifyUriFor(id) },
+        search = { song ->
+            try {
+                if (store.sessionOn) SpotifyShare.bySession({ op, v -> web.read(op, v) }, song) else SpotifyShare.byApi(api, song)
+            } catch (e: SpotifyError.Revoked) {
+                _connection.value = Connection.Revoked
+                throw e
+            }
+        },
+    )
+    /** Whether sharing can look a song up: connected, and Spotify still accepts it. */
+    val canShare: Boolean get() = _connection.value is Connection.Connected
+
     /** The library as the connection reads it now: the sign-in's reads, or the listener's own developer app. */
     private val library: () -> SpotifyLibrary = { if (store.sessionOn) webLibrary else ownLibrary }
     val playlists = SpotifyPlaylists(api, c.db, c.imports.importer, dir, LibraryHands(c.prismLibrary), match, library = library)
@@ -286,6 +305,7 @@ class Spotify(private val c: AppContainer) {
         dir.deleteRecursively()
         // 1.8.7.6: the canvases Spotify's canvas remembered go with the connection.
         c.canvas.spotify?.forget()
+        share.forget()
         guards.values.forEach { it.reset() }
         _options.value = optionsNow()
         _hidden.value = hiddenNow()

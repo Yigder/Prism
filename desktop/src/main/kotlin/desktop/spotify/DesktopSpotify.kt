@@ -1,5 +1,8 @@
 package desktop.spotify
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.prism.music.R
 import com.prism.music.data.db.PrismDatabase
 import com.prism.music.data.imports.HistoryImporter
@@ -24,6 +27,7 @@ import com.prism.music.data.spotify.SpotifyFeature
 import com.prism.music.data.spotify.SpotifyGuard
 import com.prism.music.data.spotify.SpotifyOAuth
 import com.prism.music.data.spotify.SpotifyPlaylists
+import com.prism.music.data.spotify.SpotifyShare
 import com.prism.music.data.spotify.SpotifyStore
 import com.prism.music.data.spotify.TokenBox
 import com.prism.music.tr
@@ -51,6 +55,12 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import java.io.File
+
+/** The connection sharing looks songs up with (I449), set by the app's window; null: none this run. */
+var shareSpotify: DesktopSpotify? by mutableStateOf(null)
+
+/** The connection to ask for [song]'s Spotify link, or null when the usual link is the one ([on]: the setting). */
+fun spotifyShareFor(song: Song, on: Boolean): DesktopSpotify? = shareSpotify?.takeIf { on && SpotifyShare.eligible(song) && it.canShare }
 
 /**
  * Spotify on the desktop (milestone 4, B6): the phone's connection through the listener's own developer app (Spotify's
@@ -160,6 +170,40 @@ class DesktopSpotify(
 
     /** Connected by the sign-in on Spotify's page (not by the listener's own developer app). */
     val bySession: Boolean get() = store.sessionOn
+
+    /**
+     * I449: a song's Spotify link for sharing, as the phone's ([com.prism.music.data.spotify.SpotifyShare]): the id its
+     * import brought, else a search through this connection (the sign-in's reads, or the developer app's Web API).
+     */
+    val share = SpotifyShare(
+        scope,
+        imported = { id -> database()?.imports()?.spotifyUriFor(id) },
+        search = { song ->
+            try {
+                val r = reads?.takeIf { store.sessionOn }
+                if (r != null) SpotifyShare.bySession({ op, v -> r.read(op, v) }, song)
+                else if (store.sessionOn) null else SpotifyShare.byApi(api, song)
+            } catch (e: SpotifyError.Revoked) {
+                _connection.value = Connection.Revoked
+                throw e
+            }
+        },
+    )
+
+    /** Whether sharing can look a song up: connected, and Spotify still accepts it. */
+    val canShare: Boolean get() = _connection.value is Connection.Connected
+
+    /**
+     * "Copy link" with Spotify links on: [copy] gets [song]'s Spotify link, or [usual] when there's none; [say] tells
+     * which. In the app's scope, so the menu that asked can close.
+     */
+    fun copyLink(song: Song, usual: String, copy: (String) -> Unit, say: (String) -> Unit) {
+        scope.launch {
+            val link = share.link(song)
+            copy(link ?: usual)
+            say(if (link != null) tr(R.string.link_copied) else tr(R.string.share_spotify_none))
+        }
+    }
 
     /** The phone's mirror, on the database now (made again if the database was swapped by a restore). */
     private var mirrorOn: Pair<PrismDatabase, SpotifyPlaylists>? = null
@@ -419,6 +463,7 @@ class DesktopSpotify(
             store.wipe(clientIdToo)
             web?.signOut()
             canvasForget()
+            share.forget()
             running.withLock {
                 // Again: a run that was fetching its token meanwhile kept it, and the cookies that came with it.
                 store.wipe(clientIdToo)

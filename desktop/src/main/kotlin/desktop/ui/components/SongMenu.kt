@@ -197,11 +197,14 @@ fun SongMenuButton(
             }
             // The song's link, in Settings → Accounts & sharing's kind (YouTube Music or YouTube).
             val youtubeLinks = PrismDesktopTheme.settings.shareYoutubeLinks
+            // I449: its Spotify link instead, when that's on and Spotify is connected.
+            val spotify = desktop.spotify.spotifyShareFor(song, PrismDesktopTheme.settings.behavior.shareSpotifyLinks)
             DropdownMenuItem(
                 text = { Text(com.prism.music.tr(com.prism.music.R.string.copy_link)) },
                 onClick = {
                     onExpandedChange(false)
-                    actions.copyText(SongLinks.of(song.id, youtubeLinks))
+                    val usual = SongLinks.of(song.id, youtubeLinks)
+                    if (spotify != null) spotify.copyLink(song, usual, actions.copyText, actions.onMessage) else actions.copyText(usual)
                 },
                 modifier = Modifier.testTag("song_menu_copy_link"),
             )

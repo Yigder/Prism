@@ -246,6 +246,8 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/data/spotify/SpotifyWebParse.kt",
             // desktop/spotify-web (milestone 7, B31): Spotify's canvas finder, as it is (desktop.spotify.SpotifyCanvasFinder).
             "com/prism/music/data/spotify/SpotifyCanvas.kt",
+            // I449: sharing a song as its Spotify link, as on the phone (desktop.spotify.DesktopSpotify.share).
+            "com/prism/music/data/spotify/SpotifyShare.kt",
             // Podcasts (milestone 4, B10): feeds read, guarded and kept the phone's way (data/library/rss-shows.json), episodes'
             // places (EpisodeProgress, its prefs files in data/prefs), each show's speed (EpisodeSpeeds), and a show's episode search, as they are.
             "com/prism/music/data/podcast/RssFeed.kt",

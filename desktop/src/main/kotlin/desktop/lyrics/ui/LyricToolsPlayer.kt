@@ -61,6 +61,7 @@ fun LyricToolsWindows(
     onTogglePlay: () -> Unit,
     onSeek: (Long) -> Unit,
     youtubeLinks: Boolean,
+    spotifyLinks: Boolean = false,
 ) {
     if (tools == null) return
     val now by rememberUpdatedState(state)
@@ -82,7 +83,11 @@ fun LyricToolsWindows(
     }
     val publish = tools.publish
     st.lrclib?.let { payload -> if (publish != null) LrclibWindow(payload, publish) { st.lrclib = null } }
-    if (st.shareOpen && song != null) SongShareDialog(
-        song, SongLinks.of(song.id, youtubeLinks), youtubeLinks, tools.cover, SongLinks::toClipboard, onDismiss = { st.shareOpen = false },
-    )
+    if (st.shareOpen && song != null) {
+        val spotify = desktop.spotify.spotifyShareFor(song, spotifyLinks)
+        SongShareDialog(
+            song, SongLinks.of(song.id, youtubeLinks), youtubeLinks, tools.cover, SongLinks::toClipboard, onDismiss = { st.shareOpen = false },
+            spotify = spotify?.let { s -> { s.share.link(song) } },
+        )
+    }
 }

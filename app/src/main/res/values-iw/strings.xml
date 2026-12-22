@@ -1725,6 +1725,12 @@
     <string name="share_link">שיתוף קישור</string>
     <string name="links_you_share">קישורים שאתה משתף</string>
     <string name="share_link_youtube_youtu_be_youtube">שיתוף קישור youtube youtu.be youtube music כתובת שליחה העתקה</string>
+    <string name="share_spotify_title">שיתוף שירים כקישורי Spotify</string>
+    <string name="share_spotify_needs">כדי להשתמש בזה, חברו את Spotify למעלה</string>
+    <string name="share_spotify_info">לחברים שמשתמשים ב-Spotify: בשיתוף שיר הוא מחופש דרך החיבור שלכם ל-Spotify ונשלח הקישור של Spotify. אם אין התאמה ודאית, אין אינטרנט או שהתשובה איטית, תקבלו את הקישור הרגיל.</string>
+    <string name="share_spotify_looking">מחפשים ב-Spotify…</string>
+    <string name="share_spotify_none">לא נמצא ב-Spotify, לכן זה הקישור הרגיל</string>
+    <string name="listen_on_spotify">להאזנה ב-Spotify</string>
     <string name="open_youtube_music_links_in_prism">פתיחת קישורים של YouTube Music ב-Prism</string>
     <string name="open_by_default_supported_links_music">פתיחה כברירת מחדל קישורים נתמכים music.youtube.com אפליקציית ברירת מחדל</string>
     <string name="manage_downloads">ניהול ההורדות</string>
