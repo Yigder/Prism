@@ -159,7 +159,8 @@ class SettingsReachTest {
         // 465: the TV's "Back stops the music" (tv_stop_on_back, 1.9.1 #887), C; "Show on Replay" (replay_hide_milestones, I446), D.
         // 466: whether Home's offer of the Continue row was answered (home_continue_offered, 1.9.2 R4), X.
         // 467: the phone's Layout choice (screen_layout, 1.9.2 #895), C: it describes the phone's own screen.
-        assertEquals("rows in the map", 467, map.size)
+        // 468: "Suggested songs under playlists" (playlist_suggestions, 1.9.2 #880), D.
+        assertEquals("rows in the map", 468, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).

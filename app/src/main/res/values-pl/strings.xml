@@ -6492,6 +6492,11 @@
     <string name="feed_setting_title">Feed przesuwany (podgląd)</string>
     <string name="feed_setting_info">Dodaje do sekcji Odkrywaj kartę, która otwiera feed utworów nowych dla Ciebie. Każdy odtwarza swój najlepszy fragment przez około 25 sekund. Przesuń w górę, by przejść do następnego utworu, a w dół, by wrócić. Twoja muzyka jest wstrzymana, gdy feed gra. Gdy Oszczędzanie danych jest włączone w danych komórkowych, ładuje się tylko utwór widoczny na ekranie.</string>
     <string name="feed_keywords">feed przesuwany przesuwanie odkrywaj nowe utwory najlepszy fragment urywki podgląd swipe feed</string>
+    <string name="playlist_suggestions_title">Proponowane utwory pod playlistami</string>
+    <string name="playlist_suggestions_info">Na końcu playlisty, którą możesz zmieniać, widać kilka pasujących utworów, każdy do dodania jednym dotknięciem. Nic nie jest wyszukiwane, dopóki nie przewiniesz blisko końca.</string>
+    <string name="playlist_suggestions_keywords">proponowane utwory propozycje playlista dodaj więcej podobne rekomendacje</string>
+    <string name="suggested_songs">Proponowane utwory</string>
+    <string name="suggested_songs_refresh">Inne propozycje</string>
     <string name="feed_play_whole">Odtwórz cały utwór</string>
     <string name="feed_empty">Na razie nie ma nic nowego do pokazania. Polub kilka utworów i spróbuj ponownie.</string>
     <string name="feed_failed">Nie udało się odtworzyć tego utworu. Przesuń, by przejść do następnego.</string>

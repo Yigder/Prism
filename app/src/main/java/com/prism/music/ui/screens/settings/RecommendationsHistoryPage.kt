@@ -102,6 +102,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     // What differs from how Prism comes, for the rows' dots and for Reset this page (top to bottom, as the page).
     val releasesChanged = reset.add(tr(R.string.new_release_notifications), s.releaseNotifications, d.releaseNotifications, onOff) { prefs.setReleaseNotifications(it) }
     val feedChanged = reset.add(tr(R.string.feed_setting_title), b.swipeFeed, d.behavior.swipeFeed, onOff) { prefs.setSwipeFeed(it) }
+    val suggestChanged = reset.add(tr(R.string.playlist_suggestions_title), b.playlistSuggestions, d.behavior.playlistSuggestions, onOff) { prefs.setPlaylistSuggestions(it) }
     val genreMixText: (Int) -> String = { java.text.NumberFormat.getIntegerInstance().format(it) }
     val longText: (Boolean) -> String = { if (it) tr(R.string.mix_songs_100) else tr(R.string.mix_songs_usual) }
     val genreMixes = com.prism.music.data.foryou.MadeForYou.genreMixes(b.genreMixes)
@@ -139,6 +140,8 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
             SwitchRow(tr(R.string.skip_ai_songs_title), b.skipAiSongs, info = tr(R.string.skip_ai_songs_info), changed = skipAiChanged) { prefs.setSkipAiSongs(it) }
             // 1.9.0: the swipe feed (preview), off as Prism comes; on, a card at the top of Explore opens it.
             SwitchRow(tr(R.string.feed_setting_title), b.swipeFeed, info = tr(R.string.feed_setting_info), changed = feedChanged) { prefs.setSwipeFeed(it) }
+            // 1.9.2 (#880): a few songs that fit, at the end of a playlist the listener can change.
+            SwitchRow(tr(R.string.playlist_suggestions_title), b.playlistSuggestions, info = tr(R.string.playlist_suggestions_info), changed = suggestChanged) { prefs.setPlaylistSuggestions(it) }
             // Suggestions skipped at once stay out of mixes and radio for a while (1.7.9): this lets them all back.
             LinkRow(tr(R.string.forget_skipped_suggestions), value = tr(R.string.let_every_song_be_suggested_again), info = tr(R.string.forget_skipped_suggestions_info), action = true) {
                 c.recFeedback.clear()
@@ -340,6 +343,7 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, made, tr(R.string.skip_ai_songs_title), tr(R.string.skip_ai_songs_keywords)),
         // 1.9.0: the swipe feed (preview).
         SettingEntry(page, made, tr(R.string.feed_setting_title), tr(R.string.feed_keywords)),
+        SettingEntry(page, made, tr(R.string.playlist_suggestions_title), tr(R.string.playlist_suggestions_keywords)),
         SettingEntry(page, made, tr(R.string.forget_skipped_suggestions), tr(R.string.skipped_suggestions_keywords) + " " + tr(R.string.let_every_song_be_suggested_again)),
         SettingEntry(page, mixes, tr(R.string.genre_mixes_title), tr(R.string.genre_mixes_keywords)),
         SettingEntry(page, mixes, tr(R.string.mix_songs_title), tr(R.string.mix_songs_keywords)),

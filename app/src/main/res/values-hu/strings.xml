@@ -6308,6 +6308,11 @@
     <string name="feed_setting_title">Húzós feed (előnézet)</string>
     <string name="feed_setting_info">Hozzáad egy kártyát a Felfedezéshez, amely megnyit egy feedet a számodra új dalokból. Mindegyik nagyjából 25 másodpercig a legjobb részét játssza. Húzz felfelé a következő dalhoz, lefelé pedig a visszalépéshez. A zenéd szünetel, amíg a feed megy. Ha mobilnetezéskor be van kapcsolva az Adattakarékos mód, csak a képernyőn lévő dal töltődik be.</string>
     <string name="feed_keywords">húzós feed húzás felfedezés új dalok legjobb rész részletek előnézet swipe feed</string>
+    <string name="playlist_suggestions_title">Ajánlott dalok a lejátszási listák alatt</string>
+    <string name="playlist_suggestions_info">Az általad módosítható lejátszási lista végén néhány hozzá illő dal jelenik meg, mindegyik egy koppintással hozzáadható. Addig nem keres semmit, amíg a lista vége közelébe nem görgetsz.</string>
+    <string name="playlist_suggestions_keywords">ajánlott dalok javaslatok lejátszási lista hozzáadás további hasonló</string>
+    <string name="suggested_songs">Ajánlott dalok</string>
+    <string name="suggested_songs_refresh">Más javaslatok</string>
     <string name="feed_play_whole">A teljes dal lejátszása</string>
     <string name="feed_empty">Most nincs mit újat mutatni. Kedvelj meg pár dalt, aztán próbáld újra.</string>
     <string name="feed_failed">Ezt a dalt nem sikerült lejátszani. Húzz a következőhöz.</string>

@@ -11,6 +11,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
+- **Suggested songs under your playlists:** a few songs that fit, each added with one tap, at the end of a playlist you can change. Off until you turn it on under Recommendations & history (#880).
 - **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).

@@ -1215,19 +1215,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                                 )
                                 return@close
                             }
-                            c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
-                                // Only what YouTube says went in is called added (Reddit, 1.7.9: "Added" for songs
-                                // that never got there).
-                                val result = runCatching { c.ytm.addSongsToPlaylist(p.id, ids) }
-                                toast(addedMessage(result.getOrNull(), p.title, many))
-                                // #246: the next time the sheet opens it says they're in, though the kept copy predates them.
-                                result.getOrNull()?.takeIf { it.added + it.alreadyThere > 0 }?.let { com.prism.music.data.PlaylistMembership.noteAdded(p.id, ids) }
-                                if ((result.getOrNull()?.added ?: 0) > 0) {
-                                    c.library.playlistChanged(p.id)
-                                    // L3 (#608): kept downloaded, what went in comes down now.
-                                    c.scope.launch(kotlinx.coroutines.Dispatchers.IO) { c.keptPlaylists.added(p.id, songs) }
-                                }
-                            }
+                            c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { addToYouTubePlaylist(c, p.id, p.title, songs, ::toast) }
                         }
                     }
                 }
@@ -1241,6 +1229,27 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
             ) { Text(com.prism.music.trp(R.plurals.add_to_n_playlists, ticked.size, ticked.size)) }
         }
     }
+}
+
+/**
+ * [songs] into one YouTube Music playlist, as "Add to playlist" does it (and a suggested song under a playlist): what
+ * went in is said, noted and kept downloaded. Null when nothing went in.
+ */
+internal suspend fun addToYouTubePlaylist(
+    c: com.prism.music.AppContainer, playlistId: String, title: String, songs: List<Song>, toast: (String) -> Unit,
+): com.prism.music.data.innertube.YouTubeMusic.PlaylistAdd? {
+    val ids = songs.map { it.id }
+    // Only what YouTube says went in is called added (Reddit, 1.7.9: "Added" for songs that never got there).
+    val result = runCatching { c.ytm.addSongsToPlaylist(playlistId, ids) }.getOrNull()
+    toast(addedMessage(result, title, songs.size > 1))
+    // #246: the next time the sheet opens it says they're in, though the kept copy predates them.
+    if (result != null && result.added + result.alreadyThere > 0) com.prism.music.data.PlaylistMembership.noteAdded(playlistId, ids)
+    if ((result?.added ?: 0) > 0) {
+        c.library.playlistChanged(playlistId)
+        // L3 (#608): kept downloaded, what went in comes down now.
+        c.scope.launch(kotlinx.coroutines.Dispatchers.IO) { c.keptPlaylists.added(playlistId, songs) }
+    }
+    return result
 }
 
 /** [addToMany]'s Undo for one YouTube Music playlist: takes out again the songs [wentIn] that went in. */

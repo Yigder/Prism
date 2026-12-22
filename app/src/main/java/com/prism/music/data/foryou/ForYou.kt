@@ -163,6 +163,20 @@ class ForYou(private val c: AppContainer) {
         )
     }
 
+    /** #880: the suggested songs under a playlist. Same refusals as a mix; what's left out is the caller's. */
+    val suggestions by lazy { PlaylistSuggestions(::sources, ::suggestionTaste) }
+
+    private fun suggestionTaste(leftOut: Set<String>): MixMaker.Taste {
+        val fb = c.recFeedback
+        val cleanOnly = c.settings.current.behavior.explicitContent != com.prism.music.data.prefs.ExplicitContent.SHOW
+        return MixMaker.Taste(
+            emptyList(), leftOut,
+            refused = { s, known -> !ok(s) || (cleanOnly && s.explicit) || c.exclusions.isSongExcluded(s.id) || fb.turnedDown(s.id, known) },
+            artistDoubt = fb::artistDoubt,
+            servedDaysAgo = fb::servedDaysAgo,
+        )
+    }
+
     /**
      * Where new songs come from: YouTube Music's radio of a song, its Related tab and its similar artists' top songs.
      * Each asked once per run (several mixes can share a seed or an artist).

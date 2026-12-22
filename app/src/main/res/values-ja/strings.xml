@@ -6216,6 +6216,11 @@
     <string name="feed_setting_title">スワイプフィード(プレビュー)</string>
     <string name="feed_setting_info">探索に、あなたにとって新しい曲のフィードを開くカードを追加します。各曲は聴きどころを約25秒間再生します。上にスワイプで次の曲、下にスワイプで前の曲に戻ります。フィードの再生中は、今の音楽は一時停止します。モバイルデータでデータセーバーがオンのときは、画面に表示中の曲だけを読み込みます。</string>
     <string name="feed_keywords">スワイプフィード スワイプ 新しい曲 発見 聴きどころ ハイライト プレビュー swipe feed</string>
+    <string name="playlist_suggestions_title">プレイリストの下におすすめの曲</string>
+    <string name="playlist_suggestions_info">編集できるプレイリストの最後に、合いそうな曲を数曲表示します。ワンタップで追加できます。末尾の近くまでスクロールするまで検索は行いません。</string>
+    <string name="playlist_suggestions_keywords">おすすめの曲 提案 プレイリスト 追加 似ている曲</string>
+    <string name="suggested_songs">おすすめの曲</string>
+    <string name="suggested_songs_refresh">ほかのおすすめ</string>
     <string name="feed_play_whole">曲を最後まで再生</string>
     <string name="feed_empty">今のところ新しい曲はありません。いくつかの曲に「いいね」をして、もう一度お試しください。</string>
     <string name="feed_failed">この曲を再生できませんでした。スワイプして次の曲へ進んでください。</string>

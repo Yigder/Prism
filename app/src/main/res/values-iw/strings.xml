@@ -6400,6 +6400,11 @@
     <string name="feed_setting_title">פיד החלקה (תצוגה מקדימה)</string>
     <string name="feed_setting_info">מוסיף כרטיס ל\"גלה\" שפותח פיד של שירים חדשים בשבילך. כל שיר מנגן את הקטע הכי טוב שלו במשך כ-25 שניות. מחליקים למעלה לשיר הבא ולמטה כדי לחזור. המוזיקה שלך מושהית בזמן שהפיד מנגן. כשחיסכון בנתונים פועל ברשת סלולרית, רק השיר שעל המסך נטען.</string>
     <string name="feed_keywords">פיד החלקה החלקה גילוי שירים חדשים הקטע הכי טוב קטעים תצוגה מקדימה swipe feed</string>
+    <string name="playlist_suggestions_title">שירים מוצעים מתחת לפלייליסטים</string>
+    <string name="playlist_suggestions_info">בסוף פלייליסט שאפשר לשנות מופיעים כמה שירים שמתאימים לו, וכל אחד מתווסף בהקשה אחת. שום דבר לא מחופש עד שגוללים קרוב לסוף.</string>
+    <string name="playlist_suggestions_keywords">שירים מוצעים הצעות פלייליסט הוספה עוד דומים המלצות</string>
+    <string name="suggested_songs">שירים מוצעים</string>
+    <string name="suggested_songs_refresh">הצעות אחרות</string>
     <string name="feed_play_whole">נגן את כל השיר</string>
     <string name="feed_empty">אין כרגע שום דבר חדש להציג. סמנו כמה שירים בלייק ונסו שוב.</string>
     <string name="feed_failed">לא ניתן היה לנגן את השיר הזה. החליקו לשיר הבא.</string>

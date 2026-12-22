@@ -6216,6 +6216,11 @@
     <string name="feed_setting_title">스와이프 피드(미리보기)</string>
     <string name="feed_setting_info">탐색에 내게 새로운 곡의 피드를 여는 카드를 추가합니다. 각 곡은 하이라이트를 약 25초 동안 재생합니다. 위로 스와이프하면 다음 곡, 아래로 스와이프하면 이전 곡으로 돌아갑니다. 피드가 재생되는 동안 듣던 음악은 일시중지됩니다. 모바일 데이터에서 데이터 절약이 켜져 있으면 화면에 보이는 곡만 불러옵니다.</string>
     <string name="feed_keywords">스와이프 피드 스와이프 새로운 곡 발견 하이라이트 미리듣기 미리보기 swipe feed</string>
+    <string name="playlist_suggestions_title">재생목록 아래에 추천곡 표시</string>
+    <string name="playlist_suggestions_info">수정할 수 있는 재생목록 끝에 어울리는 곡 몇 개가 표시되며, 한 번 탭하면 추가됩니다. 끝 가까이 스크롤하기 전에는 아무것도 찾지 않습니다.</string>
+    <string name="playlist_suggestions_keywords">추천곡 제안 재생목록 추가 비슷한 곡</string>
+    <string name="suggested_songs">추천곡</string>
+    <string name="suggested_songs_refresh">다른 추천</string>
     <string name="feed_play_whole">곡 전체 재생</string>
     <string name="feed_empty">지금은 보여줄 새로운 곡이 없습니다. 곡 몇 개에 좋아요를 누른 뒤 다시 시도해 보세요.</string>
     <string name="feed_failed">이 곡을 재생할 수 없습니다. 스와이프해서 다음 곡으로 넘어가세요.</string>

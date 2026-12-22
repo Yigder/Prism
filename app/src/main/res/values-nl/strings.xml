@@ -6308,6 +6308,11 @@
     <string name="feed_setting_title">Swipe-feed (voorbeeld)</string>
     <string name="feed_setting_info">Voegt bij Ontdekken een kaart toe die een feed opent met nummers die nieuw voor je zijn. Elk nummer speelt zijn beste stuk ongeveer 25 seconden af. Veeg omhoog voor het volgende nummer en omlaag om terug te gaan. Je muziek pauzeert zolang de feed speelt. Als Databesparing aanstaat op mobiele data, wordt alleen het nummer op het scherm geladen.</string>
     <string name="feed_keywords">swipe feed vegen ontdekken nieuwe nummers beste stuk fragmenten voorbeeld</string>
+    <string name="playlist_suggestions_title">Voorgestelde nummers onder playlists</string>
+    <string name="playlist_suggestions_info">Onderaan een playlist die je kunt wijzigen staan een paar nummers die erbij passen, elk met één tik toe te voegen. Er wordt pas gezocht als je bijna onderaan bent.</string>
+    <string name="playlist_suggestions_keywords">voorgestelde nummers suggesties playlist toevoegen meer vergelijkbaar aanbevelingen</string>
+    <string name="suggested_songs">Voorgestelde nummers</string>
+    <string name="suggested_songs_refresh">Andere suggesties</string>
     <string name="feed_play_whole">Hele nummer afspelen</string>
     <string name="feed_empty">Er is nu niets nieuws om te laten zien. Geef een paar nummers een like en probeer het opnieuw.</string>
     <string name="feed_failed">Dit nummer kon niet worden afgespeeld. Veeg naar het volgende.</string>

@@ -6492,6 +6492,11 @@
     <string name="feed_setting_title">Kanál ke swipování (náhled)</string>
     <string name="feed_setting_info">Přidá do sekce Prozkoumat kartu, která otevře feed písniček, které pro vás jsou nové. Každá hraje svou nejlepší část asi 25 sekund. Přejetím nahoru přejdete na další písničku, přejetím dolů se vrátíte. Vaše hudba se po dobu feedu pozastaví. Když je na mobilních datech zapnutý Spořič dat, načítá se jen písnička na obrazovce.</string>
     <string name="feed_keywords">swipe feed objevovat nové písničky nejlepší část ukázky náhled</string>
+    <string name="playlist_suggestions_title">Navrhované skladby pod playlisty</string>
+    <string name="playlist_suggestions_info">Na konci playlistu, který můžete upravovat, je několik skladeb, které se k němu hodí, a každou přidáte jedním klepnutím. Nic se nevyhledává, dokud se neposunete ke konci.</string>
+    <string name="playlist_suggestions_keywords">navrhované skladby návrhy playlist přidat další podobné doporučení</string>
+    <string name="suggested_songs">Navrhované skladby</string>
+    <string name="suggested_songs_refresh">Jiné návrhy</string>
     <string name="feed_play_whole">Přehrát celou písničku</string>
     <string name="feed_empty">Teď není co nového ukázat. Dejte líbí se pár písničkám a zkuste to znovu.</string>
     <string name="feed_failed">Tuto písničku se nepodařilo přehrát. Přejetím přejdete na další.</string>

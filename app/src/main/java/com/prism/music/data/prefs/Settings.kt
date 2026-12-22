@@ -378,6 +378,8 @@ data class BehaviorPrefs(
     val genreMixes: Int = 3,
     /** 1.9.1 (#577): mixes run up to 100 songs, where enough of them fit, instead of their usual length. */
     val longMixes: Boolean = false,
+    /** 1.9.2 (#880): suggested songs at the end of a playlist the listener can change. Off by default. */
+    val playlistSuggestions: Boolean = false,
     /**
      * #296 (1.8.1): history is paused until this time (0: not paused; Long.MAX_VALUE: until turned back on). See
      * [com.prism.music.data.HistoryPause].
@@ -2842,6 +2844,8 @@ class SettingsRepository(
         /** 1.9.1 ([BehaviorPrefs.genreMixes], [BehaviorPrefs.longMixes]). */
         val genreMixes = intPreferencesKey("genre_mixes")
         val longMixes = booleanPreferencesKey("long_mixes")
+        /** 1.9.2 ([BehaviorPrefs.playlistSuggestions]). */
+        val playlistSuggestions = booleanPreferencesKey("playlist_suggestions")
         // 1.8.1 ([ViewLook.replayGraph], [ViewLook.replayStoryFont]; [BehaviorPrefs]' history choices).
         val replayGraph = stringPreferencesKey("replay_card_graph")
         val replayStoryFont = booleanPreferencesKey("replay_story_font")
@@ -3101,6 +3105,8 @@ class SettingsRepository(
                 "swipe_feed",
                 // 1.9.1: how many genre mixes and how long mixes are, what's made, not how it looks.
                 "genre_mixes", "long_mixes",
+                // 1.9.2 (#880): suggested songs under playlists, what's offered, not how it looks.
+                "playlist_suggestions",
                 // 1.8.8 (plan-mix §3.2): Automix, how songs meet, as the other mix keys.
                 "mix_automix",
                 // 1.8.1 (#216): what plays and shows, not a look.
@@ -3463,6 +3469,7 @@ class SettingsRepository(
                 swipeFeed = p[K.swipeFeed] ?: d.behavior.swipeFeed,
                 genreMixes = p[K.genreMixes] ?: d.behavior.genreMixes,
                 longMixes = p[K.longMixes] ?: d.behavior.longMixes,
+                playlistSuggestions = p[K.playlistSuggestions] ?: d.behavior.playlistSuggestions,
                 historyPausedUntil = p[K.historyPausedUntil] ?: d.behavior.historyPausedUntil,
                 playCountSeconds = (p[K.playCountSeconds] ?: d.behavior.playCountSeconds).coerceIn(0, 600),
                 playCountOnAccount = p[K.playCountOnAccount] ?: d.behavior.playCountOnAccount,
@@ -4497,6 +4504,7 @@ class SettingsRepository(
     fun setSwipeFeed(v: Boolean) = edit { it[K.swipeFeed] = v }
     fun setGenreMixes(v: Int) = edit { it[K.genreMixes] = v }
     fun setLongMixes(v: Boolean) = edit { it[K.longMixes] = v }
+    fun setPlaylistSuggestions(v: Boolean) = edit { it[K.playlistSuggestions] = v }
     fun setReplayGraph(v: ReplayGraph) = edit { it[K.replayGraph] = v.name }
     fun setReplayStoryFont(v: Boolean) = edit { it[K.replayStoryFont] = v }
     fun setGlassBlur(v: Float) = edit { it[K.glassBlur] = v }

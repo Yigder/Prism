@@ -6308,6 +6308,11 @@
     <string name="feed_setting_title">سوائپ فیڈ (پیش منظر)</string>
     <string name="feed_setting_info">دریافت میں ایک کارڈ شامل کرتا ہے جو آپ کے لیے نئے گانوں کی فیڈ کھولتا ہے۔ ہر گانا اپنا بہترین حصہ تقریباً 25 سیکنڈ تک چلاتا ہے۔ اگلے گانے کے لیے اوپر سوائپ کریں اور واپس جانے کے لیے نیچے۔ فیڈ چلنے کے دوران آپ کی موسیقی رکی رہتی ہے۔ موبائل ڈیٹا پر ڈیٹا سیور آن ہو تو صرف اسکرین والا گانا لوڈ ہوتا ہے۔</string>
     <string name="feed_keywords">سوائپ فیڈ نئے گانے دریافت بہترین حصہ جھلکیاں پیش منظر swipe feed</string>
+    <string name="playlist_suggestions_title">پلے لسٹ کے نیچے تجویز کردہ گانے</string>
+    <string name="playlist_suggestions_info">جس پلے لسٹ کو آپ بدل سکتے ہیں اس کے آخر میں اس سے ملتے چند گانے، ہر ایک ایک ٹیپ سے شامل کریں۔ آخر کے قریب اسکرول کرنے تک کچھ تلاش نہیں کیا جاتا۔</string>
+    <string name="playlist_suggestions_keywords">تجویز کردہ گانے تجاویز پلے لسٹ شامل مزید ملتے جلتے</string>
+    <string name="suggested_songs">تجویز کردہ گانے</string>
+    <string name="suggested_songs_refresh">دوسری تجاویز</string>
     <string name="feed_play_whole">پورا گانا چلائیں</string>
     <string name="feed_empty">ابھی دکھانے کے لیے کچھ نیا نہیں ہے۔ چند گانے پسند کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="feed_failed">یہ گانا نہیں چل سکا۔ اگلے کے لیے سوائپ کریں۔</string>

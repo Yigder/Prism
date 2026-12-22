@@ -6216,6 +6216,11 @@
     <string name="feed_setting_title">滑動資訊流（預覽）</string>
     <string name="feed_setting_info">在探索中新增一張卡片，開啟為你推薦的新歌資訊流。每首歌會播放其精華片段，約 25 秒。向上滑動播放下一首，向下滑動返回上一首。資訊流播放期間，你的音樂會暫停。在行動數據下開啟數據節省時，只會載入畫面上的那首歌。</string>
     <string name="feed_keywords">滑動資訊流 滑動 發現新歌 精華片段 試聽 預覽 swipe feed</string>
+    <string name="playlist_suggestions_title">在播放清單下方推薦歌曲</string>
+    <string name="playlist_suggestions_info">在你可以修改的播放清單末尾顯示幾首合適的歌曲，點一下即可加入。捲動到接近末尾時才會搜尋。</string>
+    <string name="playlist_suggestions_keywords">推薦歌曲 建議 播放清單 加入 更多 相似</string>
+    <string name="suggested_songs">推薦歌曲</string>
+    <string name="suggested_songs_refresh">換一批推薦</string>
     <string name="feed_play_whole">播放整首歌</string>
     <string name="feed_empty">目前沒有新內容可顯示。先為幾首歌按讚，再試一次。</string>
     <string name="feed_failed">這首歌無法播放。滑動即可切換到下一首。</string>
