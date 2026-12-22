@@ -973,7 +973,8 @@ class YouTubeMusic(
     suspend fun playlist(playlistId: String, resolveAlbum: Boolean = true): CollectionPage {
         val browseId = if (playlistId.startsWith("VL")) playlistId else "VL$playlistId"
         val queueOnly = isQueueOnlyList(playlistId)
-        val res = if (queueOnly) runCatching { browse(browseId) }.getOrNull() else browse(browseId)
+        val res = if (queueOnly) runCatching { browse(browseId) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
+            else browse(browseId)
         val editable = res?.findFirst("musicEditablePlaylistDetailHeaderRenderer")
         val header = res?.findFirst("musicResponsiveHeaderRenderer")
             ?: editable?.findFirst("musicResponsiveHeaderRenderer")
@@ -1040,14 +1041,16 @@ class YouTubeMusic(
     /** Loads a queue-only list (`TLGG…`, `RDAMPL…`…) through `next` when `browse` returned no songs (I326). */
     private suspend fun queueAsPlaylist(playlistId: String, base: CollectionPage): CollectionPage {
         val cleanId = playlistId.removePrefix("VL")
-        val first = runCatching { next(null, cleanId) }.getOrNull() ?: return base.copy(songs = emptyList(), continuation = null)
+        // Nothing read yet: a failure is one, so the page kept on the device or the retry screen shows, not an empty list.
+        val first = next(null, cleanId)
         val songs = first.songs.toMutableList()
         if (!first.isInfinite) {
             var token = first.continuation
             val seenTokens = HashSet<String>()
             val ids = songs.mapTo(HashSet()) { it.id }
             while (token != null && songs.size < QUEUE_PLAYLIST_LIMIT && seenTokens.add(token)) {
-                val more = runCatching { next(null, null, continuation = token) }.getOrNull() ?: break
+                val more = runCatching { next(null, null, continuation = token) }
+                    .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull() ?: break
                 val fresh = more.songs.filter { ids.add(it.id) }
                 if (fresh.isEmpty()) break
                 songs += fresh
@@ -1527,17 +1530,29 @@ class YouTubeMusic(
      */
     suspend fun libraryPlaylistsWhole(maxPages: Int = 400): List<BrowseItem> = libraryItems("FEmusic_liked_playlists", maxPages, whole = true)
 
-    /** A library page plus its continuations (they come 25 at a time). [whole]: throws rather than stop short. */
-    private suspend fun libraryItems(browseId: String, maxPages: Int = 20, whole: Boolean = false): List<BrowseItem> {
+    /** A page of a library list didn't come: [read] is only its start, never to be taken as all that's in the library. */
+    class LibraryCutShort(val read: List<BrowseItem>, cause: java.io.IOException) : java.io.IOException(cause.message, cause)
+
+    /**
+     * A library page plus its continuations (they come 25 at a time). A page that fails throws ([LibraryCutShort], or
+     * with [whole] the failure itself): a short list looked like the rest had left the library. [whole] throws at
+     * [maxPages] too.
+     */
+    private suspend fun libraryItems(browseId: String, maxPages: Int = 400, whole: Boolean = false): List<BrowseItem> {
         val out = mutableListOf<BrowseItem>()
+        val seenTokens = HashSet<String>()
         var res = browse(browseId)
         var pages = 0
         while (true) {
             out += res.findAll("musicTwoRowItemRenderer").mapNotNull { Parser.twoRow(it) }
             out += res.findAll("musicResponsiveListItemRenderer").mapNotNull { Parser.responsive(it) }
             val token = Parser.continuation(res) ?: break
-            if (++pages >= maxPages) { if (whole) throw java.io.IOException("library list longer than $maxPages pages"); break }
-            res = if (whole) continueBrowse(token) else runCatching { continueBrowse(token) }.getOrNull() ?: break
+            if (++pages >= maxPages || !seenTokens.add(token)) { if (whole) throw java.io.IOException("library list longer than $maxPages pages"); break }
+            res = try {
+                continueBrowse(token)
+            } catch (e: java.io.IOException) {
+                throw if (whole) e else LibraryCutShort(out.distinctBy { it.id }, e)
+            }
         }
         return out.distinctBy { it.id }
     }
@@ -1547,9 +1562,19 @@ class YouTubeMusic(
 
     /** Artists of songs in the library, then artists the account subscribes to. */
     suspend fun libraryArtists(): List<BrowseItem> {
-        val tracks = runCatching { libraryItems("FEmusic_library_corpus_track_artists") }.getOrDefault(emptyList())
-        val subs = runCatching { libraryItems("FEmusic_library_corpus_artists") }.getOrDefault(emptyList())
-        return (tracks + subs).filterIsInstance<com.prism.music.data.model.ArtistItem>().distinctBy { it.id }
+        val out = mutableListOf<BrowseItem>()
+        val refused = mutableListOf<InnerTubeException>()
+        for (id in listOf("FEmusic_library_corpus_track_artists", "FEmusic_library_corpus_artists")) {
+            try {
+                out += libraryItems(id)
+            } catch (e: java.io.IOException) {
+                // YouTube has no such list for this account: the other one still counts.
+                if (e is InnerTubeException && (e.code == 400 || e.code == 404)) refused += e
+                else throw LibraryCutShort(out + (e as? LibraryCutShort)?.read.orEmpty(), e)
+            }
+        }
+        if (refused.size == 2) throw refused.first()
+        return out.filterIsInstance<com.prism.music.data.model.ArtistItem>().distinctBy { it.id }
     }
 
     // ---------------------------------------------------------------- The listener's uploads (#332, #101)
@@ -1656,9 +1681,9 @@ class YouTubeMusic(
         return (web.getOrNull() ?: SongFacts()).orElse(music.getOrNull() ?: SongFacts())
     }
 
-    /** Only the artists the account subscribes to (follows) on YouTube Music. */
+    /** Only the artists the account subscribes to (follows) on YouTube Music: all of them, or an exception (stars come off by it). */
     suspend fun librarySubscriptions(): List<com.prism.music.data.model.ArtistItem> =
-        libraryItems("FEmusic_library_corpus_artists").filterIsInstance<com.prism.music.data.model.ArtistItem>().distinctBy { it.id }
+        libraryItems("FEmusic_library_corpus_artists", whole = true).filterIsInstance<com.prism.music.data.model.ArtistItem>().distinctBy { it.id }
 
     suspend fun history(): List<Song> = songsFrom(browse("FEmusic_history"))
 
@@ -1680,10 +1705,10 @@ class YouTubeMusic(
 
     /** Shows saved to the account's library. */
     suspend fun libraryPodcasts(): List<com.prism.music.data.model.PodcastItem> =
-        libraryItems("FEmusic_library_non_music_audio_list", maxPages = 8).filterIsInstance<com.prism.music.data.model.PodcastItem>()
+        libraryItems("FEmusic_library_non_music_audio_list").filterIsInstance<com.prism.music.data.model.PodcastItem>()
 
     /** The account's "Episodes for later" (YouTube's "SE" list), newest saved first. */
-    suspend fun savedEpisodes(): List<Song> = runCatching { playlist("SE").songs.filter { it.isEpisode } }.getOrDefault(emptyList())
+    suspend fun savedEpisodes(): List<Song> = playlistAll("SE").songs.filter { it.isEpisode }
 
     /** A show's page: its header and the first episodes (newest first); more come from [podcastEpisodes]. */
     suspend fun podcast(browseId: String): com.prism.music.data.model.PodcastPage {
