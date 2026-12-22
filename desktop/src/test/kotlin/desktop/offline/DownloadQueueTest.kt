@@ -180,6 +180,22 @@ class DownloadQueueTest {
         assertEquals(DownloadState.DONE, d.downloads.value[song.id]!!.state)
     }
 
+    @Test fun aDownloadThatFailedOfflineTriesAgainWhateverTheLanguage() {
+        var offline = true
+        val from = source()
+        val d = downloads(FileFetcher(OkHttpClient(), { song, refused ->
+            if (offline) throw java.net.UnknownHostException("youtube")
+            from.link(song, refused)
+        }, retryPausesMs = listOf(10, 10, 10)))
+        d.download(song)
+        assertTrue(d.awaitIdle())
+        assertEquals(DownloadFailureText.WAS_OFFLINE, d.index[song.id]!!.failure)
+        offline = false
+        d.onlineAgain()
+        assertTrue(d.awaitIdle())
+        assertEquals(DownloadState.DONE, d.downloads.value[song.id]!!.state)
+    }
+
     @Test fun deletingTakesTheFileAndItsPlaceInTheList() {
         val d = downloads()
         d.download(song)

@@ -34,6 +34,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.tr
 import com.prism.music.trp
 import com.prism.music.ui.theme.PrismIcons
+import desktop.offline.DownloadFailureText
 import desktop.offline.DesktopDownloads
 import desktop.offline.DownloadInfo
 import desktop.offline.DownloadState
@@ -198,7 +199,7 @@ private fun Failed(d: DownloadInfo, onRemove: () -> Unit) {
     Row(Modifier.fillMaxWidth().testTag(DownloadsTags.failed(d.song.id)), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(d.song.title, style = MaterialTheme.typography.bodyMedium, color = colors.material.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(d.failure ?: tr(R.string.download_failed), style = MaterialTheme.typography.bodySmall, color = colors.material.error, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(if (d.failure == DownloadFailureText.WAS_OFFLINE) tr(R.string.d_offline_was_offline) else d.failure ?: tr(R.string.download_failed), style = MaterialTheme.typography.bodySmall, color = colors.material.error, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         IconButton(onClick = onRemove) { Icon(PrismIcons.Delete, contentDescription = tr(R.string.remove_download), tint = colors.material.onSurfaceVariant) }
     }

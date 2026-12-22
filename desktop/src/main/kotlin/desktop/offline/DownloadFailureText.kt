@@ -42,6 +42,9 @@ object DownloadFailureText {
         }
     }
 
+    /** What's saved for "this computer was offline": a mark, not words, which change with the language. */
+    const val WAS_OFFLINE = "offline"
+
     /** Failed because the network was gone: tried again by itself when it's back. */
     fun wasOffline(e: Throwable?): Boolean =
         e != null && generateSequence(e) { it.cause }.take(10).any { it is UnknownHostException || it is ConnectException || it is NoRouteToHostException }

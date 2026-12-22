@@ -277,7 +277,7 @@ class DesktopDownloads(
 
     /** The network is back: downloads that failed for want of it try again (the phone's retry on reconnect). */
     fun onlineAgain() {
-        val offline = index.all().filter { it.state == DownloadState.FAILED && it.failure == offlineWords() }.map { it.id }.toSet()
+        val offline = index.all().filter { it.state == DownloadState.FAILED && (it.failure == DownloadFailureText.WAS_OFFLINE || it.failure == offlineWords()) }.map { it.id }.toSet()
         if (offline.isNotEmpty()) retryFailed(offline)
     }
 
@@ -416,7 +416,8 @@ class DesktopDownloads(
                 entry == null -> deleteOwn(current?.let(fetcher::partOf))
                 entry.kind == KeptKind.CACHE -> evict(listOf(id))
                 else -> {
-                    val why = runCatching { DownloadFailureText.describe(t) }.getOrNull()
+                    val why = if (DownloadFailureText.wasOffline(t)) DownloadFailureText.WAS_OFFLINE
+                    else runCatching { DownloadFailureText.describe(t) }.getOrNull()
                     index.update(id) { it.copy(state = DownloadState.FAILED, failure = why) }
                 }
             }
