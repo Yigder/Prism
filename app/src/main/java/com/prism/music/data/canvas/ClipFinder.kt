@@ -70,6 +70,8 @@ class ClipFinder(private val net: Net) {
     /**
      * The network asked through a clock (1.8.7): how long each kind of request took, added up ("video 310 ms, type 190 ms,
      * player 220 ms, board 480 ms, heat 260 ms"). Requests made side by side each count their own time.
+     * A video's type and player answer are asked once per find: the song's own video is looked at a second time when
+     * nothing better passes.
      */
     private class Timed(private val net: Net) : Net by net {
         private val took = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -79,8 +81,12 @@ class ClipFinder(private val net: Net) {
         }
         override suspend fun findVideo(song: Song) = time("video") { net.findVideo(song) }
         override suspend fun otherVideos(song: Song, not: Set<String>) = time("others") { net.otherVideos(song, not) }
-        override suspend fun videoType(videoId: String) = time("type") { net.videoType(videoId) }
-        override suspend fun player(videoId: String) = time("player") { net.player(videoId) }
+        private val types = java.util.concurrent.ConcurrentHashMap<String, Result<String?>>()
+        private val players = java.util.concurrent.ConcurrentHashMap<String, PlayerInfo>()
+        // A Result, so that "no type" is remembered too.
+        override suspend fun videoType(videoId: String) =
+            (types[videoId] ?: Result.success(time("type") { net.videoType(videoId) }).also { types[videoId] = it }).getOrNull()
+        override suspend fun player(videoId: String) = players[videoId] ?: time("player") { net.player(videoId) }.also { players[videoId] = it }
         override suspend fun frames(board: Storyboard) = time("board") { net.frames(board) }
         override suspend fun heatmap(videoId: String) = time("heat") { net.heatmap(videoId) }
         fun steps(): String = ORDER.mapNotNull { k -> took[k]?.let { "$k $it ms" } }.joinToString(", ")
