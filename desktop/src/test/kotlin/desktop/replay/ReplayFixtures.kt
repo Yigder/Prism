@@ -58,9 +58,9 @@ object ReplayFixtures {
     }
 
     /** Replay over [db] with its clock at [now] and kept Rewinds in [dir]. */
-    fun replay(db: DesktopDatabase, dir: File, now: Long, genres: Map<String, String> = emptyMap()): Replay {
+    fun replay(db: DesktopDatabase, dir: File, now: Long, genres: Map<String, String> = emptyMap(), milestones: com.prism.music.data.MilestoneWatch? = null): Replay {
         val stats = DatabaseReplay(db)
-        return Replay(stats, AppContainer(imports = AppContainer.Imports { stats }), File(dir, "rewind"), { list -> list.mapNotNull { s -> genres[s.id]?.let { s.id to it } }.toMap() }, clock = { now })
+        return Replay(stats, AppContainer(imports = AppContainer.Imports { stats }), File(dir, "rewind"), { list -> list.mapNotNull { s -> genres[s.id]?.let { s.id to it } }.toMap() }, milestones = milestones, clock = { now })
     }
 
     private fun sp(i: Int, plays: Int) = names[i].let { (t, a, id) -> SongPlays("s$i", plays, plays * 200_000L, "Made-up $t", a, null, "Made-up Album", 210, id, a) }
