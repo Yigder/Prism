@@ -1805,6 +1805,12 @@
     <string name="share_link">distribuie link</string>
     <string name="links_you_share">Linkurile pe care le distribui</string>
     <string name="share_link_youtube_youtu_be_youtube">distribuie link youtube youtu.be youtube music url trimite copiază</string>
+    <string name="share_spotify_title">Distribuie melodiile ca linkuri Spotify</string>
+    <string name="share_spotify_needs">Conectează Spotify mai sus ca să folosești opțiunea</string>
+    <string name="share_spotify_info">Pentru prietenii care folosesc Spotify: când distribui o melodie, ea este căutată prin conexiunea ta Spotify și se trimite linkul Spotify. Fără o potrivire sigură, fără internet sau cu un răspuns lent, primești linkul obișnuit.</string>
+    <string name="share_spotify_looking">Se caută pe Spotify…</string>
+    <string name="share_spotify_none">Nu a fost găsită pe Spotify, deci acesta este linkul obișnuit</string>
+    <string name="listen_on_spotify">Ascultă pe Spotify</string>
     <string name="open_youtube_music_links_in_prism">Deschide linkurile YouTube Music în Prism</string>
     <string name="open_by_default_supported_links_music">deschide implicit linkuri acceptate music.youtube.com aplicație implicită</string>
     <string name="manage_downloads">Gestionează descărcările</string>

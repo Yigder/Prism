@@ -33,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -60,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.hiRes
+import com.prism.music.data.spotify.SpotifyShare
 import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 
@@ -79,6 +82,8 @@ data class ShareTarget(
     /** An owned playlist's id and visibility, so a private one can be made shareable from here. */
     val playlistId: String? = null,
     val privacy: String? = null,
+    /** The song shared, when it is one: what a Spotify link is looked up for (I449). */
+    val song: Song? = null,
 )
 
 /**
@@ -98,7 +103,17 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
     val frost = rememberFrost(target.art)
     val palette = rememberArtPalette(target.art)
     // The link as sent: YouTube Music's, or YouTube's when the listener picked that (Reddit R9).
-    val link = target.url?.let { if (com.prism.music.ui.theme.LocalAppSettings.current.shareYoutubeLinks) com.prism.music.data.ShareLinks.asYouTube(it) else it }
+    val settings = com.prism.music.ui.theme.LocalAppSettings.current
+    val usual = target.url?.let { if (settings.shareYoutubeLinks) com.prism.music.data.ShareLinks.asYouTube(it) else it }
+    // I449: with "Share songs as Spotify links" on and Spotify connected, the song is looked up as the sheet opens, and
+    // what sends the link waits for the answer (a few seconds at most). Spotify isn't touched with the switch off.
+    val forSpotify = target.song?.takeIf { settings.behavior.shareSpotifyLinks && SpotifyShare.eligible(it) && c.spotify.canShare }
+    var spotify by remember(forSpotify?.id) { mutableStateOf<String?>(null) }
+    var looking by remember(forSpotify?.id) { mutableStateOf(forSpotify != null) }
+    LaunchedEffect(forSpotify?.id) {
+        forSpotify?.let { spotify = c.spotify.share.link(it); looking = false }
+    }
+    val link = spotify ?: usual
     val message = listOf(target.title, target.subtitle).filter { it.isNotBlank() }.joinToString(" · ")
 
     fun shareImage(chooserTitle: String) {
@@ -123,7 +138,7 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
                 Modifier.width(212.dp).aspectRatio(9f / 16f)
                     .shadow(18.dp, RoundedCornerShape(22.dp))
                     .recordInto(card),
-            ) { ShareCard(target, frost, palette) }
+            ) { ShareCard(target, frost, palette, onSpotify = spotify != null) }
 
             if (target.url != null && privacy == "PRIVATE") PrivateNotice(changing) {
                 changing = true
@@ -141,11 +156,11 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                 if (target.url != null) {
-                    ShareAction(PrismIcons.Copy, tr(R.string.copy_link)) {
+                    ShareAction(PrismIcons.Copy, tr(R.string.copy_link), enabled = !looking) {
                         copy(context, link!!)
                         close {}
                     }
-                    ShareAction(PrismIcons.Link, tr(R.string.send_link)) {
+                    ShareAction(PrismIcons.Link, tr(R.string.send_link), enabled = !looking) {
                         close { sendText(context, "$message\n$link", tr(R.string.share_2, target.kind.lowercase())) }
                     }
                 } else if (target.songs.isNotEmpty()) {
@@ -153,11 +168,16 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
                         close { sendText(context, trackList(target), tr(R.string.share_2, target.title)) }
                     }
                 }
-                ShareAction(PrismIcons.Photo, if (busy) tr(R.string.preparing) else tr(R.string.share_image)) { shareImage(tr(R.string.share_2, target.kind.lowercase())) }
-                ShareAction(PrismIcons.More, tr(R.string.more)) {
+                ShareAction(PrismIcons.Photo, if (busy) tr(R.string.preparing) else tr(R.string.share_image), enabled = !looking) { shareImage(tr(R.string.share_2, target.kind.lowercase())) }
+                ShareAction(PrismIcons.More, tr(R.string.more), enabled = !looking) {
                     close { sendText(context, link?.let { "$message\n$it" } ?: trackList(target), tr(R.string.share_2, target.kind.lowercase())) }
                 }
             }
+            if (forSpotify != null && (looking || spotify == null)) Text(
+                tr(if (looking) R.string.share_spotify_looking else R.string.share_spotify_none),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 14.dp),
+            )
             if (target.url == null) Text(
                 tr(R.string.lives_in_prism_so_there_s, target.title),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
@@ -187,9 +207,9 @@ private fun PrivateNotice(changing: Boolean, onMakeShareable: () -> Unit) {
 }
 
 @Composable
-private fun ShareAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun ShareAction(icon: ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Column(
-        Modifier.width(78.dp).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(vertical = 8.dp),
+        Modifier.width(78.dp).alpha(if (enabled) 1f else 0.4f).clip(RoundedCornerShape(16.dp)).clickable(enabled = enabled, onClick = onClick).padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(52.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
@@ -202,7 +222,7 @@ private fun ShareAction(icon: ImageVector, label: String, onClick: () -> Unit) {
 
 /** The story card: the picture on its own frost, what it is, and where to listen. Always light-on-dark. */
 @Composable
-private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalette?) {
+private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalette?, onSpotify: Boolean = false) {
     val settle = palette?.settle(dark = true) ?: Color(0xFF16161C)
     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(22.dp)).background(settle)) {
         frost?.let {
@@ -235,7 +255,7 @@ private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalet
             )
             Spacer(Modifier.weight(1f))
             Text(
-                if (target.url != null) (if (com.prism.music.ui.theme.LocalAppSettings.current.shareYoutubeLinks && com.prism.music.data.ShareLinks.asYouTube(target.url) != target.url) tr(R.string.listen_on_youtube) else tr(R.string.listen_on_youtube_music)) else com.prism.music.data.model.songCount(target.songs.size), color = Color.White.copy(alpha = 0.7f),
+                if (onSpotify) tr(R.string.listen_on_spotify) else if (target.url != null) (if (com.prism.music.ui.theme.LocalAppSettings.current.shareYoutubeLinks && com.prism.music.data.ShareLinks.asYouTube(target.url) != target.url) tr(R.string.listen_on_youtube) else tr(R.string.listen_on_youtube_music)) else com.prism.music.data.model.songCount(target.songs.size), color = Color.White.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
             )
             Spacer(Modifier.height(2.dp))
@@ -264,7 +284,7 @@ private fun copy(context: Context, text: String) {
 }
 
 /** The share target for a song. */
-fun Song.shareTarget() = ShareTarget(title, artistText, when { isEpisode -> tr(R.string.episode); isVideo -> tr(R.string.video); else -> tr(R.string.song) }, thumbnail, com.prism.music.data.ShareLinks.song(id))
+fun Song.shareTarget() = ShareTarget(title, artistText, when { isEpisode -> tr(R.string.episode); isVideo -> tr(R.string.video); else -> tr(R.string.song) }, thumbnail, com.prism.music.data.ShareLinks.song(id), song = this)
 
 /** The share target for a card ([art]: the picture shown for it, e.g. a custom playlist cover). */
 fun com.prism.music.data.model.BrowseItem.shareTarget(art: String? = thumbnail): ShareTarget {

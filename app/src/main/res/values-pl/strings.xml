@@ -1806,6 +1806,12 @@
     <string name="share_link">udostępnij link</string>
     <string name="links_you_share">Udostępniane linki</string>
     <string name="share_link_youtube_youtu_be_youtube">udostępnij link youtube youtu.be youtube music adres url wyślij kopiuj</string>
+    <string name="share_spotify_title">Udostępniaj utwory jako linki Spotify</string>
+    <string name="share_spotify_needs">Aby z tego korzystać, połącz Spotify powyżej</string>
+    <string name="share_spotify_info">Dla znajomych, którzy używają Spotify: przy udostępnianiu utwór jest wyszukiwany przez Twoje połączenie ze Spotify i wysyłany jest link Spotify. Bez pewnego dopasowania, bez internetu lub przy wolnej odpowiedzi dostaniesz zwykły link.</string>
+    <string name="share_spotify_looking">Szukanie w Spotify…</string>
+    <string name="share_spotify_none">Nie znaleziono w Spotify, więc to zwykły link</string>
+    <string name="listen_on_spotify">Słuchaj w Spotify</string>
     <string name="open_youtube_music_links_in_prism">Otwieraj linki YouTube Music w Prism</string>
     <string name="open_by_default_supported_links_music">otwieraj domyślnie obsługiwane linki music.youtube.com domyślna aplikacja</string>
     <string name="manage_downloads">Zarządzaj pobranymi</string>

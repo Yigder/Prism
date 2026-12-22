@@ -1804,6 +1804,12 @@
     <string name="share_link">اشتراک پیوند</string>
     <string name="links_you_share">پیوندهایی که به اشتراک می‌گذارید</string>
     <string name="share_link_youtube_youtu_be_youtube">اشتراک پیوند youtube youtu.be youtube music نشانی url فرستادن کپی</string>
+    <string name="share_spotify_title">هم‌رسانی آهنگ‌ها به‌صورت پیوند Spotify</string>
+    <string name="share_spotify_needs">برای استفاده، ابتدا Spotify را در بالا وصل کنید</string>
+    <string name="share_spotify_info">برای دوستانی که از Spotify استفاده می‌کنند: هنگام هم‌رسانی، آهنگ با اتصال Spotify شما جستجو و پیوند Spotify فرستاده می‌شود. اگر تطبیق مطمئنی نباشد، اینترنت نباشد یا پاسخ کند باشد، همان پیوند معمول را می‌گیرید.</string>
+    <string name="share_spotify_looking">در حال جستجو در Spotify…</string>
+    <string name="share_spotify_none">در Spotify پیدا نشد، پس این همان پیوند معمول است</string>
+    <string name="listen_on_spotify">گوش دادن در Spotify</string>
     <string name="open_youtube_music_links_in_prism">باز کردن پیوندهای YouTube Music در Prism</string>
     <string name="open_by_default_supported_links_music">باز کردن به‌طور پیش‌فرض پیوندهای پشتیبانی‌شده music.youtube.com برنامه پیش‌فرض</string>
     <string name="manage_downloads">مدیریت دانلودها</string>

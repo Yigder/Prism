@@ -1808,6 +1808,12 @@
     <string name="share_link">مشاركة رابط</string>
     <string name="links_you_share">الروابط التي تشاركها</string>
     <string name="share_link_youtube_youtu_be_youtube">مشاركة رابط youtube youtu.be youtube music عنوان url إرسال نسخ</string>
+    <string name="share_spotify_title">مشاركة الأغاني كروابط Spotify</string>
+    <string name="share_spotify_needs">اربط Spotify أعلاه لاستخدام هذا</string>
+    <string name="share_spotify_info">لأصدقائك الذين يستخدمون Spotify: عند مشاركة أغنية يبحث التطبيق عنها عبر اتصالك بـ Spotify ويرسل رابط Spotify. إذا لم يوجد تطابق أكيد أو لم يتوفر الإنترنت أو تأخر الرد، فستحصل على الرابط المعتاد.</string>
+    <string name="share_spotify_looking">جارٍ البحث عنها على Spotify…</string>
+    <string name="share_spotify_none">لم يتم العثور عليها على Spotify، لذا هذا هو الرابط المعتاد</string>
+    <string name="listen_on_spotify">استمع على Spotify</string>
     <string name="open_youtube_music_links_in_prism">فتح روابط YouTube Music في Prism</string>
     <string name="open_by_default_supported_links_music">فتح تلقائيًا الروابط المتوافقة music.youtube.com التطبيق الافتراضي</string>
     <string name="manage_downloads">إدارة التنزيلات</string>

@@ -1803,6 +1803,12 @@
     <string name="share_link">分享 链接</string>
     <string name="links_you_share">你分享的链接</string>
     <string name="share_link_youtube_youtu_be_youtube">分享 链接 youtube youtu.be youtube music 网址 url 发送 复制</string>
+    <string name="share_spotify_title">以 Spotify 链接分享歌曲</string>
+    <string name="share_spotify_needs">请先在上方连接 Spotify</string>
+    <string name="share_spotify_info">适合使用 Spotify 的朋友：分享歌曲时，会通过你的 Spotify 连接查找并发送 Spotify 链接。如果没有确定的匹配、没有网络或响应太慢，则分享常用链接。</string>
+    <string name="share_spotify_looking">正在 Spotify 上查找…</string>
+    <string name="share_spotify_none">Spotify 上未找到，因此这是常用链接</string>
+    <string name="listen_on_spotify">在 Spotify 上收听</string>
     <string name="open_youtube_music_links_in_prism">在 Prism 中打开 YouTube Music 链接</string>
     <string name="open_by_default_supported_links_music">默认打开 支持的链接 music.youtube.com 默认应用 处理</string>
     <string name="manage_downloads">管理下载</string>

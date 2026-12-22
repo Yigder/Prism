@@ -1804,6 +1804,12 @@
     <string name="share_link">megosztás link</string>
     <string name="links_you_share">Az általad megosztott linkek</string>
     <string name="share_link_youtube_youtu_be_youtube">megosztás link youtube youtu.be youtube music url küldés másolás</string>
+    <string name="share_spotify_title">Dalok megosztása Spotify-linkként</string>
+    <string name="share_spotify_needs">Ehhez előbb csatlakoztasd fent a Spotifyt</string>
+    <string name="share_spotify_info">Spotifyt használó barátoknak: megosztáskor a dalt a Spotify-kapcsolatodon keresztül keressük meg, és a Spotify linkjét küldjük el. Ha nincs biztos találat, nincs internet vagy lassú a válasz, a szokásos linket kapod.</string>
+    <string name="share_spotify_looking">Keresés a Spotifyon…</string>
+    <string name="share_spotify_none">Nincs meg a Spotifyon, ezért ez a szokásos link</string>
+    <string name="listen_on_spotify">Meghallgatás a Spotifyon</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music-linkek megnyitása a Prismben</string>
     <string name="open_by_default_supported_links_music">megnyitás alapértelmezés szerint támogatott linkek music.youtube.com alapértelmezett alkalmazás kezelés</string>
     <string name="manage_downloads">Letöltések kezelése</string>

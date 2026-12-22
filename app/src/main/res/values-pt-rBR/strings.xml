@@ -1805,6 +1805,12 @@
     <string name="share_link">compartilhar link</string>
     <string name="links_you_share">Links que você compartilha</string>
     <string name="share_link_youtube_youtu_be_youtube">compartilhar link youtube youtu.be youtube music url enviar copiar</string>
+    <string name="share_spotify_title">Compartilhar músicas como links do Spotify</string>
+    <string name="share_spotify_needs">Conecte o Spotify acima para usar</string>
+    <string name="share_spotify_info">Para amigos que usam o Spotify: ao compartilhar uma música, ela é procurada com a sua conexão do Spotify e o link do Spotify é enviado. Sem uma correspondência certa, sem internet ou com resposta lenta, você recebe o link de sempre.</string>
+    <string name="share_spotify_looking">Procurando no Spotify…</string>
+    <string name="share_spotify_none">Não encontrada no Spotify, então este é o link de sempre</string>
+    <string name="listen_on_spotify">Ouvir no Spotify</string>
     <string name="open_youtube_music_links_in_prism">Abrir links do YouTube Music no Prism</string>
     <string name="open_by_default_supported_links_music">abrir por padrão links compatíveis music.youtube.com app padrão</string>
     <string name="manage_downloads">Gerenciar downloads</string>

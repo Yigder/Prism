@@ -294,7 +294,7 @@ fun FullPlayerView(
     // The lyric tools (B32, B33): sync the lyrics yourself, share them to LRCLIB, and the song's share card.
     val tools = desktop.ui.shared.LocalSharedParts.current.lyricTools
     val lyricTools = desktop.lyrics.ui.rememberLyricToolsState()
-    LyricToolsWindows(lyricTools, tools, song, state, positionNow, onTogglePlay, onSeek, settings.shareYoutubeLinks)
+    LyricToolsWindows(lyricTools, tools, song, state, positionNow, onTogglePlay, onSeek, settings.shareYoutubeLinks, settings.behavior.shareSpotifyLinks)
     // Song extras (milestone 4, B12): credits, details, versions, cover and the listener's own best part.
     val extras = desktop.data.extras.LocalSongExtras.current
     var extraOpen by remember { mutableStateOf<desktop.ui.extras.SongExtra?>(null) }
@@ -801,7 +801,7 @@ private fun Deck(
                 buttons, s.view.buttonsPill,
                 ButtonRowState(
                     lyricsOpen, queueOn, liked, onToggleLyrics, onQueue, onToggleLike, onAddToPlaylist,
-                    onShare = song?.let { sg -> onShare ?: { copyLink(sg, s.shareYoutubeLinks) } }, onRadio = onStartRadio,
+                    onShare = song?.let { sg -> onShare ?: { copyLink(sg, s.shareYoutubeLinks, s.behavior.shareSpotifyLinks) } }, onRadio = onStartRadio,
                     onSing = onSing, singOn = singOn,
                 ),
             )
@@ -837,9 +837,12 @@ private fun BoxScope.Center(s: AppSettings, state: PlayerState, at: Long, bestMs
 }
 
 /** The song's link on the clipboard (Share): music.youtube.com, or youtube.com with "Share youtube.com links". */
-private fun copyLink(song: Song, youtube: Boolean) {
+private fun copyLink(song: Song, youtube: Boolean, spotify: Boolean) {
     val link = if (youtube) "https://youtube.com/watch?v=${song.id}" else "https://music.youtube.com/watch?v=${song.id}"
-    runCatching { java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(link), null) }
+    fun put(text: String) {
+        runCatching { java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(text), null) }
+    }
+    desktop.spotify.spotifyShareFor(song, spotify)?.copyLink(song, link, ::put) {} ?: put(link)
 }
 
 /** The icon standing for a device called [name], by its words (the phone's rule; Windows gives no kind of its own). */
