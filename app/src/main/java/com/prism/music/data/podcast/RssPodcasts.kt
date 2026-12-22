@@ -6,6 +6,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.playback.unavailableHere
 import com.prism.music.tr
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -107,6 +108,8 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
         show(id)?.let { return@withContext refreshShow(it, keep = { false }, conditional = false) ?: it }
         if (_shows.value.size >= MAX_SHOWS) throw RssException(RssProblem.TOO_MANY_SHOWS)
         val feed = fetch(url, null, null, askedInsecure = address.trim().startsWith("http://", ignoreCase = true)) ?: throw RssException(RssProblem.NOT_A_FEED)
+        // Cancelled while the feed was being read (a list's import): nothing is added.
+        ensureActive()
         val now = System.currentTimeMillis()
         val show = RssShow(
             id = id, feedUrl = url.toString(), title = feed.parsed.title ?: url.host,

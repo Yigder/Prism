@@ -733,6 +733,8 @@ class AppContainer(val app: Application) {
             com.prism.music.data.podcast.RssGuard.feedClient(TestHooks.network),
         )
     }
+    /** A subscription list (OPML) being imported into [rssPodcasts]; it goes on when the Podcasts page is left. */
+    val opmlImport by lazy { com.prism.music.data.podcast.OpmlImport({ rssPodcasts }, scope) }
     val library = LibraryRepository(this)
     /** Liked songs mirrored into a real YouTube Music playlist, when the listener turns that on. */
     val likedPlaylist = com.prism.music.data.LikedPlaylist(this)

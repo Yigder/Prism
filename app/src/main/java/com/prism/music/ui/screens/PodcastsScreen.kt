@@ -8,6 +8,7 @@ import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.theme.PrismIcons
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -113,6 +114,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
     val resume by c.episodes.inProgress.collectAsState()
     val rssShows by remember { rssShowsFlow(c) }.collectAsState(null)
     var addingRss by remember { mutableStateOf(false) }
+    val opml = rememberOpmlActions()
     val onSong: (SongItem) -> Unit = { playEpisode(c, it.song, tr(R.string.podcasts)) }
     // Search right here: shows and episodes only, as you type (a moment after the last key).
     var query by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf("") }
@@ -202,7 +204,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
             }
         }
     }
-    if (addingRss) AddRssShowDialog(onDismiss = { addingRss = false }) { show ->
+    if (addingRss) AddRssShowDialog(opml, hasShows = !rssShows.isNullOrEmpty(), onDismiss = { addingRss = false }) { show ->
         addingRss = false
         nav.go(Routes.podcast(show.id))
     }
@@ -404,13 +406,14 @@ private fun RssShowsSection(shows: List<com.prism.music.data.podcast.RssShow>, o
 
 /** Paste a feed's address: the show is read and kept, or the dialog says why it can't be. */
 @Composable
-private fun AddRssShowDialog(onDismiss: () -> Unit, onAdded: (com.prism.music.data.podcast.RssShow) -> Unit) {
+private fun AddRssShowDialog(opml: OpmlActions, hasShows: Boolean, onDismiss: () -> Unit, onAdded: (com.prism.music.data.podcast.RssShow) -> Unit) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
     var address by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var problem by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf(false) }
+    val importing = c.opmlImport.progress.collectAsState().value?.finished == false
     val add = {
         if (address.isNotBlank() && !busy) {
             busy = true
@@ -436,7 +439,7 @@ private fun AddRssShowDialog(onDismiss: () -> Unit, onAdded: (com.prism.music.da
             }
         },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                 InfoText(info, tr(R.string.rss_add_info), Modifier.padding(bottom = 10.dp))
                 com.prism.music.ui.components.PrismTextField(
                     address, { address = it; problem = null },
@@ -451,6 +454,10 @@ private fun AddRssShowDialog(onDismiss: () -> Unit, onAdded: (com.prism.music.da
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { add() }),
                 )
                 if (busy) com.prism.music.ui.components.PrismProgressBar(null, Modifier.fillMaxWidth().padding(top = 10.dp))
+                OpmlChoices(
+                    canImport = !busy && !importing, canExport = !busy && hasShows,
+                    onImport = { onDismiss(); opml.import() }, onExport = { onDismiss(); opml.export() },
+                )
             }
         },
         confirmButton = { PrismTextButton(onClick = { add() }, enabled = address.isNotBlank() && !busy) { Text(tr(R.string.add)) } },
