@@ -37,6 +37,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.PlayerGesture
 import com.prism.music.data.prefs.PlayerPart
+import com.prism.music.data.prefs.shows
 import com.prism.music.data.prefs.TransportStyle
 import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
@@ -125,7 +126,7 @@ class WideCoverTest {
     private fun play() {
         val songs = (0..2).map(::song)
         runBlocking {
-            val lines = (0..24).joinToString("\n") { "[00:%02d.00]%s".format(it * 2, listOf("We lit the paper lanterns", "and let the river take them", "one by one into the dark", "I still see them glowing")[it % 4]) }
+            val lines = (0..24).joinToString("\n") { "[00:%02d.00]%s".format(java.util.Locale.US, it * 2, listOf("We lit the paper lanterns", "and let the river take them", "one by one into the dark", "I still see them glowing")[it % 4]) }
             songs.forEach { c.db.lyrics().put(LyricsEntity(it.id, LyricsSource.LRCLIB.name, true, lines, System.currentTimeMillis())) }
         }
         c.player.playQueue(songs, 1, QueueSource(QueueKind.LIBRARY, "Songs"))
@@ -280,6 +281,11 @@ class WideCoverTest {
         )
         println("S3 ${name ?: ""} ${width}x$height: cover ${art.w.toInt()}x${art.h.toInt()} dp; " + parts.drop(1).joinToString { (n, r) -> "$n ${r.left.value.toInt()},${r.top.value.toInt()} ${r.w.toInt()}x${r.h.toInt()}" })
         name?.let(::picture)
+        // The side pane's tabs: each on one line and inside the window.
+        if (bounds("sidePane") != null) listOf("LYRICS", "QUEUE", "STATS").forEach { p ->
+            val tab = bounds("paneTab/$p")!!
+            assertTrue("the $p tab inside the window on one line: $tab", tab.left.value >= -0.5f && tab.right.value <= width + 0.5f && tab.h < 60f && tab.w > 30f)
+        }
         for ((n, r) in parts) {
             assertTrue("$n inside the window: $r", r.left.value >= -0.5f && r.top.value >= -0.5f && r.right.value <= width + 0.5f && r.bottom.value <= height + 0.5f)
         }
@@ -307,6 +313,21 @@ class WideCoverTest {
         assertTrue(bounds("sidePane") == null)
         check(1280, 800, MIN_CLOSED, "s3-1280x800-pane-closed")
     }
+
+    /** Every part switched on: the volume bar is hidden unless asked for. */
+    private fun volume() {
+        c.settings.setPartShown(PlayerPart.VOLUME, true)
+        settled { it.shows(PlayerPart.VOLUME) }
+    }
+
+    @Config(qualifiers = "w1000dp-h600dp-land-xhdpi")
+    @Test fun size1000WithVolume() { volume(); measure(1000, 600, MIN_VOLUME_1000, "s3-1000x600-volume"); assertTrue(bounds("volumeBar") != null) }
+
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun size1280WithVolume() { volume(); measure(1280, 800, MIN_VOLUME_1280, "s3-1280x800-volume"); assertTrue(bounds("volumeBar") != null) }
+
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun size1280WithVolumeLargest() { volume(); largest(); long = true; measure(1280, 800, MIN_LARGE_1280 - 20f, null) }
 
     private fun largest() {
         RuntimeEnvironment.setFontScale(2f)
@@ -363,17 +384,19 @@ class WideCoverTest {
     @Test fun size1280Largest() { largest(); long = true; measure(1280, 800, MIN_LARGE_1280, "s3-1280x800-long-largest") }
 
     private companion object {
-        const val MIN_640 = 100f
-        const val MIN_915 = 100f
-        const val MIN_1000 = 100f
-        const val MIN_1280 = 100f
-        const val MIN_CLOSED = 100f
-        const val MIN_HALF = 100f
-        const val MIN_HALF_LARGE = 100f
-        const val MIN_LARGE_640 = 100f
-        const val MIN_LARGE_915 = 100f
-        const val MIN_LARGE_1000 = 100f
-        const val MIN_LARGE_1280 = 100f
+        const val MIN_640 = 154f
+        const val MIN_915 = 206f
+        const val MIN_1000 = 293f
+        const val MIN_1280 = 491f
+        const val MIN_VOLUME_1000 = 236f
+        const val MIN_VOLUME_1280 = 466f
+        const val MIN_CLOSED = 447f
+        const val MIN_HALF = 403f
+        const val MIN_HALF_LARGE = 403f
+        const val MIN_LARGE_640 = 128f
+        const val MIN_LARGE_915 = 183f
+        const val MIN_LARGE_1000 = 173f
+        const val MIN_LARGE_1280 = 373f
     }
 }
 

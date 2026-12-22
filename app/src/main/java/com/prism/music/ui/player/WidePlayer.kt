@@ -259,7 +259,11 @@ internal fun WidePlayerContent(
 
         // ---------------- Lyrics / Up next / Stats
         if (pane != null) Column(Modifier.weight(if (window.shortLandscape) 0.5f else 0.54f).fillMaxHeight().padding(start = 8.dp, end = 24.dp, top = 8.dp).testTag("sidePane")) {
-            PaneTabs(pane, tapPane, Modifier.padding(bottom = 6.dp))
+            // A phone on its side: the tabs stop growing where the three still fit this narrow pane on one line.
+            val tabs = if (window.shortLandscape && density.fontScale > 1.3f) androidx.compose.ui.unit.Density(density.density, 1.3f) else density
+            androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides tabs) {
+                PaneTabs(pane, tapPane, Modifier.padding(bottom = 6.dp))
+            }
             Crossfade(pane, Modifier.weight(1f).fillMaxWidth(), animationSpec = tween(220), label = "pane") { p ->
                 Box(Modifier.fillMaxSize().testTag("sidePane/$p")) { when (p) {
                     PlayerPane.LYRICS -> Column(Modifier.fillMaxSize()) {
@@ -392,7 +396,7 @@ internal fun PaneTabs(pane: PlayerPane?, onPane: (PlayerPane) -> Unit, modifier:
             ) {
                 Text(
                     p.label, color = Color.White.copy(alpha = if (on) 1f else 0.65f),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false,
                 )
             }
         }
