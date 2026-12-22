@@ -1075,7 +1075,9 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             }
         }
         // Settings → Player → Gestures (1.7.4): what a swipe, double tap or long press on the cover does. Read from the
-        // settings as each gesture happens (the gesture handlers live as long as the player).
+        // settings as each gesture happens (the gesture handlers live as long as the player), and the song too: a
+        // gesture after a skip is for the song showing then.
+        val songShowing by androidx.compose.runtime.rememberUpdatedState(song)
         fun runGesture(g: com.prism.music.data.prefs.PlayerGesture) {
             when (g) {
                 com.prism.music.data.prefs.PlayerGesture.NEXT -> pc.next()
@@ -1086,9 +1088,16 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     seekFlash = SeekFlash(ahead, if (seekFlash?.ahead == ahead) seekFlash!!.steps + 1 else 1, System.nanoTime(), 10)
                 }
                 com.prism.music.data.prefs.PlayerGesture.PLAY_PAUSE -> pc.togglePlay()
-                com.prism.music.data.prefs.PlayerGesture.LIKE -> c.library.toggleLike(song)
-                com.prism.music.data.prefs.PlayerGesture.QUEUE -> toggleQueue()
-                com.prism.music.data.prefs.PlayerGesture.LYRICS -> if (lyricsOpen) closeLyrics() else openLyrics()
+                com.prism.music.data.prefs.PlayerGesture.LIKE -> c.library.toggleLike(songShowing)
+                com.prism.music.data.prefs.PlayerGesture.QUEUE -> { toggleQueue(); if (wide) keepSide() }
+                com.prism.music.data.prefs.PlayerGesture.LYRICS ->
+                    // The two-pane player has the lyrics beside the cover: this is its Lyrics button (#891: it closes their
+                    // pane where that can be closed, else brings it back).
+                    if (wide) {
+                        if (paneClosable && !queueOpen && !statsOpen && (!sideClosed || lyricsOpen)) { lyricsOpen = false; sideClosed = true }
+                        else { queueOpen = false; statsOpen = false; sideClosed = false }
+                        keepSide()
+                    } else if (lyricsOpen) closeLyrics() else openLyrics()
                 // Full bleed only shows in layouts that read it (not Vinyl, Cassette or the wide player): elsewhere it'd flip a setting that shows nothing.
                 com.prism.music.data.prefs.PlayerGesture.FULL_BLEED -> if (fullBleedShowsIn(layout, wide)) c.settings.setFullBleedArtwork(!c.settings.current.fullBleedArtwork)
                 com.prism.music.data.prefs.PlayerGesture.IMMERSIVE -> c.settings.setImmersivePlayer(!c.settings.current.immersivePlayer)
@@ -1142,15 +1151,18 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             ?: com.prism.music.data.prefs.PlayerGesture.NONE
         val longPress = settings.gestures.coverLongPress
         val tapForDeck = deckOnTap
-        fun tapsAndHolds(panelOpen: Boolean, tapShowsDeck: Boolean, onCover: Boolean = false) = Modifier.coverTapsAndHolds(
+        fun tapsAndHolds(
+            panelOpen: Boolean, tapShowsDeck: Boolean, onCover: Boolean = false,
+            onDeck: () -> Unit = { coverDeck = !coverDeck }, holds: Boolean = true,
+        ) = Modifier.coverTapsAndHolds(
             panelOpen = panelOpen,
             tapShowsDeck = tapShowsDeck,
             // The single-tap choice is for the cover only; the controls deck (Gestures work: anywhere) and the space under the lyrics don't run it.
             coverTap = if (onCover) coverTap else com.prism.music.data.prefs.PlayerGesture.NONE,
             doubleTap = doubleTap,
-            longPress = longPress,
+            longPress = if (holds) longPress else com.prism.music.data.prefs.PlayerGesture.NONE,
             seekStep = seekStep,
-            onToggleDeck = { coverDeck = !coverDeck },
+            onToggleDeck = onDeck,
             onTapGesture = { g -> haptics.click(); runGesture(g) },
             onSeekSide = { ahead ->
                 haptics.gestureEnd()
@@ -1178,6 +1190,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (wide) WidePlayerContent(
             song, isPlaying, buffering, position, hasNext, hasPrevious, videoMode, videoAvailable, lyricsState, covered,
             canvas, canvasSaved, artRequest, volume,
+            // 1.9.2 S3 (#479): the cover takes the upright player's gestures. The panes are beside it, so none counts
+            // as open over it. The music video has no single-tap choice and no long press, as upright; a tap there
+            // shows its buttons when they wait for one.
+            coverActions = CoverActions(swipe, { seekFlash }) { video, onButtons ->
+                sideSwipe(panelOpen = false)
+                    .then(sleeveDrag(lyrics = false, queue = false, stats = false))
+                    .then(tapsAndHolds(false, onButtons != null, onCover = !video, onDeck = onButtons ?: {}, holds = !video))
+            },
             pane = when { queueOpen -> PlayerPane.QUEUE; statsOpen -> PlayerPane.STATS; sideShut -> null; else -> PlayerPane.LYRICS },
             onPane = { p ->
                 // The lyrics are the wide player's resting pane; the flags only say when another one is picked.

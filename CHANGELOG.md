@@ -10,6 +10,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
 - **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
+- **A better player in landscape:** a larger cover with room for the title, and your own cover gestures (tap, double tap, long press and swipes) work on it (#366, #479).
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
 - **Radios that listen back:** skip two songs by one artist right away and that artist's songs move back in radios and Autoplay, further with each skip, and hearing one through brings them back. Like a song, and some of the next ones are close to it. Only songs Prism picked move, and it's forgotten when the session ends. "Adapt as I listen" under Playback turns it off.

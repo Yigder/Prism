@@ -86,6 +86,17 @@ import kotlin.math.roundToInt
 enum class PlayerPane(val label: String) { LYRICS(tr(R.string.lyrics)), QUEUE(tr(R.string.up_next)), STATS(tr(R.string.stats)) }
 
 /**
+ * 1.9.2 S3: the upright player's gestures for the two-pane player's cover, made where the upright ones are
+ * ([NowPlayingScreen]): the rules are not written twice. [swipe] is how far the cover follows a sideways swipe,
+ * [gestures] the drags, taps and holds (video: the music video; onButtons: a tap there shows or hides its buttons).
+ */
+internal class CoverActions(
+    val swipe: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>,
+    val seekFlash: () -> SeekFlash?,
+    val gestures: (video: Boolean, onButtons: (() -> Unit)?) -> Modifier,
+)
+
+/**
  * The player on a wide window (a tablet, an unfolded foldable, a phone on its side): the cover and controls on one
  * side and lyrics, the queue or stream stats on the other, both always in view, so nothing collapses into a header.
  * A foldable half-open like a laptop (tabletop) gets the cover above the fold and the controls below it.
@@ -120,6 +131,7 @@ internal fun WidePlayerContent(
     onButton: (com.prism.music.data.prefs.PlayerButton) -> Unit = {},
     /** The video's Full screen button. */
     onFullscreen: (() -> Unit)? = null,
+    coverActions: CoverActions? = null,
     paneClosable: Boolean = false,
     onPaneRest: () -> Unit = { onPane(PlayerPane.LYRICS) },
     onPaneClose: () -> Unit = {},
@@ -142,17 +154,26 @@ internal fun WidePlayerContent(
                         if (pane == PlayerPane.STATS) onPaneRest() else onPane(PlayerPane.STATS)
                     }
                 }
-                Spacer(Modifier.height(if (short) 2.dp else 8.dp))
+                Spacer(Modifier.height(2.dp))
             }
             TransportRow(
                 isPlaying, buffering, previousEnabled = hasPrevious || pastStart, nextEnabled = hasNext, compact = short, episode = song.isEpisode,
                 skips = settings.shows(PlayerPart.PREV_NEXT),
             )
             if (!short) {
-                Spacer(Modifier.height(10.dp))
-                if (settings.shows(com.prism.music.data.prefs.PlayerPart.VOLUME)) VolumeRow(volume)
+                // The volume shares its line with where the sound goes and the sleep timer, so the cover gets the room.
+                Spacer(Modifier.height(4.dp))
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val outputMax = maxWidth * 0.38f
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        val bar = settings.shows(PlayerPart.VOLUME)
+                        if (bar) Box(Modifier.weight(1f)) { VolumeRow(volume) }
+                        if (settings.showOutputDevice) Box(Modifier.padding(start = if (bar) 12.dp else 0.dp).widthIn(max = outputMax)) { OutputCaption() }
+                        SleepBadge(Modifier.padding(start = 8.dp))
+                    }
+                }
             }
-            Spacer(Modifier.height(if (short) 2.dp else 6.dp))
+            Spacer(Modifier.height(if (short) 2.dp else 4.dp))
             if (settings.shows(PlayerPart.BUTTONS)) PlayerActionRow(
                 lyricsOpen = pane == PlayerPane.LYRICS, queueOpen = pane == PlayerPane.QUEUE, videoMode, videoAvailable,
                 onToggleLyrics = { tapPane(PlayerPane.LYRICS) },
@@ -161,13 +182,6 @@ internal fun WidePlayerContent(
                 episode = song.isEpisode,
                 onButton = onButton,
             )
-            if (!short && settings.showOutputDevice) {
-                Spacer(Modifier.height(10.dp))
-                androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutputCaption()
-                    SleepBadge(Modifier.padding(start = 8.dp))
-                }
-            } else if (!short) SleepBadge()
         }
     }
 
@@ -179,7 +193,7 @@ internal fun WidePlayerContent(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(foldTop).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
-                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                 }
             }
             Spacer(Modifier.height(foldBottom - foldTop))
@@ -198,41 +212,58 @@ internal fun WidePlayerContent(
     if (pane == null) PaneTabs(null, tapPane, Modifier.align(Alignment.End).padding(top = 8.dp, end = 24.dp))
     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         // ---------------- The cover and the controls
-        val side = if (pane == null) Modifier.widthIn(max = 640.dp).fillMaxWidth() else Modifier.weight(if (window.shortLandscape) 0.5f else 0.46f)
-        BoxWithConstraints(side.fillMaxHeight().padding(horizontal = 24.dp)) {
+        // A small phone on its side: a little more for this side, so the title has room beside the cover.
+        val narrow = window.shortLandscape && window.widthDp < 720
+        val side = if (pane == null) Modifier.widthIn(max = 640.dp).fillMaxWidth() else Modifier.weight(if (narrow) 0.54f else if (window.shortLandscape) 0.5f else 0.46f)
+        BoxWithConstraints(side.fillMaxHeight().padding(horizontal = if (narrow) 16.dp else 24.dp)) {
             val short = maxHeight < 520.dp
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().height(if (short) 18.dp else 28.dp).then(dismissGesture)) {
+                Box(Modifier.fillMaxWidth().height(if (short) 14.dp else 16.dp).then(dismissGesture)) {
                     if (com.prism.music.ui.theme.LocalAppSettings.current.player.handle) Box(
                         Modifier.align(Alignment.Center).size(38.dp, 5.dp).clip(RoundedCornerShape(3.dp))
                             .background(Color.White.copy(alpha = 0.6f)),
                     )
                 }
                 if (short) {
-                    // A phone on its side: a small cover beside the title, so the controls still fit underneath.
-                    Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), contentAlignment = Alignment.Center) {
-                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                    // A phone on its side: a cover as tall as the room over the controls, beside the title. The title keeps
+                    // at least 120 dp; with less than that beside the heart and ⋯, they go on their own line under it.
+                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                        val side = minOf(maxHeight, maxWidth - 12.dp - 120.dp)
+                        val rest = maxWidth - 12.dp - side
+                        // Very large text: two lines and the buttons under them still fit this low a row.
+                        val scale = minOf(density.fontScale, ((maxHeight - 46.dp) / 52.dp).coerceAtLeast(1f))
+                        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = side, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
+                            Spacer(Modifier.width(12.dp))
+                            Box(Modifier.weight(1f)) {
+                                val stacked = rest < 220.dp
+                                val held = if (stacked && scale < density.fontScale) androidx.compose.ui.unit.Density(density.density, scale) else density
+                                androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides held) {
+                                    PlayerCredits(song, onMore, onCollapse, stacked = stacked)
+                                }
+                            }
                         }
-                        Spacer(Modifier.width(16.dp))
-                        Box(Modifier.weight(1f)) { PlayerCredits(song, onMore, onCollapse) }
                     }
                 } else {
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                     }
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(8.dp))
                     PlayerCredits(song, onMore, onCollapse)
                 }
-                Spacer(Modifier.height(if (short) 4.dp else 10.dp))
+                Spacer(Modifier.height(4.dp))
                 deck(short)
-                Spacer(Modifier.height(if (short) 4.dp else 12.dp))
+                Spacer(Modifier.height(if (short) 4.dp else 6.dp))
             }
         }
 
         // ---------------- Lyrics / Up next / Stats
         if (pane != null) Column(Modifier.weight(if (window.shortLandscape) 0.5f else 0.54f).fillMaxHeight().padding(start = 8.dp, end = 24.dp, top = 8.dp).testTag("sidePane")) {
-            PaneTabs(pane, tapPane, Modifier.padding(bottom = 6.dp))
+            // A phone on its side: the tabs stop growing where the three still fit this narrow pane on one line.
+            val tabs = if (window.shortLandscape && density.fontScale > 1.3f) androidx.compose.ui.unit.Density(density.density, 1.3f) else density
+            androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides tabs) {
+                PaneTabs(pane, tapPane, Modifier.padding(bottom = 6.dp))
+            }
             Crossfade(pane, Modifier.weight(1f).fillMaxWidth(), animationSpec = tween(220), label = "pane") { p ->
                 Box(Modifier.fillMaxSize().testTag("sidePane/$p")) { when (p) {
                     PlayerPane.LYRICS -> Column(Modifier.fillMaxSize()) {
@@ -250,7 +281,10 @@ internal fun WidePlayerContent(
     }
 }
 
-/** The cover (or the canvas, or the music video) at up to [maxSide], with the cover's own gestures: double-tap a half to seek, swipe to skip. */
+/**
+ * The cover (or the canvas, or the music video) at up to [maxSide], with the listener's cover gestures ([actions]).
+ * Without them (the live view): double-tap a half to seek, swipe to skip.
+ */
 @Composable
 internal fun WideCover(
     song: Song,
@@ -265,6 +299,7 @@ internal fun WideCover(
     onOpenLyrics: () -> Unit = {},
     /** The video's own buttons (1.9.2 S1): none without it, or over the other device's live view (it has no video). */
     onFullscreen: (() -> Unit)? = null,
+    actions: CoverActions? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -285,9 +320,7 @@ internal fun WideCover(
     var tapped by remember { mutableStateOf(false) }
     LaunchedEffect(tapped) { if (tapped) { delay(5000); tapped = false } }
     val sized = if (maxSide != Dp.Unspecified) Modifier.size(maxSide) else Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true)
-    Box(
-        sized
-            .offset { IntOffset(swipe.value.roundToInt(), 0) }
+    val own = if (actions != null) Modifier else Modifier
             .pointerInput(seekStep, hides) {
                 if (seekStep <= 0 && !hides) return@pointerInput
                 val seek: (Offset) -> Unit = seek@{ at ->
@@ -317,7 +350,13 @@ internal fun WideCover(
                     total += d
                     scope.launch { swipe.snapTo(total * 0.35f) }
                 }
-            },
+            }
+    val followed = actions?.swipe ?: swipe
+    Box(
+        sized
+            .offset { IntOffset(followed.value.roundToInt(), 0) }
+            .testTag("wideCover")
+            .then(actions?.gestures?.invoke(videoMode, if (hides) ({ tapped = !tapped }) else null) ?: own),
         contentAlignment = Alignment.Center,
     ) {
         if (videoMode) {
@@ -337,7 +376,7 @@ internal fun WideCover(
                 canvas?.let { clip -> CanvasPlayer(clip, canvasSaved, isPlaying, Modifier.fillMaxSize(), onCoverChanged = { canvasCover = it }, hold = covered) }
             }
         }
-        seekFlash?.let { f -> SeekLabel(f, Modifier.align(if (f.ahead) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 18.dp)) }
+        (if (actions != null) actions.seekFlash() else seekFlash)?.let { f -> SeekLabel(f, Modifier.align(if (f.ahead) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 18.dp)) }
     }
 }
 
@@ -357,7 +396,7 @@ internal fun PaneTabs(pane: PlayerPane?, onPane: (PlayerPane) -> Unit, modifier:
             ) {
                 Text(
                     p.label, color = Color.White.copy(alpha = if (on) 1f else 0.65f),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false,
                 )
             }
         }
@@ -366,7 +405,7 @@ internal fun PaneTabs(pane: PlayerPane?, onPane: (PlayerPane) -> Unit, modifier:
 
 /** Title and artist (each opens its page), like (unless the buttons row has it), and the song's menu. */
 @Composable
-internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Unit) {
+internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Unit, stacked: Boolean = false) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val liked by c.library.likedIds.collectAsState()
@@ -377,8 +416,8 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
     // Scroll long titles only while playing (C25: a paused player draws nothing).
     val playing by c.player.isPlaying.collectAsState()
     val scrolls = playerTitleScrolls(open = true, covered = false, setting = settings.player.titleScroll, playing = playing)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+    val words: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier.testTag("playerWords")) {
             // #328: the title, artists and album of the version picked to play in its place, if any.
             @Suppress("NAME_SHADOWING") val song = com.prism.music.data.SongVersions.shownOf(song)
             if (settings.shows(PlayerPart.TITLE)) PlayerMarquee(
@@ -407,12 +446,22 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
                 }
             }
         }
-        Spacer(Modifier.width(10.dp))
+    }
+    val glyphs: @Composable () -> Unit = {
         val isLiked = song.id in liked
         if (heart) {
             CircleGlyph(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked) { c.library.toggleLike(song) }
             Spacer(Modifier.width(8.dp))
         }
         if (settings.showsMenuButton(wide = true)) CircleGlyph(PrismIcons.More, tr(R.string.song_options), onClick = onMore)
+    }
+    if (stacked) Column(Modifier.fillMaxWidth()) {
+        words(Modifier.fillMaxWidth())
+        Spacer(Modifier.height(6.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) { glyphs() }
+    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        words(Modifier.weight(1f))
+        Spacer(Modifier.width(10.dp))
+        glyphs()
     }
 }
