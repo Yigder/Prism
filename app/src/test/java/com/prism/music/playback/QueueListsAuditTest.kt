@@ -93,7 +93,7 @@ class QueueListsAuditTest {
             val r = Random(seed)
             // The same songs again and again (copies), some marked as queued, some items with no song in them.
             fun item(): MediaItem = when (r.nextInt(12)) {
-                0 -> MediaItem.Builder().setMediaId("s${r.nextInt(15)}").build()
+                0 -> MediaItem.Builder().setMediaId("s${r.nextInt(15)}").setUri("file:///none").build()
                 in 1..3 -> song(r.nextInt(15)).toMediaItem().withQueuedMark(true)
                 else -> song(r.nextInt(15)).toMediaItem()
             }

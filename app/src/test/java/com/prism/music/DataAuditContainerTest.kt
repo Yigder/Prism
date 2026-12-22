@@ -1,5 +1,7 @@
 package com.prism.music
 
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import com.prism.music.data.RewindCalendar
 import com.prism.music.data.db.PlayEventEntity
 import com.prism.music.data.db.toEntity
@@ -14,7 +16,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNetworkCapabilities
 
 /** 1.9.1 review of the data layer: what needs the app's container, with YouTube Music answered by the test. */
 @RunWith(RobolectricTestRunner::class)
@@ -66,6 +70,11 @@ class DataAuditContainerTest {
         // The listing keeps giving the row after the delete, as one begun before it does.
         val yt = FakeYouTube { endpoint, _ -> 200 to if (endpoint == "browse") row else "{}" }
         answerWith(yt.ytm)
+        val cm = RuntimeEnvironment.getApplication().getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+        assertTrue("the test's phone is online", c.network.isOnline())
         c.settings.saveAccount("SAPISID=abc; __Secure-3PAPISID=abc", "visitor", "")
         val until = System.currentTimeMillis() + 10_000
         while (!c.settings.current.isLoggedIn && System.currentTimeMillis() < until) Thread.sleep(10)

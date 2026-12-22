@@ -90,7 +90,7 @@ class WidgetStateTest {
 
     @Test fun aCoverThatFailedToLoadIsTriedAgain() {
         val cover = File(context.cacheDir, "widget_cover_test.png").apply { delete() }
-        last(Song("vid_widgetcover", "Made-up Cover", thumbnail = "file://${cover.absolutePath}"))
+        last(Song("vid_widgetcover", "Made-up Cover", thumbnail = "file:///${cover.absolutePath.substringAfter(':').replace('\\', '/').trimStart('/')}"))
         shadowOf(AppWidgetManager.getInstance(context)).createWidget(PrismWidget::class.java, R.layout.widget_prism)
         fun draw() {
             Widgets.refresh(context)

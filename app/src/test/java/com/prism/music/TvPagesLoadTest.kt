@@ -15,6 +15,7 @@ import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.input.key.Key
 import com.prism.music.data.SyncState
@@ -163,7 +164,7 @@ class TvPagesLoadTest {
             }
         }
         compose.waitUntil(5_000) { shown("$TAG_SEARCH/recent/0") }
-        compose.onNode(hasTestTag("$TAG_SEARCH/recent/0")).performClick()
+        compose.onNode(hasTestTag("$TAG_SEARCH/recent/0")).requestFocus().performKeyInput { pressKey(Key.DirectionCenter) }
         compose.waitUntil(10_000) { compose.mainClock.advanceTimeBy(500); says(why) }
     }
 

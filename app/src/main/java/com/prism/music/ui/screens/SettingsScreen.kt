@@ -527,20 +527,25 @@ internal fun forgetGoogleCookies(keepOthers: Boolean) {
     runCatching {
         val cm = CookieManager.getInstance()
         if (!keepOthers) return cm.removeAllCookies(null)
-        fun names(host: String) = cm.getCookie(host).orEmpty().split(';').map { it.substringBefore('=').trim() }.filter { it.isNotEmpty() }.distinct()
-        for (host in GOOGLE_COOKIE_HOSTS) {
-            val site = if (host.endsWith("youtube.com")) ".youtube.com" else ".google.com"
-            for (name in names(host)) {
-                // Secure and no Domain for the __Host- ones; Expires beside Max-Age for stores that read only that.
-                val gone = "$name=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure"
-                cm.setCookie(host, gone)
-                cm.setCookie(host, "$gone; Domain=$site")
-            }
-        }
+        val gone = forgetByName({ cm.getCookie(it) }, { host, cookie -> cm.setCookie(host, cookie) })
         cm.flush()
-        val left = GOOGLE_COOKIE_HOSTS.flatMap(::names).any { it.endsWith("SID") || it.endsWith("APISID") }
-        if (left) cm.removeAllCookies(null)
+        if (!gone) cm.removeAllCookies(null)
     }
+}
+
+/** Google's and YouTube's cookies set again as expired, through [read] and [set]; false when a sign-in one is still there. */
+internal fun forgetByName(read: (String) -> String?, set: (String, String) -> Unit): Boolean {
+    fun names(host: String) = read(host).orEmpty().split(';').map { it.substringBefore('=').trim() }.filter { it.isNotEmpty() }.distinct()
+    for (host in GOOGLE_COOKIE_HOSTS) {
+        val site = if (host.endsWith("youtube.com")) ".youtube.com" else ".google.com"
+        for (name in names(host)) {
+            // Secure and no Domain for the __Host- ones; Expires beside Max-Age for stores that read only that.
+            val gone = "$name=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure"
+            set(host, gone)
+            set(host, "$gone; Domain=$site")
+        }
+    }
+    return GOOGLE_COOKIE_HOSTS.flatMap(::names).none { it.endsWith("SID") || it.endsWith("APISID") }
 }
 
 /** Whether "Keep a copy" got everything: signing out after anything less would lose what was asked for. */

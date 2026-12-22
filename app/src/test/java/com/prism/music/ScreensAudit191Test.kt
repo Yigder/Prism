@@ -1,6 +1,5 @@
 package com.prism.music
 
-import android.webkit.CookieManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -41,7 +40,7 @@ import com.prism.music.ui.screens.SearchScreen
 import com.prism.music.ui.screens.StoryAudio
 import com.prism.music.ui.screens.TimelineChart
 import com.prism.music.ui.screens.daysCovered
-import com.prism.music.ui.screens.forgetGoogleCookies
+import com.prism.music.ui.screens.forgetByName
 import com.prism.music.ui.screens.keptAll
 import com.prism.music.ui.screens.loadReplayStory
 import com.prism.music.ui.screens.speedText
@@ -96,15 +95,23 @@ class ScreensAudit191Test {
 
     // B2: signing out of YouTube left the listener signed out of Spotify too.
     @Test fun signingOutOfYouTubeKeepsTheSpotifySignIn() {
-        val jar = CookieManager.getInstance()
-        jar.removeAllCookies(null) // another class's: one that stays has them all cleared
-        jar.setCookie("https://music.youtube.com", "SID=made-up")
-        jar.setCookie("https://accounts.google.com", "SAPISID=made-up")
-        jar.setCookie("https://open.spotify.com", "sp_dc=made-up")
-        forgetGoogleCookies(keepOthers = true)
-        assertFalse("SID=" in jar.getCookie("https://music.youtube.com").orEmpty())
-        assertFalse("SAPISID=" in jar.getCookie("https://accounts.google.com").orEmpty())
-        assertTrue("sp_dc=" in jar.getCookie("https://open.spotify.com").orEmpty())
+        // Java's own store: Robolectric's never drops a cookie that is set again as expired.
+        val jar = java.net.CookieManager(null, java.net.CookiePolicy.ACCEPT_ALL)
+        fun set(host: String, cookie: String) = jar.put(java.net.URI(host), mapOf("Set-Cookie" to listOf(cookie)))
+        fun read(host: String) = jar.get(java.net.URI("$host/"), emptyMap())["Cookie"].orEmpty().joinToString("; ")
+        set("https://music.youtube.com", "SID=made-up; Domain=.youtube.com; Path=/")
+        set("https://music.youtube.com", "__Host-GAPS=made-up; Path=/; Secure")
+        set("https://accounts.google.com", "SAPISID=made-up; Path=/")
+        set("https://open.spotify.com", "sp_dc=made-up; Path=/")
+        assertTrue("SID=" in read("https://music.youtube.com") && "SAPISID=" in read("https://accounts.google.com"))
+        var tries = 0
+        assertTrue(forgetByName(::read, ::set))
+        assertEquals("", read("https://music.youtube.com"))
+        assertEquals("", read("https://accounts.google.com"))
+        assertTrue("sp_dc=" in read("https://open.spotify.com"))
+        // A store that keeps them says so, and everything goes after all.
+        assertFalse(forgetByName({ "SID=made-up" }) { _, _ -> tries++ })
+        assertTrue(tries > 0)
     }
 
     // B3: the story's music took no audio focus and went on off the screen.
@@ -187,6 +194,8 @@ class ScreensAudit191Test {
             }
         }
         compose.onNode(hasSetTextAction()).performTextInput("made up song")
+        compose.waitForIdle()
+        compose.onNodeWithText(tr(R.string.search_for, "made up song")).performClick()
         val again = tr(R.string.try_again)
         compose.waitUntil(20_000) { compose.onAllNodesWithText(again).fetchSemanticsNodes().isNotEmpty() }
         fun searches() = synchronized(asked) { asked.count { "/search?" in it } }

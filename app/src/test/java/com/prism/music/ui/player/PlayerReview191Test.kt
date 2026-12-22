@@ -48,6 +48,10 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
+import androidx.compose.runtime.remember
+import androidx.navigation.compose.rememberNavController
+import com.prism.music.ui.LocalNavigator
+import com.prism.music.ui.Navigator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -149,7 +153,11 @@ class PlayerReview191Test {
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
                 val layout = WindowLayout(360, 640, landscape = false, tabletop = true, hinge = Rect(0f, 640f, 720f, 660f))
-                CompositionLocalProvider(LocalContainer provides c, LocalWindowLayout provides layout) {
+                val nav = rememberNavController()
+                CompositionLocalProvider(
+                    LocalContainer provides c, LocalWindowLayout provides layout,
+                    LocalNavigator provides remember(nav) { Navigator(nav, {}) },
+                ) {
                     WidePlayerContent(
                         song, isPlaying = false, buffering = false, position = mutableStateOf(0L), hasNext = false, hasPrevious = false,
                         videoMode = false, videoAvailable = false, lyricsState = state, covered = false, canvas = null, canvasSaved = false,
