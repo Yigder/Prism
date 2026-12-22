@@ -50,10 +50,7 @@ class FileSongSwapI413Test {
     }
 
     private fun files(vararg of: Pair<Song, Uri>) {
-        val tracks = of.map { (s, uri) -> LocalLossless.Track(uri, s.title, "Artist", 0, "audio/flac", 1_000) }
-        fun set(name: String, value: Any) = LocalLossless::class.java.getDeclaredField(name).apply { isAccessible = true }.set(c.localLossless, value)
-        set("tracks", tracks)
-        set("byTitle", tracks.groupBy { LocalLossless.norm(it.title) })
+        c.localLossless.use(of.map { (s, uri) -> LocalLossless.Track(uri, s.title, "Artist", 0, "audio/flac", 1_000) })
     }
 
     @Before fun setUp() {
