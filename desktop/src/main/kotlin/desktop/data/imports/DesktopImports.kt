@@ -140,10 +140,11 @@ class DesktopImports(
         var entries = 0
         val novelty = importer.novelty(source)
         val count: (ParsedPlay) -> Unit = { p ->
-            plays++; keys += ImportKeys.songKey(p.title, p.artist)
+            val key = ImportKeys.songKey(p.title, p.artist)
+            plays++; keys += key
             if (p.timestamp < first) first = p.timestamp
             if (p.timestamp > last) last = p.timestamp
-            novelty.add(p)
+            novelty.add(p, key)
         }
         // Both histories in one download: the extended one alone (the account data's repeats it).
         val extended = source == ImportSource.SPOTIFY && files.any { hasExtended(it) }
