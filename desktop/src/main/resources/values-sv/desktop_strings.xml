@@ -246,7 +246,6 @@
     <string name="d_related">Relaterat</string>
     <string name="d_loading">Läser in…</string>
     <string name="d_loading_named">Läser in %1$s…</string>
-    <string name="d_replay_subtitle">Lyssningsstatistik från alla dina enheter</string>
     <string name="d_home_shortcuts_hint">Blanksteg spela/pausa · Ctrl → nästa · Ctrl L låttext</string>
     <string name="d_home_loading">Läser in Hem…</string>
     <string name="d_home_error">Det gick inte att läsa in Hem</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: på spotify.com, Konto → Integritet → Ladda ner din data. Kontodata kommer om några dagar (ett års lyssningar), utökad streaminghistorik kommer inom 30 dagar (varje lyssning sedan du gick med). Välj zip-filen du fick, eller filerna i den.\n\nYouTube Music: på takeout.google.com, välj YouTube och YouTube Music, bara historiken, som JSON. Välj zip-filen eller watch-history.json.\n\nIngenting skickas någonstans. För att hitta varje låt söker Prism efter den, som dess sökning gör.</string>
     <string name="d_imp_spotify_detail">Dess datanedladdning: dina lyssningar</string>
     <string name="d_imp_brought">Hämtade %1$s lyssningar av %2$s låtar. Prism matchar dem nu.</string>
-    <string name="d_imp_library_on_phone">Dess gillade låtar, spellistor, album och artister hämtas inte på datorn än. Hämta den här nedladdningen på telefonen för dem.</string>
     <string name="d_imp_remove_text">Dess lyssningar försvinner från Replay, Rewind och dina mixar.</string>
     <string name="d_imp_matching_now">Matchar nu: %1$s av %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">Dagar</string>
     <string name="d_tag_delete_confirm">Ta bort taggen ”%1$s” från alla låtar?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Det går inte att öppna lokala musikfiler ännu.</string>
     <string name="d_link_opening">Öppnar länken…</string>
-    <string name="d_link_invalid">Det gick inte att öppna länken.</string>
     <string name="d_blend_subtitle">En spellista av två smaker. Låt en vän skanna din QR-kod på sin telefon, eller klistra in vännens kod här.</string>
     <string name="d_blend_copy_code">Kopiera min kod</string>
     <string name="d_blend_paste_hint">Klistra in en PRISMBLEND1:-kod</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">Skanna QR-koden här med telefonens kamera: Prism hämtar dina spellistor, Looks och Replay, och på samma wifi håller de sig i synk. Finns under %1$s.</string>
     <string name="d_sync_too_long">Det tog för lång tid. Kontrollera att telefonen är på samma wifi med Prism öppet.</string>
     <string name="d_sync_not_pairing">%1$s parkopplar inte för synk just nu. Öppna %2$s där och försök igen.</string>
-    <string name="d_sync_sign_in_first">%1$s är inte inloggad. Skanna dess QR-kod i stället: det loggar in och parkopplar den.</string>
     <string name="d_sync_scan_signed_out_2">Utloggad här: skanna QR-koden med telefonens kamera. Det parkopplar den här datorn för synk och loggar in den om din telefon är inloggad.</string>
     <string name="d_sync_waiting">Väntar på telefonen. Om den inte synkar snart, skanna QR-koden igen.</string>
     <string name="d_sync_mark_failed">Inloggad på %1$s, men synkparkopplingen kunde inte sparas. Skanna dess QR-kod igen.</string>

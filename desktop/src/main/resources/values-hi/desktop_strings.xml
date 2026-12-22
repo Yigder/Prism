@@ -246,7 +246,6 @@
     <string name="d_related">मिलते-जुलते</string>
     <string name="d_loading">लोड हो रहा है…</string>
     <string name="d_loading_named">%1$s लोड हो रहा है…</string>
-    <string name="d_replay_subtitle">आपके सभी डिवाइस पर सुनने के आंकड़े</string>
     <string name="d_home_shortcuts_hint">Space चलाएं/रोकें · Ctrl → अगला · Ctrl L बोल</string>
     <string name="d_home_loading">होम लोड हो रहा है…</string>
     <string name="d_home_error">होम लोड नहीं हो सका</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: spotify.com पर Account → Privacy → अपना डेटा डाउनलोड करें। अकाउंट डेटा कुछ दिनों में आता है (एक साल के प्ले); Extended streaming history 30 दिन तक में आती है (जुड़ने के बाद से हर प्ले)। आई हुई zip या उसके अंदर की फ़ाइलें चुनें।\n\nYouTube Music: takeout.google.com पर YouTube और YouTube Music चुनें, सिर्फ़ इतिहास, JSON में। zip या watch-history.json चुनें।\n\nकुछ भी कहीं नहीं भेजा जाता। हर गाना ढूँढने के लिए Prism उसे वैसे ही खोजता है जैसे उसकी सर्च करती है।</string>
     <string name="d_imp_spotify_detail">इसका डेटा डाउनलोड: आपके प्ले</string>
     <string name="d_imp_brought">%2$s गानों के %1$s प्ले लाए गए। Prism अब उन्हें मिला रहा है।</string>
-    <string name="d_imp_library_on_phone">इसके पसंदीदा गाने, प्लेलिस्ट, एल्बम और कलाकार अभी कंप्यूटर पर नहीं लाए जाते। उनके लिए यह डाउनलोड अपने फ़ोन पर लाएँ।</string>
     <string name="d_imp_remove_text">इसके प्ले Replay, Rewind और आपके मिक्स से हट जाते हैं।</string>
     <string name="d_imp_matching_now">अभी मिलान हो रहा है: %2$s में से %1$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">दिन</string>
     <string name="d_tag_delete_confirm">क्या हर गाने से \"%1$s\" टैग हटाएँ?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">लोकल म्यूज़िक फ़ाइलें अभी नहीं खोली जा सकतीं।</string>
     <string name="d_link_opening">लिंक खुल रहा है…</string>
-    <string name="d_link_invalid">वह लिंक नहीं खुल सका।</string>
     <string name="d_blend_subtitle">दो पसंद की एक प्लेलिस्ट। किसी दोस्त से अपने फ़ोन पर आपका QR कोड स्कैन करवाएं, या उनका कोड यहाँ पेस्ट करें।</string>
     <string name="d_blend_copy_code">मेरा कोड कॉपी करें</string>
     <string name="d_blend_paste_hint">PRISMBLEND1: कोड पेस्ट करें</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">यहाँ QR कोड फ़ोन के कैमरे से स्कैन करें: Prism आपकी प्लेलिस्ट, Looks और Replay ले आता है, और एक ही वाई-फ़ाई पर वे सिंक रहते हैं। यह %1$s में है।</string>
     <string name="d_sync_too_long">बहुत देर लगी। देखें कि फ़ोन उसी वाई-फ़ाई पर है और Prism खुला है।</string>
     <string name="d_sync_not_pairing">%1$s अभी सिंक के लिए नहीं जोड़ रहा। उस पर %2$s खोलें, फिर दोबारा कोशिश करें।</string>
-    <string name="d_sync_sign_in_first">%1$s में साइन इन नहीं है। इसके बजाय उसका QR कोड स्कैन करें: इससे वह साइन इन होकर जुड़ जाता है।</string>
     <string name="d_sync_scan_signed_out_2">यहाँ साइन आउट है: फ़ोन के कैमरे से QR कोड स्कैन करें। इससे यह कंप्यूटर सिंक के लिए पेयर होता है, और आपका फ़ोन साइन इन हो तो यह भी साइन इन हो जाता है।</string>
     <string name="d_sync_waiting">फ़ोन का इंतज़ार है। अगर जल्दी सिंक न हो, तो QR कोड फिर से स्कैन करें।</string>
     <string name="d_sync_mark_failed">%1$s पर साइन इन हो गया, लेकिन सिंक की जोड़ी सेव नहीं हो सकी। उसका QR कोड फिर से स्कैन करें।</string>

@@ -250,7 +250,6 @@
     <string name="d_related">ذات صلة</string>
     <string name="d_loading">جارٍ التحميل…</string>
     <string name="d_loading_named">جارٍ تحميل %1$s…</string>
-    <string name="d_replay_subtitle">إحصاءات الاستماع عبر أجهزتك</string>
     <string name="d_home_shortcuts_hint">Space تشغيل/إيقاف مؤقت · Ctrl → التالي · Ctrl L الكلمات</string>
     <string name="d_home_loading">جارٍ تحميل الرئيسية…</string>
     <string name="d_home_error">تعذّر تحميل الرئيسية</string>
@@ -329,7 +328,6 @@
     <string name="d_imp_bring_from_info">Spotify: في spotify.com، الحساب ← الخصوصية ← تنزيل بياناتك. تصل بيانات الحساب خلال بضعة أيام (تشغيلات سنة)، ويصل سجل البث الموسّع خلال 30 يومًا كحد أقصى (كل تشغيل منذ انضمامك). اختر ملف zip الذي وصلك أو الملفات التي بداخله.\n\nYouTube Music: في takeout.google.com، اختر YouTube وYouTube Music، السجل فقط، بصيغة JSON. اختر ملف zip أو watch-history.json.\n\nلا يُرسل أي شيء إلى أي مكان. للعثور على كل أغنية، يبحث Prism عنها كما يفعل بحثه.</string>
     <string name="d_imp_spotify_detail">بياناته المحمّلة: تشغيلاتك</string>
     <string name="d_imp_brought">تم جلب %1$s تشغيل من %2$s أغنية. يطابقها Prism الآن.</string>
-    <string name="d_imp_library_on_phone">أغاني الإعجاب وقوائم التشغيل والألبومات والفنانون فيه لا تُجلب على الكمبيوتر بعد. أحضر هذا التنزيل على هاتفك من أجلها.</string>
     <string name="d_imp_remove_text">تشغيلاته تُحذف من Replay وRewind وميكساتك.</string>
     <string name="d_imp_matching_now">جارٍ التطابق: %1$s من %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -382,9 +380,7 @@
     <string name="d_smart_days">أيام</string>
     <string name="d_tag_delete_confirm">هل تريد إزالة الوسم \"%1$s\" من كل أغنية؟</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">لا يمكن فتح ملفات الموسيقى المحلية بعد.</string>
     <string name="d_link_opening">جارٍ فتح الرابط…</string>
-    <string name="d_link_invalid">تعذّر فتح هذا الرابط.</string>
     <string name="d_blend_subtitle">قائمة تشغيل لذوقين. دع صديقك يمسح رمز QR الخاص بك من هاتفه، أو الصق رمزه هنا.</string>
     <string name="d_blend_copy_code">نسخ رمزي</string>
     <string name="d_blend_paste_hint">الصق رمز PRISMBLEND1:</string>
@@ -472,7 +468,6 @@
     <string name="d_whats_new_sync_2">امسح رمز QR هنا بكاميرا هاتفك: يجلب Prism قوائم التشغيل والمظاهر وReplay، وعلى شبكة Wi-Fi نفسها تبقى متزامنة. تجده في %1$s.</string>
     <string name="d_sync_too_long">استغرق الأمر وقتًا طويلًا. تحقق من أن هاتفك على شبكة Wi-Fi نفسها وأن Prism مفتوح.</string>
     <string name="d_sync_not_pairing">لا يُجري %1$s الإقران للمزامنة الآن. افتح «%2$s» عليه ثم حاول مجددًا.</string>
-    <string name="d_sync_sign_in_first">لم يسجّل %1$s الدخول. امسح رمز QR الخاص به بدلًا من ذلك: فهذا يسجّل دخوله ويقرنه.</string>
     <string name="d_sync_scan_signed_out_2">تم تسجيل الخروج هنا: امسح رمز QR بكاميرا هاتفك. يقرن هذا الكمبيوتر للمزامنة، ويسجّل دخوله إذا كان هاتفك مسجّل الدخول.</string>
     <string name="d_sync_waiting">بانتظار الهاتف. إذا لم تتم المزامنة قريبًا، امسح رمز QR مجددًا.</string>
     <string name="d_sync_mark_failed">تم تسجيل الدخول على %1$s، لكن تعذّر حفظ الإقران للمزامنة. امسح رمز QR الخاص به مجددًا.</string>

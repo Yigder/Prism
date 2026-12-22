@@ -246,7 +246,6 @@
     <string name="d_related">Benzerler</string>
     <string name="d_loading">Yükleniyor…</string>
     <string name="d_loading_named">%1$s yükleniyor…</string>
-    <string name="d_replay_subtitle">Tüm cihazlarındaki dinleme istatistikleri</string>
     <string name="d_home_shortcuts_hint">Boşluk oynat/duraklat · Ctrl → sonraki · Ctrl L sözler</string>
     <string name="d_home_loading">Ana sayfa yükleniyor…</string>
     <string name="d_home_error">Ana sayfa yüklenemedi</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: spotify.com\'da Hesap → Gizlilik → Verilerini indir. Hesap verileri birkaç günde gelir (bir yıllık dinleme); genişletilmiş yayın geçmişi en fazla 30 günde gelir (katıldığından beri her dinleme). Gelen zip\'i ya da içindeki dosyaları seç.\n\nYouTube Music: takeout.google.com\'da YouTube ve YouTube Music\'i seç, yalnızca geçmişi, JSON olarak. Zip\'i ya da watch-history.json\'u seç.\n\nHiçbir şey hiçbir yere gönderilmez. Her şarkıyı bulmak için Prism onu, kendi aramasının yaptığı gibi arar.</string>
     <string name="d_imp_spotify_detail">Veri indirmesi: dinlemelerin</string>
     <string name="d_imp_brought">%2$s şarkıdan %1$s dinleme getirildi. Prism şimdi bunları eşleştiriyor.</string>
-    <string name="d_imp_library_on_phone">Beğenilen şarkıları, çalma listeleri, albümleri ve sanatçıları bilgisayara henüz getirilmiyor. Bunlar için bu indirmeyi telefonunda getir.</string>
     <string name="d_imp_remove_text">Dinlemeleri Replay\'den, Rewind\'dan ve mikslerinden çıkar.</string>
     <string name="d_imp_matching_now">Şimdi eşleştiriliyor: %1$s / %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">Gün</string>
     <string name="d_tag_delete_confirm">\"%1$s\" etiketi tüm şarkılardan kaldırılsın mı?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Yerel müzik dosyaları henüz açılamıyor.</string>
     <string name="d_link_opening">Bağlantı açılıyor…</string>
-    <string name="d_link_invalid">Bu bağlantı açılamadı.</string>
     <string name="d_blend_subtitle">İki zevkten bir çalma listesi. Bir arkadaşın telefonunda QR kodunu taratsın ya da onun kodunu buraya yapıştır.</string>
     <string name="d_blend_copy_code">Kodumu kopyala</string>
     <string name="d_blend_paste_hint">PRISMBLEND1: kodunu yapıştır</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">QR kodunu buradan telefonunun kamerasıyla tara: Prism çalma listelerini, Look\'larını ve Replay\'i getirir, aynı Wi-Fi\'da eşit kalırlar. Yeri: %1$s.</string>
     <string name="d_sync_too_long">Çok uzun sürdü. Telefonunun aynı Wi-Fi\'da olduğunu ve Prism\'in açık olduğunu kontrol et.</string>
     <string name="d_sync_not_pairing">%1$s şu anda senkronizasyon için eşleme yapmıyor. Orada %2$s\'yi açın ve tekrar deneyin.</string>
-    <string name="d_sync_sign_in_first">%1$s oturum açmamış. Bunun yerine QR kodunu tarayın: bu, oturum açar ve eşler.</string>
     <string name="d_sync_scan_signed_out_2">Burada oturum kapalı: QR kodunu telefonunun kamerasıyla tara. Bu bilgisayarı eşitleme için eşler, telefonunda oturum açıksa bilgisayarda da oturum açar.</string>
     <string name="d_sync_waiting">Telefon bekleniyor. Yakında senkronize olmazsa QR kodunu yeniden tarayın.</string>
     <string name="d_sync_mark_failed">%1$s üzerinde oturum açıldı ama senkronizasyon eşlemesi kaydedilemedi. QR kodunu yeniden tarayın.</string>

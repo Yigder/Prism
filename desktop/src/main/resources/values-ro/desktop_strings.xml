@@ -247,7 +247,6 @@
     <string name="d_related">Similare</string>
     <string name="d_loading">Se încarcă…</string>
     <string name="d_loading_named">Se încarcă %1$s…</string>
-    <string name="d_replay_subtitle">Statistici de ascultare de pe toate dispozitivele tale</string>
     <string name="d_home_shortcuts_hint">Space redare/pauză · Ctrl → următoarea · Ctrl L versuri</string>
     <string name="d_home_loading">Se încarcă Acasă…</string>
     <string name="d_home_error">Acasă nu s-a putut încărca</string>
@@ -326,7 +325,6 @@
     <string name="d_imp_bring_from_info">Spotify: pe spotify.com, Cont → Confidențialitate → Descarcă-ți datele. Datele contului vin în câteva zile (un an de redări); istoricul extins de streaming vine în maximum 30 de zile (fiecare redare de când te-ai alăturat). Alege zip-ul primit sau fișierele din el.\n\nYouTube Music: pe takeout.google.com, alege YouTube și YouTube Music, doar istoricul, ca JSON. Alege zip-ul sau watch-history.json.\n\nNimic nu se trimite nicăieri. Ca să găsească fiecare melodie, Prism o caută ca la căutarea lui.</string>
     <string name="d_imp_spotify_detail">Descărcarea lui de date: redările tale</string>
     <string name="d_imp_brought">Au fost aduse %1$s redări din %2$s melodii. Prism le potrivește acum.</string>
-    <string name="d_imp_library_on_phone">Melodiile apreciate, playlisturile, albumele și artiștii din el nu sunt încă aduse pe computer. Adu această descărcare pe telefon pentru ele.</string>
     <string name="d_imp_remove_text">Redările lui dispar din Replay, Rewind și mixurile tale.</string>
     <string name="d_imp_matching_now">Se potrivește acum: %1$s din %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -379,9 +377,7 @@
     <string name="d_smart_days">Zile</string>
     <string name="d_tag_delete_confirm">Elimini eticheta „%1$s” de pe toate melodiile?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Nu pot deschide încă fișiere muzicale locale.</string>
     <string name="d_link_opening">Se deschide linkul…</string>
-    <string name="d_link_invalid">Nu am putut deschide linkul.</string>
     <string name="d_blend_subtitle">O playlist din două gusturi. Lasă un prieten să scaneze codul tău QR cu telefonul sau lipește aici codul lui.</string>
     <string name="d_blend_copy_code">Copiază codul meu</string>
     <string name="d_blend_paste_hint">Lipește un cod PRISMBLEND1:</string>
@@ -469,7 +465,6 @@
     <string name="d_whats_new_sync_2">Scanează aici codul QR cu camera telefonului: Prism îți aduce playlisturile, Look-urile și Replay, iar pe același Wi-Fi rămân sincronizate. Îl găsești în %1$s.</string>
     <string name="d_sync_too_long">A durat prea mult. Verifică dacă telefonul e pe același Wi-Fi și Prism e deschis.</string>
     <string name="d_sync_not_pairing">%1$s nu asociază acum pentru sincronizare. Deschide %2$s pe el, apoi încearcă din nou.</string>
-    <string name="d_sync_sign_in_first">%1$s nu este conectat. Scanează în schimb codul lui QR: așa se conectează și se asociază.</string>
     <string name="d_sync_scan_signed_out_2">Deconectat aici: scanează codul QR cu camera telefonului. Asociază acest computer pentru sincronizare și îl conectează dacă telefonul tău e conectat.</string>
     <string name="d_sync_waiting">Se așteaptă telefonul. Dacă nu se sincronizează curând, scanează din nou codul QR.</string>
     <string name="d_sync_mark_failed">Conectat pe %1$s, dar asocierea pentru sincronizare nu a putut fi salvată. Scanează din nou codul lui QR.</string>

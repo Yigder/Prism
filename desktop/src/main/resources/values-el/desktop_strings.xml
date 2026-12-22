@@ -246,7 +246,6 @@
     <string name="d_related">Σχετικά</string>
     <string name="d_loading">Φόρτωση…</string>
     <string name="d_loading_named">Φόρτωση: %1$s…</string>
-    <string name="d_replay_subtitle">Στατιστικά ακρόασης από όλες τις συσκευές σου</string>
     <string name="d_home_shortcuts_hint">Space αναπαραγωγή/παύση · Ctrl → επόμενο · Ctrl L στίχοι</string>
     <string name="d_home_loading">Φόρτωση της Αρχικής…</string>
     <string name="d_home_error">Δεν ήταν δυνατή η φόρτωση της Αρχικής</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: στο spotify.com, Λογαριασμός → Απόρρητο → Λήψη των δεδομένων σου. Τα δεδομένα λογαριασμού έρχονται σε λίγες μέρες (ένας χρόνος αναπαραγωγών)· το εκτεταμένο ιστορικό streaming έρχεται σε έως 30 μέρες (κάθε αναπαραγωγή από τότε που μπήκες). Διάλεξε το zip που ήρθε ή τα αρχεία μέσα του.\n\nYouTube Music: στο takeout.google.com, διάλεξε YouTube και YouTube Music, μόνο ιστορικό, ως JSON. Διάλεξε το zip ή το watch-history.json.\n\nΤίποτα δεν στέλνεται πουθενά. Για να βρει κάθε τραγούδι, το Prism το ψάχνει όπως η αναζήτησή του.</string>
     <string name="d_imp_spotify_detail">Η λήψη δεδομένων του: οι αναπαραγωγές σου</string>
     <string name="d_imp_brought">Φέρθηκαν %1$s αναπαραγωγές από %2$s τραγούδια. Το Prism τις ταιριάζει τώρα.</string>
-    <string name="d_imp_library_on_phone">Τα Liked Songs, οι playlist, τα άλμπουμ και οι καλλιτέχνες του δεν φέρνονται ακόμα στον υπολογιστή. Φέρε αυτή τη λήψη στο κινητό σου για αυτά.</string>
     <string name="d_imp_remove_text">Οι αναπαραγωγές του φεύγουν από το Replay, το Rewind και τα μιξ σου.</string>
     <string name="d_imp_matching_now">Ταίριασμα τώρα: %1$s από %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">Ημέρες</string>
     <string name="d_tag_delete_confirm">Να αφαιρεθεί η ετικέτα \"%1$s\" από κάθε τραγούδι;</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Δεν είναι ακόμη δυνατό το άνοιγμα τοπικών αρχείων μουσικής.</string>
     <string name="d_link_opening">Άνοιγμα συνδέσμου…</string>
-    <string name="d_link_invalid">Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου.</string>
     <string name="d_blend_subtitle">Μια playlist για δύο γούστα. Ζήτα από έναν φίλο να σαρώσει τον κωδικό QR σου από το κινητό του ή επικόλλησε εδώ τον δικό του κωδικό.</string>
     <string name="d_blend_copy_code">Αντιγραφή του κωδικού μου</string>
     <string name="d_blend_paste_hint">Επικόλλησε έναν κωδικό PRISMBLEND1:</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">Σαρώστε εδώ τον κωδικό QR με την κάμερα του τηλεφώνου: το Prism φέρνει τις playlist, τα Looks και το Replay σας, και στο ίδιο Wi-Fi μένουν συγχρονισμένα. Θα το βρείτε στο %1$s.</string>
     <string name="d_sync_too_long">Πήρε πολύ ώρα. Ελέγξτε ότι το τηλέφωνο είναι στο ίδιο Wi-Fi με ανοιχτό το Prism.</string>
     <string name="d_sync_not_pairing">Το %1$s δεν κάνει σύζευξη για συγχρονισμό τώρα. Ανοίξτε εκεί το %2$s και δοκιμάστε ξανά.</string>
-    <string name="d_sync_sign_in_first">Το %1$s δεν είναι συνδεδεμένο. Σαρώστε καλύτερα τον κωδικό QR του: έτσι συνδέεται και κάνει σύζευξη.</string>
     <string name="d_sync_scan_signed_out_2">Αποσυνδεδεμένο εδώ: σαρώστε τον κωδικό QR με την κάμερα του τηλεφώνου. Κάνει σύζευξη αυτού του υπολογιστή για συγχρονισμό και τον συνδέει αν το τηλέφωνό σας είναι συνδεδεμένο.</string>
     <string name="d_sync_waiting">Αναμονή για το τηλέφωνο. Αν δεν συγχρονιστεί σύντομα, σαρώστε ξανά τον κωδικό QR.</string>
     <string name="d_sync_mark_failed">Έγινε σύνδεση στο %1$s, αλλά η σύζευξη για συγχρονισμό δεν αποθηκεύτηκε. Σαρώστε ξανά τον κωδικό QR του.</string>

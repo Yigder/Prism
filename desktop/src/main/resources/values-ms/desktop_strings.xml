@@ -245,7 +245,6 @@
     <string name="d_related">Berkaitan</string>
     <string name="d_loading">Memuatkan…</string>
     <string name="d_loading_named">Memuatkan %1$s…</string>
-    <string name="d_replay_subtitle">Statistik pendengaran merentas peranti anda</string>
     <string name="d_home_shortcuts_hint">Space main/jeda · Ctrl → seterusnya · Ctrl L lirik</string>
     <string name="d_home_loading">Memuatkan Laman Utama…</string>
     <string name="d_home_error">Tidak dapat memuatkan Laman Utama</string>
@@ -324,7 +323,6 @@
     <string name="d_imp_bring_from_info">Spotify: di spotify.com, Akaun → Privasi → Muat turun data anda. Data akaun tiba dalam beberapa hari (setahun rekod main); Sejarah penstriman lanjutan tiba dalam masa sehingga 30 hari (setiap rekod main sejak anda menyertai). Pilih zip yang diterima, atau fail di dalamnya.\n\nYouTube Music: di takeout.google.com, pilih YouTube dan YouTube Music, sejarah sahaja, sebagai JSON. Pilih zip atau watch-history.json.\n\nTiada apa yang dihantar ke mana-mana. Untuk mencari setiap lagu, Prism mencarinya seperti carian sendiri.</string>
     <string name="d_imp_spotify_detail">Muat turun datanya: rekod main anda</string>
     <string name="d_imp_brought">%1$s rekod main daripada %2$s lagu dibawa masuk. Prism sedang memadankannya sekarang.</string>
-    <string name="d_imp_library_on_phone">Lagu yang disukai, senarai main, album dan artisnya belum dibawa pada komputer. Bawa muat turun ini pada telefon anda untuk itu.</string>
     <string name="d_imp_remove_text">Rekod mainnya keluar daripada Replay, Rewind dan campuran anda.</string>
     <string name="d_imp_matching_now">Sedang memadankan: %1$s daripada %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -377,9 +375,7 @@
     <string name="d_smart_days">Hari</string>
     <string name="d_tag_delete_confirm">Buang tag \"%1$s\" daripada setiap lagu?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Fail muzik setempat belum boleh dibuka.</string>
     <string name="d_link_opening">Membuka pautan…</string>
-    <string name="d_link_invalid">Pautan itu tidak dapat dibuka.</string>
     <string name="d_blend_subtitle">Senarai main untuk dua citarasa. Minta rakan imbas kod QR anda pada telefonnya, atau tampal kodnya di sini.</string>
     <string name="d_blend_copy_code">Salin kod saya</string>
     <string name="d_blend_paste_hint">Tampal kod PRISMBLEND1:</string>
@@ -467,7 +463,6 @@
     <string name="d_whats_new_sync_2">Imbas kod QR di sini dengan kamera telefon: Prism membawa senarai main, Look dan Replay anda, dan pada Wi-Fi yang sama ia kekal seiring. Terdapat dalam %1$s.</string>
     <string name="d_sync_too_long">Terlalu lama. Pastikan telefon anda pada Wi-Fi yang sama dengan Prism dibuka.</string>
     <string name="d_sync_not_pairing">%1$s tidak menggandingkan untuk segerak sekarang. Buka %2$s padanya, kemudian cuba lagi.</string>
-    <string name="d_sync_sign_in_first">%1$s belum log masuk. Imbas kod QR-nya sahaja: itu akan log masuk dan menggandingkannya.</string>
     <string name="d_sync_scan_signed_out_2">Log keluar di sini: imbas kod QR dengan kamera telefon. Ia menggandingkan komputer ini untuk penyegerakan, dan log masuk juga jika telefon anda sudah log masuk.</string>
     <string name="d_sync_waiting">Menunggu telefon. Jika tidak segerak tidak lama lagi, imbas kod QR sekali lagi.</string>
     <string name="d_sync_mark_failed">Log masuk pada %1$s, tetapi gandingan segerak tidak dapat disimpan. Imbas kod QR-nya sekali lagi.</string>

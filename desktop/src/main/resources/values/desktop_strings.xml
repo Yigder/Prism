@@ -246,7 +246,6 @@
     <string name="d_related">Related</string>
     <string name="d_loading">Loading…</string>
     <string name="d_loading_named">Loading %1$s…</string>
-    <string name="d_replay_subtitle">Listening stats across your devices</string>
     <string name="d_home_shortcuts_hint">Space play/pause · Ctrl → next · Ctrl L lyrics</string>
     <string name="d_home_loading">Loading Home…</string>
     <string name="d_home_error">Couldn\'t load Home</string>
@@ -329,7 +328,6 @@
     <!-- After bringing: %1$s plays, %2$s songs. -->
     <string name="d_imp_brought">Brought %1$s plays of %2$s songs. Prism is matching them now.</string>
     <!-- Under "What's in it" when a Spotify download also has Liked Songs or playlists. -->
-    <string name="d_imp_library_on_phone">Its Liked Songs, playlists, albums and artists aren\'t brought on the computer yet. Bring this download on your phone for those.</string>
     <string name="d_imp_remove_text">Its plays leave Replay, Rewind and your mixes.</string>
     <!-- While matching runs: %1$s songs done of %2$s. -->
     <string name="d_imp_matching_now">Matching now: %1$s of %2$s</string>
@@ -391,9 +389,7 @@
     <string name="d_smart_days">Days</string>
     <string name="d_tag_delete_confirm">Remove the tag \"%1$s\" from every song?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Can\'t open local music files yet.</string>
     <string name="d_link_opening">Opening link…</string>
-    <string name="d_link_invalid">Couldn\'t open that link.</string>
     <string name="d_blend_subtitle">A playlist of two tastes. Let a friend scan your QR code on their phone, or paste their code here.</string>
     <string name="d_blend_copy_code">Copy my code</string>
     <string name="d_blend_paste_hint">Paste a PRISMBLEND1: code</string>
@@ -481,7 +477,6 @@
     <string name="d_whats_new_sync_2">Scan the QR code here with your phone\'s camera: Prism brings your playlists, Looks and Replay, and on the same Wi-Fi they stay in sync. Find it in %1$s.</string>
     <string name="d_sync_too_long">It took too long. Check that your phone is on the same Wi-Fi with Prism open.</string>
     <string name="d_sync_not_pairing">%1$s isn\'t pairing for sync now. Open %2$s on it, then try again.</string>
-    <string name="d_sync_sign_in_first">%1$s isn\'t signed in. Scan its QR code instead: that signs it in and pairs it.</string>
     <string name="d_sync_scan_signed_out_2">Signed out here: scan the QR code with your phone\'s camera. It pairs this computer for sync, and signs it in if your phone is signed in.</string>
     <string name="d_sync_waiting">Waiting for the phone. If it doesn\'t sync soon, scan the QR code again.</string>
     <string name="d_sync_mark_failed">Signed in on %1$s, but it couldn\'t save the sync pairing. Scan its QR code again.</string>

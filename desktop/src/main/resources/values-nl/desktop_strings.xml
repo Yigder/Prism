@@ -246,7 +246,6 @@
     <string name="d_related">Verwant</string>
     <string name="d_loading">Laden…</string>
     <string name="d_loading_named">%1$s laden…</string>
-    <string name="d_replay_subtitle">Luisterstatistieken van al je apparaten</string>
     <string name="d_home_shortcuts_hint">Spatie afspelen/pauzeren · Ctrl → volgende · Ctrl L songtekst</string>
     <string name="d_home_loading">Home laden…</string>
     <string name="d_home_error">Kan Home niet laden</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: op spotify.com, Account → Privacy → Download je gegevens. Accountgegevens komen na een paar dagen (een jaar aan afspeelbeurten); de uitgebreide streaminggeschiedenis komt binnen maximaal 30 dagen (elke afspeelbeurt sinds je je aanmeldde). Kies de zip die je krijgt, of de bestanden erin.\n\nYouTube Music: kies op takeout.google.com YouTube en YouTube Music, alleen de geschiedenis, als JSON. Kies de zip of watch-history.json.\n\nEr wordt niets ergens naartoe gestuurd. Om elk nummer te vinden, zoekt Prism ernaar, net als zijn zoekfunctie.</string>
     <string name="d_imp_spotify_detail">De gegevensdownload ervan: je afspeelbeurten</string>
     <string name="d_imp_brought">%1$s afspeelbeurten van %2$s nummers opgehaald. Prism koppelt ze nu.</string>
-    <string name="d_imp_library_on_phone">De gelikete nummers, playlists, albums en artiesten ervan worden nog niet op de computer opgehaald. Haal deze download daarvoor op je telefoon op.</string>
     <string name="d_imp_remove_text">De afspeelbeurten ervan verdwijnen uit Replay, Rewind en je mixes.</string>
     <string name="d_imp_matching_now">Nu koppelen: %1$s van %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">Dagen</string>
     <string name="d_tag_delete_confirm">De tag \"%1$s\" van elk nummer verwijderen?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Lokale muziekbestanden kunnen nog niet worden geopend.</string>
     <string name="d_link_opening">Link openen…</string>
-    <string name="d_link_invalid">Die link kon niet worden geopend.</string>
     <string name="d_blend_subtitle">Een playlist van twee smaken. Laat een vriend jouw QR-code scannen met zijn telefoon, of plak hier zijn code.</string>
     <string name="d_blend_copy_code">Mijn code kopiëren</string>
     <string name="d_blend_paste_hint">Plak een PRISMBLEND1:-code</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">Scan de QR-code hier met de camera van je telefoon: Prism brengt je playlists, Looks en Replay, en op hetzelfde wifi blijven ze gesynchroniseerd. Te vinden in %1$s.</string>
     <string name="d_sync_too_long">Dat duurde te lang. Controleer of je telefoon op hetzelfde wifi zit met Prism open.</string>
     <string name="d_sync_not_pairing">%1$s koppelt nu niet voor synchronisatie. Open daar %2$s en probeer het opnieuw.</string>
-    <string name="d_sync_sign_in_first">%1$s is niet ingelogd. Scan in plaats daarvan de QR-code: dan logt hij in en koppelt hij.</string>
     <string name="d_sync_scan_signed_out_2">Hier uitgelogd: scan de QR-code met de camera van je telefoon. Dat koppelt deze computer om te synchroniseren en logt hem in als je telefoon is ingelogd.</string>
     <string name="d_sync_waiting">Wachten op de telefoon. Synchroniseert hij niet snel, scan de QR-code dan opnieuw.</string>
     <string name="d_sync_mark_failed">Ingelogd op %1$s, maar de koppeling voor synchronisatie kon niet worden opgeslagen. Scan de QR-code opnieuw.</string>

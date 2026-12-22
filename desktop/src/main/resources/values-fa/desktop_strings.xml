@@ -246,7 +246,6 @@
     <string name="d_related">مرتبط</string>
     <string name="d_loading">در حال بارگیری…</string>
     <string name="d_loading_named">در حال بارگیری %1$s…</string>
-    <string name="d_replay_subtitle">آمار شنیدن در همه دستگاه‌هایتان</string>
     <string name="d_home_shortcuts_hint">Space پخش/توقف · Ctrl → بعدی · Ctrl L متن آهنگ</string>
     <string name="d_home_loading">در حال بارگیری صفحه اصلی…</string>
     <string name="d_home_error">بارگیری صفحه اصلی ممکن نشد</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: در spotify.com، حساب › حریم خصوصی › دانلود داده‌های شما. داده‌های حساب ظرف چند روز می‌رسد (یک سال پخش)؛ تاریخچه پخش گسترده تا ۳۰ روز طول می‌کشد (همه پخش‌ها از زمان عضویت). فایل zip رسیده یا فایل‌های داخل آن را انتخاب کنید.\n\nYouTube Music: در takeout.google.com، YouTube و YouTube Music را انتخاب کنید، فقط تاریخچه، با قالب JSON. فایل zip یا watch-history.json را انتخاب کنید.\n\nچیزی به جایی فرستاده نمی‌شود. برای پیدا کردن هر آهنگ، Prism آن را جست‌وجو می‌کند، مثل جست‌وجوی خودش.</string>
     <string name="d_imp_spotify_detail">دانلود داده‌های آن: پخش‌های شما</string>
     <string name="d_imp_brought">%1$s پخش از %2$s آهنگ آورده شد. Prism اکنون آن‌ها را تطبیق می‌دهد.</string>
-    <string name="d_imp_library_on_phone">آهنگ‌های پسندیده، فهرست‌های پخش، آلبوم‌ها و هنرمندان آن هنوز در رایانه آورده نمی‌شوند. برای آن‌ها این دانلود را روی تلفن بیاورید.</string>
     <string name="d_imp_remove_text">پخش‌های آن از Replay، Rewind و میکس‌های شما حذف می‌شود.</string>
     <string name="d_imp_matching_now">در حال تطبیق: %1$s از %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">روز</string>
     <string name="d_tag_delete_confirm">برچسب \"%1$s\" از همهٔ آهنگ‌ها حذف شود؟</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">هنوز نمی‌توان فایل‌های موسیقی محلی را باز کرد.</string>
     <string name="d_link_opening">در حال باز کردن پیوند…</string>
-    <string name="d_link_invalid">این پیوند باز نشد.</string>
     <string name="d_blend_subtitle">یک فهرست پخش برای دو سلیقه. از دوستتان بخواهید کد QR شما را با گوشی خودش اسکن کند، یا کد او را اینجا جای‌گذاری کنید.</string>
     <string name="d_blend_copy_code">کپی کد من</string>
     <string name="d_blend_paste_hint">یک کد PRISMBLEND1: جای‌گذاری کنید</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">کد QR را اینجا با دوربین گوشی اسکن کنید: Prism فهرست‌های پخش، ظاهرها و Replay را می‌آورد و روی یک Wi-Fi همگام می‌مانند. در %1$s است.</string>
     <string name="d_sync_too_long">خیلی طول کشید. بررسی کنید گوشی روی همان Wi-Fi باشد و Prism باز باشد.</string>
     <string name="d_sync_not_pairing">%1$s اکنون برای همگام‌سازی جفت نمی‌کند. «%2$s» را روی آن باز کنید و دوباره امتحان کنید.</string>
-    <string name="d_sync_sign_in_first">%1$s وارد نشده است. به‌جای آن کد QR آن را اسکن کنید: این کار واردش می‌کند و جفتش می‌کند.</string>
     <string name="d_sync_scan_signed_out_2">اینجا خارج شده‌اید: کد QR را با دوربین گوشی اسکن کنید. این رایانه را برای همگام‌سازی جفت می‌کند و اگر گوشی‌تان وارد حساب شده باشد، واردش هم می‌کند.</string>
     <string name="d_sync_waiting">در انتظار تلفن. اگر به‌زودی همگام نشد، دوباره کد QR را اسکن کنید.</string>
     <string name="d_sync_mark_failed">در %1$s وارد شدید، اما جفت‌سازی برای همگام‌سازی ذخیره نشد. دوباره کد QR آن را اسکن کنید.</string>
