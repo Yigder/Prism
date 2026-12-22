@@ -1,5 +1,6 @@
 package com.prism.music.data.foryou
 
+import com.prism.family.FamilyDoor
 import com.prism.music.R
 import com.prism.music.tr
 import android.content.Context
@@ -63,6 +64,14 @@ class ReleaseRadar(private val c: AppContainer) {
     /** It's been three days or more since the last look round (or there's never been one). */
     fun due() = System.currentTimeMillis() - prefs.getLong(LAST_RUN, 0) > 3 * 86_400_000L
 
+    /** When the New releases page was last open: what was found since is news to the family door. */
+    val pageSeenAt: Long get() = prefs.getLong(PAGE_SEEN, 0)
+
+    fun pageSeen() {
+        prefs.edit().putLong(PAGE_SEEN, System.currentTimeMillis()).apply()
+        FamilyDoor.changed(c.app, FamilyDoor.NEWS)
+    }
+
     /** The releases worth showing as new: from the last [days] days, newest first. */
     suspend fun fresh(days: Int = 90): List<ReleaseEntity> {
         val today = LocalDate.now()
@@ -109,6 +118,7 @@ class ReleaseRadar(private val c: AppContainer) {
             }
             prefs.edit().putStringSet(CHECKED, checked).putLong(LAST_RUN, now).apply()
             notify()
+            if (found > 0) FamilyDoor.changed(c.app, FamilyDoor.NEWS)
             rebuildPlaylist(force = found > 0 && !prefs.contains(PLAYLIST_WEEK))
             Log.i(TAG, "looked at ${artists.size} artists: $found new releases")
             found
@@ -238,6 +248,7 @@ class ReleaseRadar(private val c: AppContainer) {
         private const val CHECKED = "checked"
         private const val PLAYLIST_WEEK = "playlist_week"
         private const val TURN = "turn"
+        private const val PAGE_SEEN = "page_seen"
         /** Artists looked at in one go (about a second each): 200 since 1.8.1 (was 150). */
         const val MAX_ARTISTS = 200
         /** Followed and library artists looked at each time however many are starred and played. */

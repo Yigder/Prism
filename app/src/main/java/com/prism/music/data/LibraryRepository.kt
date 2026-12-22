@@ -84,6 +84,12 @@ class LibraryRepository(private val c: AppContainer) {
 
     private val keptLoad: kotlinx.coroutines.Job
 
+    /** The followed artists, once the kept copy has had its turn to load (a process the family door just started). */
+    suspend fun keptArtists(): List<BrowseItem> {
+        keptLoad.join()
+        return artists.value
+    }
+
     /**
      * When each library album was first seen here (1.8.4, D56: Albums by "Recently added"). Kept in "library_order"
      * with the sorts; lazy, since the collector below can run before the rest of this class is set up.
