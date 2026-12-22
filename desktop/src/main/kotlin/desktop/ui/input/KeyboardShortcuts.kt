@@ -49,6 +49,8 @@ fun handleDesktopKey(
             actions.onToggleAmbient()
             return true
         }
+        // In a text field the arrows move the cursor by words and select, never the song or the volume.
+        if (isTextFieldFocused && key in ARROWS) return false
         return when (key) {
             Key.DirectionRight -> { actions.onNext(); true }
             Key.DirectionLeft -> { actions.onPrevious(); true }
@@ -97,6 +99,8 @@ fun handleDesktopKey(
 
     return false
 }
+
+private val ARROWS = setOf(Key.DirectionLeft, Key.DirectionRight, Key.DirectionUp, Key.DirectionDown)
 
 fun handleDesktopKeyEvent(
     event: KeyEvent,
