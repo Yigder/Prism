@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.prism.music.ui.theme.LocalIsDark
@@ -286,15 +287,19 @@ fun PrismSlider(
             val span = state.valueRange.endInclusive - state.valueRange.start
             val f = if (span <= 0f) 0f else ((state.value - state.valueRange.start) / span).coerceIn(0f, 1f)
             Canvas(Modifier.fillMaxWidth().height(20.dp).padding(horizontal = 2.dp)) {
-                val y = size.height / 2
-                val w = 4.dp.toPx()
-                drawLine(track, Offset(0f, y), Offset(size.width, y), w, StrokeCap.Round)
-                if (f > 0f) drawLine(
-                    PrismTokens.spectrum(dark, 0f, size.width), Offset(0f, y), Offset(size.width * f, y), w, StrokeCap.Round, alpha = alpha,
-                )
-                if (state.steps > 0) for (i in 0..state.steps + 1) {
-                    val tx = size.width * i / (state.steps + 1)
-                    if (tx > size.width * f) drawCircle(s.onSurface.copy(alpha = 0.3f), 1.5.dp.toPx(), Offset(tx, y))
+                // Right-to-left: the thumb counts from the right, so the line does too.
+                val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                scale(if (rtl) -1f else 1f, 1f) {
+                    val y = size.height / 2
+                    val w = 4.dp.toPx()
+                    drawLine(track, Offset(0f, y), Offset(size.width, y), w, StrokeCap.Round)
+                    if (f > 0f) drawLine(
+                        PrismTokens.spectrum(dark, 0f, size.width), Offset(0f, y), Offset(size.width * f, y), w, StrokeCap.Round, alpha = alpha,
+                    )
+                    if (state.steps > 0) for (i in 0..state.steps + 1) {
+                        val tx = size.width * i / (state.steps + 1)
+                        if (tx > size.width * f) drawCircle(s.onSurface.copy(alpha = 0.3f), 1.5.dp.toPx(), Offset(tx, y))
+                    }
                 }
             }
         },
