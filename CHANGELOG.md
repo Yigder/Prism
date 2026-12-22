@@ -52,6 +52,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **More of Prism in your language:** Signature styles, equalizer presets, podcast lengths, Rewind's month letters and more, and Arabic and Persian digits work when you type a number.
 - **Lists stay where you are** when you scroll with TalkBack, a remote or a mouse, and the Undo bar waits as long as Android's "Time to take action" says.
 - **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery.
+- **The queue stays where you scrolled** when the song changes.
+- **Right to left:** in Arabic, Hebrew and Persian, the progress times and playback buttons match the bar.
+- **A lighter player:** it does less work when you open lyrics or the queue, and checks volume and output less often.
 - **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner.
 - **Links and Blends:** a link shows the song's name more often than "Loading…", and an open Blend stops asking for your code.
 - **On Windows, imported plays count:** they shape mixes, radio and suggestions.
