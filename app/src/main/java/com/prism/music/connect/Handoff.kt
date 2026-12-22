@@ -599,7 +599,18 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         }
     }
 
-    override fun pairingCode(from: String): String? = if (isTv) tvPairing.value.value else HandoffKeys.newCode().also { showCode(it, from) }
+    /** On a phone one code at a time: another device asking meanwhile doesn't replace the one being typed (the same one, trying again, does). */
+    @Synchronized
+    override fun pairingCode(from: String): String? {
+        if (isTv) return tvPairing.value.value
+        if (_shown.value.let { it != null && it.from != from }) return null
+        return HandoffKeys.newCode().also { showCode(it, from) }
+    }
+
+    @Synchronized
+    override fun codeDone(code: String, from: String) {
+        if (_shown.value?.code == code) showCode(null, from)
+    }
 
     override fun remote(key: RemoteKey, value: Long): String? {
         runBlocking(Dispatchers.Main) {
@@ -649,8 +660,10 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         if (!isTv) return tr(R.string.tv_not_a_tv, name)
         val signIn = values.filterKeys { it in SIGN_IN_KEYS }
         if (signIn["cookie"].isNullOrBlank()) return tr(R.string.tv_not_a_tv, name)
-        // Another account was signed in here: its library, offline copies and Home go first, as on signing out.
-        if (c.settings.current.isLoggedIn) c.library.forgetAccount()
+        // Another account was signed in here: its library, offline copies and Home go first, as on signing out. The same
+        // one signed in again (its sign-in had run out) keeps them, and its likes still to be sent.
+        val theirs = com.prism.music.sync.control.SyncAccount.key(signIn["data_sync_id"]?.removePrefix("s:"))
+        if (c.settings.current.isLoggedIn && (theirs == null || theirs != syncAccount)) c.library.forgetAccount()
         runBlocking {
             c.settings.fromBackup(signIn, settings = false, accounts = true)
             c.settings.setOnboarded(true)

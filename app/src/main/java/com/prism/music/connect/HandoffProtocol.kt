@@ -29,11 +29,20 @@ data class HandoffSnapshot(
     /**
      * Made safe to play here: only YouTube songs ([fromPeer]; files on the other phone can't come along), with the
      * index and play order moved to match. Null when there's nothing left, or the song playing was one that can't come.
-     * Never more work than [MAX_SONGS] songs' worth; places and lengths up to a week, covers' addresses of a real length.
+     * Never more than [MAX_SONGS] songs: of a longer queue, the ones around the song playing, mostly what's next. Places
+     * and lengths up to a week, covers' addresses of a real length.
      */
     fun cleaned(): HandoffSnapshot? {
         if (index !in songs.indices) return null
-        val keep = songs.asSequence().mapIndexedNotNull { i, s -> s.fromPeer()?.let { i to it.bounded() } }.take(MAX_SONGS).toList()
+        var keep = songs.mapIndexedNotNull { i, s -> s.fromPeer()?.let { i to it.bounded() } }
+        if (keep.size > MAX_SONGS) {
+            val can = keep.mapTo(HashSet()) { it.first }
+            // As they play: shuffled, what's next isn't what's beside it in the queue.
+            val plays = order.takeIf { shuffle && it.size <= songs.size }?.filter { it in can }?.distinct()?.takeIf { it.size == keep.size } ?: keep.map { it.first }
+            val from = (plays.indexOf(index) - KEEP_BEFORE).coerceIn(0, plays.size - MAX_SONGS)
+            val window = plays.subList(from, from + MAX_SONGS).toHashSet()
+            keep = keep.filter { it.first in window }
+        }
         val newIndex = HashMap<Int, Int>()
         keep.forEachIndexed { n, (old, _) -> newIndex[old] = n }
         val at = newIndex[index] ?: return null
@@ -60,6 +69,8 @@ data class HandoffSnapshot(
 
     companion object {
         const val MAX_SONGS = 2_000
+        /** Of a longer queue: how many of the songs already played come along. */
+        private const val KEEP_BEFORE = 200
         /** The longest song or place: a week. */
         const val MAX_MS = 7 * 24 * 3_600_000L
         /** The longest address of a cover (YouTube's are under 200). */
