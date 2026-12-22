@@ -3,7 +3,6 @@ package com.prism.music.data
 import com.prism.music.R
 import com.prism.music.tr
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import com.prism.music.AppContainer
 import com.prism.music.BuildConfig
@@ -18,6 +17,7 @@ import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import com.prism.music.AppLanguage
 
 /** The parts a backup can hold (1.7.8, #149: settings can be shared without your listening or your sign-in). */
 enum class BackupPart(val label: String, val detail: String) {
@@ -159,13 +159,7 @@ class Backup(private val c: AppContainer) {
             staging.deleteRecursively()
             throw e
         }
-        restart()
-    }
-
-    private fun restart() {
-        val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName) ?: return
-        ctx.startActivity(Intent.makeRestartActivityTask(launch.component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        Runtime.getRuntime().exit(0)
+        AppLanguage.restart(ctx)
     }
 
     /** After a restore: puts the backup's settings in place (a backup since 1.7.8 holds them as values; see [export]). */

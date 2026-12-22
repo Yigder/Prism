@@ -2,7 +2,6 @@ package com.prism.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -59,7 +58,6 @@ import com.prism.music.ui.screens.RowButtons
 import com.prism.music.ui.screens.ScrubberStyleSample
 import com.prism.music.ui.screens.SettingEntry
 import com.prism.music.ui.screens.SettingNeeds
-import com.prism.music.ui.screens.SettingsSection
 import com.prism.music.ui.screens.ShowOption
 import com.prism.music.ui.screens.TimesSample
 import com.prism.music.ui.screens.TitleSample
@@ -512,7 +510,7 @@ private fun DeckOrder() {
             modifier = mod, grip = Modifier.dragHandle(),
         )
     }
-    if (order != DeckPart.entries) com.prism.music.ui.components.PrismTextButton({ prefs.setPlayerDeck(DeckPart.entries) }, Modifier.padding(start = 12.dp)) {
+    if (order != DeckPart.entries) PrismTextButton({ prefs.setPlayerDeck(DeckPart.entries) }, Modifier.padding(start = 12.dp)) {
         Text(tr(R.string.back_to_prism_s_order))
     }
 }
