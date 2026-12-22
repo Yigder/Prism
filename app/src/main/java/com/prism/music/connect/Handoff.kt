@@ -103,7 +103,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             val who = c.displayName(first = true)
             val base = if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "Prism"
             // Two copies of Prism on one phone (a test copy beside the real one) need telling apart.
-            return if (label != app.getString(R.string.app_name)) "$base ($label)" else base
+            return if (label != tr(R.string.app_name)) "$base ($label)" else base
         }
 
     // ------------------------------------------------------------ Pairings

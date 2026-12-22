@@ -2969,6 +2969,11 @@
     <string name="couldn_t_get_this_song_ready">Melodia nu a putut fi pregătită</string>
     <string name="isn_t_available_where_you_are">nu e disponibilă unde te afli</string>
     <string name="wouldn_t_play">nu a putut fi redată</string>
+    <string name="video_is_private">Acest videoclip este privat</string>
+    <string name="video_not_in_your_country">Acest videoclip nu este disponibil în țara ta</string>
+    <string name="video_is_age_restricted">Acest videoclip are restricție de vârstă</string>
+    <string name="video_was_removed">Acest videoclip a fost eliminat</string>
+    <string name="video_is_not_available">Acest videoclip nu este disponibil</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s descărcate</string>
     <string name="pages_2">"%1$s pagini: "</string>

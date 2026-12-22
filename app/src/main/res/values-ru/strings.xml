@@ -2970,6 +2970,11 @@
     <string name="couldn_t_get_this_song_ready">Не удалось подготовить эту песню</string>
     <string name="isn_t_available_where_you_are">недоступна в твоём регионе</string>
     <string name="wouldn_t_play">не воспроизводится</string>
+    <string name="video_is_private">Это видео с ограниченным доступом</string>
+    <string name="video_not_in_your_country">Это видео недоступно в вашей стране</string>
+    <string name="video_is_age_restricted">У этого видео есть возрастное ограничение</string>
+    <string name="video_was_removed">Это видео удалено</string>
+    <string name="video_is_not_available">Это видео недоступно</string>
     <string name="min">%1$s мин</string>
     <string name="downloaded_2">Скачано: %1$s</string>
     <string name="pages_2">"Страниц: %1$s: "</string>

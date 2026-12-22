@@ -118,7 +118,6 @@ import com.prism.music.ui.components.ArtworkAccent
 import com.prism.music.ui.components.ActionSheet
 import com.prism.music.ui.components.pane
 import com.prism.music.ui.components.EmptyState
-import com.prism.music.ui.components.ErrorState
 import com.prism.music.ui.components.FrostedBackdrop
 import com.prism.music.ui.components.ItemCarousel
 import com.prism.music.ui.components.ScrollEdge
@@ -291,7 +290,7 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
     remote.reloadWhenBackOnline(onlineNow)
     when (page) {
         Load.Loading -> Box(Modifier.fillMaxSize().statusBarsPadding()) { LoadingState(Modifier.align(Alignment.Center)) }
-        is Load.Err -> Box(Modifier.fillMaxSize().statusBarsPadding()) { ErrorState(page.message, Modifier.align(Alignment.Center)) { remote?.reload(false) } }
+        is Load.Err -> com.prism.music.ui.components.ErrorPage(page.message) { remote?.reload(false) }
         is Load.Ok -> CollectionContent(type, page.value, initialGenre, bottomPadding) { remote?.reload(true) }
     }
 }

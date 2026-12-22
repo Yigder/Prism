@@ -2968,6 +2968,11 @@
     <string name="couldn_t_get_this_song_ready">Nem sikerült előkészíteni ezt a dalt</string>
     <string name="isn_t_available_where_you_are">nem érhető el ott, ahol vagy</string>
     <string name="wouldn_t_play">nem akart elindulni</string>
+    <string name="video_is_private">Ez a videó privát</string>
+    <string name="video_not_in_your_country">Ez a videó nem érhető el az országodban</string>
+    <string name="video_is_age_restricted">Ez a videó korhatáros</string>
+    <string name="video_was_removed">Ezt a videót eltávolították</string>
+    <string name="video_is_not_available">Ez a videó nem érhető el</string>
     <string name="min">%1$s perc</string>
     <string name="downloaded_2">%1$s letöltve</string>
     <string name="pages_2">"%1$s oldal: "</string>

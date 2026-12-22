@@ -142,7 +142,7 @@ fun ArtistScreen(id: String, bottomPadding: Dp) {
     val load = rememberLoad("artist:$id") { c.openArtist(id) }
     when (val s = load.state) {
         Load.Loading -> Box(Modifier.fillMaxSize().statusBarsPadding()) { LoadingState(Modifier.align(Alignment.Center)) }
-        is Load.Err -> Box(Modifier.fillMaxSize().statusBarsPadding()) { ErrorState(s.message) { load.reload(false) } }
+        is Load.Err -> com.prism.music.ui.components.ErrorPage(s.message) { load.reload(false) }
         is Load.Ok -> {
             // Back online, the page is YouTube's again.
             val online by c.network.online.collectAsState()

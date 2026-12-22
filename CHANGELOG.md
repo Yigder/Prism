@@ -11,6 +11,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
+- **Radios that listen back:** skip two songs by one artist right away and that artist's songs move back in radios and Autoplay, further with each skip, and hearing one through brings them back. Like a song, and some of the next ones are close to it. Only songs Prism picked move, and it's forgotten when the session ends. "Adapt as I listen" under Playback turns it off.
+- **Radios that keep to your language:** when most of the last few songs you heard share a language, songs clearly in another one move back in radios and Autoplay. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can't always tell, and a mixed session is left alone. The same switch turns it off.
 - **Suggested songs under your playlists:** a few songs that fit, each added with one tap, at the end of a playlist you can change. Off until you turn it on under Recommendations & history (#880).
 - **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
@@ -23,9 +25,11 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixed
 
+- **Back on a page that didn't load:** an album or artist page opened offline has its Back button on screen.
+- **Back stops the music, on TV:** Android no longer keeps the stopped player listed.
+- **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.
+- **A link to a video that won't play:** Prism says why in plain words: private, removed, not available in your country or age-restricted.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
-- **Radios that listen back:** skip two songs by one artist right away and that artist's songs move back in radios and Autoplay, further with each skip, and hearing one through brings them back. Like a song, and some of the next ones are close to it. Only songs Prism picked move, and it's forgotten when the session ends. "Adapt as I listen" under Playback turns it off.
-- **Radios that keep to your language:** when most of the last few songs you heard share a language, songs clearly in another one move back in radios and Autoplay. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can't always tell, and a mixed session is left alone. The same switch turns it off.
 
 ## 1.9.1
 

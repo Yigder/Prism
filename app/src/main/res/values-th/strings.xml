@@ -2967,6 +2967,11 @@
     <string name="couldn_t_get_this_song_ready">เตรียมเพลงนี้ไม่ได้</string>
     <string name="isn_t_available_where_you_are">ไม่มีให้บริการในพื้นที่ของคุณ</string>
     <string name="wouldn_t_play">เล่นไม่ได้</string>
+    <string name="video_is_private">วิดีโอนี้เป็นวิดีโอส่วนตัว</string>
+    <string name="video_not_in_your_country">วิดีโอนี้ไม่พร้อมให้รับชมในประเทศของคุณ</string>
+    <string name="video_is_age_restricted">วิดีโอนี้จำกัดอายุ</string>
+    <string name="video_was_removed">วิดีโอนี้ถูกนำออกแล้ว</string>
+    <string name="video_is_not_available">วิดีโอนี้ไม่พร้อมให้รับชม</string>
     <string name="min">%1$s นาที</string>
     <string name="downloaded_2">ดาวน์โหลดแล้ว %1$s</string>
     <string name="pages_2">"%1$s หน้า: "</string>

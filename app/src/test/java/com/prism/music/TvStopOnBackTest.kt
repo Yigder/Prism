@@ -23,6 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -114,6 +115,25 @@ class TvStopOnBackTest {
         assertEquals("the queue is kept", 1, s.player.mediaItemCount)
     }
 
+    /** Prism's own link to the service: while it holds it, Android keeps the service and its media session. */
+    private fun link(): Any? = com.prism.music.playback.PlayerConnection::class.java
+        .getDeclaredField("controllerFuture").apply { isAccessible = true }.get(app.container.player)
+
+    @Test fun theStopLetsTheServiceGoSoItsSessionGoesToo() {
+        turnOn()
+        playing()
+        val scenario = open()
+        assertNotNull(link())
+        back(scenario)
+        assertNull("Prism let go of the service it stopped", link())
+        // Opened again before the old service was gone: the new link is not dropped with it.
+        app.container.player.connect()
+        service!!.destroy()
+        service = null
+        idle()
+        assertNotNull("the reopening keeps its link", link())
+    }
+
     @Test fun asItComesBackLeavesAndTheMusicPlaysOn() {
         val s = playing()
         back(open())
@@ -148,5 +168,6 @@ class TvStopOnBackTest {
         scenario.onActivity { finishing = it.isFinishing }
         assertFalse(finishing)
         assertTrue(s.player.playWhenReady)
+        assertNotNull(link())
     }
 }

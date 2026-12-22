@@ -2968,6 +2968,11 @@
     <string name="couldn_t_get_this_song_ready">Hindi maihanda ang kantang ito</string>
     <string name="isn_t_available_where_you_are">ay hindi available kung nasaan ka</string>
     <string name="wouldn_t_play">ay ayaw mag-play</string>
+    <string name="video_is_private">Pribado ang video na ito</string>
+    <string name="video_not_in_your_country">Hindi available ang video na ito sa iyong bansa</string>
+    <string name="video_is_age_restricted">May limitasyon sa edad ang video na ito</string>
+    <string name="video_was_removed">Inalis na ang video na ito</string>
+    <string name="video_is_not_available">Hindi available ang video na ito</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s na-download</string>
     <string name="pages_2">"%1$s page: "</string>

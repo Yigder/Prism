@@ -2968,6 +2968,11 @@
     <string name="couldn_t_get_this_song_ready">এই গানটি তৈরি করা যায়নি</string>
     <string name="isn_t_available_where_you_are">আপনার এলাকায় পাওয়া যায় না</string>
     <string name="wouldn_t_play">চলেনি</string>
+    <string name="video_is_private">এই ভিডিওটি ব্যক্তিগত</string>
+    <string name="video_not_in_your_country">এই ভিডিওটি আপনার দেশে উপলভ্য নয়</string>
+    <string name="video_is_age_restricted">এই ভিডিওটি বয়স-সীমাবদ্ধ</string>
+    <string name="video_was_removed">এই ভিডিওটি সরিয়ে দেওয়া হয়েছে</string>
+    <string name="video_is_not_available">এই ভিডিওটি উপলভ্য নয়</string>
     <string name="min">%1$s মিনিট</string>
     <string name="downloaded_2">%1$s ডাউনলোড করা</string>
     <string name="pages_2">"%1$sটি পেজ: "</string>

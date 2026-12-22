@@ -2037,7 +2037,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             player.pause()
             return
         }
-        if (player.hasNextMediaItem()) c.player.reportError(tr(R.string.moving_on_after_refusal, title, why))
+        // A link's song YouTube told nothing about is still named "Loading…": the reason is said by itself.
+        if (player.hasNextMediaItem()) c.player.reportError(if (title == tr(R.string.loading_2)) why else tr(R.string.moving_on_after_refusal, title, why))
         else {
             maybeAutoplay()
             if (c.queue.autoplayLoading) c.player.reportError(why)
@@ -2050,7 +2051,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             if (!stillThere()) return@launch
             if (!player.hasNextMediaItem()) {
-                c.player.reportError(tr(R.string.stopped_after_refusal, title, why))
+                c.player.reportError(if (title == tr(R.string.loading_2)) why else tr(R.string.stopped_after_refusal, title, why))
                 return@launch
             }
             // (Not play(): paused meanwhile, the next song waits paused.)

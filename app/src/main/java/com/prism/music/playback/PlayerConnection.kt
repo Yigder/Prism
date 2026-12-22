@@ -419,11 +419,25 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         controllerFuture = MediaController.Builder(context, token).buildAsync()
     }
 
-    /** The listener is leaving Prism and wants the music to end with it (I441): stopped, the queue and place kept. */
-    fun stopForLeaving() { service?.stopForLeaving() }
+    /**
+     * The listener is leaving Prism and wants the music to end with it (I441): stopped, the queue and place kept. Prism
+     * then lets go of its own link to the service: while it holds one, Android keeps the stopped service and lists its
+     * media session (1.9.2). The next screen's [connect] makes a new one.
+     */
+    fun stopForLeaving() {
+        val s = service ?: return
+        s.stopForLeaving()
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        controllerFuture = null
+        leaving = true
+    }
+
+    /** The service was told to stop and its link let go: its end mustn't drop the link a reopened Prism has made since. */
+    private var leaving = false
 
     internal fun attach(s: PlaybackService) {
         service = s
+        leaving = false
         s.musicSpeed = _musicSpeed.value
         s.musicPitch = _musicPitch.value
         s.partySpeed = partySpeed
@@ -455,8 +469,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         carryJob = null
         service?.player?.removeListener(this)
         service = null
-        controllerFuture?.let { MediaController.releaseFuture(it) }
-        controllerFuture = null
+        if (!leaving) {
+            controllerFuture?.let { MediaController.releaseFuture(it) }
+            controllerFuture = null
+        }
+        leaving = false
     }
 
     /**
