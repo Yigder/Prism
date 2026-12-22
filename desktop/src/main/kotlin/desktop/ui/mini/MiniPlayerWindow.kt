@@ -260,7 +260,7 @@ internal fun MiniLyricLine(state: PlayerState, song: Song, loader: LyricsLoader,
         val type = MaterialTheme.typography
         MaterialTheme(typography = type.copy(titleMedium = type.bodyMedium.copy(fontWeight = FontWeight.Medium))) {
             Box(Modifier.testTag("mini_lyric_line")) {
-                CurrentLyricStrip(lyricsState, state.playing, overScrubber = false, onClick = onOpenPlayer)
+                CurrentLyricStrip(lyricsState, state.playing, onClick = onOpenPlayer)
             }
         }
     }

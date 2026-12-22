@@ -387,9 +387,7 @@ fun PlayerOptionsSheet(
     // Playback diagnostics are on (Settings → About): the listener marks the moment they heard a stutter.
     if (settings.audioDiagnostics) put(MenuAction.MARK_STUTTER, ActionItem(PrismIcons.Info, tr(R.string.mark_a_stutter)) {
         val at = c.player.position
-        com.prism.music.playback.AudioDiagnostics.log(
-            "mark", tr(R.string.the_listener_heard_a_stutter_in, song.title, song.artistText, song.id).format(at / 60_000, at / 1000 % 60),
-        )
+        com.prism.music.playback.AudioDiagnostics.log("mark", stutterNote(song.title, song.artistText, song.id, at))
         toast(tr(R.string.marked_at_d_02d).format(at / 60_000, at / 1000 % 60))
     })
 
@@ -680,4 +678,10 @@ private fun MenuEditRow(
         )
         com.prism.music.ui.components.PrismSwitch(shown, null)
     }
+}
+
+/** The diagnostics line for a stutter heard [at] ms in. The text is formatted twice, so a "%" in a name is doubled. */
+internal fun stutterNote(title: String, artist: String, id: String, at: Long): String {
+    fun safe(s: String) = s.replace("%", "%%")
+    return tr(R.string.the_listener_heard_a_stutter_in, safe(title), safe(artist), safe(id)).format(at / 60_000, at / 1000 % 60)
 }

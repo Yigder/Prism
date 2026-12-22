@@ -252,8 +252,8 @@ fun androidx.compose.foundation.layout.BoxScope.TvLightChoice(
 /** A focused card and a progress line in the split light ([white] false) or White light, whichever is in use now. */
 @Composable
 private fun TvLightExample(white: Boolean) {
-    val ring = Brush.sweepGradient(PrismTokens.ringOf(white, PrismTokens.whiteAccent, PrismTokens.light))
-    val line = Brush.horizontalGradient(*PrismTokens.runOf(white, PrismTokens.whiteAccent, PrismTokens.light, dark = true).toTypedArray())
+    val ring = Brush.sweepGradient(PrismTokens.ringOf(white, PrismTokens.light))
+    val line = Brush.horizontalGradient(*PrismTokens.runOf(white, PrismTokens.light, dark = true).toTypedArray())
     androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
         androidx.compose.foundation.layout.Box(
             Modifier.size(96.dp).border(TV_RING, ring, TvShapes.card).padding(6.dp)

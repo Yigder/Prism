@@ -409,6 +409,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     var queueControlsOpen by remember { mutableStateOf(openPanelControls) }
     var showProviders by remember { mutableStateOf(false) }
     var statsOpen by rememberSaveable { mutableStateOf(false) }
+    // A half-open foldable shows the lyrics above the fold only once they're asked for.
+    var tableLyrics by rememberSaveable { mutableStateOf(false) }
     var showActions by remember { mutableStateOf(false) }
     var showSleep by remember { mutableStateOf(false) }
     var showTiming by remember { mutableStateOf(false) }
@@ -432,10 +434,13 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // off, that's when they're looked up on mobile data (#95).
     // Settings → Player → Layout (1.7.4); a wide player (tablet, landscape) keeps its own.
     val wideNow = com.prism.music.ui.theme.LocalWindowLayout.current.let { it.twoPanePlayer || it.shortLandscape || it.tabletop }
+    val sideShut = paneClosable && sideClosed && !lyricsOpen && !queueOpen && !statsOpen
+    // A wide player rests on its lyrics pane (except above a fold), which counts as opened too.
+    val lyricsPane = wideNow && !queueOpen && !statsOpen && !sideShut && (tableLyrics || !com.prism.music.ui.theme.LocalWindowLayout.current.tabletop)
     val layout = if (wideNow) com.prism.music.data.prefs.PlayerLayout.STANDARD else settings.player.layout
     // Q0 (1.8.8.5): the lyrics of the song shown, asked for at a skip-blend's press, so the lyric line never shows the
     // song fading out under the chosen one's cover; the time they follow is the shown song's too ([rememberPositionState]).
-    val lyricsState = rememberLyricsState(song, opened = lyricsOpen || settings.immersivePlayer || (settings.lyrics.onVideos && videoMode) || showProviders || layout == com.prism.music.data.prefs.PlayerLayout.LYRICS)
+    val lyricsState = rememberLyricsState(song, opened = lyricsOpen || lyricsPane || settings.immersivePlayer || (settings.lyrics.onVideos && videoMode) || showProviders || layout == com.prism.music.data.prefs.PlayerLayout.LYRICS)
     // With the lyrics in, the best part can start where a line does (or come from the chorus, without a heat curve).
     LaunchedEffect(song.id, lyricsState.lyrics) { if (lyricsState.lyrics?.synced == true) c.bestParts.refine(song) }
     // The playhead is read only where it's shown (the scrubber), so the player isn't recomposed as the song plays.
@@ -461,7 +466,6 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     PlayerSystemBars(view, navBand)
     // Lyrics on screen keep it awake (a wide player shows them unless its other pane is picked), and so does a music
     // video while it plays (GitHub #169: the screen went off mid-video).
-    val sideShut = paneClosable && sideClosed && !lyricsOpen && !queueOpen && !statsOpen
     // Only what the listener does is kept, so an untouched player stays as it comes.
     val keepSide = { if (paneClosable) sideMemory.keep(if (queueOpen) SidePane.QUEUE else if (sideClosed) SidePane.CLOSED else SidePane.LYRICS) }
     val lyricsInView = lyricsOpen || (wide && !queueOpen && !statsOpen && !sideShut)
@@ -1185,6 +1189,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                 if (p != PlayerPane.STATS) keepSide()
             },
             paneClosable = paneClosable,
+            tableLyrics = tableLyrics,
+            onTableLyrics = { tableLyrics = it },
             // Queue or stats off: back to what was under them (the lyrics, or nothing).
             onPaneRest = { queueOpen = false; statsOpen = false; keepSide() },
             onPaneClose = { lyricsOpen = false; queueOpen = false; statsOpen = false; sideClosed = true; keepSide() },
@@ -1650,7 +1656,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             val spacing = deckSpacing(parts, settings.shows(PlayerPart.VOLUME), small, tight = tightDeck || compact)
                             spacing.parts.forEachIndexed { i, part ->
                                 when (part) {
-                                    com.prism.music.data.prefs.DeckPart.STRIP -> CurrentLyricStrip(lyricsState, isPlaying && !covered && !controlsGone, overScrubber = stripOverScrubber(spacing.parts, i), singleLine = compact, onClick = openLyrics)
+                                    com.prism.music.data.prefs.DeckPart.STRIP -> CurrentLyricStrip(lyricsState, isPlaying && !covered && !controlsGone, singleLine = compact, onClick = openLyrics)
                                     com.prism.music.data.prefs.DeckPart.SCRUBBER -> PlayheadScrubber(position, pc.shownDuration) {
                                         // Settings → Player → "Stream quality" hides it (the full stats stay in the ⋯ menu).
                                         // In a song's opening seconds the middle offers its best part instead, while it's still ahead.

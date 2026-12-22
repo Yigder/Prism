@@ -212,13 +212,11 @@ fun PrismSwitch(
     val s = MaterialTheme.colorScheme
     val dim = if (enabled) 1f else 0.4f
     val lit by animateFloatAsState(if (checked) 1f else 0f, tween(PrismTokens.Motion.STANDARD), label = "lit")
-    // White light: the accent's track with its own ink for the knob (or, with a white accent, an ink track and the
-    // page's color for the knob), so it still reads.
+    // White light: an ink track and the page's color for the knob, so it still reads.
     val white = PrismTokens.white
-    val accent = PrismTokens.whiteAccent != null
-    val track = if (accent) s.primary else s.onSurface
+    val track = s.onSurface
     val knob by animateColorAsState(
-        if (checked) (if (white) (if (accent) s.onPrimary else s.surface) else Color.White) else s.onSurface.copy(alpha = 0.6f),
+        if (checked) (if (white) s.surface else Color.White) else s.onSurface.copy(alpha = 0.6f),
         tween(PrismTokens.Motion.QUICK), label = "knob",
     )
     val x by animateDpAsState(if (checked) 19.dp else 3.dp, tween(PrismTokens.Motion.STANDARD), label = "x")
