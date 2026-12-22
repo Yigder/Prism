@@ -249,6 +249,16 @@ class LocalFilesTest {
             val song = mp3().copyTo(File(tmp.root, "given.mp3"))
             desktop.app.openFiles(listOf(song.toPath()))
             assertTrue(waitFor { player.state.value.queue.size == 1 })
+            // A drop with nothing Prism plays says so; a folder, dropped or handed over, opens.
+            desktop.app.openDropped(listOf(notSong.toPath()))
+            assertTrue(waitFor { notices.size == 2 })
+            val folder = tmp.newFolder("dropped")
+            song.copyTo(File(folder, "a.mp3"))
+            song.copyTo(File(folder, "b.mp3"))
+            desktop.app.openDropped(listOf(folder.toPath()))
+            assertTrue(waitFor { player.state.value.queue.size == 2 })
+            val handed = desktop.app.LaunchLinks.parseArgs(listOf(folder.path)).single() as desktop.app.LaunchTarget.Files
+            assertEquals(listOf(folder.toPath()), handed.paths)
         } finally {
             desktop.app.openFilesTarget = null
             desktop.app.openFilesNoticeSink = null

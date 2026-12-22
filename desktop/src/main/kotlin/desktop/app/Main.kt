@@ -849,10 +849,7 @@ fun main(args: Array<String>) {
                                                     t.isDataFlavorSupported(java.awt.datatransfer.DataFlavor.javaFileListFlavor) -> {
                                                         @Suppress("UNCHECKED_CAST")
                                                         val dropped = (t.getTransferData(java.awt.datatransfer.DataFlavor.javaFileListFlavor) as? List<File>).orEmpty()
-                                                        val audio = desktop.app.LaunchLinks.filterAudioPaths(dropped.map { it.toPath() })
-                                                        if (audio.isNotEmpty()) {
-                                                            desktop.app.openFiles(audio)
-                                                        }
+                                                        desktop.app.openDropped(dropped.map { it.toPath() })
                                                     }
                                                     t.isDataFlavorSupported(java.awt.datatransfer.DataFlavor.stringFlavor) -> {
                                                         val text = t.getTransferData(java.awt.datatransfer.DataFlavor.stringFlavor) as? String

@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import java.net.URI
+import java.nio.file.Files
 import java.net.URLDecoder
 import java.nio.file.Path
 
@@ -94,24 +95,20 @@ object LaunchLinks {
         return targets
     }
 
-    /** Returns a [Path] if [arg] is a `file://` URI or local path with a supported audio extension. */
+    /** Returns a [Path] if [arg] is a `file://` URI or local path with a supported audio extension, or a folder's full path. */
     fun parseAudioPath(arg: String): Path? {
         val candidate = if (arg.startsWith("file:", ignoreCase = true)) {
             runCatching { Path.of(URI(arg)) }.getOrNull() ?: return null
         } else {
             runCatching { Path.of(arg) }.getOrNull() ?: return null
         }
-        val name = candidate.fileName?.toString() ?: return null
-        val ext = name.substringAfterLast('.', "").lowercase()
-        return if (ext in SUPPORTED_AUDIO_EXTENSIONS) candidate else null
+        return candidate.takeIf { isAudioName(it) || it.isAbsolute && Files.isDirectory(it) }
     }
 
-    /** Filters a list of arbitrary paths (e.g. from drag-and-drop) to supported audio files. */
-    fun filterAudioPaths(paths: List<Path>): List<Path> =
-        paths.filter { p ->
-            val ext = p.fileName?.toString()?.substringAfterLast('.', "")?.lowercase().orEmpty()
-            ext in SUPPORTED_AUDIO_EXTENSIONS
-        }
+    /** Filters a list of arbitrary paths (e.g. from drag-and-drop) to supported audio files and folders. */
+    fun filterAudioPaths(paths: List<Path>): List<Path> = paths.filter { isAudioName(it) || Files.isDirectory(it) }
+
+    private fun isAudioName(p: Path) = p.fileName?.toString()?.substringAfterLast('.', "")?.lowercase().orEmpty() in SUPPORTED_AUDIO_EXTENSIONS
 
     private fun extractUrl(text: String): String? {
         if (text.startsWith("prism://", ignoreCase = true)) return text.substringBefore(' ')
