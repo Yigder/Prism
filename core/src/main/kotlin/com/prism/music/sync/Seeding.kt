@@ -116,7 +116,8 @@ object Seeding {
             val order = s.order ?: theirOrder(theirs, s.kind, s.listId)
             val now = OrderedLists.members(store, s.kind, s.listId)
             val byId = now.associateBy { it.id }
-            val target = order.mapNotNull { byId[it] } + now.filter { it.id !in order }
+            val inOrder = order.toHashSet()
+            val target = order.mapNotNull { byId[it] } + now.filter { it.id !in inOrder }
             if (target.map { it.id } == now.map { it.id }) continue
             OrderedLists.set(store, s.kind, s.listId, target)
             kind.applyIncoming(mapOf(s.listId to OrderedLists.members(store, s.kind, s.listId)))
