@@ -16,6 +16,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 - **Move your podcasts in and out:** import the shows your old podcast app saved as an OPML file, or export the ones you added by RSS. Both are under Add a podcast by RSS.
+- **Tablets use the room:** song lists in two columns, the artist beside their music, and more shortcuts, genres and moods across Home and Search.
 
 ### Fixed
 
