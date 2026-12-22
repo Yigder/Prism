@@ -187,7 +187,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         private set
     /** Headphone correction (AutoEq): first, so the spatializer and the limiter work on the corrected sound. */
     /** Sing: the song's vocals taken out as it plays (first, on the music as it came from the decoder). */
-    private val vocals by lazy { com.prism.music.playback.sing.VocalStemProcessor(c.sing) }
+    private val vocalsMade = lazy { com.prism.music.playback.sing.VocalStemProcessor(c.sing) }
+    private val vocals by vocalsMade
     private val headphoneEq = ParametricEqProcessor()
     /** Skip silence for songs: their start and end only (#210); episodes keep Media3's skipper. */
     private val edges = EdgeSilenceProcessor()
@@ -1064,6 +1065,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.eqRefused.value = false
         session.release()
         player.release()
+        if (vocalsMade.isInitialized()) vocals.close()
         scope.cancel()
         super.onDestroy()
     }
