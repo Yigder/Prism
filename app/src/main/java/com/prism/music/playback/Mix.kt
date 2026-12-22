@@ -220,6 +220,9 @@ class MixEngine(
     /** C9: tracks when main.currentPosition last moved in [Phase.SYNCING] so a position stall holds the tail. */
     private var mainPosSeen = -1L
     private var mainPosAt = 0L
+    /** While lining up: the main player's place when it last moved, and when that was. */
+    private var lookPos = -1L
+    private var lookAt = 0L
     private var tailHeld = false
     private var loop: Job? = null
 
@@ -816,6 +819,7 @@ class MixEngine(
         syncActionAt = SystemClock.elapsedRealtime()
         tailStoppedAt = 0L; tailStoppedMs = 0L; tailStops = 0; nextWaitedMs = 0L
         resetMainStall()
+        lookPos = -1L
         phase = Phase.SYNCING
         note("the tail starts playing along, ${p.startMs - pos} ms before the blend")
         return 20
@@ -864,7 +868,17 @@ class MixEngine(
         val pos = main.currentPosition
         if (pos > p.startMs + 500 || pos < p.startMs - maxOf(p.leadMs, LEAD_MS) - 2000) return abort("seeked away", null, again = true)
         val now = SystemClock.elapsedRealtime()
+        // I451: a jump inside their own transition's longer lead-in leaves the tail seconds away, too far to shift into step
+        // before the spot (there was no blend at all): lined up afresh from there, in its style. (A position that stood still
+        // and caught up isn't a jump: it's held against the clock.)
+        val moved = if (lookPos < 0) 0L else pos - lookPos
+        if (p.saved != null && handoverMs == 0L && (moved < -JUMP_MS || moved - (now - lookAt) > JUMP_MS)) {
+            return abort("seeked while lining up", null, again = true)
+        }
+        if (moved != 0L || lookPos < 0 || !main.isPlaying) { lookPos = pos; lookAt = now }
         if (!main.isPlaying) {
+            // (Lined up from scratch once it plays, so their own transition's time to get in step counts from here.)
+            if (p.saved != null) p.leadMs = minOf(p.leadMs, p.startMs - pos)
             t.playWhenReady = main.playWhenReady
             // 1.8.7: paused (or loading) while the two are lined up. The clock goes on and the positions don't, so what was
             // read before doesn't hold after: the main player's lead over the clock put it seconds on from where it is
@@ -1383,6 +1397,8 @@ class MixEngine(
             return if (lengthMs - by >= LATE_MIN_MS) startMs + by else null
         }
 
+        /** The main player's place moving by more than this between two looks, while lining up, is a seek. */
+        private const val JUMP_MS = 1_000L
         /** Beyond the lead-in, what a blend started late leaves for the tail to be made and to load. */
         private const val LATE_SPARE_MS = 1_500L
         /** The shortest blend worth starting late (Auto's own shortest). */

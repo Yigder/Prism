@@ -282,8 +282,56 @@ class OwnTransitionTimingTest {
         runToTheEnd()
     }
 
+    /** Back 5 s while the two line up: lined up afresh, not with 5 s of silence in the second player. */
+    @Test fun aJumpBackWhileLiningUpStartsAfresh() {
+        build()
+        runUntil("4 s before the spot") { main.position() >= OWN.outMs - 4_000 }
+        val first = tails.size
+        main.moveTo(0, main.position() - 5_000)
+        main.seeks.clear()
+        assertOnItsSpot()
+        assertTrue("lined up with a new second player\n${mixLog()}", tails.size > first)
+        assertInItsStyle()
+        runToTheEnd()
+    }
+
+    /** Ahead to 1.5 s before the spot while the two line up: late, as when taken that close, and in its style. There was no blend. */
+    @Test fun aJumpAheadWhileLiningUpStartsLateInItsStyle() {
+        build()
+        runUntil("lining up") { main.position() >= OWN.outMs - 7_800 }
+        main.moveTo(0, OWN.outMs - 1_500)
+        main.seeks.clear()
+        val at = startsAt()
+        assertTrue("at $at ms\n${mixLog()}", at in OWN.outMs + 4_500..OWN.outMs + 6_000)
+        assertInItsStyle()
+        runToTheEnd()
+    }
+
+    /** Paused for 3 s while the two line up: not a jump, the same second player goes on, on its spot. */
+    @Test fun aPauseWhileLiningUpIsNotAJump() {
+        build()
+        runUntil("lining up") { main.position() >= OWN.outMs - 7_800 }
+        val first = tails.size
+        main.playWhenReady = false
+        val from = now()
+        runUntil("a pause") { now() - from >= 3_000 }
+        main.playWhenReady = true
+        assertOnItsSpot()
+        assertEquals(mixLog(), first, tails.size)
+        assertInItsStyle()
+    }
+
+    /** Jumped to 7 s before the spot on their speaker: it may start late, but there is one blend and it ends. */
+    @Test fun aNearJumpOnTheirSpeakerStillBlendsOnce() {
+        build(slips = SPEAKER, atMs = OWN.outMs - 7_000)
+        val at = startsAt()
+        assertTrue("at $at ms\n${mixLog()}", at in OWN.outMs - 250..OWN.outMs + 4_250)
+        runToTheEnd()
+        assertEquals("one hand-over", 1, main.seeks.count { it.fromIndex == 0 && it.toIndex == 1 })
+    }
+
     /** Taken close to the spot, as when trying it out, but with time to get ready: on its spot. */
-    @Test fun takenTenSecondsBeforeItsSpot() { build(atMs = OWN.outMs - 7_000); assertOnItsSpot(); assertInItsStyle() }
+    @Test fun takenSevenSecondsBeforeItsSpot() { build(atMs = OWN.outMs - 7_000); assertOnItsSpot(); assertInItsStyle() }
 
     /** Taken too close to get ready in time: it starts late, but in their style (1.9.0 played a plain blend). */
     @Test fun takenTooCloseItStartsLateInItsStyle() {
