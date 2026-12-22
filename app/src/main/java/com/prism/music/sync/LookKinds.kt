@@ -73,6 +73,7 @@ object LookKinds {
         "normalize_albums", "skip_silence_episodes", "preload", "replay_hours", "replay_theme_colors",
         "radio_tune_newness", "radio_tune_depth", "radio_tune_energy", "replay_story_font", "play_count_seconds",
         "play_count_account", "finish_lyric", "share_youtube_links", "content_country", "supported",
+        "output_icon", "home_square_videos", "replay_hide_milestones",
     )
 
     /** The class A settings kept on each device (see [SYNCED]). */

@@ -77,6 +77,38 @@ class SettingsUiTest {
         rule.waitForIdle()
     }
 
+    // The phone's rows Windows got in 1.9.2: each on the phone's page, writing its key, and found by search.
+
+    private fun click(label: String) = rule.onNode(hasText(label) and hasClickAction()).performScrollTo().performClick()
+
+    @Test
+    fun outputAsAnIconIsUnderWhatsOnThePlayer() {
+        val repo = TestSettings.fresh()
+        show(repo, SettingsPage.PLAYER)
+        click(tr(R.string.what_s_on_the_player))
+        click(tr(R.string.output_as_icon))
+        assertTrue(repo.readsBack { it.view.outputIcon }.view.outputIcon)
+        assertTrue(SettingsSearch.find(tr(R.string.output_as)).any { it.page == SettingsPage.PLAYER })
+    }
+
+    @Test
+    fun squareMusicVideoCardsAreOnHomeAndLibrary() {
+        val repo = TestSettings.fresh()
+        show(repo, SettingsPage.HOME_LIBRARY)
+        click(tr(R.string.video_cards_square))
+        assertTrue(repo.readsBack { it.view.homeSquareVideos }.view.homeSquareVideos)
+        assertTrue(SettingsSearch.find(tr(R.string.home_video_cards)).any { it.page == SettingsPage.HOME_LIBRARY })
+    }
+
+    @Test
+    fun replaysMilestonesAreOnRecommendationsAndHistory() {
+        val repo = TestSettings.fresh()
+        show(repo, SettingsPage.RECOMMENDATIONS_HISTORY)
+        click(tr(R.string.milestones))
+        assertTrue(repo.readsBack { it.behavior.replayHidesMilestones }.behavior.replayHidesMilestones)
+        assertTrue(SettingsSearch.find(tr(R.string.replay_show_title)).any { it.page == SettingsPage.RECOMMENDATIONS_HISTORY })
+    }
+
     @Test
     fun aSwitchWritesTheRealKey() {
         val repo = TestSettings.fresh()

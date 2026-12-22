@@ -23,6 +23,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Chapters:** a podcast episode or a long video that has chapters shows the one playing by the seek bar. Tap it, or Chapters in the ⋯ menu, to see them all and jump to one (#168).
 - **Tablets use the room:** song lists in two columns, the artist beside their music, and more shortcuts, genres and moods across Home and Search.
 - **Linux:** A first Linux build of the desktop app to try, from chewygander's work.
+- **Three phone settings reach Windows:** show the output device as an icon, square music video cards on Home, and leave Milestones off Replay. Music video cards on Home are now wide unless you pick Square.
 
 ### Fixed
 

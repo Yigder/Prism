@@ -6,6 +6,8 @@ import com.prism.music.data.HistoryPause
 import com.prism.music.data.PlayCount
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.tr
+import com.prism.music.ui.screens.ShowOption
+import com.prism.music.ui.screens.settings.ShowChipsRow
 import com.prism.music.ui.screens.settings.ChoiceRow
 import com.prism.music.ui.screens.settings.PickListRow
 import com.prism.music.ui.screens.settings.SliderRow
@@ -51,7 +53,7 @@ object RecommendationsHistoryPage : PageSpec {
     override val keys = listOf(
         "release_notifications", "radio_tune_newness", "radio_tune_depth", "radio_tune_energy",
         "history_paused_until", "play_count_seconds", "play_count_account",
-        "replay_hours", "replay_theme_colors", "replay_story_font", "rewind_notification", "recap_notify", "milestone_notify", "finish_lyric",
+        "replay_hours", "replay_theme_colors", "replay_story_font", "rewind_notification", "recap_notify", "milestone_notify", "replay_hide_milestones", "finish_lyric",
     )
 
     override fun value(s: AppSettings): String =
@@ -131,6 +133,11 @@ object RecommendationsHistoryPage : PageSpec {
                     tr(R.string.milestone_notification), b.milestoneNotify, info = tr(R.string.milestone_notification_info),
                     changed = b.milestoneNotify != d.behavior.milestoneNotify,
                 ) { prefs.setMilestoneNotify(it) }
+                ShowChipsRow(
+                    tr(R.string.replay_show_title),
+                    listOf(ShowOption(tr(R.string.milestones), !b.replayHidesMilestones) { prefs.setReplayHidesMilestones(!it) }),
+                    changed = b.replayHidesMilestones != d.behavior.replayHidesMilestones,
+                )
                 SwitchRow(
                     tr(R.string.finish_lyric_title), b.finishLyric, info = tr(R.string.finish_lyric_info),
                     changed = b.finishLyric != d.behavior.finishLyric,

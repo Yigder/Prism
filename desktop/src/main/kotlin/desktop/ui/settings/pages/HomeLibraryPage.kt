@@ -106,6 +106,7 @@ private fun chipLabel(name: String): String = SearchFilter.entries.firstOrNull {
 object HomeLibraryPage : PageSpec {
     override val keys = listOf(
         "home_continue", "recent_shows", "home_podcasts_button", "home_customize_top_button", "speed_dial_rows",
+        "home_square_videos",
         "home_header", "greeting_text", "greeting_show_name", "home_header_height", "home_header_picture", "home_layout", "home_shortcuts", "home_playlists",
         "home_recent_tiles", "auto_add_sections", "home_hide_kinds", "quick_picks_source", "quick_picks_radio", "speed_dial_youtube_only",
         "speed_dial_yours_first", "home_customize_button",
@@ -147,6 +148,12 @@ object HomeLibraryPage : PageSpec {
                     tr(R.string.speed_dial_rows), listOf(3, 5, 6), s.home.speedDialRows, { it.toString() },
                     info = tr(R.string.speed_dial_rows_info), changed = s.home.speedDialRows != d.home.speedDialRows,
                 ) { prefs.setSpeedDialRows(it) }
+                // #804: music videos' cards on Home, wide (as they come) or square like songs.
+                ChoiceRow(
+                    tr(R.string.home_video_cards), listOf(false, true), s.view.homeSquareVideos,
+                    { if (it) tr(R.string.video_cards_square) else tr(R.string.video_cards_wide) },
+                    info = tr(R.string.home_video_cards_info), changed = s.view.homeSquareVideos != d.view.homeSquareVideos,
+                ) { prefs.setHomeSquareVideos(it) }
             }
             Group(tr(R.string.search)) {
                 PickRow(

@@ -120,7 +120,7 @@ Player	bleed_roomy	B	look	Smaller controls over full picture	Left-half cover fil
 Player	queue_lengths	A	look	Song lengths in queue	
 Player	queue_played_moves	A	look	Drag already played songs	
 Player	queue_tidy	B	look	No remove buttons in queue	Show remove on hover / right-click only
-Player	output_icon	D	look	Output device as an icon	1.9.1 (#846): not on Windows yet
+Player	output_icon	A	look	Output device as an icon	
 Player	scroll_shows_controls	B		Scrolling up brings controls back	Goes with auto-hiding controls
 Player	crossfade_mark	D	look	Crossfade mark on progress bar	Mix
 Player	blend_covers	D	look	Covers dissolve during crossfade	Mix
@@ -242,7 +242,7 @@ Home & library	library_tiles	A		Library's top tiles
 Home & library	library_playlists_first	A		Playlists first	
 Home & library	playlist_hero_cover	B	look	Full-width playlist picture	Wide page banner
 Home & library	list_rows	A	look	Plain, lined or alternating rows	
-Home & library	home_square_videos	D	look	Square music video cards on Home	1.9.1 (#804): not on Windows yet
+Home & library	home_square_videos	A	look	Square music video cards on Home	
 Home & library	recent_shows	A		Recently played: songs or albums	
 Home & library	quick_picks_source	A		Prism's or YouTube's Quick picks	
 Home & library	speed_dial_yours_first	A		Your plays first in Speed dial	
@@ -470,4 +470,4 @@ Recommendations & history	playlist_suggestions	D		Suggested songs under a playli
 Recommendations & history	skip_ai_songs	D		Skips songs by AI-made artists (1.9.0 I335)	Waits for AI skipping in the desktop's radio and queue (the phone does it in Exclusions)
 Not on a page	playlist_songs_only	D		Hide music videos in playlists (1.9.1 I395 #860)	Playlist sort menu; waits for the filter on the desktop
 Not on a page	tv_stop_on_back	C		Back out of the TV app stops the music (1.9.1 I441 #887)	TV only
-Recommendations & history	replay_hide_milestones	D		Show on Replay: Milestones (1.9.1 I446)	Not on Windows yet: its Replay page always shows them
+Recommendations & history	replay_hide_milestones	A		Show on Replay: Milestones (1.9.1 I446)	

@@ -379,6 +379,9 @@ fun ShelfSection(
     }
 }
 
+/** #804: true on Home while music videos' cards are wide there; everywhere else they're square. */
+val LocalWideVideoCards = androidx.compose.runtime.compositionLocalOf { false }
+
 @Composable
 fun BrowseCard(
     item: BrowseItem,
@@ -389,10 +392,13 @@ fun BrowseCard(
     val shapes = PrismDesktopTheme.shapes
     val isArtist = item is ArtistItem
     val artShape = if (isArtist) shapes.pill else shapes.tile
+    // A music video's wide card: half as wide again, 16:9 (the phone's).
+    val wide = LocalWideVideoCards.current && item is SongItem && item.song.isVideo
+    val width = if (wide) 237.dp else 158.dp
 
     Column(
         modifier = modifier
-            .width(158.dp)
+            .width(width)
             .clickable(onClick = onClick)
             .padding(bottom = 4.dp),
         horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,
@@ -401,7 +407,7 @@ fun BrowseCard(
             thumbnail = desktop.data.extras.OwnCovers.itemArt(item),
             seedKey = item.id.ifBlank { item.title },
             shape = artShape,
-            modifier = Modifier.size(158.dp),
+            modifier = Modifier.size(width, if (wide) width * 9 / 16 else width),
             contentDescription = item.title,
         )
         Spacer(Modifier.height(8.dp))

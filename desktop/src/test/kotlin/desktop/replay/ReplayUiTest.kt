@@ -1,5 +1,8 @@
 package desktop.replay
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
@@ -10,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import com.prism.music.data.StoryPart
+import com.prism.music.data.prefs.AppSettings
 import com.prism.music.ui.screens.ReplayTags
 import desktop.data.DesktopDatabase
 import desktop.replay.ui.ReplayHomeSection
@@ -41,6 +45,24 @@ class ReplayUiTest {
     private fun replayAt(now: Long): Replay {
         val d = ReplayFixtures.seeded(tmp.root, until = now).also { db = it }
         return ReplayFixtures.replay(d, tmp.root, now)
+    }
+
+    /** replay_hide_milestones (I446): the page's Milestones can be left off. */
+    @Test fun milestonesShowUnlessTurnedOff() {
+        val now = ReplayFixtures.at(2026, 12, 5, 12)
+        val d = ReplayFixtures.seeded(tmp.root, until = now).also { db = it }
+        val watch = com.prism.music.data.MilestoneWatch(
+            stats = { DatabaseReplay(d) }, prefsOf = { android.content.FilePrefs(java.io.File(tmp.root, "milestones.json")) },
+            on = { false }, notify = {}, scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default),
+        )
+        val replay = ReplayFixtures.replay(d, tmp.root, now, milestones = watch)
+        var s by mutableStateOf(AppSettings())
+        rule.setContent { PrismDesktopTheme(settings = s) { ReplayPage(onPlaySongs = { _, _ -> }, onNavigate = {}, replay = replay, storyAutoAdvance = false) } }
+        rule.waitUntil(10_000) { runCatching { node(ReplayTags.MILESTONES).assertExists(); true }.getOrDefault(false) }
+        s = s.copy(behavior = s.behavior.copy(replayHidesMilestones = true))
+        rule.waitForIdle()
+        node(ReplayTags.MILESTONES).assertDoesNotExist()
+        node(ReplayPageTags.HERO).assertExists()
     }
 
     @Test fun nothingPlayedShowsTheEmptyPage() {

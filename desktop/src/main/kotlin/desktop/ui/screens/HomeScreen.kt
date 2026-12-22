@@ -1,5 +1,7 @@
 package desktop.ui.screens
 
+import desktop.ui.components.LocalWideVideoCards
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.Image
 import com.prism.music.data.ExplicitFilter
 import androidx.compose.foundation.background
@@ -193,55 +195,57 @@ fun HomeScreen(
                     )
                 } else {
                     val blocks = remember(settings, state.shelves, accountName) { homeBlocks(settings, state.shelves, accountName?.ifBlank { null }) }
-                    Column(
-                        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-                    ) {
-                        HomeTop(recent, accountName, nowPlaying, onNavigate)
-                        Spacer(Modifier.height(spacing.md))
+                    CompositionLocalProvider(LocalWideVideoCards provides !settings.view.homeSquareVideos) {
                         Column(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.xl),
-                            verticalArrangement = Arrangement.spacedBy(spacing.lg),
+                            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                         ) {
-                            // Support Prism's 100-hour card (desktop.support): once, by the phone's rules.
-                            desktop.support.SupportHomeCard(settings)
-                            var youtubeIndex = 0
-                            blocks.forEach { block ->
-                                when (block) {
-                                    is HomeBlock.Tiles -> ShortcutTiles(recent, onNavigate, onPlaySongs)
-                                    is HomeBlock.QuickPicks -> QuickPicksSection(block.title, state.shelves, accountName, plays, liked, onPlaySongs, onStartRadio)
-                                    is HomeBlock.MadeForYou -> {
-                                        val mixes by forYou.mixes.collectAsState()
-                                        MixShelf(block.title, mixes.orEmpty(), "home_made_for_you", onOpen = { onNavigate(Route.Mix(it.id, it.title)) })
-                                        // New to you and Deep cuts beside it while Made for you is set to add them (desktop.foryou).
-                                        if (forYou.discoverOnHome && blocks.none { it is HomeBlock.Discover }) DiscoverShelves(forYou, onNavigate)
+                            HomeTop(recent, accountName, nowPlaying, onNavigate)
+                            Spacer(Modifier.height(spacing.md))
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.xl),
+                                verticalArrangement = Arrangement.spacedBy(spacing.lg),
+                            ) {
+                                // Support Prism's 100-hour card (desktop.support): once, by the phone's rules.
+                                desktop.support.SupportHomeCard(settings)
+                                var youtubeIndex = 0
+                                blocks.forEach { block ->
+                                    when (block) {
+                                        is HomeBlock.Tiles -> ShortcutTiles(recent, onNavigate, onPlaySongs)
+                                        is HomeBlock.QuickPicks -> QuickPicksSection(block.title, state.shelves, accountName, plays, liked, onPlaySongs, onStartRadio)
+                                        is HomeBlock.MadeForYou -> {
+                                            val mixes by forYou.mixes.collectAsState()
+                                            MixShelf(block.title, mixes.orEmpty(), "home_made_for_you", onOpen = { onNavigate(Route.Mix(it.id, it.title)) })
+                                            // New to you and Deep cuts beside it while Made for you is set to add them (desktop.foryou).
+                                            if (forYou.discoverOnHome && blocks.none { it is HomeBlock.Discover }) DiscoverShelves(forYou, onNavigate)
+                                        }
+                                        is HomeBlock.Discover -> {
+                                            val discovered by forYou.discovered.collectAsState()
+                                            val which = if (block.key == HomeSections.NEW_TO_YOU) Discover.NEW else Discover.DEEP
+                                            val tag = if (block.key == HomeSections.NEW_TO_YOU) "home_new_to_you" else "home_deep_cuts"
+                                            discovered[which]?.let { MixShelf(block.title, listOf(it), tag, onOpen = { m -> onNavigate(Route.Mix(m.id, m.title)) }) }
+                                        }
+                                        is HomeBlock.Recent -> RecentSection(block.title, plays, recent, onPlaySongs, onNavigate)
+                                        is HomeBlock.Liked -> if (liked.isNotEmpty()) SongCards(block.title, liked.take(20), "home_liked", onPlaySongs, onNavigate)
+                                        is HomeBlock.Replay -> desktop.replay.ui.ReplayHomeSection(replay, onNavigate)
+                                        is HomeBlock.SpeedDial -> SpeedDialSection(block.title, state.shelves, accountName, plays, recent, liked, onPlaySongs, onNavigate)
+                                        is HomeBlock.YouTube -> ShelfSection(
+                                            shelf = block.shelf.copy(title = block.title),
+                                            tagPrefix = "home_shelf_${youtubeIndex++}",
+                                            onPlaySongs = onPlaySongs,
+                                            onNavigate = onNavigate,
+                                        )
+                                        is HomeBlock.Yours -> YoursSection(block, yourLists, onPlaySongs, onNavigate)
+                                        is HomeBlock.NewReleases -> NewReleasesSection(block.title, extras, onPlaySongs, onNavigate)
+                                        is HomeBlock.Holiday -> HolidaySection(block.title, extras, onNavigate)
+                                        is HomeBlock.OnThisDay -> OnThisDaySection(block.title, plays, onPlaySongs, onNavigate)
+                                        is HomeBlock.Genres -> GenresSection(block.title, likedAll, listening, onNavigate)
+                                        is HomeBlock.Moods -> MoodsSection(block.title, musicSource, onNavigate)
+                                        is HomeBlock.Own -> OwnSection(block, ownSources, onPlaySongs, onNavigate)
                                     }
-                                    is HomeBlock.Discover -> {
-                                        val discovered by forYou.discovered.collectAsState()
-                                        val which = if (block.key == HomeSections.NEW_TO_YOU) Discover.NEW else Discover.DEEP
-                                        val tag = if (block.key == HomeSections.NEW_TO_YOU) "home_new_to_you" else "home_deep_cuts"
-                                        discovered[which]?.let { MixShelf(block.title, listOf(it), tag, onOpen = { m -> onNavigate(Route.Mix(m.id, m.title)) }) }
-                                    }
-                                    is HomeBlock.Recent -> RecentSection(block.title, plays, recent, onPlaySongs, onNavigate)
-                                    is HomeBlock.Liked -> if (liked.isNotEmpty()) SongCards(block.title, liked.take(20), "home_liked", onPlaySongs, onNavigate)
-                                    is HomeBlock.Replay -> desktop.replay.ui.ReplayHomeSection(replay, onNavigate)
-                                    is HomeBlock.SpeedDial -> SpeedDialSection(block.title, state.shelves, accountName, plays, recent, liked, onPlaySongs, onNavigate)
-                                    is HomeBlock.YouTube -> ShelfSection(
-                                        shelf = block.shelf.copy(title = block.title),
-                                        tagPrefix = "home_shelf_${youtubeIndex++}",
-                                        onPlaySongs = onPlaySongs,
-                                        onNavigate = onNavigate,
-                                    )
-                                    is HomeBlock.Yours -> YoursSection(block, yourLists, onPlaySongs, onNavigate)
-                                    is HomeBlock.NewReleases -> NewReleasesSection(block.title, extras, onPlaySongs, onNavigate)
-                                    is HomeBlock.Holiday -> HolidaySection(block.title, extras, onNavigate)
-                                    is HomeBlock.OnThisDay -> OnThisDaySection(block.title, plays, onPlaySongs, onNavigate)
-                                    is HomeBlock.Genres -> GenresSection(block.title, likedAll, listening, onNavigate)
-                                    is HomeBlock.Moods -> MoodsSection(block.title, musicSource, onNavigate)
-                                    is HomeBlock.Own -> OwnSection(block, ownSources, onPlaySongs, onNavigate)
                                 }
+                                if (settings.home.customizeButton) CustomizeHomeButton { onNavigate(Route.Settings(CUSTOMIZE_PAGE)) }
+                                Spacer(Modifier.height(spacing.lg))
                             }
-                            if (settings.home.customizeButton) CustomizeHomeButton { onNavigate(Route.Settings(CUSTOMIZE_PAGE)) }
-                            Spacer(Modifier.height(spacing.lg))
                         }
                     }
                 }

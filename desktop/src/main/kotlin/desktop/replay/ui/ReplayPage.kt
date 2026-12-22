@@ -303,7 +303,8 @@ private fun ReplayBody(
             }
         }
     }
-    MilestonesSection(replay)
+    // I446: left off with Settings, Recommendations & history, Show on Replay.
+    if (!PrismDesktopTheme.settings.behavior.replayHidesMilestones) MilestonesSection(replay)
     // "Finish the lyric": the phone's own card and game (nothing unless its setting is on and enough lyrics are saved).
     CompositionLocalProvider(LocalContainer provides replay.container) { FinishLyricCard(Modifier.widthIn(max = 720.dp)) }
     TopSongs(replay, d, period, onPlaySongs)

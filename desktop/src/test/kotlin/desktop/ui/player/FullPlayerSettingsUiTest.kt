@@ -13,7 +13,9 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTouchInput
@@ -177,6 +179,17 @@ class FullPlayerSettingsUiTest {
         show(base, outputDevice = { "Made-up Speakers" })
         rule.mainClock.advanceTimeBy(500)
         rule.waitUntil(5_000) { rule.mainClock.advanceTimeByFrame(); exists("full_player_output") }
+        rule.onNodeWithText("Made-up Speakers").assertExists()
+    }
+
+    /** output_icon (#846): only the icon, and the device's name is still what Narrator reads. */
+    @Test fun outputDeviceAsAnIcon() {
+        rule.mainClock.autoAdvance = false
+        show(base.copy(view = base.view.copy(outputIcon = true)), outputDevice = { "Made-up Speakers" })
+        rule.mainClock.advanceTimeBy(500)
+        rule.waitUntil(5_000) { rule.mainClock.advanceTimeByFrame(); exists("full_player_output") }
+        rule.onNodeWithText("Made-up Speakers").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Made-up Speakers", useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test fun outputDeviceHidden() {
