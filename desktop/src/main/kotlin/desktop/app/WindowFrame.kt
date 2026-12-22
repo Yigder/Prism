@@ -267,3 +267,7 @@ internal fun ResizeGrips(window: Window, maximized: Boolean, watch: ScreenWatch 
         }
     }
 }
+
+/** Whether [component] is [window] or sits in it (a dialog or another window of Prism's isn't). */
+internal fun isInWindow(component: java.awt.Component?, window: java.awt.Window): Boolean =
+    component === window || (component != null && javax.swing.SwingUtilities.getWindowAncestor(component) === window)
