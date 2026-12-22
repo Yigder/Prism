@@ -276,4 +276,37 @@ class ClipFetcherTest {
         println("[clip] first frame: $first")
         assertTrue("the first frame is a key frame at 0: $first", first.startsWith("1,0.000000") || first.startsWith("0.000000,1"))
     }
+
+    @Test fun aLowFileIsFetchedSharperAndStaysWhenItCannot() = runBlocking {
+        val fake = serveSynthetic()
+        var top = 480
+        val f = ClipFetcher(OkHttpClient.Builder().addInterceptor(fake).build(), {
+            playerCalls.getAndIncrement()
+            answer(format(if (top == 480) 135 else 136, top, 24, link, stream.indexStart, stream.indexEnd))
+        }, files)
+        suspend fun ask(id: String, height: Int, allowed: Boolean = true) =
+            f.fetch(id, 5_000, 9_000, height, saved = false, allowed = { allowed }, minHeight = height) as ClipFetch.Got
+
+        assertEquals(480, ask("vidvidvid01", 480).height)
+        // The fetch fails: the low file is still the answer.
+        top = 720
+        fake.refuse = { true }
+        assertEquals(480, ask("vidvidvid01", 720).height)
+        // The network is not allowed: the same, without asking.
+        var asked = playerCalls.get()
+        assertEquals(480, ask("vidvidvid01", 720, allowed = false).height)
+        assertEquals(asked, playerCalls.get())
+        // It can be had: the sharper one.
+        fake.refuse = { false }
+        assertEquals(720, ask("vidvidvid01", 720).height)
+        // A video with nothing higher: nothing is downloaded again, and it is asked about only once.
+        top = 480
+        ask("vidvidvid02", 480)
+        val ranges = fake.asked.size
+        asked = playerCalls.get()
+        assertEquals(480, ask("vidvidvid02", 720).height)
+        assertEquals(480, ask("vidvidvid02", 720).height)
+        assertEquals(asked + 1, playerCalls.get())
+        assertEquals(ranges, fake.asked.size)
+    }
 }

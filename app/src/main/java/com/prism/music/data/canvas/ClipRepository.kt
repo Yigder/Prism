@@ -183,7 +183,7 @@ class ClipRepository(private val dao: CanvasClipDao, private val finder: ClipFin
         if (needsFinding(row, now) && allowed()) row = find(song, row, height, chorusMs, now) { s -> run?.note("find", s) } ?: row
         run?.step("find")
         var clip = row?.clip() ?: return null
-        var got = fetcher.fetch(clip.videoId, clip.startMs, clip.endMs, height, saved, allowed)
+        var got = fetcher.fetch(clip.videoId, clip.startMs, clip.endMs, height, saved, allowed, minHeight = height)
         run?.step("fetch")
         run?.note("fetch", fetchNote(got))
         if (got is ClipFetch.None && got.why in GONE && allowed() && row?.picked != true) {
@@ -191,7 +191,7 @@ class ClipRepository(private val dao: CanvasClipDao, private val finder: ClipFin
             row = find(song, row, height, chorusMs, now) { s -> run?.note("find", s) } ?: return null
             run?.step("find")
             clip = row.clip() ?: return null
-            got = fetcher.fetch(clip.videoId, clip.startMs, clip.endMs, height, saved, allowed)
+            got = fetcher.fetch(clip.videoId, clip.startMs, clip.endMs, height, saved, allowed, minHeight = height)
             run?.step("fetch")
             run?.note("fetch", fetchNote(got))
         }

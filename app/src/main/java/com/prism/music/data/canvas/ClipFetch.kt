@@ -103,28 +103,38 @@ class ClipFetcher(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     /** Fetches under way, so the player and the next-song preparation asking for the same loop share one. */
     private val inFlight = HashMap<String, Deferred<ClipFetch>>()
+    /** Loops whose video was found to have nothing sharper than the file kept, so it isn't asked again while the app runs. */
+    private val noSharper: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * The loop for [videoId]'s [startMs]..[endMs]: a kept file when there is one (no network at all), else fetched at
      * the best height up to [maxHeight] if [allowed] says the network may be used now (the caller folds Wi-Fi, the
      * mobile-data chip and Data saver into it). [saved] keeps it with the song's download. A kept file below
-     * [minHeight] doesn't count (to fetch a sharper one); offline callers leave it at 0.
+     * [minHeight] is fetched again sharper when the network may be used, and is still what comes back when that
+     * can't be had.
      */
     suspend fun fetch(
         videoId: String, startMs: Long, endMs: Long, maxHeight: Int, saved: Boolean,
         allowed: () -> Boolean, minHeight: Int = 0,
     ): ClipFetch {
         require(endMs > startMs) { "endMs must be after startMs" }
-        val kept = withContext(Dispatchers.IO) { files.find(videoId, startMs, endMs, minHeight) }
-        if (kept != null) return withContext(Dispatchers.IO) { gotFromFile(if (saved) files.save(kept) else kept) }
+        val kept = withContext(Dispatchers.IO) { files.find(videoId, startMs, endMs) }
+        suspend fun old() = kept?.let { withContext(Dispatchers.IO) { gotFromFile(if (saved) files.save(it) else it) } }
+        val loopKey = "$videoId/$startMs-$endMs/$maxHeight"
+        if (kept != null && (kept.height >= minHeight || loopKey in noSharper || !allowed())) return old()!!
         if (!allowed()) return ClipFetch.None(ClipFetch.Why.NOT_ALLOWED)
+        val below = kept?.height ?: 0
         val key = "$videoId/$startMs-$endMs/$maxHeight/$minHeight"
         val job = synchronized(inFlight) {
             inFlight[key] ?: scope.async(start = CoroutineStart.LAZY) {
-                try { network(videoId, startMs, endMs, maxHeight, saved) } finally { synchronized(inFlight) { inFlight.remove(key) } }
+                try { network(videoId, startMs, endMs, maxHeight, saved, below) } finally { synchronized(inFlight) { inFlight.remove(key) } }
             }.also { inFlight[key] = it }
         }
         val got = job.await()
+        if (got is ClipFetch.None && kept != null) {
+            if (got.why == ClipFetch.Why.NO_STREAM) noSharper += loopKey
+            return old()!!
+        }
         // A second asker wanted it saved, the first didn't: same file, moved.
         if (saved && got is ClipFetch.Got && !got.saved) {
             val moved = withContext(Dispatchers.IO) {
@@ -141,7 +151,8 @@ class ClipFetcher(
         val initEnd: Long, val indexStart: Long, val indexEnd: Long,
     )
 
-    private suspend fun network(videoId: String, startMs: Long, endMs: Long, maxHeight: Int, saved: Boolean): ClipFetch {
+    /** [below] is the height of the file already kept: a stream no higher than that isn't downloaded. */
+    private suspend fun network(videoId: String, startMs: Long, endMs: Long, maxHeight: Int, saved: Boolean, below: Int): ClipFetch {
         var lastError = ""
         val steps = StringBuilder()
         for (attempt in 0..1) {
@@ -156,7 +167,8 @@ class ClipFetcher(
             steps.append("answer ").append((System.nanoTime() - asked) / 1_000_000).append(" ms").append(if (known != null) " (the finder's)" else "")
             val status = answer.str("playabilityStatus", "status")
             if (status != "OK") return ClipFetch.None(ClipFetch.Why.UNPLAYABLE, status ?: "no status")
-            val stream = chooseStream(answer, maxHeight) ?: return ClipFetch.None(ClipFetch.Why.NO_STREAM)
+            val stream = chooseStream(answer, maxHeight)?.takeIf { it.height > below }
+                ?: return ClipFetch.None(ClipFetch.Why.NO_STREAM)
             try {
                 return cut(videoId, stream, startMs, endMs, saved, steps)
             } catch (e: Refused) {
