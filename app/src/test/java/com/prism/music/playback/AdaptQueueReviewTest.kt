@@ -249,6 +249,24 @@ class AdaptQueueReviewTest {
         assertEquals("picked", 0, down("x"))
     }
 
+    @Test fun aHostsMovesArentSkips() {
+        val s = start()
+        c.queue.followingHost = true
+        next(s, 3)
+        c.queue.followingHost = false
+        assertEquals("the host moved on", 0, down("x"))
+    }
+
+    @Test fun previousRoundTheEndIsntASkip() {
+        val s = start(items = listOf("x1", "b", "x2").map { song(it).toMediaItem() })
+        s.player.repeatMode = Player.REPEAT_MODE_ALL
+        s.player.seekToPreviousMediaItem()
+        assertEquals("x2", s.player.currentMediaItem?.mediaId)
+        s.player.seekToPreviousMediaItem()
+        assertEquals("b", s.player.currentMediaItem?.mediaId)
+        assertEquals("they went back", 0, down("x"))
+    }
+
     @Test fun shuffledTheOrderStaysWholeThroughTopUpRemovalAndUndo() {
         val s = start()
         c.player.testPlayer = s.player

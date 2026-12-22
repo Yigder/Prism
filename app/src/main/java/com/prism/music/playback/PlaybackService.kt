@@ -1107,8 +1107,28 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             return
         }
         val tapped = c.queue.listenerPick.also { c.queue.listenerPick = null }
-        // Next pressed (or a song picked) before this one had its say: a skip, for recommendations' sake.
-        flushPlayTime(skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK)
+        val prismLeft = c.queue.leftByPrism.also { c.queue.leftByPrism = null }
+        // Previous: the song left is the one that comes next again.
+        val before = lastWindow
+        val mayBeBack = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !freshOrder && before >= 0 && before < player.mediaItemCount
+        fun previousOf(i: Int, repeat: Int = Player.REPEAT_MODE_OFF) = player.currentTimeline.getPreviousWindowIndex(i, repeat, player.shuffleModeEnabled)
+        val oneBack = mayBeBack && previousOf(before) == player.currentMediaItemIndex
+        // "Blend when I skip": Previous pressed twice goes straight to the song before the one before.
+        val twoBack = if (!mayBeBack || oneBack || !::skipFade.isInitialized || !skipFade.cutBack) emptyList()
+            else generateSequence(before) { i -> previousOf(i).takeIf { it != C.INDEX_UNSET } }
+                .toList().let { way -> way.indexOf(player.currentMediaItemIndex).let { if (it > 0) way.take(it) else emptyList() } }
+        val back = oneBack || twoBack.isNotEmpty()
+        // Gone back, round the end too (Repeat all). Not a song the listener picked there, nor two going round (Next is Previous).
+        val wentBack = mayBeBack && (tapped == null || mediaItem?.mediaId != tapped) &&
+            !(player.mediaItemCount == 2 && player.repeatMode == Player.REPEAT_MODE_ALL) &&
+            (back || player.repeatMode == Player.REPEAT_MODE_ALL && previousOf(before, Player.REPEAT_MODE_ALL) == player.currentMediaItemIndex)
+        // Next pressed (or another song picked) before this one had its say: a skip, for recommendations' sake. Going
+        // back isn't one, nor is a blend's hand-over, a host's move, or Prism moving on by itself.
+        val handedOver = ::mix.isInitialized && mix.handingOver
+        flushPlayTime(
+            skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !wentBack && !handedOver && !c.queue.followingHost &&
+                (prismLeft == null || prismLeft != trackedSong?.id),
+        )
         applyLiveVideo()
         val song = mediaItem?.toSong() ?: return
         // Disliked songs are passed over when the queue reaches them on its own (tapping one still plays it), and so are
@@ -1159,18 +1179,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
         // Offline, songs that aren't on the phone are passed over too (#55): they'd play as far as any cached start
         // goes and then cut to the next song. C5 (I124, I177): on Next and Previous too, each the way it was going.
-        val before = lastWindow
         lastWindow = player.currentMediaItemIndex
         val skipping = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK
-        // Previous: the song left is the one that comes next again.
-        val mayBeBack = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !freshOrder && before >= 0 && before < player.mediaItemCount
         freshOrder = false
-        val oneBack = mayBeBack && player.currentTimeline.getPreviousWindowIndex(before, Player.REPEAT_MODE_OFF, player.shuffleModeEnabled) == player.currentMediaItemIndex
-        // "Blend when I skip": Previous pressed twice goes straight to the song before the one before.
-        val twoBack = if (!mayBeBack || oneBack || !::skipFade.isInitialized || !skipFade.cutBack) emptyList()
-            else generateSequence(before) { i -> player.currentTimeline.getPreviousWindowIndex(i, Player.REPEAT_MODE_OFF, player.shuffleModeEnabled).takeIf { it != C.INDEX_UNSET } }
-                .toList().let { way -> way.indexOf(player.currentMediaItemIndex).let { if (it > 0) way.take(it) else emptyList() } }
-        val back = oneBack || twoBack.isNotEmpty()
         // Two songs going round (Repeat all): Next leads to the same song as Previous, so neither counts.
         if (oneBack && !(player.mediaItemCount == 2 && player.repeatMode == Player.REPEAT_MODE_ALL)) nextInQueueAgain(before)
         twoBack.forEach(::nextInQueueAgain)
