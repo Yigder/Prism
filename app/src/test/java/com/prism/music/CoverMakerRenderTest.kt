@@ -1,8 +1,20 @@
 package com.prism.music
 
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.ui.screens.CoverDesign
+import com.prism.music.ui.screens.drawCover
+import com.prism.music.ui.screens.drawHolidayCover
 import com.prism.music.ui.screens.renderCover
 import com.prism.music.ui.theme.BackdropKind
 import org.junit.Assert.assertEquals
@@ -35,5 +47,22 @@ class CoverMakerRenderTest {
             assertTrue(bmp.getPixel(4, 4) != 0)
             File(out, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+    }
+
+    /** screens2-B19: with the phone's text made large, the preview's name is drawn as in the saved picture. */
+    @Test
+    fun theSystemFontSizeDoesNotChangeACover() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        fun drawn(fontScale: Float, draw: DrawScope.(TextMeasurer) -> Unit): Bitmap {
+            val density = Density(1f, fontScale)
+            val image = ImageBitmap(400, 400)
+            val measurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
+            CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(image), Size(400f, 400f)) { draw(measurer) }
+            return image.asAndroidBitmap()
+        }
+        val design = CoverDesign("Songs for a very long drive")
+        assertTrue(drawn(1f) { drawCover(design, it) }.sameAs(drawn(1.5f) { drawCover(design, it) }))
+        val mix = com.prism.music.data.seasonal.HolidayMixes.all.first()
+        assertTrue(drawn(1f) { drawHolidayCover(mix, "Made-up holiday mix", it) }.sameAs(drawn(1.5f) { drawHolidayCover(mix, "Made-up holiday mix", it) }))
     }
 }

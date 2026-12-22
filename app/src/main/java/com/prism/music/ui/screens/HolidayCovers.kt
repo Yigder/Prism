@@ -36,7 +36,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.sp
 import com.prism.music.R
 import com.prism.music.data.seasonal.Holiday
 import com.prism.music.data.seasonal.HolidayMix
@@ -90,7 +89,7 @@ fun DrawScope.drawHolidayCover(mix: HolidayMix, name: String?, text: TextMeasure
     if (name != null) {
         val pad = w * 0.075f
         val px = when { name.length <= 12 -> 0.12f; name.length <= 22 -> 0.098f; else -> 0.082f } * w
-        val style = TextStyle(color = Color.White, fontFamily = holidayFont, fontWeight = FontWeight.Medium, fontSize = (px / density).sp, lineHeight = (px * 1.05f / density).sp)
+        val style = TextStyle(color = Color.White, fontFamily = holidayFont, fontWeight = FontWeight.Medium, fontSize = px.toSp(), lineHeight = (px * 1.05f).toSp())
         val layout = text.measure(name, style, overflow = TextOverflow.Ellipsis, maxLines = 3, constraints = Constraints(maxWidth = (w - pad * 2).toInt().coerceAtLeast(1)))
         drawText(layout, topLeft = Offset(pad, h - pad - layout.size.height - w * 0.02f))
     }
