@@ -172,6 +172,8 @@ internal class ReplayStory(
     val milestones: List<com.prism.music.data.RewindMilestone> = emptyList(),
     val finds: List<SongPlays> = emptyList(),
     val findCount: Int = finds.size,
+    /** Settings, "Prism name on shared cards": off, the story and its pictures say "Replay" and "Rewind" alone. */
+    val named: Boolean = true,
 ) {
     /** A line from the #1 song; a year's story can open before it's in and take it after ([fillRewindLater], I83). */
     var topLyric: String? by mutableStateOf(topLyric)
@@ -181,7 +183,10 @@ internal class ReplayStory(
     var topArtistType: ArtistType by mutableStateOf(topArtistType)
 
     /** "PRISM REWIND" for a year, "PRISM REPLAY" otherwise. */
-    val brandName: String get() = if (rewind) tr(R.string.prism_rewind) else tr(R.string.prism_replay)
+    val brandName: String get() = when {
+        named -> if (rewind) tr(R.string.prism_rewind) else tr(R.string.prism_replay)
+        else -> tr(if (rewind) R.string.rewind_3 else R.string.replay_2).uppercase()
+    }
     /** [brandName] and what else it counts. */
     val brand: String get() = brandName + (includes?.let { " · " + it.uppercase() } ?: "")
 }
@@ -234,6 +239,7 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
         topLyric = s.topLyric, previousTopArtist = s.previousTopArtist, previousSongCount = s.previousSongCount,
         includes = includesLine(c),
         days = s.days, weekHours = s.weekHours, hourSongs = s.hourSongs, milestones = s.milestones, finds = s.finds, findCount = s.findCount,
+        named = c.settings.current.behavior.nameOnCards,
     )
 }
 
@@ -369,6 +375,7 @@ private suspend fun loadPeriodStory(c: AppContainer, period: Period): ReplayStor
         topArtistType = leadType,
         months = months,
         includes = includesLine(c),
+        named = c.settings.current.behavior.nameOnCards,
     )
 }
 

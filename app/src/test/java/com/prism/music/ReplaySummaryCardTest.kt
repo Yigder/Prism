@@ -27,6 +27,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.onNodeWithText
 import com.prism.music.data.Habits
 import com.prism.music.data.Personality
 import com.prism.music.data.db.ArtistPlays
@@ -65,14 +70,40 @@ class ReplaySummaryCardTest {
         "Szeptember", "Tháng 9", "9月", "Mar 3 – Mar 19", "Dieser Monat", "Letzte 30 Tage",
     )
 
-    private fun story(title: String, includes: String?, rewind: Boolean = false) = ReplayStory(
+    private fun story(title: String, includes: String?, rewind: Boolean = false, named: Boolean = true) = ReplayStory(
         period = Period.ALL, title = title, totalMs = 72_240_000, previousMs = null, previousLabel = null, plays = 300, activeDays = 12, songCount = 80, artistCount = 40,
         songs = listOf(SongPlays("a", 9, 900_000, "A song with a rather long title for its column", "An artist", null, null, 200, null)),
         artists = listOf(ArtistPlays("An artist with a long name", 9, 900_000, null, null), ArtistPlays("Another artist", 5, 500_000, null, null)),
         genres = listOf("Dance & electronic" to 900_000L), genreSongs = emptyMap(), habits = Habits(LongArray(24), LongArray(7), 3, null, 0),
         newArtists = null, personality = Personality("The Explorer", ""), topArtistImage = null, topArtistType = com.prism.music.ui.theme.ArtistTypography.standard,
-        rewind = rewind, includes = includes,
+        rewind = rewind, includes = includes, named = named,
     )
+
+    /** 1.9.2: with "Prism name on shared cards" off, the story and its pictures say REWIND or REPLAY alone. */
+    @Test fun theBrandLosesPrismsNameWithTheSwitchOff() {
+        for (rewind in listOf(false, true)) {
+            assertTrue(story("2026", null, rewind).brand.uppercase().contains("PRISM"))
+            val off = story("2026", null, rewind, named = false)
+            assertTrue(off.brand, off.brand.isNotBlank() && !off.brand.uppercase().contains("PRISM"))
+        }
+    }
+
+    /** The song, album and playlist card: the name goes, and the card stays. */
+    @Test fun theSongCardCarriesTheNameOnlyWhileTheSwitchIsOn() {
+        var named by mutableStateOf(true)
+        compose.setContent {
+            val d = AppSettings(themeMode = ThemeMode.DARK)
+            PrismTheme(d.copy(behavior = d.behavior.copy(nameOnCards = named)), artworkColor = null) {
+                Box(Modifier.size(270.dp, 480.dp)) {
+                    com.prism.music.ui.components.ShareCard(com.prism.music.ui.components.ShareTarget("A title", "An artist", "Song", null, null), null, null)
+                }
+            }
+        }
+        compose.onNodeWithText("PRISM").assertExists()
+        named = false
+        compose.onNodeWithText("PRISM").assertDoesNotExist()
+        compose.onNodeWithText("A title").assertExists()
+    }
 
     private fun shoot(name: String, width: Dp, ownFont: Boolean) {
         val long = "Includes Spotify, Last.fm, YouTube Music"

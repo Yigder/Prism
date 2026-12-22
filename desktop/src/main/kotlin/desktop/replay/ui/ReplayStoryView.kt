@@ -403,7 +403,7 @@ private fun Summary(s: Story, onPlay: (List<com.prism.music.data.model.Song>) ->
         val gradient = replayGradient()
         val name = if (s.rewind) tr(R.string.rewind_3) else tr(R.string.replay_2)
         ShareButton(StoryTags.SHARE, tr(R.string.my_prism, name, s.title), tint = Color.White) {
-            ShareCard(gradient, s.brand, s.title, "", footer = if (s.rewind) tr(R.string.made_with_prism_rewind) else tr(R.string.made_with_prism_replay)) { SummaryCard(s) }
+            ShareCard(gradient, s.brand, s.title, "", footer = if (s.rewind) tr(R.string.made_with_prism_rewind) else tr(R.string.made_with_prism_replay), named = s.named) { SummaryCard(s) }
         }
     }
     // Once for a monthly Replay, once for the year's Rewind, then never (the phone's line, desktop.support).

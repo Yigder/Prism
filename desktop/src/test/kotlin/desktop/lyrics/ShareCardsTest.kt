@@ -8,6 +8,7 @@ import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -95,6 +96,48 @@ class ShareCardsTest {
         val long = ShareCards.lyricPng(List(5) { "made up words ".repeat(14) }, "Made-up Song", "Made-up Artist", cover, LyricCardShape.SQUARE, LyricCardGround.COLORS)
         assertEquals(1080 to 1080, size(long))
         File(dir, "lyric-square-long.png").writeBytes(long)
+    }
+
+    /** The smallest box holding every pixel on which two pictures differ; null when they are the same. */
+    private fun difference(a: ByteArray, b: ByteArray): java.awt.Rectangle? {
+        val x = ImageIO.read(ByteArrayInputStream(a))
+        val y = ImageIO.read(ByteArrayInputStream(b))
+        var box: java.awt.Rectangle? = null
+        for (py in 0 until x.height) for (px in 0 until x.width) if (x.getRGB(px, py) != y.getRGB(px, py)) {
+            box = box?.apply { add(java.awt.Rectangle(px, py, 1, 1)) } ?: java.awt.Rectangle(px, py, 1, 1)
+        }
+        return box
+    }
+
+    /** 1.9.2: "Prism name on shared cards" puts the name at the song's far end, and off takes only that away. */
+    @Test fun lyricCardsCarryPrismsNameAtTheSongsFarEnd() {
+        for (shape in LyricCardShape.entries) for (ground in LyricCardGround.entries) {
+            fun card(title: String, named: Boolean) = ShareCards.lyricPng(lines, title, "Made-up Artist", cover, shape, ground, named = named)
+            val on = card("Song", true)
+            val box = difference(on, card("Song", false))!!
+            assertTrue("$shape/$ground: $box", box.x > 540 && box.y > size(on).second / 2 && box.width <= 220 && box.height <= 40)
+            // A long title gives way: the name stays as it was.
+            val long = card("A very long made up song title that cannot possibly fit on one row of any of these cards at all", true)
+            fun part(png: ByteArray) = ImageIO.read(ByteArrayInputStream(png)).getRGB(box.x, box.y, box.width, box.height, null, 0, box.width)
+            assertArrayEquals("$shape/$ground", part(on), part(long))
+            // Right to left: the name goes to the left.
+            val rtl = difference(card("\u05E9\u05D9\u05E8", true), card("\u05E9\u05D9\u05E8", false))!!
+            assertTrue("$shape/$ground: $rtl", rtl.x < 360 && rtl.y > size(on).second / 2)
+            File(dir, "name-${shape.name.lowercase()}-${ground.name.lowercase()}.png").writeBytes(on)
+        }
+        for (art in listOf(cover, null)) for (ground in LyricCardGround.entries) {
+            val colors = desktop.lyrics.ui.colorsOf(art, if (art == null && ground == LyricCardGround.BLUR) LyricCardGround.COLORS else ground)
+            val ink = desktop.lyrics.ui.nameInk(art, ground)
+            assertTrue(ink.alpha >= 0.59f)
+            for (bg in colors.grounds) assertTrue("$ground", desktop.lyrics.ui.contrast(ink.compositeOver(bg), bg) >= 3f)
+        }
+    }
+
+    /** The song's card too, and its foot line is left alone. */
+    @Test fun theSongCardLosesOnlyTheNameWithTheSwitchOff() {
+        val card = desktop.lyrics.ui.SongCard("Song", "A made-up title", "An artist", "A foot line")
+        val box = difference(ShareCards.songPng(card, cover), ShareCards.songPng(card.copy(named = false), cover))
+        assertTrue("$box", box != null)
     }
 
     @Test fun theStyleAndShapeAreRemembered() {

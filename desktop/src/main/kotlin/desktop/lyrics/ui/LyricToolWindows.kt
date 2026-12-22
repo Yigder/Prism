@@ -126,8 +126,9 @@ fun SongShareDialog(
         if (spotify != null) { found = spotify(); looking = false }
     }
     val shared = found ?: link
-    val card = remember(song.id, youtubeLinks, found) {
-        songCardOf(song, youtubeLinks).let { if (found != null) it.copy(footer = tr(R.string.listen_on_spotify)) else it }
+    val named = desktop.ui.theme.PrismDesktopTheme.settings.behavior.nameOnCards
+    val card = remember(song.id, youtubeLinks, found, named) {
+        songCardOf(song, youtubeLinks).copy(named = named).let { if (found != null) it.copy(footer = tr(R.string.listen_on_spotify)) else it }
     }
     val art by produceState<ImageBitmap?>(null, song.thumbnail) {
         value = null

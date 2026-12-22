@@ -66,9 +66,9 @@ object ShareCards {
     /** [lines] of [title] by [artist] on a card of [shape] and [ground], as PNG bytes (1080 px wide). */
     fun lyricPng(
         lines: List<String>, title: String, artist: String, cover: ImageBitmap?, shape: LyricCardShape, ground: LyricCardGround,
-        onText: (CardText) -> Unit = {},
+        named: Boolean = true, onText: (CardText) -> Unit = {},
     ): ByteArray = SharePicture.render((shape.width / LYRIC_SCALE).toInt(), (shape.height / LYRIC_SCALE).toInt(), LYRIC_SCALE) {
-        LyricCard(lines, title, artist, cover, shape, ground, onText = onText)
+        LyricCard(lines, title, artist, cover, shape, ground, named = named, onText = onText)
     }
 
     /** A song's story card as PNG bytes, 1080 × 1920. */
@@ -130,7 +130,7 @@ internal fun isRtl(text: String): Boolean {
 }
 
 /** What a song's story card shows: its kind ("Song"), title and artist, its cover, and where to listen. */
-data class SongCard(val kind: String, val title: String, val subtitle: String, val footer: String, val round: Boolean = false)
+data class SongCard(val kind: String, val title: String, val subtitle: String, val footer: String, val round: Boolean = false, val named: Boolean = true)
 
 /**
  * The phone's story card (ShareSheet.kt): the cover on its own frost, what it is, its title and artist, and where to

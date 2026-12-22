@@ -1729,6 +1729,8 @@
     <string name="share_spotify_info">برای دوستانی که از Spotify استفاده می‌کنند: هنگام هم‌رسانی، آهنگ با اتصال Spotify شما جستجو و پیوند Spotify فرستاده می‌شود. اگر تطبیق مطمئنی نباشد، اینترنت نباشد یا پاسخ کند باشد، همان پیوند معمول را می‌گیرید.</string>
     <string name="share_spotify_looking">در حال جستجو در Spotify…</string>
     <string name="share_spotify_none">در Spotify پیدا نشد، پس این همان پیوند معمول است</string>
+    <string name="name_on_cards_title">نام Prism روی کارت‌های هم‌رسانی</string>
+    <string name="name_on_cards_info">نام کوچک Prism روی کارت‌های متن ترانه، کارت‌های آهنگ، آلبوم و فهرست پخش، و تصویرهای Replay و Rewind.</string>
     <string name="listen_on_spotify">گوش دادن در Spotify</string>
     <string name="open_youtube_music_links_in_prism">باز کردن پیوندهای YouTube Music در Prism</string>
     <string name="open_by_default_supported_links_music">باز کردن به‌طور پیش‌فرض پیوندهای پشتیبانی‌شده music.youtube.com برنامه پیش‌فرض</string>

@@ -222,7 +222,7 @@ private fun ShareAction(icon: ImageVector, label: String, enabled: Boolean = tru
 
 /** The story card: the picture on its own frost, what it is, and where to listen. Always light-on-dark. */
 @Composable
-private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalette?, onSpotify: Boolean = false) {
+internal fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalette?, onSpotify: Boolean = false) {
     val settle = palette?.settle(dark = true) ?: Color(0xFF16161C)
     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(22.dp)).background(settle)) {
         frost?.let {
@@ -258,8 +258,10 @@ private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalet
                 if (onSpotify) tr(R.string.listen_on_spotify) else if (target.url != null) (if (com.prism.music.ui.theme.LocalAppSettings.current.shareYoutubeLinks && com.prism.music.data.ShareLinks.asYouTube(target.url) != target.url) tr(R.string.listen_on_youtube) else tr(R.string.listen_on_youtube_music)) else com.prism.music.data.model.songCount(target.songs.size), color = Color.White.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
             )
-            Spacer(Modifier.height(2.dp))
-            Text("PRISM", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+            if (com.prism.music.ui.theme.LocalAppSettings.current.behavior.nameOnCards) {
+                Spacer(Modifier.height(2.dp))
+                Text("PRISM", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+            }
         }
     }
 }

@@ -1729,6 +1729,8 @@
     <string name="share_spotify_info">Para sa mga kaibigang gumagamit ng Spotify: kapag nagbahagi ka ng kanta, hinahanap ito gamit ang koneksyon mo sa Spotify at ipinapadala ang link ng Spotify. Kung walang siguradong tugma, walang internet o mabagal ang sagot, ang karaniwang link ang makukuha mo.</string>
     <string name="share_spotify_looking">Hinahanap ito sa Spotify…</string>
     <string name="share_spotify_none">Hindi nakita sa Spotify, kaya ito ang karaniwang link</string>
+    <string name="name_on_cards_title">Pangalan ng Prism sa mga ibinabahaging card</string>
+    <string name="name_on_cards_info">Maliit na pangalang Prism sa mga lyric card, card ng kanta, album at playlist, at mga larawan ng Replay at Rewind.</string>
     <string name="listen_on_spotify">Makinig sa Spotify</string>
     <string name="open_youtube_music_links_in_prism">Buksan ang mga link ng YouTube Music sa Prism</string>
     <string name="open_by_default_supported_links_music">buksan bilang default mga suportadong link music.youtube.com default app</string>

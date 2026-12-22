@@ -1731,6 +1731,8 @@
     <string name="share_spotify_info">Dla znajomych, którzy używają Spotify: przy udostępnianiu utwór jest wyszukiwany przez Twoje połączenie ze Spotify i wysyłany jest link Spotify. Bez pewnego dopasowania, bez internetu lub przy wolnej odpowiedzi dostaniesz zwykły link.</string>
     <string name="share_spotify_looking">Szukanie w Spotify…</string>
     <string name="share_spotify_none">Nie znaleziono w Spotify, więc to zwykły link</string>
+    <string name="name_on_cards_title">Nazwa Prism na udostępnianych kartach</string>
+    <string name="name_on_cards_info">Mały napis Prism na kartach z tekstem, kartach utworów, albumów i playlist oraz na obrazach Replay i Rewind.</string>
     <string name="listen_on_spotify">Słuchaj w Spotify</string>
     <string name="open_youtube_music_links_in_prism">Otwieraj linki YouTube Music w Prism</string>
     <string name="open_by_default_supported_links_music">otwieraj domyślnie obsługiwane linki music.youtube.com domyślna aplikacja</string>

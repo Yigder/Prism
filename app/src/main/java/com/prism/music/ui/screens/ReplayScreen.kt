@@ -111,6 +111,9 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.platform.LocalLayoutDirection
 import com.prism.music.data.ShownMilestone
 import com.prism.music.data.db.DayTotal
@@ -1073,13 +1076,35 @@ private suspend fun loadCalendar(stats: PlayStats, period: Period, from: Long, t
  * Draws the content as usual and records a copy [widthPx] wide on a [bg] background into [layer], for sharing a section
  * as a picture (the page's own background may be a moving backdrop or glass, which a picture can't carry).
  */
-private fun Modifier.recordCard(layer: GraphicsLayer, bg: Color, widthPx: Int = 1080): Modifier = drawWithContent {
+private fun Modifier.recordCard(layer: GraphicsLayer, bg: Color, name: TextLayoutResult?, widthPx: Int = 1080): Modifier = drawWithContent {
     val s = widthPx / size.width
     layer.record(size = IntSize(widthPx, (size.height * s).roundToInt())) {
         drawRect(bg)
-        scale(s, s, pivot = Offset.Zero) { this@drawWithContent.drawContent() }
+        scale(s, s, pivot = Offset.Zero) {
+            this@drawWithContent.drawContent()
+            // In the picture only, in the room under the section, at its far end: nothing on screen moves for it.
+            if (name != null) {
+                val side = 20.dp.toPx()
+                val x = if (layoutDirection == LayoutDirection.Rtl) side else size.width - side - name.size.width
+                drawText(name, topLeft = Offset(x, size.height - name.size.height))
+            }
+        }
     }
     drawContent()
+}
+
+/** Prism's name as a section's picture carries it, small and quiet; null while "Prism name on shared cards" is off. */
+@Composable
+private fun rememberCardName(): TextLayoutResult? {
+    val named = LocalAppSettings.current.behavior.nameOnCards
+    val measurer = rememberTextMeasurer()
+    val ink = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+    // Fits the 12 dp under a section whatever the phone's font size.
+    val size = with(LocalDensity.current) { 9.dp.toSp() }
+    val style = MaterialTheme.typography.labelSmall.copy(
+        color = ink, fontSize = size, lineHeight = TextUnit.Unspecified, letterSpacing = 0.4.em, fontWeight = FontWeight.Black,
+    )
+    return if (named) remember(measurer, style) { measurer.measure("PRISM", style, maxLines = 1, softWrap = false) } else null
 }
 
 /** The share button of a section: the section's picture, with "My Prism Replay · [title] · [period]" beside it. */
@@ -1141,7 +1166,7 @@ private fun ClockSection(period: Period, held: MutableState<ClockData?>, still: 
     }
     Column(Modifier.fillMaxWidth().testTag(ReplayTags.CLOCK)) {
         Box(Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().recordCard(layer, scheme.surface).padding(bottom = 12.dp)) {
+            Column(Modifier.fillMaxWidth().recordCard(layer, scheme.surface, rememberCardName()).padding(bottom = 12.dp)) {
                 SectionHeader(title)
                 Row(Modifier.padding(horizontal = 20.dp)) {
                     Column(Modifier.width(namesW)) {
@@ -1275,7 +1300,7 @@ private fun CalendarSection(period: Period, held: MutableState<CalendarData?>, s
         else "${dateText(day)} · ${listenTime(t.ms, hours)} · ${trp(R.plurals.n_plays, t.plays)}"
     } ?: busiestLine
     Box(Modifier.fillMaxWidth().testTag(ReplayTags.CALENDAR)) {
-        Column(Modifier.fillMaxWidth().recordCard(layer, scheme.surface).padding(bottom = 12.dp)) {
+        Column(Modifier.fillMaxWidth().recordCard(layer, scheme.surface, rememberCardName()).padding(bottom = 12.dp)) {
             SectionHeader(title)
             BoxWithConstraints(Modifier.padding(horizontal = 20.dp).fillMaxWidth()) {
                 val density = LocalDensity.current

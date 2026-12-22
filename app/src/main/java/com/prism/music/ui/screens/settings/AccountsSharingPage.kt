@@ -154,6 +154,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     // I449: only while Spotify is connected; otherwise the row says so and shows off, keeping what was picked.
     val canShareSpotify = spotifyConnection is Spotify.Connection.Connected
     val spotifyLinksChanged = reset.add(tr(R.string.share_spotify_title), s.behavior.shareSpotifyLinks, d.behavior.shareSpotifyLinks, onOff) { c.settings.setShareSpotifyLinks(it) }
+    val nameChanged = reset.add(tr(R.string.name_on_cards_title), s.behavior.nameOnCards, d.behavior.nameOnCards, onOff) { c.settings.setNameOnCards(it) }
     // Android 12+ asks the listener whether Prism opens music.youtube.com links (an app that isn't YouTube Music can't
     // claim them), so the state is read again whenever Prism comes back from that page.
     val resumed = rememberResumeCount()
@@ -277,6 +278,10 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 value = if (canShareSpotify) null else tr(R.string.share_spotify_needs),
                 info = tr(R.string.share_spotify_info), changed = spotifyLinksChanged, enabled = canShareSpotify,
             ) { c.settings.setShareSpotifyLinks(it) }
+            SwitchRow(
+                tr(R.string.name_on_cards_title), s.behavior.nameOnCards,
+                info = tr(R.string.name_on_cards_info), changed = nameChanged,
+            ) { c.settings.setNameOnCards(it) }
             LinkRow(
                 tr(R.string.open_youtube_music_links_in_prism),
                 value = when (opensLinks) {
@@ -733,6 +738,7 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
         SettingEntry(page, sharing, sharing, tr(R.string.share_link)),
         SettingEntry(page, sharing, tr(R.string.links_you_share), tr(R.string.share_link_youtube_youtu_be_youtube)),
         SettingEntry(page, sharing, tr(R.string.share_spotify_title), tr(R.string.share_spotify_info)),
+        SettingEntry(page, sharing, tr(R.string.name_on_cards_title), tr(R.string.name_on_cards_info)),
         SettingEntry(page, sharing, tr(R.string.open_youtube_music_links_in_prism), tr(R.string.open_by_default_supported_links_music)),
     )
 }

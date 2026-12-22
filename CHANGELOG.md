@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
+- **Prism name on shared cards:** lyric cards now carry the same small name as your other shared pictures, and Settings, Accounts & sharing has one switch for all of them. On by default.
 - **The support card comes sooner:** the one-time card on Home now shows after 30 hours of listening instead of 100. If you've already seen it, it won't come back.
 - **New episode alerts for podcasts:** turn on "New episodes" in a show's ⋯ menu, and Prism tells you when it has one. Off until you turn it on.
 - **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.

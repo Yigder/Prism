@@ -10,6 +10,7 @@ import desktop.replay.ui.SummaryCard
 import desktop.replay.ui.recapKey
 import com.prism.music.ui.screens.replayGradient
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertFalse
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -83,6 +84,18 @@ class ReplayNoticesTest {
         assertEquals(recapKey(YearMonth.of(2026, 11)), ReplayLinks.periodOf("prism://recap/2026-11"))
         assertNull(ReplayLinks.periodOf(ReplayLinks.REPLAY))
         assertNull(ReplayLinks.periodOf("prism://recap/nonsense"))
+    }
+
+    /** 1.9.2: "Prism name on shared cards" off: no "Made with" line, and the story says REWIND or REPLAY alone. */
+    @Test fun sharedReplayPicturesLoseTheNameWithTheSwitchOff() {
+        fun card(named: Boolean) = SharePicture.render {
+            ShareCard(replayGradient(), "Replay", "Made-up title", "Made-up subtitle", named = named) { SummaryCard(ReplayFixtures.everySlide()) }
+        }
+        assertFalse(card(true).contentEquals(card(false)))
+        val story = ReplayFixtures.everySlide()
+        assertTrue(story.brand.uppercase().contains("PRISM"))
+        val off = story.copy(named = false).brand
+        assertTrue(off, off.isNotBlank() && !off.uppercase().contains("PRISM"))
     }
 
     @Test fun theSharePictureIsAPortraitPngAndItsNameIsSafe() {

@@ -192,7 +192,7 @@ fun ReplayPage(
         val p = Period.of(key)
         if (!p.isYear || replay.isOpen(p.year)) open(p)
     }
-    story?.let { s -> StoryOverlay(s, onClose = { story = null }, onPlay = { songs -> onPlaySongs(songs, 0) }, autoAdvance = storyAutoAdvance) }
+    story?.let { s -> StoryOverlay(s.copy(named = settings.behavior.nameOnCards), onClose = { story = null }, onPlay = { songs -> onPlaySongs(songs, 0) }, autoAdvance = storyAutoAdvance) }
 
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = spacing.xl, vertical = spacing.md).testTag(ReplayPageTags.SCREEN),
@@ -386,10 +386,12 @@ private fun ClockSection(replay: Replay, period: Period, onPlaySongs: (List<Song
     val c = clock ?: return
     var hour by remember(period) { mutableStateOf<Int?>(null) }
     val title = tr(R.string.when_you_listen).lowercase().replaceFirstChar { it.titlecase() }
+    val named = PrismDesktopTheme.settings.behavior.nameOnCards
+    val sectionBrand = if (named) tr(R.string.prism_replay) else tr(R.string.replay_2).uppercase()
     val gradient = replayGradient()
     Section(title, Modifier.testTag(ReplayTags.CLOCK), action = {
         ShareButton(ReplayTags.CLOCK_SHARE, "${tr(R.string.prism_replay)} ${period.label}") {
-            ShareCard(gradient, tr(R.string.prism_replay), title, period.label) { ClockChart(c.cells, c.max, Color.White, Color.White, Modifier.fillMaxWidth()) }
+            ShareCard(gradient, sectionBrand, title, period.label, named = named) { ClockChart(c.cells, c.max, Color.White, Color.White, Modifier.fillMaxWidth()) }
         }
     }) {
         Column(Modifier.widthIn(max = 900.dp)) {
@@ -441,10 +443,12 @@ private fun CalendarSection(replay: Replay, period: Period) {
     val c = cal ?: return
     if (c.days.size < ReplaySections.CALENDAR_MIN_DAYS) return
     val title = tr(R.string.rw_calendar_title).lowercase().replaceFirstChar { it.titlecase() }
+    val named = PrismDesktopTheme.settings.behavior.nameOnCards
+    val sectionBrand = if (named) tr(R.string.prism_replay) else tr(R.string.replay_2).uppercase()
     val gradient = replayGradient()
     Section(title, Modifier.testTag(ReplayTags.CALENDAR), action = {
         ShareButton(ReplayTags.CALENDAR_SHARE, "${tr(R.string.prism_replay)} ${period.label}") {
-            ShareCard(gradient, tr(R.string.prism_replay), title, period.label) { CalendarChart(c.days, c.months.takeLast(6), c.max, Color.White, Color.White, Modifier.fillMaxWidth()) }
+            ShareCard(gradient, sectionBrand, title, period.label, named = named) { CalendarChart(c.days, c.months.takeLast(6), c.max, Color.White, Color.White, Modifier.fillMaxWidth()) }
         }
     }) {
         Column(Modifier.widthIn(max = 1000.dp)) {

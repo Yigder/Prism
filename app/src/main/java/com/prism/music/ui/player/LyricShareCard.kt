@@ -192,17 +192,18 @@ object LyricShare {
 
     /**
      * Draws the card. [cover] is only read (the caller frees it); [large] is the same picture bigger, for the style that
-     * shows it large. [scale] draws the same card smaller (the preview): it is laid out at full size either way.
+     * shows it large. [scale] draws the same card smaller (the preview): it is laid out at full size either way. [named]:
+     * with Prism's name at the song's end (Settings, "Prism name on shared cards").
      */
     fun render(
         context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
-        scale: Float = 1f, large: Bitmap? = null,
-    ): Bitmap = draw(context, lines, title, artist, cover, shape, ground, scale, large, null) {}
+        scale: Float = 1f, large: Bitmap? = null, named: Boolean = true,
+    ): Bitmap = draw(context, lines, title, artist, cover, shape, ground, scale, large, named, null) {}
 
     /** The same card with its words in [wordInk] (null: the style's own), and where they went told to [placed]. */
     private fun draw(
         context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
-        scale: Float, large: Bitmap?, wordInk: Int?, placed: (CardWords) -> Unit,
+        scale: Float, large: Bitmap?, named: Boolean, wordInk: Int?, placed: (CardWords) -> Unit,
     ): Bitmap {
         val w = shape.width
         val h = shape.height
@@ -210,7 +211,7 @@ object LyricShare {
         val canvas = Canvas(out)
         if (scale != 1f) canvas.scale(out.width / w.toFloat(), out.height / h.toFloat())
         val colors = colorsOf(cover, ground)
-        val card = Card(context, canvas, lines, title, artist, cover, shape, colors, wordInk, placed)
+        val card = Card(context, canvas, lines, title, artist, cover, shape, colors, if (named) nameInk(cover, ground) else null, wordInk, placed)
         when (ground) {
             LyricCardGround.COLORS, LyricCardGround.BLUR -> card.plain(ground)
             LyricCardGround.INSET -> card.inset()
@@ -223,13 +224,13 @@ object LyricShare {
     /** The card as its video needs it, [width] wide: once with every word still to come, once with every word sung (the still card). */
     internal fun frames(
         context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
-        width: Int, large: Bitmap? = null,
+        width: Int, large: Bitmap? = null, named: Boolean = true,
     ): LyricCardFrames {
         val scale = width / shape.width.toFloat()
         var words: CardWords? = null
-        val quiet = draw(context, lines, title, artist, cover, shape, ground, scale, large, quietInk(cover, ground)) { words = it }
+        val quiet = draw(context, lines, title, artist, cover, shape, ground, scale, large, named, quietInk(cover, ground)) { words = it }
         val sung = try {
-            render(context, lines, title, artist, cover, shape, ground, scale, large)
+            render(context, lines, title, artist, cover, shape, ground, scale, large, named)
         } catch (e: Throwable) {
             quiet.recycle()
             throw e
@@ -238,12 +239,18 @@ object LyricShare {
     }
 
     /** The words still to come: the card's ink let through as far as they can still be read (3:1) on every color under them. */
-    internal fun quietInk(cover: Bitmap?, ground: LyricCardGround): Int {
+    internal fun quietInk(cover: Bitmap?, ground: LyricCardGround): Int = letThrough(cover, ground, 100, 3.1)
+
+    /** Prism's name: the card's ink at about 60%, or as much more as it takes to read (3:1) on every color under it. */
+    internal fun nameInk(cover: Bitmap?, ground: LyricCardGround): Int = letThrough(cover, ground, 153, 3.05)
+
+    /** The card's ink at [from] of 255, or the least more that reaches [least] contrast on every color of its ground. */
+    private fun letThrough(cover: Bitmap?, ground: LyricCardGround, from: Int, least: Double): Int {
         // No cover: Blur is drawn as Colors.
         val colors = colorsOf(cover, if (cover == null && ground == LyricCardGround.BLUR) LyricCardGround.COLORS else ground)
         val ink = colors.ink and 0x00FFFFFF
-        return (100..255 step 5).firstOrNull { alpha ->
-            colors.grounds.all { ColorUtils.calculateContrast(ColorUtils.compositeColors(ink or (alpha shl 24), it), it) >= 3.1 }
+        return (from..255 step 5).firstOrNull { alpha ->
+            colors.grounds.all { ColorUtils.calculateContrast(ColorUtils.compositeColors(ink or (alpha shl 24), it), it) >= least }
         }?.let { ink or (it shl 24) } ?: colors.ink
     }
 
@@ -268,7 +275,7 @@ object LyricShare {
 
     private class Card(
         val context: Context, val canvas: Canvas, val lines: List<String>, val title: String, val artist: String,
-        val cover: Bitmap?, shape: LyricCardShape, val colors: CardColors, val wordInk: Int?, val placed: (CardWords) -> Unit,
+        val cover: Bitmap?, shape: LyricCardShape, val colors: CardColors, val nameInk: Int?, val wordInk: Int?, val placed: (CardWords) -> Unit,
     ) {
         val w = shape.width
         val h = shape.height
@@ -380,7 +387,10 @@ object LyricShare {
             canvas.drawRect(left, top, right, bottom, Paint().apply { shader = LinearGradient(0f, top, 0f, bottom, from, to, Shader.TileMode.CLAMP) })
         }
 
-        /** The song: its cover small ([art] pixels; 0 for none) beside its title and artist, mirrored for a right-to-left title. */
+        /**
+         * The song: its cover small ([art] pixels; 0 for none) beside its title and artist, mirrored for a right-to-left title.
+         * Prism's name, when it is on, sits at the far end on the artist's line; the title and artist end before it.
+         */
         private fun footer(left: Int, top: Int, width: Int, height: Int, art: Int = 150, titleSize: Float = 46f, artistSize: Float = 36f) {
             val artTop = top + (height - art) / 2f
             val rtl = isRtl(title)
@@ -396,8 +406,11 @@ object LyricShare {
                 else canvas.drawRect(box, Paint().apply { color = (colors.ink and 0x00FFFFFF) or (60 shl 24) })
                 canvas.restore()
             }
-            val textLeft = if (rtl) left else left + room
-            val textW = width - room
+            val mark = nameInk?.let { paint(context, NAME_SIZE, 900, it).apply { letterSpacing = 0.4f } }
+            val markW = mark?.let { kotlin.math.ceil(it.measureText(NAME)).toInt() } ?: 0
+            val taken = if (mark == null) 0 else markW + NAME_GAP
+            val textLeft = if (rtl) left + taken else left + room
+            val textW = width - room - taken
             val japanese = isJapanese(listOf(title, artist) + lines)
             val tp = paint(context, titleSize, 700, colors.ink, japanese)
             val ap = paint(context, artistSize, 400, colors.quiet, japanese)
@@ -407,6 +420,7 @@ object LyricShare {
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
             val blockH = tl.height + 10 + al.height
             var ty = top + (height - blockH) / 2f
+            if (mark != null) canvas.drawText(NAME, (if (rtl) left else left + width - markW).toFloat(), ty + tl.height + 10 + al.getLineBaseline(0), mark)
             for (l in listOf(tl, al)) {
                 canvas.save(); canvas.translate(textLeft.toFloat(), ty); l.draw(canvas); canvas.restore()
                 ty += l.height + 10
@@ -503,12 +517,15 @@ object LyricShare {
      * Makes the picture and opens Android's share sheet. Runs the drawing off the main thread, frees the bitmaps when
      * done. Returns false when the picture couldn't be made.
      */
-    suspend fun share(context: Context, lines: List<String>, title: String, artist: String, coverUrl: String?, shape: LyricCardShape, ground: LyricCardGround, chooserTitle: String): Boolean {
+    suspend fun share(
+        context: Context, lines: List<String>, title: String, artist: String, coverUrl: String?, shape: LyricCardShape, ground: LyricCardGround, chooserTitle: String,
+        named: Boolean = true,
+    ): Boolean {
         val file = runCatching {
             withContext(Dispatchers.IO) {
                 val cover = coverUrl?.let { runCatching { decodeSmall(context, it, COVER_PX) }.getOrNull() }
                 val large = coverUrl?.takeIf { ground == LyricCardGround.COVER }?.let { runCatching { decodeLarge(context, it, shape.width) }.getOrNull() }
-                val card = render(context, lines, title, artist, cover, shape, ground, large = large)
+                val card = render(context, lines, title, artist, cover, shape, ground, large = large, named = named)
                 try {
                     File(context.cacheDir, "share").apply { mkdirs() }.resolve("lyrics.png").also { f -> f.outputStream().use { card.compress(Bitmap.CompressFormat.PNG, 100, it) } }
                 } finally {
@@ -527,16 +544,21 @@ object LyricShare {
      */
     internal suspend fun shareVideo(
         context: Context, lines: List<String>, title: String, artist: String, coverUrl: String?, shape: LyricCardShape, ground: LyricCardGround,
-        plan: LyricVideoPlan, chooserTitle: String, encoder: () -> LyricVideoEncoder, onProgress: (Int) -> Unit,
+        plan: LyricVideoPlan, chooserTitle: String, encoder: () -> LyricVideoEncoder, named: Boolean = true, onProgress: (Int) -> Unit,
     ): Boolean {
         val (cover, large) = withContext(Dispatchers.IO) {
             val small = coverUrl?.let { runCatching { decodeSmall(context, it, COVER_PX) }.getOrNull() }
             small to coverUrl?.takeIf { ground == LyricCardGround.COVER }?.let { runCatching { decodeLarge(context, it, VIDEO_WIDTH) }.getOrNull() }
         }
         val file = File(context.cacheDir, "share").resolve("lyrics.mp4")
-        val made = LyricVideoMaker.make(plan, file, encoder, { frames(context, lines, title, artist, cover, shape, ground, VIDEO_WIDTH, large) }, onProgress)
+        val made = LyricVideoMaker.make(plan, file, encoder, { frames(context, lines, title, artist, cover, shape, ground, VIDEO_WIDTH, large, named) }, onProgress)
         return made && send(context, file, "video/mp4", chooserTitle)
     }
+
+    /** Prism's name as the song cards write it, its size on a 1080 wide card and the room kept before it. */
+    private const val NAME = "PRISM"
+    private const val NAME_SIZE = 26f
+    private const val NAME_GAP = 28
 
     /** A video's width: 720 x 1280 for a Story, 720 x 720 for a square. */
     internal const val VIDEO_WIDTH = 720

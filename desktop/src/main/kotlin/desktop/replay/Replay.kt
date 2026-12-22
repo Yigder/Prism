@@ -212,9 +212,14 @@ internal data class Story(
     val milestones: List<RewindMilestone> = emptyList(),
     val finds: List<SongPlays> = emptyList(),
     val findCount: Int = finds.size,
+    /** "Prism name on shared cards" (the phone's): off, the story and its picture say "REWIND" or "REPLAY" only. */
+    val named: Boolean = true,
 ) {
     /** "PRISM REWIND" for a year, "PRISM REPLAY" otherwise. */
-    val brand: String get() = if (rewind) tr(R.string.prism_rewind) else tr(R.string.prism_replay)
+    val brand: String get() = when {
+        named -> if (rewind) tr(R.string.prism_rewind) else tr(R.string.prism_replay)
+        else -> tr(if (rewind) R.string.rewind_3 else R.string.replay_2).uppercase()
+    }
 
     /** The milestones this version can put into words. */
     val shownMilestones get() = milestones.mapNotNull { r -> r.milestone()?.let { r to it } }

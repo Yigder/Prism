@@ -49,7 +49,7 @@ object ShareTags {
  * theme of the window's), so its colors are its own.
  */
 @Composable
-fun ShareCard(gradient: List<Color>, brand: String, title: String, subtitle: String, footer: String = tr(R.string.made_with_prism_replay), content: @Composable () -> Unit) {
+fun ShareCard(gradient: List<Color>, brand: String, title: String, subtitle: String, footer: String = tr(R.string.made_with_prism_replay), named: Boolean = true, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = darkColorScheme()) {
         Column(
             Modifier.fillMaxSize().background(Brush.linearGradient(gradient)).padding(36.dp),
@@ -60,7 +60,8 @@ fun ShareCard(gradient: List<Color>, brand: String, title: String, subtitle: Str
             if (subtitle.isNotBlank()) Text(subtitle, color = Color.White.copy(alpha = 0.85f), fontSize = 18.sp)
             Spacer(Modifier.height(12.dp))
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { content() }
-            Text(footer, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
+            // "Prism name on shared cards" off: no foot line, and the content has its room.
+            if (named) Text(footer, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
         }
     }
 }

@@ -1728,6 +1728,8 @@
     <string name="share_spotify_info">สำหรับเพื่อนที่ใช้ Spotify: เมื่อแชร์เพลง ระบบจะค้นหาเพลงผ่านการเชื่อมต่อ Spotify ของคุณแล้วส่งลิงก์ Spotify หากไม่พบเพลงที่ตรงแน่นอน ไม่มีอินเทอร์เน็ต หรือตอบช้า คุณจะได้ลิงก์ตามปกติ</string>
     <string name="share_spotify_looking">กำลังค้นหาใน Spotify…</string>
     <string name="share_spotify_none">ไม่พบใน Spotify จึงเป็นลิงก์ตามปกติ</string>
+    <string name="name_on_cards_title">ชื่อ Prism บนการ์ดที่แชร์</string>
+    <string name="name_on_cards_info">ชื่อ Prism ขนาดเล็กบนการ์ดเนื้อเพลง การ์ดเพลง อัลบั้ม และเพลย์ลิสต์ รวมถึงรูป Replay และ Rewind</string>
     <string name="listen_on_spotify">ฟังใน Spotify</string>
     <string name="open_youtube_music_links_in_prism">เปิดลิงก์ YouTube Music ใน Prism</string>
     <string name="open_by_default_supported_links_music">เปิดโดยค่าเริ่มต้น ลิงก์ที่รองรับ music.youtube.com แอปเริ่มต้น</string>

@@ -1731,6 +1731,8 @@
     <string name="share_spotify_info">Pro přátele, kteří používají Spotify: při sdílení se skladba vyhledá přes vaše připojení ke Spotify a pošle se odkaz na Spotify. Bez jisté shody, bez internetu nebo při pomalé odpovědi dostanete obvyklý odkaz.</string>
     <string name="share_spotify_looking">Hledá se na Spotify…</string>
     <string name="share_spotify_none">Na Spotify nenalezeno, tohle je tedy obvyklý odkaz</string>
+    <string name="name_on_cards_title">Název Prism na sdílených kartách</string>
+    <string name="name_on_cards_info">Malý nápis Prism na kartách s textem, kartách skladeb, alb a playlistů a na obrázcích z Replay a Rewind.</string>
     <string name="listen_on_spotify">Poslechnout na Spotify</string>
     <string name="open_youtube_music_links_in_prism">Otevírat odkazy YouTube Music v Prismu</string>
     <string name="open_by_default_supported_links_music">otevírat ve výchozím nastavení podporované odkazy music.youtube.com výchozí aplikace</string>
