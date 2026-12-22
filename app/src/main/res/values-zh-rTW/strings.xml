@@ -4803,6 +4803,9 @@
     <string name="no_repeats_detail">自動播放和電台會略過你已經播放過的歌曲</string>
     <string name="no_repeats_info">每一首開始播放的歌曲都會計入，包括被你略過的。如果 6 小時內沒有任何播放，本次播放就結束。當電台沒有新歌可放時，Prism 會轉到你播放過的另一首歌的電台，再轉到你自己的音樂。只有這些也用完時，你很久以前聽過的歌才會重新出現，Prism 會告知你。</string>
     <string name="no_repeats_ran_out">沒有新歌可播放了：部分歌曲將重新播放</string>
+    <string name="adapt_radio_title">隨我的聆聽調整</string>
+    <string name="adapt_radio_detail">電台和自動播放會參考你略過和喜歡的歌曲</string>
+    <string name="adapt_radio_info">一開始就略過同一位藝人的兩首歌，電台和自動播放就會把這位藝人的歌往後排，每多略過一首就排得更後面。完整聽完一首，它們就會回來。喜歡一首歌，接下來的部分歌曲會與它相近。只有 Prism 挑選的歌曲會移動，你自己的歌不會動，本次播放結束後這些都會被忘記。</string>
     <string name="tune_radios">調整你的電台</string>
     <string name="tune_radios_info">適用於每個電台和自動播放。滑桿在中間時，電台照原樣播放。每個滑桿只根據手機對歌曲的實際了解來調整，對完全不了解的歌曲則不做調整。</string>
     <string name="tune_as_it_comes">維持原樣</string>

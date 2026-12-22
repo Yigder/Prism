@@ -4937,6 +4937,9 @@
     <string name="no_repeats_detail">La reproducción automática y las radios omiten las canciones que ya escuchaste</string>
     <string name="no_repeats_info">Cuenta toda canción que empezó a sonar, incluso una que omitiste. Una sesión termina tras 6 horas sin que suene nada. Cuando a una radio no le queda nada nuevo, Prism pasa a la radio de otra canción que escuchaste y luego a tu propia música. Solo si eso también se acaba vuelven a sonar las canciones que escuchaste hace más tiempo, y Prism te avisa.</string>
     <string name="no_repeats_ran_out">No quedan canciones nuevas: algunas vuelven a sonar</string>
+    <string name="adapt_radio_title">Adaptarse mientras escucho</string>
+    <string name="adapt_radio_detail">Las radios y la reproducción automática siguen lo que omites y lo que te gusta</string>
+    <string name="adapt_radio_info">Omite dos canciones de un artista nada más empezar y las suyas pasan al final en las radios y la reproducción automática, más atrás con cada omisión. Escucha una entera y vuelven. Marca una canción con Me gusta y algunas de las siguientes serán cercanas a ella. Solo se mueven las canciones que eligió Prism, nunca las tuyas, y todo se olvida al terminar la sesión.</string>
     <string name="tune_radios">Ajusta tus radios</string>
     <string name="tune_radios_info">Para todas las radios y para la reproducción automática. En el medio, una radio suena tal como llega. Cada control solo se guía por lo que tu teléfono sabe de verdad sobre una canción, y una canción de la que no sabe nada no se mueve.</string>
     <string name="tune_as_it_comes">Tal como llega</string>

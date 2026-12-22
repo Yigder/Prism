@@ -4870,6 +4870,9 @@
     <string name="no_repeats_detail">Az automatikus lejátszás és a rádiók kihagyják a már lejátszott dalokat</string>
     <string name="no_repeats_info">Minden elindult dal számít, az átugrott is. A munkamenet 6 óra után ér véget, ha semmi nem szól. Ha egy rádióból elfogy az új dal, a Prism egy másik lejátszott dalod rádiójára vált, majd a saját zenédre. Csak ha az is elfogy, jönnek újra a legrégebben hallott dalok, és a Prism szól erről.</string>
     <string name="no_repeats_ran_out">Nincs több új dal: néhány újra szól</string>
+    <string name="adapt_radio_title">Igazodás hallgatás közben</string>
+    <string name="adapt_radio_detail">A rádiók és az automatikus lejátszás követik, mit ugrasz át és mi tetszik</string>
+    <string name="adapt_radio_info">Ugorj át rögtön az elején két dalt ugyanattól az előadótól, és a dalai hátrébb kerülnek a rádiókban és az automatikus lejátszásban, minden átugrással hátrébb. Hallgass végig egyet, és visszatérnek. Ha egy dal tetszik, a következők közül néhány közel áll majd hozzá. Csak a Prism által választott dalok mozognak, a tieid soha, és a munkamenet végén minden feledésbe merül.</string>
     <string name="tune_radios">Hangold a rádióidat</string>
     <string name="tune_radios_info">Minden rádióra és az automatikus lejátszásra vonatkozik. Középen a rádió úgy szól, ahogy jön. Minden csúszka csak arra megy, amit a telefon valóban tud egy dalról, és az a dal, amiről semmit nem tud, nem mozdul.</string>
     <string name="tune_as_it_comes">Ahogy jön</string>

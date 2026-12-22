@@ -4937,6 +4937,9 @@
     <string name="no_repeats_detail">La lecture automatique et les radios évitent les titres déjà écoutés</string>
     <string name="no_repeats_info">Tout titre démarré compte, même un titre que vous avez passé. Une session se termine après 6 heures sans lecture. Quand une radio n’a plus rien de nouveau, Prism passe à la radio d’un autre titre que vous avez écouté, puis à votre propre musique. Ce n’est que si cela s’épuise aussi que les titres écoutés il y a le plus longtemps reviennent, et Prism vous le dit.</string>
     <string name="no_repeats_ran_out">Plus de nouveaux titres à lire : certains reviennent</string>
+    <string name="adapt_radio_title">S’adapter à mon écoute</string>
+    <string name="adapt_radio_detail">Les radios et la lecture automatique suivent ce que vous passez et aimez</string>
+    <string name="adapt_radio_info">Passez dès le début deux titres d’un même artiste et les siens reculent dans les radios et la lecture automatique, un peu plus à chaque fois. Écoutez-en un en entier et ils reviennent. Aimez un titre et certains des suivants en seront proches. Seuls les titres choisis par Prism bougent, jamais les vôtres, et tout est oublié à la fin de la session.</string>
     <string name="tune_radios">Réglez vos radios</string>
     <string name="tune_radios_info">Pour toutes les radios et pour la lecture automatique. Au milieu, une radio se lit telle quelle. Chaque curseur ne tient compte que de ce que votre téléphone sait vraiment d’un titre, et un titre dont il ne sait rien n’est pas déplacé.</string>
     <string name="tune_as_it_comes">Tel quel</string>

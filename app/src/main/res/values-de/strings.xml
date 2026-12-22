@@ -4870,6 +4870,9 @@
     <string name="no_repeats_detail">Autoplay und Radios überspringen Songs, die du schon gehört hast</string>
     <string name="no_repeats_info">Jeder Song, der gestartet ist, zählt, auch einer, den du übersprungen hast. Eine Sitzung endet nach 6 Stunden ohne Wiedergabe. Wenn ein Radio nichts Neues mehr hat, wechselt Prism zum Radio eines anderen Songs, den du gehört hast, dann zu deiner eigenen Musik. Nur wenn auch das ausgeht, kommen die Songs wieder, die du am längsten nicht gehört hast, und Prism sagt dir Bescheid.</string>
     <string name="no_repeats_ran_out">Keine neuen Songs mehr: Einige kommen wieder</string>
+    <string name="adapt_radio_title">Beim Hören anpassen</string>
+    <string name="adapt_radio_detail">Radios und Autoplay richten sich danach, was du überspringst und magst</string>
+    <string name="adapt_radio_info">Überspringst du zwei Songs eines Künstlers gleich am Anfang, rücken seine Songs in Radios und Autoplay nach hinten, mit jedem Überspringen weiter. Hörst du einen ganz, sind sie wieder da. Gefällt dir ein Song, sind einige der nächsten ihm ähnlich. Nur von Prism ausgewählte Songs rücken, nie deine eigenen, und nach der Sitzung ist alles vergessen.</string>
     <string name="tune_radios">Radios abstimmen</string>
     <string name="tune_radios_info">Für jedes Radio und für Autoplay. In der Mitte läuft ein Radio, wie es kommt. Jeder Regler richtet sich nur nach dem, was dein Handy über einen Song wirklich weiß, und ein Song, über den es nichts weiß, wird nicht verschoben.</string>
     <string name="tune_as_it_comes">Wie es kommt</string>

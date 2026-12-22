@@ -981,7 +981,7 @@ class AppContainer(val app: Application) {
         )
     }
     /** What the listener makes of a radio while it plays, for this session only (1.9.2). */
-    val sessionTaste by lazy { com.prism.music.data.foryou.SessionTaste() }
+    val sessionTaste by lazy { com.prism.music.data.foryou.SessionTaste(on = { settings.current.behavior.adaptRadio }) }
     /** Prism's holiday mixes, Thanksgiving and Christmas (1.8.0), made when first opened in their season, or ahead on Wi-Fi. */
     val seasonal by lazy { com.prism.music.data.seasonal.SeasonalMixes(this) }
     /** Sends a Blend's other half back over Wi-Fi, so both phones have it ([com.prism.music.data.blend.BlendExchange]). */

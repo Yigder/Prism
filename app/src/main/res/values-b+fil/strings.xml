@@ -4870,6 +4870,9 @@
     <string name="no_repeats_detail">Nilalaktawan ng Autoplay at mga radyo ang mga kantang napakinggan mo na</string>
     <string name="no_repeats_info">Binibilang ang bawat kantang nagsimula, kahit nilaktawan mo. Natatapos ang session pagkatapos ng 6 na oras na walang nagpe-play. Kapag wala nang bago sa isang radyo, lilipat ang Prism sa radyo ng ibang kantang pinakinggan mo, saka sa sarili mong musika. Kapag naubos din iyon, doon lang babalik ang mga kantang pinakamatagal nang hindi mo naririnig, at sasabihin ito ng Prism.</string>
     <string name="no_repeats_ran_out">Wala nang bagong kanta: may mga umuulit na</string>
+    <string name="adapt_radio_title">Umangkop habang nakikinig ako</string>
+    <string name="adapt_radio_detail">Sinusundan ng mga radyo at Autoplay ang nilalaktawan at nila-like mo</string>
+    <string name="adapt_radio_info">Laktawan agad ang dalawang kanta ng isang artist at mapupunta sa hulihan ang mga kanta niya sa mga radyo at Autoplay, mas malayo sa bawat laktaw. Pakinggan ang isa hanggang dulo at babalik sila. Mag-like ng kanta at magiging malapit dito ang ilan sa mga susunod. Mga kantang pinili lang ng Prism ang gumagalaw, hindi kailanman ang sa iyo, at nakakalimutan ang lahat pagkatapos ng session.</string>
     <string name="tune_radios">I-tune ang mga radyo mo</string>
     <string name="tune_radios_info">Para sa bawat radyo at para sa autoplay. Sa gitna, tumutugtog ang radyo ayon sa dating. Ang bawat slider ay sumusunod lang sa talagang alam ng phone mo tungkol sa isang kanta, at hindi ginagalaw ang kantang wala itong alam.</string>
     <string name="tune_as_it_comes">Ayon sa dating</string>

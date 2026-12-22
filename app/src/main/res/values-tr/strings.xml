@@ -4870,6 +4870,9 @@
     <string name="no_repeats_detail">Otomatik oynatma ve radyolar daha önce çaldığın şarkıları atlar</string>
     <string name="no_repeats_info">Başlayan her şarkı sayılır, atladığın bile. Hiçbir şey çalmadan 6 saat geçince oturum biter. Bir radyoda yeni şarkı kalmayınca Prism, çaldığın başka bir şarkının radyosuna, sonra kendi müziğine geçer. O da biterse en eski dinlediğin şarkılar yeniden gelir ve Prism sana söyler.</string>
     <string name="no_repeats_ran_out">Çalacak yeni şarkı kalmadı: bazıları yeniden geliyor</string>
+    <string name="adapt_radio_title">Dinledikçe uyum sağla</string>
+    <string name="adapt_radio_detail">Radyolar ve otomatik oynatma, atladığın ve beğendiğin şarkılara uyar</string>
+    <string name="adapt_radio_info">Bir sanatçının iki şarkısını hemen başında atla, şarkıları radyolarda ve otomatik oynatmada arkaya geçsin; her atlayışta biraz daha arkaya. Birini sonuna kadar dinle, geri gelsinler. Bir şarkıyı beğen, sonrakilerin bir kısmı ona yakın olsun. Yalnızca Prism\'in seçtiği şarkılar yer değiştirir, seninkiler asla; oturum bitince hepsi unutulur.</string>
     <string name="tune_radios">Radyolarını ayarla</string>
     <string name="tune_radios_info">Her radyo ve otomatik oynatma için. Ortadayken radyo geldiği gibi çalar. Her kaydırıcı yalnızca telefonunun bir şarkı hakkında gerçekten bildiğine göre çalışır; hakkında hiçbir şey bilmediği şarkı yerinden oynatılmaz.</string>
     <string name="tune_as_it_comes">Geldiği gibi</string>

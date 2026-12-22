@@ -4937,6 +4937,9 @@
     <string name="no_repeats_detail">A reprodução automática e as rádios saltam músicas que já ouviste</string>
     <string name="no_repeats_info">Conta todas as músicas que começaram, mesmo uma que tenhas saltado. Uma sessão termina após 6 horas sem nada a tocar. Quando uma rádio já não tem nada de novo, o Prism passa para a rádio de outra música que ouviste, depois para a tua própria música. Só se isso também acabar é que as músicas que ouviste há mais tempo voltam, e o Prism avisa.</string>
     <string name="no_repeats_ran_out">Já não há músicas novas: algumas estão a voltar</string>
+    <string name="adapt_radio_title">Adaptar enquanto ouço</string>
+    <string name="adapt_radio_detail">As rádios e a reprodução automática seguem o que saltas e aquilo de que gostas</string>
+    <string name="adapt_radio_info">Salta logo no início duas músicas de um artista e as dele passam para o fim nas rádios e na reprodução automática, mais longe a cada salto. Ouve uma até ao fim e elas voltam. Põe Gosto numa música e algumas das seguintes serão próximas dela. Só se movem as músicas que o Prism escolheu, nunca as tuas, e tudo é esquecido quando a sessão termina.</string>
     <string name="tune_radios">Ajusta as tuas rádios</string>
     <string name="tune_radios_info">Para todas as rádios e para a reprodução automática. No meio, a rádio toca como vem. Cada controlo só segue o que o telemóvel sabe de facto sobre uma música, e uma música sobre a qual não sabe nada não é movida.</string>
     <string name="tune_as_it_comes">Como vem</string>

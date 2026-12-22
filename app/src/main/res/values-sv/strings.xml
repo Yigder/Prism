@@ -4870,6 +4870,9 @@
     <string name="no_repeats_detail">Autouppspelning och radioflöden hoppar över låtar du redan har spelat</string>
     <string name="no_repeats_info">Varje låt som startade räknas, även en du hoppade över. En session slutar efter 6 timmar utan att något spelas. När ett radioflöde inte har något nytt kvar går Prism vidare till radion för en annan låt du har spelat, sedan till din egen musik. Först om även det tar slut kommer de låtar du hörde för längst tid sedan tillbaka, och Prism säger till.</string>
     <string name="no_repeats_ran_out">Inga nya låtar kvar att spela: några kommer tillbaka</string>
+    <string name="adapt_radio_title">Anpassa medan jag lyssnar</string>
+    <string name="adapt_radio_detail">Radioflöden och autouppspelning följer vad du hoppar över och gillar</string>
+    <string name="adapt_radio_info">Hoppa över två låtar av samma artist direkt så hamnar artistens låtar längre bak i radioflöden och autouppspelning, längre bak för varje gång. Lyssna klart på en så är de tillbaka. Gilla en låt så ligger några av de nästa nära den. Bara låtar som Prism valt flyttas, aldrig dina egna, och allt glöms när sessionen är slut.</string>
     <string name="tune_radios">Justera dina radioflöden</string>
     <string name="tune_radios_info">För alla radioflöden och för autouppspelning. I mitten spelar ett radioflöde som det kommer. Varje reglage utgår bara från vad telefonen faktiskt vet om en låt, och en låt den inte vet något om flyttas inte.</string>
     <string name="tune_as_it_comes">Som det kommer</string>

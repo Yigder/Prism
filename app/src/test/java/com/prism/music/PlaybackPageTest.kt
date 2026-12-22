@@ -50,6 +50,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
 
     private val queueEnds = t(R.string.when_the_queue_ends)
     private val noRepeats = t(R.string.no_repeats_title)
+    private val adapt = t(R.string.adapt_radio_title)
     private val ownInMix = t(R.string.own_in_mix)
     private val longest = t(R.string.longest_song_for_autoplay)
     private val videos = t(R.string.music_videos_label)
@@ -141,6 +142,10 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         // autoplay_no_repeats
         tap(noRepeats)
         until("autoplay_no_repeats") { it.behavior.autoplayNoRepeats }
+        // adapt_radio (1.9.2): on as Prism comes.
+        assertTrue(d.behavior.adaptRadio)
+        tap(adapt)
+        until("adapt_radio") { !it.behavior.adaptRadio }
         // autoplay_max_minutes
         slide(longest, AutoplayLength.STEP_MINUTES * 2f)
         until("autoplay_max_minutes") { it.behavior.autoplayMaxMinutes == AutoplayLength.STEP_MINUTES * 2 }
