@@ -1003,6 +1003,8 @@ data class TvPrefs(
     val ambientBlack: Boolean = false,
     /** I293 (#807): what the TV's player and lyrics sit on: the cover's color mesh (as it comes) or the blurred cover itself. */
     val backdropStyle: TvBackdropStyle = TvBackdropStyle.MESH,
+    /** I441 (#887): Back on the TV's Home, leaving Prism, stops the music too (off as it comes). */
+    val stopOnBack: Boolean = false,
 ) {
     companion object {
         const val DIM_LIGHTER = -1
@@ -2762,6 +2764,7 @@ class SettingsRepository(
         val tvBackdropDim = intPreferencesKey("tv_backdrop_dim")
         val tvAmbientBlack = booleanPreferencesKey("tv_ambient_black")
         val tvBackdropStyle = stringPreferencesKey("tv_backdrop_style")
+        val tvStopOnBack = booleanPreferencesKey("tv_stop_on_back")
         val pauseOnMute = booleanPreferencesKey("pause_on_mute")
         val pipMode = stringPreferencesKey("pip_mode")
         val panelSwipes = booleanPreferencesKey("panel_swipes")
@@ -3056,7 +3059,7 @@ class SettingsRepository(
                 "lock_screen_repeat", "lock_screen_up_next",
                 "lock_portrait", "pause_on_mute", "pip_mode", "panel_swipes", "recent_shows", "queue_locked", "scroll_shows_controls", "playlist_genres", "playlist_songs_only", "artist_bio", "artist_you", "artist_essentials", "artist_liked", "screen_fades", "player_gestures_everywhere", "page_slide", "tab_bar_position",
                 // 1.8.0 ([TvPrefs]): how Prism behaves on a TV and in desk mode.
-                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style",
+                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style", "tv_stop_on_back",
                 // 1.7.8 ([SoundPrefs]).
                 "crossfade_curve", "normalize_target", "normalize_albums", "music_speed", "music_pitch",
                 "skip_silence_episodes", "sleep_fade", "pause_fade",
@@ -3653,6 +3656,7 @@ class SettingsRepository(
                 backdropDim = (p[K.tvBackdropDim] ?: d.tv.backdropDim).coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST),
                 ambientBlack = p[K.tvAmbientBlack] ?: d.tv.ambientBlack,
                 backdropStyle = p.enum(K.tvBackdropStyle, d.tv.backdropStyle),
+                stopOnBack = p[K.tvStopOnBack] ?: d.tv.stopOnBack,
             ),
             uiDensity = p.enum(K.uiDensity, d.uiDensity),
             titleSize = p.enum(K.titleSize, d.titleSize),
@@ -4378,6 +4382,7 @@ class SettingsRepository(
     fun setTvBackdropStyle(v: TvBackdropStyle) = edit { it[K.tvBackdropStyle] = v.name }
     fun setTvBackdropDim(v: Int) = edit { it[K.tvBackdropDim] = v.coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST) }
     fun setTvAmbientBlack(v: Boolean) = edit { it[K.tvAmbientBlack] = v }
+    fun setTvStopOnBack(v: Boolean) = edit { it[K.tvStopOnBack] = v }
     fun setTvWelcomed() = edit { it[K.tvWelcomed] = true }
     /** The TV Home's rows ([TvPrefs.homeLayout]); an empty list is Home as it comes (Back to default). */
     fun setTvHomeLayout(v: List<HomeSectionConfig>) = edit {

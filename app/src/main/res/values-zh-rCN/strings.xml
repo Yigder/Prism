@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">音质</string>
     <string name="tv_same_loudness">每首歌音量一致</string>
     <string name="tv_same_loudness_info">歌曲以大致相同的音量播放，不会因为一首较轻的歌去找遥控器。</string>
+    <string name="tv_stop_on_back">按返回键退出时停止播放音乐</string>
     <string name="tv_lyrics_size">歌词大小</string>
     <string name="tv_sing_on_tv">在这台电视上唱歌</string>
     <string name="tv_sing_info">「唱歌」在这台电视上去除歌曲中的人声，无需服务器。需要下载一次；检查会用正在播放的歌曲测速。跟不上歌曲的电视会改用快速方式：去掉混音中间的声音。</string>

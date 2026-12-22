@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Qualité du son</string>
     <string name="tv_same_loudness">Même volume pour chaque titre</string>
     <string name="tv_same_loudness_info">Les titres jouent à peu près au même volume, pour qu\'un titre plus faible ne vous fasse pas chercher la télécommande.</string>
+    <string name="tv_stop_on_back">Arrêter la musique en quittant avec Retour</string>
     <string name="tv_lyrics_size">Taille des paroles</string>
     <string name="tv_sing_on_tv">Chanter sur ce téléviseur</string>
     <string name="tv_sing_info">Chanter retire la voix d\'une chanson sur ce téléviseur, sans serveur. Il faut un téléchargement unique ; la vérification mesure la vitesse avec la chanson en cours. Un téléviseur trop lent pour suivre utilise à la place la méthode rapide : ce qui est au centre du mixage est retiré.</string>

@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">आवाज़ की क्वालिटी</string>
     <string name="tv_same_loudness">हर गाने में एक जैसी आवाज़</string>
     <string name="tv_same_loudness_info">गाने लगभग एक जैसी आवाज़ में बजते हैं, ताकि धीमे गाने के लिए रिमोट न उठाना पड़े।</string>
+    <string name="tv_stop_on_back">Back से बाहर निकलने पर संगीत रोकें</string>
     <string name="tv_lyrics_size">बोलों का आकार</string>
     <string name="tv_sing_on_tv">इस टीवी पर गाएँ</string>
     <string name="tv_sing_info">गाएँ इसी टीवी पर गाने से आवाज़ हटा देता है, बिना सर्वर के। इसके लिए एक बार डाउनलोड चाहिए; जाँच चल रहे गाने से इसकी रफ़्तार मापती है। जो टीवी गाने का साथ न दे सके, उसे इसके बजाय तेज़ तरीका मिलता है: मिक्स के बीच में जो है, वह हटाया जाता है।</string>

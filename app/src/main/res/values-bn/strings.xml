@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">শব্দের মান</string>
     <string name="tv_same_loudness">প্রতিটি গানে একই ভলিউম</string>
     <string name="tv_same_loudness_info">গানগুলো প্রায় একই ভলিউমে বাজে, তাই কম আওয়াজের গানের জন্য রিমোট খুঁজতে হয় না।</string>
+    <string name="tv_stop_on_back">Back চেপে বেরিয়ে গেলে গান বন্ধ করুন</string>
     <string name="tv_lyrics_size">লিরিক্সের আকার</string>
     <string name="tv_sing_on_tv">এই টিভিতে গান গাওয়া</string>
     <string name="tv_sing_info">Sing এই টিভিতেই গান থেকে কণ্ঠ সরিয়ে দেয়, কোনো সার্ভার ছাড়া। এর জন্য একবারের ডাউনলোড লাগে; চলমান গান দিয়ে পরীক্ষা এর গতি মাপে। গানের সাথে তাল রাখতে না পারা ধীর টিভি এর বদলে দ্রুত পদ্ধতি পায়: মিক্সের মাঝখানে যা আছে তা সরানো হয়।</string>

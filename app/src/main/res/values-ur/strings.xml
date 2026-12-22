@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">آواز کا معیار</string>
     <string name="tv_same_loudness">ہر گانے کی ایک جیسی آواز</string>
     <string name="tv_same_loudness_info">گانے تقریباً ایک جیسی آواز میں بجتے ہیں، اس لیے دھیمے گانے کے لیے ریموٹ نہیں اٹھانا پڑتا۔</string>
+    <string name="tv_stop_on_back">Back سے باہر نکلنے پر موسیقی روک دیں</string>
     <string name="tv_lyrics_size">بولوں کا سائز</string>
     <string name="tv_sing_on_tv">اس ٹی وی پر گائیں</string>
     <string name="tv_sing_info">گائیں اسی ٹی وی پر گانے سے آواز نکال دیتا ہے، بغیر سرور کے۔ اس کے لیے ایک بار ڈاؤن لوڈ چاہیے؛ جانچ چلتے گانے سے اس کی رفتار ناپتی ہے۔ جو ٹی وی گانے کا ساتھ نہ دے سکے اسے اس کی جگہ تیز طریقہ ملتا ہے: مکس کے بیچ میں جو ہے وہ نکال دیا جاتا ہے۔</string>

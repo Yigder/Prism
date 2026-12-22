@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Chất lượng âm thanh</string>
     <string name="tv_same_loudness">Âm lượng như nhau cho mọi bài</string>
     <string name="tv_same_loudness_info">Các bài phát ở âm lượng gần như nhau, nên bài nhỏ tiếng không khiến bạn phải với lấy điều khiển.</string>
+    <string name="tv_stop_on_back">Dừng nhạc khi thoát bằng nút Quay lại</string>
     <string name="tv_lyrics_size">Cỡ lời bài hát</string>
     <string name="tv_sing_on_tv">Hát trên TV này</string>
     <string name="tv_sing_info">Hát tách giọng ca khỏi bài ngay trên TV này, không cần máy chủ. Cần tải một lần; bước kiểm tra đo tốc độ với bài đang phát. TV quá chậm để theo kịp bài sẽ dùng cách nhanh thay thế: bỏ phần nằm giữa bản phối.</string>

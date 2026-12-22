@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">音質</string>
     <string name="tv_same_loudness">すべての曲を同じ音量に</string>
     <string name="tv_same_loudness_info">曲がほぼ同じ音量で流れるので、小さい曲のたびにリモコンを取らずに済みます。</string>
+    <string name="tv_stop_on_back">「戻る」で終了したら音楽を停止</string>
     <string name="tv_lyrics_size">歌詞の大きさ</string>
     <string name="tv_sing_on_tv">このテレビで歌う</string>
     <string name="tv_sing_info">「歌う」はこのテレビ上で、サーバーを使わずに曲から歌声を取り除きます。1回のダウンロードが必要です。チェックでは再生中の曲で速度を測ります。曲に追いつけないほど遅いテレビでは、代わりに簡易モードになります：ミックスの中央の音を取り除きます。</string>

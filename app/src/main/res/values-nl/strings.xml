@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Geluidskwaliteit</string>
     <string name="tv_same_loudness">Zelfde volume voor elk nummer</string>
     <string name="tv_same_loudness_info">Nummers spelen op ongeveer hetzelfde volume, zodat je voor een zacht nummer niet naar de afstandsbediening hoeft te grijpen.</string>
+    <string name="tv_stop_on_back">Muziek stoppen als je afsluit met Terug</string>
     <string name="tv_lyrics_size">Grootte van songteksten</string>
     <string name="tv_sing_on_tv">Zingen op deze tv</string>
     <string name="tv_sing_info">Zingen haalt de stem uit een song op deze tv, zonder server. Het heeft een eenmalige download nodig; de controle meet de snelheid met de song die speelt. Een tv die het niet bijhoudt, krijgt in plaats daarvan de snelle manier: wat in het midden van de mix zit, wordt weggehaald.</string>

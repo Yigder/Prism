@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Ses kalitesi</string>
     <string name="tv_same_loudness">Her şarkı için aynı ses düzeyi</string>
     <string name="tv_same_loudness_info">Şarkılar yaklaşık aynı ses düzeyinde çalar, böylece sessiz bir şarkı için kumandaya uzanmazsınız.</string>
+    <string name="tv_stop_on_back">Geri ile çıkınca müziği durdur</string>
     <string name="tv_lyrics_size">Şarkı sözü boyutu</string>
     <string name="tv_sing_on_tv">Bu TV\'de söyle</string>
     <string name="tv_sing_info">Söyle, bu TV\'de bir şarkıdan vokali sunucusuz çıkarır. Tek seferlik bir indirme gerekir; kontrol hızını çalan şarkıyla ölçer. Şarkıya yetişemeyecek kadar yavaş bir TV bunun yerine hızlı yolu kullanır: miksin ortasındaki çıkarılır.</string>

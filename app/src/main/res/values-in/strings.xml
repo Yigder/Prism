@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Kualitas suara</string>
     <string name="tv_same_loudness">Volume sama untuk setiap lagu</string>
     <string name="tv_same_loudness_info">Lagu diputar dengan volume yang kurang lebih sama, jadi lagu yang pelan tidak membuat Anda meraih remote.</string>
+    <string name="tv_stop_on_back">Hentikan musik saat keluar dengan tombol Kembali</string>
     <string name="tv_lyrics_size">Ukuran lirik</string>
     <string name="tv_sing_on_tv">Bernyanyi di TV ini</string>
     <string name="tv_sing_info">Bernyanyi menghapus vokal dari lagu langsung di TV ini, tanpa server. Perlu unduhan satu kali; pemeriksaan mengukur kecepatannya dengan lagu yang sedang diputar. TV yang terlalu lambat untuk mengikuti lagu mendapat cara cepat sebagai gantinya: apa yang ada di tengah campuran dihapus.</string>

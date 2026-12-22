@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Ljudkvalitet</string>
     <string name="tv_same_loudness">Samma volym för varje låt</string>
     <string name="tv_same_loudness_info">Låtarna spelas med ungefär samma volym, så en tyst låt får dig inte att leta efter fjärrkontrollen.</string>
+    <string name="tv_stop_on_back">Stoppa musiken när du lämnar med Tillbaka</string>
     <string name="tv_lyrics_size">Storlek på låttexter</string>
     <string name="tv_sing_on_tv">Sjung på den här tv:n</string>
     <string name="tv_sing_info">Sjung tar bort sången ur en låt på den här tv:n, utan server. Det kräver en engångsnedladdning; kontrollen mäter hastigheten med låten som spelas. En tv som är för långsam för att hänga med får det snabba sättet i stället: det som ligger mitt i mixen tas bort.</string>

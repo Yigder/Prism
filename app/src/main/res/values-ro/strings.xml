@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Calitatea sunetului</string>
     <string name="tv_same_loudness">Același volum pentru fiecare melodie</string>
     <string name="tv_same_loudness_info">Melodiile se aud cam la același volum, așa că una mai încetă nu te face să cauți telecomanda.</string>
+    <string name="tv_stop_on_back">Oprește muzica la ieșirea cu Înapoi</string>
     <string name="tv_lyrics_size">Mărimea versurilor</string>
     <string name="tv_sing_on_tv">Cântă pe acest televizor</string>
     <string name="tv_sing_info">Cântă scoate vocea dintr-o melodie pe acest televizor, fără server. Are nevoie de o descărcare unică; verificarea măsoară viteza cu melodia care se aude. Un televizor prea lent ca să țină pasul primește în schimb metoda rapidă: se scoate ce se află în mijlocul mixajului.</string>

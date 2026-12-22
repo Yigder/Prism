@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Jakość dźwięku</string>
     <string name="tv_same_loudness">Ta sama głośność dla każdego utworu</string>
     <string name="tv_same_loudness_info">Utwory grają z podobną głośnością, więc cichszy nie zmusza do sięgania po pilota.</string>
+    <string name="tv_stop_on_back">Zatrzymaj muzykę po wyjściu przyciskiem Wstecz</string>
     <string name="tv_lyrics_size">Rozmiar tekstu piosenek</string>
     <string name="tv_sing_on_tv">Śpiewaj na tym telewizorze</string>
     <string name="tv_sing_info">Śpiewaj usuwa głos z utworu na tym telewizorze, bez serwera. Wymaga jednorazowego pobrania; sprawdzanie mierzy szybkość na odtwarzanym utworze. Telewizor zbyt wolny, by nadążyć, dostaje zamiast tego szybki sposób: usuwane jest to, co jest w środku miksu.</string>

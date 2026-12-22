@@ -4349,6 +4349,7 @@
     <string name="tv_sound_quality">جودة الصوت</string>
     <string name="tv_same_loudness">نفس مستوى الصوت لكل أغنية</string>
     <string name="tv_same_loudness_info">تُشغَّل الأغاني بمستوى صوت متقارب، فلا تضطر للبحث عن جهاز التحكم بسبب أغنية خافتة.</string>
+    <string name="tv_stop_on_back">إيقاف الموسيقى عند الخروج بزر الرجوع</string>
     <string name="tv_lyrics_size">حجم الكلمات</string>
     <string name="tv_sing_on_tv">الغناء على هذا التلفزيون</string>
     <string name="tv_sing_info">يزيل «غنِّ» صوت المغني من الأغنية على هذا التلفزيون دون خادم. يحتاج إلى تنزيل لمرة واحدة، ويقيس الفحص سرعته بالأغنية التي تُشغَّل. التلفزيون الأبطأ من أن يواكب الأغنية يحصل على الطريقة السريعة بدلًا من ذلك: يُزال ما في منتصف المزج.</string>

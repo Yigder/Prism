@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Kualiti bunyi</string>
     <string name="tv_same_loudness">Kekuatan sama untuk setiap lagu</string>
     <string name="tv_same_loudness_info">Lagu dimainkan pada kekuatan yang lebih kurang sama, jadi lagu yang perlahan tidak buat anda mencapai alat kawalan.</string>
+    <string name="tv_stop_on_back">Hentikan muzik apabila keluar dengan butang Kembali</string>
     <string name="tv_lyrics_size">Saiz lirik</string>
     <string name="tv_sing_on_tv">Menyanyi pada TV ini</string>
     <string name="tv_sing_info">Menyanyi membuang vokal daripada lagu terus pada TV ini, tanpa pelayan. Ia memerlukan muat turun sekali; semakan mengukur kelajuannya dengan lagu yang sedang dimainkan. TV yang terlalu perlahan untuk mengikut lagu mendapat cara pantas sebagai gantinya: apa yang berada di tengah campuran dibuang.</string>

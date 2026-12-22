@@ -418,6 +418,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         controllerFuture = MediaController.Builder(context, token).buildAsync()
     }
 
+    /** The listener is leaving Prism and wants the music to end with it (I441): stopped, the queue and place kept. */
+    fun stopForLeaving() { service?.stopForLeaving() }
+
     internal fun attach(s: PlaybackService) {
         service = s
         s.episodeSpeed = _episodeSpeed.value

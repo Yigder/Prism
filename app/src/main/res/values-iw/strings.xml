@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">איכות הצליל</string>
     <string name="tv_same_loudness">אותה עוצמה לכל שיר</string>
     <string name="tv_same_loudness_info">השירים מתנגנים בעוצמה דומה, כך ששיר שקט לא ישלח אתכם לשלט.</string>
+    <string name="tv_stop_on_back">עצירת המוזיקה ביציאה עם הלחצן ״חזרה״</string>
     <string name="tv_lyrics_size">גודל המילים</string>
     <string name="tv_sing_on_tv">שירה בטלוויזיה הזו</string>
     <string name="tv_sing_info">״שירה״ מסירה את הקול משיר בטלוויזיה הזו, בלי שרת. צריך הורדה חד-פעמית; הבדיקה מודדת את המהירות עם השיר שמתנגן. טלוויזיה איטית מדי מכדי לעמוד בקצב מקבלת במקום זאת את הדרך המהירה: מה שנמצא באמצע המיקס מוסר.</string>

@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">음질</string>
     <string name="tv_same_loudness">모든 곡을 같은 볼륨으로</string>
     <string name="tv_same_loudness_info">곡들이 비슷한 볼륨으로 재생되어, 조용한 곡 때문에 리모컨을 찾을 필요가 없습니다.</string>
+    <string name="tv_stop_on_back">뒤로 버튼으로 나가면 음악 중지</string>
     <string name="tv_lyrics_size">가사 크기</string>
     <string name="tv_sing_on_tv">이 TV에서 노래하기</string>
     <string name="tv_sing_info">노래하기는 서버 없이 이 TV에서 곡의 목소리를 뺍니다. 한 번 다운로드가 필요하며, 확인은 재생 중인 곡으로 속도를 잽니다. 곡을 따라가지 못할 만큼 느린 TV에서는 대신 빠른 방식을 씁니다: 믹스 가운데의 소리를 뺍니다.</string>

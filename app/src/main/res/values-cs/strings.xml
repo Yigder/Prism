@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Kvalita zvuku</string>
     <string name="tv_same_loudness">Stejná hlasitost pro každou skladbu</string>
     <string name="tv_same_loudness_info">Skladby hrají zhruba stejně hlasitě, takže kvůli tiché nemusíte sahat po ovladači.</string>
+    <string name="tv_stop_on_back">Zastavit hudbu při odchodu tlačítkem Zpět</string>
     <string name="tv_lyrics_size">Velikost textu písní</string>
     <string name="tv_sing_on_tv">Zpívat na této televizi</string>
     <string name="tv_sing_info">Zpívat odstraní ze skladby hlas přímo v této televizi, bez serveru. Potřebuje jednorázové stažení; kontrola změří rychlost s hrající skladbou. Televize, která skladbě nestačí, dostane místo toho rychlý způsob: odstraní se to, co je uprostřed mixu.</string>

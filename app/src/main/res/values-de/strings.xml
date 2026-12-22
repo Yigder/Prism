@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Klangqualität</string>
     <string name="tv_same_loudness">Gleiche Lautstärke für jeden Song</string>
     <string name="tv_same_loudness_info">Songs laufen etwa gleich laut, damit dich ein leiser nicht zur Fernbedienung greifen lässt.</string>
+    <string name="tv_stop_on_back">Musik beim Verlassen mit „Zurück“ stoppen</string>
     <string name="tv_lyrics_size">Größe der Songtexte</string>
     <string name="tv_sing_on_tv">Auf diesem Fernseher singen</string>
     <string name="tv_sing_info">Singen nimmt die Stimme direkt auf diesem Fernseher aus dem Song, ohne Server. Es braucht einen einmaligen Download; die Prüfung misst das Tempo mit dem laufenden Song. Ein Fernseher, der nicht mithält, bekommt stattdessen den schnellen Weg: Was in der Mitte des Mixes liegt, wird herausgenommen.</string>

@@ -4794,6 +4794,7 @@
     <string name="tv_sound_quality">Sound quality</string>
     <string name="tv_same_loudness">Same loudness for every song</string>
     <string name="tv_same_loudness_info">Songs play at about the same loudness, so a quiet one doesn\'t make you reach for the remote.</string>
+    <string name="tv_stop_on_back">Stop the music when you leave with Back</string>
     <string name="tv_lyrics_size">Lyrics size</string>
     <string name="tv_sing_on_tv">Sing on this TV</string>
     <string name="tv_sing_info">Sing takes the voice out of a song on this TV, with no server. It needs a one-time download; the check times it with the song that\'s playing. A TV too slow to keep up gets the quick way instead: what\'s in the middle of the mix is taken out.</string>

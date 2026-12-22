@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Qualità audio</string>
     <string name="tv_same_loudness">Stesso volume per ogni brano</string>
     <string name="tv_same_loudness_info">I brani suonano più o meno allo stesso volume, così uno più basso non ti fa cercare il telecomando.</string>
+    <string name="tv_stop_on_back">Ferma la musica quando esci con Indietro</string>
     <string name="tv_lyrics_size">Dimensione del testo</string>
     <string name="tv_sing_on_tv">Canta su questa TV</string>
     <string name="tv_sing_info">Canta toglie la voce da un brano su questa TV, senza server. Serve un download una tantum; la verifica ne misura la velocità con il brano in riproduzione. Una TV troppo lenta per stare al passo usa invece il modo rapido: viene tolto ciò che sta al centro del mix.</string>
