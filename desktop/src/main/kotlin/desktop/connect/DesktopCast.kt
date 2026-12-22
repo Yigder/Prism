@@ -179,6 +179,8 @@ class DesktopCast(
         @Volatile var misses = 0
         @Volatile var foreign = 0
         val refused = HashSet<CastFormat>()
+        /** How many songs in a row a format didn't go through where the other one then did. */
+        val missed = HashMap<CastFormat, Int>()
         /** The player's own volume before casting, given back after. */
         var localVolume = 1f
         /** The player's volume as last sent to the speaker (a change after it is the listener's). */
@@ -310,12 +312,14 @@ class DesktopCast(
 
     private fun keyFor(song: Song, format: CastFormat) = song.id.replace(Regex("[^A-Za-z0-9_-]"), "_") + "." + format.ext
 
-    private fun format(s: Session): CastFormat {
-        if (CastFormat.WAV in s.refused) return CastFormat.L16
-        return ProtocolInfo.choose(s.sink, null).first.takeUnless { it == CastFormat.L16 && CastFormat.L16 in s.refused } ?: CastFormat.WAV
+    private fun format(s: Session, failed: CastFormat?): CastFormat {
+        val off = s.refused + listOfNotNull(failed)
+        if (CastFormat.WAV in off) return CastFormat.L16
+        return ProtocolInfo.choose(s.sink, null).first.takeUnless { it == CastFormat.L16 && CastFormat.L16 in off } ?: CastFormat.WAV
     }
 
-    private fun load(s: Session, song: Song, playKey: Long, startMs: Long, play: Boolean) {
+    /** [failed]: the format that just didn't go through for this song; the other one is tried. */
+    private fun load(s: Session, song: Song, playKey: Long, startMs: Long, play: Boolean, failed: CastFormat? = null) {
         if (session !== s) return
         val gen = ++loadGen
         s.target = song.id to playKey
@@ -331,7 +335,7 @@ class DesktopCast(
                 _events.tryEmit(tr(R.string.couldn_t_send_to, song.title, s.renderer.name, tr(R.string.it_didn_t_load)))
                 return@launch
             }
-            val format = format(s)
+            val format = format(s, failed)
             val ready = runCatching { withContext(Dispatchers.IO) { prepare(s, song, format) } }
             if (gen != loadGen || session !== s) return@launch
             val (url, meta, media) = ready.getOrElse { e ->
@@ -349,12 +353,18 @@ class DesktopCast(
             if (gen != loadGen || session !== s) return@launch
             if (sent.isFailure) {
                 // The other kind of PCM once, then it isn't sent.
-                s.refused += format
-                if (format == CastFormat.WAV && CastFormat.L16 !in s.refused) { load(s, song, playKey, startMs, play); return@launch }
+                if (failed == null && format(s, format) != format) { load(s, song, playKey, startMs, play, failed = format); return@launch }
+                // Neither went through: it isn't the kind of PCM, so the next song starts over.
+                s.refused.clear()
+                s.missed.clear()
                 publish(s, loading = false)
                 _events.tryEmit(tr(R.string.couldn_t_send_to, song.title, s.renderer.name, sent.exceptionOrNull()?.message ?: tr(R.string.it_didn_t_load)))
                 return@launch
             }
+            // A format counts as refused once it failed, and the other worked, for two songs in a row: one failed send
+            // (a time-out) doesn't change the sound's format for the rest of the session.
+            if (failed == null) s.missed.remove(format)
+            else if ((s.missed.merge(failed, 1, Int::plus) ?: 0) >= 2) s.refused += failed
             s.current = Loaded(song, playKey, keyFor(song, format), format, startMs)
             // A pause (or play) while it was being sent found no song to send it to: it goes now. From here on (no
             // suspending since s.current was set) onPlayer sends them itself.

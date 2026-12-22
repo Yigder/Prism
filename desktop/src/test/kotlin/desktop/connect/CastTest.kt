@@ -249,6 +249,18 @@ class CastTest {
     }
 
     @Test
+    fun oneFailedSendDoesntChangeTheNextSongsFormat() {
+        val refuse = java.util.concurrent.ConcurrentHashMap.newKeySet<String>().apply { add(".wav") }
+        val speaker = FakeRenderer(refuse = refuse).also { closeables += it }
+        val c = cast()
+        c.connect(describedSpeaker(speaker))
+        waitFor("sent as L16") { speaker.uri?.endsWith("/aaaaaaaaaaa.pcm") == true }
+        refuse.clear()
+        player.next()
+        waitFor("the next song as WAV") { speaker.uri?.endsWith("/bbbbbbbbbbb.wav") == true }
+    }
+
+    @Test
     fun aSpeakerThatStopsAnsweringEndsCasting() = runBlocking {
         val speaker = FakeRenderer().also { closeables += it }
         val c = cast()
