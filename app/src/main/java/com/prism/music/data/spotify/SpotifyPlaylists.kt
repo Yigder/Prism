@@ -25,6 +25,8 @@ data class MirroredPlaylist(
     val readAt: Long = 0,
     /** Spotify's last whole list didn't name it; a second one that doesn't takes it out of Library. */
     val missed: Boolean = false,
+    /** How many pages of 50 its songs were read with: 40 before 1.9.2, which cut a longer list. */
+    val pages: Int = 40,
 )
 
 @Serializable
@@ -154,19 +156,21 @@ class SpotifyPlaylists(
         }
         for (p in yours) {
             val before = old[p.id]?.copy(missed = false)
-            if (before != null && before.playlist.snapshot == p.snapshot && before.readAt > 0) {
+            // Cut short by an earlier version's limit: read again, though nothing changed there.
+            val cut = before != null && before.pages < MAX_ITEM_PAGES && p.total > before.pages * 50
+            if (before != null && before.playlist.snapshot == p.snapshot && before.readAt > 0 && !cut) {
                 if (p.id !in look) { lists += before.copy(playlist = p); continue }
                 try {
                     readAndKeep(p) { items ->
-                        if (sameSongs(items, before.tracks)) before.copy(playlist = p, readAt = now)
-                        else MirroredPlaylist(p, items, before.prismId, before.removed, now)
+                        if (sameSongs(items, before.tracks)) before.copy(playlist = p, readAt = now, pages = MAX_ITEM_PAGES)
+                        else MirroredPlaylist(p, items, before.prismId, before.removed, now, pages = MAX_ITEM_PAGES)
                     }
                 } catch (e: SpotifyError.Forbidden) { lists += before.copy(playlist = p) }
                 continue
             }
             // One Spotify won't let this app read (a collaborative one it treats as another's): left out, the rest go on.
             try {
-                readAndKeep(p) { MirroredPlaylist(p, it, before?.prismId, before?.removed ?: false, now) }
+                readAndKeep(p) { MirroredPlaylist(p, it, before?.prismId, before?.removed ?: false, now, pages = MAX_ITEM_PAGES) }
             } catch (e: SpotifyError.Forbidden) { refused += p; before?.let { lists += it } }
         }
         // A playlist gone from Spotify (deleted there, or no longer shared with the listener) goes from Library too.
@@ -195,7 +199,7 @@ class SpotifyPlaylists(
         val snapshot = library().playlistSnapshot(id)?.first ?: WebLibrary.snapshotOf(items.size)
         SpotifyQueue.remember(db, items)
         matchNow(items)
-        val entry = MirroredPlaylist(p.copy(total = items.size, snapshot = snapshot), items, null, false, now)
+        val entry = MirroredPlaylist(p.copy(total = items.size, snapshot = snapshot), items, null, false, now, pages = MAX_ITEM_PAGES)
         val lists = apply(m.lists.filter { it.playlist.id != id } + entry)
         save(m.copy(lists = lists, notYours = (m.notYours - 1).coerceAtLeast(0), brought = (m.brought + id).distinct()))
         saveFollowed(_followed.value.filter { it.id != id })
@@ -239,12 +243,12 @@ class SpotifyPlaylists(
 
             if (snapshot != null && snapshot.first != entry.playlist.snapshot) {
                 val p = entry.playlist.copy(snapshot = snapshot.first, name = snapshot.second ?: entry.playlist.name)
-                entry = entry.copy(playlist = p, tracks = readItems(p.id), readAt = now)
+                entry = entry.copy(playlist = p, tracks = readItems(p.id), readAt = now, pages = MAX_ITEM_PAGES)
                 SpotifyQueue.remember(db, entry.tracks)
             } else if (snapshot != null && !library().snapshotsTell && now - entry.readAt >= LOOK_AGAIN_MS) {
                 // Same length: the songs themselves are compared (not on every open: a long playlist is many reads).
                 val items = readItems(entry.playlist.id)
-                entry = if (sameSongs(items, entry.tracks)) entry.copy(readAt = now) else entry.copy(tracks = items, readAt = now)
+                entry = if (sameSongs(items, entry.tracks)) entry.copy(readAt = now, pages = MAX_ITEM_PAGES) else entry.copy(tracks = items, readAt = now, pages = MAX_ITEM_PAGES)
                 SpotifyQueue.remember(db, entry.tracks)
             }
         }
@@ -319,7 +323,8 @@ class SpotifyPlaylists(
 
     companion object {
         private const val MAX_LIST_PAGES = 10
-        private const val MAX_ITEM_PAGES = 40
+        // 10,000 songs: Spotify's most in a playlist.
+        private const val MAX_ITEM_PAGES = 200
         const val AT_ONCE_ON_OPEN = 25
         /** A long read is saved after every this many playlists. */
         private const val SAVE_EVERY = 5
