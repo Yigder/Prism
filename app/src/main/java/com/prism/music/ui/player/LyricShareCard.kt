@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.ColorUtils
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.data.lyrics.LyricLine
@@ -63,6 +64,9 @@ internal class CardColors(val ink: Int, val quiet: Int, val grounds: IntArray)
 
 /** The words of a card at the size that fits their room: each line's layout, their height together, the gap between. */
 internal class CardText(val layouts: List<StaticLayout>, val height: Int, val gap: Int, val fits: Boolean)
+
+/** Where a card's words are, in its full size: from [top] down, never past [bottom]. */
+internal class CardWords(val text: CardText, val left: Int, val top: Float, val width: Int, val bottom: Float)
 
 /**
  * The shape and ground of the card, as last tapped on the share bar (#889): kept for the next song and the next start.
@@ -193,6 +197,12 @@ object LyricShare {
     fun render(
         context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
         scale: Float = 1f, large: Bitmap? = null,
+    ): Bitmap = draw(context, lines, title, artist, cover, shape, ground, scale, large, null) {}
+
+    /** The same card with its words in [wordInk] (null: the style's own), and where they went told to [placed]. */
+    private fun draw(
+        context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
+        scale: Float, large: Bitmap?, wordInk: Int?, placed: (CardWords) -> Unit,
     ): Bitmap {
         val w = shape.width
         val h = shape.height
@@ -200,7 +210,7 @@ object LyricShare {
         val canvas = Canvas(out)
         if (scale != 1f) canvas.scale(out.width / w.toFloat(), out.height / h.toFloat())
         val colors = colorsOf(cover, ground)
-        val card = Card(context, canvas, lines, title, artist, cover, shape, colors)
+        val card = Card(context, canvas, lines, title, artist, cover, shape, colors, wordInk, placed)
         when (ground) {
             LyricCardGround.COLORS, LyricCardGround.BLUR -> card.plain(ground)
             LyricCardGround.INSET -> card.inset()
@@ -208,6 +218,33 @@ object LyricShare {
             LyricCardGround.COVER -> card.coverTop(large ?: cover)
         }
         return out
+    }
+
+    /** The card as its video needs it, [width] wide: once with every word still to come, once with every word sung (the still card). */
+    internal fun frames(
+        context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
+        width: Int, large: Bitmap? = null,
+    ): LyricCardFrames {
+        val scale = width / shape.width.toFloat()
+        var words: CardWords? = null
+        val quiet = draw(context, lines, title, artist, cover, shape, ground, scale, large, quietInk(cover, ground)) { words = it }
+        val sung = try {
+            render(context, lines, title, artist, cover, shape, ground, scale, large)
+        } catch (e: Throwable) {
+            quiet.recycle()
+            throw e
+        }
+        return LyricCardFrames(quiet, sung, words!!, scale)
+    }
+
+    /** The words still to come: the card's ink let through as far as they can still be read (3:1) on every color under them. */
+    internal fun quietInk(cover: Bitmap?, ground: LyricCardGround): Int {
+        // No cover: Blur is drawn as Colors.
+        val colors = colorsOf(cover, if (cover == null && ground == LyricCardGround.BLUR) LyricCardGround.COLORS else ground)
+        val ink = colors.ink and 0x00FFFFFF
+        return (100..255 step 5).firstOrNull { alpha ->
+            colors.grounds.all { ColorUtils.calculateContrast(ColorUtils.compositeColors(ink or (alpha shl 24), it), it) >= 3.1 }
+        }?.let { ink or (it shl 24) } ?: colors.ink
     }
 
     /** The colors of a style on this cover: the words read on every one of them (LyricCardStylesTest). */
@@ -231,11 +268,18 @@ object LyricShare {
 
     private class Card(
         val context: Context, val canvas: Canvas, val lines: List<String>, val title: String, val artist: String,
-        val cover: Bitmap?, shape: LyricCardShape, val colors: CardColors,
+        val cover: Bitmap?, shape: LyricCardShape, val colors: CardColors, val wordInk: Int?, val placed: (CardWords) -> Unit,
     ) {
         val w = shape.width
         val h = shape.height
         val story = shape == LyricCardShape.STORY
+
+        /** The words from [top] down, never past [bottom]. */
+        private fun words(text: CardText, left: Int, top: Float, width: Int, bottom: Float) {
+            if (wordInk != null) text.layouts.forEach { it.paint.color = wordInk }
+            drawWords(canvas, text, left, top, width, bottom)
+            placed(CardWords(text, left, top, width, bottom))
+        }
 
         /** The first two styles: the words on the cover's colors or the blurred cover, the song at the foot. */
         fun plain(ground: LyricCardGround) {
@@ -247,7 +291,7 @@ object LyricShare {
             val bottom = h - margin - footerH - 40
             val room = bottom - top
             val text = fit(context, lines, textW, room, if (story) 84f else 68f)
-            drawWords(canvas, text, margin, top + max(0, (room - text.height) / 2).toFloat(), textW, bottom.toFloat())
+            words(text, margin, top + max(0, (room - text.height) / 2).toFloat(), textW, bottom.toFloat())
             footer(margin, h - margin - footerH, textW, footerH)
         }
 
@@ -267,7 +311,7 @@ object LyricShare {
             val panel = RectF(outer.toFloat(), top, (w - outer).toFloat(), top + panelH)
             canvas.drawRoundRect(panel, 56f, 56f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.grounds[0]; setShadowLayer(48f, 0f, 24f, Color.argb(110, 0, 0, 0)) })
             canvas.drawRoundRect(panel, 56f, 56f, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3f; color = Color.argb(36, 255, 255, 255) })
-            drawWords(canvas, text, outer + pad, top + pad, textW, top + pad + text.height)
+            words(text, outer + pad, top + pad, textW, top + pad + text.height)
             footer(outer + pad, (top + pad + text.height + between).roundToInt(), textW, song, art = song, titleSize = 38f, artistSize = 30f)
         }
 
@@ -293,7 +337,7 @@ object LyricShare {
             }
             val barLeft = if (isRtl(lines.firstOrNull().orEmpty())) (w - margin - 120).toFloat() else margin.toFloat()
             canvas.drawRoundRect(RectF(barLeft, y - 68f, barLeft + 120f, y - 54f), 7f, 7f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent })
-            drawWords(canvas, text, margin, y, textW, bottom.toFloat())
+            words(text, margin, y, textW, bottom.toFloat())
             canvas.drawRect(margin.toFloat(), footerTop - 18f, (w - margin).toFloat(), footerTop - 15f, Paint().apply { color = (colors.ink and 0x00FFFFFF) or (40 shl 24) })
             footer(margin, footerTop, textW, footerH, art = 120, titleSize = 42f, artistSize = 32f)
         }
@@ -328,7 +372,7 @@ object LyricShare {
             canvas.drawRect(0f, coverH - 160f, w.toFloat(), coverH + 4f, Paint().apply { shader = LinearGradient(0f, coverH - 160f, 0f, coverH.toFloat(), bg and 0x00FFFFFF, bg, Shader.TileMode.CLAMP) })
             val top = coverH + above
             val bottom = h - foot - songH - below
-            drawWords(canvas, text, margin, top + max(0, (bottom - top - text.height) / 2).toFloat(), textW, bottom.toFloat())
+            words(text, margin, top + max(0, (bottom - top - text.height) / 2).toFloat(), textW, bottom.toFloat())
             footer(margin, h - foot - songH, textW, songH, art = 0, titleSize = 42f, artistSize = 32f)
         }
 
@@ -473,17 +517,40 @@ object LyricShare {
                 }
             }
         }.getOrNull() ?: return false
-        return runCatching {
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.share", file)
-            val send = Intent(Intent.ACTION_SEND).setType("image/png")
-                .putExtra(Intent.EXTRA_STREAM, uri)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            send.clipData = ClipData.newRawUri(null, uri)
-            val chooser = Intent.createChooser(send, chooserTitle)
-            if (context !is android.app.Activity) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(chooser)
-        }.isSuccess
+        return send(context, file, "image/png", chooserTitle)
     }
+
+    /**
+     * The same card as a short silent video in which the words fill in as they are sung ([plan], from the same [lines]),
+     * then Android's share sheet. [onProgress] is told the percent, from another thread. Returns false when the video
+     * couldn't be made; canceling it leaves nothing behind ([LyricVideoMaker]).
+     */
+    internal suspend fun shareVideo(
+        context: Context, lines: List<String>, title: String, artist: String, coverUrl: String?, shape: LyricCardShape, ground: LyricCardGround,
+        plan: LyricVideoPlan, chooserTitle: String, encoder: () -> LyricVideoEncoder, onProgress: (Int) -> Unit,
+    ): Boolean {
+        val (cover, large) = withContext(Dispatchers.IO) {
+            val small = coverUrl?.let { runCatching { decodeSmall(context, it, COVER_PX) }.getOrNull() }
+            small to coverUrl?.takeIf { ground == LyricCardGround.COVER }?.let { runCatching { decodeLarge(context, it, VIDEO_WIDTH) }.getOrNull() }
+        }
+        val file = File(context.cacheDir, "share").resolve("lyrics.mp4")
+        val made = LyricVideoMaker.make(plan, file, encoder, { frames(context, lines, title, artist, cover, shape, ground, VIDEO_WIDTH, large) }, onProgress)
+        return made && send(context, file, "video/mp4", chooserTitle)
+    }
+
+    /** A video's width: 720 x 1280 for a Story, 720 x 720 for a square. */
+    internal const val VIDEO_WIDTH = 720
+
+    private fun send(context: Context, file: File, type: String, chooserTitle: String): Boolean = runCatching {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.share", file)
+        val send = Intent(Intent.ACTION_SEND).setType(type)
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        send.clipData = ClipData.newRawUri(null, uri)
+        val chooser = Intent.createChooser(send, chooserTitle)
+        if (context !is android.app.Activity) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(chooser)
+    }.isSuccess
 }
 
 /**

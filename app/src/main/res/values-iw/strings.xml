@@ -6258,6 +6258,9 @@
     <string name="lyric_share_chooser">שיתוף שורות מהמילים</string>
     <string name="lyric_share_pick">בחירה לשיתוף</string>
     <string name="lyric_share_failed">לא ניתן היה ליצור את התמונה</string>
+    <string name="lyric_share_video">שיתוף כסרטון</string>
+    <string name="lyric_share_video_making">הסרטון בהכנה… %1$d%%</string>
+    <string name="lyric_share_video_failed">לא ניתן היה ליצור את הסרטון</string>
     <string name="spot_session_followed_artists_sub">עם אפליקציית מפתחים משלך או הורדת נתונים</string>
     <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״, או להתחבר עם אפליקציית מפתחים משלך.</string>
     <string name="spot_session_followed_artists_data">הורדת הנתונים של Spotify</string>

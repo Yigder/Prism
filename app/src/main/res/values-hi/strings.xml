@@ -6165,6 +6165,9 @@
     <string name="lyric_share_chooser">बोल की लाइनें शेयर करें</string>
     <string name="lyric_share_pick">शेयर करने के लिए चुनें</string>
     <string name="lyric_share_failed">तस्वीर नहीं बन सकी</string>
+    <string name="lyric_share_video">वीडियो के रूप में शेयर करें</string>
+    <string name="lyric_share_video_making">वीडियो बन रहा है… %1$d%%</string>
+    <string name="lyric_share_video_failed">वीडियो नहीं बन सका</string>
     <string name="spot_session_followed_artists_sub">अपने डेवलपर ऐप या डेटा डाउनलोड से</string>
     <string name="spot_session_followed_artists_info">Spotify के पेज पर साइन इन करने से सिर्फ़ आपके पसंद किए गए गाने और प्लेलिस्ट पढ़ी जाती हैं। फ़ॉलो किए गए कलाकार \"अपना इतिहास लाएं\" में Spotify के डेटा डाउनलोड से लाएं, या अपने डेवलपर ऐप से कनेक्ट करें।</string>
     <string name="spot_session_followed_artists_data">Spotify डेटा डाउनलोड</string>

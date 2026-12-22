@@ -21,6 +21,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
 - **See a lyric card before you share it:** after picking lines, Share shows the card. Swipe through five styles (Cover colors, Blurred cover, Inset, Paper and Cover) and pick Story or Square.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
+- **Share a lyric card as a video:** when a song has word-by-word lyrics, the words fill in as they are sung, in all five styles, tall or square. It is silent and at most 15 seconds long.
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 - **Download episodes from shows added by RSS:** save one to play without internet, with the same Download button, Downloads page and Wi-Fi rules as songs. An episode's video isn't saved.
 - **Move your podcasts in and out:** import the shows your old podcast app saved as an OPML file, or export the ones you added by RSS. Both are under Add a podcast by RSS.

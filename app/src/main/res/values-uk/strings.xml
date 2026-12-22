@@ -6351,6 +6351,9 @@
     <string name="lyric_share_chooser">Поділитися рядками тексту</string>
     <string name="lyric_share_pick">Вибрати, чим поділитися</string>
     <string name="lyric_share_failed">Не вдалося створити зображення</string>
+    <string name="lyric_share_video">Поділитися як відео</string>
+    <string name="lyric_share_video_making">Створення відео… %1$d%%</string>
+    <string name="lyric_share_video_failed">Не вдалося створити відео</string>
     <string name="spot_session_followed_artists_sub">Через власний застосунок розробника або вивантаження даних</string>
     <string name="spot_session_followed_artists_info">Вхід на сторінці Spotify читає лише пісні, що сподобалися, і плейлисти. Перенеси виконавців, на яких ти підписаний, із вивантаження даних Spotify у розділі «Перенеси свою історію» або підключися через власний застосунок розробника.</string>
     <string name="spot_session_followed_artists_data">Вивантаження даних Spotify</string>

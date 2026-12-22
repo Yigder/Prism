@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,11 +30,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -43,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
@@ -53,10 +58,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.ui.components.PrismSheet
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,12 +91,28 @@ private fun styleName(style: LyricCardGround) = when (style) {
     LyricCardGround.COVER -> R.string.lyric_share_cover
 }
 
-/** The card before it is shared: swipe through the styles, pick the shape, Share. Closing it keeps the picked lines. */
+/** Sharing the card as a video: [progress] is the percent made, null while none is being made. */
+internal class LyricCardVideo(val progress: Int?, val onShare: (LyricCardGround) -> Unit, val onCancel: () -> Unit)
+
+/**
+ * The card before it is shared: swipe through the styles, pick the shape, Share. Closing it keeps the picked lines. When
+ * every line has word times ([LocalCardLines]) it can be shared as a video too; closing the sheet or leaving the app
+ * cancels one that is being made.
+ */
 @Composable
-internal fun LyricCardSheet(content: LyricCardContent, card: LyricCardChoice, onDismiss: () -> Unit, onShared: () -> Unit) {
+internal fun LyricCardSheet(
+    content: LyricCardContent, card: LyricCardChoice, onDismiss: () -> Unit, onShared: () -> Unit,
+    encoder: () -> LyricVideoEncoder = ::CodecLyricVideoEncoder,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
+    val sung = LocalCardLines.current
+    val plan = remember(content, sung) { LyricVideoPlan.of(content.lines, sung) }
+    var making by remember { mutableStateOf<Job?>(null) }
+    var percent by remember { mutableIntStateOf(0) }
+    val cancel = { making?.cancel(); making = null }
+    LifecycleStartEffect(Unit) { onStopOrDispose { cancel() } }
     PrismSheet(onDismiss) { close ->
         LyricCardPreview(content, card, busy, onShare = { style ->
             if (!busy) {
@@ -102,6 +125,21 @@ internal fun LyricCardSheet(content: LyricCardContent, card: LyricCardChoice, on
                     if (ok) close { onShared() } else android.widget.Toast.makeText(context, tr(R.string.lyric_share_failed), android.widget.Toast.LENGTH_SHORT).show()
                 }
             }
+        }, video = plan?.let { times ->
+            LyricCardVideo(if (making == null) null else percent, onCancel = cancel, onShare = { style ->
+                if (!busy && making == null) {
+                    percent = 0
+                    making = scope.launch {
+                        // The next one, if this is canceled and another is started before it has stopped, has a percent of its own.
+                        val mine = coroutineContext[Job]
+                        val ok = LyricShare.shareVideo(
+                            context, content.lines, content.title, content.artist, content.coverUrl, card.shape, style, times, tr(R.string.lyric_share_chooser), encoder,
+                        ) { made -> if (mine?.isActive == true) percent = made }
+                        making = null
+                        if (ok) close { onShared() } else android.widget.Toast.makeText(context, tr(R.string.lyric_share_video_failed), android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
+            })
         })
     }
 }
@@ -117,6 +155,7 @@ internal fun LyricCardPreview(
     busy: Boolean,
     onShare: (LyricCardGround) -> Unit,
     load: suspend (Context, String?) -> LyricCardCovers = ::loadCovers,
+    video: LyricCardVideo? = null,
 ) {
     val context = LocalContext.current
     val covers by produceState<LyricCardCovers?>(null, content.coverUrl) { value = withContext(Dispatchers.IO) { load(context, content.coverUrl) } }
@@ -132,12 +171,12 @@ internal fun LyricCardPreview(
     if (wide) {
         Row(scroll, verticalAlignment = Alignment.CenterVertically) {
             CardPages(pager, content, card.shape, covers, Modifier.weight(1f).height(previewHeight))
-            CardControls(pager, card, busy, onShare, Modifier.width(264.dp).padding(end = 12.dp))
+            CardControls(pager, card, busy, onShare, video, Modifier.width(264.dp).padding(end = 12.dp))
         }
     } else {
         Column(scroll, horizontalAlignment = Alignment.CenterHorizontally) {
             CardPages(pager, content, card.shape, covers, Modifier.fillMaxWidth().height(previewHeight))
-            CardControls(pager, card, busy, onShare, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+            CardControls(pager, card, busy, onShare, video, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
         }
     }
 }
@@ -172,7 +211,7 @@ private fun CardPages(pager: PagerState, content: LyricCardContent, shape: Lyric
 }
 
 @Composable
-private fun CardControls(pager: PagerState, card: LyricCardChoice, busy: Boolean, onShare: (LyricCardGround) -> Unit, modifier: Modifier) {
+private fun CardControls(pager: PagerState, card: LyricCardChoice, busy: Boolean, onShare: (LyricCardGround) -> Unit, video: LyricCardVideo?, modifier: Modifier) {
     val scope = rememberCoroutineScope()
     val scheme = MaterialTheme.colorScheme
     val styles = LyricCardGround.entries
@@ -209,12 +248,34 @@ private fun CardControls(pager: PagerState, card: LyricCardChoice, busy: Boolean
                 }
             }
         }
-        Box(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(CircleShape).background(scheme.primary)
-                .clickable(enabled = !busy, role = Role.Button) { onShare(styles[pager.currentPage]) },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(tr(if (busy) R.string.preparing else R.string.lyric_share_button), style = MaterialTheme.typography.titleSmall, color = scheme.onPrimary)
+        // Both as tall as the taller of the two: a long name wraps.
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            val making = video?.progress
+            if (making != null) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr(R.string.lyric_share_video_making, making), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface)
+                    LinearProgressIndicator(progress = { making / 100f }, modifier = Modifier.fillMaxWidth())
+                }
+                CardButton(tr(R.string.lyric_share_cancel), scheme.secondaryContainer, scheme.onSecondaryContainer, true, Modifier.widthIn(min = 88.dp), video.onCancel)
+            } else {
+                CardButton(tr(if (busy) R.string.preparing else R.string.lyric_share_button), scheme.primary, scheme.onPrimary, !busy, Modifier.weight(1f)) {
+                    onShare(styles[pager.currentPage])
+                }
+                if (video != null) CardButton(tr(R.string.lyric_share_video), scheme.secondaryContainer, scheme.onSecondaryContainer, !busy, Modifier.weight(1f)) {
+                    video.onShare(styles[pager.currentPage])
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun CardButton(text: String, ground: Color, ink: Color, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.heightIn(min = 48.dp).fillMaxHeight().clip(CircleShape).background(ground)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 12.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.titleSmall, color = ink, textAlign = TextAlign.Center)
     }
 }

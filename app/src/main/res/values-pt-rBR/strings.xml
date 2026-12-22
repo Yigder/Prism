@@ -6258,6 +6258,9 @@
     <string name="lyric_share_chooser">Compartilhar linhas da letra</string>
     <string name="lyric_share_pick">Escolher para compartilhar</string>
     <string name="lyric_share_failed">Não foi possível criar a imagem</string>
+    <string name="lyric_share_video">Compartilhar como vídeo</string>
+    <string name="lyric_share_video_making">Criando o vídeo… %1$d%%</string>
+    <string name="lyric_share_video_failed">Não foi possível criar o vídeo</string>
     <string name="spot_session_followed_artists_sub">Com seu app de desenvolvedor ou um download de dados</string>
     <string name="spot_session_followed_artists_info">Entrar pela página do Spotify lê apenas suas músicas curtidas e playlists. Traga os artistas que você segue de um download de dados do Spotify em Trazer seu histórico, ou conecte com seu próprio app de desenvolvedor.</string>
     <string name="spot_session_followed_artists_data">Download de dados do Spotify</string>

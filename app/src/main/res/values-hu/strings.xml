@@ -6165,6 +6165,9 @@
     <string name="lyric_share_chooser">Dalszövegsorok megosztása</string>
     <string name="lyric_share_pick">Kiválasztás megosztáshoz</string>
     <string name="lyric_share_failed">Nem sikerült elkészíteni a képet</string>
+    <string name="lyric_share_video">Megosztás videóként</string>
+    <string name="lyric_share_video_making">Videó készítése… %1$d%%</string>
+    <string name="lyric_share_video_failed">Nem sikerült elkészíteni a videót</string>
     <string name="spot_session_followed_artists_sub">Saját fejlesztői alkalmazással vagy adatletöltéssel</string>
     <string name="spot_session_followed_artists_info">A Spotify oldalán való bejelentkezés csak a kedvelt dalaidat és a lejátszási listáidat olvassa be. A követett előadókat a Spotify adatletöltéséből hozhatod át a Hozd át az előzményeidet részben, vagy csatlakozz saját fejlesztői alkalmazással.</string>
     <string name="spot_session_followed_artists_data">Spotify adatletöltés</string>

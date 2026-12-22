@@ -6072,6 +6072,9 @@
     <string name="lyric_share_chooser">分享歌詞</string>
     <string name="lyric_share_pick">挑選並分享</string>
     <string name="lyric_share_failed">無法製作圖片</string>
+    <string name="lyric_share_video">以影片分享</string>
+    <string name="lyric_share_video_making">正在製作影片… %1$d%%</string>
+    <string name="lyric_share_video_failed">無法製作影片</string>
     <string name="spot_session_followed_artists_sub">透過你自己的開發人員應用程式或資料下載</string>
     <string name="spot_session_followed_artists_info">在 Spotify 頁面登入只會讀取你喜歡的歌曲和播放清單。追蹤的藝人可在「匯入你的播放記錄」中透過 Spotify 資料下載匯入，或用你自己的開發人員應用程式連結。</string>
     <string name="spot_session_followed_artists_data">Spotify 資料下載</string>

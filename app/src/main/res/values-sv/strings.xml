@@ -6165,6 +6165,9 @@
     <string name="lyric_share_chooser">Dela textrader</string>
     <string name="lyric_share_pick">Välj att dela</string>
     <string name="lyric_share_failed">Kunde inte skapa bilden</string>
+    <string name="lyric_share_video">Dela som video</string>
+    <string name="lyric_share_video_making">Skapar videon… %1$d %%</string>
+    <string name="lyric_share_video_failed">Kunde inte skapa videon</string>
     <string name="spot_session_followed_artists_sub">Med din egen utvecklarapp eller en datanedladdning</string>
     <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik, eller anslut med din egen utvecklarapp.</string>
     <string name="spot_session_followed_artists_data">Spotifys datanedladdning</string>

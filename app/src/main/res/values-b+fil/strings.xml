@@ -6165,6 +6165,9 @@
     <string name="lyric_share_chooser">I-share ang mga linya ng lyrics</string>
     <string name="lyric_share_pick">Pumili ng ise-share</string>
     <string name="lyric_share_failed">Hindi magawa ang larawan</string>
+    <string name="lyric_share_video">I-share bilang video</string>
+    <string name="lyric_share_video_making">Ginagawa ang video… %1$d%%</string>
+    <string name="lyric_share_video_failed">Hindi magawa ang video</string>
     <string name="spot_session_followed_artists_sub">Gamit ang sarili mong developer app o data download</string>
     <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo, o kumonekta gamit ang sarili mong developer app.</string>
     <string name="spot_session_followed_artists_data">Spotify data download</string>
