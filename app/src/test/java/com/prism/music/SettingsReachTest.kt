@@ -299,9 +299,9 @@ class SettingsReachTest {
         assertTrue("setters read: ${stored.setters.size}", stored.setters.size > 300)
         val named = byName.values.flatMap { it.values }.toSet()
         assertEquals("keys no function writes by their own name are exactly the ones set by name (a new one: add it to byName)", named, stored.keys - stored.writtenByAnything)
-        // What only something other than a setter writes (signing in and out) is on the allow-list as the account's.
+        // What only something other than a setter writes (signing in and out), or nothing writes, says so on the allow-list.
         val noSetter = stored.keys - stored.setters.values.flatten().toSet() - named
-        assertEquals("keys without a setter are the account's", emptySet<String>(), noSetter - allowed.filter { it.why == Why.ACCOUNT }.map { it.key }.toSet())
+        assertEquals("keys without a setter are the account's, or nothing sets them any more", emptySet<String>(), noSetter - allowed.filter { it.why in setOf(Why.ACCOUNT, Why.DEAD, Why.LEGACY) }.map { it.key }.toSet())
         // The by-name setters are there, and so is every file of every home.
         for (setter in byName.keys) assertTrue("$setter is in Settings.kt", Regex("""\bfun $setter\(""").containsMatchIn(settingsText))
         for (h in homes) {

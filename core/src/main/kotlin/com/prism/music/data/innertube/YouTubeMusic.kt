@@ -665,7 +665,8 @@ class YouTubeMusic(
         val items = only.items.toMutableList()
         val seen = HashSet<String>()
         while (token != null && items.size < 2000 && seen.add(token)) {
-            val chunk = runCatching { playlistPage(token!!) }.getOrNull() ?: break
+            val chunk = runCatching { playlistPage(token!!) }
+                .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull() ?: break
             if (chunk.songs.isEmpty()) break
             items += chunk.songs.map(::SongItem)
             token = chunk.next
@@ -1119,7 +1120,8 @@ class YouTubeMusic(
         val seenTokens = HashSet<String>()
         val ids = songs.mapTo(HashSet()) { it.id }
         while (token != null && songs.size < limit && seenTokens.add(token)) {
-            val chunk = runCatching { playlistPage(token!!) }.getOrNull() ?: break
+            val chunk = runCatching { playlistPage(token!!) }
+                .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull() ?: break
             if (chunk.songs.isEmpty()) break
             val fresh = chunk.songs.filter { ids.add(it.id) }
             if (fresh.isEmpty()) break
