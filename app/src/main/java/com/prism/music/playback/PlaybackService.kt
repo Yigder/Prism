@@ -1169,6 +1169,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         trackedSong = song
         // For "No repeats this session": heard, however briefly (a quick skip never reaches the history).
         if (!song.isEpisode) c.sessionHeard.note(song, c.queue.counterparts[song.id] ?: c.plays.videoOf(song.id))
+        // A song the listener started or queued themselves (a new queue starts with one): its artist is wanted (1.9.2).
+        if (!song.isEpisode && !c.queue.followingHost && (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED || song.id in c.queue.userQueued.value)) {
+            c.sessionTaste.chosen(song)
+        }
         trackedSource = sourceOf(mediaItem)
         trackedRecommended = picked || mediaItem.mediaId in c.queue.smartPicks.value ||
             c.queue.source.value.originId?.let { com.prism.music.data.foryou.ForYou.isMixId(it) } == true
@@ -2285,6 +2289,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 ),
                 // #461: "Your music in the mix: A little" (only with "When the queue ends" on Both).
                 littleOwn = mode == com.prism.music.data.prefs.AutoplaySource.MIXED && behavior.ownInMix == com.prism.music.data.prefs.OwnInMix.LITTLE,
+                // 1.9.2: an artist skipped twice at once this session goes to the back.
+                pushedDown = c.sessionTaste::pushedDown,
             )
             // Replaced or switched off while it looked further. (Its asks swallow a cancellation, so that's checked too.)
             if (!isActive || c.queue.source.value !== src || (!c.settings.current.autoplay && !radio)) return@launch
@@ -2991,9 +2997,17 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (song != null && trackedRecommended && !song.isEpisode && !song.isLive && !paused) {
             val length = song.durationSec * 1000L
             when {
-                skipped && ms < minOf(30_000L, if (length > 0) length * 3 / 10 else 30_000L) -> c.recFeedback.skipped(song.id, song.primaryArtist)
+                skipped && ms < minOf(30_000L, if (length > 0) length * 3 / 10 else 30_000L) -> {
+                    c.recFeedback.skipped(song.id, song.primaryArtist)
+                    // Listen together: the host's queue, and their radio.
+                    if (!c.queue.followingHost) c.sessionTaste.skipped(song)
+                }
                 length > 0 && ms >= length * 7 / 10 -> c.recFeedback.heard(song.id, song.primaryArtist)
             }
+        }
+        // Heard through, wherever it came from: its artist is welcome again (1.9.2).
+        if (song != null && !song.isEpisode && !song.isLive && !paused && !c.queue.followingHost && song.durationSec > 0 && ms >= song.durationSec * 700L) {
+            c.sessionTaste.heardThrough(song)
         }
         // Replay, smart downloads and search taste are about music: episodes aren't counted. Long enough to be a play
         // (#263: ten seconds unless the listener picked otherwise), and not while history is paused (#296).
