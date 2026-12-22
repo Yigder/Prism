@@ -5572,6 +5572,9 @@
     <string name="support_prism">支持 Prism</string>
     <string name="support_prism_info">支持的款項用於購買製作 Prism 所用的測試手機和工具。無論你是否支持，所有功能都維持免費。會在瀏覽器中開啟 Ko-fi。</string>
     <string name="support_prism_keywords">捐款 打賞 咖啡 感謝 幫助 開發者 贊助</string>
+    <string name="support_goal_test_phone">測試手機</string>
+    <string name="support_goal_line">%1$s：%2$s / %3$s，截至 %4$s</string>
+    <string name="support_goal_reached">%1$s：已達到 %2$s。謝謝！</string>
     <string name="i_ve_supported_prism">我已支持 Prism</string>
     <string name="i_ve_supported_prism_info">永久關閉所有支持 Prism 的提示。不會做任何查核：全憑你的一句話。</string>
     <string name="i_ve_supported_prism_keywords">已捐款 支持者 隱藏 提示 不再提醒</string>

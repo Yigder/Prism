@@ -5815,6 +5815,9 @@
     <string name="support_prism">Поддержать Prism</string>
     <string name="support_prism_info">Поддержка оплачивает тестовые телефоны и инструменты, на которых делается Prism. Все функции остаются бесплатными, поддержишь ты или нет. Откроет Ko-fi в браузере.</string>
     <string name="support_prism_keywords">донат чаевые кофе спасибо помощь разработчику поддержка</string>
+    <string name="support_goal_test_phone">Тестовый телефон</string>
+    <string name="support_goal_line">%1$s: %2$s из %3$s на %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s собрано. Спасибо!</string>
     <string name="i_ve_supported_prism">Я поддерживаю Prism</string>
     <string name="i_ve_supported_prism_info">Навсегда отключает все просьбы поддержать Prism. Ничего не проверяется: достаточно твоего слова.</string>
     <string name="i_ve_supported_prism_keywords">донат поддержал спонсор скрыть просьбы не просить</string>

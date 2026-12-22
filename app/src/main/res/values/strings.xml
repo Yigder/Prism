@@ -869,6 +869,9 @@
     <string name="support_prism">Support Prism</string>
     <string name="support_prism_info">Support pays for the test phones and tools Prism is made with. Every feature stays free, whether you support it or not. Opens Ko-fi in your browser.</string>
     <string name="support_prism_keywords">donate tip coffee thank you help the developer</string>
+    <string name="support_goal_test_phone">Test phone</string>
+    <string name="support_goal_line">%1$s: %2$s of %3$s, as of %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s reached. Thank you!</string>
     <string name="i_ve_supported_prism">I\'ve supported Prism</string>
     <string name="i_ve_supported_prism_info">Turns off every ask to support Prism, for good. Nothing is checked: it\'s your word.</string>
     <string name="i_ve_supported_prism_keywords">donated supporter hide asks stop asking</string>

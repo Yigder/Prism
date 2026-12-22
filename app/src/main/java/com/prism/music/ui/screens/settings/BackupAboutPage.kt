@@ -48,6 +48,8 @@ import com.prism.music.ui.screens.UpdateBanner
 import com.prism.music.ui.screens.rememberBackupFlow
 import com.prism.music.ui.screens.rememberRestoreFlow
 import com.prism.music.ui.support.SupportAsks
+import com.prism.music.ui.support.SupportGoal
+import com.prism.music.ui.support.SupportGoalLine
 import com.prism.music.ui.support.Supporters
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
@@ -153,6 +155,8 @@ internal fun BackupAboutContent(
     shareDiagnostics: () -> Unit,
     /** The checks "Is playback working?" runs: the real ones unless a test hands in its own. */
     selfTestChecks: (() -> List<SelfTestCheck>)? = null,
+    /** The support goal to show, if any: the one shipped with the app unless a test hands in its own. */
+    readGoal: (android.content.Context) -> SupportGoal? = SupportGoal::read,
 ) {
     val c = LocalContainer.current
     val s = LocalAppSettings.current
@@ -161,6 +165,7 @@ internal fun BackupAboutContent(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val d = remember { AppSettings() }
+    val goal = remember { readGoal(context) }
     // The flows keep their dialogs here, not in a row: a row scrolled away would take its dialog with it.
     val backup = rememberBackupFlow()
     val restore = rememberRestoreFlow()
@@ -214,7 +219,11 @@ internal fun BackupAboutContent(
         group(tr(R.string.about_3), info = tr(R.string.about_data_info)) {
             // 1.8.7.6 Support Prism (plan-1.8.7.6 §4.1 S1–S3): Ko-fi opens in the browser, Prism never contacts it; the
             // switch is the listener's word (nothing checks it) and turns every ask off; the names are shipped in the app.
-            LinkRow(tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true) { SupportAsks.openKofi(uri) }
+            // 1.9.2: with a goal shipped, its line and bar sit under the row; with none, the row is as it was.
+            LinkRow(
+                tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true,
+                below = goal?.let { g -> { SupportGoalLine(g) } },
+            ) { SupportAsks.openKofi(uri) }
             SwitchRow(
                 tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
                 icon = if (s.behavior.supported) com.prism.music.ui.theme.PrismIcons.Heart else null,

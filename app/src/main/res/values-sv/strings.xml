@@ -5653,6 +5653,9 @@
     <string name="support_prism">Stöd Prism</string>
     <string name="support_prism_info">Stödet betalar testtelefonerna och verktygen som Prism görs med. Alla funktioner förblir gratis, oavsett om du stöder det eller inte. Öppnar Ko-fi i webbläsaren.</string>
     <string name="support_prism_keywords">donera dricks kaffe tack hjälp utvecklaren stöd</string>
+    <string name="support_goal_test_phone">Testtelefon</string>
+    <string name="support_goal_line">%1$s: %2$s av %3$s, per %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s uppnått. Tack!</string>
     <string name="i_ve_supported_prism">Jag har stött Prism</string>
     <string name="i_ve_supported_prism_info">Stänger av alla uppmaningar att stödja Prism, för gott. Inget kontrolleras: det är ditt ord som gäller.</string>
     <string name="i_ve_supported_prism_keywords">donerat supporter dölj uppmaningar sluta fråga</string>

@@ -5815,6 +5815,9 @@
     <string name="support_prism">Wesprzyj Prism</string>
     <string name="support_prism_info">Wsparcie pokrywa koszty telefonów testowych i narzędzi, w których powstaje Prism. Wszystkie funkcje pozostają darmowe, niezależnie od tego, czy wesprzesz aplikację. Otwiera Ko-fi w przeglądarce.</string>
     <string name="support_prism_keywords">darowizna napiwek kawa podziękowanie pomoc twórca wsparcie</string>
+    <string name="support_goal_test_phone">Telefon testowy</string>
+    <string name="support_goal_line">%1$s: %2$s z %3$s, stan na %4$s</string>
+    <string name="support_goal_reached">%1$s: zebrano %2$s. Dziękujemy!</string>
     <string name="i_ve_supported_prism">Wspieram Prism</string>
     <string name="i_ve_supported_prism_info">Na stałe wyłącza wszystkie prośby o wsparcie Prism. Nic nie jest sprawdzane: wierzymy Ci na słowo.</string>
     <string name="i_ve_supported_prism_keywords">wsparłem wsparłam darowizna wspierający ukryj prośby przestań pytać</string>

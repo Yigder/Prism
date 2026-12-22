@@ -5734,6 +5734,9 @@
     <string name="support_prism">Sostieni Prism</string>
     <string name="support_prism_info">Il sostegno paga i telefoni di prova e gli strumenti con cui è fatto Prism. Ogni funzione resta gratuita, che tu lo sostenga o no. Apre Ko-fi nel browser.</string>
     <string name="support_prism_keywords">donazione mancia caffè grazie aiuto sviluppatore sostegno</string>
+    <string name="support_goal_test_phone">Telefono di prova</string>
+    <string name="support_goal_line">%1$s: %2$s di %3$s, al %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s raggiunti. Grazie!</string>
     <string name="i_ve_supported_prism">Ho sostenuto Prism</string>
     <string name="i_ve_supported_prism_info">Disattiva per sempre ogni richiesta di sostenere Prism. Non si controlla nulla: vale la tua parola.</string>
     <string name="i_ve_supported_prism_keywords">donato sostenitore nascondi richieste smetti di chiedere</string>

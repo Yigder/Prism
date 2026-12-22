@@ -5734,6 +5734,9 @@
     <string name="support_prism">Susține Prism</string>
     <string name="support_prism_info">Sprijinul plătește telefoanele de test și uneltele cu care se face Prism. Toate funcțiile rămân gratuite, indiferent dacă îl susții sau nu. Deschide Ko-fi în browser.</string>
     <string name="support_prism_keywords">donație bacșiș cafea mulțumesc ajutor dezvoltator susținere</string>
+    <string name="support_goal_test_phone">Telefon de test</string>
+    <string name="support_goal_line">%1$s: %2$s din %3$s, la %4$s</string>
+    <string name="support_goal_reached">%1$s: s-au strâns %2$s. Mulțumim!</string>
     <string name="i_ve_supported_prism">Am susținut Prism</string>
     <string name="i_ve_supported_prism_info">Oprește definitiv toate cererile de a susține Prism. Nu se verifică nimic: te luăm pe cuvânt.</string>
     <string name="i_ve_supported_prism_keywords">donat susținător ascunde cereri nu mai cere</string>

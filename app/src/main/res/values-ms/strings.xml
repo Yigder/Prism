@@ -5572,6 +5572,9 @@
     <string name="support_prism">Sokong Prism</string>
     <string name="support_prism_info">Sokongan membiayai telefon ujian dan alatan yang digunakan untuk membuat Prism. Semua ciri kekal percuma, sama ada anda menyokong atau tidak. Membuka Ko-fi dalam pelayar anda.</string>
     <string name="support_prism_keywords">derma sumbangan kopi terima kasih bantu pembangun</string>
+    <string name="support_goal_test_phone">Telefon ujian</string>
+    <string name="support_goal_line">%1$s: %2$s daripada %3$s, setakat %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s dicapai. Terima kasih!</string>
     <string name="i_ve_supported_prism">Saya telah menyokong Prism</string>
     <string name="i_ve_supported_prism_info">Menutup semua permintaan untuk menyokong Prism, selama-lamanya. Tiada apa-apa yang disemak: kami percaya cakap anda.</string>
     <string name="i_ve_supported_prism_keywords">menderma penyokong sembunyi permintaan berhenti tanya</string>

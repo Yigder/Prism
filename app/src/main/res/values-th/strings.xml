@@ -5572,6 +5572,9 @@
     <string name="support_prism">สนับสนุน Prism</string>
     <string name="support_prism_info">เงินสนับสนุนใช้จ่ายค่าโทรศัพท์ทดสอบและเครื่องมือที่ใช้สร้าง Prism ทุกฟีเจอร์ยังใช้ฟรีเสมอ ไม่ว่าคุณจะสนับสนุนหรือไม่ จะเปิด Ko-fi ในเบราว์เซอร์</string>
     <string name="support_prism_keywords">บริจาค ทิป กาแฟ ขอบคุณ ช่วยเหลือ นักพัฒนา สนับสนุน</string>
+    <string name="support_goal_test_phone">โทรศัพท์ทดสอบ</string>
+    <string name="support_goal_line">%1$s: %2$s จาก %3$s ณ %4$s</string>
+    <string name="support_goal_reached">%1$s: ครบ %2$s แล้ว ขอบคุณ!</string>
     <string name="i_ve_supported_prism">สนับสนุน Prism แล้ว</string>
     <string name="i_ve_supported_prism_info">ปิดคำขอสนับสนุน Prism ทั้งหมดถาวร ไม่มีการตรวจสอบใดๆ ถือตามคำของคุณ</string>
     <string name="i_ve_supported_prism_keywords">บริจาคแล้ว ผู้สนับสนุน ซ่อนคำขอ เลิกขอ</string>

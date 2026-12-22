@@ -5653,6 +5653,9 @@
     <string name="support_prism">Suportahan ang Prism</string>
     <string name="support_prism_info">Ang suporta ang pambayad sa mga test phone at tool na ginagamit sa paggawa ng Prism. Libre pa rin ang lahat ng feature, suportahan mo man ito o hindi. Binubuksan ang Ko-fi sa browser mo.</string>
     <string name="support_prism_keywords">donate tip kape salamat tulong developer suporta</string>
+    <string name="support_goal_test_phone">Test phone</string>
+    <string name="support_goal_line">%1$s: %2$s sa %3$s, noong %4$s</string>
+    <string name="support_goal_reached">%1$s: naabot na ang %2$s. Salamat!</string>
     <string name="i_ve_supported_prism">Sinuportahan ko na ang Prism</string>
     <string name="i_ve_supported_prism_info">Pinapatay ang lahat ng paghingi ng suporta sa Prism, habambuhay. Walang sinusuri: salita mo ang basehan.</string>
     <string name="i_ve_supported_prism_keywords">nag-donate supporter itago paghingi tigilan</string>

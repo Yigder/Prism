@@ -225,7 +225,7 @@ val copyShared by tasks.registering(Sync::class) {
             // Supporters and the gentle support asks (milestone 4, B48): the phone's rules (once each, after 30 hours, a
             // quiet first week, one a day, never with "I've supported Prism") and its list's reader; desktop.support draws them.
             "com/prism/music/ui/support/SupportAsks.kt",
-            "com/prism/music/ui/support/Supporters.kt",
+            "com/prism/music/ui/support/Supporters.kt", "com/prism/music/ui/support/SupportGoal.kt",
             // Spotify with the listener's own developer app (milestone 4, B6): the phone's official Web API client, its
             // sign-in (PKCE, the loopback redirect on 127.0.0.1:43827, the same address the phone registers), the store and
             // the playlists' mirror, as they are (desktop.spotify.DesktopSpotify). The web-player session's reads compile
@@ -408,7 +408,7 @@ tasks.processResources {
     // The time zones' places, for a Look by day and night at sunrise and sunset (the shared SunClock reads assets/).
     from("../app/src/main/assets") { include("looks/zones.txt"); into("assets") }
     // The Supporters list shipped with the phone (read only, never edited here): the shared Supporters reads assets/.
-    from("../app/src/main/assets") { include("supporters.json"); into("assets") }
+    from("../app/src/main/assets") { include("supporters.json", "support_goal.json"); into("assets") }
     // The phone's English and 31 translations (read-only); values-night-v31 and values-v31 hold colors/themes, not strings.
     from("../app/src/main/res") {
         include("values/strings.xml", "values-*/strings.xml")

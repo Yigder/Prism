@@ -5653,6 +5653,9 @@
     <string name="support_prism">حمایت از Prism</string>
     <string name="support_prism_info">حمایت شما هزینهٔ گوشی‌های آزمایشی و ابزارهایی را می‌دهد که Prism با آن‌ها ساخته می‌شود. همهٔ امکانات رایگان می‌مانند، چه حمایت کنید چه نکنید. Ko-fi را در مرورگر شما باز می‌کند.</string>
     <string name="support_prism_keywords">اهدا انعام قهوه تشکر کمک توسعه‌دهنده حمایت</string>
+    <string name="support_goal_test_phone">گوشی آزمایشی</string>
+    <string name="support_goal_line">%1$s: %2$s از %3$s، تا %4$s</string>
+    <string name="support_goal_reached">%1$s: به %2$s رسید. سپاس!</string>
     <string name="i_ve_supported_prism">از Prism حمایت کرده‌ام</string>
     <string name="i_ve_supported_prism_info">همهٔ درخواست‌های حمایت از Prism را برای همیشه خاموش می‌کند. چیزی بررسی نمی‌شود: حرف شما ملاک است.</string>
     <string name="i_ve_supported_prism_keywords">اهدا حامی پنهان درخواست دیگر نپرس</string>

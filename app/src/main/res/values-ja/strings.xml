@@ -5572,6 +5572,9 @@
     <string name="support_prism">Prism を応援</string>
     <string name="support_prism_info">応援は、Prism の制作に使うテスト用のスマホやツールの費用になります。応援してもしなくても、すべての機能は無料のままです。ブラウザで Ko-fi が開きます。</string>
     <string name="support_prism_keywords">寄付 チップ コーヒー ありがとう 開発者 応援 支援</string>
+    <string name="support_goal_test_phone">テスト用スマホ</string>
+    <string name="support_goal_line">%1$s：%3$s 中 %2$s（%4$s 時点）</string>
+    <string name="support_goal_reached">%1$s：%2$s を達成しました。ありがとうございます！</string>
     <string name="i_ve_supported_prism">Prism を応援しました</string>
     <string name="i_ve_supported_prism_info">Prism への応援のお願いを、今後ずっと表示しません。確認は一切しません。あなたの申告を信じます。</string>
     <string name="i_ve_supported_prism_keywords">寄付した 支援者 非表示 お願い 表示しない</string>

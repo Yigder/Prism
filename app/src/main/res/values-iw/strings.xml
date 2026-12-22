@@ -5734,6 +5734,9 @@
     <string name="support_prism">תמיכה ב-Prism</string>
     <string name="support_prism_info">התמיכה משלמת על טלפוני הבדיקה והכלים שבהם Prism נעשה. כל התכונות נשארות חינמיות, בין אם תתמוך ובין אם לא. פותח את Ko-fi בדפדפן.</string>
     <string name="support_prism_keywords">תרומה טיפ קפה תודה עזרה מפתח תמיכה</string>
+    <string name="support_goal_test_phone">טלפון בדיקה</string>
+    <string name="support_goal_line">%1$s: %2$s מתוך %3$s, נכון ל-%4$s</string>
+    <string name="support_goal_reached">%1$s: הגענו ל-%2$s. תודה!</string>
     <string name="i_ve_supported_prism">תמכתי ב-Prism</string>
     <string name="i_ve_supported_prism_info">מכבה לתמיד כל בקשה לתמוך ב-Prism. שום דבר לא נבדק: המילה שלך מספיקה.</string>
     <string name="i_ve_supported_prism_keywords">תרמתי תומך הסתרה בקשות להפסיק</string>

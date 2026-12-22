@@ -468,6 +468,8 @@ fun LinkRow(
     enabled: Boolean = true,
     external: Boolean = false,
     action: Boolean = false,
+    /** Something quiet under the row's words, inside the row (1.9.2: the support goal). */
+    below: (@Composable ColumnScope.() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
     val mark: (@Composable RowScope.() -> Unit)? = if (action) null else ({
@@ -476,6 +478,6 @@ fun LinkRow(
     RowFrame(
         SettingsTags.ROW_LINK, title, value, value.orEmpty(), info, changed, enabled, modifier,
         interaction = Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick), icon = icon,
-        accentTitle = action, trailing = mark,
+        accentTitle = action, trailing = mark, below = below,
     )
 }

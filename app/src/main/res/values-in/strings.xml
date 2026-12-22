@@ -5572,6 +5572,9 @@
     <string name="support_prism">Dukung Prism</string>
     <string name="support_prism_info">Dukungan membayar ponsel uji dan alat yang dipakai untuk membuat Prism. Semua fitur tetap gratis, kamu mendukung atau tidak. Membuka Ko-fi di browser.</string>
     <string name="support_prism_keywords">donasi tip kopi terima kasih bantu pengembang dukung</string>
+    <string name="support_goal_test_phone">Ponsel uji</string>
+    <string name="support_goal_line">%1$s: %2$s dari %3$s, per %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s tercapai. Terima kasih!</string>
     <string name="i_ve_supported_prism">Aku sudah mendukung Prism</string>
     <string name="i_ve_supported_prism_info">Mematikan semua ajakan untuk mendukung Prism, selamanya. Tidak ada yang diperiksa: cukup kata-katamu.</string>
     <string name="i_ve_supported_prism_keywords">donasi pendukung sembunyikan ajakan berhenti</string>

@@ -5653,6 +5653,9 @@
     <string name="support_prism">Υποστήριξη του Prism</string>
     <string name="support_prism_info">Η υποστήριξη πληρώνει τα δοκιμαστικά τηλέφωνα και τα εργαλεία με τα οποία φτιάχνεται το Prism. Κάθε λειτουργία μένει δωρεάν, είτε υποστηρίξεις είτε όχι. Ανοίγει το Ko-fi στο πρόγραμμα περιήγησης.</string>
     <string name="support_prism_keywords">δωρεά φιλοδώρημα καφές ευχαριστώ βοήθεια προγραμματιστής</string>
+    <string name="support_goal_test_phone">Δοκιμαστικό τηλέφωνο</string>
+    <string name="support_goal_line">%1$s: %2$s από %3$s, στις %4$s</string>
+    <string name="support_goal_reached">%1$s: συγκεντρώθηκαν %2$s. Ευχαριστούμε!</string>
     <string name="i_ve_supported_prism">Έχω υποστηρίξει το Prism</string>
     <string name="i_ve_supported_prism_info">Απενεργοποιεί για πάντα κάθε πρόσκληση υποστήριξης του Prism. Τίποτα δεν ελέγχεται: ισχύει ο λόγος σου.</string>
     <string name="i_ve_supported_prism_keywords">δωρεά υποστηρικτής απόκρυψη προσκλήσεις σταμάτα</string>

@@ -5572,6 +5572,9 @@
     <string name="support_prism">Ủng hộ Prism</string>
     <string name="support_prism_info">Khoản ủng hộ giúp trang trải điện thoại thử nghiệm và công cụ để làm ra Prism. Mọi tính năng vẫn miễn phí, dù bạn có ủng hộ hay không. Mở Ko-fi trong trình duyệt của bạn.</string>
     <string name="support_prism_keywords">quyên góp tip cà phê cảm ơn giúp đỡ nhà phát triển ủng hộ</string>
+    <string name="support_goal_test_phone">Điện thoại thử nghiệm</string>
+    <string name="support_goal_line">%1$s: %2$s trên %3$s, tính đến %4$s</string>
+    <string name="support_goal_reached">%1$s: đã đạt %2$s. Cảm ơn bạn!</string>
     <string name="i_ve_supported_prism">Tôi đã ủng hộ Prism</string>
     <string name="i_ve_supported_prism_info">Tắt vĩnh viễn mọi lời nhắc ủng hộ Prism. Không có gì được kiểm tra: chúng tôi tin lời bạn.</string>
     <string name="i_ve_supported_prism_keywords">đã quyên góp người ủng hộ ẩn lời nhắc ngừng hỏi</string>

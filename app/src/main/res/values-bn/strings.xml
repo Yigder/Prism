@@ -5653,6 +5653,9 @@
     <string name="support_prism">Prism-কে সহায়তা করুন</string>
     <string name="support_prism_info">সহায়তার টাকায় টেস্ট ফোন আর যেসব টুল দিয়ে Prism বানানো হয়, সেগুলো চলে। আপনি সহায়তা করুন বা না করুন, সব ফিচার বিনামূল্যেই থাকবে। আপনার ব্রাউজারে Ko-fi খোলে।</string>
     <string name="support_prism_keywords">দান টিপ কফি ধন্যবাদ সাহায্য ডেভেলপার সহায়তা</string>
+    <string name="support_goal_test_phone">টেস্ট ফোন</string>
+    <string name="support_goal_line">%1$s: %3$s-এর মধ্যে %2$s, %4$s পর্যন্ত</string>
+    <string name="support_goal_reached">%1$s: %2$s পূরণ হয়েছে। ধন্যবাদ!</string>
     <string name="i_ve_supported_prism">আমি Prism-কে সহায়তা করেছি</string>
     <string name="i_ve_supported_prism_info">Prism-কে সহায়তার সব অনুরোধ চিরতরে বন্ধ করে। কিছুই যাচাই করা হয় না: আপনার কথাই যথেষ্ট।</string>
     <string name="i_ve_supported_prism_keywords">দান করেছি সমর্থক লুকান অনুরোধ বন্ধ</string>
