@@ -20,6 +20,9 @@ object RadioTopUp {
     const val MAX_ASKS = 4
     /** 1.9.2: how many artists just pushed down keep a song at the back of a batch. */
     const val BACK = 3
+    /** 1.9.2: after a like, this many songs from near it in the next batch, one in [NEAR_EVERY]. */
+    const val NEAR = 5
+    const val NEAR_EVERY = 5
     /** #461: YouTube's share of a batch with "Your music in the mix: A little" (one song in five yours). */
     const val LITTLE_FRESH = 0.8
 
@@ -34,6 +37,22 @@ object RadioTopUp {
         /** Not disliked, not excluded, allowed by the explicit filter. */
         val allowed: (Song) -> Boolean,
     )
+
+    /**
+     * 1.9.2: [page] with a few songs near one just liked ([near]: that song's own radio) taken in, one in [NEAR_EVERY]:
+     * the radio leans that way for a batch and stays the radio it is ([Page.continuation] is still its own). Only songs
+     * [ok] to play, so the ones taken in really come; a song on both lists moves up rather than coming twice.
+     */
+    fun leaning(page: Page, near: List<Song>, ok: (Song) -> Boolean): Page {
+        // At most two by one artist (the liked song's own, most likely): near it, not all of it.
+        val count = HashMap<String, Int>()
+        val lean = near.filter(ok).distinctBy { it.id }.filter { count.merge(it.primaryArtist.lowercase(), 1, Int::plus)!! <= 2 }.take(NEAR)
+        if (lean.isEmpty()) return page
+        val ids = lean.mapTo(HashSet()) { it.id }
+        val out = page.songs.filterTo(ArrayList()) { it.id !in ids }
+        lean.forEachIndexed { k, s -> out.add((1 + k * NEAR_EVERY).coerceAtMost(out.size), s) }
+        return Page(out, page.continuation)
+    }
 
     /** The batch as 1.8.1 made it, tuned when a [tune] is set. */
     fun batch(

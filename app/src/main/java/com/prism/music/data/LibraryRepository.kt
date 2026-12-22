@@ -200,6 +200,8 @@ class LibraryRepository(private val c: AppContainer) {
     fun setLiked(song: Song, liked: Boolean) {
         // An episode from a feed: nothing Liked songs, the account or a Replay list could do anything with.
         if (song.isRss) return
+        // 1.9.2: a like while a radio plays leans its next songs that way (this session only).
+        if (liked) c.sessionTaste.liked(song) else c.sessionTaste.unliked(song)
         c.scope.launch(Dispatchers.IO) { likeNow(song, liked) }
     }
 

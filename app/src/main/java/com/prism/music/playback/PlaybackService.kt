@@ -2235,9 +2235,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val job = scope.launch {
             val existing = (0 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }.toSet()
             val session = c.sessionHeard
+            // 1.9.2: a song of this queue just liked: some of the songs that come next are from near it.
+            // (The radio's own song liked: it's near that already.)
+            val liked = c.sessionTaste.near(existing)
+            val near = liked?.takeIf { it.id != seed }
             // With no repeats on, a wider draw: most of Prism's best picks for a song may well have played by now.
             suspend fun ownRadio(): List<com.prism.music.data.foryou.LocalRadio.Pick> = runCatching {
-                withContext(Dispatchers.IO) { c.yourMusic.radio(seeds, existing, if (noRepeats) 60 else 15, offlineOnly = offline) }
+                withContext(Dispatchers.IO) { c.yourMusic.radio((seeds + listOfNotNull(near?.id)).distinct(), existing, if (noRepeats) 60 else 15, offlineOnly = offline) }
             }.onFailure { android.util.Log.w("PrismRadio", "Prism radio failed", it) }.getOrNull().orEmpty()
                 .let { picks -> if (noRepeats) picks.filter { !session.has(it.song) }.take(15) else picks }
             val ownPicks = if (!useYours) emptyList() else ownRadio()
@@ -2247,6 +2251,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 withContext(Dispatchers.IO) { c.radio(from, "RDAMVM$from", continuation = token) }
             }.getOrNull()
             val r = if (!wantYouTube) null else askRadio(seed, c.queue.autoplayContinuation)
+            val nearby = if (r == null || near == null || near.isLocal) emptyList() else askRadio(near.id, null)?.songs.orEmpty()
             // #461: beside YouTube's radio, only your songs close to the seed (or by artists on that radio).
             val mine = com.prism.music.data.foryou.LocalRadio.besideYouTube(
                 ownPicks, onlyYours = !useYouTube || mode == com.prism.music.data.prefs.AutoplaySource.YOURS, radio = r?.songs.orEmpty(),
@@ -2267,9 +2272,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                         (radio || com.prism.music.data.AutoplayLength.fits(it, behavior.autoplayMaxMinutes))
                 },
             )
-            val first = r?.let { com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }
+            val first = r?.let { com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }?.let { page ->
+                com.prism.music.data.foryou.RadioTopUp.leaning(page, nearby) {
+                    it.id !in existing && it.id !in heardLately && !rules.turnedDown(it) && rules.allowed(it) && !(noRepeats && session.has(it))
+                }
+            }
             val signals = if (tune.neutral) com.prism.music.data.foryou.RadioSignals()
-                else withContext(Dispatchers.IO) { c.discover.radioSignals(mine + r?.songs.orEmpty(), tune) }
+                else withContext(Dispatchers.IO) { c.discover.radioSignals(mine + first?.songs.orEmpty(), tune) }
             val askPage: suspend (String, String?) -> com.prism.music.data.foryou.RadioTopUp.Page? = { from, token ->
                 askRadio(from, token)?.let { com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }
             }
@@ -2302,6 +2311,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.queue.autoplayStart.value < 0) c.queue.autoplayStart.value = player.mediaItemCount
                 player.addMediaItems(answer.add.map { it.toMediaItem() })
                 fb.served(answer.add.map { it.id })
+                liked?.let(c.sessionTaste::followed)
                 adaptLanded = true
                 adaptSoon()
                 if (answer.cameRound) c.player.reportError(tr(R.string.no_repeats_ran_out))
