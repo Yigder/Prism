@@ -7,6 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
+- **A better player in landscape:** a larger cover with room for the title, and your own cover gestures (tap, double tap, long press and swipes) work on it (#366, #479).
 
 ### Fixed
 

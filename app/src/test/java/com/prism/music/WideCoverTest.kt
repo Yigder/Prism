@@ -226,6 +226,127 @@ class WideCoverTest {
         onCover { swipeDown(top, top + 600f) }
         assertEquals("swipe down closes the player", 1, closed)
     }
+
+    // ---------------- The cover's size, and nothing on top of anything (S3b)
+
+    private val pictures = File("build/design-previews").apply { mkdirs() }
+
+    private fun picture(name: String) {
+        val bmp = compose.onNodeWithTag("playerScreenRoot").captureToImage().asAndroidBitmap()
+        File(pictures, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun bounds(tag: String): DpRect? = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).let {
+        if (it.fetchSemanticsNodes().isEmpty()) null else it[0].getBoundsInRoot()
+    }
+
+    private fun described(id: Int): DpRect? = compose.onAllNodes(hasContentDescription(app.getString(id))).let {
+        if (it.fetchSemanticsNodes().isEmpty()) null else it[0].getBoundsInRoot()
+    }
+
+    private val DpRect.w get() = (right - left).value
+    private val DpRect.h get() = (bottom - top).value
+
+    /** Everything on the cover's side, inside the window and clear of each other; the cover at least [atLeast] dp. */
+    private fun measure(width: Int, height: Int, atLeast: Float, name: String?, window: WindowLayout = WindowLayout(width, height, true)) {
+        show(window)
+        val art = bounds("wideCover")!!
+        val parts = listOfNotNull(
+            "cover" to art,
+            bounds("playerTitle")?.let { "title" to it },
+            bounds("playerArtist")?.let { "artist" to it },
+            // The heart beside the title, unless the buttons row has it.
+            described(R.string.widget_like)?.takeIf { heart -> bounds("playerActionRow")?.let { heart.top < it.top } ?: true }?.let { "heart" to it },
+            described(R.string.song_options)?.let { "menu" to it },
+            bounds("volumeBar")?.let { "volume" to it },
+            bounds("playerActionRow")?.let { "buttons" to it },
+        )
+        println("S3 ${name ?: ""} ${width}x$height: cover ${art.w.toInt()}x${art.h.toInt()} dp; " + parts.drop(1).joinToString { (n, r) -> "$n ${r.left.value.toInt()},${r.top.value.toInt()} ${r.w.toInt()}x${r.h.toInt()}" })
+        name?.let(::picture)
+        for ((n, r) in parts) {
+            assertTrue("$n inside the window: $r", r.left.value >= -0.5f && r.top.value >= -0.5f && r.right.value <= width + 0.5f && r.bottom.value <= height + 0.5f)
+        }
+        for (i in parts.indices) for (j in i + 1 until parts.size) {
+            val (an, a) = parts[i]
+            val (bn, b) = parts[j]
+            val over = minOf(a.right.value, b.right.value) - maxOf(a.left.value, b.left.value)
+            val down = minOf(a.bottom.value, b.bottom.value) - maxOf(a.top.value, b.top.value)
+            assertTrue("$an and $bn don't overlap: $a $b", over <= 0.5f || down <= 0.5f)
+        }
+        // The column the title and artist share: the room they have, however short the words are.
+        bounds("playerWords")!!.let { assertTrue("room for the title and artist: ${it.w}", it.w >= 120f) }
+        bounds("playerTitle")?.let { assertTrue("the title keeps its height: ${it.h}", it.h >= 20f) }
+        bounds("playerArtist")?.let { assertTrue("the artist keeps its height: ${it.h}", it.h >= 16f) }
+        assertTrue("the cover is square: $art", kotlin.math.abs(art.w - art.h) < 1f)
+        assertTrue("the cover is at least $atLeast dp: ${art.w}", art.w >= atLeast - 0.5f)
+    }
+
+    private fun largest() {
+        RuntimeEnvironment.setFontScale(2f)
+        c.settings.setTextScale(1.25f)
+        settled { it.textScale == 1.25f }
+    }
+
+    @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
+    @Test fun size640() = measure(640, 360, MIN_640, "s3-640x360")
+    @Test fun size915() = measure(915, 412, MIN_915, "s3-915x412")
+    @Config(qualifiers = "w1000dp-h600dp-land-xhdpi")
+    @Test fun size1000() = measure(1000, 600, MIN_1000, "s3-1000x600")
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun size1280() = measure(1280, 800, MIN_1280, "s3-1280x800")
+    /** An upright 768 x 884 window keeps the upright player: no two-pane cover there. */
+    @Config(qualifiers = "w768dp-h884dp-port-xhdpi")
+    @Test fun uprightIsTheUprightPlayer() {
+        show(WindowLayout(768, 884, false))
+        assertTrue(bounds("wideCover") == null)
+    }
+
+    @Config(qualifiers = "w768dp-h884dp-port-xhdpi")
+    @Test fun halfOpen() = measure(768, 884, MIN_HALF, null, halfOpenWindow)
+
+    @Config(qualifiers = "w768dp-h884dp-port-xhdpi")
+    @Test fun halfOpenLargest() { largest(); long = true; measure(768, 884, MIN_HALF_LARGE, null, halfOpenWindow) }
+
+    private val halfOpenWindow = WindowLayout(768, 884, false, tabletop = true, hinge = androidx.compose.ui.geometry.Rect(0f, 870f, 1536f, 898f))
+
+    @Config(qualifiers = "ar-ldrtl-w640dp-h360dp-land-xhdpi")
+    @Test fun rightToLeft640() { largest(); long = true; measure(640, 360, MIN_LARGE_640, "s3-640x360-rtl-largest") }
+
+    @Config(qualifiers = "ar-ldrtl-w1280dp-h800dp-land-xhdpi")
+    @Test fun rightToLeft1280() = measure(1280, 800, MIN_1280, "s3-1280x800-rtl")
+
+    private fun controls(style: TransportStyle) {
+        c.settings.setTransportStyle(style)
+        settled { it.transportStyle == style }
+        largest()
+    }
+
+    @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
+    @Test fun buttonControls() { controls(TransportStyle.BUTTON); measure(640, 360, MIN_LARGE_640, null) }
+
+    @Config(qualifiers = "w1000dp-h600dp-land-xhdpi")
+    @Test fun ringControls() { controls(TransportStyle.OUTLINE); measure(1000, 600, MIN_LARGE_1000, null) }
+
+    @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
+    @Test fun size640Largest() { largest(); long = true; measure(640, 360, MIN_LARGE_640, "s3-640x360-long-largest") }
+    @Test fun size915Largest() { largest(); long = true; measure(915, 412, MIN_LARGE_915, "s3-915x412-long-largest") }
+    @Config(qualifiers = "w1000dp-h600dp-land-xhdpi")
+    @Test fun size1000Largest() { largest(); long = true; measure(1000, 600, MIN_LARGE_1000, "s3-1000x600-long-largest") }
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun size1280Largest() { largest(); long = true; measure(1280, 800, MIN_LARGE_1280, "s3-1280x800-long-largest") }
+
+    private companion object {
+        const val MIN_640 = 100f
+        const val MIN_915 = 100f
+        const val MIN_1000 = 100f
+        const val MIN_1280 = 100f
+        const val MIN_HALF = 100f
+        const val MIN_HALF_LARGE = 100f
+        const val MIN_LARGE_640 = 100f
+        const val MIN_LARGE_915 = 100f
+        const val MIN_LARGE_1000 = 100f
+        const val MIN_LARGE_1280 = 100f
+    }
 }
 
 @androidx.compose.runtime.Composable

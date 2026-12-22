@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -147,17 +148,26 @@ internal fun WidePlayerContent(
                         onPane(if (pane == PlayerPane.STATS) PlayerPane.LYRICS else PlayerPane.STATS)
                     }
                 }
-                Spacer(Modifier.height(if (short) 2.dp else 8.dp))
+                Spacer(Modifier.height(2.dp))
             }
             TransportRow(
                 isPlaying, buffering, previousEnabled = hasPrevious || pastStart, nextEnabled = hasNext, compact = short, episode = song.isEpisode,
                 skips = settings.shows(PlayerPart.PREV_NEXT),
             )
             if (!short) {
-                Spacer(Modifier.height(10.dp))
-                if (settings.shows(com.prism.music.data.prefs.PlayerPart.VOLUME)) VolumeRow(volume)
+                // The volume shares its line with where the sound goes and the sleep timer, so the cover gets the room.
+                Spacer(Modifier.height(4.dp))
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val outputMax = maxWidth * 0.38f
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        val bar = settings.shows(PlayerPart.VOLUME)
+                        if (bar) Box(Modifier.weight(1f)) { VolumeRow(volume) }
+                        if (settings.showOutputDevice) Box(Modifier.padding(start = if (bar) 12.dp else 0.dp).widthIn(max = outputMax)) { OutputCaption() }
+                        SleepBadge(Modifier.padding(start = 8.dp))
+                    }
+                }
             }
-            Spacer(Modifier.height(if (short) 2.dp else 6.dp))
+            Spacer(Modifier.height(if (short) 2.dp else 4.dp))
             if (settings.shows(PlayerPart.BUTTONS)) PlayerActionRow(
                 lyricsOpen = pane == PlayerPane.LYRICS, queueOpen = pane == PlayerPane.QUEUE, videoMode, videoAvailable,
                 onToggleLyrics = { onPane(PlayerPane.LYRICS) },
@@ -166,13 +176,6 @@ internal fun WidePlayerContent(
                 episode = song.isEpisode,
                 onButton = onButton,
             )
-            if (!short && settings.showOutputDevice) {
-                Spacer(Modifier.height(10.dp))
-                androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutputCaption()
-                    SleepBadge(Modifier.padding(start = 8.dp))
-                }
-            } else if (!short) SleepBadge()
         }
     }
 
@@ -200,34 +203,47 @@ internal fun WidePlayerContent(
 
     Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         // ---------------- The cover and the controls
-        BoxWithConstraints(Modifier.weight(if (window.shortLandscape) 0.5f else 0.46f).fillMaxHeight().padding(horizontal = 24.dp)) {
+        // A small phone on its side: a little more for this side, so the title has room beside the cover.
+        val narrow = window.shortLandscape && window.widthDp < 720
+        BoxWithConstraints(Modifier.weight(if (narrow) 0.54f else if (window.shortLandscape) 0.5f else 0.46f).fillMaxHeight().padding(horizontal = if (narrow) 16.dp else 24.dp)) {
             val short = maxHeight < 520.dp
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().height(if (short) 18.dp else 28.dp).then(dismissGesture)) {
+                Box(Modifier.fillMaxWidth().height(if (short) 14.dp else 16.dp).then(dismissGesture)) {
                     if (com.prism.music.ui.theme.LocalAppSettings.current.player.handle) Box(
                         Modifier.align(Alignment.Center).size(38.dp, 5.dp).clip(RoundedCornerShape(3.dp))
                             .background(Color.White.copy(alpha = 0.6f)),
                     )
                 }
                 if (short) {
-                    // A phone on its side: a small cover beside the title, so the controls still fit underneath.
-                    Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), contentAlignment = Alignment.Center) {
-                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
+                    // A phone on its side: a cover as tall as the room over the controls, beside the title. The title keeps
+                    // at least 120 dp; with less than that beside the heart and ⋯, they go on their own line under it.
+                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                        val side = minOf(maxHeight, maxWidth - 12.dp - 120.dp)
+                        val rest = maxWidth - 12.dp - side
+                        // Very large text: two lines and the buttons under them still fit this low a row.
+                        val scale = minOf(density.fontScale, ((maxHeight - 46.dp) / 52.dp).coerceAtLeast(1f))
+                        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = side, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
+                            Spacer(Modifier.width(12.dp))
+                            Box(Modifier.weight(1f)) {
+                                val stacked = rest < 220.dp
+                                val held = if (stacked && scale < density.fontScale) androidx.compose.ui.unit.Density(density.density, scale) else density
+                                androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides held) {
+                                    PlayerCredits(song, onMore, onCollapse, stacked = stacked)
+                                }
+                            }
                         }
-                        Spacer(Modifier.width(16.dp))
-                        Box(Modifier.weight(1f)) { PlayerCredits(song, onMore, onCollapse) }
                     }
                 } else {
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                         WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                     }
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(8.dp))
                     PlayerCredits(song, onMore, onCollapse)
                 }
-                Spacer(Modifier.height(if (short) 4.dp else 10.dp))
+                Spacer(Modifier.height(4.dp))
                 deck(short)
-                Spacer(Modifier.height(if (short) 4.dp else 12.dp))
+                Spacer(Modifier.height(if (short) 4.dp else 6.dp))
             }
         }
 
@@ -374,7 +390,7 @@ internal fun PaneTabs(pane: PlayerPane, onPane: (PlayerPane) -> Unit, modifier: 
 
 /** Title and artist (each opens its page), like (unless the buttons row has it), and the song's menu. */
 @Composable
-internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Unit) {
+internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Unit, stacked: Boolean = false) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val liked by c.library.likedIds.collectAsState()
@@ -385,8 +401,8 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
     // Scroll long titles only while playing (C25: a paused player draws nothing).
     val playing by c.player.isPlaying.collectAsState()
     val scrolls = playerTitleScrolls(open = true, covered = false, setting = settings.player.titleScroll, playing = playing)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+    val words: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier.testTag("playerWords")) {
             // #328: the title, artists and album of the version picked to play in its place, if any.
             @Suppress("NAME_SHADOWING") val song = com.prism.music.data.SongVersions.shownOf(song)
             if (settings.shows(PlayerPart.TITLE)) PlayerMarquee(
@@ -415,12 +431,22 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
                 }
             }
         }
-        Spacer(Modifier.width(10.dp))
+    }
+    val glyphs: @Composable () -> Unit = {
         val isLiked = song.id in liked
         if (heart) {
             CircleGlyph(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked) { c.library.toggleLike(song) }
             Spacer(Modifier.width(8.dp))
         }
         if (settings.showsMenuButton(wide = true)) CircleGlyph(PrismIcons.More, tr(R.string.song_options), onClick = onMore)
+    }
+    if (stacked) Column(Modifier.fillMaxWidth()) {
+        words(Modifier.fillMaxWidth())
+        Spacer(Modifier.height(6.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) { glyphs() }
+    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        words(Modifier.weight(1f))
+        Spacer(Modifier.width(10.dp))
+        glyphs()
     }
 }
