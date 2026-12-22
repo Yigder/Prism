@@ -267,7 +267,7 @@ class CastNoRunAheadTest {
         assertTrue(p.trackSelectionParameters.disabledTrackTypes.isEmpty())
     }
 
-    private class RecordingWavDataSource(
+    internal class RecordingWavDataSource(
         private val wav: ByteArray,
         private val opened: MutableSet<String>,
         private val onOpen: () -> Unit,
@@ -313,7 +313,7 @@ class CastNoRunAheadTest {
     }
 
     /** Minimal audio renderer for Robolectric: accepts PCM audio and paces reads to the clock. */
-    private class SilentAudioRenderer : BaseRenderer(C.TRACK_TYPE_AUDIO) {
+    internal class SilentAudioRenderer : BaseRenderer(C.TRACK_TYPE_AUDIO) {
         private val buf = DecoderInputBuffer(DecoderInputBuffer.BUFFER_REPLACEMENT_MODE_NORMAL)
         private var ended = false
 
@@ -352,11 +352,13 @@ class CastNoRunAheadTest {
         private const val MAX_WAIT_STEPS = 2_000
 
         /** Shared 60 s silent 8 kHz 16-bit mono WAV (~960 KB). */
-        private val SILENT_WAV_60S: ByteArray by lazy {
+        internal val SILENT_WAV_60S: ByteArray by lazy { silentWav(60) }
+
+        internal fun silentWav(seconds: Int): ByteArray {
             val sampleRate = 8_000
             val channels = 1
             val bitsPerSample = 16
-            val dataBytes = sampleRate * channels * (bitsPerSample / 8) * 60
+            val dataBytes = sampleRate * channels * (bitsPerSample / 8) * seconds
             val out = ByteArray(44 + dataBytes)
             val bb = ByteBuffer.wrap(out, 0, 44).order(ByteOrder.LITTLE_ENDIAN)
             bb.put("RIFF".toByteArray(Charsets.US_ASCII))
@@ -372,7 +374,7 @@ class CastNoRunAheadTest {
             bb.putShort(bitsPerSample.toShort())
             bb.put("data".toByteArray(Charsets.US_ASCII))
             bb.putInt(dataBytes)
-            out
+            return out
         }
     }
 }

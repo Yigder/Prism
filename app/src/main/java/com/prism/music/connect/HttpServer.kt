@@ -149,10 +149,12 @@ class HttpServer(
     private val allow: (InetAddress) -> Boolean = Lan::isLocal,
     /** Null: as Prism's own devices and paired browsers need it (event streams and songs run as long as they like). */
     private val limits: HttpLimits? = null,
+    /** Whether [stop] also closes the connections open then; else what is being sent (a song, Prism for a TV) finishes. */
+    private val closeOnStop: Boolean = limits != null,
     private val handler: (HttpRequest, HttpResponse) -> Unit,
 ) {
     @Volatile private var server: ServerSocket? = null
-    /** With [limits]: every connection open now, and what cuts the slow ones. */
+    /** With [closeOnStop]: every connection open now; and, with [limits], what cuts the slow ones. */
     private val live: MutableSet<Socket> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     @Volatile private var cutter: java.util.concurrent.ScheduledThreadPoolExecutor? = null
     private val pool = ThreadPoolExecutor(0, limits?.connections ?: MAX_CONNECTIONS, 30, TimeUnit.SECONDS, SynchronousQueue()) { r ->
@@ -174,7 +176,7 @@ class HttpServer(
         return true
     }
 
-    /** Listens no more; with [limits] every connection still open is closed too. */
+    /** Listens no more; with [closeOnStop] every connection still open is closed too. */
     @Synchronized
     fun stop() {
         runCatching { server?.close() }
@@ -192,8 +194,8 @@ class HttpServer(
         while (!ss.isClosed) {
             val s = try { ss.accept() } catch (_: IOException) { break }
             if (!allow(s.inetAddress)) { runCatching { s.close() }; continue }
-            if (limits != null) {
-                if (live.count { it.inetAddress == s.inetAddress } >= limits.perAddress) { runCatching { s.close() }; continue }
+            if (limits != null && live.count { it.inetAddress == s.inetAddress } >= limits.perAddress) { runCatching { s.close() }; continue }
+            if (closeOnStop) {
                 live += s
                 // (Stopped while this one came in.)
                 if (ss.isClosed) runCatching { s.close() }
