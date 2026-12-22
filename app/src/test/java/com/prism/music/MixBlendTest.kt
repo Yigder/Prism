@@ -85,6 +85,8 @@ class MixBlendTest {
         var volume = 1f
         /** How often the engine asked where it is: a paused song should hardly be looked at (I384). */
         var looks = 0
+        /** How often it asked which song is on: every step does, also with no blend under way. */
+        var steps = 0
         var released = false
         /** What the service does as the player is let go (its analytics' onPlayerReleased). */
         var onRelease: () -> Unit = {}
@@ -144,7 +146,7 @@ class MixBlendTest {
                 "setPlayWhenReady" -> { playWhenReady = args!![0] as Boolean; null }
                 "getPlaybackSuppressionReason" -> suppression
                 "getPlaybackState" -> playbackState()
-                "getCurrentMediaItem" -> items.getOrNull(index)
+                "getCurrentMediaItem" -> { steps++; items.getOrNull(index) }
                 "getCurrentMediaItemIndex" -> index
                 "getMediaItemCount" -> items.size
                 "getDuration" -> duration()
@@ -604,6 +606,64 @@ class MixBlendTest {
         assertTrue("handed over at ${handOver!!.fromMs} ms, the blend is at 194 000", handOver!!.fromMs in 193_800L..194_400L)
         runUntil("the blend is done") { tails.single().released && !engine.blending }
         assertAllBack()
+    }
+
+    /** 1.9.2: paused with no blend under way there's nothing to look for; it was still looked at twice a second. */
+    @Test
+    fun pausedWithNoBlendUnderWayTheEngineRestsAndTheBlendStillComes() {
+        runUntil("just before the blend is got ready") { main.position() >= 179_900 }
+        assertEquals("IDLE", phase())
+        main.playWhenReady = false
+        run(5_000)
+        main.steps = 0
+        run(60_000)
+        assertTrue("${main.steps} steps in a minute of pause", main.steps in 1..40)
+        main.playWhenReady = true
+        engine.wake()
+        // Woken, it's at its own pace again: got ready at 180 s, not up to five seconds later.
+        runUntil("the second player") { tails.isNotEmpty() }
+        assertTrue("got ready at ${main.position()} ms", main.position() in 180_000L..181_000L)
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("handed over at ${handOver!!.fromMs} ms, the blend is at 194 000", handOver!!.fromMs in 193_850L..194_200L)
+        runUntil("the blend is done") { tails.single().released && !engine.blending }
+        assertAllBack()
+    }
+
+    /** A song that's loading isn't paused: it can play any moment, so it's looked at as before. */
+    @Test
+    fun aSongThatsLoadingIsLookedAtAsBefore() {
+        main.state = Player.STATE_BUFFERING
+        run(1_000)
+        main.steps = 0
+        run(10_000)
+        assertTrue("${main.steps} steps in ten seconds of loading", main.steps >= 15)
+        main.state = Player.STATE_READY
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("handed over at ${handOver!!.fromMs} ms", handOver!!.fromMs in 193_850L..194_200L)
+    }
+
+    /** Crossfade off and paused, it rests too; turned on meanwhile, the blend comes on time once the song plays. */
+    @Test
+    fun crossfadeTurnedOnDuringThePauseIsLookedAtAtOnce() {
+        mixOn = false
+        main.playWhenReady = false
+        run(6_000)
+        main.steps = 0
+        run(60_000)
+        assertTrue("${main.steps} steps in a minute of pause", main.steps in 1..40)
+        // Right after a look, so the next one by itself is almost five seconds off.
+        val before = main.steps
+        runUntil("a look") { main.steps > before }
+        run(100)
+        main.steps = 0
+        mixOn = true
+        engine.wake()
+        run(20)
+        assertTrue("not looked at when woken", main.steps > 0)
+        main.playWhenReady = true
+        engine.wake()
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("handed over at ${handOver!!.fromMs} ms", handOver!!.fromMs in 193_850L..194_200L)
     }
 
     @Test

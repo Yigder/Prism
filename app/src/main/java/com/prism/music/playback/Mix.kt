@@ -256,7 +256,10 @@ class MixEngine(
         }
     }
 
-    /** The song plays again after a pause, or [endsHere] changed: looked at now, not at the next rare look ([PAUSED_LOOK_MS]). */
+    /**
+     * The song plays again after a pause, [endsHere] changed, or (1.9.2) the queue, Crossfade's settings, DJ mode or a saved
+     * transition did: looked at now, not at the next rare look ([PAUSED_LOOK_MS], [PAUSED_IDLE_MS]).
+     */
     fun wake() { wakes.trySend(Unit) }
 
     fun release() {
@@ -364,7 +367,7 @@ class MixEngine(
             state.mark.value = null
             // (A song that came in by a saved transition keeps its fade-in's shape on the bar while it plays.)
             if (savedInto == null || state.into.value?.songId != savedInto || savedInto != main.currentMediaItem?.mediaId) state.into.value = null
-            return 1000
+            return if (main.wantsSound) 1000 else PAUSED_IDLE_MS
         }
         return when (phase) {
             Phase.IDLE -> idle(length)
@@ -378,7 +381,8 @@ class MixEngine(
 
     /** [chosen]: Crossfade's length, or null with it off (then only the listener's own transitions play). */
     private fun idle(chosen: Long?): Long {
-        if (!main.isPlaying) return 500
+        // Paused, there's nothing to do until it plays again, and that wakes the loop. (Loading, it may play any moment.)
+        if (!main.isPlaying) return if (main.wantsSound) 500 else PAUSED_IDLE_MS
         val item = main.currentMediaItem ?: return 500
         // How the song playing came in is only its own: another song (skipped to, or the next without a blend) has none.
         if (state.into.value?.let { it.songId != item.mediaId } == true) state.into.value = null
@@ -1554,6 +1558,8 @@ class MixEngine(
         private const val SAVED_LEAD_MS = LEAD_MS + MAX_POSTPONES * POSTPONE_MS
         /** How often a paused song with a blend coming is looked at ([idle]'s own pace while paused). */
         private const val PAUSED_LOOK_MS = 500L
+        /** The same with no blend under way (1.9.2): what could change that ([wake]) is looked at when it happens. */
+        private const val PAUSED_IDLE_MS = 5_000L
         /** The last moments before the blend, when the two players (same song, in step) cross over. */
         private const val HANDOVER_MS = 120L
         /** The cross-over when the two are a little apart. */
