@@ -4101,6 +4101,10 @@
     <string name="at_the_bottom">Abajo</string>
     <string name="tabs_on_a_tablet">Pestañas en una tablet</string>
     <string name="tabs_on_a_tablet_info">En una tablet o una ventana ancha. En los teléfonos, las pestañas siempre van abajo.</string>
+    <string name="layout_phone">Teléfono</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Teléfono: pestañas abajo y páginas en una columna, también en una pantalla ancha. Tablet: pestañas al lado y páginas una junto a otra, donde haya espacio.</string>
+    <string name="screen_layout_too_small">Esta pantalla es demasiado pequeña para el diseño de tablet</string>
     <string name="same_as_your_accent">Igual que tu acento</string>
     <string name="use_the_same">Usar el mismo</string>
     <string name="start_from">Partir de</string>

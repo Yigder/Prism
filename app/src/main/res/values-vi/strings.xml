@@ -3993,6 +3993,10 @@
     <string name="at_the_bottom">Ở dưới cùng</string>
     <string name="tabs_on_a_tablet">Thẻ trên máy tính bảng</string>
     <string name="tabs_on_a_tablet_info">Trên máy tính bảng hoặc cửa sổ rộng. Điện thoại luôn có thẻ ở dưới cùng.</string>
+    <string name="layout_phone">Điện thoại</string>
+    <string name="layout_tablet">Máy tính bảng</string>
+    <string name="screen_layout_info">Điện thoại: thẻ ở dưới cùng và trang một cột, kể cả trên màn hình rộng. Máy tính bảng: thẻ ở cạnh bên và các trang nằm cạnh nhau, khi đủ chỗ.</string>
+    <string name="screen_layout_too_small">Màn hình này quá nhỏ cho bố cục máy tính bảng</string>
     <string name="same_as_your_accent">Giống màu nhấn của bạn</string>
     <string name="use_the_same">Dùng màu giống</string>
     <string name="start_from">Bắt đầu từ</string>

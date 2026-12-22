@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">Alul</string>
     <string name="tabs_on_a_tablet">Lapok táblagépen</string>
     <string name="tabs_on_a_tablet_info">Táblagépen vagy széles ablakban. A telefonokon a lapok mindig alul vannak.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Táblagép</string>
+    <string name="screen_layout_info">Telefon: lapok alul és egyhasábos oldalak, széles képernyőn is. Táblagép: lapok oldalt és egymás melletti oldalak, ahol van hely.</string>
+    <string name="screen_layout_too_small">Ez a képernyő túl kicsi a táblagépes elrendezéshez</string>
     <string name="same_as_your_accent">Ugyanaz, mint a kiemelőszíned</string>
     <string name="use_the_same">Ugyanaz legyen</string>
     <string name="start_from">Kiindulás</string>

@@ -4101,6 +4101,10 @@
     <string name="at_the_bottom">Jos</string>
     <string name="tabs_on_a_tablet">File pe tabletă</string>
     <string name="tabs_on_a_tablet_info">Pe o tabletă sau într-o fereastră lată. Telefoanele au mereu filele jos.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Tabletă</string>
+    <string name="screen_layout_info">Telefon: filele jos și paginile pe o coloană, și pe un ecran lat. Tabletă: filele în lateral și paginile alăturate, unde este loc.</string>
+    <string name="screen_layout_too_small">Acest ecran este prea mic pentru aspectul de tabletă</string>
     <string name="same_as_your_accent">La fel ca accentul tău</string>
     <string name="use_the_same">Folosește același</string>
     <string name="start_from">Pornește de la</string>

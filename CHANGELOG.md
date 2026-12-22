@@ -7,6 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
+- **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
 - **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.

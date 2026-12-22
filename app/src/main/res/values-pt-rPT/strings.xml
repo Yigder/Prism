@@ -4101,6 +4101,10 @@
     <string name="at_the_bottom">Em baixo</string>
     <string name="tabs_on_a_tablet">Separadores num tablet</string>
     <string name="tabs_on_a_tablet_info">Num tablet ou numa janela larga. Nos telemóveis, os separadores ficam sempre em baixo.</string>
+    <string name="layout_phone">Telemóvel</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telemóvel: separadores em baixo e páginas numa coluna, mesmo num ecrã largo. Tablet: separadores de lado e páginas lado a lado, onde houver espaço.</string>
+    <string name="screen_layout_too_small">Este ecrã é demasiado pequeno para o esquema de tablet</string>
     <string name="same_as_your_accent">Igual ao teu destaque</string>
     <string name="use_the_same">Usar o mesmo</string>
     <string name="start_from">Partir de</string>

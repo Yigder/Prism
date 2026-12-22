@@ -3993,6 +3993,10 @@
     <string name="at_the_bottom">下部</string>
     <string name="tabs_on_a_tablet">タブレットでのタブ</string>
     <string name="tabs_on_a_tablet_info">タブレットや幅の広いウィンドウの場合です。スマホでは常にタブが下部に表示されます。</string>
+    <string name="layout_phone">スマホ</string>
+    <string name="layout_tablet">タブレット</string>
+    <string name="screen_layout_info">スマホ: 広い画面でも、タブは下部、ページは1列になります。タブレット: 余裕がある場合、タブは横に、ページは左右に並びます。</string>
+    <string name="screen_layout_too_small">この画面はタブレットのレイアウトには小さすぎます</string>
     <string name="same_as_your_accent">アクセントと同じ</string>
     <string name="use_the_same">同じにする</string>
     <string name="start_from">ベース</string>

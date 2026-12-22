@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">Längst ned</string>
     <string name="tabs_on_a_tablet">Flikar på en surfplatta</string>
     <string name="tabs_on_a_tablet_info">På en surfplatta eller i ett brett fönster. Telefoner har alltid flikarna längst ned.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Surfplatta</string>
+    <string name="screen_layout_info">Telefon: flikar längst ned och sidor i en kolumn, även på en bred skärm. Surfplatta: flikar på sidan och sidor bredvid varandra, där det finns plats.</string>
+    <string name="screen_layout_too_small">Den här skärmen är för liten för surfplattelayouten</string>
     <string name="same_as_your_accent">Samma som din accent</string>
     <string name="use_the_same">Använd samma</string>
     <string name="start_from">Utgå från</string>

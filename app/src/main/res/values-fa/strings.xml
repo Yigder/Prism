@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">در پایین</string>
     <string name="tabs_on_a_tablet">زبانه‌ها در تبلت</string>
     <string name="tabs_on_a_tablet_info">در تبلت یا پنجره‌ای پهن. در گوشی‌ها زبانه‌ها همیشه پایین هستند.</string>
+    <string name="layout_phone">گوشی</string>
+    <string name="layout_tablet">تبلت</string>
+    <string name="screen_layout_info">گوشی: زبانه‌ها پایین و صفحه‌ها در یک ستون، حتی روی صفحهٔ پهن. تبلت: زبانه‌ها در کنار و صفحه‌ها کنار هم، هرجا جا باشد.</string>
+    <string name="screen_layout_too_small">این صفحه برای چیدمان تبلت خیلی کوچک است</string>
     <string name="same_as_your_accent">همان رنگ شاخص شما</string>
     <string name="use_the_same">استفاده از همان</string>
     <string name="start_from">شروع از</string>

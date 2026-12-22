@@ -196,16 +196,28 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     }
     // As a tab, the root is a root page and has nothing to go back to.
     val showBack = NavTab.SETTINGS !in LocalAppSettings.current.navTabs
-    if (!com.prism.music.ui.theme.LocalWindowLayout.current.listDetail) {
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPageId.entries.first().key) }
+    var openFind by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // #895: a Layout picked on the page beside the list that leaves no room for two keeps that page, on its own.
+    var lastChoice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.choice) }
+    var wasBeside by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.listDetail) }
+    androidx.compose.runtime.LaunchedEffect(window.choice, window.listDetail) {
+        if (window.choice != lastChoice && wasBeside && !window.listDetail) {
+            val page = SettingsPageId.of(open) ?: SettingsPageId.entries.first()
+            nav.go(Routes.settings(page.key, openFind))
+        }
+        lastChoice = window.choice
+        wasBeside = window.listDetail
+    }
+    if (!window.listDetail) {
         SettingsRoot(bottomPadding, showBack) { page, group -> nav.go(Routes.settings(page.key, group)) }
         return
     }
-    // A wide window: the root down the side (400 dp), the picked page beside it.
-    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPageId.entries.first().key) }
-    var openFind by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // A wide window: the root down the side (400 dp; less under 840 dp, where only Tablet gets here), the page beside it.
     val searchFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Row(Modifier.fillMaxSize()) {
-        Box(Modifier.width(400.dp).fillMaxHeight()) {
+        Box(Modifier.width(if (window.width == com.prism.music.ui.theme.WidthClass.EXPANDED) 400.dp else 300.dp).fillMaxHeight()) {
             SettingsRoot(bottomPadding, showBack, selected = SettingsPageId.of(open), searchFocus = searchFocus) { page, group -> open = page.key; openFind = group }
         }
         Box(Modifier.weight(1f).fillMaxHeight()) {
@@ -316,7 +328,7 @@ internal fun AccountCard() {
             Text(
                 profile?.name ?: tr(R.string.make_a_prism_account),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color = ink,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             Text(
                 if (profile != null) tr(R.string.prism_account_on_this_phone) else tr(R.string.your_name_and_picture_kept_on),
@@ -341,11 +353,11 @@ internal fun AccountCard() {
         Column(Modifier.weight(1f)) {
             Text(
                 if (s.isLoggedIn) tr(R.string.youtube_music, s.accountName.ifBlank { tr(R.string.signed_in) }) else tr(R.string.sign_in_to_youtube_music),
-                style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             Text(
                 if (s.isLoggedIn) s.accountEmail.ifBlank { tr(R.string.signed_in_2) } else tr(R.string.optional_your_library_history_and_recommendation),
-                style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.75f), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.75f), maxLines = 3, overflow = TextOverflow.Ellipsis,
             )
         }
         if (s.isLoggedIn) PrismOutlinedButton(onClick = { if (profile != null) confirmSignOut = true else signOut() }) {

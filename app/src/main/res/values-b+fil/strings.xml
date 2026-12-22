@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">Sa ibaba</string>
     <string name="tabs_on_a_tablet">Mga tab sa tablet</string>
     <string name="tabs_on_a_tablet_info">Sa tablet o malapad na window. Laging nasa ibaba ang mga tab sa mga phone.</string>
+    <string name="layout_phone">Phone</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Phone: mga tab sa ibaba at mga page na iisa ang column, kahit sa malapad na screen. Tablet: mga tab sa gilid at mga page na magkatabi, kung may sapat na espasyo.</string>
+    <string name="screen_layout_too_small">Masyadong maliit ang screen na ito para sa layout ng tablet</string>
     <string name="same_as_your_accent">Kapareho ng accent mo</string>
     <string name="use_the_same">Gamitin ang pareho</string>
     <string name="start_from">Magsimula sa</string>

@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">نیچے</string>
     <string name="tabs_on_a_tablet">ٹیبلیٹ پر ٹیبز</string>
     <string name="tabs_on_a_tablet_info">ٹیبلیٹ یا چوڑی ونڈو پر۔ فونز پر ٹیبز ہمیشہ نیچے ہوتے ہیں۔</string>
+    <string name="layout_phone">فون</string>
+    <string name="layout_tablet">ٹیبلیٹ</string>
+    <string name="screen_layout_info">فون: ٹیبز نیچے اور صفحات ایک کالم میں، چوڑی اسکرین پر بھی۔ ٹیبلیٹ: ٹیبز کنارے پر اور صفحات ساتھ ساتھ، جہاں جگہ ہو۔</string>
+    <string name="screen_layout_too_small">یہ اسکرین ٹیبلیٹ لے آؤٹ کے لیے بہت چھوٹی ہے</string>
     <string name="same_as_your_accent">آپ کے ایکسنٹ جیسا</string>
     <string name="use_the_same">وہی استعمال کریں</string>
     <string name="start_from">یہاں سے شروع کریں</string>

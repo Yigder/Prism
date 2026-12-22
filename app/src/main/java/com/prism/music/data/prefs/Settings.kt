@@ -362,6 +362,8 @@ data class BehaviorPrefs(
     val pageSlide: Boolean = false,
     /** #264 (1.8.0): on a tablet, the tabs along the bottom or down the side; phones always have them at the bottom. */
     val tabBarPosition: TabBarPosition = TabBarPosition.SIDE,
+    /** #895: the phone's or the tablet's layout on this device; Automatic follows the window. */
+    val screenLayout: LayoutChoice = LayoutChoice.AUTOMATIC,
     /** #216 (1.8.1): explicit songs shown and played (as before), skipped when they'd play, or hidden too. */
     val explicitContent: ExplicitContent = ExplicitContent.SHOW,
     /** I294 (1.8.9.6, #810): a clean song plays as its explicit version (the same recording) when YouTube has one. Off by default. */
@@ -978,6 +980,9 @@ enum class ExplicitContent(val label: String) { SHOW(tr(R.string.explicit_show))
 
 /** Where the tabs sit on a tablet or a wide window (#264); phones always have them at the bottom. Side = as before 1.8.0. */
 enum class TabBarPosition(val label: String) { SIDE(tr(R.string.down_the_side)), BOTTOM(tr(R.string.at_the_bottom)) }
+
+/** #895: Settings → Tabs & mini player → Layout. It describes this device: no Look carries it, and it isn't synced. */
+enum class LayoutChoice(val label: String) { AUTOMATIC(tr(R.string.automatic_plain)), PHONE(tr(R.string.layout_phone)), TABLET(tr(R.string.layout_tablet)) }
 /**
  * Prism TV's settings and the phone's desk mode (1.8.0): how Prism behaves on a TV, and the ambient screen both share
  * (not part of a Look). Nested (see [ShapeLook]).
@@ -2767,6 +2772,7 @@ class SettingsRepository(
         val gesturesEverywhere = booleanPreferencesKey("player_gestures_everywhere")
         val pageSlide = booleanPreferencesKey("page_slide")
         val tabBarPosition = stringPreferencesKey("tab_bar_position")
+        val screenLayout = stringPreferencesKey("screen_layout")
         // 1.8.0 ([TvPrefs]).
         val tvAmbientMinutes = intPreferencesKey("tv_ambient_minutes")
         val deskMode = booleanPreferencesKey("desk_mode")
@@ -3071,7 +3077,7 @@ class SettingsRepository(
                 // 1.7.8 ([BehaviorPrefs]).
                 "lock_screen_player", "lock_screen_layout", "lock_screen_volume", "lock_screen_like", "lock_screen_output", "lock_screen_paused", "lock_screen_hide_song",
                 "lock_screen_repeat", "lock_screen_up_next",
-                "lock_portrait", "pause_on_mute", "pip_mode", "panel_swipes", "recent_shows", "queue_locked", "scroll_shows_controls", "playlist_genres", "playlist_songs_only", "artist_bio", "artist_you", "artist_essentials", "artist_liked", "screen_fades", "player_gestures_everywhere", "page_slide", "tab_bar_position",
+                "lock_portrait", "pause_on_mute", "pip_mode", "panel_swipes", "recent_shows", "queue_locked", "scroll_shows_controls", "playlist_genres", "playlist_songs_only", "artist_bio", "artist_you", "artist_essentials", "artist_liked", "screen_fades", "player_gestures_everywhere", "page_slide", "tab_bar_position", "screen_layout",
                 // 1.8.0 ([TvPrefs]): how Prism behaves on a TV and in desk mode.
                 "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style", "tv_stop_on_back",
                 // 1.7.8 ([SoundPrefs]).
@@ -3449,6 +3455,7 @@ class SettingsRepository(
                 gesturesEverywhere = p[K.gesturesEverywhere] ?: d.behavior.gesturesEverywhere,
                 pageSlide = p[K.pageSlide] ?: d.behavior.pageSlide,
                 tabBarPosition = p.enum(K.tabBarPosition, d.behavior.tabBarPosition),
+                screenLayout = p.enum(K.screenLayout, d.behavior.screenLayout),
                 explicitContent = p.enum(K.explicitContent, d.behavior.explicitContent),
                 preferExplicit = p[K.preferExplicit] ?: d.behavior.preferExplicit,
                 videoAsSong = p[K.videoAsSong] ?: d.behavior.videoAsSong,
@@ -4427,6 +4434,7 @@ class SettingsRepository(
     fun setGesturesEverywhere(v: Boolean) = edit { it[K.gesturesEverywhere] = v }
     fun setPageSlide(v: Boolean) = edit { it[K.pageSlide] = v }
     fun setTabBarPosition(v: TabBarPosition) = edit { it[K.tabBarPosition] = v.name }
+    fun setScreenLayout(v: LayoutChoice) = edit { it[K.screenLayout] = v.name }
     fun setTvAmbientMinutes(v: Int) = edit { it[K.tvAmbientMinutes] = v.coerceIn(com.prism.music.ui.tv.AMBIENT_KEEP_PLAYER, 60) }
     fun setDeskMode(v: Boolean) = edit { it[K.deskMode] = v }
     fun setTvLyricsScale(v: Float) = edit { it[K.tvLyricsScale] = v.coerceIn(0.75f, 1.5f) }

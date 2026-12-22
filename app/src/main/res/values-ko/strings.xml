@@ -3993,6 +3993,10 @@
     <string name="at_the_bottom">아래쪽</string>
     <string name="tabs_on_a_tablet">태블릿의 탭</string>
     <string name="tabs_on_a_tablet_info">태블릿이나 넓은 창에서 적용돼요. 휴대전화에서는 탭이 항상 아래쪽에 있어요.</string>
+    <string name="layout_phone">휴대전화</string>
+    <string name="layout_tablet">태블릿</string>
+    <string name="screen_layout_info">휴대전화: 넓은 화면에서도 탭은 아래에, 페이지는 한 열로 표시돼요. 태블릿: 공간이 있으면 탭은 옆에, 페이지는 나란히 표시돼요.</string>
+    <string name="screen_layout_too_small">이 화면은 태블릿 레이아웃을 쓰기에는 너무 작아요</string>
     <string name="same_as_your_accent">강조 색상과 같게</string>
     <string name="use_the_same">같게 하기</string>
     <string name="start_from">시작 템플릿</string>

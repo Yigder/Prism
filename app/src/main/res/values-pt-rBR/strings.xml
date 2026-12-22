@@ -4101,6 +4101,10 @@
     <string name="at_the_bottom">Embaixo</string>
     <string name="tabs_on_a_tablet">Abas no tablet</string>
     <string name="tabs_on_a_tablet_info">Em um tablet ou numa janela larga. No celular, as abas ficam sempre embaixo.</string>
+    <string name="layout_phone">Celular</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Celular: abas embaixo e páginas em uma coluna, mesmo numa tela larga. Tablet: abas na lateral e páginas lado a lado, onde houver espaço.</string>
+    <string name="screen_layout_too_small">Esta tela é pequena demais para o layout de tablet</string>
     <string name="same_as_your_accent">Igual ao seu destaque</string>
     <string name="use_the_same">Usar o mesmo</string>
     <string name="start_from">Começar de</string>

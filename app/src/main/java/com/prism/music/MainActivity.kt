@@ -154,6 +154,8 @@ import com.prism.music.ui.theme.glassSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -221,10 +223,13 @@ open class MainActivity : ComponentActivity() {
         deepLink.value = if (fresh) linkIn(intent) else null
         if (intent.action != Intent.ACTION_MAIN) setIntent(Intent(this, javaClass).setAction(Intent.ACTION_MAIN))
         setContent {
+            // Settings → Layout (#895): applied as it's picked.
+            val screenLayout by remember { c.settings.flow.map { it.behavior.screenLayout }.distinctUntilChanged() }
+                .collectAsState(c.settings.current.behavior.screenLayout)
             CompositionLocalProvider(
                 LocalContainer provides c,
                 com.prism.music.ui.player.LocalPip provides inPip.value,
-                com.prism.music.ui.theme.LocalWindowLayout provides com.prism.music.ui.theme.rememberWindowLayout(),
+                com.prism.music.ui.theme.LocalWindowLayout provides com.prism.music.ui.theme.rememberWindowLayout(screenLayout),
             ) {
                 PrismRoot(deepLink)
             }

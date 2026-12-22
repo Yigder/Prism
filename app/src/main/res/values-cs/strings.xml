@@ -4155,6 +4155,10 @@
     <string name="at_the_bottom">Dole</string>
     <string name="tabs_on_a_tablet">Karty na tabletu</string>
     <string name="tabs_on_a_tablet_info">Na tabletu nebo v širokém okně. Telefony mají karty vždy dole.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telefon: karty dole a stránky v jednom sloupci, i na široké obrazovce. Tablet: karty po straně a stránky vedle sebe, pokud je dost místa.</string>
+    <string name="screen_layout_too_small">Tato obrazovka je pro rozložení tabletu příliš malá</string>
     <string name="same_as_your_accent">Stejné jako tvoje zvýraznění</string>
     <string name="use_the_same">Použít stejné</string>
     <string name="start_from">Začít od</string>

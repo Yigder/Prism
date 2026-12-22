@@ -4263,6 +4263,10 @@
     <string name="at_the_bottom">في الأسفل</string>
     <string name="tabs_on_a_tablet">علامات التبويب على الجهاز اللوحي</string>
     <string name="tabs_on_a_tablet_info">على جهاز لوحي أو في نافذة عريضة. على الهواتف تكون علامات التبويب في الأسفل دائمًا.</string>
+    <string name="layout_phone">هاتف</string>
+    <string name="layout_tablet">جهاز لوحي</string>
+    <string name="screen_layout_info">هاتف: علامات التبويب في الأسفل والصفحات في عمود واحد، حتى على الشاشة العريضة. جهاز لوحي: علامات التبويب على الجانب والصفحات جنبًا إلى جنب، حيث تتسع المساحة.</string>
+    <string name="screen_layout_too_small">هذه الشاشة صغيرة جدًا على تخطيط الجهاز اللوحي</string>
     <string name="same_as_your_accent">مثل لون التمييز</string>
     <string name="use_the_same">استخدام اللون نفسه</string>
     <string name="start_from">البدء من</string>

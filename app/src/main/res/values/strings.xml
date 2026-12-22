@@ -4657,6 +4657,10 @@
     <string name="at_the_bottom">At the bottom</string>
     <string name="tabs_on_a_tablet">Tabs on a tablet</string>
     <string name="tabs_on_a_tablet_info">On a tablet or a wide window. Phones always have the tabs at the bottom.</string>
+    <string name="layout_phone">Phone</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Phone: tabs at the bottom and pages in one column, also on a wide screen. Tablet: tabs down the side and pages side by side, where there is room.</string>
+    <string name="screen_layout_too_small">This screen is too small for the tablet layout</string>
     <!-- The glass style: see-through (an adjective), not the verb "clear" ("Clear history"). -->
     <string name="glass_clear">Clear</string>
     <string name="same_as_your_accent">The same as your accent</string>

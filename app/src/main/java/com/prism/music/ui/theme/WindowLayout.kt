@@ -9,6 +9,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalConfiguration
+import com.prism.music.data.prefs.LayoutChoice
 
 /** Width classes as Material's window size classes define them (600 / 840 dp). */
 enum class WidthClass { COMPACT, MEDIUM, EXPANDED }
@@ -26,6 +27,8 @@ data class WindowLayout(
     val tabletop: Boolean = false,
     /** The fold or hinge, in window pixels (null on flat screens or when it isn't separating anything). */
     val hinge: Rect? = null,
+    /** Settings → Tabs & mini player → Layout (#895): the phone's or the tablet's layout, whatever the window's shape. */
+    val choice: LayoutChoice = LayoutChoice.AUTOMATIC,
 ) {
     val width: WidthClass = when {
         widthDp >= 840 -> WidthClass.EXPANDED
@@ -51,20 +54,33 @@ data class WindowLayout(
     /** [compact] and so short that the optional lines (the current lyric, the lyrics' buttons) go too. */
     val compactTight: Boolean get() = compact && heightDp < 340
 
+    /** Phone asked for, in a window its column fits: a phone on its side and a half-open foldable stay as they are. */
+    private val asPhone: Boolean get() = choice == LayoutChoice.PHONE && !shortLandscape && !tabletop
+
+    /** Tablet asked for, in a window wide enough for it (600 dp): under that nothing changes. */
+    private val asTablet: Boolean get() = choice == LayoutChoice.TABLET && width != WidthClass.COMPACT
+
     /** Tabs down the side (a navigation rail) instead of along the bottom. */
-    val rail: Boolean get() = width != WidthClass.COMPACT
+    val rail: Boolean get() = !asPhone && width != WidthClass.COMPACT
 
     /** The player shows the cover and controls beside lyrics / up next, instead of one above the other. */
-    val twoPanePlayer: Boolean get() = !tabletop && ((landscape && width != WidthClass.COMPACT) || width == WidthClass.EXPANDED)
+    val twoPanePlayer: Boolean get() = !asPhone && !tabletop && width != WidthClass.COMPACT &&
+        (landscape || width == WidthClass.EXPANDED || asTablet)
 
     /** Whether Now Playing uses its wide two-pane layout (matches NowPlaying.kt). */
     val widePlayer: Boolean get() = twoPanePlayer || shortLandscape || tabletop
 
     /** A list and the page it opens fit side by side (Settings' hub and a page). */
-    val listDetail: Boolean get() = width == WidthClass.EXPANDED
+    val listDetail: Boolean get() = !asPhone && (width == WidthClass.EXPANDED || (asTablet && widthDp >= SIDE_BY_SIDE_DP))
+
+    /** A collection's cover and details stay beside its songs instead of above them. */
+    val coverBeside: Boolean get() = !asPhone && ((width == WidthClass.EXPANDED && landscape) || (asTablet && widthDp >= SIDE_BY_SIDE_DP))
 
     companion object {
         val PHONE = WindowLayout(widthDp = 400, heightDp = 860, landscape = false)
+
+        /** From this width the Tablet choice puts pages side by side. */
+        private const val SIDE_BY_SIDE_DP = 720
     }
 }
 
@@ -77,7 +93,7 @@ val LocalWindowLayout = staticCompositionLocalOf { WindowLayout.PHONE }
 val LocalChromeStart = compositionLocalOf { 0.dp }
 
 @Composable
-fun rememberWindowLayout(): WindowLayout {
+fun rememberWindowLayout(choice: LayoutChoice = LayoutChoice.AUTOMATIC): WindowLayout {
     val config = LocalConfiguration.current
     val info = currentWindowAdaptiveInfo()
     val posture = info.windowPosture
@@ -89,5 +105,6 @@ fun rememberWindowLayout(): WindowLayout {
         landscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE,
         tabletop = posture.isTabletop,
         hinge = hinge,
+        choice = choice,
     )
 }

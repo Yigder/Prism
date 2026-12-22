@@ -4101,6 +4101,10 @@
     <string name="at_the_bottom">למטה</string>
     <string name="tabs_on_a_tablet">כרטיסיות בטאבלט</string>
     <string name="tabs_on_a_tablet_info">בטאבלט או בחלון רחב. בטלפונים הכרטיסיות תמיד למטה.</string>
+    <string name="layout_phone">טלפון</string>
+    <string name="layout_tablet">טאבלט</string>
+    <string name="screen_layout_info">טלפון: הכרטיסיות למטה והדפים בטור אחד, גם במסך רחב. טאבלט: הכרטיסיות בצד והדפים זה לצד זה, כשיש מקום.</string>
+    <string name="screen_layout_too_small">המסך הזה קטן מדי לפריסת טאבלט</string>
     <string name="same_as_your_accent">זהה לצבע ההדגשה שלך</string>
     <string name="use_the_same">להשתמש באותו צבע</string>
     <string name="start_from">נקודת התחלה</string>

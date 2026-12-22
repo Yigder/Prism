@@ -283,6 +283,7 @@ Tabs & mini player	mini_play_button	B	look	Play button on mini player	Player bar
 Tabs & mini player	hide_status_bar_player	C	look	Hide status bar on player	
 Tabs & mini player	hide_status_bar	C	look	Hide status bar	
 Tabs & mini player	tab_bar_position	C		Tablet tabs at bottom or side	Desktop always has the sidebar
+Tabs & mini player	screen_layout	C		Phone or tablet layout	Describes the phone's own screen
 Tabs & mini player	nav_bar_tint	B	look	Tab bar in accent color	Sidebar tint
 Playback	autoplay	A		Autoplay when queue ends	
 Playback	autoplay_source	A		Your music, radio or both	

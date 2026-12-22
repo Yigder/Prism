@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">Unten</string>
     <string name="tabs_on_a_tablet">Tabs auf einem Tablet</string>
     <string name="tabs_on_a_tablet_info">Auf einem Tablet oder in einem breiten Fenster. Auf Handys sind die Tabs immer unten.</string>
+    <string name="layout_phone">Handy</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Handy: Tabs unten und Seiten in einer Spalte, auch auf einem breiten Bildschirm. Tablet: Tabs an der Seite und Seiten nebeneinander, wo Platz ist.</string>
+    <string name="screen_layout_too_small">Dieser Bildschirm ist zu klein für das Tablet-Layout</string>
     <string name="same_as_your_accent">Wie dein Akzent</string>
     <string name="use_the_same">Denselben verwenden</string>
     <string name="start_from">Beginne mit</string>

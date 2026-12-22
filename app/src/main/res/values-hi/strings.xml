@@ -4047,6 +4047,10 @@
     <string name="at_the_bottom">नीचे</string>
     <string name="tabs_on_a_tablet">टैबलेट पर टैब</string>
     <string name="tabs_on_a_tablet_info">टैबलेट या चौड़ी विंडो पर। फ़ोन पर टैब हमेशा नीचे रहते हैं।</string>
+    <string name="layout_phone">फ़ोन</string>
+    <string name="layout_tablet">टैबलेट</string>
+    <string name="screen_layout_info">फ़ोन: टैब नीचे और पेज एक कॉलम में, चौड़ी स्क्रीन पर भी। टैबलेट: टैब किनारे पर और पेज अगल-बगल, जहाँ जगह हो।</string>
+    <string name="screen_layout_too_small">टैबलेट लेआउट के लिए यह स्क्रीन बहुत छोटी है</string>
     <string name="same_as_your_accent">आपके एक्सेंट जैसा</string>
     <string name="use_the_same">वही इस्तेमाल करें</string>
     <string name="start_from">यहां से शुरू करें</string>
