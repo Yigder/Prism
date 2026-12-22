@@ -165,7 +165,7 @@ class DiscordStatusTest {
         val live = DiscordStatus.activity(song.copy(isLive = true), 0, 0, 0)
         assertFalse("timestamps" in live)
         val nameless = DiscordStatus.activity(Song("x", "T", emptyList(), isEpisode = true), 0, 0, 0)
-        assertEquals(tr(R.string.app_name), nameless["state"]!!.jsonPrimitive.content)
+        assertEquals(tr(R.string.prism_short), nameless["state"]!!.jsonPrimitive.content)
         assertEquals(128, DiscordStatus.activity(song.copy(title = "x".repeat(300)), 0, 0, 0)["details"]!!.jsonPrimitive.content.length)
     }
 

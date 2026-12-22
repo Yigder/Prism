@@ -763,7 +763,7 @@ fun main(args: Array<String>) {
                     if (mainVisible) {
                         Window(
                             onCloseRequest = ::closeMainWindow,
-                            title = "Prism",
+                            title = desktop.ui.about.AboutStrings.APP_NAME,
                             icon = AppIcon.painter,
                             state = windowState,
                             undecorated = true,

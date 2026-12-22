@@ -111,7 +111,7 @@ class Together(private val app: Application, private val c: AppContainer) {
     private val nsd: NsdManager? by lazy { app.getSystemService(NsdManager::class.java) }
 
     /** How this phone introduces itself: the account's first name, or the phone's model. */
-    val myName: String get() = c.displayName(first = true).ifBlank { Build.MODEL ?: tr(R.string.app_name) }
+    val myName: String get() = c.displayName(first = true).ifBlank { Build.MODEL ?: tr(R.string.prism_short) }
 
     // ------------------------------------------------------------ This phone's player in a session
 

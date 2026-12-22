@@ -4,6 +4,8 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+- **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
+
 ## 1.9.1
 
 ### New

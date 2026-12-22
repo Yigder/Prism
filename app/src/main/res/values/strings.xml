@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Prism</string>
+    <string name="app_name">Prism Music</string>
+    <!-- The short name: the "Prism" color preset, backdrop, avatar and Look, and where only a fallback is needed. -->
+    <string name="prism_short" translatable="false">Prism</string>
     <string name="tile_recognize">Recognize song</string>
-    <string name="tile_play">Prism</string>
+    <string name="tile_play">Prism Music</string>
     <string name="downloads">Downloads</string>
     <string name="playback">Playback</string>
     <!-- In other apps' share sheets, for YouTube and YouTube Music links. -->

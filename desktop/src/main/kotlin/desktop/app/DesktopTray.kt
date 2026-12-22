@@ -23,7 +23,7 @@ fun ApplicationScope.DesktopTray(
 ) {
     if (!runCatching { SystemTray.isSupported() }.getOrDefault(false)) return
     val icon = AppIcon.painter
-    val header = state.current?.let { "${it.title} · ${it.artistText}" } ?: "Prism"
+    val header = state.current?.let { "${it.title} · ${it.artistText}" } ?: desktop.ui.about.AboutStrings.APP_NAME
     val hasTrack = state.current != null
     val likeLabel = when {
         liked -> com.prism.music.tr(com.prism.music.R.string.unlike)

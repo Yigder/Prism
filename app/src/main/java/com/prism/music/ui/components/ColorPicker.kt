@@ -174,7 +174,7 @@ fun ColorPickerSheet(
 
             Eyedropper { set(it) }
 
-            Swatches(tr(R.string.app_name), AccentSwatches.map { it.toArgb() }, color) { set(it) }
+            Swatches(tr(R.string.prism_short), AccentSwatches.map { it.toArgb() }, color) { set(it) }
             if (saved.isNotEmpty()) Swatches(tr(R.string.saved_2), saved, color) { set(it) }
             if (recent.isNotEmpty()) Swatches(tr(R.string.recent), recent, color) { set(it) }
 

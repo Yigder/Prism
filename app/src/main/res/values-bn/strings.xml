@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
-    <string name="app_name">Prism</string>
+    <string name="app_name">Prism Music</string>
     <string name="tile_recognize">গান শনাক্ত করুন</string>
-    <string name="tile_play">Prism</string>
+    <string name="tile_play">Prism Music</string>
     <string name="downloads">ডাউনলোড</string>
     <string name="playback">প্লেব্যাক</string>
     <string name="open_in_prism">Prism-এ চালান</string>

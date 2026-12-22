@@ -111,7 +111,7 @@ enum class Backdrop(
         listOf(0xFF0B0910, 0xFFFF4D5E, 0xFF3DDC97, 0xFF7C5CFF), listOf(0xFFF8F5F9, 0xFFFF9AA6, 0xFF8FE5C0, 0xFFBBA9FF)),
     AURORA(tr(R.string.aurora), BackdropKind.FIELDS, BackdropGroup.COLOR,
         listOf(0xFF07122A, 0xFF2EE59D, 0xFF7C5CFF, 0xFF00C2FF), listOf(0xFFEEF6F5, 0xFF7FE6BE, 0xFFB3A3FF, 0xFF8ADDFF)),
-    PRISM(tr(R.string.app_name), BackdropKind.FIELDS, BackdropGroup.COLOR,
+    PRISM(tr(R.string.prism_short), BackdropKind.FIELDS, BackdropGroup.COLOR,
         listOf(0xFF0E0E12, 0xFFFF7A9C, 0xFFFFD36B, 0xFF6BE3FF), listOf(0xFFFBF8F4, 0xFFFFA9BE, 0xFFFFDE94, 0xFF9AE8FF)),
     SUNSET(tr(R.string.sunset), BackdropKind.FIELDS, BackdropGroup.COLOR,
         listOf(0xFF2A0E1A, 0xFFFF6B3D, 0xFFFF3B7F, 0xFFFFC145), listOf(0xFFFFF4EE, 0xFFFFA57D, 0xFFFF8FB3, 0xFFFFD685)),
