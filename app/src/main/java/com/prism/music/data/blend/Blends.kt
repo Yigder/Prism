@@ -112,7 +112,14 @@ class Blends(private val c: AppContainer) {
 
     /** Both phones made this Blend from the same two codes ([BlendExchange]): nothing to send back. */
     fun onBothPhones(who: String) = prefs.getBoolean("both:$who", false)
-    fun markOnBothPhones(who: String) = prefs.edit().putBoolean("both:$who", true).apply()
+    fun markOnBothPhones(who: String) {
+        prefs.edit().putBoolean("both:$who", true).apply()
+        _bothStamp.value++
+    }
+
+    private val _bothStamp = MutableStateFlow(0)
+    /** Moves on when a Blend gets to both phones: the send-back can finish after its page is already open (screens1-B16). */
+    val bothStamp: StateFlow<Int> = _bothStamp.asStateFlow()
 
     suspend fun remove(who: String) {
         c.db.blends().delete(who)

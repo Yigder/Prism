@@ -450,8 +450,9 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                     tr(R.string.shared_genres, blend.sharedGenres.take(4).joinToString(", ") { com.prism.music.data.meta.Genres.shown(it) }), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val bothStamp by c.blends.bothStamp.collectAsState()
                 Text(
-                    if (c.blends.onBothPhones(who)) tr(R.string.on_both_phones_you_and_have, friend.name)
+                    if (remember(who, bothStamp) { c.blends.onBothPhones(who) }) tr(R.string.on_both_phones_you_and_have, friend.name)
                     else tr(R.string.send_your_code_back_so_s, friend.name), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
                 )
