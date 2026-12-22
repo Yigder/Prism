@@ -20,12 +20,17 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+/** What [LibraryData] is read in, each by a request of its own. */
+enum class LibraryPart { PLAYLISTS, ALBUMS, ARTISTS, LIKES }
+
 @Immutable
 data class LibraryData(
     val playlists: List<PlaylistItem> = emptyList(),
     val albums: List<AlbumItem> = emptyList(),
     val artists: List<ArtistItem> = emptyList(),
     val likedSongs: List<Song> = emptyList(),
+    /** The parts that couldn't be read just now: empty here, which doesn't mean the account has none. */
+    val failed: Set<LibraryPart> = emptySet(),
 ) {
     val isEmpty: Boolean
         get() = playlists.isEmpty() && albums.isEmpty() && artists.isEmpty() && likedSongs.isEmpty()
@@ -265,6 +270,12 @@ class YouTubeMusicSource(
             albums = albumsRes.getOrDefault(emptyList()),
             artists = artistsRes.getOrDefault(emptyList()),
             likedSongs = likedRes.getOrDefault(emptyList()),
+            failed = setOfNotNull(
+                LibraryPart.PLAYLISTS.takeIf { playlistsRes.isFailure },
+                LibraryPart.ALBUMS.takeIf { albumsRes.isFailure },
+                LibraryPart.ARTISTS.takeIf { artistsRes.isFailure },
+                LibraryPart.LIKES.takeIf { likedRes.isFailure },
+            ),
         )
     }
 }

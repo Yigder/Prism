@@ -179,7 +179,8 @@ class Offline(
         val cache = songCache ?: return
         scope.launch(Dispatchers.IO) {
             player.state.map { st ->
-                st.current to (if (st.shuffle || st.index < 0) emptyList() else st.queue.drop(st.index + 1).take(UP_NEXT))
+                val from = minOf(st.index + 1, st.queue.size)
+                st.current to (if (st.shuffle || st.index < 0) emptyList() else st.queue.subList(from, minOf(from + UP_NEXT, st.queue.size)).toList())
             }.distinctUntilChanged().collect { (current, next) -> runCatching { cache.follow(current, next) } }
         }
     }

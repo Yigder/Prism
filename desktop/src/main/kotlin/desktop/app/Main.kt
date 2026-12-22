@@ -32,6 +32,7 @@ import com.prism.music.data.prefs.SettingsRepository
 import com.prism.music.data.prefs.ThemeMode
 import desktop.data.YouTubeLibraryActions
 import desktop.signin.followLikes
+import desktop.signin.onAccountLeft
 import desktop.data.YouTubeLibraryRemote
 import desktop.data.YouTubeMusicSource
 import kotlinx.coroutines.launch
@@ -339,6 +340,8 @@ fun main(args: Array<String>) {
                 ).also { o ->
                     o.likedSongs = { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
                     likeDownloads.set(o.downloads)
+                    // The library and pages kept for offline are the account's: they go with it, as on the phone.
+                    signIn.onAccountLeft { appScope.launch(kotlinx.coroutines.Dispatchers.IO) { o.pages.clear() } }
                 }
             }
             DisposableEffect(offline) { openFilesTarget = offline; onDispose { openFilesTarget = null; offline.close() } }
