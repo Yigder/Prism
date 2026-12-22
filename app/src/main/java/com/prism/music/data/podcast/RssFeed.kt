@@ -1,5 +1,7 @@
 package com.prism.music.data.podcast
 
+import com.prism.music.data.Chapter
+import com.prism.music.data.Chapters
 import okhttp3.HttpUrl
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
@@ -35,6 +37,10 @@ data class ParsedItem(
     val publishedAt: Long?,
     val durationSec: Int,
     val image: String?,
+    /** #168: the chapters the feed itself lists (Podlove's), else what the episode's description does. */
+    val chapters: List<Chapter> = emptyList(),
+    /** #168: the feed's chapters file (Podcasting 2.0), read when the episode plays. */
+    val chaptersUrl: String? = null,
 )
 
 /**
@@ -62,6 +68,9 @@ object RssFeed {
     const val MAX_AUTHOR = 200
     const val MAX_SHOW_DESCRIPTION = 4_000
     const val MAX_EPISODE_DESCRIPTION = 3_000
+    /** #168: chapters kept for one show, over all its episodes; and how far into show notes a list is looked for. */
+    private const val MAX_FEED_CHAPTERS = 20_000
+    private const val MAX_NOTES = 20_000
 
     /** kxml's own: a bare "&" or an unknown entity is text, not the end of the feed. */
     private const val RELAXED = "http://xmlpull.org/v1/doc/features.html#relaxed"
@@ -93,6 +102,9 @@ object RssFeed {
         /** Link and declared type, in the feed's order: enclosures first, media:content after. */
         val enclosures = ArrayList<Pair<String, String?>>(1)
         val media = ArrayList<Pair<String, String?>>(1)
+        /** #168: Podlove's chapters, and the Podcasting 2.0 file's link. */
+        val chapters = ArrayList<Chapter>(0)
+        var chaptersLink: String? = null
     }
 
     /**
@@ -113,6 +125,7 @@ object RssFeed {
         var seen = 0
         var partial = false
         var reading = true
+        var chaptersKept = 0
         fun add(s: String?) { if (s != null && text.length < MAX_TEXT) text.append(s, 0, minOf(s.length, MAX_TEXT - text.length)) }
         try {
             val p = XmlPullParserFactory.newInstance().newPullParser()
@@ -145,6 +158,7 @@ object RssFeed {
                             item = ItemParts()
                             itemDepth = path.size
                         } else if (item != null && path.size == itemDepth + 1) attributesOfItem(p, name, item)
+                        else if (item != null && name == "psc:chapter" && path.getOrNull(path.size - 2) == "psc:chapters") chapterOf(p, item)
                         else if (item == null && path.size in 2..3) attributesOfShow(p, name, show)
                     }
                     // A named entity XML doesn't know (&nbsp; outside CDATA) stays in the text for [plain] to read.
@@ -161,7 +175,11 @@ object RssFeed {
                         val open = item
                         if (open != null && depth == itemDepth) {
                             seen++
-                            build(open, base, dates)?.let { items += it }
+                            build(open, base, dates)?.let {
+                                val kept = if (chaptersKept + it.chapters.size <= MAX_FEED_CHAPTERS) it else it.copy(chapters = emptyList())
+                                chaptersKept += kept.chapters.size
+                                items += kept
+                            }
                             item = null
                             if (seen >= MAX_ITEMS) { partial = true; reading = false }
                         } else if (open != null) {
@@ -206,6 +224,7 @@ object RssFeed {
             "enclosure" -> attr(p, "url")?.let { item.enclosures += it to attr(p, "type") }
             "media:content" -> attr(p, "url")?.let { item.media += it to (attr(p, "type") ?: attr(p, "medium")?.let { m -> "$m/" }) }
             "itunes:image" -> attr(p, "href")?.let { item.image = item.image ?: it }
+            "podcast:chapters" -> attr(p, "url")?.let { item.chaptersLink = item.chaptersLink ?: it }
             "media:thumbnail" -> attr(p, "url")?.let { item.image = item.image ?: it }
             "link", "atom:link" -> {
                 val href = attr(p, "href") ?: return
@@ -215,6 +234,21 @@ object RssFeed {
                 }
             }
         }
+    }
+
+    private fun chapterOf(p: XmlPullParser, item: ItemParts) {
+        if (item.chapters.size >= Chapters.MAX) return
+        val start = Chapters.time(attr(p, "start")) ?: return
+        val title = attr(p, "title")?.let(Chapters::name) ?: return
+        item.chapters += Chapter(start, title)
+    }
+
+    /** Podlove's chapters, else the list in the show notes, read before they're cut to the length that's shown. */
+    private fun chaptersOf(item: ItemParts, lengthSec: Int): List<Chapter> {
+        Chapters.tidy(item.chapters, lengthSec.toLong()).takeIf { it.isNotEmpty() }?.let { return it }
+        return listOfNotNull(item.description, item.content, item.summary).filter { "0:00" in it }.firstNotNullOfOrNull { notes ->
+            Chapters.parse(plain(notes, MAX_NOTES), lengthSec.toLong()).takeIf { it.isNotEmpty() }
+        }.orEmpty()
     }
 
     private fun textOfShow(name: String, parent: String?, grand: String?, value: String, show: ShowParts) {
@@ -268,6 +302,8 @@ object RssFeed {
             publishedAt = dates.read(item.date),
             durationSec = durationOf(item.duration),
             image = RssGuard.link(item.image, base),
+            chapters = chaptersOf(item, durationOf(item.duration)),
+            chaptersUrl = RssGuard.link(item.chaptersLink, base),
         )
     }
 

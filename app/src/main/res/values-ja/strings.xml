@@ -257,6 +257,8 @@
     <string name="single">シングル</string>
     <string name="podcast">ポッドキャスト</string>
     <string name="song_credits">曲のクレジット</string>
+    <string name="chapters">チャプター</string>
+    <string name="chapter_named">チャプター: %s</string>
     <string name="couldn_t_load_the_credits_check">クレジットを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="music_videos_don_t_come_with">ミュージック ビデオにはクレジットがありません。通常は曲のバージョンにあります。</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music にはこの曲のクレジットがありません。</string>

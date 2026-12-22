@@ -257,6 +257,8 @@
     <string name="single">Sencillo</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Créditos de la canción</string>
+    <string name="chapters">Capítulos</string>
+    <string name="chapter_named">Capítulo: %s</string>
     <string name="couldn_t_load_the_credits_check">No se pudieron cargar los créditos. Revisa tu conexión y vuelve a intentarlo.</string>
     <string name="music_videos_don_t_come_with">Los videos musicales no traen créditos. La versión de la canción suele tenerlos.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music no tiene créditos para esta.</string>

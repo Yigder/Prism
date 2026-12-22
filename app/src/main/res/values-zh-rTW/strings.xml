@@ -257,6 +257,8 @@
     <string name="single">單曲</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">歌曲製作人員</string>
+    <string name="chapters">章節</string>
+    <string name="chapter_named">章節：%s</string>
     <string name="couldn_t_load_the_credits_check">無法載入製作人員資訊。請檢查網路連線後再試一次。</string>
     <string name="music_videos_don_t_come_with">音樂影片沒有製作人員資訊。歌曲本身的版本通常會有。</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music 沒有這首的製作人員資訊。</string>

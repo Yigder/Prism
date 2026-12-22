@@ -176,11 +176,20 @@ fun PlayerOptionsSheet(
         active = sleeping, onClick = onSleepTimer,
     )
 
+    // #168: the same list the seek bar's line opens, reachable in every layout.
+    val chapters = com.prism.music.ui.player.rememberChapters(song, c.player.shownDuration)
+    var chapterList by remember { mutableStateOf(false) }
+    if (chapterList && chapters.isNotEmpty()) {
+        ChaptersSheet(chapters, com.prism.music.data.Chapters.indexAt(chapters, c.player.shownPosition), onSeek = { c.player.seekTo(it) }) { chapterList = false; onDismiss() }
+        return
+    }
+    val chaptersItem = if (chapters.isEmpty()) null else ActionItem(PrismIcons.Queue, tr(R.string.chapters), keepOpen = true) { chapterList = true }
     val speed by c.player.episodeSpeed.collectAsState()
     val statsItem = ActionItem(PrismIcons.Stats, tr(R.string.stats_for_nerds), active = statsShown, onClick = onToggleStats)
     if (song.isEpisode) {
         val speeds = EPISODE_SPEEDS
         val episode = listOfNotNull(
+            chaptersItem,
             ActionItem(
                 PrismIcons.Speed, tr(R.string.playback_speed_2), value = "${speed.toString().removeSuffix(".0")}×", active = speed != 1f, keepOpen = true,
             ) { c.player.setEpisodeSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.size]) },
@@ -404,6 +413,8 @@ fun PlayerOptionsSheet(
         }
         QuickActions(layout.tiles.mapNotNull { a -> items[a]?.firstOrNull()?.tile(a) }) { runAction(it, close) }
         val extraTranslateOff = if (MenuAction.TRANSLATE in layout.tiles) items[MenuAction.TRANSLATE]?.drop(1).orEmpty() else emptyList()
+        // #168: only a long video with chapters has this row; it isn't one of Edit this menu's.
+        chaptersItem?.let { ActionGroup(null, listOf(it)) { item -> runAction(item, close) } }
         layout.groups.forEach { (group, actions) ->
             val groupItems = actions.flatMap { items[it].orEmpty() } + if (group == MenuGroup.LYRICS) extraTranslateOff else emptyList()
             ActionGroup(group.label, groupItems) { runAction(it, close) }

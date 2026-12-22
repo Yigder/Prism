@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Συντελεστές τραγουδιού</string>
+    <string name="chapters">Κεφάλαια</string>
+    <string name="chapter_named">Κεφάλαιο: %s</string>
     <string name="couldn_t_load_the_credits_check">Δεν ήταν δυνατή η φόρτωση των συντελεστών. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
     <string name="music_videos_don_t_come_with">Τα μουσικά βίντεο δεν έχουν συντελεστές. Η εκδοχή τραγουδιού συνήθως έχει.</string>
     <string name="youtube_music_has_no_credits_for">Το YouTube Music δεν έχει συντελεστές για αυτό.</string>

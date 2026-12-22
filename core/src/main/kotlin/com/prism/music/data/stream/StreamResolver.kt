@@ -6,6 +6,7 @@ import com.prism.music.core.CoreText
 import com.prism.music.core.DataKind
 import com.prism.music.core.KeyValueStore
 import com.prism.music.core.countedAs
+import com.prism.music.data.Descriptions
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.describePlayerAnswer
@@ -1395,6 +1396,8 @@ class StreamResolver(
         val expire = info.audioStreams.firstOrNull()?.content?.let { queryParameter(it, "expire")?.toLongOrNull() }
             ?.let { it * 1000 - 10 * 60_000 } ?: (System.currentTimeMillis() + 60 * 60_000)
         val live = info.streamType == StreamType.LIVE_STREAM || info.streamType == StreamType.AUDIO_LIVE_STREAM
+        // #168: NewPipe's answer has it too, as HTML.
+        runCatching { info.description?.content?.let { Descriptions.put(videoId, plainLines(it)) } }
         return Formats(
             audio, info.videoOnlyStreams.filter(progressive).map(::video), info.videoStreams.filter(progressive).map(::video), info.duration, expire,
             live = live, hlsUrl = info.hlsUrl?.takeIf { it.isNotBlank() }, via = "NewPipe",
@@ -1584,6 +1587,12 @@ class StreamResolver(
         /** YouTube Music Premium's 256 kbps audio: AAC (141) and Opus (774). */
         val PREMIUM_ITAGS = setOf(141, 774)
         private const val SEEN_FOR = "seen_for"
+        private val LINE_BREAK = Regex("<br[ \t]*/?>", RegexOption.IGNORE_CASE)
+        private val TAG = Regex("<[^<>]{0,2000}>")
+
+        /** A description's HTML as its lines, enough to read time stamps from (never shown as it is). */
+        internal fun plainLines(html: String): String = html.take(com.prism.music.data.Chapters.MAX_TEXT)
+            .replace(LINE_BREAK, "\n").replace(TAG, "").replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", "\"")
 
         /** Why Premium's formats won't be asked for now, for the diagnostics; null: they will. */
         fun premiumSkip(on: Boolean, signedIn: Boolean, dataSaver: Boolean, metered: Boolean, pausedMinutes: Int): String? = when {
@@ -1647,6 +1656,8 @@ class StreamResolver(
         val adaptive = data.arr("adaptiveFormats")?.mapNotNull { (it as? JsonObject)?.let(::fmt) }.orEmpty()
         val muxed = data.arr("formats")?.mapNotNull { (it as? JsonObject)?.let(::fmt) }.orEmpty()
         val expiresIn = data.str("expiresInSeconds")?.toLongOrNull() ?: 3600
+        // #168: the same answer carries the description, where a long video's chapters are.
+        res.str("videoDetails", "videoId")?.let { id -> res.str("videoDetails", "shortDescription")?.let { Descriptions.put(id, it) } }
         return Formats(
             audio = adaptive.filter { it.mime.startsWith("audio/") },
             videoOnly = adaptive.filter { it.mime.startsWith("video/") },

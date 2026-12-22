@@ -257,6 +257,8 @@
     <string name="single">Kislemez</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">A dal közreműködői</string>
+    <string name="chapters">Fejezetek</string>
+    <string name="chapter_named">Fejezet: %s</string>
     <string name="couldn_t_load_the_credits_check">Nem sikerült betölteni a közreműködőket. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="music_videos_don_t_come_with">A zenei videókhoz nem tartoznak közreműködői adatok. A dal saját változatánál általában megvannak.</string>
     <string name="youtube_music_has_no_credits_for">A YouTube Musicnak nincsenek közreműködői adatai ehhez.</string>

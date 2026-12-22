@@ -257,6 +257,8 @@
     <string name="single">Singiel</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Twórcy utworu</string>
+    <string name="chapters">Rozdziały</string>
+    <string name="chapter_named">Rozdział: %s</string>
     <string name="couldn_t_load_the_credits_check">Nie udało się wczytać twórców. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="music_videos_don_t_come_with">Teledyski nie mają informacji o twórcach. Zwykle ma je wersja utworu.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music nie ma informacji o twórcach tego utworu.</string>

@@ -257,6 +257,8 @@
     <string name="single">সিঙ্গেল</string>
     <string name="podcast">পডকাস্ট</string>
     <string name="song_credits">গানের ক্রেডিট</string>
+    <string name="chapters">অধ্যায়</string>
+    <string name="chapter_named">অধ্যায়: %s</string>
     <string name="couldn_t_load_the_credits_check">ক্রেডিট লোড করা যায়নি। আপনার কানেকশন দেখে আবার চেষ্টা করুন।</string>
     <string name="music_videos_don_t_come_with">মিউজিক ভিডিওর সাথে ক্রেডিট থাকে না। গানের নিজের সংস্করণে সাধারণত থাকে।</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music-এ এটির কোনো ক্রেডিট নেই।</string>

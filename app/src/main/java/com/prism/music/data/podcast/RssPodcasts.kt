@@ -1,5 +1,8 @@
 package com.prism.music.data.podcast
 
+import com.prism.music.data.Chapter
+import com.prism.music.data.Chapters
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import com.prism.music.R
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
@@ -36,6 +39,9 @@ data class RssEpisode(
     val publishedAt: Long? = null,
     val durationSec: Int = 0,
     val image: String? = null,
+    /** #168: chapters written in the feed or its show notes, and the feed's chapters file. */
+    val chapters: List<Chapter> = emptyList(),
+    val chaptersUrl: String? = null,
 )
 
 /** A show added by its feed: what the feed said last, and the marks that tell whether it has changed since. */
@@ -53,6 +59,8 @@ data class RssShow(
     val refreshedAt: Long = 0,
     val etag: String? = null,
     val lastModified: String? = null,
+    /** [RssPodcasts.READS] when the episodes were last read from the feed's text. */
+    val reads: Int = 0,
 )
 
 /** The episode as the player and the lists know it: an episode ([Song.isEpisode]) with an id of the feed's ([Song.isRss]). */
@@ -91,6 +99,9 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
 
     private val goneVideos = ConcurrentHashMap<String, String>()
 
+    /** #168: chapters files read this run, by their link. */
+    private val chapterFiles = ConcurrentHashMap<String, List<Chapter>>()
+
     fun show(id: String): RssShow? = _shows.value.firstOrNull { it.id == id }
 
     /** Where episode [id]'s audio is: only ever a link from a feed the listener added. Null for anything else. */
@@ -100,6 +111,27 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
     /** Where episode [id]'s video file is, when its feed publishes one. */
     fun videoUrl(id: String): String? =
         show(id.substringBeforeLast(':'))?.episodes?.firstOrNull { it.id == id }?.videoUrl ?: goneVideos[id]
+
+    /**
+     * #168: episode [id]'s chapters, for while it plays: its chapters file, asked through the feeds' own guarded client
+     * (at most [MAX_CHAPTERS_BYTES]), else what the feed or its show notes list.
+     */
+    suspend fun chapters(id: String): List<Chapter> = withContext(Dispatchers.IO) {
+        val episode = show(id.substringBeforeLast(':'))?.episodes?.firstOrNull { it.id == id } ?: return@withContext emptyList()
+        val link = episode.chaptersUrl ?: return@withContext episode.chapters
+        val file = chapterFiles[link] ?: chaptersFile(link, episode.durationSec)?.also { chapterFiles[link] = it }
+        file?.takeIf { it.isNotEmpty() } ?: episode.chapters
+    }
+
+    /** Null when the file couldn't be asked for: it's tried again the next time the episode plays. */
+    private fun chaptersFile(link: String, lengthSec: Int): List<Chapter>? = runCatching {
+        val url = link.toHttpUrlOrNull() ?: return emptyList()
+        client.newCall(RssGuard.feedRequest(url)).execute().use { r ->
+            if (!r.isSuccessful) return@use null
+            val source = r.body.source()
+            if (source.request(MAX_CHAPTERS_BYTES + 1)) emptyList() else Chapters.fromJson(source.readUtf8(), lengthSec.toLong())
+        }
+    }.getOrNull()
 
     /** Reads the feed the listener pasted and keeps the show (one already here is brought up to date). Throws [RssException]. */
     suspend fun add(address: String): RssShow = withContext(Dispatchers.IO) {
@@ -114,7 +146,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
         val show = RssShow(
             id = id, feedUrl = url.toString(), title = feed.parsed.title ?: url.host,
             author = feed.parsed.author, description = feed.parsed.description, image = feed.parsed.image,
-            episodes = episodes(id, feed.parsed), addedAt = now, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified,
+            episodes = episodes(id, feed.parsed), addedAt = now, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified, reads = READS,
         )
         change { list -> listOf(show) + list.filterNot { it.id == id } }
         show
@@ -130,7 +162,9 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
 
     private fun refreshShow(show: RssShow, keep: (String) -> Boolean, conditional: Boolean): RssShow? {
         val url = RssGuard.feedAddress(show.feedUrl)
-        val feed = fetch(url, show.etag.takeIf { conditional }, show.lastModified.takeIf { conditional }, askedInsecure = false)
+        // A show last read before Prism kept something (chapters) is read again whole, not asked whether it changed.
+        val marks = conditional && show.reads == READS
+        val feed = fetch(url, show.etag.takeIf { marks }, show.lastModified.takeIf { marks }, askedInsecure = false)
         val now = System.currentTimeMillis()
         // Not changed since last time.
         val fresh = if (feed == null) show.copy(refreshedAt = now) else {
@@ -139,7 +173,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
             val kept = show.episodes.filter { it.id !in known && keep(it.id) }
             show.copy(
                 title = feed.parsed.title ?: show.title, author = feed.parsed.author, description = feed.parsed.description, image = feed.parsed.image ?: show.image,
-                episodes = (latest + kept).sortedByDescending { it.publishedAt ?: 0L }, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified,
+                episodes = (latest + kept).sortedByDescending { it.publishedAt ?: 0L }, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified, reads = READS,
             )
         }
         change { list -> list.map { if (it.id == show.id) fresh else it } }
@@ -180,7 +214,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
     }
 
     private fun episodes(showId: String, feed: ParsedFeed): List<RssEpisode> = feed.items
-        .map { i -> RssEpisode(episodeId(showId, i.key), i.title.orEmpty(), i.audioUrl, i.videoUrl, i.description, i.publishedAt, i.durationSec, i.image) }
+        .map { i -> RssEpisode(episodeId(showId, i.key), i.title.orEmpty(), i.audioUrl, i.videoUrl, i.description, i.publishedAt, i.durationSec, i.image, i.chapters, i.chaptersUrl) }
         .distinctBy { it.id }
         // Newest first whatever order the feed lists them in; undated ones keep their order, after those.
         .sortedByDescending { it.publishedAt ?: 0L }
@@ -211,6 +245,8 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
         const val FILE = "rss-shows.json"
         const val MAX_SHOWS = 200
         const val MAX_EPISODES = 500
+        const val MAX_CHAPTERS_BYTES = 512L * 1024
+        private const val READS = 1
 
         private fun hash(s: String, chars: Int) =
             MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }.take(chars)

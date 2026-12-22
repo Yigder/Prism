@@ -257,6 +257,8 @@
     <string name="single">单曲</string>
     <string name="podcast">播客</string>
     <string name="song_credits">歌曲制作人员</string>
+    <string name="chapters">章节</string>
+    <string name="chapter_named">章节：%s</string>
     <string name="couldn_t_load_the_credits_check">无法加载制作人员信息。请检查网络连接后重试。</string>
     <string name="music_videos_don_t_come_with">音乐视频不附带制作人员信息。歌曲本身的版本通常会有。</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music 没有这首的制作人员信息。</string>

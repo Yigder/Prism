@@ -257,6 +257,8 @@
     <string name="single">تک‌آهنگ</string>
     <string name="podcast">پادکست</string>
     <string name="song_credits">عوامل آهنگ</string>
+    <string name="chapters">فصل‌ها</string>
+    <string name="chapter_named">فصل: %s</string>
     <string name="couldn_t_load_the_credits_check">بارگیری عوامل ممکن نشد. اتصالتان را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="music_videos_don_t_come_with">موزیک‌ویدیوها عوامل ندارند. معمولاً نسخه خود آهنگ آن‌ها را دارد.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music برای این مورد عواملی ندارد.</string>

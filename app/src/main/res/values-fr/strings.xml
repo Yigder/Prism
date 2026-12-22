@@ -257,6 +257,8 @@
     <string name="single">Single</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Crédits du titre</string>
+    <string name="chapters">Chapitres</string>
+    <string name="chapter_named">Chapitre : %s</string>
     <string name="couldn_t_load_the_credits_check">Impossible de charger les crédits. Vérifiez votre connexion et réessayez.</string>
     <string name="music_videos_don_t_come_with">Les clips n’ont pas de crédits. La version audio du titre en a généralement.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music n’a pas de crédits pour celui-ci.</string>

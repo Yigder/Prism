@@ -257,6 +257,8 @@
     <string name="single">Đĩa đơn</string>
     <string name="podcast">Podcast</string>
     <string name="song_credits">Thông tin ghi công</string>
+    <string name="chapters">Chương</string>
+    <string name="chapter_named">Chương: %s</string>
     <string name="couldn_t_load_the_credits_check">Không tải được thông tin ghi công. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="music_videos_don_t_come_with">Video nhạc không có thông tin ghi công. Bản bài hát gốc thường có.</string>
     <string name="youtube_music_has_no_credits_for">YouTube Music không có thông tin ghi công cho bài này.</string>

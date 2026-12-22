@@ -456,6 +456,14 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     val blendMark = blend?.takeIf { settings.view.crossfadeMark && it.songId == current?.id && blendShape?.fadesOut != true }
         ?.let { (it.startMs.toFloat() / duration).takeIf { f -> f in 0.01f..0.99f } }
     val times = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
+    // #168: an episode's or a long video's chapters; the one at the playhead (or under the finger) takes the middle.
+    val chapters = rememberChapters(current, durationMs)
+    val chapter = if (chapters.isEmpty()) -1 else com.prism.music.data.Chapters.indexAt(chapters, (shown * duration).toLong())
+    var chapterList by remember(current?.id) { mutableStateOf(false) }
+    val openChapters = remember(current?.id) { { chapterList = true } }
+    if (chapterList && chapters.isNotEmpty()) {
+        ChaptersSheet(chapters, chapter, onSeek = { to -> if (away != null) away.seekTo(to) else pc.seekTo(to) }) { chapterList = false }
+    }
     val fill = scrubberFill(settings.scrubberColor, current?.let { com.prism.music.data.PlaylistCovers.artOf(it) })
     // Waveform: the song's outline from its scan, or a calm placeholder while it's being scanned (#635).
     val waveStamp by c.waves.stamp.collectAsState()
@@ -542,7 +550,9 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
             val timeRoom = if (!elapsed && !left) 0.dp else remember(measurer, density, times, duration) {
                 with(density) { measurer.measure("−" + formatTime(duration), times, maxLines = 1).size.width.toDp() } + 4.dp
             }
-            Box(Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = timeRoom), content = centerLabel)
+            Box(Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = timeRoom)) {
+                if (chapter >= 0) ChapterLine(chapters[chapter].title, openChapters, Modifier.align(Alignment.Center)) else centerLabel()
+            }
         }
     }
 }
