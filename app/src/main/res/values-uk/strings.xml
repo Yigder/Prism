@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Показати текст</string>
     <string name="back_10_seconds">Назад на 10 секунд</string>
     <string name="ahead_30_seconds">Вперед на 30 секунд</string>
-    <string name="radio_3">Радіо «%1$s»</string>
     <string name="prism_doesn_t_know_a_best">Prism ще не знає найкращого моменту для «%1$s», тож грає з початку</string>
     <string name="videos_play_on_this_phone_while">Відео грають на цьому телефоні. Під час трансляції колонка чи телевізор отримує пісню</string>
     <string name="couldn_t_get_this_song_ready">Не вдалося підготувати цю пісню</string>

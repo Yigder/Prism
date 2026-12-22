@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">লিরিক্স দেখান</string>
     <string name="back_10_seconds">১০ সেকেন্ড পেছনে</string>
     <string name="ahead_30_seconds">৩০ সেকেন্ড সামনে</string>
-    <string name="radio_3">%1$s রেডিও</string>
     <string name="prism_doesn_t_know_a_best">Prism এখনও \"%1$s\"-এর সেরা অংশ জানে না, তাই শুরু থেকে চালাচ্ছে</string>
     <string name="videos_play_on_this_phone_while">ভিডিও এই ফোনে চলে। কাস্ট করার সময় স্পিকার বা টিভি গানটি পায়</string>
     <string name="couldn_t_get_this_song_ready">এই গানটি তৈরি করা যায়নি</string>

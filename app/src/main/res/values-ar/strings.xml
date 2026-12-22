@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">إظهار الكلمات</string>
     <string name="back_10_seconds">رجوع 10 ثوانٍ</string>
     <string name="ahead_30_seconds">تقديم 30 ثانية</string>
-    <string name="radio_3">راديو %1$s</string>
     <string name="prism_doesn_t_know_a_best">لا يعرف Prism أفضل جزء في «%1$s» بعد، لذا تُشغَّل من البداية</string>
     <string name="videos_play_on_this_phone_while">تُشغَّل الفيديوهات على هذا الهاتف. أثناء البث، يحصل مكبر الصوت أو التلفزيون على الأغنية</string>
     <string name="couldn_t_get_this_song_ready">تعذّر تجهيز هذه الأغنية</string>

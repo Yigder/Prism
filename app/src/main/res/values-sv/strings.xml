@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Visa låttext</string>
     <string name="back_10_seconds">Bakåt 10 sekunder</string>
     <string name="ahead_30_seconds">Framåt 30 sekunder</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Prism känner inte till någon bästa del för \"%1$s\" än, så den spelas från början</string>
     <string name="videos_play_on_this_phone_while">Videor spelas på den här telefonen. Vid castning får högtalaren eller tv:n låten</string>
     <string name="couldn_t_get_this_song_ready">Det gick inte att förbereda den här låten</string>

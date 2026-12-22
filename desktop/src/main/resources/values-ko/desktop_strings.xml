@@ -390,9 +390,6 @@
     <string name="d_guide_links_title">링크와 파일</string>
     <string name="d_guide_links_body">YouTube Music, YouTube, prism:// 링크를 Prism에 붙여넣거나 끌어다 놓으면 바로 열려요.</string>
     <string name="d_whats_new_intro">Prism Desktop %1$s의 새로운 기능이에요.</string>
-    <string name="d_whats_new_ambient">앰비언트 데스크 화면: 큰 커버, 시계, 실시간 가사를 플레이어 메뉴나 Ctrl+Shift+A로 열어요.</string>
-    <string name="d_whats_new_links">YouTube Music과 prism:// 링크를 검색에 붙여넣거나 창에 끌어다 놓아서 열어요.</string>
-    <string name="d_whats_new_blend">Blend: 내 취향을 QR 코드로 만들어 친구 휴대전화로 공유하거나, 친구의 코드를 보관함 → Blend에 붙여넣으세요.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">다운로드 %1$s MB, 이 컴퓨터에서 %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">따라 부르기는 이 컴퓨터에서 각 곡의 보컬을 음악에서 분리해요. 서버는 쓰지 않아요. 한 번만 다운로드하면 돼요: %1$s.</string>

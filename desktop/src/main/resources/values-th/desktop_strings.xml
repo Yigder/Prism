@@ -390,9 +390,6 @@
     <string name="d_guide_links_title">ลิงก์และไฟล์</string>
     <string name="d_guide_links_body">วางหรือลากลิงก์ YouTube Music, YouTube หรือ prism:// มาที่ Prism เพื่อเปิดทันที</string>
     <string name="d_whats_new_intro">สิ่งใหม่ใน Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">หน้าจอบรรยากาศ: ปกใหญ่ นาฬิกา และเนื้อเพลงสด เปิดได้จากเมนูเครื่องเล่นหรือกด Ctrl+Shift+A</string>
-    <string name="d_whats_new_links">เปิดลิงก์ YouTube Music และ prism:// ได้ด้วยการวางลงในช่องค้นหาหรือลากมาวางบนหน้าต่าง</string>
-    <string name="d_whats_new_blend">Blend: แชร์รสนิยมของคุณเป็นรหัส QR ให้โทรศัพท์ของเพื่อน หรือวางรหัสของเพื่อนที่คลังเพลง → Blend</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">ดาวน์โหลด %1$s MB ใช้พื้นที่ %2$s MB ในคอมพิวเตอร์เครื่องนี้</string>
     <string name="d_sing_separates_each_song_s_voice">ร้องตามแยกเสียงร้องของแต่ละเพลงออกจากดนตรีในคอมพิวเตอร์เครื่องนี้ โดยไม่ใช้เซิร์ฟเวอร์ ต้องดาวน์โหลดครั้งเดียว: %1$s</string>

@@ -390,9 +390,6 @@
     <string name="d_guide_links_title">連結和檔案</string>
     <string name="d_guide_links_body">把任何 YouTube Music、YouTube 或 prism:// 連結貼上或拖曳到 Prism，立即開啟。</string>
     <string name="d_whats_new_intro">Prism Desktop %1$s. 的新功能。</string>
-    <string name="d_whats_new_ambient">氛圍螢幕：大封面、時鐘和即時歌詞，可從播放器選單或按 Ctrl+Shift+A 開啟。</string>
-    <string name="d_whats_new_links">把 YouTube Music 和 prism:// 連結貼到搜尋欄，或拖曳到視窗上即可開啟。</string>
-    <string name="d_whats_new_blend">Blend：把你的口味做成 QR 碼分享到朋友的手機，或在音樂庫 → Blend 中貼上對方的代碼。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">下載 %1$s MB，佔用這台電腦 %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">歡唱會在這台電腦上把每首歌的人聲和伴奏分開，不需要伺服器。需要一次性下載：%1$s。</string>

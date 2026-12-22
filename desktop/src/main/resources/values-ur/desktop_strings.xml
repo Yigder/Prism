@@ -391,9 +391,6 @@
     <string name="d_guide_links_title">لنکس اور فائلیں</string>
     <string name="d_guide_links_body">کوئی بھی YouTube Music، YouTube یا prism:// لنک Prism پر پیسٹ کریں یا ڈراپ کریں، وہ فوراً کھل جائے گا۔</string>
     <string name="d_whats_new_intro">Prism Desktop %1$s. میں نیا کیا ہے۔</string>
-    <string name="d_whats_new_ambient">پرسکون اسکرین: بڑا کور، گھڑی اور لائیو بول، پلیئر مینو سے یا Ctrl+Shift+A سے۔</string>
-    <string name="d_whats_new_links">YouTube Music اور prism:// لنکس تلاش میں پیسٹ کر کے یا ونڈو پر ڈراپ کر کے کھولیں۔</string>
-    <string name="d_whats_new_blend">Blend: اپنی پسند دوست کے فون کے لیے QR کوڈ کے طور پر شیئر کریں، یا ان کا کوڈ لائبریری ← Blend میں پیسٹ کریں۔</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB ڈاؤن لوڈ، اس کمپیوٹر پر %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">گائیں ہر گانے کی آواز کو موسیقی سے اسی کمپیوٹر پر الگ کرتا ہے، بغیر سرور کے۔ اسے ایک بار ڈاؤن لوڈ کی ضرورت ہے: %1$s۔</string>

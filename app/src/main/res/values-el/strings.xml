@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Εμφάνιση στίχων</string>
     <string name="back_10_seconds">Πίσω 10 δευτερόλεπτα</string>
     <string name="ahead_30_seconds">Μπροστά 30 δευτερόλεπτα</string>
-    <string name="radio_3">Ραδιόφωνο: %1$s</string>
     <string name="prism_doesn_t_know_a_best">Το Prism δεν ξέρει ακόμα καλύτερο σημείο για το «%1$s», οπότε παίζει από την αρχή</string>
     <string name="videos_play_on_this_phone_while">Τα βίντεο παίζουν σε αυτό το τηλέφωνο. Κατά τη μετάδοση, το ηχείο ή η τηλεόραση παίρνει το τραγούδι</string>
     <string name="couldn_t_get_this_song_ready">Δεν ήταν δυνατή η προετοιμασία αυτού του τραγουδιού</string>

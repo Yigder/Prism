@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">显示歌词</string>
     <string name="back_10_seconds">后退 10 秒</string>
     <string name="ahead_30_seconds">前进 30 秒</string>
-    <string name="radio_3">%1$s 电台</string>
     <string name="prism_doesn_t_know_a_best">Prism 还不知道“%1$s”的精华片段，所以从头开始播放</string>
     <string name="videos_play_on_this_phone_while">视频在这台手机上播放。投放时，音箱或电视只播放歌曲</string>
     <string name="couldn_t_get_this_song_ready">无法准备这首歌</string>

@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">顯示歌詞</string>
     <string name="back_10_seconds">倒轉 10 秒</string>
     <string name="ahead_30_seconds">快轉 30 秒</string>
-    <string name="radio_3">%1$s 電台</string>
     <string name="prism_doesn_t_know_a_best">Prism 還不知道「%1$s」的精華片段，因此從頭開始播放</string>
     <string name="videos_play_on_this_phone_while">影片會在這支手機上播放。投放期間，喇叭或電視會播放歌曲</string>
     <string name="couldn_t_get_this_song_ready">無法準備這首歌</string>

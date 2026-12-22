@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Sözleri göster</string>
     <string name="back_10_seconds">10 saniye geri</string>
     <string name="ahead_30_seconds">30 saniye ileri</string>
-    <string name="radio_3">%1$s radyosu</string>
     <string name="prism_doesn_t_know_a_best">Prism henüz \"%1$s\" için en iyi kısmı bilmiyor, bu yüzden baştan çalıyor</string>
     <string name="videos_play_on_this_phone_while">Videolar bu telefonda oynar. Yayın sırasında hoparlöre ya da TV\'ye şarkı gider</string>
     <string name="couldn_t_get_this_song_ready">Bu şarkı hazırlanamadı</string>

@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Dalszöveg megjelenítése</string>
     <string name="back_10_seconds">Vissza 10 másodpercet</string>
     <string name="ahead_30_seconds">Előre 30 másodpercet</string>
-    <string name="radio_3">%1$s rádió</string>
     <string name="prism_doesn_t_know_a_best">A Prism még nem ismeri a(z) „%1$s” legjobb részét, ezért az elejéről játssza</string>
     <string name="videos_play_on_this_phone_while">A videók ezen a telefonon szólnak. Átküldés közben a hangszóró vagy a tévé a dalt kapja</string>
     <string name="couldn_t_get_this_song_ready">Nem sikerült előkészíteni ezt a dalt</string>

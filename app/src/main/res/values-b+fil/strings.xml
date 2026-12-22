@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Ipakita ang lyrics</string>
     <string name="back_10_seconds">Bumalik nang 10 segundo</string>
     <string name="ahead_30_seconds">Sumulong nang 30 segundo</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Hindi pa alam ng Prism ang pinakamagandang bahagi ng \"%1$s\", kaya magpe-play ito mula sa simula</string>
     <string name="videos_play_on_this_phone_while">Sa phone na ito nagpe-play ang mga video. Habang nagka-cast, kanta ang napupunta sa speaker o TV</string>
     <string name="couldn_t_get_this_song_ready">Hindi maihanda ang kantang ito</string>

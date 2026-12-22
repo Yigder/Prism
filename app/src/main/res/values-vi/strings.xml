@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Hiện lời bài hát</string>
     <string name="back_10_seconds">Lùi 10 giây</string>
     <string name="ahead_30_seconds">Tới 30 giây</string>
-    <string name="radio_3">Đài phát %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism chưa biết đoạn hay nhất của \"%1$s\", nên phát từ đầu</string>
     <string name="videos_play_on_this_phone_while">Video phát trên điện thoại này. Khi đang truyền, loa hoặc TV nhận bài hát</string>
     <string name="couldn_t_get_this_song_ready">Không chuẩn bị được bài này</string>

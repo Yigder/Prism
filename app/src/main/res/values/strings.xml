@@ -3044,7 +3044,6 @@
     <string name="show_lyrics">Show lyrics</string>
     <string name="back_10_seconds">Back 10 seconds</string>
     <string name="ahead_30_seconds">Ahead 30 seconds</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Prism doesn\'t know a best part for \"%1$s\" yet, so it plays from the start</string>
     <string name="videos_play_on_this_phone_while">Videos play on this phone. While casting, the speaker or TV gets the song</string>
     <string name="couldn_t_get_this_song_ready">Couldn\'t get this song ready</string>

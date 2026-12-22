@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">歌詞を表示</string>
     <string name="back_10_seconds">10 秒戻る</string>
     <string name="ahead_30_seconds">30 秒進む</string>
-    <string name="radio_3">%1$s のラジオ</string>
     <string name="prism_doesn_t_know_a_best">「%1$s」の聴きどころはまだわからないため、最初から再生します</string>
     <string name="videos_play_on_this_phone_while">動画はこのスマホで再生されます。キャスト中は、スピーカーやテレビで曲が再生されます</string>
     <string name="couldn_t_get_this_song_ready">この曲を準備できませんでした</string>

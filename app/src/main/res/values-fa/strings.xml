@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">نمایش متن آهنگ</string>
     <string name="back_10_seconds">۱۰ ثانیه عقب</string>
     <string name="ahead_30_seconds">۳۰ ثانیه جلو</string>
-    <string name="radio_3">رادیو %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism هنوز بهترین بخش «%1$s» را نمی‌داند، پس از اول پخش می‌کند</string>
     <string name="videos_play_on_this_phone_while">ویدیوها روی این گوشی پخش می‌شوند. هنگام پخش روی دستگاه، بلندگو یا تلویزیون آهنگ را می‌گیرد</string>
     <string name="couldn_t_get_this_song_ready">آماده کردن این آهنگ ممکن نشد</string>

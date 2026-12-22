@@ -392,9 +392,6 @@
     <string name="d_guide_links_title">Link e file</string>
     <string name="d_guide_links_body">Incolla o trascina su Prism un link di YouTube Music, YouTube o prism:// per aprirlo subito.</string>
     <string name="d_whats_new_intro">Ecco le novità di Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Schermata Ambiente da scrivania: copertina grande, orologio e testi in tempo reale dal menu del player o con Ctrl+Maiusc+A.</string>
-    <string name="d_whats_new_links">Apri i link di YouTube Music e prism:// incollandoli in Cerca o trascinandoli sulla finestra.</string>
-    <string name="d_whats_new_blend">Blend: condividi i tuoi gusti come codice QR per il telefono di un amico, oppure incolla il suo codice in Raccolta → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Download di %1$s MB, %2$s MB su questo computer</string>
     <string name="d_sing_separates_each_song_s_voice">Canta separa la voce di ogni brano dalla sua musica su questo computer, senza server. Serve un download una tantum: %1$s.</string>

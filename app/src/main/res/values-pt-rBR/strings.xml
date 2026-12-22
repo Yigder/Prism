@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Mostrar a letra</string>
     <string name="back_10_seconds">Voltar 10 segundos</string>
     <string name="ahead_30_seconds">Avançar 30 segundos</string>
-    <string name="radio_3">Rádio %1$s</string>
     <string name="prism_doesn_t_know_a_best">O Prism ainda não conhece a melhor parte de \"%1$s\", então toca do começo</string>
     <string name="videos_play_on_this_phone_while">Os vídeos tocam neste celular. Durante a transmissão, o alto-falante ou a TV recebe a música</string>
     <string name="couldn_t_get_this_song_ready">Não foi possível preparar esta música</string>

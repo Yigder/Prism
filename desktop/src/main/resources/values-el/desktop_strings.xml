@@ -391,9 +391,6 @@
     <string name="d_guide_links_title">Σύνδεσμοι και αρχεία</string>
     <string name="d_guide_links_body">Επικόλλησε ή σύρε στο Prism οποιονδήποτε σύνδεσμο YouTube Music, YouTube ή prism:// για να ανοίξει αμέσως.</string>
     <string name="d_whats_new_intro">Δες τι νέο υπάρχει στο Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Οθόνη γραφείου Ατμοσφαιρικό: μεγάλο εξώφυλλο, ρολόι και ζωντανοί στίχοι από το μενού του player ή με Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Άνοιξε συνδέσμους YouTube Music και prism:// επικολλώντας τους στην Αναζήτηση ή σέρνοντάς τους στο παράθυρο.</string>
-    <string name="d_whats_new_blend">Blend: μοιράσου το γούστο σου ως κωδικό QR για το κινητό ενός φίλου ή επικόλλησε τον δικό του κωδικό στη Βιβλιοθήκη → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Λήψη %1$s MB, %2$s MB σε αυτόν τον υπολογιστή</string>
     <string name="d_sing_separates_each_song_s_voice">Το Τραγούδα ξεχωρίζει τη φωνή κάθε τραγουδιού από τη μουσική του σε αυτόν τον υπολογιστή, χωρίς διακομιστή. Χρειάζεται μια εφάπαξ λήψη: %1$s.</string>

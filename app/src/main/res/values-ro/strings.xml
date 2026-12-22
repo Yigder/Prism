@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Afișează versurile</string>
     <string name="back_10_seconds">Înapoi 10 secunde</string>
     <string name="ahead_30_seconds">Înainte 30 de secunde</string>
-    <string name="radio_3">Radio %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism nu știe încă partea cea mai bună din „%1$s”, așa că o redă de la început</string>
     <string name="videos_play_on_this_phone_while">Videoclipurile se redau pe acest telefon. În timpul proiectării, boxa sau televizorul primește melodia</string>
     <string name="couldn_t_get_this_song_ready">Melodia nu a putut fi pregătită</string>

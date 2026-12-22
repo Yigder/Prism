@@ -391,9 +391,6 @@
     <string name="d_guide_links_title">Links en bestanden</string>
     <string name="d_guide_links_body">Plak of sleep een YouTube Music-, YouTube- of prism://-link op Prism om hem meteen te openen.</string>
     <string name="d_whats_new_intro">Dit is er nieuw in Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Sfeer-bureauscherm: grote cover, klok en live songtekst via het spelermenu of Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Open YouTube Music- en prism://-links door ze in Zoeken te plakken of op het venster te slepen.</string>
-    <string name="d_whats_new_blend">Blend: deel je smaak als QR-code voor de telefoon van een vriend, of plak zijn code in Bibliotheek → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Download van %1$s MB, %2$s MB op deze computer</string>
     <string name="d_sing_separates_each_song_s_voice">Meezingen scheidt de stem van elk nummer van de muziek op deze computer, zonder server. Er is eenmalig een download nodig: %1$s.</string>

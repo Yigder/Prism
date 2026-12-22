@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">แสดงเนื้อเพลง</string>
     <string name="back_10_seconds">ย้อนกลับ 10 วินาที</string>
     <string name="ahead_30_seconds">ข้ามไป 30 วินาที</string>
-    <string name="radio_3">วิทยุ %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism ยังไม่รู้ท่อนที่ดีที่สุดของ \"%1$s\" จึงเล่นตั้งแต่ต้น</string>
     <string name="videos_play_on_this_phone_while">วิดีโอเล่นในโทรศัพท์เครื่องนี้ ระหว่างแคสต์ ลำโพงหรือทีวีจะได้รับเพลง</string>
     <string name="couldn_t_get_this_song_ready">เตรียมเพลงนี้ไม่ได้</string>

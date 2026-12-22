@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">Afficher les paroles</string>
     <string name="back_10_seconds">Reculer de 10 secondes</string>
     <string name="ahead_30_seconds">Avancer de 30 secondes</string>
-    <string name="radio_3">Radio %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism ne connaît pas encore de meilleur passage pour « %1$s », la lecture part donc du début</string>
     <string name="videos_play_on_this_phone_while">Les vidéos sont lues sur ce téléphone. Pendant la diffusion, l’enceinte ou la TV reçoit le titre</string>
     <string name="couldn_t_get_this_song_ready">Impossible de préparer ce titre</string>

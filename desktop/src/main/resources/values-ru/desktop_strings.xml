@@ -393,9 +393,6 @@
     <string name="d_guide_links_title">Ссылки и файлы</string>
     <string name="d_guide_links_body">Вставь или перетащи в Prism любую ссылку YouTube Music, YouTube или prism://, и она сразу откроется.</string>
     <string name="d_whats_new_intro">Что нового в Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Фоновый экран: большая обложка, часы и текст песни в реальном времени. Открывается из меню плеера или по Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Ссылки YouTube Music и prism:// открываются, если вставить их в поиск или перетащить на окно.</string>
-    <string name="d_whats_new_blend">Blend: поделись своим вкусом в виде QR-кода для телефона друга или вставь его код в «Библиотека» → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Загрузка %1$s МБ, на этом компьютере %2$s МБ</string>
     <string name="d_sing_separates_each_song_s_voice">«Подпевай» отделяет голос каждой песни от музыки прямо на этом компьютере, без сервера. Нужна разовая загрузка: %1$s.</string>

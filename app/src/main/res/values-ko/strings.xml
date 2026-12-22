@@ -2767,7 +2767,6 @@
     <string name="show_lyrics">가사 보기</string>
     <string name="back_10_seconds">10초 뒤로</string>
     <string name="ahead_30_seconds">30초 앞으로</string>
-    <string name="radio_3">%1$s 라디오</string>
     <string name="prism_doesn_t_know_a_best">Prism이 아직 \"%1$s\"의 하이라이트를 몰라서 처음부터 재생해요</string>
     <string name="videos_play_on_this_phone_while">동영상은 이 휴대전화에서 재생돼요. 전송 중에는 스피커나 TV에서 노래가 재생돼요</string>
     <string name="couldn_t_get_this_song_ready">이 곡을 준비할 수 없어요</string>
