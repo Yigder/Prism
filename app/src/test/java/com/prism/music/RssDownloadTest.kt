@@ -256,6 +256,22 @@ class RssDownloadTest {
         assertArrayEquals(file, play(song))
     }
 
+    @Test fun aRemovedDownloadThatWasPlayingGoesOnOnline() {
+        val song = episode()
+        fetch(song)
+        val source = c.playbackDataSourceFactory().createDataSource()
+        fun open(position: Long) = source.open(DataSpec.Builder().setUri(Uri.parse("prism://audio/${song.id}")).setPosition(position).build())
+        away = true
+        open(0)
+        source.close()
+        away = false
+        c.downloadCache.removeResource(song.id)
+        val before = asked.size
+        open(4000)
+        source.close()
+        assertTrue(asked.size > before)
+    }
+
     @Test fun aRedirectToTheHomeNetworkIsRefused() {
         val song = episode()
         redirect = "https://192.168.1.1/1.mp3"

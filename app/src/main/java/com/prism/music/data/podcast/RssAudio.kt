@@ -83,9 +83,15 @@ fun rssHasVideo(song: Song, videoUrl: (String) -> String?): Boolean = song.isRss
  */
 fun videoRetries(videoId: String): Boolean = !videoId.startsWith(Song.RSS_PREFIX)
 
-/** A downloaded episode from Downloads ([saved]), anything else streamed ([online]): chosen when it's opened. */
+/**
+ * A downloaded episode from Downloads ([saved]), anything else streamed ([online]): chosen when it's first opened. One
+ * source is opened again for each seek, and a download that finished meanwhile may be another version of the file (a new
+ * ad stitched in), so what began online stays online until the next play. A saved file removed meanwhile goes online.
+ */
 class RssSavedFirst(private val saved: DataSource, private val online: DataSource, private val whole: (String) -> Boolean) : DataSource {
     private var current: DataSource? = null
+    private var chosen: String? = null
+    private var fromSaved = false
 
     override fun addTransferListener(transferListener: TransferListener) {
         saved.addTransferListener(transferListener)
@@ -94,10 +100,14 @@ class RssSavedFirst(private val saved: DataSource, private val online: DataSourc
 
     override fun open(dataSpec: DataSpec): Long {
         val id = dataSpec.uri.lastPathSegment.orEmpty()
-        val here = whole(id)
+        val here = if (chosen == id && !fromSaved) false else whole(id)
         val source = if (here) saved else online
         current = source
-        return source.open(if (here) dataSpec.buildUpon().setKey(id).build() else dataSpec)
+        val length = source.open(if (here) dataSpec.buildUpon().setKey(id).build() else dataSpec)
+        // Kept only once it opened: before that, nothing was played from either.
+        chosen = id
+        fromSaved = here
+        return length
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int = current?.read(buffer, offset, length) ?: C.RESULT_END_OF_INPUT
