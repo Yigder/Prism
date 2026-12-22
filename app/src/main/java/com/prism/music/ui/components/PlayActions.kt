@@ -402,7 +402,7 @@ private fun PlaylistItem.pagedOnYouTube() = !com.prism.music.data.PrismLibrary.i
     !(isMix || (id.startsWith("RD") && !com.prism.music.data.innertube.YouTubeMusic.isEpisodeList(id)))
 
 /** As many songs of a playlist as a queue takes. */
-private const val PLAYLIST_QUEUE_LIMIT = 1000
+internal const val PLAYLIST_QUEUE_LIMIT = 1000
 
 /**
  * The start of the queue for [target]: a long playlist's first page and the way to the rest (#356), the songs of
@@ -464,7 +464,7 @@ private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean
 }
 
 /** [load]ed from YouTube, else the copy of the page kept on the phone ([com.prism.music.data.OfflineLibrary]). */
-private suspend fun orKept(c: AppContainer, id: String, load: suspend () -> com.prism.music.data.model.CollectionPage): com.prism.music.data.model.CollectionPage =
+internal suspend fun orKept(c: AppContainer, id: String, load: suspend () -> com.prism.music.data.model.CollectionPage): com.prism.music.data.model.CollectionPage =
     try { load() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { c.offline.page(id) ?: c.offline.page("VL$id") ?: throw e }
 
 private suspend fun radio(c: AppContainer, videoId: String?, playlistId: String, params: String?, title: String): Pair<List<Song>, QueueSource> {

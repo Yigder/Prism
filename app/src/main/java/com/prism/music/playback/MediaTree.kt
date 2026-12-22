@@ -17,11 +17,14 @@ import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.openArtist
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
+import com.prism.music.data.model.CollectionPage
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
 import com.prism.music.data.model.hiRes
+import com.prism.music.ui.components.PLAYLIST_QUEUE_LIMIT
+import com.prism.music.ui.components.orKept
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -85,7 +88,7 @@ class MediaTree(private val c: AppContainer) {
     /** Every song handed out, so a mediaId coming back can be played. */
     private val songs = ConcurrentHashMap<String, Song>()
     /** Songs per browsed folder, so tapping one song plays the whole list from there. */
-    private val folders = ConcurrentHashMap<String, Pair<String, List<Song>>>()
+    private val folders = java.util.Collections.synchronizedMap(LinkedHashMap<String, Pair<String, List<Song>>>())
     private var homeShelves: List<Shelf> = emptyList()
     /** Search results by query (lower case), oldest first. */
     private val searches = LinkedHashMap<String, List<MediaItem>>()
@@ -151,17 +154,22 @@ class MediaTree(private val c: AppContainer) {
         parentId == HOME -> {
             homeShelves = runCatching { c.ytm.fullHome(2) }.getOrDefault(homeShelves)
             if (!grid) homeShelves.mapIndexed { i, s -> folder("shelf:$i", s.title, s.strapline, s.items.firstOrNull()?.thumbnail) }
-            else homeShelves.withIndex().flatMap { (i, s) ->
-                val group = grouped(s.title)
-                val shelfSongs = s.items.filterIsInstance<SongItem>().map { it.song }
-                if (shelfSongs.isNotEmpty()) folders["shelf:$i"] = s.title to shelfSongs
-                s.items.take(HOME_TILES).mapNotNull { item -> tile(item, group) }
+            else {
+                // Last shelf first, so of a song on two shelves the upper one counts.
+                homeShelves.withIndex().reversed().forEach { (i, s) ->
+                    val shelfSongs = s.items.filterIsInstance<SongItem>().map { it.song }
+                    if (shelfSongs.isNotEmpty()) opened("shelf:$i", s.title to shelfSongs)
+                }
+                homeShelves.flatMap { s ->
+                    val group = grouped(s.title)
+                    s.items.take(HOME_TILES).mapNotNull { item -> tile(item, group) }
+                }
             }
         }
         parentId.startsWith("shelf:") -> {
             val shelf = homeShelves.getOrNull(parentId.removePrefix("shelf:").toIntOrNull() ?: -1) ?: return emptyList()
             val shelfSongs = shelf.items.filterIsInstance<SongItem>().map { it.song }
-            if (shelfSongs.isNotEmpty()) folders[parentId] = shelf.title to shelfSongs
+            if (shelfSongs.isNotEmpty()) opened(parentId, shelf.title to shelfSongs)
             shelf.items.mapNotNull { item -> tile(item, null) }
         }
         parentId == MADE_FOR_YOU -> {
@@ -202,18 +210,19 @@ class MediaTree(private val c: AppContainer) {
         parentId.startsWith(SEARCHED) -> searchItems(parentId.removePrefix(SEARCHED))
         parentId.startsWith(END) -> {
             val target = parentId.removePrefix(END)
-            if (!folders.containsKey(target)) children(target)
+            // Asked for again, it's the list being looked at now.
+            folders[target]?.let { opened(target, it) } ?: children(target)
             folders[target]?.second?.asReversed()?.map(::playable).orEmpty()
         }
         parentId.startsWith(PRISM_LIST) -> c.prismLibrary.list(parentId.removePrefix(PRISM_LIST))?.let { songList(parentId, it.title, it.songs) } ?: emptyList()
         parentId.startsWith("pl:") -> {
             val id = parentId.removePrefix("pl:")
-            runCatching { c.ytm.playlistAll(id, 200) }.getOrNull()
-                ?.let { songList(parentId, it.title, com.prism.music.data.foryou.MadeForYou.filterDisliked(id, it.songs, c.library.dislikedIds.value)) }
+            pageList(id.removePrefix("VL")) { c.ytm.playlistAll(id, PLAYLIST_QUEUE_LIMIT) }
+                ?.let { (title, list) -> songList(parentId, title, com.prism.music.data.foryou.MadeForYou.filterDisliked(id, list, c.library.dislikedIds.value)) }
                 ?: emptyList()
         }
-        parentId.startsWith("al:") -> runCatching { c.ytm.album(parentId.removePrefix("al:")) }.getOrNull()
-            ?.let { songList(parentId, it.title, withoutGreyed(it.songs)) } ?: emptyList()
+        parentId.startsWith("al:") -> parentId.removePrefix("al:").let { id -> pageList(id) { c.ytm.album(id) } }
+            ?.let { (title, list) -> songList(parentId, title, withoutGreyed(list)) } ?: emptyList()
         parentId.startsWith("mix:") -> runCatching {
             // "mix:playlistId|seedVideoId|params" (stations need their seed song and params to start).
             val parts = parentId.removePrefix("mix:").split('|')
@@ -231,6 +240,13 @@ class MediaTree(private val c: AppContainer) {
             }
             ?: emptyList()
         else -> emptyList()
+    }
+
+    /** A playlist's or album's songs: from YouTube, else the copy kept on the phone (of it, the songs that play now), as the phone plays it. */
+    private suspend fun pageList(id: String, load: suspend () -> CollectionPage): Pair<String, List<Song>>? {
+        var fresh = false
+        val page = runCatching { orKept(c, id) { load().also { fresh = true } } }.getOrNull() ?: return null
+        return page.title to if (fresh) page.songs else page.songs.filter { c.availableOffline(it.id) }
     }
 
     /** I262 (#791): the artist's Top songs shelf's "See all" playlist, up to 200 songs; none when it has none or can't load. */
@@ -339,8 +355,16 @@ class MediaTree(private val c: AppContainer) {
     fun watchLibrary(scope: kotlinx.coroutines.CoroutineScope, settle: Long = 400L, notify: (parentId: String, count: Int) -> Unit) =
         scope.launch { libraryChanges(settle).collect { id -> runCatching { notify(id, countOf(id)) } } }
 
+    /** Keeps a folder's songs, newest last: [folderOf] plays on in the one opened last. */
+    private fun opened(id: String, folder: Pair<String, List<Song>>) {
+        synchronized(folders) {
+            folders.remove(id)
+            folders[id] = folder
+        }
+    }
+
     private fun songList(id: String, title: String, list: List<Song>): List<MediaItem> {
-        folders[id] = title to list
+        opened(id, title to list)
         // "Shuffle play" and "Play as a DJ set" rows first, as in the phone app (the car has no buttons of its own for them).
         val top = if (list.size > 1) listOf(
             startItem(SHUFFLE, id, tr(R.string.shuffle_play), com.prism.music.data.model.songCount(list.size), "ic_auto_shuffle"),
@@ -417,7 +441,7 @@ class MediaTree(private val c: AppContainer) {
         val foundSongs = (listOfNotNull((found?.top as? SongItem)?.song) +
             found?.sections.orEmpty().firstOrNull { it.first == SearchFilter.SONGS }?.second.orEmpty().filterIsInstance<SongItem>().map { it.song })
             .distinctBy { it.id }
-        if (foundSongs.isNotEmpty()) folders[SEARCH] = query to foundSongs
+        if (foundSongs.isNotEmpty()) opened(SEARCH, query to foundSongs)
         return (lists + liked + listOfNotNull(top) + sections).distinctBy { it.mediaId } to (found != null)
     }
 
@@ -526,7 +550,8 @@ class MediaTree(private val c: AppContainer) {
 
     /** The folder a tapped song was listed in, for playing the rest of it after. */
     fun folderOf(mediaId: String): Pair<String, List<Song>>? =
-        if (mediaId.startsWith(SHUFFLE)) null else folders.values.firstOrNull { (_, list) -> list.any { it.id == mediaId } }
+        if (mediaId.startsWith(SHUFFLE)) null
+        else synchronized(folders) { folders.values.toList() }.lastOrNull { (_, list) -> list.any { it.id == mediaId } }
 
     /**
      * A picture for the car, through [ArtworkProvider]. [fallback]: one of Prism's own `ic_auto_` tiles, shown when
@@ -557,11 +582,7 @@ class ArtworkProvider : ContentProvider() {
     private fun youTubeImage(host: String, path: String?) =
         (host == "music.youtube.com" || host == "www.youtube.com") && path?.startsWith("/image/") == true
 
-    override fun onCreate(): Boolean {
-        // The old cache kept YouTube's PNGs under a JPEG name and type; this one only holds JPEGs.
-        context?.let { ctx -> Thread { File(ctx.cacheDir, "auto_art").deleteRecursively() }.start() }
-        return true
-    }
+    override fun onCreate(): Boolean = true
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
         val ctx = context ?: return null
@@ -633,6 +654,8 @@ class ArtworkProvider : ContentProvider() {
         val dir = File(ctx.cacheDir, "auto_art2").apply { mkdirs() }
         val file = File(dir, if (seeThrough) "$name.png" else "$name.jpg")
         if (!file.exists()) {
+            // The old cache kept YouTube's PNGs under a JPEG name and type; this one only holds JPEGs.
+            File(ctx.cacheDir, "auto_art").takeIf { it.exists() }?.deleteRecursively()
             val bytes = make()?.let { if (seeThrough) it else asJpeg(it) } ?: return null
             val tmp = File(dir, "$name.${Thread.currentThread().id}.tmp")
             tmp.writeBytes(bytes)
@@ -675,7 +698,14 @@ class ArtworkProvider : ContentProvider() {
  */
 internal fun asJpeg(bytes: ByteArray): ByteArray? {
     if (bytes.size > 2 && bytes[0] == 0xFF.toByte() && bytes[1] == 0xD8.toByte()) return bytes
-    val src = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+    // A car tile is 544 px: a much larger picture is read smaller.
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    val read = android.graphics.BitmapFactory.Options()
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (read.inSampleSize.coerceAtLeast(1) * 2) >= 544) {
+        read.inSampleSize = read.inSampleSize.coerceAtLeast(1) * 2
+    }
+    val src = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, read) ?: return null
     val edge = src.getPixel(src.width / 2, minOf(1, src.height - 1))
     val ground = if (android.graphics.Color.alpha(edge) == 255) edge else 0xFF121212.toInt()
     val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
