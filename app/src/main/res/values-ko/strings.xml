@@ -4676,6 +4676,7 @@
     <string name="rss_episode_gone">이 에피소드의 프로그램이 더 이상 이 휴대전화에 없어요.</string>
     <string name="rss_episode_wont_play">이 에피소드를 재생할 수 없어요. 팟캐스트 서버에 문제가 있을 수 있어요.</string>
     <string name="rss_keeps_changing">팟캐스트 서버가 이 에피소드의 파일을 계속 바꿨어요. 나중에 다시 시도해 주세요.</string>
+    <string name="rss_web_page">팟캐스트 서버가 에피소드 대신 웹페이지를 보냈어요.</string>
     <string name="opml_import">파일에서 가져오기</string>
     <string name="opml_export">파일로 내보내기</string>
     <string name="opml_export_note">파일에는 RSS 프로그램의 주소가 담깁니다. 비공개 키가 포함된 주소도 있으니 공유할 때 주의하세요. YouTube에서 팔로우하는 프로그램은 피드가 없어 포함되지 않습니다.</string>

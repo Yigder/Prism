@@ -4874,6 +4874,7 @@
     <string name="rss_episode_gone">Подкасту з цим епізодом більше немає на цьому телефоні.</string>
     <string name="rss_episode_wont_play">Цей епізод не відтворюється. Можливо, у сервера подкасту проблеми.</string>
     <string name="rss_keeps_changing">Сервер подкасту постійно змінював файл цього епізоду. Спробуйте ще раз пізніше.</string>
+    <string name="rss_web_page">Сервер подкасту надіслав вебсторінку замість випуску.</string>
     <string name="opml_import">Імпортувати з файлу</string>
     <string name="opml_export">Експортувати у файл</string>
     <string name="opml_export_note">У файлі зберігаються адреси ваших RSS-подкастів. У деяких є приватні ключі, тож діліться ним обережно. Передачі, на які ви підписані в YouTube, не мають стрічки, і їх у файлі немає.</string>

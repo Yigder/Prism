@@ -4808,6 +4808,7 @@
     <string name="rss_episode_gone">Il programma di questo episodio non è più su questo telefono.</string>
     <string name="rss_episode_wont_play">Questo episodio non si è avviato. Il server del podcast potrebbe avere dei problemi.</string>
     <string name="rss_keeps_changing">Il server del podcast ha continuato a modificare il file di questo episodio. Riprova più tardi.</string>
+    <string name="rss_web_page">Il server del podcast ha inviato una pagina web invece dell\'episodio.</string>
     <string name="opml_import">Importa da un file</string>
     <string name="opml_export">Esporta in un file</string>
     <string name="opml_export_note">Il file contiene gli indirizzi dei tuoi programmi RSS. Alcuni hanno chiavi private, quindi condividilo con attenzione. I programmi che segui su YouTube non hanno un feed e non sono inclusi.</string>

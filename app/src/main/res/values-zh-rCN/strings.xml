@@ -4676,6 +4676,7 @@
     <string name="rss_episode_gone">此单集所属的节目已不在这台手机上。</string>
     <string name="rss_episode_wont_play">此单集无法播放。播客的服务器可能出了问题。</string>
     <string name="rss_keeps_changing">播客服务器一直在更改此单集的文件。请稍后重试。</string>
+    <string name="rss_web_page">播客服务器发来的是网页，而不是单集。</string>
     <string name="opml_import">从文件导入</string>
     <string name="opml_export">导出到文件</string>
     <string name="opml_export_note">文件中包含你的 RSS 节目地址。部分地址带有私人密钥，请谨慎分享。你在 YouTube 上关注的节目没有订阅源，不会包含在内。</string>

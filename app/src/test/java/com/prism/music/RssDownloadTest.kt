@@ -48,6 +48,7 @@ class RssDownloadTest {
     @Volatile private var file = bytes(1, 6000)
     @Volatile private var etag = "\"v1\""
     @Volatile private var ranges = true
+    @Volatile private var type = "audio/mpeg"
     /** The next audio answer stops after this many bytes, as a dropped connection does. */
     @Volatile private var dropAfter: Int? = null
     @Volatile private var redirect: String? = null
@@ -83,7 +84,7 @@ class RssDownloadTest {
             if (from != null) ok.code(206).header("Content-Range", "bytes $from-${from + part.size - 1}/${whole.size}")
             val cut = dropAfter
             dropAfter = null
-            ok.body(if (cut == null) part.toResponseBody("audio/mpeg".toMediaType()) else dropping(part, cut)).build()
+            ok.body(if (cut == null) part.toResponseBody(type.toMediaType()) else dropping(part, cut)).build()
         }
     }
 
@@ -234,6 +235,17 @@ class RssDownloadTest {
         fetch(song)
         away = true
         assertArrayEquals(file, play(song))
+    }
+
+    @Test fun aWebPageInPlaceOfTheEpisodeStoresNothing() {
+        val song = episode()
+        for (page in listOf("text/html; charset=utf-8", "Application/XHTML+XML")) {
+            type = page
+            val error = runCatching { fetch(song) }.exceptionOrNull()
+            val refused = generateSequence(error) { it.cause }.filterIsInstance<RssException>().firstOrNull()
+            assertEquals(RssProblem.WEB_PAGE, refused?.problem)
+            assertEquals(0L, c.downloadCache.getCachedBytes(song.id, 0, Long.MAX_VALUE).coerceAtLeast(0))
+        }
     }
 
     @Test fun aHalfDownloadedEpisodeIsNotPlayedFromDownloads() {

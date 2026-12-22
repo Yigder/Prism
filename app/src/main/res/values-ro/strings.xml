@@ -4808,6 +4808,7 @@
     <string name="rss_episode_gone">Emisiunea acestui episod nu mai e pe acest telefon.</string>
     <string name="rss_episode_wont_play">Acest episod nu s-a redat. Serverul podcastului poate avea probleme.</string>
     <string name="rss_keeps_changing">Serverul podcastului a schimbat întruna fișierul acestui episod. Încearcă din nou mai târziu.</string>
+    <string name="rss_web_page">Serverul podcastului a trimis o pagină web în locul episodului.</string>
     <string name="opml_import">Importă dintr-un fișier</string>
     <string name="opml_export">Exportă într-un fișier</string>
     <string name="opml_export_note">Fișierul conține adresele emisiunilor tale RSS. Unele au chei private, așa că distribuie-l cu grijă. Emisiunile urmărite pe YouTube nu au flux și nu sunt incluse.</string>

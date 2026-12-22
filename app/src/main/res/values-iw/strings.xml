@@ -4808,6 +4808,7 @@
     <string name="rss_episode_gone">התוכנית של הפרק הזה כבר לא נמצאת בטלפון הזה.</string>
     <string name="rss_episode_wont_play">הפרק הזה לא הושמע. ייתכן שלשרת הפודקאסט יש בעיה.</string>
     <string name="rss_keeps_changing">שרת הפודקאסט שינה שוב ושוב את הקובץ של הפרק הזה. כדאי לנסות שוב מאוחר יותר.</string>
+    <string name="rss_web_page">שרת הפודקאסט שלח דף אינטרנט במקום הפרק.</string>
     <string name="opml_import">ייבוא מקובץ</string>
     <string name="opml_export">ייצוא לקובץ</string>
     <string name="opml_export_note">הקובץ מכיל את כתובות תוכניות ה-RSS שלך. בחלקן יש מפתחות פרטיים, לכן כדאי לשתף אותו בזהירות. לתוכניות שאחריהן אתם עוקבים ב-YouTube אין פיד והן לא נכללות.</string>

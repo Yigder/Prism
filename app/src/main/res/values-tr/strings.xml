@@ -4742,6 +4742,7 @@
     <string name="rss_episode_gone">Bu bölümün programı artık bu telefonda değil.</string>
     <string name="rss_episode_wont_play">Bu bölüm çalmadı. Podcast sunucusunda sorun olabilir.</string>
     <string name="rss_keeps_changing">Podcast sunucusu bu bölümün dosyasını sürekli değiştirdi. Daha sonra tekrar deneyin.</string>
+    <string name="rss_web_page">Podcast\'in sunucusu bölüm yerine bir web sayfası gönderdi.</string>
     <string name="opml_import">Dosyadan içe aktar</string>
     <string name="opml_export">Dosyaya aktar</string>
     <string name="opml_export_note">Dosyada RSS programlarının adresleri bulunur. Bazılarında özel anahtarlar vardır, bu yüzden dikkatli paylaş. YouTube\'da takip ettiğin programların akışı yoktur ve dosyada yer almaz.</string>

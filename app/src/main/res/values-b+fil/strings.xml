@@ -4742,6 +4742,7 @@
     <string name="rss_episode_gone">Wala na sa phone na ito ang show ng episode na ito.</string>
     <string name="rss_episode_wont_play">Hindi nag-play ang episode na ito. Baka may problema ang server ng podcast.</string>
     <string name="rss_keeps_changing">Paulit-ulit na binago ng server ng podcast ang file ng episode na ito. Subukan ulit mamaya.</string>
+    <string name="rss_web_page">Web page ang ipinadala ng server ng podcast sa halip na ang episode.</string>
     <string name="opml_import">Mag-import mula sa file</string>
     <string name="opml_export">Mag-export sa file</string>
     <string name="opml_export_note">Laman ng file ang mga address ng iyong mga RSS show. May ilang may pribadong key, kaya mag-ingat sa pagbabahagi. Walang feed ang mga show na sinusundan mo sa YouTube at wala ang mga iyon dito.</string>

@@ -4742,6 +4742,7 @@
     <string name="rss_episode_gone">Die Sendung dieser Folge ist nicht mehr auf diesem Handy.</string>
     <string name="rss_episode_wont_play">Diese Folge ließ sich nicht abspielen. Vielleicht hat der Server des Podcasts Probleme.</string>
     <string name="rss_keeps_changing">Der Server des Podcasts hat die Datei dieser Folge ständig geändert. Versuch es später noch einmal.</string>
+    <string name="rss_web_page">Der Server des Podcasts hat eine Webseite statt der Folge gesendet.</string>
     <string name="opml_import">Aus Datei importieren</string>
     <string name="opml_export">In Datei exportieren</string>
     <string name="opml_export_note">Die Datei enthält die Adressen deiner RSS-Sendungen. Manche enthalten private Schlüssel, teile sie also mit Vorsicht. Sendungen, denen du auf YouTube folgst, haben keinen Feed und sind nicht enthalten.</string>

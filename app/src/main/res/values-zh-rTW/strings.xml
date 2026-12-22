@@ -4676,6 +4676,7 @@
     <string name="rss_episode_gone">這個單集所屬的節目已不在這支手機上。</string>
     <string name="rss_episode_wont_play">這個單集無法播放。Podcast 的伺服器可能發生了問題。</string>
     <string name="rss_keeps_changing">Podcast 伺服器一直在變更這個單集的檔案。請稍後再試。</string>
+    <string name="rss_web_page">Podcast 伺服器傳來的是網頁，而不是單集。</string>
     <string name="opml_import">從檔案匯入</string>
     <string name="opml_export">匯出成檔案</string>
     <string name="opml_export_note">檔案中包含你的 RSS 節目網址。部分網址帶有私人金鑰，請謹慎分享。你在 YouTube 上追蹤的節目沒有資訊提供，不會包含在內。</string>

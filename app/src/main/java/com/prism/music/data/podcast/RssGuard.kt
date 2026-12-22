@@ -18,7 +18,7 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /** Why a feed couldn't be used, in words a listener can act on ([RssException.message]). */
-enum class RssProblem { BAD_ADDRESS, OWN_NETWORK, NOT_A_FEED, NO_EPISODES, TOO_MANY_SHOWS, SERVER_ERROR, NO_SECURE_SERVER, CANT_REACH, TIMED_OUT, LINK_REFUSED, EPISODE_GONE, KEEPS_CHANGING }
+enum class RssProblem { BAD_ADDRESS, OWN_NETWORK, NOT_A_FEED, NO_EPISODES, TOO_MANY_SHOWS, SERVER_ERROR, NO_SECURE_SERVER, CANT_REACH, TIMED_OUT, LINK_REFUSED, EPISODE_GONE, KEEPS_CHANGING, WEB_PAGE }
 
 class RssException(val problem: RssProblem, private val code: Int = 0, cause: Throwable? = null) : IOException(problem.name, cause) {
     override val message: String
@@ -35,6 +35,7 @@ class RssException(val problem: RssProblem, private val code: Int = 0, cause: Th
             RssProblem.LINK_REFUSED -> tr(R.string.rss_link_refused)
             RssProblem.EPISODE_GONE -> tr(R.string.rss_episode_gone)
             RssProblem.KEEPS_CHANGING -> tr(R.string.rss_keeps_changing)
+            RssProblem.WEB_PAGE -> tr(R.string.rss_web_page)
         }
 }
 

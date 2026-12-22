@@ -1285,6 +1285,7 @@
     <string name="rss_episode_gone">This episode\'s show isn\'t on this phone any more.</string>
     <string name="rss_episode_wont_play">This episode wouldn\'t play. The podcast\'s server may be having trouble.</string>
     <string name="rss_keeps_changing">The podcast\'s server kept changing this episode\'s file. Try again later.</string>
+    <string name="rss_web_page">The podcast\'s server sent a web page instead of the episode.</string>
     <string name="opml_import">Import from a file</string>
     <string name="opml_export">Export to a file</string>
     <string name="opml_export_note">The file holds your RSS shows\' addresses. Some have private keys, so share it with care. Shows you follow on YouTube have no feed and aren\'t in it.</string>

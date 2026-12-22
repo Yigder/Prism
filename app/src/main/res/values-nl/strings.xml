@@ -4742,6 +4742,7 @@
     <string name="rss_episode_gone">De show van deze aflevering staat niet meer op deze telefoon.</string>
     <string name="rss_episode_wont_play">Deze aflevering wilde niet afspelen. De server van de podcast heeft misschien problemen.</string>
     <string name="rss_keeps_changing">De server van de podcast bleef het bestand van deze aflevering wijzigen. Probeer het later opnieuw.</string>
+    <string name="rss_web_page">De server van de podcast stuurde een webpagina in plaats van de aflevering.</string>
     <string name="opml_import">Importeren uit bestand</string>
     <string name="opml_export">Exporteren naar bestand</string>
     <string name="opml_export_note">Het bestand bevat de adressen van je RSS-shows. Sommige bevatten privésleutels, dus deel het voorzichtig. Shows die je op YouTube volgt hebben geen feed en staan er niet in.</string>

@@ -4874,6 +4874,7 @@
     <string name="rss_episode_gone">Podcastu z tym odcinkiem nie ma już na tym telefonie.</string>
     <string name="rss_episode_wont_play">Ten odcinek się nie odtwarza. Serwer podcastu może mieć problemy.</string>
     <string name="rss_keeps_changing">Serwer podcastu ciągle zmieniał plik tego odcinka. Spróbuj ponownie później.</string>
+    <string name="rss_web_page">Serwer podcastu wysłał stronę internetową zamiast odcinka.</string>
     <string name="opml_import">Importuj z pliku</string>
     <string name="opml_export">Eksportuj do pliku</string>
     <string name="opml_export_note">Plik zawiera adresy Twoich audycji z RSS. Niektóre zawierają prywatne klucze, więc udostępniaj go ostrożnie. Audycje obserwowane na YouTube nie mają kanału i nie ma ich w pliku.</string>

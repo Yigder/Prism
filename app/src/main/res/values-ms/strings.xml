@@ -4676,6 +4676,7 @@
     <string name="rss_episode_gone">Rancangan bagi episod ini tiada lagi di telefon ini.</string>
     <string name="rss_episode_wont_play">Episod ini tidak dapat dimainkan. Pelayan podcast mungkin bermasalah.</string>
     <string name="rss_keeps_changing">Pelayan podcast asyik menukar fail episod ini. Cuba lagi nanti.</string>
+    <string name="rss_web_page">Pelayan podcast menghantar halaman web dan bukannya episod.</string>
     <string name="opml_import">Import daripada fail</string>
     <string name="opml_export">Eksport ke fail</string>
     <string name="opml_export_note">Fail ini mengandungi alamat rancangan RSS anda. Sesetengahnya mempunyai kunci peribadi, jadi kongsi dengan berhati-hati. Rancangan yang anda ikuti di YouTube tiada suapan dan tiada di dalamnya.</string>

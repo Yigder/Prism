@@ -4808,6 +4808,7 @@
     <string name="rss_episode_gone">L’émission de cet épisode n’est plus sur ce téléphone.</string>
     <string name="rss_episode_wont_play">Cet épisode n’a pas pu être lu. Le serveur du podcast rencontre peut-être un problème.</string>
     <string name="rss_keeps_changing">Le serveur du podcast n’a cessé de modifier le fichier de cet épisode. Réessayez plus tard.</string>
+    <string name="rss_web_page">Le serveur du podcast a envoyé une page web au lieu de l\'épisode.</string>
     <string name="opml_import">Importer depuis un fichier</string>
     <string name="opml_export">Exporter dans un fichier</string>
     <string name="opml_export_note">Le fichier contient les adresses de vos émissions RSS. Certaines comportent des clés privées : partagez-le avec prudence. Les émissions suivies sur YouTube n\'ont pas de flux et n\'y figurent pas.</string>
