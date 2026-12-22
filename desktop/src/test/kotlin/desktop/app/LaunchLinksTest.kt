@@ -37,6 +37,9 @@ class LaunchLinksTest {
             LaunchTarget.Song("short123456"),
             LaunchLinks.parseLink("https://youtube.com/shorts/short123456"),
         )
+        for (path in listOf("live", "embed")) {
+            assertEquals(LaunchTarget.Song("short123456"), LaunchLinks.parseLink("https://youtube.com/$path/short123456"))
+        }
         assertEquals(
             LaunchTarget.Playlist("PLtest12345"),
             LaunchLinks.parseLink("https://music.youtube.com/playlist?list=PLtest12345"),

@@ -1,6 +1,7 @@
 package com.prism.music.ui.screens
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.runningFold
 import com.prism.music.R
 import com.prism.music.tr
@@ -237,9 +238,11 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
             // measurements change; the last of them shows meanwhile.
             // Counted, not the changed tables' names: two changes to the same table in a row are equal sets, and the
             // state would skip the second.
+            // A burst of writes (a library sync, "Measure now") runs the rules once, not after each row.
+            @OptIn(kotlinx.coroutines.FlowPreview::class)
             val changes by remember(rules != null) {
                 if (rules != null) c.db.invalidationTracker.createFlow("songs", "song_traits", "song_tags", "play_events")
-                    .runningFold(0) { n, _ -> n + 1 } else kotlinx.coroutines.flow.flowOf(0)
+                    .runningFold(0) { n, _ -> n + 1 }.debounce(500) else kotlinx.coroutines.flow.flowOf(0)
             }.collectAsState(0)
             val downloadsNow = if (rules != null) downloads.size else 0
             val found by androidx.compose.runtime.produceState<com.prism.music.data.SmartResult?>(null, rules, changes, downloadsNow) {

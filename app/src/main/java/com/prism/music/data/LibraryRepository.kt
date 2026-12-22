@@ -356,7 +356,11 @@ class LibraryRepository(private val c: AppContainer) {
                             val page = runCatching { c.ytm.artist(id) }.getOrNull()
                             val thumb = page?.thumbnail
                             if (page != null && thumb != null) keepThumbs(pageNamed(id, page.name) + (id to thumb))
-                        } finally { gate.release() }
+                        } finally {
+                            // A miss can be tried again next time.
+                            if (id !in artistThumbs.value) thumbsLoading.remove(id)
+                            gate.release()
+                        }
                     }
                 }
             }

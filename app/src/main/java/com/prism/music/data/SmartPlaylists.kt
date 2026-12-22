@@ -82,7 +82,9 @@ data class SmartSql(val sql: String, val args: List<Any?>)
  */
 object SmartQuery {
     const val HAVE = "smart_have"
+    const val CREATE_HAVE = "CREATE TEMP TABLE IF NOT EXISTS $HAVE (id TEXT PRIMARY KEY, down INTEGER NOT NULL DEFAULT 0, local INTEGER NOT NULL DEFAULT 0, genre TEXT)"
     private const val DAY = 86_400_000L
+    private val CAMELOT = Regex("^(\\d{1,2})([AB])$")
 
     /** The plays of each song: how many, the last, the first. */
     private const val PLAYS = "(SELECT songId, COUNT(*) AS n, MAX(timestamp) AS last, MIN(timestamp) AS first FROM play_events GROUP BY songId)"
@@ -96,7 +98,7 @@ object SmartQuery {
 
     /** Camelot neighbours that mix well: "8A" → 8A, 7A, 9A, 8B. */
     fun goesWith(camelot: String): List<String> {
-        val m = Regex("^(\\d{1,2})([AB])$").find(camelot.trim().uppercase()) ?: return emptyList()
+        val m = CAMELOT.find(camelot.trim().uppercase()) ?: return emptyList()
         val n = m.groupValues[1].toInt().takeIf { it in 1..12 } ?: return emptyList()
         val l = m.groupValues[2]
         fun wrap(x: Int) = ((x - 1 + 12) % 12) + 1
@@ -111,7 +113,16 @@ object SmartQuery {
             r.max?.let { parts += "$col <= ?"; args += it }
             return parts.joinToString(" AND ")
         }
-        fun like(text: String?) = "%" + text.orEmpty().trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        fun like(text: String) = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        // SQLite's LIKE folds only A to Z's case, so other alphabets are also asked for as usually written.
+        fun contains(col: String): String {
+            val typed = r.text.orEmpty().trim()
+            val lower = typed.lowercase()
+            val ways = listOf(typed, lower, typed.uppercase(), lower.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercaseChar() } })
+                .distinctBy { way -> way.map { if (it in 'A'..'Z') it + 32 else it } }
+            args.addAll(ways.map { like(it) })
+            return ways.joinToString(" OR ") { "COALESCE($col, '') LIKE ? ESCAPE '\\'" }
+        }
         val sql = when (r.field) {
             SmartField.BPM -> range("tr.bpm")
             SmartField.ENERGY -> range("tr.energy")
@@ -129,8 +140,8 @@ object SmartQuery {
             SmartField.TAG -> { args += r.text.orEmpty().trim(); "EXISTS (SELECT 1 FROM song_tags t WHERE t.songId = s.id AND t.tag = ? COLLATE NOCASE)" }
             // Each song's own genre (when it's one a rule asks for), so each Genre rule tests its own.
             SmartField.GENRE -> { args += r.text.orEmpty().trim().lowercase(); "COALESCE(h.genre, '') = ?" }
-            SmartField.ARTIST -> { args += like(r.text); "COALESCE(s.artistName, '') LIKE ? ESCAPE '\\'" }
-            SmartField.ALBUM -> { args += like(r.text); "COALESCE(s.albumTitle, '') LIKE ? ESCAPE '\\'" }
+            SmartField.ARTIST -> contains("s.artistName")
+            SmartField.ALBUM -> contains("s.albumTitle")
             SmartField.PLAYS -> {
                 val parts = mutableListOf<String>()
                 r.min?.let { parts += "COALESCE(p.n, 0) >= ?"; args += it.toLong() }
@@ -280,7 +291,7 @@ class SmartPlaylists(
         }
         db.runInTransaction<SmartResult> {
             val sql = db.openHelper.writableDatabase
-            sql.execSQL("CREATE TEMP TABLE IF NOT EXISTS ${SmartQuery.HAVE} (id TEXT PRIMARY KEY, down INTEGER NOT NULL DEFAULT 0, local INTEGER NOT NULL DEFAULT 0, genre TEXT)")
+            sql.execSQL(SmartQuery.CREATE_HAVE)
             // Each song's row worked out here. The table (on the one writer connection) is refilled only when they
             // changed or it lost its rows; in rows of 200 per statement (4 arguments each, under old SQLite's 999).
             val flags = HashMap<String, Have>()
@@ -302,9 +313,12 @@ class SmartPlaylists(
             }
             val q = SmartQuery.songs(rules, now)
             val found = rows(sql, androidx.sqlite.db.SimpleSQLiteQuery(q.sql, q.args.toTypedArray())).map { it.toSong() }
-            // Random: the same order all day (a list that reshuffles itself each time it's opened would be no list).
+            // Random: the same order all day (a list that reshuffles itself each time it's opened would be no list). Each
+            // song's place comes from the listener's day and its own id, so a new song doesn't move the others.
+            val day = java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay()
             val songs = if (rules.sort != SmartSort.RANDOM) found
-                else found.shuffled(kotlin.random.Random(now / 86_400_000L)).let { s -> rules.limit?.let { s.take(it) } ?: s }
+                else found.sortedBy { kotlin.random.Random((day shl 32) xor it.id.hashCode().toLong()).nextLong() }
+                    .let { s -> rules.limit?.let { s.take(it) } ?: s }
             val unmeasured = SmartQuery.unmeasured(rules, now)?.let { u ->
                 sql.query(androidx.sqlite.db.SimpleSQLiteQuery(u.sql, u.args.toTypedArray())).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
             } ?: 0
@@ -317,7 +331,7 @@ class SmartPlaylists(
         val q = SmartQuery.unmeasuredIds(rules, now, limit) ?: return@withContext emptyList()
         db.runInTransaction<List<String>> {
             val sql = db.openHelper.writableDatabase
-            sql.execSQL("CREATE TEMP TABLE IF NOT EXISTS ${SmartQuery.HAVE} (id TEXT PRIMARY KEY, down INTEGER NOT NULL DEFAULT 0, local INTEGER NOT NULL DEFAULT 0, genre INTEGER NOT NULL DEFAULT 0)")
+            sql.execSQL(SmartQuery.CREATE_HAVE)
             sql.query(androidx.sqlite.db.SimpleSQLiteQuery(q.sql, q.args.toTypedArray())).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
         }
     }

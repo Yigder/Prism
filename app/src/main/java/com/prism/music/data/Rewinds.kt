@@ -66,6 +66,9 @@ class Rewinds(private val c: AppContainer) {
         if (store.load(last) != null) return
         val (from, to) = RewindCalendar.bounds(last)
         if (c.db.plays().count(from, to) == 0) return
+        // A year that won't be kept (imported history counts too) would be worked out again at every start for nothing;
+        // offline, it would be kept without its photos and lyric line for good.
+        if (!keeper.keeps(last, c.imports.replay()) || !c.network.isOnline()) return
         runCatching { snapshot(last) }.onFailure { Log.w(TAG, "couldn't freeze Rewind $last", it) }
     }
 
