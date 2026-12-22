@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">دانلود هوشمند آهنگ‌هایی را که احتمالاً پخش می‌کنید برای شنیدن بدون اینترنت آماده نگه می‌دارد: تا 1 GB، با Wi-Fi. هر زمان خواستید در تنظیمات ← دانلودها و داده تغییرش دهید.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">در حال بارگیری «%1$s»…</string>
+    <string name="list_cut_at">همهٔ «%1$s» خوانده نشد: فقط %2$s.</string>
     <string name="song_details">جزئیات آهنگ</string>
     <string name="song_details_plays">پخش‌ها در YouTube Music</string>
     <string name="song_details_views">بازدیدها در YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">ساخت ویدیو ممکن نشد</string>
     <string name="spot_session_followed_artists_sub">با برنامهٔ توسعه‌دهندهٔ خودتان یا دادهٔ دانلودی</string>
     <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید، یا با برنامهٔ توسعه‌دهندهٔ خودتان وصل شوید.</string>
+    <string name="spot_session_followed_artists_sub">با دادهٔ دانلودی</string>
+    <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید.</string>
     <string name="spot_session_followed_artists_data">دادهٔ دانلودی Spotify</string>
     <string name="spot_session_followed_artists_data_sub">«سابقهٔ خود را بیاورید» را باز کنید تا از خروجی Spotify وارد کنید</string>
-    <string name="spot_session_followed_artists_own_app_sub">اتصال با API رسمی Spotify (به Spotify Premium نیاز دارد)</string>
     <string name="dd_saved_while_playing_keywords">آهنگ‌های ذخیره در حافظهٔ پنهان کش آفلاین ذخیره‌شده هنگام پخش cache offline</string>
     <string name="hl_library_tabs">زبانه‌های کتابخانه</string>
     <string name="hl_library_tabs_info">انتخاب کنید کدام زبانه‌ها بالای کتابخانه نمایش داده شوند. «فهرست‌های پخش» همیشه نمایش داده می‌شود.</string>

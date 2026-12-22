@@ -4408,6 +4408,7 @@
     <string name="smart_downloads_offer_body">智能下载会把你可能会播放的歌曲准备好供离线使用：最多 1 GB，通过 Wi-Fi。随时可在“设置 → 下载和数据”中更改。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在加载“%1$s”…</string>
+    <string name="list_cut_at">“%1$s”没有读完整：只读到%2$s。</string>
     <string name="song_details">歌曲详情</string>
     <string name="song_details_plays">在 YouTube Music 上的播放次数</string>
     <string name="song_details_views">在 YouTube 上的观看次数</string>
@@ -5862,9 +5863,10 @@
     <string name="lyric_share_video_failed">无法生成视频</string>
     <string name="spot_session_followed_artists_sub">通过你自己的开发者应用或数据下载</string>
     <string name="spot_session_followed_artists_info">在 Spotify 页面登录只会读取你喜欢的歌曲和播放列表。关注的艺人可在“导入你的听歌记录”中通过 Spotify 数据下载导入，或使用你自己的开发者应用连接。</string>
+    <string name="spot_session_followed_artists_sub">通过数据下载</string>
+    <string name="spot_session_followed_artists_info">在 Spotify 页面登录只会读取你喜欢的歌曲和播放列表。关注的艺人可在“导入你的听歌记录”中通过 Spotify 数据下载导入。</string>
     <string name="spot_session_followed_artists_data">Spotify 数据下载</string>
     <string name="spot_session_followed_artists_data_sub">打开“导入你的听歌记录”，从 Spotify 导出数据导入</string>
-    <string name="spot_session_followed_artists_own_app_sub">通过 Spotify 官方 API 连接（需要 Spotify Premium）</string>
     <string name="dd_saved_while_playing_keywords">缓存 歌曲 离线 播放时保存 cache offline</string>
     <string name="hl_library_tabs">音乐库中的标签页</string>
     <string name="hl_library_tabs_info">选择音乐库顶部显示哪些标签页。播放列表始终显示。</string>

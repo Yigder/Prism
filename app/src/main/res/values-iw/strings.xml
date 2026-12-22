@@ -4540,6 +4540,7 @@
     <string name="smart_downloads_offer_body">הורדות חכמות מכינות למצב לא מקוון את השירים שסביר שתשמיעו: עד 1 GB, ב-Wi-Fi. אפשר לשנות זאת בכל זמן בהגדרות ← הורדות ונתונים.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">טוען את ״%1$s״…</string>
+    <string name="list_cut_at">לא כל ״%1$s״ נקרא: רק %2$s.</string>
     <string name="song_details">פרטי השיר</string>
     <string name="song_details_plays">השמעות ב-YouTube Music</string>
     <string name="song_details_views">צפיות ב-YouTube</string>
@@ -6048,9 +6049,10 @@
     <string name="lyric_share_video_failed">לא ניתן היה ליצור את הסרטון</string>
     <string name="spot_session_followed_artists_sub">עם אפליקציית מפתחים משלך או הורדת נתונים</string>
     <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״, או להתחבר עם אפליקציית מפתחים משלך.</string>
+    <string name="spot_session_followed_artists_sub">עם הורדת נתונים</string>
+    <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״.</string>
     <string name="spot_session_followed_artists_data">הורדת הנתונים של Spotify</string>
     <string name="spot_session_followed_artists_data_sub">פתח את ״הבא את ההיסטוריה שלך״ כדי לייבא מקובץ הייצוא של Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">חיבור דרך ה-API הרשמי של Spotify (דורש Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">שירים במטמון מטמון לא מקוון נשמרו בזמן ניגון cache offline</string>
     <string name="hl_library_tabs">כרטיסיות בספרייה</string>
     <string name="hl_library_tabs_info">בחר אילו כרטיסיות מוצגות בראש הספרייה. ״פלייליסטים״ מוצגת תמיד.</string>

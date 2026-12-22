@@ -4606,6 +4606,7 @@
     <string name="smart_downloads_offer_body">Chytré stahování připraví offline písně, které budeš nejspíš přehrávat: až 1 GB, přes Wi-Fi. Kdykoli to změníš v Nastavení → Stahování a data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Načítá se „%1$s“…</string>
+    <string name="list_cut_at">„%1$s“ se nepodařilo načíst celé: jen %2$s.</string>
     <string name="song_details">Podrobnosti o skladbě</string>
     <string name="song_details_plays">Přehrání v YouTube Music</string>
     <string name="song_details_views">Zhlédnutí na YouTube</string>
@@ -6141,9 +6142,10 @@
     <string name="lyric_share_video_failed">Video se nepodařilo vytvořit</string>
     <string name="spot_session_followed_artists_sub">Přes vlastní vývojářskou aplikaci nebo stažená data</string>
     <string name="spot_session_followed_artists_info">Přihlášení na stránce Spotify načte jen oblíbené skladby a playlisty. Sledované interprety přenes ze stažených dat ze Spotify v části Přenes si svou historii, nebo se připoj přes vlastní vývojářskou aplikaci.</string>
+    <string name="spot_session_followed_artists_sub">Ze stažených dat</string>
+    <string name="spot_session_followed_artists_info">Přihlášení na stránce Spotify načte jen oblíbené skladby a playlisty. Sledované interprety přenes ze stažených dat ze Spotify v části Přenes si svou historii.</string>
     <string name="spot_session_followed_artists_data">Stažená data ze Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Otevři Přenes si svou historii a importuj z exportu ze Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Připojení přes oficiální API Spotify (vyžaduje Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">skladby v mezipaměti cache offline uložené při přehrávání cached songs</string>
     <string name="hl_library_tabs">Karty v Knihovně</string>
     <string name="hl_library_tabs_info">Vyber, které karty se zobrazí nahoře v Knihovně. Playlisty jsou vidět vždy.</string>

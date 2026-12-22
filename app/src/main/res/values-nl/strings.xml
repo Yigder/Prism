@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Slimme downloads houdt de songs die je waarschijnlijk gaat afspelen offline klaar: tot 1 GB, via Wi-Fi. Wijzig het altijd in Instellingen → Downloads &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" laden…</string>
+    <string name="list_cut_at">\"%1$s\" is niet helemaal gelezen: alleen %2$s.</string>
     <string name="song_details">Nummerdetails</string>
     <string name="song_details_plays">Afspeelbeurten op YouTube Music</string>
     <string name="song_details_views">Weergaven op YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Kon de video niet maken</string>
     <string name="spot_session_followed_artists_sub">Met je eigen ontwikkelaarsapp of een gegevensdownload</string>
     <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen, of koppel met je eigen ontwikkelaarsapp.</string>
+    <string name="spot_session_followed_artists_sub">Met een gegevensdownload</string>
+    <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen.</string>
     <string name="spot_session_followed_artists_data">Gegevensdownload van Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Open Je geschiedenis meenemen om uit je Spotify-export te importeren</string>
-    <string name="spot_session_followed_artists_own_app_sub">Koppel met de officiële API van Spotify (Spotify Premium nodig)</string>
     <string name="dd_saved_while_playing_keywords">gecachte nummers cache offline opgeslagen tijdens afspelen</string>
     <string name="hl_library_tabs">Tabbladen in Bibliotheek</string>
     <string name="hl_library_tabs_info">Kies welke tabbladen bovenaan Bibliotheek staan. Playlists staat er altijd.</string>

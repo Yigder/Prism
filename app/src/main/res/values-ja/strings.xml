@@ -4408,6 +4408,7 @@
     <string name="smart_downloads_offer_body">スマートダウンロードは、よく再生しそうな曲をオフライン用に準備しておきます（最大 1 GB、Wi-Fi 接続時）。「設定 → ダウンロードとデータ」でいつでも変更できます。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">「%1$s」を読み込み中…</string>
+    <string name="list_cut_at">「%1$s」をすべて読み込めませんでした（%2$sのみ）。</string>
     <string name="song_details">曲の詳細</string>
     <string name="song_details_plays">YouTube Music での再生回数</string>
     <string name="song_details_views">YouTube での視聴回数</string>
@@ -5862,9 +5863,10 @@
     <string name="lyric_share_video_failed">動画を作成できませんでした</string>
     <string name="spot_session_followed_artists_sub">自分の開発者アプリかデータのダウンロードを利用</string>
     <string name="spot_session_followed_artists_info">Spotify のページでのログインでは、いいねした曲とプレイリストしか読み込めません。フォロー中のアーティストは、「履歴を持ってくる」で Spotify のデータから取り込むか、自分の開発者アプリで接続してください。</string>
+    <string name="spot_session_followed_artists_sub">データのダウンロードを利用</string>
+    <string name="spot_session_followed_artists_info">Spotify のページでのログインでは、いいねした曲とプレイリストしか読み込めません。フォロー中のアーティストは、「履歴を持ってくる」で Spotify のデータから取り込んでください。</string>
     <string name="spot_session_followed_artists_data">Spotify のデータのダウンロード</string>
     <string name="spot_session_followed_artists_data_sub">「履歴を持ってくる」を開いて Spotify の書き出しデータから取り込みます</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify の公式 API で接続（Spotify Premium が必要）</string>
     <string name="dd_saved_while_playing_keywords">キャッシュ 曲 オフライン 再生中に保存 cache offline</string>
     <string name="hl_library_tabs">ライブラリのタブ</string>
     <string name="hl_library_tabs_info">ライブラリの上部に表示するタブを選びます。プレイリストは常に表示されます。</string>

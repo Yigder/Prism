@@ -1,5 +1,6 @@
 package com.prism.music.ui.components
 
+import com.prism.music.plainDigits
 import com.prism.music.R
 import com.prism.music.tr
 import androidx.compose.foundation.layout.Column
@@ -69,7 +70,7 @@ fun HandoffDialogs() {
                     Text(tr(R.string.is_showing_a_six_digit_code, them), style = MaterialTheme.typography.bodyMedium)
                     com.prism.music.ui.components.PrismTextField(
                         value = code,
-                        onValueChange = { v -> code = v.filter { it.isDigit() }.take(6) },
+                        onValueChange = { v -> code = plainDigits(v).filter { it.isDigit() }.take(6) },
                         singleLine = true,
                         placeholder = { Text("000000") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),

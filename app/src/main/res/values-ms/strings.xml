@@ -4408,6 +4408,7 @@
     <string name="smart_downloads_offer_body">Muat Turun Pintar menyediakan lagu yang mungkin anda mainkan untuk kegunaan luar talian: sehingga 1 GB, melalui Wi-Fi. Tukar pada bila-bila masa dalam Tetapan → Muat turun &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuatkan \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" tidak dibaca sepenuhnya: hanya %2$s.</string>
     <string name="song_details">Butiran lagu</string>
     <string name="song_details_plays">Main di YouTube Music</string>
     <string name="song_details_views">Tontonan di YouTube</string>
@@ -5862,9 +5863,10 @@
     <string name="lyric_share_video_failed">Tidak dapat membuat video</string>
     <string name="spot_session_followed_artists_sub">Dengan aplikasi pembangun anda sendiri atau muat turun data</string>
     <string name="spot_session_followed_artists_info">Log masuk pada halaman Spotify hanya membaca lagu yang anda sukai dan senarai main. Bawa artis yang anda ikuti daripada muat turun data Spotify dalam Bawa sejarah anda, atau sambungkan dengan aplikasi pembangun anda sendiri.</string>
+    <string name="spot_session_followed_artists_sub">Dengan muat turun data</string>
+    <string name="spot_session_followed_artists_info">Log masuk pada halaman Spotify hanya membaca lagu yang anda sukai dan senarai main. Bawa artis yang anda ikuti daripada muat turun data Spotify dalam Bawa sejarah anda.</string>
     <string name="spot_session_followed_artists_data">Muat turun data Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Buka Bawa sejarah anda untuk mengimport daripada eksport Spotify anda</string>
-    <string name="spot_session_followed_artists_own_app_sub">Sambungkan dengan API rasmi Spotify (memerlukan Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">lagu dalam cache luar talian disimpan semasa dimainkan offline</string>
     <string name="hl_library_tabs">Tab dalam Pustaka</string>
     <string name="hl_library_tabs_info">Pilih tab yang dipaparkan di bahagian atas Pustaka. Senarai main sentiasa dipaparkan.</string>

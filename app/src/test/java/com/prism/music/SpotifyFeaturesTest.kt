@@ -28,6 +28,9 @@ import com.prism.music.data.spotify.SpotifyLikes
 import com.prism.music.data.spotify.SpotifyParse
 import com.prism.music.data.spotify.SpotifyPlaylists
 import com.prism.music.data.spotify.SpotifyRecent
+import com.prism.music.data.spotify.SpotifyLibrary
+import com.prism.music.data.spotify.SpotifyPlaylist
+import com.prism.music.data.spotify.SpotifyTrack
 import com.prism.music.data.spotify.SpotifyStore
 import com.prism.music.data.spotify.SpotifyTokens
 import com.prism.music.data.spotify.SpotifyTop
@@ -459,5 +462,50 @@ class SpotifyFeaturesTest {
         assertTrue(likedHere.isEmpty())
         likes.forget()
         assertFalse(File(dir, "likes.json").exists())
+    }
+
+    // ---- Long lists (dataBb-B17)
+
+    /** A playlist of [total] songs, read as many pages as it's asked for. */
+    private fun longList(total: Int) = object : SpotifyLibrary {
+        override val canWrite = false
+        override val readsFollowed = false
+        override val snapshotsTell = true
+        override val listedAll = true
+        var reads = 0
+        override suspend fun playlists(maxPages: Int) = listOf(SpotifyPlaylist("p1", "Long one", ownerId = "samr", snapshot = "s1", total = total))
+        override suspend fun playlistItems(id: String, maxPages: Int): List<SpotifyTrack> {
+            reads++
+            return (0 until minOf(total, maxPages * 50)).map { SpotifyTrack("spotify:track:$it", "Song $it", listOf("Nova"), durationMs = 200_000) }
+        }
+        override suspend fun playlistSnapshot(id: String) = "s1" to null
+        override suspend fun savedTracks(max: Int) = emptyList<SavedTrack>()
+    }
+
+    @Test fun aLongPlaylistIsReadWholeAndOneCutBeforeIsReadAgain() = runBlocking {
+        val library = longList(2_500)
+        fun playlists() = SpotifyPlaylists(api, db, importer, dir, FakeHands(), matchOf(), pause = {}, library = { library })
+        playlists().refreshAll("samr", now = 1)
+        assertEquals(2_500, playlists().mirror().lists.single().tracks.size)
+        playlists().refreshAll("samr", now = 2)
+        assertEquals("unchanged: not read again", 1, library.reads)
+        // As 1.9.1 kept it: no note of how far it read.
+        val file = File(dir, "playlists.json")
+        val kept = file.readText()
+        assertTrue("\"pages\":200" in kept)
+        file.writeText(kept.replace(",\"pages\":200", ""))
+        playlists().refreshAll("samr", now = 3)
+        assertEquals(2, library.reads)
+        playlists().refreshAll("samr", now = 4)
+        assertEquals("once is enough", 2, library.reads)
+    }
+
+    @Test fun likesThatDidntAllFitAreSaidSo() = runBlocking {
+        net.routes["https://api.spotify.com/v1/me/tracks"] = {
+            200 to SpotifyFixtures.page(listOf(SpotifyFixtures.saved(blinding, "2025-01-01T00:00:00Z"), SpotifyFixtures.saved(antiHero, "2025-01-02T00:00:00Z")))
+        }
+        fun likes(max: Int) = SpotifyLikes(api, db, importer, dir, {}, { emptySet() }, matchOf(), pause = {}, max = max)
+        assertEquals(2, likes(2).sync(now = 1).cutAt)
+        assertEquals(0, likes(3).sync(now = 2).cutAt)
     }
 }

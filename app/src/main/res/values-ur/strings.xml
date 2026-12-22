@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">سمارٹ ڈاؤن لوڈز وہ گانے آف لائن تیار رکھتا ہے جنہیں آپ کے چلانے کا امکان ہے: 1 GB تک، Wi-Fi پر۔ اسے کسی بھی وقت ترتیبات ← ڈاؤن لوڈز اور ڈیٹا میں بدلیں۔</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" لوڈ ہو رہی ہے…</string>
+    <string name="list_cut_at">\"%1$s\" پوری نہیں پڑھی جا سکی: صرف %2$s۔</string>
     <string name="song_details">گانے کی تفصیلات</string>
     <string name="song_details_plays">YouTube Music پر پلے</string>
     <string name="song_details_views">YouTube پر ویوز</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">ویڈیو نہیں بن سکی</string>
     <string name="spot_session_followed_artists_sub">اپنی ڈیولپر ایپ یا ڈیٹا ڈاؤن لوڈ کے ساتھ</string>
     <string name="spot_session_followed_artists_info">Spotify کے صفحے پر سائن ان صرف آپ کے پسندیدہ گانے اور پلے لسٹس پڑھتا ہے۔ فالو کیے ہوئے فنکار اپنی ہسٹری لائیں میں Spotify کے ڈیٹا ڈاؤن لوڈ سے لائیں، یا اپنی ڈیولپر ایپ سے جوڑیں۔</string>
+    <string name="spot_session_followed_artists_sub">ڈیٹا ڈاؤن لوڈ کے ساتھ</string>
+    <string name="spot_session_followed_artists_info">Spotify کے صفحے پر سائن ان صرف آپ کے پسندیدہ گانے اور پلے لسٹس پڑھتا ہے۔ فالو کیے ہوئے فنکار اپنی ہسٹری لائیں میں Spotify کے ڈیٹا ڈاؤن لوڈ سے لائیں۔</string>
     <string name="spot_session_followed_artists_data">Spotify ڈیٹا ڈاؤن لوڈ</string>
     <string name="spot_session_followed_artists_data_sub">اپنی Spotify ایکسپورٹ سے امپورٹ کرنے کے لیے اپنی ہسٹری لائیں کھولیں</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify کے سرکاری API سے جوڑیں (Spotify Premium درکار ہے)</string>
     <string name="dd_saved_while_playing_keywords">کیش شدہ گانے کیش آف لائن چلتے وقت محفوظ cache offline</string>
     <string name="hl_library_tabs">لائبریری کے ٹیبز</string>
     <string name="hl_library_tabs_info">چنیں کہ لائبریری کے اوپر کون سے ٹیبز دکھیں۔ پلے لسٹس ہمیشہ دکھتا ہے۔</string>

@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Smart Downloads hält die Songs, die du wahrscheinlich hörst, offline bereit: bis zu 1 GB, über Wi-Fi. Ändere das jederzeit unter Einstellungen → Downloads &amp; Daten.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">„%1$s“ wird geladen…</string>
+    <string name="list_cut_at">„%1$s“ wurde nicht ganz gelesen: nur %2$s.</string>
     <string name="song_details">Song-Details</string>
     <string name="song_details_plays">Wiedergaben auf YouTube Music</string>
     <string name="song_details_views">Aufrufe auf YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Das Video konnte nicht erstellt werden</string>
     <string name="spot_session_followed_artists_sub">Mit eigener Entwickler-App oder Datendownload</string>
     <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“, oder verbinde dich mit deiner eigenen Entwickler-App.</string>
+    <string name="spot_session_followed_artists_sub">Mit einem Datendownload</string>
+    <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“.</string>
     <string name="spot_session_followed_artists_data">Datendownload von Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Öffne „Deinen Verlauf mitbringen“, um aus deinem Spotify-Export zu importieren</string>
-    <string name="spot_session_followed_artists_own_app_sub">Über die offizielle Spotify-API verbinden (braucht Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">zwischengespeicherte songs cache offline beim hören gespeichert</string>
     <string name="hl_library_tabs">Tabs in der Mediathek</string>
     <string name="hl_library_tabs_info">Wähle, welche Tabs oben in der Mediathek erscheinen. Playlists wird immer angezeigt.</string>

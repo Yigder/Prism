@@ -4540,6 +4540,7 @@
     <string name="smart_downloads_offer_body">Os Downloads inteligentes deixam prontas offline as músicas que você provavelmente vai ouvir: até 1 GB, no Wi-Fi. Mude quando quiser em Configurações → Downloads e dados.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Carregando \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" não foi lida por inteiro: só %2$s.</string>
     <string name="song_details">Detalhes da música</string>
     <string name="song_details_plays">Reproduções no YouTube Music</string>
     <string name="song_details_views">Visualizações no YouTube</string>
@@ -6048,9 +6049,10 @@
     <string name="lyric_share_video_failed">Não foi possível criar o vídeo</string>
     <string name="spot_session_followed_artists_sub">Com seu app de desenvolvedor ou um download de dados</string>
     <string name="spot_session_followed_artists_info">Entrar pela página do Spotify lê apenas suas músicas curtidas e playlists. Traga os artistas que você segue de um download de dados do Spotify em Trazer seu histórico, ou conecte com seu próprio app de desenvolvedor.</string>
+    <string name="spot_session_followed_artists_sub">Com um download de dados</string>
+    <string name="spot_session_followed_artists_info">Entrar pela página do Spotify lê apenas suas músicas curtidas e playlists. Traga os artistas que você segue de um download de dados do Spotify em Trazer seu histórico.</string>
     <string name="spot_session_followed_artists_data">Download de dados do Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Abra Trazer seu histórico para importar do seu arquivo do Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Conecte com a API oficial do Spotify (precisa do Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">músicas em cache offline salvas ao tocar cached songs</string>
     <string name="hl_library_tabs">Abas na Biblioteca</string>
     <string name="hl_library_tabs_info">Escolha quais abas aparecem no topo da Biblioteca. Playlists sempre aparece.</string>

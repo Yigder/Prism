@@ -1589,6 +1589,10 @@ fun KeepAtTopUntilScrolled(state: androidx.compose.foundation.lazy.LazyListState
     LaunchedEffect(state) {
         state.interactionSource.interactions.collect { if (it is androidx.compose.foundation.interaction.DragInteraction.Start) scrolled = true }
     }
+    // TalkBack, a D-pad and a mouse wheel scroll without a drag. The scrollToItem below sets neither of these.
+    LaunchedEffect(state) {
+        androidx.compose.runtime.snapshotFlow { state.lastScrolledForward || state.lastScrolledBackward }.collect { if (it) scrolled = true }
+    }
     LaunchedEffect(state) {
         androidx.compose.runtime.snapshotFlow { state.layoutInfo.totalItemsCount }.collect {
             if (!scrolled && (state.firstVisibleItemIndex != 0 || state.firstVisibleItemScrollOffset != 0)) state.scrollToItem(0)

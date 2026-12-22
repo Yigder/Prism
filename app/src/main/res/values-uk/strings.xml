@@ -4606,6 +4606,7 @@
     <string name="smart_downloads_offer_body">«Розумні завантаження» тримають готовими офлайн пісні, які ти, імовірно, увімкнеш: до 1 GB, через Wi-Fi. Змінюй будь-коли в Налаштування → Завантаження й дані.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Завантажується «%1$s»…</string>
+    <string name="list_cut_at">«%1$s» прочитано не повністю: лише %2$s.</string>
     <string name="song_details">Про пісню</string>
     <string name="song_details_plays">Прослуховувань у YouTube Music</string>
     <string name="song_details_views">Переглядів на YouTube</string>
@@ -6141,9 +6142,10 @@
     <string name="lyric_share_video_failed">Не вдалося створити відео</string>
     <string name="spot_session_followed_artists_sub">Через власний застосунок розробника або вивантаження даних</string>
     <string name="spot_session_followed_artists_info">Вхід на сторінці Spotify читає лише пісні, що сподобалися, і плейлисти. Перенеси виконавців, на яких ти підписаний, із вивантаження даних Spotify у розділі «Перенеси свою історію» або підключися через власний застосунок розробника.</string>
+    <string name="spot_session_followed_artists_sub">Через вивантаження даних</string>
+    <string name="spot_session_followed_artists_info">Вхід на сторінці Spotify читає лише пісні, що сподобалися, і плейлисти. Перенеси виконавців, на яких ти підписаний, із вивантаження даних Spotify у розділі «Перенеси свою історію».</string>
     <string name="spot_session_followed_artists_data">Вивантаження даних Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Відкрий «Перенеси свою історію», щоб імпортувати з вивантаження Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Підключення через офіційний API Spotify (потрібен Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">кешовані пісні кеш офлайн збережено під час відтворення cache offline</string>
     <string name="hl_library_tabs">Вкладки в бібліотеці</string>
     <string name="hl_library_tabs_info">Вибери, які вкладки показувати вгорі бібліотеки. «Плейлисти» видно завжди.</string>

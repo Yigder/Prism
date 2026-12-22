@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Az Okos letöltések offline készenlétben tartják a dalokat, amelyeket valószínűleg meghallgatsz: legfeljebb 1 GB, Wi-Fi-n. Bármikor módosíthatod itt: Beállítások → Letöltések és adatok.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">„%1$s” betöltése…</string>
+    <string name="list_cut_at">A(z) „%1$s” nem olvasható be teljesen: csak %2$s.</string>
     <string name="song_details">A dal adatai</string>
     <string name="song_details_plays">Lejátszások a YouTube Musicon</string>
     <string name="song_details_views">Megtekintések a YouTube-on</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Nem sikerült elkészíteni a videót</string>
     <string name="spot_session_followed_artists_sub">Saját fejlesztői alkalmazással vagy adatletöltéssel</string>
     <string name="spot_session_followed_artists_info">A Spotify oldalán való bejelentkezés csak a kedvelt dalaidat és a lejátszási listáidat olvassa be. A követett előadókat a Spotify adatletöltéséből hozhatod át a Hozd át az előzményeidet részben, vagy csatlakozz saját fejlesztői alkalmazással.</string>
+    <string name="spot_session_followed_artists_sub">Adatletöltéssel</string>
+    <string name="spot_session_followed_artists_info">A Spotify oldalán való bejelentkezés csak a kedvelt dalaidat és a lejátszási listáidat olvassa be. A követett előadókat a Spotify adatletöltéséből hozhatod át a Hozd át az előzményeidet részben.</string>
     <string name="spot_session_followed_artists_data">Spotify adatletöltés</string>
     <string name="spot_session_followed_artists_data_sub">Nyisd meg a Hozd át az előzményeidet részt a Spotify-export importálásához</string>
-    <string name="spot_session_followed_artists_own_app_sub">Csatlakozás a Spotify hivatalos API-jával (Spotify Premium szükséges)</string>
     <string name="dd_saved_while_playing_keywords">gyorsítótárazott dalok gyorsítótár offline lejátszás közben mentve cache cached songs</string>
     <string name="hl_library_tabs">Lapok a Könyvtárban</string>
     <string name="hl_library_tabs_info">Válaszd ki, mely lapok jelenjenek meg a Könyvtár tetején. A Lejátszási listák mindig látszik.</string>

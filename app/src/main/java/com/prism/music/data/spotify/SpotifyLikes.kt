@@ -41,6 +41,8 @@ data class LikesState(
     val lastRun: Long = 0,
     val likedHere: Int = 0,
     val likedOnSpotify: Int = 0,
+    /** Spotify has more likes than a run reads: how many it read; 0 when all of them. */
+    val cutAt: Int = 0,
 )
 
 /**
@@ -123,6 +125,8 @@ class SpotifyLikes(
     private val pause: suspend (Long) -> Unit = { delay(it) },
     /** Where Liked Songs are read from now: the Web API, or the sign-in (1.8.7.5: read only, so one way). */
     private val library: () -> SpotifyLibrary = ApiLibrary(api).let { own -> { own } },
+    /** The most Liked Songs a run reads. */
+    private val max: Int = MAX_LIKES,
 ) {
     private val file = File(dir, "likes.json")
     private val json = Json { ignoreUnknownKeys = true }
@@ -142,8 +146,8 @@ class SpotifyLikes(
     /** Spotify likes waiting for their match (kept when an import is removed, or they'd never be liked here). */
     fun matchKeys(): Set<String> = state().waitingHere.values.toSet()
 
-    /** Spotify's Liked Songs, page by page (up to [MAX_LIKES]). */
-    suspend fun spotifyLikes(): List<SavedTrack> = library().savedTracks(MAX_LIKES)
+    /** Spotify's Liked Songs, page by page (up to [max]). */
+    suspend fun spotifyLikes(): List<SavedTrack> = library().savedTracks(max)
 
     suspend fun prismLikes(): List<PrismLike> = db.songs().liked().filter { !it.id.startsWith(Song.LOCAL_PREFIX) && !it.isVideo }
         .map { e -> e.toSong().let { s -> PrismLike(s.id, s.title, s.primaryArtist.ifBlank { e.artistName }, s.durationSec, e.likedAt) } }
@@ -206,6 +210,7 @@ class SpotifyLikes(
         state = LikesPlan.after(state, spotify, prism, songs.map { it.id }, found, unprocessed, now).copy(
             waitingHere = stillWaiting, links = links, notOnSpotify = notFound,
             likedHere = state.likedHere + songs.size, likedOnSpotify = state.likedOnSpotify + found.distinct().size,
+            cutAt = if (spotify.size >= max) spotify.size else 0,
         )
         save(state)
         state
@@ -238,7 +243,7 @@ class SpotifyLikes(
     }
 
     companion object {
-        const val MAX_LIKES = 5_000
+        const val MAX_LIKES = 20_000
         const val SEARCHES_PER_RUN = 60
         const val AT_ONCE = 25
         /** Spotify's most per save (PUT /me/library). */

@@ -4540,6 +4540,7 @@
     <string name="smart_downloads_offer_body">Les Téléchargements intelligents gardent prêts hors ligne les titres que vous écouterez probablement : jusqu’à 1 GB, en Wi-Fi. Modifiez cela à tout moment dans Paramètres → Téléchargements et données.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Chargement de « %1$s »…</string>
+    <string name="list_cut_at">« %1$s » n’a pas été lu en entier : seulement %2$s.</string>
     <string name="song_details">Détails du titre</string>
     <string name="song_details_plays">Écoutes sur YouTube Music</string>
     <string name="song_details_views">Vues sur YouTube</string>
@@ -6048,9 +6049,10 @@
     <string name="lyric_share_video_failed">Impossible de créer la vidéo</string>
     <string name="spot_session_followed_artists_sub">Avec votre appli de développeur ou un téléchargement de données</string>
     <string name="spot_session_followed_artists_info">La connexion sur la page de Spotify lit seulement vos titres likés et vos playlists. Importez les artistes que vous suivez depuis un téléchargement de données Spotify dans Importer votre historique, ou connectez-vous avec votre propre appli de développeur.</string>
+    <string name="spot_session_followed_artists_sub">Avec un téléchargement de données</string>
+    <string name="spot_session_followed_artists_info">La connexion sur la page de Spotify lit seulement vos titres likés et vos playlists. Importez les artistes que vous suivez depuis un téléchargement de données Spotify dans Importer votre historique.</string>
     <string name="spot_session_followed_artists_data">Téléchargement de données Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Ouvrez Importer votre historique pour importer depuis votre export Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Connexion avec l’API officielle de Spotify (Spotify Premium requis)</string>
     <string name="dd_saved_while_playing_keywords">titres en cache hors ligne enregistrés pendant l’écoute</string>
     <string name="hl_library_tabs">Onglets de la Bibliothèque</string>
     <string name="hl_library_tabs_info">Choisissez les onglets affichés en haut de la Bibliothèque. Playlists est toujours affiché.</string>

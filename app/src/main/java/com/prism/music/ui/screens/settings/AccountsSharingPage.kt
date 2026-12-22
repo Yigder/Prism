@@ -564,12 +564,15 @@ private fun SpotifyFeatureRows(session: Boolean) {
     if (o.playlists) SwitchRow(tr(R.string.spot_keep_in_step), o.keepInStep, info = tr(if (session) R.string.spot_session_keep_in_step_info else R.string.spot_keep_in_step_info)) { spotify.setKeepInStep(it) }
     // The sign-in can read the playlists you follow: by themselves with this on, a tap each in Library with it off.
     if (session && o.playlists) SwitchRow(tr(R.string.spot_session_followed_all), o.followedToo, info = tr(R.string.spot_session_followed_all_info)) { spotify.setFollowedToo(it) }
+    // More likes than a run reads: said under the switch, so it isn't taken for all of them.
+    val likesCut = remember(o.likes) { spotify.likes.state().cutAt }.takeIf { o.likes && it > 0 }
+        ?.let { tr(R.string.list_cut_at, tr(R.string.liked_songs), com.prism.music.data.model.songCount(it)) }
     // Read only: Spotify's likes come into Prism, nothing goes back.
     if (session) {
-        SwitchRow(tr(R.string.spot_session_likes), o.likes, value = status(SpotifyFeature.LIKES), info = tr(R.string.spot_session_likes_info)) { spotify.setEnabled(SpotifyFeature.LIKES, it) }
-        // #696 (I144): the sign-in can't read followed artists; point to the two ways that do.
+        SwitchRow(tr(R.string.spot_session_likes), o.likes, value = status(SpotifyFeature.LIKES, likesCut), info = tr(R.string.spot_session_likes_info)) { spotify.setEnabled(SpotifyFeature.LIKES, it) }
+        // #696 (I144): the sign-in can't read followed artists; point to the data download, which does.
+        // (A developer app can't either: Prism never asks for them there.)
         var followedArtistsSheet by rememberSaveable { mutableStateOf(false) }
-        var ownAppSheet by rememberSaveable { mutableStateOf(false) }
         LinkRow(
             tr(R.string.imp_artists),
             modifier = Modifier.alpha(0.55f),
@@ -585,18 +588,10 @@ private fun SpotifyFeatureRows(session: Boolean) {
                     followedArtistsSheet = false
                     nav.go(Routes.BRING_HISTORY)
                 }
-                LinkRow(
-                    tr(R.string.spot_session_own_app),
-                    value = tr(R.string.spot_session_followed_artists_own_app_sub),
-                ) {
-                    followedArtistsSheet = false
-                    ownAppSheet = true
-                }
             }
         }
-        if (ownAppSheet) SpotifyConnectSheet(reconnect = false) { ownAppSheet = false }
     } else SwitchRow(
-        tr(R.string.spot_likes), o.likes, value = status(SpotifyFeature.LIKES, if (checking) tr(R.string.spot_likes_counting) else null),
+        tr(R.string.spot_likes), o.likes, value = status(SpotifyFeature.LIKES, if (checking) tr(R.string.spot_likes_counting) else likesCut),
         info = tr(R.string.spot_likes_info),
     ) { on ->
         if (!on) spotify.setEnabled(SpotifyFeature.LIKES, false)

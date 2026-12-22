@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Οι Έξυπνες λήψεις κρατούν έτοιμα εκτός σύνδεσης τα τραγούδια που πιθανώς θα παίξεις: έως 1 GB, μέσω Wi-Fi. Άλλαξέ το όποτε θέλεις στις Ρυθμίσεις → Λήψεις &amp; δεδομένα.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Φόρτωση του «%1$s»…</string>
+    <string name="list_cut_at">Δεν διαβάστηκε όλο το «%1$s»: μόνο %2$s.</string>
     <string name="song_details">Λεπτομέρειες τραγουδιού</string>
     <string name="song_details_plays">Αναπαραγωγές στο YouTube Music</string>
     <string name="song_details_views">Προβολές στο YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Δεν ήταν δυνατή η δημιουργία του βίντεο</string>
     <string name="spot_session_followed_artists_sub">Με δική σου εφαρμογή προγραμματιστή ή λήψη δεδομένων</string>
     <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου», ή σύνδεσε με δική σου εφαρμογή προγραμματιστή.</string>
+    <string name="spot_session_followed_artists_sub">Με λήψη δεδομένων</string>
+    <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου».</string>
     <string name="spot_session_followed_artists_data">Λήψη δεδομένων Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Άνοιξε το «Φέρε το ιστορικό σου» για εισαγωγή από την εξαγωγή σου του Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Σύνδεση με το επίσημο API του Spotify (χρειάζεται Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">τραγούδια στην προσωρινή μνήμη cache εκτός σύνδεσης αποθήκευση κατά την αναπαραγωγή offline</string>
     <string name="hl_library_tabs">Καρτέλες στη Βιβλιοθήκη</string>
     <string name="hl_library_tabs_info">Διάλεξε ποιες καρτέλες φαίνονται στο πάνω μέρος της Βιβλιοθήκης. Οι Playlist φαίνονται πάντα.</string>

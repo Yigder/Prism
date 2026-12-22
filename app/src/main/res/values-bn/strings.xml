@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">স্মার্ট ডাউনলোড আপনি যে গানগুলো চালাতে পারেন সেগুলো অফলাইনের জন্য তৈরি রাখে: 1 GB পর্যন্ত, Wi-Fi-তে। যখন খুশি সেটিংস → ডাউনলোড ও ডেটা-তে বদলাতে পারবেন।</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" লোড হচ্ছে…</string>
+    <string name="list_cut_at">\"%1$s\"-এর সবটা পড়া যায়নি: শুধু %2$s।</string>
     <string name="song_details">গানের তথ্য</string>
     <string name="song_details_plays">YouTube Music-এ প্লে</string>
     <string name="song_details_views">YouTube-এ ভিউ</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">ভিডিওটি বানানো যায়নি</string>
     <string name="spot_session_followed_artists_sub">নিজের ডেভেলপার অ্যাপ বা ডেটা ডাউনলোড দিয়ে</string>
     <string name="spot_session_followed_artists_info">Spotify-এর পেজে সাইন ইন করলে শুধু আপনার পছন্দের গান আর প্লেলিস্ট পড়া হয়। ফলো করা শিল্পীদের আপনার ইতিহাস নিয়ে আসুন থেকে Spotify-এর ডেটা ডাউনলোড দিয়ে আনুন, অথবা নিজের ডেভেলপার অ্যাপ দিয়ে কানেক্ট করুন।</string>
+    <string name="spot_session_followed_artists_sub">ডেটা ডাউনলোড দিয়ে</string>
+    <string name="spot_session_followed_artists_info">Spotify-এর পেজে সাইন ইন করলে শুধু আপনার পছন্দের গান আর প্লেলিস্ট পড়া হয়। ফলো করা শিল্পীদের আপনার ইতিহাস নিয়ে আসুন থেকে Spotify-এর ডেটা ডাউনলোড দিয়ে আনুন।</string>
     <string name="spot_session_followed_artists_data">Spotify ডেটা ডাউনলোড</string>
     <string name="spot_session_followed_artists_data_sub">আপনার Spotify এক্সপোর্ট থেকে ইমপোর্ট করতে আপনার ইতিহাস নিয়ে আসুন খুলুন</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify-এর অফিসিয়াল API দিয়ে কানেক্ট করুন (Spotify Premium লাগে)</string>
     <string name="dd_saved_while_playing_keywords">ক্যাশ করা গান ক্যাশ অফলাইন চলার সময় সেভ হওয়া cache offline</string>
     <string name="hl_library_tabs">লাইব্রেরির ট্যাব</string>
     <string name="hl_library_tabs_info">লাইব্রেরির উপরে কোন ট্যাবগুলো দেখাবে তা বাছুন। প্লেলিস্ট সবসময় দেখায়।</string>

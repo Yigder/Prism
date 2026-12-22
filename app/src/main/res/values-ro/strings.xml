@@ -4540,6 +4540,7 @@
     <string name="smart_downloads_offer_body">Descărcările inteligente țin pregătite offline melodiile pe care probabil le vei asculta: până la 1 GB, pe Wi-Fi. Schimbă oricând în Setări → Descărcări și date.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Se încarcă „%1$s”…</string>
+    <string name="list_cut_at">„%1$s” nu s-a citit în întregime: doar %2$s.</string>
     <string name="song_details">Detaliile melodiei</string>
     <string name="song_details_plays">Redări pe YouTube Music</string>
     <string name="song_details_views">Vizualizări pe YouTube</string>
@@ -6048,9 +6049,10 @@
     <string name="lyric_share_video_failed">Videoclipul nu a putut fi creat</string>
     <string name="spot_session_followed_artists_sub">Cu aplicația ta de dezvoltator sau cu datele descărcate</string>
     <string name="spot_session_followed_artists_info">Conectarea pe pagina Spotify citește doar melodiile apreciate și playlisturile. Adu artiștii urmăriți din datele descărcate de pe Spotify, în Adu-ți istoricul, sau conectează-te cu propria aplicație de dezvoltator.</string>
+    <string name="spot_session_followed_artists_sub">Cu datele descărcate</string>
+    <string name="spot_session_followed_artists_info">Conectarea pe pagina Spotify citește doar melodiile apreciate și playlisturile. Adu artiștii urmăriți din datele descărcate de pe Spotify, în Adu-ți istoricul.</string>
     <string name="spot_session_followed_artists_data">Date descărcate de pe Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Deschide Adu-ți istoricul ca să imporți din exportul Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Conectează-te prin API-ul oficial Spotify (necesită Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">melodii în cache offline salvate la redare cached songs</string>
     <string name="hl_library_tabs">File în Bibliotecă</string>
     <string name="hl_library_tabs_info">Alege ce file apar în partea de sus a Bibliotecii. Playlisturi apare mereu.</string>

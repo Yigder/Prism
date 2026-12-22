@@ -2,10 +2,13 @@ package com.prism.music
 
 import android.app.Activity
 import android.app.PendingIntent
+import android.app.RecoverableSecurityException
+import android.app.RemoteAction
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Intent
 import android.database.Cursor
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
@@ -65,8 +68,19 @@ class LyricsToFilesTest {
         val files = HashMap<Uri, File>()
         /** Called as a file is opened for reading. */
         @Volatile var opened: () -> Unit = {}
+        /** Android 10: the files the listener let Prism change; null when the test isn't about that. */
+        var allowed: MutableSet<Uri>? = null
         override fun onCreate() = true
         override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
+            val may = allowed
+            if (may != null && mode == "rw") {
+                if (uri !in may) {
+                    val app = RuntimeEnvironment.getApplication()
+                    val ask = PendingIntent.getActivity(app, uri.hashCode(), Intent("allow"), PendingIntent.FLAG_IMMUTABLE)
+                    throw RecoverableSecurityException(SecurityException("not yours"), "Allow?", RemoteAction(Icon.createWithResource(app, android.R.drawable.ic_menu_edit), "Allow", "Allow", ask))
+                }
+                return ParcelFileDescriptor.open(files.getValue(uri), ParcelFileDescriptor.MODE_READ_WRITE)
+            }
             check(mode == "r") { "written through $mode" }
             opened()
             return ParcelFileDescriptor.open(files[uri] ?: throw FileNotFoundException("$uri"), ParcelFileDescriptor.MODE_READ_ONLY)
@@ -434,6 +448,41 @@ class LyricsToFilesTest {
         compose.runOnIdle { registry.dispatchResult(launched[1], ActivityResult(Activity.RESULT_OK, null)) }
         until("the second song's lyrics") { lyricsIn(phone[1].first)?.contains("Words of Song 2") == true }
         // The writes end before the container closes.
+        until("no copies left") { copies().isEmpty() }
+    }
+
+    /** uishareda-B8: Android 10 asks about each file another app made, and then they're written. */
+    @Config(sdk = [29])
+    @Test fun android10AsksForEachFileAndThenWritesThem() {
+        val songs = (1..2).map { Song("local:$it", "Song $it", listOf(ArtistRef("Nova")), durationSec = 100) }
+        val phone = songs.mapIndexed { i, s -> put(i + 1, res("v23.mp3")).also { it.setLastModified(1) } to LocalMusic.Track(s, uri(i + 1), 0, 0, 0, 0, "audio/mpeg", 1) }
+        c.localMusic.setTracksForTest(phone.map { it.second })
+        runBlocking { songs.forEach { c.db.lyrics().put(LyricsEntity(it.id, LyricsSource.LRCLIB.name, true, "[00:01.00]Words of ${it.title}", System.currentTimeMillis())) } }
+        val may = HashSet<Uri>().also { media.allowed = it }
+        onOpen = { if (it !in may) throw SecurityException("not yours") }
+        val launched = ArrayList<Int>()
+        val registry = object : ActivityResultRegistry() {
+            override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) { launched += requestCode }
+        }
+        val owner = object : ActivityResultRegistryOwner { override val activityResultRegistry = registry }
+        compose.setContent {
+            CompositionLocalProvider(LocalContainer provides c, LocalActivityResultRegistryOwner provides owner) { LyricsToFilesHost() }
+        }
+        fun settle() { compose.waitForIdle(); shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(25) }
+        fun until(what: String, done: () -> Boolean) {
+            val end = System.currentTimeMillis() + 15_000
+            while (!done() && System.currentTimeMillis() < end) settle()
+            assertTrue(what, done())
+        }
+        settle()
+        compose.runOnIdle { c.lyricsToFiles.request(songs) }
+        until("asked about the first file") { launched.size == 1 }
+        may += uri(1)
+        compose.runOnIdle { registry.dispatchResult(launched[0], ActivityResult(Activity.RESULT_OK, null)) }
+        until("asked about the second file") { launched.size == 2 }
+        may += uri(2)
+        compose.runOnIdle { registry.dispatchResult(launched[1], ActivityResult(Activity.RESULT_OK, null)) }
+        until("both written") { phone.indices.all { lyricsIn(phone[it].first)?.contains("Words of Song ${it + 1}") == true } }
         until("no copies left") { copies().isEmpty() }
     }
 }

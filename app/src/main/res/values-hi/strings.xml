@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">स्मार्ट डाउनलोड वे गाने ऑफ़लाइन तैयार रखता है जिन्हें आप शायद चलाएंगे: 1 GB तक, Wi-Fi पर। इसे कभी भी सेटिंग → डाउनलोड &amp; डेटा में बदलें।</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" लोड हो रही है…</string>
+    <string name="list_cut_at">\"%1$s\" पूरी नहीं पढ़ी जा सकी: सिर्फ़ %2$s।</string>
     <string name="song_details">गाने की जानकारी</string>
     <string name="song_details_plays">YouTube Music पर प्ले</string>
     <string name="song_details_views">YouTube पर व्यूज़</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">वीडियो नहीं बन सका</string>
     <string name="spot_session_followed_artists_sub">अपने डेवलपर ऐप या डेटा डाउनलोड से</string>
     <string name="spot_session_followed_artists_info">Spotify के पेज पर साइन इन करने से सिर्फ़ आपके पसंद किए गए गाने और प्लेलिस्ट पढ़ी जाती हैं। फ़ॉलो किए गए कलाकार \"अपना इतिहास लाएं\" में Spotify के डेटा डाउनलोड से लाएं, या अपने डेवलपर ऐप से कनेक्ट करें।</string>
+    <string name="spot_session_followed_artists_sub">डेटा डाउनलोड से</string>
+    <string name="spot_session_followed_artists_info">Spotify के पेज पर साइन इन करने से सिर्फ़ आपके पसंद किए गए गाने और प्लेलिस्ट पढ़ी जाती हैं। फ़ॉलो किए गए कलाकार \"अपना इतिहास लाएं\" में Spotify के डेटा डाउनलोड से लाएं।</string>
     <string name="spot_session_followed_artists_data">Spotify डेटा डाउनलोड</string>
     <string name="spot_session_followed_artists_data_sub">अपने Spotify एक्सपोर्ट से इंपोर्ट करने के लिए \"अपना इतिहास लाएं\" खोलें</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify के आधिकारिक API से कनेक्ट करें (Spotify Premium ज़रूरी है)</string>
     <string name="dd_saved_while_playing_keywords">कैश किए गाने कैश ऑफ़लाइन चलते समय सेव हुए cache offline</string>
     <string name="hl_library_tabs">लाइब्रेरी के टैब</string>
     <string name="hl_library_tabs_info">चुनें कि लाइब्रेरी में सबसे ऊपर कौन से टैब दिखें। \"प्लेलिस्ट\" हमेशा दिखता है।</string>

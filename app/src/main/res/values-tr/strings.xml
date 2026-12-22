@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Akıllı İndirmeler, çalma ihtimalin yüksek şarkıları çevrimdışı hazır tutar: 1 GB\'a kadar, Wi-Fi\'da. İstediğin zaman Ayarlar → İndirilenler ve veri bölümünden değiştir.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">“%1$s” yükleniyor…</string>
+    <string name="list_cut_at">\"%1$s\" tamamen okunamadı: yalnızca %2$s.</string>
     <string name="song_details">Şarkı ayrıntıları</string>
     <string name="song_details_plays">YouTube Music\'te dinlenme</string>
     <string name="song_details_views">YouTube\'da izlenme</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Video oluşturulamadı</string>
     <string name="spot_session_followed_artists_sub">Kendi geliştirici uygulamanla veya veri indirmesiyle</string>
     <string name="spot_session_followed_artists_info">Spotify\'ın sayfasında oturum açmak yalnızca beğendiğin şarkıları ve çalma listelerini okur. Takip ettiğin sanatçıları Geçmişini getir bölümünden bir Spotify veri indirmesiyle getir ya da kendi geliştirici uygulamanla bağlan.</string>
+    <string name="spot_session_followed_artists_sub">Veri indirmesiyle</string>
+    <string name="spot_session_followed_artists_info">Spotify\'ın sayfasında oturum açmak yalnızca beğendiğin şarkıları ve çalma listelerini okur. Takip ettiğin sanatçıları Geçmişini getir bölümünden bir Spotify veri indirmesiyle getir.</string>
     <string name="spot_session_followed_artists_data">Spotify veri indirmesi</string>
     <string name="spot_session_followed_artists_data_sub">Spotify dışa aktarımından içe aktarmak için Geçmişini getir\'i aç</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify\'ın resmi API\'siyle bağlan (Spotify Premium gerekir)</string>
     <string name="dd_saved_while_playing_keywords">önbellekteki şarkılar önbellek çevrimdışı dinlerken kaydedilenler cache offline</string>
     <string name="hl_library_tabs">Kitaplık sekmeleri</string>
     <string name="hl_library_tabs_info">Kitaplık\'ın üstünde hangi sekmelerin görüneceğini seç. Çalma listeleri her zaman görünür.</string>

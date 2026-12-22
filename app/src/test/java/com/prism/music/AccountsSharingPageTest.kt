@@ -520,8 +520,8 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertNoSecretShown()
     }
 
-    /** #696 (I144): the dimmed Followed artists row on the session card opens a sheet to Bring your history or How to connect. */
-    @Test fun sessionFollowedArtistsRowOpensSheetToDataDownloadOrOwnApp() {
+    /** #696 (I144): the dimmed Followed artists row on the session card opens a sheet to Bring your history. */
+    @Test fun sessionFollowedArtistsRowOpensSheetToDataDownload() {
         signInToSpotify()
         show()
         val nc = navController!!
@@ -535,13 +535,9 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val row = t(R.string.imp_artists)
         tap(row)
         compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.spot_session_followed_artists_info))).fetchSemanticsNodes().isNotEmpty() }
-        // Own developer app opens the "How to connect" sheet.
-        compose.onNodeWithText(t(R.string.spot_session_own_app)).performClick()
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.cn_how_to_connect))).fetchSemanticsNodes().isNotEmpty() }
-        swipeSheetAway()
+        // A developer app can't read followed artists either: the sheet doesn't send anyone to one.
+        assertEquals(0, compose.onAllNodes(hasText(t(R.string.spot_session_own_app))).fetchSemanticsNodes().size)
         // Data download navigates to Bring your history.
-        tap(row)
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.spot_session_followed_artists_data))).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(t(R.string.spot_session_followed_artists_data)).performClick()
         compose.waitUntil(5_000) { route() == com.prism.music.ui.Routes.BRING_HISTORY }
         // Search finds Followed artists under Spotify.

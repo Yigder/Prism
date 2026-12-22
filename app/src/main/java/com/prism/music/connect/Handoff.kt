@@ -1,5 +1,6 @@
 package com.prism.music.connect
 
+import com.prism.music.plainDigits
 import com.prism.music.R
 import com.prism.music.tr
 import android.app.Application
@@ -372,7 +373,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * when it started; otherwise what's wrong with what was typed.
      */
     fun pairForSync(typedAddress: String, code: String): String? {
-        val digits = code.filter { it.isDigit() }
+        val digits = plainDigits(code).filter { it.isDigit() }
         if (digits.length != 6) return tr(R.string.device_sync_six_digits)
         val (host, port) = com.prism.music.sync.control.SyncTyping.hostAndPort(typedAddress) ?: return tr(R.string.device_sync_type_address)
         scope.launch {
@@ -843,7 +844,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
 
     /** The code the listener typed for [askingCodeFor] (null: cancelled). */
     fun submitCode(value: String?) {
-        code?.complete(value?.filter { it.isDigit() }?.takeIf { it.length == 6 })
+        code?.complete(value?.let { v -> plainDigits(v).filter { it.isDigit() } }?.takeIf { it.length == 6 })
     }
 
     /** A Prism was found at [hosts]: a TV's [tvName] is kept with the day; a null one (no TV) clears what was there. */

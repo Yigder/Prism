@@ -194,10 +194,11 @@ fun LookUndoBar(modifier: Modifier = Modifier, overPlayer: Boolean = false) {
     val c = LocalContainer.current
     var note by remember { mutableStateOf<UndoNote?>(null) }
     var shown by remember { mutableStateOf<UndoNote?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(Unit) {
         c.looks.notes.collectLatest { n ->
             note = n; shown = n
-            delay(5_000)
+            delay(undoBarMillis(context))
             note = null
         }
     }

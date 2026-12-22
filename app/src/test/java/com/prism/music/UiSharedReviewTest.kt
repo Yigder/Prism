@@ -154,6 +154,26 @@ class UiSharedReviewTest {
         assertEquals(1, undone)
     }
 
+    /** uishareda-B19: Android's "Time to take action" keeps the Look's Undo bar, as it does the Library's. */
+    @Test fun theLookUndoBarWaitsAsLongAsAndroidAsks() {
+        org.robolectric.Shadows.shadowOf(RuntimeEnvironment.getApplication().getSystemService(android.view.accessibility.AccessibilityManager::class.java))
+            .setInteractiveUiTimeout(20_000)
+        compose.setContent {
+            val s by container.settings.stored.collectAsState()
+            CompositionLocalProvider(LocalContainer provides container) {
+                PrismTheme(s, artworkColor = null) { CompositionLocalProvider(LocalAppSettings provides s) { LookUndoBar() } }
+            }
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { container.looks.offerUndo("Corners") {} }
+        fun bars() = compose.onAllNodes(hasText(tr(R.string.undo))).fetchSemanticsNodes().size
+        compose.mainClock.advanceTimeBy(10_000)
+        assertEquals("still there after 10 s", 1, bars())
+        compose.mainClock.advanceTimeBy(12_000)
+        assertEquals(0, bars())
+    }
+
     @Test fun theDayAndNightBarKeepsTouchesOffThePageUnderIt() {
         var under = 0
         compose.setContent {

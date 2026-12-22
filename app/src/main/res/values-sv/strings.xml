@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Smarta nedladdningar håller de låtar du troligen spelar redo offline: upp till 1 GB, på Wi-Fi. Ändra när du vill under Inställningar → Nedladdningar &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Läser in \"%1$s\"…</string>
+    <string name="list_cut_at">Hela \"%1$s\" lästes inte: bara %2$s.</string>
     <string name="song_details">Låtinformation</string>
     <string name="song_details_plays">Lyssningar på YouTube Music</string>
     <string name="song_details_views">Visningar på YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Kunde inte skapa videon</string>
     <string name="spot_session_followed_artists_sub">Med din egen utvecklarapp eller en datanedladdning</string>
     <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik, eller anslut med din egen utvecklarapp.</string>
+    <string name="spot_session_followed_artists_sub">Med en datanedladdning</string>
+    <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik.</string>
     <string name="spot_session_followed_artists_data">Spotifys datanedladdning</string>
     <string name="spot_session_followed_artists_data_sub">Öppna Ta med din historik för att importera från din Spotify-export</string>
-    <string name="spot_session_followed_artists_own_app_sub">Anslut med Spotifys officiella API (kräver Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">cachade låtar cache offline sparat under uppspelning</string>
     <string name="hl_library_tabs">Flikar i Bibliotek</string>
     <string name="hl_library_tabs_info">Välj vilka flikar som visas överst i Bibliotek. Spellistor visas alltid.</string>

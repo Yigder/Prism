@@ -4408,6 +4408,7 @@
     <string name="smart_downloads_offer_body">스마트 다운로드는 들을 가능성이 높은 곡을 오프라인용으로 준비해 둬요: 최대 1 GB, Wi-Fi에서요. 설정 → 다운로드 및 데이터에서 언제든 바꿀 수 있어요.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" 불러오는 중…</string>
+    <string name="list_cut_at">\"%1$s\"을(를) 모두 읽지 못했어요: %2$s만 읽었어요.</string>
     <string name="song_details">곡 정보</string>
     <string name="song_details_plays">YouTube Music 재생 수</string>
     <string name="song_details_views">YouTube 조회수</string>
@@ -5862,9 +5863,10 @@
     <string name="lyric_share_video_failed">동영상을 만들지 못했어요</string>
     <string name="spot_session_followed_artists_sub">내 개발자 앱이나 데이터 다운로드로 가져오기</string>
     <string name="spot_session_followed_artists_info">Spotify 페이지에서 로그인하면 좋아요 표시한 곡과 재생목록만 읽어요. 팔로우한 아티스트는 \'내 기록 가져오기\'에서 Spotify 데이터 다운로드로 가져오거나 내 개발자 앱으로 연결하세요.</string>
+    <string name="spot_session_followed_artists_sub">데이터 다운로드로 가져오기</string>
+    <string name="spot_session_followed_artists_info">Spotify 페이지에서 로그인하면 좋아요 표시한 곡과 재생목록만 읽어요. 팔로우한 아티스트는 \'내 기록 가져오기\'에서 Spotify 데이터 다운로드로 가져오세요.</string>
     <string name="spot_session_followed_artists_data">Spotify 데이터 다운로드</string>
     <string name="spot_session_followed_artists_data_sub">\'내 기록 가져오기\'를 열어 Spotify 내보내기에서 가져오기</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify 공식 API로 연결(Spotify Premium 필요)</string>
     <string name="dd_saved_while_playing_keywords">캐시 곡 오프라인 재생하며 저장 cache offline</string>
     <string name="hl_library_tabs">보관함의 탭</string>
     <string name="hl_library_tabs_info">보관함 위쪽에 표시할 탭을 고르세요. 재생목록은 항상 표시돼요.</string>

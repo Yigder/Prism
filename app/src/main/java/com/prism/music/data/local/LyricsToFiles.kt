@@ -1,5 +1,6 @@
 package com.prism.music.data.local
 
+import android.app.RecoverableSecurityException
 import android.content.Context
 import android.content.IntentSender
 import android.net.Uri
@@ -101,6 +102,25 @@ class LyricsToFiles(private val context: Context, private val c: AppContainer) {
     suspend fun writeRequest(items: List<Item>): IntentSender? = if (Build.VERSION.SDK_INT < 30) null else withContext(Dispatchers.IO) {
         MediaStore.createWriteRequest(context.contentResolver, (items.map { it.target.uri } + unfinished()).distinct()).intentSender
     }
+
+    /**
+     * Android 10 has no request for many files at once: it answers a write into another app's file with its own
+     * question about that one file. The next one still to ask, among [items] and any left cut short; null: none.
+     */
+    suspend fun nextQuestion(items: List<Item>): IntentSender? = if (Build.VERSION.SDK_INT != 29) null else withContext(Dispatchers.IO) {
+        (items.map { it.target.uri } + unfinished()).distinct().firstNotNullOfOrNull { uri ->
+            // Opened for writing and closed again: nothing in it changes.
+            try {
+                context.contentResolver.openFileDescriptor(uri, "rw")?.close()
+                null
+            } catch (e: Exception) {
+                (e as? RecoverableSecurityException)?.userAction?.actionIntent?.intentSender
+            }
+        }
+    }
+
+    /** Android 10: whether a file of [asked] was allowed already, so a later "no" still saves into those. */
+    var someAllowed = false
 
     /** The request whose permission question is open. Here, so they're still known when the screen is made anew. */
     var asked: Ready? = null

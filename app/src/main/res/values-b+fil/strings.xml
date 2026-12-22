@@ -4474,6 +4474,7 @@
     <string name="smart_downloads_offer_body">Pinapanatiling handa offline ng Smart Downloads ang mga kantang malamang mong pakinggan: hanggang 1 GB, sa Wi-Fi. Baguhin ito anumang oras sa Mga Setting → Mga download at data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Nilo-load ang \"%1$s\"…</string>
+    <string name="list_cut_at">Hindi nabasa ang buong \"%1$s\": %2$s lang.</string>
     <string name="song_details">Mga detalye ng kanta</string>
     <string name="song_details_plays">Mga play sa YouTube Music</string>
     <string name="song_details_views">Mga view sa YouTube</string>
@@ -5955,9 +5956,10 @@
     <string name="lyric_share_video_failed">Hindi magawa ang video</string>
     <string name="spot_session_followed_artists_sub">Gamit ang sarili mong developer app o data download</string>
     <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo, o kumonekta gamit ang sarili mong developer app.</string>
+    <string name="spot_session_followed_artists_sub">Gamit ang data download</string>
+    <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo.</string>
     <string name="spot_session_followed_artists_data">Spotify data download</string>
     <string name="spot_session_followed_artists_data_sub">Buksan ang Dalhin ang history mo para mag-import mula sa Spotify export mo</string>
-    <string name="spot_session_followed_artists_own_app_sub">Kumonekta gamit ang opisyal na API ng Spotify (kailangan ng Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">naka-cache na kanta cache offline na-save habang nagpe-play</string>
     <string name="hl_library_tabs">Mga tab sa Library</string>
     <string name="hl_library_tabs_info">Piliin kung aling mga tab ang lalabas sa itaas ng Library. Laging nakikita ang Mga Playlist.</string>
