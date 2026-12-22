@@ -92,6 +92,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -819,11 +820,13 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val blurImage = rememberFullArtworkBlur(songArt.takeIf { showsCoverBlur(playerBg, settings.lyricsPageBackground()) }, settings.player.blur)
     // I302 (#815): the Blurred cover background as the cover itself (made only when picked); the lyrics and queue keep the blur.
     val sharpImage = rememberFullArtworkBlur(songArt.takeIf { settings.player.coverSharp && playerBg == com.prism.music.data.prefs.PlayerBackground.BLUR }, sharp = true)
-    val fullBlur by animateFloatAsState(if (lyricsOpen || queueOpen || statsOpen) 1f else 0f, tween(360, easing = FastOutSlowInEasing), label = "fullBlur")
+    // Read only where it's drawn (the background, the canvas's darkening): the player isn't composed again each frame.
+    val fullBlur = animateFloatAsState(if (lyricsOpen || queueOpen || statsOpen) 1f else 0f, tween(360, easing = FastOutSlowInEasing), label = "fullBlur")
+    val panelBarelyOpen by remember { derivedStateOf { fullBlur.value < 0.5f } }
     // #320: over the White background the type and controls are dark ([PlayerInk]); over the lyrics and the queue (their
     // dark blurred cover), a canvas or a video behind, a wide player or immersive mode they're white as ever.
     val inkLight = playerBg == com.prism.music.data.prefs.PlayerBackground.WHITE && !wide && !canvasBehind && !videoBehind &&
-        fullBlur < 0.5f && !(settings.immersivePlayer && (!videoMode || settings.view.immersiveVideo))
+        panelBarelyOpen && !(settings.immersivePlayer && (!videoMode || settings.view.immersiveVideo))
     PlayerInk.light = inkLight
     DisposableEffect(Unit) { onDispose { PlayerInk.light = false } }
     // The status bar's and the navigation bar's icons dark over it too.
@@ -833,11 +836,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // A Full width cover meets the screen's edges, so it has square corners until it shrinks into the header.
     val artCorners = if (settings.coverSize == com.prism.music.data.prefs.CoverSize.FULL) 0.dp else settings.player.artCorners.dp
     // Another shape picked for the player's cover (1.7.7) keeps it all the way into the header.
-    val artShape = when {
-        vinyl -> CircleShape
-        settings.shapes.player != com.prism.music.data.prefs.CoverShape.ROUNDED && !cassette ->
-            com.prism.music.ui.theme.CoverShapes.of(settings.shapes.player, artCorners)
-        else -> RoundedCornerShape(lerp(artCorners, 8.dp, collapse.value))
+    // A lambda: the rounded corners change as the cover shrinks, read by the cover's layers alone.
+    val artShape: () -> Shape = {
+        when {
+            vinyl -> CircleShape
+            settings.shapes.player != com.prism.music.data.prefs.CoverShape.ROUNDED && !cassette ->
+                com.prism.music.ui.theme.CoverShapes.of(settings.shapes.player, artCorners)
+            else -> RoundedCornerShape(lerp(artCorners, 8.dp, collapse.value))
+        }
     }
     val roomyCover = settings.coverSize != com.prism.music.data.prefs.CoverSize.STANDARD
 
@@ -1008,15 +1014,16 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             .onPreviewKeyEvent { canvasTouches.tryEmit(Unit); false },
     ) {
         // ------------------------------------------------ Backdrop
-        PlayerGround(playerBg, settings, wide, covered, mesh, coverGradient, blurImage, sharpImage, fullBlur, seam = if (heroMode) heroHeight else 0.dp)
+        PlayerGround(playerBg, settings, wide, covered, mesh, coverGradient, blurImage, sharpImage, { fullBlur.value }, seam = if (heroMode) heroHeight else 0.dp)
         // Settings → Lyrics → Background (1.7.5): while the lyrics are open, their own background over the player's.
         val lyricsGround = settings.lyricsPageBackground()
-        val lyricsGroundT by animateFloatAsState(
+        val lyricsGroundT = animateFloatAsState(
             if (lyricsOpen && lyricsGround != com.prism.music.data.prefs.LyricsBackground.PLAYER) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "lyricsGround",
         )
-        if (lyricsGroundT > 0f) LyricsBackdrop(
+        val lyricsGroundUp by remember { derivedStateOf { lyricsGroundT.value > 0f } }
+        if (lyricsGroundUp) LyricsBackdrop(
             lyricsGround, settings, songArt, blurImage, canvas, canvasSaved, isPlaying,
-            Modifier.fillMaxSize().graphicsLayer { alpha = lyricsGroundT }, hold = covered,
+            Modifier.fillMaxSize().graphicsLayer { alpha = lyricsGroundT.value }, hold = covered,
         )
         // The visualizer's Glow behind everything, and its Bars along the bottom, under the controls.
         if (viz != null) when (vizStyle) {
@@ -1039,7 +1046,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             // Darkened under the type: lighter while the controls are away, stronger under the lyrics and the queue.
             val video = clip.clip != null || clip.spotify
             Box(Modifier.fillMaxSize().testTag("canvasScrim").drawBehind {
-                val s = canvasScrim(ctl(), fullBlur, video, settings.behavior.canvas.brightness)
+                val s = canvasScrim(ctl(), fullBlur.value, video, settings.behavior.canvas.brightness)
                 drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = s[0]), 0.5f to Color.Black.copy(alpha = s[1]), 1f to Color.Black.copy(alpha = s[2])))
             })
         }
@@ -1400,7 +1407,16 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 }
                                 // A record keeps its own round shadow and clip (the tonearm reaches past its edge); a
                                 // tape draws its own shell.
-                                .then(if (vinyl || cassette) Modifier else Modifier.shadow(if (artLoaded) 10.dp else 0.dp, com.prism.music.ui.theme.CoverShapes.shadowOf(artShape)).clip(artShape).background(Color.Black.copy(alpha = 0.18f))),
+                                .then(
+                                    if (vinyl || cassette) Modifier else Modifier
+                                        // As Modifier.shadow and .clip did, the shape read in the layer.
+                                        .graphicsLayer {
+                                            shadowElevation = (if (artLoaded) 10.dp else 0.dp).toPx()
+                                            shape = com.prism.music.ui.theme.CoverShapes.shadowOf(artShape())
+                                        }
+                                        .graphicsLayer { shape = artShape(); clip = true }
+                                        .background(Color.Black.copy(alpha = 0.18f)),
+                                ),
                             contentAlignment = Alignment.Center,
                         ) {
                             // Vinyl: the cover as a record's label, turning while it plays (the animated cover isn't used).
@@ -1429,7 +1445,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                         }
                         playFlash?.let { flash ->
                             LaunchedEffect(flash) { delay(700); playFlash = null }
-                            PlayFlashSign(flash, artShape, Modifier.matchParentSize())
+                            PlayFlashSign(flash, artShape(), Modifier.matchParentSize())
                         }
                     }
 

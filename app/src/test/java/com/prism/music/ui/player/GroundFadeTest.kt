@@ -126,7 +126,7 @@ class GroundFadeTest {
         compose.setContent {
             view = LocalView.current
             Box(Modifier.fillMaxSize().background(PlayerFallbackBackdrop)) {
-                PlayerGround(PlayerBackground.MESH, AppSettings(meshSpeed = 0f), wide = false, covered = false, mesh, null, cover, null, open, seam = 0.dp)
+                PlayerGround(PlayerBackground.MESH, AppSettings(meshSpeed = 0f), wide = false, covered = false, mesh, null, cover, null, { open }, seam = 0.dp)
             }
         }
         settle()

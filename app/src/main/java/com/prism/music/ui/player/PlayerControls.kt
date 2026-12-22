@@ -119,7 +119,9 @@ import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.theme.rememberHaptics
 import kotlinx.coroutines.delay
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 val PLAYER_GUTTER = 30.dp
 private val BOTTOM_ACTION_SIZE = 44.dp
@@ -558,15 +560,18 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         Box(Modifier.fillMaxWidth().offset(y = (-9).dp).heightIn(min = 16.dp)) {
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
-                if (left) Text(
-                    if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
-                    style = times, color = Color.White.copy(alpha = 0.55f),
-                    modifier = Modifier
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
-                        .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
-                )
+            // The bar fills and seeks left to right in every language (ThinSlider), so its times stand with it.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
+                    if (left) Text(
+                        if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
+                        style = times, color = Color.White.copy(alpha = 0.55f),
+                        modifier = Modifier
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+                            .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
+                    )
+                }
             }
             // What's between the times keeps clear of both, at the largest font too (round 4, A16: "Downloaded · Opus 160
             // kbps" lay over them). The room is the song's own length, the widest a time gets, so nothing moves as it plays.
@@ -728,22 +733,25 @@ internal fun TransportButtons(
     // With shuffle and repeat beside it, play's touch area gives a little room back (narrow phones).
     val playTouch = if (snug) 58.dp else if (compact) 76.dp else if (modes) 80.dp else 92.dp
     val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
-        if (modes) shuffle()
-        if (skips || episode) TransportSide(false, episode, previousEnabled, skipSize, 53.dp, onPrevious, onSeekBy, onPreviousSong)
-        if (style == TransportStyle.GLYPHS) {
-            if (isLoading) {
-                LoadingPause(Modifier.size(playTouch), onPlayPause) {
-                    CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
+    // Media controls keep their places right to left too: the glyphs don't mirror, so Next would point back.
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+            if (modes) shuffle()
+            if (skips || episode) TransportSide(false, episode, previousEnabled, skipSize, 53.dp, onPrevious, onSeekBy, onPreviousSong)
+            if (style == TransportStyle.GLYPHS) {
+                if (isLoading) {
+                    LoadingPause(Modifier.size(playTouch), onPlayPause) {
+                        CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
+                    }
+                } else {
+                    TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { onPlayPause() }
                 }
             } else {
-                TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { onPlayPause() }
+                PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
             }
-        } else {
-            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
+            if (skips || episode) TransportSide(true, episode, nextEnabled, skipSize, 53.dp, onNext, onSeekBy)
+            if (modes) repeat()
         }
-        if (skips || episode) TransportSide(true, episode, nextEnabled, skipSize, 53.dp, onNext, onSeekBy)
-        if (modes) repeat()
     }
 }
 
@@ -975,6 +983,10 @@ class PlayerVolume(
     /** The step last asked of Android, so a drag only sends the steps it crosses. */
     private var sent = -1
 
+    /** What changes the level and isn't Android's: casting, and Prism's own volume setting. */
+    internal val changes: List<kotlinx.coroutines.flow.Flow<Any?>> get() = listOfNotNull(cast?.state, prefs?.flow)
+    internal val casting: Boolean get() = cast?.casting == true
+
     /** While casting it's the speaker's or TV's own volume (when it has one). */
     private val remote: Int? get() = cast?.takeIf { it.casting }?.volume
 
@@ -1025,11 +1037,51 @@ fun rememberPlayerVolume(): PlayerVolume {
 @Composable
 fun FollowVolume(v: PlayerVolume) {
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val context = LocalContext.current
     LaunchedEffect(lifecycle, v) {
-        // Asked of Android off the main thread: a binder call twice a second showed in a slow phone's stalls (#103).
-        lifecycle.tickWhileShown(500) {
+        // Asked of Android when it says something changed. A speaker or TV gives no notice: twice a second while casting.
+        lifecycle.tickOnSoundNotice(context, volume = true, changes = v.changes, everyMs = { if (v.casting) 500 else SOUND_FALLBACK_MS }) {
+            // Off the main thread: a binder call showed in a slow phone's stalls (#103).
             if (!v.dragging) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { v.read() }.let { if (!v.dragging) v.level = it }
         }
+    }
+}
+
+/** Asked this often anyway, for a change Android gives no notice of. */
+private const val SOUND_FALLBACK_MS = 5_000L
+
+/**
+ * [tick] while shown: at once, when an output comes or goes (and, with [volume], when a volume changes), when one of
+ * [changes] has something new, and every [everyMs].
+ */
+private suspend fun androidx.lifecycle.Lifecycle.tickOnSoundNotice(
+    context: Context, volume: Boolean, changes: List<kotlinx.coroutines.flow.Flow<Any?>>, everyMs: () -> Long, tick: suspend () -> Unit,
+) = repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+    val notices = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    val am = context.getSystemService(AudioManager::class.java)
+    val devices = object : android.media.AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) { notices.trySend(Unit) }
+        override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) { notices.trySend(Unit) }
+    }
+    val receiver = if (!volume) null else object : android.content.BroadcastReceiver() {
+        override fun onReceive(c: Context?, intent: android.content.Intent?) { notices.trySend(Unit) }
+    }
+    am?.registerAudioDeviceCallback(devices, null)
+    // Not in Android's public list, though every Android sends it: the timer covers one that doesn't.
+    receiver?.let {
+        androidx.core.content.ContextCompat.registerReceiver(
+            context, it, android.content.IntentFilter("android.media.VOLUME_CHANGED_ACTION"), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+    }
+    try {
+        changes.forEach { flow -> launch { flow.collect { notices.trySend(Unit) } } }
+        while (isActive) {
+            tick()
+            kotlinx.coroutines.withTimeoutOrNull(everyMs()) { notices.receive() }
+        }
+    } finally {
+        am?.unregisterAudioDeviceCallback(devices)
+        receiver?.let { context.unregisterReceiver(it) }
     }
 }
 
@@ -1432,8 +1484,10 @@ fun OutputCaption() {
     val iconOnly = settings.view.outputIcon
     var inCar by remember { mutableStateOf(false) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(preferred, lifecycle, iconOnly) {
-        lifecycle.tickWhileShown(1500) {
+    // Again as the window is back in front: the system's output switcher can move the sound with no device coming or going.
+    val focused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    LaunchedEffect(preferred, lifecycle, iconOnly, focused) {
+        lifecycle.tickOnSoundNotice(context, volume = false, changes = emptyList(), everyMs = { SOUND_FALLBACK_MS }) {
             val (out, car) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 currentOutput(context, preferred) to (iconOnly && com.prism.music.playback.CarState.isInCar(context))
             }
@@ -1584,7 +1638,7 @@ fun OutputPickerSheet(phoneName: String, onDismiss: () -> Unit) {
     var current by remember { mutableStateOf(currentOutput(context, preferred)) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(preferred, lifecycle) {
-        lifecycle.tickWhileShown(1000) {
+        lifecycle.tickOnSoundNotice(context, volume = false, changes = emptyList(), everyMs = { 2_000 }) {
             val (o, now) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { outputOptions(context) to currentOutput(context, preferred) }
             options = o
             current = now
