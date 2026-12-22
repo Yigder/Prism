@@ -74,6 +74,12 @@ object ResumeRules {
      */
     const val PAUSE_HOLDS_MS = 60 * 60_000L
 
+    /**
+     * Many cars and headphones send "pause" themselves as they switch off, a moment before the connection ends. Prism
+     * can't tell that from the listener's own, so a pause this close to the drop is taken as the device's.
+     */
+    const val DEVICE_PAUSE_MS = 5_000L
+
     fun decide(f: ResumeFacts): ResumeAnswer {
         val away = f.now - f.times.droppedAt
         // A clock set back gives a negative time: nothing is held back for that.
@@ -89,7 +95,7 @@ object ResumeRules {
             f.memory.stop == ResumeStop.SLEEP -> ResumeAnswer.SLEEP_TIMER
             seenDrop && away < FLAKY_MS -> ResumeAnswer.FLAKY
             f.memory.stop == ResumeStop.LISTENER && seenDrop && away < PAUSE_HOLDS_MS &&
-                f.memory.stoppedAt in f.times.connectedAt..f.times.droppedAt -> ResumeAnswer.PAUSED_BY_LISTENER
+                f.memory.stoppedAt in f.times.connectedAt..(f.times.droppedAt - DEVICE_PAUSE_MS) -> ResumeAnswer.PAUSED_BY_LISTENER
             else -> ResumeAnswer.START
         }
     }

@@ -44,6 +44,23 @@ What changed in each release. Older releases are described on the [Releases page
 - **A link to a video that won't play:** Prism says why in plain words: private, removed, not available in your country or age-restricted.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
 - **Long lines on lyric cards are no longer cut off:** the words get smaller until all of them fit.
+- **Long playlists arrive whole:** adding or importing one takes every song, and Prism says when a list had to be cut.
+- **Lyrics in your own files on Android 10:** Prism asks Android first, so saving words into another app's music file works.
+- **Sing on more songs:** it works on songs whose saved vocals came from a copy in another quality, and its slider no longer sticks.
+- **Skipping with explicit songs hidden** no longer leaves the music silent.
+- **Playlist file sync:** if Prism can't read your file, Settings says sync is off and lets you start again from what's here.
+- **More of Prism in your language:** Signature styles, equalizer presets, podcast lengths, Rewind's month letters and more, and Arabic and Persian digits work when you type a number.
+- **Lists stay where you are** when you scroll with TalkBack, a remote or a mouse, and the Undo bar waits as long as Android's "Time to take action" says.
+- **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery.
+- **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner.
+- **Links and Blends:** a link shows the song's name more often than "Loading…", and an open Blend stops asking for your code.
+- **On Windows, imported plays count:** they shape mixes, radio and suggestions.
+- **On Windows, a sleeping network drive** no longer freezes Local files, and a folder dropped on Prism plays.
+- **On Windows, less work for your disk:** Prism writes much less while playing, clears covers it no longer needs and makes smaller backups.
+- **On Windows, downloads that failed offline** try again, also after you change the language.
+- **On Windows, casting:** one failed send to a speaker no longer changes the sound format.
+- **On Windows, keys and lists:** Ctrl and the arrows no longer change the song while you type, a double click on Save makes one smart playlist, and "Add to playlist" lists your own first.
+- **On Windows, a Look you paste or open** is shown before you use it.
 
 ## 1.9.1
 

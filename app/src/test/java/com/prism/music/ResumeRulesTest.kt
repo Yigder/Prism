@@ -66,6 +66,13 @@ class ResumeRulesTest {
         assertEquals(ResumeAnswer.START, ask { it.copy(memory = ResumeMemory(ResumeStop.LISTENER, now - minute)) })
     }
 
+    @Test fun aCarThatPausesAsItSwitchesOffIsNotTheListener() {
+        val off = 10 * minute
+        assertEquals(ResumeAnswer.START, after(ResumeStop.LISTENER, pausedAgo = off, offAgo = off))
+        assertEquals(ResumeAnswer.START, after(ResumeStop.LISTENER, pausedAgo = off + 4_000, offAgo = off))
+        assertEquals(ResumeAnswer.PAUSED_BY_LISTENER, after(ResumeStop.LISTENER, pausedAgo = off + 5_000, offAgo = off))
+    }
+
     @Test fun theSleepTimerIsNotUndone() {
         assertEquals(ResumeAnswer.SLEEP_TIMER, after(ResumeStop.SLEEP, 9 * 60 * minute, 8 * 60 * minute, connectedAgo = 10 * 60 * minute))
         // The timer's pause also reaches the player as a pause: the sleep timer stays the reason, until something plays.
