@@ -4,6 +4,8 @@ import com.prism.music.R
 import com.prism.music.tr
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -446,7 +448,8 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
                     }
                 }
                 is HandoffResult.Failed -> _events.tryEmit(r.reason)
-                else -> _events.tryEmit(tr(R.string.couldn_t_reach_is_prism_open, ask.name))
+                // No connection at all, and no Wi-Fi to reach it over: say that (I450).
+                else -> _events.tryEmit(tr(if (socket == null && onMobileData(listOfNotNull(ask.address.hostAddress))) R.string.link_mobile_data else R.string.couldn_t_reach_is_prism_open, ask.name))
             }
         }
     }
@@ -911,10 +914,27 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             }
         }
         if (link != null) { _unreachable.value = _unreachable.value - d.key; return link to null }
-        val why = LinkReach.why(d.name, failures)
+        val why = if (failures.isNotEmpty() && onMobileData(d.hosts)) tr(R.string.link_mobile_data, d.name) else LinkReach.why(d.name, failures)
         _unreachable.value = _unreachable.value + (d.key to why)
         return null to why
     }
+
+    /**
+     * Mobile data, and no Wi-Fi or Ethernet (a VPN by itself is neither): [hosts] can't be reached, unless one is on a
+     * network of this phone's own (its hotspot). Only asked after a try failed; it never stops one.
+     */
+    private fun onMobileData(hosts: List<String>): Boolean = runCatching {
+        val cm = app.getSystemService(ConnectivityManager::class.java)
+        @Suppress("DEPRECATION")
+        val all = cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) }
+        val local = all.any {
+            !it.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                (it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
+        }
+        val own = Lan.ownNetworks()
+        !local && all.any { it.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) } &&
+            hosts.none { h -> LinkReach.literal(h)?.let { Lan.sameNetwork(it, own) } == true }
+    }.getOrDefault(false)
 
     private fun attempt(d: PrismDevice, link: HLink, request: HandoffRequest, repair: Boolean): HandoffResult = runCatching {
         peer.request(link, request, HandoffExpect(device = d.id, repair = repair)) { them ->

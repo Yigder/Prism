@@ -4400,6 +4400,7 @@
     <string name="link_refused">%1$s respondeu, mas o Prism de lá não está aceitando conexões. Abra o Prism nele e tente de novo.</string>
     <string name="link_other_network">Este celular não está na mesma rede que %1$s. Os dois estão no mesmo Wi-Fi?</string>
     <string name="link_no_answer">%1$s está neste Wi-Fi, mas não respondeu. O Prism está aberto lá? Se estiver, talvez seu Wi-Fi impeça os dispositivos de se comunicarem (isolamento de clientes, comum em redes de convidados).</string>
+    <string name="link_mobile_data">Este celular está usando dados móveis. Ative o Wi-Fi e conecte-se à mesma rede que %1$s.</string>
     <string name="link_tap_to_try_again">Não respondeu. Toque para tentar de novo</string>
     <string name="tv_pair_step_where">No celular, no player do Prism, toque na linha com o símbolo de transmitir abaixo dos controles (um toque, não segure), ou ⋯ → Tocar num alto-falante ou TV. Depois toque em Controle remoto ao lado de %1$s</string>
     <string name="tv_pair_step_sign_in">Depois toque em “Entrar nesta TV” no celular. Em seguida ele oferece levar também sua biblioteca e playlists (mais tarde: Controle remoto → Levar meu Prism)</string>

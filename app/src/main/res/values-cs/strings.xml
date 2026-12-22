@@ -4453,6 +4453,7 @@
     <string name="link_refused">%1$s odpověděl, ale Prism tam nepřijímá připojení. Otevřete na něm Prism a zkuste to znovu.</string>
     <string name="link_other_network">Tento telefon není ve stejné síti jako %1$s. Jsou obě zařízení na stejné Wi-Fi?</string>
     <string name="link_no_answer">%1$s je na této Wi-Fi, ale neodpověděl. Je tam Prism otevřený? Pokud ano, vaše Wi-Fi možná brání zařízením, aby se navzájem spojila (izolace klientů, běžná u sítí pro hosty).</string>
+    <string name="link_mobile_data">Tento telefon používá mobilní data. Zapněte Wi-Fi a připojte se ke stejné síti jako %1$s.</string>
     <string name="link_tap_to_try_again">Neodpověděl. Klepnutím to zkusíte znovu</string>
     <string name="tv_pair_step_where">V telefonu v přehrávači Prism klepněte na řádek se značkou odesílání pod ovládáním (klepnutí, ne dlouhé podržení), nebo ⋯ → Přehrát na reproduktoru nebo televizi. Pak klepněte na Ovladač vedle %1$s</string>
     <string name="tv_pair_step_sign_in">Pak v telefonu klepněte na „Přihlásit se na této televizi“. Potom nabídne přenést i knihovnu a playlisty (později: Ovladač → Přenést můj Prism)</string>

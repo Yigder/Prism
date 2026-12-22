@@ -4347,6 +4347,7 @@
     <string name="link_refused">%1$s válaszolt, de az ottani Prism nem fogad kapcsolatokat. Nyisd meg rajta a Prismet, aztán próbáld újra.</string>
     <string name="link_other_network">Ez a telefon nincs ugyanazon a hálózaton, mint %1$s. Mindkettő ugyanazon a Wi-Fin van?</string>
     <string name="link_no_answer">%1$s ezen a Wi-Fin van, de nem válaszolt. Nyitva van ott a Prism? Ha igen, a Wi-Fi talán nem engedi, hogy az eszközök elérjék egymást (kliensizoláció, vendéghálózatokon gyakori).</string>
+    <string name="link_mobile_data">Ez a telefon mobilnetet használ. Kapcsold be a Wi-Fit, és csatlakozz ugyanahhoz a hálózathoz, mint a(z) %1$s.</string>
     <string name="link_tap_to_try_again">Nem válaszolt. Koppints az újrapróbáláshoz</string>
     <string name="tv_pair_step_where">A telefonon, a Prism lejátszójában koppints a vezérlők alatti, átküldés jelű sorra (egy koppintás, nem hosszú nyomás), vagy ⋯ → Lejátszás hangszórón vagy tévén. Aztán koppints a Távirányítóra a(z) %1$s mellett</string>
     <string name="tv_pair_step_sign_in">Aztán koppints a telefonon a „Bejelentkezés ezen a tévén” gombra. Utána felajánlja a könyvtárad és a lejátszási listáid átvitelét is (később: Távirányító → A Prismem átvitele)</string>

@@ -4347,6 +4347,7 @@
     <string name="link_refused">%1$s hat geantwortet, aber Prism nimmt dort keine Verbindungen an. Öffne dort Prism und versuch es dann noch einmal.</string>
     <string name="link_other_network">Dieses Telefon ist nicht im selben Netzwerk wie %1$s. Sind beide im selben WLAN?</string>
     <string name="link_no_answer">%1$s ist in diesem WLAN, hat aber nicht geantwortet. Ist Prism dort geöffnet? Falls ja, lässt dein WLAN die Geräte vielleicht nicht miteinander sprechen (Client-Isolation, häufig in Gastnetzen).</string>
+    <string name="link_mobile_data">Dieses Smartphone nutzt mobile Daten. Schalte WLAN ein und verbinde dich mit demselben Netzwerk wie %1$s.</string>
     <string name="link_tap_to_try_again">Keine Antwort. Tippe, um es noch einmal zu versuchen</string>
     <string name="tv_pair_step_where">Tippe auf deinem Telefon im Player von Prism auf die Zeile mit dem Cast-Symbol unter den Steuerelementen (ein Tippen, kein langes Drücken) oder auf ⋯ → Auf Lautsprecher oder Fernseher abspielen. Tippe dann neben %1$s auf Fernbedienung</string>
     <string name="tv_pair_step_sign_in">Tippe dann auf dem Telefon auf „Auf diesem Fernseher anmelden“. Danach bietet es an, auch deine Mediathek und Playlists mitzubringen (später: Fernbedienung → Mein Prism mitbringen)</string>

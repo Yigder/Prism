@@ -4294,6 +4294,7 @@
     <string name="link_refused">%1$s 有回應，但那裡的 Prism 不接受連線。請在該裝置上開啟 Prism，然後再試一次。</string>
     <string name="link_other_network">這支手機和 %1$s 不在同一個網路。兩者是否連上同一個 Wi-Fi？</string>
     <string name="link_no_answer">%1$s 在這個 Wi-Fi 上，但沒有回應。那裡的 Prism 開著嗎？如果開著，可能是你的 Wi-Fi 不讓裝置互相連線（用戶端隔離，訪客網路常見）。</string>
+    <string name="link_mobile_data">這支手機正在使用行動數據。請開啟 Wi-Fi，並連上與 %1$s 相同的網路。</string>
     <string name="link_tap_to_try_again">沒有回應。輕觸即可重試</string>
     <string name="tv_pair_step_where">在手機上的 Prism 播放器中，輕觸控制按鈕下方有投放標誌的那一行（輕觸即可，不是長按），或 ⋯ → 在喇叭或電視上播放。然後輕觸 %1$s 旁邊的「遙控器」</string>
     <string name="tv_pair_step_sign_in">然後在手機上輕觸「在這台電視上登入」。接著它會提議把你的音樂庫和播放清單也帶過去（之後也可以：遙控器 → 帶上我的 Prism）</string>

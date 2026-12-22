@@ -4347,6 +4347,7 @@
     <string name="link_refused">%1$s yanıt verdi ama oradaki Prism bağlantı kabul etmiyor. Orada Prism\'i açın, sonra yeniden deneyin.</string>
     <string name="link_other_network">Bu telefon %1$s ile aynı ağda değil. İkisi de aynı Wi-Fi\'da mı?</string>
     <string name="link_no_answer">%1$s bu Wi-Fi\'da ama yanıt vermedi. Prism orada açık mı? Açıksa Wi-Fi\'nız cihazların birbirine ulaşmasını engelliyor olabilir (istemci yalıtımı, misafir ağlarında yaygındır).</string>
+    <string name="link_mobile_data">Bu telefon mobil veri kullanıyor. Wi-Fi\'yi açın ve %1$s ile aynı ağa bağlanın.</string>
     <string name="link_tap_to_try_again">Yanıt yok. Yeniden denemek için dokunun</string>
     <string name="tv_pair_step_where">Telefonunuzda, Prism\'in oynatıcısında, kontrollerin altındaki yayın işaretli satıra dokunun (uzun basmayın, dokunun) ya da ⋯ → Hoparlörde ya da TV\'de çal. Sonra %1$s yanındaki Kumanda\'ya dokunun</string>
     <string name="tv_pair_step_sign_in">Sonra telefonda “Bu TV\'de oturum açın”a dokunun. Ardından kitaplığınızı ve çalma listelerinizi de taşımayı önerir (sonradan: Kumanda → Prism\'imi taşı)</string>

@@ -4453,6 +4453,7 @@
     <string name="link_refused">%1$s odpowiedział, ale Prism nie przyjmuje tam połączeń. Otwórz na nim Prism i spróbuj ponownie.</string>
     <string name="link_other_network">Ten telefon nie jest w tej samej sieci co %1$s. Czy oba są w tej samej sieci Wi-Fi?</string>
     <string name="link_no_answer">%1$s jest w tej sieci Wi-Fi, ale nie odpowiedział. Czy Prism jest tam otwarty? Jeśli tak, Twoja sieć Wi-Fi może nie pozwalać urządzeniom łączyć się ze sobą (izolacja klientów, częsta w sieciach dla gości).</string>
+    <string name="link_mobile_data">Ten telefon korzysta z danych komórkowych. Włącz Wi-Fi i połącz się z tą samą siecią co %1$s.</string>
     <string name="link_tap_to_try_again">Brak odpowiedzi. Dotknij, aby spróbować ponownie</string>
     <string name="tv_pair_step_where">Na telefonie, w odtwarzaczu Prism, dotknij wiersza ze znakiem przesyłania pod przyciskami (dotknięcie, nie przytrzymanie) albo ⋯ → Odtwarzaj na głośniku lub telewizorze. Potem dotknij Pilot obok %1$s</string>
     <string name="tv_pair_step_sign_in">Potem dotknij na telefonie „Zaloguj się na tym telewizorze”. Następnie zaproponuje przeniesienie także biblioteki i playlist (później: Pilot → Przenieś mój Prism)</string>

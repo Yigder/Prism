@@ -4347,6 +4347,7 @@
     <string name="link_refused">%1$s antwoordde, maar Prism neemt daar geen verbindingen aan. Open Prism erop en probeer het dan opnieuw.</string>
     <string name="link_other_network">Deze telefoon zit niet op hetzelfde netwerk als %1$s. Zitten ze allebei op dezelfde wifi?</string>
     <string name="link_no_answer">%1$s zit op deze wifi maar antwoordde niet. Is Prism daar geopend? Zo ja, dan laat je wifi apparaten misschien niet met elkaar praten (clientisolatie, vaak bij gastnetwerken).</string>
+    <string name="link_mobile_data">Deze telefoon gebruikt mobiele data. Zet wifi aan en maak verbinding met hetzelfde netwerk als %1$s.</string>
     <string name="link_tap_to_try_again">Geen antwoord. Tik om het opnieuw te proberen</string>
     <string name="tv_pair_step_where">Tik op je telefoon in de speler van Prism op de regel met het cast-teken onder de bediening (een tik, niet lang drukken), of ⋯ → Afspelen op een speaker of tv. Tik daarna op Afstandsbediening naast %1$s</string>
     <string name="tv_pair_step_sign_in">Tik daarna op je telefoon op ‘Inloggen op deze tv’. Daarna biedt hij aan ook je bibliotheek en playlists mee te brengen (later: Afstandsbediening → Mijn Prism meebrengen)</string>

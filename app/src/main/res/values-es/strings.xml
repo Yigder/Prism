@@ -4400,6 +4400,7 @@
     <string name="link_refused">%1$s respondió, pero Prism no está aceptando conexiones allí. Abre Prism en él y vuelve a intentarlo.</string>
     <string name="link_other_network">Este teléfono no está en la misma red que %1$s. ¿Están los dos en el mismo Wi-Fi?</string>
     <string name="link_no_answer">%1$s está en este Wi-Fi, pero no respondió. ¿Está Prism abierto allí? Si lo está, puede que tu Wi-Fi impida que los dispositivos se comuniquen entre sí (aislamiento de clientes, habitual en redes de invitados).</string>
+    <string name="link_mobile_data">Este teléfono está usando datos móviles. Activa el Wi-Fi y conéctate a la misma red que %1$s.</string>
     <string name="link_tap_to_try_again">No respondió. Toca para volver a intentarlo</string>
     <string name="tv_pair_step_where">En tu teléfono, en el reproductor de Prism, toca la línea con el icono de transmitir bajo los controles (un toque, no mantener pulsado), o ⋯ → Reproducir en un altavoz o TV. Luego toca Control remoto junto a %1$s</string>
     <string name="tv_pair_step_sign_in">Luego toca «Iniciar sesión en esta TV» en tu teléfono. Después ofrece llevar también tu biblioteca y tus listas (más tarde: Control remoto → Llevar mi Prism)</string>

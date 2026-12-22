@@ -4347,6 +4347,7 @@
     <string name="link_refused">Sumagot ang %1$s, pero hindi tumatanggap ng koneksyon ang Prism doon. Buksan ang Prism dito, saka subukan ulit.</string>
     <string name="link_other_network">Wala ang phone na ito sa parehong network ng %1$s. Nasa parehong Wi-Fi ba ang dalawa?</string>
     <string name="link_no_answer">Nasa Wi-Fi na ito ang %1$s pero hindi sumagot. Bukas ba ang Prism doon? Kung oo, maaaring pinaghihiwalay ng Wi-Fi mo ang mga device (client isolation, karaniwan sa guest network).</string>
+    <string name="link_mobile_data">Naka-mobile data ang teleponong ito. I-on ang Wi-Fi at kumonekta sa parehong network ng %1$s.</string>
     <string name="link_tap_to_try_again">Hindi sumagot. I-tap para subukan ulit</string>
     <string name="tv_pair_step_where">Sa phone mo, sa player ng Prism, i-tap ang linyang may cast mark sa ilalim ng mga kontrol (tap lang, hindi long press), o ⋯ → I-play sa speaker o TV. Pagkatapos, i-tap ang Remote sa tabi ng %1$s</string>
     <string name="tv_pair_step_sign_in">Pagkatapos, i-tap ang “Mag-sign in sa TV na ito” sa phone mo. Iaalok nitong dalhin din ang library at mga playlist mo (sa susunod: Remote → Dalhin ang Prism ko)</string>

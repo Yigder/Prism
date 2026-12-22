@@ -4400,6 +4400,7 @@
     <string name="link_refused">%1$s respondeu, mas o Prism nesse dispositivo não está a aceitar ligações. Abra o Prism nele e tente novamente.</string>
     <string name="link_other_network">Este telemóvel não está na mesma rede que %1$s. Estão ambos na mesma rede Wi-Fi?</string>
     <string name="link_no_answer">%1$s está nesta rede Wi-Fi, mas não respondeu. O Prism está aberto lá? Se estiver, a sua rede Wi-Fi pode estar a impedir os dispositivos de comunicarem entre si (isolamento de clientes, comum em redes de convidados).</string>
+    <string name="link_mobile_data">Este telemóvel está a usar dados móveis. Ative o Wi-Fi e ligue-se à mesma rede que %1$s.</string>
     <string name="link_tap_to_try_again">Não respondeu. Toque para tentar novamente</string>
     <string name="tv_pair_step_where">No telemóvel, no leitor do Prism, toque na linha com o símbolo de transmitir por baixo dos controlos (um toque, sem manter premido), ou ⋯ → Reproduzir num altifalante ou TV. Depois toque em Comando ao lado de %1$s</string>
     <string name="tv_pair_step_sign_in">Depois toque em “Iniciar sessão nesta TV” no telemóvel. A seguir propõe levar também a sua biblioteca e playlists (mais tarde: Comando → Levar o meu Prism)</string>

@@ -4400,6 +4400,7 @@
     <string name="link_refused">%1$s ha risposto, ma Prism lì non accetta connessioni. Apri Prism su quel dispositivo, poi riprova.</string>
     <string name="link_other_network">Questo telefono non è sulla stessa rete di %1$s. Sono entrambi sulla stessa Wi-Fi?</string>
     <string name="link_no_answer">%1$s è su questa Wi-Fi ma non ha risposto. Prism è aperto lì? Se sì, la tua Wi-Fi potrebbe impedire ai dispositivi di comunicare tra loro (isolamento dei client, comune nelle reti ospiti).</string>
+    <string name="link_mobile_data">Questo telefono sta usando i dati mobili. Attiva il Wi-Fi e collegati alla stessa rete di %1$s.</string>
     <string name="link_tap_to_try_again">Nessuna risposta. Tocca per riprovare</string>
     <string name="tv_pair_step_where">Sul telefono, nel player di Prism, tocca la riga con il simbolo di trasmissione sotto i comandi (un tocco, non una pressione prolungata), oppure ⋯ → Riproduci su un altoparlante o una TV. Poi tocca Telecomando accanto a %1$s</string>
     <string name="tv_pair_step_sign_in">Poi tocca «Accedi su questa TV» sul telefono. Dopo propone di portare anche la tua libreria e le playlist (in seguito: Telecomando → Porta il mio Prism)</string>

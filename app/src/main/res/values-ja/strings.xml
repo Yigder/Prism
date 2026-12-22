@@ -4294,6 +4294,7 @@
     <string name="link_refused">%1$s は応答しましたが、そこの Prism が接続を受け付けていません。そちらで Prism を開いてから、もう一度お試しください。</string>
     <string name="link_other_network">このスマートフォンは %1$s と同じネットワークにありません。両方とも同じ Wi-Fi に接続していますか？</string>
     <string name="link_no_answer">%1$s はこの Wi-Fi 上にありますが、応答しませんでした。そちらで Prism は開いていますか？開いている場合、Wi-Fi がデバイス同士の通信を妨げている可能性があります（クライアント分離、ゲストネットワークでよくあります）。</string>
+    <string name="link_mobile_data">このスマートフォンはモバイルデータ通信を使っています。Wi-Fiをオンにして、%1$sと同じネットワークに接続してください。</string>
     <string name="link_tap_to_try_again">応答なし。タップしてもう一度試す</string>
     <string name="tv_pair_step_where">スマートフォンの Prism のプレーヤーで、操作ボタンの下にあるキャストマーク付きの行をタップします（長押しではなく、タップ）。または ⋯ → スピーカーやテレビで再生。次に %1$s の横の「リモコン」をタップします</string>
     <string name="tv_pair_step_sign_in">次にスマートフォンで「このテレビでログイン」をタップします。続けてライブラリとプレイリストも移すか尋ねられます（あとからでも：リモコン → Prism を移す）</string>
