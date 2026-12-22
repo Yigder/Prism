@@ -695,18 +695,7 @@ internal fun TransportButtons(
     val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
         if (modes) shuffle()
-        val prevIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Backward else PrismIcons.Previous
-        val nextIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Forward else PrismIcons.Next
-        val skip = if (style == TransportStyle.GLYPHS) skipSize else skipSize * 0.82f
-        // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
-        val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
-        val back = if (holdMs > 0) ({ onSeekBy(-holdMs) }) else null
-        val ahead = if (holdMs > 0) ({ onSeekBy(holdMs) }) else null
-        // A podcast episode skips within itself, as podcast players do: back 15 s, ahead 30 s.
-        if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_BACK_S, ahead = false, touch = 53.dp) { onSeekBy(-EPISODE_BACK_S * 1000L) }
-            else PreviousGlyph(prevIcon, skip, if (style == TransportStyle.GLYPHS) 0.85f else 1f, previousEnabled, holdSeek = back, onPrevious = onPrevious, onPreviousSong = onPreviousSong)
-        }
+        if (skips || episode) TransportSide(false, episode, previousEnabled, skipSize, 53.dp, onPrevious, onSeekBy, onPreviousSong)
         if (style == TransportStyle.GLYPHS) {
             if (isLoading) {
                 LoadingPause(Modifier.size(playTouch), onPlayPause) {
@@ -718,12 +707,34 @@ internal fun TransportButtons(
         } else {
             PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
         }
-        if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { onSeekBy(EPISODE_AHEAD_S * 1000L) }
-            else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { onNext() }
-        }
+        if (skips || episode) TransportSide(true, episode, nextEnabled, skipSize, 53.dp, onNext, onSeekBy)
         if (modes) repeat()
     }
+}
+
+/**
+ * Previous (or Next, [ahead]) as the player's row draws and works it, for that row and the full-screen video (1.9.2 S2):
+ * the Controls style's glyph, "Hold to seek", Previous held for the song before; for a podcast episode the skip within
+ * it, as podcast players do (back 15 s, ahead 30 s). [skipSize] is the glyph's size, [touch] what a finger can hit.
+ */
+@Composable
+internal fun TransportSide(
+    ahead: Boolean, episode: Boolean, enabled: Boolean, skipSize: Dp, touch: Dp,
+    onSkip: () -> Unit, onSeekBy: (Long) -> Unit, onPreviousSong: () -> Unit = {}, modifier: Modifier = Modifier,
+) {
+    if (episode) {
+        val seconds = if (ahead) EPISODE_AHEAD_S else EPISODE_BACK_S
+        SkipGlyph(seconds, ahead, touch, modifier) { onSeekBy((if (ahead) seconds else -seconds) * 1000L) }
+        return
+    }
+    val glyphs = LocalAppSettings.current.transportStyle == TransportStyle.GLYPHS
+    val size = if (glyphs) skipSize else skipSize * 0.82f
+    val heightScale = if (glyphs) 0.85f else 1f
+    // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
+    val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
+    val hold = if (holdMs > 0) ({ onSeekBy(if (ahead) holdMs else -holdMs) }) else null
+    if (ahead) TransportGlyph(if (glyphs) PrismIcons.Forward else PrismIcons.Next, tr(R.string.widget_next), size, touch, heightScale, enabled, onHold = hold, modifier = modifier, onClick = onSkip)
+    else PreviousGlyph(if (glyphs) PrismIcons.Backward else PrismIcons.Previous, size, heightScale, enabled, holdSeek = hold, onPrevious = onSkip, onPreviousSong = onPreviousSong, modifier = modifier, touch = touch)
 }
 
 /** The bare spinner in play's place: a tap stops what loads, as on the round buttons. */
@@ -828,8 +839,9 @@ internal fun PreviousGlyph(
     onPrevious: () -> Unit,
     onPreviousSong: () -> Unit,
     modifier: Modifier = Modifier,
+    touch: Dp = 53.dp,
 ) = TransportGlyph(
-    icon, tr(R.string.widget_previous), size, 53.dp, heightScale, enabled, onHold = holdSeek,
+    icon, tr(R.string.widget_previous), size, touch, heightScale, enabled, onHold = holdSeek,
     onLongPress = if (holdSeek == null) onPreviousSong else null, longPressLabel = tr(R.string.previous_song),
     modifier = modifier, onClick = onPrevious,
 )
@@ -891,11 +903,11 @@ private fun TransportGlyph(
 
 /** A circular arrow with the seconds in it: back ([ahead] false) or ahead by [seconds] in a podcast episode. */
 @Composable
-private fun SkipGlyph(seconds: Int, ahead: Boolean, touch: Dp, onClick: () -> Unit) {
+private fun SkipGlyph(seconds: Int, ahead: Boolean, touch: Dp, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val haptics = rememberHaptics()
     val label = if (ahead) trp(R.plurals.ahead_n_seconds, seconds.toInt()) else trp(R.plurals.back_n_seconds, seconds.toInt())
     Box(
-        Modifier.size(touch).clickable(remember { MutableInteractionSource() }, indication = null, onClickLabel = label) { haptics.click(); onClick() }
+        modifier.size(touch).clickable(remember { MutableInteractionSource() }, indication = null, onClickLabel = label) { haptics.click(); onClick() }
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {

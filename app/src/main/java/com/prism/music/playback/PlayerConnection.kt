@@ -1813,6 +1813,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** A test's player has no service to say it changed. */
     internal fun refreshForTest() = refresh()
+
+    /** A test player isn't prepared, so it never says it plays. */
+    @androidx.annotation.VisibleForTesting
+    internal fun playingForTest(playing: Boolean) { _isPlaying.value = playing }
     /** The service moves on from a song that won't play, or no longer. */
     internal fun movingOnChanged() = refresh()
 

@@ -5,6 +5,7 @@ import com.prism.music.tr
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -53,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -114,6 +116,8 @@ internal fun WidePlayerContent(
     onSingNeedsDownload: () -> Unit = onSing,
     /** The bottom row's buttons that open something over the player. */
     onButton: (com.prism.music.data.prefs.PlayerButton) -> Unit = {},
+    /** The video's Full screen button. */
+    onFullscreen: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -168,7 +172,7 @@ internal fun WidePlayerContent(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(foldTop).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
-                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
                 }
             }
             Spacer(Modifier.height(foldBottom - foldTop))
@@ -197,14 +201,14 @@ internal fun WidePlayerContent(
                     // A phone on its side: a small cover beside the title, so the controls still fit underneath.
                     Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), contentAlignment = Alignment.Center) {
-                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
                         }
                         Spacer(Modifier.width(16.dp))
                         Box(Modifier.weight(1f)) { PlayerCredits(song, onMore, onCollapse) }
                     }
                 } else {
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) })
+                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
                     }
                     Spacer(Modifier.height(16.dp))
                     PlayerCredits(song, onMore, onCollapse)
@@ -247,6 +251,8 @@ internal fun WideCover(
     maxSide: Dp = Dp.Unspecified,
     lyricsState: LyricsState? = null,
     onOpenLyrics: () -> Unit = {},
+    /** The video's own buttons (1.9.2 S1): none without it, or over the other device's live view (it has no video). */
+    onFullscreen: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -261,20 +267,27 @@ internal fun WideCover(
     var canvasCover by remember(canvas) { mutableFloatStateOf(0f) }
     val seekStep = settings.doubleTapSeekSeconds
     val shape = RoundedCornerShape(settings.player.artCorners.dp)
+    val buttons = onFullscreen.takeIf { videoMode && away == null }
+    // "The video's buttons wait for a tap" (#293), as in the upright player.
+    val hides = buttons != null && settings.view.videoButtonsHide
+    var tapped by remember { mutableStateOf(false) }
+    LaunchedEffect(tapped) { if (tapped) { delay(5000); tapped = false } }
     val sized = if (maxSide != Dp.Unspecified) Modifier.size(maxSide) else Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true)
     Box(
         sized
             .offset { IntOffset(swipe.value.roundToInt(), 0) }
-            .pointerInput(seekStep) {
-                if (seekStep <= 0) return@pointerInput
-                detectTapGestures(onDoubleTap = { at ->
+            .pointerInput(seekStep, hides) {
+                if (seekStep <= 0 && !hides) return@pointerInput
+                val seek: (Offset) -> Unit = seek@{ at ->
                     val ahead = at.x > size.width / 2
-                    if (away != null && away.now.durationMs <= 0) return@detectTapGestures
+                    if (away != null && away.now.durationMs <= 0) return@seek
                     haptics.gestureEnd()
                     val by = if (ahead) seekStep * 1000L else -seekStep * 1000L
                     if (away != null) away.seekBy(by) else pc.seekBy(by)
                     seekFlash = SeekFlash(ahead, if (seekFlash?.ahead == ahead) seekFlash!!.steps + 1 else 1, System.nanoTime(), seekStep)
-                })
+                }
+                val toggle: (Offset) -> Unit = { tapped = !tapped }
+                detectTapGestures(onDoubleTap = seek.takeIf { seekStep > 0 }, onTap = toggle.takeIf { hides })
             }
             .pointerInput(Unit) {
                 var total = 0f
@@ -296,10 +309,13 @@ internal fun WideCover(
         contentAlignment = Alignment.Center,
     ) {
         if (videoMode) {
-            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).shadow(10.dp, shape).clip(shape).background(Color.Black)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).shadow(10.dp, shape).clip(shape).background(Color.Black).testTag("wideVideo")) {
                 MusicVideoSurface(Modifier.fillMaxSize(), fill = false)
-                // 1.8.9.5 (L1): "Lyrics on music videos" over the picture; a tap shows the lyrics pane.
-                if (lyricsState != null) VideoCaption(lyricsState, isPlaying && !covered, controlsShown = false, onOpenLyrics, Modifier.align(Alignment.BottomCenter))
+                val shown = buttons != null && (!hides || tapped)
+                val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(180), label = "videoChips")
+                // 1.8.9.5 (L1): "Lyrics on music videos" over the picture, above the buttons while they show; a tap shows the lyrics pane.
+                if (lyricsState != null) VideoCaption(lyricsState, isPlaying && !covered, controlsShown = shown || alpha > 0f, onOpenLyrics, Modifier.align(Alignment.BottomCenter))
+                if (buttons != null && (shown || alpha > 0f)) VideoButtons({ alpha }, buttons, Modifier.align(Alignment.BottomEnd), touch = 48.dp)
             }
         } else {
             Box(Modifier.fillMaxSize().shadow(10.dp, shape).clip(shape).background(Color.Black.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
