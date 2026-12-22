@@ -4863,6 +4863,11 @@
     <string name="section_new_to_you">Bago sa iyo</string>
     <string name="section_deep_cuts">Mga deep cut</string>
     <string name="section_on_this_day">Sa araw na ito</string>
+    <string name="section_continue">Ituloy</string>
+    <string name="continue_song_of">Kanta %1$d ng %2$d</string>
+    <string name="continue_min_left">%1$d min na lang</string>
+    <string name="continue_remove">Alisin sa Ituloy</string>
+    <string name="continue_offer_body">Mga album, playlist at podcast na naiwan mo sa kalagitnaan, nakahanay sa Home.</string>
     <string name="new_to_you_line">Mga kantang hindi mo pa napapakinggan, bago tuwing Lunes</string>
     <string name="deep_cuts_line">Hindi pa napapakinggan, mula sa mga artist na gusto mo</string>
     <string name="on_this_day_line">Ang pinakinggan mo noong %1$s</string>

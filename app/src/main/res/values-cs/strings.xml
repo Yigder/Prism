@@ -4997,6 +4997,11 @@
     <string name="section_new_to_you">Nové pro tebe</string>
     <string name="section_deep_cuts">Méně známé skladby</string>
     <string name="section_on_this_day">V tento den</string>
+    <string name="section_continue">Pokračovat</string>
+    <string name="continue_song_of">Skladba %1$d z %2$d</string>
+    <string name="continue_min_left">Zbývá %1$d min</string>
+    <string name="continue_remove">Odebrat z Pokračovat</string>
+    <string name="continue_offer_body">Alba, playlisty a podcasty, které jste nedoposlouchali, v jedné řadě na Domů.</string>
     <string name="new_to_you_line">Skladby, které jsi ještě nehrál(a), každé pondělí nové</string>
     <string name="deep_cuts_line">Ještě nehráno, od interpretů, které máš rád(a)</string>
     <string name="on_this_day_line">Co jsi hrál(a) %1$s</string>

@@ -4,6 +4,10 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+### New
+
+- **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
+
 ## 1.9.1
 
 ### New

@@ -4930,6 +4930,11 @@
     <string name="section_new_to_you">Nouveau pour vous</string>
     <string name="section_deep_cuts">Pépites</string>
     <string name="section_on_this_day">À cette date</string>
+    <string name="section_continue">Reprendre</string>
+    <string name="continue_song_of">Titre %1$d sur %2$d</string>
+    <string name="continue_min_left">%1$d min restantes</string>
+    <string name="continue_remove">Retirer de Reprendre</string>
+    <string name="continue_offer_body">Les albums, playlists et podcasts laissés en cours, sur une rangée à l\'accueil.</string>
     <string name="new_to_you_line">Des titres jamais écoutés, renouvelés chaque lundi</string>
     <string name="deep_cuts_line">Jamais écoutés, d’artistes que vous aimez</string>
     <string name="on_this_day_line">Ce que vous écoutiez le %1$s</string>

@@ -4796,6 +4796,11 @@
     <string name="section_new_to_you">ใหม่สำหรับคุณ</string>
     <string name="section_deep_cuts">เพลงลึก</string>
     <string name="section_on_this_day">วันนี้ในอดีต</string>
+    <string name="section_continue">ฟังต่อ</string>
+    <string name="continue_song_of">เพลงที่ %1$d จาก %2$d</string>
+    <string name="continue_min_left">เหลือ %1$d นาที</string>
+    <string name="continue_remove">นำออกจาก “ฟังต่อ”</string>
+    <string name="continue_offer_body">อัลบั้ม เพลย์ลิสต์ และพอดแคสต์ที่ฟังค้างไว้ แสดงเป็นแถวในหน้าแรก</string>
     <string name="new_to_you_line">เพลงที่คุณไม่เคยเล่น ใหม่ทุกวันจันทร์</string>
     <string name="deep_cuts_line">ไม่เคยเล่น โดยศิลปินที่คุณรัก</string>
     <string name="on_this_day_line">สิ่งที่คุณเล่นเมื่อ %1$s</string>

@@ -4997,6 +4997,11 @@
     <string name="section_new_to_you">Nowe dla ciebie</string>
     <string name="section_deep_cuts">Perełki z albumów</string>
     <string name="section_on_this_day">Tego dnia</string>
+    <string name="section_continue">Kontynuuj</string>
+    <string name="continue_song_of">Utwór %1$d z %2$d</string>
+    <string name="continue_min_left">Pozostało %1$d min</string>
+    <string name="continue_remove">Usuń z Kontynuuj</string>
+    <string name="continue_offer_body">Albumy, playlisty i podcasty przerwane w połowie, w jednym rzędzie na stronie głównej.</string>
     <string name="new_to_you_line">Utwory, których jeszcze nie słuchano, co poniedziałek nowe</string>
     <string name="deep_cuts_line">Jeszcze nieodtworzone, od ulubionych wykonawców</string>
     <string name="on_this_day_line">Czego słuchano %1$s</string>

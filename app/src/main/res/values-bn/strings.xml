@@ -4863,6 +4863,11 @@
     <string name="section_new_to_you">আপনার জন্য নতুন</string>
     <string name="section_deep_cuts">অচেনা রত্ন</string>
     <string name="section_on_this_day">এই দিনে</string>
+    <string name="section_continue">চালিয়ে যান</string>
+    <string name="continue_song_of">%2$dটির মধ্যে %1$d নম্বর গান</string>
+    <string name="continue_min_left">%1$d মিনিট বাকি</string>
+    <string name="continue_remove">“চালিয়ে যান” থেকে সরান</string>
+    <string name="continue_offer_body">যে অ্যালবাম, প্লেলিস্ট ও পডকাস্ট মাঝপথে থামিয়েছিলেন, হোমে এক সারিতে।</string>
     <string name="new_to_you_line">যে গান কখনো শোনেননি, প্রতি সোমবার নতুন</string>
     <string name="deep_cuts_line">কখনো শোনেননি, আপনার প্রিয় শিল্পীদের</string>
     <string name="on_this_day_line">%1$s-এ আপনি কী শুনেছিলেন</string>

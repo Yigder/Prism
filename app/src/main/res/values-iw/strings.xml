@@ -4930,6 +4930,11 @@
     <string name="section_new_to_you">חדש בשבילך</string>
     <string name="section_deep_cuts">פנינים מהאלבומים</string>
     <string name="section_on_this_day">ביום הזה</string>
+    <string name="section_continue">המשך</string>
+    <string name="continue_song_of">שיר %1$d מתוך %2$d</string>
+    <string name="continue_min_left">נותרו %1$d דק\'</string>
+    <string name="continue_remove">הסרה מ״המשך״</string>
+    <string name="continue_offer_body">אלבומים, פלייליסטים ופודקאסטים שעצרתם באמצע, בשורה אחת במסך הבית.</string>
     <string name="new_to_you_line">שירים שמעולם לא השמעת, חדשים בכל יום שני</string>
     <string name="deep_cuts_line">שמעולם לא השמעת, של אמנים שאתה אוהב</string>
     <string name="on_this_day_line">מה שהשמעת ב-%1$s</string>

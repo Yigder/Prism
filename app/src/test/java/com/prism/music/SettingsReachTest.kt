@@ -147,6 +147,7 @@ class SettingsReachTest {
         Allowed("account_saved_at", Why.ACCOUNT, "when the sign-in was saved (a stamp)"),
         // One-time flags.
         Allowed("onboarded", Why.FLAG, "the first start is done"),
+        Allowed("home_continue_offered", Why.FLAG, "Home's one offer of the Continue row was answered (1.9.2)"),
         Allowed("new_install_look", Why.FLAG, "the first start wrote a new install's own defaults: Prism's Look keeps them on (1.8.7.6)"),
         Allowed("setup_step", Why.FLAG, "where a new install's set-up is (1.9.1): gone once it is over"),
         Allowed("tv_welcomed", Why.FLAG, "the TV's welcome was shown"),

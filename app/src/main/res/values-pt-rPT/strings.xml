@@ -4930,6 +4930,11 @@
     <string name="section_new_to_you">Novidades para ti</string>
     <string name="section_deep_cuts">Faixas escondidas</string>
     <string name="section_on_this_day">Neste dia</string>
+    <string name="section_continue">Continuar</string>
+    <string name="continue_song_of">Música %1$d de %2$d</string>
+    <string name="continue_min_left">Faltam %1$d min</string>
+    <string name="continue_remove">Remover de Continuar</string>
+    <string name="continue_offer_body">Álbuns, playlists e podcasts que deixou a meio, numa fila no Início.</string>
     <string name="new_to_you_line">Músicas que nunca ouviste, novas todas as segundas</string>
     <string name="deep_cuts_line">Nunca ouvidas, de artistas que adoras</string>
     <string name="on_this_day_line">O que ouviste em %1$s</string>

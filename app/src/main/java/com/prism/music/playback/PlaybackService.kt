@@ -1167,6 +1167,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
         }
         trackedSong = song
+        // Home's Continue row: where the listener is in the album or playlist (1.9.2).
+        c.continuePlaces.heard(c.queue.source.value, song.id, player.shuffleModeEnabled, c.queue.filling)
         // For "No repeats this session": heard, however briefly (a quick skip never reaches the history).
         if (!song.isEpisode) c.sessionHeard.note(song, c.queue.counterparts[song.id] ?: c.plays.videoOf(song.id))
         trackedSource = sourceOf(mediaItem)

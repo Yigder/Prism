@@ -4796,6 +4796,11 @@
     <string name="section_new_to_you">Baharu untuk anda</string>
     <string name="section_deep_cuts">Lagu terpilih tersembunyi</string>
     <string name="section_on_this_day">Pada hari ini</string>
+    <string name="section_continue">Sambung</string>
+    <string name="continue_song_of">Lagu %1$d daripada %2$d</string>
+    <string name="continue_min_left">%1$d min lagi</string>
+    <string name="continue_remove">Alih keluar daripada Sambung</string>
+    <string name="continue_offer_body">Album, senarai main dan podcast yang anda hentikan separuh jalan, dalam satu baris di Laman Utama.</string>
     <string name="new_to_you_line">Lagu yang belum pernah anda main, baharu setiap Isnin</string>
     <string name="deep_cuts_line">Belum pernah dimainkan, oleh artis kegemaran anda</string>
     <string name="on_this_day_line">Apa yang anda main pada %1$s</string>

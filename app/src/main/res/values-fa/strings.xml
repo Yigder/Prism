@@ -4863,6 +4863,11 @@
     <string name="section_new_to_you">تازه برای شما</string>
     <string name="section_deep_cuts">گنجینه‌های آلبوم</string>
     <string name="section_on_this_day">در چنین روزی</string>
+    <string name="section_continue">ادامه</string>
+    <string name="continue_song_of">آهنگ %1$d از %2$d</string>
+    <string name="continue_min_left">%1$d دقیقه مانده</string>
+    <string name="continue_remove">حذف از «ادامه»</string>
+    <string name="continue_offer_body">آلبوم‌ها، فهرست‌های پخش و پادکست‌هایی که نیمه‌کاره گذاشتید، در یک ردیف در خانه.</string>
     <string name="new_to_you_line">آهنگ‌هایی که هرگز پخش نکرده‌اید، هر دوشنبه جدید</string>
     <string name="deep_cuts_line">هرگز پخش‌نشده، از هنرمندانی که دوست دارید</string>
     <string name="on_this_day_line">آنچه در %1$s پخش کردید</string>

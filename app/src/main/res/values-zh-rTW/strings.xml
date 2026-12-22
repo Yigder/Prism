@@ -4796,6 +4796,11 @@
     <string name="section_new_to_you">為你發掘</string>
     <string name="section_deep_cuts">遺珠好歌</string>
     <string name="section_on_this_day">歷年今日</string>
+    <string name="section_continue">繼續收聽</string>
+    <string name="continue_song_of">第 %1$d 首，共 %2$d 首</string>
+    <string name="continue_min_left">還剩 %1$d 分鐘</string>
+    <string name="continue_remove">從「繼續收聽」中移除</string>
+    <string name="continue_offer_body">聽到一半的專輯、播放清單和 Podcast，在首頁排成一列。</string>
     <string name="new_to_you_line">你從沒播放過的歌曲，每週一更新</string>
     <string name="deep_cuts_line">你喜愛的藝人中你沒聽過的曲目</string>
     <string name="on_this_day_line">你在 %1$s 聽的歌</string>

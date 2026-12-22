@@ -507,6 +507,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         if (listed.isEmpty()) return
         // I6: a file of the phone's remembered under an id it no longer has plays from where it is now.
         val songs = c.localMusic.relinked(listed)
+        c.continuePlaces.begin(source, songs.map { it.id }, shuffle)
         // "No repeats this session" (#159): a radio starts without what's been heard, on the song it starts on.
         if (source.kind == QueueKind.RADIO && c.settings.current.behavior.autoplayNoRepeats) {
             val (kept, at) = c.sessionHeard.radioStart(songs, startIndex)
@@ -545,6 +546,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             return
         }
         source.page?.let { c.recentCollections.played(it) }
+        c.continuePlaces.queued(source, songs.map { it.id })
         val token = ++playToken
         val first = if (shuffle) songs.indices.random() else startIndex.coerceIn(0, songs.lastIndex)
         val tapped = songs[first]
@@ -678,7 +680,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                         null
                     } ?: break
                     if (!wanted()) return@launch
+                    val had = waiting.size
                     page.filterTo(waiting) { com.prism.music.data.ExplicitFilter.plays(mode, it) && seen.add(it.id) }
+                    c.continuePlaces.more(source, waiting.drop(had).map { it.id })
                     if (waiting.size >= FILL_BATCH) { addFilled(waiting); waiting.clear() }
                 }
                 if (wanted() && waiting.isNotEmpty()) addFilled(waiting)

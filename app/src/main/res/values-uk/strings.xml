@@ -4997,6 +4997,11 @@
     <string name="section_new_to_you">Нове для тебе</string>
     <string name="section_deep_cuts">Маловідомі треки</string>
     <string name="section_on_this_day">Цього дня</string>
+    <string name="section_continue">Продовжити</string>
+    <string name="continue_song_of">Пісня %1$d з %2$d</string>
+    <string name="continue_min_left">Залишилося %1$d хв</string>
+    <string name="continue_remove">Прибрати з «Продовжити»</string>
+    <string name="continue_offer_body">Альбоми, плейлисти й подкасти, зупинені на середині, в одному ряду на головній.</string>
     <string name="new_to_you_line">Пісні, які ти ще не слухав, щопонеділка нові</string>
     <string name="deep_cuts_line">Ще не слухав, від улюблених виконавців</string>
     <string name="on_this_day_line">Що ти слухав %1$s</string>

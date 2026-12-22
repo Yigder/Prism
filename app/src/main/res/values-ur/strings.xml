@@ -4863,6 +4863,11 @@
     <string name="section_new_to_you">آپ کے لیے نیا</string>
     <string name="section_deep_cuts">البم کے چھپے ہیرے</string>
     <string name="section_on_this_day">آج کے دن</string>
+    <string name="section_continue">جاری رکھیں</string>
+    <string name="continue_song_of">%2$d میں سے گانا %1$d</string>
+    <string name="continue_min_left">%1$d منٹ باقی</string>
+    <string name="continue_remove">\"جاری رکھیں\" سے ہٹائیں</string>
+    <string name="continue_offer_body">البمز، پلے لسٹس اور پوڈکاسٹس جو آپ نے بیچ میں چھوڑے، ہوم پر ایک قطار میں۔</string>
     <string name="new_to_you_line">وہ گانے جو آپ نے کبھی نہیں چلائے، ہر پیر کو نئے</string>
     <string name="deep_cuts_line">کبھی نہ چلائے گئے، آپ کے پسندیدہ فنکاروں کے</string>
     <string name="on_this_day_line">%1$s کو آپ نے کیا چلایا</string>

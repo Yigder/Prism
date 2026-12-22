@@ -4863,6 +4863,11 @@
     <string name="section_new_to_you">Nytt för dig</string>
     <string name="section_deep_cuts">Dolda pärlor</string>
     <string name="section_on_this_day">På den här dagen</string>
+    <string name="section_continue">Fortsätt</string>
+    <string name="continue_song_of">Låt %1$d av %2$d</string>
+    <string name="continue_min_left">%1$d min kvar</string>
+    <string name="continue_remove">Ta bort från Fortsätt</string>
+    <string name="continue_offer_body">Album, spellistor och poddar som du slutade halvvägs, i en rad på Hem.</string>
     <string name="new_to_you_line">Låtar du aldrig har spelat, nya varje måndag</string>
     <string name="deep_cuts_line">Aldrig spelade, av artister du älskar</string>
     <string name="on_this_day_line">Vad du spelade %1$s</string>

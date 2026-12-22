@@ -4796,6 +4796,11 @@
     <string name="section_new_to_you">처음 만나는 곡</string>
     <string name="section_deep_cuts">숨은 명곡</string>
     <string name="section_on_this_day">이날의 음악</string>
+    <string name="section_continue">이어 듣기</string>
+    <string name="continue_song_of">%2$d곡 중 %1$d번째 곡</string>
+    <string name="continue_min_left">%1$d분 남음</string>
+    <string name="continue_remove">이어 듣기에서 삭제</string>
+    <string name="continue_offer_body">중간에 멈춘 앨범, 재생목록, 팟캐스트를 홈에 한 줄로 보여줍니다.</string>
     <string name="new_to_you_line">한 번도 재생하지 않은 곡, 매주 월요일 새로 업데이트</string>
     <string name="deep_cuts_line">좋아하는 아티스트의 아직 안 들어 본 곡</string>
     <string name="on_this_day_line">%1$s에 재생한 곡</string>
