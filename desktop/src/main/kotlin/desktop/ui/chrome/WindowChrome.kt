@@ -792,19 +792,24 @@ fun BottomPlayerBar(
         if (s.view.miniCoverColor && cover != null) Box(
             Modifier.matchParentSize().drawBehind { drawRect(cover, alpha = tintAlpha) }.testTag("player_bar_cover_tint"),
         )
+        var drag by remember { mutableStateOf<Float?>(null) }
         if (s.miniProgress == MiniProgress.FILL) Box(
             Modifier.matchParentSize()
                 .drawBehind {
-                    val progress = played(position(), duration)
+                    val progress = drag ?: played(position(), duration)
                     if (progress > 0f) drawRect(brush, size = Size(size.width * progress, size.height), alpha = tintAlpha)
                 }
                 .pointerInput(duration) {
                     detectTapGestures { o -> if (size.width > 0) seekTo(o.x / size.width) }
                 }
                 .pointerInput(duration) {
-                    detectHorizontalDragGestures { change, _ ->
+                    // Drawn while dragged, sought once on release.
+                    detectHorizontalDragGestures(
+                        onDragEnd = { drag?.let(seekTo); drag = null },
+                        onDragCancel = { drag = null },
+                    ) { change, _ ->
                         change.consume()
-                        if (size.width > 0) seekTo((change.position.x / size.width).coerceIn(0f, 1f))
+                        if (size.width > 0) drag = (change.position.x / size.width).coerceIn(0f, 1f)
                     }
                 }
                 .testTag("player_bar_fill"),
@@ -903,7 +908,7 @@ private fun BarTime(position: () -> Long, style: androidx.compose.ui.text.TextSt
 
 @Composable
 private fun BarLine(p: BarParts, modifier: Modifier) {
-    InteractiveBar(fraction = played(p.position(), p.state.durationMs), onChange = p.seekTo, fillBrush = p.brush, modifier = modifier.testTag("player_bar_seek"))
+    InteractiveBar(fraction = played(p.position(), p.state.durationMs), onChange = p.seekTo, fillBrush = p.brush, onRelease = true, modifier = modifier.testTag("player_bar_seek"))
 }
 
 @Composable

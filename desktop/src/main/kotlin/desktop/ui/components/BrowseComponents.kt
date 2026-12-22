@@ -64,6 +64,18 @@ import com.prism.music.data.model.SongItem
 import com.prism.music.data.model.formatDuration
 import desktop.ui.state.Route
 import desktop.ui.theme.PrismDesktopTheme
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+
+/**
+ * A page's load as a Result. A load that was stopped (the next one has started) throws instead: its failure must not
+ * be written over the newer answer (a blocking request only notices the stop once it ends).
+ */
+internal suspend fun <T> loadResult(load: suspend () -> T): Result<T> {
+    val result = runCatching { load() }
+    currentCoroutineContext().ensureActive()
+    return result
+}
 
 @Composable
 fun ScreenLoadingState(

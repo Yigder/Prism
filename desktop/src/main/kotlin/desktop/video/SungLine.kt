@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.data.lyrics.Lyrics
 import com.prism.music.ui.components.LocalHiddenByPlayer
 import desktop.ui.lyrics.activeLineIndex
+import desktop.ui.theme.PrismDesktopTheme
 import kotlinx.coroutines.delay
 
 /**
@@ -37,7 +38,9 @@ import kotlinx.coroutines.delay
 @Composable
 fun SungLine(lyrics: Lyrics?, positionNow: () -> Long, modifier: Modifier = Modifier, reduceMotion: Boolean = false) {
     val lines = lyrics?.takeIf { it.synced }?.lines ?: return
-    val now by rememberUpdatedState(positionNow)
+    // Settings' lyric timing, as on the lyrics page.
+    val offset = PrismDesktopTheme.settings.behavior.lyricsOffsetMs
+    val now by rememberUpdatedState { positionNow() + offset }
     var at by remember(lyrics) { mutableIntStateOf(-1) }
     val hidden = LocalHiddenByPlayer.current()
     LaunchedEffect(lyrics, hidden) {

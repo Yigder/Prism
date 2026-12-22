@@ -109,7 +109,6 @@ fun PrismDesktopShell(
     navigator: DesktopNavigator = remember { DesktopNavigator() },
     darkTheme: Boolean = false,
     onToggleTheme: () -> Unit = {},
-    miniPlayerOpen: Boolean = false,
     onToggleMiniPlayer: () -> Unit = {},
     onMinimize: () -> Unit = {},
     onToggleMaximize: () -> Unit = {},
@@ -618,7 +617,7 @@ fun PrismDesktopShell(
                     onSearchQueryChange = { q ->
                         searchQuery = q
                         if (navigator.current is Route.Search) {
-                            navigator.navigate(Route.Search(q))
+                            navigator.replace(Route.Search(q))
                         }
                     },
                     onSearchSubmit = { q ->
@@ -863,6 +862,7 @@ fun PrismDesktopShell(
                             desktop.ui.library.TagScreen(
                                 tag = route.tag,
                                 own = ownLibrary,
+                                onRenamed = { name -> if (navigator.current == route) navigator.replace(Route.TagPage(name)) },
                                 songActions = songActions,
                                 onPlaySongs = { songs, startIndex -> player.playList(songs, startIndex, LIBRARY_SOURCE) },
                                 onPlayTapped = { songs, i -> player.playTapped(songs, i, LIBRARY_SOURCE) },
@@ -952,8 +952,8 @@ fun PrismDesktopShell(
             ) }
         } // Column
         } // DesktopScreenBackdrop
-        // Over the phone's player, what its buttons (or a like) say.
-        if (playerShown && fullPlayerTheirs) (live?.message ?: statusMessage)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
+        // Over the full player, what its buttons (or a like) say.
+        if (playerShown) (live?.message ?: statusMessage)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
         // desktop/finish-m9 (B46): Coach tour spotlight overlay.
         desktop.ui.tour.DesktopCoach.run?.let { activeRun ->
             desktop.ui.tour.DesktopCoachLayer(

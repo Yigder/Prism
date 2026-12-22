@@ -721,7 +721,8 @@ fun main(args: Array<String>) {
 
             fun closeMainWindow() {
                 when (windowCloseAction(settingsRepo.keepPlayingInTray)) {
-                    WindowCloseAction.HIDE_TO_TRAY -> mainVisible = false
+                    // The window is made anew when it comes back: asks already answered must not be answered again.
+                    WindowCloseAction.HIDE_TO_TRAY -> { mainVisible = false; whatsNewRequests = 0; fullPlayerRequests = 0 }
                     WindowCloseAction.QUIT -> quitApp()
                 }
             }
@@ -911,7 +912,6 @@ fun main(args: Array<String>) {
                                 darkTheme = dark,
                                 onToggleTheme = { settingsRepo.setThemeMode(if (dark) ThemeMode.LIGHT else ThemeMode.DARK) },
                                 themeMenu = desktop.ui.chrome.ThemeMenuActions(appSettings.themeMode, settingsRepo::setThemeMode, looks),
-                                miniPlayerOpen = miniPlayerOpen,
                                 onToggleMiniPlayer = { miniPlayerOpen = !miniPlayerOpen },
                                 onMinimize = { windowState.isMinimized = true },
                                 onToggleMaximize = { window.bounds = maximizer.toggle(window.bounds, screens(), hiddenTaskbar()) },
