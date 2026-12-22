@@ -229,6 +229,24 @@ class PrismLibraryTest {
         dir.deleteRecursively()
     }
 
+    /** 1.9.2: picked songs leave a playlist in one change (one write), however many they are, and the rest keep their order. */
+    @Test
+    fun pickedSongsLeaveInOneGo() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val id = lib.create("Road", (1..6).map { song("$it") })
+        var changes = 0
+        val before = com.prism.music.sync.SyncSignal.listener
+        com.prism.music.sync.SyncSignal.listener = { changes++ }
+        try {
+            lib.removeAll(id, setOf("1", "3", "6", "not in it"))
+            lib.removeAll(id, emptySet())
+        } finally { com.prism.music.sync.SyncSignal.listener = before }
+        assertEquals(1, changes)
+        assertEquals(listOf("2", "4", "5"), PrismLibrary(dir).list(id)!!.songs.map { it.id })
+        dir.deleteRecursively()
+    }
+
     /** 1.9.1: many albums in one write come out as they did one by one. */
     @Test
     fun manyAlbumsAreSavedInOneGo() {
