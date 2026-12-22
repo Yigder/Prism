@@ -287,6 +287,15 @@ class NobodyLooking845Test {
         assertTrue("asked again: $requests", tries() >= 2)
     }
 
+    @Test(timeout = 120_000) fun aRefusedDownloadIsNotRememberedAsNoMatch() {
+        wifi()
+        val asked = callers.async { c.videoSync.lagMs("vs845refusedsong", "vs845refusedvideo") }
+        real(30_000) { asked.isCompleted }
+        assertTrue("$requests", asksAbout("googlevideo").any { "845refused" in it })
+        assertTrue(asked.isCompleted)
+        assertTrue("may be asked again", !c.videoSync.settled("vs845refusedsong", "vs845refusedvideo"))
+    }
+
     /** Playing [id] as its video [video], its lyrics going by how far the video runs behind it. */
     private fun playingAsVideo(id: String, video: String): PlaybackService {
         val s = service!!.get()
@@ -487,6 +496,7 @@ class NobodyLooking845Test {
                         val from = range?.substringBefore('-')?.toIntOrNull() ?: 0
                         val to = range?.substringAfter('-')?.toIntOrNull()?.coerceAtMost(LENGTH - 1) ?: (LENGTH - 1)
                         val id = req.url.queryParameter("id").orEmpty().removePrefix("o-")
+                        if ("refused" in id) return@Interceptor json(403, "")
                         if ("fail" in id) throw java.io.IOException("the network dropped")
                         b.code(if (range != null) 206 else 200).header("Content-Length", "${to - from + 1}")
                             .apply { if (range != null) header("Content-Range", "bytes $from-$to/$LENGTH") }

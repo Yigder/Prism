@@ -1233,7 +1233,7 @@ class LyricsRepository(
         _picks.update { it + 1 }
     }
 
-    private fun chosen(song: Song): LyricsSource? =
+    fun chosen(song: Song): LyricsSource? =
         choices?.getString(song.id)?.let { n -> LyricsSource.entries.firstOrNull { it.name == n } }
 
     /** Lyrics already saved on the phone (downloaded or seen before), without touching the network: user sync, then karaoke first. */
