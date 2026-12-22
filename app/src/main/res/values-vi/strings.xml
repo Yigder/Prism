@@ -6004,6 +6004,9 @@
     <string name="lyric_share_square">Vuông</string>
     <string name="lyric_share_colors">Màu ảnh bìa</string>
     <string name="lyric_share_blur">Ảnh bìa làm mờ</string>
+    <string name="lyric_share_inset">Khung</string>
+    <string name="lyric_share_paper">Giấy</string>
+    <string name="lyric_share_cover">Ảnh bìa</string>
     <string name="lyric_share_button">Chia sẻ</string>
     <string name="lyric_share_cancel">Hủy</string>
     <string name="lyric_share_chooser">Chia sẻ lời bài hát</string>

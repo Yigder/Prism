@@ -6095,6 +6095,9 @@
     <string name="lyric_share_square">Quadrat</string>
     <string name="lyric_share_colors">Cover-Farben</string>
     <string name="lyric_share_blur">Unscharfes Cover</string>
+    <string name="lyric_share_inset">Rahmen</string>
+    <string name="lyric_share_paper">Papier</string>
+    <string name="lyric_share_cover">Cover</string>
     <string name="lyric_share_button">Teilen</string>
     <string name="lyric_share_cancel">Abbrechen</string>
     <string name="lyric_share_chooser">Songtextzeilen teilen</string>

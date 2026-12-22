@@ -35,8 +35,9 @@ import com.prism.music.ui.components.PrismChip
 import com.prism.music.ui.components.keepsTouchRoom
 import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.player.CircleGlyph
-import com.prism.music.ui.player.LyricCardGround
-import com.prism.music.ui.player.LyricCardShape
+import com.prism.music.ui.player.LyricCardChoice
+import com.prism.music.ui.player.LyricCardContent
+import com.prism.music.ui.player.LyricCardPreview
 import com.prism.music.ui.player.LyricShareBar
 import com.prism.music.ui.player.VIDEO_CHIP_GAP
 import com.prism.music.ui.player.VideoChip
@@ -54,7 +55,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * 1.8.9.6 §4 (C47): accessibility touch targets that were under 48 dp in the 1.8.9.5 A16 sweep:
- * - LyricShareBar Story/Square/Colors/Blur chips (Story was 44 dp tall)
+ * - The lyric card's controls (the share bar, and since #889 the preview sheet)
  * - Music video overlay VideoChip row (Fit/Full-bleed/PiP were 44x48 dp)
  * - Collapsed player header ♥, ⋯, and cover thumbnail over a scrolled lyrics panel (♥ was 48x33 dp, cover 54x36 dp)
  *
@@ -89,43 +90,33 @@ class TouchTargetsTest {
         return (b.right - b.left).value to (b.bottom - b.top).value
     }
 
-    @Test fun lyricShareBarChipsReach48dpWithoutGrowingDrawnSize() {
+    @Test fun lyricShareBarButtonsReach48dp() {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
-        val story = ctx.getString(R.string.lyric_share_story)
-        val square = ctx.getString(R.string.lyric_share_square)
-        val colors = ctx.getString(R.string.lyric_share_colors)
-        val blur = ctx.getString(R.string.lyric_share_blur)
-        val cancel = ctx.getString(R.string.lyric_share_cancel)
-        val share = ctx.getString(R.string.lyric_share_button)
-
         show {
             Box(Modifier.fillMaxWidth().padding(top = 80.dp)) {
-                LyricShareBar(
-                    count = 2,
-                    shape = LyricCardShape.STORY,
-                    onShape = {},
-                    ground = LyricCardGround.COLORS,
-                    onGround = {},
-                    onShare = {},
-                    onCancel = {},
-                    modifier = Modifier.testTag("shareBar"),
-                )
+                LyricShareBar(count = 2, card = androidx.compose.runtime.remember { LyricCardChoice(ctx) }, onShare = {}, onCancel = {})
             }
         }
-
-        // Layout row heights and drawn pill heights stay compact and identical (~36 dp, not inflated to 48 dp).
-        val (_, shapeRowH) = drawnDp(compose.onNodeWithTag("lyricShareShapeRow"))
-        val (_, groundRowH) = drawnDp(compose.onNodeWithTag("lyricShareGroundRow"))
-        assertEquals("Shape row layout height must match Ground row", groundRowH, shapeRowH, 0.5f)
-        assertTrue("Shape row height should stay <= 37 dp, got $shapeRowH", shapeRowH <= 37f)
-        for (label in listOf(story, square, colors, blur)) {
-            val (_, drawnH) = drawnDp(compose.onNodeWithText(label, useUnmergedTree = true))
-            assertTrue("$label drawn height should stay <= 37 dp, got $drawnH", drawnH <= 37f)
-        }
-
-        // Accessibility touch target for every interactive control in the bar is >= 48 dp.
-        for (label in listOf(story, square, colors, blur, cancel, share)) {
+        for (label in listOf(R.string.lyric_share_cancel, R.string.lyric_share_button).map(ctx::getString)) {
             val (tw, th) = touchDp(compose.onNodeWithText(label))
+            assertTrue("$label touch width expected >= 48 dp, got $tw", tw >= 47.5f)
+            assertTrue("$label touch height expected >= 48 dp, got $th", th >= 47.5f)
+        }
+    }
+
+    @Test fun lyricCardPreviewControlsReach48dp() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        show {
+            LyricCardPreview(
+                LyricCardContent(listOf("A made-up line"), "Made-up Song", "Made-up Artist", null),
+                androidx.compose.runtime.remember { LyricCardChoice(ctx) }, busy = false, onShare = {},
+            )
+        }
+        val nodes = listOf(R.string.lyric_share_story, R.string.lyric_share_square, R.string.lyric_share_button).map { ctx.getString(it) to compose.onNodeWithText(ctx.getString(it)) } +
+            listOf(R.string.lyric_share_colors, R.string.lyric_share_blur, R.string.lyric_share_inset, R.string.lyric_share_paper, R.string.lyric_share_cover)
+                .map { ctx.getString(it) to compose.onNodeWithContentDescription(ctx.getString(it)) }
+        for ((label, node) in nodes) {
+            val (tw, th) = touchDp(node)
             assertTrue("$label touch width expected >= 48 dp, got $tw", tw >= 47.5f)
             assertTrue("$label touch height expected >= 48 dp, got $th", th >= 47.5f)
         }

@@ -1487,7 +1487,6 @@ fun LyricsPanel(
     val listState = rememberLazyListState()
     var browsing by remember { mutableStateOf(false) }
     var placed by remember(state.song.id) { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
 
     LaunchedEffect(listState) {
         listState.interactionSource.interactions.collect { if (it is DragInteraction.Start) browsing = true }
@@ -1556,8 +1555,8 @@ fun LyricsPanel(
     // L4: hold a line to pick up to five, then share them as a picture (nothing is made until Share is tapped).
     var picked by remember(state.song.id, lines) { mutableStateOf(emptyList<Int>()) }
     val card = remember { LyricCardChoice(context) }
-    // One picture at a time: a second tap on Share while one is being made does nothing.
-    var sharing by remember { mutableStateOf(false) }
+    // The card on screen before it is shared. Not tied to the song: one that changes underneath leaves the card up.
+    var preview by remember { mutableStateOf<LyricCardContent?>(null) }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val pickLine: (Int) -> Unit = { i ->
         if (lines.getOrNull(i)?.let { LyricShare.canPick(it, synced) } == true) {
@@ -1569,6 +1568,8 @@ fun LyricsPanel(
             }
         }
     }
+
+    preview?.let { LyricCardSheet(it, card, onDismiss = { preview = null }, onShared = { picked = emptyList() }) }
 
     if (lines.isEmpty()) {
         Box(modifier.pointerInput(Unit) { detectTapGestures { onRevealControls() } }, contentAlignment = Alignment.Center) {
@@ -1797,9 +1798,8 @@ fun LyricsPanel(
     // Full-screen lyrics: the bottom of the screen brings the controls back (tap or swipe up).
     if (!controlsOpen && picked.isEmpty()) ControlsReveal(Modifier.align(Alignment.BottomCenter), onRevealControls)
     if (picked.isNotEmpty()) LyricShareBar(
-        count = picked.size, shape = card.shape, onShape = card::pick, ground = card.ground, onGround = card::pick,
-        onShare = share@{
-            if (sharing) return@share
+        count = picked.size, card = card,
+        onShare = {
             // What the page shows: the translation with "Show only the translation", the romanized line with "Instead".
             val texts = picked.sorted().mapNotNull { i ->
                 lines.getOrNull(i)?.let { l ->
@@ -1807,12 +1807,7 @@ fun LyricsPanel(
                 }
             }
             val song = state.song
-            val art = com.prism.music.data.PlaylistCovers.artOf(song)
-            sharing = true
-            scope.launch {
-                val ok = try { LyricShare.share(context, texts, song.title, song.artistText, art, card.shape, card.ground, tr(R.string.lyric_share_chooser)) } finally { sharing = false }
-                if (ok) picked = emptyList() else android.widget.Toast.makeText(context, tr(R.string.lyric_share_failed), android.widget.Toast.LENGTH_SHORT).show()
-            }
+            preview = LyricCardContent(texts, song.title, song.artistText, com.prism.music.data.PlaylistCovers.artOf(song))
         },
         onCancel = { picked = emptyList() },
         modifier = Modifier.align(Alignment.BottomCenter),

@@ -6095,6 +6095,9 @@
     <string name="lyric_share_square">বর্গাকার</string>
     <string name="lyric_share_colors">কভারের রং</string>
     <string name="lyric_share_blur">ঝাপসা কভার</string>
+    <string name="lyric_share_inset">ফ্রেম</string>
+    <string name="lyric_share_paper">কাগজ</string>
+    <string name="lyric_share_cover">কভার</string>
     <string name="lyric_share_button">শেয়ার</string>
     <string name="lyric_share_cancel">বাতিল</string>
     <string name="lyric_share_chooser">লিরিক্সের লাইন শেয়ার করুন</string>

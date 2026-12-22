@@ -6095,6 +6095,9 @@
     <string name="lyric_share_square">Négyzet</string>
     <string name="lyric_share_colors">Borító színei</string>
     <string name="lyric_share_blur">Elmosott borító</string>
+    <string name="lyric_share_inset">Keretes</string>
+    <string name="lyric_share_paper">Papír</string>
+    <string name="lyric_share_cover">Borító</string>
     <string name="lyric_share_button">Megosztás</string>
     <string name="lyric_share_cancel">Mégse</string>
     <string name="lyric_share_chooser">Dalszövegsorok megosztása</string>

@@ -6186,6 +6186,9 @@
     <string name="lyric_share_square">Quadrado</string>
     <string name="lyric_share_colors">Cores da capa</string>
     <string name="lyric_share_blur">Capa desfocada</string>
+    <string name="lyric_share_inset">Moldura</string>
+    <string name="lyric_share_paper">Papel</string>
+    <string name="lyric_share_cover">Capa</string>
     <string name="lyric_share_button">Partilhar</string>
     <string name="lyric_share_cancel">Cancelar</string>
     <string name="lyric_share_chooser">Partilhar linhas da letra</string>

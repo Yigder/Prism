@@ -6004,6 +6004,9 @@
     <string name="lyric_share_square">Persegi</string>
     <string name="lyric_share_colors">Warna sampul</string>
     <string name="lyric_share_blur">Sampul buram</string>
+    <string name="lyric_share_inset">Bingkai</string>
+    <string name="lyric_share_paper">Kertas</string>
+    <string name="lyric_share_cover">Sampul</string>
     <string name="lyric_share_button">Bagikan</string>
     <string name="lyric_share_cancel">Batal</string>
     <string name="lyric_share_chooser">Bagikan baris lirik</string>

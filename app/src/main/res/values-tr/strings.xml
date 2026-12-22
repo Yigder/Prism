@@ -6095,6 +6095,9 @@
     <string name="lyric_share_square">Kare</string>
     <string name="lyric_share_colors">Kapak renkleri</string>
     <string name="lyric_share_blur">Bulanık kapak</string>
+    <string name="lyric_share_inset">Çerçeve</string>
+    <string name="lyric_share_paper">Kâğıt</string>
+    <string name="lyric_share_cover">Kapak</string>
     <string name="lyric_share_button">Paylaş</string>
     <string name="lyric_share_cancel">İptal</string>
     <string name="lyric_share_chooser">Söz satırlarını paylaş</string>

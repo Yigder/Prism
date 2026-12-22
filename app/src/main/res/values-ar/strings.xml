@@ -6459,6 +6459,9 @@
     <string name="lyric_share_square">مربع</string>
     <string name="lyric_share_colors">ألوان الغلاف</string>
     <string name="lyric_share_blur">غلاف مموّه</string>
+    <string name="lyric_share_inset">إطار</string>
+    <string name="lyric_share_paper">ورق</string>
+    <string name="lyric_share_cover">الغلاف</string>
     <string name="lyric_share_button">مشاركة</string>
     <string name="lyric_share_cancel">إلغاء</string>
     <string name="lyric_share_chooser">مشاركة أسطر من الكلمات</string>

@@ -7,6 +7,11 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
+- **See a lyric card before you share it:** after picking lines, Share shows the card. Swipe through five styles (Cover colors, Blurred cover, Inset, Paper and Cover) and pick Story or Square.
+
+### Fixed
+
+- **Long lines on lyric cards are no longer cut off:** the words get smaller until all of them fit.
 
 ## 1.9.1
 

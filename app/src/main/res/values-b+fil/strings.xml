@@ -6095,6 +6095,9 @@
     <string name="lyric_share_square">Parisukat</string>
     <string name="lyric_share_colors">Mga kulay ng cover</string>
     <string name="lyric_share_blur">Malabong cover</string>
+    <string name="lyric_share_inset">Kuwadro</string>
+    <string name="lyric_share_paper">Papel</string>
+    <string name="lyric_share_cover">Cover</string>
     <string name="lyric_share_button">I-share</string>
     <string name="lyric_share_cancel">Kanselahin</string>
     <string name="lyric_share_chooser">I-share ang mga linya ng lyrics</string>

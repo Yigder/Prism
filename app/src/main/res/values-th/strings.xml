@@ -6004,6 +6004,9 @@
     <string name="lyric_share_square">สี่เหลี่ยมจัตุรัส</string>
     <string name="lyric_share_colors">สีจากปก</string>
     <string name="lyric_share_blur">ปกแบบเบลอ</string>
+    <string name="lyric_share_inset">กรอบ</string>
+    <string name="lyric_share_paper">กระดาษ</string>
+    <string name="lyric_share_cover">ปก</string>
     <string name="lyric_share_button">แชร์</string>
     <string name="lyric_share_cancel">ยกเลิก</string>
     <string name="lyric_share_chooser">แชร์บรรทัดเนื้อเพลง</string>

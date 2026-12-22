@@ -6186,6 +6186,9 @@
     <string name="lyric_share_square">Quadrato</string>
     <string name="lyric_share_colors">Colori della copertina</string>
     <string name="lyric_share_blur">Copertina sfocata</string>
+    <string name="lyric_share_inset">Riquadro</string>
+    <string name="lyric_share_paper">Carta</string>
+    <string name="lyric_share_cover">Copertina</string>
     <string name="lyric_share_button">Condividi</string>
     <string name="lyric_share_cancel">Annulla</string>
     <string name="lyric_share_chooser">Condividi righe del testo</string>

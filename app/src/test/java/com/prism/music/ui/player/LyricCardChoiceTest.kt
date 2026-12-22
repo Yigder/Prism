@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -18,7 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** #889: the share bar comes back with the shape and ground last tapped. */
+/** #889: the card's preview comes back with the shape and style last picked. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class LyricCardChoiceTest {
@@ -32,14 +33,15 @@ class LyricCardChoiceTest {
             key(screen.value) {
                 val context = LocalContext.current
                 val card = remember { LyricCardChoice(context) }
-                LyricShareBar(2, card.shape, card::pick, card.ground, card::pick, onShare = {}, onCancel = {})
+                LyricCardPreview(LyricCardContent(listOf("A made-up line"), "Made-up Song", "Made-up Artist", null), card, busy = false, onShare = {})
             }
         }
         compose.onNodeWithText(text(R.string.lyric_share_square)).performClick()
-        compose.onNodeWithText(text(R.string.lyric_share_blur)).performClick()
+        compose.onNodeWithContentDescription(text(R.string.lyric_share_blur)).performClick()
+        compose.waitForIdle()
         screen.value = 1
         compose.onNodeWithText(text(R.string.lyric_share_square)).assertIsSelected()
-        compose.onNodeWithText(text(R.string.lyric_share_blur)).assertIsSelected()
+        compose.onNodeWithContentDescription(text(R.string.lyric_share_blur)).assertIsSelected()
         val again = LyricCardChoice(ctx)
         assertEquals(LyricCardShape.SQUARE, again.shape)
         assertEquals(LyricCardGround.BLUR, again.ground)
