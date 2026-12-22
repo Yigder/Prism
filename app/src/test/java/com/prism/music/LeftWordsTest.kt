@@ -42,4 +42,11 @@ class LeftWordsTest {
         assertEquals("M", com.prism.music.ui.screens.initialOf("max"))
         assertEquals("", com.prism.music.ui.screens.initialOf("  "))
     }
+
+    /** screens2-B16: the stored preset stays "Custom", and is only said in the listener's language. */
+    @Test @Config(qualifiers = "de") fun aHandSetCurveIsStoredAsCustomAndShownTranslated() {
+        assertEquals(tr(R.string.eq_custom), com.prism.music.playback.EqPresets.label("Custom"))
+        assertFalse(written("ui/screens/EqualizerScreen.kt", "preset = tr(R.string.custom)"))
+        assertFalse(written("ui/screens/EqualizerScreen.kt", "{ it ?: tr(R.string.as_set) }"))
+    }
 }
