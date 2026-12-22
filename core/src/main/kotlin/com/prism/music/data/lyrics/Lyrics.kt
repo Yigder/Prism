@@ -12,6 +12,10 @@ import com.prism.music.data.prefs.LyricsSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
@@ -1215,12 +1219,18 @@ class LyricsRepository(
         song.copy(title = t, artists = if (a.isBlank()) song.artists else listOf(com.prism.music.data.model.ArtistRef(a)))
     } ?: song
 
+    private val _picks = MutableStateFlow(0)
+    /** Goes up each time the listener picks other lyrics for a song: what was shown for it may not be them any more. */
+    val picks: StateFlow<Int> = _picks.asStateFlow()
+
     fun choose(song: Song, source: LyricsSource) {
         choices?.putString(song.id, source.name)
+        _picks.update { it + 1 }
     }
 
     fun forgetChoice(song: Song) {
         choices?.remove(song.id)
+        _picks.update { it + 1 }
     }
 
     private fun chosen(song: Song): LyricsSource? =
@@ -1450,6 +1460,7 @@ class LyricsRepository(
             }
         } finally {
             job.cancel()
+            if (force) _picks.update { it + 1 }
         }
         // Saved lyrics beat what's left (offline, say); censored words beat no words at all.
         return (if (s.preferSynced) savedBest?.takeIf { it.synced } else null) ?: plainFallback ?: savedBest ?: censored
