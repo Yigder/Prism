@@ -110,6 +110,11 @@ class LyricsLookTest {
         // A letter whose capital is longer (ß → SS) would push the sweep out of line: that word stays as it is.
         val street = LyricLine(0, "Straße", 1000, listOf(LyricWord(0, 1000, "Straße")))
         assertEquals("Straße", street.upper().words.single().text)
+        // ...and only that word: the rest of its line is in capitals, as its words are.
+        val long = LyricLine(0, "Straße am Meer", 1000, listOf(LyricWord(0, 300, "Straße "), LyricWord(300, 600, "am "), LyricWord(600, 1000, "Meer")))
+        assertEquals("Straße AM MEER", long.upper().text)
+        assertEquals("Straße AM MEER", long.upper().words.joinToString("") { it.text })
+        assertEquals("Straße AM MEER", LyricLine(0, "Straße am Meer").upper().text)
     }
 
     @Test

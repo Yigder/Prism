@@ -803,7 +803,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         playerBg == com.prism.music.data.prefs.PlayerBackground.ONE_COLOR
     val mesh = rememberArtworkMesh(songArt.takeUnless { onGradient })
     val coverGradient = rememberCoverGradient(songArt.takeIf { onGradient })
-    val blurImage = rememberFullArtworkBlur(songArt, settings.player.blur)
+    val blurImage = rememberFullArtworkBlur(songArt.takeIf { showsCoverBlur(playerBg, settings.lyricsPageBackground()) }, settings.player.blur)
     // I302 (#815): the Blurred cover background as the cover itself (made only when picked); the lyrics and queue keep the blur.
     val sharpImage = rememberFullArtworkBlur(songArt.takeIf { settings.player.coverSharp && playerBg == com.prism.music.data.prefs.PlayerBackground.BLUR }, sharp = true)
     val fullBlur by animateFloatAsState(if (lyricsOpen || queueOpen || statsOpen) 1f else 0f, tween(360, easing = FastOutSlowInEasing), label = "fullBlur")

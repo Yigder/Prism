@@ -138,6 +138,15 @@ internal suspend fun decodeSmall(context: android.content.Context, url: String, 
     return (SingletonImageLoader.get(context).execute(req) as? SuccessResult)?.image?.toBitmap()
 }
 
+/** [decodeSmall], tried three times 1.5 s apart: a network that drops for a moment doesn't leave the whole song without it. */
+internal suspend fun decodeRetried(context: android.content.Context, url: String, px: Int): Bitmap? {
+    repeat(3) { attempt ->
+        if (attempt > 0) kotlinx.coroutines.delay(1500)
+        runCatching { decodeSmall(context, url, px) }.getOrNull()?.let { return it }
+    }
+    return null
+}
+
 @Composable
 fun rememberArtworkMesh(url: String?): ArtworkMesh? {
     val context = LocalContext.current
@@ -156,16 +165,10 @@ fun rememberArtworkMesh(url: String?): ArtworkMesh? {
 
 /** Works out and keeps [url]'s mesh. On the main thread (the cache isn't shared), with the work off it. */
 private suspend fun buildMesh(context: android.content.Context, url: String): ArtworkMesh? {
-    repeat(3) { attempt ->
-        if (attempt > 0) kotlinx.coroutines.delay(1500)
-        val bmp = runCatching { decodeSmall(context, url, 120) }.getOrNull()
-        if (bmp != null) {
-            val built = withContext(Dispatchers.Default) { meshOf(bmp, url.hashCode()) }
-            if (built != null) meshCache[url] = built
-            return built
-        }
-    }
-    return null
+    val bmp = decodeRetried(context, url, 120) ?: return null
+    val built = withContext(Dispatchers.Default) { meshOf(bmp, url.hashCode()) }
+    if (built != null) meshCache[url] = built
+    return built
 }
 
 /**
@@ -201,11 +204,19 @@ internal fun playerCoverRequest(context: android.content.Context, url: String?, 
  * player then has them in its first frame rather than taking them mid-slide. Only while Prism is on screen (nothing
  * here runs for a song that changes with the phone in a pocket). On the main thread, the work off it.
  */
-internal suspend fun warmPlayerArt(context: android.content.Context, art: String, fullBleed: Boolean, meshToo: Boolean, blurStrength: Float) {
+internal suspend fun warmPlayerArt(
+    context: android.content.Context, art: String, fullBleed: Boolean, meshToo: Boolean, blurStrength: Float,
+    /** Only for what shows it ([showsCoverBlur], immersive mode). */
+    blurToo: Boolean = true,
+    /** The cover itself as the background (#815). */
+    sharpToo: Boolean = false,
+) {
     if (meshToo && meshCache[art] == null) buildMesh(context, art)
     val step = blurStep(blurStrength)
     val key = blurKey(art, step)
-    if (blurCache[key] == null) buildBlur(context, art, step)?.let { blurCache[key] = it }
+    if (blurToo && blurCache[key] == null) buildBlur(context, art, step)?.let { blurCache[key] = it }
+    val sharpKey = sharpBlurKey(art, step, sharp = true)
+    if (sharpToo && blurCache[sharpKey] == null) buildSharp(context, art)?.let { blurCache[sharpKey] = it }
     // Last: a picture with one address whatever the size (a file's cover) keeps one copy in memory, the last one asked for.
     SingletonImageLoader.get(context).execute(playerCoverRequest(context, hiRes(art, 1200), fullBleed))
 }
@@ -248,8 +259,12 @@ fun ArtworkMeshBackdrop(
     var shown by remember { mutableStateOf(mesh) }
     var incoming by remember { mutableStateOf<ArtworkMesh?>(null) }
     val fade = remember { Animatable(0f) }
+    // The last blurred picture drawn, kept while the next song's is being made.
+    val lastBake = remember { arrayOfNulls<MeshBake>(1) }
     LaunchedEffect(mesh) {
-        val next = mesh ?: return@LaunchedEffect
+        val next = mesh
+        // None at all (no cover, or it couldn't be had): not the last song's colors for the whole of this one.
+        if (next == null) { lastBake[0] = null; incoming = null; shown = null; return@LaunchedEffect }
         incoming?.let { shown = it }
         incoming = null
         val current = shown
@@ -295,7 +310,6 @@ fun ArtworkMeshBackdrop(
     // hundredths of a second into their fade, with the last one kept till then (1.9.1): the whole screen under the system's
     // blur meanwhile cost some 37 MB of pictures that Android then kept for about 10 s, at every skip. A picture that
     // couldn't be made isn't waited for.
-    val lastBake = remember { arrayOfNulls<MeshBake>(1) }
     androidx.compose.runtime.SideEffect { shownBake?.let { lastBake[0] = it } }
     val ground = shownBake ?: lastBake[0]
     val noPicture = failed != null && ((shownBake == null && failed == shownKey) || (incomingBake == null && failed == incomingKey))
@@ -536,7 +550,7 @@ internal class DriftPhase {
 internal fun DrawScope.drawStillMesh(mesh: ArtworkMesh) {
     drawRect(PlayerFallbackBackdrop)
     drawMesh(mesh, 0f, 1f)
-    drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.08f), 0.55f to Color.Black.copy(alpha = 0.22f), 1f to Color.Black.copy(alpha = 0.42f)))
+    drawDeepening(size)
 }
 
 /**
@@ -692,7 +706,7 @@ private fun blurKey(url: String, step: Int) = if (step == 10) url else "$url@$st
 internal fun sharpBlurKey(url: String, step: Int, sharp: Boolean) = if (sharp) "$url@sharp" else blurKey(url, step)
 
 private suspend fun buildBlur(context: android.content.Context, url: String, step: Int): ImageBitmap? {
-    val bmp = runCatching { decodeSmall(context, url, 128) }.getOrNull() ?: return null
+    val bmp = decodeRetried(context, url, 128) ?: return null
     return withContext(Dispatchers.Default) {
         capLuminance(boxBlur(bmp, 3, ((minOf(bmp.width, bmp.height) / 12f) * step / 10f).roundToInt().coerceAtLeast(1)), BLUR_CEILING)
     }.asImageBitmap()
@@ -703,7 +717,7 @@ private suspend fun buildBlur(context: android.content.Context, url: String, ste
  * like the blurred one), only as light as the blurred cover is, so the sharp background costs no more than the blurred one.
  */
 private suspend fun buildSharp(context: android.content.Context, url: String): ImageBitmap? {
-    val bmp = runCatching { decodeSmall(context, url, 512) }.getOrNull() ?: return null
+    val bmp = decodeRetried(context, url, 512) ?: return null
     // A copy: the decoded picture may be the image cache's own, which isn't darkened in place.
     return withContext(Dispatchers.Default) { capLuminance(bmp.copy(Bitmap.Config.ARGB_8888, true), BLUR_CEILING) }.asImageBitmap()
 }

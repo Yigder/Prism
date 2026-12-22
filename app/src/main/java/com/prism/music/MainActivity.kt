@@ -1000,15 +1000,19 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 val artAhead = song?.takeIf { !playerOpen }?.let { c.covers.art(it) }
                 if (artAhead != null) {
                     val warmContext = androidx.compose.ui.platform.LocalContext.current
-                    LaunchedEffect(artAhead, settings.fullBleedArtwork, settings.player.background, settings.player.blur) {
+                    val bgAhead = settings.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())
+                    val sharpAhead = settings.player.coverSharp && bgAhead == com.prism.music.data.prefs.PlayerBackground.BLUR
+                    LaunchedEffect(artAhead, settings.fullBleedArtwork, bgAhead, sharpAhead, settings.player.blur, settings.immersivePlayer, settings.lyricsLook.pageBackground) {
                         // Not as the song starts, whose own start comes first, nor for a song skipped straight past.
                         kotlinx.coroutines.delay(1_500)
                         runCatching {
                             com.prism.music.ui.player.warmPlayerArt(
                                 warmContext, artAhead, settings.fullBleedArtwork,
-                                meshToo = settings.player.background != com.prism.music.data.prefs.PlayerBackground.GRADIENT &&
-                                    settings.player.background != com.prism.music.data.prefs.PlayerBackground.ONE_COLOR,
+                                meshToo = bgAhead != com.prism.music.data.prefs.PlayerBackground.GRADIENT &&
+                                    bgAhead != com.prism.music.data.prefs.PlayerBackground.ONE_COLOR,
                                 blurStrength = settings.player.blur,
+                                blurToo = com.prism.music.ui.player.showsCoverBlur(bgAhead, settings.lyricsLook.pageBackground) || settings.immersivePlayer,
+                                sharpToo = sharpAhead,
                             )
                         }
                     }

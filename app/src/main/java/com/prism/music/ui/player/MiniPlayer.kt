@@ -68,6 +68,9 @@ import com.prism.music.ui.tour.tourAnchor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
+/** How far the mini player is swiped sideways before letting go changes anything. */
+private val MINI_SWIPE_MARK = 56.dp
+
 @Composable
 fun MiniPlayer(
     modifier: Modifier = Modifier,
@@ -247,27 +250,30 @@ internal fun MiniPlayerCard(
             }
             .pointerInput(Unit) {
                 var rawX = 0f
+                // How far a swipe goes to count: the same distance under the finger on every screen.
+                val mark = MINI_SWIPE_MARK.toPx()
                 detectHorizontalDragGestures(
                     onDragStart = { rawX = drag.value },
                     onDragEnd = {
                         scope.launch {
                             val now = container.settings.current
                             val g = when {
-                                drag.value < -140 -> set(now.gestures.miniSwipeLeft)
-                                drag.value > 140 -> set(now.gestures.miniSwipeRight)
+                                drag.value < -mark -> set(now.gestures.miniSwipeLeft)
+                                drag.value > mark -> set(now.gestures.miniSwipeRight)
                                 else -> PlayerGesture.NONE
                             }
                             if (g != PlayerGesture.NONE) { haptics.gestureEnd(); act(g) }
                             drag.animateTo(0f)
                         }
                     },
+                    onDragCancel = { scope.launch { drag.animateTo(0f) } },
                 ) { _, d ->
                     val before = drag.value
                     rawX += d
                     // #222: nor sideways, toward a swipe set to Nothing.
                     val now = container.settings.current
                     val after = if (set(if (rawX < 0f) now.gestures.miniSwipeLeft else now.gestures.miniSwipeRight) == PlayerGesture.NONE) 0f else rawX
-                    if ((kotlin.math.abs(before) < 140f) != (kotlin.math.abs(after) < 140f)) haptics.threshold()
+                    if ((kotlin.math.abs(before) < mark) != (kotlin.math.abs(after) < mark)) haptics.threshold()
                     scope.launch { drag.snapTo(after) }
                 }
             },
