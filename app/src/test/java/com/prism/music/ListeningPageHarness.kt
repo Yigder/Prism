@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,6 +79,9 @@ abstract class ListeningPageHarness(private val page: SettingsPageId) {
     protected var over by mutableStateOf<(AppSettings) -> AppSettings>({ it })
     protected var navController: NavHostController? = null
 
+    /** What the page on screen was last drawn from: it follows [stored] a moment later, longer on a busy PC. Null: no [show]. */
+    protected var drawn: AppSettings? = null
+
     @Before fun emptyStore() = runBlocking { container.settings.editNow { it.clear() } }
 
     @After fun close() {
@@ -91,6 +95,7 @@ abstract class ListeningPageHarness(private val page: SettingsPageId) {
             val controller = rememberNavController().also { navController = it }
             val nav = Navigator(controller, openPlayer = {})
             val s by container.settings.stored.collectAsState()
+            SideEffect { drawn = s }
             val shown = this.over(s)
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
@@ -113,7 +118,7 @@ abstract class ListeningPageHarness(private val page: SettingsPageId) {
     }
 
     protected fun until(what: String, check: (AppSettings) -> Boolean) {
-        try { compose.waitUntil(5_000) { check(stored) } } catch (e: Throwable) { throw AssertionError("$what: the stored value didn't follow", e) }
+        try { compose.waitUntil(5_000) { val s = stored; check(s) && (drawn == null || drawn == s) } } catch (e: Throwable) { throw AssertionError("$what: the stored value or the page didn't follow", e) }
         compose.waitForIdle()
     }
 
