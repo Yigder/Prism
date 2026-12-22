@@ -1240,15 +1240,13 @@ internal fun youTubeUndo(ytm: com.prism.music.data.innertube.YouTubeMusic, playl
 }
 
 /**
- * L2 (1.8.8.5, #605): makes the YouTube Music playlist [name] from the YouTube videos among [ids] (once each), a long
- * list 50 at a time after the first. Its id and how many songs went in, or null if YouTube gave no id.
+ * L2 (1.8.8.5, #605): makes the YouTube Music playlist [name] from the YouTube videos among [ids] (once each). Its id
+ * and how many songs went in, or null if YouTube gave no id.
  */
 internal suspend fun makeYouTubePlaylist(ytm: com.prism.music.data.innertube.YouTubeMusic, name: String, ids: List<String>, privacy: String): Pair<String, Int>? {
-    val videos = com.prism.music.data.innertube.YouTubeMusic.videoIdsFor(ids)
-    val id = runCatching {
-        ytm.createPlaylist(name, videos.take(50), privacy = privacy)?.also { if (videos.size > 50) runCatching { ytm.addAllToPlaylist(it, videos.drop(50)) } }
-    }.getOrNull() ?: return null
-    return id to videos.size
+    var songsIn = 0
+    val id = runCatching { ytm.createPlaylist(name, ids, privacy = privacy) { songsIn = it } }.getOrNull() ?: return null
+    return id to songsIn
 }
 
 /**

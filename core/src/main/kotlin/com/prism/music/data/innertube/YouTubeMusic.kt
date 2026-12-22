@@ -4,6 +4,7 @@ import com.prism.music.core.CoreLog
 import com.prism.music.core.CoreStrings
 import com.prism.music.core.CoreText
 import com.prism.music.data.model.AccountInfo
+import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.ArtistPage
 import com.prism.music.data.model.BrowseItem
@@ -19,6 +20,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.serialization.json.JsonArrayBuilder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -128,6 +130,9 @@ class YouTubeMusic(
         fun videoIdsFor(ids: List<String>): List<String> = ids.filter { VIDEO_ID.matches(it) }.distinct()
 
         private val VIDEO_ID = Regex("[A-Za-z0-9_-]{11}")
+        private val NOT_ALNUM = Regex("[^\\p{L}\\p{N}]")
+        private val NOT_ALNUM_RUN = Regex("[^\\p{L}\\p{N}]+")
+        private val BRACKETED_PART = Regex("""\s*[(\[][^)\]]*[)\]]""")
 
         /** An artist page "id" that's looked up by name ([artistIdByName]). */
         const val ARTIST_BY_NAME = "name:"
@@ -138,6 +143,7 @@ class YouTubeMusic(
             "oficial", "officiel", "officielle", "offiziell", "offizielles", "ufficiale", "videoclip", "vidéo", "vídeo", "musikvideo",
         )
         private val SONG_FOR_VIDEO_BRACKETS = Regex("\\(.*?\\)|\\[.*?]")
+        private val VIDEO_WORD = Regex("\\b(${VIDEO_WORDS.joinToString("|")})\\b")
         /** How far a video's length may be from its song's (an intro or outro on the video). */
         internal const val SONG_FOR_VIDEO_SLACK_SEC = 8
         /**
@@ -218,7 +224,7 @@ class YouTubeMusic(
 
         /** An album page's track title and its playlist's are the same title (case, punctuation and spacing aside). */
         fun sameTrackTitle(a: String, b: String): Boolean {
-            fun norm(s: String) = s.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
+            fun norm(s: String) = s.lowercase().replace(NOT_ALNUM, "")
             return norm(a).isNotEmpty() && norm(a) == norm(b)
         }
 
@@ -277,7 +283,7 @@ class YouTubeMusic(
 
         /** Whether a bracket's text ([inside], lowercase) says nothing about which recording it is. */
         private fun saysNothingOfTheTake(inside: String): Boolean {
-            val words = inside.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+            val words = inside.split(NOT_ALNUM_RUN).filter { it.isNotEmpty() }
             if (words.isEmpty()) return false
             // "(Official Video)", "(Clip Officiel)" is the video's.
             if (words.all { it in VIDEO_WORDS }) return true
@@ -297,8 +303,8 @@ class YouTubeMusic(
             .replace(FROM_TAG, " ")
             .replace(FEAT_TAG, " ")
             .replace(SONG_FOR_VIDEO_BRACKETS) { m -> if (saysNothingOfTheTake(m.value.trim('(', ')', '[', ']', ' '))) " " else m.value }
-            .replace(Regex("\\b(${VIDEO_WORDS.joinToString("|")})\\b"), " ")
-            .replace(Regex("[^\\p{L}\\p{N}]"), "")
+            .replace(VIDEO_WORD, " ")
+            .replace(NOT_ALNUM, "")
 
         /** The dub languages a title names in its brackets (its soundtrack tag's included). */
         private fun languages(title: String): Set<String> =
@@ -510,7 +516,7 @@ class YouTubeMusic(
 
         /** A film's name in a soundtrack tag, '(From "Nenu Sailaja")'. */
         private val FROM_NAME = Regex("""[(\[]\s*from\s+["“”]([^"“”]*)["“”]""", RegexOption.IGNORE_CASE)
-        private fun nameWords(s: String) = s.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        private fun nameWords(s: String) = s.lowercase().split(NOT_ALNUM_RUN).filter { it.isNotEmpty() }
         private fun List<String>.indexOfRun(run: List<String>): Int =
             if (run.isEmpty()) -1 else (0..size - run.size).firstOrNull { i -> subList(i, i + run.size) == run } ?: -1
 
@@ -657,7 +663,8 @@ class YouTubeMusic(
         val only = shelves.singleOrNull()?.takeIf { s -> s.items.isNotEmpty() && s.items.all { it is SongItem } } ?: return shelves
         var token = Parser.continuation(res.findFirst("musicShelfRenderer") ?: res.findFirst("musicPlaylistShelfRenderer"))
         val items = only.items.toMutableList()
-        while (token != null && items.size < 2000) {
+        val seen = HashSet<String>()
+        while (token != null && items.size < 2000 && seen.add(token)) {
             val chunk = runCatching { playlistPage(token!!) }.getOrNull() ?: break
             if (chunk.songs.isEmpty()) break
             items += chunk.songs.map(::SongItem)
@@ -735,7 +742,7 @@ class YouTubeMusic(
     }
 
     /**
-     * That card, and the songs (not videos) on the same page: they sometimes hold the song a title is known for when
+     * The card at the top of YouTube Music's unfiltered search, if it shows one, and the songs (not videos) on the same page: they sometimes hold the song a title is known for when
      * the song search leaves it out ("halo": Beyoncé's, under a Halo game soundtrack card).
      */
     suspend fun youtubeTop(query: String): Pair<BrowseItem?, List<SongItem>> {
@@ -807,6 +814,18 @@ class YouTubeMusic(
 
     // ---------------------------------------------------------------- Collections
 
+    /**
+     * An album page's "Other versions" (deluxe, clean, live editions). In other languages the shelf has another name:
+     * then it's the shelf of albums that all share this one's name.
+     */
+    private fun otherVersions(shelves: List<Shelf>, title: String): List<BrowseItem> {
+        fun name(t: String) = t.lowercase().replace(BRACKETED_PART, "").substringBefore(" - ").replace(NOT_ALNUM, "")
+        val want = name(title)
+        return (shelves.firstOrNull { it.title.equals("Other versions", true) }
+            ?: shelves.firstOrNull { s -> want.isNotEmpty() && s.items.isNotEmpty() && s.items.all { it is AlbumItem && name(it.title) == want } })
+            ?.items.orEmpty()
+    }
+
     private fun songsFrom(res: JsonObject): List<Song> =
         res.findAll("musicResponsiveListItemRenderer").mapNotNull { (Parser.responsive(it) as? SongItem)?.song }
 
@@ -848,8 +867,7 @@ class YouTubeMusic(
         // Each song as the page shows it (its album and cover filled in), with the video it was listed as.
         if (songsOf.isNotEmpty()) onPairs(songsOf.mapNotNull { (i, pair) -> songs.getOrNull(i)?.let { it to pair.second } })
         // "Other versions" sits beside the track list (deluxe, clean, live editions).
-        val others = Parser.shelves(res).firstOrNull { it.title.equals("Other versions", true) }?.items.orEmpty()
-            .filter { it.id != browseId }
+        val others = otherVersions(Parser.shelves(res), title).filter { it.id != browseId }
         return CollectionPage(
             id = browseId,
             kind = CollectionKind.ALBUM,
@@ -934,7 +952,7 @@ class YouTubeMusic(
         val shelf = res.findFirst("musicPlaylistShelfRenderer") ?: res.findFirst("musicShelfRenderer")
         val songs = ArrayList(playlistRows(shelf))
         val entries = ArrayList(setVideoIdEntriesIn(shelf))
-        var token = Parser.continuation(shelf) ?: res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
+        var token = Parser.continuation(shelf) ?: itemToken(res)
         val seen = HashSet<String>()
         while (token != null && songs.size < limit) {
             if (!seen.add(token)) throw java.io.IOException("playlist pages went round")
@@ -943,10 +961,7 @@ class YouTubeMusic(
                 page.findAll("musicMultiRowListItemRenderer").mapNotNull { Parser.episode(it)?.song }
             songs += more
             entries += setVideoIdEntriesIn(page)
-            token = page.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
-                ?: page.findFirst("musicPlaylistShelfContinuation")?.let { Parser.continuation(it) }
-                ?: page.findFirst("musicShelfContinuation")?.let { Parser.continuation(it) }
-                ?: Parser.continuation(page.obj("continuationContents"))
+            token = pageToken(page)
             if (more.isEmpty() && token != null) throw java.io.IOException("an empty playlist page")
         }
         if (token != null) throw java.io.IOException("playlist not read to its end")
@@ -977,8 +992,7 @@ class YouTubeMusic(
         val canEditSlots = base.owned || (isEpisodesForLater(playlistId) && api.signedIn)
         return base.copy(
             songs = songs,
-            continuation = Parser.continuation(shelf)
-                ?: res?.findAll("continuationItemRenderer")?.firstOrNull()?.findFirst("continuationCommand").str("token"),
+            continuation = Parser.continuation(shelf) ?: itemToken(res),
             savedToLibrary = if (base.owned || isEpisodesForLater(playlistId)) null else libraryToggle(header),
             setVideoIds = if (canEditSlots) setVideoIdsIn(shelf) else emptyMap(),
         )
@@ -1056,15 +1070,18 @@ class YouTubeMusic(
         val res = continueBrowse(token)
         val items = res.findAll("musicResponsiveListItemRenderer").mapNotNull { (Parser.responsive(it) as? SongItem)?.song } +
             res.findAll("musicMultiRowListItemRenderer").mapNotNull { Parser.episode(it)?.song }
-        val next = res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
-            ?: res.findFirst("musicPlaylistShelfContinuation")?.let { Parser.continuation(it) }
-            ?: res.findFirst("musicShelfContinuation")?.let { Parser.continuation(it) }
-            ?: Parser.continuation(res.obj("continuationContents"))
-        return PlaylistChunk(items, next, setVideoIdsIn(res))
+        return PlaylistChunk(items, pageToken(res), setVideoIdsIn(res))
     }
 
-    suspend fun playlistContinuation(token: String): Pair<List<Song>, String?> =
-        playlistPage(token).let { it.songs to it.next }
+    /** A "load more" item's token. */
+    private fun itemToken(res: JsonElement?): String? =
+        res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
+
+    /** The token after a continuation page, wherever that layout puts it. */
+    private fun pageToken(res: JsonObject): String? = itemToken(res)
+        ?: res.findFirst("musicPlaylistShelfContinuation")?.let { Parser.continuation(it) }
+        ?: res.findFirst("musicShelfContinuation")?.let { Parser.continuation(it) }
+        ?: Parser.continuation(res.obj("continuationContents"))
 
     /**
      * A public playlist's songs as anyone sees it, never with the account (1.8.0's holiday mixes: Prism's own
@@ -1077,15 +1094,14 @@ class YouTubeMusic(
         val songs = (shelf.arr("contents") ?: emptyList()).mapNotNull {
             it.obj("musicResponsiveListItemRenderer")?.let { r -> (Parser.responsive(r) as? SongItem)?.song }
         }.toMutableList()
-        var token = Parser.continuation(shelf)
-            ?: res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
+        var token = Parser.continuation(shelf) ?: itemToken(res)
         while (token != null && songs.size < limit) {
             val t: String = token
             val more = runCatching { api.postAnonymous("browse", buildJsonObject { put("continuation", t) }, "&ctoken=$t&continuation=$t&type=next") }.getOrNull() ?: break
             val items = more.findAll("musicResponsiveListItemRenderer").mapNotNull { (Parser.responsive(it) as? SongItem)?.song }
             if (items.isEmpty()) break
             songs += items
-            token = more.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
+            token = itemToken(more)
                 ?: more.findFirst("musicPlaylistShelfContinuation").let { Parser.continuation(it) }
         }
         return songs.distinctBy { it.id }.take(limit)
@@ -1100,12 +1116,12 @@ class YouTubeMusic(
         val seenTokens = HashSet<String>()
         val ids = songs.mapTo(HashSet()) { it.id }
         while (token != null && songs.size < limit && seenTokens.add(token)) {
-            val (more, next) = runCatching { playlistContinuation(token!!) }.getOrNull() ?: break
-            if (more.isEmpty()) break
-            val fresh = more.filter { ids.add(it.id) }
+            val chunk = runCatching { playlistPage(token!!) }.getOrNull() ?: break
+            if (chunk.songs.isEmpty()) break
+            val fresh = chunk.songs.filter { ids.add(it.id) }
             if (fresh.isEmpty()) break
             songs += fresh
-            token = next
+            token = chunk.next
         }
         if (token != null) notAll()
         return first.copy(songs = songs.distinctBy { it.id }, continuation = null)
@@ -1145,7 +1161,8 @@ class YouTubeMusic(
             name = header.obj("title").text() ?: "Artist",
             thumbnail = header.obj("thumbnail").bestThumbnail() ?: header.obj("foregroundThumbnail").bestThumbnail(),
             description = about.obj("description").text()?.takeIf { it.isNotBlank() } ?: header.obj("description").text(),
-            views = about.obj("subheader").text()?.takeIf { it.contains("view") },
+            // "1,234 views", in the listener's language.
+            views = about.obj("subheader").text()?.takeIf { it.any(Char::isDigit) },
             subscribers = header.obj("monthlyListenerCount").text()
                 ?: header.findFirst("subscriberCountText").text()
                 ?: header.obj("subscriptionButton", "subscribeButtonRenderer", "longSubscriberCountText").text(),
@@ -1256,7 +1273,7 @@ class YouTubeMusic(
     suspend fun related(videoId: String, title: String? = null): Related {
         val id = next(videoId, queue = false).relatedBrowseId ?: return Related(emptyList(), emptyList())
         val shelves = Parser.shelves(browse(id))
-        fun core(t: String) = t.lowercase().replace(Regex("""\s*[(\[][^)\]]*[)\]]"""), "").trim()
+        fun core(t: String) = t.lowercase().replace(BRACKETED_PART, "").trim()
         val own = (title ?: shelves.flatMap { it.items }.filterIsInstance<SongItem>().firstOrNull { it.song.id == videoId }?.song?.title)?.let(::core)
         val songs = shelves.filter { s -> s.items.isNotEmpty() && s.items.all { it is SongItem } }
             // "Other performances" is the same song again: a shelf mostly of its title.
@@ -1396,7 +1413,6 @@ class YouTubeMusic(
         return out.toString().takeIf { it.isNotBlank() }
     }
 
-    /** Fetches loudness + playback tracking info for normalization and history sync. */
     /**
      * Fetches loudness + playback tracking info for normalization and history sync. [signatureTimestamp]
      * is the current player JS's: without it the player now answers "Video unavailable" with no
@@ -1613,21 +1629,11 @@ class YouTubeMusic(
      * "Music metadata provided by"), each with its names. Empty when there are none (music videos usually have none).
      */
     suspend fun credits(videoId: String): List<Pair<String, List<String>>> {
-        val r = browse("MPTC$videoId")
-        fun find(e: kotlinx.serialization.json.JsonElement): kotlinx.serialization.json.JsonObject? = when (e) {
-            is kotlinx.serialization.json.JsonObject -> (e["dismissableDialogRenderer"] as? kotlinx.serialization.json.JsonObject)
-                ?: e.values.firstNotNullOfOrNull { find(it) }
-            is kotlinx.serialization.json.JsonArray -> e.firstNotNullOfOrNull { find(it) }
-            else -> null
-        }
-        fun runs(o: kotlinx.serialization.json.JsonObject?): List<String> =
-            (o?.get("runs") as? kotlinx.serialization.json.JsonArray).orEmpty()
-                .mapNotNull { ((it as? kotlinx.serialization.json.JsonObject)?.get("text") as? kotlinx.serialization.json.JsonPrimitive)?.content }
-        val dialog = find(r) ?: return emptyList()
-        return (dialog["sections"] as? kotlinx.serialization.json.JsonArray).orEmpty().mapNotNull { s ->
-            val sec = (s as? kotlinx.serialization.json.JsonObject)?.get("dismissableDialogContentSectionRenderer") as? kotlinx.serialization.json.JsonObject ?: return@mapNotNull null
-            val title = runs(sec["title"] as? kotlinx.serialization.json.JsonObject).joinToString("").trim()
-            val names = runs(sec["subtitle"] as? kotlinx.serialization.json.JsonObject).joinToString("").split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+        val dialog = browse("MPTC$videoId").findFirst("dismissableDialogRenderer") as? JsonObject ?: return emptyList()
+        return dialog.arr("sections").orEmpty().mapNotNull { s ->
+            val sec = s.obj("dismissableDialogContentSectionRenderer") ?: return@mapNotNull null
+            val title = sec.obj("title").text().orEmpty().trim()
+            val names = sec.obj("subtitle").text().orEmpty().split('\n').map { it.trim() }.filter { it.isNotEmpty() }
             if (title.isEmpty() || names.isEmpty()) null else title to names
         }
     }
@@ -1707,7 +1713,7 @@ class YouTubeMusic(
     suspend fun podcastEpisodes(token: String, show: com.prism.music.data.model.PodcastItem): Pair<List<com.prism.music.data.model.Episode>, String?> {
         val res = continueBrowse(token)
         val node = res.obj("continuationContents") ?: res
-        return episodesIn(node, show) to (Parser.continuation(node) ?: res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token"))
+        return episodesIn(node, show) to (Parser.continuation(node) ?: itemToken(res))
     }
 
     private fun episodesIn(node: JsonElement?, show: com.prism.music.data.model.PodcastItem): List<com.prism.music.data.model.Episode> =
@@ -1801,17 +1807,21 @@ class YouTubeMusic(
     }
 
     private suspend fun postAdd(playlistId: String, videoIds: List<String>): JsonObject =
-        api.post("browse/edit_playlist", buildJsonObject {
-            put("playlistId", playlistId.removePrefix("VL"))
-            putJsonArray("actions") {
-                videoIds.forEach { id ->
-                    addJsonObject {
-                        put("action", "ACTION_ADD_VIDEO")
-                        put("addedVideoId", id)
-                        put("dedupeOption", "DEDUPE_OPTION_SKIP")
-                    }
+        edit(playlistId) {
+            videoIds.forEach { id ->
+                addJsonObject {
+                    put("action", "ACTION_ADD_VIDEO")
+                    put("addedVideoId", id)
+                    put("dedupeOption", "DEDUPE_OPTION_SKIP")
                 }
             }
+        }
+
+    /** One request changing an owned playlist. */
+    private suspend fun edit(playlistId: String, actions: JsonArrayBuilder.() -> Unit): JsonObject =
+        api.post("browse/edit_playlist", buildJsonObject {
+            put("playlistId", playlistId.removePrefix("VL"))
+            putJsonArray("actions", actions)
         })
 
     /** Adds many songs to an owned playlist ([addSongsToPlaylist]); ones already in it are skipped. */
@@ -1820,18 +1830,15 @@ class YouTubeMusic(
     /** Takes many songs out of an owned playlist, 50 to a request; each is (videoId, setVideoId). */
     suspend fun removeAllFromPlaylist(playlistId: String, items: List<Pair<String, String>>) {
         items.chunked(50).forEach { chunk ->
-            api.post("browse/edit_playlist", buildJsonObject {
-                put("playlistId", playlistId.removePrefix("VL"))
-                putJsonArray("actions") {
-                    chunk.forEach { (videoId, setVideoId) ->
-                        addJsonObject {
-                            put("action", "ACTION_REMOVE_VIDEO")
-                            put("removedVideoId", videoId)
-                            put("setVideoId", setVideoId)
-                        }
+            edit(playlistId) {
+                chunk.forEach { (videoId, setVideoId) ->
+                    addJsonObject {
+                        put("action", "ACTION_REMOVE_VIDEO")
+                        put("removedVideoId", videoId)
+                        put("setVideoId", setVideoId)
                     }
                 }
-            })
+            }
         }
     }
 
@@ -1841,7 +1848,9 @@ class YouTubeMusic(
         if (!first.owned && !isEpisodesForLater(playlistId)) throw java.io.IOException("Not your playlist")
         val slots = LinkedHashMap(first.setVideoIds)
         var token = first.continuation
-        while (token != null && slots.size < limit) {
+        // YouTube can repeat a token ([playlistAll]): without this the requests never ended.
+        val seen = HashSet<String>()
+        while (token != null && slots.size < limit && seen.add(token)) {
             val chunk = playlistPage(token)
             if (chunk.songs.isEmpty()) break
             slots.putAll(chunk.setVideoIds)
@@ -1850,15 +1859,19 @@ class YouTubeMusic(
         return slots
     }
 
-    suspend fun createPlaylist(title: String, videoIds: List<String>, description: String = "", privacy: String = "PRIVATE"): String? {
+    /** Makes a playlist of [videoIds]; [onIn] hears how many of them went in. */
+    suspend fun createPlaylist(
+        title: String, videoIds: List<String>, description: String = "", privacy: String = "PRIVATE", onIn: (Int) -> Unit = {},
+    ): String? {
         // L2 (1.8.8.5, #605): only YouTube video ids, once each (a playlist made from Liked songs then 404'd on YouTube
         // Music itself), and what YouTube answered goes in Share diagnostics (no ids, no title).
         val ids = videoIdsFor(videoIds)
+        // One huge create request can be refused: 50 songs make it, the rest are added after.
         val res = api.post("playlist/create", buildJsonObject {
             put("title", title)
             put("description", description)
             put("privacyStatus", privacy)
-            putJsonArray("videoIds") { ids.forEach { add(it) } }
+            putJsonArray("videoIds") { ids.take(50).forEach { add(it) } }
         })
         val id = res.str("playlistId")
         CoreLog.diag(
@@ -1866,20 +1879,28 @@ class YouTubeMusic(
             "made with ${ids.size} songs${if (ids.size < videoIds.size) " (${videoIds.size - ids.size} left out: not YouTube videos, or twice)" else ""}, " +
                 "${if (api.brandChannel) "for the brand channel" else "for the account"}: ${if (id != null) "YouTube gave it an id" else "no id in the answer (${res.keys.sorted().joinToString()})"}",
         )
+        if (id == null) return null
+        var songsIn = minOf(ids.size, 50)
+        // The playlist is made, so a failure from here on isn't "couldn't save": what went in stays.
+        if (ids.size > 50) try {
+            addSongsToPlaylist(id, ids.drop(50)).let { songsIn += it.added + it.alreadyThere }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            CoreLog.w("playlists", "made, but the songs after the first 50 weren't added", e)
+        }
+        onIn(songsIn)
         return id
     }
 
     /** Renames an owned playlist, rewrites its description and/or changes who can open it ("PRIVATE", "UNLISTED", "PUBLIC"). */
     suspend fun editPlaylist(playlistId: String, title: String? = null, description: String? = null, privacy: String? = null) {
         if (title == null && description == null && privacy == null) return
-        api.post("browse/edit_playlist", buildJsonObject {
-            put("playlistId", playlistId.removePrefix("VL"))
-            putJsonArray("actions") {
-                title?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_NAME"); put("playlistName", it) } }
-                description?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_DESCRIPTION"); put("playlistDescription", it) } }
-                privacy?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_PRIVACY"); put("playlistPrivacy", it) } }
-            }
-        })
+        edit(playlistId) {
+            title?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_NAME"); put("playlistName", it) } }
+            description?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_DESCRIPTION"); put("playlistDescription", it) } }
+            privacy?.let { addJsonObject { put("action", "ACTION_SET_PLAYLIST_PRIVACY"); put("playlistPrivacy", it) } }
+        }
     }
 
     /**
@@ -1904,28 +1925,22 @@ class YouTubeMusic(
     }
 
     private suspend fun removeByVideoId(playlistId: String, videoId: String) {
-        api.post("browse/edit_playlist", buildJsonObject {
-            put("playlistId", playlistId.removePrefix("VL"))
-            putJsonArray("actions") {
-                addJsonObject {
-                    put("action", "ACTION_REMOVE_VIDEO_BY_VIDEO_ID")
-                    put("removedVideoId", videoId)
-                }
+        edit(playlistId) {
+            addJsonObject {
+                put("action", "ACTION_REMOVE_VIDEO_BY_VIDEO_ID")
+                put("removedVideoId", videoId)
             }
-        })
+        }
     }
 
     private suspend fun removeSlot(playlistId: String, videoId: String, setVideoId: String) {
-        api.post("browse/edit_playlist", buildJsonObject {
-            put("playlistId", playlistId.removePrefix("VL"))
-            putJsonArray("actions") {
-                addJsonObject {
-                    put("action", "ACTION_REMOVE_VIDEO")
-                    put("removedVideoId", videoId)
-                    put("setVideoId", setVideoId)
-                }
+        edit(playlistId) {
+            addJsonObject {
+                put("action", "ACTION_REMOVE_VIDEO")
+                put("removedVideoId", videoId)
+                put("setVideoId", setVideoId)
             }
-        })
+        }
     }
 
     /**
@@ -1933,16 +1948,13 @@ class YouTubeMusic(
      * or to the end when that's null. Slots stay the same, so the page's `setVideoIds` still hold after a move.
      */
     suspend fun movePlaylistItem(playlistId: String, setVideoId: String, beforeSetVideoId: String?) {
-        api.post("browse/edit_playlist", buildJsonObject {
-            put("playlistId", playlistId.removePrefix("VL"))
-            putJsonArray("actions") {
-                addJsonObject {
-                    put("action", "ACTION_MOVE_VIDEO_BEFORE")
-                    put("setVideoId", setVideoId)
-                    beforeSetVideoId?.let { put("movedSetVideoIdSuccessor", it) }
-                }
+        edit(playlistId) {
+            addJsonObject {
+                put("action", "ACTION_MOVE_VIDEO_BEFORE")
+                put("setVideoId", setVideoId)
+                beforeSetVideoId?.let { put("movedSetVideoIdSuccessor", it) }
             }
-        })
+        }
     }
 
     /**
