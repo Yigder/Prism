@@ -224,6 +224,18 @@ class RssDownloadTest {
         assertArrayEquals(file, play(song))
     }
 
+    @Test fun aShorterFileOnAServerWithoutRangesStartsOver() {
+        val song = episode()
+        ranges = false
+        dropAfter = 2500
+        assertTrue(runCatching { fetch(song) }.isFailure)
+        file = bytes(3, 1000); etag = "\"v3\""
+        assertTrue(runCatching { fetch(song) }.isFailure)
+        fetch(song)
+        away = true
+        assertArrayEquals(file, play(song))
+    }
+
     @Test fun aHalfDownloadedEpisodeIsNotPlayedFromDownloads() {
         val song = episode()
         dropAfter = 2500

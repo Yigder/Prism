@@ -4741,6 +4741,7 @@
     <string name="rss_link_refused">Αυτός ο σύνδεσμος οδηγεί κάπου όπου το Prism δεν πηγαίνει.</string>
     <string name="rss_episode_gone">Η εκπομπή αυτού του επεισοδίου δεν υπάρχει πια σε αυτό το τηλέφωνο.</string>
     <string name="rss_episode_wont_play">Αυτό το επεισόδιο δεν έπαιξε. Ο διακομιστής του podcast μπορεί να έχει πρόβλημα.</string>
+    <string name="rss_keeps_changing">Ο διακομιστής του podcast άλλαζε συνεχώς το αρχείο αυτού του επεισοδίου. Δοκιμάστε ξανά αργότερα.</string>
     <string name="opml_import">Εισαγωγή από αρχείο</string>
     <string name="opml_export">Εξαγωγή σε αρχείο</string>
     <string name="opml_export_note">Το αρχείο περιέχει τις διευθύνσεις των εκπομπών RSS σας. Ορισμένες έχουν ιδιωτικά κλειδιά, γι’ αυτό να το μοιράζεστε με προσοχή. Οι εκπομπές που ακολουθείτε στο YouTube δεν έχουν ροή και δεν περιλαμβάνονται.</string>

@@ -9,6 +9,9 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.offline.Download
+import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.exoplayer.offline.DefaultDownloadIndex
+import androidx.media3.exoplayer.offline.DefaultDownloaderFactory
 import androidx.media3.exoplayer.offline.DownloadManager
 import androidx.media3.exoplayer.offline.DownloadNotificationHelper
 import androidx.media3.exoplayer.offline.DownloadRequest
@@ -123,10 +126,14 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
     val manager: DownloadManager = DownloadManager(
         context,
-        c.databaseProvider,
-        c.downloadCache,
-        c.downloadDataSourceFactory(),
-        Executors.newFixedThreadPool(4),
+        DefaultDownloadIndex(c.databaseProvider),
+        // What DownloadManager makes for itself, plus a feed's episodes starting over when their file changes.
+        RssDownloader.factory(
+            DefaultDownloaderFactory(
+                CacheDataSource.Factory().setCache(c.downloadCache).setUpstreamDataSourceFactory(c.downloadDataSourceFactory()),
+                Executors.newFixedThreadPool(4),
+            ),
+        ),
     ).apply {
         maxParallelDownloads = 4
         // Each of Media3's tries has a fresh link: as many as there are ways to get one, no more (#185's log: the same

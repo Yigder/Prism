@@ -4807,6 +4807,7 @@
     <string name="rss_link_refused">Essa ligação leva a um sítio onde o Prism não vai.</string>
     <string name="rss_episode_gone">O programa deste episódio já não está neste telemóvel.</string>
     <string name="rss_episode_wont_play">Este episódio não foi reproduzido. O servidor do podcast pode estar com problemas.</string>
+    <string name="rss_keeps_changing">O servidor do podcast não parou de alterar o ficheiro deste episódio. Tente novamente mais tarde.</string>
     <string name="opml_import">Importar de um ficheiro</string>
     <string name="opml_export">Exportar para um ficheiro</string>
     <string name="opml_export_note">O ficheiro contém os endereços dos seus programas RSS. Alguns têm chaves privadas, por isso partilhe-o com cuidado. Os programas que segue no YouTube não têm feed e não estão nele.</string>

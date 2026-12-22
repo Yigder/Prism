@@ -4873,6 +4873,7 @@
     <string name="rss_link_refused">Tento odkaz vede někam, kam Prism nechodí.</string>
     <string name="rss_episode_gone">Podcast s touto epizodou už v tomto telefonu není.</string>
     <string name="rss_episode_wont_play">Tuto epizodu se nepodařilo přehrát. Server podcastu možná má potíže.</string>
+    <string name="rss_keeps_changing">Server podcastu soubor této epizody neustále měnil. Zkuste to znovu později.</string>
     <string name="opml_import">Importovat ze souboru</string>
     <string name="opml_export">Exportovat do souboru</string>
     <string name="opml_export_note">Soubor obsahuje adresy vašich pořadů z RSS. Některé obsahují soukromé klíče, proto ho sdílejte opatrně. Pořady, které sledujete na YouTube, nemají kanál a v souboru nejsou.</string>

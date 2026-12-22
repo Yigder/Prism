@@ -4741,6 +4741,7 @@
     <string name="rss_link_refused">این پیوند به جایی می‌رود که Prism به آن نمی‌رود.</string>
     <string name="rss_episode_gone">برنامه این قسمت دیگر روی این گوشی نیست.</string>
     <string name="rss_episode_wont_play">این قسمت پخش نشد. ممکن است سرور پادکست مشکل داشته باشد.</string>
+    <string name="rss_keeps_changing">سرور پادکست مدام فایل این قسمت را تغییر می‌داد. بعداً دوباره امتحان کنید.</string>
     <string name="opml_import">درون‌ریزی از فایل</string>
     <string name="opml_export">برون‌بری به فایل</string>
     <string name="opml_export_note">این فایل نشانی برنامه‌های RSS شما را دارد. بعضی کلید خصوصی دارند، پس با احتیاط به اشتراک بگذارید. برنامه‌هایی که در YouTube دنبال می‌کنید خوراک ندارند و در آن نیستند.</string>

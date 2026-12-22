@@ -4741,6 +4741,7 @@
     <string name="rss_link_refused">Den länken leder till en plats dit Prism inte går.</string>
     <string name="rss_episode_gone">Det här avsnittets program finns inte kvar på den här telefonen.</string>
     <string name="rss_episode_wont_play">Det här avsnittet gick inte att spela. Poddens server kan ha problem.</string>
+    <string name="rss_keeps_changing">Poddens server ändrade avsnittets fil gång på gång. Försök igen senare.</string>
     <string name="opml_import">Importera från fil</string>
     <string name="opml_export">Exportera till fil</string>
     <string name="opml_export_note">Filen innehåller adresserna till dina RSS-program. Vissa har privata nycklar, så dela den försiktigt. Program som du följer på YouTube har inget flöde och finns inte med.</string>

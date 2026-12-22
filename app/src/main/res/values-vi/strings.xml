@@ -4675,6 +4675,7 @@
     <string name="rss_link_refused">Liên kết đó dẫn đến nơi Prism sẽ không đi.</string>
     <string name="rss_episode_gone">Chương trình của tập này không còn trên điện thoại này.</string>
     <string name="rss_episode_wont_play">Tập này không phát được. Máy chủ của podcast có thể đang gặp sự cố.</string>
+    <string name="rss_keeps_changing">Máy chủ của podcast liên tục thay đổi tệp của tập này. Hãy thử lại sau.</string>
     <string name="opml_import">Nhập từ tệp</string>
     <string name="opml_export">Xuất ra tệp</string>
     <string name="opml_export_note">Tệp chứa địa chỉ các chương trình RSS của bạn. Một số có khóa riêng tư, nên hãy chia sẻ cẩn thận. Chương trình bạn theo dõi trên YouTube không có nguồn cấp và không nằm trong tệp.</string>

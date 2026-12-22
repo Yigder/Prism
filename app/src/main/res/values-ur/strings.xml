@@ -4741,6 +4741,7 @@
     <string name="rss_link_refused">یہ لنک ایسی جگہ لے جاتا ہے جہاں Prism نہیں جائے گا۔</string>
     <string name="rss_episode_gone">اس قسط کا شو اب اس فون پر نہیں ہے۔</string>
     <string name="rss_episode_wont_play">یہ قسط نہیں چلی۔ ہو سکتا ہے پوڈکاسٹ کے سرور میں مسئلہ ہو۔</string>
+    <string name="rss_keeps_changing">پوڈکاسٹ کا سرور اس قسط کی فائل بار بار بدلتا رہا۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="opml_import">فائل سے درآمد کریں</string>
     <string name="opml_export">فائل میں برآمد کریں</string>
     <string name="opml_export_note">فائل میں آپ کے RSS شوز کے پتے ہوتے ہیں۔ کچھ میں نجی کلیدیں ہوتی ہیں، اس لیے احتیاط سے شیئر کریں۔ YouTube پر فالو کیے گئے شوز کی کوئی فیڈ نہیں ہوتی اور وہ اس میں شامل نہیں۔</string>

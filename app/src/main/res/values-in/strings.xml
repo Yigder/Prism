@@ -4675,6 +4675,7 @@
     <string name="rss_link_refused">Tautan itu mengarah ke tempat yang tidak akan dituju Prism.</string>
     <string name="rss_episode_gone">Acara dari episode ini sudah tidak ada di ponsel ini.</string>
     <string name="rss_episode_wont_play">Episode ini tidak bisa diputar. Mungkin server podcast sedang bermasalah.</string>
+    <string name="rss_keeps_changing">Server podcast terus mengubah file episode ini. Coba lagi nanti.</string>
     <string name="opml_import">Impor dari file</string>
     <string name="opml_export">Ekspor ke file</string>
     <string name="opml_export_note">File ini berisi alamat acara RSS Anda. Sebagian memuat kunci pribadi, jadi bagikan dengan hati-hati. Acara yang Anda ikuti di YouTube tidak punya feed dan tidak ada di dalamnya.</string>

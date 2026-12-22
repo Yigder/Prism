@@ -6,6 +6,7 @@ import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.DataSourceException
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
@@ -108,6 +109,9 @@ class RssSavedFirst(private val saved: DataSource, private val online: DataSourc
     }
 }
 
+/** The file behind an episode's link isn't the one a part of was kept: [com.prism.music.download.RssDownloader] starts it over. */
+class RssFileChanged : IOException("The podcast's file changed: starting over")
+
 /**
  * One episode on its way into Downloads: the feed's own link ([link]), read by [http], [RssGuard]'s client. A file can
  * change between tries (a new ad stitched in, another tracking link), and two versions glued together play as noise: a
@@ -127,9 +131,10 @@ class RssDownloadSource(
         val url = link(id) ?: throw RssException(RssProblem.EPISODE_GONE)
         val length = try {
             http.open(dataSpec.buildUpon().setUri(url).setKey(id).build())
-        } catch (e: HttpDataSource.InvalidResponseCodeException) {
-            // Past the end of what's there now: the file got shorter.
-            if (e.responseCode == 416 && dataSpec.position > 0) startOver(id)
+        } catch (e: HttpDataSource.HttpDataSourceException) {
+            // Past the end of what's there now: the file got shorter (a 416, or a server without ranges that ran out).
+            val past = (e as? HttpDataSource.InvalidResponseCodeException)?.responseCode == 416 || DataSourceException.isCausedByPositionOutOfRange(e)
+            if (past && dataSpec.position > 0) startOver(id)
             throw e
         }
         val headers = http.responseHeaders
@@ -156,7 +161,7 @@ class RssDownloadSource(
         http.close()
         discard(id)
         marks.edit().remove(MARK + id).apply()
-        throw IOException("The podcast's file changed: starting over")
+        throw RssFileChanged()
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int = http.read(buffer, offset, length)
