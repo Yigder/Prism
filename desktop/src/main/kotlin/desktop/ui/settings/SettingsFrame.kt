@@ -116,6 +116,8 @@ class SettingsActions(
     // desktop/finish-m9 (B46): Guide and What's new entry points in Backup & about.
     val openGuide: (() -> Unit)? = null,
     val openWhatsNew: (() -> Unit)? = null,
+    /** About's "Check for updates" (desktop.app.DesktopUpdates.checkNow): the newer version, null when current, or it throws. */
+    val checkUpdates: (suspend () -> String?)? = null,
 )
 
 /** The group a search result opened its page at: it scrolls into view and is ringed for a moment. */

@@ -1,5 +1,14 @@
 package desktop.app
 
+import com.prism.music.data.model.NextResult
+import com.prism.music.data.model.Song
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import com.prism.music.Strings
 import desktop.ui.state.Route
 import org.junit.Assert.assertEquals
@@ -175,5 +184,59 @@ class LaunchLinksTest {
         assertTrue("No installer file associations", !gradleText.contains("fileAssociation("))
         assertTrue("prism:// is registered by the app, not a WiX fragment jpackage never includes",
             !File(root, "installer/windows/prism-protocol.wxs").exists())
+    }
+
+    @Test
+    fun aWatchLinkKeepsItsListAndAWatchVideosLinkItsSongs() {
+        assertEquals(LaunchTarget.Song("abc123XYZ01", "PLmadeUp"), LaunchLinks.parseLink("https://music.youtube.com/watch?v=abc123XYZ01&list=PLmadeUp"))
+        // A song's own radio is not a list to play through.
+        assertEquals(LaunchTarget.Song("abc123XYZ01"), LaunchLinks.parseLink("https://music.youtube.com/watch?v=abc123XYZ01&list=RDAMVMabc123XYZ01"))
+        assertEquals(LaunchTarget.Videos(listOf("abc123XYZ01", "def456XYZ02")),
+            LaunchLinks.parseLink("https://www.youtube.com/watch_videos?video_ids=abc123XYZ01,def456XYZ02"))
+    }
+
+    @Test
+    fun aWatchListStartsAtTheLinkedSongAndBringsTheRest() = runBlocking {
+        fun songs(vararg ids: String) = ids.map { Song(it, "Made-up $it") }
+        val next: suspend (String?, String?, String?) -> NextResult = { v, list, continuation ->
+            when {
+                continuation != null -> NextResult(songs("d"), null, null, emptyMap())
+                list == null -> NextResult(songs(v!!), null, null, emptyMap())
+                else -> NextResult(songs("a", "b", "c"), "more", null, emptyMap())
+            }
+        }
+        val found = loadWatchList("b", "VLPLmadeUp", next)!!
+        assertEquals(listOf("a", "b", "c"), found.songs.map { it.id })
+        assertEquals(1, found.start)
+        assertEquals(listOf("d"), found.rest().map { it.id })
+        // Not on the list's first page: it plays first.
+        val missing = loadWatchList("z", "PLmadeUp", next)!!
+        assertEquals(listOf("z", "a", "b", "c"), missing.songs.map { it.id })
+        assertEquals(0, missing.start)
+    }
+
+    @Test
+    fun linksHandedInAreTakenOnce() = runBlocking {
+        val inbox = LaunchInbox()
+        inbox.offer(listOf("prism://replay"))
+        assertEquals(listOf("prism://replay"), inbox.args.first())
+        // A window opened again listens anew and must not get them again.
+        assertNull(withTimeoutOrNull(200) { inbox.args.first() })
+    }
+
+    @Test
+    fun filesOpenedOneByOneArriveAsOneQueue() = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            val opened = kotlinx.coroutines.channels.Channel<List<Path>>(8)
+            val gather = FileGather(scope, quietMs = 300) { opened.trySend(it) }
+            // Explorer starts one Prism per file, in no set order.
+            gather.add(listOf(Path.of("B.mp3")))
+            gather.add(listOf(Path.of("a.mp3")))
+            val queue = withTimeoutOrNull(5_000) { opened.receive() }
+            assertEquals(listOf(Path.of("a.mp3"), Path.of("B.mp3")), queue)
+        } finally {
+            scope.cancel()
+        }
     }
 }

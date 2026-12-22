@@ -1,5 +1,9 @@
 package desktop.app
 
+import org.junit.Assume.assumeFalse
+import java.awt.GraphicsEnvironment
+import javax.swing.JPanel
+import javax.swing.JWindow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -165,5 +169,21 @@ class WindowFrameTest {
         watch.refresh(); assertEquals(5, asked)
         repeat(20) { watch.current() }
         assertEquals(5, asked)
+    }
+
+    @Test fun aPressBelongsOnlyToItsOwnWindow() {
+        assumeFalse(GraphicsEnvironment.isHeadless())
+        val mine = JWindow()
+        val other = JWindow()
+        try {
+            val inside = JPanel().also { mine.contentPane.add(it) }
+            val elsewhere = JPanel().also { other.contentPane.add(it) }
+            assertTrue(isInWindow(mine, mine))
+            assertTrue(isInWindow(inside, mine))
+            assertFalse(isInWindow(elsewhere, mine))
+            assertFalse(isInWindow(null, mine))
+        } finally {
+            mine.dispose(); other.dispose()
+        }
     }
 }
