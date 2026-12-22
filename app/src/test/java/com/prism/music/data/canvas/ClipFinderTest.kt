@@ -297,4 +297,11 @@ class ClipFinderTest {
 
     private fun picked(video: String, start: Long, end: Long, refined: Boolean): CanvasClipEntity =
         clipRow("song1", VideoClip(video, start, end, 1080, refined = refined), null, null, 1, videoType = OFFICIAL, picked = true)
+
+    @Test fun theSongsOwnVideoIsNotAskedAboutTwice() = runBlocking {
+        val net = FakeNet("lyric", mapOf(video("lyric", title = "Wallows - Pleaser (Lyric Video)")))
+        assertEquals("lyric", finder(net).find(song, null, 1080, now = 5).videoId)
+        assertEquals(1, net.asked.count { it == "type:lyric" })
+        assertEquals(1, net.asked.count { it == "player:lyric" })
+    }
 }

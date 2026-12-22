@@ -73,8 +73,9 @@ object TvPlay {
 
     /** One song by its id (a link), as the phone plays a link's song: its details from YouTube, then it alone. */
     suspend fun single(c: AppContainer, id: String) {
-        val r = withContext(Dispatchers.IO) { runCatching { c.ytm.next(id) }.getOrNull() }
-        val song = r?.songs?.firstOrNull { it.id == id } ?: com.prism.music.data.model.Song(id, tr(R.string.loading_2))
+        val song = withContext(Dispatchers.IO) {
+            com.prism.music.linkedSong(id, runCatching { c.ytm.next(id) }.getOrNull(), tr(R.string.loading_2)) { c.ytm.queue(it) }
+        }
         withContext(Dispatchers.Main) { c.player.playSingle(song) }
     }
 
@@ -89,6 +90,7 @@ object TvPlay {
                 fetchRadio = { v, list -> c.radio(v, list, keepFirst = true) },
                 fetchNext = { v, list, cont -> c.ytm.next(v, list, continuation = cont) },
                 defaultLoadingTitle = tr(R.string.loading_2),
+                fetchById = { c.ytm.queue(it) },
             )
         }
         if (loaded == null) { single(c, videoId); return }

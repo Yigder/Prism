@@ -255,4 +255,23 @@ class WatchQueueLinkTest {
             tvLinkFor(Uri.parse("https://music.youtube.com/browse/VLOLAK5uy_abc123")),
         )
     }
+
+    /** "next" failed, or answered without the song: it is asked for by its id before anything is called "Loading…". */
+    @Test
+    fun aLinkedSongNextDoesNotKnowIsAskedForByItsId() = runBlocking {
+        assertEquals("Song v1", linkedSong("v1", null, "Loading…") { listOf(song("v1")) }.title)
+        val other = NextResult(listOf(song("v2")), null, null, emptyMap())
+        assertEquals("v1", linkedSong("v1", other, "Loading…") { listOf(song("redirected")) }.id)
+        assertEquals("Loading…", linkedSong("v1", null, "Loading…") { error("offline") }.title)
+        val loaded = loadWatchQueue(
+            videoId = "v_linked", playlistId = "PL123", defaultMixTitle = "Mix", defaultPlaylistTitle = "Playlist",
+            fetchRadio = { _, _ -> error("playlist should not use radio") },
+            fetchNext = { _, list, _ ->
+                if (list == "PL123") NextResult(listOf(song("v1")), null, null, emptyMap()) else error("next failed")
+            },
+            defaultLoadingTitle = "Loading…",
+            fetchById = { listOf(song("v_linked")) },
+        )!!
+        assertEquals("Song v_linked", loaded.songs.first().title)
+    }
 }

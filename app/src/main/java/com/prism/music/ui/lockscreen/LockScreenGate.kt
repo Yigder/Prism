@@ -214,10 +214,13 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         // Started from headphones or a watch with the phone locked: up it comes, whether the screen is on or off.
-        if (isPlaying && registered && keyguard.isKeyguardLocked && LockScreenActivity.live == null) {
+        if (isPlaying && registered && keyguard.isKeyguardLocked && up == null) {
             show(woken = context.getSystemService(android.os.PowerManager::class.java).isInteractive)
         }
     }
+
+    /** The lock screen that is up. One that is closing is as good as gone, though it isn't destroyed yet (a quick unlock and lock). */
+    private val up get() = LockScreenActivity.live?.takeUnless { it.isFinishing }
 
     /** Playing, or about to be: a song loading isn't a pause. */
     private fun wantsToPlay() = player.playWhenReady && player.mediaItemCount > 0 &&
@@ -278,7 +281,7 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
         offAt = SystemClock.elapsedRealtime()
         triedDirect = false
         handler.removeCallbacks(lookAtKeyguard)
-        if (LockScreenActivity.live != null) return
+        if (up != null) return
         // With a lock delay the phone isn't locked yet: waking it in that time must find the listener where they were,
         // with nothing to close. So it only goes up once the phone has locked.
         lookAtKeyguard.run()
@@ -288,7 +291,7 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
         offAt = 0L
         handler.removeCallbacks(lookAtKeyguard)
         // The pause timer doesn't run while the phone sleeps: the time is looked at again as it wakes (#861).
-        if (update() && LockScreenActivity.live == null && keyguard.isKeyguardLocked) show(woken = true)
+        if (update() && up == null && keyguard.isKeyguardLocked) show(woken = true)
     }
 
     /** Calls and alarms stay above it: while one rings or goes on, it doesn't go up at all. */
@@ -306,7 +309,7 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
      * comes on, only over a locked phone (on an unlocked one Android makes it a banner), and taken away at once.
      */
     private fun show(woken: Boolean) {
-        if (LockScreenActivity.live != null || somethingMoreImportant()) return
+        if (up != null || somethingMoreImportant()) return
         val refused = woken && triedDirect
         val direct = canStartDirectly(context) && !refused
         Log.i(TAG, "showing, way=${if (direct) "direct" else "full-screen"} woken=$woken")

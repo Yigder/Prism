@@ -270,4 +270,19 @@ class LockScreenGateTest {
         change { playing = true }
         assertFalse(lockScreenStarted())
     }
+
+    /** Unlocked and locked again at once: the one closing doesn't keep the next from going up. */
+    @Test fun oneStillClosingDoesNotHoldTheNextOneBack() {
+        val live = LockScreenActivity::class.java.getDeclaredField("live").apply { isAccessible = true }
+        val closing = org.robolectric.Robolectric.buildActivity(LockScreenActivity::class.java).get()
+        closing.finish()
+        live.set(null, closing)
+        try {
+            start(LockPaused.TEN_MINUTES)
+            wake()
+            assertTrue(lockScreenStarted())
+        } finally {
+            live.set(null, null)
+        }
+    }
 }

@@ -155,6 +155,7 @@ import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -1518,6 +1519,22 @@ internal fun MinimalTab(tab: Tab, selected: Boolean, height: Dp = 44.dp, onClick
     }
 }
 
+/**
+ * Opens the player once it has a song to show. On a cold start the queue isn't back yet: a player left "open" with nothing
+ * in it popped up minutes later, with whatever was played next (connectb-B7).
+ */
+private fun openPlayerFromWidget(ask: String?, nav: Navigator, c: AppContainer) {
+    fun open() {
+        ask?.let { com.prism.music.ui.player.PlayerAsks.open = it }
+        nav.openPlayer()
+    }
+    if (c.player.currentSong.value != null) return open()
+    c.scope.launch(Dispatchers.Main) {
+        c.player.connect()
+        if (kotlinx.coroutines.withTimeoutOrNull(5_000) { c.player.currentSong.first { it != null } } != null) open()
+    }
+}
+
 /** Opens music.youtube.com links shared into the app. */
 internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
     val list = uri.getQueryParameter("list")
@@ -1544,10 +1561,7 @@ internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         // this only brings its page back (where the connection shows).
         uri.scheme == "prism" && uri.host == "spotify" -> nav.go(Routes.settings(com.prism.music.ui.screens.SettingsSection.SPOTIFY.key))
         // A widget's cover or title: the player. The family door's menu also names what to open on it.
-        uri.scheme == "prism" && uri.host == "player" -> {
-            uri.getQueryParameter("open")?.let { com.prism.music.ui.player.PlayerAsks.open = it }
-            nav.openPlayer()
-        }
+        uri.scheme == "prism" && uri.host == "player" -> openPlayerFromWidget(uri.getQueryParameter("open"), nav, c)
         // Release Radar's notification.
         uri.scheme == "prism" && uri.host == "releases" -> nav.go(Routes.NEW_RELEASES)
         // New episodes (1.9.2): one show's page, or the Podcasts page for several.
@@ -1650,6 +1664,7 @@ internal suspend fun loadWatchQueue(
     fetchRadio: suspend (videoId: String, playlistId: String) -> com.prism.music.data.model.NextResult,
     fetchNext: suspend (videoId: String?, playlistId: String?, continuation: String?) -> com.prism.music.data.model.NextResult,
     defaultLoadingTitle: String = "",
+    fetchById: suspend (videoIds: List<String>) -> List<Song> = { emptyList() },
 ): WatchQueueStart? {
     val cleanList = playlistId.removePrefix("VL")
     val isMix = com.prism.music.data.PrismLibrary.isMix(cleanList) &&
@@ -1667,7 +1682,7 @@ internal suspend fun loadWatchQueue(
     if (prepended) {
         // The linked song isn't in the list's answer: play it first, then the list.
         val single = runCatching { fetchNext(videoId, null, null) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
-        val linked = single?.songs?.firstOrNull { it.id == videoId } ?: Song(videoId, defaultLoadingTitle)
+        val linked = linkedSong(videoId, single, defaultLoadingTitle, fetchById)
         songs = listOf(linked) + r.songs
         start = 0
         counterparts = single?.counterparts.orEmpty() + r.counterparts
@@ -1700,9 +1715,24 @@ internal suspend fun loadWatchQueue(
     return WatchQueueStart(songs, start, source, counterparts, rest)
 }
 
+/**
+ * A link's song: from [answer] ("next"), else asked for by its id alone. The placeholder, which nothing renames later, only
+ * when neither knows it (connectb-B8).
+ */
+internal suspend fun linkedSong(
+    videoId: String,
+    answer: com.prism.music.data.model.NextResult?,
+    loading: String,
+    fetchById: suspend (videoIds: List<String>) -> List<Song>,
+): Song {
+    answer?.songs?.firstOrNull { it.id == videoId }?.let { return it }
+    val asked = runCatching { fetchById(listOf(videoId)) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrDefault(emptyList())
+    return asked.firstOrNull { it.id == videoId } ?: asked.singleOrNull()?.copy(id = videoId) ?: Song(videoId, loading)
+}
+
 private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch {
     val r = runCatching { c.ytm.next(videoId) }.getOrNull()
-    val song = r?.songs?.firstOrNull { it.id == videoId } ?: Song(videoId, tr(R.string.loading_2))
+    val song = linkedSong(videoId, r, tr(R.string.loading_2)) { c.ytm.queue(it) }
     withContext(Dispatchers.Main) { c.player.playSingle(song) }
 }
 
@@ -1715,6 +1745,7 @@ private fun launchWatchQueue(c: AppContainer, videoId: String, playlistId: Strin
         fetchRadio = { v, list -> c.radio(v, list, keepFirst = true) },
         fetchNext = { v, list, cont -> c.ytm.next(v, list, continuation = cont) },
         defaultLoadingTitle = tr(R.string.loading_2),
+        fetchById = { c.ytm.queue(it) },
     )
     if (loaded == null) {
         launchSingle(c, videoId)

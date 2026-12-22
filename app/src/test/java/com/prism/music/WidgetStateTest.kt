@@ -43,7 +43,7 @@ class WidgetStateTest {
 
     /** As in a new process: the widgets' own state is kept in the object. */
     @Before fun fresh() {
-        listOf("state", "art", "artLoad").forEach { set(it, null) }
+        listOf("state", "art", "artLoad", "shown").forEach { set(it, null) }
     }
 
     private fun field(name: String) = Widgets::class.java.getDeclaredField(name).apply { isAccessible = true }
@@ -116,6 +116,42 @@ class WidgetStateTest {
             reachable = true
             draw()
             assertNotNull("the cover loads now", field("art").get(Widgets))
+        } finally {
+            SingletonImageLoader.reset()
+        }
+    }
+
+    /** connectb-C4: one widget placed, one look's pictures; the 15-second tick sends the progress bar and nothing else. */
+    @OptIn(coil3.annotation.DelicateCoilApi::class)
+    @Test fun onlyWhatChangedIsDrawnAgain() {
+        val cover = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        SingletonImageLoader.setUnsafe(ImageLoader.Builder(context).components {
+            add(Interceptor { chain -> SuccessResult(cover.asImage(), chain.request) })
+        }.build())
+        try {
+            val manager = shadowOf(AppWidgetManager.getInstance(context))
+            val id = manager.createWidget(PrismWidget::class.java, R.layout.widget_prism)
+            val song = Song("vid_widgettick", "Made-up Tick", thumbnail = "https://example.invalid/tick.png")
+            fun job() = field("job").get(Widgets) as kotlinx.coroutines.Job
+            fun send(positionMs: Long) = Widgets.update(context, song, true, false, positionMs, 200_000L)
+            send(0L)
+            waitFor("drawn") { job().isCompleted && field("shown").get(Widgets) != null }
+            val art = field("art").get(Widgets)!!
+            val squares = art.javaClass.getDeclaredField("square").apply { isAccessible = true }.get(art) as Map<*, *>
+            assertEquals(setOf(WidgetStyle.PRISM), squares.keys)
+            val full = job()
+            send(0L)
+            send(100_000L)
+            assertTrue("drawn in full again", job() === full)
+            // Robolectric takes no partial update: what was noted as sent, and what it does to the widget.
+            val sent = field("shown").get(Widgets)!!
+            assertEquals(500, sent.javaClass.getDeclaredField("progress").apply { isAccessible = true }.get(sent))
+            val view = manager.getViewFor(id)
+            Widgets.progressViews(context, WidgetStyle.PRISM, 500).reapply(context, view)
+            assertEquals(500, view.findViewById<android.widget.ProgressBar>(R.id.widget_progress).progress)
+            Widgets.update(context, song, false, false, 100_000L, 200_000L)
+            assertTrue("a pause draws the button", job() !== full)
+            waitFor("drawn") { job().isCompleted }
         } finally {
             SingletonImageLoader.reset()
         }

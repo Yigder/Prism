@@ -57,7 +57,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.prism.music.R
 import com.prism.music.ui.components.PrismChip
 import com.prism.music.ui.components.PrismTextButton
@@ -91,7 +90,7 @@ private val coverFont = FontFamily(
 )
 
 /** The cover, at whatever size the scope is: the preview on screen and the saved picture are the same drawing. */
-private fun DrawScope.drawCover(d: CoverDesign, text: TextMeasurer) {
+internal fun DrawScope.drawCover(d: CoverDesign, text: TextMeasurer) {
     val w = size.width
     drawRect(Brush.verticalGradient(listOf(Color(d.top), Color(d.bottom))))
     d.pattern?.let { kind ->
@@ -108,7 +107,7 @@ private fun DrawScope.drawCover(d: CoverDesign, text: TextMeasurer) {
     val name = d.title.trim().ifEmpty { tr(R.string.playlist) }
     val pad = w * 0.075f
     val px = when { name.length <= 10 -> 0.13f; name.length <= 22 -> 0.10f; else -> 0.08f } * w
-    val style = TextStyle(color = Color.White, fontFamily = coverFont, fontWeight = FontWeight.Medium, fontSize = (px / density).sp, lineHeight = (px * 1.05f / density).sp)
+    val style = TextStyle(color = Color.White, fontFamily = coverFont, fontWeight = FontWeight.Medium, fontSize = px.toSp(), lineHeight = (px * 1.05f).toSp())
     val layout = text.measure(name, style, overflow = TextOverflow.Ellipsis, maxLines = 3, constraints = Constraints(maxWidth = (w - pad * 2).toInt()))
     drawText(layout, topLeft = Offset(pad, size.height - pad - layout.size.height))
     if (d.edge) {

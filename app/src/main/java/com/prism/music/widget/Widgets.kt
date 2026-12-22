@@ -165,13 +165,25 @@ object Widgets {
     /** The cover in each form the widgets use, for one song's picture. */
     private class Art(val url: String, val square: Map<WidgetStyle, Bitmap>, val frost: Bitmap?, val color: Int, val vivid: Int = color)
 
+    /** What the last full draw put on the widgets, to tell what an update changes. */
+    private data class Shown(val title: String?, val artist: String?, val cover: String?, val playing: Boolean, val liked: Boolean, val progress: Int)
+
+    private fun lookOf(s: State): Shown {
+        val song = s.song?.let { com.prism.music.data.SongVersions.shownOf(it) }
+        return Shown(song?.title, song?.artistText, s.song?.let { com.prism.music.data.PlaylistCovers.artOf(it) }, s.playing, s.liked, progress(s))
+    }
+
+    private fun progress(s: State) = if (s.durationMs > 0) (s.positionMs * 1000 / s.durationMs).toInt().coerceIn(0, 1000) else 0
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lock = Mutex()
     @Volatile private var state: State? = null
     @Volatile private var art: Art? = null
+    /** Null while a full draw is under way, and when its cover didn't load: the next update draws in full again. */
+    @Volatile private var shown: Shown? = null
     private var job: Job? = null
-    /** The cover being loaded, by its address: a refresh while it loads waits for the same load, never starts over. */
-    private var artLoad: Pair<String, kotlinx.coroutines.Deferred<Art?>>? = null
+    /** The cover being loaded, by its address and looks: a refresh while it loads waits for the same load, never starts over. */
+    private var artLoad: Pair<Pair<String, Set<WidgetStyle>>, kotlinx.coroutines.Deferred<Art?>>? = null
 
     private fun placed(context: Context): Map<WidgetStyle, IntArray> {
         val manager = AppWidgetManager.getInstance(context) ?: return emptyMap()
@@ -193,13 +205,41 @@ object Widgets {
             durationMs ?: before?.durationMs?.takeIf { before.song?.id == song?.id } ?: (song?.durationSec ?: 0) * 1000L,
         )
         if (song != null && song.id != before?.song?.id) saveLast(app, song)
-        refresh(app)
+        // The service says every 15 s where the song is: nothing is sent when nothing changed, and only the progress bar
+        // when only that did, not the covers all over again (connectb-C4).
+        val drawn = shown
+        val next = state?.let(::lookOf)
+        when {
+            drawn == null || next == null || drawn.copy(progress = next.progress) != next -> refresh(app)
+            drawn.progress != next.progress -> {
+                moveProgress(app, next.progress)
+                shown = next
+            }
+        }
     }
+
+    private fun moveProgress(app: Context, value: Int) {
+        val manager = AppWidgetManager.getInstance(app) ?: return
+        placed(app).forEach { (style, ids) ->
+            // The widget after Apple's has no progress bar.
+            if (style == WidgetStyle.APPLE) return@forEach
+            val v = progressViews(app, style, value)
+            ids.forEach { id -> runCatching { manager.partiallyUpdateAppWidget(id, v) } }
+        }
+    }
+
+    /** Just the progress bar, to lay over what a widget already shows. */
+    internal fun progressViews(context: Context, style: WidgetStyle, value: Int) =
+        RemoteViews(context.packageName, style.layout).apply {
+            setProgressBar(R.id.widget_progress, 1000, value, false)
+            if (style in SPLIT_PROGRESS) setProgressBar(R.id.widget_progress_white, 1000, value, false)
+        }
 
     /** Draws the widgets again from the latest state (or the last song played, after a restart). */
     fun refresh(context: Context) {
         val app = context.applicationContext
         job?.cancel()
+        shown = null
         job = scope.launch {
             lock.withLock {
                 val s = state ?: lastState(app)
@@ -217,19 +257,27 @@ object Widgets {
                         runCatching { manager.updateAppWidget(id, views(app, style, s, a, WidgetOptionsStore.get(app, id), scale)) }
                     }
                 }
-                if (art?.url != url) {
+                // Only the placed looks' pictures are made (connectb-C4): a widget added later needs its own.
+                val styles = placed(app).keys.toSet()
+                if (art?.url != url || (url != null && art?.square?.keys?.containsAll(styles) != true)) {
                     // A new song shows at once, its cover once it's loaded (#217: the widget waited for the cover, and
                     // each update meanwhile started that load over, so the new song showed seconds late).
-                    draw(null)
+                    if (art?.url != url) draw(null)
                     // Offline with a cover Coil hasn't kept: the widget keeps Prism's mark.
                     art = url?.let { u ->
-                        val load = artLoad?.takeIf { it.first == u }?.second ?: scope.async { loadArt(app, u) }.also { artLoad = u to it }
+                        val key = u to styles
+                        val load = artLoad?.takeIf { it.first == key }?.second ?: scope.async { loadArt(app, u, styles) }.also { artLoad = key to it }
                         // A load that failed (no network just then, say) isn't kept: the next refresh tries again.
-                        load.await().also { if (it == null) artLoad = null }
+                        load.await().also { artLoad = null }
                     }
-                    if (art == null) return@withLock // that's what was just drawn
+                    if (art == null) {
+                        // No song: Prism's mark is what was just drawn.
+                        if (url == null) shown = lookOf(s)
+                        return@withLock
+                    }
                 }
                 draw(art)
+                shown = lookOf(s)
             }
         }
     }
@@ -252,7 +300,7 @@ object Widgets {
         val s = state ?: lastState(app)
         // The cover picked for the song or its album (#305), else its own.
         val shownArt = s.song?.let { com.prism.music.data.PlaylistCovers.artOf(it) }
-        val a = art?.takeIf { it.url == shownArt } ?: shownArt?.let { loadArt(app, it) }
+        val a = art?.takeIf { it.url == shownArt && style in it.square } ?: shownArt?.let { loadArt(app, it, setOf(style)) }
         return views(app, style, s, a, o)
     }
 
@@ -351,7 +399,7 @@ object Widgets {
         }
         v.setImageViewResource(R.id.widget_like, heart)
         if (style == WidgetStyle.SPOTIFY) v.setInt(R.id.widget_like, "setColorFilter", if (s.liked) 0xFF1ED760.toInt() else Color.WHITE)
-        val progress = if (s.durationMs > 0) (s.positionMs * 1000 / s.durationMs).toInt().coerceIn(0, 1000) else 0
+        val progress = progress(s)
         if (style != WidgetStyle.APPLE) v.setProgressBar(R.id.widget_progress, 1000, progress, false)
         // White light (Appearance → Color): Prism's own widgets in white and grey instead of the split light.
         val white = whiteLight(context)
@@ -497,12 +545,13 @@ object Widgets {
         }
     }
 
-    private suspend fun loadArt(context: Context, url: String): Art? = runCatching {
-        val req = ImageRequest.Builder(context).data(hiRes(url, 544)).size(440).allowHardware(false).build()
-        val bmp = (SingletonImageLoader.get(context).execute(req) as? SuccessResult)?.image?.toBitmap() ?: return null
+    private suspend fun loadArt(context: Context, url: String, styles: Set<WidgetStyle>): Art? = runCatching {
         // The Cover widget's fills a 2×2 square, so it's bigger; the rest stay small (a widget's update has to fit
         // through a ~1 MB pipe, the Prism widget's frost included).
-        val big = centerSquare(bmp, 400)
+        val bigPx = if (WidgetStyle.COVER in styles) 400 else 300
+        val req = ImageRequest.Builder(context).data(hiRes(url, 544)).size(bigPx * 11 / 10).allowHardware(false).build()
+        val bmp = (SingletonImageLoader.get(context).execute(req) as? SuccessResult)?.image?.toBitmap() ?: return null
+        val big = centerSquare(bmp, bigPx)
         val square = Bitmap.createScaledBitmap(big, 300, 300, true)
         val palette = Palette.from(square).maximumColorCount(16).generate()
         val base = (palette.dominantSwatch ?: palette.mutedSwatch ?: palette.vibrantSwatch)?.rgb ?: 0xFF3A3A3C.toInt()
@@ -510,8 +559,8 @@ object Widgets {
         val card = if (ColorUtils.calculateLuminance(base) > 0.35) ColorUtils.blendARGB(base, Color.BLACK, 0.45f) else base
         Art(
             url = url,
-            square = WidgetStyle.entries.associateWith { rounded(if (it == WidgetStyle.COVER) big else square, it.artCorner) },
-            frost = frost(square),
+            square = styles.associateWith { rounded(if (it == WidgetStyle.COVER) big else square, it.artCorner) },
+            frost = if (WidgetStyle.PRISM in styles) frost(square) else null,
             color = card or 0xFF000000.toInt(),
             // The play button in the cover's color: its brightest lively color, so it stands out on the card.
             vivid = ((palette.vibrantSwatch ?: palette.lightVibrantSwatch ?: palette.lightMutedSwatch)?.rgb ?: base) or 0xFF000000.toInt(),

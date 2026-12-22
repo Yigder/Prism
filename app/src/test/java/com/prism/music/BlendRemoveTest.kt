@@ -25,4 +25,12 @@ class BlendRemoveTest {
         blends.remove("who1")
         assertFalse(blends.onBothPhones("who1"))
     }
+
+    /** screens1-B16: the open page is told when the send-back lands. */
+    @Test fun gettingToBothPhonesIsTold() {
+        val blends = made.value.blends
+        val before = blends.bothStamp.value
+        blends.markOnBothPhones("who2")
+        assertTrue(blends.bothStamp.value != before)
+    }
 }
