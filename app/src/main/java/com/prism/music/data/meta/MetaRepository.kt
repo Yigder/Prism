@@ -226,13 +226,23 @@ class MetaRepository(
     private val itunesLock = Mutex()
     private var lastItunes = 0L
 
+    // Letters of every script are kept; only Latin accents go, since other scripts' marks are part of the word.
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
-        .replace(Regex("[^a-z0-9 ]"), "").replace(Regex("\\s+"), " ").trim()
+        .replace(latinAccents, "").replace(notWordChars, "").replace(spaces, " ").trim()
+        .ifEmpty { s.lowercase().trim() }
+
+    // What [key] was before 1.9.1. A song's saved genre was guessed from it: where the two differ, the guess could be
+    // another artist's, so that song gets a new key and is asked again.
+    private fun legacyKey(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
+        .replace(notAscii, "").replace(spaces, " ").trim()
+
+    private fun songKey(song: Song) =
+        if (key(song.primaryArtist) != legacyKey(song.primaryArtist)) "song3:u:${song.id}" else "song3:${song.id}"
 
     // v2 keys: the old cache could hold one song's odd genre saved as its artist's, so it isn't reused.
     private fun artistKey(name: String) = "artist2:${key(name)}"
 
-    private fun cleanTitle(t: String) = t.replace(Regex("\\s*[(\\[].*?[)\\]]"), "").substringBefore(" - ").trim()
+    private fun cleanTitle(t: String) = t.replace(bracketed, "").substringBefore(" - ").trim()
 
     private fun fetchJson(url: okhttp3.HttpUrl): JsonElement? =
         http.newCall(Request.Builder().url(url).header("User-Agent", "PrismMusic/1.0").build()).execute().use { r ->
@@ -269,8 +279,10 @@ class MetaRepository(
 
     private suspend fun deezerAlbumGenre(albumId: String): String? {
         val cacheKey = "dzalbum:$albumId"
-        dao.genre(cacheKey)?.let { return it.genre }
+        dao.genre(cacheKey)?.genre?.let { return it }
         val album = getJson("https://api.deezer.com/album/$albumId".toHttpUrl())
+        // An error answer (no such album just now, a quota) says nothing about the album: not kept.
+        if (album.field("genres") == null) return null
         val g = (album.field("genres").field("data") as? JsonArray)?.mapNotNull { it.str("name") }?.joinToString(" / ")
         dao.putGenre(GenreEntity(cacheKey, g, System.currentTimeMillis()))
         return g
@@ -398,6 +410,11 @@ class MetaRepository(
     companion object {
         private const val LASTFM_PRO_KEY = "lastfm:pro_required"
         private const val KEPT_PAGES = 12
+        private val latinAccents = Regex("(?<=[a-z])\\p{M}+")
+        private val notWordChars = Regex("[^\\p{L}\\p{M}\\p{N} ]")
+        private val notAscii = Regex("[^a-z0-9 ]")
+        private val spaces = Regex("\\s+")
+        private val bracketed = Regex("\\s*[(\\[].*?[)\\]]")
     }
 
     /**
@@ -524,9 +541,8 @@ class MetaRepository(
      * [song]'s category from its artist's iTunes songs: its own (the artist's usual genre when it's filed under that
      * among others, so "Lose Yourself" is Hip-hop rather than its soundtrack's genre), else the artist's usual one.
      */
-    private fun fromItunes(song: Song, songs: Map<String, String>): String? {
+    private fun fromItunes(song: Song, songs: Map<String, String>, major: String?): String? {
         if (songs.isEmpty()) return null
-        val major = majority(songs)
         val own = ownCategories(song, songs)
         return if (own.isEmpty()) major else if (major in own) major else own.first()
     }
@@ -573,7 +589,7 @@ class MetaRepository(
                 majority(songs)?.let { dao.putGenre(GenreEntity(exactArtistKey(name), it, System.currentTimeMillis())) }
                 // The listener's own songs by them, each settled (the ones iTunes didn't list are asked of Deezer).
                 if (songs.isNotEmpty()) for (s in mine) {
-                    val k = "song3:${s.id}"
+                    val k = songKey(s)
                     if (dao.genre(k) != null) continue
                     runCatching { songGenre(s, songs) }.getOrNull()?.let { dao.putGenre(GenreEntity(k, it, System.currentTimeMillis())) }
                 }
@@ -641,7 +657,7 @@ class MetaRepository(
      * (and they're queued). [wait]: ask iTunes now rather than in the background (slow: it's paced).
      */
     suspend fun genreFor(song: Song, wait: Boolean = false): String? = withContext(Dispatchers.IO) {
-        val k = "song3:${song.id}"
+        val k = songKey(song)
         dao.genre(k)?.let { cached -> categoryOf(cached.genre)?.let { return@withContext it } }
         // A song without an artist (an untagged file) isn't guessed from its title alone: a search for "Track 01" or
         // a test tone finds some other song's genre.
@@ -682,16 +698,19 @@ class MetaRepository(
      * else the artist's genre (Apple's, then Deezer's).
      */
     suspend fun cachedGenres(songs: List<Song>): Map<String, String> = withContext(Dispatchers.IO) {
-        val bySong = songs.map { "song3:${it.id}" }.chunked(500).flatMap { dao.genres(it) }
-            .associate { it.key.removePrefix("song3:") to categoryOf(it.genre) }
+        val songKeys = songs.associate { songKey(it) to it.id }
+        val bySong = songKeys.keys.chunked(500).flatMap { dao.genres(it) }
+            .associate { songKeys.getValue(it.key) to categoryOf(it.genre) }
         val artists = songs.map { it.primaryArtist }.filter { it.isNotBlank() }.distinct()
         val itunesSongs = artists.map { itunesSongsKey(it) }.chunked(500).flatMap { dao.genres(it) }.associate { it.key to decodeSongs(it.genre) }
+        // Counted once per artist, not once per song.
+        val majorities = itunesSongs.mapValues { majority(it.value) }
         val keys = artists.flatMap { listOf(exactArtistKey(it), artistKey(it)) }
         val byArtist = keys.chunked(500).flatMap { dao.genres(it) }.associate { it.key to categoryOf(it.genre) }
         songs.mapNotNull { s ->
             if (s.primaryArtist.isBlank()) return@mapNotNull bySong[s.id]?.let { s.id to it }
             val g = bySong[s.id]
-                ?: itunesSongs[itunesSongsKey(s.primaryArtist)]?.let { fromItunes(s, it) }
+                ?: itunesSongsKey(s.primaryArtist).let { k -> itunesSongs[k]?.let { fromItunes(s, it, majorities[k]) } }
                 ?: byArtist[exactArtistKey(s.primaryArtist)] ?: byArtist[artistKey(s.primaryArtist)]
             g?.let { s.id to it }
         }.toMap()
@@ -763,8 +782,8 @@ class MetaRepository(
             if (!cached && metered.value) continue
             val its = runCatching { itunesArtistSongs(artist) }.getOrNull()?.takeIf { it.isNotEmpty() } ?: continue
             val changed = list.mapNotNull { s ->
-                val songKey = "song3:${s.id}"
-                val g = dao.genre(songKey)?.genre ?: songGenre(s, its)?.also { dao.putGenre(GenreEntity(songKey, it, System.currentTimeMillis())) }
+                val k = songKey(s)
+                val g = dao.genre(k)?.genre ?: songGenre(s, its)?.also { dao.putGenre(GenreEntity(k, it, System.currentTimeMillis())) }
                 g?.takeIf { it != known[s.id] }?.let { s.id to it }
             }.toMap()
             if (changed.isNotEmpty()) { known += changed; emit(changed) }

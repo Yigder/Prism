@@ -2,7 +2,6 @@ package com.prism.music.ui.tv
 
 import com.prism.music.AppContainer
 import com.prism.music.R
-import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.BrowseItem
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.SongItem
@@ -57,23 +56,6 @@ object TvPlay {
         throw e
     } catch (_: Exception) {
         false
-    }
-
-    /** An album or playlist from its first song, or shuffled. */
-    suspend fun collection(c: AppContainer, item: BrowseItem, shuffle: Boolean = false, from: Int = 0): Boolean = tried tried@{
-        val (kind, songs) = withContext<Pair<QueueKind, List<com.prism.music.data.model.Song>>?>(Dispatchers.IO) {
-            when (item) {
-                is AlbumItem -> QueueKind.ALBUM to c.ytm.album(item.id).songs
-                is PlaylistItem -> QueueKind.PLAYLIST to (
-                    if (com.prism.music.data.PrismLibrary.isPrismList(item.id)) c.prismLibrary.list(item.id)?.songs.orEmpty()
-                    else com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.leftOut())
-                    )
-                else -> null
-            }
-        } ?: return@tried false
-        if (songs.isEmpty()) return@tried false
-        c.player.playQueue(songs, from.coerceIn(0, songs.lastIndex), QueueSource(kind, item.title, originId = item.id, page = item), shuffle = shuffle)
-        true
     }
 
     /** An artist, shuffled (YouTube's shuffle of their songs), or their radio ([radio]). */

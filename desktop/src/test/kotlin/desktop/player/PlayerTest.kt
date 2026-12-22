@@ -2,6 +2,7 @@ package desktop.player
 
 import com.prism.music.data.model.Song
 import com.prism.music.data.stream.StreamException
+import kotlinx.coroutines.flow.toList
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -488,5 +489,38 @@ class PlayerTest {
         await("stopped", 10_000) { !p.state.value.playing && p.state.value.error != null }
         p.playQueue(listOf(song("bad"), song("good")))
         await("the good song plays", 10_000) { p.state.value.current?.id == "good" && p.positionNow() > 300 }
+    }
+
+    /** What went wrong is told once each time, not with every change of the state, and again when it happens again. */
+    @Test fun eachProblemIsToldOnce() {
+        val none = PlayerState()
+        val states = kotlinx.coroutines.flow.flowOf(none, none.copy(error = "x"), none.copy(error = "x", positionMs = 5), none, none.copy(error = "x"))
+        assertEquals(listOf("x", "x"), kotlinx.coroutines.runBlocking { states.problems().toList() })
+    }
+
+    /** Next pressed again and again while the songs take long to open: those skipped past are never opened. */
+    @Test fun songsSkippedPastAreNotOpened() {
+        val f = TestMedia.chirpWebm()
+        val ids = listOf("a", "b", "c", "d", "e", "f")
+        val inner = FileOpener(ids.associateWith { f })
+        val go = java.util.concurrent.CountDownLatch(1)
+        val p = player(object : TrackOpener {
+            override fun open(song: Song, startMs: Long, key: Long): Track {
+                go.await(20, java.util.concurrent.TimeUnit.SECONDS)
+                return inner.open(song, startMs, key)
+            }
+            override fun forget(song: Song, refused: Boolean, unavailable: Boolean) = inner.forget(song, refused, unavailable)
+        })
+        try {
+            p.playQueue(ids.map { song(it, 20) })
+            await("the first song chosen") { p.state.value.index == 0 }
+            repeat(5) { p.next() }
+            await("the last song chosen") { p.state.value.index == 5 }
+        } finally { go.countDown() }
+        await("the last song plays") { p.state.value.current?.id == "f" && p.positionNow() > 300 }
+        // The two loaders held one song each (the first, and whichever was next when the second looked); the rest were
+        // passed by before their turn came.
+        val passed = inner.opens.map { it.substringBefore('@') }.filter { it in setOf("b", "c", "d", "e") }.distinct()
+        assertTrue("opened for nothing: $passed", passed.size <= 1)
     }
 }

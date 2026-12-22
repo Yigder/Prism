@@ -92,9 +92,11 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     override fun newImageLoader(context: coil3.PlatformContext): coil3.ImageLoader =
         coil3.ImageLoader.Builder(context)
             .components {
-                // Coil's own client as it comes, with its bytes counted (#845).
+                // Coil's own client as it comes, refused in Offline mode and with its bytes counted (#845). The only
+                // network fetcher: Coil takes the first one that fits, so a second is never used.
                 add(coil3.network.okhttp.OkHttpNetworkFetcherFactory(callFactory = {
-                    OkHttpClient.Builder().apply { if (::container.isInitialized) addNetworkInterceptor(container.dataUse) }.build().countedAs(DataKind.COVERS)
+                    OkHttpClient.Builder().addInterceptor(com.prism.music.data.OfflineMode.Interceptor())
+                        .apply { if (::container.isInitialized) addNetworkInterceptor(container.dataUse) }.build().countedAs(DataKind.COVERS)
                 }))
                 // First, so a cover kept on the phone is trimmed the same as one from the network (#92).
                 add(com.prism.music.data.VideoCoverInterceptor { ::container.isInitialized && container.settings.current.squareVideoCovers })
@@ -102,15 +104,6 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                 // #520: local albums' covers sharp on the player and album page (lists keep the small one).
                 add(com.prism.music.data.local.LocalFullArtInterceptor { if (::container.isInitialized) container.localMusic else null })
                 add(com.prism.music.data.DataSaverInterceptor { ::container.isInitialized && container.dataSaving() })
-                // Route Coil's network fetches through Prism's OkHttpClient so Offline mode blocks covers at the network layer.
-                add(
-                    coil3.network.okhttp.OkHttpNetworkFetcherFactory(
-                        callFactory = {
-                            if (::container.isInitialized) container.http
-                            else OkHttpClient.Builder().addInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build()
-                        },
-                    ),
-                )
             }
             .memoryCache { imageMemoryCache(context) }
             .diskCache {
@@ -745,7 +738,7 @@ class AppContainer(val app: Application) {
         SimpleCache(File(app.cacheDir, "song_cache"), cacheEvictor, databaseProvider)
     }
     /** Shrinks the song cache to fit, after Smart Downloads' space or its picks changed. */
-    fun trimSongCache() { scope.launch(Dispatchers.IO) { runCatching { cacheEvictor.trim(playerCache) } } }
+    fun trimSongCache(): kotlinx.coroutines.Job = scope.launch(Dispatchers.IO) { runCatching { cacheEvictor.trim(playerCache) } }
     val downloadCache: SimpleCache by lazy {
         SimpleCache(File(app.filesDir, "downloads"), NoOpCacheEvictor(), databaseProvider)
     }
@@ -805,7 +798,7 @@ class AppContainer(val app: Application) {
      * Bring over's copies of the account's own playlists ([com.prism.music.data.PrismAccount.Profile.brought]) and
      * Spotify's playlists kept in Prism.
      */
-    fun mirrorLeavesOut(id: String): Boolean = id in account.profile.value?.brought?.values.orEmpty() || spotify.isSpotifyPlaylist(id)
+    fun mirrorLeavesOut(id: String): Boolean = id in account.profile.value?.brought?.values.orEmpty() || spotify.keepsFromSpotify(id)
     /**
      * The listener's own transitions between two songs of a playlist (1.8.8, Mix it yourself): read when the queue's
      * playlist is asked about, never at start. Made once, it clears out rows unused for a year.
@@ -1342,10 +1335,7 @@ class AppContainer(val app: Application) {
         } catch (e: Exception) {
             throw com.prism.music.data.stream.SongStreamException(song, e.message ?: tr(R.string.couldn_t_resolve_stream), e)
         }
-        // The song's start was saved ahead from another format (the network changed since, so another quality
-        // was picked): bytes of two formats can't be stitched together, so that start goes.
         val format = CachedFormat.of(s)
-        prebuffered.remove(id)?.let { was -> if (!was.sameFile(format)) runCatching { playerCache.removeResource(id) } }
         if (useCaches) cacheFormat(id, format) else downloadFormat(id, format, spec.position)
         streamDetails[song] = (if (useCaches) "Streaming" else "Downloading") to s
         if (useCaches) onStreamResolved?.invoke(song)
@@ -1409,7 +1399,7 @@ class AppContainer(val app: Application) {
         if (before == format) return
         // 1.8.7 (plan 4.2): another file of the same itag (another length, the volume-levelled variant) isn't joined
         // on either: that made a malformed WebM that stopped seconds in. What's cached of it goes, not mixed.
-        if (!mayAddFormat(before, format, playerCache.getCachedBytes(id, 0, Long.MAX_VALUE) > 0)) {
+        if (!CachedFormat.mayAdd(before, format, playerCache.getCachedBytes(id, 0, Long.MAX_VALUE) > 0)) {
             runCatching { playerCache.removeResource(id) }
             com.prism.music.playback.AudioDiagnostics.log("stream", "$id came as ${format.encode()}, not ${before?.encode() ?: "unrecorded"} as cached: its cached part goes")
         }
@@ -1423,7 +1413,7 @@ class AppContainer(val app: Application) {
     private fun sameFormat(key: String, format: CachedFormat): Boolean {
         val before = readFormat(cacheFormats, key)
         val cached = playerCache.getCachedBytes(key, 0, Long.MAX_VALUE) > 0
-        if (!mayAddFormat(before, format, cached)) {
+        if (!CachedFormat.mayAdd(before, format, cached)) {
             com.prism.music.playback.AudioDiagnostics.log("stream", "$key: not saved ahead as ${format.encode()}, its cached part is ${before?.encode() ?: "unrecorded"}")
             return false
         }
@@ -1467,17 +1457,6 @@ class AppContainer(val app: Application) {
         const val SYNC_ADDRESSES = "sync_link_addresses"
 
         /**
-         * Records [id]'s full length in [cache] once all of it is saved there. The cache only learns a length from a
-         * request without one (a song played through); Load ahead's request names its length, so a song it saved whole
-         * didn't count as whole, and offline Prism asked the network for it and skipped it (#213).
-         */
-        /**
-         * Bytes of [now] may join what's cached of a song: nothing is ([cached] false), or it came as the same file
-         * ([before]: the same itag and length, [CachedFormat.sameFile]; null when it wasn't recorded, which isn't taken on trust).
-         */
-        internal fun mayAddFormat(before: CachedFormat?, now: CachedFormat, cached: Boolean): Boolean = CachedFormat.mayAdd(before, now, cached)
-
-        /**
          * The key a music video's picture is read by ([videoDataSourceFactory]); [whole]: all of it is saved in Downloads.
          * One that isn't streams under a key Downloads never holds, as a song does: read under the download's own key, a
          * part saved at another quality was read as far as it reached and the stream went on from there, two files
@@ -1493,14 +1472,16 @@ class AppContainer(val app: Application) {
         internal fun forgetsRefused(upstream: DataSource, invalidate: (String, Boolean) -> Unit): DataSource =
             ForgetOnForbidden(upstream) { key, code -> invalidate(key.removePrefix(STREAMED).removePrefix("video:"), code == 403) }
 
+        /**
+         * Records [id]'s full length in [cache] once all of it is saved there. The cache only learns a length from a
+         * request without one (a song played through); Load ahead's request names its length, so a song it saved whole
+         * didn't count as whole, and offline Prism asked the network for it and skipped it (#213).
+         */
         fun markWhole(cache: Cache, id: String, length: Long) {
             if (length <= 0 || !cache.isCached(id, 0, length)) return
             runCatching { cache.applyContentMetadataMutations(id, ContentMetadataMutations().also { ContentMetadataMutations.setContentLength(it, length) }) }
         }
     }
-
-    /** Songs whose first seconds [warmUp] saved into the song cache, and the file they came from. */
-    private val prebuffered = ConcurrentHashMap<String, CachedFormat>()
 
     /**
      * Gets a song ready to start the moment it's picked: its stream is resolved (the slow part, 1–2 s through
@@ -1531,7 +1512,6 @@ class AppContainer(val app: Application) {
         if (whole && s.contentLength <= 0) return
         // Saved under the key the player reads it by (a picked version's own, [songCacheKey]).
         val key = songCacheKey(id)
-        if (!whole && prebuffered.containsKey(key)) return
         val bytes = if (whole) s.contentLength else PREBUFFER_BYTES.let { if (s.contentLength > 0) minOf(it, s.contentLength) else it }
         if (playerCache.isCached(key, 0, bytes)) return
         // Never added to a part cached in another format (1.8.1): the player's own stream keeps to the format it began
@@ -1545,11 +1525,8 @@ class AppContainer(val app: Application) {
         val upstream = forgetsRefused(OkHttpDataSource.Factory(streamHttp).createDataSource()) { song, refused -> streams.invalidate(song, refused) }
         val source = CacheDataSource(playerCache, upstream)
         runCatching { androidx.media3.datasource.cache.CacheWriter(source, spec, null, null).also { writer?.invoke(it) }.cache() }
-            .onSuccess {
-                prebuffered[key] = format
-                // Saved whole: say so, so it plays from here offline too (#213).
-                if (whole) markWhole(playerCache, key, s.contentLength)
-            }
+            // Saved whole: say so, so it plays from here offline too (#213).
+            .onSuccess { if (whole) markWhole(playerCache, key, s.contentLength) }
             .onFailure { android.util.Log.w("PrismStream", "Couldn't save the start of $id ahead: $it") }
     }
 

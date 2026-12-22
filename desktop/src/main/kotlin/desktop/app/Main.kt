@@ -32,6 +32,7 @@ import com.prism.music.data.prefs.SettingsRepository
 import com.prism.music.data.prefs.ThemeMode
 import desktop.data.YouTubeLibraryActions
 import desktop.signin.followLikes
+import desktop.signin.onAccountLeft
 import desktop.data.YouTubeLibraryRemote
 import desktop.data.YouTubeMusicSource
 import kotlinx.coroutines.launch
@@ -122,7 +123,7 @@ internal fun createPlayerController(
             }.let { desktop.sing.SingSetup.withSing(it, sing) }
         },
         loudness = loudness, youtubeLoudness = youtubeLoudness, heard = heard,
-        songForVideo = { v -> ytm?.let { y -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(8_000) { y.songForVideo(v) } } } },
+        songForVideo = { v -> ytm?.let { y -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeout(8_000) { y.songForVideo(v) } } } },
         correction = { corrections?.activeNow()?.let { it.profile to it.strength } ?: (null to 1f) },
         resumeAt = podcasts?.let { it::resumeAt } ?: { 0L },
         scans = scanner, transitions = database?.let { desktop.player.TransitionBook.forDatabase(it) },
@@ -187,20 +188,20 @@ fun main(args: Array<String>) {
     desktop.net.WindowsProxy.install()
     var bringToFront: (() -> Unit)? = null
     // desktop/finish-m9 (B49): launch arguments and single-instance handoff arguments.
-    val incomingArgs = kotlinx.coroutines.flow.MutableSharedFlow<List<String>>(replay = 4, extraBufferCapacity = 16)
+    val incomingArgs = LaunchInbox()
     val initialArgs = args.toList()
 
     val instance = SingleInstance.acquire(
         dataDir = dataDir,
         args = initialArgs,
         onActivate = { SwingUtilities.invokeLater { bringToFront?.invoke() } },
-        onArgs = { handedOff -> incomingArgs.tryEmit(handedOff) },
+        onArgs = { handedOff -> incomingArgs.offer(handedOff) },
     )
     if (instance is SingleInstance.AcquireResult.Secondary) {
         return
     }
     if (initialArgs.isNotEmpty()) {
-        incomingArgs.tryEmit(initialArgs)
+        incomingArgs.offer(initialArgs)
     }
     val primaryHandle = instance as SingleInstance.AcquireResult.Primary
     // The start archive (StartArchive): marks this start until its window shows, so one that never does is started without it.
@@ -299,8 +300,9 @@ fun main(args: Array<String>) {
             val eqPresets = remember { com.prism.music.data.prefs.EqPresetStore(android.content.FilePrefsContext(File(dataDir, "prefs"))) }
             // Podcasts (YouTube + RSS, episode progress and speed) and Smart playlists / tags on the desktop database.
             val podcasts = remember(dataDir, ytm) { desktop.podcasts.DesktopPodcasts(dataDir, desktop.podcasts.YouTubePodcasts(ytm)) }
+            // Genre lookups, kept in the database: one for everything here that asks.
+            val meta = remember(database) { database?.let { com.prism.music.data.meta.MetaRepository(net.http, desktop.foryou.CurrentMetaDao(it)) } }
             val ownLibrary = remember(dataDir, database) {
-                val meta = database?.let { com.prism.music.data.meta.MetaRepository(net.http, desktop.foryou.CurrentMetaDao(it)) }
                 desktop.library.OwnLibrary(dataDir, database, genres = { songs -> meta?.cachedGenres(songs) ?: emptyMap() })
             }
             // Sync 1b: Prism's playlists kept in the YouTube account (the phone's class; off as Prism comes).
@@ -315,6 +317,9 @@ fun main(args: Array<String>) {
                     database = database,
                     prefs = android.content.FilePrefs(File(File(dataDir, "prefs"), "${desktop.blend.DesktopBlends.PREFS}.json")),
                     defaultDisplayName = { signIn.account.value?.name.orEmpty() },
+                    exclusions = com.prism.music.data.foryou.Exclusions(android.content.FilePrefsContext.shared(File(dataDir, "prefs"))),
+                    cachedGenres = { songs -> meta?.cachedGenres(songs) ?: emptyMap() },
+                    genreFor = { song -> meta?.genreFor(song) },
                 )
             }
             // desktop/finish-m9 (B46): First steps / What's new store.
@@ -340,6 +345,8 @@ fun main(args: Array<String>) {
                 ).also { o ->
                     o.likedSongs = { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
                     likeDownloads.set(o.downloads)
+                    // The library and pages kept for offline are the account's: they go with it, as on the phone.
+                    signIn.onAccountLeft { appScope.launch(kotlinx.coroutines.Dispatchers.IO) { o.pages.clear() } }
                 }
             }
             DisposableEffect(offline) { openFilesTarget = offline; onDispose { openFilesTarget = null; offline.close() } }
@@ -412,7 +419,7 @@ fun main(args: Array<String>) {
             }
             // Made for you and radio (desktop.foryou): mixes from this computer's plays, radio when the queue ends.
             val forYou = remember(player) {
-                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness) }
+                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness, network = offline.network) }
             }
             // Home & library's own music: plays, likes, the songs' genres (the phone's lookups, kept in the database) and
             // artist pages' Wikipedia bios (kept in <data>\bios; asked for only while that switch is on).
@@ -420,21 +427,22 @@ fun main(args: Array<String>) {
                 database?.let { db ->
                     desktop.data.DatabaseListening(
                         db,
-                        com.prism.music.data.meta.MetaRepository(net.http, desktop.foryou.CurrentMetaDao(db)),
+                        meta!!,
                         com.prism.music.data.ArtistBios(File(dataDir, "bios"), com.prism.music.data.WikipediaBios(net.http, "Prism (https://github.com/Yigder/Prism)")::find),
                     )
                 } ?: desktop.data.ListeningData.None
             }
             // Bring your history (Settings → Accounts & sharing): Spotify's data download and Google Takeout on this
             // computer's database, matched in the background; songs still waiting are matched from the start.
+            val searchSongs: suspend (String) -> List<com.prism.music.data.model.Song> = { q ->
+                ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
+                    .filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song }
+            }
             val imports = remember {
                 database?.let { db ->
                     desktop.data.imports.DesktopImports(
                         db, android.content.FilePrefs(File(dataDir, "prefs/${desktop.data.imports.DesktopImports.PREFS}.json")),
-                        search = { q ->
-                            ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
-                                .filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song }
-                        },
+                        search = searchSongs,
                         scope = appScope,
                         // Last.fm's scrobbles, through the account connected in Accounts & sharing.
                         lastFm = services.lastFm?.let { lf ->
@@ -481,9 +489,8 @@ fun main(args: Array<String>) {
             // notifications under their own switches (desktop.services.replayNotices).
             val replay = remember(player) {
                 database?.let { db ->
-                    val meta = com.prism.music.data.meta.MetaRepository(net.http, desktop.foryou.CurrentMetaDao(db))
                     desktop.replay.ReplaySetup.create(
-                        db, dataDir, { settingsRepo.current }, { lyricsRepo }, { songs -> meta.cachedGenres(songs) },
+                        db, dataDir, { settingsRepo.current }, { lyricsRepo }, { songs -> meta!!.cachedGenres(songs) },
                         play = { songs, i, shuffle -> player.playQueue(if (shuffle) songs.shuffled() else songs, i) },
                         notices = desktop.services.replayNotices(services.notifier), scope = appScope,
                         // "Count history from": imported plays Replay counts too (Bring your history's switches).
@@ -552,10 +559,7 @@ fun main(args: Array<String>) {
                         dir = File(dataDir, "spotify"),
                         database = { db.db },
                         importer = imports?.importer ?: com.prism.music.data.imports.HistoryImporter(db),
-                        search = { q ->
-                            ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
-                                .filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song }
-                        },
+                        search = searchSongs,
                         scope = appScope,
                         openBrowser = desktop.services.DesktopServices::browse,
                         startMatching = { imports?.startMatching() },
@@ -723,7 +727,8 @@ fun main(args: Array<String>) {
             fun closeMainWindow() {
                 // Never hidden where there's no tray to bring it back from.
                 when (windowCloseAction(settingsRepo.keepPlayingInTray && Os.trayWorks)) {
-                    WindowCloseAction.HIDE_TO_TRAY -> mainVisible = false
+                    // The window is made anew when it comes back: asks already answered must not be answered again.
+                    WindowCloseAction.HIDE_TO_TRAY -> { mainVisible = false; whatsNewRequests = 0; fullPlayerRequests = 0 }
                     WindowCloseAction.QUIT -> quitApp()
                 }
             }
@@ -854,7 +859,7 @@ fun main(args: Array<String>) {
                                                     t.isDataFlavorSupported(java.awt.datatransfer.DataFlavor.stringFlavor) -> {
                                                         val text = t.getTransferData(java.awt.datatransfer.DataFlavor.stringFlavor) as? String
                                                         if (!text.isNullOrBlank()) {
-                                                            incomingArgs.tryEmit(listOf(text.trim()))
+                                                            incomingArgs.offer(listOf(text.trim()))
                                                         }
                                                     }
                                                 }
@@ -870,7 +875,8 @@ fun main(args: Array<String>) {
                             // Support hardware mouse Back (button 4) and Forward (button 5)
                             DisposableEffect(window, navigator) {
                                 val listener = AWTEventListener { evt ->
-                                    if (evt is MouseEvent && evt.id == MouseEvent.MOUSE_PRESSED) {
+                                    // Only presses in this window: not the mini player's or another window's.
+                                    if (evt is MouseEvent && evt.id == MouseEvent.MOUSE_PRESSED && isInWindow(evt.component, window)) {
                                         when (evt.button) {
                                             4 -> SwingUtilities.invokeLater { navigator.back() }
                                             5 -> SwingUtilities.invokeLater { navigator.forward() }
@@ -913,7 +919,6 @@ fun main(args: Array<String>) {
                                 darkTheme = dark,
                                 onToggleTheme = { settingsRepo.setThemeMode(if (dark) ThemeMode.LIGHT else ThemeMode.DARK) },
                                 themeMenu = desktop.ui.chrome.ThemeMenuActions(appSettings.themeMode, settingsRepo::setThemeMode, looks),
-                                miniPlayerOpen = miniPlayerOpen,
                                 onToggleMiniPlayer = { miniPlayerOpen = !miniPlayerOpen },
                                 onMinimize = { windowState.isMinimized = true },
                                 onToggleMaximize = { window.bounds = maximizer.toggle(window.bounds, screens(), hiddenTaskbar()) },
@@ -941,7 +946,11 @@ fun main(args: Array<String>) {
                                 podcasts = podcasts,
                                 ownLibrary = ownLibrary,
                                 playlistMirror = playlistMirror,
-                                incomingArgs = incomingArgs,
+                                incomingArgs = incomingArgs.args,
+                                watchNext = { v, list, token ->
+                                    withContext(Dispatchers.IO) { ytm.next(v, list, continuation = token) }
+                                },
+                                watchVideos = { ids -> withContext(Dispatchers.IO) { ytm.queue(ids) } },
                                 resolveVideo = { id ->
                                     withContext(Dispatchers.IO) {
                                         runCatching { ytm.next(id).songs.firstOrNull { it.id == id } }.getOrNull()
@@ -978,6 +987,7 @@ fun main(args: Array<String>) {
                                             hasUploads = uploads.has.collectAsState().value,
                                             openGuide = { navigator.navigate(Route.Guide) },
                                             openWhatsNew = { whatsNewRequests++ },
+                                            checkUpdates = updates?.let { u -> suspend { u.checkNow()?.version } },
                                         ),
                                     )
                                 },
@@ -992,7 +1002,8 @@ fun main(args: Array<String>) {
                     // desktop/picture (B28): the music video in a small window kept on top (it outlives the full player).
                     desktop.video.SmallVideoWindow(
                         musicVideos, { player.positionNow() }, playerState.playing,
-                        lyrics = null, reduceMotion = appSettings.reduceMotion,
+                        lyrics = desktop.video.rememberVideoLyrics(musicVideos, playerState.current, appSettings.lyrics.onVideos, lyricsLoader),
+                        reduceMotion = appSettings.reduceMotion, lyricShiftMs = appSettings.behavior.lyricsOffsetMs.toLong(),
                     )
 
                     if (miniPlayerOpen) {

@@ -59,6 +59,8 @@ import com.prism.music.data.podcast.song
 import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
 import com.prism.music.ui.Load
+import com.prism.music.data.friendlyMessage
+import com.prism.music.data.innertube.YouTubeMusic
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
 import com.prism.music.ui.components.Artwork
@@ -77,13 +79,24 @@ import com.prism.music.ui.rememberLoad
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.LocalUi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.launch
 
-/** A search on the Podcasts page: null lists while it's asking. */
-private class PodcastSearch(val query: String, val shows: List<PodcastItem>?, val episodes: List<Song>?)
+/** A search on the Podcasts page: null lists while it's asking, [error] when neither could be asked. */
+internal class PodcastSearch(val query: String, val shows: List<PodcastItem>?, val episodes: List<Song>?, val error: String? = null)
+
+/** Shows and episodes for [q]. One of the two failing still shows the other; both failing is not "nothing found". */
+internal suspend fun searchPodcasts(ytm: YouTubeMusic, q: String): PodcastSearch = coroutineScope {
+    val shows = async { runCatching { ytm.search(q, com.prism.music.data.innertube.SearchFilter.PODCASTS).items.filterIsInstance<PodcastItem>() } }
+    val eps = async { runCatching { ytm.search(q, com.prism.music.data.innertube.SearchFilter.EPISODES).items.filterIsInstance<SongItem>().map { it.song } } }
+    val s = shows.await()
+    val e = eps.await()
+    val failed = s.exceptionOrNull()?.takeIf { e.isFailure }
+    PodcastSearch(q, s.getOrDefault(emptyList()), e.getOrDefault(emptyList()), failed?.friendlyMessage())
+}
 
 /** What the Podcasts page shows: the account's shows and saved episodes (signed in), then YouTube Music's Podcasts page. */
 private class PodcastsHome(val yourShows: List<PodcastItem>, val saved: List<Song>, val shelves: List<Shelf>)
@@ -101,13 +114,13 @@ fun PodcastsScreen(bottomPadding: Dp) {
     val load = rememberLoad("podcasts:$signedIn") {
         coroutineScope {
             val shows = async { if (signedIn) runCatching { c.ytm.libraryPodcasts() }.getOrDefault(emptyList()) else emptyList() }
-            val saved = async { if (signedIn) c.ytm.savedEpisodes() else emptyList() }
+            val saved = async { runCatching { if (signedIn) c.ytm.savedEpisodes() else emptyList() } }
             // YouTube decides by the network's country whether there's a Podcasts page at all: where there isn't
             // (Egypt, #18) it answers "Requested entity was not found", signed in or not. The rest of the page still shows.
             val home = async { runCatching { c.ytm.podcastsHome() } }
             val h = home.await()
             val yours = shows.await()
-            val later = saved.await()
+            val later = saved.await().getOrDefault(emptyList())
             if (h.isFailure && yours.isEmpty() && later.isEmpty() && h.exceptionOrNull() !is com.prism.music.data.innertube.InnerTubeException) throw h.exceptionOrNull()!!
             PodcastsHome(yours, later, h.getOrDefault(emptyList()))
         }
@@ -119,16 +132,13 @@ fun PodcastsScreen(bottomPadding: Dp) {
     val onSong: (SongItem) -> Unit = { playEpisode(c, it.song, tr(R.string.podcasts)) }
     // Search right here: shows and episodes only, as you type (a moment after the last key).
     var query by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf("") }
-    val found by androidx.compose.runtime.produceState<PodcastSearch?>(null, query) {
+    var retry by remember { mutableStateOf(0) }
+    val found by androidx.compose.runtime.produceState<PodcastSearch?>(null, query, retry) {
         val q = query.trim()
         if (q.length < 2) { value = null; return@produceState }
         value = PodcastSearch(q, null, null)
         kotlinx.coroutines.delay(350)
-        coroutineScope {
-            val shows = async { runCatching { c.ytm.search(q, com.prism.music.data.innertube.SearchFilter.PODCASTS).items.filterIsInstance<PodcastItem>() }.getOrNull() }
-            val eps = async { runCatching { c.ytm.search(q, com.prism.music.data.innertube.SearchFilter.EPISODES).items.filterIsInstance<SongItem>().map { it.song } }.getOrNull() }
-            value = PodcastSearch(q, shows.await() ?: emptyList(), eps.await() ?: emptyList())
-        }
+        value = searchPodcasts(c.ytm, q)
     }
 
     SubPage(tr(R.string.podcasts), bottomPadding) {
@@ -138,6 +148,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
         found?.let { f ->
             when {
                 f.shows == null || f.episodes == null -> item(key = "searching") { LoadingState() }
+                f.error != null -> item(key = "failed") { ErrorState(f.error) { retry++ } }
                 f.shows.isEmpty() && f.episodes.isEmpty() -> item(key = "none") {
                     EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_shows_or_episodes_for_try, f.query))
                 }
@@ -277,41 +288,18 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                 val p = st.value
                 val episodes = (p.episodes + more).distinctBy { it.song.id }
                 item(key = "header") {
-                    val ui = LocalUi.current
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Artwork(p.thumbnail, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
-                            Spacer(Modifier.width(16.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(p.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                                p.author?.let { a ->
-                                    Text(
-                                        a.name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
-                                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(top = 4.dp).then(if (a.id != null) Modifier.clickable { nav.go(Routes.artist(a.id!!)) } else Modifier),
-                                    )
-                                }
-                                Text(tr(R.string.podcast), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
-                            }
-                        }
-                        Spacer(Modifier.height(14.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            val latest = episodes.firstOrNull { it.song.id !in played } ?: episodes.firstOrNull()
-                            Row(
-                                Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.onSurface)
-                                    .clickable(enabled = latest != null) { latest?.let { playEpisode(c, it.song, p.title) } }
-                                    .padding(horizontal = 18.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(PrismIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
-                                Spacer(Modifier.width(6.dp))
-                                Text(tr(R.string.latest_episode), color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelLarge)
-                            }
+                    val latest = episodes.firstOrNull { it.song.id !in played } ?: episodes.firstOrNull()
+                    ShowHeader(
+                        p.thumbnail, p.title, p.author?.name, MaterialTheme.colorScheme.primary,
+                        onAuthor = p.author?.id?.let { id -> { nav.go(Routes.artist(id)) } },
+                        onLatest = latest?.let { e -> { playEpisode(c, e.song, p.title) } },
+                        actions = {
                             if (s.isLoggedIn && saved != null) {
                                 val on = saved == true
                                 RoundAction(if (on) PrismIcons.BookmarkFilled else PrismIcons.Bookmark, if (on) tr(R.string.remove_from_library) else tr(R.string.save_to_library)) {
                                     saved = !on
-                                    scope.launch {
+                                    // The app's scope: leaving the page neither stops the save nor reports it failed.
+                                    c.scope.launch(Dispatchers.Main) {
                                         runCatching { c.ytm.setLibrarySaved(p.playlistId, !on) }.onSuccess {
                                             if (on) c.episodeAlerts.turnOff(id)
                                         }.onFailure {
@@ -321,7 +309,8 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                                     }
                                 }
                             }
-                        }
+                        },
+                    ) {
                         // Some shows have none on YouTube (JRE's page showed nothing at all): said plainly.
                         Text(
                             p.description ?: tr(R.string.youtube_has_no_description_for_this),
@@ -365,7 +354,10 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                             scope.launch {
                                 runCatching { c.ytm.podcastEpisodes(token, show) }
                                     .onSuccess { (eps, nxt) -> more += eps; next = nxt?.takeIf { eps.isNotEmpty() } }
-                                    .onFailure { c.player.reportError(tr(R.string.couldn_t_load_more_episodes)) }
+                                    .onFailure {
+                                        if (it is kotlinx.coroutines.CancellationException) throw it
+                                        c.player.reportError(tr(R.string.couldn_t_load_more_episodes))
+                                    }
                                 loadingMore = false
                             }
                         }) { Text(tr(R.string.more_episodes)) }
@@ -376,6 +368,49 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
     }
     if (sharing && show != null) com.prism.music.ui.components.ShareSheet(show.shareTarget()) { sharing = false }
     if (menu && page != null) EpisodeAlertSheet(id, page.title, page.thumbnail, { (page.episodes + more).map { ListedEpisode(it.song.id, it.song.title) } }) { menu = false }
+}
+
+/**
+ * The top of a show's page, YouTube's and a feed's alike: cover, title and maker, "Latest episode" with [actions]
+ * beside it, then [about].
+ */
+@Composable
+private fun ShowHeader(
+    art: String?, title: String, author: String?, authorColor: Color, onLatest: (() -> Unit)?,
+    onAuthor: (() -> Unit)? = null, actions: @Composable () -> Unit = {}, about: @Composable () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Artwork(art, Modifier.size(132.dp), LocalUi.current.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                author?.let {
+                    Text(
+                        it, style = MaterialTheme.typography.bodyMedium, color = authorColor, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 4.dp).then(if (onAuthor != null) Modifier.clickable(onClick = onAuthor) else Modifier),
+                    )
+                }
+                Text(tr(R.string.podcast), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.onSurface)
+                    .clickable(enabled = onLatest != null) { onLatest?.invoke() }
+                    .padding(horizontal = 18.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Both on the button's own color: onPrimary follows the accent and can vanish on it.
+                Icon(PrismIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
+                Spacer(Modifier.width(6.dp))
+                Text(tr(R.string.latest_episode), color = MaterialTheme.colorScheme.surface, style = MaterialTheme.typography.labelLarge)
+            }
+            actions()
+        }
+        about()
+    }
 }
 
 /** The shows added by their feeds, and the way to add one. */
@@ -523,30 +558,11 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
             Episode(e.song(show), date = e.publishedAt?.let { dates.format(java.util.Date(it)) }, description = e.description)
         }
         item(key = "header") {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(show.image, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(show.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        show.author?.let { a ->
-                            Text(a, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
-                        }
-                        Text(tr(R.string.podcast), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
-                    }
-                }
-                Spacer(Modifier.height(14.dp))
-                val latest = episodes.firstOrNull { it.song.id !in played } ?: episodes.firstOrNull()
-                Row(
-                    Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.onSurface)
-                        .clickable(enabled = latest != null) { latest?.let { playEpisode(c, it.song, show.title) } }
-                        .padding(horizontal = 18.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(PrismIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
-                    Spacer(Modifier.width(6.dp))
-                    Text(tr(R.string.latest_episode), color = MaterialTheme.colorScheme.surface, style = MaterialTheme.typography.labelLarge)
-                }
+            val latest = episodes.firstOrNull { it.song.id !in played } ?: episodes.firstOrNull()
+            ShowHeader(
+                show.image, show.title, show.author, MaterialTheme.colorScheme.onSurfaceVariant,
+                onLatest = latest?.let { e -> { playEpisode(c, e.song, show.title) } },
+            ) {
                 show.description?.let { d ->
                     Text(
                         d, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,

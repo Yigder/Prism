@@ -143,9 +143,12 @@ private const val MAX_SECONDS = 7 * 24 * 3600
 /** A guest's name as it introduced itself, made safe to show; empty when it said none. */
 internal fun guestName(said: String): String = said.filterNot { it.isISOControl() }.trim().take(32).trim()
 
-/** A host's state as another device sent it, made safe to use and show. */
+/**
+ * A host's state as another device sent it, made safe to use and show. The first song is the one playing: when that one
+ * can't play here (a file, a feed's episode), none are kept, or the next one would be taken for it.
+ */
 fun Msg.State.cleaned(): Msg.State {
-    val safe = songs.take(25).mapNotNull { it.fromPeer() }
+    val safe = if (songs.firstOrNull()?.fromPeer() == null) emptyList() else songs.take(25).mapNotNull { it.fromPeer() }
     val ids = safe.mapTo(HashSet()) { it.id }
     return copy(
         songs = safe, guests = guests.take(50).map { it.take(32) }, title = title.take(200),

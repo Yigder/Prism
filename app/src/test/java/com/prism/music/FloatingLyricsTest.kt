@@ -207,6 +207,19 @@ class FloatingLyricsTest {
         assertTrue(up())
     }
 
+    /** Another lyrics version picked in Prism, or a look-up that failed offline: asked again on the way out of Prism. */
+    @Test fun backFromPrismTheLyricsAreLookedUpAgain() {
+        lyricsFor = { null }
+        start()
+        assertFalse(up())
+        lyricsFor = { timed }
+        front.value = true
+        idle()
+        front.value = false
+        idle()
+        assertTrue(up())
+    }
+
     @Test fun hiddenWhileTheScreenIsOff() {
         start()
         app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))

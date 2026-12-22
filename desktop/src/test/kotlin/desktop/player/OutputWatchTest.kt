@@ -21,7 +21,12 @@ class OutputWatchTest {
         @Volatile private var written = 0L
         private val lock = Object()
         override val deviceName = "hanging"
-        override fun open() { isOpen = true; opens++ }
+        /** How many more times opening fails (no device). */
+        @Volatile var failOpens = 0
+        override fun open() {
+            if (failOpens > 0) { failOpens--; throw IllegalStateException("no device") }
+            isOpen = true; opens++
+        }
         override fun write(data: FloatArray, frames: Int) {
             synchronized(lock) { while (hang && isOpen) lock.wait(20) }
             if (!isOpen) throw IllegalStateException("closed")
@@ -115,5 +120,14 @@ class OutputWatchTest {
         await { out.opens == 2 }
         val after = engine.framesRendered
         await { engine.framesRendered > after + 4800 }
+    }
+
+    /** No device when Play is pressed: Play doesn't fail, and the music starts once a device is there. */
+    @Test fun withNoDeviceAtPlayItStartsOnceThereIsOne() {
+        out.failOpens = 2
+        playSomething()
+        assertTrue(engine.isPlaying)
+        assertEquals("every refusal was tried again", 0, out.failOpens)
+        assertTrue(out.isOpen)
     }
 }

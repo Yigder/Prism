@@ -246,7 +246,6 @@
     <string name="d_related">相關內容</string>
     <string name="d_loading">載入中…</string>
     <string name="d_loading_named">正在載入 %1$s…</string>
-    <string name="d_replay_subtitle">所有裝置的聆聽統計</string>
     <string name="d_home_shortcuts_hint">空格 播放/暫停 · Ctrl → 下一首 · Ctrl L 歌詞</string>
     <string name="d_home_loading">正在載入首頁…</string>
     <string name="d_home_error">無法載入首頁</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify：在 spotify.com 上，帳戶 → 隱私 → 下載你的資料。帳戶資料幾天內送達（一年的播放記錄）；擴充串流記錄最多 30 天送達（加入以來的每次播放）。選擇收到的 zip，或其中的檔案。\n\nYouTube Music：在 takeout.google.com 上，選擇 YouTube 和 YouTube Music，只選記錄，格式為 JSON。選擇 zip 或 watch-history.json。\n\n不會向任何地方傳送任何內容。為了找到每首歌，Prism 會像它的搜尋一樣去搜尋。</string>
     <string name="d_imp_spotify_detail">它的資料下載：你的播放記錄</string>
     <string name="d_imp_brought">已帶來 %2$s 首歌的 %1$s 次播放。Prism 正在比對它們。</string>
-    <string name="d_imp_library_on_phone">它的喜歡的歌曲、播放清單、專輯和演出者暫時還不能在電腦上帶來。請在手機上帶來這個下載來取得它們。</string>
     <string name="d_imp_remove_text">它的播放記錄會從 Replay、Rewind 和你的混音中移除。</string>
     <string name="d_imp_matching_now">正在比對：%1$s / %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">天</string>
     <string name="d_tag_delete_confirm">要從所有歌曲移除標籤「%1$s」嗎？</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">暫時還不能開啟本機音樂檔案。</string>
     <string name="d_link_opening">正在開啟連結…</string>
-    <string name="d_link_invalid">無法開啟該連結。</string>
     <string name="d_blend_subtitle">由兩個人的口味合成的播放清單。讓朋友在手機上掃描你的 QR 碼，或在這裡貼上對方的代碼。</string>
     <string name="d_blend_copy_code">複製我的代碼</string>
     <string name="d_blend_paste_hint">貼上 PRISMBLEND1: 代碼</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">用手機相機掃描這裡的 QR 圖碼：Prism 會帶來你的播放清單、Look 和 Replay，在同一個 Wi-Fi 上它們會保持同步。位置：%1$s。</string>
     <string name="d_sync_too_long">時間太久了。請確認手機連在同一個 Wi-Fi 上，而且 Prism 已開啟。</string>
     <string name="d_sync_not_pairing">%1$s 目前沒有在進行同步配對。請在它上面開啟「%2$s」，然後再試一次。</string>
-    <string name="d_sync_sign_in_first">%1$s 尚未登入。請改為掃描它的 QR 圖碼：這樣會登入並配對。</string>
     <string name="d_sync_scan_signed_out_2">這裡已登出：用手機相機掃描 QR 圖碼。這會將這台電腦配對用於同步，如果你的手機已登入，也會讓這台電腦登入。</string>
     <string name="d_sync_waiting">正在等待手機。如果沒有很快同步，請再次掃描 QR 圖碼。</string>
     <string name="d_sync_mark_failed">已在 %1$s 上登入，但無法儲存同步配對。請再次掃描它的 QR 圖碼。</string>

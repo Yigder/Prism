@@ -198,7 +198,7 @@ class DesktopSmartDownloads(
         val canAdd = force || t - prefs.getLong(LAST_ADDED, 0) > 10 * 3_600_000L
         val plan = SmartPlan.plan(ranked, sizeOf, budget, downloads::stateOf, downloads.smartIds(), emptySet(), canAdd)
         downloads.removeQuietly(plan.toRemove)
-        plan.toAdd.forEach { downloads.download(it, smart = true) }
+        downloads.downloadMany(plan.toAdd, smart = true)
         val edit = prefs.edit().putLong(LAST_RUN, t)
         if (plan.toAdd.isNotEmpty()) edit.putLong(LAST_ADDED, t)
         edit.apply()

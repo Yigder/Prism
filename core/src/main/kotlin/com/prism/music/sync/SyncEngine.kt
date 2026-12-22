@@ -51,6 +51,9 @@ interface ListKind : DataKind {
      */
     fun lists(): Map<String, List<Member>>?
 
+    /** Lists left out of the last [lists] on purpose, not gone: what other devices sent for them waits. */
+    val heldBack: Set<String> get() = emptySet()
+
     /** Lists changed by other devices, each whole and in order: make the app's copy exactly this. */
     fun applyIncoming(changed: Map<String, List<Member>>)
 }
@@ -219,8 +222,6 @@ class SyncEngine(val store: SyncStore, kinds: List<DataKind>) {
      * arrived keeps the app's value (written as this device's newer change). Returns true when nothing is left
      * waiting for a registered kind.
      */
-    fun deliverPending(): Boolean = store.oneAtATime { deliverNow() }
-
     private fun deliverNow(): Boolean {
         val keys = store.pending()
         if (keys.isEmpty()) { failures.clear(); return true }
@@ -274,6 +275,12 @@ class SyncEngine(val store: SyncStore, kinds: List<DataKind>) {
                 val listKeys = keysOf[listId].orEmpty()
                 // A list whose owner is deleted (or not here yet) has nowhere to go: it comes whole when the owner does.
                 if (parent != null && store.value(parent, listId) == null) { done += listKeys; continue }
+                // Held back (half its songs gone at once here): giving it whole would undo that unasked. A list whose
+                // owner comes new or back with it starts empty here, and is given.
+                if (listId in k.heldBack) {
+                    val owner = parent?.let { ItemKey(it, listId) }
+                    if (owner == null || owner !in keys || store.pendingBase(owner)?.value != null) continue
+                }
                 var incoming = OrderedLists.members(store, k.name, listId)
                 val app = apps?.get(listId)
                 val listKey = ItemKey(k.name, listId)
@@ -338,7 +345,8 @@ class SyncEngine(val store: SyncStore, kinds: List<DataKind>) {
 
     /** The list as it was before its pending changes came in. */
     private fun baseMembers(kind: String, listId: String): List<Member> {
-        fun before(c: Change): Change? = if (c.key in store.pending()) store.pendingBase(c.key) else c
+        val waiting = store.pending()
+        fun before(c: Change): Change? = if (c.key in waiting) store.pendingBase(c.key) else c
         val entries = store.scan(kind, "$listId/").mapNotNull(::before)
         val values = store.scan(OrderedLists.valueKind(kind), "$listId/").mapNotNull(::before)
         val order = store.get(OrderedLists.orderKind(kind), listId)?.let(::before)

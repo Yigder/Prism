@@ -248,7 +248,6 @@
     <string name="d_related">Relacionados</string>
     <string name="d_loading">A carregar…</string>
     <string name="d_loading_named">A carregar %1$s…</string>
-    <string name="d_replay_subtitle">Estatísticas de audição em todos os teus dispositivos</string>
     <string name="d_home_shortcuts_hint">Espaço reproduzir/pausar · Ctrl → seguinte · Ctrl L letra</string>
     <string name="d_home_loading">A carregar o Início…</string>
     <string name="d_home_error">Não foi possível carregar o Início</string>
@@ -327,7 +326,6 @@
     <string name="d_imp_bring_from_info">Spotify: em spotify.com, Conta → Privacidade → Transferir os teus dados. Os dados da conta chegam em alguns dias (um ano de reproduções); o histórico de streaming alargado chega em até 30 dias (todas as reproduções desde que entraste). Escolhe o zip que chegou, ou os ficheiros lá dentro.\n\nYouTube Music: em takeout.google.com, escolhe YouTube e YouTube Music, só o histórico, em JSON. Escolhe o zip ou o watch-history.json.\n\nNão é enviado nada para lado nenhum. Para encontrar cada música, o Prism procura-a como a pesquisa dele faz.</string>
     <string name="d_imp_spotify_detail">A transferência de dados dele: as tuas reproduções</string>
     <string name="d_imp_brought">%1$s reproduções de %2$s músicas trazidas. O Prism está a associá-las agora.</string>
-    <string name="d_imp_library_on_phone">As músicas de que gostas, playlists, álbuns e artistas dele ainda não são trazidos no computador. Traz esta transferência no telemóvel para isso.</string>
     <string name="d_imp_remove_text">As reproduções dele saem do Replay, do Rewind e dos teus mixes.</string>
     <string name="d_imp_matching_now">A associar agora: %1$s de %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -380,9 +378,7 @@
     <string name="d_smart_days">Dias</string>
     <string name="d_tag_delete_confirm">Remover a etiqueta \"%1$s\" de todas as músicas?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Ainda não é possível abrir ficheiros de música locais.</string>
     <string name="d_link_opening">A abrir a ligação…</string>
-    <string name="d_link_invalid">Não foi possível abrir essa ligação.</string>
     <string name="d_blend_subtitle">Uma playlist de dois gostos. Pede a um amigo que leia o teu código QR no telemóvel dele, ou cola aqui o código dele.</string>
     <string name="d_blend_copy_code">Copiar o meu código</string>
     <string name="d_blend_paste_hint">Cola um código PRISMBLEND1:</string>
@@ -470,7 +466,6 @@
     <string name="d_whats_new_sync_2">Lê aqui o código QR com a câmara do telemóvel: o Prism traz as tuas playlists, Looks e Replay, e na mesma rede Wi-Fi ficam sincronizados. Está em %1$s.</string>
     <string name="d_sync_too_long">Demorou demasiado. Confirma que o telemóvel está na mesma rede Wi-Fi com o Prism aberto.</string>
     <string name="d_sync_not_pairing">%1$s não está a emparelhar para sincronizar agora. Abra %2$s nele e tente novamente.</string>
-    <string name="d_sync_sign_in_first">%1$s não tem sessão iniciada. Leia antes o código QR dele: isso inicia a sessão e emparelha-o.</string>
     <string name="d_sync_scan_signed_out_2">Sessão terminada aqui: leia o código QR com a câmara do telemóvel. Isso emparelha este computador para sincronizar e inicia sessão nele se o telemóvel tiver sessão iniciada.</string>
     <string name="d_sync_waiting">À espera do telemóvel. Se não sincronizar em breve, leia o código QR novamente.</string>
     <string name="d_sync_mark_failed">Sessão iniciada em %1$s, mas não foi possível guardar o emparelhamento para sincronizar. Leia o código QR dele novamente.</string>

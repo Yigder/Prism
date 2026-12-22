@@ -89,6 +89,9 @@ class MixBlendTest {
         /** What the service does as the player is let go (its analytics' onPlayerReleased). */
         var onRelease: () -> Unit = {}
         var repeat = Player.REPEAT_MODE_OFF
+        /** Another app has the sound for a moment: silent, with playWhenReady still true (Media3's transient focus loss). */
+        var suppression = Player.PLAYBACK_SUPPRESSION_REASON_NONE
+            set(v) { hold(); field = v }
         /** When non-null, reported position freezes at this value even while playing (simulates an AudioTrack timestamp stall). */
         var stalledPosition: Long? = null
         /** Every volume set: when, and to what. */
@@ -99,7 +102,7 @@ class MixBlendTest {
         val seeks = ArrayList<Seek>()
 
         fun duration(): Long = items.getOrNull(index)?.mediaMetadata?.durationMs ?: C.TIME_UNSET
-        private fun running() = playWhenReady && state == Player.STATE_READY && !released
+        private fun running() = playWhenReady && suppression == Player.PLAYBACK_SUPPRESSION_REASON_NONE && state == Player.STATE_READY && !released
         fun position(): Long {
             stalledPosition?.let { return it }
             val p = if (running()) base + ((now() - since) * speed).toLong() else base
@@ -139,6 +142,7 @@ class MixBlendTest {
                 "isPlaying" -> isPlaying()
                 "getPlayWhenReady" -> playWhenReady
                 "setPlayWhenReady" -> { playWhenReady = args!![0] as Boolean; null }
+                "getPlaybackSuppressionReason" -> suppression
                 "getPlaybackState" -> playbackState()
                 "getCurrentMediaItem" -> items.getOrNull(index)
                 "getCurrentMediaItemIndex" -> index
@@ -398,6 +402,58 @@ class MixBlendTest {
         run(100)
         assertTrue(main.volume >= v - 0.05f)
         runUntil("the blend is done") { tails.single().released && !engine.blending }
+        assertAllBack()
+    }
+
+    /**
+     * 1.9.1 audit: held mid-blend, by a pause or by another app taking the sound for a moment (a voice message: the player
+     * still means to play). The ending song played on alone over the message, came back up to full, the cover shown went
+     * back to it, and the players were asked where they are 33 times a second for as long as it lasted.
+     */
+    private fun heldMidBlend(hold: () -> Unit, goOn: () -> Unit) {
+        toLeadIn(); toBlend()
+        val tail = tails.single()
+        val volumes = main.volume to tail.volume
+        val shown = state.blend.value
+        hold()
+        run(100)
+        assertFalse("the ending song plays on", tail.isPlaying())
+        main.looks = 0; tail.looks = 0
+        run(10_000)
+        assertFalse(tail.isPlaying())
+        assertEquals("volumes", volumes, main.volume to tail.volume)
+        assertEquals("what the player shows", shown, state.blend.value)
+        assertTrue("looked at ${main.looks} times in 10 s", main.looks <= 60)
+        goOn()
+        engine.wake()
+        run(100)
+        assertTrue("the ending song goes on too", tail.isPlaying())
+        assertEquals("it goes on from where it was", volumes.first, main.volume, 0.08f)
+        assertEquals("it goes on from where it was", volumes.second, tail.volume, 0.08f)
+        runUntil("the blend is done") { tail.released && !engine.blending }
+        assertAllBack()
+    }
+
+    @Test
+    fun pausedMidBlendBothWaitAsTheyAre() =
+        heldMidBlend({ main.playWhenReady = false }, { main.playWhenReady = true })
+
+    @Test
+    fun anotherAppTakingTheSoundMidBlendBothWaitAsTheyAre() =
+        heldMidBlend({ main.suppression = Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS }, { main.suppression = Player.PLAYBACK_SUPPRESSION_REASON_NONE })
+
+    @Test
+    fun anotherAppTakingTheSoundInTheLeadInTheSecondPlayerWaitsToo() {
+        toLeadIn()
+        main.suppression = Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS
+        run(300)
+        assertFalse("the second player plays on", tails.single().isPlaying())
+        run(5_000)
+        assertFalse(tails.single().isPlaying())
+        main.suppression = Player.PLAYBACK_SUPPRESSION_REASON_NONE
+        engine.wake()
+        runUntil("the hand-over") { handOver != null }
+        runUntil("the blend is done") { tails.all { it.released } && !engine.blending }
         assertAllBack()
     }
 

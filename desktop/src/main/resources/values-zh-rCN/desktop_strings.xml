@@ -246,7 +246,6 @@
     <string name="d_related">相关内容</string>
     <string name="d_loading">正在加载…</string>
     <string name="d_loading_named">正在加载 %1$s…</string>
-    <string name="d_replay_subtitle">所有设备的收听统计</string>
     <string name="d_home_shortcuts_hint">空格 播放/暂停 · Ctrl → 下一首 · Ctrl L 歌词</string>
     <string name="d_home_loading">正在加载首页…</string>
     <string name="d_home_error">无法加载首页</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify：在 spotify.com 上，账户 → 隐私 → 下载你的数据。账户数据几天内送达（一年的播放记录）；扩展流媒体历史最多 30 天送达（加入以来的每次播放）。选择收到的 zip，或其中的文件。\n\nYouTube Music：在 takeout.google.com 上，选择 YouTube 和 YouTube Music，只选历史记录，格式为 JSON。选择 zip 或 watch-history.json。\n\n不会向任何地方发送任何内容。为了找到每首歌，Prism 会像它的搜索一样去搜索。</string>
     <string name="d_imp_spotify_detail">它的数据下载：你的播放记录</string>
     <string name="d_imp_brought">已带来 %2$s 首歌的 %1$s 次播放。Prism 正在匹配它们。</string>
-    <string name="d_imp_library_on_phone">它的喜欢的歌曲、播放列表、专辑和艺人暂时还不能在电脑上带来。请在手机上带来这个下载来获取它们。</string>
     <string name="d_imp_remove_text">它的播放记录会从 Replay、Rewind 和你的混音中移除。</string>
     <string name="d_imp_matching_now">正在匹配：%1$s / %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">天</string>
     <string name="d_tag_delete_confirm">要从所有歌曲中移除标签“%1$s”吗？</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">暂时还不能打开本地音乐文件。</string>
     <string name="d_link_opening">正在打开链接…</string>
-    <string name="d_link_invalid">无法打开该链接。</string>
     <string name="d_blend_subtitle">由两个人的口味合成的播放列表。让朋友在手机上扫描你的二维码，或在这里粘贴对方的代码。</string>
     <string name="d_blend_copy_code">复制我的代码</string>
     <string name="d_blend_paste_hint">粘贴 PRISMBLEND1: 代码</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">用手机相机扫描这里的二维码：Prism 会带来你的播放列表、Look 和 Replay，在同一 Wi-Fi 上它们会保持同步。位置：%1$s。</string>
     <string name="d_sync_too_long">时间太长了。请确认手机连在同一 Wi-Fi 上并且 Prism 已打开。</string>
     <string name="d_sync_not_pairing">%1$s 现在没有在进行同步配对。请在它上面打开“%2$s”，然后重试。</string>
-    <string name="d_sync_sign_in_first">%1$s 未登录。请改为扫描它的二维码：这样会登录并配对。</string>
     <string name="d_sync_scan_signed_out_2">此处已退出登录：用手机相机扫描二维码。这会将这台电脑配对用于同步，如果你的手机已登录，也会让这台电脑登录。</string>
     <string name="d_sync_waiting">正在等待手机。如果没有很快同步，请再次扫描二维码。</string>
     <string name="d_sync_mark_failed">已在 %1$s 上登录，但无法保存同步配对。请再次扫描它的二维码。</string>

@@ -6,6 +6,7 @@ import com.prism.music.AppContainer
 import com.prism.music.R
 import com.prism.music.data.ExplicitFilter
 import com.prism.music.data.model.AlbumItem
+import com.prism.music.data.model.albumsFirst
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
 import com.prism.music.tr
@@ -193,7 +194,7 @@ class Discover(private val c: AppContainer) {
             val top = shelves.firstOrNull { s -> s.items.any { it is SongItem && !it.song.isVideo } }?.items.orEmpty().filterIsInstance<SongItem>().map { it.song }
             val all = shelves.flatMap { it.items }.filterIsInstance<AlbumItem>()
             // Albums, where it can tell: a single is mostly its hit.
-            val albums = all.filter { it.subtitle.contains("Album") }.ifEmpty { all }
+            val albums = all.albumsFirst()
             Discovery.Catalog(top, albums)
         }
 

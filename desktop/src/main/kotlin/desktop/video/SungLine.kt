@@ -32,7 +32,7 @@ import kotlinx.coroutines.delay
 
 /**
  * The line being sung, over a moving picture (B29 Canvas's "Lyrics" over a full-window canvas; B28 lyrics over a music
- * video): one line, white with a soft shadow, at the bottom. Synced lyrics only; nothing between lines.
+ * video; [positionNow] with the lyric timing in it, as every caller counts it): one line, white with a soft shadow, at the bottom. Synced lyrics only; nothing between lines.
  */
 @Composable
 fun SungLine(lyrics: Lyrics?, positionNow: () -> Long, modifier: Modifier = Modifier, reduceMotion: Boolean = false) {

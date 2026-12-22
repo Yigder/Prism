@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Explore" tab at the root of Android Auto (#900): white lines on nothing, as the car colors a tab icon by its see-through parts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM12 4c-2.2 2.2-3.3 5-3.3 8s1.1 5.8 3.3 8c2.2-2.2 3.3-5 3.3-8S14.2 6.2 12 4zM4 12h16" />
+</vector>

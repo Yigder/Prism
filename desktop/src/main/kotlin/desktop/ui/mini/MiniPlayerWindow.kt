@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
@@ -48,7 +49,11 @@ import desktop.ui.shared.SharedDrawing
 import desktop.ui.components.CoverArt
 import desktop.ui.theme.PrismDesktopTheme
 import desktop.ui.theme.PrismIcons
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.withContext
 import java.io.File
 
 const val MINI_PLAYER_WIDTH_DP = 340
@@ -89,11 +94,18 @@ fun MiniPlayerWindow(
     LaunchedEffect(windowState, positionFile) {
         snapshotFlow { windowState.position }
             .distinctUntilChanged()
-            .collect { pos ->
+            // A drag moves it many times a second: write once it rests, off the UI thread.
+            .collectLatest { pos ->
                 if (pos is WindowPosition.Absolute) {
-                    MiniPlayerPosition.save(positionFile, pos.x.value.toInt(), pos.y.value.toInt())
+                    delay(300)
+                    withContext(Dispatchers.IO) { MiniPlayerPosition.save(positionFile, pos.x.value.toInt(), pos.y.value.toInt()) }
                 }
             }
+    }
+    DisposableEffect(windowState, positionFile) {
+        onDispose {
+            (windowState.position as? WindowPosition.Absolute)?.let { MiniPlayerPosition.save(positionFile, it.x.value.toInt(), it.y.value.toInt()) }
+        }
     }
 
     Window(
@@ -260,7 +272,7 @@ internal fun MiniLyricLine(state: PlayerState, song: Song, loader: LyricsLoader,
         val type = MaterialTheme.typography
         MaterialTheme(typography = type.copy(titleMedium = type.bodyMedium.copy(fontWeight = FontWeight.Medium))) {
             Box(Modifier.testTag("mini_lyric_line")) {
-                CurrentLyricStrip(lyricsState, state.playing, overScrubber = false, onClick = onOpenPlayer)
+                CurrentLyricStrip(lyricsState, state.playing, onClick = onOpenPlayer)
             }
         }
     }

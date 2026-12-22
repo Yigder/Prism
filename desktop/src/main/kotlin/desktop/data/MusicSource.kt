@@ -20,12 +20,19 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+/** What [LibraryData] is read in, each by a request of its own. */
+enum class LibraryPart { PLAYLISTS, ALBUMS, ARTISTS, LIKES }
+
 @Immutable
 data class LibraryData(
     val playlists: List<PlaylistItem> = emptyList(),
     val albums: List<AlbumItem> = emptyList(),
     val artists: List<ArtistItem> = emptyList(),
     val likedSongs: List<Song> = emptyList(),
+    /** False when one of the lists couldn't be read and nothing was known of it: never kept as the account's library. */
+    val whole: Boolean = true,
+    /** The parts that couldn't be read just now: empty here, which doesn't mean the account has none. */
+    val failed: Set<LibraryPart> = emptySet(),
 ) {
     val isEmpty: Boolean
         get() = playlists.isEmpty() && albums.isEmpty() && artists.isEmpty() && likedSongs.isEmpty()
@@ -232,7 +239,24 @@ class YouTubeMusicSource(
         const val CONTINUATION_RETRY_DELAY_MS = 400L
     }
 
+    /** The lists of [account] as last read, for the one that fails next time: a failed list looked like an empty one. */
+    private class LastRead(val account: String?) {
+        @Volatile var playlists: List<PlaylistItem>? = null
+        @Volatile var albums: List<AlbumItem>? = null
+        @Volatile var artists: List<ArtistItem>? = null
+        @Volatile var liked: List<Song>? = null
+    }
+
+    @Volatile private var lastRead = LastRead(null)
+
+    /** This list, or when it failed the [last] one, or the part of it that did come. */
+    private inline fun <reified T : Any> Result<List<T>>.orLast(last: List<T>?): List<T> =
+        getOrElse { e -> last ?: (e as? YouTubeMusic.LibraryCutShort)?.read.orEmpty().filterIsInstance<T>() }
+
     override suspend fun library(): LibraryData = coroutineScope {
+        // An account without an id can't be told from the next one: nothing of it is remembered.
+        val account = ytm.accountDataSyncId?.takeIf { it.isNotBlank() }
+        val last = lastRead.takeIf { account != null && it.account == account } ?: LastRead(account).also { lastRead = it }
         val playlistsJob = async {
             runCatching { ytm.libraryPlaylists().filterIsInstance<PlaylistItem>() }
         }
@@ -260,11 +284,22 @@ class YouTubeMusicSource(
                 ?: IllegalStateException("Could not load library")
         }
 
+        playlistsRes.onSuccess { last.playlists = it }
+        albumsRes.onSuccess { last.albums = it }
+        artistsRes.onSuccess { last.artists = it }
+        likedRes.onSuccess { last.liked = it }
         LibraryData(
-            playlists = playlistsRes.getOrDefault(emptyList()),
-            albums = albumsRes.getOrDefault(emptyList()),
-            artists = artistsRes.getOrDefault(emptyList()),
-            likedSongs = likedRes.getOrDefault(emptyList()),
+            playlists = playlistsRes.orLast(last.playlists),
+            albums = albumsRes.orLast(last.albums),
+            artists = artistsRes.orLast(last.artists),
+            likedSongs = likedRes.orLast(last.liked),
+            whole = last.playlists != null && last.albums != null && last.artists != null,
+            failed = setOfNotNull(
+                LibraryPart.PLAYLISTS.takeIf { playlistsRes.isFailure && last.playlists == null },
+                LibraryPart.ALBUMS.takeIf { albumsRes.isFailure && last.albums == null },
+                LibraryPart.ARTISTS.takeIf { artistsRes.isFailure && last.artists == null },
+                LibraryPart.LIKES.takeIf { likedRes.isFailure && last.liked == null },
+            ),
         )
     }
 }

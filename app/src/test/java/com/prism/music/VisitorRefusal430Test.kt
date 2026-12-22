@@ -322,5 +322,47 @@ class VisitorRefusal430Test {
         assertEquals("NewPipe has its turn before the account", listOf("VISIONOS", "VISIONOS v4", "NewPipe"), links.map(::way))
     }
 
+    // ------------------------------------------------------------------ links that ran out, or were dropped
+
+    /** A song paused past its link's life: YouTube refuses the old link for its age, which says nothing of the visitor. */
+    @Test fun aLinkThatRanOutCostsNothing() {
+        val yt = fake().also { it.expiresIn = 600 }
+        val old = yt.streams.resolve("songA").audioUrl
+        yt.expiresIn = 21600
+        refuse(yt, "songA", old)
+        yt.streams.invalidate("songA", refused = true) // the player's report of the same refusal
+        val new = yt.streams.resolve("songA").audioUrl
+        assertNotEquals("a fresh link", old, new)
+        assertEquals("the same way, as the same visitor", "VISIONOS" to "v1", way(new) to visitor(new))
+        assertEquals("the next song too", "v1", visitor(yt.streams.resolve("songB").audioUrl))
+        assertEquals(0, yt.newPipeAsks.get())
+    }
+
+    /** The same for a link asked for on the last network: YouTube ties links to the address that asked. */
+    @Test fun theLastNetworksLinkCostsNothing() {
+        val yt = fake()
+        val old = yt.streams.resolve("songA").audioUrl
+        yt.streams.networkNow = { "net-2" }
+        yt.streams.anotherNetwork()
+        refuse(yt, "songA", old)
+        val new = yt.streams.resolve("songA").audioUrl
+        assertNotEquals("a fresh link", old, new)
+        assertEquals("VISIONOS" to "v1", way(new) to visitor(new))
+    }
+
+    @Test fun onlyTheLatestSongsLinksAreKept() {
+        val yt = fake()
+        val first = (1..170).map { yt.streams.resolve("song$it").audioUrl }
+        assertEquals("a late one is still there", first.last(), yt.streams.resolve("song170").audioUrl)
+        yt.streams.resolve("song1")
+        fun asks(id: String) = yt.asked.count { it.endsWith(" $id") }
+        assertEquals("the oldest was let go", 2, asks("song1"))
+        assertEquals(1, asks("song170"))
+        // One let go and still playing, refused now: the quick way again, none of the later ones.
+        refuse(yt, "song2", first[1])
+        assertEquals("VISIONOS", way(yt.streams.resolve("song2").audioUrl))
+        assertEquals(0, yt.newPipeAsks.get())
+    }
+
     private companion object { const val ACCOUNT_ONLY = "acc0unt0nly" }
 }

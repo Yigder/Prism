@@ -120,4 +120,35 @@ class PlaylistGenresKeptTest {
         org.junit.Assert.assertEquals(setOf(known.id), c.meta.settled(all))
         org.junit.Assert.assertEquals(setOf(known.id), c.meta.extrasSettled(all))
     }
+
+    /** 1.9.1: the first, still empty frame of a page turned "Group by genre" off for good. */
+    @Test fun anEmptyFirstFrameKeepsGroupByGenre() {
+        c.library.setSort("playlist:PRempty:genre", "on")
+        val live = LiveCollection(CollectionPage("PRempty", CollectionKind.PLAYLIST, "Empty", "", thumbnail = null, songs = emptyList(), owned = true, playlistId = "PRempty"), c.scope, null)
+        compose.setContent {
+            val nav = Navigator(rememberNavController(), openPlayer = {})
+            CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                PrismTheme(AppSettings(), artworkColor = null) { CollectionContent(CollectionType.PRISM, live, null, bottomPadding = 0.dp) {} }
+            }
+        }
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals("on", c.library.sortOf("playlist:PRempty:genre"))
+        c.library.setSort("playlist:PRempty:genre", null)
+    }
+
+    /** 1.9.1: switching "Show genres" on showed no chips until the page was opened again. */
+    @Test fun switchingGenresOnShowsTheChipsAtOnce() {
+        stored(songs.associate { it.id to "Rock" })
+        val live = LiveCollection(CollectionPage("PRswitch", CollectionKind.PLAYLIST, "Switch", "", thumbnail = null, songs = songs, owned = true, playlistId = "PRswitch"), c.scope, null)
+        var settings by mutableStateOf(AppSettings().let { it.copy(behavior = it.behavior.copy(playlistGenres = false)) })
+        compose.setContent {
+            val nav = Navigator(rememberNavController(), openPlayer = {})
+            CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                PrismTheme(settings, artworkColor = null) { CollectionContent(CollectionType.PRISM, live, null, bottomPadding = 0.dp) {} }
+            }
+        }
+        compose.waitForIdle()
+        settings = AppSettings()
+        until("Rock · 5")
+    }
 }

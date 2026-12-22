@@ -385,10 +385,6 @@ fun libraryViewsToMerged(stored: Map<String, LibraryView>, fallback: LibraryView
     stored[LibraryViews.PLAYLISTS] ?: fallback, stored[LibraryViews.ALBUMS] ?: fallback, stored[LibraryViews.ARTISTS] ?: fallback,
 )
 
-/** What the three tabs are stored as once each was picked (the sheet writes one tab at a time, the same way). */
-fun libraryViewsToStored(views: LibraryViews): Map<String, LibraryView> =
-    mapOf(LibraryViews.PLAYLISTS to views.playlists, LibraryViews.ALBUMS to views.albums, LibraryViews.ARTISTS to views.artists)
-
 /** "List", or "Playlists: Grid · Albums: List · Artists: List" when the tabs differ. */
 fun libraryViewsText(v: LibraryViews): String =
     if (v.playlists == v.albums && v.albums == v.artists) v.playlists.label
@@ -422,12 +418,6 @@ fun artistShowLabel(s: ArtistShow): String = when (s) {
     ArtistShow.LIKED -> tr(R.string.artist_liked_title)
     ArtistShow.BIO -> tr(R.string.artist_bio_title)
 }
-
-/**
- * Full-width pictures: what [FullWidthPictures] is stored as (`playlist_hero_cover`, `album_hero_cover`), as
- * `SettingsRepository.setFullWidthPictures` writes it. Reading is [FullWidthPictures.of].
- */
-fun fullWidthToStored(v: FullWidthPictures): Pair<Boolean, Boolean> = (v != FullWidthPictures.OFF) to (v == FullWidthPictures.ALBUMS_AND_PLAYLISTS)
 
 // ---------------------------------------------------------------------------- The root's line, reset keys, old links, search
 

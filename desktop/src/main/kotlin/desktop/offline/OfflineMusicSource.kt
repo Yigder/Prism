@@ -13,6 +13,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
 import com.prism.music.tr
 import desktop.data.LibraryData
+import desktop.data.LibraryPart
 import desktop.data.MusicSource
 import desktop.ui.chrome.LIKED_PLAYLIST_ID
 import kotlinx.coroutines.CancellationException
@@ -88,8 +89,8 @@ class OfflineMusicSource(
         orKept({ inner.artist(id) }, { kept.saveArtist(it) }, { kept.artist(id) ?: artistFromHere(id) })
 
     override suspend fun library(): LibraryData = orKept(
-        { inner.library() },
-        { kept.saveLibrary(it.playlists, it.albums, it.artists) },
+        { withKeptParts(inner.library()) },
+        { if (it.whole) kept.saveLibrary(it.playlists, it.albums, it.artists) },
         {
             val ids = songsHere().map { it.id }.toSet()
             val l = kept.library()
@@ -101,6 +102,22 @@ class OfflineMusicSource(
             )
         },
     )
+
+    /** The parts of [l] that couldn't be read as they were last time, so they neither show nor are kept as empty. */
+    private fun withKeptParts(l: LibraryData): LibraryData {
+        if (l.failed.isEmpty()) return l
+        val had = kept.library()
+        return l.copy(
+            playlists = if (LibraryPart.PLAYLISTS in l.failed) fuller(had?.playlists, l.playlists) else l.playlists,
+            albums = if (LibraryPart.ALBUMS in l.failed) fuller(had?.albums, l.albums) else l.albums,
+            artists = if (LibraryPart.ARTISTS in l.failed) fuller(had?.artists, l.artists) else l.artists,
+            likedSongs = if (LibraryPart.LIKES in l.failed) liked() else l.likedSongs,
+        )
+    }
+
+    /** The kept list, or the [part] that did come when it holds more: a first read cut short isn't an empty library. */
+    private inline fun <reified T : Any> fuller(kept: List<Any>?, part: List<T>): List<T> =
+        kept.orEmpty().filterIsInstance<T>().takeIf { it.size >= part.size } ?: part
 
     /** An album's page from its songs here (the phone's albumFromPhone); null when none are. */
     fun albumFromHere(id: String): CollectionPage? {

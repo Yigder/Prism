@@ -249,7 +249,6 @@
     <string name="d_related">Podobné</string>
     <string name="d_loading">Načítání…</string>
     <string name="d_loading_named">Načítání: %1$s…</string>
-    <string name="d_replay_subtitle">Statistiky poslechu ze všech tvých zařízení</string>
     <string name="d_home_shortcuts_hint">Mezerník přehrát/pauza · Ctrl → další · Ctrl L text</string>
     <string name="d_home_loading">Načítá se Domů…</string>
     <string name="d_home_error">Stránku Domů se nepodařilo načíst</string>
@@ -328,7 +327,6 @@
     <string name="d_imp_bring_from_info">Spotify: na spotify.com v Účet → Soukromí → Stáhnout data. Data účtu přijdou za pár dní (rok přehrání), rozšířená historie streamování až za 30 dní (každé přehrání od tvého registrování). Vyber přijatý zip nebo soubory v něm.\n\nYouTube Music: na takeout.google.com vyber YouTube a YouTube Music, jen historii, ve formátu JSON. Vyber zip nebo watch-history.json.\n\nNic se nikam neposílá. Aby Prism našel každý song, hledá ho stejně jako jeho vyhledávání.</string>
     <string name="d_imp_spotify_detail">Jeho stažená data: tvoje přehrání</string>
     <string name="d_imp_brought">Přineseno %1$s přehrání z %2$s songů. Prism je teď páruje.</string>
-    <string name="d_imp_library_on_phone">Jeho oblíbené songy, playlisty, alba a interpreti se na počítači zatím nepřinášejí. Pro ně přines toto stažení v telefonu.</string>
     <string name="d_imp_remove_text">Jeho přehrání zmizí z Replay, Rewindu i tvých mixů.</string>
     <string name="d_imp_matching_now">Páruje se: %1$s z %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -381,9 +379,7 @@
     <string name="d_smart_days">Dny</string>
     <string name="d_tag_delete_confirm">Odebrat štítek \"%1$s\" ze všech skladeb?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Místní hudební soubory zatím nejde otevřít.</string>
     <string name="d_link_opening">Otevírá se odkaz…</string>
-    <string name="d_link_invalid">Tento odkaz se nepodařilo otevřít.</string>
     <string name="d_blend_subtitle">Playlist pro dva různé vkusy. Nech kamaráda naskenovat tvůj QR kód v telefonu, nebo sem vlož jeho kód.</string>
     <string name="d_blend_copy_code">Kopírovat můj kód</string>
     <string name="d_blend_paste_hint">Vlož kód PRISMBLEND1:</string>
@@ -471,7 +467,6 @@
     <string name="d_whats_new_sync_2">Naskenujte zde QR kód fotoaparátem telefonu: Prism přenese vaše playlisty, Looky a Replay a na stejné Wi-Fi zůstanou synchronizované. Najdete to v %1$s.</string>
     <string name="d_sync_too_long">Trvalo to příliš dlouho. Zkontrolujte, že je telefon na stejné Wi-Fi a Prism je otevřený.</string>
     <string name="d_sync_not_pairing">%1$s teď nepáruje pro synchronizaci. Otevřete na něm %2$s a zkuste to znovu.</string>
-    <string name="d_sync_sign_in_first">%1$s není přihlášený. Naskenujte místo toho jeho QR kód: tím se přihlásí a spáruje.</string>
     <string name="d_sync_scan_signed_out_2">Zde odhlášeno: naskenujte QR kód fotoaparátem telefonu. Spáruje to tento počítač pro synchronizaci a přihlásí ho, pokud je váš telefon přihlášený.</string>
     <string name="d_sync_waiting">Čeká se na telefon. Pokud se brzy nesynchronizuje, naskenujte QR kód znovu.</string>
     <string name="d_sync_mark_failed">Přihlášeno na %1$s, ale párování pro synchronizaci se nepodařilo uložit. Naskenujte jeho QR kód znovu.</string>

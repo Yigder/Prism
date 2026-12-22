@@ -27,6 +27,7 @@ import com.prism.music.data.innertube.ChartsPage
 import com.prism.music.data.innertube.Explore
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
+import desktop.ui.components.loadResult
 import desktop.data.MusicSource
 import desktop.ui.components.FilterPill
 import desktop.ui.components.ScreenEmptyState
@@ -69,8 +70,9 @@ fun ExploreScreen(
     var uiState by remember(musicSource) { mutableStateOf<ExploreUiState>(ExploreUiState.Loading) }
 
     LaunchedEffect(musicSource, selectedCountry, retryTick) {
-        uiState = ExploreUiState.Loading
-        uiState = runCatching {
+        // Another country's charts replace these in place.
+        if (uiState !is ExploreUiState.Ready) uiState = ExploreUiState.Loading
+        uiState = loadResult {
             coroutineScope {
                 val exploreJob = async { runCatching { musicSource.explore() } }
                 val moodsJob = async { runCatching { musicSource.moodsAndGenres() } }
@@ -242,7 +244,7 @@ fun MoodScreen(
 
     LaunchedEffect(browseId, params, musicSource, retryTick) {
         uiState = MoodUiState.Loading
-        uiState = runCatching { musicSource.browseMood(browseId, params) }
+        uiState = loadResult { musicSource.browseMood(browseId, params) }
             .fold(
                 onSuccess = { MoodUiState.Ready(it.filter { s -> s.items.isNotEmpty() }) },
                 onFailure = { MoodUiState.Error(desktop.offline.offlineErrorMessage(it, com.prism.music.tr(com.prism.music.R.string.d_explore_category_error))) },

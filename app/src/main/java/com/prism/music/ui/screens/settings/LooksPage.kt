@@ -1,7 +1,6 @@
 package com.prism.music.ui.screens.settings
 
 import androidx.lifecycle.compose.currentStateAsState
-import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -78,6 +77,7 @@ import com.prism.music.ui.theme.isAppDark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.prism.music.AppLanguage
 
 private val page = SettingsPageId.LOOKS
 
@@ -123,7 +123,8 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     val sameLook by c.familyLooks.on.collectAsState()
     LaunchedEffect(Unit) { c.familyLooks.look() }
 
-    fun apply(look: Look) = scope.launch { c.looks.apply(look) }
+    // Not the page's scope: leaving the page must not stop a switch halfway.
+    fun apply(look: Look) = c.scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
         if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_prism_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
     }
@@ -315,13 +316,7 @@ private fun LookNow(now: Look?, edited: Look?, onSave: () -> Unit, onShare: (Loo
             }
         }
         // Icons are drawn as Prism starts: a Look with other icons shows them after a restart.
-        if (c.looks.iconsNeedRestart()) PrismTextButton({
-            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            if (launch != null) {
-                context.startActivity(Intent.makeRestartActivityTask(launch.component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                Runtime.getRuntime().exit(0)
-            }
-        }) { Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_prism_to_see_its_icons)) }
+        if (c.looks.iconsNeedRestart()) PrismTextButton({ AppLanguage.restart(context) }) { Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_prism_to_see_its_icons)) }
     }
 }
 

@@ -5,6 +5,7 @@ import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import android.os.SystemClock
 import android.util.Log
 import com.prism.music.data.stream.StreamResolver
 import kotlinx.coroutines.Dispatchers
@@ -360,7 +361,10 @@ class MixTempo(
     private val peakPrefs = context.getSharedPreferences("song_peak", Context.MODE_PRIVATE)
     /** Song id -> its key ([MusicKey.encode], or "none" when it has no clear one); DJ mode's harmonic ordering. */
     private val keyPrefs = context.getSharedPreferences("song_key", Context.MODE_PRIVATE)
-    private val failed = ConcurrentHashMap.newKeySet<String>()
+    /** Song id -> when its scan failed. Left alone for a while only: a dropped connection isn't the song's fault. */
+    private val failed = ConcurrentHashMap<String, Long>()
+    private fun failedLately(id: String) = failed[id]?.let { SystemClock.elapsedRealtime() - it < FAILED_FOR_MS } == true
+    private fun failedNow(id: String) { failed[id] = SystemClock.elapsedRealtime() }
     /** One song is decoded at a time: a whole song's decoding is the heaviest thing Prism does in the background. */
     private val lock = Mutex()
 
@@ -368,6 +372,7 @@ class MixTempo(
     fun forget(id: String) {
         for (p in listOf(prefs, loudPrefs, peakPrefs, keyPrefs, quickPrefs)) p.edit().remove(id).apply()
         traits?.forget(id)
+        failed.remove(id)
     }
 
     /** Every song measured so far, whole or by a quick scan (what [measuredCount] counts). */
@@ -446,7 +451,7 @@ class MixTempo(
         scheduled: Boolean = false,
     ): QuickResult {
         if (keyed(id)) return QuickResult.KEYED
-        if (id in failed) return QuickResult.FAILED
+        if (failedLately(id)) return QuickResult.FAILED
         // While music plays, one at a time (Reddit 1.7: "DJ mode is so laggy": three decodes beside playback were too
         // much for mid-range phones); while paused, a few at once.
         // A scheduled job does one at a time, with music off, and doesn't wait behind scans held while the listener's away.
@@ -479,7 +484,7 @@ class MixTempo(
                     QuickResult.KEYED
                 } catch (e: Exception) {
                     Log.w(TAG, "quick scan of $id failed: $e")
-                    failed += id
+                    failedNow(id)
                     QuickResult.FAILED
                 } finally {
                     android.os.Process.setThreadPriority(before)
@@ -548,7 +553,7 @@ class MixTempo(
     ): Tempo? {
         fun done() = scanned(id) && !(edges && old(id)) && !(key && !keyed(id)) && !(wave && waves?.has(id) == false) &&
             !(peak && noPeak(id))
-        if (done() || id in failed) return cached(id)
+        if (done() || failedLately(id)) return cached(id)
         // The player's own copy, waited for, or what's on the phone: nothing is fetched, so nothing else's download is
         // waited for either (the waveform bar and Crossfade's ending need the playing song's scan soon).
         if (upNext) return if (playersCopy(id)) decoded(id, ::done, fromPlayer = true) else cached(id)
@@ -564,7 +569,7 @@ class MixTempo(
                     if (found || done()) return@stopsIfLetGo t
                 }
                 fetching.withLock {
-                    if (done() || id in failed || fetch.stopped) return@withLock cached(id)
+                    if (done() || failedLately(id) || fetch.stopped) return@withLock cached(id)
                     val file = File(context.cacheDir, "mix_$id.fetched.part")
                     try {
                         val uri = fetched(fetch, file) ?: return@withLock cached(id) // stopped, or not all of it came
@@ -586,7 +591,7 @@ class MixTempo(
         try {
             runCatching { yieldToPlaying() }
             runCatching { audioFor(fetch, file) }.getOrElse {
-                if (isActive && !fetch.stopped) { failed += fetch.id; Log.w(TAG, "scan of ${fetch.id} failed: $it") }
+                if (isActive && !fetch.stopped) { failedNow(fetch.id); Log.w(TAG, "scan of ${fetch.id} failed: $it") }
                 null
             }
         } finally {
@@ -646,7 +651,7 @@ class MixTempo(
             }
             val s = r.getOrNull()
             when {
-                r.isFailure -> { failed += id; cached(id) }
+                r.isFailure -> { failedNow(id); cached(id) }
                 s == null -> cached(id) // not on the phone, and no network for it now
                 else -> {
                     prefs.edit().putString(id, s.tempo?.encode() ?: "none").apply()
@@ -983,6 +988,8 @@ class MixTempo(
         private const val EASE_AFTER_UNDERRUN_MS = 4_000L
         /** At most this long per step, so a scan still finishes on a phone that keeps running dry. */
         private const val MAX_EASE_MS = 4_000
+        /** How long a song whose scan failed isn't scanned again. */
+        private const val FAILED_FOR_MS = 10 * 60_000L
         /** Longer than this (a DJ set, an hour-long mix) isn't measured past this point. */
         private const val MAX_SECONDS = 15 * 60
         /**
@@ -997,53 +1004,17 @@ class MixTempo(
          * 100 ms, and averaged over the blocks above -70 LUFS and no more than 10 LU below their mean (so silence and
          * quiet passages don't drag it down). For one channel; null for silence or under half a second.
          */
-        fun integratedLoudness(pcm: FloatArray, rate: Int, count: Int = pcm.size): Float? {
-            val block = (0.4 * rate).toInt()
-            val hop = (0.1 * rate).toInt().coerceAtLeast(1)
-            if (rate <= 0 || count < block + hop) return null
-            // K-weighting: two biquads, worked out for this sample rate.
-            val shelf = biquadHighShelf(rate, 1681.974450955533, 3.999843853973347, 0.7071752369554196)
-            val pass = biquadHighPass(rate, 38.13547087602444, 0.5003270373238773)
-            // The running sum over the last block only (a whole song's of it was 21 MB, once per scan; #373's log).
-            val sums = DoubleArray(block + 1)
-            val powers = DoubleArray((count - block) / hop + 1)
-            var blocks = 0
-            var nextEnd = block
-            var sum = 0.0
-            var s1 = 0.0; var s2 = 0.0; var p1 = 0.0; var p2 = 0.0
-            for (i in 0 until count) {
-                // Direct form II transposed, one stage into the next.
-                val x = pcm[i].toDouble()
-                val y1 = shelf[0] * x + s1
-                s1 = shelf[1] * x - shelf[3] * y1 + s2
-                s2 = shelf[2] * x - shelf[4] * y1
-                val y2 = pass[0] * y1 + p1
-                p1 = pass[1] * y1 - pass[3] * y2 + p2
-                p2 = pass[2] * y1 - pass[4] * y2
-                sum += y2 * y2
-                val done = i + 1
-                sums[done % (block + 1)] = sum
-                if (done == nextEnd) {
-                    powers[blocks++] = (sum - sums[(done - block) % (block + 1)]) / block
-                    nextEnd += hop
-                }
-            }
-            fun lufs(power: Double) = -0.691 + 10 * kotlin.math.log10(power)
-            var loudSum = 0.0; var loudCount = 0
-            for (b in 0 until blocks) if (powers[b] > 0 && lufs(powers[b]) > -70) { loudSum += powers[b]; loudCount++ }
-            if (loudCount == 0) return null
-            val relative = lufs(loudSum / loudCount) - 10
-            var gatedSum = 0.0; var gatedCount = 0
-            for (b in 0 until blocks) if (powers[b] > 0 && lufs(powers[b]) > -70 && lufs(powers[b]) > relative) { gatedSum += powers[b]; gatedCount++ }
-            return lufs(if (gatedCount > 0) gatedSum / gatedCount else loudSum / loudCount).toFloat()
-        }
+        fun integratedLoudness(pcm: FloatArray, rate: Int, count: Int = pcm.size): Float? =
+            LoudnessStream(rate).apply { add(pcm, count) }.finish()
 
-        /** Streaming equivalent of [integratedLoudness]: reads mono PCM in pieces without holding the whole song. */
+        /** [integratedLoudness] from mono PCM given in pieces, without holding the whole song. */
         internal class LoudnessStream(private val rate: Int) {
             private val block = (0.4 * rate).toInt()
             private val hop = (0.1 * rate).toInt().coerceAtLeast(1)
+            // K-weighting: two biquads, worked out for this sample rate.
             private val shelf = if (rate > 0) biquadHighShelf(rate, 1681.974450955533, 3.999843853973347, 0.7071752369554196) else DoubleArray(5)
             private val pass = if (rate > 0) biquadHighPass(rate, 38.13547087602444, 0.5003270373238773) else DoubleArray(5)
+            // The running sum over the last block only (a whole song's of it was 21 MB, once per scan; #373's log).
             private val sums = DoubleArray(max(1, block + 1))
             private var powers = DoubleArray(1024)
             private var blocks = 0
@@ -1056,6 +1027,7 @@ class MixTempo(
                 if (rate <= 0 || block <= 0) return
                 val ring = block + 1
                 for (i in 0 until length) {
+                    // Direct form II transposed, one stage into the next.
                     val x = pcm[i].toDouble()
                     val y1 = shelf[0] * x + s1
                     s1 = shelf[1] * x - shelf[3] * y1 + s2

@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -202,12 +203,15 @@ fun LyricsSyncEditor(
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     val scheme = MaterialTheme.colorScheme
+    // Windows repeats a held key: one press marks one line (nudging and seeking still repeat).
+    val held = remember { HashSet<Key>() }
     Column(
         modifier.fillMaxSize().background(scheme.background)
             .onPreviewKeyEvent { e ->
+                if (e.type == KeyEventType.KeyUp) held.remove(e.key)
                 if (e.type != KeyEventType.KeyDown || confirmDiscard) return@onPreviewKeyEvent false
                 val c = SyncKeys.commandFor(e.key, e.isShiftPressed, e.isAltPressed, e.isCtrlPressed) ?: return@onPreviewKeyEvent false
-                run(c)
+                if (held.add(e.key) || c != SyncCommand.Mark) run(c)
                 true
             }
             .focusRequester(focus).focusable().testTag(SyncTags.EDITOR),

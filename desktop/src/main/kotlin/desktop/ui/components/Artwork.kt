@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -287,21 +288,30 @@ fun InteractiveBar(
     barHeight: Dp = 4.dp,
     /** The played part in this brush (the player bar's progress color); before [useSpectrumFill] and [fillColor]. */
     fillBrush: Brush? = null,
+    /** A drag only draws the place and calls [onChange] once, on release (seeking); off, at every step (volume). */
+    onRelease: Boolean = false,
 ) {
     val colors = PrismDesktopTheme.colors
-    val clamped = fraction.coerceIn(0f, 1f)
+    var drag by remember { mutableStateOf<Float?>(null) }
+    val change by rememberUpdatedState(onChange)
     Box(
         modifier = modifier
             .height(20.dp)
-            .pointerInput(onChange) {
+            .pointerInput(Unit) {
                 detectTapGestures { offset ->
-                    if (size.width > 0) onChange((offset.x / size.width).coerceIn(0f, 1f))
+                    if (size.width > 0) change((offset.x / size.width).coerceIn(0f, 1f))
                 }
             }
-            .pointerInput(onChange) {
-                detectHorizontalDragGestures { change, _ ->
-                    change.consume()
-                    if (size.width > 0) onChange((change.position.x / size.width).coerceIn(0f, 1f))
+            .pointerInput(onRelease) {
+                detectHorizontalDragGestures(
+                    onDragEnd = { drag?.let { change(it) }; drag = null },
+                    onDragCancel = { drag = null },
+                ) { pointer, _ ->
+                    pointer.consume()
+                    if (size.width > 0) {
+                        val at = (pointer.position.x / size.width).coerceIn(0f, 1f)
+                        if (onRelease) drag = at else change(at)
+                    }
                 }
             }
     ) {
@@ -315,7 +325,7 @@ fun InteractiveBar(
                 size = Size(size.width, h),
                 cornerRadius = radius,
             )
-            val fillW = size.width * clamped
+            val fillW = size.width * (drag ?: fraction).coerceIn(0f, 1f)
             if (fillW > 0f) {
                 if (fillBrush != null) {
                     drawRoundRect(brush = fillBrush, topLeft = Offset(0f, top), size = Size(fillW, h), cornerRadius = radius)

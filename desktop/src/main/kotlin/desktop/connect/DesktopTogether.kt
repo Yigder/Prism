@@ -374,7 +374,13 @@ class DesktopTogether(
     /** Has [h] look at the player as soon as something happens there (it looks by itself only now and then). */
     private suspend fun watchPlayer(h: PartyHosting) {
         var queueWas: Any? = null
-        player.state.map { s -> listOf(s.current?.id, s.playing, s.buffering, s.playKey) to listOf(s.index, s.order, s.queue.map { it.id }) }
+        // (The player's list is the same one until a song changes: its ids aren't listed again at every state.)
+        var songs: List<Song>? = null
+        var ids = emptyList<String>()
+        player.state.map { s ->
+            if (s.queue !== songs) { songs = s.queue; ids = s.queue.map { it.id } }
+            listOf(s.current?.id, s.playing, s.buffering, s.playKey) to listOf(s.index, s.order, ids)
+        }
             .distinctUntilChanged().collect { (_, queue) -> if (queue != queueWas) { queueWas = queue; h.changed() } else h.touch() }
     }
 

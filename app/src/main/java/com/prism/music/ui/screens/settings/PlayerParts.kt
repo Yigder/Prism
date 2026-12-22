@@ -11,13 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,8 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,7 +45,6 @@ import com.prism.music.data.prefs.ImmersiveArt
 import com.prism.music.data.prefs.ImmersiveLyrics
 import com.prism.music.data.prefs.LockLayout
 import com.prism.music.data.prefs.LockPaused
-import com.prism.music.data.prefs.LyricsAlign
 import com.prism.music.data.prefs.LyricsBackground
 import com.prism.music.data.prefs.MenuAction
 import com.prism.music.data.prefs.PanelPlayer
@@ -71,8 +65,6 @@ import com.prism.music.data.prefs.VisualizerStyle
 import com.prism.music.data.prefs.VolumeControl
 import com.prism.music.data.prefs.shows
 import com.prism.music.tr
-import com.prism.music.ui.components.KeepUpwardScroll
-import com.prism.music.ui.components.PrismSheet
 import com.prism.music.ui.screens.LookTheme
 import com.prism.music.ui.screens.MiniPlayerScreen
 import com.prism.music.ui.screens.PreviewPhone
@@ -235,19 +227,6 @@ enum class PanelChip {
     }
 }
 
-/**
- * Line on the player + Up to two lines as one pick (plan §2.5). Stored: (align, twoLines). The ledger gives this row to
- * Lyrics & Sing → Style, so the Player page draws no row for it; the mapping is here for whichever page does.
- */
-data class LineOnPlayer(val align: LyricsAlign, val lines: Int) {
-    fun toStored(): Pair<LyricsAlign, Boolean> = align to (lines == 2)
-
-    companion object {
-        val all: List<LineOnPlayer> = LyricsAlign.entries.flatMap { a -> listOf(LineOnPlayer(a, 1), LineOnPlayer(a, 2)) }
-        fun toMerged(stored: Pair<LyricsAlign, Boolean>): LineOnPlayer = LineOnPlayer(stored.first, if (stored.second) 2 else 1)
-    }
-}
-
 // ---------------------------------------------------------------------------- The page's settings
 
 /** The page's groups (their titles are the page's `group(...)` titles and the search lines' groups). */
@@ -280,7 +259,7 @@ internal class PlayerSetting<T>(
     fun reset(prefs: SettingsRepository, s: AppSettings) = set(prefs, get(s.asItComes()))
 }
 
-private fun onOff(v: Boolean) = if (v) tr(R.string.on_2) else tr(R.string.off)
+private fun onOff(v: Boolean) = ListeningResets.onOff(v)
 internal fun percent(v: Float) = "${(v * 100).roundToInt()}%"
 
 /** The parts of the player hidden now, as the row says them ("Hidden: Volume"). */
@@ -511,7 +490,7 @@ internal fun resetPlayerPage(prefs: SettingsRepository, s: AppSettings) {
 
 /**
  * A Link row that opens a sheet of its own: the kit's [RowsSheet] titled [sheetTitle]. [sheetTitle] null: the content
- * brings its own heading ([UntitledSheet]).
+ * brings its own heading (the sheet then has no title).
  */
 @Composable
 internal fun SheetRow(
@@ -527,27 +506,7 @@ internal fun SheetRow(
     var open by rememberSaveable(title, "player-sheet") { mutableStateOf(false) }
     LinkRow(title, modifier = modifier, value = value, icon = icon, info = info, changed = changed) { open = true }
     if (open) {
-        if (sheetTitle != null) RowsSheet(sheetTitle, { open = false }, info, content)
-        else UntitledSheet({ open = false }, content)
-    }
-}
-
-/**
- * [RowsSheet] without its title, for an editor that heads itself (`RowButtons`: its "Buttons in the row" label carries
- * its own ⓘ). Kit gap: [RowsSheet] always draws a title. The same grab handle, height, scrolling and tag as the kit's.
- */
-@Composable
-private fun UntitledSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    PrismSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { _ ->
-        Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-            Box(Modifier.size(40.dp, 4.dp).clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.3f)))
-        }
-        Column(
-            Modifier.fillMaxWidth().heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.85f).testTag(SettingsTags.SHEET)
-                .nestedScroll(KeepUpwardScroll).verticalScroll(rememberScrollState()).padding(bottom = 22.dp),
-            content = content,
-        )
+        RowsSheet(sheetTitle, { open = false }, info, content)
     }
 }
 

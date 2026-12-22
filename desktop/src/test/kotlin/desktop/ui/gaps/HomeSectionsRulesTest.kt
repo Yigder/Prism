@@ -214,6 +214,12 @@ class HomeSectionsRulesTest {
         assertFalse(again.due())
     }
 
+    @Test fun aLookNoPageAnsweredStaysDue() = runBlocking {
+        val r = NewReleases(File(tmp.root, "release_radar.json"), { error("offline") }, pageGapMs = 0, now = { now })
+        assertEquals(0, r.refresh(listOf(NewReleases.Artist("UC1", "Made-up Artist"))))
+        assertTrue(r.due())
+    }
+
     @Test fun kindsYearsAndTheWatchList() {
         assertEquals("Single" to 2026, NewReleases.kindAndYear("Single • 2026"))
         assertEquals("Album" to 2024, NewReleases.kindAndYear("2024"))

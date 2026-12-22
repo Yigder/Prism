@@ -10,6 +10,7 @@ import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import coil3.request.ImageRequest
+import com.prism.music.core.DataKind
 import com.prism.music.data.AccountPullWorker
 import com.prism.music.data.NetworkState
 import com.prism.music.data.OfflineMode
@@ -202,6 +203,7 @@ class OfflineModeTest {
         assertEquals(1, reconnected)
     }
 
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
     @Test
     fun offlineModeBlocksAllClientsAllowsHomeAndRestoresWhenOff() = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
         val port = startCountingServer()
@@ -237,7 +239,16 @@ class OfflineModeTest {
             assertNotNull("cached lyrics still load offline", lyrics)
             // 6. Image loader (Coil) & ArtworkStore: remote cover blocked, local cover file still works
             val loader = app().newImageLoader(app())
-            loader.execute(ImageRequest.Builder(app()).data("https://lh3.googleusercontent.com/cover-test").build())
+            val refused = loader.execute(ImageRequest.Builder(app()).data("https://lh3.googleusercontent.com/cover-test").build())
+            assertTrue("the cover isn't fetched: $refused", (refused as? coil3.request.ErrorResult)?.throwable is OfflineModeException)
+            // One kept in the disk cache still shows.
+            val kept = "https://lh3.googleusercontent.com/kept-cover"
+            val entry = loader.diskCache!!.openEditor(kept)!!
+            File(entry.data.toString()).outputStream().use { android.graphics.Bitmap.createBitmap(2, 2, android.graphics.Bitmap.Config.ARGB_8888).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            File(entry.metadata.toString()).writeBytes(ByteArray(0))
+            entry.commit()
+            val shown = loader.execute(ImageRequest.Builder(app()).data(kept).build())
+            assertTrue("a kept cover shows: $shown", shown is coil3.request.SuccessResult)
             val localCover = File(app().cacheDir, "offline_cover_test.jpg").apply { writeBytes(byteArrayOf(1, 2, 3)) }
             assertTrue(localCover.exists())
             // 7. Podcasts (RssGuard standalone clients)
@@ -279,6 +290,14 @@ class OfflineModeTest {
             }
             assertEquals("home-network request got through", 1, localHits.get())
             assertEquals("still zero internet hits", 0, internetHits.get())
+            // So does a home server's cover, with its bytes counted (#845).
+            // (The app's own container counts them: the image loader is the app's.)
+            val use = app().container.dataUse
+            fun covers() = use.requests(DataKind.COVERS, false) + use.requests(DataKind.COVERS, true)
+            val counted = covers()
+            loader.execute(ImageRequest.Builder(app()).data("http://127.0.0.1:$port/lan-check/cover.png").build())
+            assertEquals("a home cover is fetched", 2, localHits.get())
+            assertEquals("and counted", counted + 1, covers())
 
             // Turning Offline mode OFF restores internet requests without a restart!
             c.network.setOfflineMode(false)

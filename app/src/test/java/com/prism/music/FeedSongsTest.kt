@@ -212,4 +212,15 @@ class FeedSongsTest {
         val got = FeedSongs(c).more(emptySet()).map { it.id }
         assertEquals(why(), listOf("hhhhhhhhhh1"), got)
     }
+
+    /** The radios gave songs, but every one was passed over: the feed still isn't left empty. */
+    @Test fun whenEveryRadioSongIsPassedOverHomeSongsFillIn() = runBlocking {
+        played("aaaaaaaaaaa" to "Daft Punk")
+        val short = """{"playlistPanelVideoRenderer":{"videoId":"sssssssssss","title":{"runs":[{"text":"Skit"}]},
+            "longBylineText":{"runs":[{"text":"Artist S"}]},"lengthText":{"runs":[{"text":"0:20"}]}}}"""
+        answer = { req, _ -> if (req.url.encodedPath.endsWith("/next")) """{"contents":{"playlistPanelRenderer":{"contents":[$short]}}}""" else null }
+        browseSongs = listOf("hhhhhhhhhh1" to "Home One|Artist A|3:30")
+        val got = FeedSongs(c).more(emptySet()).map { it.id }
+        assertEquals(why(), listOf("hhhhhhhhhh1"), got)
+    }
 }

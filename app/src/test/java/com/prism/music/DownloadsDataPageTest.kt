@@ -32,7 +32,6 @@ import com.prism.music.ui.screens.settings.SettingsPageId
 import com.prism.music.ui.screens.settings.SettingsTags
 import com.prism.music.ui.screens.settings.SettingsTarget
 import com.prism.music.ui.screens.settings.mobileDataToMerged
-import com.prism.music.ui.screens.settings.mobileDataToStored
 import com.prism.music.ui.screens.settings.oldGroups
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -315,6 +314,32 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         assertEquals("no run was started", emptyList<androidx.work.WorkInfo>(), wm.getWorkInfosForUniqueWork("smart_downloads_now").get())
     }
 
+    /** The trim ran before the new figure was stored, so it kept to the old one and freed nothing. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    @Test fun loweringTheSpaceFreesItAtOnce() {
+        show()
+        // Just over what the smallest space holds; only its length matters.
+        val len = 270L * 1024 * 1024
+        val cache = container.playerCache
+        val hole = cache.startReadWrite("a song", 0, len)
+        val file = cache.startFile("a song", 0, len)
+        java.io.RandomAccessFile(file, "rw").use { it.setLength(len) }
+        cache.commitFile(file, len)
+        cache.releaseHoleSpan(hole)
+        slide(space, 0f)
+        compose.waitUntil(10_000) { container.songCacheBytes() == 0L }
+    }
+
+    /** Turning both kinds of Canvas off hid the only rows that remove the saved covers. */
+    @Test fun withCanvasOffStoredCoversCanStillBeRemoved() {
+        val clips = java.io.File(RuntimeEnvironment.getApplication().filesDir, "canvas_clips").apply { mkdirs() }
+        java.io.File(clips, "savedVid.720.136.0-8000.mp4").writeBytes(ByteArray(4096))
+        container.settings.setCanvasEnabled(false)
+        until("Canvas off") { !it.behavior.canvas.enabled }
+        show()
+        compose.waitUntil(10_000) { hasRow(recentCovers) }
+    }
+
     private fun downloadsLine(): String = com.prism.music.ui.screens.settings.downloadsDataValue(stored, dark = true)
 
     /**
@@ -350,7 +375,18 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         for (round in 0..1) for (use in MobileUse.entries) {
             expected = if (use in expected) expected - use else expected + use
             chip(useFor, use.label)
-            val want = mobileDataToStored(expected)
+            val on = expected.contains(use)
+            val before = MobileDataStored.of(stored)
+            val want = when (use) {
+                MobileUse.VIDEOS -> before.copy(noVideoOnData = !on)
+                MobileUse.LOAD_AHEAD -> before.copy(preloadCellular = on)
+                MobileUse.SMART_DOWNLOADS -> before.copy(smartDownloadsCellular = on)
+                MobileUse.LYRICS -> before.copy(lyricsOnMobileData = on)
+                MobileUse.ANIMATED_COVERS -> before.copy(canvasOnCellular = on)
+                MobileUse.SAVING_COVERS -> before.copy(canvasWithDownloadsCellular = on)
+                MobileUse.MEASURING -> before.copy(mixTempoOnCellular = on)
+                MobileUse.SING -> before.copy(singOnCellular = on)
+            }
             until("${use.name}, round $round") { MobileDataStored.of(it) == want }
             assertEquals(MobileUse.entries.filter { it in expected }.joinToString(" · ") { it.label }, valueOf(useFor))
             assertTrue("Data saver stays as it was", stored.dataSaver)
@@ -462,6 +498,15 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         until("on mobile data") { it.behavior.canvas.videosOnCellular }
         compose.waitForIdle()
         assertEquals(before, valueOf(useFor))
+    }
+
+    /** Your own song files left on with file access taken back: the row that asks for it, not "Scan again". */
+    @Test fun ownFilesWithoutFileAccessAskForItAgain() {
+        container.settings.setOwnLossyFiles(true)
+        until("own_lossy_files") { it.sound.ownLossyFiles }
+        show()
+        assertTrue(hasRow(t(R.string.allow_access_to_music_files)))
+        assertFalse(hasRow(scanAgain))
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

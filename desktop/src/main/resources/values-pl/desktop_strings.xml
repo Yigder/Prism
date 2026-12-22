@@ -249,7 +249,6 @@
     <string name="d_related">Podobne</string>
     <string name="d_loading">Wczytywanie…</string>
     <string name="d_loading_named">Wczytywanie: %1$s…</string>
-    <string name="d_replay_subtitle">Statystyki słuchania z twoich urządzeń</string>
     <string name="d_home_shortcuts_hint">Spacja odtwarzaj/pauza · Ctrl → następny · Ctrl L tekst</string>
     <string name="d_home_loading">Wczytywanie Głównej…</string>
     <string name="d_home_error">Nie udało się wczytać Głównej</string>
@@ -328,7 +327,6 @@
     <string name="d_imp_bring_from_info">Spotify: na spotify.com wejdź w Konto → Prywatność → Pobierz swoje dane. Dane konta przychodzą po kilku dniach (rok odtworzeń); rozszerzona historia streamingu przychodzi do 30 dni (każde odtworzenie od dołączenia). Wybierz otrzymany zip albo pliki w nim.\n\nYouTube Music: na takeout.google.com wybierz YouTube i YouTube Music, tylko historię, jako JSON. Wybierz zip albo watch-history.json.\n\nNic nie jest nigdzie wysyłane. Żeby znaleźć każdy utwór, Prism szuka go tak samo jak jego wyszukiwarka.</string>
     <string name="d_imp_spotify_detail">Jego pobrane dane: twoje odtworzenia</string>
     <string name="d_imp_brought">Przeniesiono %1$s odtworzeń %2$s utworów. Prism je teraz dopasowuje.</string>
-    <string name="d_imp_library_on_phone">Jego polubione utwory, playlisty, albumy i wykonawcy nie są jeszcze przenoszone na komputer. Przenieś w tym celu to pobranie na telefonie.</string>
     <string name="d_imp_remove_text">Jego odtworzenia znikną z Replay, Rewind i twoich miksów.</string>
     <string name="d_imp_matching_now">Dopasowywanie: %1$s z %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -381,9 +379,7 @@
     <string name="d_smart_days">Dni</string>
     <string name="d_tag_delete_confirm">Usunąć tag „%1$s” ze wszystkich utworów?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Na razie nie można otwierać lokalnych plików muzycznych.</string>
     <string name="d_link_opening">Otwieranie linku…</string>
-    <string name="d_link_invalid">Nie udało się otworzyć tego linku.</string>
     <string name="d_blend_subtitle">Playlista z dwóch gustów. Niech znajomy zeskanuje twój kod QR na swoim telefonie albo wklej tutaj jego kod.</string>
     <string name="d_blend_copy_code">Kopiuj mój kod</string>
     <string name="d_blend_paste_hint">Wklej kod PRISMBLEND1:</string>
@@ -471,7 +467,6 @@
     <string name="d_whats_new_sync_2">Zeskanuj tutaj kod QR aparatem telefonu: Prism przeniesie Twoje playlisty, Looki i Replay, a w tej samej sieci Wi-Fi zostają zsynchronizowane. Znajdziesz to w %1$s.</string>
     <string name="d_sync_too_long">Trwało to za długo. Sprawdź, czy telefon jest w tej samej sieci Wi-Fi z otwartym Prism.</string>
     <string name="d_sync_not_pairing">%1$s nie paruje teraz do synchronizacji. Otwórz tam %2$s i spróbuj ponownie.</string>
-    <string name="d_sync_sign_in_first">%1$s nie jest zalogowany. Zeskanuj zamiast tego jego kod QR: to go zaloguje i sparuje.</string>
     <string name="d_sync_scan_signed_out_2">Wylogowano tutaj: zeskanuj kod QR aparatem telefonu. To paruje ten komputer do synchronizacji i loguje go, jeśli telefon jest zalogowany.</string>
     <string name="d_sync_waiting">Czekam na telefon. Jeśli wkrótce się nie zsynchronizuje, zeskanuj kod QR ponownie.</string>
     <string name="d_sync_mark_failed">Zalogowano na %1$s, ale nie udało się zapisać parowania do synchronizacji. Zeskanuj jego kod QR ponownie.</string>

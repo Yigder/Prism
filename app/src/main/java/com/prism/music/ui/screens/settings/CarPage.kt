@@ -123,6 +123,7 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
     val container = LocalContainer.current
     // Said after a tap that found no Bluetooth output; gone when a car is marked or forgotten, or the page is left.
     var notBluetooth by remember(s.behavior.carDeviceKey) { mutableStateOf(false) }
+    val styleExample = remember { CarExampleSong() }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(tr(R.string.android_auto)) {
@@ -133,7 +134,7 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
                     tr(R.string.car_lyrics_style), CarLyricsStyle.entries, s.carLyricsStyle, { it.label },
                     info = tr(R.string.car_style_info), changed = styleChanged, exampleScale = 1f,
                     onPick = { prefs.setCarLyricsStyle(it) },
-                ) { CarLyricsExample(it) }
+                ) { CarLyricsExample(it, styleExample) }
                 // With "Title only" there'd be nothing left to show.
                 if (s.carLyricsStyle != CarLyricsStyle.TEXT) SwitchRow(
                     tr(R.string.keep_the_song_title), s.carLyricsKeepTitle, info = tr(R.string.the_car_s_small_media_card), changed = keepTitleChanged,
@@ -201,6 +202,12 @@ internal fun carMarkValue(s: AppSettings, notBluetooth: Boolean): String = when 
     else -> tr(R.string.car_mark_none)
 }
 
+/** The playing song's synced lyrics and blurred cover, for the Style sheet's cards. */
+private class CarExampleSong {
+    var lyrics by mutableStateOf<Lyrics?>(null)
+    var backdrop by mutableStateOf<android.graphics.Bitmap?>(null)
+}
+
 /**
  * A style's card in the Style sheet: what the car shows right now in that style (or would), drawn by the same code
  * that draws it for the car, over what the style does in words. Without a song, or without synced lyrics for it, the
@@ -209,20 +216,21 @@ internal fun carMarkValue(s: AppSettings, notBluetooth: Boolean): String = when 
  * The lyric card is only drawn again when the line (or, in Karaoke, the word) changes.
  */
 @Composable
-private fun CarLyricsExample(style: CarLyricsStyle) {
+private fun CarLyricsExample(style: CarLyricsStyle, shared: CarExampleSong) {
     val c = LocalContainer.current
     val context = LocalContext.current
     val song by c.player.currentSong.collectAsState()
-    var lyrics by remember { mutableStateOf<Lyrics?>(null) }
-    var bg by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
-    var card by remember(style) { mutableStateOf<ImageBitmap?>(null) }
-    var line by remember(style) { mutableStateOf<String?>(null) }
-    LaunchedEffect(song?.id) {
-        lyrics = null; card = null; line = null
+    var card by remember(style, song?.id) { mutableStateOf<ImageBitmap?>(null) }
+    var line by remember(style, song?.id) { mutableStateOf<String?>(null) }
+    // The cards are on screen together: the first one loads the song's lyrics and backdrop for all of them.
+    if (style == CarLyricsStyle.entries.first()) LaunchedEffect(song?.id) {
+        shared.lyrics = null; shared.backdrop = null
         val now = song ?: return@LaunchedEffect
-        lyrics = runCatching { c.lyrics.auto(now) }.getOrNull()?.takeIf { it.synced }
-        bg = runCatching { CarLyricsCard.background(context, now.thumbnail) }.getOrNull()
+        shared.lyrics = runCatching { c.lyrics.auto(now) }.getOrNull()?.takeIf { it.synced }
+        shared.backdrop = runCatching { CarLyricsCard.background(context, now.thumbnail) }.getOrNull()
     }
+    val lyrics = shared.lyrics
+    val bg = shared.backdrop
     LaunchedEffect(lyrics, style, bg) {
         val l = lyrics ?: return@LaunchedEffect
         var drawn: Pair<Int, Int>? = null

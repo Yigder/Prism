@@ -19,8 +19,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.selection.toggleable
@@ -99,7 +99,6 @@ import com.prism.music.ui.Routes
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.hairline
 import com.prism.music.ui.theme.ink3
-import androidx.compose.foundation.border
 import kotlinx.coroutines.launch
 import com.prism.music.data.prefs.MenuAction
 
@@ -724,11 +723,14 @@ fun PrismProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, he
     androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(height).clip(CircleShape).semantics { contentDescription = tr(R.string.loading) }) {
         drawRect(track)
         val brush = com.prism.music.ui.theme.PrismTokens.spectrum(dark, 0f, size.width)
-        if (progress != null) {
-            drawRect(brush, size = size.copy(width = size.width * progress().coerceIn(0f, 1f)))
-        } else {
-            val from = (run?.value ?: 0f) * size.width
-            drawRect(brush, topLeft = androidx.compose.ui.geometry.Offset(from, 0f), size = size.copy(width = size.width * 0.35f))
+        // Right-to-left languages fill from the right.
+        scale(if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) -1f else 1f, 1f) {
+            if (progress != null) {
+                drawRect(brush, size = size.copy(width = size.width * progress().coerceIn(0f, 1f)))
+            } else {
+                val from = (run?.value ?: 0f) * size.width
+                drawRect(brush, topLeft = androidx.compose.ui.geometry.Offset(from, 0f), size = size.copy(width = size.width * 0.35f))
+            }
         }
     }
 }
@@ -782,17 +784,6 @@ fun EmptyState(icon: ImageVector, title: String, body: String, modifier: Modifie
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
-}
-
-@Composable
-fun MarqueeText(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle, color: Color = Color.Unspecified) {
-    Text(
-        text,
-        modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 2500),
-        style = com.prism.music.ui.player.marqueeTextStyle(text, style),
-        color = color,
-        maxLines = 1,
-    )
 }
 
 /** A search pill for filtering a list in place ("Search in playlist"), as you type. [container] defaults to the theme's. */
@@ -1153,7 +1144,13 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                 // A long list (Liked songs, a big playlist) goes in 50 at a time after the first: one request with
                 // thousands of songs could be refused.
                 val made = makeYouTubePlaylist(c.ytm, name, ids, privacy)
-                toast(if (made != null) tr(R.string.added_to, name) else tr(R.string.couldn_t_make_the_playlist))
+                toast(
+                    when {
+                        made == null -> tr(R.string.couldn_t_make_the_playlist)
+                        made.second < com.prism.music.data.innertube.YouTubeMusic.videoIdsFor(ids).size -> tr(R.string.added_to_2, com.prism.music.data.model.songCount(made.second), name)
+                        else -> tr(R.string.added_to, name)
+                    },
+                )
                 if (made != null) c.library.created(made.first, name, made.second)
             }
         }
@@ -1280,15 +1277,13 @@ internal fun youTubeUndo(ytm: com.prism.music.data.innertube.YouTubeMusic, playl
 }
 
 /**
- * L2 (1.8.8.5, #605): makes the YouTube Music playlist [name] from the YouTube videos among [ids] (once each), a long
- * list 50 at a time after the first. Its id and how many songs went in, or null if YouTube gave no id.
+ * L2 (1.8.8.5, #605): makes the YouTube Music playlist [name] from the YouTube videos among [ids] (once each). Its id
+ * and how many songs went in, or null if YouTube gave no id.
  */
 internal suspend fun makeYouTubePlaylist(ytm: com.prism.music.data.innertube.YouTubeMusic, name: String, ids: List<String>, privacy: String): Pair<String, Int>? {
-    val videos = com.prism.music.data.innertube.YouTubeMusic.videoIdsFor(ids)
-    val id = runCatching {
-        ytm.createPlaylist(name, videos.take(50), privacy = privacy)?.also { if (videos.size > 50) runCatching { ytm.addAllToPlaylist(it, videos.drop(50)) } }
-    }.getOrNull() ?: return null
-    return id to videos.size
+    var songsIn = 0
+    val id = runCatching { ytm.createPlaylist(name, ids, privacy = privacy) { songsIn = it } }.getOrNull() ?: return null
+    return id to songsIn
 }
 
 /**

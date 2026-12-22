@@ -44,7 +44,7 @@ class TvLyricsTranslateOnlyTest {
             TvTheme(settings) {
                 val memory = remember { TvFocusMemory() }
                 CompositionLocalProvider(LocalTvFocusMemory provides memory, LocalTvScreen provides "lyrics") {
-                    TvLyricsScreen(now, TvLyrics(lines, 0, 0L, null), clock, translations = translations)
+                    TvLyricsScreen(now, TvLyrics(lines, 0, null), clock, translations = translations)
                 }
             }
         }

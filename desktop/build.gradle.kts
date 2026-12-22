@@ -45,8 +45,8 @@ val appTitle = "Prism Music"
 
 /**
  * Windows Installer takes three numbers (major.minor.build, build up to 65535), the phone's versions have four:
- * 1.8.9.6 -> 1.8.906, 1.9.0 -> 1.9.0, 1.9.1 -> 1.9.100. Always rising with the phone's. desktop.app.Versions.msiVersionOf is
- * the same rule, and VersionsTest checks the two agree.
+ * 1.8.9.6 -> 1.8.906, 1.9.0 -> 1.9.0, 1.9.1 -> 1.9.100. Always rising with the phone's. VersionsTest has
+ * the same rule, and checks the built number against it.
  */
 fun msiVersionOf(v: String): String {
     val p = v.substringBefore('-').split('.').map { it.toInt() }
@@ -64,6 +64,8 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/data/BestPart.kt",
             // What counts as a play, and pausing history: the phone's own rules (desktop.data.PlayHistory).
             "com/prism/music/data/HistoryRules.kt",
+            // Watch links that name a list (desktop.app.LaunchLinks).
+            "com/prism/music/data/ShareLinks.kt",
             // Likes sent to YouTube that no sync has seen land yet (the phone's L1 rules, desktop.data.LibraryActions).
             "com/prism/music/data/LikeWaiting.kt",
             // Home & library's settings: a song and its video shown once, and artist pages' Wikipedia bios.
@@ -345,6 +347,7 @@ val copyShared by tasks.registering(Sync::class) {
             // desktop/picture (B28): the phone's music-video sync (its matching: desktop.video.DesktopVideoSync decodes).
             "com/prism/music/playback/VideoSync.kt",
             "com/prism/music/playback/Downmix.kt",
+            "com/prism/music/playback/Radix2Fft.kt",
         )
         // desktop/devices: the shared servers (the web remote, the casting media server) listen on the one address
         // DesktopBind names (this computer's home network card; 127.0.0.1 until one is picked, and in every test), never on
@@ -560,7 +563,7 @@ afterEvaluate {
 
 tasks.register<JavaExec>("spike") {
     group = "spike"
-    classpath = sourceSets.main.get().runtimeClasspath + graalSpike
+    classpath = sourceSets.test.get().runtimeClasspath + graalSpike
     mainClass.set(providers.gradleProperty("main").orElse("desktop.spike.SpikeKt"))
     args = (providers.gradleProperty("args").orNull ?: "").split(" ").filter { it.isNotBlank() }
     workingDir = projectDir

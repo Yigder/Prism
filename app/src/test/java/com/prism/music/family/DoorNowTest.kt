@@ -174,14 +174,25 @@ class DoorNowTest {
         assertEquals(expected, changes())
     }
 
-    private class OneSong(private val item: MediaItem) : SimpleBasePlayer(Looper.getMainLooper()) {
+    private class OneSong(private val item: MediaItem, private val phase: Int = Player.STATE_READY) : SimpleBasePlayer(Looper.getMainLooper()) {
         override fun getState(): State = State.Builder()
             .setAvailableCommands(Player.Commands.Builder().addAllCommands().build())
             .setPlaylist(listOf(MediaItemData.Builder("one").setMediaItem(item).setDurationUs(200_000_000).build()))
             .setContentPositionMs(5_000)
             .setShuffleModeEnabled(true)
-            .setPlaybackState(Player.STATE_READY)
+            .setPlaybackState(phase)
+            .setPlayWhenReady(true, Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
             .build()
+    }
+
+    /** Audit B9: the launcher counts the place on by the speed, and ran ahead while the song was loading. */
+    @Test fun thePlaceStandsStillWhileTheSongLoads() {
+        val item = MediaItem.Builder().setMediaId(song.id).build()
+        DoorNow.seen(app, OneSong(item, Player.STATE_BUFFERING), song, playing = true, liked = false)
+        assertTrue("still on", answer().getBoolean(FamilyDoor.ACTIVE))
+        assertEquals(0f, answer().getFloat(FamilyDoor.SPEED), 0f)
+        DoorNow.seen(app, OneSong(item), song, playing = true, liked = false)
+        assertEquals(1f, answer().getFloat(FamilyDoor.SPEED), 0f)
     }
 
     @Test fun thePlayerIsReadAndAClearedQueueKeepsTheSong() {

@@ -419,4 +419,13 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
             behavior = it.behavior.copy(historyPausedUntil = HistoryPause.FOREVER, radioTune = it.behavior.radioTune.copy(newness = 0.5f, depth = -0.25f)),
         )
     }
+
+    @Test fun signedOutResetDoesNotListTheAccountsSetting() {
+        container.settings.setPlayCountOnAccount(!AppSettings().behavior.playCountOnAccount)
+        container.settings.setReplayHours(!AppSettings().replayHours)
+        until("both changed") { it.replayHours != AppSettings().replayHours && it.behavior.playCountOnAccount != AppSettings().behavior.playCountOnAccount }
+        show()
+        val lines = resetLines(confirm = false)
+        assertTrue("$lines", lines.any { hours in it } && lines.none { account in it })
+    }
 }

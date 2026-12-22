@@ -132,6 +132,10 @@ import com.prism.music.ui.theme.ArtistTypography
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.LocalIsDark
 import com.prism.music.ui.theme.LocalUi
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import com.prism.music.ui.reloadWhenBackOnline
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -140,6 +144,8 @@ fun ArtistScreen(id: String, bottomPadding: Dp) {
     val c = LocalContainer.current
     // Without a network: the copy kept when it last opened, or a page made from what's on the phone (1.8.2).
     val load = rememberLoad("artist:$id") { c.openArtist(id) }
+    val connected by c.network.online.collectAsState()
+    load.reloadWhenBackOnline(connected)
     when (val s = load.state) {
         Load.Loading -> Box(Modifier.fillMaxSize().statusBarsPadding()) { LoadingState(Modifier.align(Alignment.Center)) }
         is Load.Err -> com.prism.music.ui.components.ErrorPage(s.message) { load.reload(false) }
@@ -150,6 +156,34 @@ fun ArtistScreen(id: String, bottomPadding: Dp) {
             ArtistContent(s.value, bottomPadding)
         }
     }
+}
+
+/**
+ * What [block] answers, asked once per page and kept in its ViewModel, so scrolling back or returning to the page doesn't
+ * ask again. A failure is asked again next time.
+ */
+@Composable
+internal fun <T> askedOnce(key: String, block: suspend () -> T): T? {
+    val load = rememberLoad(key, block)
+    LaunchedEffect(key) { if (load.state is Load.Err) load.reload(false) }
+    return (load.state as? Load.Ok)?.value
+}
+
+/**
+ * One section of the page and whether it was really read: a failed read is asked for again next time, and leaving the page
+ * part-way is no answer at all (the empty section was kept for as long as the page lived).
+ */
+internal suspend fun <T> readSection(fallback: T, read: suspend () -> T): Pair<T, Boolean> {
+    val answer = try {
+        read() to true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        fallback to false
+    }
+    // Reads that swallow the cancellation themselves mustn't pass as an answer either.
+    currentCoroutineContext().ensureActive()
+    return answer
 }
 
 /** An artist page's shelves, sorted into Apple Music's sections. */
@@ -292,11 +326,17 @@ internal fun ArtistContent(
     var showSignature by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
 
-    fun playList(playlistId: String?, title: String, videoId: String? = null, params: String? = null) {
-        if (playlistId == null) return
+    fun playList(playlistId: String?, title: String, videoId: String? = null, params: String? = null, without: () -> Unit) {
+        // An artist with no list of YouTube's: the songs on the page, so the button isn't dead.
+        if (playlistId == null) return without()
         scope.launch {
-            runCatching { c.radio(videoId, playlistId, params) }.onSuccess { r ->
+            try {
+                val r = c.radio(videoId, playlistId, params)
                 c.player.playQueue(r.songs, 0, QueueSource(QueueKind.RADIO, title))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                android.widget.Toast.makeText(context, tr(R.string.couldn_t_start_the_radio), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -307,8 +347,9 @@ internal fun ArtistContent(
         if (extras.fullTopKey == fullTopKey) return@LaunchedEffect
         val id = sections.topSongs?.moreBrowseId?.takeIf { it.startsWith("VL") }
         if (id == null || offline) { extras.fullTopKey = fullTopKey; return@LaunchedEffect }
-        extras.fullTop = runCatching { c.ytm.playlist(id).songs }.getOrNull()?.filter { !it.isVideo }
-        extras.fullTopKey = fullTopKey
+        val (all, ok) = readSection<List<Song>?>(null) { c.ytm.playlist(id).songs.filter { !it.isVideo } }
+        extras.fullTop = all
+        if (ok) extras.fullTopKey = fullTopKey
     }
     val fullTop = extras.fullTop
     val topSongs = fullTop?.takeIf { it.size > quickTop.size }?.take(TOP_SONGS) ?: quickTop
@@ -323,8 +364,8 @@ internal fun ArtistContent(
     fun playOwn(pool: List<Song>, shuffled: Boolean) {
         if (pool.isEmpty()) notHere() else c.player.playQueue(pool, 0, QueueSource(QueueKind.OTHER, page.name), shuffle = shuffled)
     }
-    val shuffle = { if (ownPool != null) playOwn(ownPool, true) else playList(page.shufflePlaylistId, page.name, page.shuffleVideoId, page.shuffleParams) }
-    val mix = { playList(page.radioPlaylistId, tr(R.string.mix, page.name), page.radioVideoId, page.radioParams) }
+    val shuffle = { if (ownPool != null) playOwn(ownPool, true) else playList(page.shufflePlaylistId, page.name, page.shuffleVideoId, page.shuffleParams) { playOwn(topSongs, true) } }
+    val mix = { playList(page.radioPlaylistId, tr(R.string.mix, page.name), page.radioVideoId, page.radioParams) { playOwn(topSongs, true) } }
     // Kept (with the whole top songs list, once it's in), to open offline later.
     if (!opened.kept) LaunchedEffect(fromYouTube, fullTop) {
         val top = fullTop?.takeIf { it.size > quickTop.size }?.take(TOP_SONGS)
@@ -338,16 +379,20 @@ internal fun ArtistContent(
     val youKey = Triple(page.id, page.name, behavior.artistYou)
     LaunchedEffect(youKey) {
         if (extras.youKey == youKey) return@LaunchedEffect
-        extras.you = if (behavior.artistYou) runCatching { c.artistYou(page.id, page.name) }.getOrNull() else null
-        extras.youKey = youKey
+        val (mine, ok) = readSection(null) { if (behavior.artistYou) c.artistYou(page.id, page.name) else null }
+        extras.you = mine
+        if (ok) extras.youKey = youKey
     }
     val you = extras.you
     val essentialsKey = listOf(page.id, page.name, topSongs, behavior.artistEssentials)
     LaunchedEffect(essentialsKey) {
         if (extras.essentialsKey == essentialsKey) return@LaunchedEffect
-        extras.essentials = if (!behavior.artistEssentials || opened.fromPhone || uploads) emptyList()
-        else runCatching { c.artistEssentials(page.id, page.name, topSongs) }.getOrDefault(emptyList())
-        extras.essentialsKey = essentialsKey
+        val (found, ok) = readSection(emptyList()) {
+            if (!behavior.artistEssentials || opened.fromPhone || uploads) emptyList()
+            else c.artistEssentials(page.id, page.name, topSongs)
+        }
+        extras.essentials = found
+        if (ok) extras.essentialsKey = essentialsKey
     }
     val essentials = extras.essentials
     val essentialsReady = if (!offline) null else remember(essentials, dls) { essentials.filter { c.availableOffline(it.id) }.map { it.id }.toSet() }
@@ -362,24 +407,26 @@ internal fun ArtistContent(
         if (extras.bioKey == bioKey) return@LaunchedEffect
         val lang = com.prism.music.data.ArtistBioCheck.wikiLanguage(java.util.Locale.getDefault())
         // YouTube's own description being Wikipedia's text, the page already has it (with its credit), so nothing's asked.
-        extras.bio = if (!behavior.artistBio || lang == null || uploads || com.prism.music.data.ArtistBioCheck.youTubeQuotesIt(page.description)) null
-        else runCatching {
+        val (told, ok) = readSection(null) { if (!behavior.artistBio || lang == null || uploads || com.prism.music.data.ArtistBioCheck.youTubeQuotesIt(page.description)) null
+        else {
             // A page made from the phone can't be told apart well enough to ask with, but what was kept still shows.
             val mayAsk = !offline && !opened.kept && !c.dataSaving()
             c.artistBios.bio(page.id, page.name, com.prism.music.data.ArtistBioCheck.titlesOf(page), lang, mayAsk)
-        }.getOrNull()
-        extras.bioKey = bioKey
+        } }
+        extras.bio = told
+        if (ok) extras.bioKey = bioKey
     }
     val bio = extras.bio
     // Streams on air on the artist's channel (YouTube Music doesn't show them; youtube.com's Live tab does).
     val streamsKey = page.id to offline
     LaunchedEffect(streamsKey) {
         if (extras.streamsKey == streamsKey) return@LaunchedEffect
-        extras.streams = if (offline || uploads) emptyList()
-        else runCatching {
-            c.ytm.liveStreams(page.channelId ?: page.id, com.prism.music.data.model.ArtistRef(page.name, page.id))
-        }.getOrDefault(emptyList()).map { SongItem(it) }
-        extras.streamsKey = streamsKey
+        val (live, ok) = readSection(emptyList()) {
+            if (offline || uploads) emptyList()
+            else c.ytm.liveStreams(page.channelId ?: page.id, com.prism.music.data.model.ArtistRef(page.name, page.id))
+        }
+        extras.streams = live.map { SongItem(it) }
+        if (ok) extras.streamsKey = streamsKey
     }
     val streams = extras.streams
     // Play: their top songs in order (the whole list behind "See all" when it loads quickly).
@@ -766,12 +813,13 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
     // Track count and running time come from the release itself (offline, its kept copy or its songs on the phone).
-    val release by produceState<List<Song>?>(null, item.id, offline) {
-        value = runCatching {
-            if (!offline) c.ytm.album(item.id).songs
-            else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { (c.offline.page(item.id) ?: c.albumFromPhone(item.id))?.songs?.filter { c.availableOffline(it.id) } }
+    val asked = if (offline) null else askedOnce("release:${item.id}") { c.ytm.album(item.id).songs }
+    val onPhone by produceState<List<Song>?>(null, item.id, offline) {
+        value = if (!offline) null else runCatching {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { (c.offline.page(item.id) ?: c.albumFromPhone(item.id))?.songs?.filter { c.availableOffline(it.id) } }
         }.getOrNull()
     }
+    val release = if (offline) onPhone else asked
     val details = release?.takeIf { it.isNotEmpty() }?.let { songs ->
         val min = (songs.sumOf { it.durationSec } + 30) / 60
         listOfNotNull(com.prism.music.data.model.songCount(songs.size), min.takeIf { it > 0 }?.let { tr(R.string.min, it) }).joinToString(" · ")
@@ -1161,6 +1209,8 @@ fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) 
     }
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     var sort by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(ReleaseSort.NEWEST) }
+    val online by c.network.online.collectAsState()
+    load.reloadWhenBackOnline(online)
     val window = com.prism.music.ui.theme.LocalWindowLayout.current
     BoxWithConstraints {
     val two = window.wideRoom(maxWidth)

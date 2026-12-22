@@ -246,7 +246,6 @@
     <string name="d_related">Liên quan</string>
     <string name="d_loading">Đang tải…</string>
     <string name="d_loading_named">Đang tải %1$s…</string>
-    <string name="d_replay_subtitle">Thống kê nghe nhạc trên các thiết bị của bạn</string>
     <string name="d_home_shortcuts_hint">Space phát/tạm dừng · Ctrl → bài tiếp · Ctrl L lời bài hát</string>
     <string name="d_home_loading">Đang tải Trang chủ…</string>
     <string name="d_home_error">Không tải được Trang chủ</string>
@@ -325,7 +324,6 @@
     <string name="d_imp_bring_from_info">Spotify: trên spotify.com, vào Tài khoản → Quyền riêng tư → Tải dữ liệu của bạn. Dữ liệu tài khoản đến sau vài ngày (một năm lượt phát); Lịch sử phát trực tuyến mở rộng đến trong tối đa 30 ngày (mọi lượt phát từ khi bạn tham gia). Chọn tệp zip nhận được, hoặc các tệp bên trong.\n\nYouTube Music: trên takeout.google.com, chọn YouTube và YouTube Music, chỉ lịch sử, dạng JSON. Chọn tệp zip hoặc watch-history.json.\n\nKhông có gì được gửi đi đâu cả. Để tìm từng bài hát, Prism tìm bài đó giống như cách tìm kiếm của nó.</string>
     <string name="d_imp_spotify_detail">Bản tải dữ liệu của nó: lượt phát của bạn</string>
     <string name="d_imp_brought">Đã đưa vào %1$s lượt phát của %2$s bài hát. Prism đang khớp chúng ngay bây giờ.</string>
-    <string name="d_imp_library_on_phone">Bài hát đã thích, danh sách phát, album và nghệ sĩ của nó chưa được đưa vào trên máy tính. Hãy đưa bản tải này vào trên điện thoại cho những mục đó.</string>
     <string name="d_imp_remove_text">Lượt phát của nó sẽ rời khỏi Replay, Rewind và các bản mix của bạn.</string>
     <string name="d_imp_matching_now">Đang khớp: %1$s trên %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -378,9 +376,7 @@
     <string name="d_smart_days">Ngày</string>
     <string name="d_tag_delete_confirm">Xóa thẻ \"%1$s\" khỏi mọi bài hát?</string>
     <!-- desktop/finish-m9 -->
-    <string name="d_open_files_not_ready">Chưa thể mở tệp nhạc trên máy.</string>
     <string name="d_link_opening">Đang mở liên kết…</string>
-    <string name="d_link_invalid">Không thể mở liên kết đó.</string>
     <string name="d_blend_subtitle">Danh sách phát của hai gu nhạc. Hãy để bạn bè quét mã QR của bạn trên điện thoại, hoặc dán mã của họ vào đây.</string>
     <string name="d_blend_copy_code">Sao chép mã của tôi</string>
     <string name="d_blend_paste_hint">Dán mã PRISMBLEND1:</string>
@@ -468,7 +464,6 @@
     <string name="d_whats_new_sync_2">Quét mã QR ở đây bằng camera điện thoại: Prism mang danh sách phát, Look và Replay của bạn sang, và trên cùng Wi-Fi chúng luôn đồng bộ. Có trong %1$s.</string>
     <string name="d_sync_too_long">Mất quá lâu. Hãy kiểm tra điện thoại đang cùng Wi-Fi và Prism đang mở.</string>
     <string name="d_sync_not_pairing">%1$s hiện không ghép nối để đồng bộ. Mở %2$s trên đó rồi thử lại.</string>
-    <string name="d_sync_sign_in_first">%1$s chưa đăng nhập. Hãy quét mã QR của nó: việc này sẽ đăng nhập và ghép nối.</string>
     <string name="d_sync_scan_signed_out_2">Đã đăng xuất ở đây: quét mã QR bằng camera điện thoại. Việc này ghép nối máy tính này để đồng bộ, và đăng nhập nó nếu điện thoại của bạn đã đăng nhập.</string>
     <string name="d_sync_waiting">Đang chờ điện thoại. Nếu chưa đồng bộ sớm, hãy quét lại mã QR.</string>
     <string name="d_sync_mark_failed">Đã đăng nhập trên %1$s nhưng không lưu được ghép nối để đồng bộ. Hãy quét lại mã QR của nó.</string>

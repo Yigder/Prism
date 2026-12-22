@@ -90,6 +90,8 @@ object ShareLinks {
             v != null -> song(v)
             path.firstOrNull() == "shorts" && path.size > 1 -> song(path[1])
             list != null -> playlist(list)
+            // A stream's or an embedded player's link names its video in the path ("videoseries" and "live_stream" aren't one).
+            path.firstOrNull() in setOf("live", "embed") && path.size > 1 && path[1] !in setOf("videoseries", "live_stream") -> song(path[1])
             path.firstOrNull() == "channel" && path.size > 1 -> artist(path[1])
             else -> null
         }

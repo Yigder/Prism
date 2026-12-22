@@ -138,7 +138,6 @@ fun TvLyricsScreen(
     clock: State<Long>,
     modifier: Modifier = Modifier,
     picked: Int? = null,
-    accent: Color? = null,
     roman: List<LyricLine?>? = null,
     romanInstead: Boolean = false,
     translations: List<String?>? = null,
@@ -479,7 +478,6 @@ fun TvLyricsPlace(
     loading: Boolean,
     unavailable: Boolean,
     source: String?,
-    accent: Color?,
     onPlayPause: () -> Unit = {},
     roman: List<LyricLine?>? = null,
     romanInstead: Boolean = false,
@@ -560,7 +558,7 @@ fun TvLyricsPlace(
     ) {
         // The clock is read only where words are drawn (not here, or the whole page would be redrawn every frame).
         TvLyricsScreen(
-            now, TvLyrics(lines, current, 0L, source), clock, picked = picked, accent = accent,
+            now, TvLyrics(lines, current, source), clock, picked = picked,
             roman = roman, romanInstead = romanInstead, translations = translations, linesFocus = linesFocus, overVideo = overVideo,
             toButtons = buttonsFocus, chrome = chrome,
             modifier = Modifier.onPreviewKeyEvent { e ->
@@ -571,7 +569,9 @@ fun TvLyricsPlace(
                     Key.DirectionDown -> { picked = ((picked ?: current) + 1).coerceAtMost(lines.lastIndex); true }
                     Key.DirectionCenter, Key.Enter -> {
                         val p = picked
-                        if (p != null) { onSeek(lines[p].timeMs); picked = null } else onPlayPause()
+                        // Plain lyrics' lines have no time: OK plays or pauses there, rather than starting the song over.
+                        if (p != null && lines[p].timeMs >= 0) onSeek(lines[p].timeMs) else onPlayPause()
+                        picked = null
                         true
                     }
                     else -> false
@@ -741,14 +741,13 @@ fun TvSongLyrics(onGone: () -> Unit, overVideo: Boolean = false) {
     // rather than looking every frame.
     val jumps by c.player.jumps.collectAsState()
     val clock = androidx.compose.runtime.key(jumps) { com.prism.music.ui.player.rememberLyricClock(now.playing) }
-    val accent = rememberTvAccent(now.art)
     val lines = state.lines
     val current = tvCurrentLine(lines, clock)
     val roman = com.prism.music.ui.player.rememberRomanized(state)
     val romanInstead = com.prism.music.ui.player.romanizeMode(s.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
     val translations = rememberTvTranslations(lines)
     TvLyricsPlace(
-        now, lines, current, clock, state.loading, state.unavailable, state.source?.label, accent, onPlayPause = { c.player.togglePlay() },
+        now, lines, current, clock, state.loading, state.unavailable, state.source?.label, onPlayPause = { c.player.togglePlay() },
         roman = roman, romanInstead = romanInstead, translations = translations, overVideo = overVideo,
     ) { ms -> c.player.seekToLyric(ms) }
 }

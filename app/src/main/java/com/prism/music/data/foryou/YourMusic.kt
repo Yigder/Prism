@@ -118,7 +118,7 @@ class YourMusic(private val c: AppContainer) {
         val now = System.currentTimeMillis()
         val play: (Song) -> Boolean = { ok(it) && !it.isVideo && (!offlineOnly || c.availableOffline(it.id)) }
         val byId = s.events.groupBy { it.songId }
-        val last = byId.mapValues { (_, e) -> e.maxOf { it.timestamp } }
+        val last = s.last
 
         fun counted(from: Long, to: Long) = s.events.asSequence().filter { it.timestamp in from until to }.groupingBy { it.songId }.eachCount()
 
@@ -206,7 +206,7 @@ class YourMusic(private val c: AppContainer) {
         fun j(id: String) = 0.85 + 0.3 * (((id + day + draw).hashCode().toLong() and 0xffff) / 65535.0)
         fun seed(salt: String) = drawSeed(day, salt, draw)
 
-        val last = s.events.groupBy { it.songId }.mapValues { (_, e) -> e.maxOf { it.timestamp } }
+        val last = s.last
         val favourites = s.songs.values
             .filter { fresh(it) && (last[it.id] ?: 0) < now - 3 * DAY && affinity(it) > 0.15 && (it.durationSec == 0 || it.durationSec >= 60) }
             .distinctBy { LocalRadio.sameSong(it) }

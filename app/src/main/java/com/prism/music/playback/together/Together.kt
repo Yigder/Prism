@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -245,7 +246,10 @@ class Together(private val app: Application, private val c: AppContainer) {
         }
 
         /** Whether [id] is playing or still to come (main thread). */
-        fun queued(id: String): Boolean = snapshot(this, all = true).songs.any { it.id == id }
+        fun queued(id: String): Boolean {
+            val queue = c.player.queue.value
+            return playingNow()?.id == id || c.player.upNext.value.any { queue.getOrNull(it)?.song?.id == id }
+        }
 
         private fun isBy(song: Song, by: String) {
             addedBy.remove(song.id)
@@ -396,13 +400,15 @@ class Together(private val app: Application, private val c: AppContainer) {
         launch { merge(pc.currentSong.map { 0 }, pc.queue.map { 1 }, pc.upNext.map { 2 }).collect { h.changed() } }
     }
 
-    /** What's playing here and what comes next, as far as guests are told ([all]: to the end) (main thread). */
-    private fun snapshot(h: Hosted, all: Boolean = false): Msg.State {
+    /** The song playing here (main thread). */
+    private fun playingNow(): Song? = c.player.queue.value.getOrNull(c.player.currentIndex.value)?.song ?: c.player.currentSong.value
+
+    /** What's playing here and what comes next, as far as guests are told (main thread). */
+    private fun snapshot(h: Hosted): Msg.State {
         val pc = c.player
         val queue = pc.queue.value
-        val current = queue.getOrNull(pc.currentIndex.value)?.song ?: pc.currentSong.value
-        val upcoming = pc.upNext.value.mapNotNull { queue.getOrNull(it)?.song }.let { if (all) it else it.take(24) }
-        val songs = listOfNotNull(current) + upcoming
+        val upcoming = pc.upNext.value.asSequence().mapNotNull { queue.getOrNull(it)?.song }.take(24).toList()
+        val songs = listOfNotNull(playingNow()) + upcoming
         return Msg.State(
             songs = songs,
             positionMs = pc.position,
@@ -434,6 +440,15 @@ class Together(private val app: Application, private val c: AppContainer) {
 
     // ------------------------------------------------------------ Finding sessions
 
+    private open class QuietDiscovery : NsdManager.DiscoveryListener {
+        override fun onServiceFound(info: NsdServiceInfo) = Unit
+        override fun onServiceLost(info: NsdServiceInfo) = Unit
+        override fun onDiscoveryStarted(type: String) = Unit
+        override fun onDiscoveryStopped(type: String) = Unit
+        override fun onStartDiscoveryFailed(type: String, error: Int) = Unit
+        override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
+    }
+
     private var discovery: NsdManager.DiscoveryListener? = null
     private val resolveLock = Mutex()
 
@@ -442,15 +457,13 @@ class Together(private val app: Application, private val c: AppContainer) {
         val manager = nsd ?: return
         if (discovery != null) return
         _nearby.value = emptyList()
-        val listener = object : NsdManager.DiscoveryListener {
+        val listener = object : QuietDiscovery() {
             override fun onServiceFound(info: NsdServiceInfo) {
                 if (info.serviceType.contains(SERVICE_LABEL) && !(_state.value is TogetherState.Hosting && info.serviceName.endsWith(myName))) resolve(info)
             }
-            override fun onServiceLost(info: NsdServiceInfo) { _nearby.value = _nearby.value.filterNot { it.key == info.serviceName } }
-            override fun onDiscoveryStarted(type: String) = Unit
-            override fun onDiscoveryStopped(type: String) = Unit
+            // (These come on several threads at once, as do the sessions found.)
+            override fun onServiceLost(info: NsdServiceInfo) { _nearby.update { all -> all.filterNot { it.key == info.serviceName } } }
             override fun onStartDiscoveryFailed(type: String, error: Int) { discovery = null }
-            override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
         }
         discovery = listener
         runCatching { manager.discoverServices(SERVICE, NsdManager.PROTOCOL_DNS_SD, listener) }.onFailure { discovery = null }
@@ -460,14 +473,7 @@ class Together(private val app: Application, private val c: AppContainer) {
     @androidx.annotation.VisibleForTesting
     internal var scanningForTest: Boolean
         get() = discovery != null
-        set(on) { discovery = if (on) object : NsdManager.DiscoveryListener {
-            override fun onServiceFound(info: NsdServiceInfo) = Unit
-            override fun onServiceLost(info: NsdServiceInfo) = Unit
-            override fun onDiscoveryStarted(type: String) = Unit
-            override fun onDiscoveryStopped(type: String) = Unit
-            override fun onStartDiscoveryFailed(type: String, error: Int) = Unit
-            override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
-        } else null }
+        set(on) { discovery = if (on) QuietDiscovery() else null }
 
     fun stopDiscovery() {
         discovery?.let { l -> runCatching { nsd?.stopServiceDiscovery(l) } }
@@ -492,7 +498,7 @@ class Together(private val app: Application, private val c: AppContainer) {
                 } ?: return@withLock
                 val host = addressOf(resolved) ?: return@withLock
                 val found = NearbySession(resolved.serviceName.removePrefix(NAME_PREFIX), host, resolved.port, resolved.serviceName)
-                _nearby.value = _nearby.value.filterNot { it.key == found.key } + found
+                _nearby.update { all -> all.filterNot { it.key == found.key } + found }
             }
         }
     }
@@ -569,7 +575,12 @@ class Together(private val app: Application, private val c: AppContainer) {
         // (Another session may still be giving the queue back.)
         ending?.join()
         val why = v.visit.enter(host, port, code, label)
-        if (why != null) { v.visit.leave(); release(v); return@withContext why }
+        if (why != null) {
+            v.visit.leave()
+            // Said on the page too (the screen that asked left it while joining), unless another session took over.
+            synchronized(guard) { if (release(v)) _lastNews.value = why }
+            return@withContext why
+        }
         // (Left meanwhile: a scan started since is someone else's.)
         if (!holds(v)) return@withContext null
         stopDiscovery()

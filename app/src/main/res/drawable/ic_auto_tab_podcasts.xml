@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Podcasts" tab at the root of Android Auto (#900): white lines on nothing, as the car colors a tab icon by its see-through parts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10 10.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12 14v6.5M8.5 14a4.95 4.95 0 1 1 7 0M6 16.5a8.5 8.5 0 1 1 12 0" />
+</vector>

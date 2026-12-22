@@ -50,7 +50,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -77,6 +76,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -110,7 +110,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.prism.music.ui.components.pane
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -223,6 +222,14 @@ class LyricsState(
     /** Every answer already seen for this song, so switching back is instant. */
     private val found = HashMap<LyricsSource, Lyrics?>()
     private var selectJob: Job? = null
+    private val probes = mutableListOf<Job>()
+    /** Raised by every pick of the listener's, so a look-up started before it doesn't overwrite it. */
+    private var picks = 0
+    /** The title or artist was changed: saved rows may answer the old one, so sources are asked afresh. */
+    private var askAfresh = false
+    /** Nothing was found while offline, so it's worth looking again once back online. */
+    var missedOffline = false
+        private set
 
     /** Not looked up yet: on mobile data with "Lyrics on mobile data" off, they wait for the lyrics to be opened (#95). */
     var waiting by mutableStateOf(false)
@@ -264,13 +271,14 @@ class LyricsState(
         // Podcast episodes have no lyrics: don't ask ten lyric services about one.
         if (song.isEpisode) { lyrics = null; loading = false; settled = true; return }
         loading = true
-        if (savedOnly) {
-            lyrics = try { repo.savedOnly(song) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
-            waiting = lyrics == null
-        } else {
-            lyrics = try { repo.auto(song) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
-            waiting = false
-        }
+        // Until this one finishes too: cut short (the network changed), it is started again.
+        settled = false
+        val before = picks
+        val answer = try { if (savedOnly) repo.savedOnly(song) else repo.auto(song) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
+        if (picks != before) { settled = true; return }
+        lyrics = answer
+        waiting = savedOnly && answer == null
+        missedOffline = !savedOnly && answer == null && !repo.online()
         source = lyrics?.source
         lyrics?.let { found[it.source] = it; providers[it.source] = it.state() }
         loading = false
@@ -279,14 +287,26 @@ class LyricsState(
 
     private suspend fun lookup(src: LyricsSource): Lyrics? {
         if (found.containsKey(src)) return found[src]
-        val l = repo.fetch(song, src)
-        found[src] = l
+        val l = repo.fetch(song, src, force = askAfresh)
+        if (!unasked(src, l)) found[src] = l
         return l
+    }
+
+    /** No answer because there's no network, which says nothing about whether [src] has the lyrics. */
+    private fun unasked(src: LyricsSource, l: Lyrics?) =
+        l == null && src != LyricsSource.USER && src != LyricsSource.EMBEDDED && !repo.online()
+
+    private fun answer(src: LyricsSource, l: Lyrics?) = if (unasked(src, l)) ProviderState.UNKNOWN else l.state()
+
+    private fun picked() {
+        picks++
+        waiting = false
+        selectJob?.cancel()
     }
 
     /** Switches to [src]; the pick is remembered for this song (and its saved lyrics used offline). */
     fun select(src: LyricsSource) {
-        selectJob?.cancel()
+        picked()
         source = src
         repo.choose(song, src)
         if (found.containsKey(src)) {
@@ -301,14 +321,15 @@ class LyricsState(
             if (source == src) {
                 lyrics = l
                 loading = false
+                if (unasked(src, l)) missedOffline = true
             }
-            providers[src] = l.state()
+            providers[src] = answer(src, l)
         }
     }
 
     /** Fetches the current source's lyrics again, replacing the saved copy (or, with none found yet, asks every source again). */
     fun redownload() {
-        selectJob?.cancel()
+        picked()
         val src = source ?: run {
             loading = true
             selectJob = scope.launch {
@@ -326,12 +347,12 @@ class LyricsState(
         selectJob = scope.launch {
             val l = try { repo.fetch(song, src, force = true) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
             // Keep what we had if the fresh download failed.
-            if (l != null || found[src] == null) found[src] = l
+            if (!unasked(src, l) && (l != null || found[src] == null)) found[src] = l
             if (source == src) {
                 lyrics = found[src]
                 loading = false
             }
-            providers[src] = found[src].state()
+            providers[src] = answer(src, found[src])
         }
     }
 
@@ -345,7 +366,10 @@ class LyricsState(
     fun searchAgainAs(title: String, artist: String, sources: List<LyricsSource>) {
         repo.setSearchAs(song, title, artist)
         repo.forgetChoice(song)
-        selectJob?.cancel()
+        picked()
+        probes.forEach { it.cancel() }
+        probes.clear()
+        askAfresh = true
         found.clear(); providers.clear(); censoredSources.clear()
         loading = true
         selectJob = scope.launch {
@@ -361,12 +385,11 @@ class LyricsState(
     /** Saves [lrc] as the listener's own synced lyrics for this song and shows them at once (1.8.9, S1). */
     suspend fun saveUserSynced(lrc: String): Boolean {
         val l = repo.saveUserLyrics(song, lrc) ?: return false
-        selectJob?.cancel()
+        picked()
         found[LyricsSource.USER] = l
         providers[LyricsSource.USER] = l.state()
         lyrics = l
         source = LyricsSource.USER
-        waiting = false
         loading = false
         settled = true
         return true
@@ -385,8 +408,8 @@ class LyricsState(
         sources.forEach { src ->
             if (providers[src].let { it != null && it != ProviderState.UNKNOWN }) return@forEach
             providers[src] = ProviderState.LOADING
-            scope.launch {
-                providers[src] = try { lookup(src).state() } catch (e: CancellationException) {
+            probes += scope.launch {
+                providers[src] = try { answer(src, lookup(src)) } catch (e: CancellationException) {
                     providers[src] = ProviderState.UNKNOWN
                     throw e
                 } catch (e: Exception) { ProviderState.UNKNOWN }
@@ -417,8 +440,11 @@ fun rememberLyricsState(song: Song, opened: Boolean = true): LyricsState {
     val state = remember(song.id) { LyricsState(repo, song, scope) }
     val metered by c.network.metered.collectAsState()
     val hold = metered && !LocalAppSettings.current.lyrics.onMobileData
-    LaunchedEffect(song.id, opened, hold) {
-        if (!state.settled || state.waiting && (opened || !hold)) state.loadAuto(savedOnly = hold && !opened)
+    val online by c.network.online.collectAsState()
+    // Keyed on what changes the answer: opening the lyrics while they're looked up mustn't start that over.
+    val savedOnly = hold && !opened
+    LaunchedEffect(song.id, savedOnly, online) {
+        if (!state.settled || !savedOnly && (state.waiting || online && state.missedOffline)) state.loadAuto(savedOnly)
     }
     return state
 }
@@ -615,12 +641,9 @@ internal fun CurrentLyricStripBox(
     }
 }
 
-/**
- * Current lyric, one line, directly above the scrubber. [overScrubber] kept for caller compatibility;
- * the line is centred vertically in its box with balanced padding (#651).
- */
+/** Current lyric, one line, directly above the scrubber, centered vertically in its box with balanced padding (#651). */
 @Composable
-fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, singleLine: Boolean = false, onClick: (() -> Unit)?) {
+fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, singleLine: Boolean = false, onClick: (() -> Unit)?) {
     // Romanized "instead": the strip sings the Latin spelling too (same timings).
     val roman = rememberRomanized(state)
     val instead = romanizeMode(state.song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
@@ -910,31 +933,12 @@ fun SweptLine(
                     if (sung <= 0f) return@drawWithContent
                     drawContent()
                     // Erase what hasn't been sung yet, with a soft edge so the light glides through the word.
-                    val feather = size.height.coerceAtMost(l.getLineBottom(0) - l.getLineTop(0)) * 0.55f
-                    val textLen = line.text.length
-                    val edges = rows.edges(l)
-                    for (li in 0 until l.lineCount) {
-                        val ls = l.getLineStart(li)
-                        val le = l.getLineEnd(li, visibleEnd = true)
-                        val top = edges[li]
-                        val bottom = edges[li + 1]
-                        if (sung >= le) continue
-                        if (sung <= ls) {
-                            drawRect(Color.Black, Offset(0f, top), androidx.compose.ui.geometry.Size(size.width, bottom - top), blendMode = BlendMode.DstOut)
-                            continue
+                    forEachSweptRow(l, rows.edges(l), line, sung) { top, bottom, part, from, to, rtlLine ->
+                        val rowSize = androidx.compose.ui.geometry.Size(size.width, bottom - top)
+                        when (part) {
+                            ROW_TO_COME -> drawRect(Color.Black, Offset(0f, top), rowSize, blendMode = BlendMode.DstOut)
+                            ROW_SINGING -> drawRect(fadedAt(SolidColor(Color.Black), from, to, !rtlLine), Offset(0f, top), rowSize, blendMode = BlendMode.DstOut)
                         }
-                        val ci = sung.toInt().coerceIn(0, textLen - 1)
-                        val box = l.getBoundingBox(ci)
-                        // A right-to-left letter is read from its right edge.
-                        val rtlChar = l.getBidiRunDirection(ci) == androidx.compose.ui.text.style.ResolvedTextDirection.Rtl
-                        val x = if (rtlChar) box.right - box.width * (sung - ci) else box.left + box.width * (sung - ci)
-                        // What's still to come lies after x: to its right, or to its left in a right-to-left line.
-                        val rtlLine = l.getParagraphDirection(ls) == androidx.compose.ui.text.style.ResolvedTextDirection.Rtl
-                        drawRect(
-                            if (rtlLine) Brush.horizontalGradient(0f to Color.Black, 1f to Color.Transparent, startX = x - feather / 2, endX = x + feather / 2)
-                            else Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black, startX = x - feather / 2, endX = x + feather / 2),
-                            Offset(0f, top), androidx.compose.ui.geometry.Size(size.width, bottom - top), blendMode = BlendMode.DstOut,
-                        )
                     }
                 },
         )
@@ -1484,8 +1488,9 @@ fun LyricsPanel(
     val alsoActive by remember(lines) { derivedStateOf { if (!synced) emptyList() else lines.activeAt(clock.value) } }
     // The list follows the earliest line still being sung, so an overlapping pair stays in view together.
     val lead by remember(lines) { derivedStateOf { if (!synced) -1 else lines.activeAt(clock.value + 300).firstOrNull() ?: -1 } }
-    val listState = rememberLazyListState()
-    var browsing by remember { mutableStateOf(false) }
+    // Each song's own: lyrics without timings would otherwise open where the last song's were left.
+    val listState = rememberSaveable(state.song.id, saver = LazyListState.Saver) { LazyListState() }
+    var browsing by remember(state.song.id) { mutableStateOf(false) }
     var placed by remember(state.song.id) { mutableStateOf(false) }
 
     LaunchedEffect(listState) {
@@ -1913,24 +1918,6 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawNote(color: Co
     }
 }
 
-/** "Lyrics from X  Change" — shown above the scrubber while lyrics are open. */
-@Composable
-fun LyricsStatusWithChange(state: LyricsState, onChange: () -> Unit) {
-    val status = when {
-        state.loading -> tr(R.string.looking_for_lyrics)
-        state.lyrics == null -> tr(R.string.no_lyrics_found)
-        else -> tr(R.string.lyrics_from, state.lyrics!!.source.label)
-    }
-    Row(Modifier.fillMaxWidth().offset(y = 6.dp).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(status, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-        Spacer(Modifier.width(8.dp))
-        Text(
-            tr(R.string.change), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.72f), textDecoration = TextDecoration.Underline,
-            modifier = Modifier.clickable(remember { MutableInteractionSource() }, indication = null, onClick = onChange),
-        )
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
@@ -1938,7 +1925,9 @@ fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
     val settings by c.settings.flow.collectAsState()
     val scope = rememberCoroutineScope()
     // Only the sources turned on in Settings → Lyrics (#51).
-    LaunchedEffect(state.song.id) { state.probeAll(settings.lyricsSources) }
+    val online by LocalContainer.current.network.online.collectAsState()
+    // Asked again once the network is back: offline, sources are left unanswered.
+    LaunchedEffect(state.song.id, online) { state.probeAll(settings.lyricsSources) }
     val scheme = MaterialTheme.colorScheme
     val ui = com.prism.music.ui.theme.LocalUi.current
     // The same frosted sheet as the player's ⋯ menu it opens from.
@@ -1980,7 +1969,8 @@ fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
                         )
                         Text(
                             when (st) {
-                                ProviderState.LOADING, ProviderState.UNKNOWN -> tr(R.string.checking)
+                                ProviderState.LOADING -> tr(R.string.checking)
+                                ProviderState.UNKNOWN -> tr(if (online) R.string.checking else R.string.you_re_offline)
                                 ProviderState.FOUND_KARAOKE -> tr(R.string.karaoke_lights_up_word_by_word)
                                 ProviderState.FOUND_SYNCED -> tr(R.string.time_synced_lines)
                                 ProviderState.FOUND_PLAIN -> tr(R.string.plain_text)

@@ -1,7 +1,11 @@
 package desktop.player
 
 import com.prism.music.data.model.Song
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 
 /**
  * What the desktop's screens see of the player: the queue, the song playing and the transport. The screens only ever
@@ -204,3 +208,6 @@ data class PlayerState(
     /** Songs left to play, the playing one included: [remaining], or counted from [index] when that isn't known. */
     val songsLeft: Int get() = if (remaining >= 0) remaining else if (index < 0) 0 else (queue.size - index).coerceAtLeast(0)
 }
+
+/** Each thing that went wrong ([PlayerState.error]), once, as it comes. */
+fun Flow<PlayerState>.problems(): Flow<String> = map { it.error }.distinctUntilChanged().filterNotNull()

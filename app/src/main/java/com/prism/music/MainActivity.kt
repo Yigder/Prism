@@ -182,6 +182,8 @@ open class MainActivity : ComponentActivity() {
         val c = container
         c.notificationAnswer?.let { answer -> c.notificationAnswer = null; answer(com.prism.music.data.Notifications.allowed(this)) }
     }
+    private val askForNotifications: () -> Unit =
+        { if (Build.VERSION.SDK_INT >= 33) runOnUiThread { notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prismEdgeToEdge()
@@ -212,7 +214,7 @@ open class MainActivity : ComponentActivity() {
         }
         // 1.8.8: a new install is given First steps (once), never the history pager.
         com.prism.music.ui.tour.FirstSteps.load(this, c.returningUser == true)
-        c.notificationPrompt = { if (Build.VERSION.SDK_INT >= 33) runOnUiThread { notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) } }
+        c.notificationPrompt = askForNotifications
         SmartDownloadWorker.schedule(this, c.settings.current.smartDownloads)
         // Tidies the smart-download queue (it only adds more if it's been a while).
         if (c.settings.current.smartDownloads) SmartDownloadWorker.runNow(this, force = false)
@@ -287,6 +289,12 @@ open class MainActivity : ComponentActivity() {
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
         com.prism.music.playback.MixTempo.touched(ev.actionMasked)
         return super.dispatchTouchEvent(ev)
+    }
+
+    override fun onDestroy() {
+        // The container outlives the activity: it mustn't go on asking through one that's gone (launching from it throws).
+        if (container.notificationPrompt === askForNotifications) container.notificationPrompt = null
+        super.onDestroy()
     }
 
     override fun onUserLeaveHint() {
@@ -615,6 +623,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // #264 (1.8.0): on a tablet the listener picks bottom or side; phones (compact) always have the tabs at the bottom.
         val useRail = showChrome && window.rail && settings.behavior.tabBarPosition != com.prism.music.data.prefs.TabBarPosition.BOTTOM
         val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current
+        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
         val cutoutStart = WindowInsets.displayCutout.union(WindowInsets.navigationBars).asPaddingValues().calculateStartPadding(layoutDirection)
         val railInset = if (useRail) cutoutStart + RAIL_MARGIN + RAIL_WIDTH + 4.dp else 0.dp
         // Room the pages leave at the bottom for the bar, the mini player and the system's own bar.
@@ -755,7 +764,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                     Modifier.fillMaxSize().then(underPlayer).nestedScroll(barScroll)
                         // The page is copied only when glass will sample it (#343), on the background behind it (1.8.7).
                         .glassSource(haze, com.prism.music.ui.theme.glassSamplesThePage(Build.VERSION.SDK_INT, settings.liquidGlass, settings.frostedGlass), MaterialTheme.colorScheme.background)
-                        .then(if (settings.swipeTabs && !useRail) swipeBetweenTabs(tabs, route, selectTab) else Modifier),
+                        .then(if (settings.swipeTabs && !useRail) swipeBetweenTabs(tabs, route, rtl, selectTab) else Modifier),
                 ) {
                   CompositionLocalProvider(com.prism.music.ui.components.LocalHiddenByPlayer provides hiddenByPlayer) {
                     // The same cross-fade both ways, and for the back gesture too: left to its default,
@@ -1018,15 +1027,19 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 val artAhead = song?.takeIf { !playerOpen }?.let { c.covers.art(it) }
                 if (artAhead != null) {
                     val warmContext = androidx.compose.ui.platform.LocalContext.current
-                    LaunchedEffect(artAhead, settings.fullBleedArtwork, settings.player.background, settings.player.blur) {
+                    val bgAhead = settings.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())
+                    val sharpAhead = settings.player.coverSharp && bgAhead == com.prism.music.data.prefs.PlayerBackground.BLUR
+                    LaunchedEffect(artAhead, settings.fullBleedArtwork, bgAhead, sharpAhead, settings.player.blur, settings.immersivePlayer, settings.lyricsLook.pageBackground) {
                         // Not as the song starts, whose own start comes first, nor for a song skipped straight past.
                         kotlinx.coroutines.delay(1_500)
                         runCatching {
                             com.prism.music.ui.player.warmPlayerArt(
                                 warmContext, artAhead, settings.fullBleedArtwork,
-                                meshToo = settings.player.background != com.prism.music.data.prefs.PlayerBackground.GRADIENT &&
-                                    settings.player.background != com.prism.music.data.prefs.PlayerBackground.ONE_COLOR,
+                                meshToo = bgAhead != com.prism.music.data.prefs.PlayerBackground.GRADIENT &&
+                                    bgAhead != com.prism.music.data.prefs.PlayerBackground.ONE_COLOR,
                                 blurStrength = settings.player.blur,
+                                blurToo = com.prism.music.ui.player.showsCoverBlur(bgAhead, settings.lyricsLook.pageBackground) || settings.immersivePlayer,
+                                sharpToo = sharpAhead,
                             )
                         }
                     }
@@ -1320,7 +1333,7 @@ private fun TabBar(
  * carousel, a pager, a slider take theirs) goes to the tab beside it. Watched after the page has had the touch, so it
  * never takes a swipe from what's under the finger.
  */
-private fun swipeBetweenTabs(tabs: List<Tab>, route: String?, onSelect: (String) -> Unit): Modifier = Modifier.pointerInput(tabs, route) {
+private fun swipeBetweenTabs(tabs: List<Tab>, route: String?, rtl: Boolean, onSelect: (String) -> Unit): Modifier = Modifier.pointerInput(tabs, route, rtl) {
     val here = tabs.indexOfFirst { route == it.route || route?.substringBefore('?') == it.route }
     if (here < 0) return@pointerInput
     val far = 96.dp.toPx()
@@ -1339,10 +1352,13 @@ private fun swipeBetweenTabs(tabs: List<Tab>, route: String?, onSelect: (String)
             if (!change.pressed) break
         }
         if (taken || abs(dx) < far || abs(dx) < abs(dy) * 2.5f) return@awaitEachGesture
-        val next = here + if (dx < 0) 1 else -1
+        val next = here + swipeStep(dx, rtl)
         tabs.getOrNull(next)?.let { onSelect(it.route) }
     }
 }
+
+/** Which way along the tabs a sideways swipe of [dx] goes: right to left, the next tab is the one on the left. */
+internal fun swipeStep(dx: Float, rtl: Boolean): Int = if ((dx < 0) != rtl) 1 else -1
 
 /** I184 (#725, 1.8.9.5): the tab bar's fill color for [fill] and [tint] (USUAL = as before; ACCENT tints with [accent]). */
 internal fun navBarFillColor(

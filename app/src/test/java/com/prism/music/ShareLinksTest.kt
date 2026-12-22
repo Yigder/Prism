@@ -25,6 +25,9 @@ class ShareLinksTest {
         assertEquals("https://music.youtube.com/watch?v=dQw4w9WgXcQ", ShareLinks.findIn("Check this out https://youtu.be/dQw4w9WgXcQ?si=xyz"))
         assertEquals("https://music.youtube.com/watch?v=dQw4w9WgXcQ", ShareLinks.findIn("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42"))
         assertEquals("https://music.youtube.com/watch?v=abc123", ShareLinks.findIn("https://m.youtube.com/shorts/abc123"))
+        assertEquals("https://music.youtube.com/watch?v=abc123", ShareLinks.findIn("https://www.youtube.com/live/abc123?si=x"))
+        assertEquals("https://music.youtube.com/watch?v=abc123", ShareLinks.findIn("https://www.youtube.com/embed/abc123"))
+        assertEquals("https://music.youtube.com/playlist?list=PLx", ShareLinks.findIn("https://www.youtube.com/embed/videoseries?list=PLx"))
         assertEquals("https://music.youtube.com/playlist?list=PLx", ShareLinks.findIn("(https://youtube.com/playlist?list=PLx)"))
         assertEquals("https://music.youtube.com/channel/UCabc", ShareLinks.findIn("https://www.youtube.com/channel/UCabc"))
         // YouTube Music links go through as they are.

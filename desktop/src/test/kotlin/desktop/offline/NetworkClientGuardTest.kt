@@ -22,8 +22,6 @@ class NetworkClientGuardTest {
         "com/prism/music/AppContainer.kt",
         // Local loopback WebSocket client for Edge/Chrome DevTools (127.0.0.1 only, also installs OfflineMode.Interceptor).
         "desktop/web/Cdp.kt",
-        // Standalone developer CLI spike (not shipped in the Windows app; installs OfflineMode.Interceptor too).
-        "desktop/spike/Spike.kt",
     )
 
     /** Files allowed to use HttpURLConnection or URL.openConnection (none expected in desktop). */

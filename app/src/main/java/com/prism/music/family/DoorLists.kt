@@ -16,6 +16,7 @@ import com.prism.music.data.LibEntry
 import com.prism.music.data.LibrarySearch
 import com.prism.music.data.PrismLibrary
 import com.prism.music.data.SongVersions
+import com.prism.music.data.foryou.Mix
 import com.prism.music.data.local.LocalMusic
 import com.prism.music.data.local.OpenedAudio
 import com.prism.music.data.model.AlbumItem
@@ -50,7 +51,10 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import java.lang.ref.SoftReference
 
 /**
  * Rows of covers, things to do and search answers, for the family door ([MusicDoor]). Everything comes from what the
@@ -147,7 +151,7 @@ object DoorLists {
                 ALBUM -> album(c, key).let { a -> a?.let { thingOf(c, it) } to (a != null) }
                 PLAYLIST -> playlistItem(c, key)
                 ARTIST -> artist(c, key).let { a -> a?.let { thingOf(c, it) } to (a != null) }
-                MIX -> mixThing(c, key).let { it to (it != null) }
+                MIX -> c.forYou.mix(key).let { m -> m?.let(::mixThing) to (m != null) }
                 else -> null to false
             }
         } ?: return null
@@ -305,11 +309,9 @@ object DoorLists {
     private suspend fun mixes(c: AppContainer): List<Thing> =
         c.forYou.mixes.filterNotNull().first().asSequence()
             .filter { m -> m.songs.isNotEmpty() && (c.network.isOnline() || m.songs.any { c.availableOffline(it.id) }) }
-            .take(FamilyDoor.MAX_ITEMS)
-            .map { Thing("$MIX:${it.id}", PLAYLIST, it.title, it.subtitle, picture(it.covers.firstOrNull(), "ic_auto_foryou")) }.toList()
+            .take(FamilyDoor.MAX_ITEMS).map(::mixThing).toList()
 
-    private suspend fun mixThing(c: AppContainer, key: String): Thing? =
-        c.forYou.mix(key)?.let { Thing("$MIX:${it.id}", PLAYLIST, it.title, it.subtitle, picture(it.covers.firstOrNull(), "ic_auto_foryou")) }
+    private fun mixThing(mix: Mix) = Thing("$MIX:${mix.id}", PLAYLIST, mix.title, mix.subtitle, picture(mix.covers.firstOrNull(), "ic_auto_foryou"))
 
     /** A song anywhere the phone knows it. */
     private suspend fun song(c: AppContainer, key: String): Song? =
@@ -361,6 +363,23 @@ object DoorLists {
 
     // ------------------------------------------------------------ Searching
 
+    private class Indexed(val index: LibrarySearch.Index, val spellings: Map<String, String>)
+
+    /** The last library searched: indexing a big one can take longer than the door waits. Android may drop it for memory. */
+    @Volatile private var indexed = SoftReference<Indexed>(null)
+    private val indexing = Mutex()
+
+    /** The index of [entries], made only when they changed since the last one. One at a time: a late one is ready for the next ask. */
+    internal suspend fun indexOf(entries: List<LibEntry>, spellings: Map<String, String>): LibrarySearch.Index = indexing.withLock {
+        indexed.get()?.takeIf { it.spellings == spellings && same(it.index.entries, entries) }?.index
+            ?: LibrarySearch.Index(entries, spellings).also { indexed = SoftReference(Indexed(it, spellings)) }
+    }
+
+    private fun same(a: List<LibEntry>, b: List<LibEntry>) = a.size == b.size && a.indices.all { i ->
+        val x = a[i]; val y = b[i]
+        x.kind == y.kind && x.item == y.item && x.names == y.names && x.liked == y.liked && x.downloaded == y.downloaded && x.onPhone == y.onPhone
+    }
+
     /** [query] (already [LibrarySearch.norm]ed) in everything the phone holds, best first. */
     private suspend fun search(c: AppContainer, query: String): List<Thing> {
         val lists = c.prismLibrary.lists.value
@@ -372,7 +391,7 @@ object DoorLists {
             playlists(c).map { LibEntry(LibKind.PLAYLIST, it, listOf(it.title)) } +
             albums(c).map { LibEntry(LibKind.ALBUM, it, listOf(it.title, it.subtitle)) } +
             artists(c).map { LibEntry(LibKind.ARTIST, it, listOf(it.title)) }
-        val index = LibrarySearch.Index(entries, c.titleSpellings.known.value)
+        val index = indexOf(entries, c.titleSpellings.known.value)
         val perKind = HashMap<LibKind, Int>()
         // Its groups are by kind; here the best come first across them: a title starting with the words, then holding them.
         return LibrarySearch.find(index, query, LibFilter(), limit = Int.MAX_VALUE)

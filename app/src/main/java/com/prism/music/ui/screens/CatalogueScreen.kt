@@ -289,10 +289,6 @@ enum class HomeHiddenKind(val key: String) {
 /** The stored set ([com.prism.music.data.prefs.AppSettings.homeHideKinds]) as the chips that are ticked. */
 fun hideKindsToMerged(stored: Set<String>): Set<HomeHiddenKind> = HomeHiddenKind.entries.filter { it.key in stored }.toSet()
 
-/** What the chips are stored as; anything else already in the stored set ([before]) stays in it. */
-fun hideKindsToStored(kinds: Set<HomeHiddenKind>, before: Set<String> = emptySet()): Set<String> =
-    before - HomeHiddenKind.entries.map { it.key }.toSet() + kinds.map { it.key }
-
 // ---------------------------------------------------------------------------- The rows the kit has no type for
 
 /**
@@ -388,7 +384,14 @@ private fun HeaderPictureRow(changed: Boolean) {
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val file = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { savePhoto(context, uri, "home-header") }
-            if (file != null) c.settings.setHomeHeaderPicture(com.prism.music.ui.theme.Backdrop.photoValue(file.absolutePath))
+            if (file == null) {
+                android.widget.Toast.makeText(context, tr(R.string.couldn_t_use_that_picture), android.widget.Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            val value = com.prism.music.ui.theme.Backdrop.photoValue(file.absolutePath)
+            c.settings.setHomeHeaderPicture(value)
+            val kept = c.settings.stored.value.backdrops.values + value
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { dropOldPhotos(context, "home-header", kept) }
         }
     }
     val current = com.prism.music.ui.theme.Backdrop.parse(settings.home.headerPicture).first

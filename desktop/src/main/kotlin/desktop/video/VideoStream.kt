@@ -260,6 +260,9 @@ class VideoStream(
         } catch (_: InterruptedException) {
         } catch (e: Exception) {
             if (!closed) failure = e
+        } catch (e: LinkageError) {
+            // A DLL missing or held back: a failed video like any other, not a thread lost to an uncaught error.
+            if (!closed) failure = java.io.IOException(e)
         } finally {
             release()
         }

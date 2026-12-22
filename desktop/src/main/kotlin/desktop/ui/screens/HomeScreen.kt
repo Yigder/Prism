@@ -65,6 +65,7 @@ import com.prism.music.data.prefs.HomeShortcut
 import com.prism.music.data.prefs.QuickPicksSource
 import com.prism.music.data.prefs.RecentShows
 import com.prism.music.tr
+import desktop.ui.components.loadResult
 import desktop.data.ListeningData
 import desktop.data.MusicSource
 import desktop.data.Played
@@ -80,13 +81,9 @@ import desktop.ui.components.ShelfSection
 import desktop.ui.components.openBrowseItem
 import desktop.ui.state.Route
 import desktop.ui.theme.PrismDesktopTheme
-import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import com.prism.music.ui.theme.PrismIcons as PhoneIcons
-
-/** The greeting for [hour] (the phone's hours), with no words of the listener's own. */
-fun greetingForHour(hour: Int): String = homeGreeting(com.prism.music.data.prefs.AppSettings(), hour)
 
 /** YouTube's Home shelves as shown: without explicit songs when "Hide them" is set (#216), and none left empty. */
 internal fun homeShelves(shelves: List<Shelf>, explicit: com.prism.music.data.prefs.ExplicitContent): List<Shelf> =
@@ -139,7 +136,7 @@ fun HomeScreen(
     var uiState by remember(musicSource) { mutableStateOf<HomeUiState>(HomeUiState.Loading) }
     LaunchedEffect(musicSource, retryTick) {
         uiState = HomeUiState.Loading
-        uiState = runCatching { musicSource.home(forceRefresh = retryTick > 0) }
+        uiState = loadResult { musicSource.home(forceRefresh = retryTick > 0) }
             .fold(
                 onSuccess = { HomeUiState.Ready(it) },
                 onFailure = { HomeUiState.Error(desktop.offline.offlineErrorMessage(it, tr(R.string.d_home_error))) },
@@ -213,8 +210,7 @@ fun HomeScreen(
                                         is HomeBlock.Tiles -> ShortcutTiles(recent, onNavigate, onPlaySongs)
                                         is HomeBlock.QuickPicks -> QuickPicksSection(block.title, state.shelves, accountName, plays, liked, onPlaySongs, onStartRadio)
                                         is HomeBlock.MadeForYou -> {
-                                            val mixes by forYou.mixes.collectAsState()
-                                            MixShelf(block.title, mixes.orEmpty(), "home_made_for_you", onOpen = { onNavigate(Route.Mix(it.id, it.title)) })
+                                            MixShelf(block.title, ownMixes.orEmpty(), "home_made_for_you", onOpen = { onNavigate(Route.Mix(it.id, it.title)) })
                                             // New to you and Deep cuts beside it while Made for you is set to add them (desktop.foryou).
                                             if (forYou.discoverOnHome && blocks.none { it is HomeBlock.Discover }) DiscoverShelves(forYou, onNavigate)
                                         }
@@ -275,9 +271,10 @@ private fun HomeTop(recent: List<Song>, accountName: String?, nowPlaying: Song?,
     val spacing = PrismDesktopTheme.spacing
     val header = settings.home.header
     val greeting = homeGreeting(settings, LocalTime.now().hour)
-    val dateLabel = remember {
+    val today = rememberToday()
+    val dateLabel = remember(today) {
         val locale = Strings.activeLocale()
-        LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, MMMM d", locale)).uppercase(locale)
+        today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", locale)).uppercase(locale)
     }
     val pictured = header == HomeHeader.PICTURE || header == HomeHeader.NOW_PLAYING
     if (!pictured) {
@@ -377,13 +374,17 @@ private fun ShortcutTiles(recent: List<Song>, onNavigate: (Route) -> Unit, onPla
     val settings = PrismDesktopTheme.settings
     data class Tile(val key: String, val title: String, val icon: ImageVector?, val song: Song?, val onClick: () -> Unit)
     val tiles = buildList {
-        settings.home.shortcuts.filter { it in desktopShortcuts }.forEach { sc ->
+        settings.home.shortcuts.forEach { sc ->
             val (icon, route) = when (sc) {
                 HomeShortcut.LIKED -> PhoneIcons.named("Heart") to Route.PlaylistPage(desktop.ui.chrome.LIKED_PLAYLIST_ID, com.prism.music.tr(com.prism.music.R.string.liked_songs))
                 HomeShortcut.REPLAY -> PhoneIcons.History to Route.Replay
                 HomeShortcut.LIBRARY -> PhoneIcons.named("Library") to Route.Library
                 HomeShortcut.MOODS -> PhoneIcons.named("Mood") to Route.Explore
-                else -> PhoneIcons.Search to Route.Search("")
+                HomeShortcut.SEARCH -> PhoneIcons.Search to Route.Search("")
+                HomeShortcut.DOWNLOADS -> PhoneIcons.named("Download") to Route.Downloads
+                // The equalizer and Listen together live in Settings here.
+                HomeShortcut.EQUALIZER -> PhoneIcons.named("Equalizer") to Route.Settings(desktop.ui.settings.SettingsPage.SOUND_QUALITY.key)
+                HomeShortcut.TOGETHER -> PhoneIcons.named("Groups") to Route.Settings(desktop.ui.settings.SettingsPage.SPEAKERS_TVS_BROWSER.key)
             }
             add(Tile("home_tile_${sc.name}", sc.label, icon, null) { onNavigate(route) })
         }

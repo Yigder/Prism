@@ -30,7 +30,8 @@ class VideoHttpSource(
     private val fetching = HashSet<Long>()
     private var link: StreamLink = links.current()
     private var len = link.length
-    private var failure: IOException? = null
+    /** Pieces that couldn't be fetched, until their reader has been told: the next read asks again. */
+    private val failures = HashMap<Long, IOException>()
     private var refreshes = 0
     private val renewing = Any()
     @Volatile private var closed = false
@@ -64,10 +65,11 @@ class VideoHttpSource(
 
     private fun get(index: Long): ByteArray {
         synchronized(lock) {
+            failures.remove(index) // a fetch-ahead's, from before anyone wanted the piece
             while (true) {
                 if (closed) throw IOException("closed")
                 chunks[index]?.let { return it }
-                failure?.let { throw it }
+                failures.remove(index)?.let { throw it }
                 if (index !in fetching) { fetching += index; pool.execute { fetch(index) } }
                 lock.wait(100)
             }
@@ -134,7 +136,7 @@ class VideoHttpSource(
     }
 
     private fun fail(e: IOException, index: Long) = synchronized(lock) {
-        failure = e
+        failures[index] = e
         fetching -= index
         lock.notifyAll()
     }

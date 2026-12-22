@@ -17,6 +17,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -72,6 +76,8 @@ class DesktopConnect(
      * ([com.prism.music.sync.link.SyncNode.start]); the sync engine answers through its handler.
      */
     val sync: com.prism.music.sync.link.SyncNode? = null,
+    /** The home network card as it is now ([desktop.sync.DesktopSyncLink.homeFlow]); null without a network. */
+    private val homeCard: StateFlow<com.prism.music.sync.link.SyncHome?> = MutableStateFlow(null),
 ) : Closeable {
     private var watch: Job? = null
 
@@ -84,16 +90,13 @@ class DesktopConnect(
      */
     val live = kotlinx.coroutines.flow.MutableStateFlow<com.prism.music.sync.live.LiveRemote?>(null)
 
-    /** Follows the two switches (the web remote, being available) from now on. */
+    /** Follows the two switches (the web remote, being available), and the home network's address, from now on. */
     fun start() {
         sync?.start()
         watch = scope.launch(Dispatchers.IO) {
-            launch {
-                settings.flow.map { it.webRemote }.distinctUntilChanged().collect { on ->
-                    if (on && useHomeCard()) webRemote.start() else webRemote.stop()
-                }
-            }
-            settings.flow.map { it.handoffAvailable }.distinctUntilChanged().collect { on -> handoff.setAvailable(on) }
+            val address = homeCard.map { it?.address }
+            launch { keepOn(settings.flow.map { it.webRemote }, address, { useHomeCard() && webRemote.start() }, webRemote::stop) }
+            keepOn(settings.flow.map { it.handoffAvailable }, address, { handoff.setAvailable(true) }, { handoff.setAvailable(false) })
         }
     }
 
@@ -122,6 +125,23 @@ class DesktopConnect(
     }
 
     companion object {
+        /**
+         * Keeps a server on while [wanted]: started once there's a home network [address] (null: none yet), and again
+         * when that becomes another one. Losing the network leaves it be: the same address usually comes back.
+         */
+        internal suspend fun keepOn(wanted: Flow<Boolean>, address: Flow<Any?>, start: () -> Boolean, stop: () -> Unit) {
+            var on: Any? = null
+            combine(wanted.distinctUntilChanged(), address.distinctUntilChanged()) { w, a -> w to a }.collect { (want, now) ->
+                if (!want) {
+                    stop()
+                    on = null
+                } else if (now != null && now != on) {
+                    if (on != null) stop()
+                    on = if (start()) now else null
+                }
+            }
+        }
+
         /**
          * Opens each of [parts] on [scope]'s IO threads and closes them there when the result is closed; the caller
          * never waits for either.
@@ -173,8 +193,11 @@ class DesktopConnect(
                 mayPlay = { com.prism.music.data.ExplicitFilter.plays(settings.current.behavior.explicitContent, it) },
                 partyClock = partyClock, songDetails = { ids -> runCatching { ytm.queue(ids) }.getOrNull() }, keptIn = dataDir,
             )
-            val sync = desktop.sync.DesktopSyncLink.create(pairings, scope, addresses = desktop.sync.DesktopSyncLink.addressFile(File(dataDir, "sync-addresses.txt")))
-            return DesktopConnect(player, remote, cast, handoff, nearby, together, settings, scope, sync).also { it.start() }
+            val card = desktop.sync.DesktopSyncLink.homeFlow(scope, { NetworkCard.home() }, desktop.sync.DesktopSyncLink.POLL_MS)
+            val sync = desktop.sync.DesktopSyncLink.create(
+                pairings, scope, addresses = desktop.sync.DesktopSyncLink.addressFile(File(dataDir, "sync-addresses.txt")), card = card,
+            )
+            return DesktopConnect(player, remote, cast, handoff, nearby, together, settings, scope, sync, card).also { it.start() }
         }
     }
 }

@@ -180,23 +180,24 @@ fun TvSettingsPlace(nav: TvNav) {
     }
 
     val downloadsNow by c.downloads.downloads.collectAsState()
-    val groups: List<Pair<TvSettingGroup, List<TvSettingRow>>> = listOf(
-        TvSettingGroup(tr(R.string.account), PrismIcons.Person, emptyList()) to buildList {
+    // Each group's rows are built only while it's the open one (31 language names among them).
+    val groups: List<Pair<TvSettingGroup, () -> List<TvSettingRow>>> = listOf(
+        TvSettingGroup(tr(R.string.account), PrismIcons.Person, emptyList()) to { buildList {
             if (settings.isLoggedIn) add(TvSettingRow(TvSetting(tr(R.string.tv_signed_in_as, settings.accountName.ifBlank { settings.accountEmail }), settings.accountEmail.takeIf { it.isNotBlank() }), TvSettingAction.Run {}))
             // Not signed in: OK signs in with the phone (it isn't a row that does nothing).
             else add(TvSettingRow(TvSetting(tr(R.string.tv_not_signed_in), tr(R.string.tv_sign_in_with_phone)), TvSettingAction.Run { nav.go(TvRoute.Pair(signIn = true)) }))
             add(TvSettingRow(TvSetting(tr(R.string.tv_sign_in_with_phone)), TvSettingAction.Run { nav.go(TvRoute.Pair(signIn = true)) }))
             add(TvSettingRow(TvSetting(tr(R.string.tv_phone_as_remote)), TvSettingAction.Run { nav.go(TvRoute.Pair(signIn = false)) }))
             if (settings.isLoggedIn) add(TvSettingRow(TvSetting(tr(R.string.sign_out)), TvSettingAction.Choose(listOf(tr(R.string.sign_out) to { tvSignOut(c) }))))
-        },
-        TvSettingGroup(tr(R.string.language), PrismIcons.Translate, emptyList()) to listOf(
+        } },
+        TvSettingGroup(tr(R.string.language), PrismIcons.Translate, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.language), AppLanguage.picked(context).takeIf { it.isNotBlank() }?.let(AppLanguage::nativeName) ?: tr(R.string.tv_language_tv)),
                 TvSettingAction.Choose(listOf(tr(R.string.tv_language_tv) to { AppLanguage.pick(context, AppLanguage.PHONE) }) + AppLanguage.available.map { tag -> AppLanguage.nativeName(tag) to { AppLanguage.pick(context, tag) } }),
             ),
-        ),
-        TvSettingGroup(tr(R.string.sound), PrismIcons.Equalizer, emptyList()) to tvSoundRows(settings, c.settings),
-        TvSettingGroup(tr(R.string.lyrics), PrismIcons.Lyrics, emptyList()) to listOf(
+        ) },
+        TvSettingGroup(tr(R.string.sound), PrismIcons.Equalizer, emptyList()) to { tvSoundRows(settings, c.settings) },
+        TvSettingGroup(tr(R.string.lyrics), PrismIcons.Lyrics, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_lyrics_size), percent(settings.tv.lyricsScale)),
                 TvSettingAction.Choose(LYRICS_SIZES.map { v -> percent(v) to { c.settings.setTvLyricsScale(v) } }),
@@ -218,15 +219,15 @@ fun TvSettingsPlace(nav: TvNav) {
                 TvSettingAction.Choose(settings.lyricsSources.map { s -> s.label to { c.settings.setLyricsOrder(listOf(s) + settings.lyrics.order.filter { it != s }) } }),
             ),
             tvTranslateRow(settings, c.settings),
-        ),
-        TvSettingGroup(tr(R.string.sing), PrismIcons.Mic, emptyList()) to listOf(
+        ) },
+        TvSettingGroup(tr(R.string.sing), PrismIcons.Mic, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_sing_on_tv), sing.label(), info = tr(R.string.tv_sing_info)),
                 // On the app's scope: leaving Settings doesn't cut the check short (it switches Sing back off itself).
                 TvSettingAction.Run { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { sayLater(TvSing.check(c)) } },
             ),
-        ),
-        TvSettingGroup(tr(R.string.tv_ambient_screen), PrismIcons.Moon, emptyList()) to listOf(
+        ) },
+        TvSettingGroup(tr(R.string.tv_ambient_screen), PrismIcons.Moon, emptyList()) to { listOf(
             tvAmbientRow(settings, c.settings),
             TvSettingRow(
                 TvSetting(
@@ -239,23 +240,23 @@ fun TvSettingsPlace(nav: TvNav) {
                     tr(R.string.tv_ambient_black) to { c.settings.setTvAmbientBlack(true) },
                 )),
             ),
-        ),
+        ) },
         // Home's rows: shown or hidden, in what order (also from the end of Home itself); the editor is TvHomeEditor.
-        TvSettingGroup(tr(R.string.home), PrismIcons.Home, emptyList()) to listOf(
+        TvSettingGroup(tr(R.string.home), PrismIcons.Home, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.customize_home), TvHomeLayout.hiddenCount(settings.tv.homeLayout, settings.home.layout).takeIf { it > 0 }?.let { tr(R.string.tv_home_hidden_count, it) }),
                 TvSettingAction.Run { nav.go(TvRoute.HomeEditor) },
             ),
-        ),
-        TvSettingGroup(tr(R.string.text_size), PrismIcons.Visible, emptyList()) to listOf(
+        ) },
+        TvSettingGroup(tr(R.string.text_size), PrismIcons.Visible, emptyList()) to { listOf(
             TvSettingRow(TvSetting(tr(R.string.text_size), percent(settings.textScale)), TvSettingAction.Choose(SIZES.map { v -> percent(v) to { c.settings.setTextScale(v) } })),
-        ),
+        ) },
         // The highlights' light: Spectrum or White light (monochrome), the phone's own Color setting.
-        TvSettingGroup(tr(R.string.colors), PrismIcons.Palette, emptyList()) to listOf(
+        TvSettingGroup(tr(R.string.colors), PrismIcons.Palette, emptyList()) to { listOf(
             TvSettingRow(TvSetting(tr(R.string.colors), settings.lightStyle.label), TvSettingAction.Run { pickingLight = true }),
-        ),
+        ) },
         // #535: TV boxes have little room (8 GB); the caches can be emptied here, with OK on a confirmation.
-        TvSettingGroup(tr(R.string.tv_storage), PrismIcons.Delete, emptyList()) to listOf(
+        TvSettingGroup(tr(R.string.tv_storage), PrismIcons.Delete, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.clear_cache), cacheBytes?.let { tr(R.string.using, com.prism.music.data.AppCaches.size(it)) }, info = tr(R.string.clear_cache_info)),
                 TvSettingAction.Choose(
@@ -277,16 +278,16 @@ fun TvSettingsPlace(nav: TvNav) {
                 c.downloads.removeAll()
                 say(trp(R.plurals.removed_n_downloads, n))
             },
-        ),
-        TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to listOf(
+        ) },
+        TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to { listOf(
             TvSettingRow(TvSetting(tr(R.string.tv_version, BuildConfig.VERSION_NAME)), TvSettingAction.Run {}),
             TvSettingRow(TvSetting(tr(R.string.check_for_updates)), TvSettingAction.Run { scope.launch { say(runCatching { c.updates.checkNow()?.let { tr(R.string.tv_update_ready, it) } ?: tr(R.string.you_re_up_to_date) }.getOrElse { it.message ?: tr(R.string.you_re_up_to_date) }) } }),
-        ),
+        ) },
     )
-    val rows = groups.getOrNull(group)?.second.orEmpty()
+    val rows = groups.getOrNull(group)?.second?.invoke().orEmpty()
     Box(Modifier.fillMaxSize()) {
         TvSettingsScreen(
-            groups.map { (g, r) -> g.copy(settings = r.map { it.setting }) },
+            groups.mapIndexed { i, (g, _) -> if (i == group) g.copy(settings = rows.map { it.setting }) else g },
             group, { group = it },
             onSetting = { i ->
                 when (val a = rows.getOrNull(i)?.action) {

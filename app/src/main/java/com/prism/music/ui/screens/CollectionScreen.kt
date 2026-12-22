@@ -1,6 +1,7 @@
 package com.prism.music.ui.screens
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.runningFold
 import com.prism.music.R
 import com.prism.music.tr
@@ -140,6 +141,8 @@ import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.LocalIsDark
 import com.prism.music.ui.theme.LocalUi
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** [PRISM]: a playlist made in Prism and kept on the phone ([com.prism.music.data.PrismLibrary]). */
@@ -225,7 +228,7 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
     (remote?.state as? Load.Ok)?.value?.takeIf { !it.offline }?.let { live ->
         val more by live.loadingMore.collectAsState()
         LaunchedEffect(live, more) {
-            if (!more) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.offline.savePage(id, live.page.copy(songs = live.songs.value)) }
+            if (!more) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { keepForOffline(c.offline, id, live) }
         }
     }
     val prismLists by c.prismLibrary.lists.collectAsState()
@@ -240,9 +243,11 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
             // measurements change; the last of them shows meanwhile.
             // Counted, not the changed tables' names: two changes to the same table in a row are equal sets, and the
             // state would skip the second.
+            // A burst of writes (a library sync, "Measure now") runs the rules once, not after each row.
+            @OptIn(kotlinx.coroutines.FlowPreview::class)
             val changes by remember(rules != null) {
                 if (rules != null) c.db.invalidationTracker.createFlow("songs", "song_traits", "song_tags", "play_events")
-                    .runningFold(0) { n, _ -> n + 1 } else kotlinx.coroutines.flow.flowOf(0)
+                    .runningFold(0) { n, _ -> n + 1 }.debounce(500) else kotlinx.coroutines.flow.flowOf(0)
             }.collectAsState(0)
             val downloadsNow = if (rules != null) downloads.size else 0
             val found by androidx.compose.runtime.produceState<com.prism.music.data.SmartResult?>(null, rules, changes, downloadsNow) {
@@ -334,8 +339,8 @@ class LiveCollection(
     /** Each song's slot in an owned playlist, for taking it out again. */
     val setVideoIds = kotlinx.coroutines.flow.MutableStateFlow(page.setVideoIds)
     val loadingMore = kotlinx.coroutines.flow.MutableStateFlow(loadMore != null && page.continuation != null)
-    /** A page didn't come (or the list is past 5,000): [songs] isn't all of it. */
-    var cutShort = false
+    /** A later page failed to load (or the list is past 5,000), so [songs] stops short of the whole list. */
+    @Volatile var cutShort = false
         private set
     /** #880: the page changed the playlist itself and shows it already, so the change doesn't load it again. */
     var changedHere = false
@@ -359,12 +364,15 @@ class LiveCollection(
                         if (attempt == 0 && retryDelayMs > 0L) kotlinx.coroutines.delay(retryDelayMs)
                     }
                 }
-                if (chunk == null) break
+                if (chunk == null) {
+                    cutShort = true
+                    break
+                }
                 if (chunk.songs.isEmpty()) {
                     if (chunk.next == null || ++emptyPages >= 3) { ended = chunk.next == null; break }
                 } else {
                     emptyPages = 0
-                    songs.value = (songs.value + chunk.songs).distinctBy { it.id }
+                    songs.update { (it + chunk.songs).distinctBy { s -> s.id } }
                 }
                 if (chunk.setVideoIds.isNotEmpty()) setVideoIds.value = setVideoIds.value + chunk.setVideoIds
                 token = chunk.next
@@ -396,6 +404,13 @@ class LiveCollection(
             batch
         }
     }
+}
+
+/** Keeps [live] to open offline (#55). A list cut short by a failed page doesn't replace a fuller kept copy. */
+internal fun keepForOffline(offline: com.prism.music.data.OfflineLibrary, id: String, live: LiveCollection) {
+    val songs = live.songs.value
+    if (live.cutShort && (offline.page(id)?.songs?.size ?: 0) > songs.size) return
+    offline.savePage(id, live.page.copy(songs = songs))
 }
 
 /**
@@ -433,11 +448,29 @@ internal fun removeSongsFromPlaylist(
         if (failed.isEmpty() && !skipped) {
             onDone(true, null)
         } else {
-            songs.value = before.filter { s -> gone.none { it.id == s.id } || failed.any { it.id == s.id } }
+            // Only the songs that weren't removed go back, into the list as it is now: more pages (or another
+            // removal) may have changed it meanwhile.
+            val back = before.filter { s -> failed.any { it.id == s.id } }
+            songs.update { now -> putBack(now, before, back) }
             val why = error?.friendlyMessage(tr(R.string.try_again_in_a_moment)) ?: tr(R.string.try_again_in_a_moment)
             onDone(false, why)
         }
     }
+}
+
+/** [now] with [back] returned, each behind the nearest song that was before it in [before] and is still there. */
+private fun putBack(now: List<Song>, before: List<Song>, back: List<Song>): List<Song> {
+    val list = now.toMutableList()
+    for (s in back) {
+        if (list.any { it.id == s.id }) continue
+        var at = 0
+        for (i in before.indexOfFirst { it.id == s.id } - 1 downTo 0) {
+            val j = list.indexOfFirst { it.id == before[i].id }
+            if (j >= 0) { at = j + 1; break }
+        }
+        list.add(at, s)
+    }
+    return list
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -505,7 +538,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val showGenres = sortable && settings.behavior.playlistGenres
     // #310 (1.8.1): Downloads can leave the album's name out from under each song.
     val showAlbums = type != CollectionType.DOWNLOADS || settings.view.downloadsAlbums
-    LaunchedEffect(showGenres) { if (!showGenres) { genreFilter = null; if (groupByGenre) toggleGenreGroups() } }
+    // Only the switch ends grouping: showGenres is also false on the first, still empty frame of a page.
+    val genresOff = !settings.behavior.playlistGenres
+    LaunchedEffect(genresOff) { if (genresOff) { genreFilter = null; if (groupByGenre) toggleGenreGroups() } }
+    // A filter needs chips to take it off again.
+    LaunchedEffect(songs.size == 1) { if (songs.size == 1) genreFilter = null }
     val showSearch = (type != CollectionType.ALBUM || songs.size > 12) && (type != CollectionType.DOWNLOADS || songs.isNotEmpty() || query.isNotBlank())
 
     // Starting a song waits on its stream (a few seconds through NewPipe), so on Wi-Fi the first track's is fetched
@@ -520,7 +557,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
 
     // Genres are detected quietly per artist, a few at a time; chips fill in as each batch lands.
     // Main genres come first, then any clear second genre an artist also has.
-    LaunchedEffect(page.id, songs.size) {
+    LaunchedEffect(page.id, songs.size, showGenres) {
         if (!showGenres) return@LaunchedEffect
         // Only songs not worked out to the end: none when the page is opened again, the new ones when songs are added.
         val todo = songs.filter { it.id !in kept.done }
@@ -613,8 +650,16 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val songRows = remember { com.prism.music.ui.components.SongRowPlaces() }
     // A video row downloaded as its song counts as downloaded (#315).
     val standIns by c.downloadStandIns.collectAsState()
-    val downloadedCount = page.songs.count { downloads.forRow(it.id, standIns)?.state == Download.STATE_COMPLETED }
-    val downloadingCount = page.songs.count { downloads.forRow(it.id, standIns)?.let { d -> d.state != Download.STATE_COMPLETED && d.state != Download.STATE_FAILED } == true }
+    // One pass, and only when something changed: a long playlist recomposes often.
+    val (downloadedCount, downloadingCount) = remember(songs, downloads, standIns) {
+        var done = 0
+        var going = 0
+        songs.forEach {
+            val state = downloads.forRow(it.id, standIns)?.state
+            if (state == Download.STATE_COMPLETED) done++ else if (state != null && state != Download.STATE_FAILED) going++
+        }
+        done to going
+    }
     // The footer counts what can play, as the header does: a dimmed row isn't a song you can hear (round 4, A16).
     val counted = playableCollectionSongs(visible, ready = null)
     val totalSec = counted.sumOf { it.durationSec }
@@ -647,12 +692,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         val now = saved
         if (id != null && now != null) {
             saved = !now
-            scope.launch {
+            // The app's scope, here and below: leaving the page must not stop a change half-way.
+            c.scope.launch(Dispatchers.Main) {
                 val done = if (type == CollectionType.ALBUM && now) c.library.removeAlbum(page.id, id)
                     else c.library.setSaved(id, !now, orElse = if (type == CollectionType.ALBUM) live.page.playlistId else null)
                 if (!done) {
                     saved = now
-                    Toast.makeText(context, tr(R.string.couldn_t_update_your_library), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context.applicationContext, tr(R.string.couldn_t_update_your_library), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -700,7 +746,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             scope.launch {
                 runCatching { c.radio(null, rid) }.onSuccess { r ->
                     c.player.playQueue(r.songs, 0, QueueSource(QueueKind.RADIO, tr(R.string.radio, page.title)))
-                }.onFailure { Toast.makeText(context, tr(R.string.couldn_t_start_the_radio), Toast.LENGTH_SHORT).show() }
+                }.onFailure {
+                    if (it is kotlinx.coroutines.CancellationException) throw it
+                    Toast.makeText(context, tr(R.string.couldn_t_start_the_radio), Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -771,7 +820,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     fun removeAction(s: Song): List<SheetItem> {
         if (smartRules != null) return emptyList()
         if (type == CollectionType.TAG) return listOf(SheetItem(PrismIcons.PlaylistRemove, tr(R.string.remove_this_tag)) {
-            scope.launch { c.tags.remove(page.title, listOf(s.id)) }
+            c.scope.launch(Dispatchers.Main) { c.tags.remove(page.title, listOf(s.id)) }
         })
         if (type == CollectionType.PRISM) return listOf(SheetItem(PrismIcons.PlaylistRemove, tr(R.string.remove_from_this_playlist)) {
             c.prismLibrary.remove(page.id, s.id)
@@ -796,10 +845,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val selectRemover = when {
         smartRules != null -> null
         type == CollectionType.TAG -> com.prism.music.ui.components.SelectionRemover(page.title, asks = false, label = tr(R.string.remove_this_tag)) { picked ->
-            scope.launch { c.tags.remove(page.title, picked.map { it.id }) }
+            c.scope.launch(Dispatchers.Main) { c.tags.remove(page.title, picked.map { it.id }) }
         }
         type == CollectionType.PRISM -> com.prism.music.ui.components.SelectionRemover(page.title, asks = false) { picked ->
-            picked.forEach { c.prismLibrary.remove(page.id, it.id) }
+            c.prismLibrary.removeAll(page.id, picked.mapTo(HashSet()) { it.id })
             Toast.makeText(context, tr(R.string.removed_from, page.title), Toast.LENGTH_SHORT).show()
         }
         canEditPlaylistItems -> com.prism.music.ui.components.SelectionRemover(page.title, asks = true) { picked ->
@@ -1433,10 +1482,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
 
         if (editing && type == CollectionType.TAG) RenameTagDialog(page.title, onDismiss = { editing = false }) { to ->
             editing = false
-            scope.launch {
+            c.scope.launch(Dispatchers.Main) {
                 val name = c.tags.rename(page.title, to) ?: return@launch
                 // The page is the tag's by name: the renamed one opens in its place.
-                if (name != page.title) { nav.leave(); nav.go(com.prism.music.ui.Routes.tag(name)) }
+                if (name != page.title && scope.isActive) { nav.leave(); nav.go(com.prism.music.ui.Routes.tag(name)) }
             }
         } else if (editing && smartRules != null) com.prism.music.ui.components.SmartEditorSheet(page.id) { editing = false }
         else if (editing && type == CollectionType.PRISM) EditPlaylistDialog(title, description.orEmpty(), null, onDismiss = { editing = false }) { t, d, _ ->
@@ -1445,7 +1494,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             title = t; description = d.ifBlank { null }
         } else if (editing) EditPlaylistDialog(title, description.orEmpty(), privacy ?: "PRIVATE", onDismiss = { editing = false }) { t, d, p ->
             editing = false
-            scope.launch {
+            c.scope.launch(Dispatchers.Main) {
                 runCatching {
                     c.ytm.editPlaylist(
                         page.id,
@@ -1456,8 +1505,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 }.onSuccess {
                     title = t; description = d.ifBlank { null }; privacy = p
                     c.library.refreshCollections()
-                    Toast.makeText(context, tr(R.string.saved_2), Toast.LENGTH_SHORT).show()
-                }.onFailure { Toast.makeText(context, tr(R.string.couldn_t_save, it.friendlyMessage()), Toast.LENGTH_SHORT).show() }
+                    Toast.makeText(context.applicationContext, tr(R.string.saved_2), Toast.LENGTH_SHORT).show()
+                }.onFailure { Toast.makeText(context.applicationContext, tr(R.string.couldn_t_save, it.friendlyMessage()), Toast.LENGTH_SHORT).show() }
             }
         }
     }
@@ -1469,7 +1518,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         confirmButton = {
             PrismTextButton(onClick = {
                 deleting = false
-                scope.launch { c.tags.delete(page.title) }
+                c.scope.launch(Dispatchers.Main) { c.tags.delete(page.title) }
                 nav.leave()
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
@@ -1483,10 +1532,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 deleting = false
                 if (keptNow) c.keptPlaylists.set(page.id, false)
                 if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.leave(); return@PrismTextButton }
-                scope.launch {
+                c.scope.launch(Dispatchers.Main) {
                     c.library.deletePlaylist(PlaylistItem(page.id, title, "", page.thumbnail))
-                        .onSuccess { nav.leave() }
-                        .onFailure { Toast.makeText(context, tr(R.string.couldn_t_delete, title, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
+                        // Only while this page is still the one shown: otherwise Back would take another page away.
+                        .onSuccess { if (scope.isActive) nav.leave() }
+                        .onFailure { Toast.makeText(context.applicationContext, tr(R.string.couldn_t_delete, title, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
                 }
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
@@ -1569,9 +1619,8 @@ private fun rememberTellApart(items: List<com.prism.music.data.model.BrowseItem>
     val repeated = remember(items) {
         items.filterIsInstance<com.prism.music.data.model.AlbumItem>().groupBy { it.title.lowercase() }.values.filter { it.size > 1 }.flatten().take(6)
     }
-    val details by produceState(emptyMap<String, String>(), repeated) {
-        if (repeated.isEmpty()) return@produceState
-        value = kotlinx.coroutines.coroutineScope {
+    val details = (if (repeated.isEmpty()) null else askedOnce("tell-apart:" + repeated.joinToString(",") { it.id }) {
+        kotlinx.coroutines.coroutineScope {
             repeated.map { a ->
                 async {
                     runCatching { withContext(Dispatchers.IO) { c.ytm.album(a.id) } }.getOrNull()?.let { p ->
@@ -1581,8 +1630,8 @@ private fun rememberTellApart(items: List<com.prism.music.data.model.BrowseItem>
                     }
                 }
             }.awaitAll().filterNotNull().toMap()
-        }
-    }
+        }.ifEmpty { throw java.io.IOException() }
+    }).orEmpty()
     return remember(items, details) {
         items.map { item -> details[item.id]?.let { d -> (item as? com.prism.music.data.model.AlbumItem)?.copy(subtitle = d) } ?: item }
     }
@@ -1892,10 +1941,10 @@ private fun DownloadedCollections(visible: List<Song>, sort: SortMode, query: St
 private fun MoreBy(name: String, artistId: String, albumId: String) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
-    val items by produceState<List<AlbumItem>?>(null, artistId) {
-        value = runCatching { c.ytm.artist(artistId) }.getOrNull()?.shelves.orEmpty()
-            .filter { s -> s.title.equals("Albums", true) || s.title.contains("single", true) }
-            .flatMap { it.items }.filterIsInstance<AlbumItem>().filter { it.id != albumId }.distinctBy { it.id }.take(14)
+    val artist = askedOnce("more-by:$artistId") { c.ytm.artist(artistId) }
+    val items = remember(artist, albumId) {
+        artist?.shelves?.filter { s -> s.title.equals("Albums", true) || s.title.contains("single", true) }
+            ?.flatMap { it.items }?.filterIsInstance<AlbumItem>()?.filter { it.id != albumId }?.distinctBy { it.id }?.take(14)
     }
     val list = items ?: return
     if (list.isEmpty()) return
@@ -1975,7 +2024,7 @@ internal fun AddSongsSheet(
             results = withContext(Dispatchers.Default) {
                 search?.invoke(q) ?: c.ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
                     .filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song }
-            }
+            }.distinctBy { it.id }
             searchedQuery = q
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
@@ -1995,23 +2044,24 @@ internal fun AddSongsSheet(
             return
         }
         addingIds = addingIds + song.id
-        scope.launch {
+        // The app's scope: closing the sheet must not lose the add.
+        c.scope.launch(Dispatchers.Main) {
             runCatching { withContext(Dispatchers.Default) { c.ytm.addSongsToPlaylist(playlistId, listOf(song.id)) } }
                 .onSuccess { outcome ->
                     when {
                         outcome.added > 0 -> {
                             addedIds = addedIds + song.id
                             c.library.playlistChanged(playlistId)
-                            Toast.makeText(context, tr(R.string.added_to, playlistTitle), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context.applicationContext, tr(R.string.added_to, playlistTitle), Toast.LENGTH_SHORT).show()
                         }
                         outcome.alreadyThere > 0 -> {
                             addedIds = addedIds + song.id
-                            Toast.makeText(context, tr(R.string.already_in, playlistTitle), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context.applicationContext, tr(R.string.already_in, playlistTitle), Toast.LENGTH_SHORT).show()
                         }
-                        else -> Toast.makeText(context, tr(R.string.couldn_t_add_it_to_the), Toast.LENGTH_SHORT).show()
+                        else -> Toast.makeText(context.applicationContext, tr(R.string.couldn_t_add_it_to_the), Toast.LENGTH_SHORT).show()
                     }
                 }
-                .onFailure { Toast.makeText(context, tr(R.string.couldn_t_add_it_to_the), Toast.LENGTH_SHORT).show() }
+                .onFailure { Toast.makeText(context.applicationContext, tr(R.string.couldn_t_add_it_to_the), Toast.LENGTH_SHORT).show() }
             addingIds = addingIds - song.id
         }
     }

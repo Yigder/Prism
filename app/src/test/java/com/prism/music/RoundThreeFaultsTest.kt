@@ -197,4 +197,12 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
         setUi(online()) { SmartDownloadsOffer(false) {} }
         compose.onNodeWithText(tr(R.string.smart_downloads_offer_title)).assertIsDisplayed()
     }
+
+    /** A phone's window draws no "Tabs on a tablet", and with no widget placed there is no widgets group. */
+    @Test fun searchDoesNotOfferRowsThatAreNotOnThePage() {
+        val tablet = tr(R.string.tabs_on_a_tablet)
+        setUi { SettingsSearchResults(tablet, SettingsIndex.search(tablet), AppSettings()) {} }
+        // The words searched for are on no row: the one result would have been it.
+        compose.onNodeWithText(tr(R.string.no_settings_match, tablet)).assertExists()
+    }
 }

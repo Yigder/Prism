@@ -165,9 +165,10 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient, priva
         // A show last read before Prism kept something (chapters) is read again whole, not asked whether it changed.
         val marks = conditional && show.reads == READS
         val feed = fetch(url, show.etag.takeIf { marks }, show.lastModified.takeIf { marks }, askedInsecure = false)
+        // Not changed since last time: nothing to write.
+        if (feed == null) return show
         val now = System.currentTimeMillis()
-        // Not changed since last time.
-        val fresh = if (feed == null) show.copy(refreshedAt = now) else {
+        val fresh = run {
             val latest = episodes(show.id, feed.parsed)
             val known = latest.mapTo(HashSet()) { it.id }
             val kept = show.episodes.filter { it.id !in known && (keep(it.id) || held(it.id)) }
@@ -176,6 +177,8 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient, priva
                 episodes = (latest + kept).sortedByDescending { it.publishedAt ?: 0L }, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified, reads = READS,
             )
         }
+        // A server without that answer sends the same feed again, which isn't a change either.
+        if (fresh.copy(refreshedAt = show.refreshedAt) == show) return show
         change { list -> list.map { if (it.id == show.id) fresh else it } }
         return fresh
     }
@@ -228,7 +231,11 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient, priva
 
     private fun read(): List<RssShow> = runCatching {
         if (!file.isFile) emptyList() else json.decodeFromString(RssFile.serializer(), file.readText()).shows
-    }.getOrDefault(emptyList())
+    }.getOrElse {
+        // Kept beside: the next change writes a new file, which would have taken every added show with it.
+        file.renameTo(File(dir, "$FILE.unreadable"))
+        emptyList()
+    }
 
     private fun write(shows: List<RssShow>) {
         runCatching {

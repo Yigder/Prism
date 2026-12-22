@@ -54,6 +54,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -210,7 +211,7 @@ fun SearchScreen(bottomPadding: Dp) {
         suggestions.clear(); suggestions.addAll(mine)
         delay(140)
         val (s, items) = runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.ytm.searchSuggestionsWithItems(query) } }
-            .getOrDefault(emptyList<String>() to emptyList())
+            .getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; emptyList<String>() to emptyList() }
         suggestions.clear()
         suggestions.addAll((mine + s).distinctBy { com.prism.music.data.innertube.SearchRank.norm(it) }.take(if (items.isEmpty()) 4 else 3))
         suggestedItems.clear(); suggestedItems.addAll(com.prism.music.data.ExplicitFilter.items(c.settings.current.behavior.explicitContent, items).take(3))
@@ -220,10 +221,13 @@ fun SearchScreen(bottomPadding: Dp) {
         delay(320)
         live = query.trim()
     }
-    LaunchedEffect(live, filter, onPhone) {
+    var retry by remember { mutableIntStateOf(0) }
+    LaunchedEffect(live, filter, onPhone, retry) {
         if (live.isBlank()) { top = null; list = null; return@LaunchedEffect }
         if (onPhone) { loading = false; return@LaunchedEffect }
         loading = true
+        // The last search's next page isn't this one's.
+        continuation = null
         // Earlier results stay on screen until these land, so nothing flashes.
         if (filter == SearchFilter.TOP) {
             if (top == null) top = Load.Loading
@@ -253,7 +257,7 @@ fun SearchScreen(bottomPadding: Dp) {
     val lyricHits by produceState(emptyList<com.prism.music.data.lyrics.LyricSearch.Hit>(), live, onPhone) {
         value = emptyList()
         if (live.isBlank() || onPhone) return@produceState
-        value = runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.lyricSearch.find(live) } }.getOrDefault(emptyList())
+        value = runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.lyricSearch.find(live) } }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; emptyList() }
     }
 
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
@@ -376,7 +380,7 @@ fun SearchScreen(bottomPadding: Dp) {
         else if (filter == SearchFilter.TOP) {
             when (val r = top) {
                 null, Load.Loading -> LoadingState()
-                is Load.Err -> ErrorState(r.message)
+                is Load.Err -> ErrorState(r.message) { retry++ }
                 is Load.Ok -> TopResults(r.value, live, inLibrary, onPhoneHits, lyricHits, bottomPadding, onSeeAll = { filter = it }, onSeePhone = { onPhone = true }, open = open, onSongs = { songs, i ->
                     saveQuery(live); focus.clearFocus()
                     c.player.playTapped(songs, i, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.search)))
@@ -388,7 +392,7 @@ fun SearchScreen(bottomPadding: Dp) {
             }
         } else when (val r = list) {
             null, Load.Loading -> LoadingState()
-            is Load.Err -> ErrorState(r.message)
+            is Load.Err -> ErrorState(r.message) { retry++ }
             is Load.Ok -> BoxWithConstraints(Modifier.fillMaxSize()) {
                 // Songs two to a row where there's room (1.9.2).
                 val two = com.prism.music.ui.theme.LocalWindowLayout.current.wideRoom(maxWidth) && r.value.all { it is SongItem }
@@ -404,7 +408,7 @@ fun SearchScreen(bottomPadding: Dp) {
                             runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.ytm.search(live, filter, token) } }.onSuccess { more ->
                                 continuation = more.continuation
                                 list = Load.Ok(r.value + com.prism.music.data.ExplicitFilter.items(c.settings.current.behavior.explicitContent, more.items).filter { n -> r.value.none { it.id == n.id } })
-                            }.onFailure { continuation = null }
+                            }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; continuation = null }
                         }
                         LoadingState()
                     }

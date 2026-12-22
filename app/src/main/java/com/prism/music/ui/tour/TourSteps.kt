@@ -148,14 +148,6 @@ const val V1_9_0 = 73
 /** Prism 1.9.1 (build 74): together (in step on one Wi-Fi, a party by link, guests in a browser), and Offline mode. */
 const val V1_9_1 = 74
 
-    /**
-     * 1.8.8's headline card (`tour_188_mix_*`) is worded from what Mix ships (2026-11-22, in all languages). Its Show me
-     * opens Playback with the hole on the Crossfade row (now a pick with Automix; the row still carries
-     * [TourAnchor.CROSSFADE]); WhatsNewShowMeAppTest sees it on a device once the build is 1.8.8. `TourTest` fails if
-     * this is true at 1.8.8.
-     */
-    const val MIX_HEADLINE_PLACEHOLDER = false
-
     /** The release each versionCode with cards is called by (the Guide's "Since 1.8.3"). */
     val versionNames: Map<Int, String> = mapOf(
         V1_7 to "1.7", V1_7_2 to "1.7.2", V1_7_3 to "1.7.3", V1_7_4 to "1.7.4", V1_7_5 to "1.7.5", V1_7_6 to "1.7.6",

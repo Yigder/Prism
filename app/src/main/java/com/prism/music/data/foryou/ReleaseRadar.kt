@@ -89,9 +89,11 @@ class ReleaseRadar(private val c: AppContainer) {
             val checked = prefs.getStringSet(CHECKED, emptySet())!!.toMutableSet()
             val today = LocalDate.now()
             var found = 0
+            var answered = 0
             for ((i, a) in artists.withIndex()) {
                 if (i > 0) delay(PAGE_GAP_MS)
                 val page = runCatching { withContext(Dispatchers.IO) { c.ytm.artist(a.id) } }.getOrNull() ?: continue
+                answered++
                 val known = c.db.releases().idsFor(a.id).toSet()
                 val first = a.id !in checked
                 val seen = discography(page).filter { it.id !in known }
@@ -116,6 +118,8 @@ class ReleaseRadar(private val c: AppContainer) {
                 // Kept as it goes: a look cut short (Prism closed, the phone busy) doesn't take a first look again.
                 if (i % 10 == 9) prefs.edit().putStringSet(CHECKED, HashSet(checked)).apply()
             }
+            // Not one page answered (offline, YouTube down): that was no look, so it stays due.
+            if (answered == 0) return@withLock -1
             prefs.edit().putStringSet(CHECKED, checked).putLong(LAST_RUN, now).apply()
             notify()
             if (found > 0) FamilyDoor.changed(c.app, FamilyDoor.NEWS)
@@ -193,9 +197,12 @@ class ReleaseRadar(private val c: AppContainer) {
     // ------------------------------------------------------------------ Deezer dates
 
     /** The artist's releases on Deezer, normalized title -> release date ("2026-10-16"); the artist's Deezer id is kept. */
-    private suspend fun deezerDates(artist: String): Map<String, String> {
-        val key = "dz:${norm(artist)}"
-        val id = prefs.getString(key, null) ?: (Deezer.artistId(c.http, artist) ?: "").also { prefs.edit().putString(key, it).apply() }
+    internal suspend fun deezerDates(artist: String): Map<String, String> {
+        val name = norm(artist)
+        val key = "dz:$name"
+        // "Not on Deezer" ("") is asked again after a while: artists join.
+        val known = prefs.getString(key, null)?.takeUnless { it.isEmpty() && System.currentTimeMillis() - prefs.getLong("dz_at:$name", 0) > NOT_ON_DEEZER_MS }
+        val id = known ?: (Deezer.artistId(c.http, artist) ?: "").also { prefs.edit().putString(key, it).putLong("dz_at:$name", System.currentTimeMillis()).apply() }
         return if (id.isEmpty()) emptyMap() else Deezer.releaseDates(c.http, id)
     }
 
@@ -244,6 +251,9 @@ class ReleaseRadar(private val c: AppContainer) {
 
     companion object {
         private const val TAG = "ReleaseRadar"
+        private val BRACKETED = Regex("""\s*[(\[][^)\]]*[)\]]""")
+        private val DASH_TAG = Regex("""\s+-\s+(single|ep)$""")
+        private val END_TAG = Regex("""\s+(ep|single)$""")
         private const val LAST_RUN = "last_run"
         private const val CHECKED = "checked"
         private const val PLAYLIST_WEEK = "playlist_week"
@@ -283,6 +293,7 @@ class ReleaseRadar(private val c: AppContainer) {
         }
         private const val PAGE_GAP_MS = 1_000L
         private const val DEEZER_GAP_MS = 250L
+        private const val NOT_ON_DEEZER_MS = 30L * 86_400_000
         private const val NOTIFICATION_ID = 4101
         private const val RADAR_COLOR = 0xFF2E7D6B.toInt()
 
@@ -325,9 +336,9 @@ class ReleaseRadar(private val c: AppContainer) {
 
         /** A title (or name) to match by: lower case, without bracketed parts, an "EP"/"Single" tag, or punctuation. */
         fun norm(s: String): String = s.lowercase()
-            .replace(Regex("""\s*[(\[][^)\]]*[)\]]"""), "")
-            .replace(Regex("""\s+-\s+(single|ep)$"""), "")
-            .replace(Regex("""\s+(ep|single)$"""), "")
+            .replace(BRACKETED, "")
+            .replace(DASH_TAG, "")
+            .replace(END_TAG, "")
             .filter { it.isLetterOrDigit() }
 
         /**
@@ -384,6 +395,6 @@ class ReleaseRadarWorker(context: Context, params: WorkerParameters) : Coroutine
     override suspend fun doWork(): Result {
         val c = applicationContext.container
         if (c.network.isOfflineMode()) return Result.success()
-        return runCatching { c.releaseRadar.refresh(minHours = 12) }.fold({ Result.success() }, { Result.retry() })
+        return runCatching { c.releaseRadar.refresh(minHours = 12) }.fold({ if (it < 0) Result.retry() else Result.success() }, { Result.retry() })
     }
 }

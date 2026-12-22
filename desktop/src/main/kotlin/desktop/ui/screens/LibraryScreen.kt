@@ -54,6 +54,7 @@ import com.prism.music.data.prefs.LibraryTile
 import com.prism.music.data.prefs.LibraryView
 import com.prism.music.tr
 import com.prism.music.trp
+import desktop.ui.components.loadResult
 import desktop.data.LibraryData
 import desktop.data.ListeningData
 import desktop.data.MusicSource
@@ -171,8 +172,8 @@ fun LibraryScreen(
 
     LaunchedEffect(isLoggedIn, musicSource, retryTick, playlistsVersion) {
         if (!isLoggedIn) return@LaunchedEffect
-        uiState = LibraryUiState.Loading
-        uiState = runCatching { musicSource.library() }
+        if (uiState !is LibraryUiState.Ready) uiState = LibraryUiState.Loading
+        uiState = loadResult { musicSource.library() }
             .fold(
                 onSuccess = { LibraryUiState.Ready(it) },
                 onFailure = { LibraryUiState.Error(desktop.offline.offlineErrorMessage(it, tr(R.string.d_library_error))) },
@@ -422,7 +423,8 @@ private fun libraryTiles(
     return s.library.tiles.filter { it in desktopTiles }.mapNotNull { t ->
         when (t) {
             LibraryTile.LIKED -> LibraryTileItem("library_tile_liked", tr(R.string.liked_songs), sub(trp(R.plurals.n_songs, likedCount)), PhoneIcons.named("Heart")) {
-                if (LibraryTab.SONGS in tabs) openTab(LibraryTab.SONGS) else openTab(LibraryTab.PLAYLISTS)
+                if (LibraryTab.SONGS in tabs) openTab(LibraryTab.SONGS)
+                else onNavigate(Route.PlaylistPage(desktop.ui.chrome.LIKED_PLAYLIST_ID, tr(R.string.liked_songs)))
             }
             LibraryTile.REPLAY -> LibraryTileItem("library_tile_replay", tr(R.string.replay_2), sub(tr(R.string.your_listening_recap)), PhoneIcons.named("Replay")) { onNavigate(Route.Replay) }
             LibraryTile.HISTORY -> if (LibraryTab.HISTORY !in tabs) null else

@@ -158,7 +158,7 @@ class SyncStore private constructor(
 
     /**
      * Held while the app's data and this store are read into each other ([SyncEngine.scan], [SyncEngine.receive],
-     * [SyncEngine.deliverPending], [Seeding.prepare] and [Seeding.settle], and [SyncRunner]'s engine build), so none of
+     * [Seeding.prepare] and [Seeding.settle], and [SyncRunner]'s engine build), so none of
      * them runs in the middle of another, whichever engine runs it (review S-2: a scan on an engine built again during an
      * exchange read the app's old value, then the store's new one, and wrote the old one back as newer). It belongs to the
      * store, not the engine: two engines on one store share it. Reentrant.

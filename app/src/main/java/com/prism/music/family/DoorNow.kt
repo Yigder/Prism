@@ -77,11 +77,13 @@ object DoorNow {
             current?.takeIf { it.playing }?.let { report(context, it.copy(playing = false, positionMs = positionAt(it, now), atTime = now)) }
             return
         }
+        // Loading: still on, but the place stands still.
+        val speed = if (playing && !player.isPlaying) 0f else player.playbackParameters.speed
         report(
             context,
             Playing(
                 song, playing, liked, player.shuffleModeEnabled, player.repeatMode, player.currentPosition.coerceAtLeast(0),
-                player.duration.takeIf { it > 0 }, now, player.playbackParameters.speed, player.currentMediaItem?.videoModeId,
+                player.duration.takeIf { it > 0 }, now, speed, player.currentMediaItem?.videoModeId,
             ),
         )
     }

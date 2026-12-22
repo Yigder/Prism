@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -201,7 +202,7 @@ fun LyricsSyncDialog(
                     hadExistingTimings = hadExistingTimings,
                     isPlaying = isPlaying,
                     canTap = here,
-                    positionMs = positionMs,
+                    positionMs = { positionMs },
                     durationMs = durationMs,
                     saving = saving,
                     onClose = ::requestClose,
@@ -280,8 +281,8 @@ fun LyricsSyncDialog(
                                 if (ok) {
                                     dirty = false
                                     // Clear any old per-song timing offset so the freshly synced timestamps line up as tapped
-                                    // (the offset is the playing song's: only when that is still this one).
-                                    if (syncTapAllowed(pc.currentSong.value?.id, syncSong.id)) pc.setLyricOffset(0L)
+                                    // (setLyricOffset is the playing song's; another one's is dropped by its id).
+                                    if (syncTapAllowed(pc.currentSong.value?.id, syncSong.id)) pc.setLyricOffset(0L) else pc.forgetLyricOffset(syncSong.id)
                                     Toast.makeText(context, tr(R.string.sync_lyrics_saved), Toast.LENGTH_SHORT).show()
                                     val durSec = (durationMs / 1000L).toInt().takeIf { it > 0 }
                                     if (snap.allTimed) {
@@ -330,7 +331,8 @@ private fun LyricsSyncContent(
     isPlaying: Boolean,
     /** False while another song plays: taps wait for this song to play again. */
     canTap: Boolean = true,
-    positionMs: Long,
+    /** A getter: it moves 30 times a second, so only what shows it reads it. */
+    positionMs: () -> Long,
     durationMs: Long,
     saving: Boolean,
     onClose: () -> Unit,
@@ -428,7 +430,7 @@ private fun LyricsSyncContent(
 @Composable
 private fun PlaybackBar(
     isPlaying: Boolean,
-    positionMs: Long,
+    positionMs: () -> Long,
     durationMs: Long,
     onTogglePlay: () -> Unit,
     onRestart: () -> Unit,
@@ -437,7 +439,7 @@ private fun PlaybackBar(
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
-        val fraction = (positionMs.toFloat() / durationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+        val fraction = (positionMs().toFloat() / durationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
         PrismSlider(
             value = fraction,
             onValueChange = { onSeekTo((it * durationMs).toLong()) },
@@ -445,7 +447,7 @@ private fun PlaybackBar(
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-                LyricsSyncSession.formatDisplayTime(positionMs),
+                LyricsSyncSession.formatDisplayTime(positionMs()),
                 style = MonoStyle,
                 color = scheme.onSurfaceVariant,
             )
@@ -638,7 +640,7 @@ private fun TapStepBody(
 private fun ReviewStepBody(
     session: LyricsSyncSession,
     totalNudgeMs: Long,
-    positionMs: Long,
+    positionMs: () -> Long,
     saving: Boolean,
     onNudgeAll: (Long) -> Unit,
     onNudgeLine: (Int, Long) -> Unit,
@@ -652,13 +654,16 @@ private fun ReviewStepBody(
     var selectedIndex by remember { mutableIntStateOf(-1) }
 
     // Highlight the line playing right now so the listener can verify their sync live.
-    val playingIndex = remember(session.lines, positionMs) {
-        var idx = -1
-        for (i in session.lines.indices) {
-            val t = session.lines[i].timeMs ?: continue
-            if (t <= positionMs) idx = i
+    val playingIndex by remember(session.lines) {
+        derivedStateOf {
+            val now = positionMs()
+            var idx = -1
+            for (i in session.lines.indices) {
+                val t = session.lines[i].timeMs ?: continue
+                if (t <= now) idx = i
+            }
+            idx
         }
-        idx
     }
 
     fun fmtSigned(ms: Long): String {

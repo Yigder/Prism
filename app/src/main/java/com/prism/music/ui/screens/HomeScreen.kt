@@ -75,7 +75,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
-import coil3.compose.AsyncImage
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.BrowseItem
 import com.prism.music.data.model.PlaylistItem
@@ -95,10 +94,8 @@ import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.components.ErrorState
 import com.prism.music.ui.components.ItemCard
 import com.prism.music.ui.components.ItemCarousel
-import com.prism.music.ui.components.LocalFrosted
 import com.prism.music.ui.components.TopScrollEdge
 import com.prism.music.ui.components.pane
-import com.prism.music.ui.components.quietFill
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -143,7 +140,7 @@ private const val QUICK_PICKS_WAIT_MS = 6_000L
 private var homeSignIn: String? = null
 
 /** Another sign-in: nothing kept for this session was made for it. */
-private fun forgetHomeLists() {
+internal fun forgetHomeLists() {
     homeShelfCache.value = emptyList()
     lastQuickPicks.value = null
     standInPicks.value = emptyList()
@@ -152,7 +149,34 @@ private fun forgetHomeLists() {
     picksTried.value = -1
     shownPicks.value = null
     earlyPicks.value = null
+    lastGenres.value = emptyList()
+    OwnSections.forget()
 }
+
+/** The top genres last counted, so the section doesn't pop out and in as Home scrolls. */
+private val lastGenres = MutableStateFlow<List<Pair<String, Int>>>(emptyList())
+
+/**
+ * [make]'s answer, or null when it failed, so what's on show can stay. A canceled run (a new song restarts these) is
+ * not an answer either: it stays canceled.
+ */
+internal suspend fun <T : Any> attempt(make: suspend () -> T): T? = try {
+    make()
+} catch (e: kotlinx.coroutines.CancellationException) {
+    throw e
+} catch (e: Exception) {
+    null
+}
+
+/** The first moment of [now]'s year. */
+internal fun yearStart(now: Long): Long = Calendar.getInstance().apply {
+    timeInMillis = now
+    set(Calendar.DAY_OF_YEAR, 1)
+    set(Calendar.HOUR_OF_DAY, 0)
+    set(Calendar.MINUTE, 0)
+    set(Calendar.SECOND, 0)
+    set(Calendar.MILLISECOND, 0)
+}.timeInMillis
 
 /**
  * The YouTube shelves Home adds as sections of their own (Customize Home's "add new sections"). Neither Quick picks is one:
@@ -351,15 +375,15 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
         // One stand-in per session (a pull to refresh asks again): each new play swapped the whole section before.
         if (seed == null || standInPicks.value.isNotEmpty()) return@produceState
         val heard = recent.take(50).map { it.id }.toSet()
-        value = runCatching { c.ytm.next(seed.id, playlistId = "RDAMVM${seed.id}").songs }.getOrDefault(emptyList())
-            .filter { it.id !in heard && !it.isVideo }.distinctBy { it.id }.take(20)
+        val made = attempt { c.ytm.next(seed.id, playlistId = "RDAMVM${seed.id}").songs } ?: return@produceState
+        value = made.filter { it.id !in heard && !it.isVideo }.distinctBy { it.id }.take(20)
             .also { standInPicks.value = it }
     }
     val lastPlayed = recent.firstOrNull()?.id
     val dialMine by produceState(speedDialMine.value, lastPlayed, dialOn) {
         if (!dialOn) return@produceState
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { speedDialFromHistory(c) }.getOrDefault(emptyList()) }
-            .also { speedDialMine.value = it }
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { attempt { speedDialFromHistory(c) } }
+            ?.also { speedDialMine.value = it } ?: return@produceState
     }
     // YouTube's tiles lead; yours fill the rest, unless Customize Home says YouTube's only (#131). With none from
     // YouTube (signed out, offline), yours stand in either way.
@@ -457,10 +481,10 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     // The mixes choices (1.9.1) are in it too: back from Settings, Home has as many and as long mixes as just chosen.
     val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours, settings.behavior.genreMixes, settings.behavior.longMixes) {
         if (!wantsYours) return@produceState
-        value = runCatching { c.yourMusic.sections(offlineOnly = !online) }.getOrNull()?.also { lastYours.value = it }
+        value = attempt { c.yourMusic.sections(offlineOnly = !online) }?.also { lastYours.value = it } ?: return@produceState
     }
     val offlinePicks by produceState(emptyList<Song>(), online, recent.firstOrNull()?.id) {
-        if (!online) value = runCatching { c.yourMusic.offlinePicks() }.getOrDefault(emptyList())
+        if (!online) value = attempt { c.yourMusic.offlinePicks() } ?: return@produceState
     }
 
     // 1.9.2: the "For now" row, read from the play history only while the section is on Home.
@@ -1416,7 +1440,7 @@ private suspend fun loadYearSoFar(
     c: com.prism.music.AppContainer, graph: com.prism.music.data.prefs.ReplayGraph, counted: Set<com.prism.music.data.imports.ImportSource>,
     now: Long = System.currentTimeMillis(),
 ): YearSoFar = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-    val start = Calendar.getInstance().apply { timeInMillis = now; set(Calendar.DAY_OF_YEAR, 1); set(Calendar.HOUR_OF_DAY, 0) }.timeInMillis
+    val start = yearStart(now)
     // 1.8.1: the sources Replay counts (Prism's own plays unless the listener counts an imported history too).
     val plays = c.imports.stats(counted)
     // This year's months, or (#286) the last weeks or days.
@@ -1473,20 +1497,15 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
     if (cfg.style != SectionStyle.HERO) {
         val open: () -> Unit = { if (rewind) c.rewindRequest.value = year; nav.go(Routes.REPLAY) }
         val dark = com.prism.music.ui.theme.LocalIsDark.current
-        SectionHeader(if (rewind) tr(R.string.rewind, year) else tr(R.string.replay, year), strapline = tr(R.string.your_year_so_far), onMore = open)
+        SectionHeader(cfg.titled(if (rewind) tr(R.string.rewind, year) else tr(R.string.replay, year)), strapline = tr(R.string.your_year_so_far), onMore = open)
         StyledEntries(cfg.style, listOfNotNull(
-            HomeEntry("replay:time", total.full, listOfNotNull(if (rewind) tr(R.string.your_year_in_music) else tr(R.string.listened_this_year)).joinToString(" · "), icon = PrismIcons.ReplayFilled,
+            HomeEntry("replay:time", total.full, if (rewind) tr(R.string.your_year_in_music) else tr(R.string.listened_this_year), icon = PrismIcons.ReplayFilled,
                 fill = com.prism.music.ui.theme.PrismTokens.spectrum(dark), onFill = true, onClick = open),
             top.first?.let { s -> HomeEntry("replay:song", s.title, tr(R.string.your_top_song, s.artistName), image = s.thumbnail, onClick = open) },
             top.second?.let { a -> HomeEntry("replay:artist", a.artistName, tr(R.string.your_top_artist), image = a.thumbnail, icon = PrismIcons.Person, onClick = open) },
         ))
         return
     }
-    // Quiet glass with a hairline edge; the color is a faint wash of split light from one corner, a short spectrum
-    // dash under the label, and the year's months as small bars in hue order (this month brightest). The time listened
-    // is set large and light in plain ink.
-    val dark = com.prism.music.ui.theme.LocalIsDark.current
-    val scheme = MaterialTheme.colorScheme
     val months = soFar.months
     val look = ReplayCardStyle.entries.firstOrNull { it.name == LocalAppSettings.current.replayCard } ?: ReplayCardStyle.WASH
     // The listener's pick of looks (Settings → Home & Library → Replay card); in December the default Wash look keeps
@@ -1593,14 +1612,14 @@ private fun TopGenresSection(cfg: HomeSectionConfig) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val liked by c.library.likedShown.collectAsState()
-    var genres by remember { mutableStateOf<List<Pair<String, Int>>>(emptyList()) }
+    val genres by lastGenres.collectAsState()
     LaunchedEffect(liked.size) {
         val sample = liked.take(150)
         val map = c.meta.cachedGenres(sample)
-        genres = map.values.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }.take(8)
+        lastGenres.value = map.values.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }.take(8)
     }
     if (genres.isEmpty()) return
-    SectionHeader(tr(R.string.your_top_genres), strapline = tr(R.string.from_your_liked_songs))
+    SectionHeader(cfg.titled(tr(R.string.your_top_genres)), strapline = tr(R.string.from_your_liked_songs))
     val palette = listOf(0xFF7C5CFF, 0xFFFF3B5C, 0xFF00B4D8, 0xFF2EC27E, 0xFFFF6B35, 0xFFE056FD, 0xFFFFB627, 0xFF3A86FF)
     val ui = com.prism.music.ui.theme.LocalUi.current
     // Grid (the default) is the colored tiles below; the other styles show the same genres their way.

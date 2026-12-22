@@ -535,7 +535,7 @@ private fun LiveUpright(
                     val spacing = deckSpacing(parts, volumeShown = true, small, tight = tight || compact)
                     spacing.parts.forEachIndexed { i, part ->
                         when (part) {
-                            DeckPart.STRIP -> CurrentLyricStrip(lyrics, playing && !covered, overScrubber = stripOverScrubber(spacing.parts, i), singleLine = compact) { onLyrics(true) }
+                            DeckPart.STRIP -> CurrentLyricStrip(lyrics, playing && !covered, singleLine = compact) { onLyrics(true) }
                             DeckPart.SCRUBBER -> PlayheadScrubber(position, now.durationMs)
                             DeckPart.TRANSPORT -> LiveTransport(away, compact = small || tight || compact, snug = compact)
                             DeckPart.VOLUME -> LiveVolume(away) { volumeHeld = it }

@@ -154,15 +154,6 @@ class TourTest {
         assertTrue(cards.last().points[3].contains(tr(R.string.clear_cache)))
     }
 
-    /** The Mix headline is sample wording until Mix is built: the 1.8.8 build can't ship with it. */
-    @Test
-    fun theMixHeadlineIsFilledBefore188Ships() {
-        assertFalse(
-            "1.8.8's Mix card is still the placeholder (TourSteps.kt, MIX_HEADLINE_PLACEHOLDER)",
-            Tour.MIX_HEADLINE_PLACEHOLDER && BuildConfig.VERSION_CODE >= Tour.V1_8_8,
-        )
-    }
-
     /** Every release with cards has its name for the Guide's "Since …". */
     @Test
     fun everyReleaseHasItsName() {
@@ -182,7 +173,7 @@ class TourTest {
         freshInstall()
         com.prism.music.ui.tour.FirstSteps.load(context, returning = false)
         assertTrue(com.prism.music.ui.tour.FirstSteps.pending)
-        assertEquals(5, com.prism.music.ui.tour.FirstSteps.steps {}.size)
+        assertEquals(5, com.prism.music.ui.tour.FirstSteps.steps(loadPick = {}).size)
         assertNull("no history pager for a new install", com.prism.music.ui.tour.pendingTour(context, returning = false))
         // Prism closed before First steps came up: the next start (set up by then) still gives First steps, no pager.
         com.prism.music.ui.tour.FirstSteps.load(context, returning = true)

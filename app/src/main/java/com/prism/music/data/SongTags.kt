@@ -97,9 +97,12 @@ class TagStore(private val db: PrismDatabase, scope: CoroutineScope, private val
     suspend fun readPending() = withContext(Dispatchers.IO) {
         val f = File(libraryDir, PENDING)
         if (!f.isFile) return@withContext
-        runCatching { replaceWith(InnerTube.json.decodeFromString(TagsFile.serializer(), f.readText())) }
-            .onFailure { android.util.Log.w("PrismTags", "the restored tags didn't read", it) }
-        f.delete()
+        val tags = runCatching { InnerTube.json.decodeFromString(TagsFile.serializer(), f.readText()) }
+            .onFailure { android.util.Log.w("PrismTags", "the restored tags didn't read", it) }.getOrNull()
+        // Not written (a full phone): kept, and tried again at the next start.
+        val done = tags == null || runCatching { replaceWith(tags) }
+            .onFailure { android.util.Log.w("PrismTags", "the restored tags weren't written", it) }.isSuccess
+        if (done) f.delete()
     }
 
     /** Songs a tag shows come from the songs table: each tagged one goes in (keeping what's known of one there). */

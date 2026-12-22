@@ -41,6 +41,7 @@ import desktop.data.LibraryActions
 import desktop.data.MusicSource
 import desktop.player.PlayerController
 import desktop.player.RepeatMode
+import desktop.player.problems
 import desktop.signin.SignInController
 import desktop.signin.SignInStrings
 import desktop.ui.about.AboutScreen
@@ -109,7 +110,6 @@ fun PrismDesktopShell(
     navigator: DesktopNavigator = remember { DesktopNavigator() },
     darkTheme: Boolean = false,
     onToggleTheme: () -> Unit = {},
-    miniPlayerOpen: Boolean = false,
     onToggleMiniPlayer: () -> Unit = {},
     onMinimize: () -> Unit = {},
     onToggleMaximize: () -> Unit = {},
@@ -168,6 +168,10 @@ fun PrismDesktopShell(
     incomingArgs: kotlinx.coroutines.flow.Flow<List<String>>? = null,
     /** Resolves a single YouTube video id to a [Song] when a watch/youtu.be link is opened. */
     resolveVideo: (suspend (String) -> Song?)? = null,
+    /** One page of a watch queue, for links that name a list; null plays such a link's song alone. */
+    watchNext: (suspend (videoId: String?, listId: String?, continuation: String?) -> com.prism.music.data.model.NextResult)? = null,
+    /** The songs of a `watch_videos` link's ids. */
+    watchVideos: (suspend (List<String>) -> List<Song>)? = null,
     // desktop/finish-m9 (B42): Blend controller; null hides Blend entry points.
     blends: desktop.blend.DesktopBlends? = null,
     // desktop/finish-m9 (B46): First steps / What's new store; null disables auto-start in tests.
@@ -261,6 +265,8 @@ fun PrismDesktopShell(
     // desktop/offline: its notices (a lyrics save, files that won't open) show in the status line.
     val offlineNotices = desktop.offline.LocalOffline.current
     LaunchedEffect(offlineNotices) { offlineNotices?.notices?.collect { statusMessage = it } }
+    // What the player has to say (a song that won't play, explicit songs left out), as the phone's messages.
+    LaunchedEffect(player) { player.state.problems().collect { statusMessage = it } }
 
     LaunchedEffect(statusMessage) {
         if (statusMessage != null) {
@@ -276,14 +282,32 @@ fun PrismDesktopShell(
     }
 
     val connect = desktop.connect.LocalConnect.current
+    val handedFiles = remember(scope) { desktop.app.FileGather(scope, open = { desktop.app.openFiles(it) }) }
     fun openLaunchTarget(target: desktop.app.LaunchTarget) {
         when (target) {
             is desktop.app.LaunchTarget.Song -> {
                 statusMessage = com.prism.music.tr(com.prism.music.R.string.d_link_opening)
                 scope.launch {
-                    val song = runCatching { resolveVideo?.invoke(target.videoId) }.getOrNull()
-                        ?: Song(id = target.videoId, title = target.videoId)
-                    player.playQueue(listOf(song), 0)
+                    val list = target.listId
+                    val watch = if (list != null && watchNext != null) desktop.app.loadWatchList(target.videoId, list, watchNext) else null
+                    if (watch != null) {
+                        player.playList(watch.songs, watch.start, playlistSource(list!!.removePrefix("VL")))
+                    } else {
+                        val song = runCatching { resolveVideo?.invoke(target.videoId) }.getOrNull()
+                            ?: Song(id = target.videoId, title = target.videoId)
+                        player.playQueue(listOf(song), 0)
+                    }
+                    openFullPlayer(fullPlayerTab, theirs = false)
+                    val more = watch?.rest?.invoke().orEmpty()
+                    // Only while the link's list is still what plays.
+                    val queued = player.state.value.queue.map { it.id }.toSet()
+                    if (more.isNotEmpty() && watch != null && watch.songs.all { it.id in queued }) player.addToQueue(more)
+                }
+            }
+            is desktop.app.LaunchTarget.Videos -> scope.launch {
+                val songs = runCatching { watchVideos?.invoke(target.videoIds) }.getOrNull().orEmpty()
+                if (songs.isNotEmpty()) {
+                    player.playQueue(songs, 0)
                     openFullPlayer(fullPlayerTab, theirs = false)
                 }
             }
@@ -317,7 +341,8 @@ fun PrismDesktopShell(
                     navigator.navigate(target.route)
                 }
             }
-            is desktop.app.LaunchTarget.Files -> desktop.app.openFiles(target.paths)
+            // (Explorer starts one Prism per selected file, each handing over its own: gathered into one queue.)
+            is desktop.app.LaunchTarget.Files -> handedFiles.add(target.paths)
             // (Asked about first, over any screen: desktop.ui.connect.ConnectOverlays.)
             is desktop.app.LaunchTarget.Party -> connect?.together?.open(target.text)
         }
@@ -618,7 +643,7 @@ fun PrismDesktopShell(
                     onSearchQueryChange = { q ->
                         searchQuery = q
                         if (navigator.current is Route.Search) {
-                            navigator.navigate(Route.Search(q))
+                            navigator.replace(Route.Search(q))
                         }
                     },
                     onSearchSubmit = { q ->
@@ -863,6 +888,7 @@ fun PrismDesktopShell(
                             desktop.ui.library.TagScreen(
                                 tag = route.tag,
                                 own = ownLibrary,
+                                onRenamed = { name -> if (navigator.current == route) navigator.replace(Route.TagPage(name)) },
                                 songActions = songActions,
                                 onPlaySongs = { songs, startIndex -> player.playList(songs, startIndex, LIBRARY_SOURCE) },
                                 onPlayTapped = { songs, i -> player.playTapped(songs, i, LIBRARY_SOURCE) },
@@ -952,8 +978,8 @@ fun PrismDesktopShell(
             ) }
         } // Column
         } // DesktopScreenBackdrop
-        // Over the phone's player, what its buttons (or a like) say.
-        if (playerShown && fullPlayerTheirs) (live?.message ?: statusMessage)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
+        // Over the full player, what its buttons (or a like) say.
+        if (playerShown) (live?.message ?: statusMessage)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
         // desktop/finish-m9 (B46): Coach tour spotlight overlay.
         desktop.ui.tour.DesktopCoach.run?.let { activeRun ->
             desktop.ui.tour.DesktopCoachLayer(
