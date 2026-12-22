@@ -139,6 +139,9 @@ class RssDownloadSource(
     override fun open(dataSpec: DataSpec): Long {
         val id = dataSpec.uri.lastPathSegment.orEmpty()
         val url = link(id) ?: throw RssException(RssProblem.EPISODE_GONE)
+        val was = if (dataSpec.position == 0L) emptyList() else marks.getString(MARK + id, null)?.split('|', limit = 3).orEmpty()
+        // Nothing was said about the part that's here, so nothing can match it: start over without spending data on an ask.
+        if (dataSpec.position > 0 && was.all { it.isEmpty() }) startOver(id)
         val length = try {
             http.open(dataSpec.buildUpon().setUri(url).setKey(id).build())
         } catch (e: HttpDataSource.HttpDataSourceException) {
@@ -159,7 +162,6 @@ class RssDownloadSource(
         if (dataSpec.position == 0L) {
             marks.edit().putString(MARK + id, now.joinToString("|")).apply()
         } else {
-            val was = marks.getString(MARK + id, null)?.split('|', limit = now.size).orEmpty()
             val both = was.zip(now).filter { (a, b) -> a.isNotEmpty() && b.isNotEmpty() }
             // Nothing to compare is as good as different.
             if (both.isEmpty() || both.any { (a, b) -> a != b }) startOver(id)
