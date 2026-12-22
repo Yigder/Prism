@@ -42,4 +42,44 @@ class RecFeedbackTest {
         assertFalse(fb.turnedDown("s1", known = false))
         assertEquals(null, fb.servedDaysAgo("a"))
     }
+
+    private val day = 86_400_000L
+
+    @Test fun theSwipeFeedRemembersForThirtyDaysAndClearingForgets() {
+        val fb = RecFeedback(app).apply { clear() }
+        val now = System.currentTimeMillis()
+        fb.feedShown("yesterday", now - day)
+        fb.feedShown("old", now - 31 * day)
+        assertEquals(setOf("yesterday"), fb.feedSeen(now).keys)
+        assertEquals("kept across a restart", setOf("yesterday"), RecFeedback(app).feedSeen(now).keys)
+        assertTrue(fb.feedSeen(now + 30 * day).isEmpty())
+        // Dropped from the file, not only passed over.
+        assertFalse(app.getSharedPreferences("for_you_feedback", 0).getString("state", "")!!.contains("\"old\""))
+        fb.clear()
+        assertTrue(fb.feedSeen().isEmpty())
+        assertTrue(RecFeedback(app).feedSeen().isEmpty())
+    }
+
+    @Test fun theSwipeFeedMemoryHasATopNumberAndTheNewestStay() {
+        val now = System.currentTimeMillis()
+        val full = (0..RecFeedback.MAX_FEED).joinToString(",") { "\"k$it\":${now - 1000 - it}" }
+        app.getSharedPreferences("for_you_feedback", 0).edit().putString("state", "{\"feed\":{$full}}").commit()
+        val fb = RecFeedback(app)
+        fb.feedShown("new", now)
+        val kept = fb.feedSeen(now)
+        assertEquals(RecFeedback.MAX_FEED, kept.size)
+        assertTrue("new" in kept && "k0" in kept)
+        assertFalse("the longest ago goes", "k${RecFeedback.MAX_FEED}" in kept)
+    }
+
+    @Test fun aBrokenOrMissingFileReadsAsEmpty() {
+        val prefs = app.getSharedPreferences("for_you_feedback", 0)
+        prefs.edit().clear().commit()
+        assertTrue(RecFeedback(app).feedSeen().isEmpty())
+        prefs.edit().putString("state", "{\"feed\":[oh no").commit()
+        val fb = RecFeedback(app)
+        assertTrue(fb.feedSeen().isEmpty())
+        fb.feedShown("a")
+        assertEquals(setOf("a"), RecFeedback(app).feedSeen().keys)
+    }
 }

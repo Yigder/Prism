@@ -116,8 +116,15 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
 
     init { more() }
 
-    /** The card [index] settled on screen. */
-    fun show(index: Int) {
+    /** The card [index] settled on screen: the feed remembers its song (I455). Cards only loaded ahead are not. */
+    fun onScreen(index: Int) {
+        show(index)
+        val song = _cards.value.getOrNull(current)?.song ?: return
+        viewModelScope.launch(Dispatchers.IO) { c.recFeedback.feedShown(FeedPicks.key(song)) }
+    }
+
+    /** Readies the players and more cards around the card [index]. */
+    private fun show(index: Int) {
         current = index.coerceAtLeast(0)
         startsAhead()
         if (FeedPreload.wantsMore(current, _cards.value.size)) more()
@@ -141,7 +148,7 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
     fun notForMe(song: Song) {
         c.library.setDisliked(song, true)
         _cards.update { list -> list.filter { it.song.id != song.id } }
-        show(current.coerceAtMost((_cards.value.size - 1).coerceAtLeast(0)))
+        onScreen(current.coerceAtMost((_cards.value.size - 1).coerceAtLeast(0)))
     }
 
     /** "Play the whole song": the cards stop and Prism's player takes the song from its start. */
@@ -252,7 +259,7 @@ fun FeedScreen() {
                 // #878: one list for the pager's count, keys and cards. Reading [cards] inside the lambdas gives the new,
                 // shorter list after "Not for me" while the pager still has the old count.
                 val shown = cards
-                FeedPager(shown.size, key = { shown.getOrNull(it)?.song?.id ?: it }, onSettled = model::show) { page ->
+                FeedPager(shown.size, key = { shown.getOrNull(it)?.song?.id ?: it }, onSettled = model::onScreen) { page ->
                     val card = shown.getOrNull(page) ?: return@FeedPager
                     FeedCardView(
                         card.song, paused = paused, failed = card.song.id in failed, liked = card.song.id in liked, plain = plain,

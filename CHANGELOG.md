@@ -32,6 +32,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixed
 
+- **Swipe feed remembers:** songs you swiped past don't come back for 30 days; when nothing new is left, the ones you saw longest ago come back first (#899).
 - **Back on a page that didn't load:** an album or artist page opened offline has its Back button on screen.
 - **Back stops the music, on TV:** Android no longer keeps the stopped player listed.
 - **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.

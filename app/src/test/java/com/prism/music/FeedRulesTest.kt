@@ -112,6 +112,14 @@ class FeedRulesTest {
         assertEquals(listOf("3"), FeedPicks.pick(listOf(list), rules(), setOf(FeedPicks.key(list[0])), 10).map { it.id })
     }
 
+    @Test fun whatWasSeenLongestAgoComesBackFirstButNothingOfThisVisit() {
+        val list = listOf(song("a"), song("b"), song("c"), song("never"), song("here"), song("heard"))
+        val shown = mapOf("a" to 30L, "b" to 10L, "c" to 20L, "here" to 1L, "heard" to 2L)
+            .mapKeys { (id, _) -> FeedPicks.key(list.first { it.id == id }) }
+        val again = FeedPicks.again(listOf(list), rules(heard = setOf("heard")), setOf(FeedPicks.key(list[4])), shown, 10)
+        assertEquals(listOf("b", "c", "a"), again.map { it.id })
+    }
+
     @Test fun sourcesTakeTurns() {
         val radio = listOf(song("r1"), song("r2"), song("r3"))
         val mix = listOf(song("m1"), song("m2"))

@@ -15,6 +15,8 @@ import java.time.LocalDate
  *   for [Variety.SKIP_DAYS] days. Hearing it through clears that.
  * - An artist whose recommended songs are skipped again and again, and never heard through, counts for less
  *   ([artistDoubt]).
+ * - The swipe feed's cards that were on screen ([feedShown], I455) don't make the feed again for [FEED_DAYS] days. Only
+ *   the feed reads them: swiping past a song is not a skip.
  */
 class RecFeedback(context: Context) {
     private val prefs = context.getSharedPreferences("for_you_feedback", Context.MODE_PRIVATE)
@@ -32,6 +34,8 @@ class RecFeedback(context: Context) {
         /** Main artist (lower case) → recent skips of their recommended songs, and recent songs heard through. */
         val artistSkips: Map<String, List<Int>> = emptyMap(),
         val artistHeard: Map<String, List<Int>> = emptyMap(),
+        /** Swipe feed: a song's key ([com.prism.music.data.feed.FeedPicks.key]) → when (ms) its card was last on screen. */
+        val feed: Map<String, Long> = emptyMap(),
     )
 
     private fun today() = LocalDate.now().toEpochDay().toInt()
@@ -39,6 +43,7 @@ class RecFeedback(context: Context) {
     @Synchronized
     private fun change(f: (State) -> State) {
         val now = today()
+        val ms = System.currentTimeMillis()
         val s = f(state).let { s ->
             // Only what still matters is kept: two weeks of serving, two months of skips.
             s.copy(
@@ -47,6 +52,7 @@ class RecFeedback(context: Context) {
                 heard = s.heard.filterValues { now - it <= 180 },
                 artistSkips = s.artistSkips.mapValues { (_, d) -> d.filter { now - it <= 30 }.takeLast(20) }.filterValues { it.isNotEmpty() },
                 artistHeard = s.artistHeard.mapValues { (_, d) -> d.filter { now - it <= 30 }.takeLast(20) }.filterValues { it.isNotEmpty() },
+                feed = s.feed.filterValues { ms - it < FEED_MS }.let { m -> if (m.size > MAX_FEED) m.entries.sortedByDescending { it.value }.take(MAX_FEED).associate { it.key to it.value } else m },
             )
         }
         state = s
@@ -107,11 +113,21 @@ class RecFeedback(context: Context) {
         return ((skips - 2 * heard) / 6.0).coerceIn(0.0, 0.8)
     }
 
+    /** The swipe feed had the song [key] on screen (at [at], ms). */
+    fun feedShown(key: String, at: Long = System.currentTimeMillis()) = change { s -> s.copy(feed = s.feed + (key to at)) }
+
+    /** The songs the swipe feed showed in the last [FEED_DAYS] days (at [now]): key → when. */
+    fun feedSeen(now: Long = System.currentTimeMillis()): Map<String, Long> = state.feed.filterValues { now - it < FEED_MS }
+
     /** Everything forgotten (Settings → Recommendations → start over). */
     fun clear() = change { State() }
 
-    private companion object {
-        const val KEY = "state"
-        const val MAX_SERVED = 3000
+    companion object {
+        private const val KEY = "state"
+        private const val MAX_SERVED = 3000
+        /** How long the swipe feed keeps a song out after showing it, and the most it remembers. */
+        const val FEED_DAYS = 30
+        const val MAX_FEED = 2000
+        private const val FEED_MS = FEED_DAYS * 86_400_000L
     }
 }

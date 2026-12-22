@@ -16,7 +16,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  * The swipe feed's songs, from what Prism already makes: New to you ([Discover]) when it's on Home, the songs new to the
  * listener in the Daily Mixes and the time-of-day mix, and YouTube Music's radios of a few of the listener's songs: liked,
  * played and from their own playlists, a share each. Nothing new is asked of any service beyond those radios. [FeedPicks] keeps
- * out what they've heard or keep, what they turned down, and explicit songs when the filter says so.
+ * out what they've heard or keep, what they turned down, and explicit songs when the filter says so. Songs whose card was
+ * on screen in the last month ([com.prism.music.data.foryou.RecFeedback.feedSeen]) come back only when nothing new is left.
  */
 class FeedSongs(private val c: AppContainer) {
     private val seedsUsed = HashSet<String>()
@@ -29,9 +30,11 @@ class FeedSongs(private val c: AppContainer) {
      */
     suspend fun more(seen: Set<String>, limit: Int = BATCH, first: (Song) -> Unit = {}): List<Song> = withContext(Dispatchers.IO) {
         val rules = rules()
+        val shown = c.recFeedback.feedSeen()
+        val skip = seen + shown.keys
         val given = ArrayList<Song>(1)
         fun offer(from: List<List<Song>>) {
-            synchronized(given) { if (given.isEmpty()) FeedPicks.pick(from, rules, seen, 1).firstOrNull()?.also { given += it } else null }?.let(first)
+            synchronized(given) { if (given.isEmpty()) FeedPicks.pick(from, rules, skip, 1).firstOrNull()?.also { given += it } else null }?.let(first)
         }
         val sources = ArrayList<List<Song>>()
         if (!mixesGiven) {
@@ -56,15 +59,17 @@ class FeedSongs(private val c: AppContainer) {
             // The radios first: they change from batch to batch, the mixes don't.
             sources.addAll(0, radios)
         }
-        var picked = FeedPicks.pick(sources, rules, seen, limit - given.size, before = given)
+        var picked = FeedPicks.pick(sources, rules, skip, limit - given.size, before = given)
         if (picked.isEmpty() && given.isEmpty()) {
             // Nothing from the listener's own taste (a new listener, or signed out with nothing the radios gave): YouTube
             // Music's own Home and the charts, under the same rules, so the feed doesn't open empty.
             val own = sources.size
             sources += startingSongs()
-            picked = FeedPicks.pick(sources, rules, seen, limit)
+            picked = FeedPicks.pick(sources, rules, skip, limit)
             Log.i(TAG, "own taste gave nothing; ${picked.size} cards from Home and the charts (${sources.size - own} sources)")
         }
+        // Nothing new left: what was seen longest ago comes back, so the feed doesn't run dry (also behind a lone first card).
+        if (picked.isEmpty()) picked = FeedPicks.again(sources, rules, seen, shown, limit - given.size, before = given)
         return@withContext picked.also {
             Log.i(TAG, "${it.size} cards from ${sources.size} sources (${seeds.size} radios; sizes ${sources.map { l -> l.size }}, fit ${sources.sumOf { l -> l.count { s -> FeedPicks.fits(s, rules) } }})")
         }
