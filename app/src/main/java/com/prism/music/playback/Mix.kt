@@ -22,6 +22,13 @@ import kotlin.math.ln
 import kotlin.math.sin
 
 /**
+ * Whether the player's sound may be heard: it isn't paused, and no other app has taken the sound for a moment (Media3
+ * silences it then, with playWhenReady still true). A second player has no audio focus of its own, so it goes by this.
+ */
+internal val Player.wantsSound: Boolean
+    get() = playWhenReady && playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
+
+/**
  * Crossfade (after Spotify's): when a song runs into the next one, the ending song fades out while the next one fades
  * in, both at their own speed, instead of one stopping and the next starting. Its length is the listener's, or with
  * [auto] it's worked out for each pair of songs ([autoLengthMs]): over the ending song's own fade-out when it has
@@ -192,6 +199,8 @@ class MixEngine(
     /** Songs' shapes as last read ([shapeFor]): when, and what (null: none yet). */
     private val shapes = HashMap<String, Pair<Long, SongShape?>>()
     private var blendStartedAt = 0L
+    /** Mid-blend: since when both players wait, paused or while another app has the sound (0 when they play). */
+    private var heldAt = 0L
     private var settleFrom = 1f
     private var settleStartedAt = 0L
     /**
@@ -635,7 +644,7 @@ class MixEngine(
         val next = main.getMediaItemAt(toIndex)
         if (next.mediaId.isBlank() || next.mediaId == item.mediaId || !allowed(item, next)) return null
         val a = tempo.cached(item.mediaId)
-        val nextDur = (next.mediaMetadata.durationMs ?: 0L).takeIf { it > 0 } ?: Long.MAX_VALUE
+        val nextDur = listedMs(next) ?: Long.MAX_VALUE
         // (Automix's moves are known only once planned, as an automatic length is.)
         val automatic = auto() || automixOn()
         val len = minOf(if (automatic) autoLengthMs(a, tempo.cached(next.mediaId)) else length, dur / 3, nextDur / 3)
@@ -643,6 +652,10 @@ class MixEngine(
         val start = (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur) - len
         return start.takeIf { it >= dur / 2 }?.let { BlendMark(item.mediaId, it, if (automatic) 0L else len) }
     }
+
+    /** How long [item] is: its own length, or the one listed for its song (a queue item carries none itself); null unknown. */
+    private fun listedMs(item: MediaItem): Long? =
+        item.mediaMetadata.durationMs?.takeIf { it > 0 } ?: item.toSong()?.durationSec?.takeIf { it > 0 }?.times(1000L)
 
     /** The blend's length before the songs' own lengths cap it: the listener's, or worked out for the pair; DJ mode's keys stretch or cut it. */
     private fun chosenLength(item: MediaItem, next: MediaItem, a: Tempo?, b: Tempo?, length: Long): Long {
@@ -684,7 +697,7 @@ class MixEngine(
      */
     private fun movePlan(item: MediaItem, next: MediaItem, toIndex: Int, dur: Long, a: Tempo?, b: Tempo?): Plan? {
         val ending = MixSide(a, keyOf(item.mediaId), shapeFor(item.mediaId), dur)
-        val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L)
+        val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), listedMs(next) ?: 0L)
         val picked = MixMoves.pick(ending, coming, recent)
         var place = MixMoves.place(picked, ending, coming)
         var scripts = place?.let { MixMoves.scripts(it) }
@@ -717,7 +730,7 @@ class MixEngine(
         val a = tempo.cached(item.mediaId)
         val b = tempo.cached(next.mediaId)
         if (moves) movePlan(item, next, toIndex, dur, a, b)?.let { return it }
-        val nextDur = (next.mediaMetadata.durationMs ?: 0L).takeIf { it > 0 } ?: Long.MAX_VALUE
+        val nextDur = listedMs(next) ?: Long.MAX_VALUE
         val len = minOf(chosenLength(item, next, a, b, length), dur / 3, nextDur / 3)
         if (len < 1000 || dur < 30_000) return noBlend(
             item, if (dur < 30_000) MixWhy.SHORT else MixWhy.NEXT_SHORT,
@@ -765,7 +778,7 @@ class MixEngine(
         if (next.mediaId == p.toId) { if (!allowed(from, next)) { followingWhy = whyNot(from, next); return null }; p.toIndex = at; return p }
         if (next.mediaId.isBlank() || next.mediaId == from.mediaId) { followingWhy = MixWhy.SAME_SONG; return null }
         if (!allowed(from, next)) { followingWhy = whyNot(from, next); return null }
-        val nextDur = (next.mediaMetadata.durationMs ?: 0L).takeIf { it > 0 } ?: Long.MAX_VALUE
+        val nextDur = listedMs(next) ?: Long.MAX_VALUE
         val length = minOf(p.lengthMs, nextDur / 3)
         if (length < 1000) { followingWhy = MixWhy.NEXT_SHORT; return null }
         note("the next song changed to ${next.mediaId} (was ${p.toId}): the blend goes into it")
@@ -795,7 +808,7 @@ class MixEngine(
         if (pos > p.startMs + 200 || pos < p.startMs - p.leadMs - PREPARE_MS - 15_000) return abort("seeked away", null, again = true)
         watchMain(pos, "while the tail got ready")
         // I384: paused here, it was looked at ten times a second for as long as the pause lasted (Android closed Prism for it).
-        if (!main.isPlaying && !main.playWhenReady) return PAUSED_LOOK_MS
+        if (!main.isPlaying && !main.wantsSound) return PAUSED_LOOK_MS
         if (movedByScan(p, pos)) return abort("the ending song's scan came in and moves it", null, again = true)
         if (pos < p.startMs - p.leadMs) return if (p.startMs - p.leadMs - pos > 400) 100 else 10
         if (t.playbackState != Player.STATE_READY) {
@@ -811,7 +824,7 @@ class MixEngine(
         armTail(p, seeked)
         // What it really gets, when the tail was late to load.
         p.leadMs = minOf(p.leadMs, p.startMs - pos)
-        t.playWhenReady = main.playWhenReady
+        t.playWhenReady = main.wantsSound
         mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE; windowFrom = 0L
         offset = null
         clockLead = Long.MIN_VALUE
@@ -879,7 +892,7 @@ class MixEngine(
         if (!main.isPlaying) {
             // (Lined up from scratch once it plays, so their own transition's time to get in step counts from here.)
             if (p.saved != null) p.leadMs = minOf(p.leadMs, p.startMs - pos)
-            t.playWhenReady = main.playWhenReady
+            t.playWhenReady = main.wantsSound
             // 1.8.7: paused (or loading) while the two are lined up. The clock goes on and the positions don't, so what was
             // read before doesn't hold after: the main player's lead over the clock put it seconds on from where it is
             // (the hand-over came early), and the two may start again apart. Read again from scratch once it plays.
@@ -891,7 +904,7 @@ class MixEngine(
             mainLost.reset()
             resetMainStall()
             // Looked at now and then (I384): a pause can last, and [wake] says when it's over. Loading, ten times a second.
-            return if (main.playWhenReady) 100 else PAUSED_LOOK_MS
+            return if (main.wantsSound) 100 else PAUSED_LOOK_MS
         }
         // (Not once the two players have begun to cross over.)
         if (handoverMs == 0L && movedByScan(p, pos)) return abort("the ending song's scan came in and moves it", null, again = true)
@@ -930,7 +943,7 @@ class MixEngine(
             clockLead = Long.MIN_VALUE
             note("resuming the tail at $pos ms (tail $drift ms off)")
         }
-        if (t.playWhenReady != main.playWhenReady) t.playWhenReady = main.playWhenReady
+        if (t.playWhenReady != main.wantsSound) t.playWhenReady = main.wantsSound
         if (now - syncActionAt > SETTLE_READINGS_MS) watchTail(t, now)
         // A player's reported position isn't worked out afresh on every read: it's the position as of its last update,
         // which comes every few hundred ms while it's busy loading, so a reading can be that stale (never early). Each
@@ -1037,6 +1050,7 @@ class MixEngine(
         savedInto = if (p.saved != null) p.toId else null
         p.saved?.let { customPlayed(it.playlistId, p.fromId, p.toId) }
         blendStartedAt = now
+        heldAt = 0L
         syncActionAt = now
         windowFrom = 0L
         catchUpUntil = 0L
@@ -1058,7 +1072,17 @@ class MixEngine(
         val p = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
         if (main.currentMediaItem?.mediaId != p.toId) { state.why.value = MixRefusal(MixWhy.SKIPPED, p.fromId, p.toId); return skipped(t) }
-        t.playWhenReady = main.playWhenReady
+        if (!main.wantsSound) {
+            // Paused, or another app has the sound for a moment: both songs wait where they are, at their volumes. (The
+            // ending song played on over a voice message, at full; the cover shown went back to it; and it was all looked
+            // at 33 times a second for as long as it lasted, as in I384.) [wake] says when it's over; a song still loading
+            // may be asked to play again before it can, so that's looked at more often.
+            t.playWhenReady = false
+            if (heldAt == 0L) heldAt = SystemClock.elapsedRealtime()
+            return if (main.playbackState == Player.STATE_BUFFERING) 100 else PAUSED_LOOK_MS
+        }
+        if (heldAt != 0L) goOn()
+        t.playWhenReady = true
         // The blend's clock is whichever song is behind: a pause can't rush it, and if the next song takes a moment to
         // start, the ending one isn't faded out into a gap before it's there.
         val tailProgress = (tailPosition(t) - p.startMs).toFloat() / p.lengthMs
@@ -1155,6 +1179,19 @@ class MixEngine(
             } else finish()
         }
         return 30
+    }
+
+    /** A blend that was held plays on: what it counts by the clock leaves the wait out, and the beats are read afresh. */
+    private fun goOn() {
+        val now = SystemClock.elapsedRealtime()
+        val held = now - heldAt
+        heldAt = 0L
+        blendStartedAt += held
+        if (rushedAt != 0L) rushedAt += held
+        if (catchUpUntil != 0L) catchUpUntil += held
+        tailStalledAt = 0L
+        syncActionAt = now
+        windowFrom = 0L
     }
 
     /**

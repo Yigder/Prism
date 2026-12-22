@@ -621,6 +621,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 )
             }
         }
+        // Measured only while something asks for it (each sample of all that plays is looked at).
+        scope.launch { c.settings.flow.map { it.sound.skipBlend }.distinctUntilChanged().collect { mainLevel.on = it } }
         // 1.8.8 "Blend when I skip" (#481): every skip comes through here, the session player's and Prism's own buttons'.
         skipFade = SkipFade(
             main = player,
@@ -775,6 +777,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private fun togetherNow(): Boolean =
         c.queue.followingHost || c.together.playsAlong
 
+    /** The last two songs [mayBlend] read: Mix asks at each step (up to 100 a second), and each read decodes the whole song. */
+    private var songsRead = listOf<Pair<MediaItem, Song?>>()
+
+    private fun songOf(item: MediaItem): Song? {
+        songsRead.firstOrNull { it.first === item }?.let { return it.second }
+        return item.toSong().also { songsRead = listOf(item to it) + songsRead.take(1) }
+    }
+
     /**
      * Whether Mix may blend these two: not an album running into its own next track (albums are made to flow on
      * as they are), not live streams or music videos, and not while playing along with others (Listen Together
@@ -782,8 +792,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private fun mayBlend(from: MediaItem, to: MediaItem): Boolean {
         if (!maySkipBlend(from, to)) return false
-        val a = from.toSong() ?: return false
-        val b = to.toSong() ?: return false
+        val a = songOf(from) ?: return false
+        val b = songOf(to) ?: return false
         // Only while an album plays through (a radio or playlist that puts two of an album's songs side by side blends).
         // An album played as a DJ set is a set: it blends.
         return blendsAcrossAlbum(a.album?.id, b.album?.id, c.queue.source.value.kind == QueueKind.ALBUM, c.settings.current.mix.keepAlbums, c.dj.onNow)
@@ -794,8 +804,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * listening): not live streams or music videos, not podcasts, not while singing along, casting or playing with others.
      */
     private fun maySkipBlend(from: MediaItem, to: MediaItem): Boolean {
-        val a = from.toSong() ?: return false
-        val b = to.toSong() ?: return false
+        val a = songOf(from) ?: return false
+        val b = songOf(to) ?: return false
         if (a.isLive || b.isLive || from.videoModeId != null || to.videoModeId != null) return false
         // Talk doesn't blend.
         if (a.isEpisode || b.isEpisode) return false
