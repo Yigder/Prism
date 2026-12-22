@@ -233,12 +233,13 @@ val copyShared by tasks.registering(Sync::class) {
             // desktop/spotify-web (milestone 7, B31): Spotify's canvas finder, as it is (desktop.spotify.SpotifyCanvasFinder).
             "com/prism/music/data/spotify/SpotifyCanvas.kt",
             // Podcasts (milestone 4, B10): feeds read, guarded and kept the phone's way (data/library/rss-shows.json), episodes'
-            // places (EpisodeProgress, its prefs files in data/prefs) and a show's episode search, as they are.
+            // places (EpisodeProgress, its prefs files in data/prefs), each show's speed (EpisodeSpeeds), and a show's episode search, as they are.
             "com/prism/music/data/podcast/RssFeed.kt",
             "com/prism/music/data/podcast/RssGuard.kt",
             "com/prism/music/data/podcast/RssPodcasts.kt",
             "com/prism/music/data/podcast/EpisodeSearch.kt",
             "com/prism/music/data/EpisodeProgress.kt",
+            "com/prism/music/data/EpisodeSpeeds.kt",
             // Smart playlists, tags and Prism's own playlists (milestone 4, B11): the phone's rules as one SQL query on the
             // database, its tags and its playlist file (data/library/prism.json). Room's Android-only raw SQL has desktop
             // stand-ins (com.prism.music.data.DesktopSql, androidx.sqlite.db, android.database). Keys by the Camelot wheel.

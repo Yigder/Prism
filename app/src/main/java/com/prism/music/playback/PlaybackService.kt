@@ -1260,12 +1260,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scheduleSave()
     }
 
-    /** Podcast episodes' playback speed (the player's ⋯ sets it); music always plays at 1×. */
-    var episodeSpeed = 1f
-        set(v) {
-            field = v
-            if (player.currentMediaItem?.toSong()?.isEpisode == true && !c.cast.casting && partySpeed == null) player.setPlaybackSpeed(v)
-        }
+    /** A speed was just picked for the playing episode's show (the player's speed button; [speedFor] reads it). */
+    fun applyEpisodeSpeed() {
+        val song = player.currentMediaItem?.toSong() ?: return
+        if (song.isEpisode && !c.cast.casting && partySpeed == null) player.setPlaybackSpeed(speedFor(song))
+    }
     private var lastWasEpisode = false
 
     /**
@@ -1306,7 +1305,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The speed [song] plays at now: 1× live or casting, the session's in Listen together, else the listener's own. */
     private fun speedFor(song: Song): Float = when {
         c.cast.casting || song.isLive && !song.isEpisode -> 1f
-        else -> partySpeed ?: if (song.isEpisode) episodeSpeed else musicSpeed
+        else -> partySpeed ?: if (song.isEpisode) c.episodeSpeeds.of(song) else musicSpeed
     }
 
     /** Songs' own pitch in semitones (1.7.8, R12; the Speed & pitch sheet), apart from Sing's key. */

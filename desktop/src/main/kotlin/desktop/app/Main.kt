@@ -116,7 +116,8 @@ internal fun createPlayerController(
             desktop.player.PlayerPrefs.of(settings.current).let {
                 it.copy(
                     eq = desktop.data.EqPresetsOnDesktop.effective(it.eq, corrections?.outputNow(), eqPresets),
-                    episodeSpeed = podcasts?.speed?.value ?: 1f,
+                    episodeSpeed = podcasts?.lastSpeed ?: 1f,
+                    showSpeeds = podcasts?.showSpeeds.orEmpty(),
                 )
             }.let { desktop.sing.SingSetup.withSing(it, sing) }
         },
@@ -385,7 +386,7 @@ fun main(args: Array<String>) {
                 val tracker = desktop.podcasts.EpisodeTracker(podcasts.progress)
                 try {
                     withContext(Dispatchers.IO) {
-                        player.state.collect { tracker.onState(it) }
+                        player.state.collect { podcasts.playing(it.current); tracker.onState(it) }
                     }
                 } finally {
                     withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { tracker.flush() }

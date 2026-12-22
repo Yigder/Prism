@@ -13,6 +13,9 @@ What changed in each release. Older releases are described on the [Releases page
 ### Fixed
 
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
+- **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
+- **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
+- **Move your podcasts in and out:** import the shows your old podcast app saved as an OPML file, or export the ones you added by RSS. Both are under Add a podcast by RSS.
 
 ## 1.9.1
 

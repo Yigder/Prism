@@ -1,5 +1,7 @@
 package com.prism.music.ui.player
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -81,6 +83,25 @@ enum class LyricCardShape(val width: Int, val height: Int) { STORY(1080, 1920), 
 
 /** What the card sits on: colors taken from the cover, or the cover itself, blurred. */
 enum class LyricCardGround { COLORS, BLUR }
+
+/**
+ * The card's shape and ground, as picked on the share bar. The phone keeps them for the next song and start
+ * (LyricShareCard.kt, #889); on a computer they are as before, for as long as the lyrics are up.
+ */
+internal class LyricCardChoice(@Suppress("UNUSED_PARAMETER") context: android.content.Context) {
+    var shape by androidx.compose.runtime.mutableStateOf(LyricCardShape.STORY)
+        private set
+    var ground by androidx.compose.runtime.mutableStateOf(LyricCardGround.COLORS)
+        private set
+
+    fun pick(shape: LyricCardShape) {
+        this.shape = shape
+    }
+
+    fun pick(ground: LyricCardGround) {
+        this.ground = ground
+    }
+}
 
 /**
  * Picking lyric lines (hold a line, as on the phone: a long press with the mouse) and sharing them (B33). The phone's
