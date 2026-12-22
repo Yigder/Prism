@@ -149,7 +149,6 @@ fun TvSingPage(nav: TvNav) {
     // Made again at each seek, so one while paused still moves the lines; paused, it stands still.
     val jumps by c.player.jumps.collectAsState()
     val clock = androidx.compose.runtime.key(jumps) { rememberLyricClock(now.playing) }
-    val accent = rememberTvAccent(now.art)
     val lines = state.lines
     val current = tvCurrentLine(lines, clock)
     val progress by c.sing.progress.collectAsState()
@@ -163,7 +162,7 @@ fun TvSingPage(nav: TvNav) {
     val status = tvSingStatus(engineMissing, progress[s.id], disk.complete, problem)
     val scheme = MaterialTheme.colorScheme
     TvLyricsPlace(
-        now, lines, current, clock, state.loading, state.unavailable, state.source?.label, accent, onPlayPause = { c.player.togglePlay() },
+        now, lines, current, clock, state.loading, state.unavailable, state.source?.label, onPlayPause = { c.player.togglePlay() },
         status = status,
         buttons = {
             // What Sing has for the song, honestly: the voice being taken out, the quick way standing in, or out.

@@ -164,13 +164,15 @@ fun TvLibraryPlace(nav: TvNav) {
             TvLibraryTab.HISTORY -> recent.distinctBy { it.id }.map(::SongItem)
         }
     }
+    // Made once per change of the list, not on each redraw of the page.
+    val shown = remember(items) { items.map { it.toTvItem() } }
     val labels = listOf(tr(R.string.playlists), tr(R.string.albums), tr(R.string.artists), tr(R.string.liked_songs), tr(R.string.history))
     val settings by c.settings.flow.collectAsState()
     val sync by c.library.syncState.collectAsState()
     val syncError by c.library.lastError.collectAsState()
     TvLibraryScreen(
         labels, tab.ordinal, { tab = TvLibraryTab.entries[it] },
-        items.map { it.toTvItem() },
+        shown,
         onItem = { item ->
             val i = items.indexOfFirst { it.id == item.id }
             if (i >= 0) open(c, nav, items[i], items, i, labels[tab.ordinal], radio = false) { scope.launch { it() } }

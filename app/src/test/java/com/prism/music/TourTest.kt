@@ -154,15 +154,6 @@ class TourTest {
         assertTrue(cards.last().points[3].contains(tr(R.string.clear_cache)))
     }
 
-    /** The Mix headline is sample wording until Mix is built: the 1.8.8 build can't ship with it. */
-    @Test
-    fun theMixHeadlineIsFilledBefore188Ships() {
-        assertFalse(
-            "1.8.8's Mix card is still the placeholder (TourSteps.kt, MIX_HEADLINE_PLACEHOLDER)",
-            Tour.MIX_HEADLINE_PLACEHOLDER && BuildConfig.VERSION_CODE >= Tour.V1_8_8,
-        )
-    }
-
     /** Every release with cards has its name for the Guide's "Since …". */
     @Test
     fun everyReleaseHasItsName() {

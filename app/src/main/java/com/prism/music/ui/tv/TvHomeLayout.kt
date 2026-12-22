@@ -36,14 +36,6 @@ fun layoutWithShown(layout: List<HomeSectionConfig>, tvKey: String, title: Strin
     else layout + HomeSectionConfig(k, title, visible = shown)
 }
 
-/** [order] with the item at [from] moved [by] places (−1 up, +1 down), held within the list. */
-fun <T> moved(order: List<T>, from: Int, by: Int): List<T> {
-    if (from !in order.indices) return order
-    val to = (from + by).coerceIn(0, order.lastIndex)
-    if (to == from) return order
-    return order.toMutableList().apply { add(to, removeAt(from)) }
-}
-
 /** The TV Home as laid out: its [rows] in order, and where the now-playing hero goes among them (-1: hidden). */
 data class TvHomeArranged(val rows: List<TvHomeRow>, val heroAt: Int)
 
@@ -183,10 +175,6 @@ object TvHomeLayout {
         rest.add(at.coerceIn(0, rest.size), list[from])
         return rest
     }
-
-    /** [list] with [key] moved [by] places (up is negative), stopping at either end. */
-    fun moved(list: List<HomeSectionConfig>, key: String, by: Int): List<HomeSectionConfig> =
-        com.prism.music.ui.tv.moved(list, list.indexOfFirst { it.key == key }, by)
 
     /**
      * The [phone]'s layout with the rows the TV's Home always had shown again (Back to default): Quick picks, Speed dial,

@@ -302,7 +302,6 @@ fun TvCollectionScreen(
     onSong: (Int) -> Unit,
     modifier: Modifier = Modifier,
     playing: Int = -1,
-    accent: Color? = null,
     /** Why it didn't load: said where the songs would be, with Try again. */
     failed: String? = null,
     onRetry: () -> Unit = {},
@@ -388,7 +387,6 @@ fun TvArtistScreen(
     onRadio: () -> Unit,
     onItem: (row: Int, index: Int) -> Unit,
     modifier: Modifier = Modifier,
-    accent: Color? = null,
     failed: String? = null,
     onRetry: () -> Unit = {},
 ) {

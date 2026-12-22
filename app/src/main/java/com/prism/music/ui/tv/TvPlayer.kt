@@ -75,7 +75,6 @@ fun TvNowPlayingScreen(
     onLike: () -> Unit,
     onMore: () -> Unit,
     modifier: Modifier = Modifier,
-    accent: Color? = null,
     /** Seeks by this many ms: the progress line takes focus and ← → move along it (1.8.3, D29). Null: only a line. */
     onSeek: ((Long) -> Unit)? = null,
 ) {
@@ -226,22 +225,6 @@ fun BoxScope.TvQueuePanel(source: String?, songs: List<TvSong>, current: Int, on
 }
 
 // The music video (its controls, the seek line, the queue over it): TvVideo.kt.
-
-/**
- * Sing (TV): karaoke night. The lyrics screen with the voice taken out: the song's key under the title and a
- * "Vocals out" mark; the lyrics as large as they go. Only on TVs fast enough (Sing's speed check), else it says so.
- */
-@Composable
-fun TvSingScreen(now: TvNow, lyrics: TvLyrics, clock: State<Long>, key: String, modifier: Modifier = Modifier, accent: Color? = null) {
-    val scheme = MaterialTheme.colorScheme
-    Box(modifier.fillMaxSize()) {
-        TvLyricsScreen(now, lyrics, clock, accent = accent)
-        Row(Modifier.align(Alignment.TopEnd).padding(TvSafe), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            TvChip(tr(R.string.tv_vocals_out), PrismIcons.Mic, scheme.primary, scheme.onPrimary)
-            TvChip(tr(R.string.tv_key_line, key), null, scheme.surfaceVariant, scheme.onSurface)
-        }
-    }
-}
 
 /** A small rounded label (not focusable): "Vocals out", "Key: +2". */
 @Composable

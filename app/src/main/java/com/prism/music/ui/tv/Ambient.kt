@@ -210,7 +210,11 @@ fun AmbientNow(c: AppContainer, modifier: Modifier = Modifier, black: Boolean = 
             if (lines.isNotEmpty()) c.lyricsSeen(owner, true)
             onStopOrDispose { c.lyricsSeen(owner, false) }
         }
-        val at by produceState(-1, lines) { while (true) { value = CarLyricsCard.lineAt(lines, c.player.lyricPosition); delay(500) } }
+        // No lines, nothing to follow: the loop doesn't wake twice a second for them.
+        val at by produceState(-1, lines) {
+            if (lines.isEmpty()) { value = -1; return@produceState }
+            while (true) { value = CarLyricsCard.lineAt(lines, c.player.lyricPosition); delay(500) }
+        }
         lines.getOrNull(at)?.text?.takeIf { it.isNotBlank() }
     }
     val n = now ?: return
