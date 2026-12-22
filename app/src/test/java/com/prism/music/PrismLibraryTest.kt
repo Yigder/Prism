@@ -236,7 +236,7 @@ class PrismLibraryTest {
         val many = Files.createTempDirectory("prismlib").toFile()
         val albums = listOf("1", "2", "3").map { SavedAlbum("MPREb_$it", "Album $it", "", null, null, 5L) }
         val first = SavedAlbum("MPREb_0", "First", "", null, null, 1L)
-        PrismLibrary(one).apply { saveAlbum(first); albums.forEach(::saveAlbum) }
+        PrismLibrary(one).apply { saveAlbum(first); albums.forEach { a -> saveAlbum(a) } }
         PrismLibrary(many).apply { saveAlbum(first); saveAlbums(albums); saveAlbums(emptyList()) }
         assertEquals(PrismLibrary(one).albums.value, PrismLibrary(many).albums.value)
         one.deleteRecursively(); many.deleteRecursively()
