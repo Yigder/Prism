@@ -4873,6 +4873,7 @@
     <string name="adapt_radio_title">Dinledikçe uyum sağla</string>
     <string name="adapt_radio_detail">Radyolar ve otomatik oynatma, atladığın ve beğendiğin şarkılara uyar</string>
     <string name="adapt_radio_info">Bir sanatçının iki şarkısını hemen başında atla, şarkıları radyolarda ve otomatik oynatmada arkaya geçsin; her atlayışta biraz daha arkaya. Birini sonuna kadar dinle, geri gelsinler. Bir şarkıyı beğen, sonrakilerin bir kısmı ona yakın olsun. Yalnızca Prism\'in seçtiği şarkılar yer değiştirir, seninkiler asla; oturum bitince hepsi unutulur.</string>
+    <string name="adapt_radio_language_info">Son şarkıların çoğu aynı dildeyse, açıkça başka dilde olan şarkılar da arkaya geçer. Prism başlıklardaki harflere, telefonundaki şarkı sözlerine ve bildiği türlere bakar, bu yüzden her zaman anlayamaz.</string>
     <string name="tune_radios">Radyolarını ayarla</string>
     <string name="tune_radios_info">Her radyo ve otomatik oynatma için. Ortadayken radyo geldiği gibi çalar. Her kaydırıcı yalnızca telefonunun bir şarkı hakkında gerçekten bildiğine göre çalışır; hakkında hiçbir şey bilmediği şarkı yerinden oynatılmaz.</string>
     <string name="tune_as_it_comes">Geldiği gibi</string>

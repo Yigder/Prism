@@ -4940,6 +4940,7 @@
     <string name="adapt_radio_title">Adaptarse mientras escucho</string>
     <string name="adapt_radio_detail">Las radios y la reproducción automática siguen lo que omites y lo que te gusta</string>
     <string name="adapt_radio_info">Omite dos canciones de un artista nada más empezar y las suyas pasan al final en las radios y la reproducción automática, más atrás con cada omisión. Escucha una entera y vuelven. Marca una canción con Me gusta y algunas de las siguientes serán cercanas a ella. Solo se mueven las canciones que eligió Prism, nunca las tuyas, y todo se olvida al terminar la sesión.</string>
+    <string name="adapt_radio_language_info">Cuando la mayoría de las últimas canciones comparten idioma, las que están claramente en otro también pasan al final. Prism se guía por las letras de los títulos, las letras de canciones que ya están en tu teléfono y los géneros que conoce, así que no siempre puede saberlo.</string>
     <string name="tune_radios">Ajusta tus radios</string>
     <string name="tune_radios_info">Para todas las radios y para la reproducción automática. En el medio, una radio suena tal como llega. Cada control solo se guía por lo que tu teléfono sabe de verdad sobre una canción, y una canción de la que no sabe nada no se mueve.</string>
     <string name="tune_as_it_comes">Tal como llega</string>

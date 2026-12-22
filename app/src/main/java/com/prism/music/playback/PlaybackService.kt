@@ -2277,10 +2277,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     it.id !in existing && it.id !in heardLately && !rules.turnedDown(it) && rules.allowed(it) && !(noRepeats && session.has(it))
                 }
             }
+            // 1.9.2: with the session in one language, what the new songs are in is looked up before they're put in order.
+            val oneLanguage = sessionLanguage().isNotEmpty()
+            suspend fun lookUp(songs: List<Song>) { if (oneLanguage) withContext(Dispatchers.IO) { c.songLanguages.learn(songs) } }
+            lookUp(mine + first?.songs.orEmpty())
             val signals = if (tune.neutral) com.prism.music.data.foryou.RadioSignals()
                 else withContext(Dispatchers.IO) { c.discover.radioSignals(mine + first?.songs.orEmpty(), tune) }
             val askPage: suspend (String, String?) -> com.prism.music.data.foryou.RadioTopUp.Page? = { from, token ->
-                askRadio(from, token)?.let { com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }
+                askRadio(from, token)?.let { lookUp(it.songs); com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }
             }
             val answer = com.prism.music.data.foryou.RadioTopUp.next(
                 first, seed, c.queue.autoplayContinuation, mine, radio, rules, tune, signals, seed.hashCode().toLong() + player.mediaItemCount,
@@ -2288,7 +2292,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     heard = session::has,
                     otherSeeds = com.prism.music.data.foryou.RadioTopUp.otherSeeds(session.oldestFirst(), player.currentMediaItem?.toSong()),
                     ask = askPage.takeIf { wantYouTube },
-                    ownRadio = { ownRadio().map { it.song } },
+                    ownRadio = { ownRadio().map { it.song }.also { lookUp(it) } },
                     // The queue's songs behind the one playing, and the session's; what's still to come would only repeat sooner.
                     again = {
                         val ahead = (player.currentMediaItemIndex until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }.toSet()
@@ -2299,7 +2303,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 ),
                 // #461: "Your music in the mix: A little" (only with "When the queue ends" on Both).
                 littleOwn = mode == com.prism.music.data.prefs.AutoplaySource.MIXED && behavior.ownInMix == com.prism.music.data.prefs.OwnInMix.LITTLE,
-                // 1.9.2: an artist skipped twice at once this session goes to the back.
+                // 1.9.2: an artist skipped twice at once this session goes to the back, and so does another language.
                 pushedDown = c.sessionTaste::pushedDown,
             )
             // Replaced or switched off while it looked further. (Its asks swallow a cancellation, so that's checked too.)
@@ -2346,9 +2350,20 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         adaptJob = null
         if (!mayAdapt()) return
         adaptJob = scope.launch {
+            if (sessionLanguage().isNotEmpty()) {
+                val songs = upcomingIndices().mapNotNull { player.getMediaItemAt(it).toSong() }
+                withContext(Dispatchers.IO) { c.songLanguages.learn(songs) }
+            }
             while (mixing()) delay(200)
             adaptWaiting()
         }
+    }
+
+    /** The language most of the last songs heard share ([SessionTaste.language]), once what's on the phone about them is read. */
+    private suspend fun sessionLanguage(): Set<String> {
+        val songs = c.sessionTaste.languageSongs()
+        if (songs.isNotEmpty()) withContext(Dispatchers.IO) { c.songLanguages.learn(songs, again = true) }
+        return c.sessionTaste.language()
     }
 
     /** Only a queue that's Prism's to order: not a host's, a party's, DJ mode's, or one still filling; not with Repeat one on. */
@@ -2358,7 +2373,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             (c.queue.source.value.kind == QueueKind.RADIO || c.queue.autoplayStart.value >= 0)
 
     /**
-     * Puts the waiting songs of artists the session pushes down behind the other recommended ones, in one quiet step:
+     * Puts the waiting songs the session pushes down (their artist, or their language) behind the other recommended ones, in one quiet step:
      * the recommended songs change places among themselves only. The listener's own songs, a playlist's or an album's,
      * Smart Shuffle's picks and the playing song all stay exactly where they are, and so does the next song when it's
      * got ready already. Shuffled, only the play order changes.
@@ -2396,7 +2411,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val at = waiting.zip(desired).toMap()
             player.replaceMediaItems(from, to + 1, (from..to).map { player.getMediaItemAt(at[it] ?: it) })
         }
-        android.util.Log.i("PrismRadio", "${level.count { it > 0 }} of ${waiting.size} waiting songs moved back (skipped artists)")
+        android.util.Log.i("PrismRadio", "${level.count { it > 0 }} of ${waiting.size} waiting songs moved back")
     }
 
     /** The playing song has all loaded, so the player is on to the next one: that one stays next. */

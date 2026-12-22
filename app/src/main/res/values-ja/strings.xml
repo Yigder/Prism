@@ -4806,6 +4806,7 @@
     <string name="adapt_radio_title">聴き方に合わせる</string>
     <string name="adapt_radio_detail">ラジオと自動再生が、スキップした曲や高評価した曲に合わせます</string>
     <string name="adapt_radio_info">同じアーティストの曲を始まってすぐに 2 曲スキップすると、ラジオと自動再生でそのアーティストの曲が後ろに回ります。スキップするたびにさらに後ろになり、1 曲を最後まで聴くと元に戻ります。曲を高評価すると、次の曲のいくつかがそれに近いものになります。動くのは Prism が選んだ曲だけで、あなたが追加した曲は動きません。セッションが終わるとすべて忘れます。</string>
+    <string name="adapt_radio_language_info">最近聴いた曲のほとんどが同じ言語のときは、明らかに別の言語の曲も後ろに回ります。Prism は曲名の文字、スマートフォンにある歌詞、わかっているジャンルから推測するため、いつも判断できるとは限りません。</string>
     <string name="tune_radios">ラジオを調整</string>
     <string name="tune_radios_info">すべてのラジオと自動再生に適用されます。真ん中では、ラジオはそのまま再生されます。各スライダーは、スマホが曲について実際に把握している情報だけを使い、何もわからない曲は動かしません。</string>
     <string name="tune_as_it_comes">そのまま</string>

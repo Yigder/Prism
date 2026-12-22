@@ -4940,6 +4940,7 @@
     <string name="adapt_radio_title">S’adapter à mon écoute</string>
     <string name="adapt_radio_detail">Les radios et la lecture automatique suivent ce que vous passez et aimez</string>
     <string name="adapt_radio_info">Passez dès le début deux titres d’un même artiste et les siens reculent dans les radios et la lecture automatique, un peu plus à chaque fois. Écoutez-en un en entier et ils reviennent. Aimez un titre et certains des suivants en seront proches. Seuls les titres choisis par Prism bougent, jamais les vôtres, et tout est oublié à la fin de la session.</string>
+    <string name="adapt_radio_language_info">Quand la plupart des derniers titres sont dans une même langue, ceux qui sont clairement dans une autre reculent aussi. Prism se fie à l’écriture des titres, aux paroles déjà sur votre téléphone et aux genres qu’il connaît : il ne peut donc pas toujours le savoir.</string>
     <string name="tune_radios">Réglez vos radios</string>
     <string name="tune_radios_info">Pour toutes les radios et pour la lecture automatique. Au milieu, une radio se lit telle quelle. Chaque curseur ne tient compte que de ce que votre téléphone sait vraiment d’un titre, et un titre dont il ne sait rien n’est pas déplacé.</string>
     <string name="tune_as_it_comes">Tel quel</string>

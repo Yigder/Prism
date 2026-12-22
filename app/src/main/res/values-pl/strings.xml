@@ -5007,6 +5007,7 @@
     <string name="adapt_radio_title">Dopasowuj, gdy słucham</string>
     <string name="adapt_radio_detail">Radia i autoodtwarzanie podążają za tym, co pomijasz i lubisz</string>
     <string name="adapt_radio_info">Pomiń od razu dwa utwory jednego wykonawcy, a jego utwory trafią na koniec w radiach i autoodtwarzaniu, z każdym pominięciem dalej. Wysłuchaj jednego do końca, a wrócą. Polub utwór, a część następnych będzie mu bliska. Przesuwają się tylko utwory wybrane przez Prism, nigdy twoje, a po zakończeniu sesji wszystko jest zapominane.</string>
+    <string name="adapt_radio_language_info">Gdy większość ostatnich utworów jest w tym samym języku, te wyraźnie w innym też trafiają na koniec. Prism kieruje się literami w tytułach, tekstami, które są już w telefonie, i znanymi mu gatunkami, więc nie zawsze może to rozpoznać.</string>
     <string name="tune_radios">Dostrój radia</string>
     <string name="tune_radios_info">Dla każdego radia i dla autoodtwarzania. Pośrodku radio gra tak, jak przychodzi. Każdy suwak kieruje się tylko tym, co telefon naprawdę wie o utworze, a utwór, o którym nic nie wie, nie jest przesuwany.</string>
     <string name="tune_as_it_comes">Tak, jak przychodzi</string>

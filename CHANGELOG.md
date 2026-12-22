@@ -7,6 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Radios that listen back:** skip two songs by one artist right away and that artist's songs move back in radios and Autoplay, further with each skip, and hearing one through brings them back. Like a song, and some of the next ones are close to it. Only songs Prism picked move, and it's forgotten when the session ends. "Adapt as I listen" under Playback turns it off.
+- **Radios that keep to your language:** when most of the last few songs you heard share a language, songs clearly in another one move back in radios and Autoplay. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can't always tell, and a mixed session is left alone. The same switch turns it off.
 
 ## 1.9.1
 

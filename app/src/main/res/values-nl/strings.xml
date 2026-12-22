@@ -4873,6 +4873,7 @@
     <string name="adapt_radio_title">Aanpassen terwijl ik luister</string>
     <string name="adapt_radio_detail">Radio\'s en automatisch afspelen volgen wat je overslaat en leuk vindt</string>
     <string name="adapt_radio_info">Sla meteen twee nummers van één artiest over en diens nummers gaan naar achteren in radio\'s en automatisch afspelen, verder bij elke keer overslaan. Luister er een helemaal uit en ze zijn terug. Vind je een nummer leuk, dan liggen sommige van de volgende er dichtbij. Alleen nummers die Prism koos verschuiven, nooit die van jou, en na de sessie is alles vergeten.</string>
+    <string name="adapt_radio_language_info">Als de meeste van de laatste nummers dezelfde taal hebben, gaan nummers die duidelijk in een andere taal zijn ook naar achteren. Prism kijkt naar de letters in titels, songteksten die al op je telefoon staan en genres die het kent, dus het kan het niet altijd weten.</string>
     <string name="tune_radios">Stem je radio\'s af</string>
     <string name="tune_radios_info">Voor elke radio en voor automatisch afspelen. In het midden speelt een radio zoals hij binnenkomt. Elke schuifregelaar gaat alleen af op wat je telefoon echt van een nummer weet, en een nummer waar hij niets van weet, wordt niet verschoven.</string>
     <string name="tune_as_it_comes">Zoals het komt</string>

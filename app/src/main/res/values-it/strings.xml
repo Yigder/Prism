@@ -4940,6 +4940,7 @@
     <string name="adapt_radio_title">Adatta mentre ascolto</string>
     <string name="adapt_radio_detail">Le radio e la riproduzione automatica seguono ciò che salti e ciò che ti piace</string>
     <string name="adapt_radio_info">Salta subito due brani dello stesso artista e i suoi finiscono in fondo nelle radio e nella riproduzione automatica, più indietro a ogni salto. Ascoltane uno per intero e tornano. Metti Mi piace a un brano e alcuni dei successivi gli saranno vicini. Si spostano solo i brani scelti da Prism, mai i tuoi, e tutto viene dimenticato a fine sessione.</string>
+    <string name="adapt_radio_language_info">Quando la maggior parte degli ultimi brani è nella stessa lingua, finiscono in fondo anche quelli chiaramente in un’altra. Prism si basa sulle lettere dei titoli, sui testi già sul telefono e sui generi che conosce, quindi non può sempre saperlo.</string>
     <string name="tune_radios">Regola le tue radio</string>
     <string name="tune_radios_info">Per ogni radio e per la riproduzione automatica. Al centro, una radio suona così com\'è. Ogni cursore si basa solo su ciò che il tuo telefono sa davvero di un brano, e un brano di cui non sa nulla non viene spostato.</string>
     <string name="tune_as_it_comes">Così com\'è</string>

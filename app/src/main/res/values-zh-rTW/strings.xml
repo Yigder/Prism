@@ -4806,6 +4806,7 @@
     <string name="adapt_radio_title">隨我的聆聽調整</string>
     <string name="adapt_radio_detail">電台和自動播放會參考你略過和喜歡的歌曲</string>
     <string name="adapt_radio_info">一開始就略過同一位藝人的兩首歌，電台和自動播放就會把這位藝人的歌往後排，每多略過一首就排得更後面。完整聽完一首，它們就會回來。喜歡一首歌，接下來的部分歌曲會與它相近。只有 Prism 挑選的歌曲會移動，你自己的歌不會動，本次播放結束後這些都會被忘記。</string>
+    <string name="adapt_radio_language_info">當最近的歌曲大多是同一種語言時，明顯是其他語言的歌曲也會往後排。Prism 依據歌名的文字、手機上已有的歌詞和已知的曲風來判斷，因此不一定都能分辨。</string>
     <string name="tune_radios">調整你的電台</string>
     <string name="tune_radios_info">適用於每個電台和自動播放。滑桿在中間時，電台照原樣播放。每個滑桿只根據手機對歌曲的實際了解來調整，對完全不了解的歌曲則不做調整。</string>
     <string name="tune_as_it_comes">維持原樣</string>

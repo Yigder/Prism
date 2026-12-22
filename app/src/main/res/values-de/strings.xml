@@ -4873,6 +4873,7 @@
     <string name="adapt_radio_title">Beim Hören anpassen</string>
     <string name="adapt_radio_detail">Radios und Autoplay richten sich danach, was du überspringst und magst</string>
     <string name="adapt_radio_info">Überspringst du zwei Songs eines Künstlers gleich am Anfang, rücken seine Songs in Radios und Autoplay nach hinten, mit jedem Überspringen weiter. Hörst du einen ganz, sind sie wieder da. Gefällt dir ein Song, sind einige der nächsten ihm ähnlich. Nur von Prism ausgewählte Songs rücken, nie deine eigenen, und nach der Sitzung ist alles vergessen.</string>
+    <string name="adapt_radio_language_info">Haben die meisten der letzten Songs dieselbe Sprache, rücken auch Songs nach hinten, die klar in einer anderen sind. Prism geht nach der Schrift in den Titeln, nach Songtexten auf deinem Handy und nach Genres, die es kennt, und kann es deshalb nicht immer erkennen.</string>
     <string name="tune_radios">Radios abstimmen</string>
     <string name="tune_radios_info">Für jedes Radio und für Autoplay. In der Mitte läuft ein Radio, wie es kommt. Jeder Regler richtet sich nur nach dem, was dein Handy über einen Song wirklich weiß, und ein Song, über den es nichts weiß, wird nicht verschoben.</string>
     <string name="tune_as_it_comes">Wie es kommt</string>

@@ -4873,6 +4873,7 @@
     <string name="adapt_radio_title">Umangkop habang nakikinig ako</string>
     <string name="adapt_radio_detail">Sinusundan ng mga radyo at Autoplay ang nilalaktawan at nila-like mo</string>
     <string name="adapt_radio_info">Laktawan agad ang dalawang kanta ng isang artist at mapupunta sa hulihan ang mga kanta niya sa mga radyo at Autoplay, mas malayo sa bawat laktaw. Pakinggan ang isa hanggang dulo at babalik sila. Mag-like ng kanta at magiging malapit dito ang ilan sa mga susunod. Mga kantang pinili lang ng Prism ang gumagalaw, hindi kailanman ang sa iyo, at nakakalimutan ang lahat pagkatapos ng session.</string>
+    <string name="adapt_radio_language_info">Kapag iisa ang wika ng karamihan sa mga huling kanta, napupunta rin sa hulihan ang mga kantang malinaw na nasa ibang wika. Tumitingin ang Prism sa mga titik ng pamagat, sa lyrics na nasa telepono mo na at sa mga genre na alam nito, kaya hindi nito laging matukoy.</string>
     <string name="tune_radios">I-tune ang mga radyo mo</string>
     <string name="tune_radios_info">Para sa bawat radyo at para sa autoplay. Sa gitna, tumutugtog ang radyo ayon sa dating. Ang bawat slider ay sumusunod lang sa talagang alam ng phone mo tungkol sa isang kanta, at hindi ginagalaw ang kantang wala itong alam.</string>
     <string name="tune_as_it_comes">Ayon sa dating</string>

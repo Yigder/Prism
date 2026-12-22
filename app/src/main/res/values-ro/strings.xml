@@ -4940,6 +4940,7 @@
     <string name="adapt_radio_title">Adaptare în timp ce ascult</string>
     <string name="adapt_radio_detail">Radiourile și redarea automată urmează ce sari și ce îți place</string>
     <string name="adapt_radio_info">Sari chiar de la început peste două melodii ale unui artist și melodiile lui trec la urmă în radiouri și în redarea automată, tot mai departe cu fiecare salt. Ascultă una până la capăt și revin. Apreciază o melodie și unele dintre următoarele îi vor fi apropiate. Se mută doar melodiile alese de Prism, niciodată ale tale, iar totul se uită la sfârșitul sesiunii.</string>
+    <string name="adapt_radio_language_info">Când majoritatea ultimelor melodii sunt în aceeași limbă, trec la urmă și cele care sunt clar în alta. Prism se ia după literele din titluri, versurile aflate deja pe telefon și genurile pe care le cunoaște, așa că nu își poate da seama mereu.</string>
     <string name="tune_radios">Reglează-ți radiourile</string>
     <string name="tune_radios_info">Pentru fiecare radio și pentru redarea automată. La mijloc, radioul se redă așa cum vine. Fiecare cursor merge doar după ce știe cu adevărat telefonul despre o melodie, iar o melodie despre care nu știe nimic nu e mutată.</string>
     <string name="tune_as_it_comes">Așa cum vine</string>

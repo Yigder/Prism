@@ -4806,6 +4806,7 @@
     <string name="adapt_radio_title">Thích ứng khi tôi nghe</string>
     <string name="adapt_radio_detail">Các đài và Tự động phát theo những bài bạn bỏ qua và thích</string>
     <string name="adapt_radio_info">Bỏ qua ngay từ đầu hai bài của một nghệ sĩ và các bài của họ sẽ lùi về sau trong các đài và Tự động phát, xa hơn sau mỗi lần bỏ qua. Nghe hết một bài và chúng trở lại. Thích một bài và vài bài tiếp theo sẽ gần với bài đó. Chỉ những bài Prism chọn mới bị dời, không bao giờ là bài của bạn, và mọi thứ được quên khi phiên kết thúc.</string>
+    <string name="adapt_radio_language_info">Khi phần lớn các bài gần đây cùng một ngôn ngữ, những bài rõ ràng thuộc ngôn ngữ khác cũng lùi về sau. Prism dựa vào chữ trong tên bài, lời bài hát đã có trên điện thoại và các thể loại mà nó biết, nên không phải lúc nào cũng nhận ra.</string>
     <string name="tune_radios">Chỉnh các đài của bạn</string>
     <string name="tune_radios_info">Cho mọi đài và cho tự động phát. Ở giữa, đài phát đúng như nó đến. Mỗi thanh trượt chỉ dựa vào những gì điện thoại của bạn thực sự biết về một bài hát, và bài hát mà nó không biết gì thì không bị dịch chuyển.</string>
     <string name="tune_as_it_comes">Như nó đến</string>

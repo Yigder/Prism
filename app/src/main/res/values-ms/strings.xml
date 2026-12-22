@@ -4806,6 +4806,7 @@
     <string name="adapt_radio_title">Sesuaikan semasa saya mendengar</string>
     <string name="adapt_radio_detail">Radio dan Automain mengikut lagu yang anda langkau dan suka</string>
     <string name="adapt_radio_info">Langkau dua lagu seorang artis sebaik ia bermula dan lagunya beralih ke belakang dalam radio dan Automain, lebih jauh dengan setiap langkauan. Dengar satu hingga habis dan lagunya kembali. Sukai sebuah lagu dan beberapa lagu seterusnya akan hampir dengannya. Hanya lagu pilihan Prism yang bergerak, bukan lagu anda, dan semuanya dilupakan apabila sesi tamat.</string>
+    <string name="adapt_radio_language_info">Apabila kebanyakan lagu terakhir dalam bahasa yang sama, lagu yang jelas dalam bahasa lain juga beralih ke belakang. Prism melihat huruf pada tajuk, lirik yang sudah ada pada telefon anda dan genre yang diketahuinya, jadi ia tidak selalu dapat tahu.</string>
     <string name="tune_radios">Laras radio anda</string>
     <string name="tune_radios_info">Untuk setiap radio dan untuk automain. Di tengah, radio dimainkan seperti sedia ada. Setiap peluncur hanya mengikut apa yang benar-benar diketahui telefon anda tentang sesebuah lagu, dan lagu yang tidak diketahuinya tidak digerakkan.</string>
     <string name="tune_as_it_comes">Seperti sedia ada</string>

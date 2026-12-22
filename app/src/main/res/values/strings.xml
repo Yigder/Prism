@@ -5282,6 +5282,7 @@
     <string name="adapt_radio_title">Adapt as I listen</string>
     <string name="adapt_radio_detail">Radios and Autoplay follow what you skip and like</string>
     <string name="adapt_radio_info">Skip two songs by one artist right away and their songs go to the back in radios and Autoplay, further with each skip. Hear one through and they\'re back. Like a song and some of the next ones are close to it. Only songs Prism picked move, never yours, and it\'s all forgotten when the session ends.</string>
+    <string name="adapt_radio_language_info">When most of the last few songs share a language, songs clearly in another one go to the back too. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can\'t always tell.</string>
     <string name="tune_radios">Tune your radios</string>
     <string name="tune_radios_info">For every radio and for autoplay. In the middle, a radio plays as it comes. Each slider only goes by what your phone really knows about a song, and a song it knows nothing about isn\'t moved.</string>
     <string name="tune_as_it_comes">As it comes</string>

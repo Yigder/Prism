@@ -4806,6 +4806,7 @@
     <string name="adapt_radio_title">듣는 대로 맞추기</string>
     <string name="adapt_radio_detail">라디오와 자동재생이 건너뛴 곡과 좋아요한 곡을 따라가요</string>
     <string name="adapt_radio_info">한 아티스트의 곡 두 개를 시작하자마자 건너뛰면 라디오와 자동재생에서 그 아티스트의 곡이 뒤로 가고, 건너뛸 때마다 더 뒤로 가요. 한 곡을 끝까지 들으면 다시 돌아와요. 곡에 좋아요를 누르면 다음 곡 중 일부가 그 곡과 비슷해져요. Prism이 고른 곡만 움직이고 내가 추가한 곡은 그대로이며, 세션이 끝나면 모두 잊어요.</string>
+    <string name="adapt_radio_language_info">최근 들은 곡이 대부분 같은 언어면 확실히 다른 언어인 곡도 뒤로 가요. Prism은 제목의 글자, 휴대전화에 있는 가사, 알고 있는 장르로 판단하므로 항상 알 수는 없어요.</string>
     <string name="tune_radios">라디오 조절</string>
     <string name="tune_radios_info">모든 라디오와 자동재생에 적용돼요. 가운데에서는 라디오가 그대로 재생돼요. 각 슬라이더는 휴대전화가 곡에 대해 실제로 아는 정보만 따르고, 아무것도 모르는 곡은 움직이지 않아요.</string>
     <string name="tune_as_it_comes">기본</string>
