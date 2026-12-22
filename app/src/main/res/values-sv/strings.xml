@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Ljudkvalitet</string>
     <string name="tv_same_loudness">Samma volym för varje låt</string>
     <string name="tv_same_loudness_info">Låtarna spelas med ungefär samma volym, så en tyst låt får dig inte att leta efter fjärrkontrollen.</string>
+    <string name="tv_stop_on_back">Stoppa musiken när du lämnar med Tillbaka</string>
     <string name="tv_lyrics_size">Storlek på låttexter</string>
     <string name="tv_sing_on_tv">Sjung på den här tv:n</string>
     <string name="tv_sing_info">Sjung tar bort sången ur en låt på den här tv:n, utan server. Det kräver en engångsnedladdning; kontrollen mäter hastigheten med låten som spelas. En tv som är för långsam för att hänga med får det snabba sättet i stället: det som ligger mitt i mixen tas bort.</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s svarade, men Prism där tar inte emot anslutningar. Öppna Prism på den och försök sedan igen.</string>
     <string name="link_other_network">Den här telefonen är inte på samma nätverk som %1$s. Är båda på samma wifi?</string>
     <string name="link_no_answer">%1$s är på det här wifi-nätverket men svarade inte. Är Prism öppet där? I så fall kanske ditt wifi hindrar enheter från att nå varandra (klientisolering, vanligt på gästnätverk).</string>
+    <string name="link_mobile_data">Den här telefonen använder mobildata. Slå på Wi-Fi och anslut till samma nätverk som %1$s.</string>
     <string name="link_tap_to_try_again">Inget svar. Tryck för att försöka igen</string>
     <string name="tv_pair_step_where">På telefonen, i Prisms spelare, tryck på raden med cast-tecknet under kontrollerna (ett tryck, inte ett långt tryck), eller ⋯ → Spela på en högtalare eller tv. Tryck sedan på Fjärrkontroll bredvid %1$s</string>
     <string name="tv_pair_step_sign_in">Tryck sedan på ”Logga in på den här tv:n” på telefonen. Därefter erbjuder den att ta med ditt bibliotek och dina spellistor också (senare: Fjärrkontroll → Ta med mitt Prism)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">Hörda först på Prisms radio, Smart blandning, DJ eller en mix, sedan spelade om och om igen.</string>
     <string name="rw_milestones_title">ÅRETS MILSTOLPAR</string>
     <string name="milestones">Milstolpar</string>
+    <string name="replay_show_title">Visa i Replay</string>
     <string name="ms_new">Ny milstolpe</string>
     <string name="ms_and_more">(+%1$d till)</string>
     <string name="ms_song_plays">Du har spelat %1$s %2$d gånger</string>

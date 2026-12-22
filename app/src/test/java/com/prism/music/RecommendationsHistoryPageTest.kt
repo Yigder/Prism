@@ -115,7 +115,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings ("Bring your history" is a row of History: its group was named as its row).
         assertEquals(listOf(gMade, gMixes, gRadios, gHistory, gReplay), groupTitles())
-        assertEquals(listOf(6, 3, 3, 3, 5), groupSizes())
+        assertEquals(listOf(6, 3, 3, 3, 6), groupSizes())
         // 1.9.1 (#865, #577): both as Prism always made them.
         for (row in listOf(genreMixes, mixSongs)) assertEquals(SettingsTags.ROW_CHOICE, typeOf(row))
         assertEquals("3", valueOf(genreMixes))
@@ -165,7 +165,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     @Test fun everyStoredSettingHasItsControl() {
         show(over = signedIn)
         val d = AppSettings()
-        assertEquals("signed in, History has its third setting", listOf(6, 3, 3, 4, 5), groupSizes())
+        assertEquals("signed in, History has its third setting", listOf(6, 3, 3, 4, 6), groupSizes())
 
         // release_notifications
         tap(releases)
@@ -220,6 +220,9 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         until("milestone_notify") { it.behavior.milestoneNotify }
         swipeSheetAway()
         assertEquals("Monthly recap · Milestones", valueOf(notices))
+        // replay_hide_milestones (1.9.1, I446): its chip, on as Prism comes.
+        choose(t(R.string.replay_show_title), t(R.string.milestones))
+        until("replay_hide_milestones") { it.behavior.replayHidesMilestones }
         // finish_lyric
         tap(finishLyric)
         until("finish_lyric") { it.behavior.finishLyric }
@@ -237,12 +240,12 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
 
         // Every row with a setting now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(6, 3, 3, 4, 5), groupSizes())
-        assertEquals(16, changedRows())
+        assertEquals(listOf(6, 3, 3, 4, 6), groupSizes())
+        assertEquals(17, changedRows())
 
         // Reset this page lists each of them and puts them all back (history is recorded again).
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 18, lines.size)
+        assertEquals(lines.joinToString("\n"), 19, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$pause: ") && it.endsWith("→ " + t(R.string.off)) })
         assertTrue(lines.toString(), lines.any { it == "$countAfter: ${PlayCount.label(30)} → ${PlayCount.label(10)}" })
         until("the reset") {
@@ -250,7 +253,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
                 it.behavior.playCountOnAccount == d.behavior.playCountOnAccount && it.releaseNotifications == d.releaseNotifications && it.replayHours == d.replayHours &&
                 it.replayThemeColors == d.replayThemeColors && it.rewindNotification == d.rewindNotification && it.view.replayStoryFont == d.view.replayStoryFont &&
                 !it.behavior.recapNotify && !it.behavior.milestoneNotify && !it.behavior.finishLyric && !it.behavior.swipeFeed && !it.behavior.skipAiSongs &&
-                it.behavior.genreMixes == 3 && !it.behavior.longMixes
+                it.behavior.genreMixes == 3 && !it.behavior.longMixes && !it.behavior.replayHidesMilestones
         }
         assertEquals(0, changedRows())
     }
@@ -294,7 +297,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         show()
         addRoutes(Routes.BRING_HISTORY)
         compose.waitUntil(5_000) { hasRow(shapeMixes) }
-        assertEquals("with a history brought in, its switch shows", listOf(6, 3, 3, 4, 5), groupSizes())
+        assertEquals("with a history brought in, its switch shows", listOf(6, 3, 3, 4, 6), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(shapeMixes))
         assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
 

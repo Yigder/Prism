@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Jakość dźwięku</string>
     <string name="tv_same_loudness">Ta sama głośność dla każdego utworu</string>
     <string name="tv_same_loudness_info">Utwory grają z podobną głośnością, więc cichszy nie zmusza do sięgania po pilota.</string>
+    <string name="tv_stop_on_back">Zatrzymaj muzykę po wyjściu przyciskiem Wstecz</string>
     <string name="tv_lyrics_size">Rozmiar tekstu piosenek</string>
     <string name="tv_sing_on_tv">Śpiewaj na tym telewizorze</string>
     <string name="tv_sing_info">Śpiewaj usuwa głos z utworu na tym telewizorze, bez serwera. Wymaga jednorazowego pobrania; sprawdzanie mierzy szybkość na odtwarzanym utworze. Telewizor zbyt wolny, by nadążyć, dostaje zamiast tego szybki sposób: usuwane jest to, co jest w środku miksu.</string>
@@ -4452,6 +4453,7 @@
     <string name="link_refused">%1$s odpowiedział, ale Prism nie przyjmuje tam połączeń. Otwórz na nim Prism i spróbuj ponownie.</string>
     <string name="link_other_network">Ten telefon nie jest w tej samej sieci co %1$s. Czy oba są w tej samej sieci Wi-Fi?</string>
     <string name="link_no_answer">%1$s jest w tej sieci Wi-Fi, ale nie odpowiedział. Czy Prism jest tam otwarty? Jeśli tak, Twoja sieć Wi-Fi może nie pozwalać urządzeniom łączyć się ze sobą (izolacja klientów, częsta w sieciach dla gości).</string>
+    <string name="link_mobile_data">Ten telefon korzysta z danych komórkowych. Włącz Wi-Fi i połącz się z tą samą siecią co %1$s.</string>
     <string name="link_tap_to_try_again">Brak odpowiedzi. Dotknij, aby spróbować ponownie</string>
     <string name="tv_pair_step_where">Na telefonie, w odtwarzaczu Prism, dotknij wiersza ze znakiem przesyłania pod przyciskami (dotknięcie, nie przytrzymanie) albo ⋯ → Odtwarzaj na głośniku lub telewizorze. Potem dotknij Pilot obok %1$s</string>
     <string name="tv_pair_step_sign_in">Potem dotknij na telefonie „Zaloguj się na tym telewizorze”. Następnie zaproponuje przeniesienie także biblioteki i playlist (później: Pilot → Przenieś mój Prism)</string>
@@ -5549,6 +5551,7 @@
     <string name="rw_found_line">Najpierw w radiu Prism, Inteligentnym losowaniu, DJ-u lub miksie, potem grane raz za razem.</string>
     <string name="rw_milestones_title">KAMIENIE MILOWE TWOJEGO ROKU</string>
     <string name="milestones">Kamienie milowe</string>
+    <string name="replay_show_title">Pokazuj w Replay</string>
     <string name="ms_new">Nowy kamień milowy</string>
     <string name="ms_and_more">(+%1$d więcej)</string>
     <string name="ms_song_plays">%1$s: odtworzono %2$d razy</string>

@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Calidad de sonido</string>
     <string name="tv_same_loudness">Mismo volumen para cada canción</string>
     <string name="tv_same_loudness_info">Las canciones suenan a un volumen parecido, así que una más baja no te obliga a buscar el mando.</string>
+    <string name="tv_stop_on_back">Detener la música al salir con Atrás</string>
     <string name="tv_lyrics_size">Tamaño de la letra</string>
     <string name="tv_sing_on_tv">Cantar en esta TV</string>
     <string name="tv_sing_info">Cantar quita la voz de una canción en esta TV, sin servidor. Necesita una descarga única; la comprobación mide su velocidad con la canción que suena. Una TV demasiado lenta para seguir el ritmo usa en su lugar la forma rápida: se quita lo que está en el centro de la mezcla.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s respondió, pero Prism no está aceptando conexiones allí. Abre Prism en él y vuelve a intentarlo.</string>
     <string name="link_other_network">Este teléfono no está en la misma red que %1$s. ¿Están los dos en el mismo Wi-Fi?</string>
     <string name="link_no_answer">%1$s está en este Wi-Fi, pero no respondió. ¿Está Prism abierto allí? Si lo está, puede que tu Wi-Fi impida que los dispositivos se comuniquen entre sí (aislamiento de clientes, habitual en redes de invitados).</string>
+    <string name="link_mobile_data">Este teléfono está usando datos móviles. Activa el Wi-Fi y conéctate a la misma red que %1$s.</string>
     <string name="link_tap_to_try_again">No respondió. Toca para volver a intentarlo</string>
     <string name="tv_pair_step_where">En tu teléfono, en el reproductor de Prism, toca la línea con el icono de transmitir bajo los controles (un toque, no mantener pulsado), o ⋯ → Reproducir en un altavoz o TV. Luego toca Control remoto junto a %1$s</string>
     <string name="tv_pair_step_sign_in">Luego toca «Iniciar sesión en esta TV» en tu teléfono. Después ofrece llevar también tu biblioteca y tus listas (más tarde: Control remoto → Llevar mi Prism)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">Las oíste primero en la radio de Prism, Aleatorio inteligente, DJ o un mix, y luego las pusiste una y otra vez.</string>
     <string name="rw_milestones_title">LOS LOGROS DE TU AÑO</string>
     <string name="milestones">Logros</string>
+    <string name="replay_show_title">Mostrar en Replay</string>
     <string name="ms_new">Nuevo logro</string>
     <string name="ms_and_more">(+%1$d más)</string>
     <string name="ms_song_plays">Has escuchado %1$s %2$d veces</string>

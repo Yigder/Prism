@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Qualité du son</string>
     <string name="tv_same_loudness">Même volume pour chaque titre</string>
     <string name="tv_same_loudness_info">Les titres jouent à peu près au même volume, pour qu\'un titre plus faible ne vous fasse pas chercher la télécommande.</string>
+    <string name="tv_stop_on_back">Arrêter la musique en quittant avec Retour</string>
     <string name="tv_lyrics_size">Taille des paroles</string>
     <string name="tv_sing_on_tv">Chanter sur ce téléviseur</string>
     <string name="tv_sing_info">Chanter retire la voix d\'une chanson sur ce téléviseur, sans serveur. Il faut un téléchargement unique ; la vérification mesure la vitesse avec la chanson en cours. Un téléviseur trop lent pour suivre utilise à la place la méthode rapide : ce qui est au centre du mixage est retiré.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s a répondu, mais Prism n\'y accepte pas de connexions. Ouvrez Prism dessus, puis réessayez.</string>
     <string name="link_other_network">Ce téléphone n\'est pas sur le même réseau que %1$s. Les deux sont-ils sur le même Wi-Fi ?</string>
     <string name="link_no_answer">%1$s est sur ce Wi-Fi mais n\'a pas répondu. Prism y est-il ouvert ? Si oui, votre Wi-Fi empêche peut-être les appareils de communiquer entre eux (isolation des clients, courante sur les réseaux invités).</string>
+    <string name="link_mobile_data">Ce téléphone utilise les données mobiles. Activez le Wi-Fi et rejoignez le même réseau que %1$s.</string>
     <string name="link_tap_to_try_again">Pas de réponse. Touchez pour réessayer</string>
     <string name="tv_pair_step_where">Sur votre téléphone, dans le lecteur de Prism, touchez la ligne avec le symbole de diffusion sous les commandes (un simple appui, pas un appui long), ou ⋯ → Lire sur une enceinte ou une TV. Touchez ensuite Télécommande à côté de %1$s</string>
     <string name="tv_pair_step_sign_in">Touchez ensuite « Se connecter sur ce téléviseur » sur votre téléphone. Il propose ensuite d\'apporter aussi votre bibliothèque et vos playlists (plus tard : Télécommande → Apporter mon Prism)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">Découverts sur la radio de Prism, la Lecture aléatoire intelligente, le DJ ou un mix, puis écoutés encore et encore.</string>
     <string name="rw_milestones_title">LES PALIERS DE VOTRE ANNÉE</string>
     <string name="milestones">Paliers</string>
+    <string name="replay_show_title">Afficher dans Replay</string>
     <string name="ms_new">Nouveau palier</string>
     <string name="ms_and_more">(+%1$d autres)</string>
     <string name="ms_song_plays">Vous avez écouté %1$s %2$d fois</string>

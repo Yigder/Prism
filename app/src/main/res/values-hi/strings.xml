@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">आवाज़ की क्वालिटी</string>
     <string name="tv_same_loudness">हर गाने में एक जैसी आवाज़</string>
     <string name="tv_same_loudness_info">गाने लगभग एक जैसी आवाज़ में बजते हैं, ताकि धीमे गाने के लिए रिमोट न उठाना पड़े।</string>
+    <string name="tv_stop_on_back">Back से बाहर निकलने पर संगीत रोकें</string>
     <string name="tv_lyrics_size">बोलों का आकार</string>
     <string name="tv_sing_on_tv">इस टीवी पर गाएँ</string>
     <string name="tv_sing_info">गाएँ इसी टीवी पर गाने से आवाज़ हटा देता है, बिना सर्वर के। इसके लिए एक बार डाउनलोड चाहिए; जाँच चल रहे गाने से इसकी रफ़्तार मापती है। जो टीवी गाने का साथ न दे सके, उसे इसके बजाय तेज़ तरीका मिलता है: मिक्स के बीच में जो है, वह हटाया जाता है।</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s ने जवाब दिया, लेकिन वहाँ Prism कनेक्शन नहीं ले रहा। उस पर Prism खोलें, फिर दोबारा कोशिश करें।</string>
     <string name="link_other_network">यह फ़ोन %1$s वाले नेटवर्क पर नहीं है। क्या दोनों एक ही Wi-Fi पर हैं?</string>
     <string name="link_no_answer">%1$s इस Wi-Fi पर है, पर उसने जवाब नहीं दिया। क्या वहाँ Prism खुला है? अगर हाँ, तो हो सकता है आपका Wi-Fi डिवाइसों को एक-दूसरे तक पहुँचने न दे (क्लाइंट आइसोलेशन, गेस्ट नेटवर्क पर आम)।</string>
+    <string name="link_mobile_data">यह फ़ोन मोबाइल डेटा पर है। Wi-Fi चालू करें और उसी नेटवर्क से जुड़ें जिस पर %1$s है।</string>
     <string name="link_tap_to_try_again">जवाब नहीं मिला। दोबारा कोशिश करने के लिए टैप करें</string>
     <string name="tv_pair_step_where">अपने फ़ोन पर, Prism के प्लेयर में, कंट्रोल के नीचे कास्ट चिह्न वाली लाइन पर टैप करें (सिर्फ़ टैप, लंबा दबाना नहीं), या ⋯ → स्पीकर या टीवी पर चलाएं। फिर %1$s के पास रिमोट पर टैप करें</string>
     <string name="tv_pair_step_sign_in">फिर फ़ोन पर “इस टीवी पर साइन इन करें” टैप करें। इसके बाद यह आपकी लाइब्रेरी और प्लेलिस्ट भी ले जाने की पेशकश करेगा (बाद में: रिमोट → मेरा Prism ले जाएं)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">पहली बार Prism के रेडियो, स्मार्ट शफ़ल, DJ या किसी मिक्स पर सुना, फिर बार-बार चलाया।</string>
     <string name="rw_milestones_title">आपके साल के माइलस्टोन</string>
     <string name="milestones">माइलस्टोन</string>
+    <string name="replay_show_title">Replay पर दिखाएं</string>
     <string name="ms_new">नया माइलस्टोन</string>
     <string name="ms_and_more">(+%1$d और)</string>
     <string name="ms_song_plays">आपने %1$s को %2$d बार चलाया है</string>

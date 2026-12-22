@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Kvalita zvuku</string>
     <string name="tv_same_loudness">Stejná hlasitost pro každou skladbu</string>
     <string name="tv_same_loudness_info">Skladby hrají zhruba stejně hlasitě, takže kvůli tiché nemusíte sahat po ovladači.</string>
+    <string name="tv_stop_on_back">Zastavit hudbu při odchodu tlačítkem Zpět</string>
     <string name="tv_lyrics_size">Velikost textu písní</string>
     <string name="tv_sing_on_tv">Zpívat na této televizi</string>
     <string name="tv_sing_info">Zpívat odstraní ze skladby hlas přímo v této televizi, bez serveru. Potřebuje jednorázové stažení; kontrola změří rychlost s hrající skladbou. Televize, která skladbě nestačí, dostane místo toho rychlý způsob: odstraní se to, co je uprostřed mixu.</string>
@@ -4452,6 +4453,7 @@
     <string name="link_refused">%1$s odpověděl, ale Prism tam nepřijímá připojení. Otevřete na něm Prism a zkuste to znovu.</string>
     <string name="link_other_network">Tento telefon není ve stejné síti jako %1$s. Jsou obě zařízení na stejné Wi-Fi?</string>
     <string name="link_no_answer">%1$s je na této Wi-Fi, ale neodpověděl. Je tam Prism otevřený? Pokud ano, vaše Wi-Fi možná brání zařízením, aby se navzájem spojila (izolace klientů, běžná u sítí pro hosty).</string>
+    <string name="link_mobile_data">Tento telefon používá mobilní data. Zapněte Wi-Fi a připojte se ke stejné síti jako %1$s.</string>
     <string name="link_tap_to_try_again">Neodpověděl. Klepnutím to zkusíte znovu</string>
     <string name="tv_pair_step_where">V telefonu v přehrávači Prism klepněte na řádek se značkou odesílání pod ovládáním (klepnutí, ne dlouhé podržení), nebo ⋯ → Přehrát na reproduktoru nebo televizi. Pak klepněte na Ovladač vedle %1$s</string>
     <string name="tv_pair_step_sign_in">Pak v telefonu klepněte na „Přihlásit se na této televizi“. Potom nabídne přenést i knihovnu a playlisty (později: Ovladač → Přenést můj Prism)</string>
@@ -5549,6 +5551,7 @@
     <string name="rw_found_line">Poprvé jsi je slyšel(a) v rádiu Prism, Chytrém náhodném přehrávání, DJ nebo mixu a pak je pouštěl(a) znovu a znovu.</string>
     <string name="rw_milestones_title">MILNÍKY TVÉHO ROKU</string>
     <string name="milestones">Milníky</string>
+    <string name="replay_show_title">Zobrazit v Replay</string>
     <string name="ms_new">Nový milník</string>
     <string name="ms_and_more">(+%1$d další)</string>
     <string name="ms_song_plays">%1$s jsi přehrál(a) %2$d×</string>

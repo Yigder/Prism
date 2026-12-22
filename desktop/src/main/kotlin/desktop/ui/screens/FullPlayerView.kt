@@ -5,9 +5,12 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
+import desktop.data.queuePanelHidden
+import desktop.data.setQueuePanelHidden
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
@@ -35,6 +38,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -75,6 +79,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -318,10 +323,13 @@ fun FullPlayerView(
     // Narrow window (see TWO_OF_THREE_WIDTH): the side panel and the lyrics share one place; this says the panel has it.
     var panelOpen by remember { mutableStateOf(false) }
     var twoNow by remember { mutableStateOf(false) }
+    // A wide window: the panel put away with its button (remembered), the player then in the middle.
+    var panelHidden by remember { mutableStateOf(prefs?.queuePanelHidden == true) }
+    val hidePanel: (Boolean) -> Unit = { panelHidden = it; prefs?.setQueuePanelHidden(it) }
     val seekBy: (Long) -> Unit = { d -> onSeek((positionNow() + d).coerceIn(0, state.durationMs.coerceAtLeast(0))) }
     val gestureActions = PlayerGestureActions(
         next = onNext, previous = onPrevious, seekBy = seekBy, togglePlay = onTogglePlay, like = { if (away?.player?.canLike != false) onToggleLike() },
-        queue = { if (twoNow) panelOpen = true; onSelectTab(FullPlayerTab.UP_NEXT) },
+        queue = { if (twoNow) panelOpen = true else if (panelHidden) hidePanel(false); onSelectTab(FullPlayerTab.UP_NEXT) },
         lyrics = { if (panelOpen && twoNow) { panelOpen = false; lyricsOpen = true } else lyricsOpen = !lyricsOpen },
         fullBleed = { if (PlayerLookBleed.shows(settings.player.layout)) prefs?.setFullBleedArtwork(!settings.fullBleedArtwork) },
         immersive = { if (away == null) prefs?.setImmersivePlayer(!settings.immersivePlayer) },
@@ -365,9 +373,12 @@ fun FullPlayerView(
         SideEffect { twoNow = twoOfThree; if (!twoOfThree) panelOpen = false }
         val panelTakesLyrics = twoOfThree && panelOpen
         val lyricsShown = lyricsOpen && !panelTakesLyrics
-        val showPanel = !twoOfThree || panelTakesLyrics
+        val showPanel = if (twoOfThree) panelTakesLyrics else !panelHidden
         val toggleLyrics: () -> Unit = { if (panelTakesLyrics) { panelOpen = false; lyricsOpen = true } else lyricsOpen = !lyricsOpen }
-        val openQueue: () -> Unit = { if (twoOfThree) { panelOpen = !panelTakesLyrics || activeTab != FullPlayerTab.UP_NEXT }; onSelectTab(FullPlayerTab.UP_NEXT) }
+        val openQueue: () -> Unit = {
+            if (twoOfThree) panelOpen = !panelTakesLyrics || activeTab != FullPlayerTab.UP_NEXT else if (panelHidden) hidePanel(false)
+            onSelectTab(FullPlayerTab.UP_NEXT)
+        }
         if (settings.immersivePlayer && away == null) {
             FullWindowView(
                 state, runs, lyrics, lyricsLoader, onPrevious, onTogglePlay, onNext, seekBy,
@@ -386,7 +397,7 @@ fun FullPlayerView(
         }
         if (viz != null && vizStyle == VisualizerStyle.BARS) VisualizerBars(
             viz, vizBrush,
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = (if (twoOfThree) 0.dp else sidePanelWidth(narrow)) + 12.dp).testTag("full_player_viz_bars"),
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.2f).padding(start = 12.dp, end = (if (twoOfThree || panelHidden) 0.dp else sidePanelWidth(narrow)) + 12.dp).testTag("full_player_viz_bars"),
         )
 
         val layout = settings.player.layout
@@ -627,12 +638,39 @@ fun FullPlayerView(
             Icon(PrismIcons.ChevronDown, tr(R.string.d_close_player), tint = colors.fullPlayerMuted, modifier = Modifier.size(14.dp))
             Text("Esc", style = MaterialTheme.typography.labelMedium, color = colors.fullPlayerMuted)
         }
+        // #895: put the side panel away, or bring it back. A narrow window opens it from Queue, as before.
+        if (!twoOfThree) PanelToggle(panelHidden, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp)) { hidePanel(!panelHidden) }
         // desktop/picture (B28): the video filling the player's window (its Full screen); Esc goes back.
         if (videos != null && videoOn && videoWhere == desktop.video.MusicVideos.Where.FULL_WINDOW && videoFound != null) {
             desktop.video.FullWindowVideo(videos, videoFound, positionNow, state.playing, videoLyrics, settings.reduceMotion)
         }
     }
     }
+    }
+}
+
+/** The side panel's button, top right: its name is the tooltip and what Narrator reads. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun PanelToggle(hidden: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val colors = PrismDesktopTheme.colors
+    val name = tr(if (hidden) R.string.d_show_side_panel else R.string.d_hide_side_panel)
+    Box(modifier) {
+        TooltipArea(
+            tooltip = {
+                Surface(shape = RoundedCornerShape(6.dp), color = colors.material.inverseSurface, shadowElevation = 4.dp) {
+                    Text(name, color = colors.material.inverseOnSurface, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                }
+            },
+            delayMillis = 400,
+        ) {
+            Box(
+                Modifier.size(30.dp).clip(PrismDesktopTheme.shapes.pill)
+                    .border(1.dp, colors.fullPlayerOnBg.copy(alpha = 0.2f), PrismDesktopTheme.shapes.pill)
+                    .clickable(role = Role.Button, onClick = onClick).testTag("full_player_panel_toggle"),
+                contentAlignment = Alignment.Center,
+            ) { Icon(PrismIcons.SidePanel, name, tint = colors.fullPlayerMuted, modifier = Modifier.size(18.dp)) }
+        }
     }
 }
 

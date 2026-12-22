@@ -4349,6 +4349,7 @@
     <string name="tv_sound_quality">جودة الصوت</string>
     <string name="tv_same_loudness">نفس مستوى الصوت لكل أغنية</string>
     <string name="tv_same_loudness_info">تُشغَّل الأغاني بمستوى صوت متقارب، فلا تضطر للبحث عن جهاز التحكم بسبب أغنية خافتة.</string>
+    <string name="tv_stop_on_back">إيقاف الموسيقى عند الخروج بزر الرجوع</string>
     <string name="tv_lyrics_size">حجم الكلمات</string>
     <string name="tv_sing_on_tv">الغناء على هذا التلفزيون</string>
     <string name="tv_sing_info">يزيل «غنِّ» صوت المغني من الأغنية على هذا التلفزيون دون خادم. يحتاج إلى تنزيل لمرة واحدة، ويقيس الفحص سرعته بالأغنية التي تُشغَّل. التلفزيون الأبطأ من أن يواكب الأغنية يحصل على الطريقة السريعة بدلًا من ذلك: يُزال ما في منتصف المزج.</string>
@@ -4558,6 +4559,7 @@
     <string name="link_refused">ردّ %1$s، لكن Prism هناك لا يقبل الاتصالات. افتح Prism عليه، ثم حاول مرة أخرى.</string>
     <string name="link_other_network">هذا الهاتف ليس على نفس شبكة %1$s. هل كلاهما على نفس شبكة Wi-Fi؟</string>
     <string name="link_no_answer">%1$s على شبكة Wi-Fi هذه لكنه لم يرد. هل Prism مفتوح هناك؟ إن كان كذلك، فقد تمنع شبكة Wi-Fi الأجهزة من الوصول إلى بعضها (عزل العملاء، شائع في شبكات الضيوف).</string>
+    <string name="link_mobile_data">هذا الهاتف يستخدم بيانات الجوّال. شغّل Wi-Fi واتصل بالشبكة نفسها التي يتصل بها %1$s.</string>
     <string name="link_tap_to_try_again">لم يرد. اضغط للمحاولة مرة أخرى</string>
     <string name="tv_pair_step_where">على هاتفك، في مشغّل Prism، اضغط على السطر الذي يحمل علامة البث أسفل عناصر التحكم (ضغطة عادية، لا ضغطة مطوّلة)، أو ⋯ ← التشغيل على مكبر صوت أو تلفزيون. ثم اضغط «جهاز التحكم» بجوار %1$s</string>
     <string name="tv_pair_step_sign_in">ثم اضغط «تسجيل الدخول على هذا التلفزيون» على هاتفك. سيعرض بعدها نقل مكتبتك وقوائم التشغيل (لاحقًا: جهاز التحكم ← نقل Prism الخاص بي)</string>
@@ -5705,6 +5707,7 @@
     <string name="rw_found_line">سمعتها أول مرة على راديو Prism أو الترتيب العشوائي الذكي أو DJ أو ميكس، ثم شغّلتها مرارًا وتكرارًا.</string>
     <string name="rw_milestones_title">إنجازات عامك</string>
     <string name="milestones">الإنجازات</string>
+    <string name="replay_show_title">العرض في Replay</string>
     <string name="ms_new">إنجاز جديد</string>
     <string name="ms_and_more">(+%1$d أخرى)</string>
     <string name="ms_song_plays">شغّلت %1$s %2$d مرة</string>

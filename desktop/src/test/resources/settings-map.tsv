@@ -465,3 +465,5 @@ Recommendations & history	genre_mixes	D		How many of your top genres get a mix (
 Recommendations & history	long_mixes	D		Mixes of up to 100 songs (1.9.1 #577)	Waits for the desktop's own mix making to read it
 Recommendations & history	skip_ai_songs	D		Skips songs by AI-made artists (1.9.0 I335)	Waits for AI skipping in the desktop's radio and queue (the phone does it in Exclusions)
 Not on a page	playlist_songs_only	D		Hide music videos in playlists (1.9.1 I395 #860)	Playlist sort menu; waits for the filter on the desktop
+Not on a page	tv_stop_on_back	C		Back out of the TV app stops the music (1.9.1 I441 #887)	TV only
+Recommendations & history	replay_hide_milestones	D		Show on Replay: Milestones (1.9.1 I446)	Not on Windows yet: its Replay page always shows them

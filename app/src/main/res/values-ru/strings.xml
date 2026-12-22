@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Качество звука</string>
     <string name="tv_same_loudness">Одинаковая громкость для всех треков</string>
     <string name="tv_same_loudness_info">Треки звучат примерно одинаково громко, и из-за тихого не придётся тянуться к пульту.</string>
+    <string name="tv_stop_on_back">Останавливать музыку при выходе кнопкой «Назад»</string>
     <string name="tv_lyrics_size">Размер текста песен</string>
     <string name="tv_sing_on_tv">Пение на этом телевизоре</string>
     <string name="tv_sing_info">«Пение» убирает голос из трека прямо на этом телевизоре, без сервера. Нужна одноразовая загрузка; проверка измеряет скорость на играющем треке. Телевизор, который не успевает за треком, вместо этого получает быстрый способ: убирается то, что звучит в центре микса.</string>
@@ -4452,6 +4453,7 @@
     <string name="link_refused">%1$s ответил, но Prism на нём не принимает подключения. Откройте на нём Prism и попробуйте ещё раз.</string>
     <string name="link_other_network">Этот телефон не в той же сети, что %1$s. Оба устройства подключены к одной сети Wi-Fi?</string>
     <string name="link_no_answer">%1$s в этой сети Wi-Fi, но не ответил. Prism там открыт? Если да, возможно, ваш Wi-Fi не даёт устройствам связываться друг с другом (изоляция клиентов, частая в гостевых сетях).</string>
+    <string name="link_mobile_data">Этот телефон использует мобильный интернет. Включите Wi-Fi и подключитесь к той же сети, что и %1$s.</string>
     <string name="link_tap_to_try_again">Нет ответа. Нажмите, чтобы повторить</string>
     <string name="tv_pair_step_where">На телефоне, в плеере Prism, нажмите на строку со значком трансляции под кнопками (обычное нажатие, не долгое) или ⋯ → Включить на колонке или телевизоре. Затем нажмите «Пульт» рядом с %1$s</string>
     <string name="tv_pair_step_sign_in">Затем нажмите на телефоне «Войти на этом телевизоре». После этого он предложит перенести и медиатеку с плейлистами (позже: Пульт → Перенести мой Prism)</string>
@@ -5549,6 +5551,7 @@
     <string name="rw_found_line">Впервые услышаны в радио Prism, умном перемешивании, режиме DJ или миксе, а потом звучали снова и снова.</string>
     <string name="rw_milestones_title">ДОСТИЖЕНИЯ ТВОЕГО ГОДА</string>
     <string name="milestones">Достижения</string>
+    <string name="replay_show_title">Показывать в Replay</string>
     <string name="ms_new">Новое</string>
     <string name="ms_and_more">(ещё %1$d)</string>
     <string name="ms_song_plays">%1$s: прослушано %2$d раз</string>

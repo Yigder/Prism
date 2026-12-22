@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Oynatıcı</string>
     <string name="d_close_mini_player">Mini oynatıcıyı kapat</string>
     <string name="d_close_player">Oynatıcıyı kapat</string>
+    <string name="d_hide_side_panel">Yan paneli gizle</string>
+    <string name="d_show_side_panel">Yan paneli göster</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s çıktı</string>
@@ -386,7 +388,7 @@
     <string name="d_tour_step_player">Şarkı sözlerinin tamamını ve sıranı açmak için oynatıcı çubuğuna tıkla.</string>
     <string name="d_tour_step_library">Beğendiğin şarkılar, çalma listeleri, podcast\'ler ve Blend\'ler için Kitaplık\'ı aç.</string>
     <string name="d_tour_step_settings">Bir Görünüm seçmek, sesi ayarlamak ya da Rehber\'i okumak için Ayarlar\'ı aç.</string>
-    <string name="d_guide_playing_body">Space ile oynat ya da duraklat, Ctrl+Sol/Sağ ile şarkı atla, Ctrl+Yukarı/Aşağı ile sesi ayarla, Ctrl+M ile mini oynatıcıyı aç.</string>
+    <string name="d_guide_playing_body">Space ile oynat ya da duraklat, Ctrl+Sol/Sağ ile şarkı atla, Ctrl+Yukarı/Aşağı ile sesi ayarla, Ctrl+M ile mini oynatıcıyı aç. Shift+Sol/Sağ 10 saniye atlar, M ise sesi kapatır.</string>
     <string name="d_guide_lyrics_body">Tam pencere şarkı sözleri ve sıra için Ctrl+L\'ye, sakin Ortam ekranı için Ctrl+Shift+A\'ya bas (Esc kapatır).</string>
     <string name="d_guide_library_body">Beğendiğin şarkılar ve çalma listeleri YouTube Music ile senkron kalır. Bir arkadaşınla QR kodu ya da yapıştırılan kodla zevklerinizi karıştırmak için Kitaplık\'taki Blend\'i kullan.</string>
     <string name="d_guide_looks_body">Renkleri, camı, arka planları ve yazı tiplerini Ayarlar → Görünümler\'den özelleştir ya da telefonundaki bir Görünüm kodunu yapıştır.</string>

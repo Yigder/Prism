@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Mini player Prism</string>
     <string name="d_close_mini_player">Închide mini playerul</string>
     <string name="d_close_player">Închide playerul</string>
+    <string name="d_hide_side_panel">Ascunde panoul lateral</string>
+    <string name="d_show_side_panel">Afișează panoul lateral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">A apărut Prism %1$s</string>
@@ -387,7 +389,7 @@
     <string name="d_tour_step_player">Fă clic pe bara player-ului ca să deschizi versurile complete și coada.</string>
     <string name="d_tour_step_library">Deschide Biblioteca pentru melodiile apreciate, playlisturi, podcasturi și Blenduri.</string>
     <string name="d_tour_step_settings">Deschide Setările ca să alegi un Look, să reglezi sunetul sau să citești Ghidul.</string>
-    <string name="d_guide_playing_body">Apasă Space pentru redare sau pauză, Ctrl+Stânga/Dreapta pentru a sări melodii, Ctrl+Sus/Jos pentru volum și Ctrl+M pentru mini player.</string>
+    <string name="d_guide_playing_body">Apasă Space pentru redare sau pauză, Ctrl+Stânga/Dreapta pentru a sări melodii, Ctrl+Sus/Jos pentru volum și Ctrl+M pentru mini player. Shift+Stânga/Dreapta sare 10 secunde, iar M oprește sunetul.</string>
     <string name="d_guide_lyrics_body">Apasă Ctrl+L pentru versuri pe tot ecranul și coadă, sau Ctrl+Shift+A pentru liniștitul ecran ambiental (Esc îl închide).</string>
     <string name="d_guide_library_body">Melodiile apreciate și playlisturile rămân sincronizate cu YouTube Music. Folosește Blend în Bibliotecă ca să amesteci gusturile cu un prieten printr-un cod QR sau un cod lipit.</string>
     <string name="d_guide_looks_body">Personalizează culorile, sticla, fundalurile și fonturile în Setări → Look-uri sau lipește un cod de Look de pe telefon.</string>
