@@ -62,7 +62,10 @@ internal class LyricVideoPlan private constructor(private val lines: List<Line>,
             var at = 0
             for ((i, w) in spoken.withIndex()) {
                 val word = w.text.trim()
-                val found = text.indexOf(word, at)
+                // Right after the one before it (words come in syllables too), or where a new word begins: not in the middle
+                // of another word, which would be some other text's.
+                var found = text.indexOf(word, at)
+                while (found > at && text[found - 1].isLetterOrDigit()) found = text.indexOf(word, found + 1)
                 if (found < 0) return null
                 from[i] = found
                 at = found + word.length

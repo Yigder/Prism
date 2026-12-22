@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -36,6 +36,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowToast
 import java.io.File
 import java.io.OutputStream
@@ -146,7 +148,7 @@ class LyricVideoMakerTest {
 
     @Test fun neverTwoAtOnce() = runBlocking {
         val first = Fake(holdAt = 5)
-        val second = Fake().also { open.decrementAndGet() }
+        val second = Fake().also { open.decrementAndGet(); most.set(1) }
         val a = async(Dispatchers.Default) { make({ first }) }
         assertTrue(first.held.await(20, TimeUnit.SECONDS))
         var asked = false
@@ -227,6 +229,16 @@ class LyricVideoMakerTest {
         compose.waitUntil(20_000) { shows(shareVideo) }
     }
 
+    /** On Windows, where these tests run, FileProvider doesn't know a path with backslashes as one in its folder. */
+    @Implements(androidx.core.content.FileProvider::class)
+    class ShareFolder {
+        companion object {
+            @JvmStatic @Implementation
+            fun getUriForFile(context: Context, authority: String, file: File): android.net.Uri = android.net.Uri.parse("content://$authority/share/${file.name}")
+        }
+    }
+
+    @Config(shadows = [ShareFolder::class], instrumentedPackages = ["androidx.core.content"])
     @Test fun aFinishedVideoOpensTheShareSheet() {
         sheet(listOf(line)) { Fake() }
         compose.onNodeWithText(shareVideo).performScrollTo().performClick()
@@ -239,7 +251,6 @@ class LyricVideoMakerTest {
         assertEquals("lyrics.mp4", uri.lastPathSegment)
         compose.waitUntil(20_000) { !shown }
     }
-
 
     @Test fun noWordTimesNoButton() {
         sheet(listOf(line, LyricLine(3_000, "no times here"))) { Fake() }

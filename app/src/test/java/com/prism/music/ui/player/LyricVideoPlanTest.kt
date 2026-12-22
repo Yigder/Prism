@@ -88,6 +88,7 @@ class LyricVideoPlanTest {
         assertNotNull(plan(timed))
         assertNull("one line without them is enough", LyricVideoPlan.of(listOf("sung", "plain"), listOf(timed, LyricLine(1_000, "plain"))))
         assertNull("a translation is on the card", LyricVideoPlan.of(listOf("gesungen"), listOf(timed)))
+        assertNull("nor is part of it", LyricVideoPlan.of(listOf("unsung"), listOf(timed)))
         assertNull(LyricVideoPlan.of(listOf("sung"), emptyList()))
         assertNull(LyricVideoPlan.of(emptyList(), emptyList()))
         assertNull("one word longer than a video", plan(line(Triple("aaah", 0, 20_000))))
@@ -95,5 +96,9 @@ class LyricVideoPlanTest {
         // Text the words don't cover (an exclamation mark, a second voice in brackets) fills with the last word.
         val more = LyricVideoPlan.of(listOf("sung (oh)!"), listOf(timed))!!
         assertEquals(10f, more.sung(0, more.frames - 1), 0f)
+        // Syllables of one word, after a voice in brackets the words leave out and that has the same letters in it.
+        val parts = LyricVideoPlan.of(listOf("(aglow) glowing"), listOf(line(Triple("glow", 0, 1_000), Triple("ing", 1_000, 2_000))))!!
+        assertEquals(12f, parts.sung(0, at(1_000)), 0f)
+        assertEquals(15f, parts.sung(0, at(2_000)), 0f)
     }
 }

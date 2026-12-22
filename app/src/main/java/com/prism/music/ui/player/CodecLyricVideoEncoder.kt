@@ -141,7 +141,7 @@ internal class CodecLyricVideoEncoder : LyricVideoEncoder {
             .mapNotNull { codec ->
                 runCatching {
                     val can = codec.getCapabilitiesForType(TYPE)
-                    val video = can.videoCapabilities
+                    val video = can.videoCapabilities ?: return@runCatching null
                     val size = videoSize(width, height, video.widthAlignment, video.heightAlignment, video::isSizeSupported)
                     if (size == null || MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface !in can.colorFormats) null
                     else Choice(codec.name, size.first, size.second, video.bitrateRange.clamp(BIT_RATE))

@@ -98,8 +98,10 @@ class LyricCardFramesTest {
         assertEquals("the row above whole", layout.getLineTop(1).toFloat(), parts.first().bottom, 0f)
         assertTrue(parts.first().width() >= layout.width)
         assertTrue(parts.drop(1).all { it.top == layout.getLineTop(1).toFloat() && it.bottom == layout.getLineBottom(1).toFloat() })
-        val grown = (0..long.length * 4).map { i -> sungParts(layout, i / 4f).sumOf { (it.width() * it.height()).toDouble() } }
-        assertTrue("never less", grown.zipWithNext().all { (a, b) -> b >= a - 1 })
+        // How much of the text's own width is filled (the space a row wraps at reaches past it), to half a pixel of a row.
+        val grown = (0..long.length * 4).map { i -> i / 4f to sungParts(layout, i / 4f).sumOf { (minOf(it.right, layout.width.toFloat()) - maxOf(it.left, 0f)) * it.height().toDouble() } }
+        val back = grown.zipWithNext().filter { (a, b) -> b.second < a.second - layout.getLineBottom(0) / 2 }
+        assertTrue("never less: $back", back.isEmpty())
         // English inside a Hebrew line fills left to right, the Hebrew around it right to left.
         val mixed = LyricShare.fit(ctx, listOf("\u05E9\u05DC\u05D5\u05DD hello \u05E2\u05D5\u05DC\u05DD"), 900, 400, 60f).layouts.single()
         val hebrew = sungParts(mixed, 2f).single()
