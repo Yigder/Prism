@@ -71,6 +71,7 @@ internal fun carFolderLabel(id: String): String = when (id) {
     MediaTree.MADE_FOR_YOU -> tr(R.string.made_for_you)
     MediaTree.RECENT -> tr(R.string.recents)
     MediaTree.PODCASTS -> tr(R.string.podcasts)
+    MediaTree.EXPLORE -> tr(R.string.explore)
     else -> tr(R.string.library)
 }
 

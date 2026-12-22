@@ -6,7 +6,13 @@ import androidx.media3.session.MediaConstants
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.PrismApp
 import com.prism.music.TestHooks
+import com.prism.music.data.model.AlbumItem
+import com.prism.music.data.model.ArtistItem
+import com.prism.music.data.model.MoodItem
+import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.PodcastItem
+import com.prism.music.data.model.Shelf
+import com.prism.music.data.model.SongItem
 import com.prism.music.data.model.Song
 import com.prism.music.ui.screens.settings.carFoldersAfter
 import kotlinx.coroutines.runBlocking
@@ -33,6 +39,8 @@ class AutoPodcastsExploreTest {
     private var signedIn = false
     private var account = emptyList<PodcastItem>()
     private var accountAsked = 0
+    private var chartsFail = false
+    private val asked = mutableListOf<String>()
 
     @After fun close() { TestHooks.network = null }
 
@@ -44,6 +52,10 @@ class AutoPodcastsExploreTest {
             signedIn = { signedIn },
             accountShows = { accountAsked++; account },
             episodes = { id -> if (id != "MPSPshow") error("no such show") else listOf(Song("yt-new", "New", isEpisode = true), Song("yt-old", "Old", isEpisode = true)) },
+            explore = { asked += "explore"; listOf(Shelf("New albums", items = listOf(AlbumItem("MPREnew", "An album", "Single", null))), Shelf("Trending", items = listOf(SongItem(Song("t1", "Trending"))))) },
+            moods = { asked += "moods"; listOf(Shelf("Moods", items = listOf(MoodItem("FEmusic_moods_and_genres_category", "Chill", "p4r4m", 0)))) },
+            charts = { asked += "charts"; if (chartsFail) error("no charts") else listOf(Shelf("Top songs", items = listOf(SongItem(Song("c1", "First")), SongItem(Song("c2", "Second")))), Shelf("Artists", items = listOf(ArtistItem("UCtop", "Someone", "", null)))) },
+            mood = { id, params -> asked += "$id|$params"; listOf(Shelf("Playlists", items = listOf(PlaylistItem("VLPLchill", "Chill mix", "", null)))) },
         ),
     )
 
@@ -78,6 +90,7 @@ class AutoPodcastsExploreTest {
     }
 
     @Test fun podcastsCanBeChosenAsATabAndOldChoicesReadAsBefore() {
+        assertEquals(listOf("podcasts", "explore", "home"), rootFolderIds("podcasts,explore,home"))
         assertEquals(listOf("podcasts", "home"), rootFolderIds("podcasts,home"))
         // What 1.9.1 could store, and nothing stored, read as they did.
         assertEquals(usual, rootFolderIds(""))
@@ -138,6 +151,44 @@ class AutoPodcastsExploreTest {
         assertEquals(emptyList<String>(), ids(tree, "pod:rss:gone"))
         assertEquals(emptyList<String>(), ids(tree, "not-a-folder"))
         assertNull(runBlocking { tree.episodePick("rss:gone:x") })
+    }
+
+    @Test fun exploreAsksOnlyForWhatIsOpenedAndKeepsIt() {
+        val tree = tree()
+        assertTrue(MediaTree.EXPLORE in ids(tree, MediaTree.LIBRARY))
+        assertEquals(listOf(MediaTree.NEW_RELEASES, MediaTree.MOODS, MediaTree.CHARTS), ids(tree, MediaTree.EXPLORE))
+        assertEquals("nothing asked before a folder is opened", emptyList<String>(), asked.toList())
+
+        assertEquals(listOf("al:MPREnew"), ids(tree, MediaTree.NEW_RELEASES))
+        ids(tree, MediaTree.NEW_RELEASES)
+        assertEquals(listOf("explore"), asked.toList())
+
+        val chill = ids(tree, MediaTree.MOODS).single()
+        assertEquals("pl:VLPLchill", ids(tree, chill).single())
+        assertEquals("FEmusic_moods_and_genres_category|p4r4m", asked.last())
+
+        assertEquals(listOf("c1", "c2", "ar:UCtop"), ids(tree, MediaTree.CHARTS))
+        assertEquals("a tapped chart song plays on through the chart", listOf("c1", "c2"), tree.folderOf("c2")!!.second.map { it.id })
+    }
+
+    @Test fun exploreThatCannotBeReadIsAskedAgainAndOfflineItIsHidden() {
+        val c = app.container
+        val tree = tree()
+        chartsFail = true
+        assertEquals(emptyList<String>(), ids(tree, MediaTree.CHARTS))
+        chartsFail = false
+        assertEquals(3, ids(tree, MediaTree.CHARTS).size)
+        assertEquals(listOf("charts", "charts"), asked.toList())
+
+        c.settings.setCarFolders("explore,home")
+        waitFor { c.settings.current.behavior.carFolders == "explore,home" }
+        assertEquals(listOf(MediaTree.EXPLORE, MediaTree.HOME), ids(tree, MediaTree.ROOT))
+        away = true
+        assertEquals(listOf(MediaTree.HOME), ids(tree, MediaTree.ROOT))
+        assertFalse(MediaTree.EXPLORE in ids(tree, MediaTree.LIBRARY))
+        assertEquals(emptyList<String>(), ids(tree, MediaTree.EXPLORE))
+        assertEquals(emptyList<String>(), ids(tree, MediaTree.NEW_RELEASES))
+        assertEquals(listOf("charts", "charts"), asked.toList())
     }
 
     @Test fun anEpisodePickedInTheCarStartsWhereItStoppedAndSaysIfItWasPlayed() {

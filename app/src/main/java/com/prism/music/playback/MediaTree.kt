@@ -55,6 +55,15 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         private const val EPISODES_EACH = 200
         /** How long the account's shows are kept before they're asked for again. */
         private const val KEPT_MS = 10 * 60_000L
+        /** 1.9.2: YouTube Music's new releases, moods and genres, and charts, read only when opened. */
+        const val EXPLORE = "explore"
+        const val NEW_RELEASES = "xp:new"
+        const val MOODS = "xp:moods"
+        const val CHARTS = "xp:charts"
+        /** One mood or genre: its page's id, then "|" and what that page is asked with. */
+        const val MOOD = "xm:"
+        private const val EXPLORE_KEPT_MS = 30 * 60_000L
+        private const val SHELF_EACH = 25
         const val ROOT = "root"
         const val HOME = "home"
         const val LIKED = "liked"
@@ -140,6 +149,9 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
     /** Settings → Lyrics → Android Auto → "Covers in a grid" (Reddit 1.7: "a home like Spotify's"). */
     private val grid get() = c.settings.current.autoGrid
 
+    /** Explore's pages as last read, and when. */
+    private val explored = ConcurrentHashMap<String, Pair<Long, List<Shelf>>>()
+
     /** A folder whose contents show as cover tiles ([androidx.media3.session.MediaConstants]), when the grid's on. */
     private fun styled(browsableGrid: Boolean, playableGrid: Boolean): android.os.Bundle? = if (!grid) null else android.os.Bundle().apply {
         putInt(androidx.media3.session.MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
@@ -169,6 +181,11 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
             rootFolders(chosen)
         }
         parentId == PODCASTS -> podcasts()
+        parentId == EXPLORE -> explore()
+        parentId == NEW_RELEASES -> newReleases()
+        parentId == MOODS -> moods()
+        parentId.startsWith(MOOD) -> mood(parentId)
+        parentId == CHARTS -> shelfRows(CHARTS, tr(R.string.explore_charts), kept(CHARTS) { feeds.charts() })
         parentId.startsWith(SHOW) -> show(parentId.removePrefix(SHOW))
         // Home: every section's albums, playlists and songs as tiles under its heading (with the grid), like Spotify's
         // home; without the grid, the sections as folders, as before.
@@ -268,6 +285,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
     private fun rootFolders(chosen: String): List<MediaItem> = rootIds(chosen).map { id ->
         when (id) {
             PODCASTS -> podcastsFolder()
+            EXPLORE -> exploreFolder()
             HOME -> folder(HOME, tr(R.string.home), extras = styled(browsableGrid = true, playableGrid = true), fallback = "ic_auto_home")
             MADE_FOR_YOU -> folder(MADE_FOR_YOU, tr(R.string.made_for_you), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_foryou")
             RECENT -> folder(RECENT, tr(R.string.recents), type = MediaMetadata.MEDIA_TYPE_PLAYLIST, fallback = "ic_auto_recent")
@@ -279,7 +297,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
     private fun withoutGreyed(songs: List<Song>): List<Song> = songs.filter { !it.unavailable }.ifEmpty { songs }
 
     private fun rootIds(chosen: String): List<String> =
-        rootFolderIds(chosen).filter { it != PODCASTS || hasPodcasts() }.ifEmpty { CAR_ROOT_FOLDERS }
+        rootFolderIds(chosen).filter { (it != PODCASTS || hasPodcasts()) && (it != EXPLORE || !feeds.offline()) }.ifEmpty { CAR_ROOT_FOLDERS }
 
     private fun podcastsFolder() =
         folder(PODCASTS, tr(R.string.podcasts), type = MediaMetadata.MEDIA_TYPE_FOLDER_PODCASTS, fallback = "ic_auto_podcasts")
@@ -374,6 +392,53 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         null
     }
 
+    private fun exploreFolder() = folder(EXPLORE, tr(R.string.explore), fallback = "ic_auto_explore")
+
+    /** Explore's three folders. Offline there's nothing to show, so none. Opening this asks nothing yet. */
+    private fun explore(): List<MediaItem> = if (feeds.offline()) emptyList() else listOf(
+        folder(NEW_RELEASES, tr(R.string.new_releases), type = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_explore"),
+        folder(MOODS, tr(R.string.moods_genres), type = MediaMetadata.MEDIA_TYPE_FOLDER_GENRES, fallback = "ic_auto_explore"),
+        folder(CHARTS, tr(R.string.explore_charts), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false), fallback = "ic_auto_explore"),
+    )
+
+    /** An Explore page, kept for half an hour. One that can't be read isn't kept: asked again, it tries again. */
+    private suspend fun kept(key: String, load: suspend () -> List<Shelf>): List<Shelf> {
+        if (feeds.offline()) return emptyList()
+        val before = explored[key]
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (before != null && now - before.first < EXPLORE_KEPT_MS) return before.second
+        val fresh = orNull { load() }?.takeIf { it.isNotEmpty() } ?: return before?.second.orEmpty()
+        explored[key] = now to fresh
+        return fresh
+    }
+
+    /** The albums and singles on YouTube Music's Explore page (told by what they are: the titles are in any language). */
+    private suspend fun newReleases(): List<MediaItem> = kept(NEW_RELEASES) { feeds.explore() }
+        .flatMap { it.items }.filterIsInstance<com.prism.music.data.model.AlbumItem>().distinctBy { it.id }.take(LIBRARY_EACH)
+        .mapNotNull { tile(it, null) }
+
+    private suspend fun moods(): List<MediaItem> = kept(MOODS) { feeds.moods() }.flatMap { shelf ->
+        shelf.items.filterIsInstance<com.prism.music.data.model.MoodItem>()
+            .filter { !com.prism.music.data.meta.Genres.isRegional(it.title) }
+            .map { folder(MOOD + it.id + "|" + it.params.orEmpty(), it.title, extras = grouped(shelf.title), fallback = "ic_auto_explore") }
+    }.distinctBy { it.mediaId }.take(LIBRARY_EACH)
+
+    private suspend fun mood(folderId: String): List<MediaItem> {
+        val (id, params) = folderId.removePrefix(MOOD).split('|', limit = 2).let { it[0] to it.getOrNull(1)?.takeIf(String::isNotEmpty) }
+        return shelfRows(folderId, tr(R.string.moods_genres), kept(folderId) { feeds.mood(id, params) })
+    }
+
+    /** A page's shelves as tiles under their headings; a song tapped plays on through the page's songs. */
+    private fun shelfRows(folderId: String, title: String, shelves: List<Shelf>): List<MediaItem> {
+        val rows = shelves.flatMap { shelf ->
+            val group = grouped(shelf.title)
+            shelf.items.take(SHELF_EACH).mapNotNull { tile(it, group) }
+        }.distinctBy { it.mediaId }.take(LIBRARY_EACH)
+        val songs = shelves.flatMap { it.items.take(SHELF_EACH) }.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id }
+        if (songs.isNotEmpty()) folders[folderId] = title to songs
+        return rows
+    }
+
     /** One of Home's items for the car: a song to play, or an album, playlist or artist to open; [extras] its heading. */
     private fun tile(item: com.prism.music.data.model.BrowseItem, extras: android.os.Bundle?): MediaItem? = when (item) {
         is SongItem -> playable(item.song, extras)
@@ -395,6 +460,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         folder(ALBUMS, tr(R.string.albums), type = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, extras = styled(browsableGrid = true, playableGrid = false)),
         folder(ARTISTS, tr(R.string.artists), type = MediaMetadata.MEDIA_TYPE_FOLDER_ARTISTS, extras = styled(browsableGrid = true, playableGrid = false)),
         if (hasPodcasts()) podcastsFolder() else null,
+        if (feeds.offline()) null else exploreFolder(),
         if (recentSearches().isEmpty()) null
         else folder(RECENT_SEARCHES, tr(R.string.recent_searches), type = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED, fallback = "ic_auto_search"),
     )
@@ -435,6 +501,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         ALBUMS -> libraryAlbums().size
         ROOT -> rootIds(c.settings.current.behavior.carFolders).size
         PODCASTS -> c.episodes.inProgress.value.size + c.rssPodcasts.shows.value.size + accountKept?.third.orEmpty().size
+        EXPLORE -> explore().size
         ARTISTS -> libraryArtists().size
         LIKED -> c.library.likedShown.value.size.let { if (it > 1) it + 2 + (if (it > JUMP_TO_END_MIN) 1 else 0) else it }
         else -> 0
@@ -476,7 +543,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         c.network.online,
     ) { _, _, _, _ -> hasPodcasts() to feeds.offline() }
         .flowOn(Dispatchers.IO).distinctUntilChanged().drop(1).debounce(settle)
-        .transform { emit(ROOT); emit(LIBRARY); emit(PODCASTS) }
+        .transform { emit(ROOT); emit(LIBRARY); emit(PODCASTS); emit(EXPLORE) }
 
     /** Calls [notify] with each Library folder that changed and its item count, in [scope] (the session's), until it ends. */
     fun watchLibrary(scope: kotlinx.coroutines.CoroutineScope, settle: Long = 400L, notify: (parentId: String, count: Int) -> Unit) =
@@ -684,7 +751,7 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
     }
 }
 
-/** What the car's Podcasts asks of the phone and of YouTube Music. */
+/** What the car's Podcasts and Explore ask of the phone and of YouTube Music. */
 class CarFeeds(
     c: AppContainer,
     val offline: () -> Boolean = { !c.network.online.value },
@@ -692,6 +759,11 @@ class CarFeeds(
     val accountShows: suspend () -> List<PodcastItem> = { c.ytm.libraryPodcasts() },
     /** A show's episodes on YouTube Music, newest first, a page more at a time up to the car's 200. */
     val episodes: suspend (showId: String) -> List<Song> = { youTubeEpisodes(c, it) },
+    val explore: suspend () -> List<Shelf> = { c.ytm.explore() },
+    val moods: suspend () -> List<Shelf> = { c.ytm.moodsAndGenres() },
+    /** The charts of the country YouTube picks, as Explore opens with. */
+    val charts: suspend () -> List<Shelf> = { c.ytm.charts().shelves },
+    val mood: suspend (browseId: String, params: String?) -> List<Shelf> = { id, params -> c.ytm.browseShelves(id, params) },
 )
 
 private suspend fun youTubeEpisodes(c: AppContainer, id: String): List<Song> {
@@ -878,8 +950,8 @@ internal fun asJpeg(bytes: ByteArray): ByteArray? {
 /** What the car's root can list, by folder id, in the usual order. */
 val CAR_ROOT_FOLDERS: List<String> = listOf(MediaTree.HOME, MediaTree.MADE_FOR_YOU, MediaTree.RECENT, MediaTree.LIBRARY)
 
-/** Everything that can be chosen as a tab: the usual four, and since 1.9.2 Podcasts. */
-val CAR_TAB_CHOICES: List<String> = CAR_ROOT_FOLDERS + MediaTree.PODCASTS
+/** Everything that can be chosen as a tab: the usual four, and since 1.9.2 Podcasts and Explore. */
+val CAR_TAB_CHOICES: List<String> = CAR_ROOT_FOLDERS + MediaTree.PODCASTS + MediaTree.EXPLORE
 
 /** Cars show a root's first four folders along the top. */
 const val CAR_TABS = 4

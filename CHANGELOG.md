@@ -7,6 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
+- **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
 
 ## 1.9.1
 
