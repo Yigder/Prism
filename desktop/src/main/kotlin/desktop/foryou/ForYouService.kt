@@ -15,6 +15,7 @@ import com.prism.music.data.foryou.RecFeedback
 import com.prism.music.data.innertube.YouTubeMusic
 import com.prism.music.data.meta.MetaRepository
 import com.prism.music.data.model.AlbumItem
+import com.prism.music.data.model.albumsFirst
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.Related
 import com.prism.music.data.model.Song
@@ -228,7 +229,7 @@ class YouTubeMixSources(private val ytm: YouTubeMusic, private val radio: RadioS
         val top = shelves.firstOrNull { s -> s.items.any { it is SongItem && !it.song.isVideo } }?.items.orEmpty().filterIsInstance<SongItem>().map { it.song }
         val all = shelves.flatMap { it.items }.filterIsInstance<AlbumItem>()
         // Albums, where it can tell: a single is mostly its hit.
-        val albums = all.filter { it.subtitle.contains("Album") }.ifEmpty { all }
+        val albums = all.albumsFirst()
         Discovery.Catalog(top, albums)
     }
 
