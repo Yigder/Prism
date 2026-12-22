@@ -92,6 +92,8 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         if (!runs(s.smartDownloads, c.isTv) || c.network.isOfflineMode()) return Result.success()
         val quality = s.behavior.downloadQuality.effective(s.audioQuality)
         val now = System.currentTimeMillis()
+        // Woken by itself, Prism has only just started: without this, everything kept looked like it was missing.
+        c.downloads.awaitLoaded()
         val downloads = c.downloads.downloads.value
 
         // Plays the listener left out of their taste don't count.

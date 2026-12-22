@@ -493,7 +493,10 @@ class PlaylistMirror(
             if (remote == base) return local
             val b = base.toHashSet()
             if (local == base) return remote
-            val gone = b.filterTo(HashSet()) { it !in local || it !in remote }
+            // Sets: a playlist can hold thousands.
+            val here = local.toHashSet()
+            val there = remote.toHashSet()
+            val gone = b.filterTo(HashSet()) { it !in here || it !in there }
             val l = local.filter { it !in gone }
             val have = l.toHashSet()
             return l + remote.filter { it !in b && have.add(it) }
