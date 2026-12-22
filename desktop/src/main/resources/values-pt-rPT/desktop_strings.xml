@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Minileitor do Prism</string>
     <string name="d_close_mini_player">Fechar o minileitor</string>
     <string name="d_close_player">Fechar o leitor</string>
+    <string name="d_hide_side_panel">Ocultar o painel lateral</string>
+    <string name="d_show_side_panel">Mostrar o painel lateral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Já saiu o Prism %1$s</string>
@@ -387,7 +389,7 @@
     <string name="d_tour_step_player">Clica na barra do leitor para abrir a letra completa e a tua fila.</string>
     <string name="d_tour_step_library">Abre a Biblioteca para ver as músicas de que gostaste, playlists, podcasts e Blends.</string>
     <string name="d_tour_step_settings">Abre as Definições para escolher um Visual, afinar o som ou ler o Guia.</string>
-    <string name="d_guide_playing_body">Prime Espaço para reproduzir ou pausar, Ctrl+Esquerda/Direita para saltar, Ctrl+Cima/Baixo para o volume e Ctrl+M para o minileitor.</string>
+    <string name="d_guide_playing_body">Prime Espaço para reproduzir ou pausar, Ctrl+Esquerda/Direita para saltar, Ctrl+Cima/Baixo para o volume e Ctrl+M para o minileitor. Shift+Esquerda/Direita avança ou recua 10 segundos e M silencia.</string>
     <string name="d_guide_lyrics_body">Prime Ctrl+L para a letra em janela inteira e a tua fila, ou Ctrl+Shift+A para o calmo ecrã de secretária Ambiente (Esc fecha-o).</string>
     <string name="d_guide_library_body">As músicas de que gostaste e as tuas playlists ficam sincronizadas com o YouTube Music. Usa o Blend na Biblioteca para misturar gostos com um amigo por código QR ou código colado.</string>
     <string name="d_guide_looks_body">Personaliza cores, vidro, fundos e tipos de letra em Definições → Visuais, ou cola um código de Visual do teu telemóvel.</string>

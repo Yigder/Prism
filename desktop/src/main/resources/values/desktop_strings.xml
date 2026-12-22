@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Player</string>
     <string name="d_close_mini_player">Close mini player</string>
     <string name="d_close_player">Close player</string>
+    <string name="d_hide_side_panel">Hide the side panel</string>
+    <string name="d_show_side_panel">Show the side panel</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s is out</string>
@@ -399,7 +401,7 @@
     <string name="d_tour_step_player">Click the player bar to open full lyrics and your queue.</string>
     <string name="d_tour_step_library">Open Library for your likes, playlists, podcasts, and Blends.</string>
     <string name="d_tour_step_settings">Open Settings to pick a Look, tune sound, or read the Guide.</string>
-    <string name="d_guide_playing_body">Press Space to play or pause, Ctrl+Left/Right to skip, Ctrl+Up/Down for volume, and Ctrl+M for the mini player.</string>
+    <string name="d_guide_playing_body">Press Space to play or pause, Ctrl+Left/Right to skip, Ctrl+Up/Down for volume, and Ctrl+M for the mini player. Shift+Left/Right jumps 10 seconds, and M mutes.</string>
     <string name="d_guide_lyrics_body">Press Ctrl+L for full-window lyrics and your queue, or Ctrl+Shift+A for the calm Ambient desk screen (Esc closes it).</string>
     <string name="d_guide_library_body">Your likes and playlists stay in sync with YouTube Music. Use Blend in Library to mix tastes with a friend via QR code or pasted code.</string>
     <string name="d_guide_looks_body">Customize colors, glass, backgrounds, and fonts in Settings → Looks, or paste a Look code from your phone.</string>

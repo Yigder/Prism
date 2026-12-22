@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Kalidad ng tunog</string>
     <string name="tv_same_loudness">Parehong lakas para sa bawat kanta</string>
     <string name="tv_same_loudness_info">Halos pareho ang lakas ng mga kanta, kaya hindi mo kailangang abutin ang remote dahil sa mahinang kanta.</string>
+    <string name="tv_stop_on_back">Ihinto ang musika kapag umalis gamit ang Back</string>
     <string name="tv_lyrics_size">Laki ng lyrics</string>
     <string name="tv_sing_on_tv">Kumanta sa TV na ito</string>
     <string name="tv_sing_info">Inaalis ng Kumanta ang boses sa kanta sa TV na ito, walang server. Kailangan nito ng isang beses na download; sinusukat ng check ang bilis gamit ang tumutugtog na kanta. Ang TV na masyadong mabagal para makasabay ay gagamit ng mabilis na paraan: aalisin ang nasa gitna ng mix.</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">Sumagot ang %1$s, pero hindi tumatanggap ng koneksyon ang Prism doon. Buksan ang Prism dito, saka subukan ulit.</string>
     <string name="link_other_network">Wala ang phone na ito sa parehong network ng %1$s. Nasa parehong Wi-Fi ba ang dalawa?</string>
     <string name="link_no_answer">Nasa Wi-Fi na ito ang %1$s pero hindi sumagot. Bukas ba ang Prism doon? Kung oo, maaaring pinaghihiwalay ng Wi-Fi mo ang mga device (client isolation, karaniwan sa guest network).</string>
+    <string name="link_mobile_data">Naka-mobile data ang teleponong ito. I-on ang Wi-Fi at kumonekta sa parehong network ng %1$s.</string>
     <string name="link_tap_to_try_again">Hindi sumagot. I-tap para subukan ulit</string>
     <string name="tv_pair_step_where">Sa phone mo, sa player ng Prism, i-tap ang linyang may cast mark sa ilalim ng mga kontrol (tap lang, hindi long press), o ⋯ → I-play sa speaker o TV. Pagkatapos, i-tap ang Remote sa tabi ng %1$s</string>
     <string name="tv_pair_step_sign_in">Pagkatapos, i-tap ang “Mag-sign in sa TV na ito” sa phone mo. Iaalok nitong dalhin din ang library at mga playlist mo (sa susunod: Remote → Dalhin ang Prism ko)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">Unang narinig sa radio ng Prism, Smart Shuffle, DJ o isang mix, tapos pinatugtog nang paulit-ulit.</string>
     <string name="rw_milestones_title">MGA MILESTONE NG TAON MO</string>
     <string name="milestones">Mga milestone</string>
+    <string name="replay_show_title">Ipakita sa Replay</string>
     <string name="ms_new">Bagong milestone</string>
     <string name="ms_and_more">(+%1$d pa)</string>
     <string name="ms_song_plays">Na-play mo ang %1$s nang %2$d beses</string>
@@ -6174,7 +6177,7 @@
     <string name="playlist_length_days_hours">Mga araw at oras</string>
     <string name="playlist_length_hours_minutes">Mga oras at minuto</string>
     <string name="car_folders">Mga folder sa kotse</string>
-    <string name="car_folders_info">Piliin kung aling mga folder ang ililista ng Android Auto sa home screen nito, ayon sa pagkakasunod ng pag-tick mo. Hindi bababa sa isa ang mananatiling naka-tick.</string>
+    <string name="car_folders_info">Piliin kung aling mga folder ang ililista ng Android Auto sa home screen nito, ayon sa pagkakasunod ng pag-tick mo. Hindi bababa sa isa ang mananatiling naka-tick. Apat ang ipinapakita ng sasakyan, kaya mag-untick ng isa para makapagdagdag ng iba.</string>
     <string name="car_folders_keywords">android auto kotse mga folder home screen tab kamakailan library para sa iyo</string>
     <string name="ls_tools">Mga tool ng lyrics</string>
     <string name="ls_tools_value">Sa player: ⋯ → Lyrics</string>

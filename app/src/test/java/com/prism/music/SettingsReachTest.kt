@@ -124,6 +124,7 @@ class SettingsReachTest {
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).
         Allowed("tv_ambient_minutes", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientMinutes"),
         Allowed("tv_ambient_black", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientBlack"),
+        Allowed("tv_stop_on_back", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvStopOnBack"),
         Allowed("tv_lyrics_scale", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvLyricsScale"),
         Allowed("tv_backdrop_dim", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvBackdropDim"),
         Allowed("tv_backdrop_style", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvBackdropStyle"),
@@ -388,7 +389,7 @@ class SettingsReachTest {
         // What the plan allow-lists by name (§2.11) is here, so that nobody "fixes" one of them by deleting its line.
         val keys = allowed.map { it.key }.toSet()
         assertTrue(keys.containsAll(listOf("local_sort", "app_volume", "queue_locked", "dj_flow", "nerd_stats", "cast_mark", "lyrics_everywhere", "cache_size_mb", "smart_download_gb")))
-        assertEquals(setOf("tv_ambient_minutes", "tv_ambient_black", "tv_lyrics_scale", "tv_backdrop_dim", "tv_backdrop_style", "tv_home_layout"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
+        assertEquals(setOf("tv_ambient_minutes", "tv_ambient_black", "tv_lyrics_scale", "tv_backdrop_dim", "tv_backdrop_style", "tv_home_layout", "tv_stop_on_back"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
     }
 
     /** Player keeps a list of its settings in the code ([playerSettings]): the reading of its files agrees with it. */

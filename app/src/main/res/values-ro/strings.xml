@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Calitatea sunetului</string>
     <string name="tv_same_loudness">Același volum pentru fiecare melodie</string>
     <string name="tv_same_loudness_info">Melodiile se aud cam la același volum, așa că una mai încetă nu te face să cauți telecomanda.</string>
+    <string name="tv_stop_on_back">Oprește muzica la ieșirea cu Înapoi</string>
     <string name="tv_lyrics_size">Mărimea versurilor</string>
     <string name="tv_sing_on_tv">Cântă pe acest televizor</string>
     <string name="tv_sing_info">Cântă scoate vocea dintr-o melodie pe acest televizor, fără server. Are nevoie de o descărcare unică; verificarea măsoară viteza cu melodia care se aude. Un televizor prea lent ca să țină pasul primește în schimb metoda rapidă: se scoate ce se află în mijlocul mixajului.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s a răspuns, dar Prism de acolo nu acceptă conexiuni. Deschide Prism pe el, apoi încearcă din nou.</string>
     <string name="link_other_network">Acest telefon nu este în aceeași rețea cu %1$s. Sunt amândouă pe același Wi-Fi?</string>
     <string name="link_no_answer">%1$s este pe acest Wi-Fi, dar nu a răspuns. Este Prism deschis acolo? Dacă da, Wi-Fi-ul tău poate împiedica dispozitivele să comunice între ele (izolarea clienților, frecventă în rețelele pentru oaspeți).</string>
+    <string name="link_mobile_data">Acest telefon folosește datele mobile. Activează Wi-Fi și conectează-te la aceeași rețea ca %1$s.</string>
     <string name="link_tap_to_try_again">Nu a răspuns. Atinge pentru a încerca din nou</string>
     <string name="tv_pair_step_where">Pe telefon, în playerul Prism, atinge rândul cu semnul de proiectare de sub comenzi (o atingere, nu apăsare lungă) sau ⋯ → Redă pe o boxă sau pe un televizor. Apoi atinge Telecomandă lângă %1$s</string>
     <string name="tv_pair_step_sign_in">Apoi atinge „Conectează-te pe acest televizor” pe telefon. După aceea îți propune să aduci și biblioteca și playlisturile (mai târziu: Telecomandă → Adu-mi Prism-ul)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">Auzite prima dată la radioul Prism, în Amestecare inteligentă, la DJ sau într-un mix, apoi redate iar și iar.</string>
     <string name="rw_milestones_title">REPERELE ANULUI TĂU</string>
     <string name="milestones">Repere</string>
+    <string name="replay_show_title">Afișează în Replay</string>
     <string name="ms_new">Reper nou</string>
     <string name="ms_and_more">(încă %1$d)</string>
     <string name="ms_song_plays">Ai redat %1$s de %2$d ori</string>
@@ -6265,7 +6268,7 @@
     <string name="playlist_length_days_hours">Zile și ore</string>
     <string name="playlist_length_hours_minutes">Ore și minute</string>
     <string name="car_folders">Foldere în mașină</string>
-    <string name="car_folders_info">Alege ce foldere afișează Android Auto pe ecranul de pornire, în ordinea în care le bifezi. Cel puțin unul rămâne bifat.</string>
+    <string name="car_folders_info">Alege ce foldere afișează Android Auto pe ecranul de pornire, în ordinea în care le bifezi. Cel puțin unul rămâne bifat. Mașinile afișează patru, așa că debifează unul ca să adaugi altul.</string>
     <string name="car_folders_keywords">android auto mașină foldere ecran de pornire file recente bibliotecă pentru tine</string>
     <string name="ls_tools">Instrumente pentru versuri</string>
     <string name="ls_tools_value">În player: ⋯ → Versuri</string>

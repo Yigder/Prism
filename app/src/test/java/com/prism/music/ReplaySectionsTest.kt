@@ -30,7 +30,9 @@ import com.prism.music.ui.screens.ReplayContent
 import com.prism.music.ui.screens.ReplayTags
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismTheme
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -284,6 +286,35 @@ class ReplaySectionsTest {
         assertEquals("five or fewer: no \"more\"", 0, count(ReplayTags.MILESTONES_MORE))
         // Shown once: seen from now on.
         until("marked seen") { runBlocking { container.milestones.all() }.none { it.fresh } }
+    }
+
+    /** I446: "Show on Replay" leaves Milestones out; nothing is marked seen while it's hidden. */
+    @Test fun hiddenMilestonesAreLeftOut() {
+        seedOctober()
+        milestonesNew()
+        container.settings.setReplayHidesMilestones(true)
+        runBlocking { withTimeout(5_000) { container.settings.flow.first { it.behavior.replayHidesMilestones } } }
+        show()
+        loaded()
+        until("the clock") { count(ReplayTags.CLOCK) == 1 }
+        compose.mainClock.advanceTimeBy(2_000)
+        Thread.sleep(500)
+        compose.waitForIdle()
+        assertEquals(0, count(ReplayTags.MILESTONES))
+    }
+
+    /** I446: the top artists go to twenty. */
+    @Test fun topArtistsGoToTwenty() {
+        runBlocking {
+            val songs = (1..22).map { song("s$it", "Name$it") }
+            container.db.songs().upsertAll(songs)
+            songs.forEachIndexed { i, s -> container.db.plays().insert(PlayEventEntity(songId = s.id, timestamp = at(2026, 10, 14, 12, i), playedMs = 100_000L + i * 1_000)) }
+        }
+        show()
+        loaded()
+        until("the artists") { count(ReplayTags.ARTISTS) == 1 }
+        node(ReplayTags.ARTISTS).performScrollToIndex(19)
+        assertTrue(runCatching { node(ReplayTags.ARTISTS).performScrollToIndex(20) }.isFailure)
     }
 
     @Test fun aRecapRequestPicksTheMonthOpensItsStoryAndIsCleared() {

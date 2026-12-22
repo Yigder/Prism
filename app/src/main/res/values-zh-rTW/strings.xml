@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">音質</string>
     <string name="tv_same_loudness">每首歌音量一致</string>
     <string name="tv_same_loudness_info">歌曲以大致相同的音量播放，不會因為一首較輕的歌去找遙控器。</string>
+    <string name="tv_stop_on_back">按返回鍵離開時停止播放音樂</string>
     <string name="tv_lyrics_size">歌詞大小</string>
     <string name="tv_sing_on_tv">在這台電視上唱歌</string>
     <string name="tv_sing_info">「唱歌」在這台電視上去除歌曲中的人聲，無需伺服器。需要下載一次；檢查會用正在播放的歌曲測速。跟不上歌曲的電視會改用快速方式：去除混音中間的聲音。</string>
@@ -4293,6 +4294,7 @@
     <string name="link_refused">%1$s 有回應，但那裡的 Prism 不接受連線。請在該裝置上開啟 Prism，然後再試一次。</string>
     <string name="link_other_network">這支手機和 %1$s 不在同一個網路。兩者是否連上同一個 Wi-Fi？</string>
     <string name="link_no_answer">%1$s 在這個 Wi-Fi 上，但沒有回應。那裡的 Prism 開著嗎？如果開著，可能是你的 Wi-Fi 不讓裝置互相連線（用戶端隔離，訪客網路常見）。</string>
+    <string name="link_mobile_data">這支手機正在使用行動數據。請開啟 Wi-Fi，並連上與 %1$s 相同的網路。</string>
     <string name="link_tap_to_try_again">沒有回應。輕觸即可重試</string>
     <string name="tv_pair_step_where">在手機上的 Prism 播放器中，輕觸控制按鈕下方有投放標誌的那一行（輕觸即可，不是長按），或 ⋯ → 在喇叭或電視上播放。然後輕觸 %1$s 旁邊的「遙控器」</string>
     <string name="tv_pair_step_sign_in">然後在手機上輕觸「在這台電視上登入」。接著它會提議把你的音樂庫和播放清單也帶過去（之後也可以：遙控器 → 帶上我的 Prism）</string>
@@ -5315,6 +5317,7 @@
     <string name="rw_found_line">最初在 Prism 的電台、智慧隨機播放、DJ 或合輯中聽到，之後一聽再聽。</string>
     <string name="rw_milestones_title">你的年度里程碑</string>
     <string name="milestones">里程碑</string>
+    <string name="replay_show_title">在 Replay 中顯示</string>
     <string name="ms_new">新</string>
     <string name="ms_and_more">（還有 %1$d 個）</string>
     <string name="ms_song_plays">你已播放〈%1$s〉%2$d 次</string>
@@ -6083,7 +6086,7 @@
     <string name="playlist_length_days_hours">天與小時</string>
     <string name="playlist_length_hours_minutes">小時與分鐘</string>
     <string name="car_folders">車內資料夾</string>
-    <string name="car_folders_info">選擇 Android Auto 主畫面上列出的資料夾，順序依你勾選的先後。至少保留一個勾選。</string>
+    <string name="car_folders_info">選擇 Android Auto 主畫面上列出的資料夾，順序依你勾選的先後。至少保留一個勾選。車機顯示四個，要新增其他資料夾請先取消勾選一個。</string>
     <string name="car_folders_keywords">android auto 車 資料夾 主畫面 分頁 最近 資料庫 為你推薦</string>
     <string name="ls_tools">歌詞工具</string>
     <string name="ls_tools_value">在播放器中：⋯ → 歌詞</string>

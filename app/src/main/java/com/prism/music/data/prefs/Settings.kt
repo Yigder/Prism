@@ -487,6 +487,8 @@ data class BehaviorPrefs(
     val recapNotify: Boolean = false,
     /** 1.8.5: a notice when a milestone is reached (the Milestones list shows them either way). */
     val milestoneNotify: Boolean = false,
+    /** I446: Replay leaves out its Milestones section (their notices have their own switch). */
+    val replayHidesMilestones: Boolean = false,
     /** 1.8.5: "Finish the lyric", a small game from your top songs' saved lyrics, on Replay. */
     val finishLyric: Boolean = false,
     /** 1.8.5: laying the phone screen-down pauses; picking it up within a few minutes plays on. */
@@ -1003,6 +1005,8 @@ data class TvPrefs(
     val ambientBlack: Boolean = false,
     /** I293 (#807): what the TV's player and lyrics sit on: the cover's color mesh (as it comes) or the blurred cover itself. */
     val backdropStyle: TvBackdropStyle = TvBackdropStyle.MESH,
+    /** I441 (#887): Back on the TV's Home, leaving Prism, stops the music too (off as it comes). */
+    val stopOnBack: Boolean = false,
 ) {
     companion object {
         const val DIM_LIGHTER = -1
@@ -2762,6 +2766,7 @@ class SettingsRepository(
         val tvBackdropDim = intPreferencesKey("tv_backdrop_dim")
         val tvAmbientBlack = booleanPreferencesKey("tv_ambient_black")
         val tvBackdropStyle = stringPreferencesKey("tv_backdrop_style")
+        val tvStopOnBack = booleanPreferencesKey("tv_stop_on_back")
         val pauseOnMute = booleanPreferencesKey("pause_on_mute")
         val pipMode = stringPreferencesKey("pip_mode")
         val panelSwipes = booleanPreferencesKey("panel_swipes")
@@ -2870,6 +2875,7 @@ class SettingsRepository(
         // 1.8.5 ([BehaviorPrefs.recapNotify] and on).
         val recapNotify = booleanPreferencesKey("recap_notify")
         val milestoneNotify = booleanPreferencesKey("milestone_notify")
+        val replayHidesMilestones = booleanPreferencesKey("replay_hide_milestones")
         val finishLyric = booleanPreferencesKey("finish_lyric")
         val faceDownPause = booleanPreferencesKey("face_down_pause")
         val faceDownStayPaused = booleanPreferencesKey("face_down_stay_paused")
@@ -3056,7 +3062,7 @@ class SettingsRepository(
                 "lock_screen_repeat", "lock_screen_up_next",
                 "lock_portrait", "pause_on_mute", "pip_mode", "panel_swipes", "recent_shows", "queue_locked", "scroll_shows_controls", "playlist_genres", "playlist_songs_only", "artist_bio", "artist_you", "artist_essentials", "artist_liked", "screen_fades", "player_gestures_everywhere", "page_slide", "tab_bar_position",
                 // 1.8.0 ([TvPrefs]): how Prism behaves on a TV and in desk mode.
-                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style",
+                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style", "tv_stop_on_back",
                 // 1.7.8 ([SoundPrefs]).
                 "crossfade_curve", "normalize_target", "normalize_albums", "music_speed", "music_pitch",
                 "skip_silence_episodes", "sleep_fade", "pause_fade",
@@ -3099,7 +3105,7 @@ class SettingsRepository(
                 // 1.8.4 (#406, #404, #416, D57, PR #400, D54): how Prism behaves, not how it looks.
                 "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "car_lyrics_lines", "locate_playing",
                 // 1.8.5: Replay's notices and game, pausing face down, and the small cover's tap over the lyrics (#464).
-                "recap_notify", "milestone_notify", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
+                "recap_notify", "milestone_notify", "replay_hide_milestones", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
                 // 1.8.6 ([CanvasPrefs]): where a canvas comes from, its controls, its quality and its data: behaviour, not a look.
                 "canvas_use_videos", "canvas_video_first", "canvas_keep_controls", "canvas_lighter", "canvas_videos_cellular", "canvas_edge_cover",
                 "canvas_covers", "canvas_lyrics",
@@ -3485,6 +3491,7 @@ class SettingsRepository(
                 locatePlaying = p[K.locatePlaying] ?: d.behavior.locatePlaying,
                 recapNotify = p[K.recapNotify] ?: d.behavior.recapNotify,
                 milestoneNotify = p[K.milestoneNotify] ?: d.behavior.milestoneNotify,
+                replayHidesMilestones = p[K.replayHidesMilestones] ?: d.behavior.replayHidesMilestones,
                 finishLyric = p[K.finishLyric] ?: d.behavior.finishLyric,
                 faceDownPause = p[K.faceDownPause] ?: d.behavior.faceDownPause,
                 faceDownStayPaused = p[K.faceDownStayPaused] ?: d.behavior.faceDownStayPaused,
@@ -3653,6 +3660,7 @@ class SettingsRepository(
                 backdropDim = (p[K.tvBackdropDim] ?: d.tv.backdropDim).coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST),
                 ambientBlack = p[K.tvAmbientBlack] ?: d.tv.ambientBlack,
                 backdropStyle = p.enum(K.tvBackdropStyle, d.tv.backdropStyle),
+                stopOnBack = p[K.tvStopOnBack] ?: d.tv.stopOnBack,
             ),
             uiDensity = p.enum(K.uiDensity, d.uiDensity),
             titleSize = p.enum(K.titleSize, d.titleSize),
@@ -4378,6 +4386,7 @@ class SettingsRepository(
     fun setTvBackdropStyle(v: TvBackdropStyle) = edit { it[K.tvBackdropStyle] = v.name }
     fun setTvBackdropDim(v: Int) = edit { it[K.tvBackdropDim] = v.coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST) }
     fun setTvAmbientBlack(v: Boolean) = edit { it[K.tvAmbientBlack] = v }
+    fun setTvStopOnBack(v: Boolean) = edit { it[K.tvStopOnBack] = v }
     fun setTvWelcomed() = edit { it[K.tvWelcomed] = true }
     /** The TV Home's rows ([TvPrefs.homeLayout]); an empty list is Home as it comes (Back to default). */
     fun setTvHomeLayout(v: List<HomeSectionConfig>) = edit {
@@ -4458,6 +4467,7 @@ class SettingsRepository(
     fun setKeepShuffle(v: Boolean) = edit { it[K.keepShuffle] = v }
     fun setRecapNotify(v: Boolean) = edit { it[K.recapNotify] = v }
     fun setMilestoneNotify(v: Boolean) = edit { it[K.milestoneNotify] = v }
+    fun setReplayHidesMilestones(v: Boolean) = edit { it[K.replayHidesMilestones] = v }
     fun setFinishLyric(v: Boolean) = edit { it[K.finishLyric] = v }
     fun setFaceDownPause(v: Boolean) = edit { it[K.faceDownPause] = v }
     fun setFaceDownStayPaused(v: Boolean) = edit { it[K.faceDownStayPaused] = v }

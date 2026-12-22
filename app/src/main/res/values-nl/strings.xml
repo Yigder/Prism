@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Geluidskwaliteit</string>
     <string name="tv_same_loudness">Zelfde volume voor elk nummer</string>
     <string name="tv_same_loudness_info">Nummers spelen op ongeveer hetzelfde volume, zodat je voor een zacht nummer niet naar de afstandsbediening hoeft te grijpen.</string>
+    <string name="tv_stop_on_back">Muziek stoppen als je afsluit met Terug</string>
     <string name="tv_lyrics_size">Grootte van songteksten</string>
     <string name="tv_sing_on_tv">Zingen op deze tv</string>
     <string name="tv_sing_info">Zingen haalt de stem uit een song op deze tv, zonder server. Het heeft een eenmalige download nodig; de controle meet de snelheid met de song die speelt. Een tv die het niet bijhoudt, krijgt in plaats daarvan de snelle manier: wat in het midden van de mix zit, wordt weggehaald.</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s antwoordde, maar Prism neemt daar geen verbindingen aan. Open Prism erop en probeer het dan opnieuw.</string>
     <string name="link_other_network">Deze telefoon zit niet op hetzelfde netwerk als %1$s. Zitten ze allebei op dezelfde wifi?</string>
     <string name="link_no_answer">%1$s zit op deze wifi maar antwoordde niet. Is Prism daar geopend? Zo ja, dan laat je wifi apparaten misschien niet met elkaar praten (clientisolatie, vaak bij gastnetwerken).</string>
+    <string name="link_mobile_data">Deze telefoon gebruikt mobiele data. Zet wifi aan en maak verbinding met hetzelfde netwerk als %1$s.</string>
     <string name="link_tap_to_try_again">Geen antwoord. Tik om het opnieuw te proberen</string>
     <string name="tv_pair_step_where">Tik op je telefoon in de speler van Prism op de regel met het cast-teken onder de bediening (een tik, niet lang drukken), of ⋯ → Afspelen op een speaker of tv. Tik daarna op Afstandsbediening naast %1$s</string>
     <string name="tv_pair_step_sign_in">Tik daarna op je telefoon op ‘Inloggen op deze tv’. Daarna biedt hij aan ook je bibliotheek en playlists mee te brengen (later: Afstandsbediening → Mijn Prism meebrengen)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">Voor het eerst gehoord op Prism-radio, Slimme shuffle, DJ of een mix, en daarna steeds opnieuw gedraaid.</string>
     <string name="rw_milestones_title">DE MIJLPALEN VAN JE JAAR</string>
     <string name="milestones">Mijlpalen</string>
+    <string name="replay_show_title">Tonen in Replay</string>
     <string name="ms_new">Nieuwe mijlpaal</string>
     <string name="ms_and_more">(+%1$d meer)</string>
     <string name="ms_song_plays">Je hebt %1$s %2$d keer afgespeeld</string>
@@ -6174,7 +6177,7 @@
     <string name="playlist_length_days_hours">Dagen en uren</string>
     <string name="playlist_length_hours_minutes">Uren en minuten</string>
     <string name="car_folders">Mappen in de auto</string>
-    <string name="car_folders_info">Kies welke mappen Android Auto op het startscherm toont, in de volgorde waarin je ze aanvinkt. Minstens één blijft aangevinkt.</string>
+    <string name="car_folders_info">Kies welke mappen Android Auto op het startscherm toont, in de volgorde waarin je ze aanvinkt. Minstens één blijft aangevinkt. Auto\'s tonen er vier, dus vink er een uit om een andere toe te voegen.</string>
     <string name="car_folders_keywords">android auto auto mappen startscherm tabs recent bibliotheek voor jou</string>
     <string name="ls_tools">Songtekst-hulpmiddelen</string>
     <string name="ls_tools_value">In de speler: ⋯ → Songtekst</string>

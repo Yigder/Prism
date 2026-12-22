@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Pemutar Mini Prism</string>
     <string name="d_close_mini_player">Tutup pemutar mini</string>
     <string name="d_close_player">Tutup pemutar</string>
+    <string name="d_hide_side_panel">Sembunyikan panel samping</string>
+    <string name="d_show_side_panel">Tampilkan panel samping</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s sudah rilis</string>
@@ -385,7 +387,7 @@
     <string name="d_tour_step_player">Klik bilah pemutar untuk membuka lirik penuh dan antreanmu.</string>
     <string name="d_tour_step_library">Buka Koleksi untuk lagu yang kamu sukai, playlist, podcast, dan Blend.</string>
     <string name="d_tour_step_settings">Buka Setelan untuk memilih Look, mengatur suara, atau membaca Panduan.</string>
-    <string name="d_guide_playing_body">Tekan Spasi untuk memutar atau jeda, Ctrl+Kiri/Kanan untuk lompat, Ctrl+Atas/Bawah untuk volume, dan Ctrl+M untuk pemutar mini.</string>
+    <string name="d_guide_playing_body">Tekan Spasi untuk memutar atau jeda, Ctrl+Kiri/Kanan untuk lompat, Ctrl+Atas/Bawah untuk volume, dan Ctrl+M untuk pemutar mini. Shift+Kiri/Kanan melompat 10 detik, dan M membisukan.</string>
     <string name="d_guide_lyrics_body">Tekan Ctrl+L untuk lirik layar penuh dan antreanmu, atau Ctrl+Shift+A untuk layar meja Ambient yang tenang (Esc menutupnya).</string>
     <string name="d_guide_library_body">Lagu yang kamu sukai dan playlist-mu tetap sinkron dengan YouTube Music. Pakai Blend di Koleksi untuk memadukan selera dengan teman lewat kode QR atau kode yang ditempel.</string>
     <string name="d_guide_looks_body">Sesuaikan warna, kaca, latar, dan font di Setelan → Look, atau tempel kode Look dari ponselmu.</string>

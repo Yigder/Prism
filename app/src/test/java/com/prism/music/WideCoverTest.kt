@@ -21,6 +21,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
@@ -227,6 +228,18 @@ class WideCoverTest {
         assertEquals("swipe down closes the player", 1, closed)
     }
 
+    /** The Lyrics gesture is the Lyrics button: on a tablet it closes the lyrics' pane (#891) and brings it back. */
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun theLyricsGestureClosesAndBringsBackTheSidePane() {
+        gesture("cover_double_tap", PlayerGesture.LYRICS)
+        show(WindowLayout(1280, 800, true))
+        assertTrue(bounds("sidePane") != null)
+        onCover { doubleClick() }
+        assertTrue("closed", bounds("sidePane") == null)
+        onCover { doubleClick() }
+        assertTrue("and back", bounds("sidePane") != null)
+    }
+
     // ---------------- The cover's size, and nothing on top of anything (S3b)
 
     private val pictures = File("build/design-previews").apply { mkdirs() }
@@ -250,6 +263,10 @@ class WideCoverTest {
     /** Everything on the cover's side, inside the window and clear of each other; the cover at least [atLeast] dp. */
     private fun measure(width: Int, height: Int, atLeast: Float, name: String?, window: WindowLayout = WindowLayout(width, height, true)) {
         show(window)
+        check(width, height, atLeast, name)
+    }
+
+    private fun check(width: Int, height: Int, atLeast: Float, name: String?) {
         val art = bounds("wideCover")!!
         val parts = listOfNotNull(
             "cover" to art,
@@ -279,6 +296,16 @@ class WideCoverTest {
         bounds("playerArtist")?.let { assertTrue("the artist keeps its height: ${it.h}", it.h >= 16f) }
         assertTrue("the cover is square: $art", kotlin.math.abs(art.w - art.h) < 1f)
         assertTrue("the cover is at least $atLeast dp: ${art.w}", art.w >= atLeast - 0.5f)
+    }
+
+    /** With the side pane closed (#891) the player sits in the middle: its cover, title and controls the same way. */
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    @Test fun size1280PaneClosed() {
+        measure(1280, 800, 100f, null)
+        compose.onNodeWithTag("paneTab/LYRICS", useUnmergedTree = true).performClick()
+        settle()
+        assertTrue(bounds("sidePane") == null)
+        check(1280, 800, MIN_CLOSED, "s3-1280x800-pane-closed")
     }
 
     private fun largest() {
@@ -340,6 +367,7 @@ class WideCoverTest {
         const val MIN_915 = 100f
         const val MIN_1000 = 100f
         const val MIN_1280 = 100f
+        const val MIN_CLOSED = 100f
         const val MIN_HALF = 100f
         const val MIN_HALF_LARGE = 100f
         const val MIN_LARGE_640 = 100f

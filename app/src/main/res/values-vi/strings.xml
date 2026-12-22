@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Chất lượng âm thanh</string>
     <string name="tv_same_loudness">Âm lượng như nhau cho mọi bài</string>
     <string name="tv_same_loudness_info">Các bài phát ở âm lượng gần như nhau, nên bài nhỏ tiếng không khiến bạn phải với lấy điều khiển.</string>
+    <string name="tv_stop_on_back">Dừng nhạc khi thoát bằng nút Quay lại</string>
     <string name="tv_lyrics_size">Cỡ lời bài hát</string>
     <string name="tv_sing_on_tv">Hát trên TV này</string>
     <string name="tv_sing_info">Hát tách giọng ca khỏi bài ngay trên TV này, không cần máy chủ. Cần tải một lần; bước kiểm tra đo tốc độ với bài đang phát. TV quá chậm để theo kịp bài sẽ dùng cách nhanh thay thế: bỏ phần nằm giữa bản phối.</string>
@@ -4293,6 +4294,7 @@
     <string name="link_refused">%1$s đã trả lời, nhưng Prism ở đó không nhận kết nối. Hãy mở Prism trên thiết bị đó rồi thử lại.</string>
     <string name="link_other_network">Điện thoại này không ở cùng mạng với %1$s. Cả hai có đang dùng cùng Wi-Fi không?</string>
     <string name="link_no_answer">%1$s ở trên Wi-Fi này nhưng không trả lời. Prism có đang mở ở đó không? Nếu có, Wi-Fi của bạn có thể ngăn các thiết bị kết nối với nhau (cách ly máy khách, thường gặp ở mạng khách).</string>
+    <string name="link_mobile_data">Điện thoại này đang dùng dữ liệu di động. Hãy bật Wi-Fi và kết nối cùng mạng với %1$s.</string>
     <string name="link_tap_to_try_again">Không trả lời. Nhấn để thử lại</string>
     <string name="tv_pair_step_where">Trên điện thoại, trong trình phát của Prism, nhấn vào dòng có dấu truyền bên dưới các nút điều khiển (nhấn thường, không nhấn giữ), hoặc ⋯ → Phát trên loa hoặc TV. Sau đó nhấn Điều khiển bên cạnh %1$s</string>
     <string name="tv_pair_step_sign_in">Sau đó nhấn “Đăng nhập trên TV này” trên điện thoại. Tiếp theo nó sẽ đề nghị mang cả thư viện và danh sách phát của bạn (sau này: Điều khiển → Mang Prism của tôi)</string>
@@ -5315,6 +5317,7 @@
     <string name="rw_found_line">Nghe lần đầu trên radio của Prism, Trộn bài thông minh, DJ hay một bản mix, rồi được phát đi phát lại.</string>
     <string name="rw_milestones_title">CỘT MỐC NĂM CỦA BẠN</string>
     <string name="milestones">Cột mốc</string>
+    <string name="replay_show_title">Hiện trên Replay</string>
     <string name="ms_new">Mới</string>
     <string name="ms_and_more">(+%1$d nữa)</string>
     <string name="ms_song_plays">Bạn đã phát %1$s %2$d lần</string>
@@ -6083,7 +6086,7 @@
     <string name="playlist_length_days_hours">Ngày và giờ</string>
     <string name="playlist_length_hours_minutes">Giờ và phút</string>
     <string name="car_folders">Thư mục trên xe</string>
-    <string name="car_folders_info">Chọn thư mục mà Android Auto liệt kê trên màn hình chính, theo thứ tự bạn đánh dấu. Luôn còn ít nhất một thư mục được đánh dấu.</string>
+    <string name="car_folders_info">Chọn thư mục mà Android Auto liệt kê trên màn hình chính, theo thứ tự bạn đánh dấu. Luôn còn ít nhất một thư mục được đánh dấu. Xe hiển thị bốn mục, nên hãy bỏ đánh dấu một mục để thêm mục khác.</string>
     <string name="car_folders_keywords">android auto xe thư mục màn hình chính tab gần đây thư viện dành cho bạn</string>
     <string name="ls_tools">Công cụ lời bài hát</string>
     <string name="ls_tools_value">Trong trình phát: ⋯ → Lời bài hát</string>

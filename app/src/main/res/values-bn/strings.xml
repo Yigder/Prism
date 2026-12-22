@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">শব্দের মান</string>
     <string name="tv_same_loudness">প্রতিটি গানে একই ভলিউম</string>
     <string name="tv_same_loudness_info">গানগুলো প্রায় একই ভলিউমে বাজে, তাই কম আওয়াজের গানের জন্য রিমোট খুঁজতে হয় না।</string>
+    <string name="tv_stop_on_back">Back চেপে বেরিয়ে গেলে গান বন্ধ করুন</string>
     <string name="tv_lyrics_size">লিরিক্সের আকার</string>
     <string name="tv_sing_on_tv">এই টিভিতে গান গাওয়া</string>
     <string name="tv_sing_info">Sing এই টিভিতেই গান থেকে কণ্ঠ সরিয়ে দেয়, কোনো সার্ভার ছাড়া। এর জন্য একবারের ডাউনলোড লাগে; চলমান গান দিয়ে পরীক্ষা এর গতি মাপে। গানের সাথে তাল রাখতে না পারা ধীর টিভি এর বদলে দ্রুত পদ্ধতি পায়: মিক্সের মাঝখানে যা আছে তা সরানো হয়।</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s সাড়া দিয়েছে, কিন্তু সেখানে Prism সংযোগ নিচ্ছে না। সেখানে Prism খুলুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="link_other_network">এই ফোনটি %1$s-এর মতো একই নেটওয়ার্কে নেই। দুটিই কি একই Wi-Fi-তে আছে?</string>
     <string name="link_no_answer">%1$s এই Wi-Fi-তে আছে কিন্তু সাড়া দেয়নি। সেখানে কি Prism খোলা আছে? থাকলে, আপনার Wi-Fi হয়তো ডিভাইসগুলোকে একে অপরের কাছে পৌঁছাতে দিচ্ছে না (ক্লায়েন্ট আইসোলেশন, গেস্ট নেটওয়ার্কে সাধারণ)।</string>
+    <string name="link_mobile_data">এই ফোনটি মোবাইল ডেটায় আছে। Wi-Fi চালু করুন এবং %1$s যে নেটওয়ার্কে আছে সেটিতে যুক্ত হোন।</string>
     <string name="link_tap_to_try_again">সাড়া দেয়নি। আবার চেষ্টা করতে ট্যাপ করুন</string>
     <string name="tv_pair_step_where">আপনার ফোনে, Prism-এর প্লেয়ারে, কন্ট্রোলের নিচে কাস্ট চিহ্ন থাকা লাইনটিতে ট্যাপ করুন (শুধু ট্যাপ, লং প্রেস নয়), অথবা ⋯ → স্পিকার বা টিভিতে চালান। তারপর %1$s-এর পাশে রিমোট ট্যাপ করুন</string>
     <string name="tv_pair_step_sign_in">তারপর ফোনে “এই টিভিতে সাইন ইন করুন” ট্যাপ করুন। এরপর এটি আপনার লাইব্রেরি ও প্লেলিস্টও নিয়ে যাওয়ার প্রস্তাব দেবে (পরে: রিমোট → আমার Prism নিয়ে যান)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">প্রথম শুনেছেন Prism-এর রেডিও, স্মার্ট শাফেল, DJ বা কোনো মিক্সে, তারপর বারবার চালিয়েছেন।</string>
     <string name="rw_milestones_title">আপনার বছরের মাইলফলক</string>
     <string name="milestones">মাইলফলক</string>
+    <string name="replay_show_title">Replay-তে দেখান</string>
     <string name="ms_new">নতুন মাইলফলক</string>
     <string name="ms_and_more">(+আরও %1$d)</string>
     <string name="ms_song_plays">আপনি %1$s %2$d বার চালিয়েছেন</string>
@@ -6174,7 +6177,7 @@
     <string name="playlist_length_days_hours">দিন ও ঘণ্টা</string>
     <string name="playlist_length_hours_minutes">ঘণ্টা ও মিনিট</string>
     <string name="car_folders">গাড়িতে ফোল্ডার</string>
-    <string name="car_folders_info">Android Auto তার হোম স্ক্রিনে কোন ফোল্ডারগুলো দেখাবে তা বেছে নিন, আপনি যে ক্রমে টিক দেবেন সেই ক্রমে। অন্তত একটি টিক দেওয়া থাকবে।</string>
+    <string name="car_folders_info">Android Auto তার হোম স্ক্রিনে কোন ফোল্ডারগুলো দেখাবে তা বেছে নিন, আপনি যে ক্রমে টিক দেবেন সেই ক্রমে। অন্তত একটি টিক দেওয়া থাকবে। গাড়িতে চারটি দেখায়, তাই আরেকটি যোগ করতে একটির টিক তুলে দিন।</string>
     <string name="car_folders_keywords">android auto গাড়ি ফোল্ডার হোম স্ক্রিন ট্যাব সাম্প্রতিক লাইব্রেরি আপনার জন্য</string>
     <string name="ls_tools">লিরিক্স টুল</string>
     <string name="ls_tools_value">প্লেয়ারে: ⋯ → লিরিক্স</string>

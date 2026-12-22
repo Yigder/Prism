@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Kualiti bunyi</string>
     <string name="tv_same_loudness">Kekuatan sama untuk setiap lagu</string>
     <string name="tv_same_loudness_info">Lagu dimainkan pada kekuatan yang lebih kurang sama, jadi lagu yang perlahan tidak buat anda mencapai alat kawalan.</string>
+    <string name="tv_stop_on_back">Hentikan muzik apabila keluar dengan butang Kembali</string>
     <string name="tv_lyrics_size">Saiz lirik</string>
     <string name="tv_sing_on_tv">Menyanyi pada TV ini</string>
     <string name="tv_sing_info">Menyanyi membuang vokal daripada lagu terus pada TV ini, tanpa pelayan. Ia memerlukan muat turun sekali; semakan mengukur kelajuannya dengan lagu yang sedang dimainkan. TV yang terlalu perlahan untuk mengikut lagu mendapat cara pantas sebagai gantinya: apa yang berada di tengah campuran dibuang.</string>
@@ -4293,6 +4294,7 @@
     <string name="link_refused">%1$s menjawab, tetapi Prism di sana tidak menerima sambungan. Buka Prism padanya, kemudian cuba lagi.</string>
     <string name="link_other_network">Telefon ini tidak berada pada rangkaian yang sama dengan %1$s. Adakah kedua-duanya pada Wi-Fi yang sama?</string>
     <string name="link_no_answer">%1$s ada pada Wi-Fi ini tetapi tidak menjawab. Adakah Prism dibuka di sana? Jika ya, Wi-Fi anda mungkin menghalang peranti daripada berhubung antara satu sama lain (pengasingan klien, biasa pada rangkaian tetamu).</string>
+    <string name="link_mobile_data">Telefon ini menggunakan data mudah alih. Hidupkan Wi-Fi dan sertai rangkaian yang sama dengan %1$s.</string>
     <string name="link_tap_to_try_again">Tiada jawapan. Ketik untuk cuba lagi</string>
     <string name="tv_pair_step_where">Pada telefon anda, dalam pemain Prism, ketik baris dengan tanda cast di bawah kawalan (ketik sahaja, bukan tekan lama), atau ⋯ → Main pada pembesar suara atau TV. Kemudian ketik Alat kawalan jauh di sebelah %1$s</string>
     <string name="tv_pair_step_sign_in">Kemudian ketik “Log masuk pada TV ini” pada telefon. Selepas itu ia menawarkan untuk membawa pustaka dan senarai main anda juga (kemudian: Alat kawalan jauh → Bawa Prism saya)</string>
@@ -5315,6 +5317,7 @@
     <string name="rw_found_line">Mula didengar di radio Prism, Rombak Pintar, DJ atau satu campuran, kemudian dimainkan lagi dan lagi.</string>
     <string name="rw_milestones_title">PENCAPAIAN TAHUN ANDA</string>
     <string name="milestones">Pencapaian</string>
+    <string name="replay_show_title">Tunjukkan pada Replay</string>
     <string name="ms_new">Pencapaian baharu</string>
     <string name="ms_and_more">(+%1$d lagi)</string>
     <string name="ms_song_plays">Anda telah memainkan %1$s sebanyak %2$d kali</string>
@@ -6083,7 +6086,7 @@
     <string name="playlist_length_days_hours">Hari dan jam</string>
     <string name="playlist_length_hours_minutes">Jam dan minit</string>
     <string name="car_folders">Folder dalam kereta</string>
-    <string name="car_folders_info">Pilih folder yang disenaraikan Android Auto pada skrin utamanya, mengikut urutan anda menandakannya. Sekurang-kurangnya satu kekal ditanda.</string>
+    <string name="car_folders_info">Pilih folder yang disenaraikan Android Auto pada skrin utamanya, mengikut urutan anda menandakannya. Sekurang-kurangnya satu kekal ditanda. Kereta memaparkan empat, jadi nyahtanda satu untuk menambah yang lain.</string>
     <string name="car_folders_keywords">android auto kereta folder skrin utama tab terkini pustaka untuk anda</string>
     <string name="ls_tools">Alat lirik</string>
     <string name="ls_tools_value">Dalam pemain: ⋯ → Lirik</string>

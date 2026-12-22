@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Qualidade do som</string>
     <string name="tv_same_loudness">Mesmo volume para cada música</string>
     <string name="tv_same_loudness_info">As músicas tocam em um volume parecido, então uma mais baixa não faz você pegar o controle.</string>
+    <string name="tv_stop_on_back">Parar a música ao sair com Voltar</string>
     <string name="tv_lyrics_size">Tamanho da letra</string>
     <string name="tv_sing_on_tv">Cantar nesta TV</string>
     <string name="tv_sing_info">Cantar tira a voz de uma música nesta TV, sem servidor. Precisa de um download único; a verificação mede a velocidade com a música que está tocando. Uma TV lenta demais para acompanhar usa o jeito rápido no lugar: o que está no meio da mixagem é tirado.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s respondeu, mas o Prism de lá não está aceitando conexões. Abra o Prism nele e tente de novo.</string>
     <string name="link_other_network">Este celular não está na mesma rede que %1$s. Os dois estão no mesmo Wi-Fi?</string>
     <string name="link_no_answer">%1$s está neste Wi-Fi, mas não respondeu. O Prism está aberto lá? Se estiver, talvez seu Wi-Fi impeça os dispositivos de se comunicarem (isolamento de clientes, comum em redes de convidados).</string>
+    <string name="link_mobile_data">Este celular está usando dados móveis. Ative o Wi-Fi e conecte-se à mesma rede que %1$s.</string>
     <string name="link_tap_to_try_again">Não respondeu. Toque para tentar de novo</string>
     <string name="tv_pair_step_where">No celular, no player do Prism, toque na linha com o símbolo de transmitir abaixo dos controles (um toque, não segure), ou ⋯ → Tocar num alto-falante ou TV. Depois toque em Controle remoto ao lado de %1$s</string>
     <string name="tv_pair_step_sign_in">Depois toque em “Entrar nesta TV” no celular. Em seguida ele oferece levar também sua biblioteca e playlists (mais tarde: Controle remoto → Levar meu Prism)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">Ouvidas pela primeira vez na rádio do Prism, no Aleatório inteligente, no DJ ou em um mix, e depois tocadas de novo e de novo.</string>
     <string name="rw_milestones_title">OS MARCOS DO SEU ANO</string>
     <string name="milestones">Marcos</string>
+    <string name="replay_show_title">Mostrar no Replay</string>
     <string name="ms_new">Novo marco</string>
     <string name="ms_and_more">(+%1$d a mais)</string>
     <string name="ms_song_plays">Você tocou %1$s %2$d vezes</string>
@@ -6265,7 +6268,7 @@
     <string name="playlist_length_days_hours">Dias e horas</string>
     <string name="playlist_length_hours_minutes">Horas e minutos</string>
     <string name="car_folders">Pastas no carro</string>
-    <string name="car_folders_info">Escolha quais pastas o Android Auto lista na tela inicial, na ordem em que você marcar. Pelo menos uma continua marcada.</string>
+    <string name="car_folders_info">Escolha quais pastas o Android Auto lista na tela inicial, na ordem em que você marcar. Pelo menos uma continua marcada. Os carros mostram quatro, então desmarque uma para adicionar outra.</string>
     <string name="car_folders_keywords">android auto carro pastas tela inicial abas recentes biblioteca para você</string>
     <string name="ls_tools">Ferramentas de letra</string>
     <string name="ls_tools_value">No player: ⋯ → Letra</string>

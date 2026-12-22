@@ -118,7 +118,8 @@ internal fun WidePlayerContent(
     canvasSaved: Boolean,
     artRequest: ImageRequest,
     volume: PlayerVolume,
-    pane: PlayerPane,
+    /** Null: the second pane is closed (#891, a tablet only). */
+    pane: PlayerPane?,
     onPane: (PlayerPane) -> Unit,
     dismissGesture: Modifier,
     onMore: () -> Unit,
@@ -131,7 +132,12 @@ internal fun WidePlayerContent(
     /** The video's Full screen button. */
     onFullscreen: (() -> Unit)? = null,
     coverActions: CoverActions? = null,
+    paneClosable: Boolean = false,
+    onPaneRest: () -> Unit = { onPane(PlayerPane.LYRICS) },
+    onPaneClose: () -> Unit = {},
 ) {
+    // #891: the tab (or Lyrics button) of the pane on show closes it.
+    val tapPane = { p: PlayerPane -> if (paneClosable && p == pane) onPaneClose() else onPane(p) }
     val c = LocalContainer.current
     val pc = c.player
     val settings by c.settings.flow.collectAsState()
@@ -145,7 +151,7 @@ internal fun WidePlayerContent(
             if (settings.shows(PlayerPart.PROGRESS)) {
                 PlayheadScrubber(position, pc.shownDuration) {
                     if (!BestPartChip() && settings.showQuality) QualityLabel(Modifier.align(Alignment.Center), selected = pane == PlayerPane.STATS) {
-                        onPane(if (pane == PlayerPane.STATS) PlayerPane.LYRICS else PlayerPane.STATS)
+                        if (pane == PlayerPane.STATS) onPaneRest() else onPane(PlayerPane.STATS)
                     }
                 }
                 Spacer(Modifier.height(2.dp))
@@ -170,8 +176,8 @@ internal fun WidePlayerContent(
             Spacer(Modifier.height(if (short) 2.dp else 4.dp))
             if (settings.shows(PlayerPart.BUTTONS)) PlayerActionRow(
                 lyricsOpen = pane == PlayerPane.LYRICS, queueOpen = pane == PlayerPane.QUEUE, videoMode, videoAvailable,
-                onToggleLyrics = { onPane(PlayerPane.LYRICS) },
-                onToggleQueue = { onPane(if (pane == PlayerPane.QUEUE) PlayerPane.LYRICS else PlayerPane.QUEUE) },
+                onToggleLyrics = { tapPane(PlayerPane.LYRICS) },
+                onToggleQueue = { if (pane == PlayerPane.QUEUE) onPaneRest() else onPane(PlayerPane.QUEUE) },
                 onVideoMode = { pc.setVideoMode(it) },
                 episode = song.isEpisode,
                 onButton = onButton,
@@ -201,11 +207,15 @@ internal fun WidePlayerContent(
         return
     }
 
-    Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+    // Closed, the tabs sit on their own line above the cover, so the pane can be brought back.
+    if (pane == null) PaneTabs(null, tapPane, Modifier.align(Alignment.End).padding(top = 8.dp, end = 24.dp))
+    Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         // ---------------- The cover and the controls
         // A small phone on its side: a little more for this side, so the title has room beside the cover.
         val narrow = window.shortLandscape && window.widthDp < 720
-        BoxWithConstraints(Modifier.weight(if (narrow) 0.54f else if (window.shortLandscape) 0.5f else 0.46f).fillMaxHeight().padding(horizontal = if (narrow) 16.dp else 24.dp)) {
+        val side = if (pane == null) Modifier.widthIn(max = 640.dp).fillMaxWidth() else Modifier.weight(if (narrow) 0.54f else if (window.shortLandscape) 0.5f else 0.46f)
+        BoxWithConstraints(side.fillMaxHeight().padding(horizontal = if (narrow) 16.dp else 24.dp)) {
             val short = maxHeight < 520.dp
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().height(if (short) 14.dp else 16.dp).then(dismissGesture)) {
@@ -248,10 +258,10 @@ internal fun WidePlayerContent(
         }
 
         // ---------------- Lyrics / Up next / Stats
-        Column(Modifier.weight(if (window.shortLandscape) 0.5f else 0.54f).fillMaxHeight().padding(start = 8.dp, end = 24.dp, top = 8.dp)) {
-            PaneTabs(pane, onPane, Modifier.padding(bottom = 6.dp))
+        if (pane != null) Column(Modifier.weight(if (window.shortLandscape) 0.5f else 0.54f).fillMaxHeight().padding(start = 8.dp, end = 24.dp, top = 8.dp).testTag("sidePane")) {
+            PaneTabs(pane, tapPane, Modifier.padding(bottom = 6.dp))
             Crossfade(pane, Modifier.weight(1f).fillMaxWidth(), animationSpec = tween(220), label = "pane") { p ->
-                when (p) {
+                Box(Modifier.fillMaxSize().testTag("sidePane/$p")) { when (p) {
                     PlayerPane.LYRICS -> Column(Modifier.fillMaxSize()) {
                         LyricsPanel(lyricsState, isPlaying && !covered, controlsOpen = true, onRevealControls = {}, onHideControls = {}, modifier = Modifier.weight(1f).fillMaxWidth(), lyricsGround = false, onChangeSource = onLyricsSource)
                         KaraokePanel(song, Modifier.padding(bottom = 6.dp))
@@ -260,9 +270,10 @@ internal fun WidePlayerContent(
                     }
                     PlayerPane.QUEUE -> InlineQueue(onRevealPlayer = {}, onHidePlayer = {}, modifier = Modifier.fillMaxSize(), onCollapse = onCollapse)
                     PlayerPane.STATS -> NerdStatsPanel(Modifier.fillMaxSize())
-                }
+                } }
             }
         }
+    }
     }
 }
 
@@ -367,13 +378,13 @@ internal fun WideCover(
 
 /** Lyrics · Up next · Stats over the second pane, in the player's white-on-dark. */
 @Composable
-internal fun PaneTabs(pane: PlayerPane, onPane: (PlayerPane) -> Unit, modifier: Modifier, panes: List<PlayerPane> = PlayerPane.entries) {
+internal fun PaneTabs(pane: PlayerPane?, onPane: (PlayerPane) -> Unit, modifier: Modifier, panes: List<PlayerPane> = PlayerPane.entries) {
     val haptics = rememberHaptics()
     Row(modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(50)).padding(3.dp)) {
         panes.forEach { p ->
             val on = p == pane
             Box(
-                Modifier.clip(RoundedCornerShape(50))
+                Modifier.testTag("paneTab/$p").clip(RoundedCornerShape(50))
                     .background(if (on) Color.White.copy(alpha = 0.18f) else Color.Transparent)
                     .then(if (on) Modifier.border(1.2.dp, com.prism.music.ui.theme.PrismTokens.spectrum, RoundedCornerShape(50)) else Modifier)
                     .clickable(onClickLabel = p.label) { haptics.tick(); onPane(p) }

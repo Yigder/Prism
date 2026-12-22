@@ -4243,6 +4243,7 @@
     <string name="tv_sound_quality">Якість звуку</string>
     <string name="tv_same_loudness">Однакова гучність для кожного треку</string>
     <string name="tv_same_loudness_info">Треки звучать приблизно однаково гучно, тож через тихий не доведеться тягтися до пульта.</string>
+    <string name="tv_stop_on_back">Зупиняти музику під час виходу кнопкою «Назад»</string>
     <string name="tv_lyrics_size">Розмір тексту пісень</string>
     <string name="tv_sing_on_tv">Співати на цьому телевізорі</string>
     <string name="tv_sing_info">«Співати» прибирає голос із треку просто на цьому телевізорі, без сервера. Потрібне одноразове завантаження; перевірка вимірює швидкість на треку, що грає. Телевізор, який не встигає за треком, натомість отримує швидкий спосіб: прибирається те, що звучить у центрі міксу.</string>
@@ -4452,6 +4453,7 @@
     <string name="link_refused">%1$s відповів, але Prism на ньому не приймає підключень. Відкрийте на ньому Prism і спробуйте ще раз.</string>
     <string name="link_other_network">Цей телефон не в тій самій мережі, що %1$s. Обидва пристрої в одній мережі Wi-Fi?</string>
     <string name="link_no_answer">%1$s у цій мережі Wi-Fi, але не відповів. Prism там відкрито? Якщо так, можливо, ваш Wi-Fi не дає пристроям зв\'язуватися між собою (ізоляція клієнтів, часто в гостьових мережах).</string>
+    <string name="link_mobile_data">Цей телефон використовує мобільний інтернет. Увімкніть Wi-Fi і підключіться до тієї самої мережі, що й %1$s.</string>
     <string name="link_tap_to_try_again">Немає відповіді. Торкніться, щоб повторити</string>
     <string name="tv_pair_step_where">На телефоні, у плеєрі Prism, торкніться рядка зі значком трансляції під кнопками (звичайне торкання, не довге) або ⋯ → Відтворити на колонці чи телевізорі. Потім торкніться «Пульт» поруч із %1$s</string>
     <string name="tv_pair_step_sign_in">Потім торкніться на телефоні «Увійти на цьому телевізорі». Після цього він запропонує перенести й медіатеку та плейлисти (пізніше: Пульт → Перенести мій Prism)</string>
@@ -5549,6 +5551,7 @@
     <string name="rw_found_line">Уперше почуті на радіо Prism, у Розумному перемішуванні, режимі DJ чи міксі, а потім звучали знову і знову.</string>
     <string name="rw_milestones_title">ДОСЯГНЕННЯ ВАШОГО РОКУ</string>
     <string name="milestones">Досягнення</string>
+    <string name="replay_show_title">Показувати в Replay</string>
     <string name="ms_new">Нове</string>
     <string name="ms_and_more">(ще %1$d)</string>
     <string name="ms_song_plays">%1$s: прослухано %2$d разів</string>
@@ -6356,7 +6359,7 @@
     <string name="playlist_length_days_hours">Дні та години</string>
     <string name="playlist_length_hours_minutes">Години та хвилини</string>
     <string name="car_folders">Папки в автомобілі</string>
-    <string name="car_folders_info">Виберіть, які папки Android Auto показує на головному екрані, у порядку, в якому ви їх позначите. Принаймні одна залишається позначеною.</string>
+    <string name="car_folders_info">Виберіть, які папки Android Auto показує на головному екрані, у порядку, в якому ви їх позначите. Принаймні одна залишається позначеною. У машині вміщуються чотири, тож зніміть одну позначку, щоб додати іншу.</string>
     <string name="car_folders_keywords">android auto автомобіль папки головний екран вкладки нещодавні бібліотека для вас</string>
     <string name="ls_tools">Інструменти тексту</string>
     <string name="ls_tools_value">У плеєрі: ⋯ → Текст</string>

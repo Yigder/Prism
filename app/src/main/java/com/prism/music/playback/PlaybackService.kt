@@ -985,15 +985,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Settings → Playback → "Stop when swiped away" (#45): closing Prism from Recents ends the music too (some
         // phones, Samsung's among them, otherwise keep it playing with no app on screen).
         if (c.settings.current.stopOnSwipeAway) {
-            // I330 (Reddit, Xiaomi HyperOS): the music stopped but its notification stayed while anything was still
-            // connected (here Prism's own screen), and its Play started the music again. As with a paused swipe below:
-            // marked closed, then stopped, since Media3 keeps a merely paused (ready) player's notification either way.
-            setNotificationClosed(true)
-            flushPlayTime()
-            saveEpisodePosition()
-            pauseAllPlayersAndStopSelf()
-            player.stop()
-            c.together.endHosting()
+            stopForGood()
             return
         }
         // Paused (#274): the notification goes too. stopSelf alone left it, and the service, while anything else was
@@ -1011,6 +1003,28 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // A Listen together session hosted here is over with it: nobody could see it, and its ports stayed open.
             c.together.endHosting()
         }
+    }
+
+    /** I441 (#887): Back left Prism TV with "Stop the music when you leave with Back" on. */
+    internal fun stopForLeaving() {
+        if (standby) return
+        saveQueue(now = true)
+        stopForGood()
+    }
+
+    /** The music ends with Prism's screen: where the listener was is kept (the queue is saved by the caller). */
+    private fun stopForGood() {
+        // I330 (Reddit, Xiaomi HyperOS): the music stopped but its notification stayed while anything was still
+        // connected (here Prism's own screen), and its Play started the music again. As with a paused swipe
+        // ([onTaskRemoved]): marked closed, then stopped, since Media3 keeps a merely paused (ready) player's notification
+        // either way.
+        setNotificationClosed(true)
+        flushPlayTime()
+        saveEpisodePosition()
+        pauseAllPlayersAndStopSelf()
+        player.pause() // stop() alone would leave it set to play again when next prepared
+        player.stop()
+        c.together.endHosting()
     }
 
     override fun onDestroy() {
@@ -3993,6 +4007,15 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                         c.dj.setOn(true)
                     }
                     return@future MediaSession.MediaItemsWithStartPosition(list.map { it.toMediaItem() }, 0, C.TIME_UNSET)
+                }
+            }
+            // An episode from Podcasts: on its own, from where it was left.
+            if (single != null && single.toSong() == null) {
+                tree.episodePick(single.mediaId)?.let { (episode, at) ->
+                    c.queue.source.value = QueueSource(QueueKind.OTHER, episode.artistText)
+                    forgetOldQueue()
+                    c.queue.autoplayContinuation = null
+                    return@future MediaSession.MediaItemsWithStartPosition(listOf(episode.toMediaItem()), 0, at)
                 }
             }
             // One song tapped in a list: play the list from that song.

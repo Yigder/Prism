@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism মিনি প্লেয়ার</string>
     <string name="d_close_mini_player">মিনি প্লেয়ার বন্ধ করুন</string>
     <string name="d_close_player">প্লেয়ার বন্ধ করুন</string>
+    <string name="d_hide_side_panel">পাশের প্যানেল লুকান</string>
+    <string name="d_show_side_panel">পাশের প্যানেল দেখান</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s এসে গেছে</string>
@@ -386,7 +388,7 @@
     <string name="d_tour_step_player">পুরো লিরিক্স ও আপনার সারি খুলতে প্লেয়ার বারে ক্লিক করুন।</string>
     <string name="d_tour_step_library">পছন্দের গান, প্লেলিস্ট, পডকাস্ট ও Blend দেখতে লাইব্রেরি খুলুন।</string>
     <string name="d_tour_step_settings">একটি লুক বেছে নিতে, সাউন্ড ঠিক করতে বা গাইড পড়তে সেটিংস খুলুন।</string>
-    <string name="d_guide_playing_body">প্লে বা পজ করতে Space, এড়িয়ে যেতে Ctrl+বাম/ডান, ভলিউমের জন্য Ctrl+উপর/নিচ এবং মিনি প্লেয়ারের জন্য Ctrl+M চাপুন।</string>
+    <string name="d_guide_playing_body">প্লে বা পজ করতে Space, এড়িয়ে যেতে Ctrl+বাম/ডান, ভলিউমের জন্য Ctrl+উপর/নিচ এবং মিনি প্লেয়ারের জন্য Ctrl+M চাপুন। Shift+বাম/ডান ১০ সেকেন্ড আগে-পিছে নেয়, আর M শব্দ বন্ধ করে।</string>
     <string name="d_guide_lyrics_body">পুরো উইন্ডোতে লিরিক্স ও আপনার সারির জন্য Ctrl+L চাপুন, অথবা শান্ত অ্যাম্বিয়েন্ট ডেস্ক স্ক্রিনের জন্য Ctrl+Shift+A চাপুন (Esc দিয়ে বন্ধ হয়)।</string>
     <string name="d_guide_library_body">আপনার পছন্দের গান ও প্লেলিস্ট YouTube Music-এর সঙ্গে সিঙ্ক থাকে। QR কোড বা পেস্ট করা কোডের মাধ্যমে বন্ধুর সঙ্গে রুচি মেলাতে লাইব্রেরির Blend ব্যবহার করুন।</string>
     <string name="d_guide_looks_body">সেটিংস → লুক-এ রং, গ্লাস, ব্যাকগ্রাউন্ড ও ফন্ট নিজের মতো করুন, অথবা ফোন থেকে একটি লুক কোড পেস্ট করুন।</string>

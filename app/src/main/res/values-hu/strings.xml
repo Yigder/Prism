@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">Hangminőség</string>
     <string name="tv_same_loudness">Ugyanolyan hangerő minden dalnál</string>
     <string name="tv_same_loudness_info">A dalok nagyjából egyforma hangerővel szólnak, így egy halkabb miatt nem kell a távirányítóért nyúlni.</string>
+    <string name="tv_stop_on_back">Zene leállítása, ha a Vissza gombbal lépsz ki</string>
     <string name="tv_lyrics_size">Dalszöveg mérete</string>
     <string name="tv_sing_on_tv">Éneklés ezen a tévén</string>
     <string name="tv_sing_info">Az Éneklés közvetlenül ezen a tévén veszi ki a dalból az éneket, szerver nélkül. Egyszeri letöltés kell hozzá; az ellenőrzés a szóló dallal méri a sebességét. Egy tévé, amely túl lassú ahhoz, hogy lépést tartson, helyette a gyors módot kapja: kikerül, ami a keverés közepén szól.</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s válaszolt, de az ottani Prism nem fogad kapcsolatokat. Nyisd meg rajta a Prismet, aztán próbáld újra.</string>
     <string name="link_other_network">Ez a telefon nincs ugyanazon a hálózaton, mint %1$s. Mindkettő ugyanazon a Wi-Fin van?</string>
     <string name="link_no_answer">%1$s ezen a Wi-Fin van, de nem válaszolt. Nyitva van ott a Prism? Ha igen, a Wi-Fi talán nem engedi, hogy az eszközök elérjék egymást (kliensizoláció, vendéghálózatokon gyakori).</string>
+    <string name="link_mobile_data">Ez a telefon mobilnetet használ. Kapcsold be a Wi-Fit, és csatlakozz ugyanahhoz a hálózathoz, mint a(z) %1$s.</string>
     <string name="link_tap_to_try_again">Nem válaszolt. Koppints az újrapróbáláshoz</string>
     <string name="tv_pair_step_where">A telefonon, a Prism lejátszójában koppints a vezérlők alatti, átküldés jelű sorra (egy koppintás, nem hosszú nyomás), vagy ⋯ → Lejátszás hangszórón vagy tévén. Aztán koppints a Távirányítóra a(z) %1$s mellett</string>
     <string name="tv_pair_step_sign_in">Aztán koppints a telefonon a „Bejelentkezés ezen a tévén” gombra. Utána felajánlja a könyvtárad és a lejátszási listáid átvitelét is (később: Távirányító → A Prismem átvitele)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">Először a Prism rádiójában, az Okos keverésben, a DJ-ben vagy egy mixben hallottad, aztán újra és újra lejátszottad.</string>
     <string name="rw_milestones_title">AZ ÉVED MÉRFÖLDKÖVEI</string>
     <string name="milestones">Mérföldkövek</string>
+    <string name="replay_show_title">Megjelenítés a Replayben</string>
     <string name="ms_new">Új mérföldkő</string>
     <string name="ms_and_more">(+%1$d további)</string>
     <string name="ms_song_plays">%2$d alkalommal játszottad le: %1$s</string>
@@ -6174,7 +6177,7 @@
     <string name="playlist_length_days_hours">Napok és órák</string>
     <string name="playlist_length_hours_minutes">Órák és percek</string>
     <string name="car_folders">Mappák az autóban</string>
-    <string name="car_folders_info">Válaszd ki, mely mappákat listázza az Android Auto a kezdőképernyőjén, abban a sorrendben, ahogy bejelölöd őket. Legalább egy bejelölve marad.</string>
+    <string name="car_folders_info">Válaszd ki, mely mappákat listázza az Android Auto a kezdőképernyőjén, abban a sorrendben, ahogy bejelölöd őket. Legalább egy bejelölve marad. Az autók négyet mutatnak, ezért újabb hozzáadásához vedd ki az egyik pipát.</string>
     <string name="car_folders_keywords">android auto autó mappák kezdőképernyő fülek legutóbbi könyvtár neked</string>
     <string name="ls_tools">Dalszöveg-eszközök</string>
     <string name="ls_tools_value">A lejátszóban: ⋯ → Dalszöveg</string>

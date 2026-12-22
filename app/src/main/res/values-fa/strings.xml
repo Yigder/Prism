@@ -4137,6 +4137,7 @@
     <string name="tv_sound_quality">کیفیت صدا</string>
     <string name="tv_same_loudness">صدای یکسان برای هر آهنگ</string>
     <string name="tv_same_loudness_info">آهنگ‌ها با بلندی تقریباً یکسانی پخش می‌شوند، تا برای آهنگی آرام دنبال کنترل نروید.</string>
+    <string name="tv_stop_on_back">توقف موسیقی هنگام خروج با دکمه برگشت</string>
     <string name="tv_lyrics_size">اندازهٔ متن ترانه</string>
     <string name="tv_sing_on_tv">خواندن روی این تلویزیون</string>
     <string name="tv_sing_info">«بخوان» صدای خواننده را روی همین تلویزیون از آهنگ جدا می‌کند، بدون سرور. یک بار بارگیری لازم دارد؛ بررسی سرعتش را با آهنگِ در حال پخش اندازه می‌گیرد. تلویزیونی که برای همراهی با آهنگ بیش از حد کند باشد، به‌جای آن روش سریع را می‌گیرد: آنچه در وسط میکس است برداشته می‌شود.</string>
@@ -4346,6 +4347,7 @@
     <string name="link_refused">%1$s پاسخ داد، اما Prism در آنجا اتصال نمی‌پذیرد. Prism را روی آن باز کنید و دوباره امتحان کنید.</string>
     <string name="link_other_network">این تلفن در همان شبکهٔ %1$s نیست. آیا هر دو به همان Wi-Fi وصل هستند؟</string>
     <string name="link_no_answer">%1$s روی این Wi-Fi است اما پاسخ نداد. آیا Prism آنجا باز است؟ اگر هست، شاید Wi-Fi شما نگذارد دستگاه‌ها به هم برسند (جداسازی کلاینت، رایج در شبکه‌های مهمان).</string>
+    <string name="link_mobile_data">این گوشی از دادهٔ تلفن همراه استفاده می‌کند. Wi-Fi را روشن کنید و به همان شبکه‌ای بپیوندید که %1$s در آن است.</string>
     <string name="link_tap_to_try_again">پاسخ نداد. برای امتحان دوباره ضربه بزنید</string>
     <string name="tv_pair_step_where">در تلفن، در پخش‌کنندهٔ Prism، روی خطی که نشان پخش (Cast) زیر دکمه‌ها دارد ضربه بزنید (یک ضربه، نه نگه‌داشتن)، یا ⋯ ← پخش روی بلندگو یا تلویزیون. سپس کنار %1$s روی «کنترل از راه دور» ضربه بزنید</string>
     <string name="tv_pair_step_sign_in">سپس در تلفن روی «ورود در این تلویزیون» ضربه بزنید. بعد پیشنهاد می‌دهد کتابخانه و فهرست‌های پخش شما را هم ببرد (بعدها: کنترل از راه دور ← بردن Prism من)</string>
@@ -5393,6 +5395,7 @@
     <string name="rw_found_line">اول در رادیوی Prism، پخش تصادفی هوشمند، DJ یا یک میکس شنیدید، بعد بارها و بارها پخشش کردید.</string>
     <string name="rw_milestones_title">نقطه‌های عطف سال شما</string>
     <string name="milestones">نقطه‌های عطف</string>
+    <string name="replay_show_title">نمایش در Replay</string>
     <string name="ms_new">نقطهٔ عطف تازه</string>
     <string name="ms_and_more">(+%1$d مورد دیگر)</string>
     <string name="ms_song_plays">%1$s را %2$d بار پخش کرده‌اید</string>
@@ -6174,7 +6177,7 @@
     <string name="playlist_length_days_hours">روز و ساعت</string>
     <string name="playlist_length_hours_minutes">ساعت و دقیقه</string>
     <string name="car_folders">پوشه‌ها در خودرو</string>
-    <string name="car_folders_info">انتخاب کنید Android Auto کدام پوشه‌ها را در صفحه اصلی خود نشان دهد، به ترتیبی که علامت می‌زنید. دست‌کم یکی علامت‌دار می‌ماند.</string>
+    <string name="car_folders_info">انتخاب کنید Android Auto کدام پوشه‌ها را در صفحه اصلی خود نشان دهد، به ترتیبی که علامت می‌زنید. دست‌کم یکی علامت‌دار می‌ماند. خودروها چهار پوشه نشان می‌دهند، پس برای افزودن پوشه‌ای دیگر علامت یکی را بردارید.</string>
     <string name="car_folders_keywords">اندروید اوتو خودرو پوشه‌ها صفحه اصلی زبانه‌ها اخیر کتابخانه برای شما</string>
     <string name="ls_tools">ابزارهای متن آهنگ</string>
     <string name="ls_tools_value">در پخش‌کننده: ⋯ ← متن آهنگ</string>
