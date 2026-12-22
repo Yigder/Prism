@@ -17,6 +17,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 - **Move your podcasts in and out:** import the shows your old podcast app saved as an OPML file, or export the ones you added by RSS. Both are under Add a podcast by RSS.
 - **Chapters:** a podcast episode or a long video that has chapters shows the one playing by the seek bar. Tap it, or Chapters in the ⋯ menu, to see them all and jump to one (#168).
+- **Linux:** A first Linux build of the desktop app to try, from chewygander's work.
 
 ### Fixed
 
