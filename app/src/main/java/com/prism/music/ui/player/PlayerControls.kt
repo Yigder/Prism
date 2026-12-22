@@ -119,7 +119,9 @@ import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.theme.rememberHaptics
 import kotlinx.coroutines.delay
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 val PLAYER_GUTTER = 30.dp
 private val BOTTOM_ACTION_SIZE = 44.dp
@@ -959,6 +961,10 @@ class PlayerVolume(
     /** The step last asked of Android, so a drag only sends the steps it crosses. */
     private var sent = -1
 
+    /** What changes the level and isn't Android's: casting, and Prism's own volume setting. */
+    internal val changes: List<kotlinx.coroutines.flow.Flow<Any?>> get() = listOfNotNull(cast?.state, prefs?.flow)
+    internal val casting: Boolean get() = cast?.casting == true
+
     /** While casting it's the speaker's or TV's own volume (when it has one). */
     private val remote: Int? get() = cast?.takeIf { it.casting }?.volume
 
@@ -1009,11 +1015,51 @@ fun rememberPlayerVolume(): PlayerVolume {
 @Composable
 fun FollowVolume(v: PlayerVolume) {
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val context = LocalContext.current
     LaunchedEffect(lifecycle, v) {
-        // Asked of Android off the main thread: a binder call twice a second showed in a slow phone's stalls (#103).
-        lifecycle.tickWhileShown(500) {
+        // Asked of Android when it says something changed. A speaker or TV gives no notice: twice a second while casting.
+        lifecycle.tickOnSoundNotice(context, volume = true, changes = v.changes, everyMs = { if (v.casting) 500 else SOUND_FALLBACK_MS }) {
+            // Off the main thread: a binder call showed in a slow phone's stalls (#103).
             if (!v.dragging) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { v.read() }.let { if (!v.dragging) v.level = it }
         }
+    }
+}
+
+/** Asked this often anyway, for a change Android gives no notice of. */
+private const val SOUND_FALLBACK_MS = 5_000L
+
+/**
+ * [tick] while shown: at once, when an output comes or goes (and, with [volume], when a volume changes), when one of
+ * [changes] has something new, and every [everyMs].
+ */
+private suspend fun androidx.lifecycle.Lifecycle.tickOnSoundNotice(
+    context: Context, volume: Boolean, changes: List<kotlinx.coroutines.flow.Flow<Any?>>, everyMs: () -> Long, tick: suspend () -> Unit,
+) = repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+    val notices = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    val am = context.getSystemService(AudioManager::class.java)
+    val devices = object : android.media.AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) { notices.trySend(Unit) }
+        override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) { notices.trySend(Unit) }
+    }
+    val receiver = if (!volume) null else object : android.content.BroadcastReceiver() {
+        override fun onReceive(c: Context?, intent: android.content.Intent?) { notices.trySend(Unit) }
+    }
+    am?.registerAudioDeviceCallback(devices, null)
+    // Not in Android's public list, though every Android sends it: the timer covers one that doesn't.
+    receiver?.let {
+        androidx.core.content.ContextCompat.registerReceiver(
+            context, it, android.content.IntentFilter("android.media.VOLUME_CHANGED_ACTION"), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+    }
+    try {
+        changes.forEach { flow -> launch { flow.collect { notices.trySend(Unit) } } }
+        while (isActive) {
+            tick()
+            kotlinx.coroutines.withTimeoutOrNull(everyMs()) { notices.receive() }
+        }
+    } finally {
+        am?.unregisterAudioDeviceCallback(devices)
+        receiver?.let { context.unregisterReceiver(it) }
     }
 }
 
@@ -1416,8 +1462,10 @@ fun OutputCaption() {
     val iconOnly = settings.view.outputIcon
     var inCar by remember { mutableStateOf(false) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(preferred, lifecycle, iconOnly) {
-        lifecycle.tickWhileShown(1500) {
+    // Again as the window is back in front: the system's output switcher can move the sound with no device coming or going.
+    val focused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    LaunchedEffect(preferred, lifecycle, iconOnly, focused) {
+        lifecycle.tickOnSoundNotice(context, volume = false, changes = emptyList(), everyMs = { SOUND_FALLBACK_MS }) {
             val (out, car) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 currentOutput(context, preferred) to (iconOnly && com.prism.music.playback.CarState.isInCar(context))
             }
@@ -1568,7 +1616,7 @@ fun OutputPickerSheet(phoneName: String, onDismiss: () -> Unit) {
     var current by remember { mutableStateOf(currentOutput(context, preferred)) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(preferred, lifecycle) {
-        lifecycle.tickWhileShown(1000) {
+        lifecycle.tickOnSoundNotice(context, volume = false, changes = emptyList(), everyMs = { 2_000 }) {
             val (o, now) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { outputOptions(context) to currentOutput(context, preferred) }
             options = o
             current = now
