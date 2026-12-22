@@ -125,15 +125,6 @@ class HttpSource(
     /** Whether every byte is here (nothing more will be fetched). */
     fun complete(): Boolean = lock.withLock { len >= 0 && pages.all { it != null } }
 
-    /** How many bytes from [pos] on are here without a gap. */
-    fun bufferedFrom(pos: Long): Long = lock.withLock {
-        if (len < 0) return 0
-        var p = (pos / PAGE).toInt()
-        var n = 0L
-        while (p < pages.size && pages[p] != null) { n += pages[p]!!.size; p++ }
-        maxOf(0, n - (pos % PAGE))
-    }
-
     override fun close() {
         closed = true
         call?.cancel()

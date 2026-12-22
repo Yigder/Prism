@@ -29,20 +29,6 @@ fun phoneKeyOf(tvKey: String): String = when {
 /** Whether [layout] hides the row [tvKey]. */
 fun hiddenIn(layout: List<HomeSectionConfig>, tvKey: String): Boolean = layout.firstOrNull { it.key == phoneKeyOf(tvKey) }?.visible == false
 
-/**
- * [rows] as [layout] arranges them: those it names, in its order, in the places those rows had; the others where they
- * were. Hidden rows are kept ([hiddenIn] tells them apart).
- */
-fun <R> arrangeTvRows(rows: List<R>, layout: List<HomeSectionConfig>, key: (R) -> String): List<R> {
-    val order = layout.withIndex().associate { (i, s) -> s.key to i }
-    val named = rows.withIndex().filter { (_, r) -> phoneKeyOf(key(r)) in order }
-    if (named.size < 2) return rows
-    val sorted = named.map { it.value }.sortedBy { order.getValue(phoneKeyOf(key(it))) }
-    val out = rows.toMutableList()
-    named.forEachIndexed { n, (slot, _) -> out[slot] = sorted[n] }
-    return out
-}
-
 /** [layout] with the row [tvKey] shown or hidden ([shown]); a row it doesn't name yet is added (after the others). */
 fun layoutWithShown(layout: List<HomeSectionConfig>, tvKey: String, title: String, shown: Boolean): List<HomeSectionConfig> {
     val k = phoneKeyOf(tvKey)

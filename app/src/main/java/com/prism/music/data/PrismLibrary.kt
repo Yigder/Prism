@@ -193,15 +193,9 @@ class PrismLibrary(private val dir: File) {
 
     /**
      * Sync 1b: the playlist as its YouTube mirror has it, changed elsewhere (title, description and songs in one change).
-     * A smart playlist's songs are its rules', so it's never taken from a mirror.
-     */
-    fun fromMirror(id: String, title: String, description: String, songs: List<Song>) {
-        fromMirrorIf(id, { true }, title, description, songs)
-    }
-
-    /**
-     * [fromMirror], only if the playlist still passes [still] at the moment it's written (checked and written under the
-     * file's own lock): an edit made while a sync ran is never written over. Whether it was written.
+     * A smart playlist's songs are its rules', so it's never taken from a mirror. Only if the playlist still passes
+     * [still] at the moment it's written (checked and written under the file's own lock): an edit made while a sync ran
+     * is never written over. Whether it was written.
      */
     fun fromMirrorIf(id: String, still: (PrismList) -> Boolean, title: String, description: String, songs: List<Song>): Boolean {
         var wrote = false

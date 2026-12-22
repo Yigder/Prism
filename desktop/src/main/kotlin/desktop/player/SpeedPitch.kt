@@ -28,7 +28,7 @@ class SpeedPitch(val rate: Int, speed: Double, val semitones: Int) {
     /** The speed asked for (where a [glideTo] is going). */
     var speed: Double = speed
         private set
-    /** The pitch as a ratio, rounded to the resampler's steps of 1/[PITCH_STEPS] (under a cent off). */
+    /** The pitch as a ratio, rounded to the resampler's steps of 100 / rate (under a cent off). */
     private val pitchSteps = (rate / 100.0 * 2.0.pow(semitones / 12.0)).roundToInt()
     private val pitchResampler: Resampler? = if (semitones == 0) null else Resampler(pitchSteps * 100, rate)
     /** The pitch ratio actually played (input frames per output frame of the resampler). */
@@ -135,7 +135,6 @@ class SpeedPitch(val rate: Int, speed: Double, val semitones: Int) {
     companion object {
         /** Whether [speed] and [semitones] change the sound at all (1× and no shift: the stage is left out). */
         fun changes(speed: Double, semitones: Int) = abs(speed - 1.0) > 1e-9 || semitones != 0
-        const val PITCH_STEPS = 480
     }
 }
 

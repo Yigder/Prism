@@ -305,8 +305,6 @@ fun prismTypography(
     )
 }
 
-val PrismTypography = prismTypography()
-
 /**
  * Prism 1.6's type (1.7.8, Classic type, #155): Material's sizes with tight, heavy headings over a calm body, as 1.6.9
  * drew it. Text → Weight, spacing and the titles' font still apply on top.

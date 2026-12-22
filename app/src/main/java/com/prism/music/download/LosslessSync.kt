@@ -200,8 +200,6 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
         return pickOwn(t, results)
     }
 
-    fun isSynced(id: String) = _songs.value.containsKey(id)
-
     /** Takes a song out of Downloads; its file stays where it is. */
     fun hide(ids: Collection<String>) {
         val local = ids.filter { _songs.value.containsKey(it) }

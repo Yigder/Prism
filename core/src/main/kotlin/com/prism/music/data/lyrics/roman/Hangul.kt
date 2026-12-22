@@ -107,6 +107,4 @@ object Hangul {
     }
 
     fun romanize(text: String): String = pieces(text).joinToString("")
-
-    fun isHangul(c: Char) = decompose(c) != null
 }

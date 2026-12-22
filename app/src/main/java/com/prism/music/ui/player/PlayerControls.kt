@@ -1287,8 +1287,6 @@ internal fun EpisodeCapsule(
 
 /** The episode speeds a tap cycles through (the player's ⋯ has the same). */
 val EPISODE_SPEEDS = listOf(1f, 1.25f, 1.5f, 1.75f, 2f, 0.75f)
-/** Songs' speeds (1.7.4): small steps, as music sounds odd far from its own tempo. */
-val MUSIC_SPEEDS = listOf(1f, 1.1f, 1.25f, 1.5f, 0.75f, 0.9f)
 
 private fun speedText(speed: Float) = speed.toString().removeSuffix(".0") + "×"
 

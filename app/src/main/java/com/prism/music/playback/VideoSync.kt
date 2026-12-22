@@ -476,17 +476,6 @@ class VideoSync(
             return outBands
         }
 
-        /** Rises in each band's energy (onsets), pooled over [pool] frames. */
-        private fun onsets(bands: Array<FloatArray>, pool: Int): Array<FloatArray> = Array(bands.size) { b ->
-            val x = bands[b]
-            val n = x.size / pool
-            FloatArray(n) { i ->
-                var s = 0f
-                for (j in i * pool until i * pool + pool) if (j >= 2) s += max(0f, x[j] - x[j - 2])
-                s
-            }
-        }
-
         /** Multi-band normalised cross-correlation of x (song excerpt) at each start offset in y. */
         private fun ncc(x: Array<FloatArray>, y: Array<FloatArray>, lagFrom: Int = 0, lagTo: Int = Int.MAX_VALUE): FloatArray {
             val l = x[0].size

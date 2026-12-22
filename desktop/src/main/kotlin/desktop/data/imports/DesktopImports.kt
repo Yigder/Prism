@@ -343,9 +343,6 @@ class DesktopImports(
         }
     }
 
-    /** Stops a matching run (Prism closing). What was matched stays. */
-    fun stopMatching() { job?.cancel(); job = null }
-
     /**
      * Matches songs until none are left or [until] (a time), a few searches at a time with a pause between, so YouTube
      * sees about what a person searching would send. True when nothing is left to match.

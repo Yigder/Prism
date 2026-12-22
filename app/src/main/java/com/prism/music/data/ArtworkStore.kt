@@ -103,8 +103,6 @@ class ArtworkStore(
         }
     }
 
-    val bytesUsed: Long get() = dir.listFiles()?.sumOf { it.length() } ?: 0L
-
     companion object {
         /**
          * A cover's identity, whatever size it's asked for: Google's image addresses carry the size after "=", and

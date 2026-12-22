@@ -56,7 +56,6 @@ object SettingNeeds {
     val immersive = turnOn(tr(R.string.immersive_mode)) { it.immersivePlayer }
     // 1.8.6: the setting is called Canvas now.
     val canvas = turnOn(tr(R.string.canvas)) { it.behavior.canvas.enabled }
-    val canvasSave = turnOn(tr(R.string.animated_covers_and_save_with_downloads)) { it.behavior.canvas.enabled && it.behavior.canvas.withDownloads }
     val holdSeek = turnOn(tr(R.string.hold_previous_next_to_seek)) { it.holdSeekSeconds > 0 }
     val songsOnly = turnOn(tr(R.string.songs_not_videos)) { it.radioSongsOnly }
     val crossfade = turnOn(tr(R.string.crossfade_songs)) { it.mix.on }

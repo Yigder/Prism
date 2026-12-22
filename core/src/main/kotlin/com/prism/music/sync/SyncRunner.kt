@@ -177,9 +177,7 @@ sealed interface SyncStatus {
      * Finished with [peer]: [received] counts the other device's changes that won here, by kind ([SyncKinds] names, e.g.
      * `playlist`, `play`); [sent] how many changes went to it.
      */
-    data class Done(val peer: SyncPeer, val received: Map<String, Int>, val sent: Int, val at: Long) : SyncStatus {
-        val receivedTotal: Int get() = received.values.sum()
-    }
+    data class Done(val peer: SyncPeer, val received: Map<String, Int>, val sent: Int, val at: Long) : SyncStatus
 
     /** [kinds]: for [SyncFailure.STUCK], the kinds whose changes wait ([SyncKinds] names). */
     data class Failed(val peer: SyncPeer?, val reason: SyncFailure, val words: String, val kinds: List<String> = emptyList()) : SyncStatus
