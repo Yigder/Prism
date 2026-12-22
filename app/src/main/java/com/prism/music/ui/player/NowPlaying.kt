@@ -164,6 +164,9 @@ internal val TITLE_BUTTONS_LEAD = 10.dp
 /** Gap between the 36 dp [VideoChip]s: 36 + 12 = 48 dp pitch so every button keeps a full 48 dp touch width (C47). */
 internal val VIDEO_CHIP_GAP = 12.dp
 
+/** The video buttons' drawn circle. */
+private val VIDEO_CHIP_SIZE = 36.dp
+
 /** Lifts the collapsed player header above the lyrics/queue/stats panel below it so scrolled items don't clip its 48 dp touch targets (C47). */
 internal fun collapsedHeaderModifier(collapsed: Boolean): Modifier =
     if (collapsed) Modifier.keepsTouchRoom() else Modifier
@@ -1167,6 +1170,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             onSing = { showSing = true },
             onSingNeedsDownload = { showSing = true },
             onButton = onButton,
+            onFullscreen = { fullscreenVideo = true },
         ) else
         Column(Modifier.fillMaxSize().windowInsetsPadding(statusBarRoom()).navigationBarsPadding().then(skipGesture), horizontalAlignment = Alignment.CenterHorizontally) {
             // ------------------------------------------------ Handle + caption
@@ -1268,17 +1272,11 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             // 1.8.9.5 (L1, I193): "Lyrics on music videos": the sung line along the video's foot, above the buttons
                             // while they show; a tap opens the lyrics.
                             VideoCaption(lyricsState, isPlaying && !covered, controlsShown = chipsShown || chipsAlpha > 0f, onOpenLyrics = { openLyrics() }, modifier = Modifier.align(Alignment.BottomCenter))
-                            if (chipsShown || chipsAlpha > 0f) Row(Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = chipsAlpha }.padding(10.dp).testTag("videoChips"), horizontalArrangement = Arrangement.spacedBy(VIDEO_CHIP_GAP)) {
+                            if (chipsShown || chipsAlpha > 0f) VideoButtons({ chipsAlpha }, onFullscreen = { fullscreenVideo = true }, Modifier.align(Alignment.BottomEnd)) {
                                 if (!videoBehind) VideoChip(PrismIcons.AspectRatio, if (videoFill) tr(R.string.fit_video) else tr(R.string.fill)) { videoFill = !videoFill }
                                 if (!wide) VideoChip(PrismIcons.FillIn, if (videoBehind) tr(R.string.video_in_a_box) else tr(R.string.full_bleed_video)) {
                                     c.settings.setVideoFullBleed(!settings.videoFullBleed)
                                 }
-                                if (activity != null) VideoChip(PrismIcons.PictureInPicture, tr(R.string.picture_in_picture)) {
-                                    if (!activity.enterPip()) android.widget.Toast.makeText(
-                                        context, tr(R.string.picture_in_picture_is_off_for), android.widget.Toast.LENGTH_SHORT,
-                                    ).show()
-                                }
-                                VideoChip(PrismIcons.Fullscreen, tr(R.string.full_screen)) { fullscreenVideo = true }
                             }
                         }
                     }
@@ -1733,11 +1731,42 @@ internal fun AppearanceBackdrop(show: Float) {
 }
 
 @Composable
-internal fun VideoChip(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, onClick: () -> Unit) {
-    Box(
-        Modifier.size(36.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Icon(icon, description, tint = Color.White, modifier = Modifier.size(20.dp)) }
+internal fun VideoChip(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, touch: Dp = VIDEO_CHIP_SIZE, onClick: () -> Unit) {
+    Box(Modifier.size(touch).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(VIDEO_CHIP_SIZE).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+            Icon(icon, description, tint = Color.White, modifier = Modifier.size(20.dp))
+        }
+    }
+}
+
+/**
+ * The buttons at a music video's foot, in the upright player and the two-pane one (1.9.2 S1), fading as one ([alpha]):
+ * [lead] (the upright player's fill and "behind the player"), then picture in picture and full screen. A [touch] area
+ * above the drawn circle grows what a finger can hit without moving the circles.
+ */
+@Composable
+internal fun VideoButtons(
+    alpha: () -> Float,
+    onFullscreen: () -> Unit,
+    modifier: Modifier = Modifier,
+    touch: Dp = VIDEO_CHIP_SIZE,
+    lead: @Composable () -> Unit = {},
+) {
+    val context = LocalContext.current
+    val activity = LocalView.current.context as? com.prism.music.MainActivity
+    val extra = (touch - VIDEO_CHIP_SIZE) / 2
+    Row(
+        modifier.graphicsLayer { this.alpha = alpha() }.padding(10.dp - extra).testTag("videoChips"),
+        horizontalArrangement = Arrangement.spacedBy(VIDEO_CHIP_GAP - extra * 2),
+    ) {
+        lead()
+        if (activity != null) VideoChip(PrismIcons.PictureInPicture, tr(R.string.picture_in_picture), touch) {
+            if (!activity.enterPip()) android.widget.Toast.makeText(
+                context, tr(R.string.picture_in_picture_is_off_for), android.widget.Toast.LENGTH_SHORT,
+            ).show()
+        }
+        VideoChip(PrismIcons.Fullscreen, tr(R.string.full_screen), touch, onFullscreen)
+    }
 }
 
 /**
