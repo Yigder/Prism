@@ -85,6 +85,17 @@ import kotlin.math.roundToInt
 enum class PlayerPane(val label: String) { LYRICS(tr(R.string.lyrics)), QUEUE(tr(R.string.up_next)), STATS(tr(R.string.stats)) }
 
 /**
+ * 1.9.2 S3: the upright player's gestures for the two-pane player's cover, made where the upright ones are
+ * ([NowPlayingScreen]): the rules are not written twice. [swipe] is how far the cover follows a sideways swipe,
+ * [gestures] the drags, taps and holds (video: the music video; onButtons: a tap there shows or hides its buttons).
+ */
+internal class CoverActions(
+    val swipe: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>,
+    val seekFlash: () -> SeekFlash?,
+    val gestures: (video: Boolean, onButtons: (() -> Unit)?) -> Modifier,
+)
+
+/**
  * The player on a wide window (a tablet, an unfolded foldable, a phone on its side): the cover and controls on one
  * side and lyrics, the queue or stream stats on the other, both always in view, so nothing collapses into a header.
  * A foldable half-open like a laptop (tabletop) gets the cover above the fold and the controls below it.
@@ -118,6 +129,7 @@ internal fun WidePlayerContent(
     onButton: (com.prism.music.data.prefs.PlayerButton) -> Unit = {},
     /** The video's Full screen button. */
     onFullscreen: (() -> Unit)? = null,
+    coverActions: CoverActions? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -172,7 +184,7 @@ internal fun WidePlayerContent(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(foldTop).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
-                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                 }
             }
             Spacer(Modifier.height(foldBottom - foldTop))
@@ -201,14 +213,14 @@ internal fun WidePlayerContent(
                     // A phone on its side: a small cover beside the title, so the controls still fit underneath.
                     Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), contentAlignment = Alignment.Center) {
-                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                            WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                         }
                         Spacer(Modifier.width(16.dp))
                         Box(Modifier.weight(1f)) { PlayerCredits(song, onMore, onCollapse) }
                     }
                 } else {
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen)
+                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, maxSide = minOf(maxWidth, maxHeight), lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onFullscreen = onFullscreen, actions = coverActions)
                     }
                     Spacer(Modifier.height(16.dp))
                     PlayerCredits(song, onMore, onCollapse)
@@ -238,7 +250,10 @@ internal fun WidePlayerContent(
     }
 }
 
-/** The cover (or the canvas, or the music video) at up to [maxSide], with the cover's own gestures: double-tap a half to seek, swipe to skip. */
+/**
+ * The cover (or the canvas, or the music video) at up to [maxSide], with the listener's cover gestures ([actions]).
+ * Without them (the live view): double-tap a half to seek, swipe to skip.
+ */
 @Composable
 internal fun WideCover(
     song: Song,
@@ -253,6 +268,7 @@ internal fun WideCover(
     onOpenLyrics: () -> Unit = {},
     /** The video's own buttons (1.9.2 S1): none without it, or over the other device's live view (it has no video). */
     onFullscreen: (() -> Unit)? = null,
+    actions: CoverActions? = null,
 ) {
     val c = LocalContainer.current
     val pc = c.player
@@ -273,9 +289,7 @@ internal fun WideCover(
     var tapped by remember { mutableStateOf(false) }
     LaunchedEffect(tapped) { if (tapped) { delay(5000); tapped = false } }
     val sized = if (maxSide != Dp.Unspecified) Modifier.size(maxSide) else Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true)
-    Box(
-        sized
-            .offset { IntOffset(swipe.value.roundToInt(), 0) }
+    val own = if (actions != null) Modifier else Modifier
             .pointerInput(seekStep, hides) {
                 if (seekStep <= 0 && !hides) return@pointerInput
                 val seek: (Offset) -> Unit = seek@{ at ->
@@ -305,7 +319,13 @@ internal fun WideCover(
                     total += d
                     scope.launch { swipe.snapTo(total * 0.35f) }
                 }
-            },
+            }
+    val followed = actions?.swipe ?: swipe
+    Box(
+        sized
+            .offset { IntOffset(followed.value.roundToInt(), 0) }
+            .testTag("wideCover")
+            .then(actions?.gestures?.invoke(videoMode, if (hides) ({ tapped = !tapped }) else null) ?: own),
         contentAlignment = Alignment.Center,
     ) {
         if (videoMode) {
@@ -325,7 +345,7 @@ internal fun WideCover(
                 canvas?.let { clip -> CanvasPlayer(clip, canvasSaved, isPlaying, Modifier.fillMaxSize(), onCoverChanged = { canvasCover = it }, hold = covered) }
             }
         }
-        seekFlash?.let { f -> SeekLabel(f, Modifier.align(if (f.ahead) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 18.dp)) }
+        (if (actions != null) actions.seekFlash() else seekFlash)?.let { f -> SeekLabel(f, Modifier.align(if (f.ahead) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 18.dp)) }
     }
 }
 
