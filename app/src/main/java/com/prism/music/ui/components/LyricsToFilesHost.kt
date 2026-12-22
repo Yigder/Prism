@@ -5,6 +5,7 @@ import com.prism.music.tr
 import com.prism.music.trp
 import android.Manifest
 import android.app.Activity
+import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
@@ -49,13 +50,19 @@ fun LyricsToFilesHost() {
             }
         )
     }
-    fun answer(allowed: Boolean, no: Int) {
-        val ready = c.lyricsToFiles.asked
+    fun done() {
         c.lyricsToFiles.asked = null
-        // Prism was closed while Android asked: there's nothing left to write.
-        if (!allowed) toast(tr(no)) else if (ready != null) write(ready)
+        c.lyricsToFiles.someAllowed = false
         answered?.complete(Unit)
     }
+    fun answer(allowed: Boolean, no: Int) {
+        val ready = c.lyricsToFiles.asked
+        // Prism was closed while Android asked: there's nothing left to write.
+        if (!allowed && !c.lyricsToFiles.someAllowed) toast(tr(no)) else if (ready != null) write(ready)
+        done()
+    }
+    // Set below, once there's a launcher for it.
+    var askAgain: (IntentSender) -> Unit = {}
     /** Asks with [launch], and waits for the answer. */
     suspend fun ask(ready: LyricsToFiles.Ready, launch: () -> Unit) {
         val wait = CompletableDeferred<Unit>().also { answered = it }
@@ -64,8 +71,15 @@ fun LyricsToFilesHost() {
         wait.await()
     }
     val consent = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
-        answer(r.resultCode == Activity.RESULT_OK, R.string.nothing_was_changed)
+        val ok = r.resultCode == Activity.RESULT_OK
+        val ready = c.lyricsToFiles.asked
+        // Android 10 asks about one file at a time: on to the next, and the writing once all are allowed.
+        if (ok && ready != null && Build.VERSION.SDK_INT == 29) scope.launch {
+            c.lyricsToFiles.someAllowed = true
+            c.lyricsToFiles.nextQuestion(ready.items)?.let { askAgain(it) } ?: answer(true, R.string.nothing_was_changed)
+        } else answer(ok, R.string.nothing_was_changed)
     }
+    askAgain = { consent.launch(IntentSenderRequest.Builder(it).build()) }
     val legacy = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         answer(granted, R.string.prism_needs_permission_to_change_your)
     }
@@ -78,7 +92,11 @@ fun LyricsToFilesHost() {
             if (ready.items.isEmpty() && ready.held > 0) { write(ready); return@collect }
             if (ready.items.isEmpty()) { toast(if (targets.size == 1) tr(R.string.no_lyrics_found_for_this_song) else tr(R.string.no_lyrics_found_for_these_songs)); return@collect }
             when {
-                Build.VERSION.SDK_INT >= 30 -> c.lyricsToFiles.writeRequest(ready.items)?.let { ask(ready) { consent.launch(IntentSenderRequest.Builder(it).build()) } }
+                Build.VERSION.SDK_INT >= 30 -> c.lyricsToFiles.writeRequest(ready.items)?.let { ask(ready) { askAgain(it) } }
+                Build.VERSION.SDK_INT == 29 -> {
+                    val first = c.lyricsToFiles.nextQuestion(ready.items)
+                    if (first == null) write(ready) else ask(ready) { askAgain(first) }
+                }
                 Build.VERSION.SDK_INT <= 28 && context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ->
                     ask(ready) { legacy.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) }
                 else -> write(ready)
