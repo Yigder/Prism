@@ -5,7 +5,6 @@ import com.prism.music.tr
 import com.prism.music.ui.components.PrismSlider
 import com.prism.music.ui.components.PrismSwitch
 import android.content.Intent
-import android.media.audiofx.AudioEffect
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -15,23 +14,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +40,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -56,7 +52,6 @@ import com.prism.music.data.prefs.SettingLimits
 import androidx.compose.runtime.collectAsState
 import com.prism.music.playback.AudioEffects
 import com.prism.music.playback.EqPresets
-import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 
@@ -66,8 +61,6 @@ private const val MAX_DB = SettingLimits.EQ_MAX_DB
 @Composable
 fun EqualizerScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    val context = LocalContext.current
     val saved = LocalAppSettings.current.eq
     var eq by remember { mutableStateOf(saved) }
     fun update(new: EqSettings) { eq = new; c.settings.setEq(new) }
@@ -86,8 +79,11 @@ fun EqualizerScreen(bottomPadding: Dp) {
                     EqGraph(eq, Modifier.fillMaxWidth().height(240.dp).padding(horizontal = 8.dp)) { band, db ->
                         update(eq.copy(enabled = true, preset = tr(R.string.custom), bands = eq.bands.toMutableList().also { it[band] = db }))
                     }
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                        EqPresets.labels.forEach { Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+                    // Low to high is left to right in every language, as the curve above is drawn.
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+                            EqPresets.labels.forEach { Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+                        }
                     }
                     com.prism.music.ui.components.ChoiceFlow(
                         EqPresets.presets.toList(), { it.first == eq.preset }, { EqPresets.label(it.first) }, Modifier.padding(12.dp),
@@ -248,7 +244,7 @@ private fun SliderRow(title: String, value: String, v: Float, range: ClosedFloat
 
 /** Draggable 10-band curve. */
 @Composable
-private fun EqGraph(eq: EqSettings, modifier: Modifier, onBand: (Int, Float) -> Unit) {
+internal fun EqGraph(eq: EqSettings, modifier: Modifier, onBand: (Int, Float) -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary
     val grid = MaterialTheme.colorScheme.outlineVariant
@@ -273,7 +269,8 @@ private fun EqGraph(eq: EqSettings, modifier: Modifier, onBand: (Int, Float) -> 
                 drawPath(path, Brush.horizontalGradient(listOf(primary.copy(alpha = alpha), tertiary.copy(alpha = alpha))), style = Stroke(6f, cap = StrokeCap.Round))
                 pts.forEach { drawCircle(primary.copy(alpha = alpha), 11f, it); drawCircle(androidx.compose.ui.graphics.Color.White, 5f, it) }
             }
-            Row(Modifier.fillMaxSize()) {
+            // The touch columns sit over the curve's points, which don't mirror in right-to-left languages.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Row(Modifier.fillMaxSize()) {
                 (0 until 10).forEach { band ->
                     Box(
                         Modifier.weight(1f).fillMaxHeight().pointerInput(band) {
@@ -285,7 +282,7 @@ private fun EqGraph(eq: EqSettings, modifier: Modifier, onBand: (Int, Float) -> 
                         }
                     )
                 }
-            }
+            } }
         }
     }
 }

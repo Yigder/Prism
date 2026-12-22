@@ -53,6 +53,11 @@ internal fun artistSortKey(name: String): String {
     } else core
 }
 
+/** Letters first (primary), then accents and case (tertiary), in [locale]'s order. */
+private fun collators(locale: java.util.Locale): Pair<java.text.Collator, java.text.Collator> =
+    java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.PRIMARY } to
+        java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.TERTIARY }
+
 /**
  * Library → Artists by Name (#703): favorites first, then locale-aware A–Z by [artistSortKey] (primary strength so
  * case and accents sort together, tertiary tie-breaker for stability).
@@ -63,8 +68,7 @@ internal fun <T> sortArtistsByName(
     title: (T) -> String,
     locale: java.util.Locale = java.util.Locale.getDefault(),
 ): List<T> {
-    val primary = java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.PRIMARY }
-    val tertiary = java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.TERTIARY }
+    val (primary, tertiary) = collators(locale)
     return artists.sortedWith(
         compareByDescending<T> { isFavorite(it) }
             .then { a, b -> primary.compare(artistSortKey(title(a)), artistSortKey(title(b))) }
@@ -85,8 +89,7 @@ internal fun <T> sortByNameAZ(
     title: (T) -> String,
     locale: java.util.Locale = java.util.Locale.getDefault(),
 ): List<T> {
-    val primary = java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.PRIMARY }
-    val tertiary = java.text.Collator.getInstance(locale).apply { strength = java.text.Collator.TERTIARY }
+    val (primary, tertiary) = collators(locale)
     return items.sortedWith(
         Comparator<T> { a, b -> primary.compare(nameSortKey(title(a)), nameSortKey(title(b))) }
             .then { a, b -> tertiary.compare(title(a).trim(), title(b).trim()) },
