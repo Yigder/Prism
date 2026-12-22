@@ -546,7 +546,7 @@ class AppContainer(val app: Application) {
     /** The last Home, shown at once at the next start while the new one loads (#126). */
     val homeCache = com.prism.music.data.HomeCache(app.filesDir)
     /** Where albums, playlists and podcasts were left, for Home's Continue row (1.9.2). */
-    val continuePlaces by lazy { com.prism.music.data.ContinuePlaces(app) }
+    val continuePlaces by lazy { com.prism.music.data.ContinuePlaces(app) { com.prism.music.data.HistoryPause.paused(settings.current.behavior) } }
     /** Albums and playlists played lately (Home's Recently played, #196). */
     val recentCollections by lazy { com.prism.music.data.RecentCollections(app) }
     /** Last.fm scrobbling, when the listener connects their account (#133). */

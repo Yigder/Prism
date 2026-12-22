@@ -30,11 +30,13 @@ import androidx.navigation.compose.rememberNavController
 import com.prism.music.data.ContinuePlaces
 import com.prism.music.data.ContinueRow
 import com.prism.music.data.EpisodeProgress
+import com.prism.music.data.HistoryPause
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.HomeSectionConfig
 import com.prism.music.data.prefs.HomeSections
+import com.prism.music.data.prefs.SectionStyle
 import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
 import com.prism.music.ui.LocalNavigator
@@ -335,6 +337,43 @@ class ContinueRowTest : HomePagesHarness() {
         compose.waitForIdle()
         assertFalse(there("A long talk"))
         assertFalse("an empty row has no heading", there(tr(R.string.section_continue)))
+    }
+
+    /** Customize Home offers these for the row too: each shows where it stopped and can still be taken off. */
+    private fun inStyle(style: SectionStyle) {
+        leftHalfWay(listOf(HomeSectionConfig(HomeSections.CONTINUE, "Continue", style = style)))
+        showHome()
+        shot("row-360-${style.name.lowercase()}")
+        assertTrue(there(tr(R.string.continue_song_of, 3, 5)))
+        assertTrue(there(tr(R.string.continue_min_left, 12)))
+        // The list's rows and Spotlight's pictures are far wider than the carousel's cards.
+        val wide = compose.onNodeWithText("Road trip").fetchSemanticsNode().size.width
+        if (style != SectionStyle.GRID) assertTrue("$style is $wide px wide", wide > 500)
+        compose.onNodeWithText("Road trip").performTouchInput { longClick() }
+        compose.waitForIdle()
+        compose.onNodeWithText(tr(R.string.continue_remove)).performClick()
+        compose.waitForIdle()
+        assertFalse(there("Road trip"))
+        assertTrue(there("A long talk"))
+    }
+
+    @Test fun drawnAsAGrid() = inStyle(SectionStyle.GRID)
+
+    @Test fun drawnAsAList() = inStyle(SectionStyle.LIST)
+
+    @Test fun drawnAsSpotlight() = inStyle(SectionStyle.HERO)
+
+    @Test fun pausedHistoryKeepsNoPlace() {
+        onboarded()
+        container.settings.setHistoryPausedUntil(HistoryPause.FOREVER)
+        until("paused") { it.behavior.historyPausedUntil == HistoryPause.FOREVER }
+        container.continuePlaces.begin(source(), ids, false)
+        container.continuePlaces.hear(source(), "a", "b", "c")
+        assertTrue(container.continuePlaces.places.value.isEmpty())
+        container.settings.setHistoryPausedUntil(0)
+        until("not paused") { it.behavior.historyPausedUntil == 0L }
+        container.continuePlaces.hear(source(), "d")
+        assertTrue("one song since is not enough", container.continuePlaces.places.value.isEmpty())
     }
 
     @Test fun aHomeFromBeforeIsOfferedTheRowOnce() {

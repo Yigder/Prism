@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
@@ -37,7 +38,9 @@ import com.prism.music.data.model.BrowseItem
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.SongItem
 import com.prism.music.data.prefs.HomeSectionConfig
+import com.prism.music.data.prefs.SectionStyle
 import com.prism.music.tr
+import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.components.ItemCard
 import com.prism.music.ui.components.SectionHeader
 import com.prism.music.ui.components.continueList
@@ -78,35 +81,58 @@ private fun ContinueCard.shown(): BrowseItem {
     }
 }
 
-/** A tap carries on; holding a card takes it off the row. */
+/** A tap carries on; holding a card takes it off the row. Drawn in the style picked for it in Customize Home. */
 @Composable
 internal fun ContinueSection(cfg: HomeSectionConfig, cards: List<ContinueCard>) {
     val c = LocalContainer.current
     val context = LocalContext.current
     if (cards.isEmpty()) return
+    var held by remember { mutableStateOf<String?>(null) }
+    fun carryOn(card: ContinueCard) {
+        val episode = card.episode
+        val place = card.place
+        if (episode != null) playEpisode(c, episode.song, tr(R.string.podcasts))
+        else if (place != null) continueList(c, context, card.item, place)
+    }
     SectionHeader(cfg.name ?: tr(R.string.section_continue))
+    if (cfg.style != SectionStyle.CAROUSEL) {
+        StyledEntries(cfg.style, cards.map { card ->
+            val shown = card.shown()
+            HomeEntry(
+                shown.id, shown.title, shown.subtitle,
+                art = { modifier ->
+                    Box {
+                        Artwork(shown.thumbnail, modifier, RectangleShape)
+                        RemoveMenu(card, held == shown.id) { held = null }
+                    }
+                },
+                onLongClick = { held = shown.id },
+            ) { carryOn(card) }
+        })
+        return
+    }
     LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         items(cards, key = { it.item.id }) { card ->
-            var menu by remember { mutableStateOf(false) }
             Box {
-                ItemCard(card.shown(), onLongClick = { menu = true }) {
-                    val episode = card.episode
-                    val place = card.place
-                    if (episode != null) playEpisode(c, episode.song, tr(R.string.podcasts))
-                    else if (place != null) continueList(c, context, card.item, place)
-                }
-                DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(tr(R.string.continue_remove)) },
-                        onClick = {
-                            menu = false
-                            card.episode?.let { c.continuePlaces.hideEpisode(it.song.id, it.updatedAt) }
-                            card.place?.let { c.continuePlaces.remove(it.id) }
-                        },
-                    )
-                }
+                ItemCard(card.shown(), onLongClick = { held = card.item.id }) { carryOn(card) }
+                RemoveMenu(card, held == card.item.id) { held = null }
             }
         }
+    }
+}
+
+@Composable
+private fun RemoveMenu(card: ContinueCard, open: Boolean, close: () -> Unit) {
+    val c = LocalContainer.current
+    DropdownMenu(open, close) {
+        DropdownMenuItem(
+            text = { Text(tr(R.string.continue_remove)) },
+            onClick = {
+                close()
+                card.episode?.let { c.continuePlaces.hideEpisode(it.song.id, it.updatedAt) }
+                card.place?.let { c.continuePlaces.remove(it.id) }
+            },
+        )
     }
 }
 

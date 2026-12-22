@@ -22,8 +22,9 @@ import kotlinx.serialization.json.Json
  * - the list itself was played, in its order (not shuffled, not a radio or a mix);
  * - two of its songs have come up one after the other (opening a list and tapping one song leaves nothing);
  * - its last song hasn't come up (that finishes the list, and it leaves the row), nor is it back on its first.
+ * Nothing is noted while history is [paused].
  */
-class ContinuePlaces(context: Context) {
+class ContinuePlaces(context: Context, private val paused: () -> Boolean = { false }) {
     /** The song ([songId], [index] of [total] songs, from 0) the list [id] stopped at. */
     @Serializable
     data class Place(val id: String, val songId: String, val index: Int, val total: Int, val at: Long)
@@ -94,7 +95,7 @@ class ContinuePlaces(context: Context) {
      */
     fun heard(source: QueueSource, songId: String, shuffled: Boolean, filling: Boolean) {
         val s = session?.takeIf { playing(it, source) } ?: return
-        if (shuffled) {
+        if (shuffled || paused()) {
             prefs.edit().putInt(LAST, -1).apply()
             return
         }
