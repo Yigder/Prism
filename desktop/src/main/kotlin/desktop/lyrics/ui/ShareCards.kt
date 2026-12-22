@@ -163,8 +163,10 @@ fun SongStoryCard(card: SongCard, cover: ImageBitmap?) {
                     overflow = TextOverflow.Ellipsis, style = TextStyle(fontFamily = font, fontSize = 11.sp))
                 Spacer(Modifier.weight(1f))
                 Text(card.footer, color = Color.White.copy(alpha = 0.7f), style = TextStyle(fontFamily = font, fontSize = 8.sp))
-                Spacer(Modifier.height(2.dp))
-                Text("PRISM", color = Color.White, style = TextStyle(fontFamily = font, letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+                if (card.named) {
+                    Spacer(Modifier.height(2.dp))
+                    Text("PRISM", color = Color.White, style = TextStyle(fontFamily = font, letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+                }
             }
         }
     }
