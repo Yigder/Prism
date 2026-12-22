@@ -1,5 +1,7 @@
 package desktop.data
 
+import com.prism.music.data.imports.TasteHistory
+import com.prism.music.data.imports.ImportSource
 import androidx.room.Room
 import androidx.room.immediateTransaction
 import androidx.room.useWriterConnection
@@ -108,6 +110,17 @@ class DesktopDatabase private constructor(val file: File, @Volatile private var 
 
     /** Whether it holds anything of the listener's (songs, plays, imported plays, tags, transitions, Blends, recognitions). */
     suspend fun hasLibrary(): Boolean = room.desktopLibrary().libraryRows() > 0
+
+    /**
+     * The phone's "Imported plays shape your mixes": off until [desktop.data.imports.DesktopImports] says what the
+     * listener's setting is (the first import turns it on).
+     */
+    @Volatile
+    var importedShapesMixes: () -> Boolean = { false }
+
+    /** What the mixes, radio and suggestions learn from, as the phone's `imports.taste`: Prism's plays and, with that setting on, imported ones. */
+    fun taste(db: PrismDatabase): TasteHistory =
+        TasteHistory(db.plays(), db.counted()) { if (importedShapesMixes()) ImportSource.entries else emptyList() }
 
     /**
      * Runs [block] as one transaction on the current database: all of it is written or none. Blocking. While a library

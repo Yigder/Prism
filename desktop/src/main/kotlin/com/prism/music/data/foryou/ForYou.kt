@@ -178,7 +178,7 @@ class ForYou(
 
     private suspend fun load(db: com.prism.music.data.db.PrismDatabase): Listening? {
         val now = now()
-        val events = db.plays().tasteEventsSince(now - 90 * DAY)
+        val events = database.taste(db).tasteEventsSince(now - 90 * DAY)
         val liked = db.songs().liked().map { it.toSong() }
         if (events.isEmpty() && liked.isEmpty()) return null
         val songs = events.map { it.songId }.distinct().chunked(500).flatMap { db.songs().getAll(it) }.associate { it.id to it.toSong() }.toMutableMap()

@@ -78,6 +78,10 @@ class DesktopImports(
 
     val importer = HistoryImporter(db)
 
+    init {
+        db.importedShapesMixes = { prefs.getBoolean(TEACH, false) }
+    }
+
     val summaries: Flow<List<ImportSummary>> = db.live { it.imports().summariesFlow() }
     val statuses: Flow<List<StatusCount>> = db.live { it.imports().statusFlow() }
     val review: Flow<List<ReviewRow>> = db.live { it.imports().reviewRowsFlow() }

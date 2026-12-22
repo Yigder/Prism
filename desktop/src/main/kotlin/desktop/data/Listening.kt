@@ -3,6 +3,8 @@ package desktop.data
 import com.prism.music.data.ArtistBio
 import com.prism.music.data.ArtistBioCheck
 import com.prism.music.data.ArtistBios
+import com.prism.music.data.db.PlayEventEntity
+import com.prism.music.data.db.PrismDatabase
 import com.prism.music.data.innertube.SearchRank
 import com.prism.music.data.meta.MetaRepository
 import com.prism.music.data.model.AlbumItem
@@ -24,6 +26,9 @@ data class Played(val song: Song, val at: Long, val ms: Long)
 interface ListeningData {
     /** The plays that count towards the listener's taste since [since], oldest first. */
     suspend fun plays(since: Long = 0L): List<Played>
+
+    /** [plays] and, with "Imported plays shape your mixes" on, the imported ones: for what suggests music, never for lists of what was played. */
+    suspend fun tastePlays(since: Long = 0L): List<Played> = plays(since)
 
     /** Liked songs, newest like first. */
     suspend fun liked(): List<Song>
@@ -49,9 +54,13 @@ class DatabaseListening(
     private val meta: MetaRepository? = null,
     private val bios: ArtistBios? = null,
 ) : ListeningData {
-    override suspend fun plays(since: Long): List<Played> = withContext(Dispatchers.IO) {
+    override suspend fun plays(since: Long): List<Played> = played { it.plays().tasteEventsSince(since) }
+
+    override suspend fun tastePlays(since: Long): List<Played> = played { database.taste(it).tasteEventsSince(since) }
+
+    private suspend fun played(read: suspend (PrismDatabase) -> List<PlayEventEntity>): List<Played> = withContext(Dispatchers.IO) {
         database.read { db ->
-            val events = db.plays().tasteEventsSince(since)
+            val events = read(db)
             val songs = events.map { it.songId }.distinct().chunked(500).flatMap { db.songs().getAll(it) }.associateBy { it.id }
             val made = HashMap<String, Song>()
             events.mapNotNull { e -> songs[e.songId]?.let { Played(made.getOrPut(it.id) { it.toSong() }, e.timestamp, e.playedMs) } }

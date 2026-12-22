@@ -184,6 +184,26 @@ class DesktopImportsTest {
         assertEquals(MatchStatus.NONE, status(glass))
     }
 
+    /** 1.9.2: what suggests music learns from imported plays while "Imported plays shape your mixes" is on; lists of what was played don't show them. */
+    @Test fun importedPlaysShapeTheMixesWhileTheSettingIsOn() = runBlocking {
+        val i = imports()
+        val files = listOf(ImportFixtures.spotifyExtended(tmp.root))
+        i.bring(ImportSource.SPOTIFY, files, i.preview(ImportSource.SPOTIFY, files))
+        i.matchSome(Long.MAX_VALUE) { false }
+        fun taste() = db.read { db.taste(it).tasteEventsSince(0) }
+        val listening = desktop.data.DatabaseListening(db)
+
+        // The first import turned it on.
+        assertTrue(taste().any { it.songId == "ytPaper0001" })
+        assertTrue(listening.tastePlays().any { it.song.id == "ytPaper0001" })
+        assertTrue(listening.plays().isEmpty())
+
+        FilePrefs(prefsFile).edit().putBoolean("teach", false).apply()
+        imports()
+        assertTrue(taste().isEmpty())
+        assertTrue(listening.tastePlays().isEmpty())
+    }
+
     @Test fun takeTheBestForAllPicksEachFirstCandidate() = runBlocking {
         val i = imports()
         val files = listOf(ImportFixtures.spotifyExtended(tmp.root))

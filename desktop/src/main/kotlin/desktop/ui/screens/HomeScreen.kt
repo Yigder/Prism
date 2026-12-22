@@ -159,7 +159,7 @@ fun HomeScreen(
     val wantsReleases = settings.home.layout.any { it.key == HomeSections.NEW_RELEASES && it.visible }
     LaunchedEffect(extras, wantsReleases) {
         if (wantsReleases) extras.lookForReleases {
-            val played = desktop.data.playCounts(listening.plays(System.currentTimeMillis() - 90 * DAY_MS))
+            val played = desktop.data.playCounts(listening.tastePlays(System.currentTimeMillis() - 90 * DAY_MS))
                 .mapNotNull { (song, _) -> song.artists.firstOrNull { !it.id.isNullOrBlank() }?.let { desktop.foryou.NewReleases.Artist(it.id!!, it.name) } }
                 .distinctBy { it.id }
             val library = runCatching { musicSource.library().artists }.getOrDefault(emptyList()).map { desktop.foryou.NewReleases.Artist(it.id, it.title) }
