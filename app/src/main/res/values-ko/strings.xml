@@ -5979,6 +5979,10 @@
     <string name="device_sync_failed">동기화하지 못했습니다: %1$s</string>
     <string name="device_sync_forget">이 기기 지우기</string>
     <string name="device_sync_forget_detail">%1$s의 동기화가 중지됩니다. 로그인은 그대로입니다.</string>
+    <string name="device_sync_off">재생목록 동기화가 꺼져 있음</string>
+    <string name="device_sync_off_why">Prism이 재생목록이 담긴 파일을 읽지 못해 그 파일을 따로 보관하고 재생목록 동기화를 멈췄습니다. 다른 기기나 YouTube 계정에서 삭제된 것은 없습니다.</string>
+    <string name="device_sync_start_again">여기 있는 것으로 다시 시작</string>
+    <string name="device_sync_start_again_detail">동기화된 기기의 재생목록이 여기로 돌아옵니다. 어디에서도 아무것도 삭제되지 않으며, 이전 파일은 이 기기에 남습니다.</string>
     <string name="device_sync_pair">기기 페어링</string>
     <string name="device_sync_scan">컴퓨터에 표시된 QR 코드를 카메라로 스캔하세요</string>
     <string name="device_sync_where">컴퓨터에서 %1$s → %2$s → %3$s → %4$s를 여세요.</string>

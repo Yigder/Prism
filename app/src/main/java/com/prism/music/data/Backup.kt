@@ -248,7 +248,7 @@ class Backup(private val c: AppContainer) {
                 // A restore's tags and transitions not read in yet: the database's are written above instead.
                 .filter { ("files/" + it.relativeTo(filesDir).invariantSeparatorsPath).let { p -> p != TAGS_ENTRY && p != TRANSITIONS_ENTRY } }
                 // Files half written, and a damaged library kept aside ([PrismLibrary]): nothing to restore.
-                .filterNot { it.name.endsWith(".tmp") || it.name.endsWith(".part") || it.name == PrismLibrary.DAMAGED }
+                .filterNot { it.name.endsWith(".tmp") || it.name.endsWith(".part") || PrismLibrary.isKeptAside(it.name) }
                 .forEach { keep += it }
             return keep
         }
@@ -424,6 +424,8 @@ class Backup(private val c: AppContainer) {
             put(com.prism.music.data.meta.PlaysAs.DIR, null)
             // Sync's own data (plan-sync.md): never in a backup. A restore starts it afresh ([applyPending]).
             put(SYNC_DIR, null)
+            // The same, moved aside to be deleted (FileSyncStorage.wipe).
+            put("sync.old", null)
             // I341 (#831): work and cache folders went into "Settings & looks" (a backup over 500 MB) because anything not
             // named here counts as Settings. lyrics-tags holds work copies of audio files, seasonal the holiday mixes and
             // covers made ahead, autoeq the downloaded headphone index, karaoke the made reference pitch of each song:

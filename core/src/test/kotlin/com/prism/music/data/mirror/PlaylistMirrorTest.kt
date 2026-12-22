@@ -197,6 +197,32 @@ class PlaylistMirrorTest {
         assertEquals(1, yt.count("create"))
     }
 
+    /**
+     * 1.9.2: Prism's playlists start again from what's here after their file didn't read: with the links let go, the
+     * mirror of one that's missing stays in the account, and is the same mirror again when the playlist comes back.
+     */
+    @Test fun linksLetGoDeleteNothingAndAreFoundAgain() {
+        prism("prism:a", "Here", 1, 2)
+        prism("prism:b", "Missing", 3, 4)
+        sync(mirror())
+        val a = mirrorOf("prism:a")
+        val b = mirrorOf("prism:b")
+        own.lists.remove("prism:b")
+        assertTrue(mirror().letGoOfAll())
+        repeat(2) { sync(mirror()) }
+        assertEquals(0, yt.count("delete"))
+        assertEquals(listOf(vid(3), vid(4)), yt.ids(b))
+        assertEquals(listOf(vid(1), vid(2)), yt.ids(a))
+        // Back from another device, one song behind and one ahead: neither copy loses a song.
+        prism("prism:b", "Missing", 4, 5)
+        sync(mirror())
+        assertEquals(b, mirrorOf("prism:b"))
+        assertEquals(setOf(vid(3), vid(4), vid(5)), yt.ids(b).toSet())
+        assertEquals(setOf(vid(3), vid(4), vid(5)), own.ids("prism:b").toSet())
+        assertEquals(2, yt.count("create"))
+        assertEquals(0, yt.count("delete"))
+    }
+
     @Test fun offOrSignedOutNothingHappensAtAll() {
         prism("prism:a", "A list", 1)
         on = false

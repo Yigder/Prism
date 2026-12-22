@@ -133,6 +133,14 @@ class DesktopSync(
     suspend fun replacing(swap: () -> File?): File? =
         runner.replacing({ store.set(null); File(dataDir, DIR).deleteRecursively() }) { swap() }
 
+    /**
+     * Sync goes on from the playlists here, after their file didn't read ([PrismLibrary.startAgain]): its old store goes
+     * first, so this computer is a new device to the others and the first exchange only adds. The mirrors' links are let
+     * go before this (Main). False: something couldn't be written, and nothing syncs as before.
+     */
+    suspend fun startAgain(): Boolean =
+        runner.afresh({ store.set(null); FileSyncStorage.wipe(File(dataDir, DIR)) }) { parts.library.startAgain() }
+
     private fun runnerHeld() = runner.held(com.prism.music.sync.SyncFailure.FULL)
 
     /** A play this computer just wrote: recorded for the other devices (desktop.data.PlayHistory's onPlay), off its thread. */

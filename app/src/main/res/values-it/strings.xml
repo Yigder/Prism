@@ -6165,6 +6165,10 @@
     <string name="device_sync_failed">Impossibile sincronizzare: %1$s</string>
     <string name="device_sync_forget">Dimentica questo dispositivo</string>
     <string name="device_sync_forget_detail">%1$s smette di sincronizzarsi. Il tuo accesso resta.</string>
+    <string name="device_sync_off">La sincronizzazione delle playlist è disattivata</string>
+    <string name="device_sync_off_why">Prism non è riuscito a leggere il file con le tue playlist, quindi lo ha messo da parte e ha smesso di sincronizzare le playlist. Non è stato eliminato nulla sugli altri tuoi dispositivi o nel tuo account YouTube.</string>
+    <string name="device_sync_start_again">Ricomincia da ciò che c\'è qui</string>
+    <string name="device_sync_start_again_detail">Le playlist dei tuoi dispositivi sincronizzati tornano qui. Non viene eliminato nulla da nessuna parte e il vecchio file resta su questo dispositivo.</string>
     <string name="device_sync_pair">Associa un dispositivo</string>
     <string name="device_sync_scan">Scansiona il codice QR sul computer con la fotocamera</string>
     <string name="device_sync_where">Sul computer, apri %1$s → %2$s → %3$s → %4$s.</string>

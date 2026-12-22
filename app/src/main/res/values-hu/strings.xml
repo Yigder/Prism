@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">Nem sikerült szinkronizálni: %1$s</string>
     <string name="device_sync_forget">Eszköz elfelejtése</string>
     <string name="device_sync_forget_detail">%1$s többé nem szinkronizál. A bejelentkezésed megmarad.</string>
+    <string name="device_sync_off">A lejátszási listák szinkronizálása ki van kapcsolva</string>
+    <string name="device_sync_off_why">A Prism nem tudta beolvasni a lejátszási listáidat tároló fájlt, ezért félretette, és leállította a listák szinkronizálását. A többi eszközödön és a YouTube-fiókodban semmi sem törlődött.</string>
+    <string name="device_sync_start_again">Újrakezdés azzal, ami itt van</string>
+    <string name="device_sync_start_again_detail">A szinkronizált eszközeiden lévő lejátszási listák visszakerülnek ide. Sehol semmi nem törlődik, és a régi fájl ezen az eszközön marad.</string>
     <string name="device_sync_pair">Eszköz párosítása</string>
     <string name="device_sync_scan">Olvasd be a kamerával a számítógépen lévő QR-kódot</string>
     <string name="device_sync_where">A számítógépen nyisd meg: %1$s → %2$s → %3$s → %4$s.</string>

@@ -35,24 +35,10 @@ object RewindParts {
     }
 
     /** Time listened on each day of [year] in [zone] (index 0 = 1 January); [events] outside the year are ignored. */
-    fun days(events: List<PlayEventEntity>, year: Int, zone: ZoneId = ZoneId.systemDefault()): List<Long> {
-        val out = LongArray(java.time.Year.of(year).length())
-        for (e in events) {
-            val d = Instant.ofEpochMilli(e.timestamp).atZone(zone)
-            if (d.year == year) out[d.dayOfYear - 1] += e.playedMs
-        }
-        return out.toList()
-    }
+    fun days(events: List<PlayEventEntity>, year: Int, zone: ZoneId = ZoneId.systemDefault()): List<Long> = PlayTimes.of(events, zone).days(year)
 
     /** Time listened in each hour of each weekday, local: index weekday × 24 + hour (0 = Monday, midnight). */
-    fun weekHours(events: List<PlayEventEntity>, zone: ZoneId = ZoneId.systemDefault()): List<Long> {
-        val out = LongArray(7 * 24)
-        for (e in events) {
-            val t = Instant.ofEpochMilli(e.timestamp).atZone(zone)
-            out[(t.dayOfWeek.value - 1) * 24 + t.hour] += e.playedMs
-        }
-        return out.toList()
-    }
+    fun weekHours(events: List<PlayEventEntity>, zone: ZoneId = ZoneId.systemDefault()): List<Long> = PlayTimes.of(events, zone).weekHours()
 
     /** At most this many milestones on the slide. */
     const val MAX_MILESTONES = 5
@@ -142,7 +128,9 @@ object RewindBuild {
         // plays are its tail (in time order).
         val all = dao.events(0, to)
         val events = all.indexOfFirst { it.timestamp >= from }.let { if (it < 0) emptyList() else all.subList(it, all.size) }
-        val habits = ReplayStats.habits(events, zone)
+        // The hours, the weekdays and the calendar from one pass over them.
+        val times = PlayTimes.of(events, zone)
+        val habits = times.habits()
         val artistCount = dao.artistCount(from, to)
         val firstEvent = all.firstOrNull()?.timestamp ?: dao.firstEvent()
         val newArtists = if (firstEvent?.let { it >= from } == true) null else dao.newArtists(from, to)
@@ -202,8 +190,8 @@ object RewindBuild {
             seasons = seasons,
             prism = prism,
             topLyric = topLyric,
-            days = RewindParts.days(events, year, zone),
-            weekHours = RewindParts.weekHours(events, zone),
+            days = times.days(year),
+            weekHours = times.weekHours(),
             hourSongs = hourSongs,
             milestones = RewindParts.milestones(all, from, to, known, zone),
             finds = found.take(RewindParts.MAX_FINDS),

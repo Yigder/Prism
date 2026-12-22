@@ -5979,6 +5979,10 @@
     <string name="device_sync_failed">Tidak bisa sinkronisasi: %1$s</string>
     <string name="device_sync_forget">Lupakan perangkat ini</string>
     <string name="device_sync_forget_detail">%1$s berhenti disinkronkan. Login Anda tetap ada.</string>
+    <string name="device_sync_off">Sinkronisasi playlist nonaktif</string>
+    <string name="device_sync_off_why">Prism tidak dapat membaca file yang menyimpan playlist Anda, jadi file itu disisihkan dan sinkronisasi playlist dihentikan. Tidak ada yang dihapus di perangkat Anda yang lain atau di akun YouTube Anda.</string>
+    <string name="device_sync_start_again">Mulai lagi dari yang ada di sini</string>
+    <string name="device_sync_start_again_detail">Playlist di perangkat Anda yang tersinkron akan kembali ke sini. Tidak ada yang dihapus di mana pun, dan file lama tetap ada di perangkat ini.</string>
     <string name="device_sync_pair">Sambungkan perangkat</string>
     <string name="device_sync_scan">Pindai kode QR di komputer Anda dengan kamera</string>
     <string name="device_sync_where">Di komputer, buka %1$s → %2$s → %3$s → %4$s.</string>

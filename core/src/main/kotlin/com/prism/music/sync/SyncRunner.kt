@@ -468,6 +468,19 @@ class SyncRunner(
         return done
     }
 
+    /**
+     * This device's library, which sync left alone because its file didn't read, is taken as it is now ([then], once
+     * [wipe] took the old sync store away): in this order, so nothing ever reads the library against the old store, which
+     * would take what's missing in it as deleted and send that. Paused around it as [replacing] is. False: one of the two
+     * failed, and the library is still left alone.
+     */
+    suspend fun afresh(wipe: () -> Boolean, then: () -> Boolean): Boolean {
+        var done = false
+        outgoing.withLock { appLock.withLock { resetNow { done = wipe() && then() } } }
+        if (done) show(SyncStatus.Idle)
+        return done
+    }
+
     private suspend fun resetNow(wipe: () -> Unit) = withContext(Dispatchers.IO) {
         synchronized(openLock) {
             built = null

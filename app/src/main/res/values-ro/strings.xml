@@ -6165,6 +6165,10 @@
     <string name="device_sync_failed">Nu s-a putut sincroniza: %1$s</string>
     <string name="device_sync_forget">Uită acest dispozitiv</string>
     <string name="device_sync_forget_detail">%1$s nu se mai sincronizează. Conectarea ta rămâne.</string>
+    <string name="device_sync_off">Sincronizarea playlisturilor este oprită</string>
+    <string name="device_sync_off_why">Prism nu a putut citi fișierul cu playlisturile tale, așa că l-a pus deoparte și a oprit sincronizarea playlisturilor. Nu s-a șters nimic de pe celelalte dispozitive sau din contul tău YouTube.</string>
+    <string name="device_sync_start_again">Ia-o de la capăt cu ce este aici</string>
+    <string name="device_sync_start_again_detail">Playlisturile de pe dispozitivele tale sincronizate revin aici. Nu se șterge nimic nicăieri, iar fișierul vechi rămâne pe acest dispozitiv.</string>
     <string name="device_sync_pair">Asociază un dispozitiv</string>
     <string name="device_sync_scan">Scanează codul QR de pe computer cu camera</string>
     <string name="device_sync_where">Pe computer, deschide %1$s → %2$s → %3$s → %4$s.</string>

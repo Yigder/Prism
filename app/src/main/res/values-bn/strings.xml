@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">সিঙ্ক করা যায়নি: %1$s</string>
     <string name="device_sync_forget">এই ডিভাইসটি ভুলে যান</string>
     <string name="device_sync_forget_detail">%1$s আর সিঙ্ক হবে না। আপনার সাইন-ইন থাকবে।</string>
+    <string name="device_sync_off">প্লেলিস্ট সিঙ্ক বন্ধ আছে</string>
+    <string name="device_sync_off_why">যে ফাইলে আপনার প্লেলিস্ট থাকে, Prism সেটি পড়তে পারেনি। তাই ফাইলটি আলাদা করে রেখে প্লেলিস্ট সিঙ্ক করা বন্ধ করেছে। আপনার অন্য ডিভাইস বা YouTube অ্যাকাউন্ট থেকে কিছুই মোছা হয়নি।</string>
+    <string name="device_sync_start_again">এখানে যা আছে তা দিয়ে আবার শুরু করুন</string>
+    <string name="device_sync_start_again_detail">আপনার সিঙ্ক করা ডিভাইসগুলোর প্লেলিস্ট এখানে ফিরে আসবে। কোথাও কিছু মোছা হবে না, আর পুরোনো ফাইলটি এই ডিভাইসে থেকে যাবে।</string>
     <string name="device_sync_pair">ডিভাইস পেয়ার করুন</string>
     <string name="device_sync_scan">কম্পিউটারে দেখানো QR কোডটি ক্যামেরা দিয়ে স্ক্যান করুন</string>
     <string name="device_sync_where">কম্পিউটারে %1$s → %2$s → %3$s → %4$s খুলুন।</string>

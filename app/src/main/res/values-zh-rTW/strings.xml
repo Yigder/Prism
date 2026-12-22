@@ -5979,6 +5979,10 @@
     <string name="device_sync_failed">無法同步：%1$s</string>
     <string name="device_sync_forget">忘記這部裝置</string>
     <string name="device_sync_forget_detail">%1$s 將停止同步。你的登入會保留。</string>
+    <string name="device_sync_off">播放清單同步已關閉</string>
+    <string name="device_sync_off_why">Prism 無法讀取儲存播放清單的檔案，因此將該檔案另行保留，並停止同步播放清單。你的其他裝置和 YouTube 帳戶中沒有刪除任何內容。</string>
+    <string name="device_sync_start_again">用這裡現有的內容重新開始</string>
+    <string name="device_sync_start_again_detail">已同步裝置上的播放清單會回到這裡。任何地方都不會刪除內容，舊檔案會保留在這部裝置上。</string>
     <string name="device_sync_pair">配對裝置</string>
     <string name="device_sync_scan">用相機掃描電腦上的 QR 圖碼</string>
     <string name="device_sync_where">在電腦上開啟 %1$s → %2$s → %3$s → %4$s。</string>

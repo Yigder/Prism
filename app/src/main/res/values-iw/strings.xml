@@ -6165,6 +6165,10 @@
     <string name="device_sync_failed">לא ניתן היה לסנכרן: %1$s</string>
     <string name="device_sync_forget">לשכוח את המכשיר הזה</string>
     <string name="device_sync_forget_detail">%1$s מפסיק להסתנכרן. ההתחברות שלך נשארת.</string>
+    <string name="device_sync_off">סנכרון הפלייליסטים כבוי</string>
+    <string name="device_sync_off_why">Prism לא הצליח לקרוא את הקובץ ששומר את הפלייליסטים שלך, ולכן שמר אותו בצד והפסיק לסנכרן פלייליסטים. דבר לא נמחק במכשירים האחרים שלך או בחשבון YouTube שלך.</string>
+    <string name="device_sync_start_again">להתחיל מחדש ממה שיש כאן</string>
+    <string name="device_sync_start_again_detail">הפלייליסטים מהמכשירים המסונכרנים שלך חוזרים לכאן. דבר לא נמחק בשום מקום, והקובץ הישן נשאר במכשיר הזה.</string>
     <string name="device_sync_pair">צימוד מכשיר</string>
     <string name="device_sync_scan">סרקו במצלמה את קוד ה-QR שבמחשב</string>
     <string name="device_sync_where">במחשב, פתחו %1$s ← %2$s ← %3$s ← %4$s.</string>

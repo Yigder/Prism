@@ -117,6 +117,7 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
         // Phone/desktop sync (plan-sync.md section Q): a group on this page, not a page of its own (a new page needs the
         // owner's word).
         group(tr(R.string.device_sync)) {
+            DamagedPlaylistsRow()
             SyncRows()
             SwitchRow(
                 tr(R.string.device_sync_look), s.behavior.syncLookSettings, info = tr(R.string.device_sync_look_info), changed = syncLookChanged,
@@ -151,6 +152,37 @@ internal fun syncNowValue(state: SyncState, newest: Long?): String = when (state
 /** "Settings → Speakers & TVs → Sync → Pair a device", in this language: where the computer's QR is. */
 internal fun syncWhereOnComputer(): String =
     tr(R.string.device_sync_where, tr(R.string.settings), page.title, tr(R.string.device_sync), tr(R.string.device_sync_pair))
+
+/**
+ * Shown only while the playlists' file didn't read ([com.prism.music.data.PrismLibrary.readable]): sync and the YouTube
+ * mirror leave them alone, and nothing else says so. Its sheet says why and offers to go on from the playlists here.
+ */
+@Composable
+private fun DamagedPlaylistsRow() {
+    val c = LocalContainer.current
+    val whole by c.prismLibrary.whole.collectAsState()
+    val title = tr(R.string.device_sync_off)
+    var open by rememberSaveable(title, "sync-off") { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    if (whole) return
+    val again = tr(R.string.device_sync_start_again)
+    LinkRow(title, value = again, action = true) { open = true }
+    if (open) RowsSheet(title, { open = false }) {
+        ConnectSheetText(tr(R.string.device_sync_off_why))
+        LinkRow(
+            again, value = tr(if (failed) R.string.something_went_wrong else R.string.device_sync_start_again_detail),
+            enabled = !busy, action = true,
+        ) {
+            busy = true
+            // The app's scope: not cut short by leaving the page.
+            c.scope.launch {
+                failed = !c.startLibraryAgain()
+                busy = false
+            }
+        }
+    }
+}
 
 /**
  * The Sync group's rows above its switch: the computers this phone syncs with (a sheet with each one's last sync and

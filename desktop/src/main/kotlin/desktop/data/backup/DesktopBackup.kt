@@ -115,10 +115,10 @@ class DesktopBackup(
         /** A desktop preference file's values, or null when it doesn't read. */
         internal fun readPrefs(f: File): Map<String, String>? = runCatching { Json.decodeFromString(VALUES, f.readText()) }.getOrNull()
 
-        /** Every file under [root] (or [root] itself, a file) with its path below it ("" for [root], "/a/b" below). */
+        /** Every file under [root] (or [root] itself, a file) with its path below it ("" for [root], "/a/b" below); never a damaged library kept aside. */
         internal fun filesUnder(root: File): List<Pair<String, File>> = when {
             root.isFile -> listOf("" to root)
-            root.isDirectory -> root.walkTopDown().filter { it.isFile }.sortedBy { it.path }
+            root.isDirectory -> root.walkTopDown().filter { it.isFile && !com.prism.music.data.PrismLibrary.isKeptAside(it.name) }.sortedBy { it.path }
                 .map { "/" + it.relativeTo(root).invariantSeparatorsPath to it }.toList()
             else -> emptyList()
         }

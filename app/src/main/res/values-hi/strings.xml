@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">सिंक नहीं हो सका: %1$s</string>
     <string name="device_sync_forget">यह डिवाइस भूल जाएँ</string>
     <string name="device_sync_forget_detail">%1$s सिंक होना बंद कर देगा। आपका साइन-इन बना रहेगा।</string>
+    <string name="device_sync_off">प्लेलिस्ट सिंक बंद है</string>
+    <string name="device_sync_off_why">Prism वह फ़ाइल नहीं पढ़ पाया जिसमें आपकी प्लेलिस्ट रहती हैं, इसलिए उसने फ़ाइल को अलग रख दिया और प्लेलिस्ट सिंक करना रोक दिया। आपके दूसरे डिवाइसों या YouTube खाते से कुछ नहीं हटाया गया।</string>
+    <string name="device_sync_start_again">यहाँ जो है उसी से फिर शुरू करें</string>
+    <string name="device_sync_start_again_detail">आपके सिंक किए गए डिवाइसों की प्लेलिस्ट यहाँ वापस आ जाएँगी। कहीं से कुछ नहीं हटेगा, और पुरानी फ़ाइल इसी डिवाइस पर रहेगी।</string>
     <string name="device_sync_pair">डिवाइस पेयर करें</string>
     <string name="device_sync_scan">अपने कंप्यूटर पर दिखा QR कोड कैमरे से स्कैन करें</string>
     <string name="device_sync_where">अपने कंप्यूटर पर %1$s → %2$s → %3$s → %4$s खोलें।</string>

@@ -20,6 +20,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,7 @@ import desktop.signin.SyncPanel
 import desktop.ui.settings.Group
 import desktop.ui.signin.Qr
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -149,13 +151,38 @@ fun SyncGroup(
     setLookSettings: (Boolean) -> Unit,
 ) {
     Group(tr(R.string.device_sync)) {
-        if (panel != null) SyncRows(panel)
+        if (panel != null) {
+            DamagedPlaylists(panel)
+            SyncRows(panel)
+        }
         SwitchRow(
             tr(R.string.device_sync_look), s.behavior.syncLookSettings, info = tr(R.string.device_sync_look_info),
             changed = s.behavior.syncLookSettings != d.behavior.syncLookSettings,
         ) { setLookSettings(it) }
         val paired = panel?.control?.pairedPeers?.collectAsState()?.value.orEmpty().isNotEmpty()
         if (paired || s.behavior.liveView) liveView()
+    }
+}
+
+/** Shown only while this computer's playlist file didn't read: sync leaves the playlists alone until this is used. */
+@Composable
+private fun DamagedPlaylists(panel: SyncPanel) {
+    val whole by panel.playlistsWhole.collectAsState()
+    var open by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    if (whole) return
+    LinkRow(tr(R.string.device_sync_off), value = tr(R.string.device_sync_off_why), action = true) { open = !open }
+    if (open) LinkRow(
+        tr(R.string.device_sync_start_again), value = tr(if (failed) R.string.something_went_wrong else R.string.device_sync_start_again_detail),
+        enabled = !busy, action = true,
+    ) {
+        busy = true
+        scope.launch {
+            failed = !panel.startAgain()
+            busy = false
+        }
     }
 }
 

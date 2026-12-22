@@ -79,6 +79,9 @@ class PlaylistMirror(
         }
     }
 
+    /** Prism's playlists here may not be all of them (their file didn't read): [MirrorStore.letGoOfAll]. */
+    fun letGoOfAll(): Boolean = store.letGoOfAll()
+
     /**
      * Brings the mirrors and Prism's playlists in line. [changedOnly]: right after an edit here, only the playlists that
      * changed here are read (and new ones made); a full sync (after the account was read) reads every mirror.

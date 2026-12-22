@@ -77,6 +77,22 @@ class MirrorStore(private val file: File) {
         write()
     }
 
+    /**
+     * Forgets which playlist is whose mirror, in every account: a Prism playlist missing here then never counts as
+     * deleted. The mirrors stay in the account; one whose playlist is here (or comes back) is found by its marker and
+     * linked again, with nothing taken out of either. The ones let go or being deleted on purpose stay so. True once
+     * that's on the disk: a link left there would come back at the next start.
+     */
+    @Synchronized fun letGoOfAll(): Boolean {
+        updateAll { it.copy(links = emptyList(), backoff = emptyMap()) }
+        fun gone() = !file.isFile || runCatching { json.decodeFromString(MirrorFile.serializer(), file.readText()) }.getOrNull()?.accounts?.values?.all { it.links.isEmpty() } == true
+        if (!gone()) write()
+        if (!gone()) return false
+        if (file.isFile) runCatching { java.io.RandomAccessFile(file, "rw").use { it.fd.sync() } }
+        file.absoluteFile.parentFile?.let { com.prism.music.sync.syncFolder(it) }
+        return true
+    }
+
     private fun read(): MirrorFile = runCatching {
         if (file.isFile) json.decodeFromString(MirrorFile.serializer(), file.readText()) else MirrorFile()
     }.getOrElse { MirrorFile() }

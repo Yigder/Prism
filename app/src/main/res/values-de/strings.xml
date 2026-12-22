@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">Synchronisieren fehlgeschlagen: %1$s</string>
     <string name="device_sync_forget">Dieses Gerät vergessen</string>
     <string name="device_sync_forget_detail">%1$s wird nicht mehr synchronisiert. Deine Anmeldung bleibt.</string>
+    <string name="device_sync_off">Playlist-Synchronisierung ist aus</string>
+    <string name="device_sync_off_why">Prism konnte die Datei mit deinen Playlists nicht lesen. Die Datei wurde beiseitegelegt und Playlists werden nicht mehr synchronisiert. Auf deinen anderen Geräten und in deinem YouTube-Konto wurde nichts gelöscht.</string>
+    <string name="device_sync_start_again">Mit dem neu beginnen, was hier ist</string>
+    <string name="device_sync_start_again_detail">Playlists von deinen synchronisierten Geräten kommen hierher zurück. Nirgends wird etwas gelöscht, und die alte Datei bleibt auf diesem Gerät.</string>
     <string name="device_sync_pair">Gerät koppeln</string>
     <string name="device_sync_scan">Scanne den QR-Code auf deinem Computer mit deiner Kamera</string>
     <string name="device_sync_where">Öffne auf deinem Computer %1$s → %2$s → %3$s → %4$s.</string>

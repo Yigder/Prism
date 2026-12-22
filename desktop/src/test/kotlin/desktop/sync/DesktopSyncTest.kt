@@ -102,8 +102,8 @@ class DesktopSyncTest {
     }
 
     /** One device: its stores, its kinds and its runner. [phone]: prefs kept typed (Android's way) instead of the desktop's files. */
-    inner class Device(name: String, val me: SyncPeer, other: SyncPeer, phone: Boolean, limits: SyncLimits = SyncLimits.DESKTOP) {
-        val dir: File = Files.createTempDirectory(DesktopPaths.dataDir.toPath(), "$name-").toFile()
+    inner class Device(name: String, val me: SyncPeer, other: SyncPeer, phone: Boolean, limits: SyncLimits = SyncLimits.DESKTOP, before: (File) -> Unit = {}) {
+        val dir: File = Files.createTempDirectory(DesktopPaths.dataDir.toPath(), "$name-").toFile().also(before)
         val library = PrismLibrary(File(dir, "library"))
         val settings: SettingsRepository = DesktopSettings.open(dir, scope)
         private val typed = HashMap<String, TypedPrefs>()
@@ -172,6 +172,47 @@ class DesktopSyncTest {
         const val B = "bbbbbbbbbbb"
         const val C = "ccccccccccc"
         const val LOCAL = "local:42"
+    }
+
+    /**
+     * 1.9.2: the playlists' file didn't read at the next start. Sync leaves the playlists alone, and "Start again from
+     * what's here" brings the other device's back without taking one away there.
+     */
+    @Test
+    fun startingAgainFromADamagedLibraryDeletesNothingOnTheOtherDevice() = runBlocking {
+        val (phone, before) = pair()
+        phone.library.create("Road", listOf(song(A), song(B)))
+        before.library.create("Home", listOf(song(C)))
+        assertTrue(before.runner.runFirstSync(phonePeer))
+        before.runner.syncAll()
+        fun PrismLibrary.shown() = lists.value.associate { l -> l.title to l.songs.map { it.id } }
+        val both = mapOf("Road" to listOf(A, B), "Home" to listOf(C))
+        assertEquals(both, phone.library.shown())
+        assertEquals(both, before.library.shown())
+
+        // The same computer, started again on a file cut short.
+        val pc = Device("pc", pcPeer, phonePeer, phone = false, before = { dir ->
+            listOf("library", DesktopSync.DIR).forEach { File(before.dir, it).copyRecursively(File(dir, it)) }
+            File(dir, "library/prism.json").apply { writeText(readText().take(60)) }
+        })
+        phone.runner.transport = SyncTransport { _, b -> pc.runner.serve(phonePeer, b) }
+        pc.runner.transport = SyncTransport { _, b -> phone.runner.serve(pcPeer, b) }
+        assertFalse(pc.library.readable)
+        pc.library.create("After", listOf(song(A)))
+        pc.runner.syncAll()
+        assertEquals("left alone until it's asked", both, phone.library.shown())
+
+        assertTrue(pc.sync.startAgain())
+        pc.runner.syncAll()
+        phone.runner.syncAll()
+        val all = both + ("After" to listOf(A))
+        assertEquals(all, phone.library.shown())
+        assertEquals(all, pc.library.shown())
+        assertTrue(File(pc.dir, "library/${PrismLibrary.KEPT}").isFile)
+        // And it goes on as an ordinary sync.
+        pc.library.rename(pc.library.lists.value.first { it.title == "After" }.id, "Later", "")
+        pc.runner.syncAll()
+        assertEquals(both + ("Later" to listOf(A)), phone.library.shown())
     }
 
     /**

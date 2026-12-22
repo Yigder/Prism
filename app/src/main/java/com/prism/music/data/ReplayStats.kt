@@ -29,6 +29,51 @@ class Habits(
     val morningShare: Double get() = ((5..8).sumOf { byHour[it] }).toDouble() / total
 }
 
+/**
+ * When the plays of a stretch were, on the listener's clock, from one pass over them (1.9.2: a Rewind went over the
+ * year's plays three times, each time working out every play's date). [hours]: milliseconds in each hour of each weekday
+ * (weekday × 24 + hour, 0 = Monday, midnight); [byDay]: on each date.
+ */
+class PlayTimes private constructor(private val hours: LongArray, private val byDay: Map<LocalDate, Long>) {
+    companion object {
+        fun of(events: List<PlayEventEntity>, zone: ZoneId = ZoneId.systemDefault()): PlayTimes {
+            val hours = LongArray(7 * 24)
+            val byDay = HashMap<LocalDate, Long>()
+            for (e in events) {
+                val t = Instant.ofEpochMilli(e.timestamp).atZone(zone)
+                hours[(t.dayOfWeek.value - 1) * 24 + t.hour] += e.playedMs
+                byDay.merge(t.toLocalDate(), e.playedMs, Long::plus)
+            }
+            return PlayTimes(hours, byDay)
+        }
+    }
+
+    fun weekHours(): List<Long> = hours.toList()
+
+    /** Each day of [year] (index 0 = 1 January); other years' plays are left out. */
+    fun days(year: Int): List<Long> {
+        val out = LongArray(java.time.Year.of(year).length())
+        for ((d, ms) in byDay) if (d.year == year) out[d.dayOfYear - 1] = ms
+        return out.toList()
+    }
+
+    fun habits(): Habits {
+        val byHour = LongArray(24)
+        val byWeekday = LongArray(7)
+        for (i in hours.indices) { byHour[i % 24] += hours[i]; byWeekday[i / 24] += hours[i] }
+        var longest = 0
+        var run = 0
+        var prev: LocalDate? = null
+        for (d in byDay.keys.sorted()) {
+            run = if (prev != null && prev.plusDays(1) == d) run + 1 else 1
+            longest = maxOf(longest, run)
+            prev = d
+        }
+        val biggest = byDay.maxByOrNull { it.value }
+        return Habits(byHour, byWeekday, longest, biggest?.key, biggest?.value ?: 0)
+    }
+}
+
 @kotlinx.serialization.Serializable
 data class Personality(val name: String, val line: String)
 
@@ -41,27 +86,7 @@ object ReplayStats {
         else -> "${h - 12} PM"
     }
 
-    fun habits(events: List<PlayEventEntity>, zone: ZoneId = ZoneId.systemDefault()): Habits {
-        val byHour = LongArray(24)
-        val byWeekday = LongArray(7)
-        val byDay = HashMap<LocalDate, Long>()
-        for (e in events) {
-            val t = Instant.ofEpochMilli(e.timestamp).atZone(zone)
-            byHour[t.hour] += e.playedMs
-            byWeekday[t.dayOfWeek.value - 1] += e.playedMs
-            byDay.merge(t.toLocalDate(), e.playedMs, Long::plus)
-        }
-        var longest = 0
-        var run = 0
-        var prev: LocalDate? = null
-        for (d in byDay.keys.sorted()) {
-            run = if (prev != null && prev.plusDays(1) == d) run + 1 else 1
-            longest = maxOf(longest, run)
-            prev = d
-        }
-        val biggest = byDay.maxByOrNull { it.value }
-        return Habits(byHour, byWeekday, longest, biggest?.key, biggest?.value ?: 0)
-    }
+    fun habits(events: List<PlayEventEntity>, zone: ZoneId = ZoneId.systemDefault()): Habits = PlayTimes.of(events, zone).habits()
 
     /**
      * Your listening personality: whichever of these describes you most strongly,

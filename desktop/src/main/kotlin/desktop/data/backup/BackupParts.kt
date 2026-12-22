@@ -54,6 +54,7 @@ object PhoneParts {
         put("plays_as", null)
         // Sync's own data: never in a backup (the desktop's is <data>\sync, not in DesktopParts either).
         put("sync", null)
+        put("sync.old", null)
         // 1.9.0 I341 (#831), as on the phone: work and cache folders never travel; the listener's own Looks, fonts and
         // background photos are Settings.
         listOf("lyrics-tags", "seasonal", "autoeq", "karaoke").forEach { put(it, null) }

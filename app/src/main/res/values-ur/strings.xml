@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">سنک نہیں ہو سکا: %1$s</string>
     <string name="device_sync_forget">یہ آلہ بھول جائیں</string>
     <string name="device_sync_forget_detail">%1$s سنک ہونا بند کر دے گا۔ آپ کا سائن اِن رہے گا۔</string>
+    <string name="device_sync_off">پلے لسٹ سنک بند ہے</string>
+    <string name="device_sync_off_why">Prism وہ فائل نہیں پڑھ سکا جس میں آپ کی پلے لسٹس ہیں، اس لیے اس نے فائل الگ رکھ دی اور پلے لسٹس کو سنک کرنا روک دیا۔ آپ کے دوسرے آلات یا YouTube اکاؤنٹ سے کچھ حذف نہیں ہوا۔</string>
+    <string name="device_sync_start_again">جو یہاں ہے اسی سے دوبارہ شروع کریں</string>
+    <string name="device_sync_start_again_detail">آپ کے سنک شدہ آلات کی پلے لسٹس یہاں واپس آ جائیں گی۔ کہیں سے کچھ حذف نہیں ہوگا، اور پرانی فائل اسی آلے پر رہے گی۔</string>
     <string name="device_sync_pair">آلہ جوڑیں</string>
     <string name="device_sync_scan">اپنے کمپیوٹر پر QR کوڈ کیمرے سے اسکین کریں</string>
     <string name="device_sync_where">اپنے کمپیوٹر پر %1$s ← %2$s ← %3$s ← %4$s کھولیں۔</string>

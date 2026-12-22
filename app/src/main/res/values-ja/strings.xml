@@ -5979,6 +5979,10 @@
     <string name="device_sync_failed">同期できませんでした: %1$s</string>
     <string name="device_sync_forget">このデバイスを削除</string>
     <string name="device_sync_forget_detail">%1$sとの同期を止めます。サインインはそのままです。</string>
+    <string name="device_sync_off">プレイリストの同期はオフです</string>
+    <string name="device_sync_off_why">プレイリストを保存しているファイルを読み込めなかったため、Prismはそのファイルを別に残し、プレイリストの同期を止めました。ほかのデバイスやYouTubeアカウントからは何も削除されていません。</string>
+    <string name="device_sync_start_again">ここにあるものからやり直す</string>
+    <string name="device_sync_start_again_detail">同期しているデバイスのプレイリストがここに戻ります。どこからも何も削除されず、古いファイルはこのデバイスに残ります。</string>
     <string name="device_sync_pair">デバイスをペアリング</string>
     <string name="device_sync_scan">パソコンに表示されたQRコードをカメラでスキャン</string>
     <string name="device_sync_where">パソコンで %1$s → %2$s → %3$s → %4$s を開きます。</string>

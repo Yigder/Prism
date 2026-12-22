@@ -1091,6 +1091,14 @@ class AppContainer(val app: Application) {
             }
         }
     }
+    /**
+     * Settings → Sync's "Start again from what's here", after the playlists' file didn't read: the YouTube mirrors' links
+     * go first, then sync's old store, and only then do the playlists here count as the library again. Stopped anywhere
+     * before that, everything stays off and it can be asked again.
+     */
+    suspend fun startLibraryAgain(): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching { playlistMirror.letGoOfAll() && phoneSync.startAgain() }.getOrDefault(false)
+    }
     private val syncGate by lazy { com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings) }
 
     /**

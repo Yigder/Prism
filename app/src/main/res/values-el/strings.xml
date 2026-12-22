@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">Δεν ήταν δυνατός ο συγχρονισμός: %1$s</string>
     <string name="device_sync_forget">Διαγραφή αυτής της συσκευής</string>
     <string name="device_sync_forget_detail">Η συσκευή %1$s σταματά να συγχρονίζεται. Η σύνδεσή σας μένει.</string>
+    <string name="device_sync_off">Ο συγχρονισμός playlist είναι ανενεργός</string>
+    <string name="device_sync_off_why">Το Prism δεν μπόρεσε να διαβάσει το αρχείο με τις playlist σας, οπότε το κράτησε στην άκρη και σταμάτησε να συγχρονίζει τις playlist. Δεν διαγράφηκε τίποτα στις άλλες συσκευές σας ή στον λογαριασμό σας στο YouTube.</string>
+    <string name="device_sync_start_again">Νέα αρχή με όσα υπάρχουν εδώ</string>
+    <string name="device_sync_start_again_detail">Οι playlist από τις συγχρονισμένες συσκευές σας επιστρέφουν εδώ. Δεν διαγράφεται τίποτα πουθενά και το παλιό αρχείο μένει σε αυτή τη συσκευή.</string>
     <string name="device_sync_pair">Σύζευξη συσκευής</string>
     <string name="device_sync_scan">Σαρώστε με την κάμερα τον κωδικό QR στον υπολογιστή σας</string>
     <string name="device_sync_where">Στον υπολογιστή, ανοίξτε %1$s → %2$s → %3$s → %4$s.</string>

@@ -207,6 +207,56 @@ class PrismLibraryTest {
         dir.deleteRecursively()
     }
 
+    /** 1.9.2: "Start again from what's here": the playlists here are the library again, and the damaged file is still kept. */
+    @Test
+    fun startingAgainTakesWhatIsHereAndKeepsTheDamagedFile() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val torn = """{"lists":[{"id":"prism:1","title":"Road"""
+        java.io.File(dir, "prism.json").writeText(torn)
+        val lib = PrismLibrary(dir)
+        assertFalse(lib.whole.value)
+        lib.create("After", listOf(song("a")))
+        // A file that can't be written: nothing changes, and it can be asked again.
+        val blocked = java.io.File(dir, "prism.json.tmp").apply { mkdirs() }
+        assertFalse(lib.startAgain())
+        assertFalse(lib.readable)
+        assertEquals(torn, java.io.File(dir, PrismLibrary.DAMAGED).readText())
+        blocked.delete()
+
+        assertTrue(lib.startAgain())
+        assertTrue(lib.readable)
+        assertTrue(lib.whole.value)
+        assertTrue(com.prism.music.data.PrismLists(lib).loaded())
+        assertEquals(torn, java.io.File(dir, PrismLibrary.KEPT).readText())
+        val again = PrismLibrary(dir)
+        assertTrue("and after a restart", again.readable)
+        assertEquals(listOf("After"), again.lists.value.map { it.title })
+        dir.deleteRecursively()
+    }
+
+    /** The same before anything was changed (the damaged file is still prism.json), and for a second damaged file: each is kept. */
+    @Test
+    fun everyDamagedFileIsKept() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val file = java.io.File(dir, "prism.json")
+        file.writeText("first")
+        assertTrue(PrismLibrary(dir).startAgain())
+        assertTrue(PrismLibrary(dir).readable)
+        file.writeText("second")
+        PrismLibrary(dir).create("B")
+        file.writeText("third")
+        val lib = PrismLibrary(dir)
+        lib.create("C")
+        assertTrue(lib.startAgain())
+        assertEquals(
+            setOf("first", "second", "third"),
+            dir.listFiles()!!.filter { it.name.startsWith(PrismLibrary.KEPT) }.map { it.readText() }.toSet(),
+        )
+        assertFalse(java.io.File(dir, PrismLibrary.DAMAGED).exists())
+        assertEquals(listOf("C"), PrismLibrary(dir).lists.value.map { it.title })
+        dir.deleteRecursively()
+    }
+
     /** 1.9.1: a deleted playlist leaves its folder, which went on counting it. */
     @Test
     fun aDeletedPlaylistLeavesItsFolder() {
@@ -226,6 +276,24 @@ class PrismLibraryTest {
         // A YouTube one, by its browse id.
         lib.leaveFolder("VLPL1")
         assertEquals(emptyList<String>(), PrismLibrary(dir).folders.value.single().playlists)
+        dir.deleteRecursively()
+    }
+
+    /** 1.9.2: picked songs leave a playlist in one change (one write), however many they are, and the rest keep their order. */
+    @Test
+    fun pickedSongsLeaveInOneGo() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val id = lib.create("Road", (1..6).map { song("$it") })
+        var changes = 0
+        val before = com.prism.music.sync.SyncSignal.listener
+        com.prism.music.sync.SyncSignal.listener = { changes++ }
+        try {
+            lib.removeAll(id, setOf("1", "3", "6", "not in it"))
+            lib.removeAll(id, emptySet())
+        } finally { com.prism.music.sync.SyncSignal.listener = before }
+        assertEquals(1, changes)
+        assertEquals(listOf("2", "4", "5"), PrismLibrary(dir).list(id)!!.songs.map { it.id })
         dir.deleteRecursively()
     }
 
