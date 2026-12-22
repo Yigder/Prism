@@ -25,6 +25,12 @@ if ! mv -- "$staged" "$dest"; then
   [[ -z "${backup:-}" ]] || mv -- "$backup" "$dest"
   exit 1
 fi
+# Keep only the newest backup: the one just made. Only folders of that name pattern, never a link's target.
+if [[ -n "${backup:-}" ]]; then
+  for old in "$base"/prism-desktop.previous.????????; do
+    if [[ -d "$old" && ! -L "$old" && "$old" != "$backup" ]]; then rm -rf -- "$old"; fi
+  done
+fi
 python3 - "$dest" "$apps" <<'PY'
 import sys
 from pathlib import Path
