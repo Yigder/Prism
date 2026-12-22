@@ -20,6 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +39,8 @@ import desktop.ui.components.SecondaryActionButton
 import desktop.ui.components.SongActions
 import desktop.ui.components.TrackRow
 import desktop.ui.theme.PrismDesktopTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /** Tags for tests. */
@@ -70,6 +73,8 @@ fun LocalFilesScreen(
     /** Reads the folders again (off the UI thread). */
     rescan: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Whether a picked folder can be read now; asked off the UI thread (a sleeping network drive takes many seconds). */
+    isFolder: (String) -> Boolean = { File(it).isDirectory },
 ) {
     val colors = PrismDesktopTheme.colors
     val spacing = PrismDesktopTheme.spacing
@@ -78,6 +83,10 @@ fun LocalFilesScreen(
     val scanning by library.scanning.collectAsState()
     val songs = remember(tracks) { tracks.map { it.song } }
     val tap = onPlayTapped ?: onPlaySongs
+    // Looked at again after each read of the folders; until then a folder shows as it is named.
+    val gone by produceState(emptySet<String>(), folders, scanning) {
+        value = withContext(Dispatchers.IO) { folders.filterNotTo(HashSet()) { isFolder(it) } }
+    }
 
     Column(modifier.fillMaxSize().padding(horizontal = spacing.xl, vertical = spacing.md).testTag(LocalFilesTags.SCREEN)) {
         Text(tr(R.string.local_files), style = MaterialTheme.typography.displaySmall, color = colors.material.onSurface)
@@ -86,7 +95,7 @@ fun LocalFilesScreen(
         folders.forEach { path ->
             Row(Modifier.fillMaxWidth().testTag(LocalFilesTags.folder(path)), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (File(path).isDirectory) path else "$path · ${tr(R.string.this_folder_is_gone)}",
+                    if (path !in gone) path else "$path · ${tr(R.string.this_folder_is_gone)}",
                     style = MaterialTheme.typography.bodySmall, color = colors.material.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                 )
