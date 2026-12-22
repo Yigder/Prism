@@ -1840,6 +1840,10 @@
     <string name="your_artists">ศิลปินของคุณ</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">เริ่มต้นใช้งาน เลือกศิลปิน รายการโปรด ติดดาว คำแนะนำ</string>
     <string name="new_release_notifications">การแจ้งเตือนเพลงใหม่</string>
+    <string name="new_episode_notifications">การแจ้งเตือนตอนใหม่</string>
+    <string name="new_episode_notifications_info">เปิดได้จากเมนู ⋯ ของรายการ</string>
+    <string name="turn_all_off">ปิดทั้งหมด</string>
+    <string name="episode_alerts_keywords">พอดแคสต์ แจ้งเตือน ติดตาม ตอนใหม่</string>
     <string name="release_radar_new_music_alerts">release radar เพลงใหม่ แจ้งเตือน</string>
     <string name="make_my_mixes_again">สร้างมิกซ์ของฉันใหม่</string>
     <string name="mixes_group">มิกซ์</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">ที่อยู่ฟีดของรายการ</string>
     <string name="rss_add_info">วางที่อยู่ฟีด RSS ของรายการ ซึ่งมักระบุไว้บนเว็บไซต์หรือผู้ให้บริการโฮสต์ Prism อ่านฟีดจากเซิร์ฟเวอร์ของพอดแคสต์เอง และเล่นตอนต่าง ๆ จากที่นั่น โดยไม่ผ่าน YouTube และไม่ต้องมีบัญชี รายการจะถูกเก็บไว้บนโทรศัพท์เครื่องนี้และรวมอยู่ในข้อมูลสำรองของคุณ Prism ใช้เฉพาะการเชื่อมต่อที่ปลอดภัย และเฉพาะที่อยู่บนอินเทอร์เน็ตสาธารณะเท่านั้น</string>
     <string name="rss_remove_show">ลบรายการ</string>
+    <string name="new_episodes">ตอนใหม่</string>
+    <string name="new_episodes_channel_desc">ตอนใหม่ของรายการที่คุณเปิดการแจ้งเตือนไว้</string>
+    <string name="episode_alerts_refused">Prism ส่งการแจ้งเตือนไม่ได้ โปรดอนุญาตในการตั้งค่า Android ก่อน</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">ตอนใหม่ %d ตอน</item>
+    </plurals>
     <string name="rss_remove_show_title">ลบ %1$s ไหม</string>
     <string name="rss_remove_show_detail">รายการจะหายไปจากโทรศัพท์เครื่องนี้ พร้อมตำแหน่งที่คุณฟังค้างไว้ในแต่ละตอน คุณเพิ่มกลับได้ด้วยที่อยู่ฟีด</string>
     <string name="rss_show_gone">รายการนี้ไม่อยู่ที่นี่แล้ว</string>

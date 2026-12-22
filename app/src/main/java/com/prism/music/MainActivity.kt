@@ -178,7 +178,10 @@ open class MainActivity : ComponentActivity() {
     }
     private val deepLink = MutableStateFlow<Uri?>(null)
 
-    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        val c = container
+        c.notificationAnswer?.let { answer -> c.notificationAnswer = null; answer(com.prism.music.data.Notifications.allowed(this)) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prismEdgeToEdge()
@@ -1531,6 +1534,9 @@ internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         }
         // Release Radar's notification.
         uri.scheme == "prism" && uri.host == "releases" -> nav.go(Routes.NEW_RELEASES)
+        // New episodes (1.9.2): one show's page, or the Podcasts page for several.
+        uri.scheme == "prism" && uri.host == "podcast" -> uri.getQueryParameter("id")?.let { nav.go(Routes.podcast(it)) } ?: Unit
+        uri.scheme == "prism" && uri.host == "podcasts" -> nav.go(Routes.PODCASTS)
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)
         // Bring your history's matching notification (1.8.1).
         uri.scheme == "prism" && uri.host == "bring" -> nav.go(Routes.BRING_HISTORY)

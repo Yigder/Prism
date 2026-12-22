@@ -1845,6 +1845,10 @@
     <string name="your_artists">فنانوك</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">بداية الاستخدام اختيار فنانين مفضّلون مميزون بنجمة توصيات</string>
     <string name="new_release_notifications">إشعارات الإصدارات الجديدة</string>
+    <string name="new_episode_notifications">إشعارات الحلقات الجديدة</string>
+    <string name="new_episode_notifications_info">شغّلها من قائمة ⋯ في صفحة البرنامج.</string>
+    <string name="turn_all_off">إيقاف الكل</string>
+    <string name="episode_alerts_keywords">بودكاست تنبيهات إشعار متابعة حلقة جديدة</string>
     <string name="release_radar_new_music_alerts">رادار الإصدارات موسيقى جديدة تنبيهات</string>
     <string name="make_my_mixes_again">إعادة إنشاء الميكسات الخاصة بي</string>
     <string name="mixes_group">الميكسات</string>
@@ -4987,6 +4991,17 @@
     <string name="rss_feed_address">عنوان موجز البرنامج</string>
     <string name="rss_add_info">الصق عنوان موجز RSS لبرنامج؛ وغالبًا ما يعرضه موقعه أو مضيفه. يقرأ Prism الموجز من خادم البودكاست نفسه ويشغّل الحلقات من هناك، دون YouTube ودون حساب. يُحفظ البرنامج على هذا الهاتف ويدخل في نسخك الاحتياطية. يستخدم Prism الاتصالات الآمنة فقط، وللعناوين على الإنترنت العام فقط.</string>
     <string name="rss_remove_show">إزالة البرنامج</string>
+    <string name="new_episodes">حلقات جديدة</string>
+    <string name="new_episodes_channel_desc">الحلقات الجديدة للبرامج التي تشغّل هذا لها.</string>
+    <string name="episode_alerts_refused">لا يستطيع Prism إرسال الإشعارات. اسمح بها أولًا في إعدادات Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="zero">%d حلقة جديدة</item>
+        <item quantity="one">%d حلقة جديدة</item>
+        <item quantity="two">%d حلقتان جديدتان</item>
+        <item quantity="few">%d حلقات جديدة</item>
+        <item quantity="many">%d حلقة جديدة</item>
+        <item quantity="other">%d حلقة جديدة</item>
+    </plurals>
     <string name="rss_remove_show_title">إزالة %1$s؟</string>
     <string name="rss_remove_show_detail">سيُحذف من هذا الهاتف مع موضعك في حلقاته. يمكنك إضافته مجددًا بعنوان موجزه.</string>
     <string name="rss_show_gone">هذا البرنامج لم يعد هنا</string>

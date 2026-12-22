@@ -1841,6 +1841,10 @@
     <string name="your_artists">आपके कलाकार</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">शुरुआत कलाकार चुनें पसंदीदा स्टार सुझाव</string>
     <string name="new_release_notifications">नई रिलीज़ के नोटिफ़िकेशन</string>
+    <string name="new_episode_notifications">नए एपिसोड की सूचनाएँ</string>
+    <string name="new_episode_notifications_info">किसी शो के ⋯ मेन्यू से चालू करें।</string>
+    <string name="turn_all_off">सभी बंद करें</string>
+    <string name="episode_alerts_keywords">पॉडकास्ट अलर्ट सूचना फ़ॉलो नया एपिसोड</string>
     <string name="release_radar_new_music_alerts">रिलीज़ रडार नया संगीत अलर्ट</string>
     <string name="make_my_mixes_again">मेरे मिक्स फिर से बनाएं</string>
     <string name="mixes_group">मिक्स</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">शो का फ़ीड पता</string>
     <string name="rss_add_info">किसी शो के RSS फ़ीड का पता पेस्ट करें; उसकी वेबसाइट या होस्ट पर आमतौर पर वह लिखा होता है। Prism फ़ीड को पॉडकास्ट के अपने सर्वर से पढ़ता है और एपिसोड वहीं से चलाता है, बिना YouTube और बिना खाते के। शो इस फ़ोन पर रखा जाता है और आपके बैकअप में जाता है। Prism सिर्फ़ सुरक्षित कनेक्शन इस्तेमाल करता है, और वह भी सिर्फ़ सार्वजनिक इंटरनेट के पतों के लिए।</string>
     <string name="rss_remove_show">शो हटाएँ</string>
+    <string name="new_episodes">नए एपिसोड</string>
+    <string name="new_episodes_channel_desc">जिन शो के लिए आप इसे चालू करते हैं, उनके नए एपिसोड।</string>
+    <string name="episode_alerts_refused">Prism सूचनाएँ नहीं भेज सकता। पहले Android की सेटिंग में अनुमति दें।</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d नया एपिसोड</item>
+        <item quantity="other">%d नए एपिसोड</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s हटाएँ?</string>
     <string name="rss_remove_show_detail">यह इस फ़ोन से हट जाएगा, उसके एपिसोड में आपकी जगह के साथ। आप इसे फ़ीड पते से फिर जोड़ सकते हैं।</string>
     <string name="rss_show_gone">यह शो अब यहाँ नहीं है</string>

@@ -1841,6 +1841,10 @@
     <string name="your_artists">Mga artist mo</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">onboarding pumili ng artist paborito naka-star rekomendasyon</string>
     <string name="new_release_notifications">Mga notification ng bagong release</string>
+    <string name="new_episode_notifications">Mga notification ng bagong episode</string>
+    <string name="new_episode_notifications_info">I-on ito sa ⋯ menu ng isang show.</string>
+    <string name="turn_all_off">I-off lahat</string>
+    <string name="episode_alerts_keywords">podcast alerto abiso subaybayan bagong episode</string>
     <string name="release_radar_new_music_alerts">release radar bagong musika alerto</string>
     <string name="make_my_mixes_again">Gawin ulit ang mga mix ko</string>
     <string name="mixes_group">Mga mix</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Address ng feed ng show</string>
     <string name="rss_add_info">I-paste ang address ng RSS feed ng isang show; karaniwang nakalista ito sa website o host nito. Binabasa ng Prism ang feed mula sa sarili nitong server ng podcast at doon nagpe-play ng mga episode, nang walang YouTube at walang account. Nakatago sa phone na ito ang show at kasama ito sa mga backup mo. Secure na koneksyon lang ang ginagamit ng Prism, at para lang sa mga address sa pampublikong internet.</string>
     <string name="rss_remove_show">Alisin ang show</string>
+    <string name="new_episodes">Mga bagong episode</string>
+    <string name="new_episodes_channel_desc">Mga bagong episode ng mga show na in-on mo ito.</string>
+    <string name="episode_alerts_refused">Hindi makapagpadala ng notification ang Prism. Payagan muna ito sa mga setting ng Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d bagong episode</item>
+        <item quantity="other">%d na bagong episode</item>
+    </plurals>
     <string name="rss_remove_show_title">Alisin ang %1$s?</string>
     <string name="rss_remove_show_detail">Aalisin ito sa phone na ito, kasama ang pinakahuli mong napakinggan sa mga episode nito. Maidaragdag mo ulit ito gamit ang address ng feed nito.</string>
     <string name="rss_show_gone">Wala na ang show na ito rito</string>

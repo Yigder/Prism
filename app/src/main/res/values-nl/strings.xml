@@ -1841,6 +1841,10 @@
     <string name="your_artists">Je artiesten</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">eerste keer artiesten kiezen favorieten ster aanbevelingen</string>
     <string name="new_release_notifications">Meldingen voor nieuwe releases</string>
+    <string name="new_episode_notifications">Meldingen voor nieuwe afleveringen</string>
+    <string name="new_episode_notifications_info">Zet ze aan via het ⋯-menu van een podcast.</string>
+    <string name="turn_all_off">Alles uitzetten</string>
+    <string name="episode_alerts_keywords">podcast meldingen notificatie volgen nieuwe aflevering</string>
     <string name="release_radar_new_music_alerts">release radar nieuwe muziek meldingen</string>
     <string name="make_my_mixes_again">Mijn mixen opnieuw maken</string>
     <string name="mixes_group">Mixen</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Het feedadres van de show</string>
     <string name="rss_add_info">Plak het adres van de RSS-feed van een show; de website of host ervan vermeldt het meestal. Prism leest de feed van de eigen server van de podcast en speelt de afleveringen daar vandaan af, zonder YouTube en zonder account. De show wordt op deze telefoon bewaard en zit in je back-ups. Prism gebruikt alleen beveiligde verbindingen, en alleen voor adressen op het openbare internet.</string>
     <string name="rss_remove_show">Show verwijderen</string>
+    <string name="new_episodes">Nieuwe afleveringen</string>
+    <string name="new_episodes_channel_desc">Nieuwe afleveringen van de podcasts waarvoor je dit aanzet.</string>
+    <string name="episode_alerts_refused">Prism kan geen meldingen sturen. Sta ze eerst toe in de instellingen van Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nieuwe aflevering</item>
+        <item quantity="other">%d nieuwe afleveringen</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s verwijderen?</string>
     <string name="rss_remove_show_detail">Hij verdwijnt van deze telefoon, samen met je plek in de afleveringen. Je kunt hem opnieuw toevoegen met het feedadres.</string>
     <string name="rss_show_gone">Deze show is er niet meer</string>

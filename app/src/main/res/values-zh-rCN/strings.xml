@@ -1840,6 +1840,10 @@
     <string name="your_artists">你的艺人</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">引导 选择艺人 收藏 星标 推荐</string>
     <string name="new_release_notifications">新发行通知</string>
+    <string name="new_episode_notifications">新单集通知</string>
+    <string name="new_episode_notifications_info">在节目的 ⋯ 菜单中开启。</string>
+    <string name="turn_all_off">全部关闭</string>
+    <string name="episode_alerts_keywords">播客 提醒 通知 关注 新单集</string>
     <string name="release_radar_new_music_alerts">新歌雷达 新音乐 提醒</string>
     <string name="make_my_mixes_again">重新生成我的合辑</string>
     <string name="mixes_group">合辑</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">节目的订阅源地址</string>
     <string name="rss_add_info">粘贴节目的 RSS 订阅源地址，通常可在节目的网站或托管平台上找到。Prism 会从播客自己的服务器读取订阅源，并从那里播放单集，无需 YouTube，也无需账号。节目保存在这台手机上，并包含在备份中。Prism 只使用安全连接，并且只访问公共互联网上的地址。</string>
     <string name="rss_remove_show">移除节目</string>
+    <string name="new_episodes">新单集</string>
+    <string name="new_episodes_channel_desc">你开启此功能的节目的新单集。</string>
+    <string name="episode_alerts_refused">Prism 无法发送通知。请先在 Android 设置中允许。</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">%d 个新单集</item>
+    </plurals>
     <string name="rss_remove_show_title">移除 %1$s？</string>
     <string name="rss_remove_show_detail">它会连同你在各单集中的播放进度一起从这台手机中移除。你可以用订阅源地址重新添加。</string>
     <string name="rss_show_gone">此节目已不在这里</string>

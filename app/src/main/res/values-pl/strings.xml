@@ -1843,6 +1843,10 @@
     <string name="your_artists">Twoi wykonawcy</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">wprowadzenie wybierz wykonawców ulubieni gwiazdka rekomendacje</string>
     <string name="new_release_notifications">Powiadomienia o nowych wydaniach</string>
+    <string name="new_episode_notifications">Powiadomienia o nowych odcinkach</string>
+    <string name="new_episode_notifications_info">Włączysz je w menu ⋯ podcastu.</string>
+    <string name="turn_all_off">Wyłącz wszystkie</string>
+    <string name="episode_alerts_keywords">podcast alerty powiadomienia obserwuj nowy odcinek</string>
     <string name="release_radar_new_music_alerts">release radar nowa muzyka alerty powiadomienia</string>
     <string name="make_my_mixes_again">Utwórz moje miksy od nowa</string>
     <string name="mixes_group">Miksy</string>
@@ -4855,6 +4859,15 @@
     <string name="rss_feed_address">Adres kanału podcastu</string>
     <string name="rss_add_info">Wklej adres kanału RSS podcastu; zwykle podaje go strona podcastu lub hostingu. Prism czyta kanał z serwera podcastu i stamtąd odtwarza odcinki, bez YouTube i bez konta. Podcast jest przechowywany na tym telefonie i trafia do kopii zapasowych. Prism używa wyłącznie bezpiecznych połączeń i tylko dla adresów w publicznym internecie.</string>
     <string name="rss_remove_show">Usuń podcast</string>
+    <string name="new_episodes">Nowe odcinki</string>
+    <string name="new_episodes_channel_desc">Nowe odcinki podcastów, dla których to włączysz.</string>
+    <string name="episode_alerts_refused">Prism nie może wysyłać powiadomień. Najpierw zezwól na nie w ustawieniach Androida.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nowy odcinek</item>
+        <item quantity="few">%d nowe odcinki</item>
+        <item quantity="many">%d nowych odcinków</item>
+        <item quantity="other">%d nowego odcinka</item>
+    </plurals>
     <string name="rss_remove_show_title">Usunąć „%1$s”?</string>
     <string name="rss_remove_show_detail">Zniknie z tego telefonu razem z twoim miejscem w odcinkach. Możesz dodać go ponownie, podając adres kanału.</string>
     <string name="rss_show_gone">Tego podcastu już tu nie ma</string>

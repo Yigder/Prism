@@ -1840,6 +1840,10 @@
     <string name="your_artists">Artis anda</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">permulaan pilih artis kegemaran dibintangkan cadangan</string>
     <string name="new_release_notifications">Pemberitahuan keluaran baharu</string>
+    <string name="new_episode_notifications">Pemberitahuan episod baharu</string>
+    <string name="new_episode_notifications_info">Hidupkan daripada menu ⋯ sesebuah rancangan.</string>
+    <string name="turn_all_off">Matikan semua</string>
+    <string name="episode_alerts_keywords">podcast amaran pemberitahuan ikuti episod baharu</string>
     <string name="release_radar_new_music_alerts">release radar muzik baharu makluman</string>
     <string name="make_my_mixes_again">Buat semula campuran saya</string>
     <string name="mixes_group">Campuran</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">Alamat suapan rancangan</string>
     <string name="rss_add_info">Tampal alamat suapan RSS sesebuah rancangan; laman web atau hosnya biasanya menyenaraikannya. Prism membaca suapan daripada pelayan podcast itu sendiri dan memainkan episod dari sana, tanpa YouTube dan tanpa akaun. Rancangan disimpan di telefon ini dan termasuk dalam sandaran anda. Prism hanya menggunakan sambungan selamat, dan hanya untuk alamat di internet awam.</string>
     <string name="rss_remove_show">Alih keluar rancangan</string>
+    <string name="new_episodes">Episod baharu</string>
+    <string name="new_episodes_channel_desc">Episod baharu daripada rancangan yang anda hidupkan.</string>
+    <string name="episode_alerts_refused">Prism tidak dapat menghantar pemberitahuan. Benarkannya dahulu dalam tetapan Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">%d episod baharu</item>
+    </plurals>
     <string name="rss_remove_show_title">Alih keluar %1$s?</string>
     <string name="rss_remove_show_detail">Ia dialih keluar daripada telefon ini, bersama kedudukan anda dalam episodnya. Anda boleh menambahnya semula dengan alamat suapannya.</string>
     <string name="rss_show_gone">Rancangan ini tiada lagi</string>

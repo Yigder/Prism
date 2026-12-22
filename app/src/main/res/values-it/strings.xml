@@ -1842,6 +1842,10 @@
     <string name="your_artists">I tuoi artisti</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">configurazione iniziale scegli artisti preferiti stella consigli</string>
     <string name="new_release_notifications">Notifiche delle nuove uscite</string>
+    <string name="new_episode_notifications">Notifiche di nuovi episodi</string>
+    <string name="new_episode_notifications_info">Attivale dal menu ⋯ di un programma.</string>
+    <string name="turn_all_off">Disattiva tutto</string>
+    <string name="episode_alerts_keywords">podcast avvisi notifica seguire nuovo episodio</string>
     <string name="release_radar_new_music_alerts">release radar nuova musica avvisi</string>
     <string name="make_my_mixes_again">Ricrea i miei mix</string>
     <string name="mixes_group">Mix</string>
@@ -4789,6 +4793,14 @@
     <string name="rss_feed_address">Indirizzo del feed del programma</string>
     <string name="rss_add_info">Incolla l\'indirizzo del feed RSS di un programma; di solito lo indicano il suo sito web o il suo host. Prism legge il feed dal server del podcast e riproduce gli episodi da lì, senza YouTube e senza account. Il programma resta su questo telefono e finisce nei tuoi backup. Prism usa solo connessioni sicure, e solo per indirizzi di internet pubblico.</string>
     <string name="rss_remove_show">Rimuovi programma</string>
+    <string name="new_episodes">Nuovi episodi</string>
+    <string name="new_episodes_channel_desc">Nuovi episodi dei programmi per cui lo attivi.</string>
+    <string name="episode_alerts_refused">Prism non può inviare notifiche. Consentile prima nelle impostazioni di Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nuovo episodio</item>
+        <item quantity="many">%d nuovi episodi</item>
+        <item quantity="other">%d nuovi episodi</item>
+    </plurals>
     <string name="rss_remove_show_title">Rimuovere %1$s?</string>
     <string name="rss_remove_show_detail">Sparisce da questo telefono, insieme al punto in cui eri negli episodi. Puoi aggiungerlo di nuovo con l\'indirizzo del suo feed.</string>
     <string name="rss_show_gone">Questo programma non c\'è più</string>

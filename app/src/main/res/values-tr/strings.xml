@@ -1841,6 +1841,10 @@
     <string name="your_artists">Sanatçıların</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">başlangıç sanatçı seç favoriler yıldızlı öneriler</string>
     <string name="new_release_notifications">Yeni çıkan bildirimleri</string>
+    <string name="new_episode_notifications">Yeni bölüm bildirimleri</string>
+    <string name="new_episode_notifications_info">Bir programın ⋯ menüsünden açabilirsin.</string>
+    <string name="turn_all_off">Tümünü kapat</string>
+    <string name="episode_alerts_keywords">podcast uyarı bildirim takip yeni bölüm</string>
     <string name="release_radar_new_music_alerts">release radar yeni müzik uyarılar bildirim</string>
     <string name="make_my_mixes_again">Mix\'lerimi yeniden hazırla</string>
     <string name="mixes_group">Mix\'ler</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Programın akış adresi</string>
     <string name="rss_add_info">Bir programın RSS akışının adresini yapıştır; genellikle web sitesinde veya barındırıcısında yazar. Prism akışı podcast\'in kendi sunucusundan okur ve bölümleri oradan çalar; YouTube ve hesap gerekmez. Program bu telefonda tutulur ve yedeklerine girer. Prism yalnızca güvenli bağlantı kullanır, o da yalnızca genel internetteki adresler için.</string>
     <string name="rss_remove_show">Programı kaldır</string>
+    <string name="new_episodes">Yeni bölümler</string>
+    <string name="new_episodes_channel_desc">Bunu açtığın programların yeni bölümleri.</string>
+    <string name="episode_alerts_refused">Prism bildirim gönderemiyor. Önce Android ayarlarından izin ver.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d yeni bölüm</item>
+        <item quantity="other">%d yeni bölüm</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s kaldırılsın mı?</string>
     <string name="rss_remove_show_detail">Bölümlerdeki yerinle birlikte bu telefondan kalkar. Akış adresiyle yeniden ekleyebilirsin.</string>
     <string name="rss_show_gone">Bu program artık burada değil</string>

@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.navigation.compose.ComposeNavigator
 import com.prism.music.data.HistoryPause
@@ -163,6 +164,22 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertFalse(hasRow(t(R.string.a_song_and_its_video_as)))
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasText(t(R.string.imp_always_counted))).fetchSemanticsNodes().isEmpty())
         assertTrue(SettingsIndex.entries.none { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.title == t(R.string.a_song_and_its_video_as) })
+    }
+
+    /** 1.9.2: "New episode notifications" is there once there is a show, names the ones on, and turns them all off. */
+    @Test fun newEpisodeNotificationsListsTheShowsThatAreOn() {
+        container.episodeAlerts.turnOn("show", "The Show", emptyList())
+        try {
+            show()
+            assertBudgets("a show on")
+            assertEquals(listOf(gMade, t(R.string.podcasts), gMixes, gRadios, gHistory, gReplay), groupTitles())
+            assertEquals("The Show", valueOf(t(R.string.new_episode_notifications)))
+            tap(t(R.string.new_episode_notifications))
+            compose.onNode(androidx.compose.ui.test.hasText(t(R.string.turn_all_off))).performClick()
+            compose.waitUntil(5_000) { !container.episodeAlerts.any() }
+        } finally {
+            container.episodeAlerts.turnAllOff()
+        }
     }
 
     /** Principle 8: every stored setting the ledger gives Recommendations & history has its control here, and the control stores it. */
@@ -350,6 +367,8 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gRadios), to(gRadios))
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gMade), to(gMade))
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, gReplay), to(gReplay))
+        // 1.9.2: the Podcasts group is there only once there is a show to follow.
+        container.episodeAlerts.turnOn("show", "The Show", emptyList())
         show(over = signedIn)
         val drawn = groupTitles().toSet()
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.group.isNotBlank() }
@@ -365,6 +384,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
             val title = r.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: continue
             assertTrue("\"$title\" has no line in search", mine.any { it.title == title })
         }
+        container.episodeAlerts.turnAllOff()
         // The account's row says what it needs, and search still finds the page by its old name.
         assertFalse(mine.single { it.title == account }.needs!!.on(AppSettings()))
         assertTrue(SettingsIndex.search("private session").any { it.title == pause })

@@ -1842,6 +1842,10 @@
     <string name="your_artists">האומנים שלך</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">היכרות בחירת אומנים מועדפים כוכב המלצות</string>
     <string name="new_release_notifications">התראות על הוצאות חדשות</string>
+    <string name="new_episode_notifications">התראות על פרקים חדשים</string>
+    <string name="new_episode_notifications_info">מפעילים מתפריט ⋯ של תוכנית.</string>
+    <string name="turn_all_off">כיבוי הכול</string>
+    <string name="episode_alerts_keywords">פודקאסט התראות עדכון מעקב פרק חדש</string>
     <string name="release_radar_new_music_alerts">release radar מוזיקה חדשה התראות</string>
     <string name="make_my_mixes_again">יצירה מחדש של המיקסים שלי</string>
     <string name="mixes_group">מיקסים</string>
@@ -4789,6 +4793,14 @@
     <string name="rss_feed_address">כתובת ההזנה של התוכנית</string>
     <string name="rss_add_info">הדבק את כתובת ה-RSS של תוכנית; בדרך כלל האתר שלה או המארח שלה מציגים אותה. Prism קורא את ההזנה משרת הפודקאסט עצמו ומשמיע משם את הפרקים, בלי YouTube ובלי חשבון. התוכנית נשמרת בטלפון הזה ונכנסת לגיבויים שלך. Prism משתמש בחיבורים מאובטחים בלבד, ורק עבור כתובות באינטרנט הציבורי.</string>
     <string name="rss_remove_show">הסרת התוכנית</string>
+    <string name="new_episodes">פרקים חדשים</string>
+    <string name="new_episodes_channel_desc">פרקים חדשים של התוכניות שבהן הפעלת את זה.</string>
+    <string name="episode_alerts_refused">Prism לא יכולה לשלוח התראות. צריך קודם לאשר אותן בהגדרות Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">פרק חדש %d</item>
+        <item quantity="two">%d פרקים חדשים</item>
+        <item quantity="other">%d פרקים חדשים</item>
+    </plurals>
     <string name="rss_remove_show_title">להסיר את %1$s?</string>
     <string name="rss_remove_show_detail">היא תוסר מהטלפון הזה, יחד עם המקום שלך בפרקים שלה. אפשר להוסיף אותה שוב עם כתובת ההזנה שלה.</string>
     <string name="rss_show_gone">התוכנית הזאת כבר לא כאן</string>

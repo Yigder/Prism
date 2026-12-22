@@ -1840,6 +1840,10 @@
     <string name="your_artists">Artis kamu</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">pengenalan pilih artis favorit berbintang rekomendasi</string>
     <string name="new_release_notifications">Notifikasi rilisan baru</string>
+    <string name="new_episode_notifications">Notifikasi episode baru</string>
+    <string name="new_episode_notifications_info">Aktifkan dari menu ⋯ sebuah acara.</string>
+    <string name="turn_all_off">Matikan semua</string>
+    <string name="episode_alerts_keywords">podcast peringatan notifikasi ikuti episode baru</string>
     <string name="release_radar_new_music_alerts">release radar musik baru pemberitahuan</string>
     <string name="make_my_mixes_again">Buat ulang mix-ku</string>
     <string name="mixes_group">Mix</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">Alamat feed acara</string>
     <string name="rss_add_info">Tempel alamat feed RSS sebuah acara; biasanya tercantum di situs atau host-nya. Prism membaca feed dari server podcast itu sendiri dan memutar episode dari sana, tanpa YouTube dan tanpa akun. Acara disimpan di ponsel ini dan ikut dalam backup. Prism hanya memakai koneksi aman, dan hanya untuk alamat di internet publik.</string>
     <string name="rss_remove_show">Hapus acara</string>
+    <string name="new_episodes">Episode baru</string>
+    <string name="new_episodes_channel_desc">Episode baru dari acara yang Anda aktifkan.</string>
+    <string name="episode_alerts_refused">Prism tidak bisa mengirim notifikasi. Izinkan dulu di setelan Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">%d episode baru</item>
+    </plurals>
     <string name="rss_remove_show_title">Hapus %1$s?</string>
     <string name="rss_remove_show_detail">Acara ini dihapus dari ponsel ini, beserta posisi putarmu di episodenya. Kamu bisa menambahkannya lagi dengan alamat feed-nya.</string>
     <string name="rss_show_gone">Acara ini sudah tidak ada</string>

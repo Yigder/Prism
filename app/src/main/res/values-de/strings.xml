@@ -1841,6 +1841,10 @@
     <string name="your_artists">Deine Künstler</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">einrichtung künstler wählen favoriten stern empfehlungen</string>
     <string name="new_release_notifications">Benachrichtigungen zu Neuerscheinungen</string>
+    <string name="new_episode_notifications">Benachrichtigungen zu neuen Folgen</string>
+    <string name="new_episode_notifications_info">Schalte sie im ⋯-Menü eines Podcasts ein.</string>
+    <string name="turn_all_off">Alle ausschalten</string>
+    <string name="episode_alerts_keywords">Podcast Hinweise Benachrichtigung folgen neue Folge</string>
     <string name="release_radar_new_music_alerts">release radar neue musik hinweise</string>
     <string name="make_my_mixes_again">Meine Mixe neu erstellen</string>
     <string name="mixes_group">Mixe</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Feed-Adresse der Sendung</string>
     <string name="rss_add_info">Füge die Adresse des RSS-Feeds einer Sendung ein; ihre Website oder ihr Hoster nennt sie meist. Prism liest den Feed vom Server des Podcasts und spielt die Folgen von dort ab, ohne YouTube und ohne Konto. Die Sendung bleibt auf diesem Handy und ist in deinen Backups enthalten. Prism nutzt nur sichere Verbindungen und nur für Adressen im öffentlichen Internet.</string>
     <string name="rss_remove_show">Sendung entfernen</string>
+    <string name="new_episodes">Neue Folgen</string>
+    <string name="new_episodes_channel_desc">Neue Folgen der Podcasts, bei denen du das einschaltest.</string>
+    <string name="episode_alerts_refused">Prism darf keine Benachrichtigungen senden. Erlaube sie zuerst in den Android-Einstellungen.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d neue Folge</item>
+        <item quantity="other">%d neue Folgen</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s entfernen?</string>
     <string name="rss_remove_show_detail">Sie verschwindet von diesem Handy, samt deinem Hörfortschritt in den Folgen. Du kannst sie mit der Feed-Adresse wieder hinzufügen.</string>
     <string name="rss_show_gone">Diese Sendung gibt es hier nicht mehr</string>

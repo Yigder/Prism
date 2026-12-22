@@ -1841,6 +1841,10 @@
     <string name="your_artists">هنرمندان شما</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">شروع کار انتخاب هنرمندان محبوب ستاره‌دار پیشنهادها</string>
     <string name="new_release_notifications">اعلان انتشارهای جدید</string>
+    <string name="new_episode_notifications">اعلان قسمت‌های جدید</string>
+    <string name="new_episode_notifications_info">از منوی ⋯ هر برنامه روشنش کنید.</string>
+    <string name="turn_all_off">خاموش کردن همه</string>
+    <string name="episode_alerts_keywords">پادکست هشدار اعلان دنبال کردن قسمت جدید</string>
     <string name="release_radar_new_music_alerts">رادار انتشار موسیقی جدید هشدارها</string>
     <string name="make_my_mixes_again">ساختن دوباره میکس‌هایم</string>
     <string name="mixes_group">میکس‌ها</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">نشانی فید برنامه</string>
     <string name="rss_add_info">نشانی فید RSS یک برنامه را بچسبانید؛ معمولاً وب‌سایت یا میزبان آن را نشان می‌دهد. Prism فید را از خود سرور پادکست می‌خواند و قسمت‌ها را از همان‌جا پخش می‌کند، بدون YouTube و بدون حساب. برنامه روی این گوشی نگه‌داری می‌شود و در پشتیبان‌های شما قرار می‌گیرد. Prism فقط از اتصال‌های امن استفاده می‌کند، آن هم فقط برای نشانی‌های اینترنت عمومی.</string>
     <string name="rss_remove_show">حذف برنامه</string>
+    <string name="new_episodes">قسمت‌های جدید</string>
+    <string name="new_episodes_channel_desc">قسمت‌های جدید برنامه‌هایی که این را برایشان روشن کرده‌اید.</string>
+    <string name="episode_alerts_refused">Prism نمی‌تواند اعلان بفرستد. اول در تنظیمات Android اجازه بدهید.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d قسمت جدید</item>
+        <item quantity="other">%d قسمت جدید</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s حذف شود؟</string>
     <string name="rss_remove_show_detail">از این گوشی همراه با جایی که در قسمت‌هایش بودید حذف می‌شود. می‌توانید دوباره آن را با نشانی فیدش اضافه کنید.</string>
     <string name="rss_show_gone">این برنامه دیگر اینجا نیست</string>

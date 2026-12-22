@@ -2,6 +2,10 @@ package com.prism.music.ui.screens.settings
 
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -9,8 +13,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.HistoryPause
 import com.prism.music.data.PlayCount
@@ -20,6 +26,7 @@ import com.prism.music.data.imports.LiveGuard
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.spotify.SpotifyStore
 import com.prism.music.tr
+import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
 import com.prism.music.ui.screens.Needs
@@ -77,6 +84,10 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val b = s.behavior
     val tune = b.radioTune
     val tuneAsItComes = d.behavior.radioTune
+    // 1.9.2: "New episode notifications" shows once there is a show to follow.
+    val alerts by c.episodeAlerts.shows.collectAsState()
+    val rss by remember { com.prism.music.ui.screens.rssShowsFlow(c) }.collectAsState(null)
+    val follows = alerts.isNotEmpty() || !rss.isNullOrEmpty() || c.episodeAlerts.followsYouTube
     val storyType: (Boolean) -> String = { if (it) tr(R.string.replay_story_font_own) else tr(R.string.replay_story_font_poster) }
     val countAfter = b.playCountSeconds.takeIf { it in PlayCount.CHOICES } ?: PlayCount.DEFAULT_SEC
     val pausedUntil = b.historyPausedUntil.takeIf { HistoryPause.isPaused(it) } ?: 0L
@@ -148,6 +159,8 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
                 Toast.makeText(context, tr(R.string.suggestions_start_fresh), Toast.LENGTH_SHORT).show()
             }
         }
+        // 1.9.2: its own group (Made for you is full).
+        if (follows) group(tr(R.string.podcasts)) { RhEpisodeAlerts(alerts) }
         // 1.9.1: what the mixes are made of, and making them now (Made for you holds its seven rows).
         group(tr(R.string.mixes_group)) {
             // 1.9.1 (#865, #577): more genre mixes, and longer mixes; they take from the next making.
@@ -313,6 +326,30 @@ private fun RhReplayNotices(rewindChanged: Boolean, recapChanged: Boolean, miles
     }
 }
 
+/** The shows with "New episodes" on: each can be switched off here; on again from the show's ⋯ menu. */
+@Composable
+private fun RhEpisodeAlerts(alerts: Map<String, com.prism.music.data.AlertShow>) {
+    val c = LocalContainer.current
+    val nav = LocalNavigator.current
+    val title = tr(R.string.new_episode_notifications)
+    var open by rememberSaveable(title, "episode-alerts") { mutableStateOf(false) }
+    PickRow(title, if (alerts.isEmpty()) tr(R.string.off) else alerts.values.joinToString(" · ") { it.name }, changed = alerts.isNotEmpty()) { open = true }
+    if (open) RowsSheet(title, { open = false }) {
+        alerts.forEach { (id, show) ->
+            SwitchRow(show.name, true) { c.episodeAlerts.turnOff(id) }
+        }
+        // Where a show is turned on, and buttons rather than rows: they are not settings of their own.
+        Text(
+            tr(R.string.new_episode_notifications_info), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+        )
+        Row(Modifier.padding(horizontal = 12.dp)) {
+            PrismTextButton(onClick = { open = false; nav.go(Routes.PODCASTS) }) { Text(tr(R.string.podcasts)) }
+            if (alerts.isNotEmpty()) PrismTextButton(onClick = { c.episodeAlerts.turnAllOff() }) { Text(tr(R.string.turn_all_off)) }
+        }
+    }
+}
+
 /** The root's line for Recommendations & history: only what's on the page itself, and "History paused" while it is. */
 fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String = SettingsSection.LIBRARY.summary(s, dark)
 
@@ -329,6 +366,7 @@ val recommendationsHistoryOldGroups: Map<String, String> = emptyMap()
 /** The page's lines in Settings' search (each names the group it is drawn in). */
 val recommendationsHistoryIndex: List<SettingEntry> by lazy {
     val made = tr(R.string.made_for_you)
+    val podcasts = tr(R.string.podcasts)
     val mixes = tr(R.string.mixes_group)
     val radios = tr(R.string.tune_radios)
     val history = tr(R.string.hist_title)
@@ -345,6 +383,7 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, made, tr(R.string.feed_setting_title), tr(R.string.feed_keywords)),
         SettingEntry(page, made, tr(R.string.playlist_suggestions_title), tr(R.string.playlist_suggestions_keywords)),
         SettingEntry(page, made, tr(R.string.forget_skipped_suggestions), tr(R.string.skipped_suggestions_keywords) + " " + tr(R.string.let_every_song_be_suggested_again)),
+        SettingEntry(page, podcasts, tr(R.string.new_episode_notifications), tr(R.string.episode_alerts_keywords)),
         SettingEntry(page, mixes, tr(R.string.genre_mixes_title), tr(R.string.genre_mixes_keywords)),
         SettingEntry(page, mixes, tr(R.string.mix_songs_title), tr(R.string.mix_songs_keywords)),
         SettingEntry(page, mixes, tr(R.string.make_my_mixes_again), tr(R.string.daily_mix_refresh_recommendations)),

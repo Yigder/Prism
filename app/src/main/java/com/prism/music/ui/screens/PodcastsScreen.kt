@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.prism.music.data.ListedEpisode
 import com.prism.music.data.model.Episode
 import com.prism.music.data.model.PodcastItem
 import com.prism.music.data.model.PodcastPage
@@ -112,6 +113,10 @@ fun PodcastsScreen(bottomPadding: Dp) {
         }
     }
     val resume by c.episodes.inProgress.collectAsState()
+    // Settings offers "New episode notifications" once there is a show to follow.
+    androidx.compose.runtime.LaunchedEffect(load.state) {
+        if ((load.state as? Load.Ok<PodcastsHome>)?.value?.yourShows?.isNotEmpty() == true) c.episodeAlerts.noteYouTubeShows()
+    }
     val rssShows by remember { rssShowsFlow(c) }.collectAsState(null)
     var addingRss by remember { mutableStateOf(false) }
     val opml = rememberOpmlActions()
@@ -235,6 +240,8 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
     var loadingMore by remember(id) { mutableStateOf(false) }
     var saved by remember(id) { mutableStateOf<Boolean?>(null) }
     var sharing by remember { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
+    val alerts by c.episodeAlerts.shows.collectAsState()
     var expanded by remember { mutableStateOf(false) }
     // #536: this show's episodes, found by title and description; more pages load until enough are found.
     var query by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableStateOf("") }
@@ -242,6 +249,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
 
     val page = (load.state as? Load.Ok<PodcastPage>)?.value
     if (page != null && !nextReady) { next = page.continuation; saved = page.savedToLibrary; nextReady = true }
+    androidx.compose.runtime.LaunchedEffect(saved) { if (saved == true) c.episodeAlerts.noteYouTubeShows() }
     val show = page?.let { PodcastItem(it.id, it.title, it.author?.name ?: "", it.thumbnail) }
     androidx.compose.runtime.LaunchedEffect(query, want, nextReady) {
         val pg = page
@@ -264,6 +272,8 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
 
     SubPage(page?.title ?: tr(R.string.podcast), bottomPadding, actions = {
         if (show != null) RoundAction(PrismIcons.Share, tr(R.string.share)) { sharing = true }
+        // Offered for a saved show, and wherever it is on already, so it can be switched off.
+        if (show != null && (saved == true || id in alerts)) RoundAction(PrismIcons.More, tr(R.string.more)) { menu = true }
     }) {
         when (val st = load.state) {
             Load.Loading -> item { LoadingState() }
@@ -307,7 +317,9 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                                 RoundAction(if (on) PrismIcons.BookmarkFilled else PrismIcons.Bookmark, if (on) tr(R.string.remove_from_library) else tr(R.string.save_to_library)) {
                                     saved = !on
                                     scope.launch {
-                                        runCatching { c.ytm.setLibrarySaved(p.playlistId, !on) }.onFailure {
+                                        runCatching { c.ytm.setLibrarySaved(p.playlistId, !on) }.onSuccess {
+                                            if (on) c.episodeAlerts.turnOff(id)
+                                        }.onFailure {
                                             saved = on
                                             c.player.reportError(tr(R.string.couldn_t_update_your_library_check))
                                         }
@@ -368,6 +380,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
         }
     }
     if (sharing && show != null) com.prism.music.ui.components.ShareSheet(show.shareTarget()) { sharing = false }
+    if (menu && page != null) EpisodeAlertSheet(id, page.title, page.thumbnail, { (page.episodes + more).map { ListedEpisode(it.song.id, it.song.title) } }) { menu = false }
 }
 
 /** The shows added by their feeds, and the way to add one. */
@@ -469,7 +482,7 @@ private fun AddRssShowDialog(opml: OpmlActions, hasShows: Boolean, onDismiss: ()
 private suspend fun com.prism.music.AppContainer.rssPodcastsReady() = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { rssPodcasts }
 
 /** The shows, null until that first read is done. */
-private fun rssShowsFlow(c: com.prism.music.AppContainer) = kotlinx.coroutines.flow.flow<List<com.prism.music.data.podcast.RssShow>?> {
+internal fun rssShowsFlow(c: com.prism.music.AppContainer) = kotlinx.coroutines.flow.flow<List<com.prism.music.data.podcast.RssShow>?> {
     emitAll(c.rssPodcastsReady().shows)
 }
 
@@ -491,6 +504,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
     var query by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(id) {
         try {
             c.rssPodcastsReady().refresh(id) { ep -> c.episodes.positionOf(ep) > 0 || c.player.currentSong.value?.id == ep }
@@ -501,6 +515,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
 
     SubPage(show?.title ?: tr(R.string.podcast), bottomPadding, actions = {
         if (show != null) RoundAction(PrismIcons.Delete, tr(R.string.rss_remove_show)) { removing = true }
+        if (show != null) RoundAction(PrismIcons.More, tr(R.string.more)) { menu = true }
     }) {
         // Still being read: not "gone" yet.
         if (shows == null) return@SubPage
@@ -571,6 +586,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
             ) { playEpisode(c, e.song, show.title) }
         }
     }
+    if (menu && show != null) EpisodeAlertSheet(id, show.title, show.image, { show.episodes.map { ListedEpisode(it.id, it.title, it.publishedAt) } }) { menu = false }
     if (removing && show != null) androidx.compose.material3.AlertDialog(
         onDismissRequest = { removing = false },
         title = { Text(tr(R.string.rss_remove_show_title, show.title)) },
@@ -578,6 +594,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
         confirmButton = {
             PrismTextButton(onClick = {
                 removing = false
+                c.episodeAlerts.turnOff(id)
                 // Your place in its episodes goes with it (a place in an episode that can't be played would stay on the list).
                 // Written whole off the main thread, and on c.scope: leaving the page doesn't stop it.
                 c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {

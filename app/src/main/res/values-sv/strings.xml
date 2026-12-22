@@ -1841,6 +1841,10 @@
     <string name="your_artists">Dina artister</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">introduktion välj artister favoriter stjärnmärkta rekommendationer</string>
     <string name="new_release_notifications">Aviseringar om nya releaser</string>
+    <string name="new_episode_notifications">Aviseringar om nya avsnitt</string>
+    <string name="new_episode_notifications_info">Slå på dem i ett programs ⋯-meny.</string>
+    <string name="turn_all_off">Stäng av alla</string>
+    <string name="episode_alerts_keywords">podcast avisering notis följ nytt avsnitt</string>
     <string name="release_radar_new_music_alerts">release radar ny musik aviseringar</string>
     <string name="make_my_mixes_again">Skapa mina mixar på nytt</string>
     <string name="mixes_group">Mixar</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Programmets flödesadress</string>
     <string name="rss_add_info">Klistra in adressen till ett programs RSS-flöde; programmets webbplats eller värd brukar ange den. Prism läser flödet från poddens egen server och spelar avsnitten därifrån, utan YouTube och utan konto. Programmet sparas på den här telefonen och ingår i dina säkerhetskopior. Prism använder bara säkra anslutningar, och bara för adresser på det öppna internet.</string>
     <string name="rss_remove_show">Ta bort programmet</string>
+    <string name="new_episodes">Nya avsnitt</string>
+    <string name="new_episodes_channel_desc">Nya avsnitt av de program du slår på det för.</string>
+    <string name="episode_alerts_refused">Prism kan inte skicka aviseringar. Tillåt dem först i Androids inställningar.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nytt avsnitt</item>
+        <item quantity="other">%d nya avsnitt</item>
+    </plurals>
     <string name="rss_remove_show_title">Ta bort %1$s?</string>
     <string name="rss_remove_show_detail">Det tas bort från den här telefonen, tillsammans med din plats i avsnitten. Du kan lägga till det igen med flödesadressen.</string>
     <string name="rss_show_gone">Det här programmet finns inte kvar</string>

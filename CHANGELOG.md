@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
+- **New episode alerts for podcasts:** turn on "New episodes" in a show's ⋯ menu, and Prism tells you when it has one. Off until you turn it on.
 - **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
 - **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.

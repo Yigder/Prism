@@ -1841,6 +1841,10 @@
     <string name="your_artists">Előadóid</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">bevezetés előadók választása kedvencek csillagozott ajánlások</string>
     <string name="new_release_notifications">Értesítés új megjelenésekről</string>
+    <string name="new_episode_notifications">Értesítések az új epizódokról</string>
+    <string name="new_episode_notifications_info">Egy műsor ⋯ menüjében kapcsolhatod be.</string>
+    <string name="turn_all_off">Összes kikapcsolása</string>
+    <string name="episode_alerts_keywords">podcast riasztás értesítés követés új epizód</string>
     <string name="release_radar_new_music_alerts">release radar új zene értesítések</string>
     <string name="make_my_mixes_again">Mixeim újrakészítése</string>
     <string name="mixes_group">Mixek</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">A műsor csatornájának címe</string>
     <string name="rss_add_info">Illeszd be egy műsor RSS-csatornájának címét; általában a weboldalán vagy a tárhelyén találod. A Prism a podcast saját szerveréről olvassa a csatornát, és onnan játssza le az epizódokat, YouTube és fiók nélkül. A műsor a telefonon marad, és bekerül a biztonsági mentésekbe. A Prism csak biztonságos kapcsolatot használ, és csak nyilvános internetes címekhez.</string>
     <string name="rss_remove_show">Műsor eltávolítása</string>
+    <string name="new_episodes">Új epizódok</string>
+    <string name="new_episodes_channel_desc">Azoknak a műsoroknak az új epizódjai, amelyeknél bekapcsolod.</string>
+    <string name="episode_alerts_refused">A Prism nem küldhet értesítéseket. Előbb engedélyezd őket az Android beállításaiban.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d új epizód</item>
+        <item quantity="other">%d új epizód</item>
+    </plurals>
     <string name="rss_remove_show_title">Eltávolítod: %1$s?</string>
     <string name="rss_remove_show_detail">Eltűnik a telefonról, az epizódokban megtett helyeddel együtt. A csatorna címével újra hozzáadhatod.</string>
     <string name="rss_show_gone">Ez a műsor már nincs itt</string>

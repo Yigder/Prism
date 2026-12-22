@@ -1266,6 +1266,13 @@
     <string name="rss_feed_address">The show\'s feed address</string>
     <string name="rss_add_info">Paste the address of a show\'s RSS feed; its website or host usually lists it. Prism reads the feed from the podcast\'s own server and plays episodes from there, with no YouTube and no account. The show is kept on this phone and goes in your backups. Prism uses secure connections only, and only for addresses on the public internet.</string>
     <string name="rss_remove_show">Remove show</string>
+    <string name="new_episodes">New episodes</string>
+    <string name="new_episodes_channel_desc">New episodes of the shows you turn these on for.</string>
+    <string name="episode_alerts_refused">Prism can\'t send notifications. Allow them in Android\'s settings first.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d new episode</item>
+        <item quantity="other">%d new episodes</item>
+    </plurals>
     <string name="rss_remove_show_title">Remove %1$s?</string>
     <string name="rss_remove_show_detail">It goes from this phone, with your place in its episodes. You can add it again with its feed address.</string>
     <string name="rss_show_gone">This show isn\'t here any more</string>
@@ -2123,6 +2130,10 @@
     <string name="your_artists">Your artists</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">onboarding pick artists favourites favorites starred recommendations</string>
     <string name="new_release_notifications">New release notifications</string>
+    <string name="new_episode_notifications">New episode notifications</string>
+    <string name="new_episode_notifications_info">Turn one on from a show\'s ⋯ menu.</string>
+    <string name="turn_all_off">Turn all off</string>
+    <string name="episode_alerts_keywords">podcast alerts notify follow new episode</string>
     <string name="release_radar_new_music_alerts">release radar new music alerts</string>
     <string name="make_my_mixes_again">Make my mixes again</string>
     <string name="mixes_group">Mixes</string>

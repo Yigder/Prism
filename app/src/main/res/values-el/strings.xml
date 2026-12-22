@@ -1841,6 +1841,10 @@
     <string name="your_artists">Οι καλλιτέχνες σου</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">πρώτα βήματα επιλογή καλλιτεχνών αγαπημένα με αστέρι προτάσεις</string>
     <string name="new_release_notifications">Ειδοποιήσεις νέων κυκλοφοριών</string>
+    <string name="new_episode_notifications">Ειδοποιήσεις νέων επεισοδίων</string>
+    <string name="new_episode_notifications_info">Ενεργοποιήστε τες από το μενού ⋯ μιας εκπομπής.</string>
+    <string name="turn_all_off">Απενεργοποίηση όλων</string>
+    <string name="episode_alerts_keywords">podcast ειδοποιήσεις ακολουθώ νέο επεισόδιο</string>
     <string name="release_radar_new_music_alerts">release radar νέα μουσική ειδοποιήσεις</string>
     <string name="make_my_mixes_again">Φτιάξε ξανά τις μίξεις μου</string>
     <string name="mixes_group">Μίξεις</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">Η διεύθυνση του feed της εκπομπής</string>
     <string name="rss_add_info">Επικόλλησε τη διεύθυνση του RSS feed μιας εκπομπής· συνήθως την αναφέρει ο ιστότοπός της ή ο πάροχός της. Το Prism διαβάζει το feed από τον ίδιο τον διακομιστή του podcast και παίζει τα επεισόδια από εκεί, χωρίς YouTube και χωρίς λογαριασμό. Η εκπομπή κρατιέται σε αυτό το τηλέφωνο και μπαίνει στα αντίγραφα ασφαλείας σου. Το Prism χρησιμοποιεί μόνο ασφαλείς συνδέσεις, και μόνο για διευθύνσεις του δημόσιου διαδικτύου.</string>
     <string name="rss_remove_show">Αφαίρεση εκπομπής</string>
+    <string name="new_episodes">Νέα επεισόδια</string>
+    <string name="new_episodes_channel_desc">Νέα επεισόδια των εκπομπών για τις οποίες το ενεργοποιείτε.</string>
+    <string name="episode_alerts_refused">Το Prism δεν μπορεί να στείλει ειδοποιήσεις. Επιτρέψτε τις πρώτα στις ρυθμίσεις του Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d νέο επεισόδιο</item>
+        <item quantity="other">%d νέα επεισόδια</item>
+    </plurals>
     <string name="rss_remove_show_title">Αφαίρεση του %1$s;</string>
     <string name="rss_remove_show_detail">Φεύγει από αυτό το τηλέφωνο, μαζί με το σημείο σου στα επεισόδιά της. Μπορείς να την προσθέσεις ξανά με τη διεύθυνση του feed της.</string>
     <string name="rss_show_gone">Αυτή η εκπομπή δεν υπάρχει πια εδώ</string>
