@@ -28,18 +28,9 @@ import kotlin.math.min
 object PrismTokens {
     /**
      * Appearance → Color → Spectrum: "White light" (true) is the light before the prism splits it. Everything below that
-     * would be the spectrum (lines, rings, the hue tiles) is then neutral grey and ink instead, and the accent goes
-     * neutral too ([PrismTheme]). Set by [PrismTheme] from the settings; snapshot state, so what reads it redraws.
+     * would be the spectrum (lines, rings, the hue tiles) is then neutral grey and ink instead. Set by [PrismTheme] from the settings; snapshot state, so what reads it redraws.
      */
     var white by mutableStateOf(false)
-
-    /**
-     * White light with an accent color (as in Prism's earlier look): where the spectrum would be, the accent instead,
-     * as read on dark pages, on light ones, and on the page showing now. Null for a neutral (white) accent: greys and ink.
-     */
-    class Accent(val onDark: Color, val onLight: Color, val now: Color)
-    var whiteAccent by mutableStateOf<Accent?>(null)
-    private fun solid(c: Color) = listOf(0f to c, 1f to c)
 
     /**
      * Appearance → Color → "Your light" (1.7.2): the split light's own colors, Prism's by default. Set by [PrismTheme]
@@ -63,27 +54,26 @@ object PrismTokens {
     private val ringWhite = listOf(Color(0xFF8E8E96), Color(0xFF64646C), Color(0xFF8E8E96), Color(0xFFB2B2B8), Color(0xFF8E8E96))
 
     /** The split light, red to violet (or White light's grey sheen). */
-    val spectrumColors get() = if (white) whiteAccent?.let { solid(it.now) } ?: whiteColors else splitColors
-    fun spectrumColors(dark: Boolean) = runOf(white, whiteAccent, light, dark)
+    val spectrumColors get() = if (white) whiteColors else splitColors
+    fun spectrumColors(dark: Boolean) = runOf(white, light, dark)
 
     /**
-     * The light as it's drawn on a [dark] or light page for any style, accent and light: what [spectrumColors] gives for
+     * The light as it's drawn on a [dark] or light page for any style and light: what [spectrumColors] gives for
      * the settings in use, and what Settings' examples give for settings not picked yet.
      */
-    fun runOf(white: Boolean, accent: Accent?, light: SpectrumPresets.Light, dark: Boolean): List<Pair<Float, Color>> = if (white) {
-        accent?.let { solid(if (dark) it.onDark else it.onLight) } ?: if (dark) whiteOnDark else whiteOnLight
+    fun runOf(white: Boolean, light: SpectrumPresets.Light, dark: Boolean): List<Pair<Float, Color>> = if (white) {
+        if (dark) whiteOnDark else whiteOnLight
     } else if (dark) light.colors else light.deep
 
-    /** The ring's colors (play ring, Liked songs) for any style, accent and light. */
-    fun ringOf(white: Boolean, accent: Accent?, light: SpectrumPresets.Light): List<Color> =
-        if (white) accent?.let { listOf(it.now, it.now) } ?: ringWhite else light.ring
+    /** The ring's colors (play ring, Liked songs) for any style and light. */
+    fun ringOf(white: Boolean, light: SpectrumPresets.Light): List<Color> = if (white) ringWhite else light.ring
     val spectrum: Brush get() = Brush.horizontalGradient(*spectrumColors.toTypedArray())
     /** The split light across a width (for text and lines), deeper on light backgrounds. */
     fun spectrum(dark: Boolean, startX: Float = 0f, endX: Float = Float.POSITIVE_INFINITY): Brush =
         Brush.horizontalGradient(*spectrumColors(dark).toTypedArray(), startX = startX, endX = endX)
     /** The split light round a circle (the play ring, Liked songs' cover, small dots), from red back to red. */
     fun spectrumRing(center: androidx.compose.ui.geometry.Offset = androidx.compose.ui.geometry.Offset.Unspecified): Brush =
-        Brush.sweepGradient(ringOf(white, whiteAccent, light), center)
+        Brush.sweepGradient(ringOf(white, light), center)
     /** The spectrum's seven hues in order, one per Settings section (and a menu's quick actions). */
     private val splitHues get() = light.hues
     /** White light's single tile color: a grey white icons still read on. */
@@ -98,16 +88,8 @@ object PrismTokens {
         val i = x.toInt().coerceAtMost(splitHues.size - 2)
         return androidx.compose.ui.graphics.lerp(splitHues[i], splitHues[i + 1], x - i)
     }
-    object Space {
-        /** The screen's side margin. */
-        val gutter = 22.dp
-        val row = 64.dp
-        val section = 32.dp
-    }
-
     /** Aura's corners: soft. */
     object Radius {
-        val smallArt = 10.dp
         val art = 14.dp
         val large = 22.dp
     }

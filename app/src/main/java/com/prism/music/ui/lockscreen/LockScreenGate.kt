@@ -183,6 +183,8 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
 
     fun start() {
         player.addListener(this)
+        // One left from before a restart.
+        cancelFallback(context)
         settingsJob = scope.launch(kotlinx.coroutines.Dispatchers.Main) {
             settings.map { it.behavior.lockScreen to it.behavior.lockScreenPaused }.distinctUntilChanged().collect { (on, paused) ->
                 enabled = on
@@ -241,10 +243,12 @@ class LockScreenGate(private val context: Context, private val settings: Flow<Ap
                 LockPaused.UNTIL_SLEEP -> {}
             }
         } else {
+            val wasUp = registered
             unregister()
             offAt = 0L
             handler.removeCallbacks(lookAtKeyguard)
-            cancelFallback(context)
+            // Only one that was up can have posted it: no call to the system on every event with the setting off.
+            if (wasUp) cancelFallback(context)
             LockScreenActivity.live?.finish()
         }
         return wanted
