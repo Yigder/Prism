@@ -77,6 +77,8 @@ class Spotify(private val c: AppContainer) {
     val playlists = SpotifyPlaylists(api, c.db, c.imports.importer, dir, LibraryHands(c.prismLibrary), match, library = library)
     val likes = SpotifyLikes(api, c.db, c.imports.importer, dir, { c.imports.likeImported(it) }, { c.imports.keptLikes() }, match, library = library)
 
+    init { c.scope.launch(Dispatchers.IO) { playlists.load() } }
+
     // ---- The connection
 
     sealed interface Connection {
@@ -433,7 +435,8 @@ class Spotify(private val c: AppContainer) {
         } catch (e: SpotifyError.NotConnected) {
             _connection.value = connectionNow()
         } catch (e: Exception) {
-            guard.failed(e)
+            // Offline, whatever the error says, it isn't Spotify's doing.
+            if (c.network.isOnline()) guard.failed(e)
         }
     }
 
