@@ -262,7 +262,7 @@ private fun LivePlayerContent(live: LiveScreens, away: AwayPlayer, mainUp: () ->
             }
             .background(PlayerFallbackBackdrop),
     ) {
-        PlayerGround(bg, settings, wide, covered = showProviders, mesh, gradient, blur, sharp, fullBlur, seam = if (hero) heroHeight else 0.dp)
+        PlayerGround(bg, settings, wide, covered = showProviders, mesh, gradient, blur, sharp, { fullBlur }, seam = if (hero) heroHeight else 0.dp)
         val lyricsGround = settings.lyricsGroundHere()
         val lyricsGroundT by animateFloatAsState(
             if (lyricsOpen && !wide && lyricsGround != LyricsBackground.PLAYER) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "lyricsGround",

@@ -33,21 +33,22 @@ internal fun showsCoverBlur(bg: PlayerBackground, lyrics: LyricsBackground): Boo
 
 /**
  * The full player's background as the listener's Look has it ([bg], resolved), for this phone's player and the other
- * device's (1.9.1). [fullBlur]: how far the lyrics or the queue are open (0 … 1). [seam]: where a full-bleed cover ends.
+ * device's (1.9.1). [fullBlur]: how far the lyrics or the queue are open (0 … 1), asked here so that
+ * only the background is composed again while they open. [seam]: where a full-bleed cover ends.
  */
 @Composable
 internal fun PlayerGround(
     bg: PlayerBackground, settings: AppSettings, wide: Boolean, covered: Boolean,
-    mesh: ArtworkMesh?, coverGradient: CoverGradient?, blurImage: ImageBitmap?, sharpImage: ImageBitmap?, fullBlur: Float, seam: Dp,
+    mesh: ArtworkMesh?, coverGradient: CoverGradient?, blurImage: ImageBitmap?, sharpImage: ImageBitmap?, fullBlur: () -> Float, seam: Dp,
 ) {
     when (bg) {
         PlayerBackground.MESH -> {
-            if (fullBlur < 1f) ArtworkMeshBackdrop(
-                mesh, seam = seam, alpha = { 1f - fullBlur },
+            if (fullBlur() < 1f) ArtworkMeshBackdrop(
+                mesh, seam = seam, alpha = { 1f - fullBlur() },
                 // Held still under a sheet, like everything else that moves here: where it is, not back at rest (#547).
                 speed = settings.meshSpeed, held = covered, intensity = settings.meshIntensity, blur = settings.player.blur,
             )
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
+            if (fullBlur() > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur())
         }
         // "Show background" lifts the darkening: about as before at its default, down to a light veil at full.
         PlayerBackground.BLUR -> {
@@ -58,7 +59,7 @@ internal fun PlayerGround(
         PlayerBackground.APPEARANCE -> {
             AppearanceBackdrop(settings.player.backdropShow.coerceAtLeast(0f))
             backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
+            if (fullBlur() > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur())
         }
         PlayerBackground.THEME -> ThemeBackdrop()
         PlayerBackground.BLACK -> Box(Modifier.fillMaxSize().background(Color.Black))
@@ -66,17 +67,17 @@ internal fun PlayerGround(
         // mesh does. A wide player keeps the mesh (its two panes are drawn for a dark ground).
         PlayerBackground.WHITE -> if (wide) ArtworkMeshBackdrop(mesh, speed = 0f, intensity = settings.meshIntensity, blur = settings.player.blur) else {
             Box(Modifier.fillMaxSize().background(PlayerWhiteBackdrop))
-            if (fullBlur > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur)
+            if (fullBlur() > 0f) FullArtworkBlurBackdrop(blurImage, alpha = fullBlur())
         }
         // #232 ("not blurry at all"): the lyrics and the queue stay on the gradient, a little darker under their lines.
         PlayerBackground.GRADIENT -> {
             CoverGradientBackdrop(coverGradient, settings.view.gradientDepth)
-            if (fullBlur > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur)))
+            if (fullBlur() > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur())))
         }
         // I125 (#682): the cover's main color in lighter and darker shades, nothing blurred.
         PlayerBackground.ONE_COLOR -> {
             CoverGradientBackdrop(coverGradient?.oneColor(), settings.view.gradientDepth)
-            if (fullBlur > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur)))
+            if (fullBlur() > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f * fullBlur())))
         }
         PlayerBackground.FOLLOW_PHONE -> {} // resolved to Black or White above
     }
