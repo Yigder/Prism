@@ -191,6 +191,66 @@ class Resampler(private val channels: Int, private val from: Int, private val to
         return result
     }
 
+    /**
+     * Any stretch of a sound kept at [from] frames a second, as it is at [to]: the same sinc as [Resampler], but asked
+     * for by place instead of fed from the start, each frame taken at its exact time (nothing is shifted, and a stretch
+     * comes out the same however it's cut up). Holds nothing of a sound, so one can be shared between threads.
+     */
+    class Stretch private constructor(val from: Int, val to: Int) {
+        private val up: Int
+        private val down: Int
+        private val cutoff = minOf(1.0, to.toDouble() / from)
+        private val reach = (ZEROS / cutoff).toInt() + 1
+        private val phases: Array<FloatArray>
+
+        init {
+            val g = gcd(from, to)
+            up = to / g
+            down = from / g
+            phases = Array(up) { p ->
+                val h = DoubleArray(2 * reach) { i -> kernel((p.toDouble() / up - (i - reach + 1)) * cutoff) }
+                val sum = h.sum()
+                FloatArray(h.size) { (h[it] / sum).toFloat() }
+            }
+        }
+
+        /** The first frame of the sound the stretch from frame [start] (at [to]) needs. */
+        fun first(start: Long): Long = Math.floorDiv(start * down, up.toLong()) - reach + 1
+
+        /** How many of the sound's frames [frames] from [start] need, from [first] on. */
+        fun needs(start: Long, frames: Int): Int = (Math.floorDiv((start + frames - 1) * down, up.toLong()) + reach + 1 - first(start)).toInt()
+
+        /** How many frames at [to] last as long as [n] of the sound's, rounded up. */
+        fun lasting(n: Int): Int = ((n.toLong() * up + down - 1) / down).toInt()
+
+        /** [frames] stereo frames from [start] into [out], out of [sound] (interleaved, from [first] on, [needs] of them). */
+        fun convert(sound: FloatArray, start: Long, frames: Int, out: FloatArray) {
+            val first = first(start)
+            for (f in 0 until frames) {
+                val t = (start + f) * down
+                val at = Math.floorDiv(t, up.toLong())
+                val h = phases[(t - at * up).toInt()]
+                var i = ((at - reach + 1 - first) * 2).toInt()
+                var l = 0f
+                var r = 0f
+                for (w in h) { l += sound[i] * w; r += sound[i + 1] * w; i += 2 }
+                out[f * 2] = l
+                out[f * 2 + 1] = r
+            }
+        }
+
+        companion object {
+            @Volatile private var last: Stretch? = null
+
+            /** The one for these rates (the last one asked for is kept), or null for rates with no table of a fair size. */
+            fun of(from: Int, to: Int): Stretch? {
+                last?.let { if (it.from == from && it.to == to) return it }
+                if (from <= 0 || to <= 0 || to / gcd(from, to) > MAX_PHASES) return null
+                return Stretch(from, to).also { last = it }
+            }
+        }
+    }
+
     companion object {
         private const val MAX_PHASES = 4096
         private tailrec fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)

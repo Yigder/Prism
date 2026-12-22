@@ -68,4 +68,41 @@ class StemStoreTest {
         assertFalse(store.pcmFrom("s").exists() || store.pcm("s").exists())
         root.deleteRecursively()
     }
+
+    /**
+     * playextra-B2: vocals saved from a copy at another sample rate read as if they'd been saved at the one playing,
+     * each frame at its own time, in two parts or one, and what isn't written yet still counts as missing.
+     */
+    @Test fun readAtAnotherSampleRate() {
+        val root = kotlin.io.path.createTempDirectory("stems").toFile()
+        val store = StemStore(root)
+        fun tone(t: Double, ch: Int) = (0.4 * kotlin.math.sin(2 * Math.PI * (if (ch == 0) 1_000 else 5_000) * t)).toFloat()
+        for ((kept, now) in listOf(48_000 to 44_100, 44_100 to 48_000)) {
+            val end = kept * 3
+            val split = kept + 77
+            fun part(f: File, from: Int, to: Int) = f.outputStream().buffered().use { out ->
+                for (frame in from until to) for (ch in 0..1) {
+                    val s = Math.round(tone(frame.toDouble() / kept, ch) * 32768f)
+                    out.write(s and 0xff); out.write((s shr 8) and 0xff)
+                }
+            }
+            store.writeMeta("s", StemStore.Meta(kept, end.toLong(), complete = true, from = split.toLong()))
+            part(store.pcm("s"), 0, split)
+            part(store.pcmFrom("s"), split, end)
+            store.reader("s")!!.use { r ->
+                val out = FloatArray(2048 * 2)
+                // Inside the song, over the place the second part starts, and blocks one after the other.
+                for (start in listOf(1_000L, now - 1_000L, now + 1_048L, now * 2L)) {
+                    assertEquals("$kept at $now, all there at $start", 2048, r.read(start, 2048, out, now))
+                    for (i in 0 until 2048) for (ch in 0..1) assertEquals("$kept at $now, frame ${start + i}", tone((start + i).toDouble() / now, ch), out[i * 2 + ch], 5e-4f)
+                }
+                assertEquals("the song's first frames are all there", 2048, r.read(0, 2048, out, now))
+                assertEquals("none before the start", 1024, r.read(-1024, 2048, out, now))
+                assertTrue("past its end they aren't", r.read(now * 3L - 1024, 2048, out, now) in 900..1024)
+                assertEquals(0, r.read(now * 4L, 2048, out, now))
+            }
+            store.delete("s")
+        }
+        root.deleteRecursively()
+    }
 }

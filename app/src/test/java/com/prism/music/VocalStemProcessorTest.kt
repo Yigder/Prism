@@ -402,4 +402,61 @@ class VocalStemProcessorTest {
             root.deleteRecursively()
         }
     }
+
+    /**
+     * playextra-B2: a song sung over mobile data (48 kHz) and played later from a download (44.1 kHz), and back again.
+     * The saved vocals are taken out of either, and nothing of what's saved is changed or thrown away for it.
+     */
+    @Test
+    fun vocalsSavedFromACopyAtAnotherRateAreTakenOutToo() {
+        val seconds = 9
+        val kept = 48_000
+        fun voice(t: Double) = (0.25 * sin(2 * PI * 440 * t + 1.2 * sin(2 * PI * 5 * t)) * (0.6 + 0.4 * sin(2 * PI * 0.3 * t))).toFloat()
+        val root = kotlin.io.path.createTempDirectory("sing-rate").toFile()
+        try {
+            val store = StemStore(root)
+            // A copy that starts 160 frames (147 at 44.1 kHz) later than the ones playing.
+            writeStem(store, "song1", kept * seconds, complete = true) { i -> val f = i / 2 - 160; if (f >= 0) voice(f.toDouble() / kept) else 0f }
+            val saved = root.walkTopDown().filter { it.isFile }.associate { it.name to it.readBytes().contentHashCode() }
+            val p = VocalStemProcessor(object : VocalStemProcessor.Source {
+                override val onNow = true
+                override val levelNow = 0f
+                override val store = store
+            })
+            for (now in listOf(44_100, 48_000, 44_100)) {
+                val n = now * seconds
+                val rnd = Random(11)
+                val backing = FloatArray(n * 2) { i -> val t = (i / 2).toDouble() / now; ((rnd.nextFloat() - 0.5f) * 0.12f + 0.15 * sin(2 * PI * 55 * t) + 0.08 * sin(2 * PI * 330 * t)).toFloat() }
+                val out = FloatArray(n * 2)
+                p.configure(AudioProcessor.AudioFormat(now, 2, C.ENCODING_PCM_FLOAT))
+                p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song1", seconds * 1_000_000L)).setPeriodUid("song1").setPositionOffsetUs(0).build())
+                var at = 0
+                val block = 1024
+                while (at < n) {
+                    val frames = minOf(block, n - at)
+                    val buf = ByteBuffer.allocateDirect(frames * 8).order(ByteOrder.nativeOrder())
+                    for (i in 0 until frames * 2) buf.putFloat(backing[at * 2 + i] + voice(((at * 2 + i) / 2).toDouble() / now))
+                    buf.flip()
+                    p.queueInput(buf)
+                    p.output.order(ByteOrder.nativeOrder()).asFloatBuffer().get(out, at * 2, frames * 2)
+                    at += frames
+                    if (at >= now * 4 && at < now * 4 + block) {
+                        val until = System.currentTimeMillis() + 5_000
+                        while (p.alignment.first == null && System.currentTimeMillis() < until) Thread.sleep(50)
+                    }
+                }
+                assertTrue("lined up at $now: ${p.alignment}", p.alignment == "song1" to 160L * now / kept)
+                var left = 0.0; var whole = 0.0
+                for (i in now * 6 * 2 until now * 8 * 2) {
+                    left += (out[i] - backing[i]).toDouble().let { it * it }
+                    whole += voice((i / 2).toDouble() / now).toDouble().let { it * it }
+                }
+                assertTrue("voice left at $now: ${sqrt(left / whole)}", sqrt(left / whole) < 0.01)
+            }
+            assertTrue("what's saved is as it was", saved == root.walkTopDown().filter { it.isFile }.associate { it.name to it.readBytes().contentHashCode() })
+            p.close()
+        } finally {
+            root.deleteRecursively()
+        }
+    }
 }
