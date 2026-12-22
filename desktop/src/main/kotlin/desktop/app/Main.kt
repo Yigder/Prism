@@ -121,7 +121,7 @@ internal fun createPlayerController(
             }.let { desktop.sing.SingSetup.withSing(it, sing) }
         },
         loudness = loudness, youtubeLoudness = youtubeLoudness, heard = heard,
-        songForVideo = { v -> ytm?.let { y -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(8_000) { y.songForVideo(v) } } } },
+        songForVideo = { v -> ytm?.let { y -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeout(8_000) { y.songForVideo(v) } } } },
         correction = { corrections?.activeNow()?.let { it.profile to it.strength } ?: (null to 1f) },
         resumeAt = podcasts?.let { it::resumeAt } ?: { 0L },
         scans = scanner, transitions = database?.let { desktop.player.TransitionBook.forDatabase(it) },

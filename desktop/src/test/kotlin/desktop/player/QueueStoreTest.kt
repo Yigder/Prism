@@ -167,4 +167,15 @@ class QueueStoreTest {
         file.writeText("{not valid json")
         assertNull(QueueStore(file).load())
     }
+
+    /** Closed at the very end of the last song: it comes back at its start, so Play plays it instead of ending it again. */
+    @Test fun aSongLeftAtItsEndComesBackAtItsStart() {
+        val p = makePlayer(PlayerTest.FileOpener(mapOf("a" to TestMedia.chirpWebm())))
+        fun left(at: Long) = ResumeInfo(listOf(song("a", 20)), 0, at, false, listOf(0), RepeatMode.OFF, 0f)
+        p.restore(left(12_000L))
+        await("mid-song, where it was") { p.state.value.positionMs == 12_000L }
+        p.restore(left(19_900L))
+        await("at its end, from the start") { p.state.value.positionMs == 0L }
+        assertFalse(p.state.value.playing)
+    }
 }

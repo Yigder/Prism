@@ -225,7 +225,6 @@ class AudioEngine(
      * [rampSec] (the phone's two seconds mid-song; a tenth before its sound starts).
      */
     fun setSongGain(key: Long, db: Float, rampSec: Float = 0.1f) { levels[key] = Level(Leveling.linear(db), rampSec); levelsVersion++ }
-    fun forgetSongGain(key: Long) { levels.remove(key); levelsVersion++ }
     /** Forgets every song's leveling but [keys]'. */
     fun keepSongGains(keys: Set<Long>) { levels.keys.retainAll(keys); levelsVersion++ }
     /** The leveling gain being applied now to the song heard (diagnostics, tests). */
@@ -297,9 +296,10 @@ class AudioEngine(
     fun play() = lock.withLock {
         if (!output.isOpen) {
             val reopen = output.framesPlayed() > 0 || reopens > 0 || timeline.isNotEmpty() || hasLast
-            if (reopen) reopenOutput("the sound output was closed while paused") else openOutput()
+            // No device to open: playing all the same, so the render thread keeps trying, says so, and plays once there is one.
+            runCatching { if (reopen) reopenOutput("the sound output was closed while paused") else openOutput() }
         }
-        output.resume()
+        runCatching { output.resume() }
         if (!playing) resetGain = true
         playing = true
         changed.signalAll()
@@ -367,8 +367,7 @@ class AudioEngine(
         changed.signalAll()
     }
 
-    /** A blend is armed (waiting for its moment) or being heard. */
-    val blendArmed: Boolean get() = lock.withLock { blend?.phase == BlendPhase.ARMED }
+    /** A blend is being heard (not one still waiting for its moment). */
     val blendHeard: Boolean get() = lock.withLock { blend.let { it != null && it.phase != BlendPhase.ARMED } }
 
     private fun dropBlend(b: Blend) {

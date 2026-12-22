@@ -100,4 +100,22 @@ class SleepTimerPlayerTest {
         assertFalse(p.state.value.sleepEndOfSong)
         assertEquals(0, p.state.value.index)
     }
+
+    /** The song ends during the timer's fade and the next one starts by itself (not joined on): the fade goes on. */
+    @Test fun theFadeGoesOnIntoASongThatStartsByItself() {
+        prefs = PlayerPrefs(sleepFadeSeconds = 4)
+        val opener = PlayerTest.FileOpener(mapOf("a" to tone("fade_a", 8.0), "b" to tone("fade_b", 60.0)))
+        // It can't be made ready ahead, so it is opened when the first one has ended.
+        opener.wrap = { id, before, d -> if (id == "b" && before == 0) throw java.io.IOException("made-up drop") else d }
+        val p = DesktopPlayer(opener, NullOutput(paced = true, speed = 4.0), initialVolume = 0f, skipAfterFailureMs = 300,
+            tickMs = 50, watch = false, prefs = { prefs }).also { players += it }
+        p.playQueue(listOf(song("a", 8), song("b", 60)))
+        await("playing") { p.state.value.playing && p.positionNow() > 100 }
+        p.sleepAfterMs(4_500)
+        await("on the next song") { p.state.value.index == 1 && p.positionNow() > 100 }
+        assertTrue("still going down (${p.engine.fadeGain})", p.engine.fadeGain < 0.9f)
+        await("paused at the timer's end", 10_000) { !p.state.value.playing }
+        assertEquals(1, p.state.value.index)
+        assertEquals(0L, p.state.value.sleepAtMs)
+    }
 }

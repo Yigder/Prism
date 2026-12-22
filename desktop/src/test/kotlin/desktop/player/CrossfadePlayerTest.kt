@@ -374,4 +374,35 @@ class CrossfadePlayerTest {
         // Let go at once (the next block or two), not after the try again and the skip's wait.
         assertTrue("the song left stops when the chosen one fails (${after * 1000 / 48_000} ms of it after)", after < 9_600)
     }
+
+    /** Pause during the short fade-out before a new queue: the new queue is there, paused, not lost with the fade. */
+    @Test fun aPauseDuringTheFadeKeepsTheNewQueue() {
+        prefs = PlayerPrefs(spatial = false, mix = mix(on = false, skipBlend = true))
+        val p = player(mapOf("a" to left, "b" to right, "c" to left))
+        p.playQueue(listOf(song("a"), song("b")))
+        await("playing") { p.state.value.playing && p.positionNow() > 500 }
+        p.playQueue(listOf(song("c")))
+        p.pause()
+        await("the new queue", 5_000) { p.state.value.queue.map { it.id } == listOf("c") }
+        Thread.sleep(500)
+        assertTrue("paused", !p.state.value.playing)
+        assertEquals("at its start", 0L, p.state.value.positionMs)
+    }
+
+    /** Pause and Play during the short fade-out of a skip: the song chosen plays, not the one left. */
+    @Test fun pauseAndPlayDuringASkipsFadeStillSkips() {
+        prefs = PlayerPrefs(spatial = false, mix = mix(on = false, skipBlend = true, light = true))
+        val p = player(mapOf("a" to left, "b" to right))
+        val cap = PlayerTest.Capture(p.engine).also { p.engine.taps += it }
+        p.playQueue(listOf(song("a"), song("b")))
+        await("playing") { p.state.value.playing && p.positionNow() > 500 }
+        p.next(); p.pause(); p.play()
+        // (Well before the song left would have ended by itself.)
+        await("the song chosen is heard", 4_000) {
+            val pcm = cap.samples()
+            pcm.size > 2 && pcm[pcm.size - 1] > 0.1f && pcm[pcm.size - 2] == 0f
+        }
+        assertEquals(1, p.state.value.index)
+        assertTrue(p.state.value.playing)
+    }
 }
