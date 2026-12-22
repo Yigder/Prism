@@ -13,6 +13,7 @@ import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.AutoplaySource
 import com.prism.music.data.prefs.CrossfadeCurve
 import com.prism.music.data.prefs.ExplicitContent
+import com.prism.music.data.prefs.OtherSounds
 import com.prism.music.data.prefs.OwnInMix
 import com.prism.music.data.prefs.ShuffleButton
 import com.prism.music.data.prefs.ThemeMode
@@ -74,7 +75,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
     private val pauseFade = t(R.string.fade_on_pause_and_play)
     private val stopOnSwipe = t(R.string.stop_when_swiped_away)
     private val pauseOnMute = t(R.string.pause_when_muted)
-    private val pauseOnDuck = t(R.string.playback_pause_on_duck)
+    private val otherSounds = t(R.string.playback_other_sounds)
     private val faceDown = t(R.string.playback_face_down_pause)
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
@@ -225,9 +226,11 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("stop_on_swipe_away") { it.stopOnSwipeAway }
         tap(pauseOnMute)
         until("pause_on_mute") { it.behavior.pauseOnMute }
-        // pause_on_duck (1.8.9.5, I41 #627)
-        tap(pauseOnDuck)
-        until("pause_on_duck") { it.behavior.pauseOnDuck }
+        // pause_on_duck and keep_volume_on_duck (1.8.9.5, I41 #627; 1.9.2, I445): one row writes both.
+        choose(otherSounds, OtherSounds.PAUSE.label)
+        until("pause_on_duck") { it.behavior.pauseOnDuck && !it.behavior.keepVolumeOnDuck }
+        choose(otherSounds, OtherSounds.KEEP.label)
+        until("keep_volume_on_duck") { it.behavior.keepVolumeOnDuck && !it.behavior.pauseOnDuck }
         // face_down_pause (new in 1.8.5)
         tap(faceDown)
         until("face_down_pause") { it.behavior.faceDownPause }

@@ -6248,9 +6248,12 @@
     <string name="add_folder_to_queue">Adaugă dosarul în coadă</string>
     <string name="select_all">Selectează tot</string>
     <string name="select_none">Deselectează tot</string>
-    <string name="playback_pause_on_duck">Pauză la vocea navigației</string>
-    <string name="playback_pause_on_duck_info">Când altă aplicație cere ca muzica să se audă mai încet, cum fac vocile de navigație, asistenții vocali și unele sunete de notificare, Prism o pune în schimb pe pauză și o reia după. Se aplică în Android Auto și pe telefon.</string>
-    <string name="playback_pause_on_duck_keywords">navigație hărți waze android auto voce volum mai încet pauză reluare ducking</string>
+    <string name="playback_other_sounds">Când altă aplicație scoate un sunet</string>
+    <string name="playback_other_sounds_lower">Redu volumul</string>
+    <string name="playback_other_sounds_pause">Pauză</string>
+    <string name="playback_other_sounds_keep">Continuă redarea</string>
+    <string name="playback_other_sounds_info">Aici, sunet înseamnă o notificare, vocea navigației sau un asistent vocal. Redu volumul: muzica se aude mai încet în acest timp. Pauză: muzica se oprește și reia după aceea. Continuă redarea: muzica merge mai departe la volum maxim. Apelurile și aplicațiile care preiau sunetul tot pun muzica în pauză. Se aplică în Android Auto și pe telefon.</string>
+    <string name="playback_pause_on_duck_keywords">navigație hărți waze android auto voce volum mai încet pauză reluare ducking altă aplicație continuă redarea volum maxim</string>
     <string name="gb_cover_tap">Atingere</string>
     <string name="gb_cover_tap_info">Ce face o singură atingere pe coperta din player. În aspectul Copertă sau peste un videoclip pe tot ecranul, atingerea arată sau ascunde în continuare comenzile.</string>
     <string name="gb_cover_tap_keywords">atingere copertă o atingere imagine acțiune redare pauză versuri coadă apreciere margine la margine imersiv tap cover</string>
@@ -6263,7 +6266,7 @@
     <string name="tour_1895_lyrics_coach">Atinge „%1$s” ca să le pornești.</string>
     <string name="tour_1895_also_speed">„%1$s”: cuvintele din versuri se animă mai lent sau mai rapid</string>
     <string name="tour_1895_also_offline">Fără internet, redarea și amestecarea aleg doar melodii care se redau offline</string>
-    <string name="tour_1895_also_duck">„%1$s”: muzica intră în pauză în loc să se audă mai încet</string>
+    <string name="tour_1895_also_duck">„%1$s”: muzica poate intra în pauză în loc să se audă mai încet</string>
     <string name="tour_1895_also_cover">Alege ce face o atingere pe coperta din player</string>
     <string name="tour_190_everywhere_title">Prism, peste tot</string>
     <string name="tour_190_everywhere_about">Prism ajunge acum și pe computerul tău, iar playlisturile tale te pot urma.</string>

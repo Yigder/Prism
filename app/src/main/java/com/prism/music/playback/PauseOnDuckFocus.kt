@@ -9,24 +9,27 @@ import android.os.Looper
 import androidx.media3.common.Player
 
 /**
- * Settings → Playback → "Pause for navigation voice" (1.8.9.5, I41 #627, off by default):
- * when another app (Google Maps, Waze, Android Auto navigation, voice assistant) requests
+ * Settings → Playback → "When another app makes a sound" → Pause (1.8.9.5, I41 #627) or Keep playing (1.9.2, I445);
+ * the default, Lower the volume, is ExoPlayer's own. With Pause, when another app (Google Maps, Waze, Android Auto navigation, voice assistant) requests
  * transient duckable audio focus (`AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK`), Prism pauses the
- * music and resumes once focus returns instead of lowering the volume.
+ * music and resumes once focus returns instead of lowering the volume. With Keep playing that loss changes nothing:
+ * the music goes on at full volume. A call or an app that takes over the sound pauses it with either.
  *
  * Media3's built-in `AudioFocusManager` only pauses on duck when `contentType == SPEECH`,
  * which would mislabel music to the platform (spatialization, Dolby, EQ, Android Auto).
- * So while this setting is on (and the phone plays its own sound), ExoPlayer's focus handling
+ * So while either is chosen (and the phone plays its own sound), ExoPlayer's focus handling
  * is off (keeping `USAGE_MEDIA` + `CONTENT_TYPE_MUSIC`) and this class holds audio focus,
  * requested with `setWillPauseWhenDucked(true)` and `setAcceptsDelayedFocusGain(true)`.
  * Which of the two holds focus, if either, is decided in one place: [FocusRoute].
  *
- * An instance only exists while the setting is on, so a may-duck loss always pauses here
- * (there is no ducking path: with the setting off ExoPlayer handles focus and ducks itself).
+ * An instance only exists while one of the two is chosen, so a may-duck loss never lowers the volume here
+ * (there is no ducking path: with Lower the volume, ExoPlayer handles focus and ducks itself).
  */
 class PauseOnDuckFocus(
     private val focus: FocusPort,
     private val controls: Controls,
+    /** I445: "Keep playing" is chosen now (a may-duck loss then changes nothing); otherwise it pauses. */
+    private val keepPlaying: () -> Boolean = { false },
 ) : Player.Listener {
 
     /** What [PauseOnDuckFocus] needs from the player. */
@@ -134,6 +137,9 @@ class PauseOnDuckFocus(
                 }
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                // I445, "Keep playing": a short sound or voice changes nothing. Focus still counts as ours, so the next
+                // song doesn't ask for it again and cut that voice off.
+                if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK && keepPlaying()) return
                 hasFocus = false
                 if (controls.playWhenReady) {
                     resumeOnGain = true
@@ -238,9 +244,9 @@ class PauseOnDuckFocus(
 
 /** Who holds the phone's audio focus for the main player. */
 enum class FocusHolder {
-    /** ExoPlayer's own focus handling (the setting off, the phone playing its own sound). */
+    /** ExoPlayer's own focus handling (Lower the volume, the phone playing its own sound). */
     PLAYER,
-    /** [PauseOnDuckFocus] ("Pause for navigation voice" on, the phone playing its own sound). */
+    /** [PauseOnDuckFocus] ("ours": Pause or Keep playing chosen, the phone playing its own sound). */
     PAUSE_ON_DUCK,
     /** Nobody: casting, the phone's own player muted, so it mustn't pause other apps or be paused by a notification. */
     NONE,

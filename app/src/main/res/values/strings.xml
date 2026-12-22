@@ -3936,7 +3936,7 @@
     <string name="tour_1895_lyrics_coach">Tap %1$s to turn them on.</string>
     <string name="tour_1895_also_speed">%1$s: lyric words animate slower or faster</string>
     <string name="tour_1895_also_offline">With no internet, play and shuffle pick only songs that play offline</string>
-    <string name="tour_1895_also_duck">%1$s: the music pauses instead of getting quieter</string>
+    <string name="tour_1895_also_duck">%1$s: the music can pause instead of getting quieter</string>
     <string name="tour_1895_also_cover">Choose what a tap on the player\'s cover does</string>
     <!-- 1.9.0 "Prism, everywhere": What's new -->
     <string name="tour_190_everywhere_title">Prism, everywhere</string>
@@ -6256,10 +6256,13 @@
     <string name="add_folder_to_queue">Add folder to queue</string>
     <string name="select_all">Select all</string>
     <string name="select_none">Select none</string>
-    <!-- 1.8.9.5 (I41, #627): Pause for navigation voice -->
-    <string name="playback_pause_on_duck">Pause for navigation voice</string>
-    <string name="playback_pause_on_duck_info">When another app asks for the music to get quieter, as navigation voices, voice assistants and some notification sounds do, Prism pauses it and resumes after instead. Applies in Android Auto and on the phone.</string>
-    <string name="playback_pause_on_duck_keywords">navigation maps waze android auto voice ducking lower volume pause resume notification sound</string>
+    <!-- 1.8.9.5 (I41, #627), 1.9.2 (I445): When another app makes a sound -->
+    <string name="playback_other_sounds">When another app makes a sound</string>
+    <string name="playback_other_sounds_lower">Lower the volume</string>
+    <string name="playback_other_sounds_pause">Pause</string>
+    <string name="playback_other_sounds_keep">Keep playing</string>
+    <string name="playback_other_sounds_info">A sound here is a notification, a navigation voice or a voice assistant. Lower the volume: the music gets quieter meanwhile. Pause: the music pauses and resumes after. Keep playing: the music goes on at full volume. Calls, and apps that take over the sound, still pause the music. Applies in Android Auto and on the phone.</string>
+    <string name="playback_pause_on_duck_keywords">navigation maps waze android auto voice ducking lower volume pause resume notification sound another app keep playing full volume</string>
     <!-- 1.8.9.5 (I37, #624): Single tap on the player's cover -->
     <string name="gb_cover_tap">Tap</string>
     <string name="gb_cover_tap_info">What a single tap on the player\'s cover does. In Cover layout or over a full-screen video, tapping still shows or hides the controls.</string>

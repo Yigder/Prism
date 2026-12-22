@@ -6064,9 +6064,12 @@
     <string name="add_folder_to_queue">เพิ่มโฟลเดอร์ลงในคิว</string>
     <string name="select_all">เลือกทั้งหมด</string>
     <string name="select_none">ไม่เลือกเลย</string>
-    <string name="playback_pause_on_duck">หยุดชั่วคราวเมื่อมีเสียงนำทาง</string>
-    <string name="playback_pause_on_duck_info">เมื่อแอปอื่นขอให้เพลงเบาลง เหมือนที่เสียงนำทาง ผู้ช่วยเสียง และเสียงแจ้งเตือนบางอย่างทำ Prism จะหยุดเพลงชั่วคราวแทน แล้วเล่นต่อเมื่อเสร็จ ใช้ได้ทั้งใน Android Auto และบนโทรศัพท์</string>
-    <string name="playback_pause_on_duck_keywords">นำทาง แผนที่ waze android auto เสียงพูด ลดเสียง หยุดชั่วคราว เล่นต่อ navigation maps</string>
+    <string name="playback_other_sounds">เมื่อแอปอื่นส่งเสียง</string>
+    <string name="playback_other_sounds_lower">ลดระดับเสียง</string>
+    <string name="playback_other_sounds_pause">หยุดชั่วคราว</string>
+    <string name="playback_other_sounds_keep">เล่นต่อ</string>
+    <string name="playback_other_sounds_info">เสียงในที่นี้คือการแจ้งเตือน เสียงนำทาง หรือผู้ช่วยเสียง ลดระดับเสียง: เพลงจะเบาลงในระหว่างนั้น หยุดชั่วคราว: เพลงจะหยุดแล้วเล่นต่อหลังจากนั้น เล่นต่อ: เพลงเล่นต่อไปด้วยความดังเต็มที่ สายโทรเข้าและแอปที่เข้าควบคุมเสียงจะยังหยุดเพลงอยู่ ใช้ได้ทั้งใน Android Auto และบนโทรศัพท์</string>
+    <string name="playback_pause_on_duck_keywords">นำทาง แผนที่ waze android auto เสียงพูด ลดเสียง หยุดชั่วคราว เล่นต่อ navigation maps แอปอื่น เล่นต่อ ความดังเต็มที่</string>
     <string name="gb_cover_tap">แตะ</string>
     <string name="gb_cover_tap_info">สิ่งที่เกิดขึ้นเมื่อแตะปกบนเพลเยอร์หนึ่งครั้ง ในเลย์เอาต์ปกหรือบนวิดีโอเต็มหน้าจอ การแตะจะยังคงแสดงหรือซ่อนปุ่มควบคุม</string>
     <string name="gb_cover_tap_keywords">แตะ ปก แตะครั้งเดียว การทำงาน เล่น หยุดชั่วคราว เนื้อเพลง คิว ถูกใจ เต็มจอ อิมเมอร์ซีฟ tap cover</string>
@@ -6079,7 +6082,7 @@
     <string name="tour_1895_lyrics_coach">แตะ %1$s เพื่อเปิดใช้</string>
     <string name="tour_1895_also_speed">%1$s: คำในเนื้อเพลงเคลื่อนไหวช้าลงหรือเร็วขึ้น</string>
     <string name="tour_1895_also_offline">เมื่อไม่มีอินเทอร์เน็ต การเล่นและสุ่มเพลงจะเลือกเฉพาะเพลงที่เล่นออฟไลน์ได้</string>
-    <string name="tour_1895_also_duck">%1$s: เพลงจะหยุดชั่วคราวแทนการเบาเสียง</string>
+    <string name="tour_1895_also_duck">%1$s: เพลงหยุดชั่วคราวแทนการเบาเสียงได้</string>
     <string name="tour_1895_also_cover">เลือกว่าการแตะปกบนเพลเยอร์จะทำอะไร</string>
     <string name="tour_190_everywhere_title">Prism ได้ทุกที่</string>
     <string name="tour_190_everywhere_about">ตอนนี้ Prism มาถึงคอมพิวเตอร์ของคุณแล้ว และเพลย์ลิสต์ของคุณก็ตามคุณไปได้</string>

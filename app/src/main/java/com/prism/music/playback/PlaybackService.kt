@@ -15,6 +15,7 @@ import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import com.prism.music.data.prefs.OtherSounds
 import com.prism.music.data.prefs.SessionButton
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
@@ -388,7 +389,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // #845: a picture that comes back joins the sound when it's there; the sound doesn't stop for it.
         renderers.setAllowedVideoJoiningTimeMs(PictureGate.JOIN_MS)
         // One reading of "Pause for navigation voice" for both the builder and [focusRoute], so they can't disagree (I41).
-        val pauseOnDuckAtStart = c.settings.current.behavior.pauseOnDuck
+        val pauseOnDuckAtStart = c.settings.current.behavior.ownsFocus
         player = ExoPlayer.Builder(this, renderers)
             // Start (and resume after a switch to video) once 1 s is buffered rather than 2.5 s. Ahead of that, the whole
             // song: it used to keep only 30–60 s, so a signal drop longer than that (a tunnel, a lift, a weak spot) stalled
@@ -523,7 +524,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         sessionPlayer.pauseAsked = { pauseOnDuck?.listenerPaused() }
         scope.launch { c.settings.flow.map { it.behavior.pauseOnMute }.distinctUntilChanged().collect { muteWatch.update() } }
         scope.launch { c.settings.flow.map { it.behavior.faceDownPause }.distinctUntilChanged().collect { faceDownSetting(it) } }
-        scope.launch { c.settings.flow.map { it.behavior.pauseOnDuck }.distinctUntilChanged().collect { focusRoute.update(pauseOnDuck = it) } }
+        scope.launch { c.settings.flow.map { it.behavior.ownsFocus }.distinctUntilChanged().collect { focusRoute.update(pauseOnDuck = it) } }
         scope.launch { c.settings.flow.map { it.audioDiagnostics }.distinctUntilChanged().collect { on -> AudioDiagnostics.setEnabled(on) { AudioDiagnostics.about(c) } } }
         // The buttons beside play follow Settings → Player → Buttons as soon as they're changed.
         scope.launch { c.settings.flow.map { it.sessionButtons }.distinctUntilChanged().drop(1).collect { updateButtons() } }
@@ -3448,8 +3449,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     /**
-     * "Pause for navigation voice" (1.8.9.5, I41 #627): what [focusRoute] does to the player. While [PauseOnDuckFocus]
-     * holds focus (the setting on, the phone playing its own sound) ExoPlayer's own handling is off, keeping
+     * "When another app makes a sound" (I41 #627, I445): what [focusRoute] does to the player. While [PauseOnDuckFocus]
+     * holds focus (Pause or Keep playing chosen, the phone playing its own sound) ExoPlayer's own handling is off, keeping
      * `AUDIO_CONTENT_TYPE_MUSIC`; otherwise [PauseOnDuckFocus] is let go.
      */
     private val pauseOnDuckPort = object : FocusRoute.Port {
@@ -3471,6 +3472,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     override fun pause() = player.pause()
                     override fun play() = player.play()
                 },
+                // I445: read at each loss, so a change between Pause and Keep playing needs no new focus request.
+                keepPlaying = { c.settings.current.behavior.otherSounds == OtherSounds.KEEP },
             )
             pauseOnDuck = focus
             player.addListener(focus)

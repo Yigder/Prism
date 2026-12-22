@@ -6156,9 +6156,12 @@
     <string name="add_folder_to_queue">Lägg till mappen i kön</string>
     <string name="select_all">Markera alla</string>
     <string name="select_none">Avmarkera alla</string>
-    <string name="playback_pause_on_duck">Pausa för navigeringsröst</string>
-    <string name="playback_pause_on_duck_info">När en annan app ber om att musiken ska bli tystare, som navigeringsröster, röstassistenter och en del aviseringsljud gör, pausar Prism den i stället och fortsätter efteråt. Gäller i Android Auto och på telefonen.</string>
-    <string name="playback_pause_on_duck_keywords">navigering maps waze android auto röst ducking sänk volym pausa återuppta</string>
+    <string name="playback_other_sounds">När en annan app låter</string>
+    <string name="playback_other_sounds_lower">Sänk volymen</string>
+    <string name="playback_other_sounds_pause">Pausa</string>
+    <string name="playback_other_sounds_keep">Fortsätt spela</string>
+    <string name="playback_other_sounds_info">Med ljud menas här en avisering, en navigeringsröst eller en röstassistent. Sänk volymen: musiken blir tystare under tiden. Pausa: musiken pausas och fortsätter sedan. Fortsätt spela: musiken fortsätter på full volym. Samtal och appar som tar över ljudet pausar ändå musiken. Gäller i Android Auto och på telefonen.</string>
+    <string name="playback_pause_on_duck_keywords">navigering maps waze android auto röst ducking sänk volym pausa återuppta annan app fortsätt spela full volym</string>
     <string name="gb_cover_tap">Tryck</string>
     <string name="gb_cover_tap_info">Vad ett enkelt tryck på omslaget i spelaren gör. I layouten Omslag eller över en video i helskärm visar eller döljer ett tryck fortfarande kontrollerna.</string>
     <string name="gb_cover_tap_keywords">tryck omslag enkeltryck artwork åtgärd spela pausa låttext kö gilla utfallande uppslukande full bleed</string>
@@ -6171,7 +6174,7 @@
     <string name="tour_1895_lyrics_coach">Tryck på %1$s för att slå på dem.</string>
     <string name="tour_1895_also_speed">%1$s: orden i låttexten animeras långsammare eller snabbare</string>
     <string name="tour_1895_also_offline">Utan internet väljer uppspelning och blandning bara låtar som går att spela offline</string>
-    <string name="tour_1895_also_duck">%1$s: musiken pausas i stället för att sänkas</string>
+    <string name="tour_1895_also_duck">%1$s: musiken kan pausas i stället för att sänkas</string>
     <string name="tour_1895_also_cover">Välj vad ett tryck på omslaget i spelaren gör</string>
     <string name="tour_190_everywhere_title">Prism, överallt</string>
     <string name="tour_190_everywhere_about">Prism kommer nu till din dator, och dina spellistor kan följa med dig.</string>

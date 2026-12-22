@@ -6156,9 +6156,12 @@
     <string name="add_folder_to_queue">Ordner zur Warteschlange hinzufügen</string>
     <string name="select_all">Alle auswählen</string>
     <string name="select_none">Auswahl aufheben</string>
-    <string name="playback_pause_on_duck">Bei Navigationsansagen pausieren</string>
-    <string name="playback_pause_on_duck_info">Wenn eine andere App darum bittet, die Musik leiser zu machen, wie es Navigationsansagen, Sprachassistenten und manche Benachrichtigungstöne tun, pausiert Prism sie stattdessen und spielt danach weiter. Gilt in Android Auto und auf dem Handy.</string>
-    <string name="playback_pause_on_duck_keywords">navigation maps waze android auto sprachansage stimme ducking leiser lautstärke pause fortsetzen</string>
+    <string name="playback_other_sounds">Wenn eine andere App Ton ausgibt</string>
+    <string name="playback_other_sounds_lower">Leiser stellen</string>
+    <string name="playback_other_sounds_pause">Pausieren</string>
+    <string name="playback_other_sounds_keep">Weiterspielen</string>
+    <string name="playback_other_sounds_info">Gemeint sind Benachrichtigungstöne, Navigationsansagen und Sprachassistenten. Leiser stellen: Die Musik wird währenddessen leiser. Pausieren: Die Musik pausiert und läuft danach weiter. Weiterspielen: Die Musik läuft in voller Lautstärke weiter. Anrufe und Apps, die den Ton übernehmen, pausieren die Musik trotzdem. Gilt in Android Auto und am Telefon.</string>
+    <string name="playback_pause_on_duck_keywords">navigation maps waze android auto sprachansage stimme ducking leiser lautstärke pause fortsetzen andere App weiterspielen volle Lautstärke</string>
     <string name="gb_cover_tap">Tippen</string>
     <string name="gb_cover_tap_info">Was einmaliges Tippen auf das Cover im Player macht. Im Layout Cover oder über einem bildschirmfüllenden Video blendet Tippen weiterhin die Steuerung ein oder aus.</string>
     <string name="gb_cover_tap_keywords">tippen cover einmal antippen artwork aktion wiedergabe pause songtext warteschlange gefällt mir vollflächig immersiv full bleed</string>
@@ -6171,7 +6174,7 @@
     <string name="tour_1895_lyrics_coach">Tippe auf %1$s, um sie einzuschalten.</string>
     <string name="tour_1895_also_speed">%1$s: Songtextwörter animieren langsamer oder schneller</string>
     <string name="tour_1895_also_offline">Ohne Internet wählen Wiedergabe und Shuffle nur Songs, die offline laufen</string>
-    <string name="tour_1895_also_duck">%1$s: die Musik pausiert, statt leiser zu werden</string>
+    <string name="tour_1895_also_duck">%1$s: die Musik kann pausieren, statt leiser zu werden</string>
     <string name="tour_1895_also_cover">Wähle, was ein Tippen auf das Cover im Player macht</string>
     <string name="tour_190_everywhere_title">Prism, überall</string>
     <string name="tour_190_everywhere_about">Prism kommt jetzt auf deinen Computer, und deine Playlists können dir folgen.</string>

@@ -6156,9 +6156,12 @@
     <string name="add_folder_to_queue">फ़ोल्डर कतार में जोड़ें</string>
     <string name="select_all">सभी चुनें</string>
     <string name="select_none">कोई न चुनें</string>
-    <string name="playback_pause_on_duck">नेविगेशन की आवाज़ पर रोकें</string>
-    <string name="playback_pause_on_duck_info">जब कोई दूसरा ऐप संगीत की आवाज़ धीमी करने को कहता है, जैसा नेविगेशन की आवाज़, वॉइस असिस्टेंट और कुछ नोटिफ़िकेशन ध्वनियाँ करती हैं, तो Prism उसकी जगह संगीत रोक देता है और बाद में फिर चलाता है। यह Android Auto और फ़ोन दोनों पर लागू होता है।</string>
-    <string name="playback_pause_on_duck_keywords">नेविगेशन मैप waze android auto आवाज़ धीमी वॉल्यूम रोकें फिर चलाएं navigation ducking</string>
+    <string name="playback_other_sounds">जब दूसरा ऐप आवाज़ करे</string>
+    <string name="playback_other_sounds_lower">आवाज़ धीमी करें</string>
+    <string name="playback_other_sounds_pause">रोकें</string>
+    <string name="playback_other_sounds_keep">बजने दें</string>
+    <string name="playback_other_sounds_info">यहाँ आवाज़ का मतलब है नोटिफ़िकेशन, नेविगेशन की आवाज़ या वॉइस असिस्टेंट। आवाज़ धीमी करें: उस दौरान संगीत धीमा हो जाता है। रोकें: संगीत रुकता है और बाद में फिर चलता है। बजने दें: संगीत पूरी आवाज़ में चलता रहता है। कॉल और साउंड पर कब्ज़ा करने वाले ऐप फिर भी संगीत रोक देते हैं। Android Auto और फ़ोन दोनों पर लागू।</string>
+    <string name="playback_pause_on_duck_keywords">नेविगेशन मैप waze android auto आवाज़ धीमी वॉल्यूम रोकें फिर चलाएं navigation ducking दूसरा ऐप बजने दें पूरी आवाज़</string>
     <string name="gb_cover_tap">टैप</string>
     <string name="gb_cover_tap_info">प्लेयर के कवर पर एक बार टैप करने से क्या हो। कवर लेआउट में या फ़ुल-स्क्रीन वीडियो पर, टैप करने से अब भी कंट्रोल दिखते या छिपते हैं।</string>
     <string name="gb_cover_tap_keywords">टैप कवर एक टैप आर्टवर्क काम चलाएं रोकें बोल कतार पसंद फ़ुल ब्लीड इमर्सिव tap cover</string>
@@ -6171,7 +6174,7 @@
     <string name="tour_1895_lyrics_coach">इन्हें चालू करने के लिए %1$s पर टैप करें।</string>
     <string name="tour_1895_also_speed">%1$s: बोल के शब्दों का एनिमेशन धीमा या तेज़</string>
     <string name="tour_1895_also_offline">इंटरनेट न होने पर, चलाने और शफ़ल में सिर्फ़ ऑफ़लाइन चलने वाले गाने चुने जाते हैं</string>
-    <string name="tour_1895_also_duck">%1$s: संगीत धीमा होने के बजाय रुक जाता है</string>
+    <string name="tour_1895_also_duck">%1$s: संगीत धीमा होने के बजाय रुक सकता है</string>
     <string name="tour_1895_also_cover">चुनें कि प्लेयर के कवर पर टैप करने से क्या हो</string>
     <string name="tour_190_everywhere_title">Prism, हर जगह</string>
     <string name="tour_190_everywhere_about">Prism अब आपके कंप्यूटर पर भी आ रहा है, और आपकी प्लेलिस्ट आपके साथ रह सकती हैं।</string>

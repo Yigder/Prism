@@ -6248,9 +6248,12 @@
     <string name="add_folder_to_queue">Adicionar pasta à fila</string>
     <string name="select_all">Selecionar tudo</string>
     <string name="select_none">Limpar seleção</string>
-    <string name="playback_pause_on_duck">Pausar para a voz da navegação</string>
-    <string name="playback_pause_on_duck_info">Quando outro app pede para a música ficar mais baixa, como fazem as vozes de navegação, os assistentes de voz e alguns sons de notificação, o Prism pausa a música e retoma depois, em vez disso. Vale no Android Auto e no celular.</string>
-    <string name="playback_pause_on_duck_keywords">navegação mapas waze android auto voz abaixar volume pausar retomar ducking</string>
+    <string name="playback_other_sounds">Quando outro app emite um som</string>
+    <string name="playback_other_sounds_lower">Abaixar o volume</string>
+    <string name="playback_other_sounds_pause">Pausar</string>
+    <string name="playback_other_sounds_keep">Continuar tocando</string>
+    <string name="playback_other_sounds_info">Som aqui é uma notificação, a voz da navegação ou um assistente de voz. Abaixar o volume: a música fica mais baixa enquanto isso. Pausar: a música pausa e volta depois. Continuar tocando: a música segue no volume total. Ligações e apps que assumem o áudio ainda pausam a música. Vale no Android Auto e no celular.</string>
+    <string name="playback_pause_on_duck_keywords">navegação mapas waze android auto voz abaixar volume pausar retomar ducking outro app continuar tocando volume total</string>
     <string name="gb_cover_tap">Toque</string>
     <string name="gb_cover_tap_info">O que um toque na capa do player faz. No layout Capa ou sobre um vídeo em tela cheia, o toque continua mostrando ou ocultando os controles.</string>
     <string name="gb_cover_tap_keywords">toque capa um toque arte ação tocar pausar letra fila curtir borda a borda imersivo tap cover</string>
@@ -6263,7 +6266,7 @@
     <string name="tour_1895_lyrics_coach">Toque em %1$s para ativar.</string>
     <string name="tour_1895_also_speed">%1$s: as palavras da letra se animam mais devagar ou mais rápido</string>
     <string name="tour_1895_also_offline">Sem internet, tocar e o modo aleatório escolhem só músicas que tocam offline</string>
-    <string name="tour_1895_also_duck">%1$s: a música pausa em vez de ficar mais baixa</string>
+    <string name="tour_1895_also_duck">%1$s: a música pode pausar em vez de ficar mais baixa</string>
     <string name="tour_1895_also_cover">Escolha o que um toque na capa do player faz</string>
     <string name="tour_190_everywhere_title">Prism, em todo lugar</string>
     <string name="tour_190_everywhere_about">O Prism agora chega ao seu computador, e suas playlists podem acompanhar você.</string>

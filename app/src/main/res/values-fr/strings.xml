@@ -6248,9 +6248,12 @@
     <string name="add_folder_to_queue">Ajouter le dossier à la file d’attente</string>
     <string name="select_all">Tout sélectionner</string>
     <string name="select_none">Tout désélectionner</string>
-    <string name="playback_pause_on_duck">Pause pour la voix du GPS</string>
-    <string name="playback_pause_on_duck_info">Quand une autre appli demande de baisser le son de la musique, comme le font les voix de navigation, les assistants vocaux et certains sons de notification, Prism met plutôt la musique en pause et la reprend ensuite. S’applique dans Android Auto et sur le téléphone.</string>
-    <string name="playback_pause_on_duck_keywords">navigation gps maps waze android auto voix atténuation baisser volume pause reprise</string>
+    <string name="playback_other_sounds">Quand une autre appli émet un son</string>
+    <string name="playback_other_sounds_lower">Baisser le volume</string>
+    <string name="playback_other_sounds_pause">Mettre en pause</string>
+    <string name="playback_other_sounds_keep">Continuer</string>
+    <string name="playback_other_sounds_info">Il s’agit d’une notification, d’une voix de GPS ou d’un assistant vocal. Baisser le volume : la musique baisse pendant ce temps. Mettre en pause : la musique s’arrête puis reprend. Continuer : la musique reste à plein volume. Les appels et les applis qui prennent le contrôle du son mettent toujours la musique en pause. S’applique dans Android Auto et sur le téléphone.</string>
+    <string name="playback_pause_on_duck_keywords">navigation gps maps waze android auto voix atténuation baisser volume pause reprise autre appli continuer plein volume</string>
     <string name="gb_cover_tap">Appui</string>
     <string name="gb_cover_tap_info">Ce que fait un appui simple sur la pochette du lecteur. Avec la disposition Pochette ou sur une vidéo en plein écran, un appui affiche ou masque toujours les commandes.</string>
     <string name="gb_cover_tap_keywords">appui pochette simple toucher illustration action lecture pause paroles file d’attente j’aime bord à bord immersif full bleed</string>
@@ -6263,7 +6266,7 @@
     <string name="tour_1895_lyrics_coach">Appuyez sur %1$s pour les activer.</string>
     <string name="tour_1895_also_speed">%1$s : les mots des paroles s’animent plus lentement ou plus vite</string>
     <string name="tour_1895_also_offline">Sans internet, la lecture et l’aléatoire ne choisissent que des titres disponibles hors ligne</string>
-    <string name="tour_1895_also_duck">%1$s : la musique se met en pause au lieu de baisser</string>
+    <string name="tour_1895_also_duck">%1$s : la musique peut se mettre en pause au lieu de baisser</string>
     <string name="tour_1895_also_cover">Choisissez l’effet d’un appui sur la pochette du lecteur</string>
     <string name="tour_190_everywhere_title">Prism, partout</string>
     <string name="tour_190_everywhere_about">Prism arrive maintenant sur votre ordinateur, et vos playlists peuvent vous suivre.</string>

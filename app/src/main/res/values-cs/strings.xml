@@ -6340,9 +6340,12 @@
     <string name="add_folder_to_queue">Přidat složku do fronty</string>
     <string name="select_all">Vybrat vše</string>
     <string name="select_none">Zrušit výběr</string>
-    <string name="playback_pause_on_duck">Pauza při hlasu navigace</string>
-    <string name="playback_pause_on_duck_info">Když jiná aplikace požádá o ztlumení hudby, jako to dělají hlasy navigace, hlasoví asistenti a některé zvuky oznámení, Prism hudbu místo toho pozastaví a potom ji obnoví. Platí v Android Auto i v telefonu.</string>
-    <string name="playback_pause_on_duck_keywords">navigace mapy waze android auto hlas ztlumení hlasitost pauza obnovit ducking</string>
+    <string name="playback_other_sounds">Když jiná aplikace vydá zvuk</string>
+    <string name="playback_other_sounds_lower">Ztlumit</string>
+    <string name="playback_other_sounds_pause">Pozastavit</string>
+    <string name="playback_other_sounds_keep">Hrát dál</string>
+    <string name="playback_other_sounds_info">Zvukem se tu myslí oznámení, hlas navigace nebo hlasový asistent. Ztlumit: hudba se na tu chvíli ztiší. Pozastavit: hudba se zastaví a potom pokračuje. Hrát dál: hudba hraje dál naplno. Hovory a aplikace, které převezmou zvuk, hudbu pozastaví tak jako tak. Platí v Android Auto i v telefonu.</string>
+    <string name="playback_pause_on_duck_keywords">navigace mapy waze android auto hlas ztlumení hlasitost pauza obnovit ducking jiná aplikace hrát dál plná hlasitost</string>
     <string name="gb_cover_tap">Klepnutí</string>
     <string name="gb_cover_tap_info">Co udělá jedno klepnutí na obal v přehrávači. V rozložení Obal nebo na videu přes celou obrazovku klepnutí dál zobrazuje a skrývá ovládání.</string>
     <string name="gb_cover_tap_keywords">klepnutí obal jedno klepnutí obrázek akce přehrát pauza text fronta líbí se až do okrajů pohlcující tap cover</string>
@@ -6355,7 +6358,7 @@
     <string name="tour_1895_lyrics_coach">Klepnutím na %1$s je zapneš.</string>
     <string name="tour_1895_also_speed">%1$s: slova textu se animují pomaleji nebo rychleji</string>
     <string name="tour_1895_also_offline">Bez internetu vybírají přehrávání a míchání jen skladby, které hrají offline</string>
-    <string name="tour_1895_also_duck">%1$s: hudba se místo ztlumení pozastaví</string>
+    <string name="tour_1895_also_duck">%1$s: hudba se místo ztlumení může pozastavit</string>
     <string name="tour_1895_also_cover">Vyber, co udělá klepnutí na obal v přehrávači</string>
     <string name="tour_190_everywhere_title">Prism všude</string>
     <string name="tour_190_everywhere_about">Prism teď přichází i do tvého počítače a tvoje playlisty tě můžou následovat.</string>
