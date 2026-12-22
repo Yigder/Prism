@@ -1235,6 +1235,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         continueVideo()
         maybeAutoplay()
         prefetchNext()
+        adaptSoon()
         val curIdx = player.currentMediaItemIndex
         if (shouldSwapVideo(curIdx, mediaItem) && !togetherNow() && !mixing() &&
             com.prism.music.data.meta.PlaysAsRules.canSwap(song) && !c.plays.picked(song.id)
@@ -2301,6 +2302,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.queue.autoplayStart.value < 0) c.queue.autoplayStart.value = player.mediaItemCount
                 player.addMediaItems(answer.add.map { it.toMediaItem() })
                 fb.served(answer.add.map { it.id })
+                adaptLanded = true
+                adaptSoon()
                 if (answer.cameRound) c.player.reportError(tr(R.string.no_repeats_ran_out))
                 // A Radio button's notice (1.8.8): the radio has really started.
                 else if (c.player.radioNotice.take(src, answer.add.size)) c.player.reportError(tr(R.string.radio_started))
@@ -2316,6 +2319,78 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
         }
     }
+
+    private var adaptJob: kotlinx.coroutines.Job? = null
+    /** What the songs waiting were last ordered by ([adaptWaiting]): the same again changes nothing. */
+    private var adaptedTo: Any? = null
+    /** A batch landed since: whoever is pushed far down goes behind it too (an artist only just pushed down keeps their turn). */
+    private var adaptLanded = false
+
+    /**
+     * 1.9.2: the recommended songs still waiting go along with what the listener skips ([SessionTaste]). Posted, never
+     * from inside the player's own callback (whoever is changing the queue there still counts on its places), and not
+     * mid-blend: looked at once the blend is over, or not at all when another song has started by then.
+     */
+    private fun adaptSoon() {
+        adaptJob?.cancel()
+        adaptJob = null
+        if (!mayAdapt()) return
+        adaptJob = scope.launch {
+            while (mixing()) delay(200)
+            adaptWaiting()
+        }
+    }
+
+    /** Only a queue that's Prism's to order: not a host's, a party's, DJ mode's, or one still filling; not with Repeat one on. */
+    private fun mayAdapt(): Boolean =
+        !togetherNow() && !c.queue.followingHost && !c.queue.partyHolds && !c.queue.filling && !c.dj.onNow &&
+            player.repeatMode != Player.REPEAT_MODE_ONE &&
+            (c.queue.source.value.kind == QueueKind.RADIO || c.queue.autoplayStart.value >= 0)
+
+    /**
+     * Puts the waiting songs of artists the session pushes down behind the other recommended ones, in one quiet step:
+     * the recommended songs change places among themselves only. The listener's own songs, a playlist's or an album's,
+     * Smart Shuffle's picks and the playing song all stay exactly where they are, and so does the next song when it's
+     * got ready already. Shuffled, only the play order changes.
+     */
+    private fun adaptWaiting() {
+        if (!mayAdapt() || mixing()) return
+        val src = c.queue.source.value
+        val taste = c.sessionTaste
+        val key = src to taste.version
+        val changed = adaptedTo != key
+        if (!changed && !adaptLanded) return
+        adaptedTo = key
+        adaptLanded = false
+        val ahead = upcomingIndices()
+        val queued = player.queuedTest(c.queue.userQueued.value, ahead)
+        val picks = c.queue.smartPicks.value
+        val auto = c.queue.autoplayStart.value.let { if (it < 0) Int.MAX_VALUE else it }
+        val waiting = ahead.drop(if (nextIsReady()) 1 else 0).filter { i ->
+            (src.kind == QueueKind.RADIO || i >= auto) && !queued(i) && player.getMediaItemAt(i).mediaId !in picks
+        }
+        val songs = waiting.map { player.getMediaItemAt(it).toSong() ?: return }
+        val level = songs.map { s -> taste.pushedDown(s).let { if (changed || it > 1) it else 0 } }
+        if (level.all { it == 0 }) return
+        val before = waiting.firstOrNull()?.let { i -> ahead.getOrNull(ahead.indexOf(i) - 1) ?: player.currentMediaItemIndex }
+        val order = QueueEdit.pushedBack(songs.map { it.primaryArtist.lowercase() }, level, before?.let { player.getMediaItemAt(it).toSong()?.primaryArtist?.lowercase() })
+        if (order == order.indices.toList()) return
+        val desired = order.map { waiting[it] }
+        if (player.shuffleModeEnabled) {
+            val now = player.shuffleOrder as? HistoryShuffleOrder ?: return
+            player.setShuffleOrder(now.dealt(waiting, desired))
+        } else {
+            // From the first place that changes to the last, in one change (as [resequence]); what isn't ours in between goes back as it was.
+            val from = waiting.zip(desired).first { (a, b) -> a != b }.first
+            val to = waiting.zip(desired).last { (a, b) -> a != b }.first
+            val at = waiting.zip(desired).toMap()
+            player.replaceMediaItems(from, to + 1, (from..to).map { player.getMediaItemAt(at[it] ?: it) })
+        }
+        android.util.Log.i("PrismRadio", "${level.count { it > 0 }} of ${waiting.size} waiting songs moved back (skipped artists)")
+    }
+
+    /** The playing song has all loaded, so the player is on to the next one: that one stays next. */
+    private fun nextIsReady(): Boolean = player.duration.let { it != C.TIME_UNSET && it > 0 && player.bufferedPosition >= it }
 
     /** Autoplay's look for more songs, while it's out, and the queue it's for. */
     @Volatile private var autoplayJob: kotlinx.coroutines.Job? = null

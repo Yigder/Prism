@@ -142,6 +142,17 @@ class HistoryShuffleOrder(private val order: IntArray, private val current: () -
         return HistoryShuffleOrder(list.toIntArray(), current)
     }
 
+    /**
+     * 1.9.2: the order with the songs at [places] (queue indices, in play order) dealt out again among those same places
+     * as [songs] says; every other song stays where it plays. Nothing moves unless [songs] are the same ones.
+     */
+    fun dealt(places: List<Int>, songs: List<Int>): HistoryShuffleOrder {
+        if (places.any { it !in order.indices } || places.toSet().size != places.size || places.toSet() != songs.toSet() || places.size != songs.size) return this
+        val list = order.copyOf()
+        places.forEachIndexed { k, i -> list[positions[i]] = songs[k] }
+        return HistoryShuffleOrder(list, current)
+    }
+
     /** Whether [other] plays the queue in the same order. */
     fun sameOrderAs(other: HistoryShuffleOrder) = order.contentEquals(other.order)
 
