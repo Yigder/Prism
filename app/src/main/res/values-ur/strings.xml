@@ -4816,6 +4816,7 @@
     <string name="finds_n">%s ملے</string>
     <string name="up_to">زیادہ سے زیادہ</string>
     <string name="sort_most_played">سب سے زیادہ چلے</string>
+    <string name="sort_least_played">سب سے کم چلے</string>
     <string name="sort_not_played_lately">حال میں نہیں چلے</string>
     <string name="sort_random">بے ترتیب</string>
     <string name="rule_bpm">BPM</string>

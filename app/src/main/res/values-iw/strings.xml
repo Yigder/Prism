@@ -4889,6 +4889,7 @@
     <string name="finds_n">מוצא %s</string>
     <string name="up_to">עד</string>
     <string name="sort_most_played">הכי מושמעים</string>
+    <string name="sort_least_played">הכי פחות מושמעים</string>
     <string name="sort_not_played_lately">לא הושמעו לאחרונה</string>
     <string name="sort_random">אקראי</string>
     <string name="rule_bpm">BPM</string>

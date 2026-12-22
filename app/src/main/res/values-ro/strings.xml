@@ -4889,6 +4889,7 @@
     <string name="finds_n">Găsește %s</string>
     <string name="up_to">Până la</string>
     <string name="sort_most_played">Cele mai ascultate</string>
+    <string name="sort_least_played">Cele mai puțin ascultate</string>
     <string name="sort_not_played_lately">Neascultate în ultima vreme</string>
     <string name="sort_random">Aleatoriu</string>
     <string name="rule_bpm">BPM</string>

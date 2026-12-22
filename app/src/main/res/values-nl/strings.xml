@@ -4816,6 +4816,7 @@
     <string name="finds_n">Vindt %s</string>
     <string name="up_to">Tot</string>
     <string name="sort_most_played">Meest gespeeld</string>
+    <string name="sort_least_played">Minst gespeeld</string>
     <string name="sort_not_played_lately">Lang niet gespeeld</string>
     <string name="sort_random">Willekeurig</string>
     <string name="rule_bpm">BPM</string>

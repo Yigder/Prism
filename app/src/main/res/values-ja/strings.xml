@@ -4743,6 +4743,7 @@
     <string name="finds_n">%s が見つかりました</string>
     <string name="up_to">最大</string>
     <string name="sort_most_played">再生回数順</string>
+    <string name="sort_least_played">再生回数の少ない順</string>
     <string name="sort_not_played_lately">最近聴いていない順</string>
     <string name="sort_random">ランダム</string>
     <string name="rule_bpm">BPM</string>

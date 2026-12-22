@@ -4816,6 +4816,7 @@
     <string name="finds_n">Talál: %s</string>
     <string name="up_to">Legfeljebb</string>
     <string name="sort_most_played">Legtöbbet játszott</string>
+    <string name="sort_least_played">Legkevesebbet játszott</string>
     <string name="sort_not_played_lately">Mostanában nem játszott</string>
     <string name="sort_random">Véletlenszerű</string>
     <string name="rule_bpm">BPM</string>

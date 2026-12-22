@@ -60,6 +60,8 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import com.prism.music.data.PlayData
+import com.prism.music.data.PlaySorts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -178,6 +180,8 @@ private suspend fun relatedArtists(c: com.prism.music.AppContainer, s: Song): Li
 
 enum class SortMode(val label: String) {
     DEFAULT(tr(R.string.original_order)), TITLE(tr(R.string.title)), ARTIST(tr(R.string.artist)), GENRE(tr(R.string.genre)), DURATION(tr(R.string.duration)), ALBUM(tr(R.string.album)),
+    LEAST_PLAYED(tr(R.string.sort_least_played)),
+    NOT_PLAYED_LATELY(tr(R.string.sort_not_played_lately)),
     /** Downloads only: the original order (newest first) the other way round (#77). */
     OLDEST(tr(R.string.oldest_first)),
 }
@@ -521,6 +525,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         groupByGenre = !groupByGenre
         sortList?.let { c.library.setSort("$it:genre", if (groupByGenre) "on" else null) }
     }
+    // 1.9.2: what "Least played" and "Not played lately" go by, read only while one of them is picked.
+    val playData by produceState<PlayData?>(null, sort, songs) {
+        value = if (sort == SortMode.LEAST_PLAYED || sort == SortMode.NOT_PLAYED_LATELY) withContext(Dispatchers.IO) { c.library.playData() } else null
+    }
     var sortMenu by remember { mutableStateOf(false) }
     var query by rememberSaveable(page.id) { mutableStateOf("") }
     // #397 / #537 (L9): Downloads' All / Songs / Videos; a song saved with its music video counts as a video too.
@@ -585,7 +593,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     // #216: "Hide them" leaves explicit songs out of the list (they're never played either way).
     val explicit = settings.behavior.explicitContent
-    val visible = remember(songs, genreFilter, sort, query, explicit, downloadKind, savedVideos, songsOnly, if (genreFilter != null || sort == SortMode.GENRE || groupByGenre) genreVersion else 0) {
+    val visible = remember(songs, genreFilter, sort, query, explicit, downloadKind, savedVideos, songsOnly, playData, if (genreFilter != null || sort == SortMode.GENRE || groupByGenre) genreVersion else 0) {
         val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
         val filtered = filterPlaylistSongs(page.songs, songsOnly).filter { s ->
             com.prism.music.data.ExplicitFilter.shows(explicit, s) &&
@@ -601,6 +609,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             SortMode.GENRE -> filtered.sortedWith(compareBy<Song> { genres[it.id] ?: "￿" }.thenBy { it.artistText.lowercase() })
             SortMode.DURATION -> filtered.sortedBy { it.durationSec }
             SortMode.ALBUM -> filtered.sortedBy { it.album?.title?.lowercase() ?: "" }
+            SortMode.LEAST_PLAYED -> playData?.let { d -> PlaySorts.leastPlayed(filtered, Song::id, d) } ?: filtered
+            SortMode.NOT_PLAYED_LATELY -> playData?.let { d -> PlaySorts.notPlayedLately(filtered, Song::id, d) } ?: filtered
             SortMode.OLDEST -> filtered.asReversed()
         }
     }

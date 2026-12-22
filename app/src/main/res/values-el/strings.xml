@@ -4816,6 +4816,7 @@
     <string name="finds_n">Βρίσκει %s</string>
     <string name="up_to">Έως</string>
     <string name="sort_most_played">Τα πιο ακουσμένα</string>
+    <string name="sort_least_played">Τα λιγότερο ακουσμένα</string>
     <string name="sort_not_played_lately">Δεν έπαιξαν πρόσφατα</string>
     <string name="sort_random">Τυχαία</string>
     <string name="rule_bpm">BPM</string>

@@ -316,6 +316,17 @@ class LibraryRepository(private val c: AppContainer) {
         songs.put(song) { it.copy(lastPlayed = System.currentTimeMillis()) }
     }
 
+    /** Song id → when it was last played, for those played after [since] (1.9.2). */
+    suspend fun playedSince(since: Long): Map<String, Long> = songs.playedSince(since).associate { it.id to it.lastPlayed }
+
+    /** What the play sorts go by (1.9.2): counted plays, and each song's latest play, however short. */
+    suspend fun playData(): PlayData {
+        val tallies = c.db.plays().tallies()
+        val lastAt = HashMap(playedSince(0))
+        for (t in tallies) lastAt[t.songId] = maxOf(t.lastAt, lastAt[t.songId] ?: 0L)
+        return PlayData(tallies.associate { it.songId to it.plays }, lastAt)
+    }
+
     /**
      * The account's liked songs ([fetched]; [complete]: read to the end) put in place of [before], those Prism knew: what
      * waits still or again, and the likes taken. What waits is read and the rows are written as one, and [likeNow] says what

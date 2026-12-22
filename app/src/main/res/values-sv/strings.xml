@@ -4816,6 +4816,7 @@
     <string name="finds_n">Hittar %s</string>
     <string name="up_to">Upp till</string>
     <string name="sort_most_played">Mest spelade</string>
+    <string name="sort_least_played">Minst spelade</string>
     <string name="sort_not_played_lately">Inte spelade på sistone</string>
     <string name="sort_random">Slumpvis</string>
     <string name="rule_bpm">BPM</string>

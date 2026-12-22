@@ -4743,6 +4743,7 @@
     <string name="finds_n">Menemui %s</string>
     <string name="up_to">Sehingga</string>
     <string name="sort_most_played">Paling kerap dimainkan</string>
+    <string name="sort_least_played">Paling jarang dimainkan</string>
     <string name="sort_not_played_lately">Tidak dimainkan kebelakangan ini</string>
     <string name="sort_random">Rawak</string>
     <string name="rule_bpm">BPM</string>

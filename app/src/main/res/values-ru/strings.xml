@@ -4962,6 +4962,7 @@
     <string name="finds_n">Находит %s</string>
     <string name="up_to">До</string>
     <string name="sort_most_played">Самые прослушиваемые</string>
+    <string name="sort_least_played">Реже всего слушали</string>
     <string name="sort_not_played_lately">Давно не играли</string>
     <string name="sort_random">Случайно</string>
     <string name="rule_bpm">BPM</string>

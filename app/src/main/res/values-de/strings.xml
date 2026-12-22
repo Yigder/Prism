@@ -4816,6 +4816,7 @@
     <string name="finds_n">Findet %s</string>
     <string name="up_to">Bis zu</string>
     <string name="sort_most_played">Am meisten gespielt</string>
+    <string name="sort_least_played">Am wenigsten gespielt</string>
     <string name="sort_not_played_lately">Lange nicht gespielt</string>
     <string name="sort_random">Zufällig</string>
     <string name="rule_bpm">BPM</string>

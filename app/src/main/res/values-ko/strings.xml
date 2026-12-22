@@ -4743,6 +4743,7 @@
     <string name="finds_n">%s 찾음</string>
     <string name="up_to">최대</string>
     <string name="sort_most_played">많이 들은 순</string>
+    <string name="sort_least_played">적게 들은 순</string>
     <string name="sort_not_played_lately">최근에 안 들은 순</string>
     <string name="sort_random">무작위</string>
     <string name="rule_bpm">BPM</string>

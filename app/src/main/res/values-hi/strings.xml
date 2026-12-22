@@ -4816,6 +4816,7 @@
     <string name="finds_n">%s मिले</string>
     <string name="up_to">अधिकतम</string>
     <string name="sort_most_played">सबसे ज़्यादा बजे</string>
+    <string name="sort_least_played">सबसे कम बजे</string>
     <string name="sort_not_played_lately">हाल में नहीं बजे</string>
     <string name="sort_random">बेतरतीब</string>
     <string name="rule_bpm">BPM</string>

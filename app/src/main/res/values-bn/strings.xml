@@ -4816,6 +4816,7 @@
     <string name="finds_n">%s পাওয়া যায়</string>
     <string name="up_to">সর্বোচ্চ</string>
     <string name="sort_most_played">সবচেয়ে বেশি বাজানো</string>
+    <string name="sort_least_played">সবচেয়ে কম বাজানো</string>
     <string name="sort_not_played_lately">সম্প্রতি বাজানো হয়নি</string>
     <string name="sort_random">এলোমেলো</string>
     <string name="rule_bpm">BPM</string>

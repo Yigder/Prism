@@ -370,6 +370,10 @@ interface SongDao {
     @Query("UPDATE songs SET liked = :liked, likedAt = :at WHERE id = :id")
     suspend fun setLiked(id: String, liked: Boolean, at: Long)
 
+    /** The songs last played after [since], with when (1.9.2: "Fresh first" and the play sorts). */
+    @Query("SELECT id, lastPlayed FROM songs WHERE lastPlayed > :since")
+    suspend fun playedSince(since: Long): List<SongPlayedAt>
+
     @Query("UPDATE songs SET lastPlayed = :at WHERE id = :id")
     suspend fun touch(id: String, at: Long)
 
@@ -418,6 +422,12 @@ data class HistorySongRow(
 
 /** A played song's names, all History's search (#469) reads of it. */
 data class PlayedSongNames(val id: String, val title: String, val artistName: String, val albumTitle: String?)
+
+/** When a song was last played ([SongDao.playedSince]). */
+data class SongPlayedAt(val id: String, val lastPlayed: Long)
+
+/** A song's counted plays on this phone and the latest one ([PlayEventDao.tallies]). */
+data class PlayTally(val songId: String, val plays: Int, val lastAt: Long)
 
 @Dao
 interface PlayEventDao {
@@ -497,6 +507,10 @@ interface PlayEventDao {
     /** Phone/desktop sync: the plays of these songs (to tell a play already here from a new one). */
     @Query("SELECT * FROM play_events WHERE songId IN (:songIds)")
     suspend fun eventsOf(songIds: List<String>): List<PlayEventEntity>
+
+    /** Every played song's plays, one row each (the "Least played" and "Not played lately" sorts, 1.9.2). */
+    @Query("SELECT songId, COUNT(*) AS plays, MAX(timestamp) AS lastAt FROM play_events GROUP BY songId")
+    suspend fun tallies(): List<PlayTally>
 
     @Query("SELECT MAX(timestamp) FROM play_events WHERE songId = :songId")
     suspend fun lastPlayOf(songId: String): Long?

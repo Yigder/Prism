@@ -4816,6 +4816,7 @@
     <string name="finds_n">%s پیدا می‌کند</string>
     <string name="up_to">تا</string>
     <string name="sort_most_played">پرپخش‌ترین</string>
+    <string name="sort_least_played">کم‌پخش‌ترین</string>
     <string name="sort_not_played_lately">اخیراً پخش‌نشده</string>
     <string name="sort_random">تصادفی</string>
     <string name="rule_bpm">BPM</string>

@@ -4743,6 +4743,7 @@
     <string name="finds_n">พบ %s</string>
     <string name="up_to">สูงสุด</string>
     <string name="sort_most_played">เล่นมากที่สุด</string>
+    <string name="sort_least_played">เล่นน้อยที่สุด</string>
     <string name="sort_not_played_lately">ไม่ได้เล่นช่วงนี้</string>
     <string name="sort_random">สุ่ม</string>
     <string name="rule_bpm">BPM</string>

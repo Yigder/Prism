@@ -5108,6 +5108,7 @@
     <string name="finds_n">تجد %s</string>
     <string name="up_to">حتى</string>
     <string name="sort_most_played">الأكثر تشغيلًا</string>
+    <string name="sort_least_played">الأقل تشغيلًا</string>
     <string name="sort_not_played_lately">لم تُشغَّل مؤخرًا</string>
     <string name="sort_random">عشوائي</string>
     <string name="rule_bpm">BPM</string>

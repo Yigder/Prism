@@ -4743,6 +4743,7 @@
     <string name="finds_n">Tìm thấy %s</string>
     <string name="up_to">Tối đa</string>
     <string name="sort_most_played">Nghe nhiều nhất</string>
+    <string name="sort_least_played">Nghe ít nhất</string>
     <string name="sort_not_played_lately">Gần đây chưa nghe</string>
     <string name="sort_random">Ngẫu nhiên</string>
     <string name="rule_bpm">BPM</string>

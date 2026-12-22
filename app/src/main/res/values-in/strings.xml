@@ -4743,6 +4743,7 @@
     <string name="finds_n">Menemukan %s</string>
     <string name="up_to">Hingga</string>
     <string name="sort_most_played">Paling sering diputar</string>
+    <string name="sort_least_played">Paling jarang diputar</string>
     <string name="sort_not_played_lately">Belakangan tak diputar</string>
     <string name="sort_random">Acak</string>
     <string name="rule_bpm">BPM</string>

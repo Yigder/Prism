@@ -4816,6 +4816,7 @@
     <string name="finds_n">Nakakita ng %s</string>
     <string name="up_to">Hanggang</string>
     <string name="sort_most_played">Pinakamadalas patugtugin</string>
+    <string name="sort_least_played">Pinakabihirang patugtugin</string>
     <string name="sort_not_played_lately">Hindi napatugtog kamakailan</string>
     <string name="sort_random">Random</string>
     <string name="rule_bpm">BPM</string>

@@ -4889,6 +4889,7 @@
     <string name="finds_n">Trova %s</string>
     <string name="up_to">Fino a</string>
     <string name="sort_most_played">Più ascoltati</string>
+    <string name="sort_least_played">Meno ascoltati</string>
     <string name="sort_not_played_lately">Non ascoltati di recente</string>
     <string name="sort_random">Casuale</string>
     <string name="rule_bpm">BPM</string>

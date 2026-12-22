@@ -5218,6 +5218,7 @@
     <string name="finds_n">Finds %s</string>
     <string name="up_to">Up to</string>
     <string name="sort_most_played">Most played</string>
+    <string name="sort_least_played">Least played</string>
     <string name="sort_not_played_lately">Not played lately</string>
     <string name="sort_random">Random</string>
     <string name="rule_bpm">BPM</string>
