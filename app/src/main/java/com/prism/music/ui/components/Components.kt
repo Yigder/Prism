@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -747,6 +748,21 @@ fun ErrorState(message: String, modifier: Modifier = Modifier, onRetry: (() -> U
         if (onRetry != null) {
             Spacer(Modifier.height(16.dp))
             PrismOutlinedButton(onClick = onRetry) { Text(tr(R.string.try_again)) }
+        }
+    }
+}
+
+/**
+ * A whole page that didn't load: [ErrorState] in the middle, and the page's Back button where its top bar has it
+ * (1.9.2: offline with no kept copy, the album and artist pages had no way back on screen).
+ */
+@Composable
+fun ErrorPage(message: String, onRetry: () -> Unit) {
+    val nav = LocalNavigator.current
+    Box(Modifier.fillMaxSize()) {
+        ErrorState(message, Modifier.align(Alignment.Center), onRetry)
+        Box(Modifier.statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+            RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
         }
     }
 }
