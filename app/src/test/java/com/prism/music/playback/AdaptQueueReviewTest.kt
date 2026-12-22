@@ -267,6 +267,20 @@ class AdaptQueueReviewTest {
         assertEquals("they went back", 0, down("x"))
     }
 
+    @Test fun aMovedSongStaysMovedThroughUndoAndTheSavedQueue() {
+        val s = start()
+        c.player.testPlayer = s.player
+        c.player.move(ids(s).indexOf("x3"), 2)
+        assertEquals(true, s.player.getMediaItemAt(2).placedMark)
+        assertEquals("not one of \"Next in queue\"", false, s.player.getMediaItemAt(2).queuedMark)
+        c.player.removeForUndo(2)!!()
+        idle()
+        assertEquals(true, s.player.getMediaItemAt(2).placedMark)
+        val back = resumptionOf(queueTextOf(s.player, c.queue)(), null)!!
+        val items = queueItems(back.songs, back.marked, back.placed)
+        assertEquals(listOf("x3"), items.filter { it.placedMark }.map { it.mediaId })
+    }
+
     @Test fun shuffledTheOrderStaysWholeThroughTopUpRemovalAndUndo() {
         val s = start()
         c.player.testPlayer = s.player

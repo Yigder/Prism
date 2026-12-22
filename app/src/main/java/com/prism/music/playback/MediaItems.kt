@@ -12,6 +12,8 @@ const val EXTRA_SONG = "prism.song"
 const val EXTRA_VIDEO = "prism.video"
 /** I111: set on a copy the listener put in the queue (Play next, Add to queue), see [QueueEdit.queuedByListener]. */
 const val EXTRA_QUEUED = "prism.queued"
+/** 1.9.2: the listener moved this item in the queue themselves. */
+const val EXTRA_PLACED = "prism.placed"
 
 /**
  * prism://audio/<id>[?video=<videoId>] – resolved to a real stream URL at load time.
@@ -63,6 +65,14 @@ val MediaItem.videoModeId: String? get() = mediaMetadata.extras?.getString(EXTRA
 
 /** I111: this item is a copy the listener put in the queue. */
 val MediaItem.queuedMark: Boolean get() = mediaMetadata.extras?.getBoolean(EXTRA_QUEUED) == true
+
+/** 1.9.2: the listener moved this item in the queue themselves. Says nothing about who added it. */
+val MediaItem.placedMark: Boolean get() = mediaMetadata.extras?.getBoolean(EXTRA_PLACED) == true
+
+fun MediaItem.withPlacedMark(): MediaItem {
+    val extras = Bundle(mediaMetadata.extras ?: Bundle()).apply { putBoolean(EXTRA_PLACED, true) }
+    return buildUpon().setMediaMetadata(mediaMetadata.buildUpon().setExtras(extras).build()).build()
+}
 
 /** I111: the item with its queued mark set or taken off (the key stays, so a replacement knows it was meant). */
 fun MediaItem.withQueuedMark(on: Boolean): MediaItem {

@@ -85,6 +85,8 @@ internal data class SavedQueue(
     // I147 (#699): where Autoplay's songs begin and which the listener added ([marked]: the added copies' indices,
     // [queued]: their ids). Without these a restart listed them all as "Next from", and the next add went in front.
     val autoplayStart: Int = -1, val marked: List<Int> = emptyList(), val queued: List<String> = emptyList(),
+    // 1.9.2: the songs the listener moved themselves (item indices).
+    val placed: List<Int> = emptyList(),
     // I257 (#787): Smart Shuffle and the songs it added (✦), so they outlast a restart. With it on, also the kind of
     // queue and the list's id ([smartKind], [smartOrigin]): Smart Shuffle only adds to some kinds ([QueueState.smartAllowed]).
     val smart: Boolean = false, val smartPicks: List<String> = emptyList(), val smartKind: String = "", val smartOrigin: String? = null,
@@ -111,7 +113,7 @@ internal fun AppContainer.listenerPicked(song: Song?) {
 internal fun savedQueueText(
     songJson: List<String?>, index: Int, positionMs: Long, title: String, shuffle: Boolean, order: List<Int>, repeat: Int,
     autoplayStart: Int = -1, marked: Set<Int> = emptySet(), queued: Collection<String> = emptyList(),
-    smart: QueueSource? = null, smartPicks: Set<String> = emptySet(),
+    smart: QueueSource? = null, smartPicks: Set<String> = emptySet(), placed: Set<Int> = emptySet(),
 ): String {
     val read = songJson.map { s -> s?.let { runCatching { InnerTube.json.decodeFromString(Song.serializer(), it) }.getOrNull() } }
     val songs = read.filterNotNull()
@@ -120,7 +122,7 @@ internal fun savedQueueText(
     val q = SavedQueue(
         songs, index, positionMs, title, shuffle = shuffle, shuffleOrder = if (shuffle && songs.size == songJson.size) order else emptyList(), repeat = repeat,
         autoplayStart = if (autoplayStart < 0) -1 else kept.count { it < autoplayStart },
-        marked = kept.indices.filter { kept[it] in marked }, queued = queued.toList(),
+        marked = kept.indices.filter { kept[it] in marked }, placed = kept.indices.filter { kept[it] in placed }, queued = queued.toList(),
         smart = smart != null, smartPicks = if (smartPicks.isEmpty()) emptyList() else songs.mapNotNull { s -> s.id.takeIf { it in smartPicks } }.distinct(),
         smartKind = smart?.kind?.name.orEmpty(), smartOrigin = smart?.originId,
     )
@@ -144,14 +146,15 @@ internal fun queueTextOf(player: ExoPlayer, q: QueueState): () -> String {
     val title = q.source.value.title; val repeat = player.repeatMode
     val autoplayStart = q.autoplayStart.value; val queued = q.userQueued.value
     val marked = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).queuedMark }
+    val placed = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).placedMark }
     // I257: Smart Shuffle only while it's really on for this queue.
     val smart = q.source.value.takeIf { shuffle && q.smartShuffle.value && q.smartAllowed() }
     val smartPicks = q.smartPicks.value
-    return { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks) }
+    return { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks, placed) }
 }
 
 /** What a resumed Prism plays ([resumptionOf]): the saved queue's songs, from [index] at [positionMs]. */
-internal data class Resumption(val songs: List<Song>, val index: Int, val positionMs: Long, val title: String, val marked: Set<Int> = emptySet())
+internal data class Resumption(val songs: List<Song>, val index: Int, val positionMs: Long, val title: String, val marked: Set<Int> = emptySet(), val placed: Set<Int> = emptySet())
 
 /**
  * What a headset button or the system's resume card starts after Prism was closed or killed (#388): the saved queue
@@ -162,7 +165,7 @@ internal fun resumptionOf(queueText: String?, place: QueuePlace?): Resumption? {
     val q = queueText?.let { runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), it) }.getOrNull() } ?: return null
     if (q.songs.isEmpty()) return null
     val (index, position) = PlaceKeeper.start(q.songs.map { it.id }, q.index, q.positionMs, place, placeIsNewer = true)
-    return Resumption(q.songs, index.coerceIn(0, q.songs.lastIndex), position.coerceAtLeast(0), q.title, q.marked.toSet())
+    return Resumption(q.songs, index.coerceIn(0, q.songs.lastIndex), position.coerceAtLeast(0), q.title, q.marked.toSet(), q.placed.toSet())
 }
 
 /** Reads the saved queue (`queue.json` and newer `queue-place.json`), matching [PlaybackService.onPlaybackResumption]. */
@@ -177,9 +180,10 @@ internal fun savedResumption(context: Context): Resumption? {
     return resumptionOf(queueText, place)
 }
 
-/** A saved queue's songs as the player's items, the listener's added copies marked again. */
-internal fun queueItems(songs: List<Song>, marked: Set<Int>) =
-    songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }
+/** A saved queue's songs as the player's items, the listener's added copies and moved songs marked again. */
+internal fun queueItems(songs: List<Song>, marked: Set<Int>, placed: Set<Int> = emptySet()) = songs.mapIndexed { i, s ->
+    s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it }.let { if (i in placed) it.withPlacedMark() else it }
+}
 
 private val MUSIC_AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
     .setUsage(C.USAGE_MEDIA)
@@ -2426,7 +2430,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val picks = c.queue.smartPicks.value
         val auto = c.queue.autoplayStart.value.let { if (it < 0) Int.MAX_VALUE else it }
         val waiting = ahead.drop(if (nextIsReady()) 1 else 0).filter { i ->
-            (src.kind == QueueKind.RADIO || i >= auto) && !queued(i) && player.getMediaItemAt(i).mediaId !in picks
+            (src.kind == QueueKind.RADIO || i >= auto) && !queued(i) && !player.getMediaItemAt(i).placedMark && player.getMediaItemAt(i).mediaId !in picks
         }
         val songs = waiting.map { player.getMediaItemAt(it).toSong() ?: return }
         val level = songs.map { s -> taste.pushedDown(s).let { if (changed || it > 1) it else 0 } }
@@ -3857,7 +3861,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             else -> QueueSource(QueueKind.OTHER, q.title)
         }
         val (index, position) = PlaceKeeper.start(q.songs.map { it.id }, q.index, q.positionMs, keptPlace(), placeIsNewer = true)
-        player.setMediaItems(queueItems(q.songs, q.marked.toSet()), index.coerceIn(0, q.songs.lastIndex), position)
+        player.setMediaItems(queueItems(q.songs, q.marked.toSet(), q.placed.toSet()), index.coerceIn(0, q.songs.lastIndex), position)
         restoredIdle = true
         // Shuffle and repeat as they were, in the same order.
         if (q.shuffle) {
@@ -4237,7 +4241,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 // (What they had on, whatever it is called: never a party by link's songs.)
                 c.queue.partySource = null
                 c.queue.source.value = QueueSource(QueueKind.OTHER, r.title)
-                MediaSession.MediaItemsWithStartPosition(queueItems(r.songs, r.marked), r.index, r.positionMs)
+                MediaSession.MediaItemsWithStartPosition(queueItems(r.songs, r.marked, r.placed), r.index, r.positionMs)
             }
         }
     }
