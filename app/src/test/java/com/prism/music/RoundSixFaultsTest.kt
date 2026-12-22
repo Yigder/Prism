@@ -18,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
+import com.prism.music.data.model.Song
 import com.prism.music.playback.together.Msg
 import com.prism.music.playback.together.PartyStep
 import com.prism.music.playback.together.TogetherState
@@ -112,7 +113,28 @@ class RoundSixFaultsTest {
         compose.waitForIdle()
         assertTrue(!up)
         // A widget's tap still brings the player.
+        compose.runOnUiThread { playing(Song("widgetsong1", "Made-up song")) }
         compose.runOnUiThread { handleDeepLink(Uri.parse("prism://player"), nav, c) }
+        assertEquals(1, opened)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun playing(song: Song?) {
+        val current = com.prism.music.playback.PlayerConnection::class.java.getDeclaredField("_current").apply { isAccessible = true }
+        (current.get(c.player) as kotlinx.coroutines.flow.MutableStateFlow<Song?>).value = song
+    }
+
+    /** A widget tapped on a cold start: the player opens when the song is back, and isn't left waiting with nothing in it. */
+    @Test fun aWidgetsPlayerWaitsForTheSong() {
+        var opened = 0
+        lateinit var nav: Navigator
+        compose.setContent { nav = Navigator(rememberNavController(), openPlayer = { opened++ }) }
+        compose.waitForIdle()
+        compose.runOnUiThread { playing(null); handleDeepLink(Uri.parse("prism://player"), nav, c) }
+        compose.waitForIdle()
+        assertEquals("opened with nothing to show", 0, opened)
+        compose.runOnUiThread { playing(Song("widgetsong1", "Made-up song")) }
+        compose.waitForIdle()
         assertEquals(1, opened)
     }
 }

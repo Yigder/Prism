@@ -154,6 +154,7 @@ import com.prism.music.ui.theme.glassSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -1491,6 +1492,22 @@ internal fun MinimalTab(tab: Tab, selected: Boolean, height: Dp = 44.dp, onClick
     }
 }
 
+/**
+ * Opens the player once it has a song to show. On a cold start the queue isn't back yet: a player left "open" with nothing
+ * in it popped up minutes later, with whatever was played next (connectb-B7).
+ */
+private fun openPlayerFromWidget(ask: String?, nav: Navigator, c: AppContainer) {
+    fun open() {
+        ask?.let { com.prism.music.ui.player.PlayerAsks.open = it }
+        nav.openPlayer()
+    }
+    if (c.player.currentSong.value != null) return open()
+    c.scope.launch(Dispatchers.Main) {
+        c.player.connect()
+        if (kotlinx.coroutines.withTimeoutOrNull(5_000) { c.player.currentSong.first { it != null } } != null) open()
+    }
+}
+
 /** Opens music.youtube.com links shared into the app. */
 internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
     val list = uri.getQueryParameter("list")
@@ -1517,10 +1534,7 @@ internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         // this only brings its page back (where the connection shows).
         uri.scheme == "prism" && uri.host == "spotify" -> nav.go(Routes.settings(com.prism.music.ui.screens.SettingsSection.SPOTIFY.key))
         // A widget's cover or title: the player. The family door's menu also names what to open on it.
-        uri.scheme == "prism" && uri.host == "player" -> {
-            uri.getQueryParameter("open")?.let { com.prism.music.ui.player.PlayerAsks.open = it }
-            nav.openPlayer()
-        }
+        uri.scheme == "prism" && uri.host == "player" -> openPlayerFromWidget(uri.getQueryParameter("open"), nav, c)
         // Release Radar's notification.
         uri.scheme == "prism" && uri.host == "releases" -> nav.go(Routes.NEW_RELEASES)
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)
