@@ -282,7 +282,7 @@ fun PrismDesktopShell(
     }
 
     val connect = desktop.connect.LocalConnect.current
-    val handedFiles = remember(scope) { desktop.app.FileGather(scope, open = desktop.app::openFiles) }
+    val handedFiles = remember(scope) { desktop.app.FileGather(scope, open = { desktop.app.openFiles(it) }) }
     fun openLaunchTarget(target: desktop.app.LaunchTarget) {
         when (target) {
             is desktop.app.LaunchTarget.Song -> {

@@ -120,7 +120,7 @@ object FirstSteps {
     fun start(context: Context, loadPick: () -> Unit): CoachRun? {
         val app = context.applicationContext
         closing = false
-        val run = Coach.start(steps { loadPick() }) { end ->
+        val run = Coach.start(steps(loadPick = { loadPick() })) { end ->
             current = null
             markDone(app)
             if (end == CoachEnd.FINISHED) closing = true

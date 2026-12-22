@@ -145,6 +145,7 @@ internal fun eqDbAt(y: Float, height: Float): Float {
  * presets, the tone (preamp, bass boost, loudness) and Prism Spatial. Writes the phone's keys (`eq`, `soft_spatial`,
  * `soft_spatial_amount`) through [writes]; the correction is kept per sound device by [corrections].
  */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun EqualizerPage(
     ctx: PageContext,

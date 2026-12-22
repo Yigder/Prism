@@ -99,8 +99,8 @@ fun BackupAboutPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
 }
 
 /** Writes the diagnostics file ([export]) and opens the share sheet with it. A full phone can't write it: nothing opens. */
-internal suspend fun sendDiagnostics(context: Context, export: () -> File) {
-    val file = withContext(Dispatchers.IO) { runCatching(export).getOrNull() } ?: return
+internal suspend fun sendDiagnostics(context: Context, export: suspend () -> File) {
+    val file = withContext(Dispatchers.IO) { runCatching { export() }.getOrNull() } ?: return
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.share", file)
     context.startActivity(Intent.createChooser(diagnosticsShareIntent(uri), tr(R.string.share_diagnostics)))
 }

@@ -261,6 +261,14 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
         MobileUse.entries.forEach { use -> if ((use in back) != (use in uses)) setUse(use, use in back) }
     }
 
+    // With Canvas off, the group stays while covers are still stored: its rows are where they are removed.
+    val canvasOn = s.behavior.canvas.enabled
+    val coversStored by produceState(false, canvasOn) {
+        value = withContext(Dispatchers.IO) {
+            c.canvasStore.savedBytes + c.clipFiles.savedBytes + c.canvasStore.recentBytes + c.clipFiles.recentBytes > 0
+        }
+    }
+
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(tr(R.string.downloads)) {
             val downloads by c.downloadState.collectAsState()
@@ -329,13 +337,6 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
             ) {
                 c.downloads.clearSmartDownloads()
                 cacheBytes = c.songCacheBytes()
-            }
-        }
-        // With Canvas off, the group stays while covers are still stored: its rows are where they are removed.
-        val canvasOn = s.behavior.canvas.enabled
-        val coversStored by produceState(false, canvasOn) {
-            value = withContext(Dispatchers.IO) {
-                c.canvasStore.savedBytes + c.clipFiles.savedBytes + c.canvasStore.recentBytes + c.clipFiles.recentBytes > 0
             }
         }
         if (canvasOn || coversStored) group(tr(R.string.animated_covers)) {
