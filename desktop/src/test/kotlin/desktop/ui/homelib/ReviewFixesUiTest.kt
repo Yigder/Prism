@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -99,7 +100,7 @@ class ReviewFixesUiTest {
                 HomeScreen(musicSource = FakeSource(), onPlaySongs = { _, _ -> }, onNavigate = { navigated += it })
             }
         }
-        rule.waitForIdle()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("home_tile_LIKED", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         HomeShortcut.entries.forEach { rule.onNodeWithTag("home_tile_${it.name}", useUnmergedTree = true).assertExists() }
         rule.onNodeWithTag("home_tile_DOWNLOADS").performClick()
         assertEquals(Route.Downloads, navigated.last())

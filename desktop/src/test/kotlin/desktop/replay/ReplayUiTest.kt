@@ -4,7 +4,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
@@ -177,7 +176,7 @@ class ReplayUiTest {
         // The button was at the end of the first hundred, so that end is in view and one more page is made; not all of them.
         assertEquals(2 * SONGS_PAGE, count(ReplayPageTags.SONG))
         // The page's end comes into view: the next page is made.
-        rule.onAllNodesWithTag(ReplayPageTags.SONG, useUnmergedTree = true).onLast().performScrollTo()
+        node(ReplayPageTags.MORE_SONGS).performScrollTo()
         rule.waitUntil(10_000) { count(ReplayPageTags.SONG) > 2 * SONGS_PAGE }
     }
 }

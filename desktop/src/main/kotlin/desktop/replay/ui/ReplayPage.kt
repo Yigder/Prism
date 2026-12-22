@@ -110,6 +110,7 @@ object ReplayPageTags {
     const val SHUFFLE = "replay_shuffle"
     const val OTHER_DATES = "replay_other_dates"
     const val SONG = "replay_song"
+    const val MORE_SONGS = "replay_more_songs"
     fun chip(key: String) = "replay_chip_$key"
 }
 
@@ -495,7 +496,7 @@ private fun TopSongs(replay: Replay, d: ReplayData, period: Period, onPlaySongs:
             for (i in 0 until minOf(made, songs.size)) {
                 TrackRow(i, songs[i], onClick = { onPlaySongs(songs, i) }, listSize = songs.size, modifier = Modifier.testTag(ReplayPageTags.SONG))
             }
-            if (made < songs.size) Spacer(Modifier.fillMaxWidth().height(1.dp).onGloballyPositioned { if (!it.boundsInWindow().isEmpty) made += SONGS_PAGE })
+            if (made < songs.size) Spacer(Modifier.fillMaxWidth().height(1.dp).testTag(ReplayPageTags.MORE_SONGS).onGloballyPositioned { if (!it.boundsInWindow().isEmpty) made += SONGS_PAGE })
             if (all == null && ReplaySections.hasMoreSongs(d.songs.size, d.songCount)) TextButton(
                 onClick = { scope.launch { val (a, b) = range(period, replay.now()); all = runCatching { replayEverySong(replay.stats, a, b) }.getOrNull() } },
                 modifier = Modifier.testTag(ReplayTags.SHOW_ALL_SONGS),

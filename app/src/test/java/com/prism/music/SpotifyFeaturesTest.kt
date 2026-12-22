@@ -354,6 +354,8 @@ class SpotifyFeaturesTest {
         }
         net.routes["https://api.spotify.com/v1/playlists/copy/items"] = { 200 to SpotifyFixtures.page(listOf(SpotifyFixtures.playlistItem(antiHero))) }
         playlists.refreshAll("samr", now = 2)
+        assertEquals("one whole list without it isn't enough", listOf("p1", "copy", "p4"), playlists.mirror().lists.map { it.playlist.id })
+        playlists.refreshAll("samr", now = 3)
         assertEquals(listOf("p1", "copy"), playlists.mirror().lists.map { it.playlist.id })
         assertEquals(listOf("lofi"), playlists.followed.value.map { it.id })
 

@@ -12,6 +12,9 @@ import java.io.Reader
 
 @RunWith(RobolectricTestRunner::class)
 class ConnectFixesTest {
+    /** The activity's start schedules work. */
+    @get:org.junit.Rule val workManager = OwnWorkManager()
+
     /** A download's end asks for notifications through the activity that's up; not through one that's gone. */
     @Test fun aClosedActivityIsNotAskedThrough() {
         val c = ApplicationProvider.getApplicationContext<PrismApp>().container

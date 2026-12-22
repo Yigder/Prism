@@ -23,6 +23,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class SpotifyOwnAppSignInTest {
+    /** Connecting schedules the refresh. */
+    @get:org.junit.Rule val workManager = OwnWorkManager()
+
     private val app = RuntimeEnvironment.getApplication()
     private val auth = app.getSharedPreferences(SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE)
     private val prefs = app.getSharedPreferences(SpotifyStore.PREFS, Context.MODE_PRIVATE)
