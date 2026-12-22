@@ -1842,6 +1842,10 @@
     <string name="your_artists">Artiștii tăi</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">configurare alege artiști favoriți cu stea recomandări</string>
     <string name="new_release_notifications">Notificări pentru lansări noi</string>
+    <string name="new_episode_notifications">Notificări despre episoade noi</string>
+    <string name="new_episode_notifications_info">Activează-le din meniul ⋯ al unei emisiuni.</string>
+    <string name="turn_all_off">Dezactivează tot</string>
+    <string name="episode_alerts_keywords">podcast alerte notificare urmărire episod nou</string>
     <string name="release_radar_new_music_alerts">release radar muzică nouă alerte lansări</string>
     <string name="make_my_mixes_again">Refă-mi mixurile</string>
     <string name="mixes_group">Mixuri</string>
@@ -4789,6 +4793,14 @@
     <string name="rss_feed_address">Adresa fluxului emisiunii</string>
     <string name="rss_add_info">Lipește adresa fluxului RSS al unei emisiuni; site-ul sau gazda ei o afișează de obicei. Prism citește fluxul de pe serverul podcastului și redă episoadele de acolo, fără YouTube și fără cont. Emisiunea se păstrează pe acest telefon și intră în copiile tale de siguranță. Prism folosește doar conexiuni securizate și doar pentru adrese de pe internetul public.</string>
     <string name="rss_remove_show">Elimină emisiunea</string>
+    <string name="new_episodes">Episoade noi</string>
+    <string name="new_episodes_channel_desc">Episoadele noi ale emisiunilor la care activezi asta.</string>
+    <string name="episode_alerts_refused">Prism nu poate trimite notificări. Permite-le mai întâi în setările Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d episod nou</item>
+        <item quantity="few">%d episoade noi</item>
+        <item quantity="other">%d de episoade noi</item>
+    </plurals>
     <string name="rss_remove_show_title">Elimini %1$s?</string>
     <string name="rss_remove_show_detail">Dispare de pe acest telefon, împreună cu locul tău din episoade. O poți adăuga din nou cu adresa fluxului.</string>
     <string name="rss_show_gone">Această emisiune nu mai e aici</string>

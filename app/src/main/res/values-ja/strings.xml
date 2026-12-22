@@ -1840,6 +1840,10 @@
     <string name="your_artists">あなたのアーティスト</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">初期設定 アーティスト選択 お気に入り 星 おすすめ</string>
     <string name="new_release_notifications">新作の通知</string>
+    <string name="new_episode_notifications">新しいエピソードの通知</string>
+    <string name="new_episode_notifications_info">番組の⋯メニューからオンにできます。</string>
+    <string name="turn_all_off">すべてオフ</string>
+    <string name="episode_alerts_keywords">ポッドキャスト アラート 通知 フォロー 新着エピソード</string>
     <string name="release_radar_new_music_alerts">リリースレーダー 新曲 新作 お知らせ</string>
     <string name="make_my_mixes_again">ミックスを作り直す</string>
     <string name="mixes_group">ミックス</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">番組のフィードのアドレス</string>
     <string name="rss_add_info">番組の RSS フィードのアドレスを貼り付けてください。番組のウェブサイトや配信元に載っていることが多いです。Prism はポッドキャスト自身のサーバーからフィードを読み込み、エピソードもそこから再生します。YouTube もアカウントも不要です。番組はこのスマホに保存され、バックアップに含まれます。Prism は安全な接続のみを使い、公開インターネット上のアドレスにしか接続しません。</string>
     <string name="rss_remove_show">番組を削除</string>
+    <string name="new_episodes">新しいエピソード</string>
+    <string name="new_episodes_channel_desc">オンにした番組の新しいエピソード。</string>
+    <string name="episode_alerts_refused">Prismは通知を送れません。先にAndroidの設定で許可してください。</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">新しいエピソード%d件</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s を削除しますか？</string>
     <string name="rss_remove_show_detail">エピソードの再生位置とともに、このスマホから削除されます。フィードのアドレスでもう一度追加できます。</string>
     <string name="rss_show_gone">この番組はもうありません</string>

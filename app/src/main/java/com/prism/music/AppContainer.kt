@@ -216,6 +216,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         // slow phone start-up shouldn't wait for it (GitHub #103: a budget phone's Prism kept restarting).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { com.prism.music.data.foryou.ReleaseRadar.schedule(this@PrismApp) }
+            // New episodes (1.9.2): there only while a show has it on (a restored backup brings some).
+            runCatching { com.prism.music.data.EpisodeAlertsWorker.schedule(this@PrismApp, container.episodeAlerts.any()) }
             // Rewind: the 1 December notification, and last year kept once it's over (after start-up has settled).
             runCatching { com.prism.music.data.Rewinds.schedule(this@PrismApp) }
             // The monthly recap's notice (1.8.5), posted only if its switch is on when the 1st comes.
@@ -456,6 +458,22 @@ class AppContainer(val app: Application) {
         if (prefs.getBoolean("notifications_asked", false)) return
         val prompt = notificationPrompt ?: return
         prefs.edit().putBoolean("notifications_asked", true).apply()
+        prompt()
+    }
+
+    /** Told Android's answer, once, after [needNotifications] asked. */
+    @Volatile var notificationAnswer: ((Boolean) -> Unit)? = null
+
+    /**
+     * For a switch that is nothing without notifications: [then] hears whether Prism may post them, asking first if it
+     * may not (the same prompt as [askNotifications]; this was asked for, so it asks even if that one already did).
+     */
+    fun needNotifications(then: (Boolean) -> Unit) {
+        if (com.prism.music.data.Notifications.allowed(app)) return then(true)
+        val prompt = notificationPrompt
+        if (android.os.Build.VERSION.SDK_INT < 33 || prompt == null) return then(false)
+        notificationAnswer = then
+        app.getSharedPreferences("prompts", android.content.Context.MODE_PRIVATE).edit().putBoolean("notifications_asked", true).apply()
         prompt()
     }
     val settings = SettingsRepository(app, scope)
@@ -738,6 +756,8 @@ class AppContainer(val app: Application) {
     /** Where each podcast episode was left off. */
     val episodes = com.prism.music.data.EpisodeProgress(app)
     val episodeSpeeds = com.prism.music.data.EpisodeSpeeds(app)
+    /** The shows whose new episodes are announced (1.9.2). */
+    val episodeAlerts by lazy { com.prism.music.data.EpisodeAlerts(app) { com.prism.music.data.EpisodeAlertsWorker.schedule(app, it) } }
     /** Podcasts added by their RSS feeds: on the phone, no YouTube (Podcasts → Add a podcast by RSS). */
     val rssPodcasts by lazy {
         com.prism.music.data.podcast.RssPodcasts(

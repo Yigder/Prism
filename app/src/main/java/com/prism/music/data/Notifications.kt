@@ -28,6 +28,8 @@ object Notifications {
     const val IMPORT_REMINDERS = "import_reminders"
     /** The monthly recap and milestones (1.8.5), each off unless its switch is turned on. */
     const val REPLAY_NEWS = "replay_news"
+    /** New episodes of the shows switched on (1.9.2). */
+    const val NEW_EPISODES = "new_episodes"
 
     fun createChannels(context: Context) {
         val nm = NotificationManagerCompat.from(context)
@@ -42,6 +44,7 @@ object Notifications {
         )
         listOf(
             Triple(NEW_RELEASES, tr(R.string.new_releases), tr(R.string.new_music_from_artists_you_follow)),
+            Triple(NEW_EPISODES, tr(R.string.new_episodes), tr(R.string.new_episodes_channel_desc)),
             Triple(REWIND, tr(R.string.rewind_3), tr(R.string.when_your_year_in_music_is)),
             Triple(RECOGNITION, tr(R.string.song_recognition), tr(R.string.songs_recognized_after_you_were_offline)),
             Triple(REPLAY_NEWS, tr(R.string.replay_news_channel), tr(R.string.replay_news_channel_desc)),

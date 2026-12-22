@@ -1842,6 +1842,10 @@
     <string name="your_artists">Vos artistes</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">premiers pas choisir artistes favoris étoile recommandations</string>
     <string name="new_release_notifications">Notifications de nouveautés</string>
+    <string name="new_episode_notifications">Notifications de nouveaux épisodes</string>
+    <string name="new_episode_notifications_info">Activez-les dans le menu ⋯ d’une émission.</string>
+    <string name="turn_all_off">Tout désactiver</string>
+    <string name="episode_alerts_keywords">podcast alertes notification suivre nouvel épisode</string>
     <string name="release_radar_new_music_alerts">radar des sorties nouveautés nouvelle musique alertes</string>
     <string name="make_my_mixes_again">Recréer mes mix</string>
     <string name="mixes_group">Mix</string>
@@ -4789,6 +4793,14 @@
     <string name="rss_feed_address">Adresse du flux de l’émission</string>
     <string name="rss_add_info">Collez l’adresse du flux RSS d’une émission ; son site web ou son hébergeur l’indique en général. Prism lit le flux depuis le serveur du podcast et lit les épisodes à partir de là, sans YouTube et sans compte. L’émission est conservée sur ce téléphone et incluse dans vos sauvegardes. Prism n’utilise que des connexions sécurisées, et uniquement pour des adresses d’Internet public.</string>
     <string name="rss_remove_show">Retirer l’émission</string>
+    <string name="new_episodes">Nouveaux épisodes</string>
+    <string name="new_episodes_channel_desc">Les nouveaux épisodes des émissions pour lesquelles vous l’activez.</string>
+    <string name="episode_alerts_refused">Prism ne peut pas envoyer de notifications. Autorisez-les d’abord dans les paramètres Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nouvel épisode</item>
+        <item quantity="many">%d nouveaux épisodes</item>
+        <item quantity="other">%d nouveaux épisodes</item>
+    </plurals>
     <string name="rss_remove_show_title">Retirer %1$s ?</string>
     <string name="rss_remove_show_detail">Elle disparaît de ce téléphone, avec votre progression dans ses épisodes. Vous pouvez la rajouter avec l’adresse de son flux.</string>
     <string name="rss_show_gone">Cette émission n’est plus là</string>

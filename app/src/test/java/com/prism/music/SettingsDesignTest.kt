@@ -188,7 +188,10 @@ class SettingsDesignTest {
 
     /** A group that is only drawn under a condition a fresh install doesn't meet, with the condition. */
     private val conditionalGroups: Map<String, Map<String, String>> by lazy {
-        mapOf(SettingsPageId.THEME_COLORS.title to mapOf(tr(R.string.home_screen_widgets) to "only while a Prism widget is on the home screen (each widget is a Link row)"))
+        mapOf(
+            SettingsPageId.THEME_COLORS.title to mapOf(tr(R.string.home_screen_widgets) to "only while a Prism widget is on the home screen (each widget is a Link row)"),
+            SettingsPageId.RECOMMENDATIONS_HISTORY.title to mapOf(tr(R.string.podcasts) to "only once there is a podcast show to follow"),
+        )
     }
 
     /**

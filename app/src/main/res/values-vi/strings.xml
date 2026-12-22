@@ -1840,6 +1840,10 @@
     <string name="your_artists">Nghệ sĩ của bạn</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">bắt đầu chọn nghệ sĩ yêu thích gắn sao đề xuất</string>
     <string name="new_release_notifications">Thông báo bản phát hành mới</string>
+    <string name="new_episode_notifications">Thông báo tập mới</string>
+    <string name="new_episode_notifications_info">Bật từ trình đơn ⋯ của một chương trình.</string>
+    <string name="turn_all_off">Tắt tất cả</string>
+    <string name="episode_alerts_keywords">podcast cảnh báo thông báo theo dõi tập mới</string>
     <string name="release_radar_new_music_alerts">release radar nhạc mới cảnh báo</string>
     <string name="make_my_mixes_again">Tạo lại mix của tôi</string>
     <string name="mixes_group">Mix</string>
@@ -4657,6 +4661,12 @@
     <string name="rss_feed_address">Địa chỉ nguồn cấp của chương trình</string>
     <string name="rss_add_info">Dán địa chỉ nguồn cấp RSS của một chương trình; trang web hoặc nơi lưu trữ của nó thường có ghi. Prism đọc nguồn cấp từ máy chủ của chính podcast và phát các tập từ đó, không qua YouTube và không cần tài khoản. Chương trình được giữ trên điện thoại này và nằm trong bản sao lưu của bạn. Prism chỉ dùng kết nối bảo mật, và chỉ cho các địa chỉ trên Internet công cộng.</string>
     <string name="rss_remove_show">Xóa chương trình</string>
+    <string name="new_episodes">Tập mới</string>
+    <string name="new_episodes_channel_desc">Tập mới của những chương trình bạn bật tính năng này.</string>
+    <string name="episode_alerts_refused">Prism không thể gửi thông báo. Trước tiên hãy cho phép trong phần cài đặt Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="other">%d tập mới</item>
+    </plurals>
     <string name="rss_remove_show_title">Xóa %1$s?</string>
     <string name="rss_remove_show_detail">Nó sẽ biến mất khỏi điện thoại này, cùng với chỗ bạn đã nghe trong các tập. Bạn có thể thêm lại bằng địa chỉ nguồn cấp.</string>
     <string name="rss_show_gone">Chương trình này không còn ở đây</string>

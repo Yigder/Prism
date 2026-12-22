@@ -1843,6 +1843,10 @@
     <string name="your_artists">Твои исполнители</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">знакомство выбрать исполнителей избранные звёздочка рекомендации</string>
     <string name="new_release_notifications">Уведомления о новинках</string>
+    <string name="new_episode_notifications">Уведомления о новых выпусках</string>
+    <string name="new_episode_notifications_info">Включаются в меню ⋯ подкаста.</string>
+    <string name="turn_all_off">Выключить все</string>
+    <string name="episode_alerts_keywords">подкаст оповещения уведомления подписка новый выпуск</string>
     <string name="release_radar_new_music_alerts">радар новинок новая музыка оповещения</string>
     <string name="make_my_mixes_again">Пересобрать мои миксы</string>
     <string name="mixes_group">Миксы</string>
@@ -4855,6 +4859,15 @@
     <string name="rss_feed_address">Адрес ленты подкаста</string>
     <string name="rss_add_info">Вставь адрес RSS-ленты подкаста; обычно он указан на сайте подкаста или хостинга. Prism читает ленту прямо с сервера подкаста и воспроизводит эпизоды оттуда, без YouTube и без аккаунта. Подкаст хранится на этом телефоне и попадает в резервные копии. Prism использует только защищённые соединения и только для адресов в открытом интернете.</string>
     <string name="rss_remove_show">Удалить подкаст</string>
+    <string name="new_episodes">Новые выпуски</string>
+    <string name="new_episodes_channel_desc">Новые выпуски подкастов, для которых вы это включите.</string>
+    <string name="episode_alerts_refused">Prism не может присылать уведомления. Сначала разрешите их в настройках Android.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d новый выпуск</item>
+        <item quantity="few">%d новых выпуска</item>
+        <item quantity="many">%d новых выпусков</item>
+        <item quantity="other">%d нового выпуска</item>
+    </plurals>
     <string name="rss_remove_show_title">Удалить «%1$s»?</string>
     <string name="rss_remove_show_detail">Он исчезнет с этого телефона вместе с твоим местом в эпизодах. Его можно добавить снова по адресу ленты.</string>
     <string name="rss_show_gone">Этого подкаста больше нет</string>

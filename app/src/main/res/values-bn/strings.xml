@@ -1841,6 +1841,10 @@
     <string name="your_artists">আপনার শিল্পী</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">শুরু শিল্পী বাছাই প্রিয় তারা দেওয়া সাজেশন</string>
     <string name="new_release_notifications">নতুন রিলিজের নোটিফিকেশন</string>
+    <string name="new_episode_notifications">নতুন পর্বের বিজ্ঞপ্তি</string>
+    <string name="new_episode_notifications_info">কোনো শোর ⋯ মেনু থেকে চালু করুন।</string>
+    <string name="turn_all_off">সব বন্ধ করুন</string>
+    <string name="episode_alerts_keywords">পডকাস্ট সতর্কতা বিজ্ঞপ্তি অনুসরণ নতুন পর্ব</string>
     <string name="release_radar_new_music_alerts">release radar নতুন গান সতর্কতা</string>
     <string name="make_my_mixes_again">আমার মিক্স আবার বানান</string>
     <string name="mixes_group">মিক্স</string>
@@ -4723,6 +4727,13 @@
     <string name="rss_feed_address">শো-এর ফিডের ঠিকানা</string>
     <string name="rss_add_info">কোনো শো-এর RSS ফিডের ঠিকানা পেস্ট করুন; তার ওয়েবসাইট বা হোস্টে সাধারণত থাকে। Prism ফিডটা পডকাস্টের নিজের সার্ভার থেকে পড়ে এবং সেখান থেকেই এপিসোড চালায়, YouTube ছাড়া, অ্যাকাউন্ট ছাড়া। শো-টা এই ফোনে থাকে এবং আপনার ব্যাকআপে যায়। Prism শুধু নিরাপদ কানেকশন ব্যবহার করে, আর তাও শুধু পাবলিক ইন্টারনেটের ঠিকানার জন্য।</string>
     <string name="rss_remove_show">শো সরান</string>
+    <string name="new_episodes">নতুন পর্ব</string>
+    <string name="new_episodes_channel_desc">যেসব শোতে এটি চালু করেছেন সেগুলোর নতুন পর্ব।</string>
+    <string name="episode_alerts_refused">Prism বিজ্ঞপ্তি পাঠাতে পারছে না। আগে Android-এর সেটিংসে অনুমতি দিন।</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%dটি নতুন পর্ব</item>
+        <item quantity="other">%dটি নতুন পর্ব</item>
+    </plurals>
     <string name="rss_remove_show_title">%1$s সরাবেন?</string>
     <string name="rss_remove_show_detail">এটা এই ফোন থেকে চলে যাবে, এপিসোডে আপনার থামার জায়গাসহ। ফিডের ঠিকানা দিয়ে আবার যোগ করতে পারবেন।</string>
     <string name="rss_show_gone">এই শো আর এখানে নেই</string>

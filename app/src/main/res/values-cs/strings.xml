@@ -1843,6 +1843,10 @@
     <string name="your_artists">Tvoji interpreti</string>
     <string name="onboarding_pick_artists_favourites_starred_recom">úvod vybrat interprety oblíbení hvězdička doporučení</string>
     <string name="new_release_notifications">Oznámení o novinkách</string>
+    <string name="new_episode_notifications">Oznámení o nových epizodách</string>
+    <string name="new_episode_notifications_info">Zapnete je v nabídce ⋯ u pořadu.</string>
+    <string name="turn_all_off">Vypnout vše</string>
+    <string name="episode_alerts_keywords">podcast upozornění oznámení sledovat nová epizoda</string>
     <string name="release_radar_new_music_alerts">release radar nová hudba upozornění novinky</string>
     <string name="make_my_mixes_again">Vytvořit moje mixy znovu</string>
     <string name="mixes_group">Mixy</string>
@@ -4855,6 +4859,15 @@
     <string name="rss_feed_address">Adresa kanálu podcastu</string>
     <string name="rss_add_info">Vlož adresu RSS kanálu podcastu; obvykle ji uvádí web podcastu nebo hostingu. Prism čte kanál přímo ze serveru podcastu a odtud přehrává epizody, bez YouTube a bez účtu. Podcast se uchovává v tomto telefonu a je součástí záloh. Prism používá jen zabezpečená připojení a jen pro adresy na veřejném internetu.</string>
     <string name="rss_remove_show">Odebrat podcast</string>
+    <string name="new_episodes">Nové epizody</string>
+    <string name="new_episodes_channel_desc">Nové epizody pořadů, u kterých to zapnete.</string>
+    <string name="episode_alerts_refused">Prism nemůže posílat oznámení. Nejdřív je povolte v nastavení Androidu.</string>
+    <plurals name="n_new_episodes">
+        <item quantity="one">%d nová epizoda</item>
+        <item quantity="few">%d nové epizody</item>
+        <item quantity="many">%d nové epizody</item>
+        <item quantity="other">%d nových epizod</item>
+    </plurals>
     <string name="rss_remove_show_title">Odebrat „%1$s“?</string>
     <string name="rss_remove_show_detail">Zmizí z tohoto telefonu i s tvým místem v epizodách. Můžeš ho znovu přidat pomocí adresy kanálu.</string>
     <string name="rss_show_gone">Tento podcast tu už není</string>
