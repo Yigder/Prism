@@ -29,6 +29,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Fixes
 
+- **Your own transitions** start where you put them, in the style you picked. On some Bluetooth speakers they could start 2 to 4 seconds late, as a plain crossfade. They can still start late when you jump to just before the spot (#896).
 - **Swipe feed (preview):** tapping Not for me no longer closes Prism, the songs follow your likes, your plays and your own playlists in turn, and the first card shows sooner (#878).
 - **Mobile data:** a song whose link YouTube refuses is no longer asked for again and again, and a song that is whole on the phone isn't looked up again. At Low, the next songs are fetched once instead of twice. Playback diagnostics now say what the network brought, by kind (#845).
 - **Songs that stopped for a few seconds and went on:** YouTube refuses some of the anonymous visitor numbers it hands out, and Prism kept using a refused one until it was closed. It asks for another at once now. Where a network has no IPv4, a refused song goes on to the next way to play it.

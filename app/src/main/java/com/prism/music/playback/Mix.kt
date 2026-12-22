@@ -146,6 +146,8 @@ class MixEngine(
     ) {
         /** How many times the blend has been put off to get the tail in step. */
         var postponed = 0
+        /** How long before the blend the tail starts playing along ([savedLeadMs] for the listener's own transition). */
+        var leadMs = LEAD_MS
         /** The move couldn't be set up as placed: today's crossfade instead, at its place ([fallBack]). */
         var plain = false
         /** Why the move picked isn't the one heard, for the diagnostics line. */
@@ -218,6 +220,9 @@ class MixEngine(
     /** C9: tracks when main.currentPosition last moved in [Phase.SYNCING] so a position stall holds the tail. */
     private var mainPosSeen = -1L
     private var mainPosAt = 0L
+    /** While lining up: the main player's place when it last moved, and when that was. */
+    private var lookPos = -1L
+    private var lookAt = 0L
     private var tailHeld = false
     private var loop: Job? = null
 
@@ -387,7 +392,7 @@ class MixEngine(
         // from the file's end, the blend's moment had passed before it was even planned, and the song just stopped).
         val musicEnd = tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
         val left = (if (saved != null) saved.startMs + saved.lengthMs else musicEnd) - main.currentPosition
-        val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
+        val planAhead = length + (if (saved != null) SAVED_LEAD_MS else LEAD_MS) + PREPARE_MS + 5_000
         // Automix's pick reads both songs' shapes: read off the main thread a little before it's planned.
         if (moves && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
         // The player's crossfade mark: where the blend should start, as far as it's known yet (once it's being planned,
@@ -403,7 +408,7 @@ class MixEngine(
         }
         if (left > planAhead) return minOf(2000, left - planAhead).coerceAtLeast(250)
         if (refused) return 1000
-        val p = makePlan(item, dur, length, moves) ?: run { refuse(item.mediaId); return 1000 }
+        var p = makePlan(item, dur, length, moves) ?: run { refuse(item.mediaId); return 1000 }
         // A saved cut needs no second player: the main player moves on at the saved spot.
         if (p.saved != null && p.lengthMs == 0L) return cut(item, p)
         // (The tail can still load while it waits to play along, see [prepared], so only the lead-in itself is needed.)
@@ -419,14 +424,19 @@ class MixEngine(
                 return 1000
             }
             note("too close to the blend after ${item.mediaId} to get ready (at $pos ms, blend at ${p.startMs} ms): it starts at $late ms instead")
-            p.lengthMs -= late - p.startMs
-            p.startMs = late
-            // A move's effects were placed for its own start.
-            fallBack(p, "started late")
+            // I451 (#896): the listener's own transition keeps its style, its effects placed for the later start.
+            val own = if (p.saved != null) savedNext(item)?.let { savedPlan(item, dur, it, lateMs = late) } else null
+            if (own != null) p = own else {
+                p.lengthMs -= late - p.startMs
+                p.startMs = late
+                // A move's effects were placed for its own start.
+                fallBack(p, "started late")
+            }
         }
+        if (p.saved != null) p.leadMs = savedLeadMs(p.startMs, main.currentPosition)
         // Planned: the mark with the blend's length too (an automatic one is only known from here on).
         state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
-        if (main.currentPosition < p.startMs - LEAD_MS - PREPARE_MS - 3000) return 250
+        if (main.currentPosition < p.startMs - p.leadMs - PREPARE_MS - 3000) return 250
         val shift = ShiftProcessor()
         // The ending song's effects get their own processor in its second player, only when it has some (light first).
         val fx = if (p.fx?.first?.ramps?.isNotEmpty() == true) TransitionFx { shift.shiftedMs } else null
@@ -439,7 +449,7 @@ class MixEngine(
         // later flushes its sound, and the shift with it).
         t.playbackParameters = main.playbackParameters
         t.setMediaItem(item.buildUpon().build())
-        tailFromMs = (p.startMs - LEAD_MS).coerceAtLeast(0)
+        tailFromMs = (p.startMs - p.leadMs).coerceAtLeast(0)
         t.seekTo(tailFromMs)
         t.playWhenReady = false
         t.prepare()
@@ -650,10 +660,11 @@ class MixEngine(
 
     /**
      * 1.8.8 Mix it yourself: the listener's own transition as a plan: their points and length (the caps that protect every
-     * blend applied, [Transitions.fit]), at the next song's own tempo, in their style ([TransitionSound]).
+     * blend applied, [Transitions.fit]), at the next song's own tempo, in their style ([TransitionSound]). [lateMs]: it
+     * can only start there, later than they put it ([lateStartMs]), and ends where it would have.
      */
-    private fun savedPlan(item: MediaItem, dur: Long, s: Saved): Plan {
-        val f = s.fit(dur)
+    private fun savedPlan(item: MediaItem, dur: Long, s: Saved, lateMs: Long? = null): Plan {
+        val f = s.fit(dur).let { if (lateMs == null) it else it.copy(startMs = lateMs, lengthMs = it.lengthMs - (lateMs - it.startMs)) }
         val beat = tempo.cached(item.mediaId)?.takeIf { it.steady }?.periodMs ?: 0.0
         val place = TransitionSound.place(s.t.style, f, beat)
         // Its style's effects ([TransitionSound.scripts]: bass swap, filter out, echo out), played as made.
@@ -781,12 +792,12 @@ class MixEngine(
         // Another song next now: the blend goes into it without the move (its effects were for the other one).
         if (p !== planned) tailFx?.disarm()
         val pos = main.currentPosition
-        if (pos > p.startMs + 200 || pos < p.startMs - LEAD_MS - PREPARE_MS - 15_000) return abort("seeked away", null, again = true)
+        if (pos > p.startMs + 200 || pos < p.startMs - p.leadMs - PREPARE_MS - 15_000) return abort("seeked away", null, again = true)
         watchMain(pos, "while the tail got ready")
         // I384: paused here, it was looked at ten times a second for as long as the pause lasted (Android closed Prism for it).
         if (!main.isPlaying && !main.playWhenReady) return PAUSED_LOOK_MS
         if (movedByScan(p, pos)) return abort("the ending song's scan came in and moves it", null, again = true)
-        if (pos < p.startMs - LEAD_MS) return if (p.startMs - LEAD_MS - pos > 400) 100 else 10
+        if (pos < p.startMs - p.leadMs) return if (p.startMs - p.leadMs - pos > 400) 100 else 10
         if (t.playbackState != Player.STATE_READY) {
             // Still loading the ending (slow network): it can wait as long as there's time left to get in step.
             if (pos < p.startMs - MIN_SYNC_MS) return 50
@@ -798,6 +809,8 @@ class MixEngine(
         val seeked = abs(pos - t.currentPosition) > 1000
         if (seeked) { t.seekTo(pos); tailFromMs = pos }
         armTail(p, seeked)
+        // What it really gets, when the tail was late to load.
+        p.leadMs = minOf(p.leadMs, p.startMs - pos)
         t.playWhenReady = main.playWhenReady
         mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE; windowFrom = 0L
         offset = null
@@ -806,6 +819,7 @@ class MixEngine(
         syncActionAt = SystemClock.elapsedRealtime()
         tailStoppedAt = 0L; tailStoppedMs = 0L; tailStops = 0; nextWaitedMs = 0L
         resetMainStall()
+        lookPos = -1L
         phase = Phase.SYNCING
         note("the tail starts playing along, ${p.startMs - pos} ms before the blend")
         return 20
@@ -852,9 +866,19 @@ class MixEngine(
         val p = following(planned) ?: return abort("nothing next to blend into (or no longer blended here)", followingWhy)
         if (p !== planned) tailFx?.disarm()
         val pos = main.currentPosition
-        if (pos > p.startMs + 500 || pos < p.startMs - LEAD_MS - 2000) return abort("seeked away", null, again = true)
+        if (pos > p.startMs + 500 || pos < p.startMs - maxOf(p.leadMs, LEAD_MS) - 2000) return abort("seeked away", null, again = true)
         val now = SystemClock.elapsedRealtime()
+        // I451: a jump inside their own transition's longer lead-in leaves the tail seconds away, too far to shift into step
+        // before the spot (there was no blend at all): lined up afresh from there, in its style. (A position that stood still
+        // and caught up isn't a jump: it's held against the clock.)
+        val moved = if (lookPos < 0) 0L else pos - lookPos
+        if (p.saved != null && handoverMs == 0L && (moved < -JUMP_MS || moved - (now - lookAt) > JUMP_MS)) {
+            return abort("seeked while lining up", null, again = true)
+        }
+        if (moved != 0L || lookPos < 0 || !main.isPlaying) { lookPos = pos; lookAt = now }
         if (!main.isPlaying) {
+            // (Lined up from scratch once it plays, so their own transition's time to get in step counts from here.)
+            if (p.saved != null) p.leadMs = minOf(p.leadMs, p.startMs - pos)
             t.playWhenReady = main.playWhenReady
             // 1.8.7: paused (or loading) while the two are lined up. The clock goes on and the positions don't, so what was
             // read before doesn't hold after: the main player's lead over the clock put it seconds on from where it is
@@ -953,7 +977,9 @@ class MixEngine(
                     // Usually the tail stopped for a moment to load (a slow connection) and fell behind after it was put in
                     // step. Rather than no crossfade at all, the blend is put off a little (it ends where it would have),
                     // the tail shifted, and measured again.
-                    val by = postponeMs(p.lengthMs, p.postponed, if (p.beats) p.beatMs / p.ratio else 0.0)
+                    // (I451: not the listener's own transition when it's this close; it had that time before its spot.)
+                    val by = if (staysOnItsSpot(p.saved != null, p.leadMs, d)) 0L
+                        else postponeMs(p.lengthMs, p.postponed, if (p.beats) p.beatMs / p.ratio else 0.0)
                     if (by > 0 && t.isPlaying) {
                         d?.let { shifter?.shift(-it) }
                         offset = null
@@ -1371,6 +1397,8 @@ class MixEngine(
             return if (lengthMs - by >= LATE_MIN_MS) startMs + by else null
         }
 
+        /** The main player's place moving by more than this between two looks, while lining up, is a seek. */
+        private const val JUMP_MS = 1_000L
         /** Beyond the lead-in, what a blend started late leaves for the tail to be made and to load. */
         private const val LATE_SPARE_MS = 1_500L
         /** The shortest blend worth starting late (Auto's own shortest). */
@@ -1386,6 +1414,22 @@ class MixEngine(
             val by = if (beatMs > 0) (kotlin.math.ceil(POSTPONE_MS / beatMs) * beatMs).toLong() else POSTPONE_MS
             return if (lengthMs - by >= MIN_POSTPONED_MS) by else 0
         }
+
+        /**
+         * I451 (#896): how long before the listener's own transition at [startMs] the tail starts playing along, planned at
+         * [positionMs]. Their spot is theirs: the time a blend could be put off by to get in step comes before it instead
+         * ([SAVED_LEAD_MS]), or as much of that as there is.
+         */
+        fun savedLeadMs(startMs: Long, positionMs: Long): Long =
+            (startMs - positionMs - LATE_SPARE_MS).coerceIn(LEAD_MS, SAVED_LEAD_MS)
+
+        /**
+         * I451 (#896): the listener's own transition ([own]) starts where they put it even with the tail [d] ms off, once
+         * the tail had more than a put-off's time ([leadMs]) to get in step and is close. Put off twice, it started 4 s
+         * late and without its style, and was crossed over just as slowly. Further off (it stopped to load), it's put off.
+         */
+        fun staysOnItsSpot(own: Boolean, leadMs: Long, d: Long?): Boolean =
+            own && leadMs > LEAD_MS + POSTPONE_MS && d != null && abs(d) <= OUT_OF_STEP_MS
 
         /**
          * Where the next song is moved to bring its beats [err] ms off the ending song's back in line, [beatMs] apart:
@@ -1409,8 +1453,10 @@ class MixEngine(
          * often as it may be, a plain blend still goes ahead, crossed over slowly ([LAST_CHANCE_MS]).
          */
         fun outOfStep(d: Long?, tailPlaying: Boolean): Boolean =
-            d == null || !tailPlaying || abs(d) > 250 || d < -IN_STEP_DOUBLING_MS
+            d == null || !tailPlaying || abs(d) > OUT_OF_STEP_MS || d < -IN_STEP_DOUBLING_MS
 
+        /** The tail this far off either way is out of step, whatever the blend. */
+        private const val OUT_OF_STEP_MS = 250L
         /** Two copies of the song this close are heard as one (the quick cross-over's limit). */
         private const val IN_STEP_DOUBLING_MS = 45L
 
@@ -1450,8 +1496,8 @@ class MixEngine(
         /** How much of the ending song the tail holds loaded: a whole blend and its lead-in, however long ([tailNeedsMs]). */
         const val TAIL_BUFFER_MS = 60_000L
 
-        /** What the tail plays of the ending song for a blend of [lengthMs]: the lead-in, then the blend. */
-        fun tailNeedsMs(lengthMs: Long): Long = LEAD_MS + lengthMs
+        /** What the tail plays of the ending song for a blend of [lengthMs]: the lead-in (the longest), then the blend. */
+        fun tailNeedsMs(lengthMs: Long): Long = SAVED_LEAD_MS + lengthMs
 
         /** Auto's longest crossfade, as Spotify's slider's. (A fixed length may be longer: MAX_CROSSFADE_SECONDS, #351.) */
         const val AUTO_MAX_MS = 12_000L
@@ -1467,6 +1513,8 @@ class MixEngine(
         private const val AUTO_UNKNOWN_MS = 6_000L
         /** The tail starts playing along this long before the blend, to get in step while still silent. */
         private const val LEAD_MS = 5000L
+        /** The same for the listener's own transition, with the time it could be put off by on top ([savedLeadMs]). */
+        private const val SAVED_LEAD_MS = LEAD_MS + MAX_POSTPONES * POSTPONE_MS
         /** How often a paused song with a blend coming is looked at ([idle]'s own pace while paused). */
         private const val PAUSED_LOOK_MS = 500L
         /** The last moments before the blend, when the two players (same song, in step) cross over. */
