@@ -231,7 +231,7 @@ private fun CollectionDetailScreen(
         uiState = loadResult { load() }
             .fold(
                 onSuccess = { CollectionUiState.Ready(it) },
-                onFailure = { CollectionUiState.Error(desktop.offline.offlineErrorMessage(it, "Could not load ${kind.name.lowercase()}")) },
+                onFailure = { CollectionUiState.Error(desktop.offline.offlineErrorMessage(it, com.prism.music.tr(com.prism.music.R.string.something_went_wrong))) },
             )
     }
 
@@ -361,7 +361,10 @@ private fun CollectionDetailScreen(
 
                             val metaParts = buildList {
                                 if (page.secondSubtitle.isNotBlank()) add(page.secondSubtitle)
-                                if (page.songs.isNotEmpty() && !page.secondSubtitle.contains("song", ignoreCase = true)) {
+                                // A playlist's line from YouTube has its song count among its numbers, in any language;
+                                // an album's is its kind and year.
+                                val counted = kind == CollectionKind.PLAYLIST && page.secondSubtitle.any { it.isDigit() }
+                                if (page.songs.isNotEmpty() && !counted) {
                                     add(com.prism.music.trp(com.prism.music.R.plurals.n_songs, page.songs.size))
                                 }
                             }

@@ -31,7 +31,7 @@ const val SEEK_STEP_MS = 10_000L
 
 /**
  * Pure shortcut dispatcher for Prism Desktop.
- * Space, `/`, M and Shift+arrows are ignored whenever a text field has focus so typing is never interrupted.
+ * Space, `/`, M, Shift+arrows and Ctrl+arrows are ignored whenever a text field has focus so typing is never interrupted.
  */
 fun handleDesktopKey(
     key: Key,
@@ -49,6 +49,8 @@ fun handleDesktopKey(
             actions.onToggleAmbient()
             return true
         }
+        // In a text field the arrows move the cursor by words and select, never the song or the volume.
+        if (isTextFieldFocused && key in ARROWS) return false
         return when (key) {
             Key.DirectionRight -> { actions.onNext(); true }
             Key.DirectionLeft -> { actions.onPrevious(); true }
@@ -97,6 +99,8 @@ fun handleDesktopKey(
 
     return false
 }
+
+private val ARROWS = setOf(Key.DirectionLeft, Key.DirectionRight, Key.DirectionUp, Key.DirectionDown)
 
 fun handleDesktopKeyEvent(
     event: KeyEvent,

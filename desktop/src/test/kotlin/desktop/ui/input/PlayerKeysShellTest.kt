@@ -93,4 +93,24 @@ class PlayerKeysShellTest {
         assertEquals(seeks, player.seeks.size)
         assertEquals(false, player.state.value.playing)
     }
+
+    @Test
+    fun ctrlArrowsInATextFieldLeaveTheSongAndTheVolume() {
+        show()
+        rule.runOnIdle { nav.navigate(Route.Settings()) }
+        rule.onNodeWithTag(FIELD).performClick()
+        rule.waitForIdle()
+        player.setVolume(0.4f)
+        val song = player.state.value.current?.id
+        rule.onNodeWithTag(FIELD).performKeyInput {
+            withKeyDown(Key.CtrlLeft) {
+                pressKey(Key.DirectionUp)
+                pressKey(Key.DirectionRight)
+                withKeyDown(Key.ShiftLeft) { pressKey(Key.DirectionDown) }
+            }
+        }
+        rule.waitForIdle()
+        assertEquals(0.4f, player.state.value.volume, 0.0001f)
+        assertEquals(song, player.state.value.current?.id)
+    }
 }

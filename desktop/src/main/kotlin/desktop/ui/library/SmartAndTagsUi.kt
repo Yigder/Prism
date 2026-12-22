@@ -347,8 +347,12 @@ fun SmartEditorDialog(
             }
         },
         confirmButton = {
+            // Saving takes a moment off the screen's thread: a second click meanwhile would make a second list.
+            var saving by remember { mutableStateOf(false) }
             Button(
                 onClick = {
+                    if (saving) return@Button
+                    saving = true
                     val title = name.trim().ifBlank { tr(R.string.smart_playlist) }
                     scope.launch {
                         val id = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -362,7 +366,7 @@ fun SmartEditorDialog(
                         onSaved(id)
                     }
                 },
-                enabled = rules.rules.isNotEmpty(),
+                enabled = rules.rules.isNotEmpty() && !saving,
                 modifier = Modifier.testTag("smart_save"),
             ) { Text(tr(R.string.save)) }
         },

@@ -41,6 +41,7 @@ import desktop.ui.components.PrimaryActionButton
 import desktop.ui.components.ScreenEmptyState
 import desktop.ui.components.ScreenLoadingState
 import desktop.ui.components.SecondaryActionButton
+import desktop.ui.components.SongActions
 import desktop.ui.components.TrackRow
 import desktop.ui.state.Route
 import desktop.ui.theme.PrismDesktopTheme
@@ -143,6 +144,8 @@ fun MixScreen(
     onPlayTapped: ((List<Song>, Int) -> Unit)? = null,
     /** The Shuffle button; null: [onPlaySongs] with the songs shuffled. */
     onShuffleSongs: ((List<Song>) -> Unit)? = null,
+    /** A song's ⋯ menu, right-click and like, as on an album's page. */
+    songActions: SongActions = SongActions.None,
 ) {
     val colors = PrismDesktopTheme.colors
     val spacing = PrismDesktopTheme.spacing
@@ -198,6 +201,7 @@ fun MixScreen(
                             onClick = { playable.indexOfFirst { it.id == song.id }.takeIf { it >= 0 }?.let { (onPlayTapped ?: onPlaySongs)(playable, it) } },
                             onArtistClick = { ref -> ref.id?.takeIf { it.isNotBlank() }?.let { onNavigate(Route.Artist(it, ref.name)) } },
                             listSize = m.songs.size,
+                            songActions = songActions,
                             modifier = Modifier.testTag("mix_track_${song.id}"),
                         )
                     }

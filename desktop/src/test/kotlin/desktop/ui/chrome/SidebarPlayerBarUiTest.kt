@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
@@ -72,13 +75,14 @@ class SidebarPlayerBarUiTest {
     @After
     fun resetPack() { ChromeIcons.packOverride = null }
 
-    private fun sidebar(settings: AppSettings, route: Route = Route.Home, onNavigate: (Route) -> Unit = {}) {
+    private fun sidebar(settings: AppSettings, route: Route = Route.Home, searchAsked: Boolean = false, onNavigate: (Route) -> Unit = {}) {
         rule.setContent {
             PrismDesktopTheme(settings = settings, systemDark = false) {
                 Row(Modifier.height(700.dp)) {
                     DesktopSidebar(
                         currentRoute = route, searchQuery = "", searchFocusRequester = remember { FocusRequester() },
                         onSearchQueryChange = {}, onSearchSubmit = {}, onSearchFocusChanged = {}, onNavigate = onNavigate,
+                        searchAsked = searchAsked,
                     )
                 }
             }
@@ -154,6 +158,20 @@ class SidebarPlayerBarUiTest {
         rule.onAllNodesWithContentDescription("Home").assertCountEquals(1)
         rule.onAllNodesWithTag("sidebar_search_input").assertCountEquals(0)
         rule.onNodeWithTag("sidebar_search_button").performClick()
+        rule.onNodeWithTag("sidebar_search_input").assertIsDisplayed()
+    }
+
+    @Test
+    fun theRailsBoxStaysShutOnTheSearchPageUntilSearchIsAskedFor() {
+        sidebar(base.copy(navLabels = NavLabels.NEVER), route = Route.Search("lantern"))
+        rule.waitForIdle()
+        rule.onAllNodesWithTag("sidebar_search_input").assertCountEquals(0)
+    }
+
+    @Test
+    fun askingForSearchOpensTheRailsBox() {
+        sidebar(base.copy(navLabels = NavLabels.NEVER), route = Route.Search("lantern"), searchAsked = true)
+        rule.waitForIdle()
         rule.onNodeWithTag("sidebar_search_input").assertIsDisplayed()
     }
 
@@ -249,6 +267,31 @@ class SidebarPlayerBarUiTest {
         rule.onNodeWithTag("player_bar_position").assertIsDisplayed()
         rule.onNodeWithTag("player_bar_fill").performTouchInput { click(Offset(width * 0.45f, height - 3f)) }
         assertEquals(90_000.0, calls.seek.toDouble(), 2_000.0)
+    }
+
+    @Test
+    fun theFillBarSeeksWhereSeekingGoesNow() {
+        var first = -1L
+        var second = -1L
+        var swapped by mutableStateOf(false)
+        rule.setContent {
+            PrismDesktopTheme(settings = base.copy(miniProgress = MiniProgress.FILL), systemDark = false) {
+                Column(Modifier.width(1200.dp)) {
+                    BottomPlayerBar(
+                        state = playing, liked = false, lyricsActive = false, queueActive = false,
+                        onToggleLike = {}, onToggleShuffle = {}, onPrevious = {}, onTogglePlay = {}, onNext = {},
+                        onCycleRepeat = {}, onSeek = if (swapped) ({ second = it }) else ({ first = it }), onVolumeChange = {},
+                        onToggleMute = {}, onOpenLyrics = {}, onOpenQueue = {}, onOpenFullPlayer = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        swapped = true
+        rule.waitForIdle()
+        rule.onNodeWithTag("player_bar_fill").performTouchInput { click(Offset(width * 0.45f, height - 3f)) }
+        assertEquals(-1L, first)
+        assertEquals(90_000.0, second.toDouble(), 2_000.0)
     }
 
     @Test

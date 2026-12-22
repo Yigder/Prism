@@ -185,7 +185,8 @@ class LibraryEditingUiTest {
         val player = FakePlayer()
         val playlists = mutableListOf(
             PlaylistItem("LM", "Liked songs", "Auto playlist", null),
-            PlaylistItem("pl_chill", "Chill Drive", "Playlist", null),
+            PlaylistItem("pl_theirs", "Their Picks", "Playlist", null),
+            PlaylistItem("pl_chill", "Chill Drive", "Playlist", null, owned = true),
         )
         val musicSource = TestLibraryMusicSource(playlists = playlists)
         val search = SearchSource { SearchSections(songs = listOf(song1, song2)) }
@@ -218,6 +219,9 @@ class LibraryEditingUiTest {
         rule.waitForIdle()
 
         rule.onNodeWithTag("dialog_add_to_playlist").assertIsDisplayed()
+        // The listener's own playlist comes first; someone else's is still offered (it may be a collaborative one).
+        fun top(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.y
+        assertTrue(top("dialog_playlist_pl_chill") < top("dialog_playlist_pl_theirs"))
         rule.onNodeWithTag("dialog_playlist_pl_chill").performClick()
         rule.waitForIdle()
 
