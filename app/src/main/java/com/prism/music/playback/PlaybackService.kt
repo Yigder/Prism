@@ -641,7 +641,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             firstSoundMs = { id -> c.mixTempo.cached(id)?.firstSoundMs ?: 0L },
             on = { c.settings.current.sound.skipBlend },
             light = { c.settings.current.performanceMode || (getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isPowerSaveMode == true },
-            allowed = ::maySkipBlend,
+            // An explicit song that's passed over isn't blended into: the skip passes over it, or stops and says so.
+            allowed = { from, to -> maySkipBlend(from, to) && to.toSong()?.let { com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, it) } != false },
             warm = { item, isNext -> isNext || item.mediaId.startsWith(Song.LOCAL_PREFIX) || c.availableOffline(item.mediaId) },
             held = { c.cast.casting || togetherNow() },
             speed = { musicSpeed },

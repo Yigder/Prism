@@ -94,11 +94,14 @@ class SkipFadeTest {
         fun isPlaying() = running()
         /** Volumes and moves in the order they came ("vol 1.0", "seek 2"). */
         val events = ArrayList<String>()
+        /** Runs inside each seek, as a real player's listeners do. */
+        var onSeek: () -> Unit = {}
         fun moveTo(i: Int, ms: Long) {
             seeks += i to ms
             events += "seek $i"
             ended = false
             index = i; base = ms; since = now(); readyAt = now() + restartMs
+            onSeek()
         }
         /** Its song over, it goes on to [i] by itself, without a gap. */
         fun runOn(i: Int) { index = i; base = 0; since = now() }
@@ -577,6 +580,20 @@ class SkipFadeTest {
             assertEquals(1f, main.volume)
             assertTrue(made.single().released)
         }
+    }
+
+    /** The service passes over the chosen song as the main player moves to it: the song it goes to is heard (it played on silently). */
+    @Test fun aSongPassedOverAtTheMoveLeavesTheNextOneHeard() {
+        main.onSeek = {
+            skip.discontinuity(Player.DISCONTINUITY_REASON_SEEK)
+            if (main.mediaId == "b") main.moveTo(2, 0)
+        }
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        runUntil("over") { !skip.active }
+        assertAllBack("c")
+        run(SkipFadeRules.LIMIT_MS)
+        assertAllBack("c")
+        assertTrue(main.isPlaying())
     }
 
     @Test fun eightSecondsAfterThePressAllIsNormalEvenPaused() {
