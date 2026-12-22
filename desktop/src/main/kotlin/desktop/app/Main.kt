@@ -997,7 +997,8 @@ fun main(args: Array<String>) {
                     // desktop/picture (B28): the music video in a small window kept on top (it outlives the full player).
                     desktop.video.SmallVideoWindow(
                         musicVideos, { player.positionNow() }, playerState.playing,
-                        lyrics = null, reduceMotion = appSettings.reduceMotion,
+                        lyrics = desktop.video.rememberVideoLyrics(musicVideos, playerState.current, appSettings.lyrics.onVideos, lyricsLoader),
+                        reduceMotion = appSettings.reduceMotion, lyricShiftMs = appSettings.behavior.lyricsOffsetMs.toLong(),
                     )
 
                     if (miniPlayerOpen) {

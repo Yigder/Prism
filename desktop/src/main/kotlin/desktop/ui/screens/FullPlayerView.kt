@@ -277,6 +277,8 @@ fun FullPlayerView(
     val videoFound = videos?.video?.collectAsState()?.value?.takeIf { it.songId == song?.id }
     val videoMissing = videos?.missing?.collectAsState()?.value == song?.id && song != null
     val videoLyrics = lyrics.lyrics.takeIf { settings.lyrics.onVideos }
+    // The sung line over a picture runs ahead by the listener's lyrics timing, as the lyrics themselves do.
+    val lyricShift = settings.behavior.lyricsOffsetMs + (away?.player?.lyricShift ?: 0L)
     // desktop/picture (B29): the song's canvas, in the cover's place, or behind the whole window (Canvas's Full screen).
     // Not while the song's video shows.
     val canvasHub = desktop.canvas.LocalDesktopCanvas.current
@@ -463,7 +465,7 @@ fun FullPlayerView(
                         // desktop/picture (B28): the video in the cover's place, as wide as the column (a 16:9 picture [side] high).
                         val box = Modifier.size(side * 16f / 9f, side).clip(RoundedCornerShape(settings.player.artCorners.dp))
                         if (videoFound != null) desktop.video.MusicVideoPicture(
-                            videos, videoFound, positionNow, state.playing, box, videoLyrics, settings.reduceMotion, desktop.video.playerVideoButtons(videos),
+                            videos, videoFound, positionNow, state.playing, box, videoLyrics, settings.reduceMotion, desktop.video.playerVideoButtons(videos), lyricShiftMs = lyricShift,
                         ) else desktop.video.NoMusicVideo(colors.fullPlayerMuted, box)
                     } else {
                         PlayerCover(song, layout, side, coverPlays, viz, vizStyle, vizBrush, coverMouse, flight.value, canvasArt.takeIf { !canvasFull })
@@ -617,7 +619,7 @@ fun FullPlayerView(
 
         // desktop/picture (B29): Canvas's "Lyrics": the line being sung stays over a full-window canvas while the controls are away.
         if (canvasFull && !lyricsOpen && settings.behavior.canvas.lyrics && controlsAway) {
-            desktop.video.SungLine(lyrics.lyrics, positionNow, Modifier.align(Alignment.BottomCenter), settings.reduceMotion)
+            desktop.video.SungLine(lyrics.lyrics, { positionNow() + lyricShift }, Modifier.align(Alignment.BottomCenter), settings.reduceMotion)
         }
 
         // desktop/picture (B28): the Song / Video switch, at the top in the middle.
@@ -642,7 +644,7 @@ fun FullPlayerView(
         if (!twoOfThree) PanelToggle(panelHidden, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp)) { hidePanel(!panelHidden) }
         // desktop/picture (B28): the video filling the player's window (its Full screen); Esc goes back.
         if (videos != null && videoOn && videoWhere == desktop.video.MusicVideos.Where.FULL_WINDOW && videoFound != null) {
-            desktop.video.FullWindowVideo(videos, videoFound, positionNow, state.playing, videoLyrics, settings.reduceMotion)
+            desktop.video.FullWindowVideo(videos, videoFound, positionNow, state.playing, videoLyrics, settings.reduceMotion, lyricShiftMs = lyricShift)
         }
     }
     }
