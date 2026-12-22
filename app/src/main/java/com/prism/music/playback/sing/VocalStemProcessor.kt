@@ -55,7 +55,7 @@ class VocalStemProcessor(
             if (readerFor == id && (reader == null || short)) retryIn -= frames
             if (readerFor != id || retryIn <= 0) {
                 reader?.close()
-                reader = store()?.reader(id)?.takeIf { it.meta.rate == rate }
+                reader = store()?.reader(id)
                 readerFor = id
                 retryIn = rate / 4
             }
@@ -66,7 +66,7 @@ class VocalStemProcessor(
                 }
             }
             val r = reader
-            val real = r?.read(at, frames, buf) ?: run { java.util.Arrays.fill(buf, 0, frames * 2, 0f); 0 }
+            val real = r?.read(at, frames, buf, rate) ?: run { java.util.Arrays.fill(buf, 0, frames * 2, 0f); 0 }
             short = real < frames
             return real
         }
@@ -108,6 +108,11 @@ class VocalStemProcessor(
 
     @Volatile private var lag = 0L
     @Volatile private var matchedFor: String? = null
+    /**
+     * The sample rate the vocals that lined up are kept at: ones kept at another came from another copy of the song,
+     * which can start a little earlier or later, so [lag] isn't theirs.
+     */
+    @Volatile private var matchedRate = 0
     /** A seek, a new song or a change of key: the alignment is checked again at once rather than in [RECHECK_MS]. */
     @Volatile private var recheck = false
 
@@ -123,10 +128,12 @@ class VocalStemProcessor(
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         val enc = inputAudioFormat.encoding
         if (enc != C.ENCODING_PCM_16BIT && enc != C.ENCODING_PCM_FLOAT) return AudioProcessor.AudioFormat.NOT_SET
-        rate = inputAudioFormat.sampleRate
         channels = inputAudioFormat.channelCount
         float = enc == C.ENCODING_PCM_FLOAT
         synchronized(ringLock) {
+            // The offset is counted in frames of the rate it was found at.
+            if (rate != inputAudioFormat.sampleRate) matchedFor = null
+            rate = inputAudioFormat.sampleRate
             if (ring.isNotEmpty() && (!sing.onNow || ring.size != rate * RING_SECONDS)) {
                 ring = FloatArray(0)
                 ringSong = null
@@ -315,8 +322,12 @@ class VocalStemProcessor(
         // separation is behind) fade it out; in the song's last moments, what's there is used (the rest reads as 0).
         val nearEnd = periodFrames > 0 && position + frames + rate / 10 >= periodFrames
         fun reaches(real: Int) = real == frames || (nearEnd && real > 0)
-        val ownHere = reaches(realFull)
-        val target = if (matched && (ownHere || reaches(realQuick))) 1f else 0f
+        // Vocals of another copy than the one that lined up wait till they've been lined up themselves (at once).
+        fun linedUp(s: Stems) = s.reader?.meta?.rate == matchedRate
+        val ownHere = reaches(realFull) && (!matched || linedUp(full))
+        val quickHere = reaches(realQuick) && linedUp(quick)
+        if (matched && !ownHere && (reaches(realFull) || (!quickHere && reaches(realQuick)))) recheck = true
+        val target = if (matched && (ownHere || quickHere)) 1f else 0f
         // The song's own vocals wherever they reach, the quick way's elsewhere: the change glides over ~30 ms, at the
         // same place in the song (nothing is repeated or skipped; only what's subtracted changes).
         val blendTarget = if (ownHere) 1f else 0f
@@ -392,7 +403,9 @@ class VocalStemProcessor(
                 alignerParked = false
                 continue
             }
+            var at = 0
             val (id, music, end) = synchronized(ringLock) {
+                at = rate
                 if (ring.isEmpty() || ringSong == null || ringFilled < rate * ALIGN_SECONDS) return@synchronized Triple(null, null, 0L)
                 val n = rate * ALIGN_SECONDS
                 val copy = try { FloatArray(n) } catch (_: OutOfMemoryError) {
@@ -408,38 +421,47 @@ class VocalStemProcessor(
             if (locked && !recheck && now - lastCheck < RECHECK_MS) continue
             lastCheck = now
             recheck = false
-            val result = runCatching { match(id, music, end - music.size) }.getOrNull() ?: continue
-            if (result.second >= MIN_MATCH) {
+            val result = runCatching { match(id, music, end - music.size, at) }.getOrNull() ?: continue
+            if (result.strength >= MIN_MATCH) {
                 misses = 0
-                if (!locked || lag != result.first) Log.i(TAG, "lined up $id: offset ${result.first} frames, match ${"%.2f".format(result.second)}")
-                lag = result.first
-                matchedFor = id
-            } else if (result.second >= 0f && locked && ++misses >= 2) {
-                Log.i(TAG, "$id no longer lines up (match ${"%.2f".format(result.second)}): vocals left in")
+                if (!locked || lag != result.lag) Log.i(TAG, "lined up $id: offset ${result.lag} frames, match ${"%.2f".format(result.strength)}")
+                synchronized(ringLock) {
+                    // Another sample rate since: what was found is in the old one's frames.
+                    if (rate == at) {
+                        lag = result.lag
+                        matchedRate = result.keptAt
+                        matchedFor = id
+                    }
+                }
+            } else if (result.strength >= 0f && locked && ++misses >= 2) {
+                Log.i(TAG, "$id no longer lines up (match ${"%.2f".format(result.strength)}): vocals left in")
                 matchedFor = null
             }
         }
     }
 
-    /**
-     * Where [music] (mono, starting at song frame [start]) best matches the vocals: the offset to read the vocals at,
-     * and how strongly they match there (normalized cross-correlation; -1 when the vocals are too quiet to say).
-     */
-    private fun match(id: String, music: FloatArray, start: Long): Pair<Long, Float>? =
-        // The song's own vocals where they reach this far, else the quick way's (they line up alike).
-        match(sing.store, id, music, start) ?: sing.quickStore?.let { match(it, id, music, start) }
+    /** What [match] found, and the sample rate the vocals it was found with are kept at. */
+    private class Found(val lag: Long, val strength: Float, val keptAt: Int)
 
-    private fun match(store: StemStore, id: String, music: FloatArray, start: Long): Pair<Long, Float>? {
+    /**
+     * Where [music] (mono at [rate], starting at song frame [start]) best matches the vocals: the offset to read the
+     * vocals at, and how strongly they match there (normalized cross-correlation; -1 when the vocals are too quiet to say).
+     */
+    private fun match(id: String, music: FloatArray, start: Long, rate: Int): Found? =
+        // The song's own vocals where they reach this far, else the quick way's (they line up alike).
+        match(sing.store, id, music, start, rate) ?: sing.quickStore?.let { match(it, id, music, start, rate) }
+
+    private fun match(store: StemStore, id: String, music: FloatArray, start: Long, rate: Int): Found? {
         val r = store.reader(id) ?: return null
         r.use { reader ->
             val maxLag = rate * MAX_LAG_MS / 1000
             val span = music.size + 2 * maxLag
             val stereo = FloatArray(span * 2)
-            if (reader.read(start - maxLag, span, stereo) < span - maxLag) return null
+            if (reader.read(start - maxLag, span, stereo, rate) < span - maxLag) return null
             val vocals = FloatArray(span) { (stereo[it * 2] + stereo[it * 2 + 1]) * 0.5f }
             var ve = 0.0; for (v in vocals) ve += v * v
             var me = 0.0; for (m in music) me += m * m
-            if (ve / span < 1e-6 || me / music.size < 1e-6) return 0L to -1f
+            if (ve / span < 1e-6 || me / music.size < 1e-6) return Found(0L, -1f, reader.meta.rate)
             var size = 1
             while (size < span) size = size shl 1
             val fft = Fft(size)
@@ -460,7 +482,7 @@ class VocalStemProcessor(
             // The vocals' energy over the stretch that lined up.
             var ve2 = 0.0; for (i in best until best + music.size) ve2 += vocals[i] * vocals[i]
             val rho = (bestV / sqrt(me * ve2.coerceAtLeast(1e-12))).toFloat()
-            return (best - maxLag).toLong() to rho
+            return Found((best - maxLag).toLong(), rho, reader.meta.rate)
         }
     }
 

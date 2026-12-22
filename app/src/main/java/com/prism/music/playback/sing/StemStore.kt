@@ -109,6 +109,28 @@ class StemStore(root: File, /** The folder (1.8.x: the quick way's stand-ins hav
             return real
         }
 
+        private var sound = FloatArray(0)
+
+        /**
+         * As [read], but [start] and [frames] count at [rate], the rate the song plays at now: vocals saved from another
+         * copy of the song (48 kHz over mobile data, 44.1 kHz from a download) are turned into that rate as they're read.
+         * The saved ones stay as they are, whichever copy plays next.
+         */
+        fun read(start: Long, frames: Int, out: FloatArray, rate: Int): Int {
+            if (rate == meta.rate) return read(start, frames, out)
+            val stretch = if (frames > 0) Resampler.Stretch.of(meta.rate, rate) else null
+            if (stretch == null) { java.util.Arrays.fill(out, 0, frames * 2, 0f); return 0 }
+            val first = stretch.first(start)
+            val needs = stretch.needs(start, frames)
+            if (sound.size < needs * 2) sound = FloatArray(needs * 2)
+            val real = read(first, needs, sound)
+            stretch.convert(sound, start, frames, out)
+            // What the sinc looks back at from before the song's first frame was never there to miss.
+            val missing = needs - real - (-first).coerceIn(0L, needs.toLong()).toInt()
+            val before = (-start).coerceIn(0L, frames.toLong()).toInt()
+            return (frames - before - (if (missing > 0) stretch.lasting(missing) else 0)).coerceAtLeast(0)
+        }
+
         /** The song frames [from, to) of the file that starts at song frame [fileStart], where they meet the window. */
         private fun part(c: FileChannel, fileStart: Long, from: Long, to: Long, start: Long, frames: Int, out: FloatArray): Int {
             val a = maxOf(start, from, 0L)

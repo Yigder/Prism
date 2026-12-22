@@ -8,7 +8,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -52,6 +55,7 @@ class TransitionStore(
         job = scope.launch(Dispatchers.IO) {
             dao.forPlaylistFlow(playlistId).collect { rows ->
                 loaded = Loaded(playlistId, rows.associateBy { it.fromId to it.toId })
+                _changes.update { it + 1 }
             }
         }
     }
@@ -105,6 +109,11 @@ class TransitionStore(
     suspend fun prune(): Int = dao.pruneBefore(now() - UNUSED_FOR_MS)
 
     companion object {
+        private val _changes = MutableStateFlow(0)
+
+        /** Moves on each time what [cached] answers may have changed. Here, not in the store: watching it doesn't make one. */
+        val changes: StateFlow<Int> = _changes
+
         /** A year. */
         const val UNUSED_FOR_MS = 365L * 24 * 60 * 60 * 1000
 

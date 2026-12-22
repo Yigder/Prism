@@ -248,6 +248,8 @@ class DesktopPlayer(
     /** A start waiting for the short fade-out before it ([fadeOutThen]); a command meanwhile settles it first ([settleStart]). */
     private class PendingStart(val newQueue: Boolean, val run: () -> Unit)
     private var pendingStart: PendingStart? = null
+    /** That start is running now: the music was faded out for it. */
+    private var settling = false
 
     // Fade on pause, the sleep timer, pause on mute.
     private var fadeToken = 0L
@@ -468,7 +470,8 @@ class DesktopPlayer(
     private fun settleStart(queueOnly: Boolean = false): Boolean {
         val p = pendingStart?.takeIf { !queueOnly || it.newQueue } ?: return false
         pendingStart = null
-        p.run()
+        settling = true
+        try { p.run() } finally { settling = false }
         return true
     }
 
@@ -995,7 +998,11 @@ class DesktopPlayer(
         if (source.kind == QueueSource.Kind.RADIO && pr.noRepeats) heard?.radioStart(songs, start)?.let { (k, at) -> songs = k; start = at }
         var note: String? = null
         if (pr.explicit != ExplicitContent.SHOW && songs.any { it.explicit }) {
-            val (kept, at) = ExplicitFilter.queue(pr.explicit, songs, start) ?: run { error = tr(R.string.explicit_none_left); publish(); return }
+            val (kept, at) = ExplicitFilter.queue(pr.explicit, songs, start) ?: run {
+                // Nothing starts, so the music faded out for the new list plays on: back up with it.
+                if (settling && playWhenReady) engine.fadeTo(1f, PAUSE_FADE_MS)
+                error = tr(R.string.explicit_none_left); publish(); return
+            }
             if (!asked && songs.getOrNull(start)?.explicit == true) note = tr(R.string.explicit_skipped)
             songs = kept; start = at
         }

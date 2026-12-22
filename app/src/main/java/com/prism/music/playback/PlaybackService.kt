@@ -657,7 +657,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             firstSoundMs = { id -> c.mixTempo.cached(id)?.firstSoundMs ?: 0L },
             on = { c.settings.current.sound.skipBlend },
             light = { c.settings.current.performanceMode || (getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isPowerSaveMode == true },
-            allowed = ::maySkipBlend,
+            // An explicit song that's passed over isn't blended into: the skip passes over it, or stops and says so.
+            allowed = { from, to -> maySkipBlend(from, to) && to.toSong()?.let { com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, it) } != false },
             warm = { item, isNext -> isNext || item.mediaId.startsWith(Song.LOCAL_PREFIX) || c.availableOffline(item.mediaId) },
             held = { c.cast.casting || togetherNow() },
             speed = { musicSpeed },
@@ -720,6 +721,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             soundApart = { shift -> soundAligner.apart(shift.heard) },
         ).also { it.start() }
         if (com.prism.music.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
+        // Paused, the engine hardly looks: these it's told of (play, the queue and the song are in the listener below).
+        scope.launch {
+            kotlinx.coroutines.flow.merge(
+                c.settings.flow.map { it.mix }.distinctUntilChanged(), c.dj.on, c.queue.source, com.prism.music.data.TransitionStore.changes,
+            ).collect { mix.wake() }
+        }
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
         sessionPlayer.remote = object : LyricsOverlayPlayer.Remote {
             override val volume: Int? get() = if (c.cast.casting) c.cast.volume else null
@@ -1135,6 +1142,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     internal var freshOrder = false
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        if (::mix.isInitialized) mix.wake()
         // Song ↔ video and the like swap the item but it's still the same listen: the play time
         // keeps adding up, and nothing that starts a new song (history, lyrics, prefetch) runs again.
         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED && mediaItem != null &&
@@ -1573,6 +1581,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (!timeline.isEmpty) heldSongs = true
         vocals.timelineChanged(timeline)
         if (reason != Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) return
+        if (::mix.isInitialized) mix.wake()
         // A spoken request's songs are in: they play (the phone's VoicePlayActivity leaves that to here, so a request
         // that found nothing doesn't resume the old queue).
         if (voiceAnsweredAt > 0 && SystemClock.elapsedRealtime() - voiceAnsweredAt < VOICE_START_MS) {

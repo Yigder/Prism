@@ -367,6 +367,7 @@ class SkipFade(
 
     private fun apply(s: SkipStep): Long {
         val h = head
+        val wasOn = rules.active
         // The main player plays the chosen song again after its move: the head no longer speaks for it.
         if (ownsCarry && main.isPlaying) endCarry()
         // Said before the seek: the player's listeners hear of the loading from inside it.
@@ -376,6 +377,9 @@ class SkipFade(
         s.moveMs?.let { ms -> if (t in 0 until main.mediaItemCount) own { main.seekTo(t, ms.coerceAtLeast(0L)) } }
         s.seekMs?.let { ms -> own { main.seekTo(ms.coerceAtLeast(0L)) } }
         if (s.plain && t in 0 until main.mediaItemCount) own { main.seekToDefaultPosition(t) }
+        // The service passed over the song from inside that seek (offline, say), which ended the run on the one it went to:
+        // all is normal already, and what's left of this step would keep that song silent.
+        if (wasOn && !rules.active) return s.waitMs
         // What waited (a new queue, the cut) has nobody to tell if it fails: noted, and the run still ends normally.
         if (s.then) { val f = then; then = null; runThen(f) }
         s.nudge?.let { setSpeed(it) }

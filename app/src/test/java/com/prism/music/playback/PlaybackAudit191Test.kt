@@ -281,6 +281,19 @@ class PlaybackAudit191Test {
         assertEquals("b", s.player.currentMediaItem?.mediaId)
     }
 
+    /** 1.9.2: "Blend when I skip" doesn't blend into a song that's passed over: the skip is the plain one, which passes it over. */
+    @Test fun aSkipDoesntBlendIntoAnExplicitSongThatsPassedOver() {
+        val s = started(listOf(song("a"), song("x", explicit = true), song("b")))
+        @Suppress("UNCHECKED_CAST")
+        val allowed = SkipFade::class.java.getDeclaredField("allowed").apply { isAccessible = true }
+            .get(field("skipFade").get(s)) as (androidx.media3.common.MediaItem, androidx.media3.common.MediaItem) -> Boolean
+        val (a, x, b) = (0..2).map { s.player.getMediaItemAt(it) }
+        assertTrue("explicit songs shown: blended as any other", allowed(a, x))
+        explicitSkipped()
+        assertFalse(allowed(a, x))
+        assertTrue(allowed(a, b))
+    }
+
     // ---------------------------------------------------------------- B7: the queue changes while a song waits to play on
 
     @Test fun aSongPlaysOnWhenOneAboveItLeavesTheQueue() {
