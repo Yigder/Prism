@@ -123,6 +123,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/** Not in Android's public list, though every Android sends it. */
+private const val VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+
 val PLAYER_GUTTER = 30.dp
 private val BOTTOM_ACTION_SIZE = 44.dp
 private val PILL_SEGMENT_WIDTH = 64.dp
@@ -1067,10 +1070,10 @@ private suspend fun androidx.lifecycle.Lifecycle.tickOnSoundNotice(
         override fun onReceive(c: Context?, intent: android.content.Intent?) { notices.trySend(Unit) }
     }
     am?.registerAudioDeviceCallback(devices, null)
-    // Not in Android's public list, though every Android sends it: the timer covers one that doesn't.
+    // The timer covers an Android that doesn't send it.
     receiver?.let {
         androidx.core.content.ContextCompat.registerReceiver(
-            context, it, android.content.IntentFilter("android.media.VOLUME_CHANGED_ACTION"), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+            context, it, android.content.IntentFilter(VOLUME_CHANGED), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
         )
     }
     try {
