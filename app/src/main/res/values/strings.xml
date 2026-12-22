@@ -819,7 +819,7 @@
     <string name="bring_back">Bring back</string>
     <string name="not_now_30_days">Not now (30 days)</string>
     <string name="not_now_left_out">Left out for 30 days</string>
-    <string name="not_now_note">Left out of Prism’s picks until the date. Your taste stays as it is.</string>
+    <string name="not_now_note">Left out of Prism’s picks for 30 days. Your taste stays as it is.</string>
     <string name="recommend_again">Recommend again</string>
     <plurals name="n_days_left">
         <item quantity="one">%d day left</item>

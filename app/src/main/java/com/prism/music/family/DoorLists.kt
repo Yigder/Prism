@@ -206,7 +206,7 @@ object DoorLists {
                 PLAYLIST -> off { playlist(c, key) }?.let { playPlayable(c, context, Playable.Of(it), it.title, shuffle = false).join() }
                 ARTIST -> off { artist(c, key) }?.let { playPlayable(c, context, Playable.Of(it), it.title, shuffle = false).join() }
                 MIX -> off { c.forYou.mix(key) }?.let { mix ->
-                    val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.dislikedIds.value)
+                    val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.leftOut())
                     c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, mix.title))
                 }
             }
