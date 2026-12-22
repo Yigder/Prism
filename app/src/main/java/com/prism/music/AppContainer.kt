@@ -1657,6 +1657,7 @@ class AppContainer(val app: Application) {
 
     private fun rssDownloadSourceFactory(): DataSource.Factory {
         val http = OkHttpDataSource.Factory(rssHttp(DataKind.DOWNLOADS)).setUserAgent(com.prism.music.data.podcast.RssGuard.userAgent)
+            .setContentTypePredicate { !com.prism.music.data.podcast.RssDownloadSource.isWebPage(it) }
         return DataSource.Factory {
             com.prism.music.data.podcast.RssDownloadSource(http.createDataSource(), { rssPodcasts.audioUrl(it) }, downloadFormats) { downloadCache.removeResource(it) }
         }

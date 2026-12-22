@@ -142,6 +142,8 @@ class RssDownloadSource(
         val length = try {
             http.open(dataSpec.buildUpon().setUri(url).setKey(id).build())
         } catch (e: HttpDataSource.HttpDataSourceException) {
+            // A sign-in or error page is not the episode: [http] refuses it ([isWebPage]) before a byte of it is stored.
+            if (e is HttpDataSource.InvalidContentTypeException) throw RssException(RssProblem.WEB_PAGE)
             // Past the end of what's there now: the file got shorter (a 416, or a server without ranges that ran out).
             val past = (e as? HttpDataSource.InvalidResponseCodeException)?.responseCode == 416 || DataSourceException.isCausedByPositionOutOfRange(e)
             if (past && dataSpec.position > 0) startOver(id)
@@ -149,11 +151,6 @@ class RssDownloadSource(
         }
         val headers = http.responseHeaders
         fun header(name: String) = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value?.firstOrNull()
-        // A sign-in or error page is not the episode: refused before a byte of it is stored.
-        if (header("Content-Type")?.substringBefore(';')?.trim()?.lowercase() in WEB_PAGES) {
-            http.close()
-            throw RssException(RssProblem.WEB_PAGE)
-        }
         // The whole file's length: after the "/" of a partial answer, else a whole answer's own.
         val total = header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
             ?: header("Content-Length")?.toLongOrNull()?.takeIf { header("Content-Range") == null }
@@ -185,6 +182,10 @@ class RssDownloadSource(
     companion object {
         /** Before the episode's id, among the downloads' formats ([marks]). */
         const val MARK = "feed:"
+
         private val WEB_PAGES = setOf("text/html", "application/xhtml+xml")
+
+        /** For [http]'s content type check: an answer of [type] is a web page. */
+        fun isWebPage(type: String?): Boolean = type?.substringBefore(';')?.trim()?.lowercase() in WEB_PAGES
     }
 }
