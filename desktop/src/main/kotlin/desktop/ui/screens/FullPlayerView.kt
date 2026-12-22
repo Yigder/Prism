@@ -512,7 +512,7 @@ fun FullPlayerView(
                             onShare = if (tools != null) ({ lyricTools.shareOpen = true }) else null,
                             onSing = onSing, singOn = singOn, runs = runs, away = away?.player, awayAt = awayAt,
                         )
-                        if (settings.shows(PlayerPart.OUTPUT) && outputDevice != null) OutputLine(outputDevice)
+                        if (settings.shows(PlayerPart.OUTPUT) && outputDevice != null) OutputLine(outputDevice, settings.view.outputIcon)
                     }
                 }
                 val padding = Modifier.padding(start = 52.dp, top = if (bleed) 0.dp else 56.dp, end = 24.dp)
@@ -842,16 +842,40 @@ private fun copyLink(song: Song, youtube: Boolean) {
     runCatching { java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(link), null) }
 }
 
-/** Where the sound goes: the device's name under the controls (Output device), read now and then off the UI thread. */
+/** The icon standing for a device called [name], by its words (the phone's rule; Windows gives no kind of its own). */
+private fun outputIconFor(name: String): String = when {
+    Regex("\\bcar\\b|carplay|car\\W?audio|car\\W?kit", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "Car"
+    Regex("\\btv\\b|bravia|television", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "Tv"
+    Regex("head(phone|set)|ear(phone|bud)", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "Headphones"
+    else -> "Speaker"
+}
+
+/**
+ * Where the sound goes: the device's name under the controls (Output device), read now and then off the UI thread.
+ * With [iconOnly] (#846) only an icon for it; the name is its tooltip and what Narrator reads.
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun OutputLine(read: () -> String?) {
+private fun OutputLine(read: () -> String?, iconOnly: Boolean) {
     val hidden = LocalHiddenByPlayer.current()
     val name by produceState<String?>(null, read, hidden) {
         while (!hidden) { value = withContext(Dispatchers.IO) { read() }; delay(5_000) }
     }
     val n = name ?: return
     Spacer(Modifier.height(10.dp))
+    val colors = PrismDesktopTheme.colors
     Row(Modifier.fillMaxWidth().testTag("full_player_output"), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+        if (iconOnly) {
+            TooltipArea(
+                tooltip = {
+                    Surface(shape = RoundedCornerShape(6.dp), color = colors.material.inverseSurface, shadowElevation = 4.dp) {
+                        Text(n, color = colors.material.inverseOnSurface, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                    }
+                },
+                delayMillis = 400,
+            ) { Icon(com.prism.music.ui.theme.PrismIcons.named(outputIconFor(n)), n, tint = colors.fullPlayerMuted, modifier = Modifier.size(16.dp)) }
+            return@Row
+        }
         Icon(com.prism.music.ui.theme.PrismIcons.named("Speaker"), null, tint = PrismDesktopTheme.colors.fullPlayerMuted, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(n, style = MaterialTheme.typography.labelSmall, color = PrismDesktopTheme.colors.fullPlayerMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)

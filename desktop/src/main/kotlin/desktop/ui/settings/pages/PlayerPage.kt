@@ -196,7 +196,7 @@ object PlayerPage : PageSpec {
         "canvas_enabled", "canvas_covers", "canvas_use_videos", "canvas_video_first", "canvas_lighter", "canvas_fills_background",
         "canvas_brightness", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "show_video_switch",
         "player_hidden_parts", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar",
-        "show_output_device", "player_deck", "player_buttons", "player_menu_hidden", "player_menu_tiles", "panel_player",
+        "show_output_device", "output_icon", "player_deck", "player_buttons", "player_menu_hidden", "player_menu_tiles", "panel_player",
         "scroll_shows_controls", "player_remembers_page", "lyrics_steady", "queue_headings", "queue_lengths", "queue_played_moves", "queue_tidy",
         "volume_control",
         "visualizer", "visualizer_color", "cover_flight", "cover_flight_back", "immersive_player", "immersive_art", "immersive_lyrics",
@@ -415,12 +415,17 @@ private fun PartsRow(ctx: PageContext) {
     PickRow(
         tr(R.string.what_s_on_the_player),
         if (hidden.isEmpty()) tr(R.string.settings_player_all_shown) else tr(R.string.hidden_s, hidden.joinToString(", ") { it.label }),
-        changed = desktopParts.any { s.shows(it) != ctx.d.shows(it) },
+        changed = desktopParts.any { s.shows(it) != ctx.d.shows(it) } || s.view.outputIcon != ctx.d.view.outputIcon,
     ) { open = true }
     if (open) SheetOfRows(tr(R.string.what_s_on_the_player), { open = false }) {
         desktopParts.forEach { part ->
             SwitchRow(part.label, s.shows(part), enabled = s.canHide(part) || !s.shows(part)) { ctx.prefs.setPartShown(part, it) }
         }
+        // #846: the output device as its name, or only an icon. (No ⓘ: the phone's words are about Android and TalkBack.)
+        if (s.shows(PlayerPart.OUTPUT)) ChoiceRow(
+            tr(R.string.output_as), listOf(false, true), s.view.outputIcon,
+            { if (it) tr(R.string.output_as_icon) else tr(R.string.name) }, changed = s.view.outputIcon != ctx.d.view.outputIcon,
+        ) { ctx.prefs.setOutputIcon(it) }
     }
 }
 

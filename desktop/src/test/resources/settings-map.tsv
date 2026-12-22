@@ -120,7 +120,7 @@ Player	bleed_roomy	B	look	Smaller controls over full picture	Left-half cover fil
 Player	queue_lengths	A	look	Song lengths in queue	
 Player	queue_played_moves	A	look	Drag already played songs	
 Player	queue_tidy	B	look	No remove buttons in queue	Show remove on hover / right-click only
-Player	output_icon	D	look	Output device as an icon	1.9.1 (#846): not on Windows yet
+Player	output_icon	A	look	Output device as an icon	
 Player	scroll_shows_controls	B		Scrolling up brings controls back	Goes with auto-hiding controls
 Player	crossfade_mark	D	look	Crossfade mark on progress bar	Mix
 Player	blend_covers	D	look	Covers dissolve during crossfade	Mix
