@@ -340,7 +340,7 @@ fun ColorSample(c: ThemeColors, modifier: Modifier = Modifier, marks: Boolean = 
                 }
                 if (marks) PartMark(ColorPart.LIGHT, c, Modifier.padding(start = 5.dp))
                 Spacer(Modifier.weight(1f))
-                Text("MORE", color = accent, fontSize = 8.5.sp, lineHeight = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
+                Text(tr(R.string.more).uppercase(), color = accent, fontSize = 8.5.sp, lineHeight = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
             }
         }
         // ③ in the page's corner (① and ② sit beside their parts above).

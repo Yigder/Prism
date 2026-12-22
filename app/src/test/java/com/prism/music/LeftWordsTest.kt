@@ -27,4 +27,19 @@ class LeftWordsTest {
     @Test fun theSignatureStylesHaveNoEnglishNames() {
         for (name in listOf("Outline", "Neon", "Gradient")) assertFalse(name, written("ui/theme/ArtistType.kt", "label = \"$name\""))
     }
+
+    /** screens1-B18: the words on the artist page, the color samples and the Blend. */
+    @Test fun theLastEnglishWordsOfTheScreensAreTranslated() {
+        assertFalse(written("ui/screens/ArtistScreen.kt", "Text(\"MORE\""))
+        assertFalse(written("ui/screens/ColorSamples.kt", "Text(\"MORE\""))
+        assertFalse(written("ui/screens/BlendScreens.kt", "ifBlank { \"You\" }"))
+        assertFalse(written("ui/screens/BlendScreens.kt", "\"Discover together\""))
+    }
+
+    /** screens1-B18: a name that starts with an emoji keeps it whole in its round picture. */
+    @Test fun anInitialIsNeverHalfAnEmoji() {
+        assertEquals("\uD83C\uDFA7", com.prism.music.ui.screens.initialOf(" \uD83C\uDFA7 Max"))
+        assertEquals("M", com.prism.music.ui.screens.initialOf("max"))
+        assertEquals("", com.prism.music.ui.screens.initialOf("  "))
+    }
 }
