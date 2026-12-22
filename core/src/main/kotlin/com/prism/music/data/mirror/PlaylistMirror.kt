@@ -442,7 +442,7 @@ class PlaylistMirror(
     companion object {
         /** YouTube's longest playlist title. */
         const val TITLE_MAX = 150
-        /** Prism's longest playlist title (PrismLibrary.fromMirror). */
+        /** Prism's longest playlist title (PrismLibrary.fromMirrorIf). */
         const val OWN_TITLE_MAX = 200
         /** Songs a new mirror is made with; the rest follow in batches (one huge request can be refused). */
         const val FIRST = 50
@@ -618,7 +618,7 @@ object MirrorMarker {
         return of(prismId) + (if (words.isEmpty()) "" else "\n\n$words")
     }
 
-    /** Prism's longest playlist description (PrismLibrary.fromMirror); YouTube takes 5,000 with the marker. */
+    /** Prism's longest playlist description (PrismLibrary.fromMirrorIf); YouTube takes 5,000 with the marker. */
     const val DESCRIPTION_MAX = 2_000
 }
 

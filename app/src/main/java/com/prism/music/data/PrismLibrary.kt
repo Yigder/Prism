@@ -147,18 +147,17 @@ class PrismLibrary(private val dir: File) {
     fun isPlaylistSaved(id: String) = _playlists.value.any { samePlaylist(it.id, id) }
 
     /** A new playlist named [title] (with [songs] in it); its id. */
-    fun create(title: String, songs: List<Song> = emptyList(), description: String = ""): String {
-        val now = System.currentTimeMillis()
-        val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { s -> s.id }, now, now)) + it.lists) }
-        return id
-    }
+    fun create(title: String, songs: List<Song> = emptyList(), description: String = ""): String =
+        add(title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { it.id })
 
     /** A new smart playlist (1.8.3); its id. Its songs come when it's first worked out. */
-    fun createSmart(title: String, rules: SmartRules): String {
+    fun createSmart(title: String, rules: SmartRules): String =
+        add(title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), rules)
+
+    private fun add(title: String, description: String, songs: List<Song>, smart: SmartRules? = null): String {
         val now = System.currentTimeMillis()
         val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), now, now, smart = rules)) + it.lists) }
+        change { it.copy(lists = listOf(PrismList(id, title, description, songs, now, now, smart = smart)) + it.lists) }
         return id
     }
 
@@ -192,16 +191,10 @@ class PrismLibrary(private val dir: File) {
     fun addDeleteListener(f: (String) -> Unit) { deleteListeners += f }
 
     /**
-     * Sync 1b: the playlist as its YouTube mirror has it, changed elsewhere (title, description and songs in one change).
-     * A smart playlist's songs are its rules', so it's never taken from a mirror.
-     */
-    fun fromMirror(id: String, title: String, description: String, songs: List<Song>) {
-        fromMirrorIf(id, { true }, title, description, songs)
-    }
-
-    /**
-     * [fromMirror], only if the playlist still passes [still] at the moment it's written (checked and written under the
-     * file's own lock): an edit made while a sync ran is never written over. Whether it was written.
+     * Sync 1b: the playlist as its YouTube mirror has it, changed elsewhere (title, description and songs in one change;
+     * a smart playlist's songs are its rules', so those are never taken). Written only if the playlist still passes
+     * [still] at that moment (checked and written under the file's own lock): an edit made while a sync ran is never
+     * written over. Whether it was written.
      */
     fun fromMirrorIf(id: String, still: (PrismList) -> Boolean, title: String, description: String, songs: List<Song>): Boolean {
         var wrote = false
@@ -432,7 +425,6 @@ class PrismLibrary(private val dir: File) {
         lib.copy(lists = listOf(changed) + lib.lists.filterNot { it.id == id })
     }
 
-    @Synchronized
     /** Sync never writes a library file that didn't read (it would replace the listener's playlists with nothing). */
     private fun checkReadable() = check(readable) { "the library file couldn't be read" }
 
