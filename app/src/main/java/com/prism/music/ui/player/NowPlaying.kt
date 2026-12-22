@@ -72,6 +72,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -92,6 +93,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -104,6 +106,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.unit.constrainHeight
@@ -595,6 +598,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     if (videoMode && (fullscreenVideo || sidewaysFull || inPip)) {
         FullscreenVideo(
             playing, forceLandscape = fullscreenVideo && !inPip, pip = inPip, onExit = { leaveFullscreenVideo() },
+            // "Back to the song" (1.9.2 S2): the Song / Video switch's own call. The sideways choice (#422) stays as it was.
+            onSong = { fullscreenVideo = false; pc.setVideoMode(false) },
             lyricsState = lyricsState, onOpenLyrics = { leaveFullscreenVideo(); openLyrics() },
         )
         return
@@ -1739,6 +1744,18 @@ internal fun VideoChip(icon: androidx.compose.ui.graphics.vector.ImageVector, de
     }
 }
 
+/** The full-screen video's buttons: what a finger can hit at the top, and Previous / Next (play / pause is bigger still). */
+private val FULL_TOUCH = 56.dp
+private val FULL_SKIP_TOUCH = 64.dp
+
+/** One of the full-screen video's buttons: a dim circle [drawn] wide, [touch] wide to a finger. */
+@Composable
+private fun FullscreenButton(touch: Dp, drawn: Dp, onClick: () -> Unit, icon: @Composable () -> Unit) {
+    Box(Modifier.size(touch).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(drawn).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f)), contentAlignment = Alignment.Center) { icon() }
+    }
+}
+
 /**
  * The buttons at a music video's foot, in the upright player and the two-pane one (1.9.2 S1), fading as one ([alpha]):
  * [lead] (the upright player's fill and "behind the player"), then picture in picture and full screen. A [touch] area
@@ -1869,13 +1886,32 @@ val LocalPip = androidx.compose.runtime.compositionLocalOf { false }
  * video alone: Android draws the window's own controls (from the media session) over it.
  */
 @Composable
-private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = false, onExit: () -> Unit, lyricsState: LyricsState? = null, onOpenLyrics: () -> Unit = {}) {
+private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = false, onExit: () -> Unit, onSong: () -> Unit, lyricsState: LyricsState? = null, onOpenLyrics: () -> Unit = {}) {
     val pc = LocalContainer.current.player
     val view = LocalView.current
     val activity = view.context as? Activity
     val isPlaying by pc.isPlaying.collectAsState()
     var controls by remember { mutableStateOf(true) }
     val position = rememberPositionState(fast = false)
+    val pastStart by remember { derivedStateOf { position.value > 3000 } }
+    val hasNext by pc.hasNext.collectAsState()
+    val hasPrevious by pc.hasPrevious.collectAsState()
+    val skips = com.prism.music.ui.theme.LocalAppSettings.current.shows(PlayerPart.PREV_NEXT)
+    // A finger on a control keeps them up, and lifting it starts their time again.
+    var touching by remember { mutableStateOf(false) }
+    var used by remember { mutableIntStateOf(0) }
+    val held = Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            touching = true
+            try {
+                while (awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed }) Unit
+            } finally {
+                touching = false
+                used++
+            }
+        }
+    }
     val prefs = LocalContainer.current.settings
     val fillSetting = com.prism.music.ui.theme.LocalAppSettings.current.player.videoFillFullscreen
     DisposableEffect(forceLandscape) {
@@ -1891,7 +1927,7 @@ private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = 
             if (forceLandscape) activity?.requestedOrientation = previousOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
-    LaunchedEffect(controls, isPlaying) { if (controls && isPlaying) { delay(3500); controls = false } }
+    LaunchedEffect(controls, isPlaying, touching, used) { if (controls && isPlaying && !touching) { delay(3500); controls = false } }
     // #422: a swipe down leaves full screen, as its exit button does (not in picture-in-picture, which has no gestures).
     val leaveAfter = with(androidx.compose.ui.platform.LocalDensity.current) { SidewaysVideo.SWIPE_DOWN_DP.dp.toPx() }
     val exit by androidx.compose.runtime.rememberUpdatedState(onExit)
@@ -1911,24 +1947,28 @@ private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = 
         if (lyricsState != null && !pip) VideoCaption(lyricsState, isPlaying, controlsShown = controls, onOpenLyrics, Modifier.align(Alignment.BottomCenter))
         AnimatedVisibility(controls && !pip, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))) {
-                Column(Modifier.align(Alignment.TopStart).padding(24.dp)) {
-                    Text(song.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                    Text(song.artistText, color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                // 1.9.2 S2: large enough for a car holder, 56 dp or more to touch and 8 dp apart. The title ends before the
+                // buttons: their three touch areas, the gaps between them and to the title, and the edge.
+                Column(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 24.dp, top = 24.dp, end = FULL_TOUCH * 3 + 8.dp * 3 + 10.dp).testTag("fullscreenTitle")) {
+                    Text(song.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(song.artistText, color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Box(
-                    Modifier.align(Alignment.TopEnd).padding(16.dp).size(44.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f)).clickable(onClick = onExit),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(PrismIcons.FullscreenExit, tr(R.string.exit_full_screen), tint = Color.White) }
-                // #805: Fill / Fit, the same choice as the setting (Settings, Player, Screen).
-                Box(Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 72.dp).testTag("fullscreenFill")) {
-                    VideoChip(PrismIcons.AspectRatio, if (fillSetting) tr(R.string.fit_video) else tr(R.string.fill)) { prefs.setVideoFillFullscreen(!fillSetting) }
+                Row(Modifier.align(Alignment.TopEnd).padding(10.dp).then(held), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FullscreenButton(FULL_TOUCH, 44.dp, onSong) { Icon(PrismIcons.Song, tr(R.string.back_to_the_song), tint = Color.White) }
+                    // #805: Fill / Fit, the same choice as the setting (Settings, Player, Screen).
+                    Box(Modifier.testTag("fullscreenFill")) {
+                        VideoChip(PrismIcons.AspectRatio, if (fillSetting) tr(R.string.fit_video) else tr(R.string.fill), FULL_TOUCH) { prefs.setVideoFillFullscreen(!fillSetting) }
+                    }
+                    FullscreenButton(FULL_TOUCH, 44.dp, onExit) { Icon(PrismIcons.FullscreenExit, tr(R.string.exit_full_screen), tint = Color.White) }
                 }
-                Box(
-                    Modifier.align(Alignment.Center).size(72.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f))
-                        .clickable(remember { MutableInteractionSource() }, indication = null) { pc.togglePlay() },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
-                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp)) {
+                // Previous and Next as the player's row has them (an episode's skips too), hidden with "Previous and next".
+                val episode = song.isEpisode
+                Row(Modifier.align(Alignment.Center).then(held), horizontalArrangement = Arrangement.spacedBy(32.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (skips || episode) TransportSide(false, episode, hasPrevious || pastStart, 44.dp, FULL_SKIP_TOUCH, pc::previous, pc::seekBy, pc::previousSong)
+                    FullscreenButton(72.dp, 72.dp, { pc.togglePlay() }) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
+                    if (skips || episode) TransportSide(true, episode, hasNext, 44.dp, FULL_SKIP_TOUCH, { pc.next() }, pc::seekBy)
+                }
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(held).padding(horizontal = 32.dp, vertical = 16.dp)) {
                     PlayheadScrubber(position, pc.shownDuration)
                 }
             }
