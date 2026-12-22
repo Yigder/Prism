@@ -253,11 +253,23 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
                 }
             },
             confirmButton = {
-                PrismTextButton(enabled = text.contains("SAPISID"), onClick = { pasteDialog = false; complete(text.trim()) }) { Text(tr(R.string.sign_in)) }
+                val cookie = pastedCookie(text).takeIf { text.contains("SAPISID") }
+                PrismTextButton(enabled = cookie != null, onClick = { pasteDialog = false; cookie?.let(::complete) }) { Text(tr(R.string.sign_in)) }
             },
             dismissButton = { PrismTextButton(onClick = { pasteDialog = false }) { Text(tr(R.string.cancel)) } },
         )
     }
+}
+
+/**
+ * A pasted cookie as the request header can carry it: without the header's name and the line breaks a mail or a note
+ * wraps it with. Null when it holds anything else a header can't: saved, every signed-in request would fail.
+ */
+internal fun pastedCookie(text: String): String? {
+    val cookie = text.filterNot { it == '\r' || it == '\n' || it == '\t' }.trim().let {
+        if (it.startsWith("cookie:", ignoreCase = true)) it.substring("cookie:".length).trim() else it
+    }
+    return cookie.takeIf { it.isNotEmpty() && it.all { c -> c in ' '..'~' } }
 }
 
 /**
