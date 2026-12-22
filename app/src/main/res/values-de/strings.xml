@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">Geheimtipps</string>
     <string name="section_on_this_day">An diesem Tag</string>
     <string name="section_continue">Weiterhören</string>
+    <string name="section_for_now">Für jetzt</string>
+    <string name="for_now_strapline">Oft um diese Zeit gehört</string>
     <string name="continue_song_of">Titel %1$d von %2$d</string>
     <string name="continue_min_left">Noch %1$d Min.</string>
     <string name="continue_remove">Aus „Weiterhören“ entfernen</string>

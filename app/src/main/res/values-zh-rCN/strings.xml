@@ -4831,6 +4831,8 @@
     <string name="section_deep_cuts">冷门佳作</string>
     <string name="section_on_this_day">往年今日</string>
     <string name="section_continue">继续收听</string>
+    <string name="section_for_now">此刻推荐</string>
+    <string name="for_now_strapline">常在这个时间播放</string>
     <string name="continue_song_of">第 %1$d 首，共 %2$d 首</string>
     <string name="continue_min_left">还剩 %1$d 分钟</string>
     <string name="continue_remove">从“继续收听”中移除</string>

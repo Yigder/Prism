@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">Rejtett kincsek</string>
     <string name="section_on_this_day">Ezen a napon</string>
     <string name="section_continue">Folytatás</string>
+    <string name="section_for_now">Mostanra</string>
+    <string name="for_now_strapline">Gyakran szól ilyenkor</string>
     <string name="continue_song_of">%1$d. dal (összesen %2$d)</string>
     <string name="continue_min_left">%1$d perc van hátra</string>
     <string name="continue_remove">Eltávolítás a Folytatás sorból</string>

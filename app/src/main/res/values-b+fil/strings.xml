@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">Mga deep cut</string>
     <string name="section_on_this_day">Sa araw na ito</string>
     <string name="section_continue">Ituloy</string>
+    <string name="section_for_now">Para ngayon</string>
+    <string name="for_now_strapline">Madalas patugtugin sa ganitong oras</string>
     <string name="continue_song_of">Kanta %1$d ng %2$d</string>
     <string name="continue_min_left">%1$d min na lang</string>
     <string name="continue_remove">Alisin sa Ituloy</string>

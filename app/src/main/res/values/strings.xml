@@ -5311,6 +5311,8 @@
     <string name="section_deep_cuts">Deep cuts</string>
     <string name="section_on_this_day">On this day</string>
     <string name="section_continue">Continue</string>
+    <string name="section_for_now">For now</string>
+    <string name="for_now_strapline">Your usual at this hour</string>
     <string name="continue_song_of">Song %1$d of %2$d</string>
     <string name="continue_min_left">%1$d min left</string>
     <string name="continue_remove">Remove from Continue</string>

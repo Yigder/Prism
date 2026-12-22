@@ -4831,6 +4831,8 @@
     <string name="section_deep_cuts">Bài ít người biết</string>
     <string name="section_on_this_day">Ngày này năm xưa</string>
     <string name="section_continue">Nghe tiếp</string>
+    <string name="section_for_now">Cho lúc này</string>
+    <string name="for_now_strapline">Thường được phát vào giờ này</string>
     <string name="continue_song_of">Bài %1$d/%2$d</string>
     <string name="continue_min_left">Còn %1$d phút</string>
     <string name="continue_remove">Xóa khỏi Nghe tiếp</string>

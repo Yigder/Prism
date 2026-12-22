@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">Dolda pärlor</string>
     <string name="section_on_this_day">På den här dagen</string>
     <string name="section_continue">Fortsätt</string>
+    <string name="section_for_now">För stunden</string>
+    <string name="for_now_strapline">Spelas ofta vid den här tiden</string>
     <string name="continue_song_of">Låt %1$d av %2$d</string>
     <string name="continue_min_left">%1$d min kvar</string>
     <string name="continue_remove">Ta bort från Fortsätt</string>

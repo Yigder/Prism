@@ -4831,6 +4831,8 @@
     <string name="section_deep_cuts">เพลงลึก</string>
     <string name="section_on_this_day">วันนี้ในอดีต</string>
     <string name="section_continue">ฟังต่อ</string>
+    <string name="section_for_now">สำหรับตอนนี้</string>
+    <string name="for_now_strapline">มักเล่นในช่วงเวลานี้</string>
     <string name="continue_song_of">เพลงที่ %1$d จาก %2$d</string>
     <string name="continue_min_left">เหลือ %1$d นาที</string>
     <string name="continue_remove">นำออกจาก “ฟังต่อ”</string>

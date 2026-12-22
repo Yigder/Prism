@@ -5171,6 +5171,8 @@
     <string name="section_deep_cuts">جواهر الألبومات</string>
     <string name="section_on_this_day">في مثل هذا اليوم</string>
     <string name="section_continue">المتابعة</string>
+    <string name="section_for_now">لهذا الوقت</string>
+    <string name="for_now_strapline">تُشغَّل كثيرًا في مثل هذا الوقت</string>
     <string name="continue_song_of">الأغنية %1$d من %2$d</string>
     <string name="continue_min_left">بقي %1$d د</string>
     <string name="continue_remove">إزالة من «المتابعة»</string>

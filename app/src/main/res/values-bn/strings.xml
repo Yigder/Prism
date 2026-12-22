@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">অচেনা রত্ন</string>
     <string name="section_on_this_day">এই দিনে</string>
     <string name="section_continue">চালিয়ে যান</string>
+    <string name="section_for_now">এই সময়ের জন্য</string>
+    <string name="for_now_strapline">এই সময়ে প্রায়ই চালানো হয়</string>
     <string name="continue_song_of">%2$dটির মধ্যে %1$d নম্বর গান</string>
     <string name="continue_min_left">%1$d মিনিট বাকি</string>
     <string name="continue_remove">“চালিয়ে যান” থেকে সরান</string>

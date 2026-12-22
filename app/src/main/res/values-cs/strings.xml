@@ -5035,6 +5035,8 @@
     <string name="section_deep_cuts">Méně známé skladby</string>
     <string name="section_on_this_day">V tento den</string>
     <string name="section_continue">Pokračovat</string>
+    <string name="section_for_now">Na teď</string>
+    <string name="for_now_strapline">Často hraje v tuhle dobu</string>
     <string name="continue_song_of">Skladba %1$d z %2$d</string>
     <string name="continue_min_left">Zbývá %1$d min</string>
     <string name="continue_remove">Odebrat z Pokračovat</string>

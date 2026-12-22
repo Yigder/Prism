@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">گنجینه‌های آلبوم</string>
     <string name="section_on_this_day">در چنین روزی</string>
     <string name="section_continue">ادامه</string>
+    <string name="section_for_now">برای الان</string>
+    <string name="for_now_strapline">اغلب در این ساعت پخش می‌شوند</string>
     <string name="continue_song_of">آهنگ %1$d از %2$d</string>
     <string name="continue_min_left">%1$d دقیقه مانده</string>
     <string name="continue_remove">حذف از «ادامه»</string>

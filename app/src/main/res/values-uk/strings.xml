@@ -5035,6 +5035,8 @@
     <string name="section_deep_cuts">Маловідомі треки</string>
     <string name="section_on_this_day">Цього дня</string>
     <string name="section_continue">Продовжити</string>
+    <string name="section_for_now">Саме зараз</string>
+    <string name="for_now_strapline">Часто грають у цей час</string>
     <string name="continue_song_of">Пісня %1$d з %2$d</string>
     <string name="continue_min_left">Залишилося %1$d хв</string>
     <string name="continue_remove">Прибрати з «Продовжити»</string>

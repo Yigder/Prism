@@ -4967,6 +4967,8 @@
     <string name="section_deep_cuts">Pépites</string>
     <string name="section_on_this_day">À cette date</string>
     <string name="section_continue">Reprendre</string>
+    <string name="section_for_now">Pour maintenant</string>
+    <string name="for_now_strapline">Souvent écoutés à cette heure</string>
     <string name="continue_song_of">Titre %1$d sur %2$d</string>
     <string name="continue_min_left">%1$d min restantes</string>
     <string name="continue_remove">Retirer de Reprendre</string>

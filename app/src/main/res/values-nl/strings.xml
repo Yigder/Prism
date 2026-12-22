@@ -4899,6 +4899,8 @@
     <string name="section_deep_cuts">Verborgen parels</string>
     <string name="section_on_this_day">Op deze dag</string>
     <string name="section_continue">Doorgaan</string>
+    <string name="section_for_now">Voor nu</string>
+    <string name="for_now_strapline">Vaak rond deze tijd gespeeld</string>
     <string name="continue_song_of">Nummer %1$d van %2$d</string>
     <string name="continue_min_left">Nog %1$d min.</string>
     <string name="continue_remove">Verwijderen uit Doorgaan</string>
