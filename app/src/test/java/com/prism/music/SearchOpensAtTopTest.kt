@@ -9,10 +9,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
@@ -67,6 +69,19 @@ class SearchOpensAtTopTest {
         assertEquals("the page opens at its top", 0, list.firstVisibleItemIndex)
         // Scrolled by the listener, it's left where they put it as more comes in.
         compose.onNodeWithTag("page").performTouchInput { swipeUp() }
+        compose.waitForIdle()
+        assertNotEquals(0, list.firstVisibleItemIndex)
+        sections.intValue = 24
+        compose.waitForIdle()
+        assertNotEquals("not sent back to the top once scrolled", 0, list.firstVisibleItemIndex)
+    }
+
+    /** uishareda-B20: TalkBack, a D-pad and a mouse wheel scroll without a drag. */
+    @Test fun aScrollWithoutAFingerCountsToo() {
+        page(keepAtTop = true)
+        sections.intValue = 20
+        compose.waitForIdle()
+        compose.onNodeWithTag("page").performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 600f) }
         compose.waitForIdle()
         assertNotEquals(0, list.firstVisibleItemIndex)
         sections.intValue = 24
