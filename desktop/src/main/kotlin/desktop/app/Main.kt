@@ -414,7 +414,7 @@ fun main(args: Array<String>) {
             }
             // Made for you and radio (desktop.foryou): mixes from this computer's plays, radio when the queue ends.
             val forYou = remember(player) {
-                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness) }
+                database?.let { desktop.foryou.ForYouService.create(it, ytm, net.http, { settingsRepo.current }, player, appScope, heard = heard, loudness = loudness, network = offline.network) }
             }
             // Home & library's own music: plays, likes, the songs' genres (the phone's lookups, kept in the database) and
             // artist pages' Wikipedia bios (kept in <data>\bios; asked for only while that switch is on).

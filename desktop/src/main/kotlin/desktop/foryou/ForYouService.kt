@@ -155,6 +155,8 @@ class ForYouService(
             heard: com.prism.music.playback.SessionHeard? = null,
             /** Songs' measured loudness (the player's): a radio tuned by energy goes by it. */
             loudness: desktop.player.LoudnessStore? = null,
+            /** Whether YouTube Music can be reached: mixes made without it don't count as the day's. Null: always. */
+            network: desktop.offline.DesktopNetwork? = null,
         ): ForYouService {
             val ctx = FilePrefsContext.shared(File(dataDir, "prefs"))
             val feedback = RecFeedback(ctx)
@@ -167,8 +169,8 @@ class ForYouService(
             // Smart Shuffle's picks: radios of the queue's own songs, with the phone's rules (SmartPicks).
             (player as? desktop.player.DesktopPlayer)?.smartSource = SmartPicks(radio, feedback, exclusions, disliked, SmartPicks.recentFrom(database))
             val sources = { YouTubeMixSources(ytm, radio) }
-            val forYou = ForYou(database, sources, ctx, feedback, exclusions, disliked, genres)
-            val discover = Discover(database, forYou, sources, ctx, disliked)
+            val forYou = ForYou(database, sources, ctx, feedback, exclusions, disliked, genres, online = { network == null || network.isOnline() || network.isOfflineMode() })
+            val discover = Discover(database, forYou, sources, ctx, disliked, online = { network == null || network.isOnline() })
             val own = OwnRadio(database, feedback, exclusions, disliked, genres)
             val feeder = RadioFeeder(
                 radio, own, database, feedback, exclusions, disliked,
