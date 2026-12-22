@@ -202,6 +202,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             override fun onActivityDestroyed(activity: android.app.Activity) {}
         })
         runCatching { com.prism.music.data.Notifications.createChannels(this) }
+        // Other Prism apps to share the Look with, looked up off the main thread.
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { container.familyLooks.look() } }
         // Long-press the app icon: Search, Recognize a song, Liked songs, Downloads (Reddit 1.7).
         // Off the main thread: it talks to the launcher's service and loads their icons, and start-up shouldn't wait.
         Thread({ runCatching { com.prism.music.AppShortcuts.publish(this) } }, "PrismShortcuts").start()
@@ -453,6 +455,8 @@ class AppContainer(val app: Application) {
     val settings = SettingsRepository(app, scope)
     /** Looks (1.7.3): saved, Prism's own and shared looks, Undo for look changes, the day / night schedule. */
     val looks = com.prism.music.data.looks.LookStore(app, settings, scope)
+    /** "Same look in all Prism apps" (the family door): idle until another Prism app is installed. */
+    val familyLooks by lazy { com.prism.music.family.FamilyLooks(app, com.prism.music.family.PrismLookSide(settings, looks), visible, scope) }
     /** Looks people shared on GitHub (themes/ in Prism's repository), fetched only when the listener opens the list. */
     val lookGallery by lazy { com.prism.music.data.looks.LookGallery(http, java.io.File(app.filesDir, "looks"), { settings.lookKinds }) }
     /** "Customize this" (1.7.3): with it on, the mini player, tab bar, player and Home's sections open their own settings. */

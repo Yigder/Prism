@@ -108,6 +108,8 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     }
 
     private val iconsVersion = MutableStateFlow(0)
+    /** Goes up with each change to the icon style, which is kept outside the settings. */
+    val iconsChangeCount: StateFlow<Int> get() = iconsVersion
 
     /** The Look the app is in, when its settings and icons are exactly one's. */
     val currentId: StateFlow<String?> = combine(settings.prefsNow, _mine, iconsVersion, _other) { p, _, _, _ -> lookNow(p)?.id }
@@ -387,6 +389,22 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
             .takeIf { it.isNotEmpty() }?.let { runCatching { AppFonts.warm(app, it) } }
         settings.applyLook(values, fontChanged)
         if (!partial) applyIcons(look.icons)
+    }
+
+    /**
+     * What another Prism app's Look changes (FamilyLooks): the Look settings [changes] (null: back to the default) and the
+     * icons' weight. It reads in History as any change does, so Undo takes the settings back.
+     */
+    suspend fun applyShared(changes: Map<String, String?>, weight: IconWeight?) = withContext(Dispatchers.IO) {
+        weight?.let { applyIcons(currentIcons().copy(weight = it.name)) }
+        if (changes.isEmpty()) return@withContext
+        val now = settings.lookValuesOf(settings.prefsLatest())
+        // Putting a Look on turns a new install's own defaults on where unset; ones the listener turned off stay off.
+        val off = (settings.lookAfter(now).keys - now.keys).associateWith { "b:0" }
+        val values = now + off - changes.keys + changes.mapNotNull { (k, v) -> v?.let { k to it } }
+        LookValue.text(changes[Look.FONT_CHOICE])?.let { n -> FontChoice.entries.firstOrNull { it.name == n } }
+            ?.let { runCatching { AppFonts.warm(app, listOf(it)) } }
+        settings.applyLook(values)
     }
 
     fun currentIcons(): LookIcons {
