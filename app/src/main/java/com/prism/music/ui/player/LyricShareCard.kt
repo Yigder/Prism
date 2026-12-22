@@ -116,10 +116,18 @@ object LyricShare {
     fun texts(lines: List<LyricLine>, picked: List<Int>): List<String> =
         picked.sorted().mapNotNull { lines.getOrNull(it)?.text?.trim()?.takeIf { t -> t.isNotEmpty() } }
 
+    private val typefaces = java.util.concurrent.ConcurrentHashMap<Int, Typeface>()
+
     /** Prism's own typeface (Outfit), always: never the optional Dyslexia-friendly one, whatever the app is set to. */
-    fun typeface(context: Context, weight: Int): Typeface {
+    fun typeface(context: Context, weight: Int): Typeface = typefaces.getOrPut(weight) {
+        // Outfit is one file with every weight in it: the weight has to be set in the file, or Android thickens its thinnest one.
+        if (android.os.Build.VERSION.SDK_INT >= 29) runCatching {
+            val font = android.graphics.fonts.Font.Builder(context.resources, R.font.outfit).setFontVariationSettings("'wght' $weight").setWeight(weight).build()
+            Typeface.CustomFallbackBuilder(android.graphics.fonts.FontFamily.Builder(font).build())
+                .setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build()
+        }.getOrNull()?.let { return@getOrPut it }
         val base = ResourcesCompat.getFont(context, R.font.outfit) ?: Typeface.DEFAULT
-        return if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(base, weight, false) else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+        if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(base, weight, false) else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
     }
 
     private fun paint(context: Context, sizePx: Float, weight: Int, ink: Int = Color.WHITE, japanese: Boolean = false) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -362,12 +370,37 @@ object LyricShare {
         }
     }
 
+    /** [cover] in 48 × 48, blurred until no edge of it is left (three passes of a box, which come close to a true blur). */
+    private fun blurred(cover: Bitmap): Bitmap {
+        val n = 48
+        val reach = 4
+        val small = Bitmap.createScaledBitmap(cover, n, n, true)
+        var px = IntArray(n * n).also { small.getPixels(it, 0, n, 0, 0, n, n) }
+        if (small !== cover) small.recycle()
+        repeat(6) { pass ->
+            val step = if (pass % 2 == 0) 1 else n
+            val across = if (pass % 2 == 0) n else 1
+            val out = IntArray(n * n)
+            for (line in 0 until n) for (i in 0 until n) {
+                var r = 0; var g = 0; var b = 0
+                for (d in -reach..reach) {
+                    val c = px[line * across + (i + d).coerceIn(0, n - 1) * step]
+                    r += Color.red(c); g += Color.green(c); b += Color.blue(c)
+                }
+                val count = 2 * reach + 1
+                out[line * across + i * step] = Color.rgb(r / count, g / count, b / count)
+            }
+            px = out
+        }
+        return Bitmap.createBitmap(px, n, n, Bitmap.Config.ARGB_8888)
+    }
+
     private fun drawGround(canvas: Canvas, cover: Bitmap?, w: Int, h: Int, ground: LyricCardGround, colors: CardColors) {
         if (ground == LyricCardGround.BLUR && cover != null) {
-            // Cheap blur: a tiny copy stretched over the card (bilinear), then a dark scrim so the words always read.
-            val tiny = Bitmap.createScaledBitmap(cover, 24, 24, true)
+            // A small copy, blurred, stretched over the card, then a dark scrim so the words always read.
+            val tiny = blurred(cover)
             canvas.drawBitmap(tiny, null, RectF(0f, 0f, w.toFloat(), h.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG))
-            if (tiny !== cover) tiny.recycle()
+            tiny.recycle()
             canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = Color.argb(150, 0, 0, 0) })
         } else {
             // Dark enough for white words whatever the cover (a white or yellow one too). No cover: Blur looks as Colors.
