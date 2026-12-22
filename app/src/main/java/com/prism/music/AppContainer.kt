@@ -228,6 +228,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         }
         // The family door: another Prism app, if there is one, hears when the rows it shows change.
         runCatching { com.prism.music.family.DoorLists.watch(container) }
+        com.prism.music.ui.components.onArtPalette = { url, palette -> com.prism.music.family.DoorNow.palette(this, url, palette) }
         // YouTube Music (live), 1.8.1: its job only while signed in and turned on; signing out stops it (read from its
         // preferences, so nothing is built for the many who never turn it on).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {

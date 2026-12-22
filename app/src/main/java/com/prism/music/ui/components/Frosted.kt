@@ -134,6 +134,9 @@ data class ArtPalette(
     }
 }
 
+/** Told of a cover's colors when a screen has worked them out. The phone's family door listens; the Windows app has nobody to tell. */
+@Volatile var onArtPalette: ((url: String, palette: ArtPalette) -> Unit)? = null
+
 private val paletteCache = object : LinkedHashMap<String, ArtPalette>(0, 0.75f, true) {
     override fun removeEldestEntry(eldest: Map.Entry<String, ArtPalette>) = size > 48
 }
@@ -168,7 +171,7 @@ fun rememberArtPalette(url: String?): ArtPalette? {
                 val vibrant = (p.vibrantSwatch ?: p.lightVibrantSwatch ?: p.darkVibrantSwatch)?.rgb?.let { Color(it) } ?: dominant
                 ArtPalette(vibrant, dominant).also {
                     synchronized(paletteCache) { paletteCache[u] = it }
-                    com.prism.music.family.DoorNow.palette(context.applicationContext, u, it)
+                    onArtPalette?.invoke(u, it)
                 }
             }.getOrNull()
         }
