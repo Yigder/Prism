@@ -521,6 +521,32 @@ class PagesUiTest {
         assertEquals(1, player.playQueueCalls.last().second)
     }
 
+    /** A playlist's line from YouTube already has its song count, whatever the language: it isn't added again. */
+    @Test
+    fun aPlaylistsSongCountIsShownOnceInOtherLanguagesAndItsErrorHasNoEnglishOfItsOwn() {
+        var fail = true
+        val source = FakeMusicSource(
+            onPlaylist = { id ->
+                if (fail) throw RuntimeException()
+                CollectionPage(
+                    id, CollectionKind.PLAYLIST, "Zwei Lieder", "", secondSubtitle = "2 Titel • 7 Minuten",
+                    thumbnail = null, songs = listOf(Song("p1", "Eins"), Song("p2", "Zwei")),
+                )
+            },
+        )
+        rule.setContent {
+            PrismDesktopTheme {
+                PrismDesktopShell(player = FakePlayer(), searchSource = emptySearch, musicSource = source, navigator = DesktopNavigator(Route.PlaylistPage("pl_de")))
+            }
+        }
+        rule.waitForIdle()
+        rule.onNodeWithText("Something went wrong").assertIsDisplayed()
+        fail = false
+        rule.onNodeWithTag("playlist_retry").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("2 Titel • 7 Minuten").assertIsDisplayed()
+    }
+
     @Test
     fun playlistEmptyState() {
         val source = FakeMusicSource(
