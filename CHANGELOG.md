@@ -6,7 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
-- **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over.
+- **Playing on your other device:** with your phone and Prism for Windows paired, each shows what the other is playing, with its controls, and can take the music over. Off by default.
 - **Listen Together, in step:** friends on the same Wi-Fi hear the same moment of the song, on phones and in Prism for Windows. The page says who keeps up and who added which song, and each speaker or pair of headphones can have its own Bluetooth delay. When you leave, or it ends, your own queue comes back, paused.
 - **Party guests without Prism:** friends on the same Wi-Fi scan a code, see what's playing and what's next in their browser, and suggest songs. You say yes or no, or let them in without asking. Off until you turn it on, for each session.
 - **Party by link:** send friends anywhere a link with your songs and a start time. Everyone's Prism, on phones and Windows, plays the same songs at the same time, about a second or two apart, and nothing goes through a server. Your own queue comes back when you leave or it ends (#423, #727).
@@ -76,7 +76,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
 - **On TV:** lyrics follow "Show only the translation" (#842).
-- **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself, once no song is playing. Thanks to hossain-murad (#847, #849, #852).
+- **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself (if a song is playing, the icons change the next time Prism starts). Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows starts faster:** the first page shows in about 2 seconds instead of 4 and a half on our test PC. Prism gets this ready by itself about a minute after its first start, so it counts from the second start on.
 - **Windows:** long playlists, albums and big libraries open at once and take far less memory: Prism makes only the rows and covers on screen, not all of them.
