@@ -6075,6 +6075,11 @@
     <string name="imp_link_private">এই প্লেলিস্টটি খোলা যায়নি। Spotify-এ এটি পাবলিক করা আছে কিনা দেখুন।</string>
     <string name="imp_link_empty">এই প্লেলিস্টে কোনো গান পাওয়া যায়নি।</string>
     <string name="imp_link_failed">এই প্লেলিস্টটি লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="sp_item_opening">YouTube Music-এ খোঁজা হচ্ছে…</string>
+    <string name="sp_item_choose">কোনটি?</string>
+    <string name="sp_item_not_found">%2$s-এর “%1$s” YouTube Music-এ পাওয়া যায়নি।</string>
+    <string name="sp_item_dead">ওই Spotify লিংকে কোনো গান বা অ্যালবাম নেই।</string>
+    <string name="sp_item_failed">ওই Spotify লিংকটি পড়া যায়নি। আবার চেষ্টা করুন।</string>
     <string name="imp_link_tunemymusic">অন্য পরিষেবা থেকে</string>
     <string name="show_playing_from_playlist">কোথা থেকে চলছে তা দেখান</string>
     <string name="show_playing_from_playlist_info">প্লেয়ারে এবং কিউতে প্লেলিস্টের নামসহ \"যেখান থেকে চলছে\" দেখায়। প্লেলিস্ট খুলতে এটিতে ট্যাপ করুন।</string>

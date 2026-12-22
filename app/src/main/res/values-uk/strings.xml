@@ -6261,6 +6261,11 @@
     <string name="imp_link_private">Не вдалося відкрити цей плейлист. Переконайтеся, що він публічний у Spotify.</string>
     <string name="imp_link_empty">У цьому плейлисті не знайдено треків.</string>
     <string name="imp_link_failed">Не вдалося завантажити цей плейлист. Перевірте з\'єднання та спробуйте знову.</string>
+    <string name="sp_item_opening">Шукаємо в YouTube Music…</string>
+    <string name="sp_item_choose">Котрий із них?</string>
+    <string name="sp_item_not_found">«%1$s» (%2$s) не знайдено в YouTube Music.</string>
+    <string name="sp_item_dead">Це посилання Spotify не веде на пісню чи альбом.</string>
+    <string name="sp_item_failed">Не вдалося прочитати це посилання Spotify. Спробуйте ще раз.</string>
     <string name="imp_link_tunemymusic">З іншого сервісу</string>
     <string name="show_playing_from_playlist">Показувати джерело відтворення</string>
     <string name="show_playing_from_playlist_info">Показує «Відтворення з» із назвою плейлиста в плеєрі та в черзі. Натисніть, щоб відкрити плейлист.</string>

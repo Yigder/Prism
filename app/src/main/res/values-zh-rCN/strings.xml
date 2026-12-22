@@ -5982,6 +5982,11 @@
     <string name="imp_link_private">无法打开此歌单。请确认它已在 Spotify 中设为公开。</string>
     <string name="imp_link_empty">此歌单中未找到歌曲。</string>
     <string name="imp_link_failed">无法加载此歌单。请检查网络后重试。</string>
+    <string name="sp_item_opening">正在 YouTube Music 上查找…</string>
+    <string name="sp_item_choose">是哪一个？</string>
+    <string name="sp_item_not_found">在 YouTube Music 上找不到 %2$s 的《%1$s》。</string>
+    <string name="sp_item_dead">这个 Spotify 链接没有指向歌曲或专辑。</string>
+    <string name="sp_item_failed">无法读取这个 Spotify 链接。请重试。</string>
     <string name="imp_link_tunemymusic">从其他服务</string>
     <string name="show_playing_from_playlist">显示播放来源</string>
     <string name="show_playing_from_playlist_info">在播放器和队列中显示带有播放列表名称的“播放自”。轻触即可打开该播放列表。</string>

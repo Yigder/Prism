@@ -6075,6 +6075,11 @@
     <string name="imp_link_private">باز کردن این پلی‌لیست ممکن نشد. مطمئن شوید در Spotify عمومی است.</string>
     <string name="imp_link_empty">آهنگی در این پلی‌لیست پیدا نشد.</string>
     <string name="imp_link_failed">بارگیری این پلی‌لیست ممکن نشد. اتصال اینترنت را بررسی کرده و دوباره امتحان کنید.</string>
+    <string name="sp_item_opening">در حال جستجو در YouTube Music…</string>
+    <string name="sp_item_choose">کدام است؟</string>
+    <string name="sp_item_not_found">«%1$s» از %2$s در YouTube Music پیدا نشد.</string>
+    <string name="sp_item_dead">این پیوند Spotify به هیچ آهنگ یا آلبومی نمی‌رسد.</string>
+    <string name="sp_item_failed">خواندن این پیوند Spotify ممکن نشد. دوباره امتحان کنید.</string>
     <string name="imp_link_tunemymusic">از سرویس دیگر</string>
     <string name="show_playing_from_playlist">نمایش منبع پخش</string>
     <string name="show_playing_from_playlist_info">عبارت \"پخش از\" را همراه با نام فهرست پخش در پخش‌کننده و صف نمایش می‌دهد. برای باز کردن فهرست پخش روی آن بزنید.</string>

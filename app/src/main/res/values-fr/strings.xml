@@ -6168,6 +6168,11 @@
     <string name="imp_link_private">Impossible d\'ouvrir cette playlist. Vérifiez qu\'elle est publique sur Spotify.</string>
     <string name="imp_link_empty">Aucun titre trouvé dans cette playlist.</string>
     <string name="imp_link_failed">Impossible de charger cette playlist. Vérifiez votre connexion et réessayez.</string>
+    <string name="sp_item_opening">Recherche sur YouTube Music…</string>
+    <string name="sp_item_choose">Lequel est-ce ?</string>
+    <string name="sp_item_not_found">« %1$s » de %2$s est introuvable sur YouTube Music.</string>
+    <string name="sp_item_dead">Ce lien Spotify ne mène à aucun titre ni album.</string>
+    <string name="sp_item_failed">Impossible de lire ce lien Spotify. Réessayez.</string>
     <string name="imp_link_tunemymusic">Depuis un autre service</string>
     <string name="show_playing_from_playlist">Afficher la source de lecture</string>
     <string name="show_playing_from_playlist_info">Affiche \"Lecture depuis\" avec le nom de la playlist dans le lecteur et la file d\'attente. Appuyez dessus pour ouvrir la playlist.</string>

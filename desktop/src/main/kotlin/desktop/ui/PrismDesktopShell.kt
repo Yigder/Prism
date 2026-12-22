@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.prism.music.data.imports.SpotifyItem
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import desktop.data.EmptyMusicSource
@@ -172,6 +173,8 @@ fun PrismDesktopShell(
     watchNext: (suspend (videoId: String?, listId: String?, continuation: String?) -> com.prism.music.data.model.NextResult)? = null,
     /** The songs of a `watch_videos` link's ids. */
     watchVideos: (suspend (List<String>) -> List<Song>)? = null,
+    /** Reads a Spotify song or album link and finds it on YouTube Music (#800). */
+    findSpotify: (suspend (String) -> SpotifyItem.Outcome)? = null,
     // desktop/finish-m9 (B42): Blend controller; null hides Blend entry points.
     blends: desktop.blend.DesktopBlends? = null,
     // desktop/finish-m9 (B46): First steps / What's new store; null disables auto-start in tests.
@@ -347,6 +350,32 @@ fun PrismDesktopShell(
             is desktop.app.LaunchTarget.Files -> handedFiles.add(target.paths)
             // (Asked about first, over any screen: desktop.ui.connect.ConnectOverlays.)
             is desktop.app.LaunchTarget.Party -> connect?.together?.open(target.text)
+            is desktop.app.LaunchTarget.Spotify -> findSpotify?.let { find ->
+                statusMessage = com.prism.music.tr(com.prism.music.R.string.sp_item_opening)
+                scope.launch {
+                    // Not one: the near matches are in this search's results, for the listener to pick from.
+                    fun search(info: SpotifyItem.Info) {
+                        fullPlayerOpen = false
+                        searchQuery = "${info.title} ${info.artistText}"
+                        navigator.navigate(Route.Search(searchQuery))
+                    }
+                    when (val found = find(target.link)) {
+                        is SpotifyItem.Outcome.PlaySong -> {
+                            player.playQueue(listOf(found.song), 0)
+                            openFullPlayer(fullPlayerTab, theirs = false)
+                        }
+                        is SpotifyItem.Outcome.OpenAlbum -> openLaunchTarget(desktop.app.LaunchTarget.Album(found.album.id))
+                        is SpotifyItem.Outcome.Songs -> search(found.info)
+                        is SpotifyItem.Outcome.Albums -> search(found.info)
+                        is SpotifyItem.Outcome.NotFound -> statusMessage = com.prism.music.tr(com.prism.music.R.string.sp_item_not_found, found.info.title, found.info.artistText)
+                        SpotifyItem.Outcome.Offline -> statusMessage = com.prism.music.data.OfflineMode.message(com.prism.music.data.OfflineMode.active)
+                        SpotifyItem.Outcome.SearchFailed -> statusMessage = com.prism.music.tr(com.prism.music.R.string.couldn_t_reach_youtube_music_try)
+                        SpotifyItem.Outcome.Unreadable -> statusMessage = com.prism.music.tr(com.prism.music.R.string.sp_item_failed)
+                        // A playlist behind a short link: this computer brings playlists in from Settings, not from a link.
+                        SpotifyItem.Outcome.Dead, is SpotifyItem.Outcome.Playlist -> statusMessage = com.prism.music.tr(com.prism.music.R.string.sp_item_dead)
+                    }
+                }
+            }
         }
     }
 

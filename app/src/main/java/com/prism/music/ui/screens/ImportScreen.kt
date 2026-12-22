@@ -123,6 +123,12 @@ fun ImportScreen(
         news = null
         error = null
         message = null
+        // A song or album link pasted here (#800) is found and opened over the page; only playlists are read in it.
+        if (com.prism.music.data.imports.SpotifyItem.parse(trimmed) != null) {
+            loading = false
+            c.imports.pendingItem.value = trimmed
+            return
+        }
         loading = true
         fetchJob = scope.launch {
             val outcome = fetchLink?.invoke(trimmed) ?: c.imports.fetchSpotifyLink(trimmed)
@@ -131,6 +137,11 @@ fun ImportScreen(
                 is SpotifyLink.Outcome.Loaded -> {
                     loaded = outcome
                     news = c.imports.previewPlaylistLink(outcome.playlist)
+                }
+                // A short link that led to no playlist may be a song's or an album's.
+                SpotifyLink.Outcome.Error.BadLink -> {
+                    val item = com.prism.music.data.imports.SpotifyItem.findIn(trimmed)
+                    if (item != null) c.imports.pendingItem.value = item else error = linkErrorMessage(SpotifyLink.Outcome.Error.BadLink)
                 }
                 is SpotifyLink.Outcome.Error -> error = linkErrorMessage(outcome)
             }

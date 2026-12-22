@@ -5982,6 +5982,11 @@
     <string name="imp_link_private">Không thể mở danh sách phát này. Hãy đảm bảo danh sách đang ở chế độ công khai trên Spotify.</string>
     <string name="imp_link_empty">Không tìm thấy bài hát nào trong danh sách phát này.</string>
     <string name="imp_link_failed">Không thể tải danh sách phát này. Kiểm tra kết nối rồi thử lại.</string>
+    <string name="sp_item_opening">Đang tìm trên YouTube Music…</string>
+    <string name="sp_item_choose">Là cái nào?</string>
+    <string name="sp_item_not_found">Không tìm thấy “%1$s” của %2$s trên YouTube Music.</string>
+    <string name="sp_item_dead">Liên kết Spotify đó không dẫn đến bài hát hay album nào.</string>
+    <string name="sp_item_failed">Không đọc được liên kết Spotify đó. Hãy thử lại.</string>
     <string name="imp_link_tunemymusic">Từ dịch vụ khác</string>
     <string name="show_playing_from_playlist">Hiển thị nguồn đang phát</string>
     <string name="show_playing_from_playlist_info">Hiển thị \"Đang phát từ\" kèm tên danh sách phát trên trình phát và trong hàng đợi. Chạm để mở danh sách phát.</string>

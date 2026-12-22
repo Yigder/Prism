@@ -6075,6 +6075,11 @@
     <string name="imp_link_private">Kunde inte öppna den här spellistan. Kontrollera att den är offentlig på Spotify.</string>
     <string name="imp_link_empty">Inga låtar hittades i den här spellistan.</string>
     <string name="imp_link_failed">Kunde inte läsa in den här spellistan. Kontrollera anslutningen och försök igen.</string>
+    <string name="sp_item_opening">Söker på YouTube Music…</string>
+    <string name="sp_item_choose">Vilken är det?</string>
+    <string name="sp_item_not_found">”%1$s” av %2$s hittades inte på YouTube Music.</string>
+    <string name="sp_item_dead">Den Spotify-länken leder inte till någon låt eller något album.</string>
+    <string name="sp_item_failed">Det gick inte att läsa den Spotify-länken. Försök igen.</string>
     <string name="imp_link_tunemymusic">Från en annan tjänst</string>
     <string name="show_playing_from_playlist">Visa varifrån det spelas</string>
     <string name="show_playing_from_playlist_info">Visar \"Spelar från\" med spellistans namn i spelaren och i kön. Tryck för att öppna spellistan.</string>
