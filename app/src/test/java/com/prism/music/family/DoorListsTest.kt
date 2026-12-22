@@ -14,6 +14,7 @@ import com.prism.music.AppContainer
 import com.prism.music.R
 import com.prism.music.TestHooks
 import com.prism.music.closeAfterTest
+import com.prism.music.data.LibrarySearch
 import com.prism.music.data.SavedAlbum
 import com.prism.music.data.local.LocalMusic
 import com.prism.music.data.model.ArtistRef
@@ -28,7 +29,9 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -210,6 +213,24 @@ class DoorListsTest {
         assertEquals(15, found.size)
         assertEquals(mapOf("song" to 5, "playlist" to 5, "album" to 5), found.groupingBy { it.getString(FamilyDoor.KIND) }.eachCount())
         assertEquals("no doubles", found.size, found.ids().toSet().size)
+    }
+
+    /** Audit B4: a big library's index took longer than the door waits, and every ask began it again. */
+    @Test fun theLibraryIsIndexedAgainOnlyOnceItChanged() = runBlocking {
+        fun entries(vararg titles: String) = LibrarySearch.songEntries(titles.map { song("id$it", it) }, emptyList(), emptyList(), emptyList())
+        val first = DoorLists.indexOf(entries("One", "Two"), emptyMap())
+        assertSame("the same library, read again", first, DoorLists.indexOf(entries("One", "Two"), emptyMap()))
+        val more = DoorLists.indexOf(entries("One", "Two", "Three"), emptyMap())
+        assertNotSame(first, more)
+        assertEquals(3, more.entries.size)
+        assertNotSame("a spelling worked out since", more, DoorLists.indexOf(entries("One", "Two", "Three"), mapOf("One" to "Wan")))
+    }
+
+    @Test fun aSongKeptSinceTheLastSearchIsFound() {
+        keep(song("first000001", "Lantern one"), liked = true)
+        assertEquals(listOf("song:first000001"), find("lantern").ids())
+        keep(song("later000001", "Lantern two"), liked = true)
+        assertEquals(setOf("song:first000001", "song:later000001"), find("lantern").ids().toSet())
     }
 
     @Test fun findKeepsAndSendsNothing() {
