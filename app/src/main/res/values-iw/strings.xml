@@ -767,6 +767,15 @@
     <string name="exclusions">החרגות</string>
     <string name="what_prism_leaves_out_of_your">מה ש-Prism משאיר מחוץ להמלצות שלך</string>
     <string name="bring_back">החזרה</string>
+    <string name="not_now_30_days">לא עכשיו (30 יום)</string>
+    <string name="not_now_left_out">הוסר ל־30 יום</string>
+    <string name="not_now_note">לא יופיע בבחירות של Prism עד לתאריך. הטעם שלך נשאר כמו שהוא.</string>
+    <string name="recommend_again">להמליץ שוב</string>
+    <plurals name="n_days_left">
+        <item quantity="one">נשאר יום %d</item>
+        <item quantity="two">נשארו %d ימים</item>
+        <item quantity="other">נשארו %d ימים</item>
+    </plurals>
     <string name="artists_not_to_play">אומנים שלא יושמעו</string>
     <string name="never_in_radios_autoplay_smart_shuffle">אף פעם לא ברדיו, בהשמעה אוטומטית, בערבוב החכם, במיקסים שלך או בהורדות החכמות. אם תבקש אותם, הם עדיין יושמעו.</string>
     <string name="playlists_left_out_of_your_taste">פלייליסטים מחוץ לטעם שלך</string>

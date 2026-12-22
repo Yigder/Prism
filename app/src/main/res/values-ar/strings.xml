@@ -767,6 +767,18 @@
     <string name="exclusions">الاستثناءات</string>
     <string name="what_prism_leaves_out_of_your">ما يستبعده Prism من توصياتك</string>
     <string name="bring_back">إعادة</string>
+    <string name="not_now_30_days">ليس الآن (30 يومًا)</string>
+    <string name="not_now_left_out">استُبعد لمدة 30 يومًا</string>
+    <string name="not_now_note">مستبعد من اختيارات Prism حتى انتهاء المدة، دون أي تغيير في ذوقك.</string>
+    <string name="recommend_again">التوصية به من جديد</string>
+    <plurals name="n_days_left">
+        <item quantity="zero">بقي %d يوم</item>
+        <item quantity="one">بقي %d يوم</item>
+        <item quantity="two">بقي %d يوم</item>
+        <item quantity="few">بقي %d أيام</item>
+        <item quantity="many">بقي %d يومًا</item>
+        <item quantity="other">بقي %d يوم</item>
+    </plurals>
     <string name="artists_not_to_play">فنانون لا يتم تشغيلهم</string>
     <string name="never_in_radios_autoplay_smart_shuffle">لا يظهرون أبدًا في الراديو، والتشغيل التلقائي، والترتيب العشوائي الذكي، والميكسات الخاصة بك، والتنزيلات الذكية. وإن طلبتهم، يُشغَّلون.</string>
     <string name="playlists_left_out_of_your_taste">قوائم تشغيل مستبعدة من ذوقك</string>

@@ -379,7 +379,7 @@ fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
         }
     }
     val current by c.player.currentSong.collectAsState()
-    val disliked by c.library.dislikedIds.collectAsState()
+    val disliked = com.prism.music.ui.components.leftOutSongs()
     val p = page
     val songs = if (item is PlaylistItem) com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, p?.songs.orEmpty(), disliked) else p?.songs.orEmpty()
     val kind = if (item is AlbumItem) QueueKind.ALBUM else QueueKind.PLAYLIST

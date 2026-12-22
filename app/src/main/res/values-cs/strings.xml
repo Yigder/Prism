@@ -767,6 +767,16 @@
     <string name="exclusions">Výjimky</string>
     <string name="what_prism_leaves_out_of_your">Co Prism vynechává z tvých doporučení</string>
     <string name="bring_back">Vrátit</string>
+    <string name="not_now_30_days">Teď ne (30 dní)</string>
+    <string name="not_now_left_out">Vynecháno na 30 dní</string>
+    <string name="not_now_note">Do uplynutí doby to Prism do výběrů nezařadí. Váš vkus se nemění.</string>
+    <string name="recommend_again">Znovu doporučovat</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Zbývá %d den</item>
+        <item quantity="few">Zbývají %d dny</item>
+        <item quantity="many">Zbývá %d dne</item>
+        <item quantity="other">Zbývá %d dní</item>
+    </plurals>
     <string name="artists_not_to_play">Interpreti, které nehrát</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Nikdy v rádiích, automatickém přehrávání, Chytrém náhodném přehrávání, tvých mixech ani Chytrém stahování. Když si o ně řekneš, hrají dál.</string>
     <string name="playlists_left_out_of_your_taste">Playlisty vynechané z tvého vkusu</string>

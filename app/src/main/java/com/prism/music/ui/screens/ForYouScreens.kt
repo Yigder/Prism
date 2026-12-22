@@ -175,7 +175,7 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
     // Carousel (the default) is the row of covers below; the other styles show the same mixes their way.
     if (cfg.style != com.prism.music.data.prefs.SectionStyle.CAROUSEL) {
         val playMix: (Mix) -> Unit = { mix ->
-            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.dislikedIds.value)
+            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.leftOut())
             if (songs.isNotEmpty()) c.player.playQueue(songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
         }
         StyledEntries(cfg.style, shown.map { mix ->
@@ -195,7 +195,7 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
                     .combinedClickable(
                         onClick = { nav.go(Routes.mix(mix.id)) },
                         onLongClick = {
-                            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.dislikedIds.value)
+                            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.leftOut())
                             if (songs.isNotEmpty()) c.player.playQueue(songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
                         },
                     ).padding(4.dp),
@@ -639,6 +639,10 @@ fun ExclusionsScreen(bottomPadding: Dp) {
     val artists by c.exclusions.artists.collectAsState()
     val playlists by c.exclusions.playlists.collectAsState()
     val songs by c.exclusions.songs.collectAsState()
+    val notNowSongs by c.exclusions.notNowSongs.collectAsState()
+    val notNowArtists by c.exclusions.notNowArtists.collectAsState()
+    val awayArtists = notNowArtists.filter { c.exclusions.daysLeft(it) > 0 }
+    val away = awayArtists + notNowSongs.filter { c.exclusions.daysLeft(it) > 0 }
     SubPage(tr(R.string.exclusions), bottomPadding, subtitle = tr(R.string.what_prism_leaves_out_of_your)) {
         fun section(title: String, note: String, list: List<Excluded>, artists: Boolean = false, bring: (Excluded) -> Unit) {
             item("h:$title") {
@@ -652,14 +656,21 @@ fun ExclusionsScreen(bottomPadding: Dp) {
             }
             items(list, key = { "$title:${it.id}" }) { e ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(e.thumbnail, Modifier.size(44.dp), if (artists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = PrismIcons.Song)
+                    Artwork(e.thumbnail, Modifier.size(44.dp), if (artists || e in awayArtists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = PrismIcons.Song)
                     Spacer(Modifier.width(12.dp))
-                    Text(e.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Column(Modifier.weight(1f)) {
+                        Text(e.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val days = c.exclusions.daysLeft(e)
+                        if (days > 0) Text(com.prism.music.trp(R.plurals.n_days_left, days, days), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     PrismTextButton({ bring(e) }) { Text(tr(R.string.bring_back)) }
                 }
             }
         }
         section(tr(R.string.artists_not_to_play), tr(R.string.never_in_radios_autoplay_smart_shuffle), artists, artists = true) { c.exclusions.setArtist(it, false) }
+        section(tr(R.string.not_now_30_days), tr(R.string.not_now_note), away) { e ->
+            if (e in awayArtists) c.exclusions.setArtistNotNow(e, false) else c.exclusions.setSongNotNow(e, false)
+        }
         section(tr(R.string.playlists_left_out_of_your_taste), tr(R.string.they_play_as_usual_but_don), playlists) { c.exclusions.setPlaylist(it, false) }
         section(tr(R.string.songs_left_out_of_your_taste), tr(R.string.the_same_for_single_songs), songs) { c.exclusions.setSong(it, false) }
     }

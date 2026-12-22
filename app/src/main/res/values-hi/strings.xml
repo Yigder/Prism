@@ -767,6 +767,14 @@
     <string name="exclusions">बाहर रखे गए</string>
     <string name="what_prism_leaves_out_of_your">Prism आपके सुझावों से क्या बाहर रखता है</string>
     <string name="bring_back">वापस लाएं</string>
+    <string name="not_now_30_days">अभी नहीं (30 दिन)</string>
+    <string name="not_now_left_out">30 दिनों के लिए हटाया गया</string>
+    <string name="not_now_note">तय तारीख तक Prism के सुझावों से बाहर। आपकी पसंद वैसी ही रहेगी।</string>
+    <string name="recommend_again">फिर से सुझाएं</string>
+    <plurals name="n_days_left">
+        <item quantity="one">%d दिन बाकी</item>
+        <item quantity="other">%d दिन बाकी</item>
+    </plurals>
     <string name="artists_not_to_play">न चलाए जाने वाले कलाकार</string>
     <string name="never_in_radios_autoplay_smart_shuffle">रेडियो, ऑटोप्ले, स्मार्ट शफ़ल, आपके मिक्स या स्मार्ट डाउनलोड में कभी नहीं। मांगने पर फिर भी चलते हैं।</string>
     <string name="playlists_left_out_of_your_taste">आपकी पसंद से बाहर रखी प्लेलिस्ट</string>

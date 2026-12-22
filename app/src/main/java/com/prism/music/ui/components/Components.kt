@@ -928,11 +928,11 @@ fun videoDownloadAction(song: Song, video: com.prism.music.download.VideoDownloa
 
 /**
  * A song's menu, wherever it's held or its ⋯ is tapped: like and share at hand, the queue
- * actions as tiles, then where to go. [extra] adds rows (e.g. "Remove from this playlist"). [onNotForMe] replaces what
+ * actions as tiles, then where to go. [extra] adds rows (e.g. "Remove from this playlist"). [onNotNow] and [onNotForMe] replace what
  * marking it "Not for me" does (the queue also takes the song out, I242), and so has to mark it itself.
  */
 @Composable
-fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForMe: (() -> Unit)? = null, onDismiss: () -> Unit) {
+fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForMe: (() -> Unit)? = null, onNotNow: (() -> Unit)? = null, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val context = LocalContext.current
@@ -1025,6 +1025,9 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         else ActionItem(PrismIcons.ThumbDown, tr(R.string.not_for_me)) {
             if (onNotForMe != null) onNotForMe() else c.library.setDisliked(song, true)
             toast(tr(R.string.got_it_prism_will_steer_clear))
+        }),
+        slot(MenuAction.NOT_FOR_ME, if (song.isEpisode) null else notNowItem(c, song) {
+            if (onNotNow != null) onNotNow() else c.looks.offerUndo(tr(R.string.not_now_left_out), c.library.setSongNotNow(song))
         }),
         // I399: pin or unpin this song on Home's Speed dial.
         slot(null, if (song.isEpisode || rss) null else ActionItem(
@@ -1570,4 +1573,19 @@ fun KeepAtTopUntilScrolled(state: androidx.compose.foundation.lazy.LazyListState
             if (!scrolled && (state.firstVisibleItemIndex != 0 || state.firstVisibleItemScrollOffset != 0)) state.scrollToItem(0)
         }
     }
+}
+
+/** Beside "Not for me": "Not now (30 days)" ([leaveOut] does it), or, while it's on, "Recommend again". */
+internal fun notNowItem(c: com.prism.music.AppContainer, song: Song, leaveOut: () -> Unit): ActionItem =
+    if (c.exclusions.isSongNotNow(song.id)) ActionItem(PrismIcons.Undo, tr(R.string.recommend_again), active = true) {
+        c.exclusions.setSongNotNow(com.prism.music.data.foryou.Excluded(song.id, song.title), false)
+    } else ActionItem(PrismIcons.Timer, tr(R.string.not_now_30_days), onClick = leaveOut)
+
+/** [com.prism.music.data.LibraryRepository.leftOut], kept up to date on screen. */
+@Composable
+internal fun leftOutSongs(): Set<String> {
+    val c = LocalContainer.current
+    val disliked by c.library.dislikedIds.collectAsState()
+    val away by c.exclusions.notNowSongs.collectAsState()
+    return remember(disliked, away) { c.library.leftOut(disliked) }
 }

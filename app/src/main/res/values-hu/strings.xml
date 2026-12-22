@@ -767,6 +767,14 @@
     <string name="exclusions">Kizárások</string>
     <string name="what_prism_leaves_out_of_your">Amit a Prism kihagy az ajánlásaidból</string>
     <string name="bring_back">Visszahozás</string>
+    <string name="not_now_30_days">Most nem (30 nap)</string>
+    <string name="not_now_left_out">30 napra kihagyva</string>
+    <string name="not_now_note">A lejáratig nem szerepel a Prism válogatásaiban. Az ízlésprofilod nem változik.</string>
+    <string name="recommend_again">Újra ajánlható</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Még %d nap</item>
+        <item quantity="other">Még %d nap</item>
+    </plurals>
     <string name="artists_not_to_play">Mellőzött előadók</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Soha a rádiókban, az automatikus lejátszásban, az Okos keverésben, a mixeidben vagy az Okos letöltésekben. Ha kifejezetten kéred, attól még szólnak.</string>
     <string name="playlists_left_out_of_your_taste">Az ízlésedből kihagyott lejátszási listák</string>

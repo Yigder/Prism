@@ -767,6 +767,14 @@
     <string name="exclusions">Εξαιρέσεις</string>
     <string name="what_prism_leaves_out_of_your">Τι αφήνει έξω το Prism από τις προτάσεις σου</string>
     <string name="bring_back">Επαναφορά</string>
+    <string name="not_now_30_days">Όχι τώρα (30 ημέρες)</string>
+    <string name="not_now_left_out">Εκτός για 30 ημέρες</string>
+    <string name="not_now_note">Εκτός από τις επιλογές του Prism μέχρι τη λήξη. Το γούστο σας μένει όπως είναι.</string>
+    <string name="recommend_again">Να προτείνεται ξανά</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Απομένει %d ημέρα</item>
+        <item quantity="other">Απομένουν %d ημέρες</item>
+    </plurals>
     <string name="artists_not_to_play">Καλλιτέχνες που δεν θα παίζουν</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Ποτέ σε ραδιόφωνα, αυτόματη αναπαραγωγή, Έξυπνη τυχαία αναπαραγωγή, τις μίξεις σου ή τις Έξυπνες λήψεις. Αν τους ζητήσεις, παίζουν κανονικά.</string>
     <string name="playlists_left_out_of_your_taste">Playlist που μένουν έξω από τα γούστα σου</string>

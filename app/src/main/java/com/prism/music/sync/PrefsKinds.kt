@@ -137,7 +137,10 @@ object PrefsKinds {
         companion object { const val KEY = "ids" }
     }
 
-    /** What's left out of recommendations (`exclusions`): `<artists|playlists|songs>/<id>` → the [Excluded] item. */
+    /**
+     * What's left out of recommendations (`exclusions`): `<group>/<id>` → the [Excluded] item; the "not now" groups carry
+     * their date. A version that doesn't know a group holds those items back and takes the rest.
+     */
     class Exclusions(prefs: () -> SharedPreferences, after: () -> Unit = {}) : CollectionPrefs(SyncKinds.EXCLUSION, prefs, after) {
         private val list = ListSerializer(Excluded.serializer())
 
@@ -175,7 +178,7 @@ object PrefsKinds {
             return true
         }
 
-        companion object { val GROUPS = listOf("artists", "playlists", "songs") }
+        companion object { val GROUPS = listOf("artists", "playlists", "songs", "not_now_songs", "not_now_artists") }
     }
 
     /** A starred artist, as `artist_prefs`' "favorites" keeps it (the phone's FavoriteArtist, field for field). */

@@ -121,7 +121,7 @@ object OwnSections {
     /** [key]'s songs, kept ones if loaded this session (a tile asks only when Play is tapped). */
     suspend fun songs(c: AppContainer, key: String): List<Song> {
         val raw = cache.value[key] ?: load(c, key).also { if (it.isNotEmpty()) cache.value = cache.value + (key to it) }
-        return filterDisliked(key, raw, c.library.dislikedIds.value)
+        return filterDisliked(key, raw, c.library.leftOut())
     }
 
     /** What a rule section says about itself under its name. */
@@ -163,14 +163,14 @@ object OwnSections {
                     val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2)
                     when (kind) {
                         "album" -> c.ytm.album(id).songs
-                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (PrismLibrary.isPrismList(id)) emptyList() else com.prism.music.data.foryou.MadeForYou.filterDisliked(id, c.ytm.playlistAll(id, 100).songs, c.library.dislikedIds.value)
+                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (PrismLibrary.isPrismList(id)) emptyList() else com.prism.music.data.foryou.MadeForYou.filterDisliked(id, c.ytm.playlistAll(id, 100).songs, c.library.leftOut())
                         "artist" -> c.ytm.artist(id).shelves.firstOrNull { s -> s.items.any { it is SongItem } }
                             ?.items?.filterIsInstance<SongItem>()?.map { it.song }.orEmpty()
                         "mix" -> c.radio(null, id).songs
                         // One of Prism's holiday mixes (1.8.0): nothing outside its season.
                         HomeSections.HOLIDAY_PIN -> {
                             val hid = com.prism.music.data.seasonal.HolidayMixes.PREFIX + id
-                            com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, c.seasonal.mix(hid)?.songs.orEmpty(), c.library.dislikedIds.value)
+                            com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, c.seasonal.mix(hid)?.songs.orEmpty(), c.library.leftOut())
                         }
                         else -> emptyList()
                     }.take(if (kind == HomeSections.HOLIDAY_PIN) com.prism.music.data.foryou.MadeForYou.LONG_MIX else 50)
@@ -184,7 +184,7 @@ object OwnSections {
     @Composable
     fun rememberSongs(key: String, refreshes: Int): State<List<Song>> {
         val c = LocalContainer.current
-        val disliked by c.library.dislikedIds.collectAsState()
+        val disliked = com.prism.music.ui.components.leftOutSongs()
         val raw by produceState(cache.value[key] ?: emptyList(), key, refreshes) {
             if (cache.value[key] != null && loadedAt[key] == refreshes) return@produceState
             val songs = load(c, key)

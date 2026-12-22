@@ -106,10 +106,10 @@ private fun HolidayMixSheet(mix: HolidayMix, onDismiss: () -> Unit) {
         name, tr(mix.blurb), cover, album = false,
         share = ShareTarget(
             name, tr(mix.blurb), tr(R.string.mix_2), cover, null,
-            songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, c.seasonal.keptNow(mix.id)?.songs.orEmpty(), c.library.dislikedIds.value),
+            songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, c.seasonal.keptNow(mix.id)?.songs.orEmpty(), c.library.leftOut()),
         ),
     ) {
-        val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, c.seasonal.mix(mix.id)?.songs.orEmpty(), c.library.dislikedIds.value)
+        val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, c.seasonal.mix(mix.id)?.songs.orEmpty(), c.library.leftOut())
         songs to QueueSource(QueueKind.PLAYLIST, name, originId = mix.id)
     }
     PlayActionsSheet(target, holidayActions(c, context, mix), extraTitle = tr(R.string.this_playlist), onDismiss = onDismiss)

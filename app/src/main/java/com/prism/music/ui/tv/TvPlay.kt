@@ -66,7 +66,7 @@ object TvPlay {
                 is AlbumItem -> QueueKind.ALBUM to c.ytm.album(item.id).songs
                 is PlaylistItem -> QueueKind.PLAYLIST to (
                     if (com.prism.music.data.PrismLibrary.isPrismList(item.id)) c.prismLibrary.list(item.id)?.songs.orEmpty()
-                    else com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.dislikedIds.value)
+                    else com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.leftOut())
                     )
                 else -> null
             }

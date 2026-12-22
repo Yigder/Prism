@@ -162,7 +162,7 @@ class ForYouService(
             val disliked: () -> Set<String> = { emptySet() }
             val meta = MetaRepository(http, CurrentMetaDao(database))
             val genres = MetaGenres(meta)
-            val radio = YouTubeRadio(ytm, { settings().radioSongsOnly }, disliked)
+            val radio = YouTubeRadio(ytm, { settings().radioSongsOnly }, { disliked() + exclusions.songsNotNow() })
             // Smart Shuffle's picks: radios of the queue's own songs, with the phone's rules (SmartPicks).
             (player as? desktop.player.DesktopPlayer)?.smartSource = SmartPicks(radio, feedback, exclusions, disliked, SmartPicks.recentFrom(database))
             val sources = { YouTubeMixSources(ytm, radio) }

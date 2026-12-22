@@ -440,7 +440,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val current by c.player.currentSong.collectAsState()
     val downloads by c.downloadState.collectAsState()
     val rawSongs by live.songs.collectAsState()
-    val disliked by c.library.dislikedIds.collectAsState()
+    val disliked = com.prism.music.ui.components.leftOutSongs()
     // I38 (#625): disliked songs leave made-for-you playlists (YouTube's mixes and Prism's own), not the listener's own lists.
     val hideDisliked = type == CollectionType.MIX || (type == CollectionType.PLAYLIST && com.prism.music.data.foryou.MadeForYou.isMadeForYouPlaylist(live.page.id))
     val songs = remember(rawSongs, disliked, hideDisliked) {

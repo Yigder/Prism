@@ -18,6 +18,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### Fixed
 
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
+- **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
 
 ## 1.9.1
 

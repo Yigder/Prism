@@ -767,6 +767,13 @@
     <string name="exclusions">รายการที่ไม่รวม</string>
     <string name="what_prism_leaves_out_of_your">สิ่งที่ Prism ไม่นำมาคิดในคำแนะนำของคุณ</string>
     <string name="bring_back">นำกลับมา</string>
+    <string name="not_now_30_days">ยังไม่ใช่ตอนนี้ (30 วัน)</string>
+    <string name="not_now_left_out">พักไว้ 30 วัน</string>
+    <string name="not_now_note">จะไม่อยู่ในรายการที่ Prism เลือกจนกว่าจะครบกำหนด รสนิยมของคุณยังคงเดิม</string>
+    <string name="recommend_again">แนะนำอีกครั้ง</string>
+    <plurals name="n_days_left">
+        <item quantity="other">เหลือ %d วัน</item>
+    </plurals>
     <string name="artists_not_to_play">ศิลปินที่ไม่ต้องเล่น</string>
     <string name="never_in_radios_autoplay_smart_shuffle">จะไม่อยู่ในวิทยุ เล่นอัตโนมัติ สุ่มเพลงอัจฉริยะ มิกซ์ของคุณ หรือดาวน์โหลดอัจฉริยะ แต่ถ้าคุณขอ ก็ยังเล่นได้</string>
     <string name="playlists_left_out_of_your_taste">เพลย์ลิสต์ที่ไม่นำมาคิดเป็นรสนิยมของคุณ</string>

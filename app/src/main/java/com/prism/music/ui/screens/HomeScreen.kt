@@ -312,7 +312,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     LaunchedEffect(signIn) { if (signInChanged) home.reload(false) }
     val recent by c.library.recent.collectAsState()
     val liked by c.library.likedShown.collectAsState()
-    val disliked by c.library.dislikedIds.collectAsState()
+    val disliked = com.prism.music.ui.components.leftOutSongs()
 
     val shelves = (home.state as? Load.Ok)?.value ?: lastHome ?: emptyList()
     // A reload whose feed has no Quick picks keeps the last ones, rather than the section vanishing or swapping.

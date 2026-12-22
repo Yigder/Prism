@@ -289,7 +289,7 @@ internal fun openOwn(
         val id = item.id.removePrefix(TV_HOLIDAY)
         launch {
             val songs = withContext(Dispatchers.IO) { runCatching { c.seasonal.mix(id)?.songs }.getOrNull() }.orEmpty()
-                .let { com.prism.music.data.foryou.MadeForYou.filterDisliked(id, it, c.library.dislikedIds.value) }
+                .let { com.prism.music.data.foryou.MadeForYou.filterDisliked(id, it, c.library.leftOut()) }
             if (songs.isNotEmpty()) {
                 c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, item.title, originId = id))
                 nav.go(TvRoute.Player)
@@ -299,7 +299,7 @@ internal fun openOwn(
     }
     if (!item.id.startsWith(TV_PLAY)) return false
     val list = plays[item.id]?.takeIf { it.songs.isNotEmpty() } ?: return false
-    val songs = tvPlaySongs(item.id, list.songs, c.library.dislikedIds.value)
+    val songs = tvPlaySongs(item.id, list.songs, c.library.leftOut())
     if (songs.isEmpty()) return false
     c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, list.title, originId = item.id))
     nav.go(TvRoute.Player)

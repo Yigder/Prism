@@ -243,6 +243,10 @@ fun PlayerOptionsSheet(
             if (hasNext) c.player.next()
         },
     )
+    items[MenuAction.NOT_FOR_ME] = items.getValue(MenuAction.NOT_FOR_ME) + com.prism.music.ui.components.notNowItem(c, song) {
+        c.looks.offerUndo(tr(R.string.not_now_left_out), c.library.setSongNotNow(song))
+        if (hasNext) c.player.next()
+    }
     // Lyrics
     put(MenuAction.SING, ActionItem(PrismIcons.Mic, tr(R.string.sing), value = if (singOn) tr(R.string.on_2) else null, active = singOn, onClick = onSing))
     put(MenuAction.LYRICS_SOURCE, ActionItem(PrismIcons.Lyrics, tr(R.string.lyrics_source), onClick = onLyricsSource))
@@ -408,6 +412,8 @@ fun PlayerOptionsSheet(
             val groupItems = actions.flatMap { items[it].orEmpty() } + if (group == MenuGroup.LYRICS) extraTranslateOff else emptyList()
             ActionGroup(group.label, groupItems) { runAction(it, close) }
         }
+        // "Not for me" as a quick tile: its "Not now" keeps a row.
+        if (MenuAction.NOT_FOR_ME in layout.tiles) ActionGroup(null, items[MenuAction.NOT_FOR_ME]?.drop(1).orEmpty()) { runAction(it, close) }
         // Hidden with Edit this menu: folded here, a tap away.
         if (layout.more.isNotEmpty()) {
             val fold = ActionItem(if (moreOpen) PrismIcons.ChevronUp else PrismIcons.ChevronDown, tr(R.string.more), value = if (moreOpen) null else "${layout.more.size}", keepOpen = true) { moreOpen = !moreOpen }
