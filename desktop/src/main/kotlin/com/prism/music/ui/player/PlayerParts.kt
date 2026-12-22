@@ -81,44 +81,51 @@ fun CanvasPlayer(
 /** The two shapes of a shared lyric card (L4): a Story, or a square. */
 enum class LyricCardShape(val width: Int, val height: Int) { STORY(1080, 1920), SQUARE(1080, 1080) }
 
-/** What the card sits on: colors taken from the cover, or the cover itself, blurred. */
-enum class LyricCardGround { COLORS, BLUR }
-
 /**
- * The card's shape and ground, as picked on the share bar. The phone keeps them for the next song and start
- * (LyricShareCard.kt, #889); on a computer they are as before, for as long as the lyrics are up.
+ * The card's five styles (#889), as the phone draws them: the cover's colors, the cover blurred, a smaller card on the
+ * cover's color, dark words on light paper, and the cover large over the words.
  */
-internal class LyricCardChoice(@Suppress("UNUSED_PARAMETER") context: android.content.Context) {
-    var shape by androidx.compose.runtime.mutableStateOf(LyricCardShape.STORY)
+enum class LyricCardGround { COLORS, BLUR, INSET, PAPER, COVER }
+
+/** The card's shape and style as last picked, kept for the next song and the next start (the phone's keys). */
+internal class LyricCardChoice(context: android.content.Context) {
+    private val prefs = (LyricShare.store ?: context).getSharedPreferences("lyric_card", android.content.Context.MODE_PRIVATE)
+
+    var shape by androidx.compose.runtime.mutableStateOf(LyricCardShape.entries.firstOrNull { it.name == prefs.getString("shape", null) } ?: LyricCardShape.STORY)
         private set
-    var ground by androidx.compose.runtime.mutableStateOf(LyricCardGround.COLORS)
+    var ground by androidx.compose.runtime.mutableStateOf(LyricCardGround.entries.firstOrNull { it.name == prefs.getString("ground", null) } ?: LyricCardGround.COLORS)
         private set
 
     fun pick(shape: LyricCardShape) {
         this.shape = shape
+        prefs.edit().putString("shape", shape.name).apply()
     }
 
     fun pick(ground: LyricCardGround) {
         this.ground = ground
+        prefs.edit().putString("ground", ground.name).apply()
     }
 }
 
 /**
  * Picking lyric lines (hold a line, as on the phone: a long press with the mouse) and sharing them (B33). The phone's
- * pick rules, unchanged; the phone hands its card to Android's share sheet, the desktop draws the same card
- * (desktop.lyrics.ui.LyricCard) and saves it where the listener picks or copies it, or copies the lines as text. Which of
- * the three is [Action], set by the bar's button just before the shared lyrics page calls [share].
+ * pick rules, unchanged. The bar's Share shows the card first ([desktop.lyrics.ui.LyricCardDialog]), where it is saved
+ * or copied; its Copy takes the words as text. Which of the two is [Action], set just before the shared lyrics page asks
+ * for the card.
  */
 object LyricShare {
     const val MAX_LINES = 5
 
-    enum class Action { SAVE, COPY_PICTURE, COPY_TEXT }
+    enum class Action { SHOW, COPY_TEXT }
 
-    /** What the bar's last button asked for (read by [share], on the UI thread right after). */
-    @Volatile var action: Action = Action.SAVE
+    /** What the bar's last button asked for (read by [LyricCardSheet] as it opens). */
+    @Volatile var action: Action = Action.SHOW
 
     /** A cover's bytes for the card (desktop.app.Main sets it to Prism's connection; null: the card goes without). */
     @Volatile var cover: suspend (String) -> ByteArray? = { null }
+
+    /** Where the card's style and shape are kept (desktop.app.Main: Prism's own settings folder). */
+    @Volatile var store: android.content.Context? = null
 
     /** The last thing done ("Saved: …", "Picture copied"), shown under the lyrics for a moment (desktop.ui.lyrics). */
     val done = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
@@ -139,108 +146,65 @@ object LyricShare {
     fun texts(lines: List<LyricLine>, picked: List<Int>): List<String> =
         picked.sorted().mapNotNull { lines.getOrNull(it)?.text?.trim()?.takeIf { t -> t.isNotEmpty() } }
 
-    /**
-     * Does [action] with [texts]: the card saved (Windows' save dialog) or copied, or the lines copied as text. True when
-     * done (the picks are let go); a save dialog closed without saving keeps the picks (the coroutine just ends).
-     */
-    @Suppress("UNUSED_PARAMETER", "LongParameterList")
-    suspend fun share(
-        context: android.content.Context, texts: List<String>, title: String, artist: String, art: String?,
-        shape: LyricCardShape, ground: LyricCardGround, chooser: String,
-    ): Boolean {
-        val asked = action
-        if (asked == Action.COPY_TEXT) return runCatching {
-            java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(texts.joinToString("\n")), null)
-            done.value = tr(R.string.d_lyric_lines_copied)
-        }.isSuccess
-        val bytes = art?.let {
-            runCatching { cover(it) }.onFailure { e -> if (e is kotlinx.coroutines.CancellationException) throw e }.getOrNull()
+    /** The cover at [url] as a picture, or null when there is none to be had. */
+    suspend fun loadCover(url: String?, fetch: suspend (String) -> ByteArray? = cover): androidx.compose.ui.graphics.ImageBitmap? {
+        val bytes = url?.let {
+            runCatching { fetch(it) }.onFailure { e -> if (e is kotlinx.coroutines.CancellationException) throw e }.getOrNull()
         }
-        val png = runCatching { desktop.lyrics.ui.ShareCards.lyricPng(texts, title, artist, desktop.lyrics.ui.ShareCards.decode(bytes), shape, ground) }.getOrNull()
-            ?: run { done.value = tr(R.string.d_share_failed); return false }
-        return runCatching {
-            if (asked == Action.SAVE) {
-                val file = desktop.replay.ui.SharePicture.saveAs(png, listOf(title, artist).filter { it.isNotBlank() }.joinToString(" - "))
-                    ?: throw kotlinx.coroutines.CancellationException("not saved")
-                done.value = tr(R.string.d_share_saved, file.name)
-            } else {
-                desktop.replay.ui.SharePicture.copy(png)
-                done.value = tr(R.string.d_share_copied)
-            }
-        }.onFailure {
-            if (it is kotlinx.coroutines.CancellationException) throw it
-            done.value = tr(R.string.d_share_failed)
-        }.isSuccess
+        return desktop.lyrics.ui.ShareCards.decode(bytes)
     }
+
+    /** The lines copied as text; true when done. */
+    fun copyWords(texts: List<String>): Boolean = runCatching {
+        java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(texts.joinToString("\n")), null)
+        done.value = tr(R.string.d_lyric_lines_copied)
+    }.isSuccess
 }
 
 /** What one lyric card says (the phone's LyricCardSheet.kt). */
 internal data class LyricCardContent(val lines: List<String>, val title: String, val artist: String, val coverUrl: String?)
 
 /**
- * The phone shows the card in a sheet before sharing it; here the bar's own buttons say what to do with it, so this
- * shows nothing and does it at once.
+ * The bar's Share: the card, shown before it is saved or copied (the phone's sheet, as a window). The bar's Copy takes
+ * the words at once.
  */
 @Composable
 internal fun LyricCardSheet(content: LyricCardContent, card: LyricCardChoice, onDismiss: () -> Unit, onShared: () -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val asked = androidx.compose.runtime.remember(content) { LyricShare.action }
+    if (asked == LyricShare.Action.SHOW) {
+        desktop.lyrics.ui.LyricCardDialog(content, card, onDismiss, onShared)
+        return
+    }
     androidx.compose.runtime.LaunchedEffect(content) {
-        // A save dialog closed without saving ends the coroutine: still let go of the card, keep the picks.
-        try {
-            if (LyricShare.share(context, content.lines, content.title, content.artist, content.coverUrl, card.shape, card.ground, tr(R.string.lyric_share_chooser))) {
-                onShared()
-            }
-        } finally {
-            onDismiss()
-        }
+        if (LyricShare.copyWords(content.lines)) onShared()
+        onDismiss()
     }
 }
 
-/** The bar as the shared lyrics page asks for it. */
+/** The bar as the shared lyrics page asks for it; the style and shape are picked on the card itself. */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun LyricShareBar(count: Int, card: LyricCardChoice, onShare: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) =
-    LyricShareBar(count, card.shape, card::pick, card.ground, card::pick, onShare, onCancel, modifier)
+    LyricShareBar(count, onShare, onCancel, modifier)
 
-/**
- * The bar at the bottom of the lyrics while lines are picked: how many, the card's shape (Story, Square) and ground
- * (cover colors, blurred cover), then Save as a picture…, Copy the picture, Copy (the words) and Cancel.
- */
+/** The bar at the bottom of the lyrics while lines are picked: how many, then Share (the card), Copy (the words) and Cancel. */
 @Composable
-internal fun LyricShareBar(
-    count: Int,
-    shape: LyricCardShape,
-    onShape: (LyricCardShape) -> Unit,
-    ground: LyricCardGround,
-    onGround: (LyricCardGround) -> Unit,
-    onShare: () -> Unit,
-    onCancel: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+internal fun LyricShareBar(count: Int, onShare: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) {
     val white = Color.White
     @Composable
-    fun Pill(label: String, tag: String, on: Boolean = false, strong: Boolean = false, onClick: () -> Unit) = Text(
+    fun Pill(label: String, tag: String, strong: Boolean = false, onClick: () -> Unit) = Text(
         label, color = if (strong) Color.Black else white, style = MaterialTheme.typography.labelLarge,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (strong) white else white.copy(alpha = if (on) 0.30f else 0.12f))
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (strong) white else white.copy(alpha = 0.12f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp).testTag(tag),
     )
     fun go(a: LyricShare.Action) { LyricShare.action = a; onShare() }
-    androidx.compose.foundation.layout.Column(
+    Row(
         modifier.fillMaxWidth().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(Color.Black.copy(alpha = 0.82f)).padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(tr(R.string.lyric_share_count, count, LyricShare.MAX_LINES), color = white, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-            Pill(tr(R.string.lyric_share_story), "lyric_pick_story", shape == LyricCardShape.STORY) { onShape(LyricCardShape.STORY) }
-            Pill(tr(R.string.lyric_share_square), "lyric_pick_square", shape == LyricCardShape.SQUARE) { onShape(LyricCardShape.SQUARE) }
-            Pill(tr(R.string.lyric_share_colors), "lyric_pick_colors", ground == LyricCardGround.COLORS) { onGround(LyricCardGround.COLORS) }
-            Pill(tr(R.string.lyric_share_blur), "lyric_pick_blur", ground == LyricCardGround.BLUR) { onGround(LyricCardGround.BLUR) }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Pill(tr(R.string.d_share_save), "lyric_pick_save", strong = true) { go(LyricShare.Action.SAVE) }
-            Pill(tr(R.string.d_share_copy), "lyric_pick_copy_picture") { go(LyricShare.Action.COPY_PICTURE) }
-            Pill(tr(R.string.copy), "lyric_pick_copy") { go(LyricShare.Action.COPY_TEXT) }
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-            Pill(tr(R.string.cancel), "lyric_pick_cancel", onClick = onCancel)
-        }
+        Text(tr(R.string.lyric_share_count, count, LyricShare.MAX_LINES), color = white, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+        Pill(tr(R.string.lyric_share_button), "lyric_pick_share", strong = true) { go(LyricShare.Action.SHOW) }
+        Pill(tr(R.string.copy), "lyric_pick_copy") { go(LyricShare.Action.COPY_TEXT) }
+        Pill(tr(R.string.cancel), "lyric_pick_cancel", onClick = onCancel)
     }
 }
