@@ -54,6 +54,7 @@ fun VinylRecord(
     /** 0 as the player, 1 shrunk into the header (the arm goes as it shrinks). */
     collapsed: () -> Float = { 0f },
     onArtLoaded: () -> Unit = {},
+    onArtFailed: () -> Unit = {},
     /** #591: the arm bent as a real turntable's (its head turned in toward the spindle) instead of Prism's first one. */
     turntable: Boolean = false,
 ) {
@@ -117,7 +118,7 @@ fun VinylRecord(
             // The label: the cover, round.
             AsyncImage(
                 art, null, contentScale = ContentScale.Crop,
-                onState = { if (it is coil3.compose.AsyncImagePainter.State.Success) onArtLoaded() },
+                onState = { if (it is coil3.compose.AsyncImagePainter.State.Success) onArtLoaded() else if (it is coil3.compose.AsyncImagePainter.State.Error) onArtFailed() },
                 modifier = Modifier.fillMaxSize(LABEL).clip(CircleShape).background(Color(0xFF2A2A2E)),
             )
             Box(Modifier.size(9.dp).clip(CircleShape).background(Color(0xFF0B0B0C)))

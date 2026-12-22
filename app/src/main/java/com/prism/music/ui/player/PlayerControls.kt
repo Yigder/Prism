@@ -32,6 +32,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -206,6 +209,13 @@ fun ThinSlider(
         modifier
             .fillMaxWidth()
             .height(activeHeight + 22.dp)
+            .then(
+                // A screen reader reads the bar and moves it, as a finger that lands and lifts does.
+                if (onValueChangeFinished == null) Modifier else Modifier.semantics {
+                    progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(0f, 1f), 0f..1f)
+                    setProgress { v -> onChange(v.coerceIn(0f, 1f)); onFinished?.invoke(); true }
+                },
+            )
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -442,6 +452,11 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         return
     }
     var scrub by remember { mutableStateOf<Float?>(null) }
+    val held = scrub != null
+    androidx.compose.runtime.DisposableEffect(held) {
+        if (held) pc.scrubbing = true
+        onDispose { if (held) pc.scrubbing = false }
+    }
     // A song put back after a restart isn't opened yet, so the player has no length for it: the bar was full at 0:00.
     val length = songLength(durationMs, current.takeIf { away == null })
     val duration = length.coerceAtLeast(1)
@@ -510,7 +525,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         // Spectrum: a thin line, the played part in the split light (or the color picked for it).
         ThinSlider(
             value = shown,
-            modifier = Modifier.testTag("progressBar").then(
+            modifier = Modifier.testTag("progressBar").semantics { stateDescription = formatTime(if (length > 0) (shown * duration).toLong() else positionMs) }.then(
                 if (blendShape != null) Modifier.semantics { this[CrossfadeShapeKey] = blendShape.semanticsValue() } else Modifier,
             ),
             onValueChange = { scrub = it },
@@ -981,15 +996,19 @@ fun rememberPlayerVolume(): PlayerVolume {
     val context = LocalContext.current
     val cast = LocalContainer.current.cast
     val prefs = LocalContainer.current.settings
-    val v = remember { PlayerVolume(context, cast, prefs) }
+    return remember { PlayerVolume(context, cast, prefs) }
+}
+
+/** Keeps [v] at the volume as it is while this is composed and on screen: only where a volume bar shows. */
+@Composable
+fun FollowVolume(v: PlayerVolume) {
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(lifecycle) {
+    LaunchedEffect(lifecycle, v) {
         // Asked of Android off the main thread: a binder call twice a second showed in a slow phone's stalls (#103).
         lifecycle.tickWhileShown(500) {
             if (!v.dragging) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { v.read() }.let { if (!v.dragging) v.level = it }
         }
     }
-    return v
 }
 
 val VOLUME_ROW_HEIGHT = 32.dp
@@ -1004,6 +1023,7 @@ fun barHeights(style: ScrubberStyle, thick: Float): Pair<Dp, Dp> = when (style) 
 
 @Composable
 fun VolumeRow(volume: PlayerVolume) {
+    FollowVolume(volume)
     // Like the progress bar, its color can come from the cover: the song's art, read only when it's asked for.
     val cover = if (LocalAppSettings.current.volumeMatchesProgress) {
         val current by LocalContainer.current.player.currentSong.collectAsState()
@@ -1175,7 +1195,8 @@ private fun PlayerButtonGlyph(
         }
         PlayerButton.DOWNLOAD -> {
             val downloads by c.downloadState.collectAsState()
-            val d = downloads[s.id]
+            // A failed one is offered again, not shown as still coming.
+            val d = downloads[s.id]?.takeIf { it.state != androidx.media3.exoplayer.offline.Download.STATE_FAILED }
             val done = d?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
             BottomGlyph(
                 if (done) PrismIcons.DownloadDone else PrismIcons.Download,
@@ -1551,7 +1572,7 @@ fun OutputPickerSheet(phoneName: String, onDismiss: () -> Unit) {
     val castingTo = (castState as? com.prism.music.connect.CastState.Casting)?.renderer?.id
         ?: (castState as? com.prism.music.connect.CastState.Connecting)?.renderer?.id
     val castingName = (castState as? com.prism.music.connect.CastState.Casting)?.renderer?.name
-    com.prism.music.ui.components.ActionSheet(song?.thumbnail, onDismiss) { _ ->
+    com.prism.music.ui.components.ActionSheet(song?.let { c.covers.art(it) }, onDismiss) { _ ->
         Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 4.dp)) {
             Text(tr(R.string.play_on), style = MaterialTheme.typography.titleLarge)
             Text(

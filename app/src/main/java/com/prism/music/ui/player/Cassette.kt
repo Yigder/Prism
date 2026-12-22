@@ -53,6 +53,7 @@ fun CassetteTape(
     /** 0 as the player, 1 shrunk into the header. */
     collapsed: () -> Float = { 0f },
     onArtLoaded: () -> Unit = {},
+    onArtFailed: () -> Unit = {},
 ) {
     val still = com.prism.music.ui.theme.LocalUi.current.reduceMotion
     val angle = remember { mutableFloatStateOf(0f) }
@@ -93,7 +94,7 @@ fun CassetteTape(
             ) {
                 AsyncImage(
                     art, null, contentScale = ContentScale.Crop,
-                    onState = { if (it is coil3.compose.AsyncImagePainter.State.Success) onArtLoaded() },
+                    onState = { if (it is coil3.compose.AsyncImagePainter.State.Success) onArtLoaded() else if (it is coil3.compose.AsyncImagePainter.State.Error) onArtFailed() },
                     modifier = Modifier.fillMaxSize(),
                 )
                 // A band under the window, as a printed label has.

@@ -69,6 +69,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -512,8 +513,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // the deck stays up while the score runs (else it went after 5 s and the scoring with it).
     // Read only with "Score my singing" on, so the score's machinery isn't made for everyone else.
     val karaokeScoring = settings.lyrics.singScore && c.karaoke.state.collectAsState().value is com.prism.music.playback.karaoke.Karaoke.State.Scoring
-    LaunchedEffect(lyricsOpen, lyricsControlsOpen, volume.dragging, singControls, controlsStay, karaokeScoring) {
-        if (lyricsDeckHides(lyricsOpen, lyricsControlsOpen, volume.dragging, singControls, controlsStay, karaokeScoring)) { delay(5000); lyricsControlsOpen = false }
+    // Either bar held: no controls go from under a finger.
+    val barHeld = volume.dragging || pc.scrubbing
+    LaunchedEffect(lyricsOpen, lyricsControlsOpen, barHeld, singControls, controlsStay, karaokeScoring) {
+        if (lyricsDeckHides(lyricsOpen, lyricsControlsOpen, barHeld, singControls, controlsStay, karaokeScoring)) { delay(5000); lyricsControlsOpen = false }
     }
     // Cover layout: a tap on the cover brings the controls up; they go again after a few seconds of music.
     var coverDeck by remember { mutableStateOf(false) }
@@ -522,8 +525,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val videoHidesDeck = settings.view.videoControlsHide && videoMode
     val deckOnTap = layout == com.prism.music.data.prefs.PlayerLayout.COVER || videoHidesDeck
     LaunchedEffect(videoHidesDeck) { if (videoHidesDeck) coverDeck = true }
-    LaunchedEffect(coverDeck, isPlaying, volume.dragging, deckOnTap) {
-        if (coverDeck && isPlaying && !volume.dragging && deckOnTap) { delay(5000); coverDeck = false }
+    LaunchedEffect(coverDeck, isPlaying, barHeld, deckOnTap) {
+        if (coverDeck && isPlaying && !barHeld && deckOnTap) { delay(5000); coverDeck = false }
     }
     // #293: "Video buttons wait for a tap": shown by a tap on the video, gone again after a moment.
     var videoChips by remember { mutableStateOf(false) }
@@ -579,9 +582,11 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             }
         }
     }
+    // A song without a video ends full screen: the next video doesn't open in it by itself, and Back is Back.
+    LaunchedEffect(videoMode) { if (!videoMode) fullscreenVideo = false }
     BackHandler {
         when {
-            fullscreenVideo || (videoMode && sidewaysFull) -> leaveFullscreenVideo()
+            videoMode && (fullscreenVideo || sidewaysFull) -> leaveFullscreenVideo()
             // A wide player always shows its lyrics pane: "open" (left from portrait) isn't something Back undoes there.
             // #280: with "Reopen on the last page", Back leaves the player on that page: stepping back to the cover first
             // would make the cover the last page every time.
@@ -596,12 +601,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val inPip = LocalPip.current
     val activity = view.context as? com.prism.music.MainActivity
     DisposableEffect(videoMode, isPlaying, activity) {
-        val size = pc.player?.videoSize
-        activity?.setPipEligible(
-            videoMode && isPlaying,
-            ((size?.width ?: 0) * (size?.pixelWidthHeightRatio ?: 1f)).toInt(), size?.height ?: 0,
-        )
-        onDispose { activity?.setPipEligible(false) }
+        val stop = watchVideoSize(pc.player) { width, height -> activity?.setPipEligible(videoMode && isPlaying, width, height) }
+        onDispose { stop(); activity?.setPipEligible(false) }
     }
     if (videoMode && (fullscreenVideo || sidewaysFull || inPip)) {
         FullscreenVideo(
@@ -614,11 +615,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // ---------------------------------------------------------------- Motion
     val collapse = animateFloatAsState(if (lyricsOpen || queueOpen || statsOpen) 1f else 0f, tween(UpNextPillMotion.SIZE_MS, easing = FastOutSlowInEasing), label = "collapse")
     val p: () -> Float = { collapse.value }
-    val collapsePastHalf = collapse.value >= 0.5f
+    // Yes or no, not the value: read as it is, the whole player would be composed again on every frame of the move.
+    val collapsePastHalf by remember { derivedStateOf { collapse.value >= 0.5f } }
     // Settings → Player → What's on the player (1.8.0): a hidden part leaves the player; the cover, title and buttons come
     // back in the header over the lyrics and the queue, where they say which song it is.
     val inHeader = { part: PlayerPart -> settings.shows(part) || collapsePastHalf }
-    val panelsSettled = collapse.value >= 1f
+    val panelsSettled by remember { derivedStateOf { collapse.value >= 1f } }
+    val handleUp by remember { derivedStateOf { collapse.value < 0.999f } }
+    val coverAtRest by remember { derivedStateOf { collapse.value < 0.01f } }
     val panelFade by animateFloatAsState(if (panelsSettled) 1f else 0f, tween(200, easing = FastOutSlowInEasing), label = "panelFade")
     // The listener's own Reduce motion, not Performance mode's (Reddit, 1.7.9.3: Performance mode turns Reduce motion on,
     // which took the shrink away too; it's one scale of one layer, nothing to save).
@@ -635,7 +639,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     LaunchedEffect(seekFlash?.at) { if (seekFlash != null) { delay(SEEK_LABEL_MS); seekFlash = null } }
 
     // ---------------------------------------------------------------- Canvas
-    val metered = remember { context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true }
+    val metered = rememberMetered(song.id)
     val savedCanvases by c.canvas.saved.collectAsState()
     val canvasSaved = savedCanvases.has(song.id, com.prism.music.data.canvas.CanvasRepository.albumKey(song))
     val canvasPrefs = settings.behavior.canvas
@@ -717,7 +721,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // without its picture until the next song).
     var artTry by remember(artUrl) { mutableStateOf(0) }
     var artFailed by remember(artUrl) { mutableStateOf(false) }
-    val artRequest = remember(artUrl, settings.fullBleedArtwork, artTry) { playerCoverRequest(context, artUrl, settings.fullBleedArtwork) }
+    val artRequest = remember(artUrl, settings.fullBleedArtwork, artTry) { playerCoverRequest(context, artUrl, settings.fullBleedArtwork, artTry) }
     var artLoaded by remember(artUrl) { mutableStateOf(false) }
     LaunchedEffect(artUrl, artFailed, artTry) {
         if (artFailed && artUrl != null && artTry < COVER_RETRIES) { delay(COVER_RETRY_MS); artFailed = false; artTry++ }
@@ -736,7 +740,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val screenReader by rememberTouchExploration()
     val canvasFades = canvasControlsMayFade(
         fullScreen = canvasBehind, hasCanvas = canvas != null, keepControls = canvasPrefs.keepControls, playing = isPlaying,
-        covered = covered, panelOpen = lyricsOpen || queueOpen || statsOpen, dragging = volume.dragging,
+        covered = covered, panelOpen = lyricsOpen || queueOpen || statsOpen, dragging = volume.dragging || pc.scrubbing,
         screenReader = screenReader, reduceMotion = settings.reduceMotion, coachRunning = com.prism.music.ui.tour.TourAnchors.running,
     )
     // Canvas was on before 1.8.6 and music videos were never decided: asked once, here (either answer is kept).
@@ -754,8 +758,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     if (!canvasBehind || canvas == null) canvasBehindShown = 0f
     // #562 / #667: the song's full-screen canvas is up behind the player: the next opening fades in, no cover flies.
     // Cleared when the song changes or when the full-screen canvas goes away for the same song.
-    val canvasUp = canvasUp(canvas != null, canvasCover, canvasBehindShown)
-    LaunchedEffect(song.id, canvasUp) { CoverFlight.canvasSong = if (canvasUp) song.id else null }
+    val loopUp by remember(canvas) { derivedStateOf { canvasUp(canvas != null, canvasCover, canvasBehindShown) } }
+    LaunchedEffect(song.id, loopUp) { CoverFlight.canvasSong = if (loopUp) song.id else null }
     var canvasQuiet by remember { mutableStateOf(false) }
     val canvasTouches = remember { kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     LaunchedEffect(canvasFades) {
@@ -788,8 +792,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // one (it used to drop to the square cover for every new song, then grow back, a jump on each skip).
     var heroPicture by remember { mutableStateOf<coil3.request.ImageRequest?>(null) }
     LaunchedEffect(heroMode) { if (!heroMode) heroPicture = null }
-    val heroT = animateFloatAsState(if (heroTarget(heroMode, artLoaded || heroPicture != null, canvasCover > 0f)) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "hero")
+    val loopDrawn by remember(canvas) { derivedStateOf { canvasCover > 0f } }
+    val heroT = animateFloatAsState(if (heroTarget(heroMode, artLoaded || heroPicture != null, loopDrawn)) 1f else 0f, tween(420, easing = FastOutSlowInEasing), label = "hero")
     val heroVisible: () -> Float = { heroT.value * (1f - p()) }
+    val heroGone by remember { derivedStateOf { heroT.value * (1f - collapse.value) < 0.001f } }
     // #232, #338, I125 (#682): only one of the two is worked out, for the background that's up.
     // I272 (#797): "Follow the phone" is Black or White by the phone's mode; everything below reads the resolved pick.
     val playerBg = settings.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())
@@ -902,7 +908,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (showShareLrclib) {
             val lrc = c.userLyrics.get(song.id)
             if (lrc != null) {
-                val durSec = (pc.duration.takeIf { it > 0L }?.div(1000L))?.toInt()
+                val durSec = (pc.shownDuration.takeIf { it > 0L }?.div(1000L))?.toInt()
                 ShareToLrclibDialog(song, lrc, durationSecOverride = durSec) { showShareLrclib = false }
             } else {
                 showShareLrclib = false
@@ -1032,7 +1038,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         }
 
         // ------------------------------------------------ Full-bleed banner (+ canvas)
-        if (heroMode && heroHeight > 0.dp && !(collapsePastHalf && heroVisible() < 0.001f)) {
+        if (heroMode && heroHeight > 0.dp && !(collapsePastHalf && heroGone)) {
             FullBleedCover(
                 artUrl, artRequest, last = heroPicture, fit = settings.view.bleedFit == com.prism.music.data.prefs.BleedFit.FIT, fade = heroFade, height = heroHeight,
                 alpha = { heroVisible() * (1f - canvasCover) * coverOverCanvas(canvasBehind, canvasBehindShown, p()) },
@@ -1091,6 +1097,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                 com.prism.music.data.prefs.PlayerGesture.NONE -> {}
             }
         }
+        // The gesture handlers start once and live on: they reach the song and layout on show now through this.
+        val runNow by rememberUpdatedState { g: com.prism.music.data.prefs.PlayerGesture -> runGesture(g) }
         // Drag on the sleeve: down closes the player, up does what's set (the queue comes in, by default).
         fun sleeveDrag(lyrics: Boolean, queue: Boolean, stats: Boolean) = Modifier.pointerInput(lyrics, queue, stats) {
             if (lyrics || stats) return@pointerInput
@@ -1109,7 +1117,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     if (dismiss.value > 220f) slideClosed()
                     else scope.launch {
                         val up = c.settings.current.gestures.coverSwipeUp
-                        if (total < -90f && up != com.prism.music.data.prefs.PlayerGesture.NONE) { dismiss.snapTo(0f); haptics.gestureEnd(); runGesture(up) }
+                        if (total < -90f && up != com.prism.music.data.prefs.PlayerGesture.NONE) { dismiss.snapTo(0f); haptics.gestureEnd(); runNow(up) }
                         else dismiss.animateTo(0f, spring())
                     }
                 },
@@ -1140,15 +1148,15 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             longPress = longPress,
             seekStep = seekStep,
             onToggleDeck = { coverDeck = !coverDeck },
-            onTapGesture = { g -> haptics.click(); runGesture(g) },
+            onTapGesture = { g -> haptics.click(); runNow(g) },
             onSeekSide = { ahead ->
                 haptics.gestureEnd()
                 pc.seekBy(if (ahead) seekStep * 1000L else -seekStep * 1000L)
                 // Taps in a row add up on the label, as YouTube's does.
                 seekFlash = SeekFlash(ahead, if (seekFlash?.ahead == ahead) seekFlash!!.steps + 1 else 1, System.nanoTime(), seekStep)
             },
-            onDoubleTapGesture = { g -> haptics.gestureEnd(); runGesture(g) },
-            onLongPressGesture = { g -> haptics.click(); runGesture(g) },
+            onDoubleTapGesture = { g -> haptics.gestureEnd(); runNow(g) },
+            onLongPressGesture = { g -> haptics.click(); runNow(g) },
         )
         val doubleTapSeek = tapsAndHolds(lyricsOpen || queueOpen || statsOpen, tapForDeck, onCover = true)
         val deckTapsAndHolds = tapsAndHolds(lyricsOpen || queueOpen || statsOpen, tapForDeck)
@@ -1158,7 +1166,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             onFollow = { x -> scope.launch { swipe.snapTo(x * 0.35f) } },
             onThreshold = { haptics.threshold() },
             onRelease = { ended -> scope.launch { if (ended) swipe.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) else swipe.animateTo(0f) } },
-        ) { g -> haptics.gestureEnd(); runGesture(g) }
+        ) { g -> haptics.gestureEnd(); runNow(g) }
         val skipGesture = sideSwipe(lyricsOpen || queueOpen || statsOpen)
         // #551: over the lyrics, the song's title row (with the small cover) takes the cover's sideways swipe, so
         // next and previous are a swipe away there too. The lyrics' own list is below it and keeps its scrolling.
@@ -1187,6 +1195,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             onSing = { showSing = true },
             onSingNeedsDownload = { showSing = true },
             onButton = onButton,
+            onArtFailed = { artFailed = true },
         ) else
         Column(Modifier.fillMaxSize().windowInsetsPadding(statusBarRoom()).navigationBarsPadding().then(skipGesture), horizontalAlignment = Alignment.CenterHorizontally) {
             // ------------------------------------------------ Handle + caption
@@ -1200,7 +1209,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                         .clip(RoundedCornerShape(2.dp))
                         .background(Color.White.copy(alpha = 0.6f)),
                 )
-                if (collapse.value < 0.999f) {
+                if (handleUp) {
                     if (playlistOrigin != null) PlaybackOriginCaption(
                         tr(R.string.tv_playing_from, playlistOrigin.title),
                         Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = 1f - p() }.testTag("playerPlayingFromPlaylist"),
@@ -1342,7 +1351,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                         }
                         // The cover flying in from the mini player lands here (#199): where it is, and unseen until then.
                         // #562: nor over a canvas that is up (it is what shows there), unless the cover is already on its way.
-                        val flightTarget = !vinyl && !cassette && !heroMode && !videoMode && !(canvasUp && !CoverFlight.flying)
+                        val flightTarget = !vinyl && !cassette && !heroMode && !videoMode && !(loopUp && !CoverFlight.flying)
                         // #223: nothing to fly back from when it isn't this cover that's showing.
                         LaunchedEffect(flightTarget) { if (!flightTarget) CoverFlight.player = null }
                         Box(
@@ -1367,18 +1376,18 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             // Vinyl: the cover as a record's label, turning while it plays (the animated cover isn't used).
                             if (roomHidden) Unit else if (vinyl) VinylRecord(
                                 artRequest, isPlaying, settings.vinylTonearm, Modifier.fillMaxSize(), hold = covered || coverAway,
-                                collapsed = p, onArtLoaded = { artLoaded = true },
+                                collapsed = p, onArtLoaded = { artLoaded = true }, onArtFailed = { artFailed = true },
                                 turntable = settings.player.tonearm == com.prism.music.data.prefs.TonearmStyle.TURNTABLE,
                             ) else if (cassette) CassetteTape(
                                 artRequest, isPlaying, Modifier.fillMaxSize(), hold = covered || coverAway,
-                                collapsed = p, onArtLoaded = { artLoaded = true },
+                                collapsed = p, onArtLoaded = { artLoaded = true }, onArtFailed = { artFailed = true },
                             ) else {
                             // A file on the phone with no artwork gets a cover of its own rather than a bare note.
                             if (!artLoaded) {
                                 if (song.isLocal) com.prism.music.ui.components.LocalCoverFill(song)
                                 else Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
                             }
-                            PlayerCoverImage(artUrl, artRequest, onLoaded = { artLoaded = true }, modifier = Modifier.fillMaxSize())
+                            PlayerCoverImage(artUrl, artRequest, onLoaded = { artLoaded = true }, modifier = Modifier.fillMaxSize(), onFailed = { artFailed = true })
                             if (!videoMode && !coverAway) BlendingCover(song.id, Modifier.fillMaxSize())
                             }
                             if (!heroMode && !videoMode && !canvasBehind && !vinyl && !cassette && !coverAway) canvas?.takeIf { !collapsePastHalf }?.let { clip ->
@@ -1437,7 +1446,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                         val headerButtonCount = (if (showSmartPick) 1 else 0) + (if (showHeaderLike) 1 else 0) + (if (showHeaderMenu) 1 else 0)
                         val balanceWidth = titleHeaderButtonsWidth(headerButtonCount)
                         if (centred && balanceWidth > 0.dp) Spacer(Modifier.width(balanceWidth))
-                        val scrolls = playerTitleScrolls(collapse.value < 0.01f, covered, settings.player.titleScroll, isPlaying)
+                        val scrolls = playerTitleScrolls(coverAtRest, covered, settings.player.titleScroll, isPlaying)
                         // "Cover and title blend too" (1.8.8): the song before's title and artist fade out over the new ones.
                         val titleFrom = blendingFrom(song.id)
                         TitleBlend(
@@ -1882,7 +1891,7 @@ private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = 
             if (forceLandscape) activity?.requestedOrientation = previousOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
-    LaunchedEffect(controls, isPlaying) { if (controls && isPlaying) { delay(3500); controls = false } }
+    LaunchedEffect(controls, isPlaying, pc.scrubbing) { if (controls && isPlaying && !pc.scrubbing) { delay(3500); controls = false } }
     // #422: a swipe down leaves full screen, as its exit button does (not in picture-in-picture, which has no gestures).
     val leaveAfter = with(androidx.compose.ui.platform.LocalDensity.current) { SidewaysVideo.SWIPE_DOWN_DP.dp.toPx() }
     val exit by androidx.compose.runtime.rememberUpdatedState(onExit)
@@ -1956,8 +1965,9 @@ internal fun SeekLabel(f: SeekFlash, modifier: Modifier) {
 private fun BlendingCover(songId: String, modifier: Modifier) {
     // 1.8.8: on skip-blends too ([blendingFrom]); its alpha read in the layer, not on every step of the blend.
     val (from, over) = blendingFrom(songId) ?: return
+    val art = LocalContainer.current.covers.art(from)
     BlendOver(over, modifier) {
-        coil3.compose.AsyncImage(hiRes(from.thumbnail, 1200), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
+        coil3.compose.AsyncImage(hiRes(art, 1200), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
     }
 }
 
@@ -2200,6 +2210,24 @@ internal fun rememberSongCanvas(
     return if (produced.first == songId) produced.second else cached.takeIf { onScreen }
 }
 
+/** Gives [onSize] the video's shape now and each time it's known anew (a new video's comes late); returns how to stop. */
+internal fun watchVideoSize(player: androidx.media3.common.Player?, onSize: (width: Int, height: Int) -> Unit): () -> Unit {
+    fun tell(s: androidx.media3.common.VideoSize) = onSize((s.width * s.pixelWidthHeightRatio).toInt(), s.height)
+    val listener = object : androidx.media3.common.Player.Listener {
+        override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) = tell(videoSize)
+    }
+    player?.addListener(listener)
+    tell(player?.videoSize ?: androidx.media3.common.VideoSize.UNKNOWN)
+    return { player?.removeListener(listener) }
+}
+
+/** Whether the network is metered, asked again for each [key] (a song): the player stays open from Wi-Fi to mobile data. */
+@Composable
+internal fun rememberMetered(key: Any?): Boolean {
+    val context = LocalContext.current
+    return remember(key) { context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true }
+}
+
 /**
  * C13: keys the player's cover [AsyncImage] on [artUrl] so a song change to a different cover immediately drops the
  * previous song's loaded painter instead of showing the old cover under the new title until Coil transitions to
@@ -2212,6 +2240,7 @@ internal fun PlayerCoverImage(
     onLoaded: () -> Unit,
     modifier: Modifier = Modifier,
     imageLoader: coil3.ImageLoader = coil3.SingletonImageLoader.get(coil3.compose.LocalPlatformContext.current),
+    onFailed: () -> Unit = {},
 ) {
     androidx.compose.runtime.key(artUrl) {
         AsyncImage(
@@ -2219,7 +2248,7 @@ internal fun PlayerCoverImage(
             contentDescription = null,
             imageLoader = imageLoader,
             contentScale = ContentScale.Crop,
-            onState = { if (it is AsyncImagePainter.State.Success) onLoaded() },
+            onState = { if (it is AsyncImagePainter.State.Success) onLoaded() else if (it is AsyncImagePainter.State.Error) onFailed() },
             modifier = modifier,
         )
     }
