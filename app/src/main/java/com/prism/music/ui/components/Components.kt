@@ -970,7 +970,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
     val together by c.together.state.collectAsState()
     // A file on the phone isn't on YouTube: no radio, download, sharing, YouTube playlists, or sending it to a session.
     val local = song.isLocal
-    // An episode from a feed isn't on YouTube either: no download, sharing, likes or playlists for it.
+    // An episode from a feed isn't on YouTube either: no sharing, likes or playlists for it.
     val rss = song.isRss
     val guest = (together as? com.prism.music.playback.together.TogetherState.Guest)?.takeIf { !local && !rss }
     fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
@@ -1004,7 +1004,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // A radio of a podcast episode is music radio: not offered for episodes.
         slot(MenuAction.RADIO, if (song.isEpisode || local) null else ActionItem(PrismIcons.Radio, tr(R.string.radio_2)) { c.player.playRadio(song, announce = true) }),
         // #471: named for what a tap does once it's downloaded (it read "Downloaded", and nobody found how to remove one).
-        slot(MenuAction.DOWNLOAD, if (local || rss) null else ActionItem(
+        slot(MenuAction.DOWNLOAD, if (local) null else ActionItem(
             if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
             value = if (!downloaded && dl != null) "${dl.percent.toInt().coerceAtLeast(0)}%" else null,
             // Closes with the tap when the "Waiting for Wi-Fi" bar is about to show: the sheet is a window over it (I296).

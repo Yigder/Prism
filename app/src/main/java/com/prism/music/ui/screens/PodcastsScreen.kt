@@ -581,7 +581,9 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
                 // Your place in its episodes goes with it (a place in an episode that can't be played would stay on the list).
                 // Written whole off the main thread, and on c.scope: leaving the page doesn't stop it.
                 c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
-                    c.rssPodcastsReady().remove(id).forEach { ep -> c.episodes.forget(ep); c.episodes.unmarkPlayed(ep) }
+                    val gone = c.rssPodcastsReady().remove(id)
+                    gone.forEach { ep -> c.episodes.forget(ep); c.episodes.unmarkPlayed(ep) }
+                    c.downloads.removeUnfinished(gone)
                 }
                 nav.leave()
             }) { Text(tr(R.string.remove)) }

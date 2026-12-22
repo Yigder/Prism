@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
@@ -233,11 +234,11 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * to download this one song now (I296, #810).
      */
     fun wouldHint(song: Song): Boolean =
-        !song.isLocal && !song.isRss && wifiHint.peek(c.settings.current.downloadWifiOnly, c.network.online.value, c.network.metered.value)
+        !song.isLocal && wifiHint.peek(c.settings.current.downloadWifiOnly, c.network.online.value, c.network.metered.value)
 
     fun downloadFromTap(song: Song) {
         download(song)
-        if (song.isLocal || song.isRss) return
+        if (song.isLocal) return
         if (!wifiHint.take(c.settings.current.downloadWifiOnly, c.network.online.value, c.network.metered.value)) return
         c.looks.offerAction(tr(R.string.waiting_for_wi_fi), tr(R.string.download_now)) { downloadNow(song) }
     }
@@ -353,7 +354,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
                 applyRequirements()
                 when (download.state) {
                     Download.STATE_FAILED -> {
-                        noteFailure(download.request.id, DownloadFailures.describe(finalException))
+                        noteFailure(download.request.id, DownloadFailures.describe(finalException, feed = download.request.id.startsWith(Song.RSS_PREFIX)))
                         android.util.Log.w("PrismDownload", "failed ${download.request.id}", finalException)
                         soundOfVideoInstead(download, finalException)
                     }
@@ -591,7 +592,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * Prism kept that (1.7.7.1), by their size against the song's length. Lossless files and videos aren't counted.
      */
     fun belowPremium(): List<String> = _downloads.value.filter { (id, d) ->
-        d.state == Download.STATE_COMPLETED && !d.lossless && !isVideoPart(id) && !id.startsWith(Song.LOCAL_PREFIX)
+        d.state == Download.STATE_COMPLETED && !d.lossless && !isVideoPart(id) && !id.startsWith(Song.LOCAL_PREFIX) && !id.startsWith(Song.RSS_PREFIX)
     }.keys.filter { id ->
         c.downloadedItag(id)?.let { it !in PREMIUM_ITAGS } ?: run {
             val dl = runCatching { manager.downloadIndex.getDownload(id) }.getOrNull() ?: return@run false
@@ -673,7 +674,13 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * those (your own artwork), else the one YouTube Music shows, at full size.
      */
     private suspend fun saveCover(song: Song) {
-        if (song.isLocal || song.isRss) return
+        if (song.isLocal) return
+        // A feed's picture is its server's: asked for as the feed is, never through YouTube's client.
+        if (song.isRss) {
+            val url = song.thumbnail ?: return
+            if (!c.artwork.has(url) && c.network.isOnline()) c.saveFeedCover(url)
+            return
+        }
         val lossless = isLosslessOnly(song.id)
         // A cover kept small for the library (an album's, 544 px) is fetched again at full size (#86).
         if (if (lossless) c.artwork.has(song.thumbnail) else c.artwork.hasFull(song.thumbnail)) return
@@ -719,8 +726,8 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     fun isLosslessOnly(id: String) = id in _lossless.value && id !in _media.value
 
     fun download(song: Song, asIs: Boolean = false) {
-        // A file on the phone is already offline. (Episodes from a feed don't download yet.)
-        if (song.isLocal || song.isRss) return
+        // A file on the phone is already offline.
+        if (song.isLocal) return
         c.keptPlaylists.forgive(setOf(song.id, keptAs(song.id)) + rowsKeptAs().filterValues { it == song.id }.keys)
         // A lossless file that was taken out of Downloads just comes back.
         if (c.losslessSync.unhide(song.id)) return
@@ -743,6 +750,8 @@ class DownloadRepository(private val context: Context, private val c: AppContain
             .setCustomCacheKey(song.id)
             .setData(InnerTube.json.encodeToString(Song.serializer(), song).toByteArray())
             .build()
+        // An episode from a feed: one file from the podcast's own server, with nothing to ask YouTube or a lyrics source.
+        if (song.isRss) { downloadEpisode(song, request); return }
         c.scope.launch(Dispatchers.IO) {
             c.db.songs().put(song)
             // Lyrics come down with the song (karaoke if any source has it), so they're there offline too.
@@ -753,6 +762,24 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         add(request)
         // Downloads show their progress in a notification: the first one the listener starts asks, if nothing has.
         if (appOnScreen()) c.askNotifications()
+    }
+
+    /** Not queued when the feed no longer has it (a backup's list, a show removed in an earlier run): nothing to fetch. */
+    private fun downloadEpisode(song: Song, request: DownloadRequest) {
+        c.scope.launch(Dispatchers.IO) {
+            if (c.rssPodcasts.audioUrl(song.id) == null) return@launch
+            c.db.songs().put(song)
+            withContext(Dispatchers.Main) {
+                add(request)
+                if (appOnScreen()) c.askNotifications()
+            }
+        }
+    }
+
+    /** A show added by its feed was removed: what hadn't finished coming down can't any more. What had stays in Downloads. */
+    fun removeUnfinished(ids: Collection<String>) {
+        val unfinished = ids.filter { id -> _media.value[id]?.let { it.state != Download.STATE_COMPLETED } == true }
+        if (unfinished.isNotEmpty()) removeMany(unfinished)
     }
 
     /** A list's download: everything on it, but for the songs marked to skip (#221). */
@@ -791,7 +818,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * video mode reads them from the download cache under the same keys it streams with.
      */
     fun downloadVideo(song: Song) {
-        if (song.isLive) return
+        if (song.isLive || song.isRss) return
         download(song)
         if (_videos.value[song.id]?.state.let { it == Download.STATE_COMPLETED || it == Download.STATE_DOWNLOADING || it == Download.STATE_QUEUED }) return
         c.scope.launch {
@@ -869,7 +896,8 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     private suspend fun ensureLyrics(song: Song, force: Boolean = false, known: Int? = null) {
         val have = known ?: runCatching { c.lyrics.savedLevel(song) }.getOrDefault(0)
             .also { level -> _lyricLevels.update { it + (song.id to level) } }
-        if (have >= 3 || !online()) return
+        // An episode from a feed has no lyrics, and its title is no lyrics source's business.
+        if (song.isRss || have >= 3 || !online()) return
         val last = lyricTries.getLong(song.id, 0L)
         if (!force && System.currentTimeMillis() - last < 3 * 86_400_000L) return
         lyricGate.acquire()
@@ -908,7 +936,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     private fun saveCanvas(song: Song): Boolean {
         if (c.network.isOfflineMode()) return false
         val s = c.settings.current
-        if (!s.behavior.canvas.enabled || !s.behavior.canvas.withDownloads || song.isLocal || c.canvas.saved.value.has(song.id, null)) return true
+        if (!s.behavior.canvas.enabled || !s.behavior.canvas.withDownloads || song.isLocal || song.isRss || c.canvas.saved.value.has(song.id, null)) return true
         val metered = context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
         if (metered && !s.behavior.canvas.withDownloadsCellular) return false
         c.canvasStore.saveWithDownload(song)

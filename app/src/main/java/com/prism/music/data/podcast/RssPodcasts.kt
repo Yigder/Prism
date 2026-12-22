@@ -86,7 +86,7 @@ private data class RssFile(val shows: List<RssShow> = emptyList())
  * Reading feeds goes through [client], [RssGuard]'s. What's kept of each show is bounded: at most [MAX_EPISODES] episodes,
  * newest first, and [RssFeed]'s limits on their text.
  */
-class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
+class RssPodcasts(private val dir: File, private val client: OkHttpClient, private val held: (String) -> Boolean = { false }) {
     private val json = Json { ignoreUnknownKeys = true }
     private val file = File(dir, FILE)
     private val _shows = MutableStateFlow(read())
@@ -170,7 +170,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
         val fresh = if (feed == null) show.copy(refreshedAt = now) else {
             val latest = episodes(show.id, feed.parsed)
             val known = latest.mapTo(HashSet()) { it.id }
-            val kept = show.episodes.filter { it.id !in known && keep(it.id) }
+            val kept = show.episodes.filter { it.id !in known && (keep(it.id) || held(it.id)) }
             show.copy(
                 title = feed.parsed.title ?: show.title, author = feed.parsed.author, description = feed.parsed.description, image = feed.parsed.image ?: show.image,
                 episodes = (latest + kept).sortedByDescending { it.publishedAt ?: 0L }, refreshedAt = now, etag = feed.etag, lastModified = feed.lastModified, reads = READS,

@@ -1,13 +1,17 @@
 package com.prism.music.data.podcast
 
+import android.content.SharedPreferences
 import android.net.Uri
 import androidx.annotation.OptIn
+import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.TransferListener
 import com.prism.music.data.model.Song
+import java.io.IOException
 
 /**
  * An episode from a feed reads through [rss], everything else through [songs], so a feed's audio never goes near the
@@ -47,7 +51,7 @@ class RssOrSongSource(private val rss: DataSource, private val songs: DataSource
 /**
  * I307b: an episode's video file, in video mode (`prism://video/<episode id>`): the link its feed published for it, read
  * through [upstream] (the feed client's, which holds nothing of YouTube's), with no cache of its own: a video is big, and
- * Downloads don't take feed episodes. An episode that left its feed is [RssProblem.EPISODE_GONE].
+ * a downloaded episode is its sound only. An episode that left its feed is [RssProblem.EPISODE_GONE].
  */
 @OptIn(UnstableApi::class)
 fun rssVideoDataSourceFactory(store: RssPodcasts, upstream: DataSource.Factory): DataSource.Factory =
@@ -77,3 +81,91 @@ fun rssHasVideo(song: Song, videoUrl: (String) -> String?): Boolean = song.isRss
  * way to ask for it (and its failure isn't YouTube's), so it goes straight back to the sound (Neon read).
  */
 fun videoRetries(videoId: String): Boolean = !videoId.startsWith(Song.RSS_PREFIX)
+
+/** A downloaded episode from Downloads ([saved]), anything else streamed ([online]): chosen when it's opened. */
+class RssSavedFirst(private val saved: DataSource, private val online: DataSource, private val whole: (String) -> Boolean) : DataSource {
+    private var current: DataSource? = null
+
+    override fun addTransferListener(transferListener: TransferListener) {
+        saved.addTransferListener(transferListener)
+        online.addTransferListener(transferListener)
+    }
+
+    override fun open(dataSpec: DataSpec): Long {
+        val id = dataSpec.uri.lastPathSegment.orEmpty()
+        val here = whole(id)
+        val source = if (here) saved else online
+        current = source
+        return source.open(if (here) dataSpec.buildUpon().setKey(id).build() else dataSpec)
+    }
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int = current?.read(buffer, offset, length) ?: C.RESULT_END_OF_INPUT
+    override fun getUri(): android.net.Uri? = current?.uri
+    override fun getResponseHeaders(): Map<String, List<String>> = current?.responseHeaders ?: emptyMap()
+    override fun close() {
+        current?.close()
+        current = null
+    }
+}
+
+/**
+ * One episode on its way into Downloads: the feed's own link ([link]), read by [http], [RssGuard]'s client. A file can
+ * change between tries (a new ad stitched in, another tracking link), and two versions glued together play as noise: a
+ * part-way download goes on only while the server says the same length and ETag as when it began ([marks]), else what
+ * came goes ([discard]) and the next try starts over.
+ */
+class RssDownloadSource(
+    private val http: HttpDataSource,
+    private val link: (String) -> String?,
+    private val marks: SharedPreferences,
+    private val discard: (String) -> Unit,
+) : DataSource {
+    override fun addTransferListener(transferListener: TransferListener) = http.addTransferListener(transferListener)
+
+    override fun open(dataSpec: DataSpec): Long {
+        val id = dataSpec.uri.lastPathSegment.orEmpty()
+        val url = link(id) ?: throw RssException(RssProblem.EPISODE_GONE)
+        val length = try {
+            http.open(dataSpec.buildUpon().setUri(url).setKey(id).build())
+        } catch (e: HttpDataSource.InvalidResponseCodeException) {
+            // Past the end of what's there now: the file got shorter.
+            if (e.responseCode == 416 && dataSpec.position > 0) startOver(id)
+            throw e
+        }
+        val headers = http.responseHeaders
+        fun header(name: String) = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value?.firstOrNull()
+        // The whole file's length: after the "/" of a partial answer, else a whole answer's own.
+        val total = header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
+            ?: header("Content-Length")?.toLongOrNull()?.takeIf { header("Content-Range") == null }
+        val etag = header("ETag")?.removePrefix("W/")
+        if (dataSpec.position == 0L) {
+            marks.edit().putString(MARK + id, "${total ?: ""}|${etag.orEmpty()}").apply()
+        } else {
+            val before = marks.getString(MARK + id, null)
+            val was = before?.substringBefore('|')?.toLongOrNull()
+            val tag = before?.substringAfter('|')?.takeIf { it.isNotEmpty() }
+            val differs = (was != null && total != null && was != total) || (tag != null && etag != null && tag != etag)
+            // Nothing to compare is as good as different.
+            val same = (was != null && total != null) || (tag != null && etag != null)
+            if (differs || !same) startOver(id)
+        }
+        return length
+    }
+
+    private fun startOver(id: String): Nothing {
+        http.close()
+        discard(id)
+        marks.edit().remove(MARK + id).apply()
+        throw IOException("The podcast's file changed: starting over")
+    }
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int = http.read(buffer, offset, length)
+    override fun getUri(): android.net.Uri? = http.uri
+    override fun getResponseHeaders(): Map<String, List<String>> = http.responseHeaders
+    override fun close() = http.close()
+
+    companion object {
+        /** Before the episode's id, among the downloads' formats ([marks]). */
+        const val MARK = "feed:"
+    }
+}

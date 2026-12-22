@@ -17,12 +17,16 @@ import javax.net.ssl.SSLException
  * of failed downloads.
  */
 object DownloadFailures {
-    fun describe(e: Throwable?): String {
+    /** [feed]: an episode from a podcast's own server, so an error it answered with isn't YouTube's. */
+    fun describe(e: Throwable?, feed: Boolean = false): String {
         if (e == null) return tr(R.string.it_stopped_without_saying_why)
         val chain = generateSequence(e) { it.cause }.take(10).toList()
         val http = chain.firstNotNullOfOrNull { it as? HttpDataSource.InvalidResponseCodeException }
         val messages = chain.mapNotNull { it.message?.lowercase() }
+        // Prism's own refusals of a feed's link say what they are.
+        chain.firstNotNullOfOrNull { it as? com.prism.music.data.podcast.RssException }?.let { return it.message }
         return when {
+            feed && http != null -> tr(R.string.rss_server_error, http.responseCode)
             http != null -> when (http.responseCode) {
                 403 -> tr(R.string.youtube_refused_the_download_link_403)
                 404, 410 -> tr(R.string.youtube_no_longer_has_this_song, http.responseCode)
