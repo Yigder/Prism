@@ -33,6 +33,7 @@ import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import com.prism.music.ui.screens.RowOnlyWith
 
 private val page = SettingsPageId.RECOMMENDATIONS_HISTORY
 
@@ -113,7 +114,8 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val energyChanged = reset.add(tr(R.string.tune_calm_energetic), tune.energy, tuneAsItComes.energy, { tuneText(it, tr(R.string.tune_calm), tr(R.string.tune_energetic)) }) { prefs.setRadioTune(tuneAsItComes) }
     val pauseChanged = reset.add(tr(R.string.hist_pause), pausedUntil, 0L, ::pauseText) { prefs.setHistoryPausedUntil(it) }
     val countAfterChanged = reset.add(tr(R.string.hist_count_after), countAfter, d.behavior.playCountSeconds, PlayCount::label) { prefs.setPlayCountSeconds(it) }
-    val accountChanged = reset.add(tr(R.string.hist_count_account), b.playCountOnAccount, d.behavior.playCountOnAccount, onOff) { prefs.setPlayCountOnAccount(it) }
+    // Signed out, the row isn't there.
+    val accountChanged = s.isLoggedIn && reset.add(tr(R.string.hist_count_account), b.playCountOnAccount, d.behavior.playCountOnAccount, onOff) { prefs.setPlayCountOnAccount(it) }
     val hoursChanged = reset.add(tr(R.string.show_time_in_hours), s.replayHours, d.replayHours, onOff) { prefs.setReplayHours(it) }
     val themeColorsChanged = reset.add(tr(R.string.use_theme_colors), s.replayThemeColors, d.replayThemeColors, onOff) { prefs.setReplayThemeColors(it) }
     val storyTypeChanged = reset.add(tr(R.string.replay_story_font), s.view.replayStoryFont, d.view.replayStoryFont, storyType) { prefs.setReplayStoryFont(it) }
@@ -352,12 +354,12 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, history, tr(R.string.hist_count_after), tr(R.string.hist_count_keywords)),
         SettingEntry(page, history, tr(R.string.hist_count_account), tr(R.string.hist_count_keywords), needs = signedIn),
         // 1.8.1: Bring your history (its row is on Accounts & sharing since 1.8.7.6).
-        SettingEntry(page, history, tr(R.string.imp_shape_mixes), tr(R.string.imp_shape_mixes_keywords)),
+        SettingEntry(page, history, tr(R.string.imp_shape_mixes), tr(R.string.imp_shape_mixes_keywords), onlyWith = RowOnlyWith.BROUGHT_HISTORY),
         SettingEntry(page, history, tr(R.string.imp_count_history_from), tr(R.string.imp_count_keywords) + " " + tr(R.string.imp_prism_plays)),
-        // On the Bring your history screen (opened from this group): the fresh-download reminder.
-        SettingEntry(page, history, tr(R.string.imp_remind), tr(R.string.imp_remind_keywords)),
+        // On the Bring your history screen (its row is on Accounts & sharing): the fresh-download reminder.
+        SettingEntry(page, history, tr(R.string.imp_remind), tr(R.string.imp_remind_keywords), route = Routes.BRING_HISTORY, routeTitle = tr(R.string.imp_title)),
         // And YouTube Music (live): the account's History page every few hours (signed in).
-        SettingEntry(page, history, tr(R.string.ytlive_title), tr(R.string.ytlive_keywords), needs = Needs(tr(R.string.ytlive_sign_in)) { it.isLoggedIn }),
+        SettingEntry(page, history, tr(R.string.ytlive_title), tr(R.string.ytlive_keywords), needs = Needs(tr(R.string.ytlive_sign_in)) { it.isLoggedIn }, route = Routes.BRING_HISTORY, routeTitle = tr(R.string.imp_title)),
         SettingEntry(page, replay, tr(R.string.show_time_in_hours), tr(R.string.stats_minutes)),
         SettingEntry(page, replay, tr(R.string.use_theme_colors), tr(R.string.colors_stats)),
         SettingEntry(page, replay, tr(R.string.replay_story_font), tr(R.string.replay_story_font_keywords)),

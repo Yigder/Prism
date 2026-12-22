@@ -2,10 +2,8 @@ package com.prism.music
 
 import com.prism.music.data.prefs.CanvasKinds
 import com.prism.music.data.prefs.CanvasStored
-import com.prism.music.data.prefs.LyricsAlign
 import com.prism.music.ui.screens.settings.CoverAnimation
 import com.prism.music.ui.screens.settings.EdgeToEdge
-import com.prism.music.ui.screens.settings.LineOnPlayer
 import com.prism.music.ui.screens.settings.PanelChip
 import com.prism.music.ui.screens.settings.QueueChip
 import com.prism.music.ui.screens.settings.VideoControls
@@ -103,13 +101,5 @@ class PlayerMergeTest {
         assertEquals(8, all.size)
         for (stored in all) assertEquals("$stored", stored, PanelChip.toStored(PanelChip.toMerged(stored)))
         assertEquals(8, all.map { PanelChip.toMerged(it) }.toSet().size)
-    }
-
-    @Test fun theLineOnThePlayerIsOnePickOfAlignmentAndLines() {
-        val stored = LyricsAlign.entries.flatMap { a -> bools.map { a to it } }
-        assertEquals(4, stored.size)
-        for (s in stored) assertEquals("$s", s, LineOnPlayer.toMerged(s).toStored())
-        assertEquals(LineOnPlayer.all.toSet(), stored.map { LineOnPlayer.toMerged(it) }.toSet())
-        assertTrue(LineOnPlayer.all.all { it.lines in 1..2 })
     }
 }

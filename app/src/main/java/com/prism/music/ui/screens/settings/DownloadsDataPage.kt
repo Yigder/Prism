@@ -1,7 +1,5 @@
 package com.prism.music.ui.screens.settings
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -30,7 +29,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
-import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.songCount
 import com.prism.music.data.prefs.AppSettings
@@ -64,6 +62,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 
 private val page = SettingsPageId.DOWNLOADS_DATA
 
@@ -124,18 +123,6 @@ internal fun mobileDataToMerged(stored: MobileDataStored): Set<MobileUse> = buil
     if (stored.mixTempoOnCellular) add(MobileUse.MEASURING)
     if (stored.singOnCellular) add(MobileUse.SING)
 }
-
-/** The stored switches for the row's ticked chips. */
-internal fun mobileDataToStored(uses: Set<MobileUse>) = MobileDataStored(
-    noVideoOnData = MobileUse.VIDEOS !in uses,
-    preloadCellular = MobileUse.LOAD_AHEAD in uses,
-    smartDownloadsCellular = MobileUse.SMART_DOWNLOADS in uses,
-    lyricsOnMobileData = MobileUse.LYRICS in uses,
-    canvasOnCellular = MobileUse.ANIMATED_COVERS in uses,
-    canvasWithDownloadsCellular = MobileUse.SAVING_COVERS in uses,
-    mixTempoOnCellular = MobileUse.MEASURING in uses,
-    singOnCellular = MobileUse.SING in uses,
-)
 
 /**
  * The chips the row shows: as before 1.8.4, one only shows while the thing it is about is on (its switch was hidden
@@ -214,9 +201,16 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
         SmartDownloadWorker.schedule(context, it, cellular = smartCellular)
         if (it) SmartDownloadWorker.runNow(context, cellular = smartCellular) else c.trimSongCache()
     }
-    val setSpace: (Float) -> Unit = {
-        prefs.setOfflineGb(it)
-        c.trimSongCache()
+    // What the song cache holds, for the "used" figures.
+    var cacheBytes by remember { mutableLongStateOf(c.songCacheBytes()) }
+    val setSpace: (Float) -> Unit = { gb ->
+        prefs.setOfflineGb(gb)
+        // The write is queued and the cache's limit reads the stored figure, so trimming waits for it.
+        c.scope.launch {
+            prefs.flow.first { it.offlineGb == gb }
+            c.trimSongCache().join()
+            cacheBytes = c.songCacheBytes()
+        }
         if (smartOn) SmartDownloadWorker.runNow(context, cellular = smartCellular)
     }
     val setCanvasSave: (Boolean) -> Unit = {
@@ -313,7 +307,6 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
         // Not "Smart Downloads": that is its first row's name (§2.7).
         group(tr(R.string.dd_downloaded_for_you)) {
             SwitchRow(tr(R.string.smart_downloads), s.smartDownloads, info = tr(R.string.one_space_for_music_on_your), changed = smartChanged, onChange = setSmart)
-            var cacheBytes by remember { mutableLongStateOf(c.songCacheBytes()) }
             val picks by c.downloads.smartIds.collectAsState()
             val downloads by c.downloadState.collectAsState()
             val used = picks.sumOf { downloads[it]?.bytes ?: 0L } + cacheBytes
@@ -338,8 +331,15 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
                 cacheBytes = c.songCacheBytes()
             }
         }
-        if (s.behavior.canvas.enabled) group(tr(R.string.animated_covers)) {
-            SwitchRow(
+        // With Canvas off, the group stays while covers are still stored: its rows are where they are removed.
+        val canvasOn = s.behavior.canvas.enabled
+        val coversStored by produceState(false, canvasOn) {
+            value = withContext(Dispatchers.IO) {
+                c.canvasStore.savedBytes + c.clipFiles.savedBytes + c.canvasStore.recentBytes + c.clipFiles.recentBytes > 0
+            }
+        }
+        if (canvasOn || coversStored) group(tr(R.string.animated_covers)) {
+            if (canvasOn) SwitchRow(
                 tr(R.string.save_with_downloads), s.behavior.canvas.withDownloads,
                 info = tr(R.string.a_downloaded_song_s_animated_cover), changed = canvasSaveChanged, onChange = setCanvasSave,
             )
@@ -379,14 +379,18 @@ private fun DdOwnSongFiles(changed: Boolean) {
     val synced by c.losslessSync.songs.collectAsState()
     val syncing by c.losslessSync.working.collectAsState()
     val inDownloads = remember(synced) { synced.values.count { it.second.lossy } }
-    val askFiles = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) prefs.setOwnLossyFiles(true) // lossless sync scans when this turns on
-    }
     val on = s.sound.ownLossyFiles
+    val files = rememberFileAccess(on) { granted ->
+        // Lossless sync scans when this turns on; already on (access given back), it is asked to here.
+        if (granted) {
+            if (on) c.scope.launch { c.losslessSync.sync() } else prefs.setOwnLossyFiles(true)
+        }
+    }
+    LaunchedEffect(on, files.allowed) { if (on && files.allowed && found < 0) c.losslessSync.sync() }
     SwitchRow(
         tr(R.string.use_your_own_song_files), on,
         value = when {
-            !on -> null
+            !on || !files.allowed -> null
             found < 0 -> tr(R.string.own_files_looking)
             found == 0 -> tr(R.string.own_files_none)
             syncing -> tr(R.string.own_files_adding, found)
@@ -396,9 +400,11 @@ private fun DdOwnSongFiles(changed: Boolean) {
     ) { want ->
         if (!want) prefs.setOwnLossyFiles(false)
         else if (c.localLossless.hasPermission()) prefs.setOwnLossyFiles(true)
-        else askFiles.launch(LocalLossless.permission)
+        else files.ask()
     }
-    if (on) LinkRow(tr(R.string.scan_your_song_files_again), info = tr(R.string.also_checked_every_few_hours), action = true) { scope.launch { c.losslessSync.sync() } }
+    // Access taken back: the row that asks for it, in the scan row's place.
+    if (on && !files.allowed) LinkRow(tr(R.string.allow_access_to_music_files), action = true) { files.askFromRow() }
+    if (on && files.allowed) LinkRow(tr(R.string.scan_your_song_files_again), info = tr(R.string.also_checked_every_few_hours), action = true) { scope.launch { c.losslessSync.sync() } }
 }
 
 /**

@@ -69,6 +69,8 @@ import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.theme.PrismTokens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.prism.music.ui.screens.RowOnlyWith
+import androidx.compose.ui.platform.LocalContext
 
 /** The root's own lines in Settings' search: what sits on the root itself, not on a page. */
 val rootIndex: List<SettingEntry> by lazy {
@@ -298,7 +300,18 @@ internal fun SettingsSearchResults(query: String, found: List<SettingEntry>, set
     // A row that shows only with a device paired is offered only then: a result must lead to what it names.
     val paired by com.prism.music.ui.theme.LocalContainer.current.sync.pairedPeers.collectAsState()
     val family by com.prism.music.ui.theme.LocalContainer.current.familyLooks.installed.collectAsState()
-    val results = found.filterNot { (it.needsPairedDevice && paired.isEmpty()) || (it.needsFamilyApp && !family) }
+    val imported by com.prism.music.ui.theme.LocalContainer.current.imports.summaries.collectAsState(emptyList())
+    val wide = com.prism.music.ui.theme.LocalWindowLayout.current.rail
+    val context = LocalContext.current
+    val results = found.filterNot { (it.needsPairedDevice && paired.isEmpty()) || (it.needsFamilyApp && !family) }.filter {
+        when (it.onlyWith) {
+            null -> true
+            RowOnlyWith.WIDE_WINDOW -> wide
+            RowOnlyWith.BROUGHT_HISTORY -> imported.isNotEmpty()
+            RowOnlyWith.PLACED_WIDGET -> anyWidgetPlaced(context)
+            RowOnlyWith.GLASS_BLUR -> android.os.Build.VERSION.SDK_INT >= 31
+        }
+    }
     if (results.isEmpty()) {
         Text(
             tr(R.string.no_settings_match, query.trim()),

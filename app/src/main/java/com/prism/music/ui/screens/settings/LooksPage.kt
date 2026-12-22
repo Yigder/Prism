@@ -1,7 +1,6 @@
 package com.prism.music.ui.screens.settings
 
 import androidx.lifecycle.compose.currentStateAsState
-import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -78,6 +77,7 @@ import com.prism.music.ui.theme.isAppDark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.prism.music.AppLanguage
 
 private val page = SettingsPageId.LOOKS
 
@@ -316,13 +316,7 @@ private fun LookNow(now: Look?, edited: Look?, onSave: () -> Unit, onShare: (Loo
             }
         }
         // Icons are drawn as Prism starts: a Look with other icons shows them after a restart.
-        if (c.looks.iconsNeedRestart()) PrismTextButton({
-            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            if (launch != null) {
-                context.startActivity(Intent.makeRestartActivityTask(launch.component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                Runtime.getRuntime().exit(0)
-            }
-        }) { Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_prism_to_see_its_icons)) }
+        if (c.looks.iconsNeedRestart()) PrismTextButton({ AppLanguage.restart(context) }) { Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_prism_to_see_its_icons)) }
     }
 }
 

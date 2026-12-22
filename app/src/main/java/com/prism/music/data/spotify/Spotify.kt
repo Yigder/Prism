@@ -96,6 +96,16 @@ class Spotify(private val c: AppContainer) {
 
     private val _connection = MutableStateFlow(connectionNow())
     val connection: StateFlow<Connection> = _connection
+    /** Why the last developer-app try didn't work while signed in on Spotify's page ([connection] stays the sign-in's). */
+    private val _connectError = MutableStateFlow<String?>(null)
+    val connectError: StateFlow<String?> = _connectError
+
+    private fun connectFailed(message: String) {
+        if (store.sessionOn) {
+            _connectError.value = message
+            _connection.value = connectionNow()
+        } else _connection.value = Connection.Failed(message)
+    }
 
     // ---- "Sign in to Spotify" (1.8.7.5): the web-player session, read only
 
@@ -111,6 +121,7 @@ class Spotify(private val c: AppContainer) {
      * is fetched and the account's name read. False (and [Connection.Failed]) when no token came for them.
      */
     suspend fun sessionSignedIn(): Boolean {
+        _connectError.value = null
         _connection.value = Connection.Waiting
         return try {
             // One route at a time: an own-key connection is given up for the sign-in.
@@ -155,10 +166,11 @@ class Spotify(private val c: AppContainer) {
         if (!SpotifyOAuth.validClientId(id)) return false
         store.clientId = id
         cancelConnect()
+        _connectError.value = null
         val verifier = Pkce.verifier()
         val state = Pkce.state()
         val r = runCatching { LoopbackReceiver(BACK_TO, tr(R.string.spot_browser_done), tr(R.string.spot_browser_back), SpotifyOAuth.PORT) }.getOrElse {
-            _connection.value = Connection.Failed(tr(R.string.spot_failed_receiver)); return true
+            connectFailed(tr(R.string.spot_failed_receiver)); return true
         }
         receiver = r
         val redirect = SpotifyOAuth.redirectUri(r.port)
@@ -174,8 +186,7 @@ class Spotify(private val c: AppContainer) {
                     when (val cb = SpotifyOAuth.parseCallback(query, state)) {
                         is SpotifyOAuth.Callback.WrongState, SpotifyOAuth.Callback.Invalid -> continue
                         is SpotifyOAuth.Callback.Refused -> {
-                            log("sign-in refused: ${cb.error}")
-                            _connection.value = Connection.Failed(if (cb.error == "access_denied") tr(R.string.spot_failed_denied) else tr(R.string.spot_failed_refused, cb.error))
+                            refused(cb.error)
                             return@launch
                         }
                         is SpotifyOAuth.Callback.Code -> { finish(id, cb.code, redirect, verifier); return@launch }
@@ -191,19 +202,33 @@ class Spotify(private val c: AppContainer) {
         return true
     }
 
-    private suspend fun finish(clientId: String, code: String, redirect: String, verifier: String) {
+    internal fun refused(error: String) {
+        log("sign-in refused: $error")
+        connectFailed(if (error == "access_denied") tr(R.string.spot_failed_denied) else tr(R.string.spot_failed_refused, error))
+    }
+
+    /** The developer app's code, swapped for tokens. While signed in on Spotify's page, only success touches that sign-in. */
+    internal suspend fun finish(
+        clientId: String, code: String, redirect: String, verifier: String,
+        exchange: suspend () -> SpotifyProfile = { api.exchange(clientId, code, redirect, verifier) },
+    ) {
+        val restore = if (store.sessionOn) store.keepOwnApp() else null
+        // Still signed in: a Disconnect meanwhile has wiped everything, and nothing is put back then.
+        fun undo() { if (restore != null && store.sessionOn) restore() }
         try {
-            val p = api.exchange(clientId, code, redirect, verifier)
+            val p = exchange()
+            if (store.sessionOn) leaveSignIn()
             log("connected")
             _connection.value = Connection.Connected(p.name)
             schedule()
             enabledFeatures().forEach { f -> c.scope.launch { run(f) } }
         } catch (e: CancellationException) {
+            undo()
             throw e
         } catch (e: Exception) {
             log("sign-in didn't finish: ${e.javaClass.simpleName}")
-            store.clearTokens()
-            _connection.value = Connection.Failed(
+            if (restore == null) store.clearTokens() else undo()
+            connectFailed(
                 when (e) {
                     is SpotifyError.Forbidden -> tr(R.string.spot_failed_forbidden)
                     is SpotifyError.Revoked -> tr(R.string.spot_failed_client)
@@ -211,6 +236,15 @@ class Spotify(private val c: AppContainer) {
                 },
             )
         }
+    }
+
+    /** One route at a time: the sign-in on Spotify's page is given up for the listener's own developer app. */
+    private suspend fun leaveSignIn() {
+        store.clearSession()
+        // Likes under the sign-in only read; with the own app they write, so that is asked for again (the counts first).
+        store.prefs.edit().putBoolean("on_likes", false).apply()
+        _options.value = optionsNow()
+        withContext(Dispatchers.Main) { runCatching { SessionWeb.signOut() } }
     }
 
     fun cancelConnect() {
@@ -243,6 +277,7 @@ class Spotify(private val c: AppContainer) {
         // The tokens first, so a feature running now stops at its next request; then each waits for its run to end.
         val session = store.sessionOn
         store.wipe(clientIdToo)
+        _connectError.value = null
         // A sign-in on Spotify's page also leaves this phone: its cookies and the page's storage.
         if (session) withContext(Dispatchers.Main) { SessionWeb.signOut() }
         running.getValue(SpotifyFeature.PLAYLISTS).withLock { runCatching { playlists.forget(keepPlaylists) } }
