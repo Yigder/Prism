@@ -85,6 +85,7 @@ import com.prism.music.ui.components.ItemCarousel
 import com.prism.music.ui.components.PrismChip
 import com.prism.music.ui.components.RoundAction
 import com.prism.music.ui.components.SectionHeader
+import com.prism.music.ui.components.cardRoom
 import com.prism.music.ui.components.SubPage
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.LocalUi
@@ -157,7 +158,7 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
         if (favorites.isEmpty() && recent.isEmpty()) {
             SectionHeader(cfg.title)
             Row(
-                Modifier.padding(horizontal = 16.dp).fillMaxWidth().pane(LocalUi.current.card)
+                Modifier.cardRoom().padding(horizontal = 16.dp).fillMaxWidth().pane(LocalUi.current.card)
                     .border(1.5.dp, com.prism.music.ui.theme.PrismTokens.spectrum, LocalUi.current.card).clickable { nav.go(Routes.PICK_ARTISTS) }.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

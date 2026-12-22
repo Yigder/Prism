@@ -17,6 +17,7 @@ import androidx.compose.foundation.horizontalScroll
 import com.prism.music.ui.components.pane
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -71,6 +72,7 @@ import com.prism.music.ui.Routes
 import com.prism.music.ui.components.EmptyState
 import com.prism.music.ui.components.ItemCard
 import com.prism.music.ui.components.LocatePlayingRow
+import com.prism.music.ui.components.wideRoom
 import com.prism.music.ui.components.locatePulse
 import com.prism.music.ui.components.PagerChips
 import com.prism.music.ui.components.keepsTouchRoom
@@ -746,7 +748,10 @@ fun LibraryScreen(bottomPadding: Dp) {
                     }
                 }
             }
-            Box(Modifier.fillMaxSize()) {
+            val window = com.prism.music.ui.theme.LocalWindowLayout.current
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+            // Lists in two columns where there's room (1.9.2); not while playlists are dragged into order.
+            val two = window.wideRoom(maxWidth) && !(tab == LibTab.PLAYLISTS && rearranging)
             // Select many (1.8.3): the songs shown on Songs or History are what "All" picks; another tab ends the picking.
             val pickList = remember(tab, shownSongs, fromAccountShown, accountHistory, phoneHistory) {
                 when (tab) {
@@ -767,6 +772,7 @@ fun LibraryScreen(bottomPadding: Dp) {
             com.prism.music.ui.components.SelectableSongs(pickList, remover = historyRemover, resetKey = pager.settledPage to fromAccountShown) {
             LazyVerticalGrid(
                 when {
+                    two && (asList || tab == LibTab.SONGS) -> GridCells.Fixed(2)
                     asList -> GridCells.Fixed(1)
                     settings.library.columns.count > 0 -> GridCells.Fixed(settings.library.columns.count)
                     else -> GridCells.Adaptive(160.dp)
@@ -1031,9 +1037,10 @@ fun LibraryScreen(bottomPadding: Dp) {
                                 if (it == SongSort.RECENT && !songsFrom.isDefault) tr(R.string.original_order) else it.label
                             }) { songSort = it; c.library.setSort("library:songs", it.name) }
                         }
-                        items(shownSongs.size, key = { "s" + shownSongs[it].id }, span = { GridItemSpan(maxLineSpan) }) { i ->
+                        items(shownSongs.size, key = { "s" + shownSongs[it].id }, span = { GridItemSpan(if (two) 1 else maxLineSpan) }) { i ->
                             val s = shownSongs[i]
-                            SongRow(s, Modifier.locatePulse(locate, s.id), position = i) { c.player.playTapped(shownSongs, i, source) }
+                            // Striped and lined by the row it's on, so both columns match.
+                            SongRow(s, Modifier.locatePulse(locate, s.id), position = if (two) i / 2 else i) { c.player.playTapped(shownSongs, i, source) }
                         }
                         if (songsBase.isNotEmpty() && shownSongs.isEmpty() && songQuery.isNotBlank()) nothingFound(tr(R.string.songs), songQuery)
                     }

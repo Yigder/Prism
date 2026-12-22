@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -90,6 +92,8 @@ import com.prism.music.ui.components.LoadingState
 import com.prism.music.ui.components.MoodTile
 import com.prism.music.ui.components.SectionHeader
 import com.prism.music.ui.components.SongRow
+import com.prism.music.ui.components.columns
+import com.prism.music.ui.components.wideRoom
 import com.prism.music.ui.components.playable
 import com.prism.music.ui.components.pane
 import com.prism.music.ui.components.rememberPlayMenu
@@ -385,13 +389,15 @@ fun SearchScreen(bottomPadding: Dp) {
         } else when (val r = list) {
             null, Load.Loading -> LoadingState()
             is Load.Err -> ErrorState(r.message)
-            is Load.Ok -> Box(Modifier.fillMaxSize()) {
+            is Load.Ok -> BoxWithConstraints(Modifier.fillMaxSize()) {
+                // Songs two to a row where there's room (1.9.2).
+                val two = com.prism.music.ui.theme.LocalWindowLayout.current.wideRoom(maxWidth) && r.value.all { it is SongItem }
                 val resultsState = androidx.compose.foundation.lazy.rememberLazyListState()
                 // Select many (1.8.3): the songs among the results.
                 val resultSongs = remember(r.value) { r.value.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id } }
                 com.prism.music.ui.components.SelectableSongs(resultSongs) {
                 LazyColumn(state = resultsState, contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding + 16.dp)) {
-                    items(r.value.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item -> ResultRow(item, swipe = true) { open(item) } }
+                    columns(r.value.distinctBy { it.id + it.title }, two, key = { _, it -> it.id + it.title }) { _, item -> ResultRow(item, swipe = true) { open(item) } }
                     if (continuation != null) item {
                         LaunchedEffect(continuation) {
                             val token = continuation ?: return@LaunchedEffect
@@ -408,7 +414,7 @@ fun SearchScreen(bottomPadding: Dp) {
                 com.prism.music.ui.components.FastScroller(
                     resultsState, Modifier.align(Alignment.CenterEnd).padding(bottom = bottomPadding),
                     description = tr(R.string.scroll_through_the_list), thumbOnly = true,
-                ) { _ -> (resultsState.firstVisibleItemIndex + 1).toString() }
+                ) { _ -> (resultsState.firstVisibleItemIndex * (if (two) 2 else 1) + 1).toString() }
             }
         }
     }
@@ -439,14 +445,15 @@ private fun PhoneResults(query: String, bottomPadding: Dp, onPlay: () -> Unit) {
         )
         return
     }
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val two = com.prism.music.ui.theme.LocalWindowLayout.current.wideRoom(maxWidth)
         val resultsState = androidx.compose.foundation.lazy.rememberLazyListState()
         com.prism.music.ui.components.SelectableSongs(files + downloads) {
         LazyColumn(state = resultsState, contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding + 16.dp)) {
             listOf(tr(R.string.your_music_files) to files, tr(R.string.downloads) to downloads).forEachIndexed { g, (title, songs) ->
                 if (songs.isEmpty()) return@forEachIndexed
                 item(key = "h:$g") { SectionHeader(title, strapline = com.prism.music.data.model.songCount(songs.size)) }
-                items(songs.size, key = { "$g:$it:" + songs[it].id }) { i ->
+                columns(songs, two, key = { i, s -> "$g:$i:" + s.id }) { i, _ ->
                     com.prism.music.ui.components.SwipeToQueue(songs[i]) {
                         SongRow(songs[i], playing = current?.id == songs[i].id) {
                             onPlay()
@@ -540,27 +547,30 @@ private fun TopResults(
     val shownSongs = (hitSongs + inLibrary.filterIsInstance<SongItem>().map { it.song } + onPhoneHits +
         r.sections.filter { it.first == SearchFilter.SONGS }.flatMap { (_, items) -> items.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id }.take(4) })
         .distinctBy { it.id }
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
     com.prism.music.ui.components.SelectableSongs(shownSongs) {
+    BoxWithConstraints {
+    val two = window.wideRoom(maxWidth)
     LazyColumn(contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding + 16.dp)) {
         if (lyricsFirst) fromTheLyrics()
-        r.top?.let { t -> item("top") { TopCard(t, { open(t) }, { onPlay(t) }) } }
+        r.top?.let { t -> item("top") { Box(if (two) Modifier.widthIn(max = 672.dp) else Modifier) { TopCard(t, { open(t) }, { onPlay(t) }) } } }
         if (!lyricsFirst) fromTheLyrics()
         // Already yours (1.7.6): what in your library matches, before the rest.
         if (inLibrary.isNotEmpty()) {
             // All of it, with filters (1.8.3).
             item("lib-h") { val nav = com.prism.music.ui.LocalNavigator.current; SectionHeader(tr(R.string.in_your_library), onMore = { nav.go(com.prism.music.ui.Routes.librarySearch(query)) }) }
-            items(inLibrary, key = { "lib:" + it.id }) { item -> ResultRow(item, swipe = true) { open(item) } }
+            columns(inLibrary, two && inLibrary.all { it is SongItem }, key = { _, it -> "lib:" + it.id }) { _, item -> ResultRow(item, swipe = true) { open(item) } }
         }
         if (onPhoneHits.isNotEmpty()) {
             item("phone-h") { SectionHeader(tr(R.string.on_this_phone), onMore = onSeePhone) }
-            items(onPhoneHits, key = { "ph:" + it.id }) { s -> com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { onSongs(onPhoneHits, onPhoneHits.indexOf(s)) } } }
+            columns(onPhoneHits, two, key = { _, s -> "ph:" + s.id }) { _, s -> com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { onSongs(onPhoneHits, onPhoneHits.indexOf(s)) } } }
         }
         r.sections.forEach { (f, items) ->
             item("h:${f.name}") { SectionHeader(f.label, onMore = { onSeeAll(f) }) }
             when (f) {
                 SearchFilter.SONGS -> {
                     val songs = items.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id }
-                    items(songs.take(4), key = { "s:" + it.id }) { s ->
+                    columns(songs.take(4), two, key = { _, s -> "s:" + s.id }) { _, s ->
                         com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { onSongs(songs, songs.indexOf(s)) } }
                     }
                 }
@@ -569,6 +579,7 @@ private fun TopResults(
                 }
             }
         }
+    }
     }
     }
 }
