@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prisms minispelare</string>
     <string name="d_close_mini_player">Stäng minispelaren</string>
     <string name="d_close_player">Stäng spelaren</string>
+    <string name="d_hide_side_panel">Dölj sidopanelen</string>
+    <string name="d_show_side_panel">Visa sidopanelen</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s är ute</string>

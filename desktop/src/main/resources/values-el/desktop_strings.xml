@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Μίνι player του Prism</string>
     <string name="d_close_mini_player">Κλείσιμο μίνι player</string>
     <string name="d_close_player">Κλείσιμο της οθόνης αναπαραγωγής</string>
+    <string name="d_hide_side_panel">Απόκρυψη πλαϊνού πίνακα</string>
+    <string name="d_show_side_panel">Εμφάνιση πλαϊνού πίνακα</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Κυκλοφόρησε το Prism %1$s</string>

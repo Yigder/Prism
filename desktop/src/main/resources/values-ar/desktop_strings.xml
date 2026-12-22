@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">مشغّل Prism المصغّر</string>
     <string name="d_close_mini_player">إغلاق المشغّل المصغّر</string>
     <string name="d_close_player">إغلاق المشغّل</string>
+    <string name="d_hide_side_panel">إخفاء اللوحة الجانبية</string>
+    <string name="d_show_side_panel">إظهار اللوحة الجانبية</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">صدر Prism %1$s</string>

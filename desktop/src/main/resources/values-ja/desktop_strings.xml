@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism ミニプレーヤー</string>
     <string name="d_close_mini_player">ミニプレーヤーを閉じる</string>
     <string name="d_close_player">プレーヤーを閉じる</string>
+    <string name="d_hide_side_panel">サイドパネルを隠す</string>
+    <string name="d_show_side_panel">サイドパネルを表示</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s が公開されました</string>

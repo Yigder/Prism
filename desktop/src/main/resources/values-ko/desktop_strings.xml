@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism 미니 플레이어</string>
     <string name="d_close_mini_player">미니 플레이어 닫기</string>
     <string name="d_close_player">플레이어 닫기</string>
+    <string name="d_hide_side_panel">사이드 패널 숨기기</string>
+    <string name="d_show_side_panel">사이드 패널 표시</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s 버전이 나왔어요</string>

@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Minirreproductor de Prism</string>
     <string name="d_close_mini_player">Cerrar el minirreproductor</string>
     <string name="d_close_player">Cerrar el reproductor</string>
+    <string name="d_hide_side_panel">Ocultar el panel lateral</string>
+    <string name="d_show_side_panel">Mostrar el panel lateral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Ya salió Prism %1$s</string>

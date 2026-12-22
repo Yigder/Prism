@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">המיני-נגן של Prism</string>
     <string name="d_close_mini_player">סגירת המיני-נגן</string>
     <string name="d_close_player">סגירת הנגן</string>
+    <string name="d_hide_side_panel">הסתרת החלונית הצדדית</string>
+    <string name="d_show_side_panel">הצגת החלונית הצדדית</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s יצא</string>

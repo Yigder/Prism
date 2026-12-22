@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Player</string>
     <string name="d_close_mini_player">Isara ang mini player</string>
     <string name="d_close_player">Isara ang player</string>
+    <string name="d_hide_side_panel">Itago ang side panel</string>
+    <string name="d_show_side_panel">Ipakita ang side panel</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Labas na ang Prism %1$s</string>

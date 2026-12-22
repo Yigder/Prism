@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism 迷你播放器</string>
     <string name="d_close_mini_player">關閉迷你播放器</string>
     <string name="d_close_player">關閉播放器</string>
+    <string name="d_hide_side_panel">隱藏側邊面板</string>
+    <string name="d_show_side_panel">顯示側邊面板</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s 已推出</string>

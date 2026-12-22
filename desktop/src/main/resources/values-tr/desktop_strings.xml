@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Oynatıcı</string>
     <string name="d_close_mini_player">Mini oynatıcıyı kapat</string>
     <string name="d_close_player">Oynatıcıyı kapat</string>
+    <string name="d_hide_side_panel">Yan paneli gizle</string>
+    <string name="d_show_side_panel">Yan paneli göster</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s çıktı</string>

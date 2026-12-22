@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Мініплеєр Prism</string>
     <string name="d_close_mini_player">Закрити мініплеєр</string>
     <string name="d_close_player">Закрити плеєр</string>
+    <string name="d_hide_side_panel">Сховати бічну панель</string>
+    <string name="d_show_side_panel">Показати бічну панель</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Вийшов Prism %1$s</string>

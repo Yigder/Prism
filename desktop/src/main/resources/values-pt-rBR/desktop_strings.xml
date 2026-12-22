@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Miniplayer do Prism</string>
     <string name="d_close_mini_player">Fechar o miniplayer</string>
     <string name="d_close_player">Fechar o player</string>
+    <string name="d_hide_side_panel">Ocultar o painel lateral</string>
+    <string name="d_show_side_panel">Mostrar o painel lateral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">O Prism %1$s saiu</string>

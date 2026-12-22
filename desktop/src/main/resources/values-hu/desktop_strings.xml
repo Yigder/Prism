@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism minilejátszó</string>
     <string name="d_close_mini_player">Minilejátszó bezárása</string>
     <string name="d_close_player">A lejátszó bezárása</string>
+    <string name="d_hide_side_panel">Oldalsó panel elrejtése</string>
+    <string name="d_show_side_panel">Oldalsó panel megjelenítése</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Megjelent a Prism %1$s</string>

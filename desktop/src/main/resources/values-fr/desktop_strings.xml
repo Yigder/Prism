@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Mini-lecteur Prism</string>
     <string name="d_close_mini_player">Fermer le mini-lecteur</string>
     <string name="d_close_player">Fermer le lecteur</string>
+    <string name="d_hide_side_panel">Masquer le panneau latéral</string>
+    <string name="d_show_side_panel">Afficher le panneau latéral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s est disponible</string>

@@ -57,6 +57,8 @@ import desktop.ui.components.SongActions
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import desktop.ui.input.ShortcutActions
+import desktop.data.queuePanelHidden
+import desktop.data.setQueuePanelHidden
 import desktop.ui.input.handleDesktopKeyEvent
 import desktop.ui.state.WithPlayhead
 import desktop.ui.state.seenState
@@ -936,7 +938,11 @@ fun PrismDesktopShell(
                 onVolumeChange = { bar?.setVolume(it) ?: player.setVolume(it) },
                 onToggleMute = { bar?.toggleMute() ?: toggleMute() },
                 onOpenLyrics = { openFullPlayer(FullPlayerTab.UP_NEXT) },
-                onOpenQueue = { openFullPlayer(FullPlayerTab.UP_NEXT) },
+                // Asked for by name: the side panel comes back if it was put away.
+                onOpenQueue = {
+                    if (playerPrefs?.queuePanelHidden == true) playerPrefs.setQueuePanelHidden(false)
+                    openFullPlayer(FullPlayerTab.UP_NEXT)
+                },
                 // Player → Reopen on the last page: the side panel's last tab, else Up next.
                 onOpenFullPlayer = { openFullPlayer(desktop.ui.screens.PlayerPageMemory.tabFor(shellSettings)) },
                 modifier = Modifier.desktopTourAnchor(desktop.ui.tour.DesktopTourAnchor.PLAYER_BAR),

@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">پخش‌کننده کوچک Prism</string>
     <string name="d_close_mini_player">بستن پخش‌کننده کوچک</string>
     <string name="d_close_player">بستن پخش‌کننده</string>
+    <string name="d_hide_side_panel">پنهان کردن پنل کناری</string>
+    <string name="d_show_side_panel">نمایش پنل کناری</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s منتشر شد</string>

@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Player</string>
     <string name="d_close_mini_player">Close mini player</string>
     <string name="d_close_player">Close player</string>
+    <string name="d_hide_side_panel">Hide the side panel</string>
+    <string name="d_show_side_panel">Show the side panel</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s is out</string>

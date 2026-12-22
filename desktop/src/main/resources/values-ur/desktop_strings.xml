@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism منی پلیئر</string>
     <string name="d_close_mini_player">منی پلیئر بند کریں</string>
     <string name="d_close_player">پلیئر بند کریں</string>
+    <string name="d_hide_side_panel">سائیڈ پینل چھپائیں</string>
+    <string name="d_show_side_panel">سائیڈ پینل دکھائیں</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s آ گیا ہے</string>

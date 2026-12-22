@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">มินิเพลเยอร์ Prism</string>
     <string name="d_close_mini_player">ปิดมินิเพลเยอร์</string>
     <string name="d_close_player">ปิดเพลเยอร์</string>
+    <string name="d_hide_side_panel">ซ่อนแผงด้านข้าง</string>
+    <string name="d_show_side_panel">แสดงแผงด้านข้าง</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s ออกแล้ว</string>

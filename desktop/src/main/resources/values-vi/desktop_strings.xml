@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Trình phát thu nhỏ Prism</string>
     <string name="d_close_mini_player">Đóng trình phát thu nhỏ</string>
     <string name="d_close_player">Đóng trình phát</string>
+    <string name="d_hide_side_panel">Ẩn bảng bên</string>
+    <string name="d_show_side_panel">Hiện bảng bên</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Đã có Prism %1$s</string>
