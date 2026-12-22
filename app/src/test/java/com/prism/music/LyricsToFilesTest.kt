@@ -16,7 +16,7 @@ import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.core.app.ActivityOptionsCompat
 import com.prism.music.data.db.LyricsEntity
 import com.prism.music.data.local.EmbeddedLyrics
@@ -172,6 +172,9 @@ class LyricsToFilesTest {
         return b.copyOf(6) + bytes(body.size, 7) + body + b.copyOfRange(10 + safe(b, 6), b.size)
     }
 
+    /** A FLAC's comments may stand before or after its cover. */
+    private fun List<String>.inAnyBlockOrder(kind: LyricsTags.Kind) = if (kind == LyricsTags.Kind.FLAC) sorted() else this
+
     /** Everything a listener would miss: the audio, and every tag but the lyrics and empty padding. */
     private fun rest(b: ByteArray, kind: LyricsTags.Kind, plain: Boolean = false): List<String> {
         val out = ArrayList<String>()
@@ -246,7 +249,7 @@ class LyricsToFilesTest {
         val new = song.readBytes()
         File("build/lyrics-files").apply { mkdirs() }.resolve(name).writeBytes(new)
         assertEquals("$name: the lyrics", text, lyricsIn(song))
-        assertEquals("$name: audio, cover and other tags", rest(old, kind, plain), rest(new, kind))
+        assertEquals("$name: audio, cover and other tags", rest(old, kind, plain).inAnyBlockOrder(kind), rest(new, kind).inAnyBlockOrder(kind))
         assertTrue("$name: no copies left", copies().isEmpty())
 
         // Killed while tidying up (the note goes first, then the copies), and just before the note was in place.

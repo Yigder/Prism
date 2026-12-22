@@ -8,6 +8,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -43,7 +44,7 @@ class ThemeReview191Test {
     @After fun close() { made.closeAfterTest() }
 
     /** B1: Modifier.blur does nothing before Android 12, so the cover sat sharp behind every page. */
-    @Test @Config(sdk = [28]) fun beforeAndroid12TheNowPlayingBackgroundIsBlurredInSoftware() {
+    @Test @Config(sdk = [30]) fun beforeAndroid12TheNowPlayingBackgroundIsBlurredInSoftware() {
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
@@ -72,6 +73,7 @@ class ThemeReview191Test {
         }
         compose.mainClock.autoAdvance = false
         settings = settings.copy(accent = Color.Blue.toArgb())
+        Snapshot.sendApplyNotifications()
         repeat(3) { compose.mainClock.advanceTimeByFrame() }
         val atOnce = primary
         compose.mainClock.autoAdvance = true

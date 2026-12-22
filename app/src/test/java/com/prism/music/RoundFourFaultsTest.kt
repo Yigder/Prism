@@ -39,6 +39,8 @@ import com.prism.music.ui.screens.speedDialMaxTiles
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismTheme
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -152,7 +154,11 @@ class RoundFourFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BRO
 
     @Test fun stoppingDownloadsAsksInItsOwnWords() {
         setUi(1f) { DownloadsInfo(emptyList()) }
-        container.downloadState.value = (1..3).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) }
+        val three = (1..3).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) }
+        // In the list itself too: it is published again each time the app has read a part of it, which may be now.
+        @Suppress("UNCHECKED_CAST")
+        (container.downloads.javaClass.getDeclaredField("_media").apply { isAccessible = true }.get(container.downloads) as MutableStateFlow<Map<String, DownloadInfo>>).update { it + three }
+        container.downloadState.value = three
         compose.waitForIdle()
         compose.onNodeWithText(tr(R.string.cancel)).performClick()
         compose.waitForIdle()
