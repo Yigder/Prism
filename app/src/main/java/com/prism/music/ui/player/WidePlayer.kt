@@ -120,6 +120,9 @@ internal fun WidePlayerContent(
     paneClosable: Boolean = false,
     onPaneRest: () -> Unit = { onPane(PlayerPane.LYRICS) },
     onPaneClose: () -> Unit = {},
+    /** Half-open like a laptop: the lyrics stand above the fold, where the cover is otherwise. */
+    tableLyrics: Boolean = false,
+    onTableLyrics: (Boolean) -> Unit = {},
 ) {
     // #891: the tab (or Lyrics button) of the pane on show closes it.
     val tapPane = { p: PlayerPane -> if (paneClosable && p == pane) onPaneClose() else onPane(p) }
@@ -128,6 +131,13 @@ internal fun WidePlayerContent(
     val settings by c.settings.flow.collectAsState()
     val window = LocalWindowLayout.current
     val density = LocalDensity.current
+    val tabletop = window.tabletop && window.hinge != null
+    val lyricsLit = pane == PlayerPane.LYRICS && (!tabletop || tableLyrics)
+    // Above the fold the cover is what rests there, so picking the lyrics has to ask for them.
+    val openLyrics = { onPane(PlayerPane.LYRICS); onTableLyrics(true) }
+    val toggleLyrics = {
+        if (!tabletop) tapPane(PlayerPane.LYRICS) else if (lyricsLit) onTableLyrics(false) else openLyrics()
+    }
 
     val pastStart by androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { position.value > 3000 } }
     val deck: @Composable (short: Boolean) -> Unit = { short ->
@@ -151,8 +161,8 @@ internal fun WidePlayerContent(
             }
             Spacer(Modifier.height(if (short) 2.dp else 6.dp))
             if (settings.shows(PlayerPart.BUTTONS)) PlayerActionRow(
-                lyricsOpen = pane == PlayerPane.LYRICS, queueOpen = pane == PlayerPane.QUEUE, videoMode, videoAvailable,
-                onToggleLyrics = { tapPane(PlayerPane.LYRICS) },
+                lyricsOpen = lyricsLit, queueOpen = pane == PlayerPane.QUEUE, videoMode, videoAvailable,
+                onToggleLyrics = toggleLyrics,
                 onToggleQueue = { if (pane == PlayerPane.QUEUE) onPaneRest() else onPane(PlayerPane.QUEUE) },
                 onVideoMode = { pc.setVideoMode(it) },
                 episode = song.isEpisode,
@@ -169,21 +179,26 @@ internal fun WidePlayerContent(
     }
 
     val hinge = window.hinge
-    if (window.tabletop && hinge != null) {
+    if (tabletop && hinge != null) {
         // Half-open like a laptop: the cover (or video) stands up above the fold, everything you touch lies below it.
         val foldTop = with(density) { hinge.top.toDp() }
         val foldBottom = with(density) { hinge.bottom.toDp() }
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(foldTop).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
-                    WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = { onPane(PlayerPane.LYRICS) }, onArtFailed = onArtFailed)
+                when {
+                    pane == PlayerPane.QUEUE -> InlineQueue(onRevealPlayer = {}, onHidePlayer = {}, modifier = Modifier.fillMaxSize(), onClose = onPaneRest, onCollapse = onCollapse)
+                    pane == PlayerPane.STATS -> NerdStatsPanel(Modifier.fillMaxSize())
+                    lyricsLit -> LyricsPanel(lyricsState, isPlaying && !covered, controlsOpen = true, onRevealControls = {}, onHideControls = {}, modifier = Modifier.fillMaxSize(), lyricsGround = false, onChangeSource = onLyricsSource)
+                    else -> Box(Modifier.fillMaxHeight().then(dismissGesture), contentAlignment = Alignment.Center) {
+                        WideCover(song, videoMode, isPlaying, covered, canvas, canvasSaved, artRequest, lyricsState = lyricsState, onOpenLyrics = openLyrics, onArtFailed = onArtFailed)
+                    }
                 }
             }
             Spacer(Modifier.height(foldBottom - foldTop))
             Column(Modifier.fillMaxWidth().weight(1f).windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 32.dp, vertical = 8.dp)) {
                 PlayerCredits(song, onMore, onCollapse)
                 Spacer(Modifier.height(4.dp))
-                CurrentLyricStrip(lyricsState, isPlaying && !covered) { }
+                CurrentLyricStrip(lyricsState, isPlaying && !covered, onClick = openLyrics)
                 deck(true)
             }
         }
