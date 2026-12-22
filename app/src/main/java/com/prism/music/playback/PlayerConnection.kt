@@ -330,12 +330,13 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     }
 
     private val _episodeSpeed = MutableStateFlow(1f)
-    /** Podcast episodes' playback speed (music always plays at 1×). */
+    /** The speed of the playing episode's show ([com.prism.music.data.EpisodeSpeeds]; music has its own). */
     val episodeSpeed: StateFlow<Float> = _episodeSpeed
 
     fun setEpisodeSpeed(speed: Float) {
+        c.episodeSpeeds.pick(player?.currentMediaItem?.toSong() ?: _current.value, speed)
         _episodeSpeed.value = speed
-        service?.episodeSpeed = speed
+        service?.applyEpisodeSpeed()
     }
 
     private val _musicSpeed = MutableStateFlow(1f)
@@ -420,7 +421,6 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     internal fun attach(s: PlaybackService) {
         service = s
-        s.episodeSpeed = _episodeSpeed.value
         s.musicSpeed = _musicSpeed.value
         s.musicPitch = _musicPitch.value
         s.partySpeed = partySpeed
@@ -1824,6 +1824,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val wasLive = _current.value?.isLive == true
         if (changed) _videoFailedFor.value = null
         _current.value = song
+        _episodeSpeed.value = c.episodeSpeeds.of(song)
         // #610: at a crossfade's hand-over the next song loads while Mix's second player plays the ending one: playing.
         val (playing, loading) = shownPlayState(p.playbackState, p.isPlaying, p.playWhenReady, c.mixState.carrying.value.let { it != null && it == item?.mediaId })
         _isPlaying.value = playing || castPlays(p)

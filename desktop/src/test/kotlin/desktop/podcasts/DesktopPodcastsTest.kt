@@ -202,6 +202,31 @@ class DesktopPodcastsTest {
     }
 
     @Test
+    fun eachShowKeepsItsSpeedAcrossEpisodesAndStarts() {
+        fun episode(id: String, show: String) = Song(id = id, title = id, artists = emptyList(), durationSec = 600, isEpisode = true, podcastId = show)
+        val a = episode("episode000a", "show-a")
+        val b = episode("episode000b", "show-b")
+        val podcasts = DesktopPodcasts(tmp.root, PodcastSource.None)
+        podcasts.playing(a)
+        podcasts.setSpeed(1.5f)
+        podcasts.playing(b)
+        assertEquals("a show never set: the last picked", 1.5f, podcasts.speed.value)
+        podcasts.setSpeed(2f)
+        podcasts.playing(a)
+        assertEquals(1.5f, podcasts.speed.value)
+        val prefs = desktop.player.PlayerPrefs(episodeSpeed = podcasts.lastSpeed, showSpeeds = podcasts.showSpeeds)
+        assertEquals("the player has it before the window says what plays", 1.5, prefs.speedOf(a).first, 0.0001)
+        assertEquals(2.0, prefs.speedOf(b).first, 0.0001)
+        assertEquals("Listen together stays at 1×", 1.0, prefs.forParty().speedOf(a).first, 0.0001)
+
+        val anew = DesktopPodcasts(tmp.root, PodcastSource.None)
+        anew.playing(b)
+        assertEquals(2f, anew.speed.value)
+        anew.playing(episode("episode000c", "show-c"))
+        assertEquals(1f, anew.speed.value)
+    }
+
+    @Test
     fun homeAndSearchHandleSignedInCountryFallbackAndErrors() = runBlocking {
         val show = PodcastItem("MPSPP1", "Made-Up Show", "Host", null)
         val ep = Song(id = "vid1", title = "Made-Up Ep", artists = listOf(ArtistRef("Host")), durationSec = 300, isEpisode = true)

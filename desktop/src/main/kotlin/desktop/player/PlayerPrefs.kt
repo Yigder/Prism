@@ -42,10 +42,11 @@ data class PlayerPrefs(
     /** Settings → Playback → Shuffle button: shuffle and Smart Shuffle, or shuffle only (`shuffle_button`). */
     val shuffleButton: ShuffleButton = ShuffleButton.SHUFFLE_AND_SMART,
     /**
-     * Podcast episodes' speed (the phone's episodeSpeed: 1×, 1.25×, 1.5×, 1.75×, 2×, 0.75× from the speed button), for
-     * this run only, as on the phone; given by desktop.podcasts.DesktopPodcasts.
+     * The podcast speed last picked in this run (1×, 1.25×, 1.5×, 1.75×, 2×, 0.75× from the speed button), for shows
+     * never set; [showSpeeds] has each set show's own. Both as on the phone, given by desktop.podcasts.DesktopPodcasts.
      */
     val episodeSpeed: Float = 1f,
+    val showSpeeds: Map<String, Float> = emptyMap(),
     /** Settings → Playback → Song to song: crossfade, Automix, "Blend when I skip" (all off unless given). */
     val mix: MixSettings = MixSettings(),
     /** DJ mode's energy curve (`dj_flow`, set in the queue). */
@@ -57,7 +58,7 @@ data class PlayerPrefs(
      */
     fun speedOf(song: Song?): Pair<Double, Int> = when {
         song == null || song.isLive -> 1.0 to 0
-        song.isEpisode -> episodeSpeed.toDouble().coerceIn(0.5, 2.0) to 0
+        song.isEpisode -> (song.podcastId?.let(showSpeeds::get) ?: episodeSpeed).toDouble().coerceIn(0.5, 2.0) to 0
         else -> speed.toDouble().coerceIn(0.5, 2.0) to semitones.coerceIn(-12, 12)
     }
 
@@ -67,7 +68,7 @@ data class PlayerPrefs(
      * explicit song too, as on the phone) and pauses at once when the host does, with no fade going on out loud.
      */
     fun forParty(guest: Boolean = false) = copy(
-        speed = 1f, semitones = 0, episodeSpeed = 1f, skipSilence = false, skipSilenceEpisodes = false, songsEverywhere = false, mix = MixSettings(),
+        speed = 1f, semitones = 0, episodeSpeed = 1f, showSpeeds = emptyMap(), skipSilence = false, skipSilenceEpisodes = false, songsEverywhere = false, mix = MixSettings(),
         pauseFade = pauseFade && !guest, explicit = if (guest) ExplicitContent.SHOW else explicit,
     )
 

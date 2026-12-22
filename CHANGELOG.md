@@ -7,6 +7,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### New
 
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
+- **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 
 ## 1.9.1
 

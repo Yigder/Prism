@@ -2,6 +2,7 @@ package desktop.podcasts
 
 import android.content.FilePrefsContext
 import com.prism.music.data.EpisodeProgress
+import com.prism.music.data.EpisodeSpeeds
 import com.prism.music.data.innertube.InnerTubeException
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.innertube.YouTubeMusic
@@ -66,7 +67,7 @@ data class PodcastsHome(val yourShows: List<PodcastItem>, val saved: List<Song>,
  * Podcasts on the desktop (milestone 4, B10), as on the phone: YouTube Music's shows and episodes ([source]), shows
  * added by their RSS feed (the phone's [RssPodcasts], in `library/rss-shows.json` of the data folder, as the phone keeps
  * them), how far into each episode the listener got (the phone's [EpisodeProgress], its two prefs files in `prefs/`),
- * and the speed episodes play at ([speed], for this run only, as on the phone).
+ * and each show's playback speed (the phone's [EpisodeSpeeds], beside it).
  */
 class DesktopPodcasts(
     dataDir: File,
@@ -77,19 +78,44 @@ class DesktopPodcasts(
         .newBuilder().addNetworkInterceptor(com.prism.music.data.OfflineMode.Interceptor()).build(),
 ) {
     val rss = RssPodcasts(File(dataDir, RssPodcasts.DIR), feedClient)
-    val progress = EpisodeProgress(FilePrefsContext(File(dataDir, "prefs")))
+    private val prefs = FilePrefsContext(File(dataDir, "prefs"))
+    val progress = EpisodeProgress(prefs)
+    private val speeds = EpisodeSpeeds(prefs)
 
     /** Stops any in-flight internet podcast feed or audio requests (used when Offline mode turns on). */
     fun cancelInternetCalls() = desktop.net.StreamHttp.cancelInternetCalls(feedClient, audioClient)
 
+    private var playing: Song? = null
     private val _speed = MutableStateFlow(1f)
-    /** Episodes' speed: 1× unless picked with the speed button. */
+    /** The playing episode's speed, for the speed button: its show's, else the last picked (1× after a start). */
     val speed: StateFlow<Float> = _speed.asStateFlow()
 
-    /** The next speed the button gives (1× → 1.25× → 1.5× → 1.75× → 2× → 0.75× → 1×). */
-    fun nextSpeed() { _speed.value = SPEEDS[(SPEEDS.indexOf(_speed.value) + 1).mod(SPEEDS.size)] }
+    /** Each show's speed, for the player's settings: an episode starts at its own, whatever played before it. */
+    @Volatile
+    var showSpeeds: Map<String, Float> = speeds.all()
+        private set
 
-    fun setSpeed(speed: Float) { _speed.value = speed.coerceIn(0.5f, 2f) }
+    /** The speed last picked: what an episode of a show never set plays at. */
+    val lastSpeed: Float get() = speeds.last
+
+    /** What's playing now (the window tells, from the player's state). */
+    @Synchronized
+    fun playing(song: Song?) {
+        playing = song
+        _speed.value = speeds.of(song).coerceIn(0.5f, 2f)
+    }
+
+    /** The next speed the button gives (1× → 1.25× → 1.5× → 1.75× → 2× → 0.75× → 1×). */
+    fun nextSpeed() { setSpeed(SPEEDS[(SPEEDS.indexOf(_speed.value) + 1).mod(SPEEDS.size)]) }
+
+    /** Picked while [playing]'s episode played: its show keeps it. */
+    @Synchronized
+    fun setSpeed(speed: Float) {
+        val s = speed.coerceIn(0.5f, 2f)
+        speeds.pick(playing, s)
+        showSpeeds = speeds.all()
+        _speed.value = s
+    }
 
     /** Where an episode starts: where it was left, or 0 (a song, or one heard to the end). */
     fun resumeAt(song: Song): Long = if (song.isEpisode) progress.positionOf(song.id) else 0L

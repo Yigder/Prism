@@ -725,6 +725,7 @@ class AppContainer(val app: Application) {
     val savedColors = com.prism.music.data.prefs.SavedColors(app)
     /** Where each podcast episode was left off. */
     val episodes = com.prism.music.data.EpisodeProgress(app)
+    val episodeSpeeds = com.prism.music.data.EpisodeSpeeds(app)
     /** Podcasts added by their RSS feeds: on the phone, no YouTube (Podcasts → Add a podcast by RSS). */
     val rssPodcasts by lazy {
         com.prism.music.data.podcast.RssPodcasts(
