@@ -37,6 +37,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import com.prism.music.family.DoorNow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -73,9 +74,12 @@ class DiscWidget : NowPlayingWidget()
 class StripWidget : NowPlayingWidget()
 
 /** The widgets' buttons that go to the player (a like doesn't need it). */
-private val PLAYER_ACTIONS = setOf(Widgets.ACTION_PLAY, Widgets.ACTION_NEXT, Widgets.ACTION_PREVIOUS, RecognizeWidgets.ACTION_PLAY)
+private val PLAYER_ACTIONS = setOf(
+    Widgets.ACTION_PLAY, Widgets.ACTION_NEXT, Widgets.ACTION_PREVIOUS, RecognizeWidgets.ACTION_PLAY,
+    Widgets.ACTION_SHUFFLE, Widgets.ACTION_REPEAT, Widgets.ACTION_RADIO,
+)
 
-/** The widgets' buttons. Tapping one counts as using Prism, so playback may start from here. */
+/** The widgets' buttons, and the family door's. Tapping one counts as using Prism, so playback may start from here. */
 class WidgetActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val c = context.container
@@ -84,7 +88,12 @@ class WidgetActionReceiver : BroadcastReceiver() {
             Widgets.ACTION_NEXT -> c.player.next()
             Widgets.ACTION_PREVIOUS -> c.player.previous()
             RecognizeWidgets.ACTION_PLAY -> RecognizeWidgets.songFrom(intent)?.let(c.player::playSingle)
-            Widgets.ACTION_LIKE -> (c.player.currentSong.value ?: Widgets.lastSong(context))?.let { song ->
+            Widgets.ACTION_SHUFFLE -> c.player.toggleShuffle()
+            Widgets.ACTION_REPEAT -> c.player.cycleRepeat()
+            Widgets.ACTION_RADIO -> (c.player.currentSong.value ?: DoorNow.lastSong(context))?.let { c.player.playRadio(it) }
+            Widgets.ACTION_LIKE -> (c.player.currentSong.value
+                ?: if (intent.getBooleanExtra(DoorNow.FROM_DOOR, false)) DoorNow.lastSong(context) else Widgets.lastSong(context))?.let { song ->
+                DoorNow.liked(context, song.id, song.id !in c.library.likedIds.value)
                 c.library.toggleLike(song)
                 // The heart shows the change at once; the service confirms it when the like lands.
                 Widgets.update(context, song, c.player.isPlaying.value, song.id !in c.library.likedIds.value, null, null)
@@ -112,6 +121,10 @@ object Widgets {
     const val ACTION_NEXT = "com.prism.music.widget.NEXT"
     const val ACTION_PREVIOUS = "com.prism.music.widget.PREVIOUS"
     const val ACTION_LIKE = "com.prism.music.widget.LIKE"
+    // Only the family door has these.
+    const val ACTION_SHUFFLE = "com.prism.music.widget.SHUFFLE"
+    const val ACTION_REPEAT = "com.prism.music.widget.REPEAT"
+    const val ACTION_RADIO = "com.prism.music.widget.RADIO"
 
     private class State(val song: Song?, val playing: Boolean, val liked: Boolean, val positionMs: Long, val durationMs: Long)
 

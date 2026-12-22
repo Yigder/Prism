@@ -1045,7 +1045,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         flushPlayTime()
         saveEpisodePosition()
         saveQueue(now = true)
-        player.currentMediaItem?.toSong()?.let { song ->
+        val last = player.currentMediaItem?.toSong()
+        com.prism.music.family.DoorNow.seen(this, player, last, false, last != null && last.id in c.library.likedIds.value)
+        last?.let { song ->
             com.prism.music.widget.Widgets.update(this, song, false, song.id in c.library.likedIds.value, player.currentPosition, player.duration.takeIf { it > 0 })
         }
         mix.release()
@@ -1396,6 +1398,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) {
         if (playbackParameters.speed == 1f) restoreMusicSpeed()
+        tellDoor()
     }
 
     /**
@@ -1612,6 +1615,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (reason == Player.DISCONTINUITY_REASON_SEEK && player.playbackState == Player.STATE_IDLE && player.playerError != null) player.prepare()
         // 1.8.8: a seek by the listener during a skip-blend finishes it at once on the new song.
         if (::skipFade.isInitialized) skipFade.discontinuity(reason)
+        tellDoor()
     }
 
     override fun onPlayerError(error: PlaybackException) {
@@ -3409,6 +3413,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private fun pushWidgets(progressOnly: Boolean = false) {
         if (!::player.isInitialized) return
         val song = player.currentMediaItem?.toSong()
+        tellDoor(song)
         if (progressOnly && !screenOn()) widgetsBehind = true
         else {
             widgetsBehind = false
@@ -3421,6 +3426,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Discord shows what's playing too, when that's on (it only sends what changed).
         c.discord.show(song, player.isPlaying, player.currentPosition, player.duration.takeIf { it > 0 } ?: 0)
     }
+
+    /** The family door's copy of what's playing (it only announces what changed). */
+    private fun tellDoor(song: Song? = player.currentMediaItem?.toSong()) = com.prism.music.family.DoorNow.seen(
+        this, player, song,
+        player.playWhenReady && player.playbackState != Player.STATE_ENDED && player.playbackState != Player.STATE_IDLE,
+        song != null && song.id in c.library.likedIds.value,
+    )
 
     /** A fresh shuffle order each time shuffle goes on, current song first. */
     private fun reshuffle() {
