@@ -5434,6 +5434,9 @@
     <string name="support_prism">Suportahan ang Prism</string>
     <string name="support_prism_info">Ang suporta ang pambayad sa mga test phone at tool na ginagamit sa paggawa ng Prism. Libre pa rin ang lahat ng feature, suportahan mo man ito o hindi. Binubuksan ang Ko-fi sa browser mo.</string>
     <string name="support_prism_keywords">donate tip kape salamat tulong developer suporta</string>
+    <string name="support_goal_test_phone">Test phone</string>
+    <string name="support_goal_line">%1$s: %2$s sa %3$s, noong %4$s</string>
+    <string name="support_goal_reached">%1$s: naabot na ang %2$s. Salamat!</string>
     <string name="i_ve_supported_prism">Sinuportahan ko na ang Prism</string>
     <string name="i_ve_supported_prism_info">Pinapatay ang lahat ng paghingi ng suporta sa Prism, habambuhay. Walang sinusuri: salita mo ang basehan.</string>
     <string name="i_ve_supported_prism_keywords">nag-donate supporter itago paghingi tigilan</string>
@@ -5444,8 +5447,9 @@
     <string name="supporters_thank_you">Salamat</string>
     <string name="supporters_empty">Wala pang pangalan dito. Ang iyo ang maaaring maging una.</string>
     <string name="support_on_kofi">Suportahan sa Ko-fi</string>
+    <string name="support_on_github">Suportahan sa GitHub</string>
     <string name="don_t_show_again">Huwag nang ipakita</string>
-    <string name="support_hours_title">100 oras ng musika kasama ang Prism</string>
+    <string name="support_hours_title">30 oras ng musika kasama ang Prism</string>
     <string name="support_hours_body">Libre ito at gawa ng isang tao: kung sulit ito ng isang kape para sa iyo, iyon ang nagpapatuloy dito.</string>
     <string name="support_made_by_one_person">Gawa ng isang tao.</string>
     <string name="support_whats_new_line">Libre ang Prism at gawa ng isang tao. Kung gusto mo ito, puwede mo itong suportahan.</string>

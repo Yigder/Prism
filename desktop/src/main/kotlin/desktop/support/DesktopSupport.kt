@@ -32,6 +32,7 @@ import com.prism.music.R
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.tr
 import com.prism.music.ui.support.SupportAsks
+import com.prism.music.ui.support.SupportGoal
 import com.prism.music.ui.support.SupportMarks
 import com.prism.music.ui.support.Supporters
 import com.prism.music.ui.theme.PrismIcons
@@ -73,6 +74,9 @@ class DesktopSupport(
         /** The list shipped with this build (the phone's `assets/supporters.json`, packed read only). */
         fun supporters(): Supporters = Supporters.read(android.content.Context())
 
+        /** The support goal shipped with the phone's assets, if there is one (1.9.2). */
+        fun supportGoal(): SupportGoal? = SupportGoal.read(android.content.Context())
+
         fun openInBrowser(url: String) {
             runCatching { java.awt.Desktop.getDesktop().browse(java.net.URI(url)) }
         }
@@ -91,7 +95,7 @@ object SupportTags {
 }
 
 /**
- * The 100-hour card on Home (the phone's SupportHomeCard): once this computer's listening passes [SupportAsks.HOURS]
+ * The 30-hour card on Home (the phone's SupportHomeCard): once this computer's listening passes [SupportAsks.HOURS]
  * hours and the rules say so. "Support on Ko-fi" and "Don't show again" each end it for good; seen and not answered, it
  * stays, and is the only ask on the days it shows.
  */

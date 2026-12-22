@@ -5434,6 +5434,9 @@
     <string name="support_prism">Prism steunen</string>
     <string name="support_prism_info">Met steun worden de testtelefoons en tools betaald waarmee Prism wordt gemaakt. Alle functies blijven gratis, of je Prism nu steunt of niet. Opent Ko-fi in je browser.</string>
     <string name="support_prism_keywords">doneren donatie fooi koffie bedankt helpen ontwikkelaar steunen</string>
+    <string name="support_goal_test_phone">Testtelefoon</string>
+    <string name="support_goal_line">%1$s: %2$s van %3$s, stand op %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s bereikt. Bedankt!</string>
     <string name="i_ve_supported_prism">Ik heb Prism gesteund</string>
     <string name="i_ve_supported_prism_info">Zet alle verzoeken om Prism te steunen voorgoed uit. Er wordt niets gecontroleerd: we gaan op je woord af.</string>
     <string name="i_ve_supported_prism_keywords">gedoneerd supporter verbergen verzoeken niet meer vragen</string>
@@ -5444,8 +5447,9 @@
     <string name="supporters_thank_you">Bedankt</string>
     <string name="supporters_empty">Hier staan nog geen namen. De jouwe kan de eerste zijn.</string>
     <string name="support_on_kofi">Steun via Ko-fi</string>
+    <string name="support_on_github">Steun via GitHub</string>
     <string name="don_t_show_again">Niet meer tonen</string>
-    <string name="support_hours_title">100 uur muziek met Prism</string>
+    <string name="support_hours_title">30 uur muziek met Prism</string>
     <string name="support_hours_body">Het is gratis en gemaakt door één persoon: als het je een kopje koffie waard is, houdt dat het draaiend.</string>
     <string name="support_made_by_one_person">Gemaakt door één persoon.</string>
     <string name="support_whats_new_line">Prism is gratis en gemaakt door één persoon. Als je het fijn vindt, kun je het steunen.</string>

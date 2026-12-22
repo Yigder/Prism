@@ -5353,6 +5353,9 @@
     <string name="support_prism">支持 Prism</string>
     <string name="support_prism_info">支持的钱用于购买制作 Prism 所用的测试手机和工具。无论你是否支持，所有功能都保持免费。会在浏览器中打开 Ko-fi。</string>
     <string name="support_prism_keywords">捐赠 打赏 咖啡 感谢 帮助 开发者 赞助</string>
+    <string name="support_goal_test_phone">测试手机</string>
+    <string name="support_goal_line">%1$s：%2$s / %3$s，截至 %4$s</string>
+    <string name="support_goal_reached">%1$s：已达到 %2$s。谢谢！</string>
     <string name="i_ve_supported_prism">我已支持 Prism</string>
     <string name="i_ve_supported_prism_info">永久关闭所有支持 Prism 的提示。不会做任何核实：全凭你的一句话。</string>
     <string name="i_ve_supported_prism_keywords">已捐赠 支持者 隐藏 提示 不再提醒</string>
@@ -5363,8 +5366,9 @@
     <string name="supporters_thank_you">感谢</string>
     <string name="supporters_empty">这里还没有名字。第一个可能就是你。</string>
     <string name="support_on_kofi">在 Ko-fi 上支持</string>
+    <string name="support_on_github">在 GitHub 上支持</string>
     <string name="don_t_show_again">不再显示</string>
-    <string name="support_hours_title">与 Prism 一起听了 100 小时音乐</string>
+    <string name="support_hours_title">与 Prism 一起听了 30 小时音乐</string>
     <string name="support_hours_body">它免费，由一个人制作：如果你觉得值一杯咖啡，就能让它继续下去。</string>
     <string name="support_made_by_one_person">由一个人制作。</string>
     <string name="support_whats_new_line">Prism 免费，由一个人制作。如果你喜欢，可以支持它。</string>

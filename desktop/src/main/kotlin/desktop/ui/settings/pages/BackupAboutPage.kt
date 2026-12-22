@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
+import com.prism.music.Strings
 import com.prism.music.data.CheckStatus
 import com.prism.music.data.SelfTest
 import com.prism.music.data.SelfTestRow
@@ -28,6 +29,8 @@ import com.prism.music.tr
 import com.prism.music.ui.screens.settings.LinkRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.support.SupportAsks
+import com.prism.music.ui.support.SupportGoal
+import com.prism.music.ui.support.SupportGoalLine
 import com.prism.music.ui.support.Supporters
 import desktop.diagnostics.DesktopSelfTest
 import desktop.diagnostics.DiagnosticsActions
@@ -44,11 +47,31 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
+import java.util.Locale
 
 private const val SOURCE_URL = "https://github.com/Yigder/Prism"
 
 /** Opens [url] in the browser (only on a click). */
 private fun openInBrowser(url: String) = DesktopSupport.openInBrowser(url)
+
+/** Windows' own way of writing a date, unless Prism speaks another language: then that language's. */
+private fun dateLocale(): Locale =
+    Locale.getDefault(Locale.Category.FORMAT).takeIf { it.language == Strings.activeLocale().language } ?: Strings.activeLocale()
+
+/** Support Prism's row, with the goal's line under it when one ships (1.9.2). */
+@Composable
+internal fun SupportRows(
+    goal: SupportGoal? = remember { DesktopSupport.supportGoal() },
+    open: (String) -> Unit = ::openInBrowser,
+    sponsors: String = SupportAsks.SPONSORS_URL,
+) {
+    LinkRow(
+        tr(R.string.support_prism), value = "Ko-fi", info = tr(R.string.d_override_support_prism_info), external = true,
+        below = goal?.let { g -> { SupportGoalLine(g, dateLocale()) } },
+    ) { open(SupportAsks.KOFI_URL) }
+    // GitHub Sponsors beside Ko-fi, only with an address.
+    if (sponsors.isNotEmpty()) LinkRow(tr(R.string.support_on_github), value = "GitHub Sponsors", external = true) { open(sponsors) }
+}
 
 /** Tags for tests. */
 object BackupAboutTags {
@@ -115,7 +138,7 @@ object BackupAboutPage : PageSpec {
                     LinkRow(tr(R.string.whats_new), Modifier.testTag("about_whats_new"), onClick = open)
                 }
                 ctx.actions.checkUpdates?.let { UpdateCheckRow(it) }
-                LinkRow(tr(R.string.support_prism), value = "Ko-fi", info = tr(R.string.d_override_support_prism_info), external = true) { openInBrowser(SupportAsks.KOFI_URL) }
+                SupportRows()
                 SwitchRow(
                     tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
                     changed = s.behavior.supported != d.behavior.supported,

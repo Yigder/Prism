@@ -19,12 +19,18 @@ import java.time.ZoneId
  * - never before the first run is finished, never in the first [QUIET_DAYS] days after install;
  * - never two different asks on one calendar day;
  * - each ask once ([Ask.key] is its mark);
- * - the 100-hour card only once the phone's own listening reaches [HOURS], and not while another Home offer shows.
+ * - the 30-hour card only once the phone's own listening reaches [HOURS], and not while another Home offer shows.
  */
 object SupportAsks {
     const val KOFI_URL = "https://ko-fi.com/yigder"
     const val QUIET_DAYS = 7L
-    const val HOURS = 100L
+    /**
+     * The GitHub Sponsors page, once the owner has one. Empty until then, and with it empty Prism shows nothing about
+     * GitHub Sponsors (1.9.2, plan §11 item 2).
+     */
+    const val SPONSORS_URL = ""
+
+    const val HOURS = 30L
     val HOURS_MS = HOURS * 3_600_000L
     private const val DAY_MS = 86_400_000L
 

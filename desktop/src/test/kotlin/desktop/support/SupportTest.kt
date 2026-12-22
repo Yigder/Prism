@@ -18,7 +18,7 @@ import java.io.File
 
 /**
  * B48 on the desktop: the Supporters list is the phone's file as it ships, and the support asks follow the phone's rules
- * (a quiet first week from Prism's first run here, the Home card after 100 hours, each ask once, one a day, never with
+ * (a quiet first week from Prism's first run here, the Home card after 30 hours, each ask once, one a day, never with
  * "I've supported Prism").
  */
 class SupportTest {
@@ -53,7 +53,7 @@ class SupportTest {
 
     private fun settings(supported: Boolean = false) = AppSettings(onboarded = true, behavior = BehaviorPrefs(supported = supported))
 
-    @Test fun theHomeCardWaitsForAQuietWeekAndOneHundredHours() {
+    @Test fun theHomeCardWaitsForAQuietWeekAndThirtyHours() {
         SupportMarks.testInstalledAt = start
         val s = support()
         SupportMarks.testNow = start + 3 * day

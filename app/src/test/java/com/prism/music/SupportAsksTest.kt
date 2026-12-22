@@ -30,7 +30,7 @@ class SupportAsksTest {
     private val day = 86_400_000L
     private val installed = at(1)
 
-    /** Prism set up, installed long enough ago, 100 hours heard, nothing shown yet: every ask is due. */
+    /** Prism set up, installed long enough ago, 30 hours heard, nothing shown yet: every ask is due. */
     private fun ready(now: Long = at(20)) = SupportAsks.State(
         now = now, installedAt = installed, onboarded = true, supported = false, listenedMs = SupportAsks.HOURS_MS, zone = zone,
     )
@@ -81,7 +81,7 @@ class SupportAsksTest {
     }
 
     @Test fun neverTwoAsksOnOneDay() {
-        // What's new showed its line this morning: the 100-hour card waits for tomorrow.
+        // What's new showed its line this morning: the 30-hour card waits for tomorrow.
         val morning = at(20, 8)
         val s = ready(now = at(20, 23, 59)).copy(lastAskKey = SupportAsks.whatsNew(67).key, lastAskAt = morning, shown = setOf(SupportAsks.whatsNew(67).key))
         assertFalse(SupportAsks.due(SupportAsks.HOME, s))
@@ -96,12 +96,22 @@ class SupportAsksTest {
         assertTrue(SupportAsks.due(SupportAsks.REPLAY, late))
     }
 
-    @Test fun theHomeCardWaitsFor100HoursOfThisPhonesListening() {
+    @Test fun theHomeCardWaitsFor30HoursOfThisPhonesListening() {
         assertFalse(SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = SupportAsks.HOURS_MS - 1)))
         assertTrue(SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = SupportAsks.HOURS_MS)))
-        assertEquals(360_000_000L, SupportAsks.HOURS_MS)
+        assertEquals(108_000_000L, SupportAsks.HOURS_MS)
         // The other asks don't count hours.
         assertTrue(SupportAsks.due(SupportAsks.REPLAY, ready().copy(listenedMs = 0)))
+    }
+
+    /** 1.9.2: the card moved from 100 hours to 30. Seen at 100 stays seen; anyone between the two gets it once. */
+    @Test fun movingTheHomeCardTo30HoursShowsItOnceAndNeverAgain() {
+        val hour = 3_600_000L
+        assertFalse(SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = 29 * hour)))
+        assertTrue("between 30 and 100 hours", SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = 60 * hour)))
+        // The mark kept by a phone that answered the card at 100 hours, read by this version.
+        assertEquals("home_hours", SupportAsks.HOME.key)
+        assertFalse("already seen", SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = 150 * hour, shown = setOf("home_hours"))))
     }
 
     @Test fun theHomeCardNeverBesideAnotherOffer() {

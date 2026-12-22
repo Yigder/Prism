@@ -5596,6 +5596,9 @@
     <string name="support_prism">Podpořit Prism</string>
     <string name="support_prism_info">Podpora platí testovací telefony a nástroje, se kterými Prism vzniká. Všechny funkce zůstávají zdarma, ať Prism podpoříš, nebo ne. Otevře Ko-fi v prohlížeči.</string>
     <string name="support_prism_keywords">dar příspěvek káva poděkování pomoc vývojáři podpora</string>
+    <string name="support_goal_test_phone">Testovací telefon</string>
+    <string name="support_goal_line">%1$s: %2$s z %3$s, stav k %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s vybráno. Děkujeme!</string>
     <string name="i_ve_supported_prism">Prism už podporuji</string>
     <string name="i_ve_supported_prism_info">Navždy vypne všechny výzvy k podpoře Prism. Nic se neověřuje: platí tvé slovo.</string>
     <string name="i_ve_supported_prism_keywords">daroval podporovatel skrýt výzvy nezobrazovat přestat</string>
@@ -5606,8 +5609,9 @@
     <string name="supporters_thank_you">Děkujeme</string>
     <string name="supporters_empty">Zatím tu nejsou žádná jména. Tvoje může být první.</string>
     <string name="support_on_kofi">Podpořit na Ko-fi</string>
+    <string name="support_on_github">Podpořit na GitHubu</string>
     <string name="don_t_show_again">Už nezobrazovat</string>
-    <string name="support_hours_title">100 hodin hudby s Prism</string>
+    <string name="support_hours_title">30 hodin hudby s Prism</string>
     <string name="support_hours_body">Je zdarma a dělá ho jeden člověk: pokud je ti za kávu, pomůže mu to pokračovat.</string>
     <string name="support_made_by_one_person">Dělá ho jeden člověk.</string>
     <string name="support_whats_new_line">Prism je zdarma a dělá ho jeden člověk. Pokud se ti líbí, můžeš ho podpořit.</string>

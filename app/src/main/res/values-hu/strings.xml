@@ -5434,6 +5434,9 @@
     <string name="support_prism">Prism támogatása</string>
     <string name="support_prism_info">A támogatásból a Prism fejlesztéséhez használt tesztelefonok és eszközök telnek. Minden funkció ingyenes marad, akár támogatod, akár nem. Megnyitja a Ko-fit a böngészőben.</string>
     <string name="support_prism_keywords">adomány borravaló kávé köszönöm segítség fejlesztő támogatás</string>
+    <string name="support_goal_test_phone">Tesztelefon</string>
+    <string name="support_goal_line">%1$s: %2$s / %3$s, %4$s állapot</string>
+    <string name="support_goal_reached">%1$s: összegyűlt %2$s. Köszönöm!</string>
     <string name="i_ve_supported_prism">Támogattam a Prismet</string>
     <string name="i_ve_supported_prism_info">Végleg kikapcsolja a Prism támogatására szóló összes felkérést. Semmit nem ellenőrzünk: elég a szavad.</string>
     <string name="i_ve_supported_prism_keywords">adományoztam támogató elrejt kérések ne kérdezz</string>
@@ -5444,8 +5447,9 @@
     <string name="supporters_thank_you">Köszönet</string>
     <string name="supporters_empty">Itt még nincs név. Lehet, hogy a tiéd lesz az első.</string>
     <string name="support_on_kofi">Támogatás a Ko-fin</string>
+    <string name="support_on_github">Támogatás a GitHubon</string>
     <string name="don_t_show_again">Ne mutasd újra</string>
-    <string name="support_hours_title">100 óra zene a Prismmel</string>
+    <string name="support_hours_title">30 óra zene a Prismmel</string>
     <string name="support_hours_body">Ingyenes, és egyetlen ember készíti: ha megér neked egy kávét, azzal életben tartod.</string>
     <string name="support_made_by_one_person">Egyetlen ember készítette.</string>
     <string name="support_whats_new_line">A Prism ingyenes, és egyetlen ember készíti. Ha tetszik, támogathatod.</string>

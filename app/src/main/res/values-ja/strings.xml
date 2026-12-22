@@ -5353,6 +5353,9 @@
     <string name="support_prism">Prism を応援</string>
     <string name="support_prism_info">応援は、Prism の制作に使うテスト用のスマホやツールの費用になります。応援してもしなくても、すべての機能は無料のままです。ブラウザで Ko-fi が開きます。</string>
     <string name="support_prism_keywords">寄付 チップ コーヒー ありがとう 開発者 応援 支援</string>
+    <string name="support_goal_test_phone">テスト用スマホ</string>
+    <string name="support_goal_line">%1$s：%3$s 中 %2$s（%4$s 時点）</string>
+    <string name="support_goal_reached">%1$s：%2$s を達成しました。ありがとうございます！</string>
     <string name="i_ve_supported_prism">Prism を応援しました</string>
     <string name="i_ve_supported_prism_info">Prism への応援のお願いを、今後ずっと表示しません。確認は一切しません。あなたの申告を信じます。</string>
     <string name="i_ve_supported_prism_keywords">寄付した 支援者 非表示 お願い 表示しない</string>
@@ -5363,8 +5366,9 @@
     <string name="supporters_thank_you">ありがとうございます</string>
     <string name="supporters_empty">まだ名前はありません。最初の1人はあなたかもしれません。</string>
     <string name="support_on_kofi">Ko-fi で応援</string>
+    <string name="support_on_github">GitHub で応援</string>
     <string name="don_t_show_again">今後表示しない</string>
-    <string name="support_hours_title">Prism で 100 時間の音楽</string>
+    <string name="support_hours_title">Prism で 30 時間の音楽</string>
     <string name="support_hours_body">Prism は無料で、1人で作っています。コーヒー1杯分の価値があると思っていただけたら、続ける力になります。</string>
     <string name="support_made_by_one_person">1人で作っています。</string>
     <string name="support_whats_new_line">Prism は無料で、1人で作っています。気に入ったら、応援してもらえるとうれしいです。</string>

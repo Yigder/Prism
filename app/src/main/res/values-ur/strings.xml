@@ -5434,6 +5434,9 @@
     <string name="support_prism">Prism کی مدد کریں</string>
     <string name="support_prism_info">آپ کی مدد ان ٹیسٹ فونز اور ٹولز کا خرچ اٹھاتی ہے جن سے Prism بنایا جاتا ہے۔ آپ مدد کریں یا نہ کریں، ہر فیچر مفت رہتا ہے۔ Ko-fi آپ کے براؤزر میں کھلتا ہے۔</string>
     <string name="support_prism_keywords">عطیہ ٹپ کافی شکریہ مدد ڈویلپر</string>
+    <string name="support_goal_test_phone">ٹیسٹ فون</string>
+    <string name="support_goal_line">%1$s: %3$s میں سے %2$s، %4$s تک</string>
+    <string name="support_goal_reached">%1$s: %2$s پورے ہو گئے۔ شکریہ!</string>
     <string name="i_ve_supported_prism">میں نے Prism کی مدد کی ہے</string>
     <string name="i_ve_supported_prism_info">Prism کی مدد کے لیے ہر درخواست ہمیشہ کے لیے بند کر دیتا ہے۔ کچھ بھی جانچا نہیں جاتا: یہ آپ کی بات ہے۔</string>
     <string name="i_ve_supported_prism_keywords">عطیہ مددگار چھپائیں درخواستیں پوچھنا بند</string>
@@ -5444,8 +5447,9 @@
     <string name="supporters_thank_you">شکریہ</string>
     <string name="supporters_empty">یہاں ابھی کوئی نام نہیں۔ پہلا نام آپ کا ہو سکتا ہے۔</string>
     <string name="support_on_kofi">Ko-fi پر مدد کریں</string>
+    <string name="support_on_github">GitHub پر مدد کریں</string>
     <string name="don_t_show_again">دوبارہ نہ دکھائیں</string>
-    <string name="support_hours_title">Prism کے ساتھ 100 گھنٹے کی موسیقی</string>
+    <string name="support_hours_title">Prism کے ساتھ 30 گھنٹے کی موسیقی</string>
     <string name="support_hours_body">یہ مفت ہے اور ایک شخص نے بنایا ہے: اگر آپ کے لیے ایک کافی کے برابر ہے تو اسے چلتا رکھنے میں مدد ملتی ہے۔</string>
     <string name="support_made_by_one_person">ایک شخص کا بنایا ہوا۔</string>
     <string name="support_whats_new_line">Prism مفت ہے اور ایک شخص نے بنایا ہے۔ اگر پسند آئے تو آپ اس کی مدد کر سکتے ہیں۔</string>

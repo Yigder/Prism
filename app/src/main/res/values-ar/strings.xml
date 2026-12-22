@@ -5758,6 +5758,9 @@
     <string name="support_prism">دعم Prism</string>
     <string name="support_prism_info">يغطي الدعم تكلفة الهواتف التجريبية والأدوات التي يُصنع بها Prism. تبقى كل الميزات مجانية، سواء دعمته أم لا. يفتح Ko-fi في متصفحك.</string>
     <string name="support_prism_keywords">تبرع إكرامية قهوة شكرا مساعدة المطور دعم</string>
+    <string name="support_goal_test_phone">هاتف تجريبي</string>
+    <string name="support_goal_line">%1$s: %2$s من %3$s، حتى %4$s</string>
+    <string name="support_goal_reached">%1$s: تم بلوغ %2$s. شكرًا لكم!</string>
     <string name="i_ve_supported_prism">لقد دعمت Prism</string>
     <string name="i_ve_supported_prism_info">يوقف كل طلبات دعم Prism نهائيًا. لا يُتحقق من شيء: كلمتك تكفي.</string>
     <string name="i_ve_supported_prism_keywords">تبرعت داعم إخفاء طلبات إيقاف</string>
@@ -5768,8 +5771,9 @@
     <string name="supporters_thank_you">شكرًا لكم</string>
     <string name="supporters_empty">لا توجد أسماء هنا بعد. قد يكون اسمك الأول.</string>
     <string name="support_on_kofi">ادعم على Ko-fi</string>
+    <string name="support_on_github">ادعم على GitHub</string>
     <string name="don_t_show_again">لا تعرض مرة أخرى</string>
-    <string name="support_hours_title">100 ساعة من الموسيقى مع Prism</string>
+    <string name="support_hours_title">30 ساعة من الموسيقى مع Prism</string>
     <string name="support_hours_body">مجاني ويصنعه شخص واحد: إن كان يستحق عندك فنجان قهوة، فهذا يبقيه مستمرًا.</string>
     <string name="support_made_by_one_person">صنعه شخص واحد.</string>
     <string name="support_whats_new_line">Prism مجاني ويصنعه شخص واحد. إن أعجبك، يمكنك دعمه.</string>

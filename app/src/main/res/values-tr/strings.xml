@@ -5434,6 +5434,9 @@
     <string name="support_prism">Prism\'i destekle</string>
     <string name="support_prism_info">Destek, Prism\'in yapıldığı test telefonlarının ve araçların masrafını karşılar. Desteklesen de desteklemesen de her özellik ücretsiz kalır. Ko-fi\'yi tarayıcında açar.</string>
     <string name="support_prism_keywords">bağış bahşiş kahve teşekkür yardım geliştirici destek</string>
+    <string name="support_goal_test_phone">Test telefonu</string>
+    <string name="support_goal_line">%1$s: %2$s / %3$s, %4$s itibarıyla</string>
+    <string name="support_goal_reached">%1$s: %2$s hedefine ulaşıldı. Teşekkürler!</string>
     <string name="i_ve_supported_prism">Prism\'i destekledim</string>
     <string name="i_ve_supported_prism_info">Prism\'i desteklemeye dair tüm istekleri kalıcı olarak kapatır. Hiçbir şey kontrol edilmez: sözüne güveniriz.</string>
     <string name="i_ve_supported_prism_keywords">bağış yaptım destekçi gizle istekleri durdur</string>
@@ -5444,8 +5447,9 @@
     <string name="supporters_thank_you">Teşekkürler</string>
     <string name="supporters_empty">Burada henüz isim yok. İlk sen olabilirsin.</string>
     <string name="support_on_kofi">Ko-fi\'de destekle</string>
+    <string name="support_on_github">GitHub\'da destekle</string>
     <string name="don_t_show_again">Bir daha gösterme</string>
-    <string name="support_hours_title">Prism ile 100 saat müzik</string>
+    <string name="support_hours_title">Prism ile 30 saat müzik</string>
     <string name="support_hours_body">Ücretsiz ve tek bir kişi tarafından yapılıyor: senin için bir kahve eder diyorsan, devam etmesini sağlar.</string>
     <string name="support_made_by_one_person">Tek bir kişi tarafından yapıldı.</string>
     <string name="support_whats_new_line">Prism ücretsiz ve tek bir kişi tarafından yapılıyor. Beğendiysen destekleyebilirsin.</string>

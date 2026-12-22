@@ -21,7 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * 1.8.7.6, Support Prism's 100-hour card (plan-1.8.7.6 §4.1 S4, §4.6 S-c): with 100 hours of plays on this phone and
+ * 1.8.7.6, Support Prism's 30-hour card (plan-1.8.7.6 §4.1 S4, §4.6 S-c): with 30 hours of plays on this phone and
  * Prism installed weeks ago, Home shows the card; "Don't show again" takes it away for good, also after the activity is
  * made again; with "I've supported Prism" on it never shows.
  */
@@ -30,7 +30,7 @@ class SupportAppTest {
     @get:Rule val compose = createEmptyComposeRule()
     @get:Rule val shots = ScreenshotOnFailure()
 
-    private val title = "100 hours of music with Prism"
+    private val title = "30 hours of music with Prism"
 
     @Before fun seed() {
         Fixture.ready()
@@ -39,8 +39,8 @@ class SupportAppTest {
             // Smart Downloads answered, so its card (an offer of its own) isn't on Home beside this one.
             c.settings.editNow { it[booleanPreferencesKey("smart_downloads")] = false }
             val now = System.currentTimeMillis()
-            // 101 hours of this phone's own listening, an hour a play, over the last weeks.
-            (1..101).forEach { i ->
+            // 31 hours of this phone's own listening, an hour a play, over the last weeks.
+            (1..31).forEach { i ->
                 c.db.plays().insert(PlayEventEntity(songId = "tst${i.toString().padStart(8, '0')}", timestamp = now - i * 3_600_000L * 5, playedMs = 3_600_000L))
             }
             assertTrue(c.db.plays().totalMs(0, now) >= SupportAsks.HOURS_MS)

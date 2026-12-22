@@ -5353,6 +5353,9 @@
     <string name="support_prism">Sokong Prism</string>
     <string name="support_prism_info">Sokongan membiayai telefon ujian dan alatan yang digunakan untuk membuat Prism. Semua ciri kekal percuma, sama ada anda menyokong atau tidak. Membuka Ko-fi dalam pelayar anda.</string>
     <string name="support_prism_keywords">derma sumbangan kopi terima kasih bantu pembangun</string>
+    <string name="support_goal_test_phone">Telefon ujian</string>
+    <string name="support_goal_line">%1$s: %2$s daripada %3$s, setakat %4$s</string>
+    <string name="support_goal_reached">%1$s: %2$s dicapai. Terima kasih!</string>
     <string name="i_ve_supported_prism">Saya telah menyokong Prism</string>
     <string name="i_ve_supported_prism_info">Menutup semua permintaan untuk menyokong Prism, selama-lamanya. Tiada apa-apa yang disemak: kami percaya cakap anda.</string>
     <string name="i_ve_supported_prism_keywords">menderma penyokong sembunyi permintaan berhenti tanya</string>
@@ -5363,8 +5366,9 @@
     <string name="supporters_thank_you">Terima kasih</string>
     <string name="supporters_empty">Belum ada nama di sini. Nama anda mungkin yang pertama.</string>
     <string name="support_on_kofi">Sokong di Ko-fi</string>
+    <string name="support_on_github">Sokong di GitHub</string>
     <string name="don_t_show_again">Jangan tunjuk lagi</string>
-    <string name="support_hours_title">100 jam muzik bersama Prism</string>
+    <string name="support_hours_title">30 jam muzik bersama Prism</string>
     <string name="support_hours_body">Ia percuma dan dibuat oleh seorang sahaja: jika ia berbaloi dengan secawan kopi bagi anda, itu membantu ia terus berjalan.</string>
     <string name="support_made_by_one_person">Dibuat oleh seorang sahaja.</string>
     <string name="support_whats_new_line">Prism percuma dan dibuat oleh seorang sahaja. Jika anda menyukainya, anda boleh menyokongnya.</string>
