@@ -335,37 +335,44 @@ class SyncNode(
     @Synchronized private fun startBrowsing() {
         if (browse != null || !active.value) return
         val d = finder ?: return
-        browse = runCatching { d.browse(onFound = ::heard, onLost = { n -> found.update { m -> m - n } }) }.getOrNull()
+        val no = ++browseNo
+        browse = runCatching { d.browse(onFound = { heard(it, no) }, onLost = { n -> found.update { m -> m - n } }) }.getOrNull()
     }
 
     private var heardCount = 0L
+    /** This search's number: a name looked up in an older one can come in seconds after it ended, with an old address. */
+    private var browseNo = 0L
 
     /**
      * An announcement heard: kept only when it carries the tag of one of this moment's sync pairings, with at most
      * [MOST_HOSTS] of its home-network addresses. At most [MOST_FOUND] are kept: past it the oldest goes, but never one
      * at a peer's last address that worked. Copied announcements can't crowd out the real one or fill memory.
      */
-    private fun heard(s: SyncFound) {
+    private fun heard(s: SyncFound, no: Long) {
         val partner = SyncIds.partnerOf(kind) ?: return
         val keys = pairings().mapNotNull { LinkKeys.unhex(it.key) }
         val hosts = s.hosts.filter(::onHome).distinct().take(MOST_HOSTS)
         if (hosts.isEmpty() || keys.none { SyncIds.announces(s.attrs, it, partner) }) { found.update { it - s.name }; return }
-        val entry = s.copy(hosts = hosts, heard = synchronized(this) { ++heardCount })
-        found.update { m ->
-            val next = LinkedHashMap(m)
-            next.remove(s.name)
-            next[s.name] = entry
-            while (next.size > MOST_FOUND) {
-                val good = client.lastGood
-                val oldest = next.values.firstOrNull { f -> f.hosts.none { h -> InetSocketAddress(h, f.port) in good } } ?: next.values.first()
-                next.remove(oldest.name)
+        synchronized(this) {
+            if (no != browseNo) return
+            val entry = s.copy(hosts = hosts, heard = ++heardCount)
+            found.update { m ->
+                val next = LinkedHashMap(m)
+                next.remove(s.name)
+                next[s.name] = entry
+                while (next.size > MOST_FOUND) {
+                    val good = client.lastGood
+                    val oldest = next.values.firstOrNull { f -> f.hosts.none { h -> InetSocketAddress(h, f.port) in good } } ?: next.values.first()
+                    next.remove(oldest.name)
+                }
+                next
             }
-            next
         }
     }
 
     @Synchronized private fun stopBrowsing() {
         runCatching { browse?.close() }; browse = null
+        browseNo++
         found.value = emptyMap()
     }
 
