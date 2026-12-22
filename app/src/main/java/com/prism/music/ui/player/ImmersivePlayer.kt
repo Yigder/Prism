@@ -191,13 +191,14 @@ fun ImmersivePlayer(
         val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
         ctl?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         ctl?.hide(WindowInsetsCompat.Type.systemBars())
-        view.keepScreenOn = true
         onDispose {
             // Back to the bars as the settings have them (#115: the status bar may stay hidden).
             com.prism.music.ui.components.SystemBars.apply(ctl, com.prism.music.ui.components.SystemBars.hidden(c.settings.current))
-            view.keepScreenOn = false
         }
     }
+    // The screen stays on by the window's flag, held by name: the view's own flag is the player's (lyrics, a video),
+    // and leaving immersive mode must not switch that off.
+    com.prism.music.ui.KeepScreenOnWhile(true, "immersive")
 
     var drag by remember { mutableFloatStateOf(0f) }
     // Sideways, the cover follows the finger a little; past the mark, letting go changes the song.

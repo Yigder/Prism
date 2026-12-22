@@ -281,6 +281,13 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         updateShift()
     }
 
+    /** Drops the saved audio offset of a song that isn't playing, after its lyrics were timed anew. */
+    fun forgetLyricOffset(songId: String) {
+        if (!c.lyricOffsets.contains(songId)) return
+        c.lyricOffsets.edit().remove(songId).apply()
+        com.prism.music.sync.SyncSignal.changed()
+    }
+
     private fun updateLyricTiming() {
         val song = _current.value
         val vid = player?.currentMediaItem?.videoModeId

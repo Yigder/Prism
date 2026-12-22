@@ -20,7 +20,16 @@ import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import coil3.request.ImageRequest
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.prefs.LyricsBackground
 import com.prism.music.data.prefs.PlayerBackground
+
+/**
+ * Whether the player has a use for the cover's blurred copy: [PlayerGround] with [bg] (as itself, or behind the lyrics
+ * and the queue), or the lyrics page's own background [lyrics].
+ */
+internal fun showsCoverBlur(bg: PlayerBackground, lyrics: LyricsBackground): Boolean =
+    bg == PlayerBackground.MESH || bg == PlayerBackground.BLUR || bg == PlayerBackground.APPEARANCE || bg == PlayerBackground.WHITE ||
+        lyrics == LyricsBackground.BLUR || lyrics == LyricsBackground.CANVAS
 
 /**
  * The full player's background as the listener's Look has it ([bg], resolved), for this phone's player and the other
