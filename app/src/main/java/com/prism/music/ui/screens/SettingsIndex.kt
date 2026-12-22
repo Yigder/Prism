@@ -30,6 +30,8 @@ data class SettingEntry(
     val needsPairedDevice: Boolean = false,
     /** Found only while another Prism app is installed: the row it names shows only then (Same look in all Prism apps). */
     val needsFamilyApp: Boolean = false,
+    /** Found only while the thing its row needs is there ([RowOnlyWith]). */
+    val onlyWith: RowOnlyWith? = null,
     /**
      * For a setting on a page that isn't one of Settings' own (Customize Home): that page's route, which the result opens
      * in place of [page], and its title ([routeTitle]) for the result's line.
@@ -46,6 +48,9 @@ data class SettingEntry(
     /** The line for a page itself (found by its name, and by the names of the old pages it took over). */
     val isPage: Boolean get() = page != null && route == null && group.isBlank() && title == page.title
 }
+
+/** What some rows need to be on the page at all, where no switch the listener could turn on would bring them. */
+enum class RowOnlyWith { WIDE_WINDOW, BROUGHT_HISTORY, PLACED_WIDGET, GLASS_BLUR }
 
 /** A setting that only shows while [on] holds; [hint] says what to change first ("Turn on Crossfade songs first"). */
 class Needs(val hint: String, val on: (com.prism.music.data.prefs.AppSettings) -> Boolean)

@@ -718,7 +718,7 @@ class AppContainer(val app: Application) {
         SimpleCache(File(app.cacheDir, "song_cache"), cacheEvictor, databaseProvider)
     }
     /** Shrinks the song cache to fit, after Smart Downloads' space or its picks changed. */
-    fun trimSongCache() { scope.launch(Dispatchers.IO) { runCatching { cacheEvictor.trim(playerCache) } } }
+    fun trimSongCache(): kotlinx.coroutines.Job = scope.launch(Dispatchers.IO) { runCatching { cacheEvictor.trim(playerCache) } }
     val downloadCache: SimpleCache by lazy {
         SimpleCache(File(app.filesDir, "downloads"), NoOpCacheEvictor(), databaseProvider)
     }

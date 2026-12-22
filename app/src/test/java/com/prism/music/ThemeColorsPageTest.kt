@@ -506,4 +506,10 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         show(glass = true) { ThemeColorsPage(0.dp, onSearch = {}) }
         save("theme-colors", "whole-dark")
     }
+
+    /** Colors left over from a custom light printed "Preset: X → X". */
+    @Test fun leftoverCustomColorsAreNotAChangedPreset() {
+        val leftover = AppSettings(spectrumStops = listOf(0xFF112233.toInt(), 0xFF445566.toInt()))
+        assertEquals(themeColorsChanges(AppSettings(), true), themeColorsChanges(leftover, true))
+    }
 }

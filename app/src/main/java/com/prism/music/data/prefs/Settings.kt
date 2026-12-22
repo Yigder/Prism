@@ -3689,7 +3689,8 @@ class SettingsRepository(
             showOutputDevice = p[K.showOutputDevice] ?: d.showOutputDevice,
             vinylTonearm = p[K.vinylTonearm] ?: d.vinylTonearm,
             // Every part is in the order, a part added later at the end.
-            sessionButtons = p.enumList(K.sessionButtons, d.sessionButtons),
+            // Stored empty is the listener unticking every button, not unset.
+            sessionButtons = if (p[K.sessionButtons] == "") emptyList() else p.enumList(K.sessionButtons, d.sessionButtons),
             scrubberColor = p.enum(K.scrubberColor, d.scrubberColor),
             meshSpeed = p[K.meshSpeed] ?: d.meshSpeed,
             meshIntensity = p[K.meshIntensity] ?: d.meshIntensity,
