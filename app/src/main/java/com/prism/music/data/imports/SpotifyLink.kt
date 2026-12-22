@@ -94,9 +94,10 @@ object SpotifyLink {
         return null
     }
 
-    /** True when [raw] is a Spotify short share URL (`spotify.link/…` or `spoti.fi/…`). */
+    /** True when [raw] is a Spotify short share URL (`spotify.link/…` or `spoti.fi/…`), typed without `https://` too. */
     fun isShortLink(raw: String?): Boolean {
-        val url = raw?.trim()?.trimEnd('.', ',', ')', '"', '\'', '>', ';')?.toHttpUrlOrNull() ?: return false
+        val link = raw?.trim()?.trimEnd('.', ',', ')', '"', '\'', '>', ';') ?: return false
+        val url = (if ("://" in link) link else "https://$link").toHttpUrlOrNull() ?: return false
         return url.host.lowercase() in SHORT_HOSTS && url.pathSegments.any { it.isNotBlank() }
     }
 
@@ -109,6 +110,8 @@ object SpotifyLink {
         return URL_IN_TEXT.findAll(text)
             .map { it.value.trimEnd('.', ',', ')', '"', '\'', '>', ';') }
             .firstOrNull { parse(it) != null || isShortLink(it) }
+            // The link alone, without its https://.
+            ?: text.trim().trimEnd('.', ',', ')', '"', '\'', '>', ';').takeIf { "://" !in it && it.none(Char::isWhitespace) && isShortLink(it) }?.let { "https://$it" }
     }
 
     /**

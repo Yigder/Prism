@@ -97,6 +97,12 @@ class SpotifyLinkTest {
         assertTrue(SpotifyLink.isShortLink("https://spoti.fi/3AbCdEf"))
         assertFalse(SpotifyLink.isShortLink("https://spotify.link/"))
         assertFalse(SpotifyLink.isShortLink("https://evil.spotify.link/abc"))
+        // Typed or pasted without its https://.
+        assertTrue(SpotifyLink.isShortLink("spotify.link/abc123XYZ"))
+        assertEquals("https://spotify.link/abc123XYZ", SpotifyLink.findIn(" spotify.link/abc123XYZ "))
+        assertFalse(SpotifyLink.isShortLink("spotify.link"))
+        assertNull(SpotifyLink.findIn("evil.example/abc"))
+        assertNull(SpotifyLink.findIn("my road trip songs"))
 
         assertEquals(
             "https://open.spotify.com/playlist/5siKKcOnuhWQdX4RHe3Zbb?si=22b",
@@ -236,6 +242,7 @@ class SpotifyLinkTest {
             }
         }
         val ok = SpotifyLink.fetch("https://spotify.link/abc123", okClient)
+        assertTrue("typed without https:// too", SpotifyLink.fetch("spotify.link/abc123", okClient) is SpotifyLink.Outcome.Loaded)
         assertTrue(ok is SpotifyLink.Outcome.Loaded)
         assertEquals("Short Linked", (ok as SpotifyLink.Outcome.Loaded).playlist.name)
 
