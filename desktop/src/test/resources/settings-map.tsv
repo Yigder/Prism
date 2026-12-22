@@ -310,7 +310,8 @@ Playback	tap_song	A		Click a song: play list or insert
 Playback	played_tap	A		Click a played song when shuffled	
 Playback	queue_tap_skips	A		Queue click skips songs above	
 Playback	face_down_pause	C		Face-down phone pauses	
-Playback	pause_on_duck	C		Pause for navigation voice	No clear Windows equivalent
+Playback	pause_on_duck	C		When another app makes a sound	No clear Windows equivalent
+Playback	keep_volume_on_duck	C		When another app makes a sound	No clear Windows equivalent
 Playback	crossfade_curve	A		Crossfade curve	Mix
 Playback	music_speed	A		Default playback speed	Needs time-stretching in desktop audio
 Playback	music_pitch	A		Default pitch	Needs pitch shifting in desktop audio

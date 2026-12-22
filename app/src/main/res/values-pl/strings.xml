@@ -6347,9 +6347,12 @@
     <string name="add_folder_to_queue">Dodaj folder do kolejki</string>
     <string name="select_all">Zaznacz wszystko</string>
     <string name="select_none">Odznacz wszystko</string>
-    <string name="playback_pause_on_duck">Pauza na głos nawigacji</string>
-    <string name="playback_pause_on_duck_info">Gdy inna aplikacja prosi o ściszenie muzyki, tak jak robią to głosy nawigacji, asystenci głosowi i niektóre dźwięki powiadomień, Prism zamiast tego wstrzymuje muzykę i potem ją wznawia. Działa w Android Auto i na telefonie.</string>
-    <string name="playback_pause_on_duck_keywords">nawigacja mapy waze android auto głos ściszanie głośność pauza wznów ducking</string>
+    <string name="playback_other_sounds">Gdy inna aplikacja wydaje dźwięk</string>
+    <string name="playback_other_sounds_lower">Przycisz</string>
+    <string name="playback_other_sounds_pause">Wstrzymaj</string>
+    <string name="playback_other_sounds_keep">Graj dalej</string>
+    <string name="playback_other_sounds_info">Dźwięk to tutaj powiadomienie, głos nawigacji lub asystent głosowy. Przycisz: muzyka w tym czasie cichnie. Wstrzymaj: muzyka się zatrzymuje i potem gra dalej. Graj dalej: muzyka gra z pełną głośnością. Połączenia i aplikacje, które przejmują dźwięk, i tak wstrzymują muzykę. Działa w Android Auto i na telefonie.</string>
+    <string name="playback_pause_on_duck_keywords">nawigacja mapy waze android auto głos ściszanie głośność pauza wznów ducking inna aplikacja graj dalej pełna głośność</string>
     <string name="gb_cover_tap">Dotknięcie</string>
     <string name="gb_cover_tap_info">Co robi pojedyncze dotknięcie okładki w odtwarzaczu. W układzie Okładka lub na pełnoekranowym wideo dotknięcie nadal pokazuje lub ukrywa sterowanie.</string>
     <string name="gb_cover_tap_keywords">dotknięcie okładka pojedyncze grafika akcja odtwórz pauza tekst kolejka polubienie od krawędzi do krawędzi immersyjny tap cover</string>
@@ -6362,7 +6365,7 @@
     <string name="tour_1895_lyrics_coach">Stuknij %1$s, aby je włączyć.</string>
     <string name="tour_1895_also_speed">%1$s: słowa tekstu animują się wolniej lub szybciej</string>
     <string name="tour_1895_also_offline">Bez internetu odtwarzanie i losowanie wybierają tylko utwory dostępne offline</string>
-    <string name="tour_1895_also_duck">%1$s: muzyka się zatrzymuje, zamiast cichnąć</string>
+    <string name="tour_1895_also_duck">%1$s: muzyka może się zatrzymywać, zamiast cichnąć</string>
     <string name="tour_1895_also_cover">Wybierz, co robi stuknięcie w okładkę w odtwarzaczu</string>
     <string name="tour_190_everywhere_title">Prism wszędzie</string>
     <string name="tour_190_everywhere_about">Prism trafia teraz na Twój komputer, a Twoje playlisty mogą Ci towarzyszyć.</string>

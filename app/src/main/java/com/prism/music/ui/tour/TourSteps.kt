@@ -1036,7 +1036,7 @@ const val V1_9_1 = 74
             listOf(
                 tr(R.string.tour_1895_also_speed, tr(R.string.lyrics_motion_speed)),
                 tr(R.string.tour_1895_also_offline),
-                tr(R.string.tour_1895_also_duck, tr(R.string.playback_pause_on_duck)),
+                tr(R.string.tour_1895_also_duck, tr(R.string.playback_other_sounds)),
                 tr(R.string.tour_1895_also_cover),
             ),
             listOf(PrismIcons.Speed, PrismIcons.CloudOff),

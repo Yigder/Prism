@@ -6071,9 +6071,12 @@
     <string name="add_folder_to_queue">將資料夾加入待播清單</string>
     <string name="select_all">全選</string>
     <string name="select_none">全部取消選取</string>
-    <string name="playback_pause_on_duck">導航語音時暫停</string>
-    <string name="playback_pause_on_duck_info">當其他應用程式要求調低音樂音量時，比如導航語音、語音助理和部分通知提示音，Prism 會改為暫停音樂並在結束後繼續播放。適用於 Android Auto 和手機。</string>
-    <string name="playback_pause_on_duck_keywords">導航 地圖 waze android auto 語音 壓低 降低音量 暫停 繼續 navigation maps</string>
+    <string name="playback_other_sounds">其他應用程式發出聲音時</string>
+    <string name="playback_other_sounds_lower">調低音量</string>
+    <string name="playback_other_sounds_pause">暫停</string>
+    <string name="playback_other_sounds_keep">繼續播放</string>
+    <string name="playback_other_sounds_info">這裡的聲音指通知音、導航語音或語音助理。調低音量：這段時間音樂會變小聲。暫停：音樂暫停，結束後繼續。繼續播放：音樂維持原音量播放。來電和接管音訊的應用程式仍會讓音樂暫停。適用於 Android Auto 和手機。</string>
+    <string name="playback_pause_on_duck_keywords">導航 地圖 waze android auto 語音 壓低 降低音量 暫停 繼續 navigation maps 其他應用程式 繼續播放 原音量</string>
     <string name="gb_cover_tap">輕觸</string>
     <string name="gb_cover_tap_info">在播放器封面上輕觸一下時執行的動作。在「封面」版面或全螢幕影片上，輕觸仍是顯示或隱藏控制項。</string>
     <string name="gb_cover_tap_keywords">輕觸 封面 單擊 動作 播放 暫停 歌詞 待播清單 喜歡 滿版 沉浸 tap cover</string>
@@ -6086,7 +6089,7 @@
     <string name="tour_1895_lyrics_coach">輕觸「%1$s」即可開啟。</string>
     <string name="tour_1895_also_speed">%1$s：讓歌詞逐字動畫變慢或變快</string>
     <string name="tour_1895_also_offline">沒有網路時，播放和隨機播放只挑選可離線播放的歌曲</string>
-    <string name="tour_1895_also_duck">%1$s：音樂會暫停，而不是調低音量</string>
+    <string name="tour_1895_also_duck">%1$s：音樂可以暫停，而不是調低音量</string>
     <string name="tour_1895_also_cover">選擇輕觸播放器封面時執行的動作</string>
     <string name="tour_190_everywhere_title">Prism，無所不在</string>
     <string name="tour_190_everywhere_about">Prism 現在也來到你的電腦上，你的播放清單可以跟著你走。</string>

@@ -23,6 +23,7 @@ import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.CrossfadeCurve
 import com.prism.music.data.prefs.ExplicitContent
 import com.prism.music.data.prefs.MAX_CROSSFADE_SECONDS
+import com.prism.music.data.prefs.OtherSounds
 import com.prism.music.data.prefs.OwnInMix
 import com.prism.music.data.prefs.ShuffleButton
 import com.prism.music.playback.MixRefusal
@@ -120,7 +121,7 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
     val pauseFadeChanged = reset.add(tr(R.string.fade_on_pause_and_play), s.sound.pauseFade, d.sound.pauseFade, onOff) { prefs.setPauseFade(it) }
     val stopOnSwipeChanged = reset.add(tr(R.string.stop_when_swiped_away), s.stopOnSwipeAway, d.stopOnSwipeAway, onOff) { prefs.setStopOnSwipeAway(it) }
     val pauseOnMuteChanged = reset.add(tr(R.string.pause_when_muted), s.behavior.pauseOnMute, d.behavior.pauseOnMute, onOff) { prefs.setPauseOnMute(it) }
-    val pauseOnDuckChanged = reset.add(tr(R.string.playback_pause_on_duck), s.behavior.pauseOnDuck, d.behavior.pauseOnDuck, onOff) { prefs.setPauseOnDuck(it) }
+    val otherSoundsChanged = reset.add(tr(R.string.playback_other_sounds), s.behavior.otherSounds, d.behavior.otherSounds, { it.label }) { prefs.setOtherSounds(it) }
     val faceDownChanged = reset.add(tr(R.string.playback_face_down_pause), s.behavior.faceDownPause, d.behavior.faceDownPause, onOff) { prefs.setFaceDownPause(it) }
     val faceDownStayChanged = reset.add(tr(R.string.playback_face_down_stay), s.behavior.faceDownStayPaused, d.behavior.faceDownStayPaused, onOff) { prefs.setFaceDownStayPaused(it) }
     val faceDownSensChanged = reset.add(tr(R.string.playback_face_down_sensitivity), s.behavior.faceDownSensitivity, d.behavior.faceDownSensitivity, { faceDownSensLabel(it) }) { prefs.setFaceDownSensitivity(it) }
@@ -264,8 +265,11 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
             ) { prefs.setSleepFade(it.roundToInt()) }
             SwitchRow(tr(R.string.stop_when_swiped_away), s.stopOnSwipeAway, info = tr(R.string.swiping_prism_out_of_recent_apps), changed = stopOnSwipeChanged) { prefs.setStopOnSwipeAway(it) }
             SwitchRow(tr(R.string.pause_when_muted), s.behavior.pauseOnMute, info = tr(R.string.only_the_phone_s_media_volume), changed = pauseOnMuteChanged) { prefs.setPauseOnMute(it) }
-            // I41 (1.8.9.5, #627): pause instead of lowering volume when navigation speaks (playback/PauseOnDuckFocus.kt).
-            SwitchRow(tr(R.string.playback_pause_on_duck), s.behavior.pauseOnDuck, info = tr(R.string.playback_pause_on_duck_info), changed = pauseOnDuckChanged) { prefs.setPauseOnDuck(it) }
+            // I41 (1.8.9.5, #627), I445: lower, pause or keep playing while another app makes a sound (playback/PauseOnDuckFocus.kt).
+            ChoiceRow(
+                tr(R.string.playback_other_sounds), OtherSounds.entries, s.behavior.otherSounds, { it.label },
+                info = tr(R.string.playback_other_sounds_info), changed = otherSoundsChanged,
+            ) { prefs.setOtherSounds(it) }
         }
         // A group of its own (I287, 1.8.9.6): with its two rows the stopping group would pass the page's seven-row budget.
         group(tr(R.string.playback_face_down_group)) {
@@ -437,7 +441,7 @@ val playbackIndex: List<SettingEntry> by lazy {
             SettingEntry(page, stopping, tr(R.string.sleep_timer_fades_out), tr(R.string.sleep_fade_out_bedtime)),
             SettingEntry(page, stopping, tr(R.string.stop_when_swiped_away), tr(R.string.recents_background)),
             SettingEntry(page, stopping, tr(R.string.pause_when_muted), tr(R.string.volume_zero_mute_pause_resume)),
-            SettingEntry(page, stopping, tr(R.string.playback_pause_on_duck), tr(R.string.playback_pause_on_duck_keywords)),
+            SettingEntry(page, stopping, tr(R.string.playback_other_sounds), tr(R.string.playback_pause_on_duck_keywords)),
             SettingEntry(page, faceDownGroup, faceDownGroup),
             SettingEntry(page, faceDownGroup, tr(R.string.playback_face_down_pause), tr(R.string.playback_face_down_keywords)),
             SettingEntry(page, faceDownGroup, tr(R.string.playback_face_down_stay), tr(R.string.playback_face_down_stay_keywords), needs = SettingNeeds.turnOn(tr(R.string.playback_face_down_pause)) { it.behavior.faceDownPause }),

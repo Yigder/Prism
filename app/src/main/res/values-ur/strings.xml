@@ -6163,9 +6163,12 @@
     <string name="add_folder_to_queue">فولڈر قطار میں شامل کریں</string>
     <string name="select_all">سب منتخب کریں</string>
     <string name="select_none">کوئی منتخب نہ کریں</string>
-    <string name="playback_pause_on_duck">نیویگیشن کی آواز پر روکیں</string>
-    <string name="playback_pause_on_duck_info">جب کوئی دوسری ایپ موسیقی کی آواز کم کرنے کو کہتی ہے، جیسا کہ نیویگیشن کی آواز، وائس اسسٹنٹ اور کچھ نوٹیفکیشن آوازیں کرتی ہیں، تو Prism اس کی جگہ میوزک روک دیتا ہے اور بعد میں دوبارہ چلاتا ہے۔ Android Auto اور فون دونوں پر لاگو ہوتا ہے۔</string>
-    <string name="playback_pause_on_duck_keywords">نیویگیشن نقشے waze android auto آواز کم کرنا والیوم روکیں دوبارہ چلائیں navigation ducking</string>
+    <string name="playback_other_sounds">جب کوئی دوسری ایپ آواز کرے</string>
+    <string name="playback_other_sounds_lower">آواز دھیمی کریں</string>
+    <string name="playback_other_sounds_pause">روکیں</string>
+    <string name="playback_other_sounds_keep">چلتی رہنے دیں</string>
+    <string name="playback_other_sounds_info">یہاں آواز سے مراد نوٹیفکیشن، نیویگیشن کی آواز یا وائس اسسٹنٹ ہے۔ آواز دھیمی کریں: اس دوران موسیقی دھیمی ہو جاتی ہے۔ روکیں: موسیقی رکتی ہے اور بعد میں دوبارہ چلتی ہے۔ چلتی رہنے دیں: موسیقی پوری آواز میں چلتی رہتی ہے۔ کالز اور آواز پر قبضہ کرنے والی ایپس پھر بھی موسیقی روک دیتی ہیں۔ Android Auto اور فون دونوں پر لاگو ہے۔</string>
+    <string name="playback_pause_on_duck_keywords">نیویگیشن نقشے waze android auto آواز کم کرنا والیوم روکیں دوبارہ چلائیں navigation ducking دوسری ایپ چلتی رہنے دیں پوری آواز</string>
     <string name="gb_cover_tap">ٹیپ</string>
     <string name="gb_cover_tap_info">پلیئر کے کور پر ایک ٹیپ کیا کرے۔ کور لے آؤٹ میں یا فل اسکرین ویڈیو پر، ٹیپ سے اب بھی کنٹرولز دکھتے یا چھپتے ہیں۔</string>
     <string name="gb_cover_tap_keywords">ٹیپ کور ایک ٹیپ آرٹ ورک عمل چلائیں روکیں بول قطار پسند فل بلیڈ امرسیو tap cover</string>
@@ -6178,7 +6181,7 @@
     <string name="tour_1895_lyrics_coach">انہیں آن کرنے کے لیے %1$s پر ٹیپ کریں۔</string>
     <string name="tour_1895_also_speed">%1$s: بول کے الفاظ آہستہ یا تیز متحرک ہوتے ہیں</string>
     <string name="tour_1895_also_offline">انٹرنیٹ نہ ہو تو چلانے اور شفل میں صرف وہی گانے آتے ہیں جو آف لائن چلتے ہیں</string>
-    <string name="tour_1895_also_duck">%1$s: آواز دھیمی ہونے کے بجائے موسیقی رک جاتی ہے</string>
+    <string name="tour_1895_also_duck">%1$s: آواز دھیمی ہونے کے بجائے موسیقی رک سکتی ہے</string>
     <string name="tour_1895_also_cover">چنیں کہ پلیئر کے کور پر ٹیپ کرنے سے کیا ہو</string>
     <string name="tour_190_everywhere_title">Prism، ہر جگہ</string>
     <string name="tour_190_everywhere_about">Prism اب آپ کے کمپیوٹر پر بھی آ رہا ہے، اور آپ کی پلے لسٹس آپ کے ساتھ رہ سکتی ہیں۔</string>

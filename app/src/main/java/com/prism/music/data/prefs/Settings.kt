@@ -508,6 +508,8 @@ data class BehaviorPrefs(
     val faceDownSensitivity: Int = 1,
     /** I41 (1.8.9.5, #627): pause the music instead of lowering it while navigation or another app speaks, then resume. */
     val pauseOnDuck: Boolean = false,
+    /** I445 (1.9.2): the music goes on at full volume through another app's short sound or voice. [pauseOnDuck] wins over it. */
+    val keepVolumeOnDuck: Boolean = false,
     /**
      * I297 (1.8.9.6, #812): holding next or previous in the car seeks through the song by the hold step
      * ([AppSettings.holdSeekSeconds]) instead of skipping song after song. Off by default. See [com.prism.music.playback.CarHoldSeek].
@@ -566,6 +568,16 @@ data class BehaviorPrefs(
      */
     val newInstallLook: Boolean = false,
 ) {
+    /** I445: what the music does for another app's short sound; with both switches on (an odd backup), it pauses. */
+    val otherSounds: OtherSounds get() = when {
+        pauseOnDuck -> OtherSounds.PAUSE
+        keepVolumeOnDuck -> OtherSounds.KEEP
+        else -> OtherSounds.LOWER
+    }
+
+    /** Prism holds audio focus itself (`playback/PauseOnDuckFocus.kt`), for Pause and for Keep playing. */
+    val ownsFocus: Boolean get() = otherSounds != OtherSounds.LOWER
+
     companion object {
         /** #404: how far [lyricsOffsetMs] goes either way. */
         val LYRICS_OFFSET_MS = -500..500
@@ -975,6 +987,9 @@ enum class LockPaused(val label: String) {
     TEN_MINUTES(tr(R.string.lock_screen_paused_ten)),
     UNTIL_SLEEP(tr(R.string.lock_screen_paused_sleep)),
 }
+
+/** I445 (1.9.2): what the music does while another app plays a short sound or a voice ([BehaviorPrefs.otherSounds]). */
+enum class OtherSounds(val label: String) { LOWER(tr(R.string.playback_other_sounds_lower)), PAUSE(tr(R.string.playback_other_sounds_pause)), KEEP(tr(R.string.playback_other_sounds_keep)) }
 
 /** Whose Quick picks Home shows (#349). */
 enum class QuickPicksSource(val label: String) { PRISM(tr(R.string.quick_picks_from_prism)), YOUTUBE(tr(R.string.quick_picks_from_youtube)) }
@@ -2912,6 +2927,7 @@ class SettingsRepository(
         val faceDownStayPaused = booleanPreferencesKey("face_down_stay_paused")
         val faceDownSensitivity = intPreferencesKey("face_down_sensitivity")
         val pauseOnDuck = booleanPreferencesKey("pause_on_duck")
+        val keepVolumeOnDuck = booleanPreferencesKey("keep_volume_on_duck")
         /** I297 (1.8.9.6, [BehaviorPrefs.carHoldSeeks]). */
         val carHoldSeeks = booleanPreferencesKey("car_hold_seeks")
         val lyricsCoverPlays = booleanPreferencesKey("lyrics_cover_plays")
@@ -3179,7 +3195,7 @@ class SettingsRepository(
                 // 1.8.9.5: a device permission (L2) and its place, the car (L3), the equalizer's kind (I103), the screen's
                 // refresh (I139, like smooth_scrolling), Library's tabs and folders (I167, I168), Home's contents (I196).
                 "floating_lyrics", "floating_lyrics_place", "floating_lyrics_size", "car_lyrics_translation", "eq_compatible", "screen_speed",
-                "library_hidden_tabs", "library_hide_buttons", "library_folders_last", "speed_dial_rows", "pause_on_duck", "home_youtube_only",
+                "library_hidden_tabs", "library_hide_buttons", "library_folders_last", "speed_dial_rows", "pause_on_duck", "keep_volume_on_duck", "home_youtube_only",
                 // 1.9.2: whether Home's offer of the Continue row was answered.
                 "home_continue_offered",
                 // 1.8.9.6 (I297, #812): what the car's held buttons do is how you use Prism, not a look.
@@ -3536,6 +3552,7 @@ class SettingsRepository(
                 faceDownStayPaused = p[K.faceDownStayPaused] ?: d.behavior.faceDownStayPaused,
                 faceDownSensitivity = (p[K.faceDownSensitivity] ?: d.behavior.faceDownSensitivity).coerceIn(0, 2),
                 pauseOnDuck = p[K.pauseOnDuck] ?: d.behavior.pauseOnDuck,
+                keepVolumeOnDuck = p[K.keepVolumeOnDuck] ?: d.behavior.keepVolumeOnDuck,
                 carHoldSeeks = p[K.carHoldSeeks] ?: d.behavior.carHoldSeeks,
                 lyricsCoverPlays = p[K.lyricsCoverPlays] ?: d.behavior.lyricsCoverPlays,
                 smoothScrolling = p[K.smoothScrolling] ?: d.behavior.smoothScrolling,
@@ -4548,7 +4565,11 @@ class SettingsRepository(
     fun setFaceDownPause(v: Boolean) = edit { it[K.faceDownPause] = v }
     fun setFaceDownStayPaused(v: Boolean) = edit { it[K.faceDownStayPaused] = v }
     fun setFaceDownSensitivity(v: Int) = edit { it[K.faceDownSensitivity] = v.coerceIn(0, 2) }
-    fun setPauseOnDuck(v: Boolean) = edit { it[K.pauseOnDuck] = v }
+    /** I445: both switches in one write, so the two are never seen half changed. */
+    fun setOtherSounds(v: OtherSounds) = edit {
+        it[K.pauseOnDuck] = v == OtherSounds.PAUSE
+        it[K.keepVolumeOnDuck] = v == OtherSounds.KEEP
+    }
     fun setCarHoldSeeks(v: Boolean) = edit { it[K.carHoldSeeks] = v }
     fun setLyricsCoverPlays(v: Boolean) = edit { it[K.lyricsCoverPlays] = v }
     fun setSmoothScrolling(v: Boolean) = edit { it[K.smoothScrolling] = v }

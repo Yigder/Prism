@@ -6163,9 +6163,12 @@
     <string name="add_folder_to_queue">افزودن پوشه به صف</string>
     <string name="select_all">انتخاب همه</string>
     <string name="select_none">لغو انتخاب همه</string>
-    <string name="playback_pause_on_duck">توقف هنگام صدای مسیریاب</string>
-    <string name="playback_pause_on_duck_info">وقتی برنامه‌ای دیگر می‌خواهد صدای موسیقی کم شود، مثل کاری که صدای مسیریاب، دستیارهای صوتی و بعضی صداهای اعلان می‌کنند، Prism به‌جای آن موسیقی را متوقف می‌کند و بعد ادامه می‌دهد. در Android Auto و روی گوشی اعمال می‌شود.</string>
-    <string name="playback_pause_on_duck_keywords">مسیریاب مسیریابی نقشه waze android auto صدا کم شدن صدا توقف ادامه navigation ducking</string>
+    <string name="playback_other_sounds">وقتی برنامهٔ دیگری صدا پخش می‌کند</string>
+    <string name="playback_other_sounds_lower">کم کردن صدا</string>
+    <string name="playback_other_sounds_pause">توقف موقت</string>
+    <string name="playback_other_sounds_keep">ادامهٔ پخش</string>
+    <string name="playback_other_sounds_info">منظور از صدا، اعلان، صدای مسیریاب یا دستیار صوتی است. کم کردن صدا: موسیقی در این مدت آرام‌تر می‌شود. توقف موقت: موسیقی متوقف می‌شود و بعد ادامه می‌یابد. ادامهٔ پخش: موسیقی با صدای کامل ادامه پیدا می‌کند. تماس‌ها و برنامه‌هایی که صدا را در اختیار می‌گیرند، همچنان موسیقی را متوقف می‌کنند. در Android Auto و روی گوشی اعمال می‌شود.</string>
+    <string name="playback_pause_on_duck_keywords">مسیریاب مسیریابی نقشه waze android auto صدا کم شدن صدا توقف ادامه navigation ducking برنامهٔ دیگر ادامهٔ پخش صدای کامل</string>
     <string name="gb_cover_tap">ضربه</string>
     <string name="gb_cover_tap_info">یک ضربه روی کاور پخش‌کننده چه کاری کند. در چیدمان کاور یا روی ویدیوی تمام‌صفحه، ضربه همچنان کنترل‌ها را نشان می‌دهد یا پنهان می‌کند.</string>
     <string name="gb_cover_tap_keywords">ضربه کاور یک ضربه تصویر عملکرد پخش توقف متن آهنگ صف پسندیدن تمام‌صفحه tap cover</string>
@@ -6178,7 +6181,7 @@
     <string name="tour_1895_lyrics_coach">برای روشن کردنشان روی %1$s ضربه بزنید.</string>
     <string name="tour_1895_also_speed">%1$s: واژه‌های متن آهنگ کندتر یا تندتر حرکت می‌کنند</string>
     <string name="tour_1895_also_offline">بدون اینترنت، پخش و پخش تصادفی فقط آهنگ‌هایی را انتخاب می‌کنند که آفلاین پخش می‌شوند</string>
-    <string name="tour_1895_also_duck">%1$s: موسیقی به‌جای کم شدن صدا متوقف می‌شود</string>
+    <string name="tour_1895_also_duck">%1$s: موسیقی می‌تواند به‌جای کم شدن صدا متوقف شود</string>
     <string name="tour_1895_also_cover">انتخاب کنید ضربه روی کاور پخش‌کننده چه کند</string>
     <string name="tour_190_everywhere_title">Prism، همه‌جا</string>
     <string name="tour_190_everywhere_about">Prism حالا به رایانه‌ات هم می‌آید و پلی‌لیست‌هایت می‌توانند همراهت باشند.</string>

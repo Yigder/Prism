@@ -6071,9 +6071,12 @@
     <string name="add_folder_to_queue">Thêm thư mục vào danh sách chờ</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="select_none">Bỏ chọn tất cả</string>
-    <string name="playback_pause_on_duck">Tạm dừng khi có giọng dẫn đường</string>
-    <string name="playback_pause_on_duck_info">Khi một ứng dụng khác yêu cầu nhạc nhỏ đi, như giọng dẫn đường, trợ lý giọng nói và một số âm báo thông báo vẫn làm, Prism sẽ tạm dừng nhạc rồi phát tiếp sau đó thay vào đó. Áp dụng trên Android Auto và trên điện thoại.</string>
-    <string name="playback_pause_on_duck_keywords">dẫn đường bản đồ waze android auto giọng nói giảm âm lượng tạm dừng phát tiếp navigation maps</string>
+    <string name="playback_other_sounds">Khi ứng dụng khác phát âm thanh</string>
+    <string name="playback_other_sounds_lower">Giảm âm lượng</string>
+    <string name="playback_other_sounds_pause">Tạm dừng</string>
+    <string name="playback_other_sounds_keep">Tiếp tục phát</string>
+    <string name="playback_other_sounds_info">Âm thanh ở đây là thông báo, giọng dẫn đường hoặc trợ lý giọng nói. Giảm âm lượng: nhạc nhỏ lại trong lúc đó. Tạm dừng: nhạc dừng rồi phát tiếp sau đó. Tiếp tục phát: nhạc vẫn phát với âm lượng đầy đủ. Cuộc gọi và ứng dụng chiếm quyền âm thanh vẫn làm nhạc tạm dừng. Áp dụng trong Android Auto và trên điện thoại.</string>
+    <string name="playback_pause_on_duck_keywords">dẫn đường bản đồ waze android auto giọng nói giảm âm lượng tạm dừng phát tiếp navigation maps ứng dụng khác tiếp tục phát âm lượng đầy đủ</string>
     <string name="gb_cover_tap">Nhấn</string>
     <string name="gb_cover_tap_info">Việc xảy ra khi nhấn một lần vào ảnh bìa trên trình phát. Ở bố cục Ảnh bìa hoặc trên video toàn màn hình, nhấn vẫn để hiện hoặc ẩn nút điều khiển.</string>
     <string name="gb_cover_tap_keywords">nhấn ảnh bìa một lần thao tác phát tạm dừng lời bài hát danh sách chờ thích tràn viền toàn màn hình tap cover</string>
@@ -6086,7 +6089,7 @@
     <string name="tour_1895_lyrics_coach">Nhấn vào %1$s để bật.</string>
     <string name="tour_1895_also_speed">%1$s: từng từ trong lời chuyển động chậm hơn hoặc nhanh hơn</string>
     <string name="tour_1895_also_offline">Khi không có mạng, phát và phát ngẫu nhiên chỉ chọn bài phát được ngoại tuyến</string>
-    <string name="tour_1895_also_duck">%1$s: nhạc tạm dừng thay vì nhỏ đi</string>
+    <string name="tour_1895_also_duck">%1$s: nhạc có thể tạm dừng thay vì nhỏ đi</string>
     <string name="tour_1895_also_cover">Chọn việc xảy ra khi nhấn vào ảnh bìa trên trình phát</string>
     <string name="tour_190_everywhere_title">Prism, ở mọi nơi</string>
     <string name="tour_190_everywhere_about">Prism giờ đã có trên máy tính của bạn, và danh sách phát của bạn có thể đi cùng bạn.</string>

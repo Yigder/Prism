@@ -6163,9 +6163,12 @@
     <string name="add_folder_to_queue">Klasörü sıraya ekle</string>
     <string name="select_all">Tümünü seç</string>
     <string name="select_none">Seçimi kaldır</string>
-    <string name="playback_pause_on_duck">Navigasyon sesinde duraklat</string>
-    <string name="playback_pause_on_duck_info">Başka bir uygulama müziğin sesinin kısılmasını istediğinde, navigasyon sesleri, sesli asistanlar ve bazı bildirim sesleri gibi, Prism bunun yerine müziği duraklatır ve ardından devam ettirir. Android Auto\'da ve telefonda geçerlidir.</string>
-    <string name="playback_pause_on_duck_keywords">navigasyon haritalar waze android auto ses kısma sesli asistan duraklat devam et ducking</string>
+    <string name="playback_other_sounds">Başka bir uygulama ses çıkarınca</string>
+    <string name="playback_other_sounds_lower">Sesi kıs</string>
+    <string name="playback_other_sounds_pause">Duraklat</string>
+    <string name="playback_other_sounds_keep">Çalmaya devam et</string>
+    <string name="playback_other_sounds_info">Buradaki ses; bildirim, navigasyon sesi veya sesli asistandır. Sesi kıs: müzik bu sırada kısılır. Duraklat: müzik durur, sonra kaldığı yerden sürer. Çalmaya devam et: müzik tam sesle çalmayı sürdürür. Aramalar ve sesi devralan uygulamalar müziği yine de duraklatır. Android Auto\'da ve telefonda geçerlidir.</string>
+    <string name="playback_pause_on_duck_keywords">navigasyon haritalar waze android auto ses kısma sesli asistan duraklat devam et ducking başka uygulama çalmaya devam tam ses</string>
     <string name="gb_cover_tap">Dokunma</string>
     <string name="gb_cover_tap_info">Oynatıcıdaki kapağa tek dokunmanın ne yaptığı. Kapak düzeninde veya tam ekran videonun üzerinde dokunmak yine kontrolleri gösterir ya da gizler.</string>
     <string name="gb_cover_tap_keywords">dokunma kapak tek dokunuş eylem oynat duraklat şarkı sözleri sıra beğen tam ekran sürükleyici tap cover</string>
@@ -6178,7 +6181,7 @@
     <string name="tour_1895_lyrics_coach">Açmak için %1$s seçeneğine dokun.</string>
     <string name="tour_1895_also_speed">%1$s: söz kelimeleri daha yavaş ya da daha hızlı canlanır</string>
     <string name="tour_1895_also_offline">İnternet yokken çalma ve karıştırma yalnızca çevrimdışı çalan şarkıları seçer</string>
-    <string name="tour_1895_also_duck">%1$s: müziğin sesi kısılmak yerine müzik duraklar</string>
+    <string name="tour_1895_also_duck">%1$s: müziğin sesi kısılmak yerine müzik duraklayabilir</string>
     <string name="tour_1895_also_cover">Oynatıcıdaki kapağa dokununca ne olacağını seç</string>
     <string name="tour_190_everywhere_title">Prism, her yerde</string>
     <string name="tour_190_everywhere_about">Prism artık bilgisayarına da geliyor ve çalma listelerin seni takip edebilir.</string>

@@ -6163,9 +6163,12 @@
     <string name="add_folder_to_queue">ফোল্ডার সারিতে যোগ করুন</string>
     <string name="select_all">সব বাছুন</string>
     <string name="select_none">কিছুই না বাছুন</string>
-    <string name="playback_pause_on_duck">নেভিগেশনের কথার সময় থামান</string>
-    <string name="playback_pause_on_duck_info">যখন অন্য কোনো অ্যাপ গান আস্তে করতে বলে, যেমন নেভিগেশনের কণ্ঠ, ভয়েস অ্যাসিস্ট্যান্ট আর কিছু নোটিফিকেশনের শব্দ করে, তখন Prism তার বদলে গান থামায় এবং পরে আবার চালায়। Android Auto আর ফোন দুটোতেই প্রযোজ্য।</string>
-    <string name="playback_pause_on_duck_keywords">নেভিগেশন ম্যাপ waze android auto ভয়েস ভলিউম কমানো থামান আবার চালান navigation ducking</string>
+    <string name="playback_other_sounds">অন্য অ্যাপে শব্দ হলে</string>
+    <string name="playback_other_sounds_lower">আওয়াজ কমান</string>
+    <string name="playback_other_sounds_pause">থামান</string>
+    <string name="playback_other_sounds_keep">চলতে দিন</string>
+    <string name="playback_other_sounds_info">এখানে শব্দ বলতে নোটিফিকেশন, নেভিগেশনের কণ্ঠ বা ভয়েস অ্যাসিস্ট্যান্ট। আওয়াজ কমান: ততক্ষণ গান আস্তে বাজে। থামান: গান থামে এবং পরে আবার চলে। চলতে দিন: গান পুরো আওয়াজে বাজতে থাকে। কল এবং যেসব অ্যাপ সাউন্ড নিজের দখলে নেয়, সেগুলোতে গান তবুও থামে। Android Auto আর ফোন দুটোতেই প্রযোজ্য।</string>
+    <string name="playback_pause_on_duck_keywords">নেভিগেশন ম্যাপ waze android auto ভয়েস ভলিউম কমানো থামান আবার চালান navigation ducking অন্য অ্যাপ চলতে দিন পুরো আওয়াজ</string>
     <string name="gb_cover_tap">ট্যাপ</string>
     <string name="gb_cover_tap_info">প্লেয়ারের কভারে একবার ট্যাপ করলে কী হবে। কভার লেআউটে বা ফুল-স্ক্রিন ভিডিওর ওপর ট্যাপ করলে আগের মতোই কন্ট্রোল দেখায় বা লুকায়।</string>
     <string name="gb_cover_tap_keywords">ট্যাপ কভার একবার ট্যাপ আর্টওয়ার্ক কাজ চালান থামান লিরিক্স সারি লাইক ফুল ব্লিড ইমারসিভ tap cover</string>
@@ -6178,7 +6181,7 @@
     <string name="tour_1895_lyrics_coach">এগুলো চালু করতে %1$s-এ ট্যাপ করুন।</string>
     <string name="tour_1895_also_speed">%1$s: লিরিক্সের শব্দের অ্যানিমেশন ধীরে বা দ্রুত</string>
     <string name="tour_1895_also_offline">ইন্টারনেট না থাকলে, চালানো আর শাফেলে শুধু অফলাইনে চলে এমন গান বাছা হয়</string>
-    <string name="tour_1895_also_duck">%1$s: গানের আওয়াজ কমার বদলে গান থেমে যায়</string>
+    <string name="tour_1895_also_duck">%1$s: গানের আওয়াজ কমার বদলে গান থেমে যেতে পারে</string>
     <string name="tour_1895_also_cover">প্লেয়ারের কভারে ট্যাপ করলে কী হবে বাছুন</string>
     <string name="tour_190_everywhere_title">Prism, সবখানে</string>
     <string name="tour_190_everywhere_about">Prism এখন আপনার কম্পিউটারেও আসছে, আর আপনার প্লেলিস্টগুলো আপনার সঙ্গে থাকতে পারে।</string>

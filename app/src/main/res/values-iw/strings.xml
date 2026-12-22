@@ -6255,9 +6255,12 @@
     <string name="add_folder_to_queue">הוספת התיקייה לתור</string>
     <string name="select_all">בחירת הכול</string>
     <string name="select_none">ביטול הבחירה</string>
-    <string name="playback_pause_on_duck">השהיה בזמן הוראות ניווט</string>
-    <string name="playback_pause_on_duck_info">כשאפליקציה אחרת מבקשת להנמיך את המוזיקה, כמו שעושים קולות ניווט, עוזרים קוליים וצלילי התראה מסוימים, Prism משהה אותה וממשיך אחר כך במקום זאת. חל ב-Android Auto ובטלפון.</string>
-    <string name="playback_pause_on_duck_keywords">ניווט מפות waze android auto קול הנמכה עוצמה השהיה המשך navigation ducking</string>
+    <string name="playback_other_sounds">כשאפליקציה אחרת משמיעה צליל</string>
+    <string name="playback_other_sounds_lower">הנמכת העוצמה</string>
+    <string name="playback_other_sounds_pause">השהיה</string>
+    <string name="playback_other_sounds_keep">המשך ניגון</string>
+    <string name="playback_other_sounds_info">צליל כאן הוא התראה, הוראת ניווט או עוזר קולי. הנמכת העוצמה: המוזיקה נחלשת בינתיים. השהיה: המוזיקה נעצרת וממשיכה אחר כך. המשך ניגון: המוזיקה ממשיכה בעוצמה מלאה. שיחות ואפליקציות שמשתלטות על השמע עדיין משהות את המוזיקה. חל ב-Android Auto ובטלפון.</string>
+    <string name="playback_pause_on_duck_keywords">ניווט מפות waze android auto קול הנמכה עוצמה השהיה המשך navigation ducking אפליקציה אחרת המשך ניגון עוצמה מלאה</string>
     <string name="gb_cover_tap">הקשה</string>
     <string name="gb_cover_tap_info">מה עושה הקשה אחת על העטיפה בנגן. בפריסת העטיפה או מעל סרטון במסך מלא, הקשה עדיין מציגה או מסתירה את הפקדים.</string>
     <string name="gb_cover_tap_keywords">הקשה עטיפה הקשה אחת תמונה פעולה ניגון השהיה מילים תור לייק מסך מלא סוחף tap cover</string>
@@ -6270,7 +6273,7 @@
     <string name="tour_1895_lyrics_coach">הקישו על %1$s כדי להפעיל אותן.</string>
     <string name="tour_1895_also_speed">%1$s: מילות השיר מונפשות לאט יותר או מהר יותר</string>
     <string name="tour_1895_also_offline">בלי אינטרנט, הפעלה וערבוב בוחרים רק שירים שמתנגנים במצב לא מקוון</string>
-    <string name="tour_1895_also_duck">%1$s: המוזיקה מושהית במקום להיחלש</string>
+    <string name="tour_1895_also_duck">%1$s: המוזיקה יכולה להיות מושהית במקום להיחלש</string>
     <string name="tour_1895_also_cover">בחרו מה עושה הקשה על העטיפה בנגן</string>
     <string name="tour_190_everywhere_title">Prism, בכל מקום</string>
     <string name="tour_190_everywhere_about">Prism מגיע עכשיו גם למחשב שלך, והפלייליסטים שלך יכולים ללוות אותך.</string>

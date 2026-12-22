@@ -8,6 +8,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.prefs.OtherSounds
 import com.prism.music.playback.FocusHolder
 import com.prism.music.playback.FocusRoute
 import com.prism.music.playback.LyricsOverlayPlayer
@@ -503,6 +504,107 @@ class PauseOnDuckFocusTest {
         assertFalse(port2.oursOn)
         route2.update(pauseOnDuck = false)
         assertFalse("nothing after release", port2.log.contains("player:true"))
+    }
+
+    // ------------------------------------------------------------ I445: "Keep playing"
+
+    /** The chosen mode, read live by [PauseOnDuckFocus] as in the service. */
+    private class Mode(var keep: Boolean = true)
+
+    private fun makeKeep(mode: Mode = Mode()): Triple<PauseOnDuckFocus, FakeControls, FakeFocusPort> {
+        val controls = FakeControls()
+        val port = FakeFocusPort()
+        val focus = PauseOnDuckFocus(port, controls) { mode.keep }
+        controls.listener = focus
+        focus.sync()
+        return Triple(focus, controls, port)
+    }
+
+    @Test fun keepPlayingChangesNothingForAShortSound() {
+        val (focus, controls, port) = makeKeep()
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        assertTrue(controls.playWhenReady)
+        assertFalse(focus.waitingToResume)
+        // The next song starts while the other app speaks: asking for focus again would cut it off.
+        controls.state(Player.STATE_BUFFERING)
+        controls.state(Player.STATE_READY)
+        assertEquals("focus still counts as ours", 1, port.requests)
+        port.onChange(AudioManager.AUDIOFOCUS_GAIN)
+        assertEquals(0, controls.pauses)
+        assertEquals(0, controls.plays)
+        assertEquals(0, port.abandons)
+    }
+
+    @Test fun keepPlayingStillPausesForACallAndResumes() {
+        val (_, controls, port) = makeKeep()
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        assertFalse(controls.playWhenReady)
+        port.onChange(AudioManager.AUDIOFOCUS_GAIN)
+        assertTrue(controls.playWhenReady)
+    }
+
+    @Test fun keepPlayingStillStopsForAnotherPlayer() {
+        val (_, controls, port) = makeKeep()
+        val cb = port.onChange
+        cb(AudioManager.AUDIOFOCUS_LOSS)
+        assertFalse(controls.playWhenReady)
+        cb(AudioManager.AUDIOFOCUS_GAIN)
+        assertFalse(controls.playWhenReady)
+    }
+
+    @Test fun keepPlayingLeavesAListenersPauseAlone() {
+        val (_, controls, port) = makeKeep()
+        val cb = port.onChange
+        cb(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        controls.userPause()
+        cb(AudioManager.AUDIOFOCUS_GAIN)
+        assertFalse(controls.playWhenReady)
+        assertEquals(0, controls.plays)
+    }
+
+    @Test fun changingTheModeWhilePlayingAsksForNothingAndTheNextSoundFollowsIt() {
+        val mode = Mode(keep = false)
+        val (_, controls, port) = makeKeep(mode)
+        mode.keep = true
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        assertTrue(controls.playWhenReady)
+        port.onChange(AudioManager.AUDIOFOCUS_GAIN)
+        mode.keep = false
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        assertFalse(controls.playWhenReady)
+        assertEquals(1, port.requests)
+    }
+
+    @Test fun switchedToKeepPlayingWhileHeldForAVoicePlaysOnWhenItEnds() {
+        val mode = Mode(keep = false)
+        val (focus, controls, port) = makeKeep(mode)
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        mode.keep = true
+        port.onChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        assertTrue(focus.waitingToResume)
+        port.onChange(AudioManager.AUDIOFOCUS_GAIN)
+        assertTrue(controls.playWhenReady)
+        assertEquals(1, port.requests)
+    }
+
+    @Test fun pauseAndKeepPlayingHoldFocusAlikeAndPausingWins() {
+        val d = AppSettings().behavior
+        assertEquals(OtherSounds.LOWER, d.otherSounds)
+        assertFalse(d.keepVolumeOnDuck)
+        assertFalse(d.ownsFocus)
+        val keep = d.copy(keepVolumeOnDuck = true)
+        assertEquals(OtherSounds.KEEP, keep.otherSounds)
+        assertTrue(keep.ownsFocus)
+        val both = keep.copy(pauseOnDuck = true)
+        assertEquals(OtherSounds.PAUSE, both.otherSounds)
+        assertEquals(FocusHolder.PAUSE_ON_DUCK, focusHolder(local = true, pauseOnDuck = keep.ownsFocus))
+        assertEquals(FocusHolder.NONE, focusHolder(local = false, pauseOnDuck = keep.ownsFocus))
+        // Between Pause and Keep playing the holder stays, so nothing is stopped or asked again.
+        val port = FakeRoutePort()
+        val route = FocusRoute(port, pauseOnDuck = both.ownsFocus)
+        port.log.clear()
+        route.update(pauseOnDuck = keep.ownsFocus)
+        assertEquals(emptyList<String>(), port.log)
     }
 
     // ------------------------------------------------------------ helpers
