@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.CardSize
+import com.prism.music.data.prefs.LayoutChoice
 import com.prism.music.data.prefs.MiniPlayerStyle
 import com.prism.music.data.prefs.MiniProgress
 import com.prism.music.data.prefs.NavBarFill
@@ -162,6 +163,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         Triple(tr(R.string.mini_player_progress_color_row), progressColorName(s.view.miniProgressColor), progressColorName(d.view.miniProgressColor)),
         Triple(tr(R.string.tint_with_the_cover_color), onOff(s.view.miniCoverColor), onOff(d.view.miniCoverColor)),
         Triple(tr(R.string.fill_strength), percent(s.view.miniFillStrength), percent(d.view.miniFillStrength)),
+        Triple(tr(R.string.layout), s.behavior.screenLayout.label, d.behavior.screenLayout.label),
         Triple(tr(R.string.spacing), s.uiDensity.label, d.uiDensity.label),
         Triple(tr(R.string.page_titles), s.titleSize.label, d.titleSize.label),
         Triple(tr(R.string.album_playlist_cards), s.cardSize.label, d.cardSize.label),
@@ -171,6 +173,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         prefs.resetLookKeys(tabsMiniPlayerLookKeys)
         // Not part of a Look: put back by its own setter.
         if (s.behavior.tabBarPosition != d.behavior.tabBarPosition) prefs.setTabBarPosition(d.behavior.tabBarPosition)
+        if (s.behavior.screenLayout != d.behavior.screenLayout) prefs.setScreenLayout(d.behavior.screenLayout)
     }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, reset = reset, find = find) {
@@ -182,8 +185,27 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
             ) { prefs.setStartTab(it) }
         }
         group(tr(R.string.mini_player)) { TabsMiniPlayerMiniRows() }
-        group(tr(R.string.pages)) { TabsMiniPlayerPagesRows() }
+        group(tr(R.string.pages)) {
+            LayoutRow()
+            TabsMiniPlayerPagesRows()
+        }
     }
+}
+
+/** #895: the phone's or the tablet's layout. Only on the page: not one of a Home section's "Customize this" rows. */
+@Composable
+private fun LayoutRow() {
+    val s = LocalAppSettings.current
+    val prefs = LocalContainer.current.settings
+    // Turned either way, this screen never reaches the tablet's 600 dp.
+    val screen = androidx.compose.ui.platform.LocalConfiguration.current
+    val tooSmall = maxOf(screen.screenWidthDp, screen.screenHeightDp) < 600
+    val small = tr(R.string.screen_layout_too_small)
+    PickListRow(
+        tr(R.string.layout), LayoutChoice.entries, s.behavior.screenLayout, { it.label }, info = tr(R.string.screen_layout_info),
+        changed = s.behavior.screenLayout != AppSettings().behavior.screenLayout,
+        detail = { if (it == LayoutChoice.TABLET && tooSmall) small else null },
+    ) { prefs.setScreenLayout(it) }
 }
 
 /** The Navigation bar group's rows: on the page, and in "Customize this" for the tab bar. */
@@ -424,6 +446,7 @@ val tabsMiniPlayerIndex: List<SettingEntry> by lazy {
         SettingEntry(page, mini, tr(R.string.tint_with_the_cover_color), tr(R.string.tint_with_the_cover_color_keywords)),
         SettingEntry(page, mini, tr(R.string.fill_strength),
             needs = Needs(tr(R.string.mini_player_fill_needs_cover)) { miniFillShown(it) }),
+        SettingEntry(page, pages, tr(R.string.layout), tr(R.string.layout_phone) + " " + tr(R.string.layout_tablet) + " " + tr(R.string.automatic_plain)),
         SettingEntry(page, pages, tr(R.string.spacing), tr(R.string.density_compact)),
         SettingEntry(page, pages, tr(R.string.page_titles)),
         SettingEntry(page, pages, tr(R.string.album_playlist_cards)),

@@ -4145,6 +4145,10 @@
     <string name="at_the_bottom">Унизу</string>
     <string name="tabs_on_a_tablet">Вкладки на планшеті</string>
     <string name="tabs_on_a_tablet_info">На планшеті або в широкому вікні. На телефонах вкладки завжди внизу.</string>
+    <string name="layout_phone">Телефон</string>
+    <string name="layout_tablet">Планшет</string>
+    <string name="screen_layout_info">Телефон: вкладки внизу та сторінки в одну колонку, навіть на широкому екрані. Планшет: вкладки збоку та сторінки поруч, де вистачає місця.</string>
+    <string name="screen_layout_too_small">Цей екран замалий для планшетного вигляду</string>
     <string name="same_as_your_accent">Такий самий, як акцент</string>
     <string name="use_the_same">Використати такий самий</string>
     <string name="start_from">Почати з</string>

@@ -4039,6 +4039,10 @@
     <string name="at_the_bottom">Onderaan</string>
     <string name="tabs_on_a_tablet">Tabbladen op een tablet</string>
     <string name="tabs_on_a_tablet_info">Op een tablet of in een breed venster. Telefoons hebben de tabbladen altijd onderaan.</string>
+    <string name="layout_phone">Telefoon</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telefoon: tabbladen onderaan en pagina\'s in één kolom, ook op een breed scherm. Tablet: tabbladen aan de zijkant en pagina\'s naast elkaar, waar er ruimte is.</string>
+    <string name="screen_layout_too_small">Dit scherm is te klein voor de tabletindeling</string>
     <string name="same_as_your_accent">Hetzelfde als je accent</string>
     <string name="use_the_same">Hetzelfde gebruiken</string>
     <string name="start_from">Begin met</string>

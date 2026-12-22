@@ -936,7 +936,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // A wide landscape window (a tablet on its side) keeps the cover and its details beside the songs, as Apple Music
     // does on an iPad, instead of a header the width of the screen above them.
     val window = com.prism.music.ui.theme.LocalWindowLayout.current
-    val sideBySide = window.width == com.prism.music.ui.theme.WidthClass.EXPANDED && window.landscape
+    val sideBySide = window.coverBeside
     // I81: an empty Downloads page uses a compact header (and hides disabled Play/Shuffle and Search) so
     // "Nothing here yet" sits clearly visible above the mini player and bottom tab bar.
     val emptyDownloads = type == CollectionType.DOWNLOADS && songs.isEmpty()

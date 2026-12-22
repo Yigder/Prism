@@ -4039,6 +4039,10 @@
     <string name="at_the_bottom">Στο κάτω μέρος</string>
     <string name="tabs_on_a_tablet">Καρτέλες σε tablet</string>
     <string name="tabs_on_a_tablet_info">Σε tablet ή σε φαρδύ παράθυρο. Στα τηλέφωνα οι καρτέλες είναι πάντα στο κάτω μέρος.</string>
+    <string name="layout_phone">Τηλέφωνο</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Τηλέφωνο: καρτέλες κάτω και σελίδες σε μία στήλη, ακόμη και σε φαρδιά οθόνη. Tablet: καρτέλες στο πλάι και σελίδες δίπλα δίπλα, όπου υπάρχει χώρος.</string>
+    <string name="screen_layout_too_small">Αυτή η οθόνη είναι πολύ μικρή για τη διάταξη tablet</string>
     <string name="same_as_your_accent">Ίδιο με την έμφασή σου</string>
     <string name="use_the_same">Χρήση του ίδιου</string>
     <string name="start_from">Ξεκίνα από</string>

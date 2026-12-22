@@ -4092,6 +4092,10 @@
     <string name="at_the_bottom">En bas</string>
     <string name="tabs_on_a_tablet">Onglets sur une tablette</string>
     <string name="tabs_on_a_tablet_info">Sur une tablette ou une fenêtre large. Sur un téléphone, les onglets sont toujours en bas.</string>
+    <string name="layout_phone">Téléphone</string>
+    <string name="layout_tablet">Tablette</string>
+    <string name="screen_layout_info">Téléphone : onglets en bas et pages sur une colonne, même sur un écran large. Tablette : onglets sur le côté et pages côte à côte, là où il y a de la place.</string>
+    <string name="screen_layout_too_small">Cet écran est trop petit pour la disposition tablette</string>
     <string name="same_as_your_accent">Identique à votre accent</string>
     <string name="use_the_same">Utiliser le même</string>
     <string name="start_from">Partir de</string>

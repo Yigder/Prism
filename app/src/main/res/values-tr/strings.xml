@@ -4039,6 +4039,10 @@
     <string name="at_the_bottom">Altta</string>
     <string name="tabs_on_a_tablet">Tablette sekmeler</string>
     <string name="tabs_on_a_tablet_info">Tablette ya da geniş bir pencerede. Telefonlarda sekmeler her zaman alttadır.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telefon: geniş ekranda da sekmeler altta, sayfalar tek sütunda. Tablet: yer olduğunda sekmeler yanda, sayfalar yan yana.</string>
+    <string name="screen_layout_too_small">Bu ekran tablet düzeni için çok küçük</string>
     <string name="same_as_your_accent">Vurgu rengiyle aynı</string>
     <string name="use_the_same">Aynısını kullan</string>
     <string name="start_from">Başlangıç noktası</string>

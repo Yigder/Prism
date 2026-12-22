@@ -3986,6 +3986,10 @@
     <string name="at_the_bottom">Di bawah</string>
     <string name="tabs_on_a_tablet">Tab di tablet</string>
     <string name="tabs_on_a_tablet_info">Di tablet atau jendela lebar. Di ponsel, tab selalu di bawah.</string>
+    <string name="layout_phone">Ponsel</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Ponsel: tab di bawah dan halaman satu kolom, juga di layar lebar. Tablet: tab di samping dan halaman berdampingan, jika ada ruang.</string>
+    <string name="screen_layout_too_small">Layar ini terlalu kecil untuk tata letak tablet</string>
     <string name="same_as_your_accent">Sama dengan aksenmu</string>
     <string name="use_the_same">Gunakan yang sama</string>
     <string name="start_from">Mulai dari</string>

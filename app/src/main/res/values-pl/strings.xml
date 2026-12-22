@@ -4145,6 +4145,10 @@
     <string name="at_the_bottom">Na dole</string>
     <string name="tabs_on_a_tablet">Karty na tablecie</string>
     <string name="tabs_on_a_tablet_info">Na tablecie lub w szerokim oknie. Telefony zawsze mają karty na dole.</string>
+    <string name="layout_phone">Telefon</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telefon: karty na dole i strony w jednej kolumnie, także na szerokim ekranie. Tablet: karty z boku i strony obok siebie, jeśli jest miejsce.</string>
+    <string name="screen_layout_too_small">Ten ekran jest za mały na układ tabletu</string>
     <string name="same_as_your_accent">Taki sam jak twój akcent</string>
     <string name="use_the_same">Użyj tego samego</string>
     <string name="start_from">Zacznij od</string>

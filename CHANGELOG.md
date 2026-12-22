@@ -6,6 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
+- **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
 - **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
 
 ### Fixed

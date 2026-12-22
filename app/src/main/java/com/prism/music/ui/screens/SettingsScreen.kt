@@ -196,16 +196,25 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     }
     // As a tab, the root is a root page and has nothing to go back to.
     val showBack = NavTab.SETTINGS !in LocalAppSettings.current.navTabs
-    if (!com.prism.music.ui.theme.LocalWindowLayout.current.listDetail) {
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPageId.entries.first().key) }
+    var openFind by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // #895: a Layout picked on the page beside the list that leaves no room for two keeps that page, on its own.
+    var lastChoice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.choice) }
+    var wasBeside by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.listDetail) }
+    androidx.compose.runtime.LaunchedEffect(window.choice, window.listDetail) {
+        if (window.choice != lastChoice && wasBeside && !window.listDetail) nav.go(Routes.settings(open, openFind))
+        lastChoice = window.choice
+        wasBeside = window.listDetail
+    }
+    if (!window.listDetail) {
         SettingsRoot(bottomPadding, showBack) { page, group -> nav.go(Routes.settings(page.key, group)) }
         return
     }
-    // A wide window: the root down the side (400 dp), the picked page beside it.
-    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPageId.entries.first().key) }
-    var openFind by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // A wide window: the root down the side (400 dp; less under 840 dp, where only Tablet gets here), the page beside it.
     val searchFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Row(Modifier.fillMaxSize()) {
-        Box(Modifier.width(400.dp).fillMaxHeight()) {
+        Box(Modifier.width(if (window.width == com.prism.music.ui.theme.WidthClass.EXPANDED) 400.dp else 300.dp).fillMaxHeight()) {
             SettingsRoot(bottomPadding, showBack, selected = SettingsPageId.of(open), searchFocus = searchFocus) { page, group -> open = page.key; openFind = group }
         }
         Box(Modifier.weight(1f).fillMaxHeight()) {

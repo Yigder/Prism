@@ -4092,6 +4092,10 @@
     <string name="at_the_bottom">In basso</string>
     <string name="tabs_on_a_tablet">Schede su un tablet</string>
     <string name="tabs_on_a_tablet_info">Su un tablet o in una finestra larga. Sui telefoni le schede sono sempre in basso.</string>
+    <string name="layout_phone">Telefono</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="screen_layout_info">Telefono: schede in basso e pagine su una colonna, anche su uno schermo largo. Tablet: schede di lato e pagine affiancate, dove c\'è spazio.</string>
+    <string name="screen_layout_too_small">Questo schermo è troppo piccolo per il layout tablet</string>
     <string name="same_as_your_accent">Uguale al tuo accento</string>
     <string name="use_the_same">Usa lo stesso</string>
     <string name="start_from">Parti da</string>

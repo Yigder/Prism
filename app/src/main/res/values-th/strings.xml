@@ -3986,6 +3986,10 @@
     <string name="at_the_bottom">ด้านล่าง</string>
     <string name="tabs_on_a_tablet">แท็บบนแท็บเล็ต</string>
     <string name="tabs_on_a_tablet_info">บนแท็บเล็ตหรือหน้าต่างกว้าง โทรศัพท์จะมีแท็บอยู่ด้านล่างเสมอ</string>
+    <string name="layout_phone">โทรศัพท์</string>
+    <string name="layout_tablet">แท็บเล็ต</string>
+    <string name="screen_layout_info">โทรศัพท์: แท็บอยู่ด้านล่างและหน้าเป็นคอลัมน์เดียว แม้บนจอกว้าง แท็บเล็ต: แท็บอยู่ด้านข้างและหน้าวางเคียงกัน เมื่อมีที่พอ</string>
+    <string name="screen_layout_too_small">หน้าจอนี้เล็กเกินไปสำหรับเลย์เอาต์แท็บเล็ต</string>
     <string name="same_as_your_accent">เหมือนสีเน้นของคุณ</string>
     <string name="use_the_same">ใช้สีเดียวกัน</string>
     <string name="start_from">เริ่มจาก</string>

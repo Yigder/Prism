@@ -60,15 +60,15 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         "Tabs › Home", "Tabs › Open Prism on",
         "Mini player › Style", "Mini player › Larger cover", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress",
         "Mini player › Mini player progress color", "Mini player › Tint with the cover's color",
-        "Pages › Spacing", "Pages › Page titles", "Pages › Album & playlist cards", "Pages › Status bar",
+        "Pages › Layout", "Pages › Spacing", "Pages › Page titles", "Pages › Album & playlist cards", "Pages › Status bar",
     )
 
     @Test fun theGroupsAndRowsAreTheLedgersWithinTheBudgets() {
         show()
         assertEquals(expected, rowNames())
         assertBudgets()
-        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 7 (#601) · Pages 4.
-        assertEquals(listOf(7, 2, 7, 4),groups().map { it.rows.size })
+        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 7 (#601) · Pages 5 (#895: Layout).
+        assertEquals(listOf(7, 2, 7, 5),groups().map { it.rows.size })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // The old page has no bar-and-mini-player sample to reuse: no pinned preview.
         assertEquals(0, compose.onAllNodes(hasTestTag(SettingsTags.PREVIEW)).fetchSemanticsNodes().size)

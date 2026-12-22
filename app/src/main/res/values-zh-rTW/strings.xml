@@ -3986,6 +3986,10 @@
     <string name="at_the_bottom">在底部</string>
     <string name="tabs_on_a_tablet">平板上的分頁</string>
     <string name="tabs_on_a_tablet_info">適用於平板或寬視窗。手機上的分頁一律在底部。</string>
+    <string name="layout_phone">手機</string>
+    <string name="layout_tablet">平板</string>
+    <string name="screen_layout_info">手機：即使在寬螢幕上，分頁也在底部，頁面為單欄。平板：空間足夠時，分頁在側邊，頁面並排顯示。</string>
+    <string name="screen_layout_too_small">這個螢幕太小，無法使用平板版面</string>
     <string name="same_as_your_accent">與強調色相同</string>
     <string name="use_the_same">設為相同</string>
     <string name="start_from">起點範本</string>
