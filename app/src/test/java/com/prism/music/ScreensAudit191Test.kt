@@ -35,7 +35,7 @@ import com.prism.music.data.prefs.ThemeMode
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Navigator
 import com.prism.music.ui.screens.Period
-import com.prism.music.ui.screens.ReplayBuckets
+import com.prism.music.data.ReplayBuckets
 import com.prism.music.ui.screens.ReplayTimeline
 import com.prism.music.ui.screens.SearchScreen
 import com.prism.music.ui.screens.StoryAudio
