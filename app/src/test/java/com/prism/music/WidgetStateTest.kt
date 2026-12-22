@@ -143,8 +143,12 @@ class WidgetStateTest {
             send(0L)
             send(100_000L)
             assertTrue("drawn in full again", job() === full)
-            shadowOf(Looper.getMainLooper()).idle()
-            assertEquals(500, manager.getViewFor(id).findViewById<android.widget.ProgressBar>(R.id.widget_progress).progress)
+            // Robolectric takes no partial update: what was noted as sent, and what it does to the widget.
+            val sent = field("shown").get(Widgets)!!
+            assertEquals(500, sent.javaClass.getDeclaredField("progress").apply { isAccessible = true }.get(sent))
+            val view = manager.getViewFor(id)
+            Widgets.progressViews(context, WidgetStyle.PRISM, 500).reapply(context, view)
+            assertEquals(500, view.findViewById<android.widget.ProgressBar>(R.id.widget_progress).progress)
             Widgets.update(context, song, false, false, 100_000L, 200_000L)
             assertTrue("a pause draws the button", job() !== full)
             waitFor("drawn") { job().isCompleted }

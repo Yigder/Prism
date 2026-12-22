@@ -223,12 +223,17 @@ object Widgets {
         placed(app).forEach { (style, ids) ->
             // The widget after Apple's has no progress bar.
             if (style == WidgetStyle.APPLE) return@forEach
-            val v = RemoteViews(app.packageName, style.layout)
-            v.setProgressBar(R.id.widget_progress, 1000, value, false)
-            if (style in SPLIT_PROGRESS) v.setProgressBar(R.id.widget_progress_white, 1000, value, false)
+            val v = progressViews(app, style, value)
             ids.forEach { id -> runCatching { manager.partiallyUpdateAppWidget(id, v) } }
         }
     }
+
+    /** Just the progress bar, to lay over what a widget already shows. */
+    internal fun progressViews(context: Context, style: WidgetStyle, value: Int) =
+        RemoteViews(context.packageName, style.layout).apply {
+            setProgressBar(R.id.widget_progress, 1000, value, false)
+            if (style in SPLIT_PROGRESS) setProgressBar(R.id.widget_progress_white, 1000, value, false)
+        }
 
     /** Draws the widgets again from the latest state (or the last song played, after a restart). */
     fun refresh(context: Context) {

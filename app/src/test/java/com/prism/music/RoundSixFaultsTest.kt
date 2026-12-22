@@ -130,6 +130,9 @@ class RoundSixFaultsTest {
         lateinit var nav: Navigator
         compose.setContent { nav = Navigator(rememberNavController(), openPlayer = { opened++ }) }
         compose.waitForIdle()
+        // Robolectric can't bind a media controller: the player counts as connected already.
+        com.prism.music.playback.PlayerConnection::class.java.getDeclaredField("controllerFuture").apply { isAccessible = true }
+            .set(c.player, com.google.common.util.concurrent.SettableFuture.create<androidx.media3.session.MediaController>())
         compose.runOnUiThread { playing(null); handleDeepLink(Uri.parse("prism://player"), nav, c) }
         compose.waitForIdle()
         assertEquals("opened with nothing to show", 0, opened)
