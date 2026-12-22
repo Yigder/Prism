@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -802,6 +803,8 @@ fun BottomPlayerBar(
     val tintAlpha = barTintAlpha(s.view.miniFillStrength, dark)
     val duration = state.durationMs
     val seekTo: (Float) -> Unit = { frac -> if (duration > 0) onSeek((frac * duration).toLong()) }
+    // The Fill bar's gestures outlive a recomposition: they seek whatever is the target now.
+    val seekNow by rememberUpdatedState(seekTo)
 
     // The cover's color across the whole bar, and Fill's played part, under the bar's content. Fill: the bar itself is
     // the seek bar (a click or a drag where no button is).
@@ -817,12 +820,12 @@ fun BottomPlayerBar(
                     if (progress > 0f) drawRect(brush, size = Size(size.width * progress, size.height), alpha = tintAlpha)
                 }
                 .pointerInput(duration) {
-                    detectTapGestures { o -> if (size.width > 0) seekTo(o.x / size.width) }
+                    detectTapGestures { o -> if (size.width > 0) seekNow(o.x / size.width) }
                 }
                 .pointerInput(duration) {
                     // Drawn while dragged, sought once on release.
                     detectHorizontalDragGestures(
-                        onDragEnd = { drag?.let(seekTo); drag = null },
+                        onDragEnd = { drag?.let(seekNow); drag = null },
                         onDragCancel = { drag = null },
                     ) { change, _ ->
                         change.consume()
