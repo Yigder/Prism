@@ -1657,6 +1657,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val nextItem = player.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET }?.let { player.getMediaItemAt(it) }
         if (readAheadFailed(failedSong, setOfNotNull(id, player.currentMediaItem?.videoModeId), setOfNotNull(nextItem?.mediaId, nextItem?.videoModeId))) {
             AudioDiagnostics.log("song", "$failedSong couldn't be had as $id ends (${(error.cause ?: error).message?.take(80)}): on to it")
+            c.queue.leftByPrism = trackedSong?.id
             player.seekToNextMediaItem()
             player.prepare()
             player.play()
@@ -1874,6 +1875,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                             val to = if (!back && stillThere && player.playWhenReady && offlineMoveAllowed() && !c.network.isOnline()) nextOnPhone() else null
                             if (to != null) {
                                 AudioDiagnostics.log("song", "$id: still offline: on to ${player.getMediaItemAt(to).mediaId}, which is on the phone")
+                                untrack()
                                 player.seekTo(to, 0)
                                 player.prepare()
                                 player.play()
@@ -2029,6 +2031,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 return@launch
             }
             // (Not play(): paused meanwhile, the next song waits paused.)
+            untrack() // (The song that won't play wasn't skipped by the listener.)
             player.seekToNextMediaItem()
             player.prepare()
         }
