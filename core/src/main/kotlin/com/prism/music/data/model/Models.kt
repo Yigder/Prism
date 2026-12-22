@@ -420,13 +420,31 @@ fun formatDuration(sec: Int): String {
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
 }
 
+/** The words and short forms YouTube writes after a number of hours, minutes and seconds, in the languages Prism asks in. */
+private val LENGTH_UNITS: Map<String, Int> = listOf(
+    3600 to "hr h oras ঘণ্টা std ώ س ساعت घं ó j שעה שעות 時間 시간 uur godz ч tim ชม sa год گھنٹہ گھنٹے tiếng giờ 小时 小時 oră ore",
+    60 to "min মিনিট λ د دقیقه मि p mnt 分 분 דק хв мин นาที dk منٹ phút 分钟 分鐘",
+    1 to "sec s seg সেকেন্ড sek δευτ ث ثانیه से mp dtk 秒 초 שנ saat с วิ sn سیکنڈ giây",
+).flatMap { (seconds, words) -> words.split(' ').map { it to seconds } }.toMap()
+
+private val NUMBER_AND_WORD = Regex("(\\d+)[\\s\\u00a0\\u202f]*([\\p{L}\\p{M}]+)")
+
+/** A length written in words ("2 hr 54 min", "1 Std., 24 Min.", "20분"), or null if [text] is not one. */
+private fun lengthInWords(text: String): Int? {
+    // Hebrew says two hours in one word, with no number.
+    val twoHours = if ("שעתיים" in text) 2 * 3600 else 0
+    val parts = NUMBER_AND_WORD.findAll(text).mapNotNull { m ->
+        LENGTH_UNITS[m.groupValues[2].lowercase()]?.let { (m.groupValues[1].toIntOrNull() ?: 0) * it }
+    }.toList()
+    // Every number must be one of the length's: a date or a play count is not a length.
+    if (parts.size != Regex("\\d+").findAll(text).count() || (parts.isEmpty() && twoHours == 0)) return null
+    return twoHours + parts.sum()
+}
+
 fun parseDuration(text: String?): Int {
     if (text.isNullOrBlank()) return 0
-    // Episodes give their length in words: "2 hr 54 min", "47 min", "1 hr", "35 sec".
-    if (!text.contains(':') && Regex("\\d+\\s*(hr|min|sec)").containsMatchIn(text)) {
-        fun part(unit: String) = Regex("(\\d+)\\s*$unit").find(text)?.groupValues?.get(1)?.toIntOrNull() ?: 0
-        return part("hr") * 3600 + part("min") * 60 + part("sec")
-    }
+    // Episodes give their length in words, in the listener's language.
+    if (!text.contains(':')) lengthInWords(text)?.let { return it }
     val parts = text.trim().split(":").mapNotNull { it.toIntOrNull() }
     if (parts.isEmpty()) return 0
     return parts.fold(0) { acc, p -> acc * 60 + p }
