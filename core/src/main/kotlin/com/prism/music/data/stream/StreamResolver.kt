@@ -120,6 +120,9 @@ class YouTubeStreamInterceptor(
     companion object {
         /** #514 (1.8.7.5): a 5xx is asked again twice, quickly; a third in a row gives the link up ([StreamResolver.fetched]). */
         val BUSY_PAUSES_MS = listOf(300L, 900L)
+        private val RANGE = Regex("bytes=(\\d+)-(\\d*)")
+        /** Pieces of a stream ending in a row without a byte before the read fails, rather than asking for them forever. */
+        private const val EMPTY_PIECES = 4
     }
 
     private val requestNumber = AtomicInteger(0)
@@ -210,7 +213,7 @@ class YouTubeStreamInterceptor(
         val chunks = ipv4 ?: chunkClient
         if (url.queryParameter("range") != null) return tell(url, withRetry(streamRequest(req, 0, null, false), send))
 
-        val m = req.header("Range")?.let { Regex("bytes=(\\d+)-(\\d*)").find(it) }
+        val m = req.header("Range")?.let { RANGE.find(it) }
         val start = m?.groupValues?.get(1)?.toLong() ?: 0L
         val clen = url.queryParameter("clen")?.toLongOrNull()
         val end = m?.groupValues?.get(2)?.toLongOrNull()?.let { e -> clen?.let { minOf(e, it - 1) } ?: e } ?: clen?.minus(1)
@@ -261,6 +264,7 @@ class YouTubeStreamInterceptor(
         private var current: Response? = first
         private var currentEnd = minOf(end, start + chunkSize - 1)
         private var next: Pair<Long, Future<Response>>? = null
+        private var endedInARow = 0
 
         private fun fetch(from: Long): Future<Response> {
             val to = minOf(end, from + chunkSize - 1)
@@ -295,17 +299,25 @@ class YouTubeStreamInterceptor(
             if (from <= end && next == null) next = from to fetch(from)
         }
 
+        /** Gives [f] up; an answer that came already is closed, as nobody will read it. */
+        private fun drop(f: Future<Response>) {
+            f.cancel(true)
+            if (f.isDone && !f.isCancelled) runCatching { f.get().close() }
+        }
+
         private fun open() {
             current?.close()
             current = null
             val pending = next?.takeIf { it.first == pos }
-            if (pending == null) next?.second?.cancel(true)
+            if (pending == null) next?.second?.let(::drop)
             next = null
+            val asked = pending?.second ?: fetch(pos)
             val resp = try {
-                (pending?.second ?: fetch(pos)).get()
+                asked.get()
             } catch (e: ExecutionException) {
                 throw (e.cause as? IOException) ?: IOException(e.cause)
             } catch (e: InterruptedException) {
+                drop(asked)
                 throw java.io.InterruptedIOException()
             }
             if (!resp.isSuccessful) {
@@ -332,18 +344,20 @@ class YouTubeStreamInterceptor(
                     val n = resp.body.source().read(sink, minOf(byteCount, end - pos + 1))
                     if (n > 0) {
                         pos += n
+                        endedInARow = 0
                         return n
                     }
                     if (pos > end) return -1
                     current?.close()
                     current = null
+                    if (++endedInARow >= EMPTY_PIECES) throw IOException("The stream's server sends nothing from byte $pos on")
                 }
             }
 
             override fun timeout() = Timeout.NONE
             override fun close() {
                 current?.close()
-                next?.second?.let { f -> f.cancel(true); if (f.isDone && !f.isCancelled) runCatching { f.get().close() } }
+                next?.second?.let(::drop)
                 next = null
             }
         }.buffer()
@@ -614,6 +628,24 @@ class StreamResolver(
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }
         .onFailure { CoreLog.w("StreamResolver", "Couldn't get YouTube's player JS: $it") }.getOrNull()
     private val cache = ConcurrentHashMap<String, Formats>()
+    /** Songs whose last lookup ran out, or was dropped to make room: a refusal of its link just has them looked up again. */
+    private val ranOut = ConcurrentHashMap.newKeySet<String>()
+
+    /** Keeps [f] for [videoId]. Lookups that ran out go, and past [KEPT_LOOKUPS] the oldest: it held every song played. */
+    private fun remember(videoId: String, f: Formats) {
+        cache[videoId] = f
+        ranOut -= videoId
+        val now = System.currentTimeMillis()
+        val others = cache.entries.map { it.key to it.value }.filter { it.first != videoId }
+        val (old, fresh) = others.partition { now >= it.second.expiresAtMs }
+        val over = (fresh.size + 1 - KEPT_LOOKUPS).coerceAtLeast(0)
+        for ((id, kept) in old + fresh.sortedBy { it.second.expiresAtMs }.take(over)) if (cache.remove(id, kept)) ranOut += id
+    }
+
+    /** [f]'s links have run out, or were asked for on another network: YouTube refuses them for that alone. */
+    private fun outOfDate(f: Formats) =
+        System.currentTimeMillis() >= f.expiresAtMs || f.net.isNotEmpty() && f.net != networkNow()
+
     /** Resolutions under way, so the player and a prefetch never resolve the same song twice at once. */
     private val inflight = ConcurrentHashMap<String, CompletableFuture<Formats>>()
     /** Songs YouTube only plays signed in; they skip the anonymous attempt next time. */
@@ -658,6 +690,16 @@ class StreamResolver(
             // Told by the stream already, as a rule ([fetched]): the same way noted twice is noted once.
             was?.let { busyWays.note(videoId, it.way.name) }
             return
+        }
+        // A link that ran out (a song paused for hours), or the last network's: its refusal says nothing of the visitor,
+        // the way it came by or the song, so none of the steps below are taken and the song is simply looked up again.
+        if (refused) {
+            if (was == null && videoId in ranOut) return
+            if ((from ?: was)?.let(::outOfDate) == true) {
+                if (was != null && from != null && from !== was) cache.putIfAbsent(videoId, was) else ranOut += videoId
+                diag("$videoId: the refused link had run out or was another network's; looked up again as before")
+                return
+            }
         }
         // #558: a music video's lookup whose link YouTube refused ([fetched] noted the way, a 410 too): its next lookup
         // asks the ways it hasn't refused ([videoWays]), and none of a song's steps below are taken (a second report of
@@ -841,7 +883,7 @@ class StreamResolver(
             // #558: a music video's link: that way isn't asked again for it for a while ([VideoRefusals]).
             if (e != null) (e.formats as? Formats)?.let {
                 videoRefused(e, it, code)
-                if (code == 403 && !it.forVideoOnly) refusedLookups[e.songId] = it
+                if (code == 403 && (!it.forVideoOnly || outOfDate(it))) refusedLookups[e.songId] = it
             }
             return
         }
@@ -909,9 +951,6 @@ class StreamResolver(
 
     /** Songs whose account link was turned away: the anonymous ways come first for them ([invalidate]). */
     private val accountRefused = ConcurrentHashMap.newKeySet<String>()
-
-    /** Whether [videoId]'s account link was turned away this session ([invalidate]); playback falls back sooner then. */
-    fun accountWasRefused(videoId: String): Boolean = videoId in accountRefused
 
     /** Resolves a song ahead of time (e.g. the next one in the queue) so it starts straight away. */
     fun prefetch(videoId: String) {
@@ -993,7 +1032,7 @@ class StreamResolver(
             val took = (System.nanoTime() - started) / 1_000_000
             CoreLog.i("PrismStream", "$videoId resolved via ${f.via} in $took ms")
             runCatching { CoreLog.diag("stream", "$videoId resolved via ${f.via} in $took ms (audio ${f.audio.joinToString(",") { it.itag.toString() }})") }
-            cache[videoId] = f
+            remember(videoId, f)
             mine.complete(f)
             return f
         } catch (t: Throwable) {
@@ -1364,7 +1403,7 @@ class StreamResolver(
         }
         // Every format plain (music videos' pictures come from the same answer).
         val adaptive = res.obj("streamingData")?.arr("adaptiveFormats").orEmpty().mapNotNull { it as? JsonObject }
-        if (adaptive.any { o -> o.str("url").let { it == null || Regex("[?&]n=").containsMatchIn(it) } }) return null
+        if (adaptive.any { o -> o.str("url").let { it == null || "?n=" in it || "&n=" in it } }) return null
         val f = parsePlayer(res, null).copy(visitor = visitor)
         if (f.live) return f.takeIf { it.hlsUrl != null }
         return f.takeIf { it.audio.isNotEmpty() }?.also { CoreLog.i("PrismStream", "$videoId resolved directly (visionOS)") }
@@ -1584,6 +1623,9 @@ class StreamResolver(
         /** YouTube Music Premium's 256 kbps audio: AAC (141) and Opus (774). */
         val PREMIUM_ITAGS = setOf(141, 774)
         private const val SEEN_FOR = "seen_for"
+        /** Songs whose links are kept ([remember]): more than anyone goes back to before they run out. */
+        private const val KEPT_LOOKUPS = 150
+        private val CODECS = Regex("codecs=\"([^\"]+)\"")
 
         /** Why Premium's formats won't be asked for now, for the diagnostics; null: they will. */
         fun premiumSkip(on: Boolean, signedIn: Boolean, dataSaver: Boolean, metered: Boolean, pausedMinutes: Int): String? = when {
@@ -1627,7 +1669,7 @@ class StreamResolver(
             if (isProtected(o)) return null
             val mimeFull = o.str("mimeType") ?: return null
             val mime = mimeFull.substringBefore(";").trim()
-            val codec = Regex("codecs=\"([^\"]+)\"").find(mimeFull)?.groupValues?.get(1)?.substringBefore(",")?.trim()
+            val codec = CODECS.find(mimeFull)?.groupValues?.get(1)?.substringBefore(",")?.trim()
             val direct = o.str("url")
             val cipher = o.str("signatureCipher") ?: o.str("cipher")
             if (direct == null && cipher == null) return null
@@ -1685,7 +1727,7 @@ class StreamResolver(
             throw StreamException(CoreStrings.text(CoreText.THIS_LIVE_STREAM_CAN_T_BE), e)
         }
         val url = anon.hlsUrl ?: throw StreamException(CoreStrings.text(CoreText.THIS_LIVE_STREAM_CAN_T_BE))
-        cache[videoId] = Formats(f.audio, f.videoOnly, f.muxed, f.durationSec, minOf(f.expiresAtMs, anon.expiresAtMs), live = true, hlsUrl = url)
+        remember(videoId, Formats(f.audio, f.videoOnly, f.muxed, f.durationSec, minOf(f.expiresAtMs, anon.expiresAtMs), live = true, hlsUrl = url))
         return url
     }
 
