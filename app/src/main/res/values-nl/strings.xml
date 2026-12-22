@@ -6069,6 +6069,11 @@
     <string name="imp_link_private">Kan deze afspeellijst niet openen. Zorg dat deze op Spotify openbaar staat.</string>
     <string name="imp_link_empty">Geen nummers gevonden in deze afspeellijst.</string>
     <string name="imp_link_failed">Kan deze afspeellijst niet laden. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="sp_item_opening">Zoeken op YouTube Music…</string>
+    <string name="sp_item_choose">Welke is het?</string>
+    <string name="sp_item_not_found">‘%1$s’ van %2$s is niet gevonden op YouTube Music.</string>
+    <string name="sp_item_dead">Die Spotify-link leidt niet naar een nummer of album.</string>
+    <string name="sp_item_failed">Kan die Spotify-link niet lezen. Probeer het opnieuw.</string>
     <string name="imp_link_tunemymusic">Van een andere dienst</string>
     <string name="show_playing_from_playlist">Toon waaruit wordt afgespeeld</string>
     <string name="show_playing_from_playlist_info">Toont \"Afspelen uit\" met de naam van de afspeellijst in de speler en in de wachtrij. Tik erop om de afspeellijst te openen.</string>

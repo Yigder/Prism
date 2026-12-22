@@ -5976,6 +5976,11 @@
     <string name="imp_link_private">このプレイリストを開けませんでした。Spotify で公開設定になっているか確認してください。</string>
     <string name="imp_link_empty">このプレイリストに曲が見つかりませんでした。</string>
     <string name="imp_link_failed">このプレイリストを読み込めませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="sp_item_opening">YouTube Musicで検索中…</string>
+    <string name="sp_item_choose">どれですか？</string>
+    <string name="sp_item_not_found">%2$sの「%1$s」はYouTube Musicで見つかりませんでした。</string>
+    <string name="sp_item_dead">このSpotifyリンクは曲やアルバムにつながっていません。</string>
+    <string name="sp_item_failed">このSpotifyリンクを読み込めませんでした。もう一度お試しください。</string>
     <string name="imp_link_tunemymusic">別のサービスから</string>
     <string name="show_playing_from_playlist">再生元を表示</string>
     <string name="show_playing_from_playlist_info">プレーヤーとキューにプレイリスト名付きの「再生元」を表示します。タップするとプレイリストを開きます。</string>

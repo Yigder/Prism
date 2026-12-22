@@ -5976,6 +5976,11 @@
     <string name="imp_link_private">เปิดเพลย์ลิสต์นี้ไม่ได้ โปรดตรวจสอบว่าตั้งเป็นสาธารณะบน Spotify แล้ว</string>
     <string name="imp_link_empty">ไม่พบเพลงในเพลย์ลิสต์นี้</string>
     <string name="imp_link_failed">โหลดเพลย์ลิสต์นี้ไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="sp_item_opening">กำลังค้นหาใน YouTube Music…</string>
+    <string name="sp_item_choose">อันไหน</string>
+    <string name="sp_item_not_found">ไม่พบ “%1$s” ของ %2$s ใน YouTube Music</string>
+    <string name="sp_item_dead">ลิงก์ Spotify นี้ไม่ได้ไปยังเพลงหรืออัลบั้ม</string>
+    <string name="sp_item_failed">อ่านลิงก์ Spotify นี้ไม่ได้ ลองอีกครั้ง</string>
     <string name="imp_link_tunemymusic">จากบริการอื่น</string>
     <string name="show_playing_from_playlist">แสดงแหล่งที่กำลังเล่น</string>
     <string name="show_playing_from_playlist_info">แสดง \"กำลังเล่นจาก\" พร้อมชื่อเพลย์ลิสต์ในเครื่องเล่นและในคิว แตะเพื่อเปิดเพลย์ลิสต์</string>

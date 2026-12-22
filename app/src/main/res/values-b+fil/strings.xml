@@ -6069,6 +6069,11 @@
     <string name="imp_link_private">Hindi mabuksan ang playlist na ito. Siguraduhing pampubliko ito sa Spotify.</string>
     <string name="imp_link_empty">Walang nakitang kanta sa playlist na ito.</string>
     <string name="imp_link_failed">Hindi ma-load ang playlist na ito. Suriin ang iyong koneksyon at subukang muli.</string>
+    <string name="sp_item_opening">Hinahanap sa YouTube Music…</string>
+    <string name="sp_item_choose">Alin dito?</string>
+    <string name="sp_item_not_found">Hindi nahanap sa YouTube Music ang “%1$s” ni %2$s.</string>
+    <string name="sp_item_dead">Walang kanta o album sa Spotify link na iyon.</string>
+    <string name="sp_item_failed">Hindi mabasa ang Spotify link na iyon. Subukan ulit.</string>
     <string name="imp_link_tunemymusic">Mula sa ibang serbisyo</string>
     <string name="show_playing_from_playlist">Ipakita kung saan nagpe-play</string>
     <string name="show_playing_from_playlist_info">Ipinapakita ang \"Nagpe-play mula sa\" kasama ang pangalan ng playlist sa player at sa queue. I-tap ito para buksan ang playlist.</string>

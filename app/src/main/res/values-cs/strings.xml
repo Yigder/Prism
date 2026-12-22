@@ -6255,6 +6255,11 @@
     <string name="imp_link_private">Tento playlist se nepodařilo otevřít. Zkontrolujte, že je na Spotify veřejný.</string>
     <string name="imp_link_empty">V tomto playlistu nebyly nalezeny žádné skladby.</string>
     <string name="imp_link_failed">Tento playlist se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="sp_item_opening">Hledá se na YouTube Music…</string>
+    <string name="sp_item_choose">Které to je?</string>
+    <string name="sp_item_not_found">„%1$s“ od %2$s se na YouTube Music nenašlo.</string>
+    <string name="sp_item_dead">Tento odkaz ze Spotify nevede na skladbu ani album.</string>
+    <string name="sp_item_failed">Odkaz ze Spotify se nepodařilo načíst. Zkuste to znovu.</string>
     <string name="imp_link_tunemymusic">Z jiné služby</string>
     <string name="show_playing_from_playlist">Zobrazit, odkud se přehrává</string>
     <string name="show_playing_from_playlist_info">Zobrazí \"Přehrává se z\" s názvem playlistu v přehrávači i ve frontě. Klepnutím playlist otevřete.</string>

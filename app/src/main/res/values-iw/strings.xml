@@ -6162,6 +6162,11 @@
     <string name="imp_link_private">לא ניתן לפתוח את הפלייליסט הזה. ודא שהוא מוגדר כציבורי ב-Spotify.</string>
     <string name="imp_link_empty">לא נמצאו שירים בפלייליסט הזה.</string>
     <string name="imp_link_failed">לא ניתן לטעון את הפלייליסט הזה. בדוק את החיבור ונסה שוב.</string>
+    <string name="sp_item_opening">מחפש ב-YouTube Music…</string>
+    <string name="sp_item_choose">איזה מהם?</string>
+    <string name="sp_item_not_found">״%1$s״ של %2$s לא נמצא ב-YouTube Music.</string>
+    <string name="sp_item_dead">הקישור הזה מ-Spotify לא מוביל לשיר או לאלבום.</string>
+    <string name="sp_item_failed">לא ניתן לקרוא את הקישור מ-Spotify. נסו שוב.</string>
     <string name="imp_link_tunemymusic">משירות אחר</string>
     <string name="show_playing_from_playlist">הצג מאיפה מתנגן</string>
     <string name="show_playing_from_playlist_info">מציג \"מתנגן מתוך\" עם שם הפלייליסט בנגן ובתור. הקש עליו כדי לפתוח את הפלייליסט.</string>

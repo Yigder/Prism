@@ -6069,6 +6069,11 @@
     <string name="imp_link_private">Nem sikerült megnyitni a listát. Ellenőrizd, hogy nyilvános-e a Spotify-on.</string>
     <string name="imp_link_empty">Nem találhatók dalok ebben a listában.</string>
     <string name="imp_link_failed">Nem sikerült betölteni a listát. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="sp_item_opening">Keresés a YouTube Music szolgáltatásban…</string>
+    <string name="sp_item_choose">Melyik az?</string>
+    <string name="sp_item_not_found">A(z) „%1$s” (%2$s) nem található a YouTube Music szolgáltatásban.</string>
+    <string name="sp_item_dead">Ez a Spotify-link nem dalra vagy albumra mutat.</string>
+    <string name="sp_item_failed">Nem sikerült beolvasni a Spotify-linket. Próbáld újra.</string>
     <string name="imp_link_tunemymusic">Másik szolgáltatásból</string>
     <string name="show_playing_from_playlist">Lejátszás forrásának megjelenítése</string>
     <string name="show_playing_from_playlist_info">Megjeleníti a \"Lejátszás innen\" feliratot a lejátszási lista nevével a lejátszóban és a várólistában. Koppints rá a lista megnyitásához.</string>

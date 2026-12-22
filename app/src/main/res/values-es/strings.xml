@@ -6162,6 +6162,11 @@
     <string name="imp_link_private">No se pudo abrir esta playlist. Asegúrate de que sea pública en Spotify.</string>
     <string name="imp_link_empty">No se encontraron canciones en esta playlist.</string>
     <string name="imp_link_failed">No se pudo cargar esta playlist. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="sp_item_opening">Buscándolo en YouTube Music…</string>
+    <string name="sp_item_choose">¿Cuál es?</string>
+    <string name="sp_item_not_found">No se encontró «%1$s» de %2$s en YouTube Music.</string>
+    <string name="sp_item_dead">Ese enlace de Spotify no lleva a ninguna canción ni álbum.</string>
+    <string name="sp_item_failed">No se pudo leer ese enlace de Spotify. Inténtalo de nuevo.</string>
     <string name="imp_link_tunemymusic">Desde otro servicio</string>
     <string name="show_playing_from_playlist">Mostrar desde dónde se reproduce</string>
     <string name="show_playing_from_playlist_info">Muestra \"Reproduciendo desde\" con el nombre de la playlist en el reproductor y en la cola. Tócalo para abrir la playlist.</string>
