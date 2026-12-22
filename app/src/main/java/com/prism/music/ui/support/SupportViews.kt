@@ -42,7 +42,7 @@ object SupportTags {
 }
 
 /**
- * The 100-hour card on Home (plan-1.8.7.6 §4.1 S4): once the phone's own listening passes [SupportAsks.HOURS] hours and
+ * The 30-hour card on Home (plan-1.8.7.6 §4.1 S4): once the phone's own listening passes [SupportAsks.HOURS] hours and
  * [SupportAsks.due] says so, beside no other offer ([otherOffer]). "Support on Ko-fi" and "Don't show again" each end it
  * for good. Seen and not answered, it stays (as the other offers do), and is the only ask on the days it shows.
  */

@@ -222,7 +222,7 @@ val copyShared by tasks.registering(Sync::class) {
             // on the phone (desktop.diagnostics gives them this computer's pieces).
             "com/prism/music/data/SelfTest.kt",
             "com/prism/music/data/SelfTestChecks.kt",
-            // Supporters and the gentle support asks (milestone 4, B48): the phone's rules (once each, after 100 hours, a
+            // Supporters and the gentle support asks (milestone 4, B48): the phone's rules (once each, after 30 hours, a
             // quiet first week, one a day, never with "I've supported Prism") and its list's reader; desktop.support draws them.
             "com/prism/music/ui/support/SupportAsks.kt",
             "com/prism/music/ui/support/Supporters.kt",

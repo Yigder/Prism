@@ -91,7 +91,7 @@ object SupportTags {
 }
 
 /**
- * The 100-hour card on Home (the phone's SupportHomeCard): once this computer's listening passes [SupportAsks.HOURS]
+ * The 30-hour card on Home (the phone's SupportHomeCard): once this computer's listening passes [SupportAsks.HOURS]
  * hours and the rules say so. "Support on Ko-fi" and "Don't show again" each end it for good; seen and not answered, it
  * stays, and is the only ask on the days it shows.
  */

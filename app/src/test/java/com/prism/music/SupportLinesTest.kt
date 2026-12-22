@@ -37,7 +37,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
- * 1.8.7.6, the three asks as they draw (plan-1.8.7.6 §4.1 S4–S6): the 100-hour card on Home, the line at the end of a
+ * 1.8.7.6, the three asks as they draw (plan-1.8.7.6 §4.1 S4–S6): the 30-hour card on Home, the line at the end of a
  * Replay or Rewind, and the line on a release's last What's new card. Each shows when [SupportAsks.due] says so, is
  * marked as shown, opens only Ko-fi, and is never drawn with "I've supported Prism" on.
  */
@@ -140,7 +140,7 @@ class SupportLinesTest {
     @Test fun nothingWithTheSwitchOn() {
         runBlocking { container.settings.editNow { it[booleanPreferencesKey("supported")] = true } }
         waitFor { container.settings.stored.value.behavior.supported }
-        hundredHours()
+        thirtyHours()
         show(0)
         for (what in 1..5) {
             again(what)
@@ -150,18 +150,18 @@ class SupportLinesTest {
         assertTrue(marks().isEmpty())
     }
 
-    private fun hundredHours() = runBlocking {
+    private fun thirtyHours() = runBlocking {
         val now = System.currentTimeMillis()
-        (1..100).forEach { container.db.plays().insert(PlayEventEntity(songId = "s$it", timestamp = now - it * 18_000_000L, playedMs = 3_600_000L)) }
+        (1..30).forEach { container.db.plays().insert(PlayEventEntity(songId = "s$it", timestamp = now - it * 18_000_000L, playedMs = 3_600_000L)) }
     }
 
-    @Test fun theHomeCardAt100HoursAndDontShowAgain() {
-        // 99 hours: not yet.
-        runBlocking { (1..99).forEach { container.db.plays().insert(PlayEventEntity(songId = "s$it", timestamp = System.currentTimeMillis() - it * 18_000_000L, playedMs = 3_600_000L)) } }
+    @Test fun theHomeCardAt30HoursAndDontShowAgain() {
+        // 29 hours: not yet.
+        runBlocking { (1..29).forEach { container.db.plays().insert(PlayEventEntity(songId = "s$it", timestamp = System.currentTimeMillis() - it * 18_000_000L, playedMs = 3_600_000L)) } }
         show(5)
         compose.waitForIdle()
         assertEquals(0, drawn(SupportTags.HOME_CARD))
-        runBlocking { container.db.plays().insert(PlayEventEntity(songId = "s100", timestamp = System.currentTimeMillis() - 1_000, playedMs = 3_600_000L)) }
+        runBlocking { container.db.plays().insert(PlayEventEntity(songId = "s30", timestamp = System.currentTimeMillis() - 1_000, playedMs = 3_600_000L)) }
         again(5)
         compose.waitUntil(5_000) { drawn(SupportTags.HOME_CARD) == 1 }
         // Seen, not answered: no mark yet (it stays until answered).
@@ -179,7 +179,7 @@ class SupportLinesTest {
     }
 
     @Test fun theHomeCardWaitsForAnotherOffer() {
-        hundredHours()
+        thirtyHours()
         show(5, otherOffer = true)
         compose.waitForIdle()
         Thread.sleep(300)
@@ -189,7 +189,7 @@ class SupportLinesTest {
     }
 
     @Test fun supportOnKofiEndsTheCardToo() {
-        hundredHours()
+        thirtyHours()
         show(5)
         compose.waitUntil(5_000) { drawn(SupportTags.HOME_CARD) == 1 }
         compose.onNode(hasText(tr(R.string.support_on_kofi))).performClick()
