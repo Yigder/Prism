@@ -385,6 +385,8 @@ internal fun ReplayContent(
             android.util.Log.i("PrismRewind", "story ${p.key} ready in ${android.os.SystemClock.elapsedRealtime() - t0} ms")
             // I83: what a year's story takes after it opened (the #1 song's line, a slow top artist's photo).
             story?.let { opened -> launch { fillRewindLater(c, opened) } }
+            // A year's story was watched: the family door stops saying it's waiting.
+            if (story != null && p.isYear) c.rewind.opened(p.year)
             if (story == null) Toast.makeText(context, if (p.isYear) tr(R.string.couldn_t_build_your_rewind) else tr(R.string.couldn_t_build_your_replay), Toast.LENGTH_SHORT).show()
             storyLoading = false
         }

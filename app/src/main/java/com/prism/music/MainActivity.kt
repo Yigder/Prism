@@ -1500,8 +1500,11 @@ internal fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         // Back from Spotify's authorize page (1.8.1): the code already reached Prism on the phone's loopback address, so
         // this only brings its page back (where the connection shows).
         uri.scheme == "prism" && uri.host == "spotify" -> nav.go(Routes.settings(com.prism.music.ui.screens.SettingsSection.SPOTIFY.key))
-        // A widget's cover or title: the player.
-        uri.scheme == "prism" && uri.host == "player" -> nav.openPlayer()
+        // A widget's cover or title: the player. The family door's menu also names what to open on it.
+        uri.scheme == "prism" && uri.host == "player" -> {
+            uri.getQueryParameter("open")?.let { com.prism.music.ui.player.PlayerAsks.open = it }
+            nav.openPlayer()
+        }
         // Release Radar's notification.
         uri.scheme == "prism" && uri.host == "releases" -> nav.go(Routes.NEW_RELEASES)
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)

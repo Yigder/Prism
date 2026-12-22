@@ -166,7 +166,10 @@ fun rememberArtPalette(url: String?): ArtPalette? {
                 val p = Palette.from(bmp).maximumColorCount(16).generate()
                 val dominant = (p.dominantSwatch ?: p.mutedSwatch ?: p.vibrantSwatch)?.rgb?.let { Color(it) } ?: return@runCatching null
                 val vibrant = (p.vibrantSwatch ?: p.lightVibrantSwatch ?: p.darkVibrantSwatch)?.rgb?.let { Color(it) } ?: dominant
-                ArtPalette(vibrant, dominant).also { synchronized(paletteCache) { paletteCache[u] = it } }
+                ArtPalette(vibrant, dominant).also {
+                    synchronized(paletteCache) { paletteCache[u] = it }
+                    com.prism.music.family.DoorNow.palette(context.applicationContext, u, it)
+                }
             }.getOrNull()
         }
     }

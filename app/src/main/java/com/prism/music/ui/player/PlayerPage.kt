@@ -33,6 +33,8 @@ enum class PlayerPage {
  */
 object PlayerAsks {
     var lyricsFor by androidx.compose.runtime.mutableStateOf<String?>(null)
+    /** "lyrics", "queue" or "timer", opened by a link (prism://player?open=…): the family door's menu. */
+    var open by androidx.compose.runtime.mutableStateOf<String?>(null)
 }
 
 /** What a tablet's right-hand pane was left as (#891). Stats isn't one: it's a look, not a place to stay. */
