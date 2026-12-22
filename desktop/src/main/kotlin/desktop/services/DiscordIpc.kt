@@ -33,6 +33,7 @@ fun interface IpcPipeOpener {
  */
 object WindowsDiscordPipes : IpcPipeOpener {
     override fun open(): IpcPipe? {
+        if (!System.getProperty("os.name").startsWith("Windows")) return null
         for (n in 0..9) {
             val f = runCatching { RandomAccessFile(File("\\\\.\\pipe\\discord-ipc-$n"), "rw") }.getOrNull() ?: continue
             return object : IpcPipe {

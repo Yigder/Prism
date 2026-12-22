@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">W tej kopii zapasowej nie ma logowania</string>
     <string name="d_signin_not_a_backup">To nie jest kopia zapasowa Prism</string>
     <string name="d_signin_could_not_save">Prism nie mógł zapisać logowania na tym komputerze</string>
+    <string name="d_signin_keyring_locked">Prism nie może teraz odczytać pęku kluczy tego komputera, więc nie może otworzyć zapisanego logowania. Nic nie zostało usunięte: odblokuj pęk kluczy i uruchom Prism ponownie.</string>
     <string name="d_signin_signed_in">Zalogowano</string>
     <string name="d_signin_signed_in_as">Zalogowano jako %1$s</string>
     <string name="d_signin_sign_out_note">Wylogowanie usuwa dane logowania z tego komputera.</string>

@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">لا يوجد تسجيل دخول في هذه النسخة الاحتياطية</string>
     <string name="d_signin_not_a_backup">هذا ليس نسخة احتياطية من Prism</string>
     <string name="d_signin_could_not_save">تعذّر على Prism حفظ تسجيل الدخول على هذا الكمبيوتر</string>
+    <string name="d_signin_keyring_locked">لا يستطيع Prism قراءة حلقة المفاتيح على هذا الكمبيوتر الآن، لذا لا يمكنه فتح تسجيل الدخول المحفوظ. لم يُحذف أي شيء: ألغِ قفل حلقة المفاتيح ثم شغّل Prism من جديد.</string>
     <string name="d_signin_signed_in">مسجّل الدخول</string>
     <string name="d_signin_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
     <string name="d_signin_sign_out_note">تسجيل الخروج يزيل تسجيل الدخول من هذا الكمبيوتر.</string>

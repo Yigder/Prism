@@ -721,7 +721,8 @@ fun main(args: Array<String>) {
             fun quitApp() = exitApplication()
 
             fun closeMainWindow() {
-                when (windowCloseAction(settingsRepo.keepPlayingInTray)) {
+                // Never hidden where there's no tray to bring it back from.
+                when (windowCloseAction(settingsRepo.keepPlayingInTray && Os.trayWorks)) {
                     WindowCloseAction.HIDE_TO_TRAY -> mainVisible = false
                     WindowCloseAction.QUIT -> quitApp()
                 }

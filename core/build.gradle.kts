@@ -12,7 +12,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(providers.gradleProperty("prism.jdk").orNull?.toInt() ?: 17)
 }
 
 dependencies {

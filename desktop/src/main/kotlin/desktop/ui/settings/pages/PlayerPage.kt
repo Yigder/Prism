@@ -47,6 +47,7 @@ import com.prism.music.ui.screens.settings.ShowChipsRow
 import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.screens.worded
+import desktop.app.Os
 import desktop.data.setPauseCanvasHidden
 import desktop.ui.settings.DesktopWords
 import desktop.ui.settings.Group
@@ -388,7 +389,8 @@ object PlayerPage : PageSpec {
                     changed = s.immersivePlayer != d.immersivePlayer,
                 ) { prefs.setImmersivePlayer(it) }
                 if (s.immersivePlayer) ImmersiveRow(ctx)
-                SwitchRow(
+                // (Keeping the screen on is asked of Windows: desktop.os.ScreenAwake.)
+                if (!Os.isLinux) SwitchRow(
                     DesktopWords.KEEP_SCREEN_ON, s.behavior.playerScreenOn, changed = s.behavior.playerScreenOn != d.behavior.playerScreenOn,
                 ) { prefs.setPlayerScreenOn(it) }
             }

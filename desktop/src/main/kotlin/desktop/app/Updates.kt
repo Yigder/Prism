@@ -199,7 +199,7 @@ class DesktopUpdates(
             _progress.value = DesktopUpdateProgress.Failed(com.prism.music.data.OfflineMode.message(true))
             return
         }
-        if (!update.canInstall) { openPage(update); return }
+        if (!update.canInstall || !System.getProperty("os.name").startsWith("Windows")) { openPage(update); return }
         _progress.value = DesktopUpdateProgress.Downloading(null)
         job = scope.launch(Dispatchers.IO) {
             val result = runCatching {

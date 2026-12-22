@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">이 백업에는 로그인 정보가 없어요</string>
     <string name="d_signin_not_a_backup">Prism 백업 파일이 아니에요</string>
     <string name="d_signin_could_not_save">Prism이 이 컴퓨터에 로그인 정보를 저장할 수 없었어요</string>
+    <string name="d_signin_keyring_locked">Prism이 지금 이 컴퓨터의 키링을 읽을 수 없어 저장된 로그인 정보를 열 수 없습니다. 삭제된 것은 없습니다. 키링 잠금을 해제한 다음 Prism을 다시 시작하세요.</string>
     <string name="d_signin_signed_in">로그인됨</string>
     <string name="d_signin_signed_in_as">%1$s(으)로 로그인됨</string>
     <string name="d_signin_sign_out_note">로그아웃하면 이 컴퓨터에서 로그인 정보가 삭제돼요.</string>

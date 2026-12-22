@@ -20,12 +20,14 @@ class FfmpegLicenseTest {
     }
 
     @Test
-    fun onlyWindowsNatives() {
+    fun onlyHostNatives() {
         val jars = System.getProperty("java.class.path").split(java.io.File.pathSeparator).map { java.io.File(it).name }
         val natives = jars.filter { it.startsWith("ffmpeg-") || it.startsWith("javacpp-") }
-        assertTrue(natives.toString(), natives.any { it.endsWith("-windows-x86_64.jar") })
+        val linux = System.getProperty("os.name").startsWith("Linux")
+        val host = if (linux) "linux-x86_64" else "windows-x86_64"
+        assertTrue(natives.toString(), natives.any { it.endsWith("-$host.jar") })
         assertFalse("no GPL build: $natives", natives.any { it.contains("-gpl") })
-        for (other in listOf("linux", "macosx", "android", "ios", "windows-x86.jar")) assertFalse("$other: $natives", natives.any { it.contains(other) })
+        for (other in listOf(if (linux) "windows" else "linux", "macosx", "android", "ios", "windows-x86.jar")) assertFalse("$other: $natives", natives.any { it.contains(other) })
     }
 
     @Test

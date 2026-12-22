@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Cette sauvegarde ne contient aucune connexion</string>
     <string name="d_signin_not_a_backup">Ce n’est pas une sauvegarde Prism</string>
     <string name="d_signin_could_not_save">Prism n’a pas pu conserver la connexion sur cet ordinateur</string>
+    <string name="d_signin_keyring_locked">Prism n’arrive pas à lire le trousseau de cet ordinateur pour le moment et ne peut donc pas ouvrir la connexion enregistrée. Rien n’a été supprimé : déverrouillez le trousseau, puis relancez Prism.</string>
     <string name="d_signin_signed_in">Connecté</string>
     <string name="d_signin_signed_in_as">Connecté en tant que %1$s</string>
     <string name="d_signin_sign_out_note">La déconnexion supprime la connexion de cet ordinateur.</string>

@@ -219,6 +219,7 @@ Prism doesn't copy artwork, fonts or code from other apps, but many of its ideas
 - **Signed-in playback:** [yt-dlp's EJS solver](https://github.com/yt-dlp/ejs) (Unlicense), with [meriyah](https://github.com/meriyah/meriyah) and [astring](https://github.com/davidbonnet/astring).
 - **Song recognition:** Shazam's service, with the fingerprint code ported from [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0).
 - **Sing:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Linux build of the desktop app:** from [chewygander](https://github.com/chewygander)'s work.
 - **Headphone correction:** [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT).
 - **Skip AI-made songs:** the list of AI artists' channels from [Soul Over AI](https://github.com/xoundbyte/soul-over-ai) (CC BY 4.0).
 - **Fonts:** Outfit, Manrope, Plus Jakarta Sans, Urbanist, Nunito, Fraunces, Geist Mono, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.

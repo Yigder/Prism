@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">اس بیک اپ میں کوئی سائن ان نہیں</string>
     <string name="d_signin_not_a_backup">یہ Prism بیک اپ نہیں ہے</string>
     <string name="d_signin_could_not_save">Prism اس کمپیوٹر پر سائن ان محفوظ نہیں رکھ سکا</string>
+    <string name="d_signin_keyring_locked">Prism ابھی اس کمپیوٹر کا کی رِنگ نہیں پڑھ سکتا، اس لیے آپ کا محفوظ سائن اِن نہیں کھول سکتا۔ کچھ بھی حذف نہیں ہوا: کی رِنگ ان لاک کریں، پھر Prism دوبارہ شروع کریں۔</string>
     <string name="d_signin_signed_in">سائن ان</string>
     <string name="d_signin_signed_in_as">‏%1$s کے طور پر سائن ان</string>
     <string name="d_signin_sign_out_note">سائن آؤٹ کرنے سے سائن ان اس کمپیوٹر سے ہٹ جاتا ہے۔</string>

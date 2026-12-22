@@ -106,6 +106,8 @@ class SignInController(
     )
 
     val account: StateFlow<Account?> = store.account
+    /** Linux: the saved sign-in couldn't be read at start ([SignInStore.keyringUnreadable]). */
+    val keyringUnreadable: Boolean get() = store.keyringUnreadable
 
     init {
         // A sign-in to another YouTube account drops this computer's sync marks; signing out keeps them.

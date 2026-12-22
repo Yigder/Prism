@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">У цій резервній копії немає входу</string>
     <string name="d_signin_not_a_backup">Це не резервна копія Prism</string>
     <string name="d_signin_could_not_save">Prism не зміг зберегти вхід на цьому комп\'ютері</string>
+    <string name="d_signin_keyring_locked">Prism зараз не може прочитати в’язку ключів цього комп’ютера, тому не може відкрити збережений вхід. Нічого не видалено: розблокуйте в’язку ключів і запустіть Prism знову.</string>
     <string name="d_signin_signed_in">Вхід виконано</string>
     <string name="d_signin_signed_in_as">Вхід виконано як %1$s</string>
     <string name="d_signin_sign_out_note">Вихід видаляє вхід із цього комп\'ютера.</string>

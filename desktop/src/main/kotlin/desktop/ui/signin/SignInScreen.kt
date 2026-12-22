@@ -93,6 +93,9 @@ fun SignInScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(SignInStrings.TITLE, style = MaterialTheme.typography.headlineLarge, color = colors.material.onSurface)
                     Text(SignInStrings.INTRO, style = MaterialTheme.typography.bodyMedium, color = colors.material.onSurfaceVariant)
+                    if (controller.keyringUnreadable) {
+                        Text(SignInStrings.KEYRING_LOCKED, style = MaterialTheme.typography.bodyMedium, color = colors.material.error, modifier = Modifier.testTag("signin_keyring_locked"))
+                    }
                     signOutProblem?.let {
                         Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.material.error, modifier = Modifier.testTag("signin_sign_out_problem"))
                     }

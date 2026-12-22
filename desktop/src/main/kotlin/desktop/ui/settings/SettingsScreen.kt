@@ -43,6 +43,7 @@ import com.prism.music.ui.screens.settings.ShowChipsRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.theme.LocalUi
 import com.prism.music.ui.theme.PrismTokens
+import desktop.app.Os
 import desktop.ui.settings.pages.pageSpec
 
 /**
@@ -171,7 +172,25 @@ object SettingsSearch {
     class Entry(val page: SettingsPage, val group: String?, val title: String)
 
     val all: List<Entry> by lazy {
-        SettingsIndexData.entries().mapNotNull { (key, group, title) -> SettingsPage.of(key)?.takeIf { it.shown }?.let { Entry(it, group, title) } }
+        val hidden = hiddenHere()
+        SettingsIndexData.entries().mapNotNull { (key, group, title) ->
+            SettingsPage.of(key)?.takeIf { it.shown && title !in hidden }?.let { Entry(it, group, title) }
+        }
+    }
+
+    /** The rows their pages leave out on this computer, so search doesn't offer them either. */
+    internal fun hiddenHere(linux: Boolean = Os.isLinux, tray: Boolean = Os.trayWorks): Set<String> = buildSet {
+        if (linux) {
+            add(tr(R.string.cn_discord_show))
+            add(DesktopWords.KEEP_SCREEN_ON)
+        }
+        if (!tray) {
+            add(DesktopWords.CLOSE_BUTTON)
+            add(DesktopWords.WINDOWS_NOTIFICATION)
+            add(tr(R.string.rewind_notification))
+            add(tr(R.string.recap_notification))
+            add(tr(R.string.milestone_notification))
+        }
     }
 
     fun find(query: String): List<Entry> {

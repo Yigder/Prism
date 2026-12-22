@@ -9,15 +9,20 @@ import java.io.File
  * A tiny resolver of this branch's own; the orchestrator merges it with the shared `DesktopPaths` (same rule).
  */
 internal object SignInPaths {
-    fun dataDir(): File {
-        System.getProperty("prism.data")?.takeIf { it.isNotBlank() }?.let { return File(it) }
-        val local = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }
-            ?: File(System.getProperty("user.home", "."), "AppData/Local").path
-        return File(local, "Prism")
+    fun dataDir(
+        property: String? = System.getProperty(desktop.data.DesktopPaths.DATA_PROPERTY),
+        localAppData: String? = System.getenv("LOCALAPPDATA"),
+        home: String = System.getProperty("user.home", "."),
+        osName: String = System.getProperty("os.name"),
+    ): File {
+        // Windows without LOCALAPPDATA keeps the folder it always had here: AppData/Local, not DesktopPaths' last resort.
+        val local = localAppData?.takeIf { it.isNotBlank() }
+            ?: if (osName.startsWith("Windows")) File(home, "AppData/Local").path else null
+        return desktop.data.DesktopPaths.resolve(property, local, home, osName).apply { mkdirs() }
     }
 }
 
-/** Seals bytes so only this Windows user can open them again. */
+/** Seals bytes so only this user can open them again. */
 interface Protector {
     fun protect(plain: ByteArray): ByteArray
     /** The plain bytes, or null when [sealed] isn't ours (another user's, another PC's, altered or not sealed at all). */
@@ -27,15 +32,27 @@ interface Protector {
 /**
  * Windows' own per-user protection (DPAPI, `CryptProtectData` in the current user's scope) through JNA. [purpose] is
  * mixed in as extra entropy, so a blob sealed for one Prism file can't be passed off as another.
+ * On Linux the same files are sealed with a key kept in the keyring ([LinuxKeyring]).
  */
-class Dpapi(private val purpose: String) : Protector {
+class Dpapi internal constructor(private val purpose: String, private val linux: Boolean, private val keyring: LinuxKeyring) : Protector {
+    constructor(purpose: String) : this(purpose, desktop.app.Os.isLinux, LinuxKeyring.system)
+
     private val entropy = "Prism desktop · $purpose".toByteArray()
 
-    override fun protect(plain: ByteArray): ByteArray =
+    override fun protect(plain: ByteArray): ByteArray = if (linux) keyring.protect(purpose, plain) else
         Crypt32Util.cryptProtectData(plain, entropy, WinCrypt.CRYPTPROTECT_UI_FORBIDDEN, "Prism", null)
 
-    override fun unprotect(sealed: ByteArray): ByteArray? =
-        runCatching { Crypt32Util.cryptUnprotectData(sealed, entropy, WinCrypt.CRYPTPROTECT_UI_FORBIDDEN, null) }.getOrNull()
+    /** Throws [KeyringUnavailable] when the keyring can't say now: what's sealed may well open later. */
+    override fun unprotect(sealed: ByteArray): ByteArray? {
+        if (!linux) return runCatching { Crypt32Util.cryptUnprotectData(sealed, entropy, WinCrypt.CRYPTPROTECT_UI_FORBIDDEN, null) }.getOrNull()
+        return try {
+            keyring.unprotect(purpose, sealed)
+        } catch (e: KeyringUnavailable) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
+    }
 }
 
 /**
@@ -49,6 +66,7 @@ internal class SealedFile(val file: File, private val magic: String, private val
         file.parentFile?.mkdirs()
         val tmp = File(file.parentFile, file.name + ".tmp")
         tmp.writeBytes(header + protector.protect(plain))
+        unread = false
         runCatching {
             java.nio.file.Files.move(tmp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
         }.getOrElse {
@@ -56,12 +74,25 @@ internal class SealedFile(val file: File, private val magic: String, private val
         }
     }
 
-    /** The plain bytes; null when there's no file, or it isn't one of ours that opens for this user. */
+    /**
+     * The last [read] found the file but the keyring couldn't say now (Linux): what's in it isn't lost, so nothing
+     * made from the empty answer may replace or delete it by itself.
+     */
+    @Volatile var unread = false
+        private set
+
+    /** The plain bytes; null when there's no file, or it isn't one of ours that opens for this user (now: [unread]). */
     fun read(): ByteArray? {
+        unread = false
         if (!file.isFile || file.length() > MAX_BYTES) return null
         val bytes = runCatching { file.readBytes() }.getOrNull() ?: return null
         if (bytes.size <= header.size || !bytes.copyOfRange(0, header.size).contentEquals(header)) return null
-        return protector.unprotect(bytes.copyOfRange(header.size, bytes.size))
+        return try {
+            protector.unprotect(bytes.copyOfRange(header.size, bytes.size))
+        } catch (e: KeyringUnavailable) {
+            unread = true
+            null
+        }
     }
 
     /** Gone, the side file too. True when nothing is left. */

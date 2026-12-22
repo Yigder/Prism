@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Walang sign-in sa backup na ito</string>
     <string name="d_signin_not_a_backup">Hindi iyan Prism backup</string>
     <string name="d_signin_could_not_save">Hindi naitabi ng Prism ang sign-in sa computer na ito</string>
+    <string name="d_signin_keyring_locked">Hindi mabasa ng Prism ang keyring ng computer na ito sa ngayon, kaya hindi nito mabuksan ang naka-save mong sign-in. Walang nabura: i-unlock ang keyring, saka buksan ulit ang Prism.</string>
     <string name="d_signin_signed_in">Naka-sign in</string>
     <string name="d_signin_signed_in_as">Naka-sign in bilang %1$s</string>
     <string name="d_signin_sign_out_note">Inaalis ng pag-sign out ang sign-in sa computer na ito.</string>

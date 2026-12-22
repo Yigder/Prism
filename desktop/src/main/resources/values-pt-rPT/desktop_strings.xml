@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">Esta cópia de segurança não tem nenhuma sessão</string>
     <string name="d_signin_not_a_backup">Isso não é uma cópia de segurança do Prism</string>
     <string name="d_signin_could_not_save">O Prism não conseguiu guardar a sessão neste computador</string>
+    <string name="d_signin_keyring_locked">O Prism não consegue ler agora o porta-chaves deste computador, por isso não pode abrir o login guardado. Nada foi apagado: desbloqueie o porta-chaves e volte a abrir o Prism.</string>
     <string name="d_signin_signed_in">Sessão iniciada</string>
     <string name="d_signin_signed_in_as">Sessão iniciada como %1$s</string>
     <string name="d_signin_sign_out_note">Terminar sessão remove a sessão deste computador.</string>

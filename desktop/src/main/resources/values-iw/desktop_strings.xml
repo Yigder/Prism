@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">אין בגיבוי הזה פרטי כניסה</string>
     <string name="d_signin_not_a_backup">זה לא גיבוי של Prism</string>
     <string name="d_signin_could_not_save">Prism לא הצליח לשמור את פרטי הכניסה במחשב הזה</string>
+    <string name="d_signin_keyring_locked">Prism לא מצליח לקרוא כרגע את מחזיק המפתחות של המחשב הזה, ולכן לא יכול לפתוח את ההתחברות השמורה. שום דבר לא נמחק: בטלו את נעילת מחזיק המפתחות ואז הפעילו את Prism מחדש.</string>
     <string name="d_signin_signed_in">מחובר</string>
     <string name="d_signin_signed_in_as">מחובר בתור %1$s</string>
     <string name="d_signin_sign_out_note">יציאה מהחשבון מסירה את פרטי הכניסה מהמחשב הזה.</string>

@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">این پشتیبان اطلاعات ورود ندارد</string>
     <string name="d_signin_not_a_backup">این پشتیبان Prism نیست</string>
     <string name="d_signin_could_not_save">Prism نتوانست اطلاعات ورود را روی این رایانه نگه دارد</string>
+    <string name="d_signin_keyring_locked">Prism اکنون نمی‌تواند دسته‌کلید این رایانه را بخواند، بنابراین نمی‌تواند ورود ذخیره‌شدهٔ شما را باز کند. چیزی حذف نشده است: قفل دسته‌کلید را باز کنید و دوباره Prism را اجرا کنید.</string>
     <string name="d_signin_signed_in">وارد شده</string>
     <string name="d_signin_signed_in_as">وارد شده با %1$s</string>
     <string name="d_signin_sign_out_note">خروج از حساب، اطلاعات ورود را از این رایانه پاک می‌کند.</string>

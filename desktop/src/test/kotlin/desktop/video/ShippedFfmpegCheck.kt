@@ -22,7 +22,7 @@ class ShippedFfmpegCheck {
 
     @Test
     fun theShippedPartsLoadAndDecode() {
-        if (shipped) {
+        if (shipped && System.getProperty("os.name").startsWith("Windows")) {
             val dir = "org/bytedeco/ffmpeg/windows-x86_64/"
             for (gone in listOf("ffmpeg.exe", "ffprobe.exe", "avfilter-11.dll", "avdevice-62.dll", "jniavfilter.dll", "jniavdevice.dll")) {
                 assertNull("$gone is left out", javaClass.classLoader.getResource(dir + gone))
@@ -30,6 +30,9 @@ class ShippedFfmpegCheck {
             for (kept in listOf("avcodec-62.dll", "avformat-62.dll", "avutil-60.dll", "swscale-9.dll", "swresample-6.dll")) {
                 assertNotNull("$kept ships", javaClass.classLoader.getResource(dir + kept))
             }
+        }
+        if (shipped && System.getProperty("os.name").startsWith("Linux")) {
+            for (gone in listOf("ffmpeg", "ffprobe")) assertNull("$gone is left out", javaClass.classLoader.getResource("org/bytedeco/ffmpeg/linux-x86_64/$gone"))
         }
         assertTrue(Ffmpeg.ready())
         VideoStream(VideoSource.Link(clip("clip.mp4") { TestMedia.mp4 }.absolutePath), hardware = false).use { v ->

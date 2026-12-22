@@ -168,6 +168,7 @@
     <string name="d_signin_no_sign_in">ข้อมูลสำรองนี้ไม่มีข้อมูลลงชื่อเข้าใช้</string>
     <string name="d_signin_not_a_backup">ไฟล์นั้นไม่ใช่ข้อมูลสำรองของ Prism</string>
     <string name="d_signin_could_not_save">Prism เก็บข้อมูลลงชื่อเข้าใช้ไว้ในคอมพิวเตอร์เครื่องนี้ไม่ได้</string>
+    <string name="d_signin_keyring_locked">ตอนนี้ Prism อ่านพวงกุญแจของคอมพิวเตอร์เครื่องนี้ไม่ได้ จึงเปิดการลงชื่อเข้าใช้ที่บันทึกไว้ไม่ได้ ไม่มีอะไรถูกลบ ให้ปลดล็อกพวงกุญแจแล้วเปิด Prism ใหม่</string>
     <string name="d_signin_signed_in">ลงชื่อเข้าใช้แล้ว</string>
     <string name="d_signin_signed_in_as">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="d_signin_sign_out_note">การออกจากระบบจะลบข้อมูลลงชื่อเข้าใช้ออกจากคอมพิวเตอร์เครื่องนี้</string>
