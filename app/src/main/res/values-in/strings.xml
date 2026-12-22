@@ -5600,6 +5600,18 @@
     <string name="car_forget_keywords">lupakan hapus mobil bluetooth perangkat</string>
     <string name="car_needs_screen_on">Aktifkan Biarkan layar menyala di mobil dulu</string>
     <string name="car_needs_marked">Tandai mobilmu dulu</string>
+    <string name="resume_connect">Putar saat perangkat terhubung</string>
+    <string name="resume_connect_info">Pilih mobil atau headphone-mu sekali saja. Saat terhubung, Prism melanjutkan dari tempatnya berhenti. Prism tidak mulai saat ada panggilan atau alarm, di atas suara aplikasi lain, atau setelah timer tidur. Jika kamu menjeda sebelum perangkat terputus, Prism menunggu satu jam. Berfungsi atau tidaknya tergantung ponsel dan mobilmu.</string>
+    <string name="resume_connect_add">Tambah perangkat</string>
+    <string name="resume_connect_remove">Ketuk untuk menghapus</string>
+    <string name="resume_connect_pick">Ketuk untuk menambah</string>
+    <string name="resume_connect_none">Tidak ada headphone, speaker, atau mobil yang disandingkan. Nyalakan Bluetooth dan sandingkan perangkatmu di setelan Android dulu.</string>
+    <string name="resume_connect_permission">Prism perlu izin Perangkat di sekitar dari Android untuk melihat perangkat yang disandingkan.</string>
+    <string name="resume_connect_refused">Android tidak menambahkan perangkat ini</string>
+    <string name="resume_connect_offers">Ponsel ini tidak mengizinkan Prism mulai sendiri, jadi kamu akan mendapat notifikasi untuk diketuk.</string>
+    <string name="resume_connect_ready">%1$s terhubung</string>
+    <string name="resume_connect_tap">Ketuk untuk melanjutkan dari tempatmu berhenti</string>
+    <string name="resume_connect_keywords">putar otomatis lanjutkan musik headphone mobil bluetooth hubungkan autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Cari episode acara ini</string>
     <string name="no_episodes_of_this_show_for">Tidak ada episode acara ini yang memuat \"%1$s\" di judul atau deskripsinya.</string>

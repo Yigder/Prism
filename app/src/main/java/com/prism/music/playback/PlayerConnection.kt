@@ -1826,7 +1826,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // (The sleep timer's end of the song is the listener's own pause, in a session too.)
         partyStopped = !playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && partyStops && !_sleepEndOfSong.value
         // Paused at the end of the song for the sleep timer: done; playing on from here goes on as usual.
-        if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && _sleepEndOfSong.value) setSleepEndOfSong(false)
+        if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && _sleepEndOfSong.value) {
+            c.resumeOnConnect.sleepEnded()
+            setSleepEndOfSong(false)
+        }
     }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -1849,6 +1852,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 }
             }
             if (_sleepAt.value == target) {
+                // (Only music the timer stopped: paused before it ran out, it was the listener's pause.)
+                if (player?.playWhenReady == true) c.resumeOnConnect.sleepEnded()
                 player?.pause()
                 service?.listenerPaused()
                 _sleepAt.value = 0

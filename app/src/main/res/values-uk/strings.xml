@@ -5864,6 +5864,18 @@
     <string name="car_forget_keywords">забути видалити авто bluetooth пристрій</string>
     <string name="car_needs_screen_on">Спершу ввімкни «Не вимикати екран в авто»</string>
     <string name="car_needs_marked">Спершу познач своє авто</string>
+    <string name="resume_connect">Грати, коли пристрій під’єднується</string>
+    <string name="resume_connect_info">Один раз вибери свою машину або навушники. Коли вони під’єднаються, Prism продовжить з того місця, де зупинився. Він не почне під час дзвінка чи будильника, поверх звуку іншого застосунку або після таймера сну. Якщо музика стояла на паузі до від’єднання, він чекає годину. Чи спрацює це, залежить від телефона й машини.</string>
+    <string name="resume_connect_add">Додати пристрій</string>
+    <string name="resume_connect_remove">Натисни, щоб прибрати</string>
+    <string name="resume_connect_pick">Натисни, щоб додати</string>
+    <string name="resume_connect_none">Сполучених навушників, колонок або машин не знайдено. Спершу ввімкни Bluetooth і створи пару в налаштуваннях Android.</string>
+    <string name="resume_connect_permission">Prism потрібен дозвіл Android «Пристрої поблизу», щоб бачити сполучені пристрої.</string>
+    <string name="resume_connect_refused">Android не додав цей пристрій</string>
+    <string name="resume_connect_offers">Цей телефон не дає Prism починати самому, тож натомість прийде сповіщення, на яке можна натиснути.</string>
+    <string name="resume_connect_ready">Під’єднано: %1$s</string>
+    <string name="resume_connect_tap">Натисни, щоб продовжити з місця зупинки</string>
+    <string name="resume_connect_keywords">автовідтворення продовжити відновити музика навушники машина bluetooth блютуз підключення autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Пошук в епізодах цього шоу</string>
     <string name="no_episodes_of_this_show_for">У назві чи описі епізодів цього шоу немає \"%1$s\".</string>

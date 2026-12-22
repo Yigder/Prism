@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">dimentica rimuovi auto bluetooth dispositivo</string>
     <string name="car_needs_screen_on">Attiva prima Tieni lo schermo acceso in auto</string>
     <string name="car_needs_marked">Segna prima la tua auto</string>
+    <string name="resume_connect">Riproduci quando si connette un dispositivo</string>
+    <string name="resume_connect_info">Scegli una volta la tua auto o le tue cuffie. Quando si connettono, Prism riprende da dove si era fermato. Non parte durante una chiamata o una sveglia, sopra l\'audio di un\'altra app o dopo il timer di spegnimento. Se avevi messo in pausa prima che si disconnettessero, aspetta un\'ora. Il funzionamento dipende dal tuo telefono e dalla tua auto.</string>
+    <string name="resume_connect_add">Aggiungi un dispositivo</string>
+    <string name="resume_connect_remove">Tocca per rimuovere</string>
+    <string name="resume_connect_pick">Tocca per aggiungere</string>
+    <string name="resume_connect_none">Nessuna cuffia, cassa o auto associata trovata. Prima attiva il Bluetooth e associa la tua nelle impostazioni di Android.</string>
+    <string name="resume_connect_permission">A Prism serve l\'autorizzazione Dispositivi nelle vicinanze di Android per vedere i tuoi dispositivi associati.</string>
+    <string name="resume_connect_refused">Android non ha aggiunto questo dispositivo</string>
+    <string name="resume_connect_offers">Questo telefono non lascia partire Prism da solo, quindi riceverai una notifica da toccare.</string>
+    <string name="resume_connect_ready">Connesso: %1$s</string>
+    <string name="resume_connect_tap">Tocca per riprendere da dove avevi lasciato</string>
+    <string name="resume_connect_keywords">riproduzione automatica riprendi musica cuffie auto macchina bluetooth connessione autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Cerca negli episodi di questo programma</string>
     <string name="no_episodes_of_this_show_for">Nessun episodio di questo programma ha \"%1$s\" nel titolo o nella descrizione.</string>

@@ -5688,6 +5688,18 @@
     <string name="car_forget_keywords">vergessen entfernen auto bluetooth gerät forget car</string>
     <string name="car_needs_screen_on">Schalte zuerst „Bildschirm im Auto anlassen“ ein</string>
     <string name="car_needs_marked">Markiere zuerst dein Auto</string>
+    <string name="resume_connect">Abspielen, wenn sich ein Gerät verbindet</string>
+    <string name="resume_connect_info">Wähle einmal dein Auto oder deine Kopfhörer aus. Wenn sie sich verbinden, spielt Prism dort weiter, wo es aufgehört hat. Es startet nicht während eines Anrufs oder Weckers, nicht über den Ton einer anderen App und nicht nach dem Sleep-Timer. Hast du vor dem Trennen pausiert, wartet es eine Stunde. Ob es klappt, hängt von deinem Handy und deinem Auto ab.</string>
+    <string name="resume_connect_add">Gerät hinzufügen</string>
+    <string name="resume_connect_remove">Zum Entfernen tippen</string>
+    <string name="resume_connect_pick">Zum Hinzufügen tippen</string>
+    <string name="resume_connect_none">Keine gekoppelten Kopfhörer, Lautsprecher oder Autos gefunden. Schalte zuerst Bluetooth ein und kopple dein Gerät in den Android-Einstellungen.</string>
+    <string name="resume_connect_permission">Prism braucht die Android-Berechtigung „Geräte in der Nähe“, um deine gekoppelten Geräte zu sehen.</string>
+    <string name="resume_connect_refused">Android hat dieses Gerät nicht hinzugefügt</string>
+    <string name="resume_connect_offers">Dieses Handy lässt Prism nicht von selbst starten. Du bekommst stattdessen eine Benachrichtigung zum Antippen.</string>
+    <string name="resume_connect_ready">%1$s verbunden</string>
+    <string name="resume_connect_tap">Tippe, um dort weiterzuhören, wo du aufgehört hast</string>
+    <string name="resume_connect_keywords">autoplay automatisch fortsetzen starten musik kopfhörer auto bluetooth verbinden resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Folgen dieser Sendung durchsuchen</string>
     <string name="no_episodes_of_this_show_for">Keine Folge dieser Sendung enthält „%1$s“ in Titel oder Beschreibung.</string>

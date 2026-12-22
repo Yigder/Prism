@@ -5688,6 +5688,18 @@
     <string name="car_forget_keywords">فراموش کردن حذف ماشین خودرو Bluetooth دستگاه forget car</string>
     <string name="car_needs_screen_on">اول «روشن ماندن صفحه در ماشین» را روشن کنید</string>
     <string name="car_needs_marked">اول ماشینتان را علامت بزنید</string>
+    <string name="resume_connect">پخش هنگام اتصال دستگاه</string>
+    <string name="resume_connect_info">یک بار خودرو یا هدفونت را انتخاب کن. وقتی وصل شود، Prism از جایی که مانده بود ادامه می‌دهد. هنگام تماس یا زنگ هشدار، روی صدای برنامه‌ای دیگر یا بعد از تایمر خواب شروع نمی‌کند. اگر پیش از قطع شدنش پخش را متوقف کرده باشی، یک ساعت صبر می‌کند. کار کردنش به گوشی و خودروی تو بستگی دارد.</string>
+    <string name="resume_connect_add">افزودن دستگاه</string>
+    <string name="resume_connect_remove">برای حذف ضربه بزن</string>
+    <string name="resume_connect_pick">برای افزودن ضربه بزن</string>
+    <string name="resume_connect_none">هدفون، بلندگو یا خودروی جفت‌شده‌ای پیدا نشد. اول Bluetooth را روشن کن و دستگاهت را در تنظیمات Android جفت کن.</string>
+    <string name="resume_connect_permission">Prism برای دیدن دستگاه‌های جفت‌شده‌ات به مجوز دستگاه‌های اطراف در Android نیاز دارد.</string>
+    <string name="resume_connect_refused">Android این دستگاه را اضافه نکرد</string>
+    <string name="resume_connect_offers">این گوشی نمی‌گذارد Prism خودش شروع کند، پس به‌جایش اعلانی می‌گیری که رویش ضربه بزنی.</string>
+    <string name="resume_connect_ready">%1$s وصل شد</string>
+    <string name="resume_connect_tap">برای ادامه از جایی که مانده بودی ضربه بزن</string>
+    <string name="resume_connect_keywords">پخش خودکار ادامه موسیقی هدفون خودرو ماشین بلوتوث اتصال autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">جست‌وجو در قسمت‌های این برنامه</string>
     <string name="no_episodes_of_this_show_for">هیچ قسمتی از این برنامه «%1$s» را در عنوان یا توضیحش ندارد.</string>

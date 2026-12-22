@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">esquecer remover carro bluetooth dispositivo</string>
     <string name="car_needs_screen_on">Ativa primeiro Manter o ecrã ligado no carro</string>
     <string name="car_needs_marked">Marca primeiro o teu carro</string>
+    <string name="resume_connect">Tocar quando um dispositivo se liga</string>
+    <string name="resume_connect_info">Escolhe uma vez o teu carro ou os teus auscultadores. Quando se ligam, o Prism continua onde parou. Não começa durante uma chamada ou um alarme, por cima do som de outra app nem depois do temporizador. Se fizeste pausa antes de se desligarem, espera uma hora. Se funciona ou não depende do teu telemóvel e do teu carro.</string>
+    <string name="resume_connect_add">Adicionar um dispositivo</string>
+    <string name="resume_connect_remove">Toca para remover</string>
+    <string name="resume_connect_pick">Toca para adicionar</string>
+    <string name="resume_connect_none">Não foram encontrados auscultadores, colunas ou carros emparelhados. Primeiro liga o Bluetooth e emparelha o teu nas definições do Android.</string>
+    <string name="resume_connect_permission">O Prism precisa da autorização Dispositivos próximos do Android para ver os teus dispositivos emparelhados.</string>
+    <string name="resume_connect_refused">O Android não adicionou este dispositivo</string>
+    <string name="resume_connect_offers">Este telemóvel não deixa o Prism começar sozinho, por isso recebes uma notificação para tocar.</string>
+    <string name="resume_connect_ready">%1$s ligado</string>
+    <string name="resume_connect_tap">Toca para continuar onde paraste</string>
+    <string name="resume_connect_keywords">reprodução automática retomar continuar música auscultadores carro bluetooth ligar autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Pesquisar os episódios deste programa</string>
     <string name="no_episodes_of_this_show_for">Nenhum episódio deste programa tem \"%1$s\" no título ou na descrição.</string>

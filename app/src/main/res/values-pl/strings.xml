@@ -5864,6 +5864,18 @@
     <string name="car_forget_keywords">zapomnij usuń samochód bluetooth urządzenie</string>
     <string name="car_needs_screen_on">Najpierw włącz Nie wygaszaj ekranu w samochodzie</string>
     <string name="car_needs_marked">Najpierw oznacz swój samochód</string>
+    <string name="resume_connect">Odtwarzaj po połączeniu urządzenia</string>
+    <string name="resume_connect_info">Wybierz raz swój samochód lub słuchawki. Gdy się połączą, Prism gra dalej od miejsca, w którym przestał. Nie zaczyna podczas rozmowy ani alarmu, gdy gra inna aplikacja, ani po wyłączniku czasowym. Jeśli muzyka była wstrzymana przed rozłączeniem, czeka godzinę. To, czy zadziała, zależy od telefonu i samochodu.</string>
+    <string name="resume_connect_add">Dodaj urządzenie</string>
+    <string name="resume_connect_remove">Dotknij, aby usunąć</string>
+    <string name="resume_connect_pick">Dotknij, aby dodać</string>
+    <string name="resume_connect_none">Nie znaleziono sparowanych słuchawek, głośników ani samochodów. Najpierw włącz Bluetooth i sparuj swoje urządzenie w ustawieniach Androida.</string>
+    <string name="resume_connect_permission">Prism potrzebuje uprawnienia Androida Urządzenia w pobliżu, aby widzieć sparowane urządzenia.</string>
+    <string name="resume_connect_refused">Android nie dodał tego urządzenia</string>
+    <string name="resume_connect_offers">Ten telefon nie pozwala Prismowi zacząć samemu, więc zamiast tego dostaniesz powiadomienie do dotknięcia.</string>
+    <string name="resume_connect_ready">Połączono: %1$s</string>
+    <string name="resume_connect_tap">Dotknij, aby grać dalej od miejsca zatrzymania</string>
+    <string name="resume_connect_keywords">autoodtwarzanie wznów muzyka słuchawki samochód auto bluetooth połączenie autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Szukaj w odcinkach tego programu</string>
     <string name="no_episodes_of_this_show_for">Żaden odcinek tego programu nie ma \"%1$s\" w tytule ani opisie.</string>

@@ -2035,10 +2035,13 @@ private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = 
                 }
                 // Previous and Next as the player's row has them (an episode's skips too), hidden with "Previous and next".
                 val episode = song.isEpisode
-                Row(Modifier.align(Alignment.Center).then(held), horizontalArrangement = Arrangement.spacedBy(32.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (skips || episode) TransportSide(false, episode, hasPrevious || pastStart, 44.dp, FULL_SKIP_TOUCH, pc::previous, pc::seekBy, pc::previousSong)
-                    FullscreenButton(72.dp, 72.dp, { pc.togglePlay() }) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
-                    if (skips || episode) TransportSide(true, episode, hasNext, 44.dp, FULL_SKIP_TOUCH, { pc.next() }, pc::seekBy)
+                // Places as in the player's row, right to left too: the glyphs don't mirror.
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                    Row(Modifier.align(Alignment.Center).then(held), horizontalArrangement = Arrangement.spacedBy(32.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (skips || episode) TransportSide(false, episode, hasPrevious || pastStart, 44.dp, FULL_SKIP_TOUCH, pc::previous, pc::seekBy, pc::previousSong)
+                        FullscreenButton(72.dp, 72.dp, { pc.togglePlay() }) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
+                        if (skips || episode) TransportSide(true, episode, hasNext, 44.dp, FULL_SKIP_TOUCH, { pc.next() }, pc::seekBy)
+                    }
                 }
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(held).padding(horizontal = 32.dp, vertical = 16.dp)) {
                     PlayheadScrubber(position, pc.shownDuration)

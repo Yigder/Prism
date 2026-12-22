@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">esquecer remover carro bluetooth dispositivo</string>
     <string name="car_needs_screen_on">Primeiro ative Manter a tela ligada no carro</string>
     <string name="car_needs_marked">Primeiro marque seu carro</string>
+    <string name="resume_connect">Tocar quando um dispositivo conectar</string>
+    <string name="resume_connect_info">Escolha uma vez seu carro ou fone. Quando ele conectar, o Prism continua de onde parou. Ele não começa durante uma ligação ou um alarme, por cima do som de outro app nem depois do timer de sono. Se você pausou antes de ele desconectar, espera uma hora. Funcionar ou não depende do seu celular e do seu carro.</string>
+    <string name="resume_connect_add">Adicionar um dispositivo</string>
+    <string name="resume_connect_remove">Toque para remover</string>
+    <string name="resume_connect_pick">Toque para adicionar</string>
+    <string name="resume_connect_none">Nenhum fone, caixa de som ou carro pareado encontrado. Primeiro ligue o Bluetooth e pareie o seu nas configurações do Android.</string>
+    <string name="resume_connect_permission">O Prism precisa da permissão Dispositivos por perto do Android para ver seus dispositivos pareados.</string>
+    <string name="resume_connect_refused">O Android não adicionou este dispositivo</string>
+    <string name="resume_connect_offers">Este celular não deixa o Prism começar sozinho, então você recebe uma notificação para tocar.</string>
+    <string name="resume_connect_ready">%1$s conectado</string>
+    <string name="resume_connect_tap">Toque para continuar de onde você parou</string>
+    <string name="resume_connect_keywords">reprodução automática retomar continuar música fone carro bluetooth conectar autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Buscar nos episódios deste programa</string>
     <string name="no_episodes_of_this_show_for">Nenhum episódio deste programa tem \"%1$s\" no título ou na descrição.</string>

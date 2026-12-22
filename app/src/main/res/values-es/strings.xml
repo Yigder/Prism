@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">olvidar quitar auto coche bluetooth dispositivo forget car</string>
     <string name="car_needs_screen_on">Activa primero Mantener la pantalla encendida en el auto</string>
     <string name="car_needs_marked">Marca primero tu auto</string>
+    <string name="resume_connect">Reproducir al conectar un dispositivo</string>
+    <string name="resume_connect_info">Elige una vez tu coche o tus auriculares. Cuando se conecten, Prism sigue desde donde se quedó. No empieza durante una llamada o una alarma, sobre el sonido de otra app ni después del temporizador. Si pausaste antes de que se desconectaran, espera una hora. Que funcione depende de tu teléfono y de tu coche.</string>
+    <string name="resume_connect_add">Añadir un dispositivo</string>
+    <string name="resume_connect_remove">Toca para quitar</string>
+    <string name="resume_connect_pick">Toca para añadir</string>
+    <string name="resume_connect_none">No se encontraron auriculares, altavoces ni coches vinculados. Primero activa el Bluetooth y vincula el tuyo en los ajustes de Android.</string>
+    <string name="resume_connect_permission">Prism necesita el permiso Dispositivos cercanos de Android para ver tus dispositivos vinculados.</string>
+    <string name="resume_connect_refused">Android no añadió este dispositivo</string>
+    <string name="resume_connect_offers">Este teléfono no deja que Prism empiece solo, así que recibirás una notificación para tocar.</string>
+    <string name="resume_connect_ready">%1$s se ha conectado</string>
+    <string name="resume_connect_tap">Toca para seguir desde donde lo dejaste</string>
+    <string name="resume_connect_keywords">autoplay automático reanudar continuar música auriculares coche carro bluetooth conectar resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Buscar en los episodios de este programa</string>
     <string name="no_episodes_of_this_show_for">Ningún episodio de este programa tiene \"%1$s\" en el título ni en la descripción.</string>

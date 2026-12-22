@@ -35,6 +35,13 @@
            only while its setting is on; turned off, the bubble goes at once. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- "Play when a device connects" (1.9.2, off until a device is picked). BLUETOOTH_CONNECT is asked for only when the
+         listener adds a device; the companion permission lets Prism start playing for a device picked in Android's own window. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
 
     <!-- Prism TV (1.8.0): the same APK on Android TV and Google TV. A TV has no touchscreen, often no Wi-Fi (Ethernet),
          camera or autofocus; none of them is needed (microphone and camera are declared above). -->
@@ -557,6 +564,16 @@
         <receiver
             android:name=".family.DoorTapReceiver"
             android:exported="false" />
+
+        <!-- "Play when a device connects" (1.9.2): switched on only while a device is picked. Only Android itself may send this. -->
+        <receiver
+            android:name=".playback.ResumeDeviceReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- The downloads notification's Cancel (1.7.8). -->
         <receiver

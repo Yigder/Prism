@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">oublier retirer voiture bluetooth appareil forget car</string>
     <string name="car_needs_screen_on">Activez d’abord Garder l’écran allumé en voiture</string>
     <string name="car_needs_marked">Marquez d’abord votre voiture</string>
+    <string name="resume_connect">Lire quand un appareil se connecte</string>
+    <string name="resume_connect_info">Choisissez une fois votre voiture ou vos écouteurs. Quand ils se connectent, Prism reprend là où il s’était arrêté. Il ne démarre pas pendant un appel ou une alarme, par-dessus le son d’une autre appli, ni après le minuteur de mise en veille. Si vous aviez mis en pause avant la déconnexion, il attend une heure. Le résultat dépend de votre téléphone et de votre voiture.</string>
+    <string name="resume_connect_add">Ajouter un appareil</string>
+    <string name="resume_connect_remove">Touchez pour retirer</string>
+    <string name="resume_connect_pick">Touchez pour ajouter</string>
+    <string name="resume_connect_none">Aucun casque, enceinte ou voiture associé n’a été trouvé. Activez d’abord le Bluetooth et associez le vôtre dans les paramètres d’Android.</string>
+    <string name="resume_connect_permission">Prism a besoin de l’autorisation Appareils à proximité d’Android pour voir vos appareils associés.</string>
+    <string name="resume_connect_refused">Android n’a pas ajouté cet appareil</string>
+    <string name="resume_connect_offers">Ce téléphone ne laisse pas Prism démarrer tout seul : vous recevrez une notification à toucher.</string>
+    <string name="resume_connect_ready">Connecté : %1$s</string>
+    <string name="resume_connect_tap">Touchez pour reprendre là où vous vous étiez arrêté</string>
+    <string name="resume_connect_keywords">lecture automatique reprendre reprise musique casque écouteurs voiture bluetooth connexion autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Rechercher dans les épisodes de cette émission</string>
     <string name="no_episodes_of_this_show_for">Aucun épisode de cette émission n’a « %1$s » dans son titre ou sa description.</string>

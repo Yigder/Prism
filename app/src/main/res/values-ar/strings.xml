@@ -6040,6 +6040,18 @@
     <string name="car_forget_keywords">نسيان إزالة سيارة Bluetooth جهاز forget car</string>
     <string name="car_needs_screen_on">فعّل «إبقاء الشاشة تعمل في السيارة» أولًا</string>
     <string name="car_needs_marked">حدّد سيارتك أولًا</string>
+    <string name="resume_connect">التشغيل عند اتصال جهاز</string>
+    <string name="resume_connect_info">اختر سيارتك أو سماعاتك مرة واحدة. عند اتصالها، يتابع Prism التشغيل من حيث توقف. لا يبدأ أثناء مكالمة أو منبه، ولا فوق صوت تطبيق آخر، ولا بعد مؤقت النوم. وإذا أوقفت الموسيقى مؤقتًا قبل انقطاع الجهاز، ينتظر ساعة. يعتمد نجاح ذلك على هاتفك وسيارتك.</string>
+    <string name="resume_connect_add">إضافة جهاز</string>
+    <string name="resume_connect_remove">اضغط للإزالة</string>
+    <string name="resume_connect_pick">اضغط للإضافة</string>
+    <string name="resume_connect_none">لم يُعثر على سماعات أو مكبرات صوت أو سيارات مقترنة. شغّل Bluetooth وأقرن جهازك في إعدادات Android أولًا.</string>
+    <string name="resume_connect_permission">يحتاج Prism إلى إذن Android للأجهزة المجاورة لرؤية أجهزتك المقترنة.</string>
+    <string name="resume_connect_refused">لم يُضف Android هذا الجهاز</string>
+    <string name="resume_connect_offers">لا يسمح هذا الهاتف لـ Prism بالبدء تلقائيًا، لذا سيصلك إشعار تضغط عليه بدلًا من ذلك.</string>
+    <string name="resume_connect_ready">تم اتصال %1$s</string>
+    <string name="resume_connect_tap">اضغط لمتابعة التشغيل من حيث توقفت</string>
+    <string name="resume_connect_keywords">تشغيل تلقائي استئناف متابعة موسيقى سماعات سيارة بلوتوث اتصال autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">ابحث في حلقات هذا البرنامج</string>
     <string name="no_episodes_of_this_show_for">لا توجد حلقات من هذا البرنامج فيها \"%1$s\" في العنوان أو الوصف.</string>

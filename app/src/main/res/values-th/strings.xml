@@ -5600,6 +5600,18 @@
     <string name="car_forget_keywords">ลืม ลบ รถ บลูทูธ อุปกรณ์</string>
     <string name="car_needs_screen_on">เปิด \"เปิดหน้าจอค้างไว้ในรถ\" ก่อน</string>
     <string name="car_needs_marked">ทำเครื่องหมายรถของคุณก่อน</string>
+    <string name="resume_connect">เล่นเมื่ออุปกรณ์เชื่อมต่อ</string>
+    <string name="resume_connect_info">เลือกรถหรือหูฟังของคุณเพียงครั้งเดียว เมื่อเชื่อมต่อ Prism จะเล่นต่อจากจุดที่หยุดไว้ โดยจะไม่เริ่มระหว่างโทรหรือนาฬิกาปลุก ทับเสียงของแอปอื่น หรือหลังตั้งเวลาปิด หากคุณหยุดชั่วคราวไว้ก่อนอุปกรณ์หลุด จะรอหนึ่งชั่วโมง จะใช้ได้หรือไม่ขึ้นอยู่กับโทรศัพท์และรถของคุณ</string>
+    <string name="resume_connect_add">เพิ่มอุปกรณ์</string>
+    <string name="resume_connect_remove">แตะเพื่อนำออก</string>
+    <string name="resume_connect_pick">แตะเพื่อเพิ่ม</string>
+    <string name="resume_connect_none">ไม่พบหูฟัง ลำโพง หรือรถที่จับคู่ไว้ เปิด Bluetooth และจับคู่อุปกรณ์ของคุณในการตั้งค่า Android ก่อน</string>
+    <string name="resume_connect_permission">Prism ต้องใช้สิทธิ์อุปกรณ์ใกล้เคียงของ Android เพื่อดูอุปกรณ์ที่จับคู่ไว้</string>
+    <string name="resume_connect_refused">Android ไม่ได้เพิ่มอุปกรณ์นี้</string>
+    <string name="resume_connect_offers">โทรศัพท์เครื่องนี้ไม่ให้ Prism เริ่มเอง คุณจึงจะได้รับการแจ้งเตือนให้แตะแทน</string>
+    <string name="resume_connect_ready">เชื่อมต่อ %1$s แล้ว</string>
+    <string name="resume_connect_tap">แตะเพื่อเล่นต่อจากจุดที่หยุดไว้</string>
+    <string name="resume_connect_keywords">เล่นอัตโนมัติ เล่นต่อ เพลง หูฟัง รถ บลูทูธ เชื่อมต่อ autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">ค้นหาตอนของรายการนี้</string>
     <string name="no_episodes_of_this_show_for">ไม่มีตอนของรายการนี้ที่มี \"%1$s\" ในชื่อหรือคำอธิบาย</string>

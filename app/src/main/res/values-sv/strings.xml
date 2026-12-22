@@ -5688,6 +5688,18 @@
     <string name="car_forget_keywords">glöm ta bort bil bluetooth enhet</string>
     <string name="car_needs_screen_on">Slå först på Behåll skärmen på i bilen</string>
     <string name="car_needs_marked">Markera först din bil</string>
+    <string name="resume_connect">Spela när en enhet ansluter</string>
+    <string name="resume_connect_info">Välj din bil eller dina hörlurar en gång. När de ansluter spelar Prism vidare där det stannade. Det startar inte under ett samtal eller alarm, över en annan apps ljud eller efter insomningstimern. Om du pausade innan de kopplades från väntar det en timme. Om det fungerar beror på din telefon och din bil.</string>
+    <string name="resume_connect_add">Lägg till en enhet</string>
+    <string name="resume_connect_remove">Tryck för att ta bort</string>
+    <string name="resume_connect_pick">Tryck för att lägga till</string>
+    <string name="resume_connect_none">Inga parkopplade hörlurar, högtalare eller bilar hittades. Slå först på Bluetooth och parkoppla din enhet i Androids inställningar.</string>
+    <string name="resume_connect_permission">Prism behöver Androids behörighet Enheter i närheten för att se dina parkopplade enheter.</string>
+    <string name="resume_connect_refused">Android lade inte till den här enheten</string>
+    <string name="resume_connect_offers">Den här telefonen låter inte Prism starta av sig självt, så du får en avisering att trycka på i stället.</string>
+    <string name="resume_connect_ready">%1$s ansluten</string>
+    <string name="resume_connect_tap">Tryck för att spela vidare där du slutade</string>
+    <string name="resume_connect_keywords">autospela automatiskt återuppta musik hörlurar bil bluetooth anslut autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Sök i det här programmets avsnitt</string>
     <string name="no_episodes_of_this_show_for">Inget avsnitt av det här programmet har \"%1$s\" i titeln eller beskrivningen.</string>

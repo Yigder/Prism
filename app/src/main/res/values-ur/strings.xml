@@ -5688,6 +5688,18 @@
     <string name="car_forget_keywords">بھول جائیں ہٹائیں گاڑی بلوٹوتھ آلہ</string>
     <string name="car_needs_screen_on">پہلے \"گاڑی میں اسکرین آن رکھیں\" آن کریں</string>
     <string name="car_needs_marked">پہلے اپنی گاڑی کو نشان زد کریں</string>
+    <string name="resume_connect">ڈیوائس کنیکٹ ہونے پر چلائیں</string>
+    <string name="resume_connect_info">اپنی گاڑی یا ہیڈفون ایک بار چنیں۔ کنیکٹ ہونے پر Prism وہیں سے چلاتا ہے جہاں رکا تھا۔ یہ کال یا الارم کے دوران، کسی دوسری ایپ کی آواز پر، یا سلیپ ٹائمر کے بعد شروع نہیں ہوتا۔ اگر کنکشن ٹوٹنے سے پہلے آپ نے توقف کیا تھا تو یہ ایک گھنٹہ انتظار کرتا ہے۔ یہ کام کرے گا یا نہیں، یہ آپ کے فون اور گاڑی پر منحصر ہے۔</string>
+    <string name="resume_connect_add">ڈیوائس شامل کریں</string>
+    <string name="resume_connect_remove">ہٹانے کے لیے ٹیپ کریں</string>
+    <string name="resume_connect_pick">شامل کرنے کے لیے ٹیپ کریں</string>
+    <string name="resume_connect_none">کوئی جوڑا ہوا ہیڈفون، اسپیکر یا گاڑی نہیں ملی۔ پہلے Bluetooth آن کریں اور Android کی سیٹنگز میں اپنی ڈیوائس جوڑیں۔</string>
+    <string name="resume_connect_permission">آپ کی جوڑی ہوئی ڈیوائسز دیکھنے کے لیے Prism کو Android کی قریبی ڈیوائسز کی اجازت چاہیے۔</string>
+    <string name="resume_connect_refused">Android نے یہ ڈیوائس شامل نہیں کی</string>
+    <string name="resume_connect_offers">یہ فون Prism کو خود شروع ہونے نہیں دیتا، اس لیے آپ کو ٹیپ کرنے کے لیے ایک اطلاع ملے گی۔</string>
+    <string name="resume_connect_ready">%1$s کنیکٹ ہو گیا</string>
+    <string name="resume_connect_tap">جہاں رکے تھے وہیں سے چلانے کے لیے ٹیپ کریں</string>
+    <string name="resume_connect_keywords">آٹو پلے دوبارہ شروع موسیقی ہیڈفون گاڑی کار بلوٹوتھ کنیکٹ autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">اس شو کی اقساط میں تلاش کریں</string>
     <string name="no_episodes_of_this_show_for">اس شو کی کسی قسط کے عنوان یا تفصیل میں \"%1$s\" نہیں ہے۔</string>

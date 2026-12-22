@@ -5600,6 +5600,18 @@
     <string name="car_forget_keywords">quên xóa xe hơi bluetooth thiết bị</string>
     <string name="car_needs_screen_on">Hãy bật \"Giữ màn hình sáng trong xe\" trước</string>
     <string name="car_needs_marked">Hãy đánh dấu xe của bạn trước</string>
+    <string name="resume_connect">Phát khi thiết bị kết nối</string>
+    <string name="resume_connect_info">Chọn xe hoặc tai nghe của bạn một lần. Khi thiết bị kết nối, Prism phát tiếp từ chỗ đã dừng. Prism không bắt đầu khi đang có cuộc gọi hoặc báo thức, khi ứng dụng khác đang phát tiếng, hoặc sau hẹn giờ ngủ. Nếu bạn đã tạm dừng trước khi thiết bị ngắt, Prism đợi một giờ. Có hoạt động hay không còn tùy điện thoại và xe của bạn.</string>
+    <string name="resume_connect_add">Thêm thiết bị</string>
+    <string name="resume_connect_remove">Chạm để xóa</string>
+    <string name="resume_connect_pick">Chạm để thêm</string>
+    <string name="resume_connect_none">Không tìm thấy tai nghe, loa hay xe nào đã ghép nối. Trước tiên hãy bật Bluetooth và ghép nối thiết bị trong cài đặt Android.</string>
+    <string name="resume_connect_permission">Prism cần quyền Thiết bị ở gần của Android để thấy các thiết bị đã ghép nối.</string>
+    <string name="resume_connect_refused">Android không thêm thiết bị này</string>
+    <string name="resume_connect_offers">Điện thoại này không cho Prism tự bắt đầu, nên bạn sẽ nhận được thông báo để chạm.</string>
+    <string name="resume_connect_ready">Đã kết nối %1$s</string>
+    <string name="resume_connect_tap">Chạm để phát tiếp từ chỗ bạn đã dừng</string>
+    <string name="resume_connect_keywords">tự động phát tiếp tục nhạc tai nghe xe hơi ô tô bluetooth kết nối autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Tìm trong các tập của chương trình này</string>
     <string name="no_episodes_of_this_show_for">Không có tập nào của chương trình này có \"%1$s\" trong tiêu đề hoặc mô tả.</string>

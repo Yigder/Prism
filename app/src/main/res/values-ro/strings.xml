@@ -5776,6 +5776,18 @@
     <string name="car_forget_keywords">uită elimină mașină bluetooth dispozitiv</string>
     <string name="car_needs_screen_on">Pornește mai întâi Ține ecranul pornit în mașină</string>
     <string name="car_needs_marked">Marchează mai întâi mașina ta</string>
+    <string name="resume_connect">Redă când se conectează un dispozitiv</string>
+    <string name="resume_connect_info">Alege o singură dată mașina sau căștile tale. Când se conectează, Prism continuă de unde s-a oprit. Nu pornește în timpul unui apel sau al unei alarme, peste sunetul altei aplicații sau după temporizatorul de somn. Dacă ai pus pauză înainte să se deconecteze, așteaptă o oră. Dacă funcționează sau nu depinde de telefonul și de mașina ta.</string>
+    <string name="resume_connect_add">Adaugă un dispozitiv</string>
+    <string name="resume_connect_remove">Atinge pentru a elimina</string>
+    <string name="resume_connect_pick">Atinge pentru a adăuga</string>
+    <string name="resume_connect_none">Nu s-au găsit căști, boxe sau mașini asociate. Mai întâi pornește Bluetooth și asociază dispozitivul în setările Android.</string>
+    <string name="resume_connect_permission">Prism are nevoie de permisiunea Android Dispozitive din apropiere ca să-ți vadă dispozitivele asociate.</string>
+    <string name="resume_connect_refused">Android nu a adăugat acest dispozitiv</string>
+    <string name="resume_connect_offers">Acest telefon nu lasă Prism să pornească singur, așa că primești în schimb o notificare pe care să o atingi.</string>
+    <string name="resume_connect_ready">%1$s s-a conectat</string>
+    <string name="resume_connect_tap">Atinge pentru a continua de unde te-ai oprit</string>
+    <string name="resume_connect_keywords">redare automată reia continuă muzică căști mașină bluetooth conectare autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Caută în episoadele acestei emisiuni</string>
     <string name="no_episodes_of_this_show_for">Niciun episod al acestei emisiuni nu are \"%1$s\" în titlu sau în descriere.</string>

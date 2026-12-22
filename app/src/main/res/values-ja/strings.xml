@@ -5600,6 +5600,18 @@
     <string name="car_forget_keywords">解除 削除 忘れる 車 bluetooth デバイス</string>
     <string name="car_needs_screen_on">先に「車で画面をオンにしておく」をオンにしてください</string>
     <string name="car_needs_marked">先に車を登録してください</string>
+    <string name="resume_connect">デバイスの接続時に再生</string>
+    <string name="resume_connect_info">車やヘッドホンを一度選んでおくと、接続したときに Prism が止まったところから再生します。通話中やアラーム中、他のアプリの音が出ているとき、スリープタイマーの後には始まりません。切断の前に一時停止していた場合は、1 時間待ちます。動作するかどうかは、お使いのスマートフォンと車によります。</string>
+    <string name="resume_connect_add">デバイスを追加</string>
+    <string name="resume_connect_remove">タップして削除</string>
+    <string name="resume_connect_pick">タップして追加</string>
+    <string name="resume_connect_none">ペア設定済みのヘッドホン、スピーカー、車が見つかりません。先に Bluetooth をオンにして、Android の設定でペア設定してください。</string>
+    <string name="resume_connect_permission">ペア設定済みのデバイスを表示するには、Android の「付近のデバイス」の権限が必要です。</string>
+    <string name="resume_connect_refused">Android がこのデバイスを追加しませんでした</string>
+    <string name="resume_connect_offers">このスマートフォンでは Prism が自動で再生を始められないため、代わりにタップできる通知が届きます。</string>
+    <string name="resume_connect_ready">%1$s が接続されました</string>
+    <string name="resume_connect_tap">タップすると止まったところから再生します</string>
+    <string name="resume_connect_keywords">自動再生 再開 続き 音楽 ヘッドホン イヤホン 車 bluetooth 接続 autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">この番組のエピソードを検索</string>
     <string name="no_episodes_of_this_show_for">タイトルまたは説明に「%1$s」を含むエピソードはこの番組にありません。</string>

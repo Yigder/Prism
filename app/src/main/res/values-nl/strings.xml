@@ -5688,6 +5688,18 @@
     <string name="car_forget_keywords">vergeten verwijderen auto bluetooth apparaat</string>
     <string name="car_needs_screen_on">Zet eerst Scherm aan houden in de auto aan</string>
     <string name="car_needs_marked">Markeer eerst je auto</string>
+    <string name="resume_connect">Afspelen als een apparaat verbindt</string>
+    <string name="resume_connect_info">Kies één keer je auto of koptelefoon. Als die verbindt, speelt Prism verder waar het gestopt was. Het start niet tijdens een gesprek of wekker, over het geluid van een andere app of na de slaaptimer. Had je gepauzeerd voordat de verbinding wegviel, dan wacht het een uur. Of het werkt, hangt af van je telefoon en je auto.</string>
+    <string name="resume_connect_add">Apparaat toevoegen</string>
+    <string name="resume_connect_remove">Tik om te verwijderen</string>
+    <string name="resume_connect_pick">Tik om toe te voegen</string>
+    <string name="resume_connect_none">Geen gekoppelde koptelefoon, speaker of auto gevonden. Zet eerst Bluetooth aan en koppel de jouwe in de instellingen van Android.</string>
+    <string name="resume_connect_permission">Prism heeft de Android-toestemming Apparaten in de buurt nodig om je gekoppelde apparaten te zien.</string>
+    <string name="resume_connect_refused">Android heeft dit apparaat niet toegevoegd</string>
+    <string name="resume_connect_offers">Deze telefoon laat Prism niet vanzelf starten, dus je krijgt een melding om op te tikken.</string>
+    <string name="resume_connect_ready">%1$s verbonden</string>
+    <string name="resume_connect_tap">Tik om verder te spelen waar je gebleven was</string>
+    <string name="resume_connect_keywords">automatisch afspelen hervatten muziek koptelefoon auto bluetooth verbinden autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Zoek in de afleveringen van deze show</string>
     <string name="no_episodes_of_this_show_for">Geen aflevering van deze show heeft \"%1$s\" in de titel of beschrijving.</string>
