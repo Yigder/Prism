@@ -1,10 +1,11 @@
 package com.prism.music
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.data.prefs.LayoutChoice
@@ -53,7 +54,7 @@ class LayoutChoiceAppTest {
     private fun waitFor(what: String, until: () -> Boolean) =
         runCatching { compose.waitUntil(20_000, until) }.getOrElse { throw AssertionError("never: $what", it) }
     private fun nodes(text: String) = compose.onAllNodes(hasText(text), useUnmergedTree = true).fetchSemanticsNodes()
-    private fun tap(text: String) = compose.onAllNodes(hasText(text) and hasClickAction()).let { waitFor(text) { it.fetchSemanticsNodes().isNotEmpty() }; it[0].performClick() }
+    private fun tap(text: String) = compose.onAllNodes(hasText(text) and hasClickAction()).let { waitFor(text) { it.fetchSemanticsNodes().isNotEmpty() }; it[0].performSemanticsAction(SemanticsActions.OnClick) }
 
     /** The tabs are a rail: one set, taller than wide. */
     private fun rail(): Boolean? = compose.onAllNodes(hasTestTag(NAV_TABS_TAG)).fetchSemanticsNodes().singleOrNull()?.boundsInRoot?.let { it.height > it.width }

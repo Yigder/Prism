@@ -203,7 +203,10 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     var lastChoice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.choice) }
     var wasBeside by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(window.listDetail) }
     androidx.compose.runtime.LaunchedEffect(window.choice, window.listDetail) {
-        if (window.choice != lastChoice && wasBeside && !window.listDetail) nav.go(Routes.settings(open, openFind))
+        if (window.choice != lastChoice && wasBeside && !window.listDetail) {
+            val page = SettingsPageId.of(open) ?: SettingsPageId.entries.first()
+            nav.go(Routes.settings(page.key, openFind))
+        }
         lastChoice = window.choice
         wasBeside = window.listDetail
     }
