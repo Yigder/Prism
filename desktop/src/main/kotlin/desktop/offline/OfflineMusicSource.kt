@@ -89,7 +89,7 @@ class OfflineMusicSource(
 
     override suspend fun library(): LibraryData = orKept(
         { inner.library() },
-        { kept.saveLibrary(it.playlists, it.albums, it.artists) },
+        { if (it.whole) kept.saveLibrary(it.playlists, it.albums, it.artists) },
         {
             val ids = songsHere().map { it.id }.toSet()
             val l = kept.library()
