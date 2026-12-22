@@ -242,7 +242,7 @@ Home & library	library_tiles	A		Library's top tiles
 Home & library	library_playlists_first	A		Playlists first	
 Home & library	playlist_hero_cover	B	look	Full-width playlist picture	Wide page banner
 Home & library	list_rows	A	look	Plain, lined or alternating rows	
-Home & library	home_square_videos	D	look	Square music video cards on Home	1.9.1 (#804): not on Windows yet
+Home & library	home_square_videos	A	look	Square music video cards on Home	
 Home & library	recent_shows	A		Recently played: songs or albums	
 Home & library	quick_picks_source	A		Prism's or YouTube's Quick picks	
 Home & library	speed_dial_yours_first	A		Your plays first in Speed dial	

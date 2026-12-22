@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
@@ -265,5 +266,15 @@ class HomeSettingsUiTest {
         exists("home_liked_item_s5"); gone("home_liked_item_s6")
         set { copy(mergeLikedVideos = false) }
         exists("home_liked_item_s6")
+    }
+
+    /** home_square_videos (#804): music videos' cards on Home are wide as they come, square like songs when picked. */
+    @Test fun musicVideoCardsAreWideUnlessSquareIsPicked() {
+        home(shelves = listOf(videos))
+        val card = rule.onNodeWithTag("home_shelf_0_item_${videos.items[0].id}", useUnmergedTree = true)
+        card.assertWidthIsEqualTo(237.dp)
+        s = s.copy(view = s.view.copy(homeSquareVideos = true))
+        rule.waitForIdle()
+        card.assertWidthIsEqualTo(158.dp)
     }
 }
