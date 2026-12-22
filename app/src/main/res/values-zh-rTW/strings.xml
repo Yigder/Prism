@@ -5585,6 +5585,7 @@
     <string name="supporters_thank_you">感謝</string>
     <string name="supporters_empty">這裡還沒有名字。第一個可能就是你。</string>
     <string name="support_on_kofi">在 Ko-fi 上支持</string>
+    <string name="support_on_github">在 GitHub 上支持</string>
     <string name="don_t_show_again">不再顯示</string>
     <string name="support_hours_title">與 Prism 一起聽了 30 小時音樂</string>
     <string name="support_hours_body">它免費，由一個人製作：如果你覺得值一杯咖啡，就能讓它繼續下去。</string>

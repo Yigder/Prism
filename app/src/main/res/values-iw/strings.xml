@@ -5747,6 +5747,7 @@
     <string name="supporters_thank_you">תודה</string>
     <string name="supporters_empty">עדיין אין כאן שמות. אולי השם שלך יהיה הראשון.</string>
     <string name="support_on_kofi">תמיכה ב-Ko-fi</string>
+    <string name="support_on_github">תמיכה ב-GitHub</string>
     <string name="don_t_show_again">אל תציג שוב</string>
     <string name="support_hours_title">30 שעות של מוזיקה עם Prism</string>
     <string name="support_hours_body">זה חינמי ונעשה על ידי אדם אחד: אם זה שווה לך כוס קפה, זה מה שמחזיק את זה.</string>

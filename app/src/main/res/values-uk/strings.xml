@@ -5828,6 +5828,7 @@
     <string name="supporters_thank_you">Дякуємо</string>
     <string name="supporters_empty">Тут поки немає імен. Твоє може стати першим.</string>
     <string name="support_on_kofi">Підтримати на Ko-fi</string>
+    <string name="support_on_github">Підтримати на GitHub</string>
     <string name="don_t_show_again">Більше не показувати</string>
     <string name="support_hours_title">30 годин музики з Prism</string>
     <string name="support_hours_body">Він безкоштовний і створений однією людиною: якщо для тебе він вартий чашки кави, це допоможе йому жити далі.</string>

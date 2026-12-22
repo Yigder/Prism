@@ -5585,6 +5585,7 @@
     <string name="supporters_thank_you">감사합니다</string>
     <string name="supporters_empty">아직 이름이 없어요. 첫 번째 이름이 되어 보세요.</string>
     <string name="support_on_kofi">Ko-fi에서 후원하기</string>
+    <string name="support_on_github">GitHub에서 후원하기</string>
     <string name="don_t_show_again">다시 표시 안 함</string>
     <string name="support_hours_title">Prism으로 음악 30시간</string>
     <string name="support_hours_body">무료이고 한 사람이 만들었어요. 커피 한 잔의 가치가 있다고 느끼신다면 큰 힘이 돼요.</string>

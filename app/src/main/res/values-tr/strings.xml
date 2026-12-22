@@ -5666,6 +5666,7 @@
     <string name="supporters_thank_you">Teşekkürler</string>
     <string name="supporters_empty">Burada henüz isim yok. İlk sen olabilirsin.</string>
     <string name="support_on_kofi">Ko-fi\'de destekle</string>
+    <string name="support_on_github">GitHub\'da destekle</string>
     <string name="don_t_show_again">Bir daha gösterme</string>
     <string name="support_hours_title">Prism ile 30 saat müzik</string>
     <string name="support_hours_body">Ücretsiz ve tek bir kişi tarafından yapılıyor: senin için bir kahve eder diyorsan, devam etmesini sağlar.</string>

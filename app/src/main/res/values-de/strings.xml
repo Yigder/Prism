@@ -5666,6 +5666,7 @@
     <string name="supporters_thank_you">Danke</string>
     <string name="supporters_empty">Hier stehen noch keine Namen. Deiner könnte der erste sein.</string>
     <string name="support_on_kofi">Auf Ko-fi unterstützen</string>
+    <string name="support_on_github">Auf GitHub unterstützen</string>
     <string name="don_t_show_again">Nicht mehr anzeigen</string>
     <string name="support_hours_title">30 Stunden Musik mit Prism</string>
     <string name="support_hours_body">Prism ist kostenlos und wird von einer Person gemacht: Wenn dir das einen Kaffee wert ist, hält es Prism am Laufen.</string>

@@ -63,11 +63,14 @@ private fun dateLocale(): Locale =
 internal fun SupportRows(
     goal: SupportGoal? = remember { DesktopSupport.supportGoal() },
     open: (String) -> Unit = ::openInBrowser,
+    sponsors: String = SupportAsks.SPONSORS_URL,
 ) {
     LinkRow(
         tr(R.string.support_prism), value = "Ko-fi", info = tr(R.string.d_override_support_prism_info), external = true,
         below = goal?.let { g -> { SupportGoalLine(g, dateLocale()) } },
     ) { open(SupportAsks.KOFI_URL) }
+    // GitHub Sponsors beside Ko-fi, only with an address.
+    if (sponsors.isNotEmpty()) LinkRow(tr(R.string.support_on_github), value = "GitHub Sponsors", external = true) { open(sponsors) }
 }
 
 /** Tags for tests. */

@@ -24,6 +24,12 @@ import java.time.ZoneId
 object SupportAsks {
     const val KOFI_URL = "https://ko-fi.com/yigder"
     const val QUIET_DAYS = 7L
+    /**
+     * The GitHub Sponsors page, once the owner has one. Empty until then, and with it empty Prism shows nothing about
+     * GitHub Sponsors (1.9.2, plan §11 item 2).
+     */
+    const val SPONSORS_URL = ""
+
     const val HOURS = 30L
     val HOURS_MS = HOURS * 3_600_000L
     private const val DAY_MS = 86_400_000L

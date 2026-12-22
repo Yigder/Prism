@@ -5585,6 +5585,7 @@
     <string name="supporters_thank_you">ありがとうございます</string>
     <string name="supporters_empty">まだ名前はありません。最初の1人はあなたかもしれません。</string>
     <string name="support_on_kofi">Ko-fi で応援</string>
+    <string name="support_on_github">GitHub で応援</string>
     <string name="don_t_show_again">今後表示しない</string>
     <string name="support_hours_title">Prism で 30 時間の音楽</string>
     <string name="support_hours_body">Prism は無料で、1人で作っています。コーヒー1杯分の価値があると思っていただけたら、続ける力になります。</string>

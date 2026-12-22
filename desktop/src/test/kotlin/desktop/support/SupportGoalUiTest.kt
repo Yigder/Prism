@@ -64,6 +64,24 @@ class SupportGoalUiTest {
         }
     }
 
+    /** GitHub Sponsors: nothing with no address; with a made-up one, another row. */
+    @Test fun sponsorsShowsOnlyWithAnAddress() {
+        fun rows(sponsors: String): ByteArray {
+            val scene = ImageComposeScene(width = 640, height = 220, density = Density(1f)) {
+                PrismDesktopTheme(settings = AppSettings(), systemDark = true) { Group("About") { SupportRows(goal = null, open = {}, sponsors = sponsors) } }
+            }
+            try {
+                scene.render(0L)
+                return scene.render(500_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes
+            } finally {
+                scene.close()
+            }
+        }
+        assertEquals("", com.prism.music.ui.support.SupportAsks.SPONSORS_URL)
+        assertTrue(rows("").contentEquals(rows(com.prism.music.ui.support.SupportAsks.SPONSORS_URL)))
+        assertTrue(!rows("").contentEquals(rows("https://example.invalid/sponsors")))
+    }
+
     @Test fun theLineInEnglish() {
         com.prism.music.Strings.withLanguage("en") {
             assertEquals("Test phone: \$40 of \$200, as of Mar 5, 2026", made().line(Locale.US))

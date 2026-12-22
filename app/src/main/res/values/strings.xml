@@ -882,6 +882,7 @@
     <string name="supporters_thank_you">Thank you</string>
     <string name="supporters_empty">No names here yet. Yours could be the first.</string>
     <string name="support_on_kofi">Support on Ko-fi</string>
+    <string name="support_on_github">Support on GitHub</string>
     <string name="don_t_show_again">Don\'t show again</string>
     <string name="support_hours_title">30 hours of music with Prism</string>
     <string name="support_hours_body">It\'s free and made by one person: if it\'s worth a coffee to you, that keeps it going.</string>

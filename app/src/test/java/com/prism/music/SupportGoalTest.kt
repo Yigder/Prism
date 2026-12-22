@@ -24,6 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import com.prism.music.data.prefs.ThemeMode
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Navigator
+import com.prism.music.ui.screens.SettingsIndex
 import com.prism.music.ui.screens.settings.BackupAboutContent
 import com.prism.music.ui.screens.settings.SettingsPageId
 import com.prism.music.ui.screens.settings.SettingsTags
@@ -91,7 +92,7 @@ class SupportGoalTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val scale = mutableStateOf(1f)
     private val opened = ArrayList<String>()
 
-    private fun showPage(file: String) {
+    private fun showPage(file: String, sponsors: String = SupportAsks.SPONSORS_URL) {
         compose.setContent {
             val controller = rememberNavController().also { navController = it }
             val nav = Navigator(controller, openPlayer = {})
@@ -107,7 +108,7 @@ class SupportGoalTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, "page") {
-                                composable("page") { BackupAboutContent(0.dp, null, true, {}, { null }, {}, readGoal = { SupportGoal.parse(file) }) }
+                                composable("page") { BackupAboutContent(0.dp, null, true, {}, { null }, {}, readGoal = { SupportGoal.parse(file) }, sponsors = sponsors) }
                             }
                         }
                     }
@@ -128,6 +129,24 @@ class SupportGoalTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @Test fun withADamagedFileThePageShowsNone() {
         showPage("{\"goal\": {")
         assertEquals(0, goals())
+    }
+
+    /** GitHub Sponsors: no address yet, so no row, nothing in search, and About's rows as they were. */
+    @Test fun withNoSponsorsAddressNothingIsShown() {
+        assertEquals("", SupportAsks.SPONSORS_URL)
+        showPage("{}")
+        assertTrue(!hasRow(tr(R.string.support_on_github)))
+        assertTrue(SettingsIndex.entries.none { it.title == tr(R.string.support_on_github) })
+    }
+
+    /** With an address (made up): a row beside Ko-fi that opens it, the group still within its budget. */
+    @Test fun withASponsorsAddressItIsOfferedBesideKofi() {
+        showPage("{}", sponsors = "https://example.invalid/sponsors")
+        assertEquals("GitHub Sponsors", valueOf(tr(R.string.support_on_github)))
+        assertBudgets("with GitHub Sponsors")
+        tap(tr(R.string.support_on_github))
+        tap(tr(R.string.support_prism))
+        assertEquals(listOf("https://example.invalid/sponsors", SupportAsks.KOFI_URL), opened)
     }
 
     /** With a test goal: one quiet line in the Support Prism row, within the group's budget, the row still opening Ko-fi. */

@@ -157,6 +157,8 @@ internal fun BackupAboutContent(
     selfTestChecks: (() -> List<SelfTestCheck>)? = null,
     /** The support goal to show, if any: the one shipped with the app unless a test hands in its own. */
     readGoal: (android.content.Context) -> SupportGoal? = SupportGoal::read,
+    /** The GitHub Sponsors page: none until [SupportAsks.SPONSORS_URL] has an address. */
+    sponsors: String = SupportAsks.SPONSORS_URL,
 ) {
     val c = LocalContainer.current
     val s = LocalAppSettings.current
@@ -224,6 +226,8 @@ internal fun BackupAboutContent(
                 tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true,
                 below = goal?.let { g -> { SupportGoalLine(g) } },
             ) { SupportAsks.openKofi(uri) }
+            // Beside Ko-fi, only with an address. (A named title: its line in search is added with the address.)
+            if (sponsors.isNotEmpty()) LinkRow(title = tr(R.string.support_on_github), value = SPONSORS, external = true) { runCatching { uri.openUri(sponsors) } }
             SwitchRow(
                 tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
                 icon = if (s.behavior.supported) com.prism.music.ui.theme.PrismIcons.Heart else null,
@@ -284,6 +288,7 @@ fun LicensesScreen(bottomPadding: Dp, showBack: Boolean = true, onSearch: (() ->
 
 /** Ko-fi's own name, the same in every language. */
 internal const val KOFI = "Ko-fi"
+internal const val SPONSORS = "GitHub Sponsors"
 
 /** The Supporters list's own tags (the page's names, the empty line). */
 internal object SupportersTags {
@@ -353,11 +358,12 @@ val backupAboutIndex: List<SettingEntry> by lazy {
     val about = tr(R.string.about_3)
     val diagnostics = tr(R.string.diagnostics)
     val logOn = SettingNeeds.turnOn(tr(R.string.playback_diagnostics)) { it.audioDiagnostics }
-    listOf(
+    listOfNotNull(
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
         SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)),
+        SettingEntry(page, about, tr(R.string.support_on_github), SPONSORS).takeIf { SupportAsks.SPONSORS_URL.isNotEmpty() },
         SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)),
         SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)),
         // "Your data stays here" is the group's ⓘ now: its words still find About.
