@@ -83,7 +83,7 @@ object FamilyDoor {
     /** One line of text that changes as it goes (the lyric being sung), and [NEXT_LINE_AT]: the [AT] at which it changes. */
     const val LINE = "line"
     const val NEXT_LINE_AT = "next_line_at"
-    /** The [PendingIntent] a tap sends. */
+    /** The [PendingIntent] a tap sends, with [FamilyCaller.tap]. */
     const val TAP = "tap"
     /** Up to three: Bundles with [ID], [TITLE], [ICON], [ON] (for one that is on or off) and [TAP]. */
     const val BUTTONS = "buttons"

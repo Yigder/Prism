@@ -12,6 +12,7 @@ import com.prism.music.tr
 class MusicDoor : FamilyDoorProvider() {
     override fun answer(context: Context, method: String, arg: String?): Bundle? {
         val c = (context.applicationContext as? PrismApp)?.container ?: return null
+        DoorLists.tell(c)
         return when (method) {
             FamilyDoor.HELLO -> Bundle().apply {
                 putString(FamilyDoor.NAME, tr(R.string.app_name))

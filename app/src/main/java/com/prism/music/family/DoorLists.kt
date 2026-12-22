@@ -162,10 +162,16 @@ object DoorLists {
     // ------------------------------------------------------------ Telling of changes
 
     /** Once after start: with another family app installed, it's told when the rows change. */
+    fun watch(c: AppContainer): Job = c.scope.launch(Dispatchers.IO) { if (FamilyCaller.others(c.app).isNotEmpty()) tell(c) }
+
+    private var telling = java.lang.ref.WeakReference<AppContainer>(null)
+
+    /** From here on the others are told; also from the first question of an app installed after Prism started ([MusicDoor]). */
     @OptIn(FlowPreview::class)
-    fun watch(c: AppContainer): Job = c.scope.launch(Dispatchers.IO) {
-        if (FamilyCaller.others(c.app).isEmpty()) return@launch
-        changes(c).debounce(SETTLE_MS).collect { FamilyDoor.changed(c.app, FamilyDoor.SHELF) }
+    @Synchronized fun tell(c: AppContainer) {
+        if (telling.get() === c) return
+        telling = java.lang.ref.WeakReference(c)
+        c.scope.launch(Dispatchers.IO) { changes(c).debounce(SETTLE_MS).collect { FamilyDoor.changed(c.app, FamilyDoor.SHELF) } }
     }
 
     /** Everything the rows are made of, each telling only of a change (not of what it holds now). */

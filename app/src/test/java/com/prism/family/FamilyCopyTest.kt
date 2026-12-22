@@ -17,6 +17,6 @@ class FamilyCopyTest {
             sum.update(f.name.toByteArray())
             sum.update(f.readText().replace("\r\n", "\n").toByteArray())
         }
-        assertEquals("1 685ba7b34331449aec660ebc3a445ff588207b695100fbf44be8c7ba7fab0e5b", "${FamilyDoor.CODE_VERSION} " + sum.digest().joinToString("") { "%02x".format(it) })
+        assertEquals("1 71ff55dc88febb9c06f2464296ab8eed0f698de637ed725110f48f0ee6bc7f7c", "${FamilyDoor.CODE_VERSION} " + sum.digest().joinToString("") { "%02x".format(it) })
     }
 }

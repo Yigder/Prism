@@ -166,6 +166,20 @@ class FamilyDoorTest {
         assertEquals(FamilyDoor.NEWS, answer?.getString(FamilyDoor.TITLE))
     }
 
+    @Test fun aTapIsSentOnlyWhenTheAppItselfMadeIt() {
+        install(DEV, DEV_CARD, DEBUG_CERT)
+        val tap = android.app.PendingIntent.getBroadcast(app, 1, android.content.Intent("tapped").setPackage(app.packageName), android.app.PendingIntent.FLAG_IMMUTABLE)
+        fun sent(pkg: String): Boolean {
+            val answer = java.util.concurrent.LinkedBlockingQueue<Boolean>()
+            FamilyCaller.tap(app, pkg, tap) { answer += it }
+            return answer.poll(5, java.util.concurrent.TimeUnit.SECONDS)!!
+        }
+        assertFalse("another app's name on it", sent(DEV))
+        assertFalse(sent("com.example.music"))
+        assertTrue(sent(app.packageName))
+        assertTrue(shadowOf(app as Application).broadcastIntents.any { it.action == "tapped" })
+    }
+
     @Test fun theLookThatWasChangedLastWins() {
         val a = FamilyLook().changed("a", now = 1_000, on = true, values = mapOf(FamilyLook.MODE to "dark", FamilyLook.CORNERS to "round"))
         // Changed after it, on a clock that had been set back: still later.
