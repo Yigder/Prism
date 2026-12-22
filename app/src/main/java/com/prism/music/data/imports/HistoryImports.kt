@@ -171,6 +171,9 @@ class HistoryImports(private val c: AppContainer) {
     /** A Spotify playlist link shared to Prism, waiting for Import playlist to load it; the page takes it off. */
     val pendingLink = MutableStateFlow<String?>(null)
 
+    /** A Spotify song or album link to find on YouTube Music (#800); the opener over the app takes it off. */
+    val pendingItem = MutableStateFlow<String?>(null)
+
     private val _lastImports = MutableStateFlow(lastImportsNow())
     /** When each source was last brought in (a repeat import adds only what's new since). */
     val lastImports: StateFlow<Map<ImportSource, Long>> = _lastImports

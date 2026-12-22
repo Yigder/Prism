@@ -358,8 +358,12 @@ open class MainActivity : ComponentActivity() {
                 ?: Toast.makeText(this, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
             return Uri.parse("prism://looks")
         }
+        // A Spotify song or album link shared to Prism, or opened with it (#800): found on YouTube Music, over the app.
+        com.prism.music.data.imports.SpotifyItem.inIntent(intent?.action, intent?.getStringExtra(Intent.EXTRA_TEXT), intent?.dataString)?.let {
+            container.imports.pendingItem.value = it
+            return null
+        }
         // A public Spotify playlist link shared to Prism, or opened with it (#800): Import playlist loads it right away.
-        // Track and album links are not taken here.
         val spotifyLink = com.prism.music.data.imports.SpotifyLink.inIntent(intent?.action, intent?.getStringExtra(Intent.EXTRA_TEXT), intent?.dataString)
         if (spotifyLink != null) {
             container.imports.pendingLink.value = spotifyLink
@@ -1150,6 +1154,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 if (mirrorAsk) com.prism.music.ui.screens.settings.PlaylistMirrorOfferSheet { c.playlistMirror.answer(it) }
                 // I378: what the paired computer can be given once; one question at a time.
                 else com.prism.music.ui.screens.settings.OnceSheet(c.once)
+                // #800: a Spotify song or album link being found on YouTube Music.
+                com.prism.music.ui.components.SpotifyItemOpener(
+                    onPlay = { song -> playerOpen = true; c.player.playSingle(song) },
+                    onAlbum = { id -> leavePlayers(); navigator.go(Routes.album(id)) },
+                    onImport = { link -> c.imports.pendingLink.value = link; leavePlayers(); navigator.go(Routes.IMPORT) },
+                )
                 seasonAsk?.let { season ->
                     com.prism.music.ui.screens.HolidayModeDialog(season) { yes ->
                         com.prism.music.data.looks.SeasonPrompt.markAsked(context, season, com.prism.music.data.looks.Seasons.today())
