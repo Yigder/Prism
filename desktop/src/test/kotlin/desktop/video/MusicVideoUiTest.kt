@@ -2,7 +2,7 @@ package desktop.video
 
 import com.prism.music.data.lyrics.LyricLine
 import com.prism.music.data.lyrics.Lyrics
-import com.prism.music.data.lyrics.LyricsSource
+import com.prism.music.data.prefs.LyricsSource
 import com.prism.music.data.model.ArtistRef
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.runtime.mutableStateOf
