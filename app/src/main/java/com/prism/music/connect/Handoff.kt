@@ -823,7 +823,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             val hosts = LinkReach.order(all, said, Lan.ownNetworks(), ::scopedToWifi).takeIf { it.isNotEmpty() } ?: return@withLock null
             val tv = r.attributes["tv"]?.toString(Charsets.UTF_8) == "1"
             val d = PrismDevice(r.serviceName.removePrefix(NAME_PREFIX), hosts.first(), r.port, id, r.serviceName, id != null && secretFor(id) != null, tv, hosts)
-            if (tv) prefs.edit().apply { hosts.forEach { putString("tvhost:$it", d.name) } }.apply()
+            noteTvAt(hosts, d.name.takeIf { tv })
             Log.i(TAG, "found ${d.name} on ${hosts.joinToString()} port ${d.port}")
             d
         }
@@ -846,11 +846,26 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         code?.complete(value?.filter { it.isDigit() }?.takeIf { it.length == 6 })
     }
 
+    /** A Prism was found at [hosts]: a TV's [tvName] is kept with the day; a null one (no TV) clears what was there. */
+    internal fun noteTvAt(hosts: List<String>, tvName: String?, now: Long = System.currentTimeMillis()) = prefs.edit().apply {
+        hosts.forEach {
+            if (tvName == null) { remove("tvhost:$it"); remove("tvseen:$it") }
+            else { putString("tvhost:$it", tvName); putLong("tvseen:$it", now) }
+        }
+    }.apply()
+
     /**
-     * The Prism TV last seen at [host] (its name), or null: a TV's own Cast or DLNA player on that address is the same
-     * TV, where Prism plays better (1.8.0). Kept from when its Prism was found on this Wi-Fi.
+     * The Prism TV seen at [host] (its name), or null: a TV's own Cast or DLNA player on that address is the same
+     * TV, where Prism plays better (1.8.0). Kept from when its Prism was found on this Wi-Fi, for some weeks: the router
+     * may since have given the address to something else (connecta-B16).
      */
-    fun prismTvAt(host: String?): String? = host?.let { prefs.getString("tvhost:$it", null) }
+    fun prismTvAt(host: String?, now: Long = System.currentTimeMillis()): String? {
+        val name = host?.let { prefs.getString("tvhost:$it", null) } ?: return null
+        val seen = prefs.getLong("tvseen:$host", 0L)
+        // Saved before the day was: the weeks start now.
+        if (seen == 0L) prefs.edit().putLong("tvseen:$host", now).apply()
+        return name.takeIf { seen == 0L || now - seen < TV_KEPT_MS }
+    }
 
     /** What's playing here goes to [d]. */
     fun moveTo(d: PrismDevice) = run(d, HandoffCommand.MOVE, tr(R.string.moving_to, d.name))
@@ -1009,6 +1024,8 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         private const val SERVICE = "$SERVICE_LABEL._tcp"
         private const val NAME_PREFIX = "Prism · "
         private const val NOTIFY_ID = 4701
+        /** How long a TV's Prism is taken to still be at the address it was seen at. */
+        private const val TV_KEPT_MS = 56L * 24 * 60 * 60 * 1000
         /** The sign-in's own settings (as the backup's "Accounts" part): all a phone sends a TV. */
         val SIGN_IN_KEYS = setOf("cookie", "visitor_data", "data_sync_id", "auth_user", "account_name", "account_email", "account_avatar")
         /** How long a song gets to start here (it may still be loading) before the move counts as failed. */
