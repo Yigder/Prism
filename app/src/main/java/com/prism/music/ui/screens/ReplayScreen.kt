@@ -1415,17 +1415,19 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
             // The tallest bar stops short of the top: its number sits there.
             val room = (values.maxOfOrNull { it.size.height } ?: 0) + 4.dp.toPx()
             val full = (size.height - room).coerceAtLeast(0f)
+            // Right to left, the first month is the rightmost, over its letter.
+            fun barX(i: Int) = (i * (w + gap)).let { if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - it - w else it }
             months.forEachIndexed { i, m ->
                 val h = full * (m.ms / max.toFloat()) * anim.value
                 drawRoundRect(
                     Brush.verticalGradient(listOf(tertiary, primary)),
-                    topLeft = Offset(i * (w + gap), size.height - h),
+                    topLeft = Offset(barX(i), size.height - h),
                     size = Size(w, h),
                     cornerRadius = CornerRadius(6.dp.toPx()),
                 )
                 val text = values[i]
                 // Centred over its bar; a number wider than the bar runs over the gaps, kept inside the graph's edges.
-                val x = (i * (w + gap) + (w - text.size.width) / 2).coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
+                val x = (barX(i) + (w - text.size.width) / 2).coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
                 drawText(text, topLeft = Offset(x, size.height - h - text.size.height - 3.dp.toPx()), alpha = anim.value)
             }
         }
