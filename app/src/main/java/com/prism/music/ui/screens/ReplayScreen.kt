@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import com.prism.music.ui.components.PrismButton
 import com.prism.music.ui.components.PrismFilledTonalButton
 import com.prism.music.ui.theme.PrismIcons
+import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -67,6 +68,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.data.db.ArtistPlays
+import com.prism.music.AppContainer
 import com.prism.music.data.db.MonthTotal
 import com.prism.music.data.db.SongPlays
 import com.prism.music.data.model.AlbumRef
@@ -85,6 +87,7 @@ import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.foundation.layout.heightIn
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.testTag
 import java.util.Calendar
@@ -278,10 +281,10 @@ private fun ReplayDatesSheet(onPick: (Period) -> Unit, onDismiss: () -> Unit) {
     }
     var calendar by remember { mutableStateOf(false) }
     if (calendar) {
-        val now = System.currentTimeMillis()
+        val today = java.time.LocalDate.now()
         val state = androidx.compose.material3.rememberDateRangePickerState(
             selectableDates = object : androidx.compose.material3.SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= now
+                override fun isSelectableDate(utcTimeMillis: Long) = replayDaySelectable(utcTimeMillis, today)
             },
         )
         androidx.compose.material3.DatePickerDialog(
@@ -380,7 +383,11 @@ internal fun ReplayContent(
         if (!storyLoading) scope.launch {
             storyLoading = true
             val t0 = android.os.SystemClock.elapsedRealtime()
-            story = runCatching { loadReplayStory(c, p) }.onFailure { android.util.Log.w("PrismRewind", "story failed", it) }.getOrNull()
+            // A page left while it loads is no failure: nothing to say.
+            story = runCatching { loadReplayStory(c, p) }.onFailure {
+                if (it is kotlin.coroutines.cancellation.CancellationException) throw it
+                android.util.Log.w("PrismRewind", "story failed", it)
+            }.getOrNull()
             // I83: how long a story takes to open (the A16 timings in the release check read this line).
             android.util.Log.i("PrismRewind", "story ${p.key} ready in ${android.os.SystemClock.elapsedRealtime() - t0} ms")
             // I83: what a year's story takes after it opened (the #1 song's line, a slow top artist's photo).
@@ -464,15 +471,7 @@ internal fun ReplayContent(
                 }
                 if (c.settings.current.isLoggedIn) androidx.compose.material3.FilledTonalIconButton(
                     onClick = {
-                        scope.launch {
-                            val name = if (period.isYear) tr(R.string.top_songs_of, period.year) else tr(R.string.replay_3, period.label)
-                            val id = runCatching { c.ytm.createPlaylist(name, songs.take(100).map { it.id }, tr(R.string.made_with_prism_replay)) }.getOrNull()
-                            Toast.makeText(context, if (id != null) tr(R.string.saved_to_youtube_music, name) else tr(R.string.couldn_t_create_playlist), Toast.LENGTH_SHORT).show()
-                            if (id != null) {
-                                c.library.created(id, name, minOf(songs.size, 100))
-                                nav.go(Routes.playlist(id))
-                            }
-                        }
+                        saveReplayPlaylist(c, context.applicationContext, period, songs) { id -> if (scope.isActive) nav.go(Routes.playlist(id)) }
                     },
                     modifier = Modifier.size(48.dp),
                 ) { Icon(PrismIcons.PlaylistAdd, tr(R.string.save_as_a_playlist)) }
@@ -484,9 +483,10 @@ internal fun ReplayContent(
             SectionHeader(timeline.heading())
             TimelineChart(timeline, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(196.dp))
         } else if (d.months.size > 1) item {
-            SectionHeader(if (LocalAppSettings.current.replayHours) tr(R.string.hours_by_month) else tr(R.string.minutes_by_month))
+            val bars = remember(d.months) { monthBars(d.months) }
+            SectionHeader(if (bars !== d.months) tr(R.string.listening) else if (LocalAppSettings.current.replayHours) tr(R.string.hours_by_month) else tr(R.string.minutes_by_month))
             // 176 dp since 1.8.6 (160 before): the 16 more are the numbers' line, the bars keep their height.
-            MonthChart(d.months, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(176.dp))
+            MonthChart(bars, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(176.dp))
             // The busiest month, as the shorter graphs say theirs.
             d.months.maxByOrNull { it.ms }?.takeIf { it.ms > 0 }?.let { m ->
                 val (y, mo) = m.month.split("-").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 } ?: return@let
@@ -547,10 +547,11 @@ internal fun ReplayContent(
         item { SectionHeader(tr(R.string.top_songs_3)) }
         // #495 (L13): the top 100, then "Show all" for every song of the period, read only when asked for.
         val listed = allSongs ?: d.songs
+        // Made once for all the rows, on the first one shown: "Show all" can list thousands.
+        val listedSongs by lazy { listed.map { it.toSong() } }
         itemsIndexed(listed, key = { _, s -> s.songId }) { i, s ->
-            val songs = remember(listed) { listed.map { it.toSong() } }
             SwipeToQueue(s.toSong()) {
-                ReplaySongRow(i, s) { c.player.playTapped(songs, i, QueueSource(QueueKind.REPLAY, tr(R.string.replay_2))) }
+                ReplaySongRow(i, s) { c.player.playTapped(listedSongs, i, QueueSource(QueueKind.REPLAY, tr(R.string.replay_2))) }
             }
         }
         if (listed === d.songs && ReplaySections.hasMoreSongs(d.songs.size, d.songCount)) item(key = "show_all_songs") {
@@ -1376,6 +1377,29 @@ private fun MilestoneRow(m: ShownMilestone) {
     }
 }
 
+/** The calendar's days are UTC midnights: a day can be picked up to today on the phone's own calendar. */
+internal fun replayDaySelectable(utcTimeMillis: Long, today: java.time.LocalDate): Boolean = utcTimeMillis <= today.toEpochDay() * 86_400_000
+
+/** Saves Replay's top songs as a playlist, on the app's scope: it finishes (and says so) even when Replay is left. */
+internal fun saveReplayPlaylist(c: AppContainer, app: Context, period: Period, songs: List<Song>, open: (String) -> Unit) {
+    c.scope.launch(Dispatchers.Main) {
+        val name = if (period.isYear) tr(R.string.top_songs_of, period.year) else tr(R.string.replay_3, period.label)
+        val id = runCatching { c.ytm.createPlaylist(name, songs.take(100).map { it.id }, tr(R.string.made_with_prism_replay)) }.getOrNull()
+        Toast.makeText(app, if (id != null) tr(R.string.saved_to_youtube_music, name) else tr(R.string.couldn_t_create_playlist), Toast.LENGTH_SHORT).show()
+        if (id != null) {
+            c.library.created(id, name, minOf(songs.size, 100))
+            open(id)
+        }
+    }
+}
+
+/**
+ * The graph's bars: the months themselves, or past two years one bar a year (that many months leave a bar no width).
+ */
+internal fun monthBars(months: List<MonthTotal>): List<MonthTotal> =
+    if (months.size <= 24) months
+    else months.groupBy { it.month.substringBefore("-") }.map { (year, m) -> MonthTotal(year, m.sumOf { it.ms }) }
+
 /**
  * The number over a bar of "Hours by month" (1.8.6): the whole hours listened ("116h", "<1h" under one), or with Replay counting in
  * minutes the minutes alone ("940", "7.0k" from a thousand, "120k" from a hundred thousand). Nothing for an empty month.
@@ -1417,6 +1441,9 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
             val full = (size.height - room).coerceAtLeast(0f)
             // Right to left, the first month is the rightmost, over its letter.
             fun barX(i: Int) = (i * (w + gap)).let { if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - it - w else it }
+            // Many years leave no room for a number over each.
+            val years = months.any { "-" !in it.month }
+            val numbers = !years || (values.maxOfOrNull { it.size.width } ?: 0) <= w + gap
             months.forEachIndexed { i, m ->
                 val h = full * (m.ms / max.toFloat()) * anim.value
                 drawRoundRect(
@@ -1425,6 +1452,7 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
                     size = Size(w, h),
                     cornerRadius = CornerRadius(6.dp.toPx()),
                 )
+                if (!numbers) return@forEachIndexed
                 val text = values[i]
                 // Centred over its bar; a number wider than the bar runs over the gaps, kept inside the graph's edges.
                 val x = (barX(i) + (w - text.size.width) / 2).coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
@@ -1434,7 +1462,9 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
         Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
             months.forEach { m ->
                 val idx = m.month.substringAfter("-").toIntOrNull()?.minus(1) ?: 0
-                Text(names[idx.coerceIn(0, 11)], Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = label, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                // A bar that is a year says which ("2024", or "’24" when there are many).
+                val name = if ("-" in m.month) names[idx.coerceIn(0, 11)] else if (months.size > 7) "’" + m.month.takeLast(2) else m.month
+                Text(name, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = label, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1, softWrap = false)
             }
         }
     }

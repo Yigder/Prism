@@ -138,7 +138,6 @@ fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onCli
 @Composable
 internal fun LookActions(look: Look, onDismiss: () -> Unit, onApply: () -> Unit, onShare: () -> Unit, onRename: () -> Unit) {
     val c = LocalContainer.current
-    val scope = rememberCoroutineScope()
     ActionSheet(null, onDismiss) { close ->
         Text(look.name, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium))
         if (look.note.isNotBlank()) Text(look.note, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -153,13 +152,14 @@ internal fun LookActions(look: Look, onDismiss: () -> Unit, onApply: () -> Unit,
             // Yours: save the app's look as it is now into it (your changes since, or any settings you've made since).
             if (!look.builtIn && changes != null) ActionItem(
                 PrismIcons.Update, if (changed) tr(R.string.update_with_your_changes) else tr(R.string.update_to_your_settings_now),
-                onClick = { scope.launch { c.looks.update(look) } },
+                // The app's scope: the sheet has left the screen when this runs, and its own scope with it.
+                onClick = { c.scope.launch { c.looks.update(look) } },
             ) else null,
             ActionItem(PrismIcons.Check, if (changed) tr(R.string.go_back_to_it_as_saved) else tr(R.string.use_this_look), onClick = onApply),
             ActionItem(PrismIcons.Share, tr(R.string.share), onClick = onShare),
             if (!look.builtIn) ActionItem(PrismIcons.Edit, tr(R.string.rename), onClick = onRename) else null,
             ActionItem(PrismIcons.Copy, if (look.builtIn) tr(R.string.save_a_copy_to_change) else tr(R.string.duplicate), onClick = {
-                scope.launch { c.looks.keep(look, if (look.builtIn) look.name else tr(R.string.copy_2, look.name)) }
+                c.scope.launch { c.looks.keep(look, if (look.builtIn) look.name else tr(R.string.copy_2, look.name)) }
             }),
             if (!look.builtIn) ActionItem(PrismIcons.Delete, tr(R.string.delete), danger = true, onClick = { c.looks.delete(look.id) }) else null,
         )
