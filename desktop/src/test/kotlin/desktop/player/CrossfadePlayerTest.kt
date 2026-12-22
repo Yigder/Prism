@@ -185,7 +185,8 @@ class CrossfadePlayerTest {
         p.playQueue(listOf(song("a"), song("b")))
         await("playing") { p.state.value.playing && p.positionNow() > 500 }
         p.next()
-        await("the next song heard") { p.state.value.index == 1 && p.positionNow() > 500 }
+        // The queue moves on at once, while the song left is still fading: wait for the next song's own side.
+        await("the next song heard") { cap.samples().let { s -> (1 until s.size step 2).any { s[it] > 0.1f } } }
         val pcm = cap.samples()
         assertEquals("never heard together", null, together(pcm))
         val frames = pcm.size / 2

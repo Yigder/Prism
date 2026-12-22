@@ -231,12 +231,15 @@ class AudioEngine(
     val levelGain: Float get() = levelNow[lead]
 
     // The fade (fade on pause and play, the sleep timer's): a gain on the sound before the taps and the volume.
-    @Volatile private var fadeTarget = 1f
-    @Volatile private var fadeFramesLeft = 0L
-    @Volatile private var fadeSquared = false
+    private class FadeAsk(val target: Float, val frames: Long, val squared: Boolean)
+    /** The newest fade asked for, whole, until the render thread takes it with its next block. */
+    private val fadeAsk = java.util.concurrent.atomic.AtomicReference<FadeAsk?>()
+    // Render thread only from here.
+    private var fadeTarget = 1f
+    private var fadeFramesLeft = 0L
+    private var fadeSquared = false
     private var fadeFrom = 1f
     private var fadeTotal = 0L
-    @Volatile private var fadeNew = false
     /** The fade's gain now (1: none). */
     @Volatile var fadeGain = 1f; private set
 
@@ -245,11 +248,9 @@ class AudioEngine(
      * goes as the square of the way through; else straight). [ms] 0 sets it at once.
      */
     fun fadeTo(target: Float, ms: Long, squared: Boolean = true) {
-        fadeTarget = target.coerceIn(0f, 1f)
-        fadeSquared = squared
-        fadeFramesLeft = ms * rate / 1000
-        fadeNew = true
-        if (ms <= 0) fadeGain = fadeTarget
+        val to = target.coerceIn(0f, 1f)
+        if (ms <= 0) fadeGain = to
+        fadeAsk.set(FadeAsk(to, (ms * rate / 1000).coerceAtLeast(0), squared))
     }
     private val timeline = ArrayDeque<Piece>()
     private val timelineLock = Any()
@@ -562,7 +563,11 @@ class AudioEngine(
 
     /** The fade on the mixed block. */
     private fun fade(frames: Int) {
-        if (fadeNew) { fadeNew = false; fadeFrom = fadeGain; fadeTotal = fadeFramesLeft }
+        fadeAsk.getAndSet(null)?.let { ask ->
+            fadeTarget = ask.target; fadeSquared = ask.squared
+            fadeFramesLeft = ask.frames; fadeTotal = ask.frames; fadeFrom = fadeGain
+            if (ask.frames == 0L) fadeGain = ask.target
+        }
         val left = fadeFramesLeft
         if (left <= 0) {
             val g = fadeGain
