@@ -1728,6 +1728,8 @@
     <string name="share_spotify_info">Dành cho bạn bè dùng Spotify: khi chia sẻ, bài hát được tìm qua kết nối Spotify của bạn và liên kết Spotify được gửi đi. Nếu không có kết quả chắc chắn, không có mạng hoặc phản hồi chậm, bạn nhận liên kết như thường.</string>
     <string name="share_spotify_looking">Đang tìm trên Spotify…</string>
     <string name="share_spotify_none">Không tìm thấy trên Spotify nên đây là liên kết như thường</string>
+    <string name="name_on_cards_title">Tên Prism trên thẻ chia sẻ</string>
+    <string name="name_on_cards_info">Tên Prism nhỏ trên thẻ lời bài hát, thẻ bài hát, album và danh sách phát, cùng ảnh Replay và Rewind.</string>
     <string name="listen_on_spotify">Nghe trên Spotify</string>
     <string name="open_youtube_music_links_in_prism">Mở liên kết YouTube Music trong Prism</string>
     <string name="open_by_default_supported_links_music">mở theo mặc định liên kết được hỗ trợ music.youtube.com ứng dụng mặc định xử lý</string>

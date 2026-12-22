@@ -106,6 +106,7 @@ internal fun LyricCardSheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val named = com.prism.music.ui.theme.LocalAppSettings.current.behavior.nameOnCards
     var busy by remember { mutableStateOf(false) }
     val sung = LocalCardLines.current
     val plan = remember(content, sung) { LyricVideoPlan.of(content.lines, sung) }
@@ -118,7 +119,7 @@ internal fun LyricCardSheet(
             if (!busy) {
                 busy = true
                 scope.launch {
-                    val ok = LyricShare.share(context, content.lines, content.title, content.artist, content.coverUrl, card.shape, style, tr(R.string.lyric_share_chooser))
+                    val ok = LyricShare.share(context, content.lines, content.title, content.artist, content.coverUrl, card.shape, style, tr(R.string.lyric_share_chooser), named)
                     // Swiped away while the picture was being made: nothing left to say.
                     if (!isActive) return@launch
                     busy = false
@@ -133,7 +134,7 @@ internal fun LyricCardSheet(
                         // The next one, if this is canceled and another is started before it has stopped, has a percent of its own.
                         val mine = coroutineContext[Job]
                         val ok = LyricShare.shareVideo(
-                            context, content.lines, content.title, content.artist, content.coverUrl, card.shape, style, times, tr(R.string.lyric_share_chooser), encoder,
+                            context, content.lines, content.title, content.artist, content.coverUrl, card.shape, style, times, tr(R.string.lyric_share_chooser), encoder, named,
                         ) { made -> if (mine?.isActive == true) percent = made }
                         making = null
                         if (ok) close { onShared() } else android.widget.Toast.makeText(context, tr(R.string.lyric_share_video_failed), android.widget.Toast.LENGTH_SHORT).show()
@@ -184,6 +185,7 @@ internal fun LyricCardPreview(
 @Composable
 private fun CardPages(pager: PagerState, content: LyricCardContent, shape: LyricCardShape, covers: LyricCardCovers?, modifier: Modifier) {
     val context = LocalContext.current
+    val named = com.prism.music.ui.theme.LocalAppSettings.current.behavior.nameOnCards
     HorizontalPager(pager, modifier, beyondViewportPageCount = 1) { page ->
         val style = LyricCardGround.entries[page]
         val name = tr(styleName(style))
@@ -192,10 +194,10 @@ private fun CardPages(pager: PagerState, content: LyricCardContent, shape: Lyric
             val scale = with(LocalDensity.current) { min(maxWidth.toPx() / shape.width, maxHeight.toPx() / shape.height) }.coerceIn(0.2f, 0.75f)
             // Held while the next one is drawn (another shape), so nothing flickers.
             var picture by remember { mutableStateOf<ImageBitmap?>(null) }
-            LaunchedEffect(content, covers, shape, scale) {
+            LaunchedEffect(content, covers, shape, scale, named) {
                 val c = covers ?: return@LaunchedEffect
                 withContext(Dispatchers.Default) {
-                    runCatching { LyricShare.render(context, content.lines, content.title, content.artist, c.small, shape, style, scale, c.large).asImageBitmap() }.getOrNull()
+                    runCatching { LyricShare.render(context, content.lines, content.title, content.artist, c.small, shape, style, scale, c.large, named).asImageBitmap() }.getOrNull()
                 }?.let { picture = it }
             }
             val seen = picture

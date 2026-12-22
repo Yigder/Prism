@@ -1728,6 +1728,8 @@
     <string name="share_spotify_info">适合使用 Spotify 的朋友：分享歌曲时，会通过你的 Spotify 连接查找并发送 Spotify 链接。如果没有确定的匹配、没有网络或响应太慢，则分享常用链接。</string>
     <string name="share_spotify_looking">正在 Spotify 上查找…</string>
     <string name="share_spotify_none">Spotify 上未找到，因此这是常用链接</string>
+    <string name="name_on_cards_title">分享卡片上的 Prism 名称</string>
+    <string name="name_on_cards_info">在歌词卡片，歌曲、专辑和歌单卡片，以及 Replay 和 Rewind 图片上显示小号的 Prism 名称。</string>
     <string name="listen_on_spotify">在 Spotify 上收听</string>
     <string name="open_youtube_music_links_in_prism">在 Prism 中打开 YouTube Music 链接</string>
     <string name="open_by_default_supported_links_music">默认打开 支持的链接 music.youtube.com 默认应用 处理</string>

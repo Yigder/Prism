@@ -1729,6 +1729,8 @@
     <string name="share_spotify_info">För vänner som använder Spotify: när du delar en låt letas den upp med din Spotify-anslutning och Spotify-länken skickas. Utan en säker träff, utan internet eller vid långsamt svar får du den vanliga länken.</string>
     <string name="share_spotify_looking">Letar på Spotify…</string>
     <string name="share_spotify_none">Hittades inte på Spotify, så det här är den vanliga länken</string>
+    <string name="name_on_cards_title">Prism-namnet på delade kort</string>
+    <string name="name_on_cards_info">Ett litet Prism-namn på textkort, kort för låtar, album och spellistor samt på Replay- och Rewind-bilder.</string>
     <string name="listen_on_spotify">Lyssna på Spotify</string>
     <string name="open_youtube_music_links_in_prism">Öppna YouTube Music-länkar i Prism</string>
     <string name="open_by_default_supported_links_music">öppna som standard länkar som stöds music.youtube.com standardapp hantera</string>

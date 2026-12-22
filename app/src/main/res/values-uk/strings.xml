@@ -1731,6 +1731,8 @@
     <string name="share_spotify_info">Для друзів, які користуються Spotify: коли ви ділитеся піснею, вона шукається через ваше під’єднання до Spotify і надсилається посилання Spotify. Якщо немає точного збігу, немає інтернету або відповідь повільна, ви отримаєте звичайне посилання.</string>
     <string name="share_spotify_looking">Шукаємо у Spotify…</string>
     <string name="share_spotify_none">У Spotify не знайдено, тож це звичайне посилання</string>
+    <string name="name_on_cards_title">Назва Prism на картках</string>
+    <string name="name_on_cards_info">Маленький напис Prism на картках із текстом, картках треків, альбомів і плейлистів та на зображеннях Replay і Rewind.</string>
     <string name="listen_on_spotify">Слухати у Spotify</string>
     <string name="open_youtube_music_links_in_prism">Відкривати посилання YouTube Music у Prism</string>
     <string name="open_by_default_supported_links_music">відкривати за замовчуванням підтримувані посилання music.youtube.com застосунок за замовчуванням</string>

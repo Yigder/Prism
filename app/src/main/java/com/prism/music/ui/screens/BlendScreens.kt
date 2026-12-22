@@ -539,7 +539,7 @@ private fun BlendCardDialog(blend: Blend, me: TasteCode, friend: TasteCode, onDi
                     Text(tr(R.string.top_of_the_blend), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelLarge)
                     blend.songs.take(4).forEach { Text("${it.song.title} · ${it.song.artist}", color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
-                Text(tr(R.string.made_with_prism), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.End))
+                if (com.prism.music.ui.theme.LocalAppSettings.current.behavior.nameOnCards) Text(tr(R.string.made_with_prism), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.End))
             }
         },
     )

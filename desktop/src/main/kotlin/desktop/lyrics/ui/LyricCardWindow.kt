@@ -114,11 +114,12 @@ internal fun LyricCardDialog(
     var failed by remember { mutableStateOf(false) }
     val ground = card.ground
     val shape = card.shape
-    LaunchedEffect(content, art, ground, shape) {
+    val named = desktop.ui.theme.PrismDesktopTheme.settings.behavior.nameOnCards
+    LaunchedEffect(content, art, ground, shape, named) {
         val loaded = art ?: return@LaunchedEffect
         val next = withContext(Dispatchers.Default) {
             runCatching {
-                val png = ShareCards.lyricPng(content.lines, content.title, content.artist, loaded.second, shape, ground)
+                val png = ShareCards.lyricPng(content.lines, content.title, content.artist, loaded.second, shape, ground, named)
                 Seen(ground, shape, png, requireNotNull(ShareCards.decode(png)))
             }.getOrNull()
         }

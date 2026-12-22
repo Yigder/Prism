@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.prism.music.ui.player.LyricCardGround
 import com.prism.music.ui.player.LyricCardShape
 import desktop.ui.theme.PrismDesktopFonts
@@ -59,6 +61,11 @@ class CardText(val layouts: List<TextLayoutResult>, val height: Int, val gap: In
 
 /** Where a line may wrap without breaking a word (the phone's): spaces and hyphens, and anywhere in Chinese, Japanese, Thai and the like. */
 private val BREAKS = Regex("[\\s\\u0E00-\\u0EFF\\u1000-\\u109F\\u1780-\\u17FF\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u2013\\u2014/-]+")
+
+/** Prism's name as the pictures carry it (the phone's), its size on a card (px) and the room it keeps beside the song. */
+private const val NAME = "PRISM"
+private const val NAME_SIZE = 26f
+private const val NAME_GAP = 28
 
 /** The smallest the words ever get (px). */
 private const val MIN_SIZE = 12f
@@ -134,6 +141,17 @@ internal fun contrast(a: Color, b: Color): Float {
     return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
 }
 
+/** Prism's name in the card's own ink, let through to 60%, or as much more as 3:1 on every color under it takes. */
+internal fun nameInk(cover: ImageBitmap?, ground: LyricCardGround): Color {
+    // No cover: Blur looks as Colors.
+    val colors = colorsOf(cover, if (ground == LyricCardGround.BLUR && cover == null) LyricCardGround.COLORS else ground)
+    for (alpha in 153..255 step 5) {
+        val ink = colors.ink.copy(alpha = alpha / 255f)
+        if (colors.grounds.all { contrast(ink.compositeOver(it), it) >= 3.05f }) return ink
+    }
+    return colors.ink
+}
+
 /**
  * The lyric card, as the phone draws it (in dp at half the phone's pixels), in the style [ground]. Always in Outfit,
  * Prism's own typeface, never the optional dyslexia-friendly one. [large] is the cover bigger, for the style that
@@ -143,6 +161,8 @@ internal fun contrast(a: Color, b: Color): Float {
 fun LyricCard(
     lines: List<String>, title: String, artist: String, cover: ImageBitmap?, shape: LyricCardShape, ground: LyricCardGround,
     large: ImageBitmap? = null,
+    /** Prism's name, small, at the far end of the artist's row ("Prism name on shared cards"). */
+    named: Boolean = true,
     /** Told the words as they are drawn (the tests' proof that nothing is cut). */
     onText: (CardText) -> Unit = {},
 ) {
@@ -155,7 +175,7 @@ fun LyricCard(
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 150f / 255f)))
         }
         Canvas(Modifier.fillMaxSize()) {
-            val card = CardPainter(this, measurer, lines, title, artist, cover, story, colors, onText)
+            val card = CardPainter(this, measurer, lines, title, artist, cover, story, colors, if (named) nameInk(cover, ground) else null, onText)
             when (ground) {
                 LyricCardGround.COLORS, LyricCardGround.BLUR -> {
                     // No cover: Blur looks as Colors.
@@ -173,7 +193,7 @@ fun LyricCard(
 private class CardPainter(
     private val scope: DrawScope, private val measurer: TextMeasurer, private val lines: List<String>, private val title: String,
     private val artist: String, private val cover: ImageBitmap?, private val story: Boolean, private val colors: CardColors,
-    private val onText: (CardText) -> Unit,
+    private val nameInk: Color?, private val onText: (CardText) -> Unit,
 ) {
     private val w = scope.size.width.roundToInt()
     private val h = scope.size.height.roundToInt()
@@ -319,8 +339,13 @@ private class CardPainter(
                 ) else drawRect(colors.ink.copy(alpha = 60f / 255f), Offset(artLeft, artTop), Size(art.toFloat(), art.toFloat()))
             }
         }
-        val textLeft = (if (rtl) left else left + room).toFloat()
-        val textW = (width - room).coerceAtLeast(1)
+        // The name keeps the far end of the artist's row; the title and artist give way to it.
+        val name = nameInk?.let {
+            measurer.measure(NAME, cardStyle(NAME_SIZE, FontWeight.Black, it, false).copy(letterSpacing = 0.4.em), softWrap = false, maxLines = 1)
+        }
+        val taken = name?.let { it.size.width + NAME_GAP } ?: 0
+        val textLeft = (if (rtl) left + taken else left + room).toFloat()
+        val textW = (width - room - taken).coerceAtLeast(1)
         fun row(text: String, px: Float, weight: FontWeight, ink: Color) = measurer.measure(
             text, cardStyle(px, weight, ink, japanese), overflow = TextOverflow.Ellipsis, maxLines = 1,
             constraints = Constraints(minWidth = textW, maxWidth = textW),
@@ -331,5 +356,9 @@ private class CardPainter(
         drawText(t, topLeft = Offset(textLeft, y))
         y += t.size.height + 10
         drawText(a, topLeft = Offset(textLeft, y))
+        if (name != null) {
+            val x = if (rtl) left.toFloat() else (left + width - name.size.width).toFloat()
+            drawText(name, topLeft = Offset(x, y + a.firstBaseline - name.firstBaseline))
+        }
     }
 }

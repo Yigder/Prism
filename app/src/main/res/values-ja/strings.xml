@@ -1728,6 +1728,8 @@
     <string name="share_spotify_info">Spotifyを使う友だち向け：曲を共有すると、接続中のSpotifyでその曲を探してSpotifyのリンクを送ります。確かな一致がない、インターネットがない、応答が遅い場合は、いつものリンクになります。</string>
     <string name="share_spotify_looking">Spotifyで検索中…</string>
     <string name="share_spotify_none">Spotifyで見つからないため、いつものリンクです</string>
+    <string name="name_on_cards_title">共有カードのPrism表記</string>
+    <string name="name_on_cards_info">歌詞カード、曲・アルバム・プレイリストのカード、ReplayとRewindの画像に、小さくPrismと表示します。</string>
     <string name="listen_on_spotify">Spotifyで聴く</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music のリンクを Prism で開く</string>
     <string name="open_by_default_supported_links_music">デフォルトで開く 対応リンク music.youtube.com デフォルトアプリ</string>

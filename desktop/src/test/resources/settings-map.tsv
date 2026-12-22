@@ -407,6 +407,7 @@ Speakers, TVs & browser	live_view	A		Playing on your other device	1.9.1 (I379): 
 Accounts & sharing	discord_presence	B		Discord status	Through the Discord app on this computer (local pipe), no Discord sign-in
 Accounts & sharing	share_youtube_links	A		Share youtube.com links	
 Accounts & sharing	share_spotify_links	A		Share songs as Spotify links	I449: the same Spotify lookup
+Accounts & sharing	name_on_cards	A		Prism name on shared cards	1.9.2: the same switch, for the cards this computer draws
 Accounts & sharing	playlist_mirror	A		Keep Prism's playlists in the YouTube account	Sync 1b: the same switch and mirrors (PrismPlaylistMirror)
 Accounts & sharing	playlist_mirror_offered	X		Playlists-in-account question answered	
 Accounts & sharing	spotify_mobile_data	C		Spotify refresh on mobile data	

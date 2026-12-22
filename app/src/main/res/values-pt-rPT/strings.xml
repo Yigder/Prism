@@ -1730,6 +1730,8 @@
     <string name="share_spotify_info">Para amigos que usam o Spotify: ao partilhar uma música, esta é procurada com a sua ligação ao Spotify e é enviada a ligação do Spotify. Sem uma correspondência certa, sem internet ou com resposta lenta, recebe a ligação habitual.</string>
     <string name="share_spotify_looking">A procurar no Spotify…</string>
     <string name="share_spotify_none">Não encontrada no Spotify, por isso esta é a ligação habitual</string>
+    <string name="name_on_cards_title">Nome do Prism nos cartões compartilhados</string>
+    <string name="name_on_cards_info">Um pequeno nome Prism nos cartões de letras, de músicas, álbuns e playlists, e nas imagens do Replay e do Rewind.</string>
     <string name="listen_on_spotify">Ouvir no Spotify</string>
     <string name="open_youtube_music_links_in_prism">Abrir links do YouTube Music no Prism</string>
     <string name="open_by_default_supported_links_music">abrir por predefinição links suportados music.youtube.com app predefinida abrir links</string>

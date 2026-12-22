@@ -1729,6 +1729,8 @@
     <string name="share_spotify_info">Voor vrienden die Spotify gebruiken: bij het delen wordt het nummer via je Spotify-verbinding opgezocht en wordt de Spotify-link verstuurd. Zonder zekere match, zonder internet of bij een traag antwoord krijg je de gewone link.</string>
     <string name="share_spotify_looking">Zoeken op Spotify…</string>
     <string name="share_spotify_none">Niet gevonden op Spotify, dus dit is de gewone link</string>
+    <string name="name_on_cards_title">Prism-naam op gedeelde kaarten</string>
+    <string name="name_on_cards_info">Een kleine Prism-naam op songtekstkaarten, kaarten van nummers, albums en playlists, en op Replay- en Rewind-afbeeldingen.</string>
     <string name="listen_on_spotify">Luisteren op Spotify</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music-links openen in Prism</string>
     <string name="open_by_default_supported_links_music">standaard openen ondersteunde links music.youtube.com standaard app afhandelen</string>

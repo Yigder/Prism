@@ -578,6 +578,11 @@ data class BehaviorPrefs(
      * ([com.prism.music.data.spotify.SpotifyShare]). Off by default, and nothing is asked without that connection.
      */
     val shareSpotifyLinks: Boolean = false,
+    /**
+     * 1.9.2: Prism's name, small and quiet, on the pictures you share: lyric cards, song, album and playlist cards, and the
+     * Replay and Rewind pictures. On by default (the owner's exception to "off by default").
+     */
+    val nameOnCards: Boolean = true,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -2878,6 +2883,8 @@ class SettingsRepository(
         val preferExplicit = booleanPreferencesKey("prefer_explicit")
         /** I449 ([BehaviorPrefs.shareSpotifyLinks]). */
         val shareSpotifyLinks = booleanPreferencesKey("share_spotify_links")
+        /** [BehaviorPrefs.nameOnCards]. */
+        val nameOnCards = booleanPreferencesKey("name_on_cards")
         val videoAsSong = booleanPreferencesKey("video_as_song")
         val skipAiSongs = booleanPreferencesKey("skip_ai_songs")
         /** 1.9.0 ([BehaviorPrefs.swipeFeed]). */
@@ -3098,7 +3105,7 @@ class SettingsRepository(
         /** Settings that aren't part of a Look: what you listen to and how, your account, Home's contents. */
         val notLook: Set<String> by lazy {
             setOf(
-                "performance_mode", "performance_offered", "share_youtube_links", "share_spotify_links", "mix_keep_albums",
+                "performance_mode", "performance_offered", "share_youtube_links", "share_spotify_links", "name_on_cards", "mix_keep_albums",
                 "player_menu_hidden", "player_menu_tiles",
                 "lyrics_file_words", "lyrics_file_translation",
                 "merge_liked_videos", "volume_control", "app_volume", "speed_dial_youtube_only", "swipe_tabs",
@@ -3505,6 +3512,7 @@ class SettingsRepository(
                 explicitContent = p.enum(K.explicitContent, d.behavior.explicitContent),
                 preferExplicit = p[K.preferExplicit] ?: d.behavior.preferExplicit,
                 shareSpotifyLinks = p[K.shareSpotifyLinks] ?: d.behavior.shareSpotifyLinks,
+                nameOnCards = p[K.nameOnCards] ?: d.behavior.nameOnCards,
                 videoAsSong = p[K.videoAsSong] ?: d.behavior.videoAsSong,
                 skipAiSongs = p[K.skipAiSongs] ?: d.behavior.skipAiSongs,
                 swipeFeed = p[K.swipeFeed] ?: d.behavior.swipeFeed,
@@ -4537,6 +4545,7 @@ class SettingsRepository(
     fun setExplicitContent(v: ExplicitContent) = edit { it[K.explicitContent] = v.name }
     fun setPreferExplicit(v: Boolean) = edit { it[K.preferExplicit] = v }
     fun setShareSpotifyLinks(v: Boolean) = edit { it[K.shareSpotifyLinks] = v }
+    fun setNameOnCards(v: Boolean) = edit { it[K.nameOnCards] = v }
     fun setVideoAsSong(v: Boolean) = edit { it[K.videoAsSong] = v }
     fun setSkipAiSongs(v: Boolean) = edit { it[K.skipAiSongs] = v }
     fun setSwipeFeed(v: Boolean) = edit { it[K.swipeFeed] = v }

@@ -1733,6 +1733,8 @@
     <string name="share_spotify_info">لأصدقائك الذين يستخدمون Spotify: عند مشاركة أغنية يبحث التطبيق عنها عبر اتصالك بـ Spotify ويرسل رابط Spotify. إذا لم يوجد تطابق أكيد أو لم يتوفر الإنترنت أو تأخر الرد، فستحصل على الرابط المعتاد.</string>
     <string name="share_spotify_looking">جارٍ البحث عنها على Spotify…</string>
     <string name="share_spotify_none">لم يتم العثور عليها على Spotify، لذا هذا هو الرابط المعتاد</string>
+    <string name="name_on_cards_title">اسم Prism على البطاقات المُشارَكة</string>
+    <string name="name_on_cards_info">اسم Prism بخط صغير على بطاقات الكلمات وبطاقات الأغاني والألبومات وقوائم التشغيل وصور Replay وRewind.</string>
     <string name="listen_on_spotify">استمع على Spotify</string>
     <string name="open_youtube_music_links_in_prism">فتح روابط YouTube Music في Prism</string>
     <string name="open_by_default_supported_links_music">فتح تلقائيًا الروابط المتوافقة music.youtube.com التطبيق الافتراضي</string>

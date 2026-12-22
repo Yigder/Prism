@@ -1729,6 +1729,8 @@
     <string name="share_spotify_info">Spotify kullanan arkadaşlar için: bir şarkı paylaştığınızda Spotify bağlantınızla aranır ve Spotify bağlantısı gönderilir. Kesin bir eşleşme yoksa, internet yoksa veya yanıt yavaşsa her zamanki bağlantıyı alırsınız.</string>
     <string name="share_spotify_looking">Spotify’da aranıyor…</string>
     <string name="share_spotify_none">Spotify’da bulunamadı, bu yüzden her zamanki bağlantı</string>
+    <string name="name_on_cards_title">Paylaşılan kartlarda Prism adı</string>
+    <string name="name_on_cards_info">Şarkı sözü kartlarında, şarkı, albüm ve çalma listesi kartlarında, Replay ve Rewind görsellerinde küçük bir Prism adı.</string>
     <string name="listen_on_spotify">Spotify’da dinle</string>
     <string name="open_youtube_music_links_in_prism">YouTube Music bağlantılarını Prism\'de aç</string>
     <string name="open_by_default_supported_links_music">varsayılan olarak aç desteklenen bağlantılar music.youtube.com varsayılan uygulama</string>

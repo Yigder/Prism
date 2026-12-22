@@ -1730,6 +1730,8 @@
     <string name="share_spotify_info">לחברים שמשתמשים ב-Spotify: בשיתוף שיר הוא מחופש דרך החיבור שלכם ל-Spotify ונשלח הקישור של Spotify. אם אין התאמה ודאית, אין אינטרנט או שהתשובה איטית, תקבלו את הקישור הרגיל.</string>
     <string name="share_spotify_looking">מחפשים ב-Spotify…</string>
     <string name="share_spotify_none">לא נמצא ב-Spotify, לכן זה הקישור הרגיל</string>
+    <string name="name_on_cards_title">השם Prism בכרטיסים ששותפו</string>
+    <string name="name_on_cards_info">השם Prism בקטן על כרטיסי מילים, כרטיסי שירים, אלבומים ופלייליסטים ועל תמונות Replay ו-Rewind.</string>
     <string name="listen_on_spotify">להאזנה ב-Spotify</string>
     <string name="open_youtube_music_links_in_prism">פתיחת קישורים של YouTube Music ב-Prism</string>
     <string name="open_by_default_supported_links_music">פתיחה כברירת מחדל קישורים נתמכים music.youtube.com אפליקציית ברירת מחדל</string>

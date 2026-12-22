@@ -1728,6 +1728,8 @@
     <string name="share_spotify_info">Untuk teman yang memakai Spotify: saat membagikan lagu, lagu dicari lewat koneksi Spotify Anda lalu link Spotify yang dikirim. Jika tidak ada hasil yang pasti, tidak ada internet, atau jawabannya lambat, Anda mendapat link biasa.</string>
     <string name="share_spotify_looking">Mencari di Spotify…</string>
     <string name="share_spotify_none">Tidak ditemukan di Spotify, jadi ini link biasa</string>
+    <string name="name_on_cards_title">Nama Prism di kartu yang dibagikan</string>
+    <string name="name_on_cards_info">Nama Prism kecil di kartu lirik, kartu lagu, album, dan playlist, serta gambar Replay dan Rewind.</string>
     <string name="listen_on_spotify">Dengarkan di Spotify</string>
     <string name="open_youtube_music_links_in_prism">Buka link YouTube Music di Prism</string>
     <string name="open_by_default_supported_links_music">buka secara default link yang didukung music.youtube.com aplikasi default tangani</string>
