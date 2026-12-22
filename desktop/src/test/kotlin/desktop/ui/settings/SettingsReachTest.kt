@@ -180,7 +180,8 @@ class SettingsReachTest {
         // 331: Offline mode and Download quality (offline_mode, download_quality; 1.9.1 N3 and N4), Downloads & data.
         // 332: the live view's switch (live_view).
         // 333: Listen together's delay for each sound device (party_delays), Speakers, TVs & browser → Listen together.
-        assertEquals("A and B settings in the map", 333, reachable.size)
+        // 336: output_icon, home_square_videos and replay_hide_milestones are on Windows (1.9.2), A.
+        assertEquals("A and B settings in the map", 336, reachable.size)
         assertTrue("setters read from Settings.kt: ${setters.size}", setters.size > 300)
         // Looks holds no setting of its own (a Look is all of the look settings): the map has no rows for it.
         assertEquals("every page of the map is known", phonePages.keys - "Looks", map.map { it.page }.toSet() - "Not on a page")
