@@ -236,6 +236,8 @@ class FloatingLyrics internal constructor(
         }
         frontJob = scope.launch(Dispatchers.Main) {
             prismInFront.collect { front ->
+                // Back from Prism, where another lyrics version may have been picked or the net may be back: looked up again.
+                if (inFront && !front) lyricsFor = null
                 inFront = front
                 update()
             }

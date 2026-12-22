@@ -20,6 +20,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.selection.toggleable
@@ -97,7 +98,6 @@ import com.prism.music.ui.Routes
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.hairline
 import com.prism.music.ui.theme.ink3
-import androidx.compose.foundation.border
 import kotlinx.coroutines.launch
 import com.prism.music.data.prefs.MenuAction
 
@@ -722,11 +722,14 @@ fun PrismProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, he
     androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(height).clip(CircleShape).semantics { contentDescription = tr(R.string.loading) }) {
         drawRect(track)
         val brush = com.prism.music.ui.theme.PrismTokens.spectrum(dark, 0f, size.width)
-        if (progress != null) {
-            drawRect(brush, size = size.copy(width = size.width * progress().coerceIn(0f, 1f)))
-        } else {
-            val from = (run?.value ?: 0f) * size.width
-            drawRect(brush, topLeft = androidx.compose.ui.geometry.Offset(from, 0f), size = size.copy(width = size.width * 0.35f))
+        // Right-to-left languages fill from the right.
+        scale(if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) -1f else 1f, 1f) {
+            if (progress != null) {
+                drawRect(brush, size = size.copy(width = size.width * progress().coerceIn(0f, 1f)))
+            } else {
+                val from = (run?.value ?: 0f) * size.width
+                drawRect(brush, topLeft = androidx.compose.ui.geometry.Offset(from, 0f), size = size.copy(width = size.width * 0.35f))
+            }
         }
     }
 }
@@ -1122,7 +1125,13 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                 // A long list (Liked songs, a big playlist) goes in 50 at a time after the first: one request with
                 // thousands of songs could be refused.
                 val made = makeYouTubePlaylist(c.ytm, name, ids, privacy)
-                toast(if (made != null) tr(R.string.added_to, name) else tr(R.string.couldn_t_make_the_playlist))
+                toast(
+                    when {
+                        made == null -> tr(R.string.couldn_t_make_the_playlist)
+                        made.second < com.prism.music.data.innertube.YouTubeMusic.videoIdsFor(ids).size -> tr(R.string.added_to_2, com.prism.music.data.model.songCount(made.second), name)
+                        else -> tr(R.string.added_to, name)
+                    },
+                )
                 if (made != null) c.library.created(made.first, name, made.second)
             }
         }
