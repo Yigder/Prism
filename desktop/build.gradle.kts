@@ -18,7 +18,8 @@ kotlin { jvmToolchain(providers.gradleProperty("prism.jdk").orNull?.toInt() ?: 1
 val isLinux = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
 val nativePlatform = if (isLinux) "linux-x86_64" else "windows-x86_64"
 val ortPlatform = if (isLinux) "linux-x64" else "win-x64"
-check(System.getProperty("os.arch") in listOf("amd64", "x86_64")) { "Prism desktop currently supports x86-64 only" }
+// The Linux build takes x86-64 natives only; a Windows PC on another processor builds as before.
+check(!isLinux || System.getProperty("os.arch") in listOf("amd64", "x86_64")) { "Prism desktop on Linux supports x86-64 only" }
 
 /** desktop/picture: the trimmed copy of FFmpeg's Windows natives the app ships (ffmpegNatives). */
 val FFMPEG_NATIVES_SHIPPED = "ffmpeg-8.1.2-1.5.14-$nativePlatform-prism.jar"
@@ -736,8 +737,11 @@ val ffmpegNatives by tasks.registering(Jar::class) {
     archiveFileName.set(FFMPEG_NATIVES_SHIPPED)
     destinationDirectory.set(layout.buildDirectory.dir("ffmpeg-natives"))
     from({ ffmpegNativesFull.map { zipTree(it) } })
-    if (!isLinux) exclude(
-        "**/avfilter-*", "**/avdevice-*", "**/jniavfilter*", "**/jniavdevice*", "**/ffmpeg.exe", "**/ffprobe.exe", "**/ffmpeg", "**/ffprobe",
+    // Linux ships its libraries untrimmed, without the two programs (named in full: a "**/ffmpeg" would take the
+    // folder org/bytedeco/ffmpeg with it).
+    if (isLinux) exclude("org/bytedeco/ffmpeg/*/ffmpeg", "org/bytedeco/ffmpeg/*/ffprobe")
+    else exclude(
+        "**/avfilter-*", "**/avdevice-*", "**/jniavfilter*", "**/jniavdevice*", "**/ffmpeg.exe", "**/ffprobe.exe",
         "META-INF/native-image/*/jniavfilter/**", "META-INF/native-image/*/jniavdevice/**",
     )
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -818,7 +822,7 @@ val ortWindowsJar by tasks.registering(Jar::class) {
         check(sha == ortSha256) { "onnxruntime-1.31.0.jar isn't the one checked (SHA-256 $sha)" }
     }
     from({ zipTree(ortFull.singleFile) }) {
-        exclude { it.path.startsWith("ai/onnxruntime/native/") && !it.path.startsWith("ai/onnxruntime/native/$ortPlatform/") }
+        exclude { it.path.startsWith("ai/onnxruntime/native/") && !it.path.startsWith("ai/onnxruntime/native/$ortPlatform") }
         exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA", "META-INF/*.EC")
     }
 }

@@ -25,7 +25,9 @@ class DesktopPathsTest {
 
     @Test
     fun linuxUsesXdgDataDirectory() {
-        assertEquals(File("/data/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", "/data"))
+        // Absolute on whichever system runs the test ("/data" alone isn't, on Windows).
+        val data = File("/data").absolutePath
+        assertEquals(File(data, "prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", data))
         assertEquals(File("/home/someone/.local/share/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", null))
         assertEquals(File("/home/someone/.local/share/prism"), DesktopPaths.resolve(null, null, "/home/someone", "Linux", "relative"))
     }

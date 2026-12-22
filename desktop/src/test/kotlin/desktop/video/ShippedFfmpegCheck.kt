@@ -31,6 +31,9 @@ class ShippedFfmpegCheck {
                 assertNotNull("$kept ships", javaClass.classLoader.getResource(dir + kept))
             }
         }
+        if (shipped && System.getProperty("os.name").startsWith("Linux")) {
+            for (gone in listOf("ffmpeg", "ffprobe")) assertNull("$gone is left out", javaClass.classLoader.getResource("org/bytedeco/ffmpeg/linux-x86_64/$gone"))
+        }
         assertTrue(Ffmpeg.ready())
         VideoStream(VideoSource.Link(clip("clip.mp4") { TestMedia.mp4 }.absolutePath), hardware = false).use { v ->
             var frames = 0
