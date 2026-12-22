@@ -4,6 +4,10 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+### New
+
+- **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
+
 ## 1.9.1
 
 ### New

@@ -1555,8 +1555,7 @@ fun LyricsPanel(
 
     // L4: hold a line to pick up to five, then share them as a picture (nothing is made until Share is tapped).
     var picked by remember(state.song.id, lines) { mutableStateOf(emptyList<Int>()) }
-    var shareShape by remember { mutableStateOf(LyricCardShape.STORY) }
-    var shareGround by remember { mutableStateOf(LyricCardGround.COLORS) }
+    val card = remember { LyricCardChoice(context) }
     // One picture at a time: a second tap on Share while one is being made does nothing.
     var sharing by remember { mutableStateOf(false) }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -1798,7 +1797,7 @@ fun LyricsPanel(
     // Full-screen lyrics: the bottom of the screen brings the controls back (tap or swipe up).
     if (!controlsOpen && picked.isEmpty()) ControlsReveal(Modifier.align(Alignment.BottomCenter), onRevealControls)
     if (picked.isNotEmpty()) LyricShareBar(
-        count = picked.size, shape = shareShape, onShape = { shareShape = it }, ground = shareGround, onGround = { shareGround = it },
+        count = picked.size, shape = card.shape, onShape = card::pick, ground = card.ground, onGround = card::pick,
         onShare = share@{
             if (sharing) return@share
             // What the page shows: the translation with "Show only the translation", the romanized line with "Instead".
@@ -1811,7 +1810,7 @@ fun LyricsPanel(
             val art = com.prism.music.data.PlaylistCovers.artOf(song)
             sharing = true
             scope.launch {
-                val ok = try { LyricShare.share(context, texts, song.title, song.artistText, art, shareShape, shareGround, tr(R.string.lyric_share_chooser)) } finally { sharing = false }
+                val ok = try { LyricShare.share(context, texts, song.title, song.artistText, art, card.shape, card.ground, tr(R.string.lyric_share_chooser)) } finally { sharing = false }
                 if (ok) picked = emptyList() else android.widget.Toast.makeText(context, tr(R.string.lyric_share_failed), android.widget.Toast.LENGTH_SHORT).show()
             }
         },
