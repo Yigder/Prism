@@ -123,7 +123,8 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     val sameLook by c.familyLooks.on.collectAsState()
     LaunchedEffect(Unit) { c.familyLooks.look() }
 
-    fun apply(look: Look) = scope.launch { c.looks.apply(look) }
+    // Not the page's scope: leaving the page must not stop a switch halfway.
+    fun apply(look: Look) = c.scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
         if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_prism_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
     }

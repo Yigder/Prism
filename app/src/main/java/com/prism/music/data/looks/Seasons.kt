@@ -46,12 +46,6 @@ object Seasons {
     /** The season whose Look is [lookId], if it's a seasonal one. */
     fun of(lookId: String?): Season? = Season.entries.firstOrNull { it.lookId == lookId }
 
-    /** The season whose background is [backdrop] (a `Backdrop` name), if it's a seasonal one. */
-    fun ofBackdrop(backdrop: String?): Season? = Season.entries.firstOrNull { it.backdrop == backdrop }
-
-    /** The season whose light preset is [key], if it's a seasonal one. */
-    fun ofLight(key: String?): Season? = Season.entries.firstOrNull { it.light == key }
-
     /** Whether the Look [lookId] may be shown on [date]: every Look but a seasonal one out of its month. */
     fun shown(lookId: String, date: LocalDate = today()): Boolean = of(lookId)?.contains(date) ?: true
 

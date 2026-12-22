@@ -579,7 +579,8 @@ internal fun codeBody(rest: String): String {
     while (i < rest.length) {
         val c = rest[i]
         if (c == BACKSLASH && i + 1 < rest.length && (rest[i + 1] == '_' || rest[i + 1] == '-')) { i++; continue }
-        if (c.isLetterOrDigit() || c == '-' || c == '_') sb.append(c) else break
+        // ASCII only: a comment in any script may follow the code with no space between.
+        if (c in 'a'..'z' || c in 'A'..'Z' || c in '0'..'9' || c == '-' || c == '_') sb.append(c) else break
         i++
     }
     return sb.toString()

@@ -252,7 +252,6 @@ internal fun ShareLookSheet(look: Look, onDismiss: () -> Unit) {
 internal fun PendingLookDialog(look: Look) {
     val c = LocalContainer.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val s = remember(look) { c.looks.preview(look) }
     val changes = remember(look) { c.looks.changes(look) }
     fun done() { c.looks.pending.value = null }
@@ -273,9 +272,13 @@ internal fun PendingLookDialog(look: Look) {
             Row {
                 PrismTextButton({
                     done()
-                    scope.launch { c.looks.keep(look); Toast.makeText(context, tr(R.string.saved_to_your_looks), Toast.LENGTH_SHORT).show() }
+                    // Not the dialog's scope: it leaves the screen with [done], before the work is over.
+                    c.scope.launch {
+                        c.looks.keep(look)
+                        withContext(Dispatchers.Main) { Toast.makeText(context, tr(R.string.saved_to_your_looks), Toast.LENGTH_SHORT).show() }
+                    }
                 }) { Text(tr(R.string.save)) }
-                PrismTextButton({ done(); scope.launch { c.looks.apply(look) } }) { Text(tr(R.string.use_it)) }
+                PrismTextButton({ done(); c.scope.launch { c.looks.apply(look) } }) { Text(tr(R.string.use_it)) }
             }
         },
         dismissButton = { PrismTextButton(::done) { Text(tr(R.string.not_now)) } },
