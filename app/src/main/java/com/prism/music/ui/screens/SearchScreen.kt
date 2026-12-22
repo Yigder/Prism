@@ -181,7 +181,9 @@ fun SearchScreen(bottomPadding: Dp) {
         if (q.isBlank()) return
         query = q; live = q.trim()
         focus.clearFocus()
-        saveQuery(q)
+        // A pasted Spotify song or album link (#800) opens it; a link isn't kept among the recent searches.
+        val spotify = com.prism.music.data.imports.SpotifyItem.findIn(q)
+        if (spotify != null) c.imports.pendingItem.value = spotify else saveQuery(q)
     }
 
     // Settings → Layout & navigation → Search → "Open the keyboard" (#71): an empty Search comes up ready to type.
