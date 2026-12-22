@@ -6385,6 +6385,11 @@
     <string name="feed_setting_title">Feed a scorrimento (anteprima)</string>
     <string name="feed_setting_info">Aggiunge a Esplora una scheda che apre un feed di brani nuovi per te. Ognuno riproduce la sua parte migliore per circa 25 secondi. Scorri verso l\'alto per il brano successivo e verso il basso per tornare indietro. La tua musica va in pausa mentre il feed è attivo. Con Risparmio dati attivo sui dati mobili, si carica solo il brano sullo schermo.</string>
     <string name="feed_keywords">feed a scorrimento scorrere scoprire nuovi brani parte migliore estratti anteprima swipe feed</string>
+    <string name="playlist_suggestions_title">Brani suggeriti sotto le playlist</string>
+    <string name="playlist_suggestions_info">In fondo a una playlist che puoi modificare, alcuni brani adatti, ognuno da aggiungere con un tocco. Non viene cercato nulla finché non arrivi vicino alla fine.</string>
+    <string name="playlist_suggestions_keywords">brani suggeriti suggerimenti playlist aggiungi altri simili consigli</string>
+    <string name="suggested_songs">Brani suggeriti</string>
+    <string name="suggested_songs_refresh">Altri suggerimenti</string>
     <string name="feed_play_whole">Riproduci il brano intero</string>
     <string name="feed_empty">Al momento non c\'è niente di nuovo da mostrare. Metti Mi piace a qualche brano e riprova.</string>
     <string name="feed_failed">Impossibile riprodurre questo brano. Scorri per passare al successivo.</string>

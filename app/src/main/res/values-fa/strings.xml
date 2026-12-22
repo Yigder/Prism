@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">فید کشیدنی (پیش‌نمایش)</string>
     <string name="feed_setting_info">کارتی به کاوش اضافه می‌کند که فیدی از آهنگ‌های جدید برای شما باز می‌کند. هر آهنگ حدود ۲۵ ثانیه بهترین بخش خودش را پخش می‌کند. برای آهنگ بعدی به بالا بکشید و برای برگشتن به پایین. تا زمانی که فید پخش می‌شود، موسیقی شما متوقف می‌ماند. وقتی صرفه‌جویی داده روی داده تلفن همراه روشن باشد، فقط آهنگ روی صفحه بارگیری می‌شود.</string>
     <string name="feed_keywords">فید کشیدنی کشیدن کشف آهنگ جدید بهترین بخش گزیده پیش‌نمایش swipe feed</string>
+    <string name="playlist_suggestions_title">آهنگ‌های پیشنهادی زیر فهرست‌های پخش</string>
+    <string name="playlist_suggestions_info">در انتهای فهرست پخشی که می‌توانید تغییرش دهید، چند آهنگ مناسب آن می‌آید که هرکدام با یک ضربه اضافه می‌شود. تا وقتی نزدیک انتها نروید، چیزی جستجو نمی‌شود.</string>
+    <string name="playlist_suggestions_keywords">آهنگ پیشنهادی پیشنهادها فهرست پخش افزودن بیشتر مشابه</string>
+    <string name="suggested_songs">آهنگ‌های پیشنهادی</string>
+    <string name="suggested_songs_refresh">پیشنهادهای دیگر</string>
     <string name="feed_play_whole">پخش کل آهنگ</string>
     <string name="feed_empty">فعلاً چیز جدیدی برای نمایش نیست. چند آهنگ را بپسندید و دوباره امتحان کنید.</string>
     <string name="feed_failed">این آهنگ پخش نشد. برای رفتن به بعدی بکشید.</string>

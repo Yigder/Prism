@@ -6658,6 +6658,11 @@
     <string name="feed_setting_title">خلاصة التمرير (معاينة)</string>
     <string name="feed_setting_info">يضيف بطاقة إلى استكشاف تفتح خلاصة من أغانٍ جديدة عليك. تُشغَّل كل أغنية من أفضل جزء فيها لنحو 25 ثانية. مرّر لأعلى للأغنية التالية ولأسفل للعودة. تتوقف موسيقاك مؤقتًا أثناء تشغيل الخلاصة. عند تفعيل توفير البيانات على بيانات الجوال، تُحمَّل الأغنية المعروضة على الشاشة فقط.</string>
     <string name="feed_keywords">خلاصة التمرير اكتشاف أغاني جديدة أفضل جزء مقاطع معاينة swipe feed</string>
+    <string name="playlist_suggestions_title">أغانٍ مقترحة أسفل قوائم التشغيل</string>
+    <string name="playlist_suggestions_info">في نهاية قائمة تشغيل يمكنك تعديلها، تظهر أغانٍ قليلة تناسبها، وتضيف أيًّا منها بنقرة واحدة. لا يتم البحث عن شيء حتى تقترب من النهاية.</string>
+    <string name="playlist_suggestions_keywords">أغانٍ مقترحة اقتراحات قائمة تشغيل إضافة المزيد مشابهة توصيات</string>
+    <string name="suggested_songs">أغانٍ مقترحة</string>
+    <string name="suggested_songs_refresh">اقتراحات أخرى</string>
     <string name="feed_play_whole">تشغيل الأغنية كاملة</string>
     <string name="feed_empty">لا يوجد شيء جديد لعرضه الآن. أعجب ببعض الأغاني ثم حاول مجددًا.</string>
     <string name="feed_failed">تعذّر تشغيل هذه الأغنية. مرّر للانتقال إلى التالية.</string>

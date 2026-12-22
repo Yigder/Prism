@@ -6203,6 +6203,11 @@
     <string name="feed_setting_title">Feed geser (pratinjau)</string>
     <string name="feed_setting_info">Menambahkan kartu ke Jelajahi yang membuka feed lagu yang baru untukmu. Setiap lagu memutar bagian terbaiknya selama sekitar 25 detik. Geser ke atas untuk lagu berikutnya dan ke bawah untuk kembali. Musikmu dijeda selama feed diputar. Saat Penghemat data aktif di data seluler, hanya lagu yang ada di layar yang dimuat.</string>
     <string name="feed_keywords">feed geser menemukan lagu baru bagian terbaik cuplikan pratinjau swipe feed</string>
+    <string name="playlist_suggestions_title">Lagu yang disarankan di bawah playlist</string>
+    <string name="playlist_suggestions_info">Di akhir playlist yang bisa kamu ubah, ada beberapa lagu yang cocok, masing-masing bisa ditambahkan dengan sekali ketuk. Tidak ada yang dicari sampai kamu menggulir mendekati akhir.</string>
+    <string name="playlist_suggestions_keywords">lagu disarankan saran playlist tambah lainnya mirip rekomendasi</string>
+    <string name="suggested_songs">Lagu yang disarankan</string>
+    <string name="suggested_songs_refresh">Saran lain</string>
     <string name="feed_play_whole">Putar seluruh lagu</string>
     <string name="feed_empty">Belum ada yang baru untuk ditampilkan. Sukai beberapa lagu, lalu coba lagi.</string>
     <string name="feed_failed">Lagu ini tidak bisa diputar. Geser untuk lagu berikutnya.</string>

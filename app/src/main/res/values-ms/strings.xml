@@ -6203,6 +6203,11 @@
     <string name="feed_setting_title">Suapan feed (pratonton)</string>
     <string name="feed_setting_info">Menambah kad pada Teroka yang membuka suapan lagu yang baharu untuk anda. Setiap lagu memainkan bahagian terbaiknya selama kira-kira 25 saat. Leret ke atas untuk lagu seterusnya dan ke bawah untuk kembali. Muzik anda dijeda semasa suapan dimainkan. Apabila Penjimat data dihidupkan pada data mudah alih, hanya lagu di skrin dimuatkan.</string>
     <string name="feed_keywords">leret suapan temui lagu baharu bahagian terbaik petikan pratonton swipe feed</string>
+    <string name="playlist_suggestions_title">Lagu dicadangkan di bawah senarai main</string>
+    <string name="playlist_suggestions_info">Di hujung senarai main yang boleh anda ubah, ada beberapa lagu yang sesuai, setiap satu boleh ditambah dengan satu ketikan. Tiada apa-apa dicari sehingga anda menatal hampir ke hujung.</string>
+    <string name="playlist_suggestions_keywords">lagu dicadangkan cadangan senarai main tambah lagi serupa</string>
+    <string name="suggested_songs">Lagu dicadangkan</string>
+    <string name="suggested_songs_refresh">Cadangan lain</string>
     <string name="feed_play_whole">Mainkan keseluruhan lagu</string>
     <string name="feed_empty">Tiada apa-apa yang baharu untuk dipaparkan sekarang. Sukai beberapa lagu, kemudian cuba lagi.</string>
     <string name="feed_failed">Lagu ini tidak dapat dimainkan. Leret untuk lagu seterusnya.</string>

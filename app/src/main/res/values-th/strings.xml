@@ -6203,6 +6203,11 @@
     <string name="feed_setting_title">ฟีดปัดดูเพลง (ตัวอย่าง)</string>
     <string name="feed_setting_info">เพิ่มการ์ดใน สำรวจ ที่เปิดฟีดเพลงใหม่สำหรับคุณ แต่ละเพลงจะเล่นท่อนที่ดีที่สุดประมาณ 25 วินาที ปัดขึ้นเพื่อไปเพลงถัดไป และปัดลงเพื่อย้อนกลับ เพลงของคุณจะหยุดชั่วคราวขณะที่ฟีดเล่นอยู่ เมื่อเปิดโปรแกรมประหยัดอินเทอร์เน็ตขณะใช้เน็ตมือถือ ระบบจะโหลดเฉพาะเพลงที่อยู่บนหน้าจอ</string>
     <string name="feed_keywords">ฟีดปัด ปัดดูเพลง ค้นพบเพลงใหม่ ท่อนที่ดีที่สุด ตัวอย่างเพลง พรีวิว swipe feed</string>
+    <string name="playlist_suggestions_title">เพลงแนะนำใต้เพลย์ลิสต์</string>
+    <string name="playlist_suggestions_info">ที่ท้ายเพลย์ลิสต์ที่คุณแก้ไขได้ จะมีเพลงที่เข้ากันสองสามเพลง แตะครั้งเดียวเพื่อเพิ่ม จะยังไม่ค้นหาจนกว่าคุณจะเลื่อนใกล้ถึงท้ายรายการ</string>
+    <string name="playlist_suggestions_keywords">เพลงแนะนำ คำแนะนำ เพลย์ลิสต์ เพิ่ม เพลงคล้ายกัน</string>
+    <string name="suggested_songs">เพลงแนะนำ</string>
+    <string name="suggested_songs_refresh">คำแนะนำชุดอื่น</string>
     <string name="feed_play_whole">เล่นทั้งเพลง</string>
     <string name="feed_empty">ตอนนี้ยังไม่มีอะไรใหม่ให้แสดง ลองกดถูกใจเพลงสักสองสามเพลง แล้วลองอีกครั้ง</string>
     <string name="feed_failed">เล่นเพลงนี้ไม่ได้ ปัดเพื่อไปเพลงถัดไป</string>

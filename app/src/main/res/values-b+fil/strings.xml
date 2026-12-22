@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">Feed na pang-swipe (silip)</string>
     <string name="feed_setting_info">Nagdaragdag ng card sa Mag-explore na nagbubukas ng feed ng mga kantang bago sa iyo. Pinapatugtog ng bawat isa ang pinakamagandang bahagi nito nang mga 25 segundo. Mag-swipe pataas para sa susunod na kanta at pababa para bumalik. Napo-pause ang musika mo habang tumatakbo ang feed. Kapag naka-on ang Data saver sa mobile data, ang kantang nasa screen lang ang naglo-load.</string>
     <string name="feed_keywords">swipe feed tumuklas bagong kanta pinakamagandang bahagi snippet preview</string>
+    <string name="playlist_suggestions_title">Mga mungkahing kanta sa ilalim ng playlist</string>
+    <string name="playlist_suggestions_info">Sa dulo ng playlist na puwede mong baguhin, may ilang kantang bagay dito, na maidaragdag sa isang tap. Walang hinahanap hangga\'t hindi ka nakakalapit sa dulo.</string>
+    <string name="playlist_suggestions_keywords">mungkahing kanta mungkahi playlist idagdag kahawig rekomendasyon suggested songs</string>
+    <string name="suggested_songs">Mga mungkahing kanta</string>
+    <string name="suggested_songs_refresh">Iba pang mungkahi</string>
     <string name="feed_play_whole">I-play ang buong kanta</string>
     <string name="feed_empty">Wala pang bagong maipapakita ngayon. Mag-like ng ilang kanta, tapos subukan ulit.</string>
     <string name="feed_failed">Hindi napatugtog ang kantang ito. Mag-swipe para sa susunod.</string>

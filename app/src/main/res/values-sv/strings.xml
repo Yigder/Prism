@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">Svepflöde (förhandsvisning)</string>
     <string name="feed_setting_info">Lägger till ett kort i Utforska som öppnar ett flöde med låtar som är nya för dig. Varje låt spelar sin bästa del i ungefär 25 sekunder. Svep uppåt för nästa låt och nedåt för att gå tillbaka. Din musik pausas medan flödet spelar. När Datasparläge är på för mobildata laddas bara låten på skärmen.</string>
     <string name="feed_keywords">svepflöde svep flöde upptäck nya låtar bästa delen utdrag förhandsvisning swipe feed</string>
+    <string name="playlist_suggestions_title">Föreslagna låtar under spellistor</string>
+    <string name="playlist_suggestions_info">I slutet av en spellista som du kan ändra visas några låtar som passar, var och en läggs till med ett tryck. Inget söks förrän du rullar nära slutet.</string>
+    <string name="playlist_suggestions_keywords">föreslagna låtar förslag spellista lägg till fler liknande rekommendationer</string>
+    <string name="suggested_songs">Föreslagna låtar</string>
+    <string name="suggested_songs_refresh">Andra förslag</string>
     <string name="feed_play_whole">Spela hela låten</string>
     <string name="feed_empty">Inget nytt att visa just nu. Gilla några låtar och försök igen.</string>
     <string name="feed_failed">Den här låten kunde inte spelas. Svep för nästa.</string>

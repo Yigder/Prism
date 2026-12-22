@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">स्वाइप फ़ीड (प्रीव्यू)</string>
     <string name="feed_setting_info">एक्सप्लोर करें में एक कार्ड जोड़ता है, जो आपके लिए नए गानों की फ़ीड खोलता है। हर गाना अपना सबसे अच्छा हिस्सा करीब 25 सेकंड तक चलाता है। अगले गाने के लिए ऊपर स्वाइप करें और पीछे जाने के लिए नीचे। फ़ीड चलने के दौरान आपका संगीत रुका रहता है। मोबाइल डेटा पर डेटा सेवर चालू होने पर सिर्फ़ स्क्रीन वाला गाना लोड होता है।</string>
     <string name="feed_keywords">स्वाइप फ़ीड नए गाने खोजें सबसे अच्छा हिस्सा झलक प्रीव्यू swipe feed</string>
+    <string name="playlist_suggestions_title">प्लेलिस्ट के नीचे सुझाए गए गाने</string>
+    <string name="playlist_suggestions_info">जिस प्लेलिस्ट को आप बदल सकते हैं, उसके अंत में उससे मेल खाते कुछ गाने, हर एक को एक टैप में जोड़ें। अंत के पास स्क्रोल करने तक कुछ नहीं खोजा जाता।</string>
+    <string name="playlist_suggestions_keywords">सुझाए गए गाने सुझाव प्लेलिस्ट जोड़ें और मिलते-जुलते</string>
+    <string name="suggested_songs">सुझाए गए गाने</string>
+    <string name="suggested_songs_refresh">दूसरे सुझाव</string>
     <string name="feed_play_whole">पूरा गाना चलाएँ</string>
     <string name="feed_empty">अभी दिखाने के लिए कुछ नया नहीं है। कुछ गाने लाइक करें, फिर दोबारा कोशिश करें।</string>
     <string name="feed_failed">यह गाना नहीं चल सका। अगले के लिए स्वाइप करें।</string>

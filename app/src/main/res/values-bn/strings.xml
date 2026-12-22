@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">সোয়াইপ ফিড (প্রিভিউ)</string>
     <string name="feed_setting_info">এক্সপ্লোরে একটি কার্ড যোগ করে, যা আপনার কাছে নতুন গানের একটি ফিড খোলে। প্রতিটি গান তার সেরা অংশ প্রায় ২৫ সেকেন্ড বাজায়। পরের গানের জন্য উপরে সোয়াইপ করুন, আর ফিরে যেতে নিচে সোয়াইপ করুন। ফিড চলার সময় আপনার গান থেমে থাকে। মোবাইল ডেটায় ডেটা সেভার চালু থাকলে শুধু পর্দার গানটি লোড হয়।</string>
     <string name="feed_keywords">সোয়াইপ ফিড নতুন গান আবিষ্কার সেরা অংশ ঝলক প্রিভিউ swipe feed</string>
+    <string name="playlist_suggestions_title">প্লেলিস্টের নিচে প্রস্তাবিত গান</string>
+    <string name="playlist_suggestions_info">যে প্লেলিস্ট আপনি বদলাতে পারেন তার শেষে মানানসই কয়েকটি গান থাকে, প্রতিটি এক ট্যাপে যোগ করা যায়। শেষের কাছে স্ক্রল না করা পর্যন্ত কিছু খোঁজা হয় না।</string>
+    <string name="playlist_suggestions_keywords">প্রস্তাবিত গান সাজেশন প্লেলিস্ট যোগ আরও একই রকম রেকমেন্ডেশন</string>
+    <string name="suggested_songs">প্রস্তাবিত গান</string>
+    <string name="suggested_songs_refresh">অন্য সাজেশন</string>
     <string name="feed_play_whole">পুরো গানটি চালান</string>
     <string name="feed_empty">এখন দেখানোর মতো নতুন কিছু নেই। কয়েকটি গান লাইক করে আবার চেষ্টা করুন।</string>
     <string name="feed_failed">এই গানটি চালানো যায়নি। পরেরটির জন্য সোয়াইপ করুন।</string>

@@ -6385,6 +6385,11 @@
     <string name="feed_setting_title">Fil à balayer (aperçu)</string>
     <string name="feed_setting_info">Ajoute à Explorer une carte qui ouvre un fil de morceaux nouveaux pour vous. Chacun joue son meilleur passage pendant environ 25 secondes. Balayez vers le haut pour le morceau suivant et vers le bas pour revenir. Votre musique se met en pause pendant le fil. Avec l\'Économiseur de données activé sur données mobiles, seul le morceau à l\'écran se charge.</string>
     <string name="feed_keywords">fil à balayer balayer découvrir nouveaux morceaux meilleur passage extraits aperçu swipe feed</string>
+    <string name="playlist_suggestions_title">Morceaux suggérés sous les playlists</string>
+    <string name="playlist_suggestions_info">À la fin d\'une playlist que vous pouvez modifier, quelques morceaux qui lui vont bien, chacun ajouté d\'un seul geste. Rien n\'est cherché tant que vous n\'approchez pas de la fin.</string>
+    <string name="playlist_suggestions_keywords">morceaux suggérés suggestions playlist ajouter plus similaires recommandations</string>
+    <string name="suggested_songs">Morceaux suggérés</string>
+    <string name="suggested_songs_refresh">Autres suggestions</string>
     <string name="feed_play_whole">Écouter le morceau en entier</string>
     <string name="feed_empty">Rien de nouveau à montrer pour le moment. Aimez quelques morceaux, puis réessayez.</string>
     <string name="feed_failed">Ce morceau n\'a pas pu être lu. Balayez pour passer au suivant.</string>

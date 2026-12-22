@@ -6385,6 +6385,11 @@
     <string name="feed_setting_title">Feed cu glisare (previzualizare)</string>
     <string name="feed_setting_info">Adaugă în Explorează un card care deschide un feed cu melodii noi pentru tine. Fiecare redă partea cea mai bună timp de aproximativ 25 de secunde. Glisează în sus pentru următoarea melodie și în jos pentru a reveni. Muzica ta se oprește cât timp rulează feedul. Cu Economizor de date activat pe date mobile, se încarcă doar melodia de pe ecran.</string>
     <string name="feed_keywords">feed cu glisare glisare descoperă melodii noi partea cea mai bună fragmente previzualizare swipe feed</string>
+    <string name="playlist_suggestions_title">Melodii sugerate sub playlisturi</string>
+    <string name="playlist_suggestions_info">La finalul unui playlist pe care îl poți modifica apar câteva melodii potrivite, fiecare adăugată cu o atingere. Nu se caută nimic până nu derulezi aproape de final.</string>
+    <string name="playlist_suggestions_keywords">melodii sugerate sugestii playlist adaugă mai multe similare recomandări</string>
+    <string name="suggested_songs">Melodii sugerate</string>
+    <string name="suggested_songs_refresh">Alte sugestii</string>
     <string name="feed_play_whole">Redă melodia întreagă</string>
     <string name="feed_empty">Momentan nu e nimic nou de arătat. Apreciază câteva melodii, apoi încearcă din nou.</string>
     <string name="feed_failed">Această melodie nu a putut fi redată. Glisează pentru următoarea.</string>

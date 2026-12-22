@@ -215,7 +215,11 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
         val editedAt = c.library.playlistEdits.collectAsState().value[id.removePrefix("VL")]
         var seenEdit by rememberSaveable(id) { mutableStateOf(editedAt) }
         LaunchedEffect(editedAt) {
-            if (editedAt != null && editedAt != seenEdit) { seenEdit = editedAt; remote?.reload(true) }
+            if (editedAt != null && editedAt != seenEdit) {
+                seenEdit = editedAt
+                val shown = (remote?.state as? Load.Ok)?.value
+                if (shown?.changedHere == true) shown.changedHere = false else remote?.reload(true)
+            }
         }
     }
     // Opened from YouTube Music: kept (with all its songs, once they're in) to open offline later (#55).
@@ -331,12 +335,19 @@ class LiveCollection(
     /** Each song's slot in an owned playlist, for taking it out again. */
     val setVideoIds = kotlinx.coroutines.flow.MutableStateFlow(page.setVideoIds)
     val loadingMore = kotlinx.coroutines.flow.MutableStateFlow(loadMore != null && page.continuation != null)
+    /** A page didn't come (or the list is past 5,000): [songs] isn't all of it. */
+    var cutShort = false
+        private set
+    /** #880: the page changed the playlist itself and shows it already, so the change doesn't load it again. */
+    var changedHere = false
+    var slotsJob: kotlinx.coroutines.Job? = null
 
     init {
         if (loadMore != null && page.continuation != null) scope.launch {
             var token = page.continuation
             val seenTokens = HashSet<String>()
             var emptyPages = 0
+            var ended = false
             while (token != null && seenTokens.add(token) && songs.value.size < 5_000) {
                 var chunk: YouTubeMusic.PlaylistChunk? = null
                 for (attempt in 0 until 2) {
@@ -351,7 +362,7 @@ class LiveCollection(
                 }
                 if (chunk == null) break
                 if (chunk.songs.isEmpty()) {
-                    if (chunk.next == null || ++emptyPages >= 3) break
+                    if (chunk.next == null || ++emptyPages >= 3) { ended = chunk.next == null; break }
                 } else {
                     emptyPages = 0
                     songs.value = (songs.value + chunk.songs).distinctBy { it.id }
@@ -359,6 +370,7 @@ class LiveCollection(
                 if (chunk.setVideoIds.isNotEmpty()) setVideoIds.value = setVideoIds.value + chunk.setVideoIds
                 token = chunk.next
             }
+            cutShort = token != null && !ended
             loadingMore.value = false
         }
     }
@@ -1029,6 +1041,14 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             var searchFocused by remember { mutableStateOf(false) }
             val topBarPx = with(density) { (statusTop + 60.dp).roundToPx() }
             com.prism.music.ui.components.SelectableSongs(visible, selectRemover) {
+            // #880: suggested songs, for a list the listener can add to (not Liked, not podcasts).
+            val suggested = rememberSuggestedSongs(
+                type, live, songs, listState,
+                editable = type == CollectionType.PLAYLIST && live.page.owned && !isEpisodesForLater && live.page.id.removePrefix("VL") != "LM" ||
+                    type == CollectionType.PRISM && smartRules == null,
+                selecting = selection?.selecting == true, rearranging = rearranging,
+                narrowed = query.isNotBlank() || genreFilter != null,
+            )
             LazyColumn(
                 state = listState,
                 modifier = (if (sideBySide) Modifier.padding(start = sideWidth) else Modifier)
@@ -1249,6 +1269,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
                     )
                 }
+                if (suggested.rows.isNotEmpty()) item(SUGGESTED_KEY) { SuggestedSongsPart(suggested) }
                 if (type == CollectionType.ALBUM) {
                     if (live.page.otherVersions.isNotEmpty()) item("versions") {
                         SectionHeader(tr(R.string.other_versions))

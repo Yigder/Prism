@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">Kaydırmalı akış (önizleme)</string>
     <string name="feed_setting_info">Keşfet\'e, sana yeni şarkılardan oluşan bir akış açan bir kart ekler. Her şarkı en iyi kısmını yaklaşık 25 saniye çalar. Sonraki şarkı için yukarı, geri dönmek için aşağı kaydır. Akış çalarken müziğin duraklatılır. Mobil veride Veri tasarrufu açıksa yalnızca ekrandaki şarkı yüklenir.</string>
     <string name="feed_keywords">kaydırmalı akış kaydır akış yeni şarkıları keşfet en iyi kısım kesitler önizleme swipe feed</string>
+    <string name="playlist_suggestions_title">Çalma listelerinin altında önerilen şarkılar</string>
+    <string name="playlist_suggestions_info">Değiştirebildiğin bir çalma listesinin sonunda ona uyan birkaç şarkı görünür; her biri tek dokunuşla eklenir. Sona yaklaşmadan hiçbir şey aranmaz.</string>
+    <string name="playlist_suggestions_keywords">önerilen şarkılar öneriler çalma listesi ekle daha fazla benzer</string>
+    <string name="suggested_songs">Önerilen şarkılar</string>
+    <string name="suggested_songs_refresh">Başka öneriler</string>
     <string name="feed_play_whole">Şarkının tamamını çal</string>
     <string name="feed_empty">Şu an gösterecek yeni bir şey yok. Birkaç şarkıyı beğen, sonra tekrar dene.</string>
     <string name="feed_failed">Bu şarkı çalınamadı. Sonrakine geçmek için kaydır.</string>

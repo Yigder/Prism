@@ -6385,6 +6385,11 @@
     <string name="feed_setting_title">Feed deslizable (vista previa)</string>
     <string name="feed_setting_info">Añade una tarjeta a Explorar que abre un feed de canciones nuevas para ti. Cada una reproduce su mejor parte durante unos 25 segundos. Desliza hacia arriba para la siguiente canción y hacia abajo para volver. Tu música se pausa mientras el feed está activo. Con Ahorro de datos activado en datos móviles, solo se carga la canción que ves en pantalla.</string>
     <string name="feed_keywords">feed deslizable deslizar descubrir canciones nuevas mejor parte fragmentos vista previa swipe feed</string>
+    <string name="playlist_suggestions_title">Canciones sugeridas bajo las playlists</string>
+    <string name="playlist_suggestions_info">Al final de una playlist que puedes cambiar, unas pocas canciones que le van bien, y cada una se agrega con un toque. No se busca nada hasta que te acercas al final.</string>
+    <string name="playlist_suggestions_keywords">canciones sugeridas sugerencias playlist agregar más parecidas recomendaciones</string>
+    <string name="suggested_songs">Canciones sugeridas</string>
+    <string name="suggested_songs_refresh">Otras sugerencias</string>
     <string name="feed_play_whole">Reproducir la canción completa</string>
     <string name="feed_empty">No hay nada nuevo que mostrar ahora. Dale me gusta a algunas canciones y vuelve a intentarlo.</string>
     <string name="feed_failed">No se pudo reproducir esta canción. Desliza para pasar a la siguiente.</string>

@@ -6203,6 +6203,11 @@
     <string name="feed_setting_title">Bảng tin vuốt (xem trước)</string>
     <string name="feed_setting_info">Thêm một thẻ vào Khám phá để mở bảng tin gồm các bài hát mới với bạn. Mỗi bài phát đoạn hay nhất của nó trong khoảng 25 giây. Vuốt lên để sang bài tiếp theo và vuốt xuống để quay lại. Nhạc của bạn tạm dừng khi bảng tin đang phát. Khi bật Tiết kiệm dữ liệu trên dữ liệu di động, chỉ bài hát đang hiện trên màn hình được tải.</string>
     <string name="feed_keywords">bảng tin vuốt vuốt khám phá bài hát mới đoạn hay nhất đoạn trích xem trước swipe feed</string>
+    <string name="playlist_suggestions_title">Bài hát gợi ý dưới danh sách phát</string>
+    <string name="playlist_suggestions_info">Ở cuối danh sách phát mà bạn có thể thay đổi, có vài bài hát hợp với danh sách, thêm mỗi bài bằng một lần chạm. Chỉ tìm khi bạn cuộn đến gần cuối.</string>
+    <string name="playlist_suggestions_keywords">bài hát gợi ý đề xuất danh sách phát thêm tương tự</string>
+    <string name="suggested_songs">Bài hát gợi ý</string>
+    <string name="suggested_songs_refresh">Gợi ý khác</string>
     <string name="feed_play_whole">Phát cả bài hát</string>
     <string name="feed_empty">Hiện chưa có gì mới để hiển thị. Hãy thích vài bài hát rồi thử lại.</string>
     <string name="feed_failed">Không phát được bài hát này. Vuốt để sang bài tiếp theo.</string>

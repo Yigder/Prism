@@ -6294,6 +6294,11 @@
     <string name="feed_setting_title">Swipe-Feed (Vorschau)</string>
     <string name="feed_setting_info">Fügt unter Entdecken eine Karte hinzu, die einen Feed mit Songs öffnet, die neu für dich sind. Jeder Song spielt etwa 25 Sekunden lang seine beste Stelle. Wische nach oben für den nächsten Song und nach unten, um zurückzugehen. Deine Musik pausiert, solange der Feed läuft. Ist der Datensparmodus bei mobilen Daten aktiv, wird nur der Song auf dem Bildschirm geladen.</string>
     <string name="feed_keywords">swipe feed wischen neue songs entdecken beste stelle ausschnitte vorschau</string>
+    <string name="playlist_suggestions_title">Songvorschläge unter Playlists</string>
+    <string name="playlist_suggestions_info">Am Ende einer Playlist, die du ändern kannst, stehen ein paar passende Songs, die du jeweils mit einem Tippen hinzufügst. Gesucht wird erst, wenn du fast am Ende bist.</string>
+    <string name="playlist_suggestions_keywords">songvorschläge vorgeschlagene songs playlist hinzufügen mehr ähnliche empfehlungen</string>
+    <string name="suggested_songs">Vorgeschlagene Songs</string>
+    <string name="suggested_songs_refresh">Andere Vorschläge</string>
     <string name="feed_play_whole">Ganzen Song abspielen</string>
     <string name="feed_empty">Gerade gibt es nichts Neues zu zeigen. Markiere ein paar Songs mit „Gefällt mir“ und versuche es dann erneut.</string>
     <string name="feed_failed">Dieser Song konnte nicht abgespielt werden. Wische zum nächsten.</string>

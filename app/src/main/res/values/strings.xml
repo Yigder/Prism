@@ -6372,6 +6372,11 @@
     <string name="feed_setting_title">Swipe feed (preview)</string>
     <string name="feed_setting_info">Adds a card to Explore that opens a feed of songs new to you. Each one plays its best part for about 25 seconds. Swipe up for the next song and down to go back. Your music pauses while the feed plays. With Data saver on mobile data, only the song on screen loads.</string>
     <string name="feed_keywords">swipe feed discover new songs best part snippets preview</string>
+    <string name="playlist_suggestions_title">Suggested songs under playlists</string>
+    <string name="playlist_suggestions_info">At the end of a playlist you can change, a few songs that fit it, each added with one tap. Nothing is looked up until you scroll near the end.</string>
+    <string name="playlist_suggestions_keywords">suggested songs suggestions playlist add more similar recommendations</string>
+    <string name="suggested_songs">Suggested songs</string>
+    <string name="suggested_songs_refresh">Other suggestions</string>
     <string name="feed_play_whole">Play the whole song</string>
     <string name="feed_empty">Nothing new to show right now. Like a few songs, then try again.</string>
     <string name="feed_failed">This song couldn\'t play. Swipe for the next one.</string>

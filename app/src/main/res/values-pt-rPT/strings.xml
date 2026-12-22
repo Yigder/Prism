@@ -6385,6 +6385,11 @@
     <string name="feed_setting_title">Feed de deslizar (pré-visualização)</string>
     <string name="feed_setting_info">Adiciona um cartão a Explorar que abre um feed de músicas novas para si. Cada uma reproduz a melhor parte durante cerca de 25 segundos. Deslize para cima para a música seguinte e para baixo para voltar. A sua música fica em pausa enquanto o feed toca. Com a Poupança de dados ativada nos dados móveis, só é carregada a música que está no ecrã.</string>
     <string name="feed_keywords">feed de deslizar deslizar descobrir músicas novas melhor parte excertos pré-visualização swipe feed</string>
+    <string name="playlist_suggestions_title">Músicas sugeridas abaixo das playlists</string>
+    <string name="playlist_suggestions_info">No fim de uma playlist que pode alterar, algumas músicas que combinam com ela, cada uma adicionada com um toque. Nada é procurado até se aproximar do fim.</string>
+    <string name="playlist_suggestions_keywords">músicas sugeridas sugestões playlist adicionar mais parecidas recomendações</string>
+    <string name="suggested_songs">Músicas sugeridas</string>
+    <string name="suggested_songs_refresh">Outras sugestões</string>
     <string name="feed_play_whole">Reproduzir a música inteira</string>
     <string name="feed_empty">Não há nada de novo para mostrar agora. Goste de algumas músicas e tente novamente.</string>
     <string name="feed_failed">Não foi possível reproduzir esta música. Deslize para a seguinte.</string>
