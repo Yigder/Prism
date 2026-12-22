@@ -108,7 +108,7 @@ class QueueModel(private val random: Random = Random.Default) {
         if (auto && repeat == RepeatMode.ONE) return index
         val p = pos(index)
         if (p + 1 < order.size) return order[p + 1]
-        return if (repeat == RepeatMode.ALL || (auto && repeat == RepeatMode.ONE)) order.firstOrNull() else null
+        return if (repeat == RepeatMode.ALL) order.firstOrNull() else null
     }
 
     fun previousIndex(): Int? {

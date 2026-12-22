@@ -45,7 +45,6 @@ class SpeedPitch(val rate: Int, speed: Double, val semitones: Int) {
     /** Where each run of input came from (absolute input frames since the start). */
     private val marks = ArrayDeque<Mark>()
     private var inputFrames = 0L
-    private var outputFrames = 0L
     /** The input frame the next output frame comes from (moved on at the speed playing as frames go out). */
     private var inAt = 0.0
     /** Input frames per output frame: the stretch times the resampler's own ratio, i.e. the speed playing. */
@@ -97,7 +96,7 @@ class SpeedPitch(val rate: Int, speed: Double, val semitones: Int) {
 
     fun reset() {
         stretch?.reset()
-        marks.clear(); inputFrames = 0; outputFrames = 0; inAt = 0.0
+        marks.clear(); inputFrames = 0; inAt = 0.0
         // What a glide was going to: from here at once.
         if (glideLeft > 0) { glideLeft = 0; speedNow = speed; stretch?.tempo = speed / pitch }
     }
@@ -126,7 +125,6 @@ class SpeedPitch(val rate: Int, speed: Double, val semitones: Int) {
             out(TimedPiece(pcm.copyOfRange(done * 2, (done + n) * 2), n, m.key, us, usPerFrame))
             done += n
         }
-        outputFrames += total
         inAt += total * per
     }
 

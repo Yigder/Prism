@@ -296,9 +296,10 @@ class AudioEngine(
     fun play() = lock.withLock {
         if (!output.isOpen) {
             val reopen = output.framesPlayed() > 0 || reopens > 0 || timeline.isNotEmpty() || hasLast
-            if (reopen) reopenOutput("the sound output was closed while paused") else openOutput()
+            // No device to open: playing all the same, so the render thread keeps trying, says so, and plays once there is one.
+            runCatching { if (reopen) reopenOutput("the sound output was closed while paused") else openOutput() }
         }
-        output.resume()
+        runCatching { output.resume() }
         if (!playing) resetGain = true
         playing = true
         changed.signalAll()

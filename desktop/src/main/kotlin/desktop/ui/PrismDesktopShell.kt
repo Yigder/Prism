@@ -41,6 +41,7 @@ import desktop.data.LibraryActions
 import desktop.data.MusicSource
 import desktop.player.PlayerController
 import desktop.player.RepeatMode
+import desktop.player.problems
 import desktop.signin.SignInController
 import desktop.signin.SignInStrings
 import desktop.ui.about.AboutScreen
@@ -261,6 +262,8 @@ fun PrismDesktopShell(
     // desktop/offline: its notices (a lyrics save, files that won't open) show in the status line.
     val offlineNotices = desktop.offline.LocalOffline.current
     LaunchedEffect(offlineNotices) { offlineNotices?.notices?.collect { statusMessage = it } }
+    // What the player has to say (a song that won't play, explicit songs left out), as the phone's messages.
+    LaunchedEffect(player) { player.state.problems().collect { statusMessage = it } }
 
     LaunchedEffect(statusMessage) {
         if (statusMessage != null) {
