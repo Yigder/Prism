@@ -3809,7 +3809,7 @@
     <string name="your_phone_s_language">Język twojego telefonu</string>
     <string name="forget_skipped_suggestions">Zapomnij pominięte propozycje</string>
     <string name="let_every_song_be_suggested_again">Pozwól znów proponować każdy utwór</string>
-    <string name="forget_skipped_suggestions_info">Utwór z miksu, radia lub autoodtwarzania, który pominiesz w pierwszych chwilach, nie jest proponowany ponownie przez dwa miesiące (znany ci utwór – po dwóch pominięciach). Prism odkłada też na bok to, co proponował w ostatnich dniach, więc jutrzejsze miksy nie są dzisiejszymi. To zapomina jedno i drugie.</string>
+    <string name="forget_skipped_suggestions_info">Utwór z miksu, radia lub autoodtwarzania, który pominiesz w pierwszych chwilach, nie jest proponowany ponownie przez dwa miesiące (znany ci utwór – po dwóch pominięciach). Prism odkłada też na bok to, co proponował w ostatnich dniach, więc jutrzejsze miksy nie są dzisiejszymi, a feed przesuwany przez 30 dni nie pokazuje ponownie tego, co już pokazał. To zapomina jedno i drugie.</string>
     <string name="suggestions_start_fresh">Propozycje zaczynają od nowa</string>
     <string name="skipped_suggestions_keywords">rekomendacje propozycje powtarzają się te same utwory resetuj pominięcia różnorodność radio daily mix</string>
     <string name="genre_reggae">Reggae i muzyka karaibska</string>
@@ -6521,4 +6521,17 @@
     <string name="tour_191_also_quality">%1$s: pobrane utwory mogą mieć własną jakość</string>
     <string name="tour_191_also_dial">%1$s: umieść utwory, albumy, wykonawców i playlisty na ekranie głównym</string>
     <string name="tour_191_also_data">Niska jakość przy wyłączonym ekranie zużywa mniej niż połowę danych niż dawniej</string>
+    <string name="tour_192_radios_title">Radia, które cię słuchają</string>
+    <string name="tour_192_radios_about">Radia i autoodtwarzanie podczas słuchania idą za tym, co pomijasz i lubisz, a potem o tym zapominają.</string>
+    <string name="tour_192_radios_point_1">Pomiń od razu dwa utwory jednego wykonawcy, a ten wykonawca trafi dalej</string>
+    <string name="tour_192_radios_point_2">Wysłuchaj jednego do końca, a wróci; polub utwór, a część następnych będzie mu bliska</string>
+    <string name="tour_192_radios_point_3">Gdy większość ostatnich utworów jest w jednym języku, te wyraźnie w innym też trafiają dalej</string>
+    <string name="tour_192_radios_point_4">%1$s w Ustawieniach wyłącza to wszystko</string>
+    <string name="tour_192_radios_coach">%1$s włącza i wyłącza tę funkcję.</string>
+    <string name="tour_192_lyrics_title">Karty z tekstem po twojemu</string>
+    <string name="tour_192_lyrics_point_1">Przytrzymaj wers tekstu, wybierz do pięciu i stuknij %1$s, aby zobaczyć kartę</string>
+    <string name="tour_192_lyrics_point_2">Przesuwaj między pięcioma stylami i wybierz %1$s lub %2$s</string>
+    <string name="tour_192_lyrics_point_3">Przy tekście słowo po słowie %1$s tworzy film bez dźwięku o długości do 15 sekund</string>
+    <string name="tour_192_lyrics_point_4">Prism pamięta wybrany styl i kształt</string>
+    <string name="tour_192_lyrics_coach">Otwórz tekst, przytrzymaj wers i stuknij %1$s.</string>
 </resources>

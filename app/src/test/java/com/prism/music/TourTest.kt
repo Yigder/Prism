@@ -492,6 +492,24 @@ class TourTest {
         assertEquals(listOf(false, true), cards.map { it.support })
     }
 
+    /** 1.9.2 (build 75): radios that listen back (the coach on "Adapt as I listen"), then Also new: lyric cards. */
+    @Test
+    fun the192Cards() {
+        val cards = Tour.allSteps.filter { it.since == Tour.V1_9_2 }
+        assertEquals(listOf(tr(R.string.tour_192_radios_title), tr(R.string.also_new)), cards.map { it.title })
+        assertTrue(cards.all { it.points.size == 4 && it.points.all { p -> p.isNotBlank() } && "%" !in (it.points + it.body + it.coach?.caption.orEmpty()).joinToString() })
+        val (head, lyrics) = cards
+        assertEquals(com.prism.music.ui.tour.TourAnchor.ADAPT_RADIO, head.coach!!.anchor)
+        val (key, find) = parse(head.showMe!!)
+        val page = com.prism.music.ui.screens.settings.SettingsPageId.PLAYBACK
+        assertEquals(com.prism.music.ui.screens.settings.SettingsTarget(page, tr(R.string.what_plays_next)), com.prism.music.ui.screens.settings.SettingsMap.resolve(key, find))
+        assertTrue(page.index.any { it.group == tr(R.string.what_plays_next) && it.title == tr(R.string.adapt_radio_title) })
+        assertEquals(com.prism.music.ui.Routes.HOME, lyrics.showMe)
+        assertEquals(com.prism.music.ui.tour.TourAnchor.PLAYER_LYRICS, lyrics.coach!!.anchor)
+        assertTrue(lyrics.coach!!.openPlayer)
+        assertEquals(listOf(false, true), cards.map { it.support })
+    }
+
     /** 1.9.1 (build 74): Together (Show me opens Listen together, the coach on Party by link), then Also new carrying support. */
     @Test
     fun the191Cards() {

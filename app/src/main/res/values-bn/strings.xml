@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">আপনার ফোনের ভাষা</string>
     <string name="forget_skipped_suggestions">স্কিপ করা সাজেশন ভুলে যান</string>
     <string name="let_every_song_be_suggested_again">প্রতিটি গান আবার সাজেশনে আসুক</string>
-    <string name="forget_skipped_suggestions_info">মিক্স, রেডিও বা অটোপ্লের যে গান প্রথম কয়েক মুহূর্তেই স্কিপ করেন তা দুই মাস আর সাজেশনে আসে না (চেনা গান হলে, দুবার স্কিপের পর)। Prism শেষ কয়েক দিনে যা সাজেশন দিয়েছে তাও বিশ্রামে রাখে, যাতে আগামীকালের মিক্স আজকেরটার মতো না হয়। এটি দুটোই ভুলে যায়।</string>
+    <string name="forget_skipped_suggestions_info">মিক্স, রেডিও বা অটোপ্লের যে গান প্রথম কয়েক মুহূর্তেই স্কিপ করেন তা দুই মাস আর সাজেশনে আসে না (চেনা গান হলে, দুবার স্কিপের পর)। Prism শেষ কয়েক দিনে যা সাজেশন দিয়েছে তাও বিশ্রামে রাখে, যাতে আগামীকালের মিক্স আজকেরটার মতো না হয়, আর সোয়াইপ ফিড যা দেখিয়েছে তা ৩০ দিন আর দেখায় না। এটি দুটোই ভুলে যায়।</string>
     <string name="suggestions_start_fresh">সাজেশন নতুন করে শুরু</string>
     <string name="skipped_suggestions_keywords">সাজেশন একই গান বারবার রিসেট স্কিপ বৈচিত্র্য রেডিও ডেইলি মিক্স recommendations daily mix</string>
     <string name="genre_reggae">রেগে ও ক্যারিবিয়ান</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: ডাউনলোডের নিজস্ব মান থাকতে পারে</string>
     <string name="tour_191_also_dial">%1$s: গান, অ্যালবাম, শিল্পী ও প্লেলিস্ট হোমে রাখুন</string>
     <string name="tour_191_also_data">স্ক্রিন বন্ধ থাকলে কম মান আগের অর্ধেকেরও কম ডেটা খরচ করে</string>
+    <string name="tour_192_radios_title">যে রেডিও আপনার কথা শোনে</string>
+    <string name="tour_192_radios_about">শোনার সময় আপনার স্কিপ আর লাইক মেনে চলে রেডিও ও অটোপ্লে, পরে সেগুলো ভুলে যায়।</string>
+    <string name="tour_192_radios_point_1">একই শিল্পীর দুটি গান শুরুতেই স্কিপ করলে সেই শিল্পী পেছনে চলে যান</string>
+    <string name="tour_192_radios_point_2">একটি পুরো শুনলে তিনি ফিরে আসেন; কোনো গান লাইক করলে পরের কিছু গান তার কাছাকাছি হয়</string>
+    <string name="tour_192_radios_point_3">শেষ কয়েকটি গানের বেশিরভাগ এক ভাষার হলে, স্পষ্টতই অন্য ভাষার গানও পেছনে যায়</string>
+    <string name="tour_192_radios_point_4">সেটিংসের %1$s দিয়ে এই সব বন্ধ করা যায়</string>
+    <string name="tour_192_radios_coach">%1$s দিয়ে এটি চালু ও বন্ধ করা যায়।</string>
+    <string name="tour_192_lyrics_title">লিরিক কার্ড, আপনার মতো করে</string>
+    <string name="tour_192_lyrics_point_1">সর্বোচ্চ পাঁচটি লাইন বাছতে লিরিক্সের একটি লাইন চেপে ধরুন, তারপর কার্ডটি দেখতে %1$s ট্যাপ করুন</string>
+    <string name="tour_192_lyrics_point_2">সোয়াইপ করে পাঁচটি স্টাইল দেখুন, আর %1$s বা %2$s বেছে নিন</string>
+    <string name="tour_192_lyrics_point_3">শব্দে শব্দে মেলানো লিরিক্স থাকলে, %1$s সর্বোচ্চ ১৫ সেকেন্ডের শব্দহীন ভিডিও বানায়</string>
+    <string name="tour_192_lyrics_point_4">আপনার বাছা স্টাইল ও আকার Prism মনে রাখে</string>
+    <string name="tour_192_lyrics_coach">লিরিক্স খুলুন, একটি লাইন চেপে ধরুন, তারপর %1$s ট্যাপ করুন।</string>
 </resources>

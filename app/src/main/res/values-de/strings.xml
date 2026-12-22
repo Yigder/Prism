@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">Sprache deines Handys</string>
     <string name="forget_skipped_suggestions">Übersprungene Vorschläge vergessen</string>
     <string name="let_every_song_be_suggested_again">Jeden Song wieder vorschlagen lassen</string>
-    <string name="forget_skipped_suggestions_info">Ein Song aus einem Mix, Radio oder Autoplay, den du in den ersten Momenten überspringst, wird zwei Monate lang nicht mehr vorgeschlagen (einer, den du kennst, nach zweimal Überspringen). Prism lässt außerdem ruhen, was es in den letzten Tagen vorgeschlagen hat, damit die Mixe von morgen nicht die von heute sind. Das hier vergisst beides.</string>
+    <string name="forget_skipped_suggestions_info">Ein Song aus einem Mix, Radio oder Autoplay, den du in den ersten Momenten überspringst, wird zwei Monate lang nicht mehr vorgeschlagen (einer, den du kennst, nach zweimal Überspringen). Prism lässt außerdem ruhen, was es in den letzten Tagen vorgeschlagen hat, damit die Mixe von morgen nicht die von heute sind, und der Swipe-Feed hält 30 Tage lang zurück, was er dir gezeigt hat. Das hier vergisst beides.</string>
     <string name="suggestions_start_fresh">Vorschläge beginnen von vorn</string>
     <string name="skipped_suggestions_keywords">empfehlungen wiederholen gleiche songs zurücksetzen übersprungen vielfalt abwechslung radio daily mix vorschläge</string>
     <string name="genre_reggae">Reggae &amp; Karibik</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: Downloads können eine eigene Qualität haben</string>
     <string name="tour_191_also_dial">%1$s: Leg Songs, Alben, Künstler und Playlists auf die Startseite</string>
     <string name="tour_191_also_data">Niedrige Qualität bei ausgeschaltetem Display braucht weniger als die Hälfte der Daten von früher</string>
+    <string name="tour_192_radios_title">Radios, die auf dich hören</string>
+    <string name="tour_192_radios_about">Radios und Autoplay richten sich beim Hören nach dem, was du überspringst und magst, und vergessen es danach.</string>
+    <string name="tour_192_radios_point_1">Überspringst du zwei Songs eines Künstlers gleich am Anfang, rückt dieser Künstler nach hinten</string>
+    <string name="tour_192_radios_point_2">Hörst du einen ganz, ist er wieder da; gefällt dir ein Song, sind einige der nächsten ihm ähnlich</string>
+    <string name="tour_192_radios_point_3">Haben die meisten deiner letzten Songs dieselbe Sprache, rücken auch klar anderssprachige nach hinten</string>
+    <string name="tour_192_radios_point_4">%1$s in den Einstellungen schaltet alles davon ab</string>
+    <string name="tour_192_radios_coach">%1$s schaltet das ein und aus.</string>
+    <string name="tour_192_lyrics_title">Songtext-Karten, wie du sie willst</string>
+    <string name="tour_192_lyrics_point_1">Halte eine Zeile im Songtext gedrückt, wähle bis zu fünf und tippe auf %1$s, um die Karte zu sehen</string>
+    <string name="tour_192_lyrics_point_2">Wische durch fünf Stile und wähle %1$s oder %2$s</string>
+    <string name="tour_192_lyrics_point_3">Bei Wort-für-Wort-Songtexten macht %1$s ein stummes Video von höchstens 15 Sekunden</string>
+    <string name="tour_192_lyrics_point_4">Prism merkt sich den gewählten Stil und die Form</string>
+    <string name="tour_192_lyrics_coach">Öffne den Songtext, halte eine Zeile gedrückt und tippe auf %1$s.</string>
 </resources>

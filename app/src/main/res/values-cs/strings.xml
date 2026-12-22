@@ -3809,7 +3809,7 @@
     <string name="your_phone_s_language">Jazyk tvého telefonu</string>
     <string name="forget_skipped_suggestions">Zapomenout přeskočené návrhy</string>
     <string name="let_every_song_be_suggested_again">Nech všechny skladby znovu navrhovat</string>
-    <string name="forget_skipped_suggestions_info">Skladba z mixu, rádia nebo automatického přehrávání, kterou přeskočíš hned na začátku, se dva měsíce znovu nenavrhne (známá skladba až po dvou přeskočeních). Prism také nechává odpočinout to, co navrhl v posledních pár dnech, aby zítřejší mixy nebyly stejné jako dnešní. Tímto se zapomene obojí.</string>
+    <string name="forget_skipped_suggestions_info">Skladba z mixu, rádia nebo automatického přehrávání, kterou přeskočíš hned na začátku, se dva měsíce znovu nenavrhne (známá skladba až po dvou přeskočeních). Prism také nechává odpočinout to, co navrhl v posledních pár dnech, aby zítřejší mixy nebyly stejné jako dnešní a kanál ke swipování 30 dní znovu neukazuje, co už ukázal. Tímto se zapomene obojí.</string>
     <string name="suggestions_start_fresh">Návrhy začínají znovu</string>
     <string name="skipped_suggestions_keywords">doporučení opakují stejné skladby obnovit přeskočení rozmanitost rádio daily mix</string>
     <string name="genre_reggae">Reggae a karibská hudba</string>
@@ -6521,4 +6521,17 @@
     <string name="tour_191_also_quality">%1$s: stahování může mít vlastní kvalitu</string>
     <string name="tour_191_also_dial">%1$s: dej písně, alba, interprety a playlisty na Domů</string>
     <string name="tour_191_also_data">Nízká kvalita při vypnuté obrazovce spotřebuje méně než polovinu dat než dřív</string>
+    <string name="tour_192_radios_title">Rádia, která poslouchají tebe</string>
+    <string name="tour_192_radios_about">Rádia a automatické přehrávání se řídí tím, co přeskakuješ a co se ti líbí, a pak to zapomenou.</string>
+    <string name="tour_192_radios_point_1">Přeskoč hned na začátku dvě skladby jednoho interpreta a ten se posune dozadu</string>
+    <string name="tour_192_radios_point_2">Poslechni si jednu celou a vrátí se; dej skladbě To se mi líbí a některé z dalších jí budou blízké</string>
+    <string name="tour_192_radios_point_3">Když má většina posledních skladeb stejný jazyk, posunou se dozadu i ty zjevně v jiném</string>
+    <string name="tour_192_radios_point_4">Všechno vypneš volbou %1$s v Nastavení</string>
+    <string name="tour_192_radios_coach">Volbou %1$s to zapneš a vypneš.</string>
+    <string name="tour_192_lyrics_title">Karty s textem po tvém</string>
+    <string name="tour_192_lyrics_point_1">Podrž řádek textu a vyber až pět řádků, pak klepni na %1$s a uvidíš kartu</string>
+    <string name="tour_192_lyrics_point_2">Přejížděj mezi pěti styly a vyber %1$s nebo %2$s</string>
+    <string name="tour_192_lyrics_point_3">U textu po jednotlivých slovech vytvoří %1$s video bez zvuku o délce až 15 sekund</string>
+    <string name="tour_192_lyrics_point_4">Prism si pamatuje styl a tvar, který sis vybral</string>
+    <string name="tour_192_lyrics_coach">Otevři text, podrž řádek a pak klepni na %1$s.</string>
 </resources>

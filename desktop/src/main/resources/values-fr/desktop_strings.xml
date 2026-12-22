@@ -477,4 +477,5 @@
     <string name="d_party_paste">Coller un lien de soirée</string>
     <string name="d_party_copied">Lien copié. Collez-le dans un message à vos amis.</string>
     <string name="d_party_waits">Elle commence toute seule si Prism est lancé à ce moment-là.</string>
+    <string name="d_whats_new_cards">Maintenez une ligne des paroles pour en choisir jusqu’à cinq, puis cliquez sur %1$s. Choisissez l’un des cinq styles, %2$s ou %3$s, puis enregistrez ou copiez la carte.</string>
 </resources>

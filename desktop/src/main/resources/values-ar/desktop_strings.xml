@@ -480,4 +480,5 @@
     <string name="d_party_paste">لصق رابط حفلة</string>
     <string name="d_party_copied">تم نسخ الرابط. الصقه في رسالة إلى أصدقائك.</string>
     <string name="d_party_waits">تبدأ تلقائيًا إذا كان Prism قيد التشغيل حينها.</string>
+    <string name="d_whats_new_cards">اضغط مطولًا على سطر من الكلمات لاختيار خمسة أسطر كحد أقصى، ثم انقر %1$s. اختر أحد خمسة أنماط، و%2$s أو %3$s، ثم احفظ البطاقة أو انسخها.</string>
 </resources>

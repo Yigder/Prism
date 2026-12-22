@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">휴대전화 언어</string>
     <string name="forget_skipped_suggestions">건너뛴 추천 기록 지우기</string>
     <string name="let_every_song_be_suggested_again">모든 곡이 다시 추천될 수 있게 해요</string>
-    <string name="forget_skipped_suggestions_info">믹스, 라디오, 자동재생에서 나온 곡을 시작하자마자 건너뛰면 두 달 동안 다시 추천하지 않아요(이미 아는 곡은 두 번 건너뛰면). Prism은 최근 며칠 동안 추천한 곡도 잠시 쉬게 해서, 내일의 믹스가 오늘과 같지 않게 해요. 이 버튼은 두 기록을 모두 지워요.</string>
+    <string name="forget_skipped_suggestions_info">믹스, 라디오, 자동재생에서 나온 곡을 시작하자마자 건너뛰면 두 달 동안 다시 추천하지 않아요(이미 아는 곡은 두 번 건너뛰면). Prism은 최근 며칠 동안 추천한 곡도 잠시 쉬게 해서, 내일의 믹스가 오늘과 같지 않게 해요. 스와이프 피드도 이미 보여 준 곡은 30일 동안 다시 보여 주지 않아요. 이 버튼은 두 기록을 모두 지워요.</string>
     <string name="suggestions_start_fresh">추천이 새로 시작돼요</string>
     <string name="skipped_suggestions_keywords">추천 반복 같은 곡 초기화 건너뛰기 다양성 라디오 데일리 믹스 recommendations</string>
     <string name="genre_reggae">레게/카리브</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: 다운로드에 별도의 음질을 정할 수 있어요</string>
     <string name="tour_191_also_dial">%1$s: 노래, 앨범, 아티스트, 재생목록을 홈에 둘 수 있어요</string>
     <string name="tour_191_also_data">화면이 꺼진 상태의 낮은 음질은 예전보다 데이터를 절반 이하로 써요</string>
+    <string name="tour_192_radios_title">내 취향을 듣는 라디오</string>
+    <string name="tour_192_radios_about">라디오와 자동재생이 듣는 동안의 건너뛰기와 좋아요를 따라가고, 끝나면 잊어요.</string>
+    <string name="tour_192_radios_point_1">한 아티스트의 곡 두 개를 시작하자마자 건너뛰면 그 아티스트가 뒤로 가요</string>
+    <string name="tour_192_radios_point_2">한 곡을 끝까지 들으면 다시 돌아와요. 곡에 좋아요를 누르면 다음 곡 중 일부가 비슷해져요</string>
+    <string name="tour_192_radios_point_3">최근 곡 대부분이 같은 언어면, 확실히 다른 언어인 곡도 뒤로 가요</string>
+    <string name="tour_192_radios_point_4">설정의 %1$s에서 모두 끌 수 있어요</string>
+    <string name="tour_192_radios_coach">%1$s 스위치로 켜고 꺼요.</string>
+    <string name="tour_192_lyrics_title">내 마음대로 만드는 가사 카드</string>
+    <string name="tour_192_lyrics_point_1">가사 한 줄을 길게 눌러 최대 다섯 줄을 고른 다음 %1$s 버튼을 누르면 카드가 보여요</string>
+    <string name="tour_192_lyrics_point_2">다섯 가지 스타일을 넘겨 보고 %1$s 또는 %2$s 형태를 골라요</string>
+    <string name="tour_192_lyrics_point_3">단어별 가사가 있으면 %1$s 버튼으로 소리 없는 15초 이내 동영상을 만들어요</string>
+    <string name="tour_192_lyrics_point_4">Prism이 고른 스타일과 모양을 기억해요</string>
+    <string name="tour_192_lyrics_coach">가사를 열고 한 줄을 길게 누른 다음 %1$s 버튼을 누르세요.</string>
 </resources>

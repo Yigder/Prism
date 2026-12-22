@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">スマホの言語</string>
     <string name="forget_skipped_suggestions">スキップしたおすすめをリセット</string>
     <string name="let_every_song_be_suggested_again">すべての曲を再びおすすめに含めます</string>
-    <string name="forget_skipped_suggestions_info">ミックス、ラジオ、自動再生で、始まってすぐにスキップした曲は 2 か月間おすすめされません（知っている曲は 2 回スキップした場合）。また、明日のミックスが今日と同じにならないよう、ここ数日でおすすめした曲はしばらく休ませます。この操作で両方がリセットされます。</string>
+    <string name="forget_skipped_suggestions_info">ミックス、ラジオ、自動再生で、始まってすぐにスキップした曲は 2 か月間おすすめされません（知っている曲は 2 回スキップした場合）。また、明日のミックスが今日と同じにならないよう、ここ数日でおすすめした曲はしばらく休ませます（スワイプフィードで表示した曲も 30 日間は出しません）。この操作で両方がリセットされます。</string>
     <string name="suggestions_start_fresh">おすすめを最初からやり直します</string>
     <string name="skipped_suggestions_keywords">おすすめ 繰り返し 同じ曲 リセット スキップ バリエーション ラジオ デイリーミックス recommendations</string>
     <string name="genre_reggae">レゲエ／カリビアン</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: ダウンロードに専用の音質を設定できます</string>
     <string name="tour_191_also_dial">%1$s: 曲、アルバム、アーティスト、プレイリストをホームに置けます</string>
     <string name="tour_191_also_data">画面オフ時の低音質は、以前の半分以下のデータ量で済みます</string>
+    <string name="tour_192_radios_title">聴き方に応えるラジオ</string>
+    <string name="tour_192_radios_about">ラジオと自動再生は、聴いている間のスキップや高評価に合わせます。終わるとすべて忘れます。</string>
+    <string name="tour_192_radios_point_1">同じアーティストの曲を始まってすぐに 2 曲スキップすると、そのアーティストは後ろに回ります</string>
+    <string name="tour_192_radios_point_2">1 曲を最後まで聴くと元に戻ります。曲を高評価すると、次の曲のいくつかがそれに近くなります</string>
+    <string name="tour_192_radios_point_3">最近の曲のほとんどが同じ言語のときは、明らかに別の言語の曲も後ろに回ります</string>
+    <string name="tour_192_radios_point_4">設定の「%1$s」で、これらをすべてオフにできます</string>
+    <string name="tour_192_radios_coach">「%1$s」でオンとオフを切り替えます。</string>
+    <string name="tour_192_lyrics_title">歌詞カードを自分らしく</string>
+    <string name="tour_192_lyrics_point_1">歌詞の行を長押しして最大 5 行を選び、「%1$s」をタップするとカードを確認できます</string>
+    <string name="tour_192_lyrics_point_2">スワイプして 5 つのスタイルから選び、「%1$s」か「%2$s」を指定します</string>
+    <string name="tour_192_lyrics_point_3">単語ごとの歌詞がある曲は、「%1$s」で最長 15 秒の音なし動画を作れます</string>
+    <string name="tour_192_lyrics_point_4">選んだスタイルと形は Prism が覚えています</string>
+    <string name="tour_192_lyrics_coach">歌詞を開いて行を長押しし、「%1$s」をタップします。</string>
 </resources>

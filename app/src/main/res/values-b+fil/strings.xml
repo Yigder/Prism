@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">Ang wika ng phone mo</string>
     <string name="forget_skipped_suggestions">Kalimutan ang mga nilaktawang mungkahi</string>
     <string name="let_every_song_be_suggested_again">Hayaang imungkahi ulit ang bawat kanta</string>
-    <string name="forget_skipped_suggestions_info">Ang kanta mula sa mix, radio o autoplay na nilaktawan mo sa unang mga sandali nito ay hindi na imumungkahi ulit sa loob ng dalawang buwan (ang kilala mo, pagkatapos ng dalawang laktaw). Pinapahinga rin ng Prism ang mga iminungkahi nito sa nakaraang ilang araw, para hindi pareho ang mga mix bukas at ngayon. Kinakalimutan nito pareho.</string>
+    <string name="forget_skipped_suggestions_info">Ang kanta mula sa mix, radio o autoplay na nilaktawan mo sa unang mga sandali nito ay hindi na imumungkahi ulit sa loob ng dalawang buwan (ang kilala mo, pagkatapos ng dalawang laktaw). Pinapahinga rin ng Prism ang mga iminungkahi nito sa nakaraang ilang araw, para hindi pareho ang mga mix bukas at ngayon, at 30 araw na hindi inuulit ng feed na pang-swipe ang naipakita na nito sa iyo. Kinakalimutan nito pareho.</string>
     <string name="suggestions_start_fresh">Bagong simula ang mga mungkahi</string>
     <string name="skipped_suggestions_keywords">rekomendasyon mungkahi ulit parehong kanta i-reset laktaw iba-iba variety radio daily mix recommendations repeat skips</string>
     <string name="genre_reggae">Reggae at Caribbean</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: puwedeng magkaroon ng sariling kalidad ang mga download</string>
     <string name="tour_191_also_dial">%1$s: ilagay ang mga kanta, album, artist, at playlist sa Home</string>
     <string name="tour_191_also_data">Ang mababang kalidad kapag patay ang screen ay gumagamit ng wala pang kalahati ng data na dati</string>
+    <string name="tour_192_radios_title">Mga radyong nakikinig din</string>
+    <string name="tour_192_radios_about">Sumusunod ang mga radyo at Autoplay sa mga laktaw at like mo habang nakikinig ka, tapos kinakalimutan ang mga ito.</string>
+    <string name="tour_192_radios_point_1">Laktawan agad ang dalawang kanta ng isang artist at mapupunta sa hulihan ang artist na iyon</string>
+    <string name="tour_192_radios_point_2">Pakinggan ang isa hanggang dulo at babalik sila; mag-like ng kanta at magiging malapit dito ang ilan sa mga susunod</string>
+    <string name="tour_192_radios_point_3">Kapag iisa ang wika ng karamihan sa huli mong mga kanta, mapupunta rin sa hulihan ang malinaw na nasa ibang wika</string>
+    <string name="tour_192_radios_point_4">Pinapatay ng %1$s sa Mga Setting ang lahat ng ito</string>
+    <string name="tour_192_radios_coach">Ino-on at ino-off ito ng %1$s.</string>
+    <string name="tour_192_lyrics_title">Mga lyric card, ayon sa gusto mo</string>
+    <string name="tour_192_lyrics_point_1">Pindutin nang matagal ang isang linya ng lyrics para pumili ng hanggang lima, saka i-tap ang %1$s para makita ang card</string>
+    <string name="tour_192_lyrics_point_2">Mag-swipe sa limang estilo at piliin ang %1$s o %2$s</string>
+    <string name="tour_192_lyrics_point_3">Sa lyrics na salita-por-salita, gumagawa ang %1$s ng video na walang tunog at hanggang 15 segundo</string>
+    <string name="tour_192_lyrics_point_4">Natatandaan ng Prism ang estilo at hugis na pinili mo</string>
+    <string name="tour_192_lyrics_coach">Buksan ang lyrics, pindutin nang matagal ang isang linya, saka i-tap ang %1$s.</string>
 </resources>

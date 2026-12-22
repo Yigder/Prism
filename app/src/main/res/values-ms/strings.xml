@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">Bahasa telefon anda</string>
     <string name="forget_skipped_suggestions">Lupakan cadangan yang dilangkau</string>
     <string name="let_every_song_be_suggested_again">Benarkan setiap lagu dicadangkan semula</string>
-    <string name="forget_skipped_suggestions_info">Lagu daripada campuran, radio atau automain yang anda langkau dalam detik-detik pertamanya tidak dicadangkan semula selama dua bulan (lagu yang anda kenali, selepas dua kali dilangkau). Prism juga merehatkan apa yang dicadangkannya dalam beberapa hari lalu, supaya campuran esok tidak sama dengan hari ini. Ini melupakan kedua-duanya.</string>
+    <string name="forget_skipped_suggestions_info">Lagu daripada campuran, radio atau automain yang anda langkau dalam detik-detik pertamanya tidak dicadangkan semula selama dua bulan (lagu yang anda kenali, selepas dua kali dilangkau). Prism juga merehatkan apa yang dicadangkannya dalam beberapa hari lalu, supaya campuran esok tidak sama dengan hari ini, dan suapan feed tidak mengulang apa yang sudah ditunjukkan selama 30 hari. Ini melupakan kedua-duanya.</string>
     <string name="suggestions_start_fresh">Cadangan bermula semula</string>
     <string name="skipped_suggestions_keywords">cadangan ulang lagu sama tetap semula langkau kepelbagaian radio daily mix recommendations</string>
     <string name="genre_reggae">Reggae &amp; Caribbean</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: muat turun boleh mempunyai kualiti tersendiri</string>
     <string name="tour_191_also_dial">%1$s: letakkan lagu, album, artis dan senarai main di Laman Utama</string>
     <string name="tour_191_also_data">Kualiti rendah semasa skrin mati menggunakan kurang separuh data berbanding dahulu</string>
+    <string name="tour_192_radios_title">Radio yang turut mendengar</string>
+    <string name="tour_192_radios_about">Radio dan Automain mengikut apa yang anda langkau dan sukai semasa mendengar, kemudian melupakannya.</string>
+    <string name="tour_192_radios_point_1">Langkau dua lagu seorang artis sebaik ia bermula dan artis itu beralih ke belakang</string>
+    <string name="tour_192_radios_point_2">Dengar satu hingga habis dan artis itu kembali; sukai sebuah lagu dan beberapa lagu seterusnya akan hampir dengannya</string>
+    <string name="tour_192_radios_point_3">Apabila kebanyakan lagu terakhir anda sama bahasa, lagu yang jelas dalam bahasa lain turut beralih ke belakang</string>
+    <string name="tour_192_radios_point_4">%1$s dalam Tetapan mematikan semuanya</string>
+    <string name="tour_192_radios_coach">%1$s menghidupkan dan mematikannya.</string>
+    <string name="tour_192_lyrics_title">Kad lirik, ikut cara anda</string>
+    <string name="tour_192_lyrics_point_1">Tekan lama satu baris lirik untuk memilih sehingga lima, kemudian ketik %1$s untuk melihat kad</string>
+    <string name="tour_192_lyrics_point_2">Leret lima gaya dan pilih %1$s atau %2$s</string>
+    <string name="tour_192_lyrics_point_3">Dengan lirik perkataan demi perkataan, %1$s membuat video tanpa bunyi sehingga 15 saat</string>
+    <string name="tour_192_lyrics_point_4">Prism mengingati gaya dan bentuk pilihan anda</string>
+    <string name="tour_192_lyrics_coach">Buka lirik, tekan lama satu baris, kemudian ketik %1$s.</string>
 </resources>

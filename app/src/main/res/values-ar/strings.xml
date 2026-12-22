@@ -3915,7 +3915,7 @@
     <string name="your_phone_s_language">لغة هاتفك</string>
     <string name="forget_skipped_suggestions">نسيان الاقتراحات المتخطاة</string>
     <string name="let_every_song_be_suggested_again">السماح باقتراح كل أغنية مجددًا</string>
-    <string name="forget_skipped_suggestions_info">الأغنية من ميكس أو راديو أو تشغيل تلقائي التي تتخطاها في لحظاتها الأولى لا تُقترح مجددًا لمدة شهرين (والأغنية التي تعرفها، بعد تخطيها مرتين). ويُريح Prism أيضًا ما اقترحه في الأيام القليلة الماضية، فلا تكون ميكسات الغد مثل ميكسات اليوم. هذا ينسى الاثنين.</string>
+    <string name="forget_skipped_suggestions_info">الأغنية من ميكس أو راديو أو تشغيل تلقائي التي تتخطاها في لحظاتها الأولى لا تُقترح مجددًا لمدة شهرين (والأغنية التي تعرفها، بعد تخطيها مرتين). ويُريح Prism أيضًا ما اقترحه في الأيام القليلة الماضية، فلا تكون ميكسات الغد مثل ميكسات اليوم، ولا تعرض خلاصة التمرير ما عرضته عليك مجددًا لمدة 30 يومًا. هذا ينسى الاثنين.</string>
     <string name="suggestions_start_fresh">تبدأ الاقتراحات من جديد</string>
     <string name="skipped_suggestions_keywords">توصيات تكرار نفس الأغاني إعادة ضبط تخطٍّ تنوع راديو ميكس يومي recommendations</string>
     <string name="genre_reggae">ريغي وموسيقى كاريبية</string>
@@ -6707,4 +6707,17 @@
     <string name="tour_191_also_quality">%1$s: يمكن أن يكون للتنزيلات جودة خاصة بها</string>
     <string name="tour_191_also_dial">%1$s: ضع الأغاني والألبومات والفنانين وقوائم التشغيل في الرئيسية</string>
     <string name="tour_191_also_data">الجودة المنخفضة مع إطفاء الشاشة تستهلك أقل من نصف البيانات التي كانت تستهلكها</string>
+    <string name="tour_192_radios_title">راديوهات تستمع إليك</string>
+    <string name="tour_192_radios_about">تساير الراديوهات والتشغيل التلقائي ما تتخطاه وما يعجبك أثناء استماعك، ثم تنساه.</string>
+    <string name="tour_192_radios_point_1">تخطَّ أغنيتين لفنان واحد فور بدئهما فيتأخر ترتيب هذا الفنان</string>
+    <string name="tour_192_radios_point_2">استمع إلى إحداها حتى النهاية فيعود؛ وأعجب بأغنية فيكون بعض ما يليها قريبًا منها</string>
+    <string name="tour_192_radios_point_3">عندما تكون أغلب أغانيك الأخيرة بلغة واحدة، تتأخر أيضًا الأغاني الواضح أنها بلغة أخرى</string>
+    <string name="tour_192_radios_point_4">يمكن إيقاف كل ذلك من %1$s في الإعدادات</string>
+    <string name="tour_192_radios_coach">من %1$s يمكنك تشغيل هذا وإيقافه.</string>
+    <string name="tour_192_lyrics_title">بطاقات الكلمات على طريقتك</string>
+    <string name="tour_192_lyrics_point_1">اضغط مطولًا على سطر من الكلمات لاختيار خمسة أسطر كحد أقصى، ثم المس %1$s لرؤية البطاقة</string>
+    <string name="tour_192_lyrics_point_2">مرّر بين خمسة أنماط واختر %1$s أو %2$s</string>
+    <string name="tour_192_lyrics_point_3">مع الكلمات المتزامنة كلمةً بكلمة، ينشئ %1$s فيديو صامتًا لا يتجاوز 15 ثانية</string>
+    <string name="tour_192_lyrics_point_4">يتذكر Prism النمط والشكل اللذين اخترتهما</string>
+    <string name="tour_192_lyrics_coach">افتح الكلمات واضغط مطولًا على سطر، ثم المس %1$s.</string>
 </resources>

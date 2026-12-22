@@ -144,7 +144,7 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
             // #159: off, what's left out is what's in the queue and what was heard in the last hours.
             SwitchRow(tr(R.string.no_repeats_title), s.behavior.autoplayNoRepeats, info = tr(R.string.no_repeats_info), changed = noRepeatsChanged) { prefs.setAutoplayNoRepeats(it) }
             // 1.9.2: with Autoplay off too, since a song's radio goes on by itself.
-            SwitchRow(tr(R.string.adapt_radio_title), s.behavior.adaptRadio, info = tr(R.string.adapt_radio_info) + "\n\n" + tr(R.string.adapt_radio_language_info), changed = adaptChanged) { prefs.setAdaptRadio(it) }
+            SwitchRow(tr(R.string.adapt_radio_title), s.behavior.adaptRadio, info = tr(R.string.adapt_radio_info) + "\n\n" + tr(R.string.adapt_radio_language_info), changed = adaptChanged, modifier = com.prism.music.ui.tour.TourAnchor.ADAPT_RADIO.mark) { prefs.setAdaptRadio(it) }
             // #299: long mixes and compilations stay out of Autoplay.
             if (s.autoplay) SliderRow(
                 tr(R.string.longest_song_for_autoplay), s.behavior.autoplayMaxMinutes.toFloat(), 0f..AutoplayLength.MAX_MINUTES.toFloat(),

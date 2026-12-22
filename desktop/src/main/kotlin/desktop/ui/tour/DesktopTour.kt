@@ -339,11 +339,11 @@ fun DesktopWhatsNewDialog(
     val pages = remember(version) {
         listOf(
             tr(R.string.whats_new) to tr(R.string.d_whats_new_intro, version),
-            // 1.9.1, in the words of the phone's own cards.
-            tr(R.string.tour_191_together_title) to tr(R.string.tour_191_together_point_1, tr(R.string.listen_together)),
-            tr(R.string.party_link_title) to tr(R.string.tour_191_together_point_3, tr(R.string.party_link_title)),
-            tr(R.string.device_sync) to tr(R.string.tour_191_together_point_4, tr(R.string.device_sync)),
-            tr(R.string.offline_mode) to tr(R.string.tour_191_also_offline, tr(R.string.offline_mode)),
+            // 1.9.2: what Windows has of it. The radios don't learn from skips here and a card has no video.
+            tr(R.string.tour_192_lyrics_title) to tr(
+                R.string.d_whats_new_cards,
+                tr(R.string.lyric_share_button), tr(R.string.lyric_share_story), tr(R.string.lyric_share_square),
+            ),
         )
     }
     var page by remember { mutableIntStateOf(0) }

@@ -4203,7 +4203,7 @@
     <string name="language_keywords" translatable="false">language translation translated English idioma idiomas langue Sprache lingua język язык dil bahasa भाषा 言語 언어 语言 لغة</string>
     <string name="forget_skipped_suggestions">Forget skipped suggestions</string>
     <string name="let_every_song_be_suggested_again">Let every song be suggested again</string>
-    <string name="forget_skipped_suggestions_info">A song from a mix, radio or autoplay that you skip within its first moments isn\'t suggested again for two months (one you know, after two skips). Prism also rests what it suggested in the last few days, so tomorrow\'s mixes aren\'t today\'s. This forgets both.</string>
+    <string name="forget_skipped_suggestions_info">A song from a mix, radio or autoplay that you skip within its first moments isn\'t suggested again for two months (one you know, after two skips). Prism also rests what it suggested in the last few days, so tomorrow\'s mixes aren\'t today\'s, and the swipe feed holds back what it showed you for 30 days. This forgets both.</string>
     <string name="suggestions_start_fresh">Suggestions start fresh</string>
     <string name="skipped_suggestions_keywords">recommendations repeat same songs reset skips variety radio daily mix</string>
     <!-- Prism's genres, shown (genre_*) and as one word in a mix's name (genre_word_*). -->
@@ -6417,4 +6417,18 @@
     <string name="tour_191_also_quality">%1$s: downloads can have a quality of their own</string>
     <string name="tour_191_also_dial">%1$s: put songs, albums, artists and playlists on Home</string>
     <string name="tour_191_also_data">Low quality with the screen off uses less than half the data it did</string>
+    <!-- 1.9.2's What's new (TourSteps.V1_9_2): "Radios that listen back", then "Also new" (lyric cards) -->
+    <string name="tour_192_radios_title">Radios that listen back</string>
+    <string name="tour_192_radios_about">Radios and Autoplay go along with your skips and likes while you listen, then forget them.</string>
+    <string name="tour_192_radios_point_1">Skip two songs by one artist right away and that artist moves back</string>
+    <string name="tour_192_radios_point_2">Hear one through and they\'re back; like a song and some of the next ones are close to it</string>
+    <string name="tour_192_radios_point_3">When most of your last few songs share a language, songs clearly in another one move back too</string>
+    <string name="tour_192_radios_point_4">%1$s in Settings turns all of it off</string>
+    <string name="tour_192_radios_coach">%1$s turns this on and off.</string>
+    <string name="tour_192_lyrics_title">Lyric cards, your way</string>
+    <string name="tour_192_lyrics_point_1">Hold a line in the lyrics to pick up to five, then tap %1$s to see the card</string>
+    <string name="tour_192_lyrics_point_2">Swipe through five styles and pick %1$s or %2$s</string>
+    <string name="tour_192_lyrics_point_3">With word-by-word lyrics, %1$s makes a silent video of up to 15 seconds</string>
+    <string name="tour_192_lyrics_point_4">Prism remembers the style and shape you picked</string>
+    <string name="tour_192_lyrics_coach">Open the lyrics, hold a line, then tap %1$s.</string>
 </resources>

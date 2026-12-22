@@ -148,13 +148,16 @@ const val V1_9_0 = 73
 /** Prism 1.9.1 (build 74): together (in step on one Wi-Fi, a party by link, guests in a browser), and Offline mode. */
 const val V1_9_1 = 74
 
+/** Prism 1.9.2 (build 75): radios that go along with skips, likes and the language heard, and the new lyric cards. */
+const val V1_9_2 = 75
+
     /** The release each versionCode with cards is called by (the Guide's "Since 1.8.3"). */
     val versionNames: Map<Int, String> = mapOf(
         V1_7 to "1.7", V1_7_2 to "1.7.2", V1_7_3 to "1.7.3", V1_7_4 to "1.7.4", V1_7_5 to "1.7.5", V1_7_6 to "1.7.6",
         V1_7_7 to "1.7.7", V1_7_8 to "1.7.8", V1_7_9 to "1.7.9", V1_7_9_2 to "1.7.9.2", V1_8_0 to "1.8.0", V1_8_1 to "1.8.1",
         V1_8_2 to "1.8.2", V1_8_3 to "1.8.3", V1_8_4 to "1.8.4", V1_8_5 to "1.8.5", V1_8_6 to "1.8.6", V1_8_7 to "1.8.7",
         V1_8_7_5 to "1.8.7.5", V1_8_7_6 to "1.8.7.6", V1_8_8 to "1.8.8", V1_8_8_5 to "1.8.8.5", V1_8_9 to "1.8.9", V1_8_9_5 to "1.8.9.5",
-        V1_9_0 to "1.9.0", V1_9_1 to "1.9.1",
+        V1_9_0 to "1.9.0", V1_9_1 to "1.9.1", V1_9_2 to "1.9.2",
     )
 
     /**
@@ -944,6 +947,37 @@ const val V1_9_1 = 74
             // The release's last card carries the one line about supporting Prism (plan-1.8.7.6 §4.1 S6).
             support = true,
             topic = TourTopic.PLAYING,
+        ),
+        // 1.9.2: radios that listen back (headline, Show me on the "Adapt as I listen" switch), then "Also new": lyric
+        // cards with five styles and a video (Show me on the player's Lyrics).
+        TourStep(
+            V1_9_2, PrismIcons.Radio, tr(R.string.tour_192_radios_title),
+            tr(R.string.tour_192_radios_about),
+            listOf(
+                tr(R.string.tour_192_radios_point_1),
+                tr(R.string.tour_192_radios_point_2),
+                tr(R.string.tour_192_radios_point_3),
+                tr(R.string.tour_192_radios_point_4, tr(R.string.adapt_radio_title)),
+            ),
+            listOf(PrismIcons.Heart, PrismIcons.Translate),
+            showMe = Routes.settings(SettingsPageId.PLAYBACK.key, find = tr(R.string.what_plays_next)),
+            topic = TourTopic.PLAYING,
+            coach = ShowMeCoach(TourAnchor.ADAPT_RADIO, tr(R.string.tour_192_radios_coach, tr(R.string.adapt_radio_title))),
+        ),
+        TourStep(
+            V1_9_2, PrismIcons.Check, tr(R.string.also_new),
+            tr(R.string.tour_192_lyrics_title),
+            listOf(
+                tr(R.string.tour_192_lyrics_point_1, tr(R.string.lyric_share_button)),
+                tr(R.string.tour_192_lyrics_point_2, tr(R.string.lyric_share_story), tr(R.string.lyric_share_square)),
+                tr(R.string.tour_192_lyrics_point_3, tr(R.string.lyric_share_video)),
+                tr(R.string.tour_192_lyrics_point_4),
+            ),
+            listOf(PrismIcons.Lyrics, PrismIcons.Share),
+            showMe = Routes.HOME,
+            support = true,
+            topic = TourTopic.LYRICS,
+            coach = ShowMeCoach(TourAnchor.PLAYER_LYRICS, tr(R.string.tour_192_lyrics_coach, tr(R.string.lyric_share_button)), openPlayer = true),
         ),
         // Phone/desktop sync's own card (plan-sync.md section Q: tour_sync_*, its coach on TourAnchor.SYNC) isn't shown: 1.9.0
         // has its two cards (two-card rule). Sync's point is point 3 of the card below (tour_190_everywhere_point_3).

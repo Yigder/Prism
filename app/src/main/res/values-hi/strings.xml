@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">आपके फ़ोन की भाषा</string>
     <string name="forget_skipped_suggestions">स्किप किए सुझाव भूलें</string>
     <string name="let_every_song_be_suggested_again">हर गाने को फिर से सुझाए जाने दें</string>
-    <string name="forget_skipped_suggestions_info">किसी मिक्स, रेडियो या ऑटोप्ले का जो गाना आप शुरुआत में ही स्किप कर देते हैं, वह दो महीने तक फिर से नहीं सुझाया जाता (जाना-पहचाना गाना, दो बार स्किप करने के बाद)। Prism पिछले कुछ दिनों में सुझाए गानों को भी आराम देता है, ताकि कल के मिक्स आज जैसे न हों। यह दोनों को भूल जाता है।</string>
+    <string name="forget_skipped_suggestions_info">किसी मिक्स, रेडियो या ऑटोप्ले का जो गाना आप शुरुआत में ही स्किप कर देते हैं, वह दो महीने तक फिर से नहीं सुझाया जाता (जाना-पहचाना गाना, दो बार स्किप करने के बाद)। Prism पिछले कुछ दिनों में सुझाए गानों को भी आराम देता है, ताकि कल के मिक्स आज जैसे न हों, और स्वाइप फ़ीड दिखाए जा चुके गानों को 30 दिन तक दोबारा नहीं लाता। यह दोनों को भूल जाता है।</string>
     <string name="suggestions_start_fresh">सुझाव नए सिरे से शुरू होंगे</string>
     <string name="skipped_suggestions_keywords">सुझाव दोहराव वही गाने रीसेट स्किप विविधता रेडियो डेली मिक्स recommendations repeat skips</string>
     <string name="genre_reggae">रेगे और कैरिबियन</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: डाउनलोड की अपनी अलग गुणवत्ता हो सकती है</string>
     <string name="tour_191_also_dial">%1$s: गाने, एल्बम, कलाकार और प्लेलिस्ट होम पर रखें</string>
     <string name="tour_191_also_data">स्क्रीन बंद होने पर कम गुणवत्ता पहले से आधे से भी कम डेटा लेती है</string>
+    <string name="tour_192_radios_title">आपकी सुनने वाले रेडियो</string>
+    <string name="tour_192_radios_about">सुनते समय रेडियो और ऑटोप्ले आपके स्किप और पसंद के हिसाब से चलते हैं, फिर उन्हें भूल जाते हैं।</string>
+    <string name="tour_192_radios_point_1">एक ही कलाकार के दो गाने शुरू होते ही छोड़ दें, तो वह कलाकार पीछे चला जाता है</string>
+    <string name="tour_192_radios_point_2">एक गाना पूरा सुनें और वे लौट आते हैं; कोई गाना पसंद करें, तो अगले कुछ गाने उसके करीब होंगे</string>
+    <string name="tour_192_radios_point_3">जब पिछले ज़्यादातर गाने एक ही भाषा के हों, तो साफ़ तौर पर दूसरी भाषा के गाने भी पीछे चले जाते हैं</string>
+    <string name="tour_192_radios_point_4">सेटिंग्स में %1$s से यह सब बंद हो जाता है</string>
+    <string name="tour_192_radios_coach">%1$s से इसे चालू और बंद करें।</string>
+    <string name="tour_192_lyrics_title">लिरिक कार्ड, आपके अंदाज़ में</string>
+    <string name="tour_192_lyrics_point_1">पाँच तक लाइनें चुनने के लिए बोल की किसी लाइन को दबाकर रखें, फिर कार्ड देखने के लिए %1$s टैप करें</string>
+    <string name="tour_192_lyrics_point_2">पाँच स्टाइल के बीच स्वाइप करें और %1$s या %2$s चुनें</string>
+    <string name="tour_192_lyrics_point_3">शब्द-दर-शब्द बोल हों, तो %1$s ज़्यादा से ज़्यादा 15 सेकंड का बिना आवाज़ वाला वीडियो बनाता है</string>
+    <string name="tour_192_lyrics_point_4">Prism आपका चुना हुआ स्टाइल और आकार याद रखता है</string>
+    <string name="tour_192_lyrics_coach">बोल खोलें, किसी लाइन को दबाकर रखें, फिर %1$s टैप करें।</string>
 </resources>

@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">Ngôn ngữ của điện thoại</string>
     <string name="forget_skipped_suggestions">Quên các gợi ý đã bỏ qua</string>
     <string name="let_every_song_be_suggested_again">Cho phép gợi ý lại mọi bài hát</string>
-    <string name="forget_skipped_suggestions_info">Bài hát từ mix, đài phát hoặc tự động phát mà bạn bỏ qua ngay lúc đầu sẽ không được gợi ý lại trong hai tháng (bài bạn đã biết thì sau hai lần bỏ qua). Prism cũng tạm nghỉ những gì nó đã gợi ý trong vài ngày gần đây, để mix ngày mai không giống hôm nay. Tùy chọn này quên cả hai.</string>
+    <string name="forget_skipped_suggestions_info">Bài hát từ mix, đài phát hoặc tự động phát mà bạn bỏ qua ngay lúc đầu sẽ không được gợi ý lại trong hai tháng (bài bạn đã biết thì sau hai lần bỏ qua). Prism cũng tạm nghỉ những gì nó đã gợi ý trong vài ngày gần đây, để mix ngày mai không giống hôm nay, và bảng tin vuốt không hiện lại những gì đã cho bạn xem trong 30 ngày. Tùy chọn này quên cả hai.</string>
     <string name="suggestions_start_fresh">Gợi ý bắt đầu lại từ đầu</string>
     <string name="skipped_suggestions_keywords">đề xuất gợi ý lặp lại cùng bài hát đặt lại bỏ qua đa dạng đài phát daily mix recommendations</string>
     <string name="genre_reggae">Reggae &amp; Caribe</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: các bài tải xuống có thể có chất lượng riêng</string>
     <string name="tour_191_also_dial">%1$s: đặt bài hát, album, nghệ sĩ và danh sách phát lên Trang chủ</string>
     <string name="tour_191_also_data">Chất lượng thấp khi tắt màn hình dùng ít hơn một nửa dữ liệu so với trước</string>
+    <string name="tour_192_radios_title">Đài phát biết lắng nghe bạn</string>
+    <string name="tour_192_radios_about">Các đài và Tự động phát làm theo những lần bỏ qua và lượt thích trong lúc bạn nghe, rồi quên đi.</string>
+    <string name="tour_192_radios_point_1">Bỏ qua ngay từ đầu hai bài của một nghệ sĩ và nghệ sĩ đó sẽ lùi về sau</string>
+    <string name="tour_192_radios_point_2">Nghe hết một bài và nghệ sĩ trở lại; thích một bài và vài bài tiếp theo sẽ gần với bài đó</string>
+    <string name="tour_192_radios_point_3">Khi phần lớn các bài gần đây cùng một ngôn ngữ, bài rõ ràng bằng ngôn ngữ khác cũng lùi về sau</string>
+    <string name="tour_192_radios_point_4">%1$s trong Cài đặt sẽ tắt toàn bộ</string>
+    <string name="tour_192_radios_coach">%1$s dùng để bật và tắt tính năng này.</string>
+    <string name="tour_192_lyrics_title">Thẻ lời bài hát theo ý bạn</string>
+    <string name="tour_192_lyrics_point_1">Nhấn giữ một dòng lời để chọn tối đa năm dòng, rồi nhấn %1$s để xem thẻ</string>
+    <string name="tour_192_lyrics_point_2">Vuốt qua năm kiểu và chọn %1$s hoặc %2$s</string>
+    <string name="tour_192_lyrics_point_3">Với lời theo từng từ, %1$s tạo video không tiếng dài tối đa 15 giây</string>
+    <string name="tour_192_lyrics_point_4">Prism ghi nhớ kiểu và hình dạng bạn đã chọn</string>
+    <string name="tour_192_lyrics_coach">Mở lời bài hát, nhấn giữ một dòng, rồi nhấn %1$s.</string>
 </resources>

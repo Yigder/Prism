@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">Telefonens språk</string>
     <string name="forget_skipped_suggestions">Glöm överhoppade förslag</string>
     <string name="let_every_song_be_suggested_again">Låt alla låtar föreslås igen</string>
-    <string name="forget_skipped_suggestions_info">En låt från en mix, radio eller autouppspelning som du hoppar över under de första ögonblicken föreslås inte igen på två månader (en du känner till, efter två överhoppningar). Prism vilar också det som föreslagits de senaste dagarna, så att morgondagens mixar inte är dagens. Det här glömmer båda.</string>
+    <string name="forget_skipped_suggestions_info">En låt från en mix, radio eller autouppspelning som du hoppar över under de första ögonblicken föreslås inte igen på två månader (en du känner till, efter två överhoppningar). Prism vilar också det som föreslagits de senaste dagarna, så att morgondagens mixar inte är dagens, och svepflödet visar inte det du redan sett på 30 dagar. Det här glömmer båda.</string>
     <string name="suggestions_start_fresh">Förslagen börjar om från början</string>
     <string name="skipped_suggestions_keywords">rekommendationer upprepning samma låtar återställ överhoppningar variation radio daily mix</string>
     <string name="genre_reggae">Reggae &amp; karibiskt</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: nedladdningar kan ha en egen kvalitet</string>
     <string name="tour_191_also_dial">%1$s: lägg låtar, album, artister och spellistor på Hem</string>
     <string name="tour_191_also_data">Låg kvalitet med skärmen av använder mindre än hälften så mycket data som förut</string>
+    <string name="tour_192_radios_title">Radio som lyssnar på dig</string>
+    <string name="tour_192_radios_about">Radio och autouppspelning följer vad du hoppar över och gillar medan du lyssnar, och glömmer det sedan.</string>
+    <string name="tour_192_radios_point_1">Hoppa över två låtar av samma artist direkt så hamnar artisten längre bak</string>
+    <string name="tour_192_radios_point_2">Lyssna klart på en så är artisten tillbaka; gilla en låt så ligger några av de nästa nära den</string>
+    <string name="tour_192_radios_point_3">När de flesta av dina senaste låtar är på samma språk hamnar tydligt annorspråkiga också längre bak</string>
+    <string name="tour_192_radios_point_4">%1$s i Inställningar stänger av allt detta</string>
+    <string name="tour_192_radios_coach">%1$s slår på och av det här.</string>
+    <string name="tour_192_lyrics_title">Textkort på ditt sätt</string>
+    <string name="tour_192_lyrics_point_1">Håll på en rad i låttexten för att välja upp till fem och tryck på %1$s för att se kortet</string>
+    <string name="tour_192_lyrics_point_2">Svep mellan fem stilar och välj %1$s eller %2$s</string>
+    <string name="tour_192_lyrics_point_3">Med låttext ord för ord gör %1$s en video utan ljud på högst 15 sekunder</string>
+    <string name="tour_192_lyrics_point_4">Prism kommer ihåg stilen och formen du valde</string>
+    <string name="tour_192_lyrics_coach">Öppna låttexten, håll på en rad och tryck på %1$s.</string>
 </resources>

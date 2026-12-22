@@ -476,4 +476,5 @@
     <string name="d_party_paste">পার্টির লিঙ্ক পেস্ট করুন</string>
     <string name="d_party_copied">লিঙ্ক কপি হয়েছে। বন্ধুদের বার্তায় পেস্ট করুন।</string>
     <string name="d_party_waits">তখন Prism চালু থাকলে এটি নিজে থেকেই শুরু হয়।</string>
+    <string name="d_whats_new_cards">সর্বোচ্চ পাঁচটি লাইন বাছতে লিরিক্সের একটি লাইন চেপে ধরুন, তারপর %1$s ক্লিক করুন। পাঁচটি স্টাইলের একটি এবং %2$s বা %3$s বেছে নিয়ে কার্ডটি সেভ বা কপি করুন।</string>
 </resources>
