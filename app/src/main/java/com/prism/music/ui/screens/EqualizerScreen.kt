@@ -77,7 +77,7 @@ fun EqualizerScreen(bottomPadding: Dp) {
                 Group(tr(R.string.t_10_band_equalizer, EqPresets.label(eq.preset))) {
                     EqRefusedLine(eq.enabled)
                     EqGraph(eq, Modifier.fillMaxWidth().height(240.dp).padding(horizontal = 8.dp)) { band, db ->
-                        update(eq.copy(enabled = true, preset = "Custom", bands = eq.bands.toMutableList().also { it[band] = db }))
+                        update(eq.copy(enabled = true, preset = EqPresets.CUSTOM, bands = eq.bands.toMutableList().also { it[band] = db }))
                     }
                     // Low to high is left to right in every language, as the curve above is drawn.
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {

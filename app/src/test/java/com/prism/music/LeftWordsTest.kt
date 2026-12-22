@@ -14,6 +14,10 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class LeftWordsTest {
+    // Another test in the same process may have left the English resources behind.
+    @org.junit.Before fun freshLanguage() { Strings.resources = null }
+    @org.junit.After fun forgetLanguage() { Strings.resources = null }
+
     /** [text] written in the code of [file] (under the app's main package). */
     private fun written(file: String, text: String) = File("src/main/java/com/prism/music/$file").readText().contains(text)
 

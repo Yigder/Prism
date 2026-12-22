@@ -28,6 +28,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 
 object EqPresets {
+    /** A hand-set curve, as stored: [label] says it in the listener's language. */
+    const val CUSTOM = "Custom"
+
     val frequencies = floatArrayOf(31f, 62f, 125f, 250f, 500f, 1000f, 2000f, 4000f, 8000f, 16000f)
     val labels = listOf("31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k")
     val presets: Map<String, List<Float>> = linkedMapOf(
