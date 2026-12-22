@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">اشتراک‌گذاری خط‌های متن آهنگ</string>
     <string name="lyric_share_pick">انتخاب برای اشتراک‌گذاری</string>
     <string name="lyric_share_failed">ساخت تصویر ممکن نشد</string>
-    <string name="spot_session_followed_artists_sub">با برنامهٔ توسعه‌دهندهٔ خودتان یا دادهٔ دانلودی</string>
-    <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید، یا با برنامهٔ توسعه‌دهندهٔ خودتان وصل شوید.</string>
+    <string name="spot_session_followed_artists_sub">با دادهٔ دانلودی</string>
+    <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید.</string>
     <string name="spot_session_followed_artists_data">دادهٔ دانلودی Spotify</string>
     <string name="spot_session_followed_artists_data_sub">«سابقهٔ خود را بیاورید» را باز کنید تا از خروجی Spotify وارد کنید</string>
-    <string name="spot_session_followed_artists_own_app_sub">اتصال با API رسمی Spotify (به Spotify Premium نیاز دارد)</string>
     <string name="dd_saved_while_playing_keywords">آهنگ‌های ذخیره در حافظهٔ پنهان کش آفلاین ذخیره‌شده هنگام پخش cache offline</string>
     <string name="hl_library_tabs">زبانه‌های کتابخانه</string>
     <string name="hl_library_tabs_info">انتخاب کنید کدام زبانه‌ها بالای کتابخانه نمایش داده شوند. «فهرست‌های پخش» همیشه نمایش داده می‌شود.</string>

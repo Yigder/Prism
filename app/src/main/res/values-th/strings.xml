@@ -5790,11 +5790,10 @@
     <string name="lyric_share_chooser">แชร์บรรทัดเนื้อเพลง</string>
     <string name="lyric_share_pick">เลือกเพื่อแชร์</string>
     <string name="lyric_share_failed">สร้างรูปภาพไม่ได้</string>
-    <string name="spot_session_followed_artists_sub">ด้วยแอปนักพัฒนาของคุณเองหรือการดาวน์โหลดข้อมูล</string>
-    <string name="spot_session_followed_artists_info">การลงชื่อเข้าใช้บนหน้าของ Spotify จะอ่านได้เฉพาะเพลงที่ชอบและเพลย์ลิสต์ของคุณ นำศิลปินที่ติดตามมาจากการดาวน์โหลดข้อมูล Spotify ในนำประวัติของคุณมา หรือเชื่อมต่อด้วยแอปนักพัฒนาของคุณเอง</string>
+    <string name="spot_session_followed_artists_sub">ด้วยการดาวน์โหลดข้อมูล</string>
+    <string name="spot_session_followed_artists_info">การลงชื่อเข้าใช้บนหน้าของ Spotify จะอ่านได้เฉพาะเพลงที่ชอบและเพลย์ลิสต์ของคุณ นำศิลปินที่ติดตามมาจากการดาวน์โหลดข้อมูล Spotify ในนำประวัติของคุณมา</string>
     <string name="spot_session_followed_artists_data">การดาวน์โหลดข้อมูล Spotify</string>
     <string name="spot_session_followed_artists_data_sub">เปิดนำประวัติของคุณมาเพื่อนำเข้าจากไฟล์ส่งออกของ Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">เชื่อมต่อด้วย API ทางการของ Spotify (ต้องมี Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">แคช เพลงที่แคช ออฟไลน์ บันทึกขณะเล่น cache offline</string>
     <string name="hl_library_tabs">แท็บในคลังเพลง</string>
     <string name="hl_library_tabs_info">เลือกแท็บที่จะแสดงที่ด้านบนของคลังเพลง เพลย์ลิสต์จะแสดงเสมอ</string>

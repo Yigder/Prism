@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">Dalszövegsorok megosztása</string>
     <string name="lyric_share_pick">Kiválasztás megosztáshoz</string>
     <string name="lyric_share_failed">Nem sikerült elkészíteni a képet</string>
-    <string name="spot_session_followed_artists_sub">Saját fejlesztői alkalmazással vagy adatletöltéssel</string>
-    <string name="spot_session_followed_artists_info">A Spotify oldalán való bejelentkezés csak a kedvelt dalaidat és a lejátszási listáidat olvassa be. A követett előadókat a Spotify adatletöltéséből hozhatod át a Hozd át az előzményeidet részben, vagy csatlakozz saját fejlesztői alkalmazással.</string>
+    <string name="spot_session_followed_artists_sub">Adatletöltéssel</string>
+    <string name="spot_session_followed_artists_info">A Spotify oldalán való bejelentkezés csak a kedvelt dalaidat és a lejátszási listáidat olvassa be. A követett előadókat a Spotify adatletöltéséből hozhatod át a Hozd át az előzményeidet részben.</string>
     <string name="spot_session_followed_artists_data">Spotify adatletöltés</string>
     <string name="spot_session_followed_artists_data_sub">Nyisd meg a Hozd át az előzményeidet részt a Spotify-export importálásához</string>
-    <string name="spot_session_followed_artists_own_app_sub">Csatlakozás a Spotify hivatalos API-jával (Spotify Premium szükséges)</string>
     <string name="dd_saved_while_playing_keywords">gyorsítótárazott dalok gyorsítótár offline lejátszás közben mentve cache cached songs</string>
     <string name="hl_library_tabs">Lapok a Könyvtárban</string>
     <string name="hl_library_tabs_info">Válaszd ki, mely lapok jelenjenek meg a Könyvtár tetején. A Lejátszási listák mindig látszik.</string>

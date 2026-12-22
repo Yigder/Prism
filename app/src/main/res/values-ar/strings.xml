@@ -6245,11 +6245,10 @@
     <string name="lyric_share_chooser">مشاركة أسطر من الكلمات</string>
     <string name="lyric_share_pick">اختيار للمشاركة</string>
     <string name="lyric_share_failed">تعذّر إنشاء الصورة</string>
-    <string name="spot_session_followed_artists_sub">باستخدام تطبيق المطوّر الخاص بك أو تنزيل البيانات</string>
-    <string name="spot_session_followed_artists_info">تسجيل الدخول في صفحة Spotify يقرأ فقط الأغاني التي نالت إعجابك وقوائم التشغيل. أحضِر الفنانين الذين تتابعهم من تنزيل بيانات Spotify في «أحضِر سجلّك»، أو اتصل بتطبيق المطوّر الخاص بك.</string>
+    <string name="spot_session_followed_artists_sub">عبر تنزيل البيانات</string>
+    <string name="spot_session_followed_artists_info">تسجيل الدخول في صفحة Spotify يقرأ فقط الأغاني التي نالت إعجابك وقوائم التشغيل. أحضِر الفنانين الذين تتابعهم من تنزيل بيانات Spotify في «أحضِر سجلّك».</string>
     <string name="spot_session_followed_artists_data">تنزيل بيانات Spotify</string>
     <string name="spot_session_followed_artists_data_sub">افتح «أحضِر سجلّك» للاستيراد من ملف تصدير Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">الاتصال عبر واجهة Spotify الرسمية (تتطلب Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">أغانٍ مخزنة مؤقتًا ذاكرة التخزين المؤقت بلا اتصال محفوظة أثناء التشغيل cache offline</string>
     <string name="hl_library_tabs">علامات التبويب في المكتبة</string>
     <string name="hl_library_tabs_info">اختر علامات التبويب التي تظهر أعلى المكتبة. «قوائم التشغيل» تظهر دائمًا.</string>

@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">बोल की लाइनें शेयर करें</string>
     <string name="lyric_share_pick">शेयर करने के लिए चुनें</string>
     <string name="lyric_share_failed">तस्वीर नहीं बन सकी</string>
-    <string name="spot_session_followed_artists_sub">अपने डेवलपर ऐप या डेटा डाउनलोड से</string>
-    <string name="spot_session_followed_artists_info">Spotify के पेज पर साइन इन करने से सिर्फ़ आपके पसंद किए गए गाने और प्लेलिस्ट पढ़ी जाती हैं। फ़ॉलो किए गए कलाकार \"अपना इतिहास लाएं\" में Spotify के डेटा डाउनलोड से लाएं, या अपने डेवलपर ऐप से कनेक्ट करें।</string>
+    <string name="spot_session_followed_artists_sub">डेटा डाउनलोड से</string>
+    <string name="spot_session_followed_artists_info">Spotify के पेज पर साइन इन करने से सिर्फ़ आपके पसंद किए गए गाने और प्लेलिस्ट पढ़ी जाती हैं। फ़ॉलो किए गए कलाकार \"अपना इतिहास लाएं\" में Spotify के डेटा डाउनलोड से लाएं।</string>
     <string name="spot_session_followed_artists_data">Spotify डेटा डाउनलोड</string>
     <string name="spot_session_followed_artists_data_sub">अपने Spotify एक्सपोर्ट से इंपोर्ट करने के लिए \"अपना इतिहास लाएं\" खोलें</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify के आधिकारिक API से कनेक्ट करें (Spotify Premium ज़रूरी है)</string>
     <string name="dd_saved_while_playing_keywords">कैश किए गाने कैश ऑफ़लाइन चलते समय सेव हुए cache offline</string>
     <string name="hl_library_tabs">लाइब्रेरी के टैब</string>
     <string name="hl_library_tabs_info">चुनें कि लाइब्रेरी में सबसे ऊपर कौन से टैब दिखें। \"प्लेलिस्ट\" हमेशा दिखता है।</string>

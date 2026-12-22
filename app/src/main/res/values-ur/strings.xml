@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">بول کی سطریں شیئر کریں</string>
     <string name="lyric_share_pick">شیئر کے لیے چنیں</string>
     <string name="lyric_share_failed">تصویر نہیں بن سکی</string>
-    <string name="spot_session_followed_artists_sub">اپنی ڈیولپر ایپ یا ڈیٹا ڈاؤن لوڈ کے ساتھ</string>
-    <string name="spot_session_followed_artists_info">Spotify کے صفحے پر سائن ان صرف آپ کے پسندیدہ گانے اور پلے لسٹس پڑھتا ہے۔ فالو کیے ہوئے فنکار اپنی ہسٹری لائیں میں Spotify کے ڈیٹا ڈاؤن لوڈ سے لائیں، یا اپنی ڈیولپر ایپ سے جوڑیں۔</string>
+    <string name="spot_session_followed_artists_sub">ڈیٹا ڈاؤن لوڈ کے ساتھ</string>
+    <string name="spot_session_followed_artists_info">Spotify کے صفحے پر سائن ان صرف آپ کے پسندیدہ گانے اور پلے لسٹس پڑھتا ہے۔ فالو کیے ہوئے فنکار اپنی ہسٹری لائیں میں Spotify کے ڈیٹا ڈاؤن لوڈ سے لائیں۔</string>
     <string name="spot_session_followed_artists_data">Spotify ڈیٹا ڈاؤن لوڈ</string>
     <string name="spot_session_followed_artists_data_sub">اپنی Spotify ایکسپورٹ سے امپورٹ کرنے کے لیے اپنی ہسٹری لائیں کھولیں</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify کے سرکاری API سے جوڑیں (Spotify Premium درکار ہے)</string>
     <string name="dd_saved_while_playing_keywords">کیش شدہ گانے کیش آف لائن چلتے وقت محفوظ cache offline</string>
     <string name="hl_library_tabs">لائبریری کے ٹیبز</string>
     <string name="hl_library_tabs_info">چنیں کہ لائبریری کے اوپر کون سے ٹیبز دکھیں۔ پلے لسٹس ہمیشہ دکھتا ہے۔</string>

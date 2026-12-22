@@ -6063,11 +6063,10 @@
     <string name="lyric_share_chooser">Udostępnij wersy tekstu</string>
     <string name="lyric_share_pick">Wybierz do udostępnienia</string>
     <string name="lyric_share_failed">Nie udało się utworzyć obrazu</string>
-    <string name="spot_session_followed_artists_sub">Z własną aplikacją deweloperską lub pobranymi danymi</string>
-    <string name="spot_session_followed_artists_info">Logowanie na stronie Spotify odczytuje tylko polubione utwory i playlisty. Obserwowanych wykonawców przeniesiesz z pobranych danych Spotify w sekcji Przenieś swoją historię albo połącz się przez własną aplikację deweloperską.</string>
+    <string name="spot_session_followed_artists_sub">Z pobranymi danymi</string>
+    <string name="spot_session_followed_artists_info">Logowanie na stronie Spotify odczytuje tylko polubione utwory i playlisty. Obserwowanych wykonawców przeniesiesz z pobranych danych Spotify w sekcji Przenieś swoją historię.</string>
     <string name="spot_session_followed_artists_data">Pobrane dane Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Otwórz Przenieś swoją historię, by zaimportować z eksportu Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Połącz przez oficjalne API Spotify (wymaga Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">utwory w pamięci podręcznej cache offline zapisane podczas odtwarzania cached songs</string>
     <string name="hl_library_tabs">Karty w Bibliotece</string>
     <string name="hl_library_tabs_info">Wybierz, które karty widać na górze Biblioteki. Playlisty są zawsze widoczne.</string>

@@ -5790,11 +5790,10 @@
     <string name="lyric_share_chooser">Chia sẻ lời bài hát</string>
     <string name="lyric_share_pick">Chọn để chia sẻ</string>
     <string name="lyric_share_failed">Không tạo được ảnh</string>
-    <string name="spot_session_followed_artists_sub">Bằng ứng dụng nhà phát triển của riêng bạn hoặc dữ liệu tải xuống</string>
-    <string name="spot_session_followed_artists_info">Đăng nhập trên trang của Spotify chỉ đọc được bài hát đã thích và danh sách phát của bạn. Hãy chuyển nghệ sĩ đã theo dõi từ dữ liệu Spotify tải xuống trong Mang lịch sử của bạn sang, hoặc kết nối bằng ứng dụng nhà phát triển của riêng bạn.</string>
+    <string name="spot_session_followed_artists_sub">Bằng dữ liệu tải xuống</string>
+    <string name="spot_session_followed_artists_info">Đăng nhập trên trang của Spotify chỉ đọc được bài hát đã thích và danh sách phát của bạn. Hãy chuyển nghệ sĩ đã theo dõi từ dữ liệu Spotify tải xuống trong Mang lịch sử của bạn sang.</string>
     <string name="spot_session_followed_artists_data">Dữ liệu Spotify tải xuống</string>
     <string name="spot_session_followed_artists_data_sub">Mở Mang lịch sử của bạn sang để nhập từ tệp xuất của Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Kết nối bằng API chính thức của Spotify (cần Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">bài đã lưu bộ nhớ đệm ngoại tuyến lưu khi phát cache offline</string>
     <string name="hl_library_tabs">Thẻ trong Thư viện</string>
     <string name="hl_library_tabs_info">Chọn thẻ nào hiện ở đầu Thư viện. Danh sách phát luôn hiện.</string>

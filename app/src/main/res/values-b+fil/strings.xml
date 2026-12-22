@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">I-share ang mga linya ng lyrics</string>
     <string name="lyric_share_pick">Pumili ng ise-share</string>
     <string name="lyric_share_failed">Hindi magawa ang larawan</string>
-    <string name="spot_session_followed_artists_sub">Gamit ang sarili mong developer app o data download</string>
-    <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo, o kumonekta gamit ang sarili mong developer app.</string>
+    <string name="spot_session_followed_artists_sub">Gamit ang data download</string>
+    <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo.</string>
     <string name="spot_session_followed_artists_data">Spotify data download</string>
     <string name="spot_session_followed_artists_data_sub">Buksan ang Dalhin ang history mo para mag-import mula sa Spotify export mo</string>
-    <string name="spot_session_followed_artists_own_app_sub">Kumonekta gamit ang opisyal na API ng Spotify (kailangan ng Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">naka-cache na kanta cache offline na-save habang nagpe-play</string>
     <string name="hl_library_tabs">Mga tab sa Library</string>
     <string name="hl_library_tabs_info">Piliin kung aling mga tab ang lalabas sa itaas ng Library. Laging nakikita ang Mga Playlist.</string>

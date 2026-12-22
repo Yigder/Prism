@@ -5790,11 +5790,10 @@
     <string name="lyric_share_chooser">分享歌詞</string>
     <string name="lyric_share_pick">挑選並分享</string>
     <string name="lyric_share_failed">無法製作圖片</string>
-    <string name="spot_session_followed_artists_sub">透過你自己的開發人員應用程式或資料下載</string>
-    <string name="spot_session_followed_artists_info">在 Spotify 頁面登入只會讀取你喜歡的歌曲和播放清單。追蹤的藝人可在「匯入你的播放記錄」中透過 Spotify 資料下載匯入，或用你自己的開發人員應用程式連結。</string>
+    <string name="spot_session_followed_artists_sub">透過資料下載</string>
+    <string name="spot_session_followed_artists_info">在 Spotify 頁面登入只會讀取你喜歡的歌曲和播放清單。追蹤的藝人可在「匯入你的播放記錄」中透過 Spotify 資料下載匯入。</string>
     <string name="spot_session_followed_artists_data">Spotify 資料下載</string>
     <string name="spot_session_followed_artists_data_sub">開啟「匯入你的播放記錄」，從 Spotify 匯出資料匯入</string>
-    <string name="spot_session_followed_artists_own_app_sub">透過 Spotify 官方 API 連結（需要 Spotify Premium）</string>
     <string name="dd_saved_while_playing_keywords">快取 歌曲 離線 播放時儲存 cache offline</string>
     <string name="hl_library_tabs">音樂庫中的分頁</string>
     <string name="hl_library_tabs_info">選擇音樂庫頂端要顯示哪些分頁。播放清單一律顯示。</string>

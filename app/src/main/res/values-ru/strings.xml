@@ -6063,11 +6063,10 @@
     <string name="lyric_share_chooser">Поделиться строками текста</string>
     <string name="lyric_share_pick">Выбрать, чем поделиться</string>
     <string name="lyric_share_failed">Не удалось создать картинку</string>
-    <string name="spot_session_followed_artists_sub">Через своё приложение разработчика или выгрузку данных</string>
-    <string name="spot_session_followed_artists_info">Вход на странице Spotify читает только понравившиеся песни и плейлисты. Перенеси исполнителей, на которых ты подписан, из выгрузки данных Spotify в разделе «Перенеси свою историю» или подключись через своё приложение разработчика.</string>
+    <string name="spot_session_followed_artists_sub">Через выгрузку данных</string>
+    <string name="spot_session_followed_artists_info">Вход на странице Spotify читает только понравившиеся песни и плейлисты. Перенеси исполнителей, на которых ты подписан, из выгрузки данных Spotify в разделе «Перенеси свою историю».</string>
     <string name="spot_session_followed_artists_data">Выгрузка данных Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Открой «Перенеси свою историю», чтобы импортировать из выгрузки Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Подключение через официальный API Spotify (нужен Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">кэшированные песни кэш офлайн сохранено при прослушивании cache offline</string>
     <string name="hl_library_tabs">Вкладки в библиотеке</string>
     <string name="hl_library_tabs_info">Выбери, какие вкладки показывать вверху библиотеки. «Плейлисты» видны всегда.</string>

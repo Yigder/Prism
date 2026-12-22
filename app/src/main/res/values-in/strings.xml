@@ -5790,11 +5790,10 @@
     <string name="lyric_share_chooser">Bagikan baris lirik</string>
     <string name="lyric_share_pick">Pilih untuk dibagikan</string>
     <string name="lyric_share_failed">Tidak bisa membuat gambar</string>
-    <string name="spot_session_followed_artists_sub">Dengan aplikasi developer milikmu atau download data</string>
-    <string name="spot_session_followed_artists_info">Login di halaman Spotify hanya membaca lagu yang kamu sukai dan playlist. Bawa artis yang kamu ikuti lewat download data Spotify di Bawa riwayatmu, atau sambungkan dengan aplikasi developer milikmu.</string>
+    <string name="spot_session_followed_artists_sub">Dengan download data</string>
+    <string name="spot_session_followed_artists_info">Login di halaman Spotify hanya membaca lagu yang kamu sukai dan playlist. Bawa artis yang kamu ikuti lewat download data Spotify di Bawa riwayatmu.</string>
     <string name="spot_session_followed_artists_data">Download data Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Buka Bawa riwayatmu untuk mengimpor dari ekspor Spotify-mu</string>
-    <string name="spot_session_followed_artists_own_app_sub">Sambungkan dengan API resmi Spotify (perlu Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">lagu di cache offline tersimpan saat diputar</string>
     <string name="hl_library_tabs">Tab di Koleksi</string>
     <string name="hl_library_tabs_info">Pilih tab mana yang muncul di bagian atas Koleksi. Playlist selalu muncul.</string>

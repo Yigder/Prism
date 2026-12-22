@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">Κοινοποίηση γραμμών στίχων</string>
     <string name="lyric_share_pick">Επιλογή για κοινοποίηση</string>
     <string name="lyric_share_failed">Δεν ήταν δυνατή η δημιουργία της εικόνας</string>
-    <string name="spot_session_followed_artists_sub">Με δική σου εφαρμογή προγραμματιστή ή λήψη δεδομένων</string>
-    <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου», ή σύνδεσε με δική σου εφαρμογή προγραμματιστή.</string>
+    <string name="spot_session_followed_artists_sub">Με λήψη δεδομένων</string>
+    <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου».</string>
     <string name="spot_session_followed_artists_data">Λήψη δεδομένων Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Άνοιξε το «Φέρε το ιστορικό σου» για εισαγωγή από την εξαγωγή σου του Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Σύνδεση με το επίσημο API του Spotify (χρειάζεται Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">τραγούδια στην προσωρινή μνήμη cache εκτός σύνδεσης αποθήκευση κατά την αναπαραγωγή offline</string>
     <string name="hl_library_tabs">Καρτέλες στη Βιβλιοθήκη</string>
     <string name="hl_library_tabs_info">Διάλεξε ποιες καρτέλες φαίνονται στο πάνω μέρος της Βιβλιοθήκης. Οι Playlist φαίνονται πάντα.</string>

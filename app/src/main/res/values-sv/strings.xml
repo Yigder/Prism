@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">Dela textrader</string>
     <string name="lyric_share_pick">Välj att dela</string>
     <string name="lyric_share_failed">Kunde inte skapa bilden</string>
-    <string name="spot_session_followed_artists_sub">Med din egen utvecklarapp eller en datanedladdning</string>
-    <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik, eller anslut med din egen utvecklarapp.</string>
+    <string name="spot_session_followed_artists_sub">Med en datanedladdning</string>
+    <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik.</string>
     <string name="spot_session_followed_artists_data">Spotifys datanedladdning</string>
     <string name="spot_session_followed_artists_data_sub">Öppna Ta med din historik för att importera från din Spotify-export</string>
-    <string name="spot_session_followed_artists_own_app_sub">Anslut med Spotifys officiella API (kräver Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">cachade låtar cache offline sparat under uppspelning</string>
     <string name="hl_library_tabs">Flikar i Bibliotek</string>
     <string name="hl_library_tabs_info">Välj vilka flikar som visas överst i Bibliotek. Spellistor visas alltid.</string>

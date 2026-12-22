@@ -5972,11 +5972,10 @@
     <string name="lyric_share_chooser">שיתוף שורות מהמילים</string>
     <string name="lyric_share_pick">בחירה לשיתוף</string>
     <string name="lyric_share_failed">לא ניתן היה ליצור את התמונה</string>
-    <string name="spot_session_followed_artists_sub">עם אפליקציית מפתחים משלך או הורדת נתונים</string>
-    <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״, או להתחבר עם אפליקציית מפתחים משלך.</string>
+    <string name="spot_session_followed_artists_sub">עם הורדת נתונים</string>
+    <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״.</string>
     <string name="spot_session_followed_artists_data">הורדת הנתונים של Spotify</string>
     <string name="spot_session_followed_artists_data_sub">פתח את ״הבא את ההיסטוריה שלך״ כדי לייבא מקובץ הייצוא של Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">חיבור דרך ה-API הרשמי של Spotify (דורש Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">שירים במטמון מטמון לא מקוון נשמרו בזמן ניגון cache offline</string>
     <string name="hl_library_tabs">כרטיסיות בספרייה</string>
     <string name="hl_library_tabs_info">בחר אילו כרטיסיות מוצגות בראש הספרייה. ״פלייליסטים״ מוצגת תמיד.</string>

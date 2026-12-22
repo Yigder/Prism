@@ -562,9 +562,9 @@ private fun SpotifyFeatureRows(session: Boolean) {
     // Read only: Spotify's likes come into Prism, nothing goes back.
     if (session) {
         SwitchRow(tr(R.string.spot_session_likes), o.likes, value = status(SpotifyFeature.LIKES, likesCut), info = tr(R.string.spot_session_likes_info)) { spotify.setEnabled(SpotifyFeature.LIKES, it) }
-        // #696 (I144): the sign-in can't read followed artists; point to the two ways that do.
+        // #696 (I144): the sign-in can't read followed artists; point to the data download, which does.
+        // (A developer app can't either: Prism never asks for them there.)
         var followedArtistsSheet by rememberSaveable { mutableStateOf(false) }
-        var ownAppSheet by rememberSaveable { mutableStateOf(false) }
         LinkRow(
             tr(R.string.imp_artists),
             modifier = Modifier.alpha(0.55f),
@@ -580,16 +580,8 @@ private fun SpotifyFeatureRows(session: Boolean) {
                     followedArtistsSheet = false
                     nav.go(Routes.BRING_HISTORY)
                 }
-                LinkRow(
-                    tr(R.string.spot_session_own_app),
-                    value = tr(R.string.spot_session_followed_artists_own_app_sub),
-                ) {
-                    followedArtistsSheet = false
-                    ownAppSheet = true
-                }
             }
         }
-        if (ownAppSheet) SpotifyConnectSheet(reconnect = false) { ownAppSheet = false }
     } else SwitchRow(
         tr(R.string.spot_likes), o.likes, value = status(SpotifyFeature.LIKES, if (checking) tr(R.string.spot_likes_counting) else likesCut),
         info = tr(R.string.spot_likes_info),

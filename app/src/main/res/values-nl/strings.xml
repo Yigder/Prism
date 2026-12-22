@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">Songtekstregels delen</string>
     <string name="lyric_share_pick">Kies om te delen</string>
     <string name="lyric_share_failed">Kon de afbeelding niet maken</string>
-    <string name="spot_session_followed_artists_sub">Met je eigen ontwikkelaarsapp of een gegevensdownload</string>
-    <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen, of koppel met je eigen ontwikkelaarsapp.</string>
+    <string name="spot_session_followed_artists_sub">Met een gegevensdownload</string>
+    <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen.</string>
     <string name="spot_session_followed_artists_data">Gegevensdownload van Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Open Je geschiedenis meenemen om uit je Spotify-export te importeren</string>
-    <string name="spot_session_followed_artists_own_app_sub">Koppel met de officiële API van Spotify (Spotify Premium nodig)</string>
     <string name="dd_saved_while_playing_keywords">gecachte nummers cache offline opgeslagen tijdens afspelen</string>
     <string name="hl_library_tabs">Tabbladen in Bibliotheek</string>
     <string name="hl_library_tabs_info">Kies welke tabbladen bovenaan Bibliotheek staan. Playlists staat er altijd.</string>

@@ -5790,11 +5790,10 @@
     <string name="lyric_share_chooser">歌詞の行を共有</string>
     <string name="lyric_share_pick">選んで共有</string>
     <string name="lyric_share_failed">画像を作成できませんでした</string>
-    <string name="spot_session_followed_artists_sub">自分の開発者アプリかデータのダウンロードを利用</string>
-    <string name="spot_session_followed_artists_info">Spotify のページでのログインでは、いいねした曲とプレイリストしか読み込めません。フォロー中のアーティストは、「履歴を持ってくる」で Spotify のデータから取り込むか、自分の開発者アプリで接続してください。</string>
+    <string name="spot_session_followed_artists_sub">データのダウンロードを利用</string>
+    <string name="spot_session_followed_artists_info">Spotify のページでのログインでは、いいねした曲とプレイリストしか読み込めません。フォロー中のアーティストは、「履歴を持ってくる」で Spotify のデータから取り込んでください。</string>
     <string name="spot_session_followed_artists_data">Spotify のデータのダウンロード</string>
     <string name="spot_session_followed_artists_data_sub">「履歴を持ってくる」を開いて Spotify の書き出しデータから取り込みます</string>
-    <string name="spot_session_followed_artists_own_app_sub">Spotify の公式 API で接続（Spotify Premium が必要）</string>
     <string name="dd_saved_while_playing_keywords">キャッシュ 曲 オフライン 再生中に保存 cache offline</string>
     <string name="hl_library_tabs">ライブラリのタブ</string>
     <string name="hl_library_tabs_info">ライブラリの上部に表示するタブを選びます。プレイリストは常に表示されます。</string>

@@ -5972,11 +5972,10 @@
     <string name="lyric_share_chooser">Condividi righe del testo</string>
     <string name="lyric_share_pick">Scegli da condividere</string>
     <string name="lyric_share_failed">Impossibile creare l\'immagine</string>
-    <string name="spot_session_followed_artists_sub">Con la tua app sviluppatore o un download dei dati</string>
-    <string name="spot_session_followed_artists_info">L\'accesso dalla pagina di Spotify legge solo i brani che ti piacciono e le playlist. Porta gli artisti che segui da un download dei dati di Spotify in Porta la tua cronologia, oppure collegati con la tua app sviluppatore.</string>
+    <string name="spot_session_followed_artists_sub">Con un download dei dati</string>
+    <string name="spot_session_followed_artists_info">L\'accesso dalla pagina di Spotify legge solo i brani che ti piacciono e le playlist. Porta gli artisti che segui da un download dei dati di Spotify in Porta la tua cronologia.</string>
     <string name="spot_session_followed_artists_data">Download dei dati di Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Apri Porta la tua cronologia per importare dalla tua esportazione di Spotify</string>
-    <string name="spot_session_followed_artists_own_app_sub">Collegati con l\'API ufficiale di Spotify (serve Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">brani in cache offline salvati durante l\'ascolto</string>
     <string name="hl_library_tabs">Schede in Raccolta</string>
     <string name="hl_library_tabs_info">Scegli quali schede appaiono in cima a Raccolta. Playlist si vede sempre.</string>

@@ -5881,11 +5881,10 @@
     <string name="lyric_share_chooser">Songtextzeilen teilen</string>
     <string name="lyric_share_pick">Zum Teilen auswählen</string>
     <string name="lyric_share_failed">Das Bild konnte nicht erstellt werden</string>
-    <string name="spot_session_followed_artists_sub">Mit eigener Entwickler-App oder Datendownload</string>
-    <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“, oder verbinde dich mit deiner eigenen Entwickler-App.</string>
+    <string name="spot_session_followed_artists_sub">Mit einem Datendownload</string>
+    <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“.</string>
     <string name="spot_session_followed_artists_data">Datendownload von Spotify</string>
     <string name="spot_session_followed_artists_data_sub">Öffne „Deinen Verlauf mitbringen“, um aus deinem Spotify-Export zu importieren</string>
-    <string name="spot_session_followed_artists_own_app_sub">Über die offizielle Spotify-API verbinden (braucht Spotify Premium)</string>
     <string name="dd_saved_while_playing_keywords">zwischengespeicherte songs cache offline beim hören gespeichert</string>
     <string name="hl_library_tabs">Tabs in der Mediathek</string>
     <string name="hl_library_tabs_info">Wähle, welche Tabs oben in der Mediathek erscheinen. Playlists wird immer angezeigt.</string>
