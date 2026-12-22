@@ -10,6 +10,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.prism.music.AppContainer
 import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
+import com.prism.music.playback.listenerPicked
 import com.prism.music.playback.toSong
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -369,7 +370,10 @@ internal class TvCast(
                 p.seekTo(to)
             }
             TvAct.PICK -> TvSync.pickIndex(a, sent, sentIds, { i -> p.getMediaItemAt(i).mediaId }, p.mediaItemCount, p.currentMediaItemIndex)
-                ?.takeIf { it != p.currentMediaItemIndex }?.let { p.seekToDefaultPosition(it) }
+                ?.takeIf { it != p.currentMediaItemIndex }?.let {
+                    c.listenerPicked(p.getMediaItemAt(it).toSong())
+                    p.seekToDefaultPosition(it)
+                }
             TvAct.REPLACE -> {
                 val songs = a.songs.take(TvSync.MAX_SONGS).mapNotNull(TvSync::goes)
                 val at = songs.indexOfFirst { it.id == a.songId }.takeIf { it >= 0 } ?: a.index.coerceIn(0, (songs.size - 1).coerceAtLeast(0))

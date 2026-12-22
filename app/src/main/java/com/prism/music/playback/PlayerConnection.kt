@@ -859,6 +859,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             val first = listed.indexOf(start)
             // #845: the player opens on it, so its picture is loaded with its sound.
             if (startVideo != null) service?.expectPicture()
+            c.listenerPicked(list[first])
             p.setMediaItems(list.mapIndexed { i, s -> s.toMediaItem(if (i == first) startVideo else null) }, first, startMs.coerceAtLeast(0))
             // The song it starts on first, the rest in a new order.
             if (shuffled) reshuffle(p)
@@ -947,6 +948,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val now = order.indexOf(p.currentMediaItemIndex).coerceAtLeast(0)
         val heard = order.take(if (other) now + 1 else now).map { p.getMediaItemAt(it) }
         p.shuffleModeEnabled = false
+        c.listenerPicked(start ?: song)
         if (start != null) {
             p.setMediaItems(heard + start.toMediaItem(), heard.size, 0)
         } else {
@@ -1220,6 +1222,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         c.queue.userQueued.value = emptySet()
         ensureStarted()
         withPlayer { p ->
+            c.listenerPicked(song)
             p.setMediaItems(listOf(song.toMediaItem()), 0, 0)
             p.prepare()
             p.playWhenReady = false
@@ -1384,6 +1387,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     }
     fun skipTo(picked: Int) = withPlayer { p ->
         var index = picked
+        if (picked != p.currentMediaItemIndex && picked in 0 until p.mediaItemCount) c.listenerPicked(p.getMediaItemAt(picked).toSong())
         // Shuffled, the song picked plays next in the order, so Previous comes back to the one playing now (and the
         // listener's queued songs, after the playing one, follow it).
         // Q3 (1.8.8.5, #604): a song already played starts the queue again from it, every other song after it in a

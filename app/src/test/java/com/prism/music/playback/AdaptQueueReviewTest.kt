@@ -224,6 +224,31 @@ class AdaptQueueReviewTest {
         assertEquals("the listener picked one of theirs", 0, down("x"))
     }
 
+    // What else moves the playing song without the listener, and what still counts as their pick.
+
+    @Test fun aQueuePutInByPrismIsntChosenOneTheListenerPlaysIs() {
+        val s = start()
+        skipTwo(s)
+        // As a restored or handed-over queue comes in.
+        s.player.setMediaItems(listOf("x6", "c", "d").map { song(it).toMediaItem() }, 0, 0)
+        settle(s)
+        assertEquals("nobody chose it", 1, down("x"))
+        c.player.testPlayer = s.player
+        c.player.playQueue(listOf(song("x7"), song("c")), 0, QueueSource(QueueKind.PLAYLIST, "List"))
+        soon("their list") { s.player.currentMediaItem?.mediaId == "x7" }
+        assertEquals("the listener started it", 0, down("x"))
+    }
+
+    @Test fun aSongTappedInTheCarsQueueIsChosen() {
+        val s = start()
+        skipTwo(s)
+        val session = field("sessionPlayer").get(s) as Player
+        session.seekToDefaultPosition(ids(s).indexOf("x3"))
+        settle(s)
+        assertEquals("x3", s.player.currentMediaItem?.mediaId)
+        assertEquals("picked", 0, down("x"))
+    }
+
     @Test fun shuffledTheOrderStaysWholeThroughTopUpRemovalAndUndo() {
         val s = start()
         c.player.testPlayer = s.player
