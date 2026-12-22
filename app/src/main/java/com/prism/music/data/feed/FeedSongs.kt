@@ -57,12 +57,12 @@ class FeedSongs(private val c: AppContainer) {
             sources.addAll(0, radios)
         }
         var picked = FeedPicks.pick(sources, rules, seen, limit - given.size, before = given)
-        if (picked.isEmpty() && given.isEmpty()) {
+        if (picked.isEmpty()) {
             // Nothing from the listener's own taste (a new listener, or signed out with nothing the radios gave): YouTube
-            // Music's own Home and the charts, under the same rules, so the feed doesn't open empty.
+            // Music's own Home and the charts, under the same rules, so the feed doesn't open empty or stop at the [first] card.
             val own = sources.size
             sources += startingSongs()
-            picked = FeedPicks.pick(sources, rules, seen, limit)
+            picked = FeedPicks.pick(sources, rules, seen, limit - given.size, before = given)
             Log.i(TAG, "own taste gave nothing; ${picked.size} cards from Home and the charts (${sources.size - own} sources)")
         }
         return@withContext picked.also {

@@ -14,6 +14,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -58,6 +59,8 @@ class ForYou(private val c: AppContainer) {
     private val songList = ListSerializer(Song.serializer())
     private val lock = Mutex()
     private var retitledAt = 0L
+    /** Each mix's songs as last decoded, with the text they came from: a change to one mix doesn't decode the others again. */
+    private val decoded = java.util.concurrent.ConcurrentHashMap<String, Pair<String, List<Song>>>()
 
     /**
      * The mixes, read once per change and kept (null until the first read). Their songs are stored as JSON; decoding a
@@ -76,8 +79,11 @@ class ForYou(private val c: AppContainer) {
 
     private fun toMix(e: MixEntity) = Mix(
         e.id, e.title, e.subtitle, e.seedArtists.split('|').filter { it.isNotBlank() }, e.color, e.createdAt,
-        runCatching { json.decodeFromString(songList, e.songsJson) }.getOrDefault(emptyList()),
+        songsOf(e),
     )
+
+    private fun songsOf(e: MixEntity): List<Song> = decoded[e.id]?.takeIf { it.first == e.songsJson }?.second
+        ?: runCatching { json.decodeFromString(songList, e.songsJson) }.getOrDefault(emptyList()).also { decoded[e.id] = e.songsJson to it }
 
     /** Time-of-day first, then Daily Mixes, then Release Radar. */
     private fun order(m: Mix) = when {
@@ -105,12 +111,16 @@ class ForYou(private val c: AppContainer) {
             runCatching { retitleTimeMix() }.onFailure { Log.w(TAG, "time mix title failed", it) }
         }
         if (!dailyDue && !timeDue) return@withLock
+        // Mixes made with nothing reachable would take the good ones' place. Offline mode is the listener's own choice.
+        val online = c.network.isOnline() || c.network.isOfflineMode()
+        if (!force && !online && c.db.mixes().allFlow().first().any { !Discover.isDiscover(it.id) }) return@withLock
         c.quietNetwork()
         val data = withContext(Dispatchers.IO) { Listening.load(c) } ?: return@withLock
         if (dailyDue) runCatching { makeDaily(data) }.onFailure { Log.w(TAG, "daily mixes failed", it) }
-            .onSuccess { prefs.edit().putString(DAILY_DAY, today).apply() }
+            .onSuccess { prefs.edit().putString(DAILY_DAY, today.takeIf { online }).apply() }
         if (timeDue) runCatching { makeTimeMix(data, bucket) }.onFailure { Log.w(TAG, "time mix failed", it) }
-            .onSuccess { prefs.edit().putString(TIME_KEY, "$today|${bucket.name}").apply() }
+            // Made offline: not counted as done, so it's made again once online.
+            .onSuccess { prefs.edit().putString(TIME_KEY, "$today|${bucket.name}".takeIf { online }).apply() }
     }
 
     /** What the mixes are made from: 90 days of plays that count towards taste, the songs, likes, and a play model. */

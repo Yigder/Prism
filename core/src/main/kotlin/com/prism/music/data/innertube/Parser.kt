@@ -58,14 +58,15 @@ object Parser {
         add("Song", "노래", "Canción", "Música", "Titre", "Titel", "Brano", "曲", "歌曲", "أغنية", "Композиция", "Şarkı", "Lagu", "गाना", "Bài hát", "เพลง", "Nummer", "Utwór", "Пісня", "Låt")
         add("Video", "동영상", "Vídeo", "Vidéo", "動画", "视频", "影片", "فيديو", "Видео", "वीडियो", "วิดีโอ", "Film", "Відео")
         add("Album", "앨범", "Álbum", "アルバム", "专辑", "專輯", "ألبوم", "Альбом", "Albüm", "एल्‍बम", "एल्बम", "Đĩa nhạc", "อัลบั้ม")
-        add("Single", "싱글", "シングル", "单曲", "單曲", "أغنية منفردة", "Сингл", "सिंगल", "Đĩa đơn", "ซิงเกิล", "Singolo", "Singiel", "Singel")
+        add("Single", "싱글", "シングル", "单曲", "單曲", "أغنية منفردة", "Сингл", "सिंगल", "Đĩa đơn", "ซิงเกิล", "Singolo", "Singiel", "Singel", "সিঙ্গেল", "Singl", "تک آهنگ", "Kislemez", "סינגל", "Rekod single", "واحد")
+        add("EP", "Ep", "ইপি", "پخش فوق\u200Cالعاده", "מיני-אלבום", "ألبوم قصير", "ईपी", "Мініальбом", "Đĩa nhạc mở rộng (EP)", "迷你专辑")
         add("Artist", "아티스트", "Artista", "Artiste", "Künstler", "アーティスト", "音乐人", "藝人", "فنان", "Исполнитель", "Sanatçı", "Artis", "कलाकार", "Nghệ sĩ", "ศิลปิน", "Artiest", "Wykonawca", "Виконавець")
         add("Playlist", "재생목록", "Lista de reproducción", "プレイリスト", "播放列表", "播放清單", "قائمة تشغيل", "Плейлист", "Oynatma listesi", "प्लेलिस्ट", "Danh sách phát", "เพลย์ลิสต์", "Playlista", "Список відтворення", "Spellista")
         add("Episode", "에피소드", "Episodio", "Episódio", "Épisode", "Folge", "Puntata", "エピソード", "分集", "單集", "حلقة", "Выпуск", "Bölüm", "एपिसोड", "Tập podcast", "ตอน", "Aflevering", "Odcinek", "Серія", "Avsnitt")
         add("Podcast", "팟캐스트", "Pódcast", "ポッドキャスト", "播客", "بودكاست", "Подкаст", "पॉडकास्ट", "พอดแคสต์", "Podd")
         add("Profile", "프로필", "Perfil", "Profil", "Profilo", "プロフィール", "个人资料", "個人資料", "ملف شخصي", "Профиль", "प्रोफ़ाइल", "Hồ sơ", "โปรไฟล์", "Profiel", "Профіль")
     }
-    private val localYear = Regex("^(\\d{4})\\s*[년年]$")
+    private val localYear = Regex("^(\\d{4})(?:\\s*[년年]|\\.)$")
 
     /** A subtitle ("노래 • 아이유 • 2026년") with its type label and year in English ("Song • 아이유 • 2026"). */
     fun canonical(subtitle: String): String {
