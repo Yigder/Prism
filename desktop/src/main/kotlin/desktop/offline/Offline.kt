@@ -235,7 +235,7 @@ class Offline(
                 com.prism.music.data.OfflineMode.saved(prefsCtx) ||
                 settings?.current?.behavior?.offlineMode == true
             com.prism.music.data.OfflineMode.active = initialOffline
-            val covers = OfflineCovers(File(dataDir, "covers"), http)
+            val covers = OfflineCovers(File(dataDir, OfflineCovers.DIR), http)
             OfflineCovers.installed = covers
             val network = DesktopNetwork(
                 scope,
@@ -275,6 +275,12 @@ class Offline(
                 // A download that failed for want of a network has the network check look again.
                 failed = network::failed,
             )
+            // Up to 1.9.1 the covers of downloads were kept among the listener's own, which go in every backup.
+            scope.launch(Dispatchers.IO) {
+                covers.takeFrom(File(dataDir, desktop.data.extras.SongExtrasSetup.COVERS))
+                // With an unreadable list, which covers are used isn't known: none are cleared away.
+                if (downloads.awaitReady() && !downloads.index.wasUnreadable) covers.keepOnly { downloads.index.all().map { it.song.thumbnail } }
+            }
             // Follow the Offline mode switch live without requiring a restart: block/cancel internet calls when on,
             // resume queued downloads and network probing when off.
             if (settings != null) scope.launch(Dispatchers.IO) {
@@ -342,7 +348,7 @@ class Offline(
 /**
  * Downloaded songs' covers, kept on this computer so they show offline (the phone's ArtworkStore for downloads, #54):
  * one file per cover link, named by the link's hash, read by the image loader before it asks the network
- * ([installed]).
+ * ([installed]). Their folder ([DIR]) is theirs alone and in no backup.
  */
 class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
     fun fileFor(url: String?): File? = when {
@@ -374,6 +380,28 @@ class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
         }
     }
 
+    /**
+     * Moves the download covers out of [shared] (the listener's own covers' folder). Only files named as [nameOf] names
+     * them are taken: the listener's pictures and their list are never named so.
+     */
+    fun takeFrom(shared: File) {
+        shared.listFiles { f -> f.isFile && isCover(f.name) }.orEmpty().forEach { f ->
+            runCatching {
+                dir.mkdirs()
+                java.nio.file.Files.move(f.toPath(), File(dir, f.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            }
+        }
+    }
+
+    /** Deletes the covers none of the [used] links names. */
+    fun keepOnly(used: () -> Collection<String?>) {
+        // The files first, the links after: a cover written meanwhile is for a song that was listed before it.
+        val here = dir.listFiles { f -> f.isFile && isCover(f.name) }.orEmpty()
+        if (here.isEmpty()) return
+        val keep = used().filterNotNullTo(HashSet()).mapTo(HashSet()) { nameOf(it) }
+        here.filter { it.name !in keep }.forEach { it.delete() }
+    }
+
     private fun bytesOf(link: String): ByteArray? = http.newCall(Request.Builder().url(link).build()).execute().use { r ->
         if (!r.isSuccessful) return null
         r.body.source().let { src -> src.request(MAX + 1); if (src.buffer.size > MAX) null else src.readByteArray() }
@@ -381,6 +409,9 @@ class OfflineCovers(private val dir: File, private val http: OkHttpClient) {
 
     companion object {
         private const val MAX = 4L shl 20
+        const val DIR = "download_covers"
+        private val COVER_NAME = Regex("[0-9a-f]{40}\\.img")
+        private fun isCover(name: String) = COVER_NAME.matches(name)
 
         /** The covers of this run, for the image loader (desktop.ui.components.DesktopImageLoader); none in tests. */
         @Volatile var installed: OfflineCovers? = null
