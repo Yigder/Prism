@@ -75,7 +75,7 @@ class PrefsAuditTest {
         val after = settings.storedOf(settings.prefsLatest())
         assertEquals("", after.cookie)
         assertEquals("", after.visitorData)
-        assertEquals(0L, after.accountSavedAt)
+        assertEquals(0L, after.behavior.accountSavedAt)
     }
 
     @Test fun everyButtonUntickedStaysUnticked(): Unit = runBlocking {
