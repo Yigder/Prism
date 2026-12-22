@@ -55,7 +55,7 @@ class WindowsMedia private constructor(private val player: PlayerController, pri
         var hwnd: Pointer? = null
         SwingUtilities.invokeAndWait {
             if (closed) return@invokeAndWait
-            val f = JFrame("Prism").apply {
+            val f = JFrame(desktop.ui.about.AboutStrings.APP_NAME).apply {
                 isUndecorated = true
                 type = java.awt.Window.Type.UTILITY
                 addNotify()

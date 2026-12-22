@@ -23,7 +23,7 @@ import kotlin.math.sin
  * [DrawScope.drawPrismAvatar] so `AvatarRenderTest` can put them all on one sheet. Ids are stored: never rename one.
  */
 enum class PrismAvatar(val id: String, val label: String) {
-    PRISM("prism", tr(R.string.app_name)),
+    PRISM("prism", tr(R.string.prism_short)),
     RING("ring", tr(R.string.ring)),
     BARS("bars", tr(R.string.the_mark)),
     AURORA("aurora", tr(R.string.aurora)),

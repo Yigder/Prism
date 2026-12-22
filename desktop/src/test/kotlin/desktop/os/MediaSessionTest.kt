@@ -235,7 +235,7 @@ class MediaSessionTest {
         repeat(3) { System.gc(); Thread.sleep(200) }
     }
 
-    private fun sessionFrames() = java.awt.Frame.getFrames().filter { it.isDisplayable && it.title == "Prism" }.map { it.title }
+    private fun sessionFrames() = java.awt.Frame.getFrames().filter { it.isDisplayable && it.title == desktop.ui.about.AboutStrings.APP_NAME }.map { it.title }
 
     /** Windows lets go of removed handlers (maybe a little later, from its own thread). */
     private fun awaitHandlers(count: Int) {

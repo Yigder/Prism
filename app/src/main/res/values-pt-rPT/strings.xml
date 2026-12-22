@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
-    <string name="app_name">Prism</string>
+    <string name="app_name">Prism Music</string>
     <string name="tile_recognize">Reconhecer música</string>
-    <string name="tile_play">Prism</string>
+    <string name="tile_play">Prism Music</string>
     <string name="downloads">Transferências</string>
     <string name="playback">Reprodução</string>
     <string name="open_in_prism">Reproduzir no Prism</string>

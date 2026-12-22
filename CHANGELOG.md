@@ -16,6 +16,7 @@ What changed in each release. Older releases are described on the [Releases page
 ### Fixed
 
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
+- **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
 
 ## 1.9.1
 

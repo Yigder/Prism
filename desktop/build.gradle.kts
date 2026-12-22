@@ -32,6 +32,12 @@ val prismVersion: String = Regex("""versionName\s*=\s*"([^"]+)"""").find(file(".
 val prismPreview = true
 
 /**
+ * The app's name where Windows shows it (the installer's app-list entry and shortcuts, Prism.exe's description). The
+ * program, its folders and the installer's file keep the short name "Prism": updates and registrations depend on them.
+ */
+val appTitle = "Prism Music"
+
+/**
  * Windows Installer takes three numbers (major.minor.build, build up to 65535), the phone's versions have four:
  * 1.8.9.6 -> 1.8.906, 1.9.0 -> 1.9.0, 1.9.1 -> 1.9.100. Always rising with the phone's. desktop.app.Versions.msiVersionOf is
  * the same rule, and VersionsTest checks the two agree.
@@ -504,7 +510,7 @@ compose.desktop {
             packageName = "Prism"
             packageVersion = msiVersionOf(prismVersion)
             vendor = "Yigder"
-            description = "Prism"
+            description = appTitle
             licenseFile.set(file("../LICENSE"))
             // jdk.management: whether Java runs on the start archive (desktop.app.StartArchive.javaUsesIt).
             // I405 (#877): jdk.accessibility is required when Windows has Java Access Bridge enabled, or the JVM fails to launch.
@@ -514,8 +520,24 @@ compose.desktop {
             // The program goes to %LOCALAPPDATA%\PrismApp. Uninstalling, and so every update, deletes the whole install
             // folder, and the default (%LOCALAPPDATA%\Prism) is the data folder: the library and the sign-in would go too.
             // One folder name only: the installer tool refuses a nested one for a per-user install (ICE64).
-            windows { installationPath = "PrismApp"; iconFile.set(file("icons/prism.ico")); menuGroup = "Prism"; upgradeUuid = "6f1b8c1e-3d0a-4c55-9a77-2b0b3f8e9a10"; shortcut = true; perUserInstall = true }
+            windows { installationPath = "PrismApp"; iconFile.set(file("icons/prism.ico")); menuGroup = appTitle; upgradeUuid = "6f1b8c1e-3d0a-4c55-9a77-2b0b3f8e9a10"; shortcut = true; perUserInstall = true }
         }
+    }
+}
+
+// jpackage names the app-list entry and both shortcuts after packageName; installer/name-msi.ps1 renames them in the MSI.
+tasks.matching { it.name == "packageMsi" }.configureEach {
+    val script = file("installer/name-msi.ps1")
+    val msi = layout.buildDirectory.file("compose/binaries/main/msi/Prism-${msiVersionOf(prismVersion)}.msi")
+    val title = appTitle
+    inputs.file(script)
+    inputs.property("appTitle", title)
+    doLast {
+        val command = listOf("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script.path, "-Msi", msi.get().asFile.path, "-Title", title)
+        val run = ProcessBuilder(command).redirectErrorStream(true).start()
+        val said = run.inputStream.bufferedReader().readText().trim()
+        check(run.waitFor() == 0) { "name-msi.ps1 failed: $said" }
+        logger.lifecycle(said)
     }
 }
 

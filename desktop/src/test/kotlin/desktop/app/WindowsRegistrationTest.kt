@@ -33,10 +33,13 @@ class WindowsRegistrationTest {
 
     @Test fun writesOnlyWhenSomethingDiffers() {
         val current = "    (Default)    REG_SZ    \"$exe\" \"%1\""
-        assertFalse(WindowsRegistration.needsWrite(current, openWithQuery = "Prism.AudioFile REG_SZ", exe = exe))
-        assertTrue(WindowsRegistration.needsWrite("", openWithQuery = "x", exe = exe))
-        assertTrue(WindowsRegistration.needsWrite(current.replace("Prism.exe", "Old.exe"), "x", exe))
-        assertTrue(WindowsRegistration.needsWrite(current, openWithQuery = null, exe = exe))
+        val name = "    (Default)    REG_SZ    Prism Music"
+        assertFalse(WindowsRegistration.needsWrite(current, openWithQuery = "Prism.AudioFile REG_SZ", nameQuery = name, exe = exe))
+        assertTrue(WindowsRegistration.needsWrite("", openWithQuery = "x", nameQuery = name, exe = exe))
+        assertTrue(WindowsRegistration.needsWrite(current.replace("Prism.exe", "Old.exe"), "x", name, exe))
+        assertTrue(WindowsRegistration.needsWrite(current, openWithQuery = null, nameQuery = name, exe = exe))
+        // Registered by 1.9.1 or before, under the old name: written again.
+        assertTrue(WindowsRegistration.needsWrite(current, "x", "    (Default)    REG_SZ    Prism", exe))
     }
 
     @Test fun aDevelopmentRunRegistersNothing() {
@@ -82,7 +85,8 @@ class WindowsRegistrationTest {
                 }
                 assertFalse(WindowsRegistration.needsWrite(
                     WindowsRegistration.runReg(listOf("reg", "query", "$mine\\prism\\shell\\open\\command", "/ve")).orEmpty(),
-                    WindowsRegistration.runReg(listOf("reg", "query", "$mine\\.mp3\\OpenWithProgids", "/v", WindowsRegistration.PROG_ID)), path,
+                    WindowsRegistration.runReg(listOf("reg", "query", "$mine\\.mp3\\OpenWithProgids", "/v", WindowsRegistration.PROG_ID)),
+                    WindowsRegistration.runReg(listOf("reg", "query", "$mine\\${WindowsRegistration.PROG_ID}", "/ve")).orEmpty(), path,
                 ))
             }
         } finally {

@@ -172,7 +172,7 @@ object BuiltInLooks {
     private fun everywhere(style: String) = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "REPLAY", "SETTINGS").associateWith { style })
 
     val all: List<Look> = listOf(
-        Look("prism", tr(R.string.app_name), builtIn = true, note = tr(R.string.how_prism_comes_outfit_the_split)),
+        Look("prism", tr(R.string.prism_short), builtIn = true, note = tr(R.string.how_prism_comes_outfit_the_split)),
         Look(
             "paper", tr(R.string.paper), builtIn = true, note = tr(R.string.light_serif_type_ink_instead_of),
             values = mapOf(

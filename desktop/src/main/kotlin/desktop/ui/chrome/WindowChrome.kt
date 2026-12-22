@@ -142,7 +142,7 @@ fun DesktopTitleBar(
         PrismLogo(size = 14.dp)
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "Prism",
+            text = desktop.ui.about.AboutStrings.APP_NAME,
             style = MaterialTheme.typography.labelMedium,
             color = fg,
         )

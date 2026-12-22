@@ -9,7 +9,8 @@ import com.prism.music.tr
 object AboutStrings {
     val ABOUT: String get() = tr(R.string.about_3)
     val ABOUT_PRISM: String get() = tr(R.string.d_about_prism)
-    const val APP_NAME = "Prism"
+    /** The app's name as a title (the window, the title bar, the tray, About); sentences say "Prism". */
+    const val APP_NAME = "Prism Music"
     val VERSION: String get() = tr(R.string.d_about_version)
     val VERSION_PREVIEW: String get() = tr(R.string.d_about_version_preview)
     val FREE_SOFTWARE: String get() = tr(R.string.d_about_free_software)

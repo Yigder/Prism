@@ -10,6 +10,8 @@ import java.util.concurrent.TimeUnit
  */
 object WindowsRegistration {
     const val PROG_ID = "Prism.AudioFile"
+    /** What Windows calls the files and links ([PROG_ID] and `prism://` keep their names). */
+    private const val NAME = desktop.ui.about.AboutStrings.APP_NAME
     private const val CLASSES = "HKCU\\Software\\Classes"
 
     /** One `reg add` call: the key, the value's name (null for the default value) and its data. */
@@ -19,13 +21,13 @@ object WindowsRegistration {
     fun values(exe: String): List<RegValue> {
         val open = "\"$exe\" \"%1\""
         val protocol = listOf(
-            RegValue("$CLASSES\\prism", null, "URL:Prism"),
+            RegValue("$CLASSES\\prism", null, "URL:$NAME"),
             RegValue("$CLASSES\\prism", "URL Protocol", ""),
             RegValue("$CLASSES\\prism\\DefaultIcon", null, "\"$exe\",0"),
             RegValue("$CLASSES\\prism\\shell\\open\\command", null, open),
         )
         val progId = listOf(
-            RegValue("$CLASSES\\$PROG_ID", null, "Prism"),
+            RegValue("$CLASSES\\$PROG_ID", null, NAME),
             RegValue("$CLASSES\\$PROG_ID\\DefaultIcon", null, "\"$exe\",0"),
             RegValue("$CLASSES\\$PROG_ID\\shell\\open\\command", null, open),
         )
@@ -39,7 +41,7 @@ object WindowsRegistration {
         listOf("reg", "add", v.key) + (if (v.name == null) listOf("/ve") else listOf("/v", v.name)) +
             listOf("/t", "REG_SZ", "/d", v.data, "/f")
 
-    /** Registers in the background when run as the installed app and the open command doesn't already name this exe. */
+    /** Registers in the background when run as the installed app and something there is missing or out of date. */
     fun registerIfInstalled(run: (List<String>) -> String? = ::runReg) {
         val exe = Relaunch.appPath() ?: return
         // A copy tried beside the installed one (with a data folder of its own) leaves the installed one's links alone.
@@ -49,14 +51,15 @@ object WindowsRegistration {
             runCatching {
                 val now = run(listOf("reg", "query", "$CLASSES\\prism\\shell\\open\\command", "/ve")).orEmpty()
                 val openWithNow = run(listOf("reg", "query", "$CLASSES\\.mp3\\OpenWithProgids", "/v", PROG_ID))
-                if (needsWrite(now, openWithNow, exe)) values(exe).forEach { run(addArgs(it)) }
+                val nameNow = run(listOf("reg", "query", "$CLASSES\\$PROG_ID", "/ve")).orEmpty()
+                if (needsWrite(now, openWithNow, nameNow, exe)) values(exe).forEach { run(addArgs(it)) }
             }
         }, "prism-registration").apply { isDaemon = true }.start()
     }
 
     /** Whether the registry (as `reg query` printed it) needs writing for [exe]. */
-    internal fun needsWrite(protocolQuery: String, openWithQuery: String?, exe: String): Boolean =
-        !protocolQuery.contains("\"$exe\"", ignoreCase = true) || openWithQuery == null
+    internal fun needsWrite(protocolQuery: String, openWithQuery: String?, nameQuery: String, exe: String): Boolean =
+        !protocolQuery.contains("\"$exe\"", ignoreCase = true) || openWithQuery == null || !nameQuery.contains(NAME)
 
     /**
      * Runs [args]. A quote inside one is written as \" : Java passes it on as it is, where it would end the argument and

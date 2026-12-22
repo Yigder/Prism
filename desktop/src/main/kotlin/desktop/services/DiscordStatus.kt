@@ -165,7 +165,7 @@ class DiscordStatus(
             put(
                 "state",
                 (if (song.isEpisode) song.primaryArtist else tr(R.string.by_2, song.artists.joinToString(", ") { it.name }))
-                    .take(128).ifBlank { tr(R.string.app_name) },
+                    .take(128).ifBlank { tr(R.string.prism_short) },
             )
             // The Discord app takes a cover's address as it is (no upload, unlike the phone's gateway).
             song.thumbnail?.let { coverUrl(it) }?.let { cover ->

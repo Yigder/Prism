@@ -182,7 +182,7 @@ object SpectrumPresets {
     )
 
     val all = listOf(
-        Preset("PRISM", tr(R.string.app_name), PRISM_LIGHT.colors.map { it.second }),
+        Preset("PRISM", tr(R.string.prism_short), PRISM_LIGHT.colors.map { it.second }),
         Preset("SUNSET", tr(R.string.sunset), c(0xFFD4418E, 0xFFFF5F6D, 0xFFFF9966, 0xFFFFC371)),
         Preset("OCEAN", tr(R.string.ocean), c(0xFF2B59FF, 0xFF2FA8FF, 0xFF2BD9E8, 0xFF7CF5C8)),
         Preset("AURORA", tr(R.string.aurora), c(0xFF3DDC97, 0xFF36E2D2, 0xFF5A8BFF, 0xFFB15CFF)),
@@ -217,7 +217,7 @@ object SpectrumPresets {
     fun label(key: String): String = when (key) {
         COVER -> COVER_LABEL
         "CUSTOM" -> tr(R.string.your_own)
-        else -> preset(key)?.label ?: tr(R.string.app_name)
+        else -> preset(key)?.label ?: tr(R.string.prism_short)
     }
 
     /**
