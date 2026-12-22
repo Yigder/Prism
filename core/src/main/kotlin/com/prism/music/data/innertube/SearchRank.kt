@@ -172,18 +172,26 @@ object SearchRank {
      * The first number in [text] with its size word ("189M plays", "189 M reproducciones", "7963만회 재생",
      * "79 Mio. Wiedergaben", "조회수 28만회", "443.157 Aufrufe"); 0 when there's none.
      */
-    internal fun count(text: String): Long {
-        val m = audienceRegex.find(text) ?: return 0
+    internal fun count(text: String): Long = countIn(text, java.util.Locale.getDefault().language)
+
+    /** [count] for a page in [language]: a few size words mean something else there. */
+    internal fun countIn(text: String, language: String): Long {
+        // French, Swedish and others write "52 M" and "789 000" with non-breaking spaces.
+        val m = audienceRegex.find(text.replace('\u00A0', ' ').replace('\u202F', ' ')) ?: return 0
         val raw = m.groupValues[1]
         // "72,5" / "7.25" are decimals, "789 000" / "1,234" thousands.
-        val number = Regex("[.,](\\d{1,2})$").find(raw)?.let { d ->
-            (raw.dropLast(d.value.length).replace(Regex("[.,  ]"), "") + "." + d.groupValues[1]).toDoubleOrNull()
-        } ?: raw.replace(Regex("[.,  ]"), "").toDoubleOrNull() ?: return 0
+        val number = decimalTail.find(raw)?.let { d ->
+            (raw.dropLast(d.value.length).replace(separators, "") + "." + d.groupValues[1]).toDoubleOrNull()
+        } ?: raw.replace(separators, "").toDoubleOrNull() ?: return 0
         val unit = m.groupValues[2].lowercase().trimEnd('.')
-        val mult = audienceUnits.entries.firstOrNull { (k, _) -> unit.startsWith(k) }?.value ?: 1.0
+        val mult = localUnits[language]?.get(unit)
+            ?: audienceUnits.entries.firstOrNull { (k, _) -> unit.startsWith(k) }?.value ?: 1.0
         return (number * mult).toLong()
     }
 
+    private val decimalTail = Regex("[.,](\\d{1,2})$")
+    private val separators = Regex("[.,  ]")
+    private val fourDigits = Regex("\\d{4}")
     // Letters plus combining marks: Thai "ล้าน" and Hindi "लाख" carry vowel signs.
     private val audienceRegex = Regex("(\\d[\\d.,  ]*\\d|\\d)\\s*([\\p{L}\\p{M}.]*)")
     private val audienceUnits = linkedMapOf(
@@ -191,8 +199,21 @@ object SearchRank {
         "mrd" to 1e9, "bn" to 1e9, "億" to 1e8, "亿" to 1e8, "억" to 1e8, "crore" to 1e7, "क" to 1e7, "lakh" to 1e5, "लाख" to 1e5,
         "mil" to 1e3, "mio" to 1e6, "mln" to 1e6, "млн" to 1e6, "mn" to 1e6, "mi" to 1e6, "jt" to 1e6, "tr" to 1e6, "ล้าน" to 1e6,
         "مليون" to 1e6, "ألف" to 1e3, "萬" to 1e4, "万" to 1e4, "만" to 1e4, "тыс" to 1e3, "тис" to 1e3, "tys" to 1e3, "tsd" to 1e3,
-        "rb" to 1e3, "k" to 1e3, "m" to 1e6, "b" to 1e9,
+        "rb" to 1e3, "k" to 1e3, "mld" to 1e9, "md" to 1e9, "m" to 1e6, "b" to 1e9,
+        "млрд" to 1e9, "tis" to 1e3, "χιλ" to 1e3, "εκ" to 1e6, "δισ" to 1e9, "مليار" to 1e9, "พัน" to 1e3, "หมื่น" to 1e4,
+        "แสน" to 1e5, "천" to 1e3, "हज" to 1e3, "ह\u095B" to 1e3, "هزار" to 1e3, "میلیون" to 1e6, "میلیارد" to 1e9, "ہزار" to 1e3,
+        "لاکھ" to 1e5, "کروڑ" to 1e7, "ملین" to 1e6, "بلین" to 1e9, "ارب" to 1e9,
     )
+    /** Short words that clash between languages, matched whole. "in" is Indonesian's older code. */
+    private val localUnits: Map<String, Map<String, Double>> = run {
+        val indonesian = mapOf("m" to 1e9)
+        val millionMil = mapOf("mil" to 1e6)
+        mapOf(
+            "tr" to mapOf("b" to 1e3, "mr" to 1e9), "cs" to millionMil, "sk" to millionMil, "ro" to millionMil + ("mii" to 1e3),
+            "id" to indonesian, "in" to indonesian, "vi" to mapOf("n" to 1e3, "t" to 1e9), "hu" to mapOf("e" to 1e3),
+            "ms" to mapOf("j" to 1e6), "pt" to mapOf("mm" to 1e9), "sv" to mapOf("tn" to 1e3),
+        )
+    }
 
     /** How strongly each kind of result answers an exact match. */
     private fun weight(item: BrowseItem): Double = when (item) {
@@ -352,7 +373,7 @@ object SearchRank {
 
     /** The year in an album's subtitle ("Album • Buddy DML • 2026") is this year or last. */
     private fun isNew(item: BrowseItem): Boolean {
-        val year = item.subtitle.split(" • ").lastOrNull { it.trim().matches(Regex("\\d{4}")) }?.trim()?.toInt() ?: return false
+        val year = item.subtitle.split(" • ").lastOrNull { it.trim().matches(fourDigits) }?.trim()?.toInt() ?: return false
         return year >= java.time.Year.now().value - 1
     }
 
