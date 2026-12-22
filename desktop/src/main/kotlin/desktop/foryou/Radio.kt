@@ -92,7 +92,7 @@ class OwnRadio(
         snap?.takeIf { now - it.at < 5 * 60_000 }?.let { return it }
         return withContext(Dispatchers.IO) {
             val (events, liked, songs) = database.read { db ->
-                val events = db.plays().tasteEventsSince(now - YEAR)
+                val events = database.taste(db).tasteEventsSince(now - YEAR)
                 val liked = db.songs().liked().map { it.toSong() }
                 val songs = HashMap<String, Song>()
                 events.map { it.songId }.distinct().chunked(500).flatMap { db.songs().getAll(it) }.forEach { songs[it.id] = it.toSong() }

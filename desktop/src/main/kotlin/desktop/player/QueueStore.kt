@@ -16,6 +16,9 @@ import java.io.File
  * JSON file in the app's data folder (`queue.json`), written debounced on changes and flushed on close, so quitting
  * and opening Prism again brings the queue back paused where it left off.
  *
+ * Where the song is goes in a small file of its own (`queue-place.json`, the phone's idea, #388), so the list isn't
+ * written again every few seconds of a song: `queue.json` only when the queue itself changes, and on close.
+ *
  * A radio's queue is kept as the plain list of its songs. A Listen Together guest's queue or a party by link's ([isGuest]) and a live
  * station (`song.isLive`) aren't saved: the listener's own queue from before them stays in the file.
  */
@@ -35,7 +38,16 @@ class QueueStore(
         val order: List<Int> = emptyList(),
         val repeat: String = RepeatMode.OFF.name,
         val volume: Float = 1f,
+        /** Which writing of `queue.json` this is; 0 in a file from before 1.9.2. */
+        val stamp: Long = 0,
     )
+
+    /** Where in the queue of [stamp] playback was. Never taken for another writing's queue, or for another song. */
+    @Serializable
+    internal data class SavedPlace(val stamp: Long, val songId: String, val index: Int, val positionMs: Long)
+
+    private val placeFile = File(file.absoluteFile.parentFile, PLACE_FILE_NAME)
+    private var lastPosition = 0L
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val lock = Any()
@@ -58,10 +70,13 @@ class QueueStore(
         val order = saved.order.takeIf { it.size == saved.songs.size && it.toSet() == saved.songs.indices.toSet() }
             ?: saved.songs.indices.toList()
         val repeat = RepeatMode.entries.firstOrNull { it.name == saved.repeat } ?: RepeatMode.OFF
+        val position = runCatching { json.decodeFromString(SavedPlace.serializer(), placeFile.readText(Charsets.UTF_8)) }.getOrNull()
+            ?.takeIf { it.stamp == saved.stamp && it.index == index && it.songId == saved.songs[index].id }
+            ?.positionMs ?: saved.positionMs
         val info = ResumeInfo(
             songs = saved.songs,
             index = index,
-            positionMs = saved.positionMs.coerceAtLeast(0L),
+            positionMs = position.coerceAtLeast(0L),
             shuffle = saved.shuffle,
             order = order,
             repeat = repeat,
@@ -69,6 +84,7 @@ class QueueStore(
         )
         synchronized(lock) {
             lastWritten = saved
+            lastPosition = position
             hadQueue = true
         }
         return info
@@ -118,13 +134,17 @@ class QueueStore(
         }
     }
 
-    /** Writes [info] right now (skips guest and live-station queues). Returns true if written. */
-    fun saveNow(info: ResumeInfo?): Boolean {
+    /**
+     * Writes [info] right now (skips guest and live-station queues): the place alone when the queue is the one on disk,
+     * unless [whole]. Returns true if written.
+     */
+    fun saveNow(info: ResumeInfo?, whole: Boolean = false): Boolean {
         if (isGuest()) return false
         if (info == null || info.songs.isEmpty()) {
             synchronized(lock) {
                 if (hadQueue && file.exists()) {
                     runCatching { file.delete() }
+                    runCatching { placeFile.delete() }
                     lastWritten = null
                     hadQueue = false
                 }
@@ -144,17 +164,26 @@ class QueueStore(
         )
         synchronized(lock) {
             hadQueue = true
-            if (saved == lastWritten) return false
-            writeWhole(file, json.encodeToString(SavedQueue.serializer(), saved))
-            lastWritten = saved
+            val last = lastWritten
+            val sameQueue = last != null && saved.copy(positionMs = last.positionMs, stamp = last.stamp) == last
+            if (sameQueue && saved.positionMs == lastPosition && (!whole || saved.positionMs == last!!.positionMs)) return false
+            if (sameQueue && !whole) {
+                val place = SavedPlace(last!!.stamp, saved.songs[index].id, index, saved.positionMs)
+                writeWhole(placeFile, json.encodeToString(SavedPlace.serializer(), place))
+            } else {
+                val next = saved.copy(stamp = java.util.concurrent.ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE))
+                writeWhole(file, json.encodeToString(SavedQueue.serializer(), next))
+                lastWritten = next
+            }
+            lastPosition = saved.positionMs
             return true
         }
     }
 
-    private fun flushFromPlayer() {
+    private fun flushFromPlayer(whole: Boolean = false) {
         val player = watchedPlayer ?: return
         val info = snapshotOf(player)
-        runCatching { saveNow(info) }
+        runCatching { saveNow(info, whole) }
     }
 
     private fun snapshotOf(player: PlayerController): ResumeInfo? {
@@ -185,7 +214,7 @@ class QueueStore(
             watchJob?.cancel()
             watchJob = null
         }
-        flushFromPlayer()
+        flushFromPlayer(whole = true)
     }
 
     private data class StructuralKey(
@@ -199,6 +228,7 @@ class QueueStore(
 
     companion object {
         const val FILE_NAME = "queue.json"
+        const val PLACE_FILE_NAME = "queue-place.json"
         const val VERSION = 1
         const val DEFAULT_DEBOUNCE_MS = 2_000L
         private const val POSITION_STEP_MS = 5_000L

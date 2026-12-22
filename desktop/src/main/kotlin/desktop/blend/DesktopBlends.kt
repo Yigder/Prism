@@ -230,7 +230,7 @@ class DesktopBlends(
                         }
                     }
                     val taste = LinkedHashMap<String, Double>()
-                    plays.tasteTopSongs(now - 90L * 86_400_000L, now, 120).forEach { taste.merge(it.songId, it.plays.toDouble(), Double::plus) }
+                    database.taste(db).tasteTopSongs(now - 90L * 86_400_000L, now, 120).forEach { taste.merge(it.songId, it.plays.toDouble(), Double::plus) }
                     db.songs().liked().take(200).forEach { taste.merge(it.id, 0.6, Double::plus) }
                     val tasteSongs = taste.keys.toList().chunked(500).flatMap { db.songs().getAll(it) }.map { it.toSong() }
                     Triple(TasteSnapshot(artists = codeArtists, songs = songs), taste, tasteSongs)

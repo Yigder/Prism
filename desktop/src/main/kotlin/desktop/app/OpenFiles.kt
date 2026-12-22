@@ -47,8 +47,16 @@ internal class FileGather(private val scope: CoroutineScope, private val quietMs
 fun openFiles(paths: List<Path>) {
     if (paths.isEmpty()) return
     val target = openFilesTarget ?: return
-    target.openFiles(paths) {
-        val words = tr(R.string.d_offline_nothing_to_play)
-        openFilesNoticeSink?.invoke(words) ?: target.notice(words)
-    }
+    target.openFiles(paths) { nothingToPlay(target) }
+}
+
+/** What was dropped on the window: the songs and folders in it open; a drop with neither says so. */
+fun openDropped(paths: List<Path>) {
+    val playable = LaunchLinks.filterAudioPaths(paths)
+    if (playable.isNotEmpty()) openFiles(playable) else openFilesTarget?.let(::nothingToPlay)
+}
+
+private fun nothingToPlay(target: desktop.offline.Offline) {
+    val words = tr(R.string.d_offline_nothing_to_play)
+    openFilesNoticeSink?.invoke(words) ?: target.notice(words)
 }

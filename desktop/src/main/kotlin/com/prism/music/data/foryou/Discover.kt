@@ -92,7 +92,7 @@ class Discover(
 
     private suspend fun listener(db: com.prism.music.data.db.PrismDatabase, id: String): Discovery.Listener? {
         val now = now()
-        val events = db.plays().tasteEventsSince(now - YEAR)
+        val events = database.taste(db).tasteEventsSince(now - YEAR)
         val liked = db.songs().liked().map { it.toSong() }
         if (events.isEmpty() && liked.isEmpty()) return null
         val songs = events.map { it.songId }.distinct().chunked(500).flatMap { db.songs().getAll(it) }.associate { it.id to it.toSong() }
