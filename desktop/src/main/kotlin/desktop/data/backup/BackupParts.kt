@@ -23,6 +23,8 @@ object PhoneParts {
         ).forEach { put(it, BackupPart.DOWNLOADS) }
         put("lyrics_level", null)
         put("stream_ways", null)
+        // The look shared with the phone's other Prism apps.
+        put("family_look", null)
         put("lastfm", BackupPart.ACCOUNTS)
         put("spotify", BackupPart.ACCOUNTS)
         put("spotify_auth", null)
