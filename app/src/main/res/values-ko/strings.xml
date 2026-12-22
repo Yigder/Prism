@@ -5316,6 +5316,7 @@
     <string name="rw_found_line">Prism의 라디오, 스마트 셔플, DJ, 믹스에서 처음 듣고, 듣고 또 들은 곡.</string>
     <string name="rw_milestones_title">올해의 마일스톤</string>
     <string name="milestones">마일스톤</string>
+    <string name="replay_show_title">Replay에 표시</string>
     <string name="ms_new">새 마일스톤</string>
     <string name="ms_and_more">(+%1$d개 더)</string>
     <string name="ms_song_plays">%1$s을(를) %2$d번 재생했어요</string>

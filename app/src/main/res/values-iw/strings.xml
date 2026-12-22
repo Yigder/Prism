@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">נשמעו לראשונה ברדיו של Prism, בערבוב חכם, ב־DJ או במיקס, ואז הושמעו שוב ושוב.</string>
     <string name="rw_milestones_title">אבני הדרך של השנה שלך</string>
     <string name="milestones">אבני דרך</string>
+    <string name="replay_show_title">הצגה ב-Replay</string>
     <string name="ms_new">אבן דרך חדשה</string>
     <string name="ms_and_more">(+%1$d נוספות)</string>
     <string name="ms_song_plays">השמעת את %1$s %2$d פעמים</string>

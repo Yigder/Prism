@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">پہلی بار Prism کے ریڈیو، سمارٹ شفل، DJ یا کسی مکس میں سنے گئے، پھر بار بار چلائے گئے۔</string>
     <string name="rw_milestones_title">آپ کے سال کے سنگِ میل</string>
     <string name="milestones">سنگِ میل</string>
+    <string name="replay_show_title">Replay پر دکھائیں</string>
     <string name="ms_new">نیا</string>
     <string name="ms_and_more">(+%1$d مزید)</string>
     <string name="ms_song_plays">آپ نے %1$s کو %2$d بار چلایا</string>

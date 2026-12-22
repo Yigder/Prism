@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">Auzite prima dată la radioul Prism, în Amestecare inteligentă, la DJ sau într-un mix, apoi redate iar și iar.</string>
     <string name="rw_milestones_title">REPERELE ANULUI TĂU</string>
     <string name="milestones">Repere</string>
+    <string name="replay_show_title">Afișează în Replay</string>
     <string name="ms_new">Reper nou</string>
     <string name="ms_and_more">(încă %1$d)</string>
     <string name="ms_song_plays">Ai redat %1$s de %2$d ori</string>

@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">Découverts sur la radio de Prism, la Lecture aléatoire intelligente, le DJ ou un mix, puis écoutés encore et encore.</string>
     <string name="rw_milestones_title">LES PALIERS DE VOTRE ANNÉE</string>
     <string name="milestones">Paliers</string>
+    <string name="replay_show_title">Afficher dans Replay</string>
     <string name="ms_new">Nouveau palier</string>
     <string name="ms_and_more">(+%1$d autres)</string>
     <string name="ms_song_plays">Vous avez écouté %1$s %2$d fois</string>

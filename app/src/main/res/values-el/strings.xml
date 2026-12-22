@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">Τα άκουσες πρώτα στο ραδιόφωνο του Prism, στην Έξυπνη τυχαία αναπαραγωγή, στο DJ ή σε ένα mix, και μετά τα έπαιζες ξανά και ξανά.</string>
     <string name="rw_milestones_title">ΤΑ ΟΡΟΣΗΜΑ ΤΗΣ ΧΡΟΝΙΑΣ ΣΟΥ</string>
     <string name="milestones">Ορόσημα</string>
+    <string name="replay_show_title">Εμφάνιση στο Replay</string>
     <string name="ms_new">Νέο ορόσημο</string>
     <string name="ms_and_more">(+%1$d ακόμα)</string>
     <string name="ms_song_plays">Έπαιξες το %1$s %2$d φορές</string>

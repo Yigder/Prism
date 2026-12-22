@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">Las oíste primero en la radio de Prism, Aleatorio inteligente, DJ o un mix, y luego las pusiste una y otra vez.</string>
     <string name="rw_milestones_title">LOS LOGROS DE TU AÑO</string>
     <string name="milestones">Logros</string>
+    <string name="replay_show_title">Mostrar en Replay</string>
     <string name="ms_new">Nuevo logro</string>
     <string name="ms_and_more">(+%1$d más)</string>
     <string name="ms_song_plays">Has escuchado %1$s %2$d veces</string>

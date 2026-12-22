@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">اول در رادیوی Prism، پخش تصادفی هوشمند، DJ یا یک میکس شنیدید، بعد بارها و بارها پخشش کردید.</string>
     <string name="rw_milestones_title">نقطه‌های عطف سال شما</string>
     <string name="milestones">نقطه‌های عطف</string>
+    <string name="replay_show_title">نمایش در Replay</string>
     <string name="ms_new">نقطهٔ عطف تازه</string>
     <string name="ms_and_more">(+%1$d مورد دیگر)</string>
     <string name="ms_song_plays">%1$s را %2$d بار پخش کرده‌اید</string>

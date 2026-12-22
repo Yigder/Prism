@@ -5316,6 +5316,7 @@
     <string name="rw_found_line">Pertama kali didengar di radio Prism, Acak Pintar, DJ, atau sebuah mix, lalu diputar lagi dan lagi.</string>
     <string name="rw_milestones_title">PENCAPAIAN TAHUNMU</string>
     <string name="milestones">Pencapaian</string>
+    <string name="replay_show_title">Tampilkan di Replay</string>
     <string name="ms_new">Pencapaian baru</string>
     <string name="ms_and_more">(+%1$d lagi)</string>
     <string name="ms_song_plays">Kamu sudah memutar %1$s sebanyak %2$d kali</string>

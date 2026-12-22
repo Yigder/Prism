@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">Ascoltati per la prima volta nella radio di Prism, in Casuale intelligente, nel DJ o in un mix, poi riprodotti ancora e ancora.</string>
     <string name="rw_milestones_title">I TRAGUARDI DEL TUO ANNO</string>
     <string name="milestones">Traguardi</string>
+    <string name="replay_show_title">Mostra in Replay</string>
     <string name="ms_new">Nuovo traguardo</string>
     <string name="ms_and_more">(+%1$d altri)</string>
     <string name="ms_song_plays">Hai ascoltato %1$s %2$d volte</string>

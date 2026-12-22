@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">Voor het eerst gehoord op Prism-radio, Slimme shuffle, DJ of een mix, en daarna steeds opnieuw gedraaid.</string>
     <string name="rw_milestones_title">DE MIJLPALEN VAN JE JAAR</string>
     <string name="milestones">Mijlpalen</string>
+    <string name="replay_show_title">Tonen in Replay</string>
     <string name="ms_new">Nieuwe mijlpaal</string>
     <string name="ms_and_more">(+%1$d meer)</string>
     <string name="ms_song_plays">Je hebt %1$s %2$d keer afgespeeld</string>

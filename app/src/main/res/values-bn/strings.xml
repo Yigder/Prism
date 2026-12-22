@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">প্রথম শুনেছেন Prism-এর রেডিও, স্মার্ট শাফেল, DJ বা কোনো মিক্সে, তারপর বারবার চালিয়েছেন।</string>
     <string name="rw_milestones_title">আপনার বছরের মাইলফলক</string>
     <string name="milestones">মাইলফলক</string>
+    <string name="replay_show_title">Replay-তে দেখান</string>
     <string name="ms_new">নতুন মাইলফলক</string>
     <string name="ms_and_more">(+আরও %1$d)</string>
     <string name="ms_song_plays">আপনি %1$s %2$d বার চালিয়েছেন</string>

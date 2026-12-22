@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">Hörda först på Prisms radio, Smart blandning, DJ eller en mix, sedan spelade om och om igen.</string>
     <string name="rw_milestones_title">ÅRETS MILSTOLPAR</string>
     <string name="milestones">Milstolpar</string>
+    <string name="replay_show_title">Visa i Replay</string>
     <string name="ms_new">Ny milstolpe</string>
     <string name="ms_and_more">(+%1$d till)</string>
     <string name="ms_song_plays">Du har spelat %1$s %2$d gånger</string>

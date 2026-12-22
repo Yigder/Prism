@@ -5316,6 +5316,7 @@
     <string name="rw_found_line">Nghe lần đầu trên radio của Prism, Trộn bài thông minh, DJ hay một bản mix, rồi được phát đi phát lại.</string>
     <string name="rw_milestones_title">CỘT MỐC NĂM CỦA BẠN</string>
     <string name="milestones">Cột mốc</string>
+    <string name="replay_show_title">Hiện trên Replay</string>
     <string name="ms_new">Mới</string>
     <string name="ms_and_more">(+%1$d nữa)</string>
     <string name="ms_song_plays">Bạn đã phát %1$s %2$d lần</string>

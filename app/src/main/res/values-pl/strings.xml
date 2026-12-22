@@ -5550,6 +5550,7 @@
     <string name="rw_found_line">Najpierw w radiu Prism, Inteligentnym losowaniu, DJ-u lub miksie, potem grane raz za razem.</string>
     <string name="rw_milestones_title">KAMIENIE MILOWE TWOJEGO ROKU</string>
     <string name="milestones">Kamienie milowe</string>
+    <string name="replay_show_title">Pokazuj w Replay</string>
     <string name="ms_new">Nowy kamień milowy</string>
     <string name="ms_and_more">(+%1$d więcej)</string>
     <string name="ms_song_plays">%1$s: odtworzono %2$d razy</string>

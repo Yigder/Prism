@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">İlk kez Prism radyosunda, Akıllı Karıştırma\'da, DJ\'de ya da bir mix\'te duyuldu, sonra tekrar tekrar çalındı.</string>
     <string name="rw_milestones_title">YILININ KİLOMETRE TAŞLARI</string>
     <string name="milestones">Kilometre taşları</string>
+    <string name="replay_show_title">Replay’de göster</string>
     <string name="ms_new">Yeni</string>
     <string name="ms_and_more">(+%1$d tane daha)</string>
     <string name="ms_song_plays">%1$s şarkısını %2$d kez çaldın</string>

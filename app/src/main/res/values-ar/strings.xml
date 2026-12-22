@@ -5706,6 +5706,7 @@
     <string name="rw_found_line">سمعتها أول مرة على راديو Prism أو الترتيب العشوائي الذكي أو DJ أو ميكس، ثم شغّلتها مرارًا وتكرارًا.</string>
     <string name="rw_milestones_title">إنجازات عامك</string>
     <string name="milestones">الإنجازات</string>
+    <string name="replay_show_title">العرض في Replay</string>
     <string name="ms_new">إنجاز جديد</string>
     <string name="ms_and_more">(+%1$d أخرى)</string>
     <string name="ms_song_plays">شغّلت %1$s %2$d مرة</string>

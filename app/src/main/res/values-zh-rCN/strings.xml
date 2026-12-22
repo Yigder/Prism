@@ -5316,6 +5316,7 @@
     <string name="rw_found_line">最初在 Prism 的电台、智能随机播放、DJ 或合辑中听到，之后一听再听。</string>
     <string name="rw_milestones_title">你的年度里程碑</string>
     <string name="milestones">里程碑</string>
+    <string name="replay_show_title">在 Replay 中显示</string>
     <string name="ms_new">新</string>
     <string name="ms_and_more">（还有 %1$d 个）</string>
     <string name="ms_song_plays">你已播放《%1$s》%2$d 次</string>

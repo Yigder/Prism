@@ -25,6 +25,7 @@ import com.prism.music.ui.Routes
 import com.prism.music.ui.screens.Needs
 import com.prism.music.ui.screens.SettingEntry
 import com.prism.music.ui.screens.SettingsSection
+import com.prism.music.ui.screens.ShowOption
 import com.prism.music.ui.screens.StoryTypeSample
 import com.prism.music.ui.screens.pausedUntilText
 import com.prism.music.ui.screens.worded
@@ -121,6 +122,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val recapChanged = reset.add(tr(R.string.recap_notification), b.recapNotify, d.behavior.recapNotify, onOff) { prefs.setRecapNotify(it) }
     val milestoneChanged = reset.add(tr(R.string.milestone_notification), b.milestoneNotify, d.behavior.milestoneNotify, onOff) { prefs.setMilestoneNotify(it) }
     val skipAiChanged = reset.add(tr(R.string.skip_ai_songs_title), b.skipAiSongs, d.behavior.skipAiSongs, onOff) { prefs.setSkipAiSongs(it) }
+    val replayShowChanged = reset.add(tr(R.string.replay_show_title), b.replayHidesMilestones, d.behavior.replayHidesMilestones, { if (it) tr(R.string.none) else tr(R.string.milestones) }) { prefs.setReplayHidesMilestones(it) }
     val finishLyricChanged = reset.add(tr(R.string.finish_lyric_title), b.finishLyric, d.behavior.finishLyric, onOff) { prefs.setFinishLyric(it) }
     // Replay as it comes counts Prism's own plays only.
     val countedChanged = reset.add(tr(R.string.imp_count_history_from), countedNow, emptySet(), ::countedText) { countedNow.forEach { source -> c.imports.setCounted(source, false) } }
@@ -214,6 +216,12 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
             ) { StoryTypeSample(it) }
             // 1.8.5: Replay's three notices are one row (the group stays within its seven); each has its switch in the sheet.
             RhReplayNotices(rewindChanged, recapChanged, milestoneChanged)
+            // I446: what Replay's page shows.
+            ShowChipsRow(
+                tr(R.string.replay_show_title),
+                listOf(ShowOption(tr(R.string.milestones), !b.replayHidesMilestones) { prefs.setReplayHidesMilestones(!it) }),
+                changed = replayShowChanged,
+            )
             SwitchRow(tr(R.string.finish_lyric_title), b.finishLyric, info = tr(R.string.finish_lyric_info), changed = finishLyricChanged) { prefs.setFinishLyric(it) }
         }
     }
@@ -362,6 +370,7 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, replay, tr(R.string.rewind_notification), tr(R.string.rewind_wrapped_year_in_review_december)),
         SettingEntry(page, replay, tr(R.string.recap_notification), tr(R.string.recap_ready_text)),
         SettingEntry(page, replay, tr(R.string.milestone_notification), tr(R.string.milestones)),
+        SettingEntry(page, replay, tr(R.string.replay_show_title), tr(R.string.milestones)),
         SettingEntry(page, replay, tr(R.string.finish_lyric_title), tr(R.string.finish_lyric_info)),
     )
 }

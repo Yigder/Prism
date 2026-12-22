@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">Először a Prism rádiójában, az Okos keverésben, a DJ-ben vagy egy mixben hallottad, aztán újra és újra lejátszottad.</string>
     <string name="rw_milestones_title">AZ ÉVED MÉRFÖLDKÖVEI</string>
     <string name="milestones">Mérföldkövek</string>
+    <string name="replay_show_title">Megjelenítés a Replayben</string>
     <string name="ms_new">Új mérföldkő</string>
     <string name="ms_and_more">(+%1$d további)</string>
     <string name="ms_song_plays">%2$d alkalommal játszottad le: %1$s</string>

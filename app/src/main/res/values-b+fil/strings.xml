@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">Unang narinig sa radio ng Prism, Smart Shuffle, DJ o isang mix, tapos pinatugtog nang paulit-ulit.</string>
     <string name="rw_milestones_title">MGA MILESTONE NG TAON MO</string>
     <string name="milestones">Mga milestone</string>
+    <string name="replay_show_title">Ipakita sa Replay</string>
     <string name="ms_new">Bagong milestone</string>
     <string name="ms_and_more">(+%1$d pa)</string>
     <string name="ms_song_plays">Na-play mo ang %1$s nang %2$d beses</string>

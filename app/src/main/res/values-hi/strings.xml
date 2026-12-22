@@ -5394,6 +5394,7 @@
     <string name="rw_found_line">पहली बार Prism के रेडियो, स्मार्ट शफ़ल, DJ या किसी मिक्स पर सुना, फिर बार-बार चलाया।</string>
     <string name="rw_milestones_title">आपके साल के माइलस्टोन</string>
     <string name="milestones">माइलस्टोन</string>
+    <string name="replay_show_title">Replay पर दिखाएं</string>
     <string name="ms_new">नया माइलस्टोन</string>
     <string name="ms_and_more">(+%1$d और)</string>
     <string name="ms_song_plays">आपने %1$s को %2$d बार चलाया है</string>

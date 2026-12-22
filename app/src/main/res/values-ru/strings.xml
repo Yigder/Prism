@@ -5550,6 +5550,7 @@
     <string name="rw_found_line">Впервые услышаны в радио Prism, умном перемешивании, режиме DJ или миксе, а потом звучали снова и снова.</string>
     <string name="rw_milestones_title">ДОСТИЖЕНИЯ ТВОЕГО ГОДА</string>
     <string name="milestones">Достижения</string>
+    <string name="replay_show_title">Показывать в Replay</string>
     <string name="ms_new">Новое</string>
     <string name="ms_and_more">(ещё %1$d)</string>
     <string name="ms_song_plays">%1$s: прослушано %2$d раз</string>

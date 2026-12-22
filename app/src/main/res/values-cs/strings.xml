@@ -5550,6 +5550,7 @@
     <string name="rw_found_line">Poprvé jsi je slyšel(a) v rádiu Prism, Chytrém náhodném přehrávání, DJ nebo mixu a pak je pouštěl(a) znovu a znovu.</string>
     <string name="rw_milestones_title">MILNÍKY TVÉHO ROKU</string>
     <string name="milestones">Milníky</string>
+    <string name="replay_show_title">Zobrazit v Replay</string>
     <string name="ms_new">Nový milník</string>
     <string name="ms_and_more">(+%1$d další)</string>
     <string name="ms_song_plays">%1$s jsi přehrál(a) %2$d×</string>

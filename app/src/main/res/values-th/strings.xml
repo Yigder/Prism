@@ -5316,6 +5316,7 @@
     <string name="rw_found_line">ได้ยินครั้งแรกจากวิทยุของ Prism, สุ่มเพลงอัจฉริยะ, DJ หรือมิกซ์ แล้วเล่นซ้ำอีกหลายต่อหลายครั้ง</string>
     <string name="rw_milestones_title">หลักไมล์แห่งปีของคุณ</string>
     <string name="milestones">หลักไมล์</string>
+    <string name="replay_show_title">แสดงใน Replay</string>
     <string name="ms_new">ใหม่</string>
     <string name="ms_and_more">(อีก %1$d)</string>
     <string name="ms_song_plays">คุณเล่น %1$s ไปแล้ว %2$d ครั้ง</string>

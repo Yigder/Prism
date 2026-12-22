@@ -487,6 +487,8 @@ data class BehaviorPrefs(
     val recapNotify: Boolean = false,
     /** 1.8.5: a notice when a milestone is reached (the Milestones list shows them either way). */
     val milestoneNotify: Boolean = false,
+    /** I446: Replay leaves out its Milestones section (their notices have their own switch). */
+    val replayHidesMilestones: Boolean = false,
     /** 1.8.5: "Finish the lyric", a small game from your top songs' saved lyrics, on Replay. */
     val finishLyric: Boolean = false,
     /** 1.8.5: laying the phone screen-down pauses; picking it up within a few minutes plays on. */
@@ -2873,6 +2875,7 @@ class SettingsRepository(
         // 1.8.5 ([BehaviorPrefs.recapNotify] and on).
         val recapNotify = booleanPreferencesKey("recap_notify")
         val milestoneNotify = booleanPreferencesKey("milestone_notify")
+        val replayHidesMilestones = booleanPreferencesKey("replay_hide_milestones")
         val finishLyric = booleanPreferencesKey("finish_lyric")
         val faceDownPause = booleanPreferencesKey("face_down_pause")
         val faceDownStayPaused = booleanPreferencesKey("face_down_stay_paused")
@@ -3102,7 +3105,7 @@ class SettingsRepository(
                 // 1.8.4 (#406, #404, #416, D57, PR #400, D54): how Prism behaves, not how it looks.
                 "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "car_lyrics_lines", "locate_playing",
                 // 1.8.5: Replay's notices and game, pausing face down, and the small cover's tap over the lyrics (#464).
-                "recap_notify", "milestone_notify", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
+                "recap_notify", "milestone_notify", "replay_hide_milestones", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
                 // 1.8.6 ([CanvasPrefs]): where a canvas comes from, its controls, its quality and its data: behaviour, not a look.
                 "canvas_use_videos", "canvas_video_first", "canvas_keep_controls", "canvas_lighter", "canvas_videos_cellular", "canvas_edge_cover",
                 "canvas_covers", "canvas_lyrics",
@@ -3488,6 +3491,7 @@ class SettingsRepository(
                 locatePlaying = p[K.locatePlaying] ?: d.behavior.locatePlaying,
                 recapNotify = p[K.recapNotify] ?: d.behavior.recapNotify,
                 milestoneNotify = p[K.milestoneNotify] ?: d.behavior.milestoneNotify,
+                replayHidesMilestones = p[K.replayHidesMilestones] ?: d.behavior.replayHidesMilestones,
                 finishLyric = p[K.finishLyric] ?: d.behavior.finishLyric,
                 faceDownPause = p[K.faceDownPause] ?: d.behavior.faceDownPause,
                 faceDownStayPaused = p[K.faceDownStayPaused] ?: d.behavior.faceDownStayPaused,
@@ -4463,6 +4467,7 @@ class SettingsRepository(
     fun setKeepShuffle(v: Boolean) = edit { it[K.keepShuffle] = v }
     fun setRecapNotify(v: Boolean) = edit { it[K.recapNotify] = v }
     fun setMilestoneNotify(v: Boolean) = edit { it[K.milestoneNotify] = v }
+    fun setReplayHidesMilestones(v: Boolean) = edit { it[K.replayHidesMilestones] = v }
     fun setFinishLyric(v: Boolean) = edit { it[K.finishLyric] = v }
     fun setFaceDownPause(v: Boolean) = edit { it[K.faceDownPause] = v }
     fun setFaceDownStayPaused(v: Boolean) = edit { it[K.faceDownStayPaused] = v }

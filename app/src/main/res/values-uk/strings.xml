@@ -5550,6 +5550,7 @@
     <string name="rw_found_line">Уперше почуті на радіо Prism, у Розумному перемішуванні, режимі DJ чи міксі, а потім звучали знову і знову.</string>
     <string name="rw_milestones_title">ДОСЯГНЕННЯ ВАШОГО РОКУ</string>
     <string name="milestones">Досягнення</string>
+    <string name="replay_show_title">Показувати в Replay</string>
     <string name="ms_new">Нове</string>
     <string name="ms_and_more">(ще %1$d)</string>
     <string name="ms_song_plays">%1$s: прослухано %2$d разів</string>

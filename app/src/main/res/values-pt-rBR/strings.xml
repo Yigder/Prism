@@ -5472,6 +5472,7 @@
     <string name="rw_found_line">Ouvidas pela primeira vez na rádio do Prism, no Aleatório inteligente, no DJ ou em um mix, e depois tocadas de novo e de novo.</string>
     <string name="rw_milestones_title">OS MARCOS DO SEU ANO</string>
     <string name="milestones">Marcos</string>
+    <string name="replay_show_title">Mostrar no Replay</string>
     <string name="ms_new">Novo marco</string>
     <string name="ms_and_more">(+%1$d a mais)</string>
     <string name="ms_song_plays">Você tocou %1$s %2$d vezes</string>
