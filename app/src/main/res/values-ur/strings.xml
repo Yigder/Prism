@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">مربع</string>
     <string name="lyric_share_colors">کور کے رنگ</string>
     <string name="lyric_share_blur">دھندلا کور</string>
+    <string name="lyric_share_inset">فریم</string>
+    <string name="lyric_share_paper">کاغذ</string>
+    <string name="lyric_share_cover">کور</string>
     <string name="lyric_share_button">شیئر کریں</string>
     <string name="lyric_share_cancel">منسوخ کریں</string>
     <string name="lyric_share_chooser">بول کی سطریں شیئر کریں</string>

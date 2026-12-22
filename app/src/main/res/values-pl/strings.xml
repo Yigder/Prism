@@ -6343,6 +6343,9 @@
     <string name="lyric_share_square">Kwadrat</string>
     <string name="lyric_share_colors">Kolory okładki</string>
     <string name="lyric_share_blur">Rozmyta okładka</string>
+    <string name="lyric_share_inset">Ramka</string>
+    <string name="lyric_share_paper">Papier</string>
+    <string name="lyric_share_cover">Okładka</string>
     <string name="lyric_share_button">Udostępnij</string>
     <string name="lyric_share_cancel">Anuluj</string>
     <string name="lyric_share_chooser">Udostępnij wersy tekstu</string>

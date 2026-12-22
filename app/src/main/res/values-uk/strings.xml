@@ -6343,6 +6343,9 @@
     <string name="lyric_share_square">Квадрат</string>
     <string name="lyric_share_colors">Кольори обкладинки</string>
     <string name="lyric_share_blur">Розмита обкладинка</string>
+    <string name="lyric_share_inset">Рамка</string>
+    <string name="lyric_share_paper">Папір</string>
+    <string name="lyric_share_cover">Обкладинка</string>
     <string name="lyric_share_button">Поділитися</string>
     <string name="lyric_share_cancel">Скасувати</string>
     <string name="lyric_share_chooser">Поділитися рядками тексту</string>

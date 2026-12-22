@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">वर्गाकार</string>
     <string name="lyric_share_colors">कवर के रंग</string>
     <string name="lyric_share_blur">धुंधला कवर</string>
+    <string name="lyric_share_inset">फ़्रेम</string>
+    <string name="lyric_share_paper">कागज़</string>
+    <string name="lyric_share_cover">कवर</string>
     <string name="lyric_share_button">शेयर करें</string>
     <string name="lyric_share_cancel">रद्द करें</string>
     <string name="lyric_share_chooser">बोल की लाइनें शेयर करें</string>

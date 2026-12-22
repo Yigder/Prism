@@ -6064,6 +6064,9 @@
     <string name="lyric_share_square">정사각형</string>
     <string name="lyric_share_colors">커버 색상</string>
     <string name="lyric_share_blur">흐린 커버</string>
+    <string name="lyric_share_inset">프레임</string>
+    <string name="lyric_share_paper">종이</string>
+    <string name="lyric_share_cover">커버</string>
     <string name="lyric_share_button">공유</string>
     <string name="lyric_share_cancel">취소</string>
     <string name="lyric_share_chooser">가사 줄 공유</string>

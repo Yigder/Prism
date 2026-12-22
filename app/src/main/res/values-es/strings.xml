@@ -6250,6 +6250,9 @@
     <string name="lyric_share_square">Cuadrado</string>
     <string name="lyric_share_colors">Colores de la portada</string>
     <string name="lyric_share_blur">Portada difuminada</string>
+    <string name="lyric_share_inset">Recuadro</string>
+    <string name="lyric_share_paper">Papel</string>
+    <string name="lyric_share_cover">Portada</string>
     <string name="lyric_share_button">Compartir</string>
     <string name="lyric_share_cancel">Cancelar</string>
     <string name="lyric_share_chooser">Compartir líneas de la letra</string>

@@ -6250,6 +6250,9 @@
     <string name="lyric_share_square">ריבוע</string>
     <string name="lyric_share_colors">צבעי העטיפה</string>
     <string name="lyric_share_blur">עטיפה מטושטשת</string>
+    <string name="lyric_share_inset">מסגרת</string>
+    <string name="lyric_share_paper">נייר</string>
+    <string name="lyric_share_cover">עטיפה</string>
     <string name="lyric_share_button">שיתוף</string>
     <string name="lyric_share_cancel">ביטול</string>
     <string name="lyric_share_chooser">שיתוף שורות מהמילים</string>

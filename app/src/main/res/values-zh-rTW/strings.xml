@@ -6064,6 +6064,9 @@
     <string name="lyric_share_square">正方形</string>
     <string name="lyric_share_colors">封面色彩</string>
     <string name="lyric_share_blur">模糊封面</string>
+    <string name="lyric_share_inset">相框</string>
+    <string name="lyric_share_paper">紙張</string>
+    <string name="lyric_share_cover">封面</string>
     <string name="lyric_share_button">分享</string>
     <string name="lyric_share_cancel">取消</string>
     <string name="lyric_share_chooser">分享歌詞</string>

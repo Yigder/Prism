@@ -22,10 +22,7 @@ import android.text.TextPaint
 import android.text.TextUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.indication
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,18 +30,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.data.lyrics.LyricLine
+import com.prism.music.data.model.hiRes
+import coil3.request.allowHardware
+import coil3.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -55,8 +52,17 @@ import kotlin.math.roundToInt
 /** The two shapes of a shared lyric card (L4): a Story, or a square. */
 enum class LyricCardShape(val width: Int, val height: Int) { STORY(1080, 1920), SQUARE(1080, 1080) }
 
-/** What the card sits on: colors taken from the cover, or the cover itself, blurred. */
-enum class LyricCardGround { COLORS, BLUR }
+/**
+ * The card's style (#889), in the order the preview swipes through them: the cover's colors, the cover blurred, a small
+ * card with room around it, dark words on paper, and the cover large with the words below. Kept by name.
+ */
+enum class LyricCardGround { COLORS, BLUR, INSET, PAPER, COVER }
+
+/** A card's words ([ink], and [quiet] for the artist) and every color they sit on. */
+internal class CardColors(val ink: Int, val quiet: Int, val grounds: IntArray)
+
+/** The words of a card at the size that fits their room: each line's layout, their height together, the gap between. */
+internal class CardText(val layouts: List<StaticLayout>, val height: Int, val gap: Int, val fits: Boolean)
 
 /**
  * The shape and ground of the card, as last tapped on the share bar (#889): kept for the next song and the next start.
@@ -110,17 +116,29 @@ object LyricShare {
     fun texts(lines: List<LyricLine>, picked: List<Int>): List<String> =
         picked.sorted().mapNotNull { lines.getOrNull(it)?.text?.trim()?.takeIf { t -> t.isNotEmpty() } }
 
+    private val typefaces = java.util.concurrent.ConcurrentHashMap<Int, Typeface>()
+
     /** Prism's own typeface (Outfit), always: never the optional Dyslexia-friendly one, whatever the app is set to. */
-    fun typeface(context: Context, weight: Int): Typeface {
+    fun typeface(context: Context, weight: Int): Typeface = typefaces.getOrPut(weight) {
+        // Outfit is one file with every weight in it: the weight has to be set in the file, or Android thickens its thinnest one.
+        if (android.os.Build.VERSION.SDK_INT >= 29) runCatching {
+            val font = android.graphics.fonts.Font.Builder(context.resources, R.font.outfit).setFontVariationSettings("'wght' $weight").setWeight(weight).build()
+            Typeface.CustomFallbackBuilder(android.graphics.fonts.FontFamily.Builder(font).build())
+                .setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build()
+        }.getOrNull()?.let { return@getOrPut it }
         val base = ResourcesCompat.getFont(context, R.font.outfit) ?: Typeface.DEFAULT
-        return if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(base, weight, false) else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+        if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(base, weight, false) else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
     }
 
-    private fun paint(context: Context, sizePx: Float, weight: Int, alpha: Int = 255) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.argb(alpha, 255, 255, 255)
+    private fun paint(context: Context, sizePx: Float, weight: Int, ink: Int = Color.WHITE, japanese: Boolean = false) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ink
         textSize = sizePx
         typeface = typeface(context, weight)
+        // Japanese shares its characters with Chinese: without this a phone set to another language draws the Chinese forms.
+        if (japanese) textLocale = java.util.Locale.JAPAN
     }
+
+    private fun isJapanese(lines: List<String>) = lines.any { l -> l.any { it in '\u3040'..'\u30FF' } }
 
     /** One line, wrapped to [widthPx]; a right-to-left line is laid out from the right. */
     internal fun layoutOf(text: String, paint: TextPaint, widthPx: Int): StaticLayout =
@@ -131,90 +149,263 @@ object LyricShare {
             .setIncludePad(false)
             .build()
 
-    /**
-     * Draws the card. [cover] is only read (the caller frees it). The lines get the biggest size that fits the room
-     * between the top margin and the song's footer.
-     */
-    fun render(context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround): Bitmap {
-        val w = shape.width
-        val h = shape.height
-        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(out)
-        drawGround(canvas, cover, w, h, ground)
+    /** Where a line may wrap without breaking a word: spaces and hyphens, and anywhere in Chinese, Japanese, Thai and the like. */
+    private val BREAKS = Regex("[\\s\\u0E00-\\u0EFF\\u1000-\\u109F\\u1780-\\u17FF\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u2013\\u2014/-]+")
 
-        val margin = 96
-        val textW = w - 2 * margin
-        val footerH = 190
-        val top = if (shape == LyricCardShape.STORY) 280 else margin
-        val bottom = h - margin - footerH - 40
-        val room = bottom - top
-        val gap = 34
-        // The biggest size where every line (wrapped) fits the room.
-        var size = if (shape == LyricCardShape.STORY) 84f else 68f
-        var layouts: List<StaticLayout>
+    /** The smallest the words ever get. */
+    private const val MIN_SIZE = 12f
+
+    /**
+     * [lines] at the biggest size, from [start] down, where they all fit [room] wrapped to [width] and no word is wider
+     * than a row: long lines shrink, then wrap, and are never cut.
+     */
+    internal fun fit(context: Context, lines: List<String>, width: Int, room: Int, start: Float, ink: Int = Color.WHITE): CardText {
+        val japanese = isJapanese(lines)
+        var size = start
         while (true) {
-            val p = paint(context, size, 700)
-            layouts = lines.map { layoutOf(it, p, textW) }
-            val total = layouts.sumOf { it.height } + gap * (layouts.size - 1)
-            if (total <= room || size <= 30f) break
+            val p = paint(context, size, 700, ink, japanese)
+            val layouts = lines.map { layoutOf(it, p, width) }
+            val gap = if (size >= 30f) 34 else size.roundToInt()
+            val height = layouts.sumOf { it.height } + gap * max(layouts.size - 1, 0)
+            val fits = height <= room && lines.all { line -> line.split(BREAKS).all { p.measureText(it) <= width } }
+            if (fits || size <= MIN_SIZE) return CardText(layouts, height, gap, fits)
             size -= 2f
         }
-        val total = layouts.sumOf { it.height } + gap * max(layouts.size - 1, 0)
-        var y = top + max(0, (room - total) / 2).toFloat()
-        for (l in layouts) {
+    }
+
+    /** The words from [top] down, never past [bottom]. */
+    private fun drawWords(canvas: Canvas, text: CardText, left: Int, top: Float, width: Int, bottom: Float) {
+        var y = top
+        for (l in text.layouts) {
             canvas.save()
-            canvas.translate(margin.toFloat(), y)
-            // Past the room (a very long single line at the smallest size) the rest is cut, not drawn over the footer.
-            canvas.clipRect(0f, 0f, textW.toFloat(), max(0f, bottom - y))
+            canvas.translate(left.toFloat(), y)
+            canvas.clipRect(0f, 0f, width.toFloat(), max(0f, bottom - y))
             l.draw(canvas)
             canvas.restore()
-            y += l.height + gap
+            y += l.height + text.gap
         }
-        drawFooter(context, canvas, cover, title, artist, margin, h - margin - footerH, textW, footerH)
+    }
+
+    /**
+     * Draws the card. [cover] is only read (the caller frees it); [large] is the same picture bigger, for the style that
+     * shows it large. [scale] draws the same card smaller (the preview): it is laid out at full size either way.
+     */
+    fun render(
+        context: Context, lines: List<String>, title: String, artist: String, cover: Bitmap?, shape: LyricCardShape, ground: LyricCardGround,
+        scale: Float = 1f, large: Bitmap? = null,
+    ): Bitmap {
+        val w = shape.width
+        val h = shape.height
+        val out = Bitmap.createBitmap((w * scale).roundToInt(), (h * scale).roundToInt(), Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        if (scale != 1f) canvas.scale(out.width / w.toFloat(), out.height / h.toFloat())
+        val colors = colorsOf(cover, ground)
+        val card = Card(context, canvas, lines, title, artist, cover, shape, colors)
+        when (ground) {
+            LyricCardGround.COLORS, LyricCardGround.BLUR -> card.plain(ground)
+            LyricCardGround.INSET -> card.inset()
+            LyricCardGround.PAPER -> card.paper()
+            LyricCardGround.COVER -> card.coverTop(large ?: cover)
+        }
         return out
     }
 
-    private fun drawFooter(context: Context, canvas: Canvas, cover: Bitmap?, title: String, artist: String, left: Int, top: Int, width: Int, height: Int) {
-        val art = 150
-        val artTop = top + (height - art) / 2f
-        val rtl = isRtl(title)
-        val artLeft = if (rtl) left + width - art.toFloat() else left.toFloat()
-        val box = RectF(artLeft, artTop, artLeft + art, artTop + art)
-        val clip = Path().apply { addRoundRect(box, 22f, 22f, Path.Direction.CW) }
-        canvas.save()
-        canvas.clipPath(clip)
-        if (cover != null) canvas.drawBitmap(cover, null, box, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
-        else canvas.drawRect(box, Paint().apply { color = Color.argb(60, 255, 255, 255) })
-        canvas.restore()
-        val textLeft = if (rtl) left else (box.right + 32).roundToInt()
-        val textW = width - art - 32
-        val tp = paint(context, 46f, 700)
-        val ap = paint(context, 36f, 400, 190)
-        val tl = StaticLayout.Builder.obtain(title, 0, title.length, tp, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
-        val al = StaticLayout.Builder.obtain(artist, 0, artist.length, ap, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
-        val blockH = tl.height + 10 + al.height
-        var ty = artTop + (art - blockH) / 2f
-        for (l in listOf(tl, al)) {
-            canvas.save(); canvas.translate(textLeft.toFloat(), ty); l.draw(canvas); canvas.restore()
-            ty += l.height + 10
+    /** The colors of a style on this cover: the words read on every one of them (LyricCardStylesTest). */
+    internal fun colorsOf(cover: Bitmap?, ground: LyricCardGround): CardColors {
+        val base = coverColor(cover)
+        val soft = Color.argb(200, 255, 255, 255)
+        return when (ground) {
+            LyricCardGround.COLORS -> CardColors(Color.WHITE, Color.argb(190, 255, 255, 255), intArrayOf(readable(shade(base, 0.62f)), readable(shade(base, 0.22f))))
+            // A white cover under the scrim: the lightest a blurred card can be.
+            LyricCardGround.BLUR -> CardColors(Color.WHITE, Color.argb(190, 255, 255, 255), intArrayOf(Color.rgb(105, 105, 105)))
+            LyricCardGround.INSET -> CardColors(Color.WHITE, soft, intArrayOf(shade(base, 0.28f)))
+            LyricCardGround.PAPER -> {
+                val hsv = FloatArray(3)
+                Color.colorToHSV(base, hsv)
+                fun tone(s: Float, v: Float) = Color.HSVToColor(floatArrayOf(hsv[0], min(hsv[1], s), v))
+                CardColors(tone(0.45f, 0.14f), tone(0.35f, 0.34f), intArrayOf(tone(0.07f, 0.97f)))
+            }
+            LyricCardGround.COVER -> CardColors(Color.WHITE, soft, intArrayOf(shade(base, 0.28f)))
         }
     }
 
-    private fun drawGround(canvas: Canvas, cover: Bitmap?, w: Int, h: Int, ground: LyricCardGround) {
-        val base = coverColor(cover)
+    private class Card(
+        val context: Context, val canvas: Canvas, val lines: List<String>, val title: String, val artist: String,
+        val cover: Bitmap?, shape: LyricCardShape, val colors: CardColors,
+    ) {
+        val w = shape.width
+        val h = shape.height
+        val story = shape == LyricCardShape.STORY
+
+        /** The first two styles: the words on the cover's colors or the blurred cover, the song at the foot. */
+        fun plain(ground: LyricCardGround) {
+            drawGround(canvas, cover, w, h, ground, colors)
+            val margin = 96
+            val textW = w - 2 * margin
+            val footerH = 190
+            val top = if (story) 280 else margin
+            val bottom = h - margin - footerH - 40
+            val room = bottom - top
+            val text = fit(context, lines, textW, room, if (story) 84f else 68f)
+            drawWords(canvas, text, margin, top + max(0, (room - text.height) / 2).toFloat(), textW, bottom.toFloat())
+            footer(margin, h - margin - footerH, textW, footerH)
+        }
+
+        /** A smaller card on the cover's color, with room around the words and the song small under them. */
+        fun inset() {
+            val base = coverColor(cover)
+            fill(0f, 0f, w.toFloat(), h.toFloat(), shade(base, 1f), shade(base, 0.55f))
+            val outer = if (story) 84 else 72
+            val pad = 72
+            val textW = w - 2 * (outer + pad)
+            val song = 96
+            val between = 64
+            val room = h - 2 * (if (story) 220 else 72) - 2 * pad - song - between
+            val text = fit(context, lines, textW, room, if (story) 72f else 58f, colors.ink)
+            val panelH = 2 * pad + text.height + between + song
+            val top = max(0, (h - panelH) / 2).toFloat()
+            val panel = RectF(outer.toFloat(), top, (w - outer).toFloat(), top + panelH)
+            canvas.drawRoundRect(panel, 56f, 56f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.grounds[0]; setShadowLayer(48f, 0f, 24f, Color.argb(110, 0, 0, 0)) })
+            canvas.drawRoundRect(panel, 56f, 56f, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3f; color = Color.argb(36, 255, 255, 255) })
+            drawWords(canvas, text, outer + pad, top + pad, textW, top + pad + text.height)
+            footer(outer + pad, (top + pad + text.height + between).roundToInt(), textW, song, art = song, titleSize = 38f, artistSize = 30f)
+        }
+
+        /** Dark words on light paper tinted like the cover, with a short rule of its color over them. */
+        fun paper() {
+            val paper = colors.grounds[0]
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = paper })
+            val margin = 112
+            val textW = w - 2 * margin
+            val footerH = 150
+            val top = if (story) 300 else 160
+            val footerTop = h - (if (story) margin else 80) - footerH
+            val bottom = footerTop - 48
+            val room = bottom - top
+            val text = fit(context, lines, textW, room, if (story) 80f else 62f, colors.ink)
+            val y = top + max(0, (room - text.height) / 2).toFloat()
+            var accent = coverColor(cover)
+            val hsv = FloatArray(3)
+            Color.colorToHSV(accent, hsv)
+            while (androidx.core.graphics.ColorUtils.calculateContrast(accent, paper) < 4.5 && hsv[2] > 0.05f) {
+                hsv[2] *= 0.9f
+                accent = Color.HSVToColor(hsv)
+            }
+            val barLeft = if (isRtl(lines.firstOrNull().orEmpty())) (w - margin - 120).toFloat() else margin.toFloat()
+            canvas.drawRoundRect(RectF(barLeft, y - 68f, barLeft + 120f, y - 54f), 7f, 7f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent })
+            drawWords(canvas, text, margin, y, textW, bottom.toFloat())
+            canvas.drawRect(margin.toFloat(), footerTop - 18f, (w - margin).toFloat(), footerTop - 15f, Paint().apply { color = (colors.ink and 0x00FFFFFF) or (40 shl 24) })
+            footer(margin, footerTop, textW, footerH, art = 120, titleSize = 42f, artistSize = 32f)
+        }
+
+        /** The cover large across the top, the words and the song below. The cover gives way to long lines. */
+        fun coverTop(picture: Bitmap?) {
+            val bg = colors.grounds[0]
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = bg })
+            val margin = 80
+            val textW = w - 2 * margin
+            val songH = 112
+            val above = 48
+            val below = 40
+            val foot = 56
+            val fixed = above + below + songH + foot
+            val least = if (story) 560 else 260
+            val most = if (story) 1080 else 560
+            val text = fit(context, lines, textW, h - least - fixed, if (story) 72f else 54f, colors.ink)
+            val coverH = (h - fixed - text.height).coerceIn(least, most)
+            if (picture != null) {
+                // Cut from the middle to the space's shape, never stretched.
+                val s = max(w / picture.width.toFloat(), coverH / picture.height.toFloat())
+                val sw = (w / s).roundToInt().coerceIn(1, picture.width)
+                val sh = (coverH / s).roundToInt().coerceIn(1, picture.height)
+                val x = (picture.width - sw) / 2
+                val y = (picture.height - sh) / 2
+                canvas.drawBitmap(picture, android.graphics.Rect(x, y, x + sw, y + sh), RectF(0f, 0f, w.toFloat(), coverH.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+            } else {
+                fill(0f, 0f, w.toFloat(), coverH.toFloat(), shade(coverColor(null), 0.9f), bg)
+            }
+            // A few pixels past the cover: a preview's scaled edge would otherwise show as a fine line.
+            canvas.drawRect(0f, coverH - 160f, w.toFloat(), coverH + 4f, Paint().apply { shader = LinearGradient(0f, coverH - 160f, 0f, coverH.toFloat(), bg and 0x00FFFFFF, bg, Shader.TileMode.CLAMP) })
+            val top = coverH + above
+            val bottom = h - foot - songH - below
+            drawWords(canvas, text, margin, top + max(0, (bottom - top - text.height) / 2).toFloat(), textW, bottom.toFloat())
+            footer(margin, h - foot - songH, textW, songH, art = 0, titleSize = 42f, artistSize = 32f)
+        }
+
+        private fun fill(left: Float, top: Float, right: Float, bottom: Float, from: Int, to: Int) {
+            canvas.drawRect(left, top, right, bottom, Paint().apply { shader = LinearGradient(0f, top, 0f, bottom, from, to, Shader.TileMode.CLAMP) })
+        }
+
+        /** The song: its cover small ([art] pixels; 0 for none) beside its title and artist, mirrored for a right-to-left title. */
+        private fun footer(left: Int, top: Int, width: Int, height: Int, art: Int = 150, titleSize: Float = 46f, artistSize: Float = 36f) {
+            val artTop = top + (height - art) / 2f
+            val rtl = isRtl(title)
+            val room = if (art == 0) 0 else art + 32
+            if (art > 0) {
+                val artLeft = if (rtl) left + width - art.toFloat() else left.toFloat()
+                val box = RectF(artLeft, artTop, artLeft + art, artTop + art)
+                val corner = art * 22f / 150f
+                val clip = Path().apply { addRoundRect(box, corner, corner, Path.Direction.CW) }
+                canvas.save()
+                canvas.clipPath(clip)
+                if (cover != null) canvas.drawBitmap(cover, null, box, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+                else canvas.drawRect(box, Paint().apply { color = (colors.ink and 0x00FFFFFF) or (60 shl 24) })
+                canvas.restore()
+            }
+            val textLeft = if (rtl) left else left + room
+            val textW = width - room
+            val japanese = isJapanese(listOf(title, artist) + lines)
+            val tp = paint(context, titleSize, 700, colors.ink, japanese)
+            val ap = paint(context, artistSize, 400, colors.quiet, japanese)
+            val tl = StaticLayout.Builder.obtain(title, 0, title.length, tp, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
+            val al = StaticLayout.Builder.obtain(artist, 0, artist.length, ap, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
+            val blockH = tl.height + 10 + al.height
+            var ty = top + (height - blockH) / 2f
+            for (l in listOf(tl, al)) {
+                canvas.save(); canvas.translate(textLeft.toFloat(), ty); l.draw(canvas); canvas.restore()
+                ty += l.height + 10
+            }
+        }
+    }
+
+    /** [cover] in 48 × 48, blurred until no edge of it is left (three passes of a box, which come close to a true blur). */
+    private fun blurred(cover: Bitmap): Bitmap {
+        val n = 48
+        val reach = 4
+        val small = Bitmap.createScaledBitmap(cover, n, n, true)
+        var px = IntArray(n * n).also { small.getPixels(it, 0, n, 0, 0, n, n) }
+        if (small !== cover) small.recycle()
+        repeat(6) { pass ->
+            val step = if (pass % 2 == 0) 1 else n
+            val across = if (pass % 2 == 0) n else 1
+            val out = IntArray(n * n)
+            for (line in 0 until n) for (i in 0 until n) {
+                var r = 0; var g = 0; var b = 0
+                for (d in -reach..reach) {
+                    val c = px[line * across + (i + d).coerceIn(0, n - 1) * step]
+                    r += Color.red(c); g += Color.green(c); b += Color.blue(c)
+                }
+                val count = 2 * reach + 1
+                out[line * across + i * step] = Color.rgb(r / count, g / count, b / count)
+            }
+            px = out
+        }
+        return Bitmap.createBitmap(px, n, n, Bitmap.Config.ARGB_8888)
+    }
+
+    private fun drawGround(canvas: Canvas, cover: Bitmap?, w: Int, h: Int, ground: LyricCardGround, colors: CardColors) {
         if (ground == LyricCardGround.BLUR && cover != null) {
-            // Cheap blur: a tiny copy stretched over the card (bilinear), then a dark scrim so the words always read.
-            val tiny = Bitmap.createScaledBitmap(cover, 24, 24, true)
+            // A small copy, blurred, stretched over the card, then a dark scrim so the words always read.
+            val tiny = blurred(cover)
             canvas.drawBitmap(tiny, null, RectF(0f, 0f, w.toFloat(), h.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG))
-            if (tiny !== cover) tiny.recycle()
+            tiny.recycle()
             canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = Color.argb(150, 0, 0, 0) })
         } else {
-            // Dark enough for white words whatever the cover (a white or yellow one too).
-            val top = readable(shade(base, 0.62f))
-            val bottom = readable(shade(base, 0.22f))
-            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, w * 0.35f, h.toFloat(), top, bottom, Shader.TileMode.CLAMP) })
+            // Dark enough for white words whatever the cover (a white or yellow one too). No cover: Blur looks as Colors.
+            val gradient = if (ground == LyricCardGround.BLUR) colorsOf(cover, LyricCardGround.COLORS) else colors
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, w * 0.35f, h.toFloat(), gradient.grounds[0], gradient.grounds[1], Shader.TileMode.CLAMP) })
         }
     }
 
@@ -255,6 +446,15 @@ object LyricShare {
         return Color.HSVToColor(hsv)
     }
 
+    /** The cover's size on every card but the one that shows it large (the preview reads the same, so it is the same card). */
+    internal const val COVER_PX = 256
+
+    /** The cover at [px] for the style that shows it large. */
+    internal suspend fun decodeLarge(context: Context, url: String, px: Int): Bitmap? {
+        val request = coil3.request.ImageRequest.Builder(context).data(hiRes(url, px)).size(px).allowHardware(false).build()
+        return (coil3.SingletonImageLoader.get(context).execute(request) as? coil3.request.SuccessResult)?.image?.toBitmap()
+    }
+
     /**
      * Makes the picture and opens Android's share sheet. Runs the drawing off the main thread, frees the bitmaps when
      * done. Returns false when the picture couldn't be made.
@@ -262,8 +462,9 @@ object LyricShare {
     suspend fun share(context: Context, lines: List<String>, title: String, artist: String, coverUrl: String?, shape: LyricCardShape, ground: LyricCardGround, chooserTitle: String): Boolean {
         val file = runCatching {
             withContext(Dispatchers.IO) {
-                val cover = coverUrl?.let { runCatching { decodeSmall(context, it, 256) }.getOrNull() }
-                val card = render(context, lines, title, artist, cover, shape, ground)
+                val cover = coverUrl?.let { runCatching { decodeSmall(context, it, COVER_PX) }.getOrNull() }
+                val large = coverUrl?.takeIf { ground == LyricCardGround.COVER }?.let { runCatching { decodeLarge(context, it, shape.width) }.getOrNull() }
+                val card = render(context, lines, title, artist, cover, shape, ground, large = large)
                 try {
                     File(context.cacheDir, "share").apply { mkdirs() }.resolve("lyrics.png").also { f -> f.outputStream().use { card.compress(Bitmap.CompressFormat.PNG, 100, it) } }
                 } finally {
@@ -285,52 +486,20 @@ object LyricShare {
     }
 }
 
-/** The bar at the bottom of the lyrics while lines are picked: how many, the card's shape and ground, Share. */
+/**
+ * The bar at the bottom of the lyrics while lines are picked: how many, Cancel, and Share, which shows the card first
+ * ([LyricCardSheet], where the style and shape are picked; [card] is for the Windows bar, which picks here).
+ */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun LyricShareBar(
     count: Int,
-    shape: LyricCardShape,
-    onShape: (LyricCardShape) -> Unit,
-    ground: LyricCardGround,
-    onGround: (LyricCardGround) -> Unit,
+    card: LyricCardChoice,
     onShare: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val white = androidx.compose.ui.graphics.Color.White
-    @Composable
-    fun Pill(label: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, reachUp: Boolean = false) {
-        val shape = RoundedCornerShape(50)
-        if (!reachUp) {
-            Text(
-                label, color = white, style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
-                modifier = modifier.clip(shape).background(white.copy(alpha = if (on) 0.28f else 0.1f)).selectable(selected = on, onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
-            )
-            return
-        }
-        // Row 1's 48 dp touch area reaches upward so Row 2 (10 dp below) doesn't clip 4 dp off its bottom (C47).
-        val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-        Box(
-            modifier
-                .layout { measurable, constraints ->
-                    val drawnH = measurable.minIntrinsicHeight(constraints.maxWidth)
-                    val drawnW = measurable.maxIntrinsicWidth(drawnH).coerceIn(constraints.minWidth, constraints.maxWidth)
-                    val touch = 48.dp.roundToPx()
-                    val touchW = maxOf(drawnW, touch).coerceAtMost(constraints.maxWidth)
-                    val touchH = maxOf(drawnH, touch).coerceAtMost(constraints.maxHeight)
-                    val placeable = measurable.measure(constraints.copy(minWidth = touchW, minHeight = touchH))
-                    layout(drawnW, drawnH) { placeable.placeRelative((drawnW - placeable.width) / 2, drawnH - placeable.height) }
-                }
-                .selectable(selected = on, interactionSource = press, indication = null, onClick = onClick),
-            contentAlignment = Alignment.BottomCenter,
-        ) {
-            Text(
-                label, color = white, style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
-                modifier = Modifier.clip(shape).background(white.copy(alpha = if (on) 0.28f else 0.1f))
-                    .indication(press, androidx.compose.material3.ripple()).padding(horizontal = 14.dp, vertical = 8.dp),
-            )
-        }
-    }
     Column(
         modifier.fillMaxWidth().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.82f)).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -340,16 +509,8 @@ internal fun LyricShareBar(
             Text(tr(R.string.lyric_share_cancel), color = white.copy(alpha = 0.75f), style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
                 modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onCancel).padding(horizontal = 10.dp, vertical = 6.dp))
         }
-        Row(Modifier.testTag("lyricShareShapeRow"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(tr(R.string.lyric_share_story), shape == LyricCardShape.STORY, { onShape(LyricCardShape.STORY) }, reachUp = true)
-            Pill(tr(R.string.lyric_share_square), shape == LyricCardShape.SQUARE, { onShape(LyricCardShape.SQUARE) }, reachUp = true)
-        }
-        Row(Modifier.testTag("lyricShareGroundRow"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(tr(R.string.lyric_share_colors), ground == LyricCardGround.COLORS, { onGround(LyricCardGround.COLORS) })
-            Pill(tr(R.string.lyric_share_blur), ground == LyricCardGround.BLUR, { onGround(LyricCardGround.BLUR) })
-        }
         Text(tr(R.string.lyric_share_button), color = androidx.compose.ui.graphics.Color.Black, style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(white).clickable(onClick = onShare).padding(vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(white).clickable(onClick = onShare).padding(vertical = 14.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }

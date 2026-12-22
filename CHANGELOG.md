@@ -18,6 +18,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
 - **For now on Home:** a row of what you usually play around this hour, on weekdays or weekends, from the history on your phone. Add it in Customize Home.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
+- **See a lyric card before you share it:** after picking lines, Share shows the card. Swipe through five styles (Cover colors, Blurred cover, Inset, Paper and Cover) and pick Story or Square.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
 - **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
 - **Download episodes from shows added by RSS:** save one to play without internet, with the same Download button, Downloads page and Wi-Fi rules as songs. An episode's video isn't saved.
@@ -35,6 +36,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.
 - **A link to a video that won't play:** Prism says why in plain words: private, removed, not available in your country or age-restricted.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
+- **Long lines on lyric cards are no longer cut off:** the words get smaller until all of them fit.
 
 ## 1.9.1
 

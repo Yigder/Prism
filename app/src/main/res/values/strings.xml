@@ -6254,6 +6254,9 @@
     <string name="lyric_share_square">Square</string>
     <string name="lyric_share_colors">Cover colors</string>
     <string name="lyric_share_blur">Blurred cover</string>
+    <string name="lyric_share_inset">Inset</string>
+    <string name="lyric_share_paper">Paper</string>
+    <string name="lyric_share_cover">Cover</string>
     <string name="lyric_share_button">Share</string>
     <string name="lyric_share_cancel">Cancel</string>
     <string name="lyric_share_chooser">Share lyric lines</string>

@@ -6064,6 +6064,9 @@
     <string name="lyric_share_square">Segi empat sama</string>
     <string name="lyric_share_colors">Warna kulit</string>
     <string name="lyric_share_blur">Kulit kabur</string>
+    <string name="lyric_share_inset">Bingkai</string>
+    <string name="lyric_share_paper">Kertas</string>
+    <string name="lyric_share_cover">Kulit</string>
     <string name="lyric_share_button">Kongsi</string>
     <string name="lyric_share_cancel">Batal</string>
     <string name="lyric_share_chooser">Kongsi baris lirik</string>

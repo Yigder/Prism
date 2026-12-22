@@ -6064,6 +6064,9 @@
     <string name="lyric_share_square">正方形</string>
     <string name="lyric_share_colors">ジャケットの色</string>
     <string name="lyric_share_blur">ぼかしたジャケット</string>
+    <string name="lyric_share_inset">フレーム</string>
+    <string name="lyric_share_paper">ペーパー</string>
+    <string name="lyric_share_cover">ジャケット</string>
     <string name="lyric_share_button">共有</string>
     <string name="lyric_share_cancel">キャンセル</string>
     <string name="lyric_share_chooser">歌詞の行を共有</string>

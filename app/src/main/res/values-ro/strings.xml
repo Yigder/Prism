@@ -6250,6 +6250,9 @@
     <string name="lyric_share_square">Pătrat</string>
     <string name="lyric_share_colors">Culorile copertei</string>
     <string name="lyric_share_blur">Copertă estompată</string>
+    <string name="lyric_share_inset">Ramă</string>
+    <string name="lyric_share_paper">Hârtie</string>
+    <string name="lyric_share_cover">Copertă</string>
     <string name="lyric_share_button">Distribuie</string>
     <string name="lyric_share_cancel">Anulează</string>
     <string name="lyric_share_chooser">Distribuie rânduri din versuri</string>

@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">مربع</string>
     <string name="lyric_share_colors">رنگ‌های کاور</string>
     <string name="lyric_share_blur">کاور محو</string>
+    <string name="lyric_share_inset">قاب</string>
+    <string name="lyric_share_paper">کاغذ</string>
+    <string name="lyric_share_cover">کاور</string>
     <string name="lyric_share_button">اشتراک‌گذاری</string>
     <string name="lyric_share_cancel">لغو</string>
     <string name="lyric_share_chooser">اشتراک‌گذاری خط‌های متن آهنگ</string>

@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">Vierkant</string>
     <string name="lyric_share_colors">Coverkleuren</string>
     <string name="lyric_share_blur">Vervaagde cover</string>
+    <string name="lyric_share_inset">Kader</string>
+    <string name="lyric_share_paper">Papier</string>
+    <string name="lyric_share_cover">Cover</string>
     <string name="lyric_share_button">Delen</string>
     <string name="lyric_share_cancel">Annuleren</string>
     <string name="lyric_share_chooser">Songtekstregels delen</string>

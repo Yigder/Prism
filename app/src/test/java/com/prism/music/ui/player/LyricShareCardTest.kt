@@ -37,18 +37,14 @@ class LyricShareCardTest {
     }
 
     @Test
-    fun rendersBothShapesAndBothGrounds() {
+    fun rendersEveryShapeAndStyle() {
         for (shape in LyricCardShape.entries) for (ground in LyricCardGround.entries) {
             val bmp = LyricShare.render(ctx, three, "Test Song", "Test Artist", cover(), shape, ground)
             assertEquals(shape.width, bmp.width)
             assertEquals(shape.height, bmp.height)
-            // The card isn't blank: the words (white) are drawn on a darker ground.
-            var bright = 0
-            for (x in 0 until bmp.width step 4) for (y in 0 until bmp.height step 4) {
-                val p = bmp.getPixel(x, y)
-                if (Color.red(p) > 235 && Color.green(p) > 235 && Color.blue(p) > 235) bright++
-            }
-            assertTrue("no words drawn for $shape/$ground", bright > 200)
+            // The words are on it (LyricCardStylesTest checks that their colors read).
+            val other = LyricShare.render(ctx, listOf("Other words"), "Test Song", "Test Artist", cover(), shape, ground)
+            assertFalse("no words drawn for $shape/$ground", bmp.sameAs(other))
             save("${shape.name.lowercase()}-${ground.name.lowercase()}", bmp)
         }
     }

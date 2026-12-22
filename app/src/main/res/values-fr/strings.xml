@@ -6250,6 +6250,9 @@
     <string name="lyric_share_square">Carré</string>
     <string name="lyric_share_colors">Couleurs de la pochette</string>
     <string name="lyric_share_blur">Pochette floutée</string>
+    <string name="lyric_share_inset">Encadré</string>
+    <string name="lyric_share_paper">Papier</string>
+    <string name="lyric_share_cover">Pochette</string>
     <string name="lyric_share_button">Partager</string>
     <string name="lyric_share_cancel">Annuler</string>
     <string name="lyric_share_chooser">Partager des lignes de paroles</string>

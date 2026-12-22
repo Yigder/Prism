@@ -174,6 +174,33 @@ object LyricShare {
     }
 }
 
+/** What one lyric card says (the phone's LyricCardSheet.kt). */
+internal data class LyricCardContent(val lines: List<String>, val title: String, val artist: String, val coverUrl: String?)
+
+/**
+ * The phone shows the card in a sheet before sharing it; here the bar's own buttons say what to do with it, so this
+ * shows nothing and does it at once.
+ */
+@Composable
+internal fun LyricCardSheet(content: LyricCardContent, card: LyricCardChoice, onDismiss: () -> Unit, onShared: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(content) {
+        // A save dialog closed without saving ends the coroutine: still let go of the card, keep the picks.
+        try {
+            if (LyricShare.share(context, content.lines, content.title, content.artist, content.coverUrl, card.shape, card.ground, tr(R.string.lyric_share_chooser))) {
+                onShared()
+            }
+        } finally {
+            onDismiss()
+        }
+    }
+}
+
+/** The bar as the shared lyrics page asks for it. */
+@Composable
+internal fun LyricShareBar(count: Int, card: LyricCardChoice, onShare: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) =
+    LyricShareBar(count, card.shape, card::pick, card.ground, card::pick, onShare, onCancel, modifier)
+
 /**
  * The bar at the bottom of the lyrics while lines are picked: how many, the card's shape (Story, Square) and ground
  * (cover colors, blurred cover), then Save as a picture…, Copy the picture, Copy (the words) and Cancel.

@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">Kvadrat</string>
     <string name="lyric_share_colors">Omslagets färger</string>
     <string name="lyric_share_blur">Suddigt omslag</string>
+    <string name="lyric_share_inset">Inramad</string>
+    <string name="lyric_share_paper">Papper</string>
+    <string name="lyric_share_cover">Omslag</string>
     <string name="lyric_share_button">Dela</string>
     <string name="lyric_share_cancel">Avbryt</string>
     <string name="lyric_share_chooser">Dela textrader</string>

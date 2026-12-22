@@ -6343,6 +6343,9 @@
     <string name="lyric_share_square">Čtverec</string>
     <string name="lyric_share_colors">Barvy obalu</string>
     <string name="lyric_share_blur">Rozmazaný obal</string>
+    <string name="lyric_share_inset">Rámeček</string>
+    <string name="lyric_share_paper">Papír</string>
+    <string name="lyric_share_cover">Obal</string>
     <string name="lyric_share_button">Sdílet</string>
     <string name="lyric_share_cancel">Zrušit</string>
     <string name="lyric_share_chooser">Sdílet řádky textu</string>

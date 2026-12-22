@@ -6157,6 +6157,9 @@
     <string name="lyric_share_square">Τετράγωνο</string>
     <string name="lyric_share_colors">Χρώματα εξωφύλλου</string>
     <string name="lyric_share_blur">Θολό εξώφυλλο</string>
+    <string name="lyric_share_inset">Πλαίσιο</string>
+    <string name="lyric_share_paper">Χαρτί</string>
+    <string name="lyric_share_cover">Εξώφυλλο</string>
     <string name="lyric_share_button">Κοινοποίηση</string>
     <string name="lyric_share_cancel">Ακύρωση</string>
     <string name="lyric_share_chooser">Κοινοποίηση γραμμών στίχων</string>
