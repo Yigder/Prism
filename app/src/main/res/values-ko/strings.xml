@@ -4745,6 +4745,7 @@
     <string name="finds_n">%s 찾음</string>
     <string name="up_to">최대</string>
     <string name="sort_most_played">많이 들은 순</string>
+    <string name="sort_least_played">적게 들은 순</string>
     <string name="sort_not_played_lately">최근에 안 들은 순</string>
     <string name="sort_random">무작위</string>
     <string name="rule_bpm">BPM</string>
@@ -4954,6 +4955,9 @@
     <string name="car_lines_wrap_two">두 줄로 줄바꿈</string>
     <string name="playback_shuffle_button">셔플 버튼</string>
     <string name="playback_shuffle_button_info">셔플 및 스마트 셔플: 탭할 때마다 끄기에서 셔플, 스마트 셔플을 거쳐 다시 끄기로 바뀌어요. 셔플만: 버튼이 셔플을 켜고 끄기만 해요.</string>
+    <string name="shuffle_order_any">아무 순서</string>
+    <string name="shuffle_order_fresh">안 들은 곡 먼저</string>
+    <string name="shuffle_order_info">‘안 들은 곡 먼저’는 최근 며칠 동안 들은 곡을 뒤쪽으로 옮깁니다. 빠지는 곡은 없습니다. 짧은 목록이거나 기록이 일시중지된 동안에는 아무 순서로 섞입니다.</string>
     <string name="playback_keep_shuffle">다음 목록에서도 셔플 유지</string>
     <string name="playback_keep_shuffle_info">마지막 대기열이 셔플 상태였다면, 목록에서 탭한 곡이 먼저 재생되고 그 목록의 나머지는 섞여요. 라디오, 한 곡 재생, 동영상은 그대로 둬요.</string>
     <string name="playback_face_down_pause">뒤집어 놓으면 일시중지</string>

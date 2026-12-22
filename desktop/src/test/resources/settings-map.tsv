@@ -304,6 +304,7 @@ Playback	own_in_mix	A		How much of your own music
 Playback	autoplay_max_minutes	A		Skip long songs in autoplay	
 Playback	explicit_content	A		Show, skip or hide explicit	
 Playback	keep_shuffle	A		Next list stays shuffled	
+Playback	shuffle_order	D		Shuffle: any order, or fresh first	The computer's shuffle has no such pick yet
 Playback	shuffle_button	A		What Shuffle steps through	
 Playback	add_to_queue	A		Add to queue: end or next	
 Playback	tap_song	A		Click a song: play list or insert	

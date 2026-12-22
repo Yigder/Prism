@@ -26,6 +26,7 @@ import com.prism.music.data.prefs.MAX_CROSSFADE_SECONDS
 import com.prism.music.data.prefs.OtherSounds
 import com.prism.music.data.prefs.OwnInMix
 import com.prism.music.data.prefs.ShuffleButton
+import com.prism.music.data.prefs.ShuffleOrderPick
 import com.prism.music.playback.MixRefusal
 import com.prism.music.playback.MixWhy
 import com.prism.music.tr
@@ -91,6 +92,7 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
     val playedTapChanged = reset.add(tr(R.string.played_tap_title), s.behavior.playedTap, d.behavior.playedTap, { it.label }) { prefs.setPlayedTap(it) }
     val queueTapSkipsChanged = reset.add(tr(R.string.queue_tap_skips_title), s.behavior.queueTapSkips, d.behavior.queueTapSkips, onOff) { prefs.setQueueTapSkips(it) }
     val shuffleButtonChanged = reset.add(tr(R.string.playback_shuffle_button), s.behavior.shuffleButton, d.behavior.shuffleButton, { it.label }) { prefs.setShuffleButton(it) }
+    val shuffleOrderChanged = reset.add(tr(R.string.shuffle), s.behavior.shuffleOrder, d.behavior.shuffleOrder, { it.label }) { prefs.setShuffleOrder(it) }
     val keepShuffleChanged = reset.add(tr(R.string.playback_keep_shuffle), s.behavior.keepShuffle, d.behavior.keepShuffle, onOff) { prefs.setKeepShuffle(it) }
     val crossfadeChanged = reset.add(tr(R.string.crossfade), crossfade, SoundChoices.crossfade(d), { it.label }) {
         // Off keeps whether the length was automatic, and whether it was Automix: put those back too.
@@ -194,6 +196,11 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
                 tr(R.string.playback_shuffle_button), ShuffleButton.entries, s.behavior.shuffleButton, { it.label },
                 info = tr(R.string.playback_shuffle_button_info), changed = shuffleButtonChanged,
             ) { prefs.setShuffleButton(it) }
+            // 1.9.2: songs heard lately toward the end of a shuffle, or any order.
+            ChoiceRow(
+                tr(R.string.shuffle), ShuffleOrderPick.entries, s.behavior.shuffleOrder, { it.label },
+                info = tr(R.string.shuffle_order_info), changed = shuffleOrderChanged,
+            ) { prefs.setShuffleOrder(it) }
             SwitchRow(tr(R.string.playback_keep_shuffle), s.behavior.keepShuffle, info = tr(R.string.playback_keep_shuffle_info), changed = keepShuffleChanged) { prefs.setKeepShuffle(it) }
         }
         // Not "Crossfade": that is its first row's name (§2.7). 1.9.0 (B4): "Transitions", with the pause/play fade too.
@@ -425,6 +432,7 @@ val playbackIndex: List<SettingEntry> by lazy {
             SettingEntry(page, shuffle, tr(R.string.queue_tap_skips_title), tr(R.string.queue_tap_skips_keywords)),
             // 1.8.4: D57, #416.
             SettingEntry(page, shuffle, tr(R.string.playback_shuffle_button), tr(R.string.playback_shuffle_keywords) + " " + tr(R.string.shuffle_button_both) + " " + tr(R.string.shuffle_button_only)),
+            SettingEntry(page, shuffle, tr(R.string.shuffle), tr(R.string.playback_shuffle_keywords) + " " + tr(R.string.shuffle_order_any) + " " + tr(R.string.shuffle_order_fresh)),
             SettingEntry(page, shuffle, tr(R.string.playback_keep_shuffle), tr(R.string.playback_shuffle_keywords)),
             SettingEntry(page, between, tr(R.string.crossfade), tr(R.string.mix_blend_transition_fade) + " " + tr(R.string.crossfade_songs) + " " + tr(R.string.automatic_length) + " " + tr(R.string.automix_keywords)),
             // 1.8.8: in Crossfade's sheet, under the cards.

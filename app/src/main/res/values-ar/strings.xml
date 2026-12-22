@@ -5110,6 +5110,7 @@
     <string name="finds_n">تجد %s</string>
     <string name="up_to">حتى</string>
     <string name="sort_most_played">الأكثر تشغيلًا</string>
+    <string name="sort_least_played">الأقل تشغيلًا</string>
     <string name="sort_not_played_lately">لم تُشغَّل مؤخرًا</string>
     <string name="sort_random">عشوائي</string>
     <string name="rule_bpm">BPM</string>
@@ -5339,6 +5340,9 @@
     <string name="car_lines_wrap_two">التفاف إلى سطرين</string>
     <string name="playback_shuffle_button">زر الترتيب العشوائي</string>
     <string name="playback_shuffle_button_info">ترتيب عشوائي وترتيب عشوائي ذكي: كل نقرة تنتقل من الإيقاف إلى الترتيب العشوائي إلى الترتيب العشوائي الذكي ثم إلى الإيقاف. ترتيب عشوائي فقط: الزر يشغّل الترتيب العشوائي ويوقفه فقط.</string>
+    <string name="shuffle_order_any">أي ترتيب</string>
+    <string name="shuffle_order_fresh">الجديد أولًا</string>
+    <string name="shuffle_order_info">«الجديد أولًا» يؤخّر الأغاني التي سمعتها في الأيام القليلة الماضية نحو النهاية. لا تُستبعد أي أغنية. القوائم القصيرة، والترتيب العشوائي أثناء إيقاف السجل مؤقتًا، تبقى بأي ترتيب.</string>
     <string name="playback_keep_shuffle">إبقاء الترتيب العشوائي للقائمة التالية</string>
     <string name="playback_keep_shuffle_info">إذا كانت قائمة الانتظار السابقة عشوائية، فالأغنية التي تنقرها في قائمة تُشغَّل أولًا ويُرتَّب باقي تلك القائمة عشوائيًا. لا يتغيّر شيء مع المحطات والأغاني المفردة والفيديوهات.</string>
     <string name="playback_face_down_pause">الإيقاف المؤقت عند قلب الهاتف</string>

@@ -4818,6 +4818,7 @@
     <string name="finds_n">Talál: %s</string>
     <string name="up_to">Legfeljebb</string>
     <string name="sort_most_played">Legtöbbet játszott</string>
+    <string name="sort_least_played">Legkevesebbet játszott</string>
     <string name="sort_not_played_lately">Mostanában nem játszott</string>
     <string name="sort_random">Véletlenszerű</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">Két sorba tördelve</string>
     <string name="playback_shuffle_button">Keverés gomb</string>
     <string name="playback_shuffle_button_info">Keverés és Okos keverés: minden koppintás a kikapcsoltról a Keverésre, majd az Okos keverésre, aztán vissza kikapcsoltra vált. Csak keverés: a gomb csak be- és kikapcsolja a Keverést.</string>
+    <string name="shuffle_order_any">Bármilyen sorrend</string>
+    <string name="shuffle_order_fresh">Frissek elöl</string>
+    <string name="shuffle_order_info">A Frissek elöl a sor vége felé viszi az utóbbi napokban hallgatott dalokat. Semmi sem marad ki. A rövid listáknál, és ha az előzmények szünetelnek, bármilyen lehet a sorrend.</string>
     <string name="playback_keep_shuffle">Keverés marad a következő listánál</string>
     <string name="playback_keep_shuffle_info">Ha az előző lejátszási sor kevert volt, a listában megkoppintott dal szól elsőként, a lista többi része pedig kevert lesz. A rádiók, az egyes dalok és a videók érintetlenek maradnak.</string>
     <string name="playback_face_down_pause">Szünet képernyővel lefelé</string>

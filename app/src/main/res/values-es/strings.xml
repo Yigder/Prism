@@ -4891,6 +4891,7 @@
     <string name="finds_n">Encuentra %s</string>
     <string name="up_to">Hasta</string>
     <string name="sort_most_played">Más escuchadas</string>
+    <string name="sort_least_played">Menos escuchadas</string>
     <string name="sort_not_played_lately">Sin escuchar últimamente</string>
     <string name="sort_random">Al azar</string>
     <string name="rule_bpm">BPM</string>
@@ -5108,6 +5109,9 @@
     <string name="car_lines_wrap_two">Ajustar a dos</string>
     <string name="playback_shuffle_button">Botón de aleatorio</string>
     <string name="playback_shuffle_button_info">Aleatorio y Aleatorio inteligente: cada toque pasa de desactivado a Aleatorio, a Aleatorio inteligente y de vuelta a desactivado. Solo Aleatorio: el botón solo activa y desactiva Aleatorio.</string>
+    <string name="shuffle_order_any">Cualquier orden</string>
+    <string name="shuffle_order_fresh">Primero lo fresco</string>
+    <string name="shuffle_order_info">Primero lo fresco lleva hacia el final las canciones que escuchaste en los últimos días. No se deja nada fuera. Las listas cortas, y el aleatorio con el historial en pausa, quedan en cualquier orden.</string>
     <string name="playback_keep_shuffle">Mantener el aleatorio en la siguiente lista</string>
     <string name="playback_keep_shuffle_info">Si la última cola estaba en aleatorio, la canción que tocas en una lista suena primero y el resto de esa lista se mezcla. Las radios, las canciones sueltas y los videos no cambian.</string>
     <string name="playback_face_down_pause">Pausar boca abajo</string>

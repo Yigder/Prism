@@ -116,7 +116,7 @@ fun lyricShiftOf(songOffsetMs: Long, settingMs: Int, videoLagMs: Long): Long = s
 /** A long list's later pages join the queue this many songs at a time (#356). */
 private const val FILL_BATCH = 400
 /** With this little of the song left, the song after it stays where it is while a list fills in (#356). */
-private const val SOON_MS = 30_000L
+internal const val SOON_MS = 30_000L
 
 /** I294: how long a tapped clean song waits for the search for its explicit copy before the clean one plays (ms). */
 private const val EXPLICIT_LOOKUP_MS = 1_500L
@@ -744,6 +744,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val queued = ahead.takeWhile(p.queuedTest(c.queue.userQueued.value, ahead)).size
         val soon = p.duration > 0 && p.duration - p.currentPosition < SOON_MS
         p.setShuffleOrder(order.scattered((at until at + items.size).toList(), playing, keep = queued + if (soon) 1 else 0))
+        // 1.9.2, "Fresh first": the new songs landed anywhere, so what's still to come is leaned again.
+        p.leanShuffleFresh(c)
     }
 
     /** Settings → Playback → "Songs, not videos" → Everywhere (#80). */
@@ -1451,6 +1453,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             else if (c.settings.current.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE) {
                 p.setShuffleOrder(HistoryShuffleOrder.shuffled(p.mediaItemCount, index) { p.currentMediaItemIndex })
                 service?.freshOrder = true
+                // After the seek below, so it leans what follows the tapped song.
+                if (FreshShuffle.on(c)) scope.launch { p.leanShuffleFresh(c) }
             }
         }
         // I313 (1.9.0, #829): unshuffled with "Tapping ahead skips the songs above it" on, the tapped song plays now in
@@ -1748,6 +1752,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         if (n < 2) return
         val cur = p.currentMediaItemIndex.coerceIn(0, n - 1)
         p.setShuffleOrder(HistoryShuffleOrder.shuffled(n, cur) { p.currentMediaItemIndex })
+        // 1.9.2: once the caller is done (shuffle on, queued songs in place), songs heard lately move back.
+        if (FreshShuffle.on(c)) scope.launch { p.leanShuffleFresh(c) }
     }
     fun cycleRepeat() = withPlayer { it.repeatMode = nextRepeatMode(it.repeatMode) }
 

@@ -4818,6 +4818,7 @@
     <string name="finds_n">%s পাওয়া যায়</string>
     <string name="up_to">সর্বোচ্চ</string>
     <string name="sort_most_played">সবচেয়ে বেশি বাজানো</string>
+    <string name="sort_least_played">সবচেয়ে কম বাজানো</string>
     <string name="sort_not_played_lately">সম্প্রতি বাজানো হয়নি</string>
     <string name="sort_random">এলোমেলো</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">দুই লাইনে মোড়ানো</string>
     <string name="playback_shuffle_button">শাফেল বোতাম</string>
     <string name="playback_shuffle_button_info">শাফেল ও স্মার্ট শাফেল: প্রতিটি ট্যাপে বন্ধ থেকে শাফেল, তারপর স্মার্ট শাফেল, তারপর আবার বন্ধ। শুধু শাফেল: বোতামটি শুধু শাফেল চালু-বন্ধ করে।</string>
+    <string name="shuffle_order_any">যেকোনো ক্রম</string>
+    <string name="shuffle_order_fresh">নতুনগুলো আগে</string>
+    <string name="shuffle_order_info">নতুনগুলো আগে গত কয়েক দিনে শোনা গানগুলোকে শেষের দিকে সরায়। কোনো গান বাদ যায় না। ছোট তালিকায়, আর ইতিহাস বিরতিতে থাকাকালীন, যেকোনো ক্রমই থাকে।</string>
     <string name="playback_keep_shuffle">পরের তালিকাতেও শাফেল চালু রাখুন</string>
     <string name="playback_keep_shuffle_info">আগের সারি শাফেল করা থাকলে, তালিকায় আপনি যে গান ট্যাপ করেন সেটি আগে চলে আর তালিকার বাকিটা শাফেল হয়। রেডিও, একক গান আর ভিডিও যেমন আছে তেমনই থাকে।</string>
     <string name="playback_face_down_pause">উপুড় করে রাখলে বিরতি দিন</string>

@@ -4818,6 +4818,7 @@
     <string name="finds_n">Hittar %s</string>
     <string name="up_to">Upp till</string>
     <string name="sort_most_played">Mest spelade</string>
+    <string name="sort_least_played">Minst spelade</string>
     <string name="sort_not_played_lately">Inte spelade på sistone</string>
     <string name="sort_random">Slumpvis</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">Bryt till två</string>
     <string name="playback_shuffle_button">Blanda-knapp</string>
     <string name="playback_shuffle_button_info">Blanda och Smart blandning: varje tryck går från av till Blanda till Smart blandning och tillbaka till av. Bara Blanda: knappen slår bara på och av Blanda.</string>
+    <string name="shuffle_order_any">Valfri ordning</string>
+    <string name="shuffle_order_fresh">Fräscht först</string>
+    <string name="shuffle_order_info">Fräscht först flyttar låtar du hört de senaste dagarna mot slutet. Inget hoppas över. Korta listor, och blandning när historiken är pausad, får valfri ordning.</string>
     <string name="playback_keep_shuffle">Behåll blandning för nästa lista</string>
     <string name="playback_keep_shuffle_info">När den senaste kön var blandad spelas låten du trycker på i en lista först och resten av listan blandas. Radio, enstaka låtar och videor lämnas som de är.</string>
     <string name="playback_face_down_pause">Pausa med skärmen nedåt</string>

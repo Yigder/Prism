@@ -4745,6 +4745,7 @@
     <string name="finds_n">Menemui %s</string>
     <string name="up_to">Sehingga</string>
     <string name="sort_most_played">Paling kerap dimainkan</string>
+    <string name="sort_least_played">Paling jarang dimainkan</string>
     <string name="sort_not_played_lately">Tidak dimainkan kebelakangan ini</string>
     <string name="sort_random">Rawak</string>
     <string name="rule_bpm">BPM</string>
@@ -4954,6 +4955,9 @@
     <string name="car_lines_wrap_two">Balut kepada dua</string>
     <string name="playback_shuffle_button">Butang rombak</string>
     <string name="playback_shuffle_button_info">Rombak dan Rombak Pintar: setiap ketikan beralih daripada mati ke Rombak, ke Rombak Pintar dan kembali ke mati. Rombak sahaja: butang hanya menghidupkan dan mematikan Rombak.</string>
+    <string name="shuffle_order_any">Sebarang susunan</string>
+    <string name="shuffle_order_fresh">Yang segar dahulu</string>
+    <string name="shuffle_order_info">Yang segar dahulu mengalihkan lagu yang anda dengar beberapa hari lalu ke arah penghujung. Tiada yang ditinggalkan. Senarai pendek, dan rombak semasa sejarah dijeda, kekal dalam sebarang susunan.</string>
     <string name="playback_keep_shuffle">Kekalkan rombak untuk senarai seterusnya</string>
     <string name="playback_keep_shuffle_info">Apabila baris gilir terakhir dirombak, lagu yang anda ketik dalam senarai dimainkan dahulu dan selebihnya senarai itu dirombak. Radio, lagu tunggal dan video dibiarkan.</string>
     <string name="playback_face_down_pause">Jeda apabila ditelangkupkan</string>

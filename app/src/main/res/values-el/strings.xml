@@ -4818,6 +4818,7 @@
     <string name="finds_n">Βρίσκει %s</string>
     <string name="up_to">Έως</string>
     <string name="sort_most_played">Τα πιο ακουσμένα</string>
+    <string name="sort_least_played">Τα λιγότερο ακουσμένα</string>
     <string name="sort_not_played_lately">Δεν έπαιξαν πρόσφατα</string>
     <string name="sort_random">Τυχαία</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">Αναδίπλωση σε δύο</string>
     <string name="playback_shuffle_button">Κουμπί τυχαίας αναπαραγωγής</string>
     <string name="playback_shuffle_button_info">Τυχαία και Έξυπνη τυχαία αναπαραγωγή: κάθε πάτημα πηγαίνει από ανενεργό σε Τυχαία αναπαραγωγή, μετά σε Έξυπνη τυχαία αναπαραγωγή και πάλι σε ανενεργό. Μόνο τυχαία αναπαραγωγή: το κουμπί απλώς ενεργοποιεί και απενεργοποιεί την Τυχαία αναπαραγωγή.</string>
+    <string name="shuffle_order_any">Όποια σειρά</string>
+    <string name="shuffle_order_fresh">Πρώτα τα φρέσκα</string>
+    <string name="shuffle_order_info">Το «Πρώτα τα φρέσκα» μεταφέρει προς το τέλος τα τραγούδια που ακούσατε τις τελευταίες ημέρες. Δεν παραλείπεται κανένα. Οι σύντομες λίστες, και η τυχαία αναπαραγωγή με το ιστορικό σε παύση, μένουν σε όποια σειρά.</string>
     <string name="playback_keep_shuffle">Τυχαία αναπαραγωγή και στην επόμενη λίστα</string>
     <string name="playback_keep_shuffle_info">Όταν η προηγούμενη ουρά ήταν ανακατεμένη, ένα τραγούδι που πατάς σε μια λίστα παίζει πρώτο και η υπόλοιπη λίστα ανακατεύεται. Τα ραδιόφωνα, τα μεμονωμένα τραγούδια και τα βίντεο μένουν ως έχουν.</string>
     <string name="playback_face_down_pause">Παύση όταν είναι ανάποδα</string>

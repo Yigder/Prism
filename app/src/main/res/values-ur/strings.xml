@@ -4818,6 +4818,7 @@
     <string name="finds_n">%s ملے</string>
     <string name="up_to">زیادہ سے زیادہ</string>
     <string name="sort_most_played">سب سے زیادہ چلے</string>
+    <string name="sort_least_played">سب سے کم چلے</string>
     <string name="sort_not_played_lately">حال میں نہیں چلے</string>
     <string name="sort_random">بے ترتیب</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">دو لائنوں میں</string>
     <string name="playback_shuffle_button">شفل بٹن</string>
     <string name="playback_shuffle_button_info">شفل اور سمارٹ شفل: ہر ٹیپ بند سے شفل، پھر سمارٹ شفل اور واپس بند پر جاتا ہے۔ صرف شفل: بٹن بس شفل آن اور آف کرتا ہے۔</string>
+    <string name="shuffle_order_any">کوئی بھی ترتیب</string>
+    <string name="shuffle_order_fresh">تازہ پہلے</string>
+    <string name="shuffle_order_info">تازہ پہلے پچھلے چند دنوں میں سنے گئے گانوں کو آخر کی طرف لے جاتا ہے۔ کوئی گانا چھوٹتا نہیں۔ مختصر فہرستوں میں، اور ہسٹری رکی ہونے پر، کوئی بھی ترتیب رہتی ہے۔</string>
     <string name="playback_keep_shuffle">اگلی فہرست کے لیے شفل آن رکھیں</string>
     <string name="playback_keep_shuffle_info">جب پچھلی قطار شفل تھی، تو فہرست میں جس گانے پر آپ ٹیپ کریں وہ پہلے چلتا ہے اور باقی فہرست شفل ہو جاتی ہے۔ ریڈیوز، اکیلے گانے اور ویڈیوز ویسے ہی رہتے ہیں۔</string>
     <string name="playback_face_down_pause">الٹا رکھنے پر روکیں</string>

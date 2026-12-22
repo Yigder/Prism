@@ -4745,6 +4745,7 @@
     <string name="finds_n">找到 %s</string>
     <string name="up_to">最多</string>
     <string name="sort_most_played">播放最多</string>
+    <string name="sort_least_played">播放最少</string>
     <string name="sort_not_played_lately">最近沒聽</string>
     <string name="sort_random">隨機</string>
     <string name="rule_bpm">BPM</string>
@@ -4954,6 +4955,9 @@
     <string name="car_lines_wrap_two">換成兩行</string>
     <string name="playback_shuffle_button">隨機播放按鈕</string>
     <string name="playback_shuffle_button_info">隨機播放和智慧隨機播放：每次輕觸會從關閉切換到隨機播放、智慧隨機播放，再回到關閉。僅隨機播放：按鈕只會開啟和關閉隨機播放。</string>
+    <string name="shuffle_order_any">任意順序</string>
+    <string name="shuffle_order_fresh">久未聽優先</string>
+    <string name="shuffle_order_info">「久未聽優先」會把最近幾天聽過的歌曲往後排。不會漏掉任何歌曲。較短的清單，以及記錄暫停時，仍按任意順序播放。</string>
     <string name="playback_keep_shuffle">下一個清單繼續隨機播放</string>
     <string name="playback_keep_shuffle_info">如果上一個待播清單是隨機播放的，你在清單中輕觸的歌曲會先播放，清單其餘部分則隨機排列。電台、單曲和影片維持不變。</string>
     <string name="playback_face_down_pause">螢幕朝下時暫停</string>

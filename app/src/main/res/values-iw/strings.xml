@@ -4891,6 +4891,7 @@
     <string name="finds_n">מוצא %s</string>
     <string name="up_to">עד</string>
     <string name="sort_most_played">הכי מושמעים</string>
+    <string name="sort_least_played">הכי פחות מושמעים</string>
     <string name="sort_not_played_lately">לא הושמעו לאחרונה</string>
     <string name="sort_random">אקראי</string>
     <string name="rule_bpm">BPM</string>
@@ -5108,6 +5109,9 @@
     <string name="car_lines_wrap_two">גלישה לשתי שורות</string>
     <string name="playback_shuffle_button">כפתור הערבוב</string>
     <string name="playback_shuffle_button_info">ערבוב וערבוב חכם: כל הקשה עוברת מכבוי לערבוב, לערבוב חכם וחזרה לכבוי. ערבוב בלבד: הכפתור רק מפעיל ומכבה את הערבוב.</string>
+    <string name="shuffle_order_any">כל סדר</string>
+    <string name="shuffle_order_fresh">הטריים קודם</string>
+    <string name="shuffle_order_info">״הטריים קודם״ מעביר לכיוון הסוף שירים ששמעת בימים האחרונים. שום שיר לא נשאר בחוץ. ברשימות קצרות, ובערבוב כשההיסטוריה מושהית, הסדר נשאר כלשהו.</string>
     <string name="playback_keep_shuffle">להשאיר ערבוב גם לרשימה הבאה</string>
     <string name="playback_keep_shuffle_info">כשהתור הקודם היה מעורבב, שיר שאתה מקיש עליו ברשימה מתנגן ראשון ושאר הרשימה מעורבב. רדיו, שירים בודדים וסרטונים נשארים כמו שהם.</string>
     <string name="playback_face_down_pause">השהיה כשהטלפון הפוך</string>

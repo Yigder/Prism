@@ -4818,6 +4818,7 @@
     <string name="finds_n">%s मिले</string>
     <string name="up_to">अधिकतम</string>
     <string name="sort_most_played">सबसे ज़्यादा बजे</string>
+    <string name="sort_least_played">सबसे कम बजे</string>
     <string name="sort_not_played_lately">हाल में नहीं बजे</string>
     <string name="sort_random">बेतरतीब</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">दो लाइनों में</string>
     <string name="playback_shuffle_button">शफ़ल बटन</string>
     <string name="playback_shuffle_button_info">शफ़ल और स्मार्ट शफ़ल: हर टैप बंद से शफ़ल, फिर स्मार्ट शफ़ल और फिर वापस बंद पर ले जाता है। सिर्फ़ शफ़ल: बटन बस शफ़ल को चालू और बंद करता है।</string>
+    <string name="shuffle_order_any">कोई भी क्रम</string>
+    <string name="shuffle_order_fresh">ताज़ा पहले</string>
+    <string name="shuffle_order_info">ताज़ा पहले, पिछले कुछ दिनों में सुने गए गानों को आखिर की ओर ले जाता है। कोई गाना छूटता नहीं। छोटी सूचियों में, और इतिहास रुका होने पर, कोई भी क्रम रहता है।</string>
     <string name="playback_keep_shuffle">अगली सूची के लिए शफ़ल चालू रखें</string>
     <string name="playback_keep_shuffle_info">जब पिछली कतार शफ़ल थी, तो सूची में टैप किया गया गाना पहले चलता है और उस सूची का बाकी हिस्सा शफ़ल होता है। रेडियो, अकेले गाने और वीडियो जैसे हैं वैसे रहते हैं।</string>
     <string name="playback_face_down_pause">उल्टा रखने पर रोकें</string>

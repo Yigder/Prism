@@ -4818,6 +4818,7 @@
     <string name="finds_n">%s پیدا می‌کند</string>
     <string name="up_to">تا</string>
     <string name="sort_most_played">پرپخش‌ترین</string>
+    <string name="sort_least_played">کم‌پخش‌ترین</string>
     <string name="sort_not_played_lately">اخیراً پخش‌نشده</string>
     <string name="sort_random">تصادفی</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">شکستن به دو سطر</string>
     <string name="playback_shuffle_button">دکمه پخش تصادفی</string>
     <string name="playback_shuffle_button_info">پخش تصادفی و پخش تصادفی هوشمند: هر ضربه از خاموش به پخش تصادفی، سپس به پخش تصادفی هوشمند و دوباره به خاموش می‌رود. فقط پخش تصادفی: دکمه فقط پخش تصادفی را روشن و خاموش می‌کند.</string>
+    <string name="shuffle_order_any">هر ترتیبی</string>
+    <string name="shuffle_order_fresh">اول تازه‌ها</string>
+    <string name="shuffle_order_info">«اول تازه‌ها» آهنگ‌هایی را که در چند روز گذشته شنیده‌اید به سمت آخر می‌برد. چیزی کنار گذاشته نمی‌شود. فهرست‌های کوتاه و پخش تصادفی هنگام توقف تاریخچه، به هر ترتیبی می‌مانند.</string>
     <string name="playback_keep_shuffle">پخش تصادفی برای فهرست بعدی روشن بماند</string>
     <string name="playback_keep_shuffle_info">اگر صف قبلی تصادفی بود، آهنگی که در یک فهرست لمس می‌کنید اول پخش می‌شود و بقیه آن فهرست تصادفی می‌شود. رادیوها، تک‌آهنگ‌ها و ویدیوها دست‌نخورده می‌مانند.</string>
     <string name="playback_face_down_pause">توقف هنگام وارونه گذاشتن</string>

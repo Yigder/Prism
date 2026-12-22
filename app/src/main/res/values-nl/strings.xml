@@ -4818,6 +4818,7 @@
     <string name="finds_n">Vindt %s</string>
     <string name="up_to">Tot</string>
     <string name="sort_most_played">Meest gespeeld</string>
+    <string name="sort_least_played">Minst gespeeld</string>
     <string name="sort_not_played_lately">Lang niet gespeeld</string>
     <string name="sort_random">Willekeurig</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">Over twee afbreken</string>
     <string name="playback_shuffle_button">Shuffleknop</string>
     <string name="playback_shuffle_button_info">Shuffle en Slimme shuffle: elke tik gaat van uit naar Shuffle naar Slimme shuffle en weer terug naar uit. Alleen shuffle: de knop zet Shuffle alleen aan en uit.</string>
+    <string name="shuffle_order_any">Willekeurig</string>
+    <string name="shuffle_order_fresh">Fris eerst</string>
+    <string name="shuffle_order_info">‘Fris eerst’ schuift nummers die je de afgelopen dagen hebt gehoord naar achteren. Er wordt niets overgeslagen. Korte lijsten, en shuffle terwijl de geschiedenis gepauzeerd is, blijven willekeurig.</string>
     <string name="playback_keep_shuffle">Shuffle aan houden voor de volgende lijst</string>
     <string name="playback_keep_shuffle_info">Als de vorige wachtrij geshuffeld was, speelt een nummer dat je in een lijst aantikt eerst en wordt de rest van die lijst geshuffeld. Radio\'s, losse nummers en video\'s blijven zoals ze zijn.</string>
     <string name="playback_face_down_pause">Pauzeren met scherm omlaag</string>

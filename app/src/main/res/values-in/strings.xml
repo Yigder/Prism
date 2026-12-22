@@ -4745,6 +4745,7 @@
     <string name="finds_n">Menemukan %s</string>
     <string name="up_to">Hingga</string>
     <string name="sort_most_played">Paling sering diputar</string>
+    <string name="sort_least_played">Paling jarang diputar</string>
     <string name="sort_not_played_lately">Belakangan tak diputar</string>
     <string name="sort_random">Acak</string>
     <string name="rule_bpm">BPM</string>
@@ -4954,6 +4955,9 @@
     <string name="car_lines_wrap_two">Jadi dua baris</string>
     <string name="playback_shuffle_button">Tombol acak</string>
     <string name="playback_shuffle_button_info">Acak dan Acak Pintar: setiap ketukan berpindah dari nonaktif ke Acak, ke Acak Pintar, lalu kembali nonaktif. Hanya Acak: tombol hanya mengaktifkan dan menonaktifkan Acak.</string>
+    <string name="shuffle_order_any">Urutan apa saja</string>
+    <string name="shuffle_order_fresh">Yang segar dulu</string>
+    <string name="shuffle_order_info">Yang segar dulu menggeser lagu yang Anda dengar beberapa hari terakhir ke arah akhir. Tidak ada yang dilewati. Daftar pendek, dan acak saat riwayat dijeda, tetap dalam urutan apa saja.</string>
     <string name="playback_keep_shuffle">Tetap acak untuk daftar berikutnya</string>
     <string name="playback_keep_shuffle_info">Jika antrean terakhir diacak, lagu yang kamu ketuk di daftar diputar lebih dulu dan sisa daftar itu diacak. Radio, lagu tunggal, dan video dibiarkan.</string>
     <string name="playback_face_down_pause">Jeda saat ditelungkupkan</string>

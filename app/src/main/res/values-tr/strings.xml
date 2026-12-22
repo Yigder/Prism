@@ -4818,6 +4818,7 @@
     <string name="finds_n">%s buluyor</string>
     <string name="up_to">En fazla</string>
     <string name="sort_most_played">En çok çalınan</string>
+    <string name="sort_least_played">En az çalınan</string>
     <string name="sort_not_played_lately">Son zamanlarda çalınmayan</string>
     <string name="sort_random">Rastgele</string>
     <string name="rule_bpm">BPM</string>
@@ -5031,6 +5032,9 @@
     <string name="car_lines_wrap_two">İki satıra böl</string>
     <string name="playback_shuffle_button">Karıştır düğmesi</string>
     <string name="playback_shuffle_button_info">Karıştır ve Akıllı Karıştırma: her dokunuş kapalıdan Karıştır\'a, oradan Akıllı Karıştırma\'ya ve tekrar kapalıya geçer. Yalnızca Karıştır: düğme yalnızca Karıştır\'ı açıp kapatır.</string>
+    <string name="shuffle_order_any">Herhangi bir sıra</string>
+    <string name="shuffle_order_fresh">Önce taze olanlar</string>
+    <string name="shuffle_order_info">Önce taze olanlar, son birkaç günde dinlediğin şarkıları sona doğru alır. Hiçbiri dışarıda kalmaz. Kısa listeler ve geçmiş duraklatılmışken karıştırma herhangi bir sırada kalır.</string>
     <string name="playback_keep_shuffle">Sonraki liste için karıştırmayı açık tut</string>
     <string name="playback_keep_shuffle_info">Son sıra karıştırılmışsa, bir listede dokunduğun şarkı önce çalar ve listenin geri kalanı karıştırılır. Radyolar, tekli şarkılar ve videolar olduğu gibi kalır.</string>
     <string name="playback_face_down_pause">Ters çevrilince duraklat</string>

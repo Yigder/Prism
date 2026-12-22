@@ -4891,6 +4891,7 @@
     <string name="finds_n">Trova %s</string>
     <string name="up_to">Fino a</string>
     <string name="sort_most_played">Più ascoltati</string>
+    <string name="sort_least_played">Meno ascoltati</string>
     <string name="sort_not_played_lately">Non ascoltati di recente</string>
     <string name="sort_random">Casuale</string>
     <string name="rule_bpm">BPM</string>
@@ -5108,6 +5109,9 @@
     <string name="car_lines_wrap_two">A capo su due</string>
     <string name="playback_shuffle_button">Pulsante Casuale</string>
     <string name="playback_shuffle_button_info">Casuale e Casuale intelligente: ogni tocco passa da disattivato a Casuale, a Casuale intelligente e di nuovo a disattivato. Solo Casuale: il pulsante attiva e disattiva solo Casuale.</string>
+    <string name="shuffle_order_any">Qualsiasi ordine</string>
+    <string name="shuffle_order_fresh">Prima le novità</string>
+    <string name="shuffle_order_info">Prima le novità sposta verso la fine i brani che hai ascoltato negli ultimi giorni. Non viene escluso nulla. Gli elenchi brevi, e la riproduzione casuale con la cronologia in pausa, restano in qualsiasi ordine.</string>
     <string name="playback_keep_shuffle">Mantieni Casuale per l\'elenco successivo</string>
     <string name="playback_keep_shuffle_info">Se l\'ultima coda era in ordine casuale, il brano che tocchi in un elenco parte per primo e il resto dell\'elenco viene mescolato. Radio, singoli brani e video restano come sono.</string>
     <string name="playback_face_down_pause">Pausa a faccia in giù</string>
