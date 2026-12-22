@@ -45,6 +45,57 @@ class RewindPartsTest {
         assertEquals(3_030L, tokyo.sum())
     }
 
+    /**
+     * 1.9.2: the hours, weekdays and days come from one pass. The same numbers as the three passes they replaced (kept
+     * here as they were), on made-up plays over two years in several zones, their clock changes' nights well covered.
+     */
+    @Test
+    fun onePassGivesTheNumbersOfTheThree() {
+        for (name in listOf("America/New_York", "Europe/Berlin", "Asia/Tokyo", "Asia/Kolkata", "Australia/Lord_Howe", "Pacific/Apia", "America/Santiago", "UTC")) {
+            val zone = ZoneId.of(name)
+            val random = java.util.Random(name.hashCode().toLong())
+            val from = at(zone, 2025, 11, 1, 0)
+            val changes = generateSequence(zone.rules.nextTransition(java.time.Instant.ofEpochMilli(from))) { zone.rules.nextTransition(it.instant) }
+                .takeWhile { it.instant.toEpochMilli() < from + 500L * 86_400_000 }.take(4).toList()
+            val spread = List(3_000) { play("s", from + (random.nextDouble() * 500 * 86_400_000).toLong(), 1L + random.nextInt(400_000)) }
+            val nights = changes.flatMap { c -> List(200) { play("n", c.instant.toEpochMilli() + random.nextInt(6 * 3_600_000) - 3 * 3_600_000, 1L + random.nextInt(400_000)) } }
+            // Whole hours too, at the edges of days and hours.
+            val edges = List(300) { play("e", from + random.nextInt(12_000) * 3_600_000L, 60_000) }
+            val events = (spread + nights + edges).sortedBy { it.timestamp }
+            if (name in setOf("America/New_York", "Europe/Berlin", "Australia/Lord_Howe", "America/Santiago")) assertTrue(name, changes.isNotEmpty())
+
+            // As the three passes were.
+            val byHour = LongArray(24); val byWeekday = LongArray(7); val byDay = HashMap<java.time.LocalDate, Long>()
+            val week = LongArray(168)
+            for (e in events) {
+                val t = java.time.Instant.ofEpochMilli(e.timestamp).atZone(zone)
+                byHour[t.hour] += e.playedMs
+                byWeekday[t.dayOfWeek.value - 1] += e.playedMs
+                byDay.merge(t.toLocalDate(), e.playedMs, Long::plus)
+                week[(t.dayOfWeek.value - 1) * 24 + t.hour] += e.playedMs
+            }
+            val biggest = byDay.maxByOrNull { it.value }!!
+            var longest = 0; var run = 0; var prev: java.time.LocalDate? = null
+            for (d in byDay.keys.sorted()) { run = if (prev?.plusDays(1) == d) run + 1 else 1; longest = maxOf(longest, run); prev = d }
+
+            val times = com.prism.music.data.PlayTimes.of(events, zone)
+            val h = times.habits()
+            assertEquals(name, byHour.toList(), h.byHour.toList())
+            assertEquals(name, byWeekday.toList(), h.byWeekday.toList())
+            assertEquals(name, week.toList(), times.weekHours())
+            assertEquals(name, longest, h.longestStreak)
+            assertEquals(name, biggest.key to biggest.value, h.biggestDay to h.biggestDayMs)
+            for (year in 2025..2027) {
+                val days = LongArray(java.time.Year.of(year).length())
+                for (e in events) { val d = java.time.Instant.ofEpochMilli(e.timestamp).atZone(zone); if (d.year == year) days[d.dayOfYear - 1] += e.playedMs }
+                assertEquals("$name $year", days.toList(), times.days(year))
+            }
+        }
+        val none = com.prism.music.data.PlayTimes.of(emptyList(), ZoneId.of("UTC"))
+        assertEquals(0L, none.weekHours().sum() + none.days(2026).sum() + none.habits().biggestDayMs + none.habits().longestStreak)
+        assertEquals(null, none.habits().biggestDay)
+    }
+
     @Test
     fun theWeekClockPutsEachPlayInItsLocalHour() {
         val zone = ZoneId.of("Europe/Berlin")
