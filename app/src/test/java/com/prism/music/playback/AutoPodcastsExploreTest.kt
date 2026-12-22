@@ -15,6 +15,9 @@ import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.SongItem
 import com.prism.music.data.model.Song
 import com.prism.music.ui.screens.settings.carFoldersAfter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
@@ -35,7 +38,7 @@ class AutoPodcastsExploreTest {
     private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
     private val usual = listOf(MediaTree.HOME, MediaTree.MADE_FOR_YOU, MediaTree.RECENT, MediaTree.LIBRARY)
 
-    private var away = false
+    @Volatile private var away = false
     private var signedIn = false
     private var account = emptyList<PodcastItem>()
     private var accountAsked = 0
@@ -216,5 +219,35 @@ class AutoPodcastsExploreTest {
         assertEquals(C.TIME_UNSET, runBlocking { tree.episodePick(newest) }!!.second)
         // A car that kept the row after Prism was closed: the tree is new and has listed nothing.
         assertEquals(90_000L, runBlocking { tree().episodePick(middle) }!!.second)
+    }
+
+    /** The car isn't told to read a list again when nothing in it changed, nor for a network gone a moment. */
+    @Test fun theCarReadsAgainOnlyWhatChanged() = runBlocking {
+        val c = app.container
+        val tree = tree()
+        val told = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val job = launch(Dispatchers.Default) { tree.tabChanges(settle = 50, away = 1_500).collect { told += it } }
+        try {
+            delay(500)
+            // Offline for a moment: a change elsewhere has it looked at again while away.
+            away = true
+            c.episodes.save(Song("yt-a", "Only online", isEpisode = true), 60_000, 600_000)
+            delay(400)
+            away = false
+            c.episodes.save(Song("local:a", "On the phone", isEpisode = true), 60_000, 600_000)
+            waitFor { told.isNotEmpty() }
+            delay(400)
+            assertEquals("the usual tabs didn't change", listOf(MediaTree.LIBRARY, MediaTree.PODCASTS), told.toList())
+            // Away for good: Explore goes from Library, the tabs stay.
+            told.clear()
+            away = true
+            c.episodes.save(Song("local:b", "Another", isEpisode = true), 60_000, 600_000)
+            delay(400)
+            assertEquals(emptyList<String>(), told.toList())
+            waitFor { told.size >= 3 }
+            assertEquals(listOf(MediaTree.LIBRARY, MediaTree.PODCASTS, MediaTree.EXPLORE), told.toList())
+        } finally {
+            job.cancel()
+        }
     }
 }

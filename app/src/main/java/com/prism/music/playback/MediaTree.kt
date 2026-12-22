@@ -33,7 +33,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.transform
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -63,6 +63,8 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         /** One mood or genre: its page's id, then "|" and what that page is asked with. */
         const val MOOD = "xm:"
         private const val EXPLORE_KEPT_MS = 30 * 60_000L
+        /** How long the network is gone before the car's lists leave out what needs it. */
+        private const val AWAY_MS = 30_000L
         private const val SHELF_EACH = 25
         const val ROOT = "root"
         const val HOME = "home"
@@ -534,16 +536,36 @@ class MediaTree(private val c: AppContainer, private val feeds: CarFeeds = CarFe
         )
     }
 
-    /** Podcasts or Explore appearing or going (a first episode, the network lost or back): read their places again. */
+    /** Where Podcasts and Explore are listed right now: the tabs, and the two folders in Library. */
+    private data class Places(val tabs: List<String>, val podcasts: Boolean, val explore: Boolean)
+
+    /**
+     * Podcasts or Explore appearing or going (a first episode, the network lost or back): only the lists that really
+     * changed are read again, and a tab only when the tabs did. A network lost for less than [AWAY_MS] (a tunnel) changes
+     * nothing: the list a driver is looking at isn't read again for it.
+     */
     @OptIn(kotlinx.coroutines.FlowPreview::class)
-    private fun tabChanges(settle: Long): kotlinx.coroutines.flow.Flow<String> = combine(
-        c.episodes.inProgress,
-        kotlinx.coroutines.flow.flow { emitAll(c.rssPodcasts.shows) },
-        c.settings.flow.map { it.isLoggedIn }.distinctUntilChanged(),
-        c.network.online,
-    ) { _, _, _, _ -> hasPodcasts() to feeds.offline() }
-        .flowOn(Dispatchers.IO).distinctUntilChanged().drop(1).debounce(settle)
-        .transform { emit(ROOT); emit(LIBRARY); emit(PODCASTS); emit(EXPLORE) }
+    internal fun tabChanges(settle: Long, away: Long = AWAY_MS): kotlinx.coroutines.flow.Flow<String> = kotlinx.coroutines.flow.flow {
+        var told: Places? = null
+        combine(
+            c.episodes.inProgress,
+            kotlinx.coroutines.flow.flow { emitAll(c.rssPodcasts.shows) },
+            c.settings.flow.map { it.isLoggedIn to it.behavior.carFolders }.distinctUntilChanged(),
+            c.network.online,
+        ) { _, _, (_, chosen), _ -> Places(rootIds(chosen), hasPodcasts(), !feeds.offline()) }
+            .flowOn(Dispatchers.IO)
+            .distinctUntilChanged()
+            .onEach { if (told == null) told = it }
+            .debounce { if (it.explore) settle else maxOf(settle, away) }
+            .collect { now ->
+                val before = told
+                told = now
+                if (before == null || before == now) return@collect
+                if (before.tabs != now.tabs) emit(ROOT)
+                if (before.podcasts != now.podcasts || before.explore != now.explore) { emit(LIBRARY); emit(PODCASTS) }
+                if (before.explore != now.explore) emit(EXPLORE)
+            }
+    }
 
     /** Calls [notify] with each Library folder that changed and its item count, in [scope] (the session's), until it ends. */
     fun watchLibrary(scope: kotlinx.coroutines.CoroutineScope, settle: Long = 400L, notify: (parentId: String, count: Int) -> Unit) =
