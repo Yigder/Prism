@@ -1,5 +1,12 @@
 package com.prism.music
 
+import java.io.IOException
+import coil3.request.SuccessResult
+import coil3.request.ErrorResult
+import coil3.intercept.Interceptor
+import coil3.asImage
+import coil3.SingletonImageLoader
+import coil3.ImageLoader
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -26,7 +33,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /** The widgets just after Prism's process starts, before anything has played. */
 @RunWith(RobolectricTestRunner::class)
@@ -88,19 +94,30 @@ class WidgetStateTest {
         assertNull("nothing was drawn for the tap", field("state").get(Widgets))
     }
 
+    @OptIn(coil3.annotation.DelicateCoilApi::class)
     @Test fun aCoverThatFailedToLoadIsTriedAgain() {
-        val cover = File(context.cacheDir, "widget_cover_test.png").apply { delete() }
-        last(Song("vid_widgetcover", "Made-up Cover", thumbnail = "file:///${cover.absolutePath.substringAfter(':').replace('\\', '/').trimStart('/')}"))
-        shadowOf(AppWidgetManager.getInstance(context)).createWidget(PrismWidget::class.java, R.layout.widget_prism)
-        fun draw() {
-            Widgets.refresh(context)
-            val job = field("job").get(Widgets) as kotlinx.coroutines.Job
-            waitFor("drawn") { job.isCompleted }
+        var reachable = false
+        val cover = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        SingletonImageLoader.setUnsafe(ImageLoader.Builder(context).components {
+            add(Interceptor { chain ->
+                if (reachable) SuccessResult(cover.asImage(), chain.request) else ErrorResult(null, chain.request, IOException("made up"))
+            })
+        }.build())
+        try {
+            last(Song("vid_widgetcover", "Made-up Cover", thumbnail = "https://example.invalid/cover.png"))
+            shadowOf(AppWidgetManager.getInstance(context)).createWidget(PrismWidget::class.java, R.layout.widget_prism)
+            fun draw() {
+                Widgets.refresh(context)
+                val job = field("job").get(Widgets) as kotlinx.coroutines.Job
+                waitFor("drawn") { job.isCompleted }
+            }
+            draw()
+            assertNull("no cover yet", field("art").get(Widgets))
+            reachable = true
+            draw()
+            assertNotNull("the cover loads now", field("art").get(Widgets))
+        } finally {
+            SingletonImageLoader.reset()
         }
-        draw()
-        assertNull("no cover yet", field("art").get(Widgets))
-        cover.outputStream().use { Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }
-        draw()
-        assertNotNull("the cover loads now", field("art").get(Widgets))
     }
 }

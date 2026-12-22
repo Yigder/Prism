@@ -1,5 +1,9 @@
 package com.prism.music
 
+import org.robolectric.shadows.ShadowNetworkCapabilities
+import org.robolectric.Shadows.shadowOf
+import android.net.NetworkCapabilities
+import android.net.ConnectivityManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -184,6 +188,11 @@ class ScreensAudit191Test {
 
     // B9: "Try again" after a failed search did nothing.
     @Test fun tryAgainSearchesAgain() {
+        // Online, or the search looks on the phone only.
+        val cm = app.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
         val container = c
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {

@@ -80,6 +80,7 @@ class QueueListsAuditTest {
     }
 
     private fun sameAsRebuilt(after: String) {
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() // the player tells of a change in a message
         val (queue, next, played) = rebuilt()
         assertEquals("queue after $after", queue, c.player.queue.value)
         assertEquals("up next after $after", next, c.player.upNext.value)
