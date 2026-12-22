@@ -23,6 +23,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Immersive artwork** can stretch the cover to fill the screen (#862).
 - **History:** "Remove all plays of this song" in a song's menu, with Undo (#882), and Shuffle takes your whole history or search, not only the part on screen (#678).
 - **Android Auto:** long lists have a "Jump to the end" row.
+- **Tablets:** the player's side panel can be closed (tap its open tab, or the Lyrics button), and it opens the way you left it (#891).
+- **On TV:** Back can stop the music when it leaves Prism. It is in the Sound settings, off by default (#887).
+- **Replay** shows your top 20 artists instead of 12, and can leave out Milestones (Settings → Recommendations).
 - **Windows keys:** M mutes and unmutes, and Shift with Left or Right jumps 10 seconds (#895).
 - **Windows full player:** a button at the top right puts the side panel away, with the player in the middle. Prism remembers it (#895).
 - A new community Look, Bruma, by jesusmabas (#857).
@@ -57,6 +60,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Songs YouTube doesn't play where you are (signed in):** Prism moves on to the next song at once, instead of loading for about half a minute.
 - **Songs that kept loading or stayed silent with Prism in the background (signed in):** Android could end the part of the phone that unlocks YouTube's links, and Prism then did its heaviest work again for each song. It does that work once now, keeps the result, and starts again at once when Android ends it. Songs also start faster after Prism is opened.
 - **Sleep timer:** "End of song" now stops at the end of the song with Crossfade or Automix on (#864).
+- **Pairing with a computer or another phone:** when this phone is on mobile data and can't reach it, Prism says so and what to do.
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
 - **Android Auto:** holding next or previous waits a little longer before it moves inside the song, and one hold is one jump of 10 seconds (#812).
 - **Spotify links:** long playlists come in whole when you are signed in to Spotify (without it, Spotify lists only the first 100 songs), and one you deleted can be imported again (#865).
@@ -603,9 +607,9 @@ Prism's own, designed and built from scratch for Prism: the phone finds the vide
 - **Monthly recap.** In a month's first week, Home shows last month at a glance; a tap opens that month's story. A notification for it is off until you turn it on.
 - **Rewind 2026** opens on December 1 with four new slides: your year day by day, your week hour by hour, the songs Prism found for you that you kept playing, and your milestones. Every slide you share now says Prism Rewind and the year. Rewinds of past years stay as they were.
 - **Replay on your home screen.** Two widgets: this week's top song, or the top song and artist.
-- **Finish the lyric** (off by default, Settings → Recommendations & history → Replay). Guess the last word of lines from your most played songs, from lyrics already saved on your phone.
+- **Finish the lyric** (off by default, Settings → Recommendations → Replay). Guess the last word of lines from your most played songs, from lyrics already saved on your phone.
 - **Share the clock and the calendar** as a picture.
-- **Notifications in one row.** Rewind's, the monthly recap's and the milestones' notifications sit together under Settings → Recommendations & history → Replay → Notifications. The two new ones are off by default.
+- **Notifications in one row.** Rewind's, the monthly recap's and the milestones' notifications sit together under Settings → Recommendations → Replay → Notifications. The two new ones are off by default.
 
 ### New
 
