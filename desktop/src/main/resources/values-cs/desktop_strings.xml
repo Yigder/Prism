@@ -394,9 +394,6 @@
     <string name="d_guide_links_title">Odkazy a soubory</string>
     <string name="d_guide_links_body">Vlož nebo přetáhni do Prism jakýkoli odkaz z YouTube Music, YouTube nebo prism:// a hned se otevře.</string>
     <string name="d_whats_new_intro">Co je nového v Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Obrazovka Ambient: velký obal, hodiny a texty v reálném čase z nabídky přehrávače nebo přes Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Odkazy z YouTube Music a prism:// otevřeš vložením do hledání nebo přetažením do okna.</string>
-    <string name="d_whats_new_blend">Blend: sdílej svůj vkus jako QR kód pro telefon kamaráda, nebo vlož jeho kód v Knihovna → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Stažení %1$s MB, %2$s MB v tomto počítači</string>
     <string name="d_sing_separates_each_song_s_voice">Zpívání odděluje hlas každé skladby od hudby přímo v tomto počítači, bez serveru. Potřebuje jednorázové stažení: %1$s.</string>

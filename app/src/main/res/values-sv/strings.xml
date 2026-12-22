@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">Visa låttext</string>
     <string name="back_10_seconds">Bakåt 10 sekunder</string>
     <string name="ahead_30_seconds">Framåt 30 sekunder</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Prism känner inte till någon bästa del för \"%1$s\" än, så den spelas från början</string>
     <string name="videos_play_on_this_phone_while">Videor spelas på den här telefonen. Vid castning får högtalaren eller tv:n låten</string>
     <string name="couldn_t_get_this_song_ready">Det gick inte att förbereda den här låten</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">Midnatt</string>
     <string name="pure_black_thin_icons_a_deep">Helsvart, tunna ikoner, en djup blå</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradient</string>
     <string name="mono_type_neon_light_sharp_corners">Monospace-typsnitt, neonljus, skarpa hörn</string>
     <string name="rounded_type_extra_round_corners_pastels">Rundat typsnitt, extra rundade hörn, pasteller</string>
     <string name="studio">Studio</string>

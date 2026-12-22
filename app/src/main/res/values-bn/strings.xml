@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">লিরিক্স দেখান</string>
     <string name="back_10_seconds">১০ সেকেন্ড পেছনে</string>
     <string name="ahead_30_seconds">৩০ সেকেন্ড সামনে</string>
-    <string name="radio_3">%1$s রেডিও</string>
     <string name="prism_doesn_t_know_a_best">Prism এখনও \"%1$s\"-এর সেরা অংশ জানে না, তাই শুরু থেকে চালাচ্ছে</string>
     <string name="videos_play_on_this_phone_while">ভিডিও এই ফোনে চলে। কাস্ট করার সময় স্পিকার বা টিভি গানটি পায়</string>
     <string name="couldn_t_get_this_song_ready">এই গানটি তৈরি করা যায়নি</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">একদম কালো, সরু আইকন, গাঢ় নীল</string>
     <string name="neon">Neon</string>
+    <string name="gradient">গ্র্যাডিয়েন্ট</string>
     <string name="mono_type_neon_light_sharp_corners">মনো লেখা, নিয়ন আলো, তীক্ষ্ণ কোণ</string>
     <string name="rounded_type_extra_round_corners_pastels">গোলাকার লেখা, বাড়তি গোল কোণ, প্যাস্টেল</string>
     <string name="studio">Studio</string>

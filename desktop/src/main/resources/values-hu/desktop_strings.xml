@@ -392,9 +392,6 @@
     <string name="d_guide_links_title">Linkek és fájlok</string>
     <string name="d_guide_links_body">Illessz be vagy húzz a Prismre bármilyen YouTube Music, YouTube vagy prism:// linket, és azonnal megnyílik.</string>
     <string name="d_whats_new_intro">Ezek az újdonságok a Prism Desktop %1$s verziójában.</string>
-    <string name="d_whats_new_ambient">Hangulat asztali képernyő: nagy borító, óra és élő dalszöveg a lejátszó menüjéből vagy a Ctrl+Shift+A-val.</string>
-    <string name="d_whats_new_links">A YouTube Music és prism:// linkeket megnyithatod a keresőbe illesztéssel vagy az ablakra húzással.</string>
-    <string name="d_whats_new_blend">Blend: oszd meg az ízlésedet QR-kódként egy barát telefonjára, vagy illeszd be az övét a Könyvtár → Blend alatt.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB letöltés, %2$s MB ezen a számítógépen</string>
     <string name="d_sing_separates_each_song_s_voice">Az Éneklés ezen a számítógépen választja szét minden dal énekhangját a zenétől, szerver nélkül. Egyszeri letöltés kell hozzá: %1$s.</string>

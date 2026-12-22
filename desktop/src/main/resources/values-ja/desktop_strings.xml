@@ -391,9 +391,6 @@
     <string name="d_guide_links_title">リンクとファイル</string>
     <string name="d_guide_links_body">YouTube Music、YouTube、prism:// のリンクを Prism に貼り付けるかドロップすると、すぐに開けます。</string>
     <string name="d_whats_new_intro">Prism Desktop %1$s の新機能です。</string>
-    <string name="d_whats_new_ambient">アンビエントのデスク画面：大きなジャケット、時計、リアルタイムの歌詞。プレーヤーのメニューまたは Ctrl+Shift+A で開きます。</string>
-    <string name="d_whats_new_links">YouTube Music や prism:// のリンクを、検索に貼り付けるかウィンドウにドロップして開けます。</string>
-    <string name="d_whats_new_blend">Blend：好みを QR コードにして友だちのスマホで共有するか、友だちのコードをライブラリ → Blend に貼り付けます。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">ダウンロード %1$s MB、このパソコンで %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">シングは、このパソコンで各曲のボーカルを音楽から分離します。サーバーは使いません。一度だけダウンロードが必要です：%1$s。</string>

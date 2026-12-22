@@ -1425,7 +1425,7 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
     val label = MaterialTheme.colorScheme.onSurfaceVariant
     val anim = remember(months) { Animatable(0f) }
     LaunchedEffect(months) { anim.animateTo(1f, tween(900)) }
-    val names = listOf("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")
+    val names = monthLetters()
     // 1.8.6: each bar says its own total over it ("116h"), so the graph reads without guessing from the tallest one.
     val hours = LocalAppSettings.current.replayHours
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()

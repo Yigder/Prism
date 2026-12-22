@@ -181,7 +181,7 @@ object SpectrumPresets {
 
     /** "From the cover" (#123, 1.7.7): the light takes the playing cover's colors ([coverStops]). */
     const val COVER = "COVER"
-    const val COVER_LABEL = "From the cover"
+    val COVER_LABEL: String get() = tr(R.string.from_the_cover)
 
     /**
      * The playing cover's colors for [COVER], picked from the palette Prism already makes for each song (MainActivity), in

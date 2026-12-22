@@ -2788,7 +2788,6 @@
     <string name="show_lyrics">הצגת המילים</string>
     <string name="back_10_seconds">10 שניות אחורה</string>
     <string name="ahead_30_seconds">30 שניות קדימה</string>
-    <string name="radio_3">רדיו %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism עדיין לא מכיר קטע הכי טוב ל-״%1$s״, ולכן הוא מתנגן מההתחלה</string>
     <string name="videos_play_on_this_phone_while">סרטונים מתנגנים בטלפון הזה. בזמן העברה, הרמקול או הטלוויזיה מקבלים את השיר</string>
     <string name="couldn_t_get_this_song_ready">לא ניתן להכין את השיר הזה</string>
@@ -3030,6 +3029,7 @@
     <string name="midnight">חצות</string>
     <string name="pure_black_thin_icons_a_deep">שחור מלא, סמלים דקים, כחול עמוק</string>
     <string name="neon">ניאון</string>
+    <string name="gradient">מעבר צבעים</string>
     <string name="mono_type_neon_light_sharp_corners">כתב ברוחב קבוע, אור ניאון, פינות חדות</string>
     <string name="rounded_type_extra_round_corners_pastels">כתב מעוגל, פינות עגולות במיוחד, פסטלים</string>
     <string name="studio">סטודיו</string>

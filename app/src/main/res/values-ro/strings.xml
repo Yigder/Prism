@@ -2788,7 +2788,6 @@
     <string name="show_lyrics">Afișează versurile</string>
     <string name="back_10_seconds">Înapoi 10 secunde</string>
     <string name="ahead_30_seconds">Înainte 30 de secunde</string>
-    <string name="radio_3">Radio %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism nu știe încă partea cea mai bună din „%1$s”, așa că o redă de la început</string>
     <string name="videos_play_on_this_phone_while">Videoclipurile se redau pe acest telefon. În timpul proiectării, boxa sau televizorul primește melodia</string>
     <string name="couldn_t_get_this_song_ready">Melodia nu a putut fi pregătită</string>
@@ -3030,6 +3029,7 @@
     <string name="midnight">Miezul nopții</string>
     <string name="pure_black_thin_icons_a_deep">Negru pur, pictograme subțiri, un albastru profund</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradient</string>
     <string name="mono_type_neon_light_sharp_corners">Font mono, lumină neon, colțuri ascuțite</string>
     <string name="rounded_type_extra_round_corners_pastels">Font rotunjit, colțuri foarte rotunde, pasteluri</string>
     <string name="studio">Studio</string>

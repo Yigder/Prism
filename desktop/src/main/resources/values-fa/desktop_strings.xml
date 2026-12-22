@@ -392,9 +392,6 @@
     <string name="d_guide_links_title">پیوندها و فایل‌ها</string>
     <string name="d_guide_links_body">هر پیوند YouTube Music، YouTube یا prism:// را در Prism جای‌گذاری کنید یا روی آن رها کنید تا بلافاصله باز شود.</string>
     <string name="d_whats_new_intro">تازه‌های Prism Desktop %1$s اینجاست.</string>
-    <string name="d_whats_new_ambient">صفحه «محیطی» روی میز کار: کاور بزرگ، ساعت و متن زنده آهنگ، از منوی پخش‌کننده یا با Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">پیوندهای YouTube Music و prism:// را با جای‌گذاری در جستجو یا رها کردن روی پنجره باز کنید.</string>
-    <string name="d_whats_new_blend">Blend: سلیقه‌تان را به‌صورت کد QR برای گوشی یک دوست به اشتراک بگذارید، یا کد او را در کتابخانه ← Blend جای‌گذاری کنید.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">دانلود %1$s مگابایت، %2$s مگابایت روی این رایانه</string>
     <string name="d_sing_separates_each_song_s_voice">همخوانی صدای هر آهنگ را روی همین رایانه از موسیقی‌اش جدا می‌کند، بدون سرور. به یک دانلود یک‌باره نیاز دارد: %1$s.</string>

@@ -133,7 +133,7 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
                             syncing -> tr(R.string.updating)
                             error != null -> tr(R.string.last_update_failed, error)
                             lastSynced > 0 -> tr(R.string.updated, title ?: tr(R.string.playlist), DateUtils.getRelativeTimeSpanString(lastSynced, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))
-                            else -> "\"${title ?: "Playlist"}\""
+                            else -> "\"${title ?: tr(R.string.playlist)}\""
                         },
                         style = MaterialTheme.typography.bodyMedium, color = if (error != null && !syncing) scheme.error else scheme.onSurfaceVariant,
                     )

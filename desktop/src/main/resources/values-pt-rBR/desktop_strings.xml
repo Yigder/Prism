@@ -393,9 +393,6 @@
     <string name="d_guide_links_title">Links e arquivos</string>
     <string name="d_guide_links_body">Cole ou solte qualquer link do YouTube Music, do YouTube ou prism:// no Prism para abri-lo na hora.</string>
     <string name="d_whats_new_intro">Veja as novidades do Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Tela de mesa Ambiente: capa grande, relógio e letra ao vivo pelo menu do player ou Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Abra links do YouTube Music e prism:// colando em Buscar ou soltando na janela.</string>
-    <string name="d_whats_new_blend">Blend: compartilhe seu gosto como QR code para o celular de um amigo ou cole o código dele em Biblioteca → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Download de %1$s MB, %2$s MB neste computador</string>
     <string name="d_sing_separates_each_song_s_voice">O Cantar separa a voz de cada música do instrumental neste computador, sem servidor. Precisa de um download único: %1$s.</string>

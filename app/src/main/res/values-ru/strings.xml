@@ -2789,7 +2789,6 @@
     <string name="show_lyrics">Показать текст</string>
     <string name="back_10_seconds">Назад на 10 секунд</string>
     <string name="ahead_30_seconds">Вперёд на 30 секунд</string>
-    <string name="radio_3">Радио: %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism пока не знает лучший момент «%1$s», поэтому песня играет с начала</string>
     <string name="videos_play_on_this_phone_while">Видео играет на этом телефоне. Во время трансляции колонка или телевизор получают песню</string>
     <string name="couldn_t_get_this_song_ready">Не удалось подготовить эту песню</string>
@@ -3031,6 +3030,7 @@
     <string name="midnight">Полночь</string>
     <string name="pure_black_thin_icons_a_deep">Чистый чёрный, тонкие значки, глубокий синий</string>
     <string name="neon">Неон</string>
+    <string name="gradient">Градиент</string>
     <string name="mono_type_neon_light_sharp_corners">Моноширинный шрифт, неоновый свет, острые углы</string>
     <string name="rounded_type_extra_round_corners_pastels">Округлый шрифт, очень круглые углы, пастель</string>
     <string name="studio">Студия</string>

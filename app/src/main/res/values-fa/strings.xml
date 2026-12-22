@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">نمایش متن آهنگ</string>
     <string name="back_10_seconds">۱۰ ثانیه عقب</string>
     <string name="ahead_30_seconds">۳۰ ثانیه جلو</string>
-    <string name="radio_3">رادیو %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism هنوز بهترین بخش «%1$s» را نمی‌داند، پس از اول پخش می‌کند</string>
     <string name="videos_play_on_this_phone_while">ویدیوها روی این گوشی پخش می‌شوند. هنگام پخش روی دستگاه، بلندگو یا تلویزیون آهنگ را می‌گیرد</string>
     <string name="couldn_t_get_this_song_ready">آماده کردن این آهنگ ممکن نشد</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">نیمه‌شب</string>
     <string name="pure_black_thin_icons_a_deep">سیاه خالص، آیکون‌های نازک، آبی عمیق</string>
     <string name="neon">نئون</string>
+    <string name="gradient">گرادیان</string>
     <string name="mono_type_neon_light_sharp_corners">حروف تک‌فاصله، نور نئونی، گوشه‌های تیز</string>
     <string name="rounded_type_extra_round_corners_pastels">حروف گرد، گوشه‌های خیلی گرد، رنگ‌های پاستلی</string>
     <string name="studio">استودیو</string>

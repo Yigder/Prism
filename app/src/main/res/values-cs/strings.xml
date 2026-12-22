@@ -2789,7 +2789,6 @@
     <string name="show_lyrics">Zobrazit texty</string>
     <string name="back_10_seconds">Zpět o 10 sekund</string>
     <string name="ahead_30_seconds">Dopředu o 30 sekund</string>
-    <string name="radio_3">Rádio %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism zatím nezná nejlepší část skladby „%1$s“, takže hraje od začátku</string>
     <string name="videos_play_on_this_phone_while">Videa hrají v tomto telefonu. Při odesílání dostane reproduktor nebo televize skladbu</string>
     <string name="couldn_t_get_this_song_ready">Tuto skladbu se nepodařilo připravit</string>
@@ -3031,6 +3030,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Čistě černá, tenké ikony, sytá modrá</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Přechod</string>
     <string name="mono_type_neon_light_sharp_corners">Neproporcionální písmo, neonové světlo, ostré rohy</string>
     <string name="rounded_type_extra_round_corners_pastels">Zaoblené písmo, extra zaoblené rohy, pastely</string>
     <string name="studio">Studio</string>

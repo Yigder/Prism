@@ -405,9 +405,6 @@
     <string name="d_guide_links_title">Links and files</string>
     <string name="d_guide_links_body">Paste or drop any YouTube Music, YouTube, or prism:// link onto Prism to open it right away.</string>
     <string name="d_whats_new_intro">Here is what is new in Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Ambient desk screen: big cover, clock, and live lyrics from the player menu or Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Open YouTube Music and prism:// links by pasting into Search or dropping onto the window.</string>
-    <string name="d_whats_new_blend">Blend: share your taste as a QR code for a friend\'s phone or paste their code in Library → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB download, %2$s MB on this computer</string>
     <string name="d_sing_separates_each_song_s_voice">Sing separates each song\'s voice from its music on this computer, with no server. It needs a one-time download: %1$s.</string>

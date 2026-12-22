@@ -272,7 +272,7 @@ fun BlendsScreen(bottomPadding: Dp) {
                 BlendCover(e, Modifier.size(56.dp), small = true, known = b)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("${c.blends.myName.ifBlank { "You" }} + ${e.friendName}", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${c.blends.myName.ifBlank { tr(R.string.you) }} + ${e.friendName}", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(trp(R.plurals.taste_match_n_songs, b?.songs?.size ?: 0, b?.match ?: 0, b?.songs?.size ?: 0), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -328,7 +328,7 @@ fun BlendCover(
                         Modifier.padding(start = x, top = y).size(d).clip(CircleShape).background(Color(0xFF26222F)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        val initial = name?.trim()?.take(1)?.uppercase().orEmpty()
+                        val initial = initialOf(name.orEmpty())
                         if (initial.isNotEmpty()) Text(initial, color = Color.White.copy(alpha = 0.8f), fontSize = (d.value * 0.38f).sp, fontWeight = FontWeight.Light)
                         else Icon(PrismIcons.Person, null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(d * 0.4f))
                         if (art != null) coil3.compose.AsyncImage(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -489,7 +489,7 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
             Column {
                 SectionHeader(tr(R.string.discover_together), strapline = tr(R.string.new_to_you_both_like_what))
                 LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(discover, key = { it.id }) { s -> ItemCard(SongItem(s), width = 140.dp) { c.player.playQueue(discover, discover.indexOf(s), QueueSource(QueueKind.PLAYLIST, "Discover together")) } }
+                    items(discover, key = { it.id }) { s -> ItemCard(SongItem(s), width = 140.dp) { c.player.playQueue(discover, discover.indexOf(s), QueueSource(QueueKind.PLAYLIST, tr(R.string.discover_together))) } }
                 }
             }
         }

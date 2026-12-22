@@ -29,6 +29,81 @@ class PodcastTest {
         assertEquals(3 * 60 + 5, parseDuration("3:05"))
     }
 
+    /** streama-B13: the lengths as YouTube Music wrote them in each of the app's languages. */
+    @Test
+    fun episodeLengthsInEveryLanguage() {
+        val cases = listOf(
+                // ar
+                "20 د" to 1200, "11 د و16 ث" to 676, "1 س و24 د" to 5040, "1 س" to 3600,
+                // fil
+                "20 min." to 1200, "11 min. 16 seg." to 676, "1 oras 24 min." to 5040, "1 oras" to 3600,
+                // bn
+                "20 মিনিট" to 1200, "11 মিনিট, 16 সেকেন্ড" to 676, "1 ঘণ্টা, 24 মিনিট" to 5040, "1 ঘণ্টা" to 3600,
+                // cs
+                "20 min" to 1200, "11 min 16 s" to 676, "1 h 24 min" to 5040, "1 h" to 3600,
+                // de
+                "20 Min." to 1200, "11 Min., 16 Sek." to 676, "1 Std., 24 Min." to 5040, "1 Std." to 3600,
+                // el
+                "20 λ." to 1200, "11 λ. 16 δευτ." to 676, "1 ώ. 24 λ." to 5040, "1 ώ." to 3600,
+                // es
+                "20 min" to 1200, "11 min 16 s" to 676, "1 h 24 min" to 5040, "1 h" to 3600,
+                // fa
+                "20 دقیقه" to 1200, "11 دقیقه 16 ثانیه" to 676, "1 ساعت 24 دقیقه" to 5040, "1 ساعت" to 3600,
+                // fr
+                "20\u00a0min" to 1200, "11\u00a0min 16\u202fs" to 676, "1\u202fh 24\u00a0min" to 5040, "1\u202fh" to 3600,
+                // hi
+                "20 मि॰" to 1200, "11 मि॰ 16 से॰" to 676, "1 घं॰ 24 मि॰" to 5040, "1 घं॰" to 3600,
+                // hu
+                "20 p" to 1200, "11 p és 16 mp" to 676, "1 ó és 24 p" to 5040, "1 ó" to 3600,
+                // id
+                "20 mnt" to 1200, "11 mnt, 16 dtk" to 676, "1 j, 24 mnt" to 5040, "1 j" to 3600,
+                // it
+                "20 min" to 1200, "11 min 16 s" to 676, "1 h 24 min" to 5040, "1 h" to 3600,
+                // iw
+                "20 דק׳" to 1200, "11 דק׳ 16 שנ׳" to 676, "1 שעה 24 דק׳" to 5040, "שעתיים 49 דק׳" to 10140, "1 שעה" to 3600,
+                // ja
+                "20 分" to 1200, "11 分 16 秒" to 676, "1 時間 24 分" to 5040, "1 時間" to 3600,
+                // ko
+                "20분" to 1200, "11분 16초" to 676, "1시간 24분" to 5040, "1시간" to 3600,
+                // ms
+                "20 min" to 1200, "11 min 16 saat" to 676, "1 j 24 min" to 5040, "1 j" to 3600,
+                // nl
+                "20 min" to 1200, "11 min, 16 sec" to 676, "1 uur, 24 min" to 5040, "1 uur" to 3600,
+                // pl
+                "20 min" to 1200, "11 min i 16 sek." to 676, "1 godz. i 24 min" to 5040, "1 godz." to 3600,
+                // pt-BR
+                "20 min" to 1200, "11 min 16 s" to 676, "1 h 24 min" to 5040, "1 h" to 3600,
+                // pt-PT
+                "20 min" to 1200, "11 min e 16 s" to 676, "1 h e 24 min" to 5040, "1 h" to 3600,
+                // ro
+                "20 min." to 1200, "11 min., 16 s" to 676, "1 oră, 24 min." to 5040, "2 ore, 49 min." to 10140, "1 oră" to 3600,
+                // ru
+                "20 мин" to 1200, "11 мин 16 с" to 676, "1 ч 24 мин" to 5040, "1 ч" to 3600,
+                // sv
+                "20 min" to 1200, "11 min 16 s" to 676, "1 tim 24 min" to 5040, "1 tim" to 3600,
+                // th
+                "20 นาที" to 1200, "11 นาที 16 วิ" to 676, "1 ชม. 24 นาที" to 5040, "1 ชม." to 3600,
+                // tr
+                "20 dk." to 1200, "11 dk. 16 sn." to 676, "1 sa. 24 dk." to 5040, "1 sa." to 3600,
+                // uk
+                "20 хв" to 1200, "11 хв і 16 с" to 676, "1 год і 24 хв" to 5040, "1 год" to 3600,
+                // ur
+                "20 منٹ" to 1200, "11 منٹ اور 16 سیکنڈ" to 676, "1 گھنٹہ اور 24 منٹ" to 5040, "2 گھنٹے اور 49 منٹ" to 10140, "1 گھنٹہ" to 3600,
+                // vi
+                "20 phút" to 1200, "11 phút 16 giây" to 676, "1 tiếng 24 phút" to 5040, "1 tiếng" to 3600,
+                // zh-CN
+                "20分钟" to 1200, "11分钟16秒" to 676, "1小时24分钟" to 5040, "1小时" to 3600,
+                // zh-TW
+                "20 分鐘" to 1200, "11 分鐘 16 秒" to 676, "1 小時 24 分鐘" to 5040, "1 小時" to 3600,
+        )
+        for ((text, seconds) in cases) assertEquals(text, seconds, parseDuration(text))
+    }
+
+    @Test
+    fun aDateOrAPlayCountIsNoLength() {
+        for (text in listOf("54M plays", "123K views", "Feb 14, 2025", "3 days ago")) assertEquals(text, 0, parseDuration(text))
+    }
+
     @Test
     fun lrcOffsetMovesEveryLine() {
         // [offset:+500]: the lyrics come half a second sooner than their stamps.

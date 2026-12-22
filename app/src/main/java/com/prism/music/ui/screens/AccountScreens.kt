@@ -92,7 +92,7 @@ fun ProfilePicture(modifier: Modifier = Modifier, description: String = tr(R.str
                 AvatarArt(a, Modifier.fillMaxSize().clearAndSetSemantics { contentDescription = description })
             }
             p != null -> Text(
-                p.name.trim().take(1).uppercase(), Modifier.clearAndSetSemantics { contentDescription = description },
+                initialOf(p.name), Modifier.clearAndSetSemantics { contentDescription = description },
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = (side.value * 0.42f).sp, fontWeight = FontWeight.Light),
             )
@@ -100,6 +100,11 @@ fun ProfilePicture(modifier: Modifier = Modifier, description: String = tr(R.str
             else -> Icon(PrismIcons.Person, description, Modifier.size(side * 0.52f), tint = MaterialTheme.colorScheme.onSurface)
         }
     }
+}
+
+/** The first letter or sign of [name] for a round picture, whole: an emoji is two chars. */
+internal fun initialOf(name: String): String = name.trim().let {
+    if (it.isEmpty()) "" else String(Character.toChars(it.codePointAt(0))).uppercase()
 }
 
 /** One of Prism's own profile pictures, drawn at any size (clip it to a circle). */
@@ -229,7 +234,7 @@ fun PrismAccountScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Uni
                     Modifier.fillMaxSize().clip(CircleShape).background(com.prism.music.ui.components.glassFill(1.4f)).border(1.5.dp, PrismTokens.spectrumRing(), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (name.isNotBlank()) Text(name.trim().take(1).uppercase(), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light))
+                    if (name.isNotBlank()) Text(initialOf(name), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light))
                     else Icon(PrismIcons.Photo, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }

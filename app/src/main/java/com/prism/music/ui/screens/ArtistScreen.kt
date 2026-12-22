@@ -1069,7 +1069,7 @@ private fun AboutCard(page: ArtistPage, genre: String?, onOpen: () -> Unit) {
         Column(Modifier.padding(16.dp).animateContentSize()) {
             if (bio != null) {
                 Text(bio, style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
-                Text("MORE", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+                Text(tr(R.string.more).uppercase(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
             }
             facts.forEachIndexed { i, (k, v) ->
                 if (bio != null || i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))

@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">Songtekst tonen</string>
     <string name="back_10_seconds">10 seconden terug</string>
     <string name="ahead_30_seconds">30 seconden vooruit</string>
-    <string name="radio_3">%1$s-radio</string>
     <string name="prism_doesn_t_know_a_best">Prism kent nog geen beste stuk voor \"%1$s\", dus het speelt vanaf het begin</string>
     <string name="videos_play_on_this_phone_while">Video\'s spelen op deze telefoon. Tijdens het casten krijgt de speaker of tv het nummer</string>
     <string name="couldn_t_get_this_song_ready">Kan dit nummer niet klaarmaken</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Puur zwart, dunne iconen, een diep blauw</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Verloop</string>
     <string name="mono_type_neon_light_sharp_corners">Monoletters, neonlicht, scherpe hoeken</string>
     <string name="rounded_type_extra_round_corners_pastels">Afgeronde letters, extra ronde hoeken, pastelkleuren</string>
     <string name="studio">Studio</string>

@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">Εμφάνιση στίχων</string>
     <string name="back_10_seconds">Πίσω 10 δευτερόλεπτα</string>
     <string name="ahead_30_seconds">Μπροστά 30 δευτερόλεπτα</string>
-    <string name="radio_3">Ραδιόφωνο: %1$s</string>
     <string name="prism_doesn_t_know_a_best">Το Prism δεν ξέρει ακόμα καλύτερο σημείο για το «%1$s», οπότε παίζει από την αρχή</string>
     <string name="videos_play_on_this_phone_while">Τα βίντεο παίζουν σε αυτό το τηλέφωνο. Κατά τη μετάδοση, το ηχείο ή η τηλεόραση παίρνει το τραγούδι</string>
     <string name="couldn_t_get_this_song_ready">Δεν ήταν δυνατή η προετοιμασία αυτού του τραγουδιού</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">Μεσάνυχτα</string>
     <string name="pure_black_thin_icons_a_deep">Καθαρό μαύρο, λεπτά εικονίδια, ένα βαθύ μπλε</string>
     <string name="neon">Νέον</string>
+    <string name="gradient">Διαβάθμιση</string>
     <string name="mono_type_neon_light_sharp_corners">Γράμματα mono, φως νέον, αιχμηρές γωνίες</string>
     <string name="rounded_type_extra_round_corners_pastels">Στρογγυλά γράμματα, πολύ στρογγυλές γωνίες, παστέλ</string>
     <string name="studio">Στούντιο</string>

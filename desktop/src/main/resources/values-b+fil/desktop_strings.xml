@@ -392,9 +392,6 @@
     <string name="d_guide_links_title">Mga link at file</string>
     <string name="d_guide_links_body">Mag-paste o mag-drop ng anumang link ng YouTube Music, YouTube, o prism:// sa Prism para agad itong mabuksan.</string>
     <string name="d_whats_new_intro">Narito ang bago sa Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Ambient desk screen: malaking cover, orasan, at live na lyrics mula sa menu ng player o Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Buksan ang mga link ng YouTube Music at prism:// sa pag-paste sa Search o pag-drop sa window.</string>
-    <string name="d_whats_new_blend">Blend: ibahagi ang panlasa mo bilang QR code para sa phone ng kaibigan, o i-paste ang code niya sa Library → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB na download, %2$s MB sa computer na ito</string>
     <string name="d_sing_separates_each_song_s_voice">Hinihiwalay ng Kumanta ang boses ng bawat kanta sa musika nito sa computer na ito, nang walang server. Kailangan nito ng isang beses na download: %1$s.</string>

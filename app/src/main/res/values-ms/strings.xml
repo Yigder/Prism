@@ -2786,7 +2786,6 @@
     <string name="show_lyrics">Tunjukkan lirik</string>
     <string name="back_10_seconds">Undur 10 saat</string>
     <string name="ahead_30_seconds">Maju 30 saat</string>
-    <string name="radio_3">Radio %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism belum tahu bahagian terbaik untuk \"%1$s\", jadi ia dimainkan dari mula</string>
     <string name="videos_play_on_this_phone_while">Video dimainkan pada telefon ini. Semasa menghantar, pembesar suara atau TV mendapat lagu</string>
     <string name="couldn_t_get_this_song_ready">Tidak dapat menyediakan lagu ini</string>
@@ -3028,6 +3027,7 @@
     <string name="midnight">Tengah Malam</string>
     <string name="pure_black_thin_icons_a_deep">Hitam tulen, ikon nipis, biru pekat</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradien</string>
     <string name="mono_type_neon_light_sharp_corners">Tulisan mono, cahaya neon, bucu tajam</string>
     <string name="rounded_type_extra_round_corners_pastels">Tulisan bulat, bucu ekstra bulat, pastel</string>
     <string name="studio">Studio</string>

@@ -3093,7 +3093,6 @@
     <string name="show_lyrics">Show lyrics</string>
     <string name="back_10_seconds">Back 10 seconds</string>
     <string name="ahead_30_seconds">Ahead 30 seconds</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Prism doesn\'t know a best part for \"%1$s\" yet, so it plays from the start</string>
     <string name="videos_play_on_this_phone_while">Videos play on this phone. While casting, the speaker or TV gets the song</string>
     <string name="couldn_t_get_this_song_ready">Couldn\'t get this song ready</string>
@@ -3338,6 +3337,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Pure black, thin icons, a deep blue</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradient</string>
     <string name="mono_type_neon_light_sharp_corners">Mono type, neon light, sharp corners</string>
     <string name="rounded_type_extra_round_corners_pastels">Rounded type, extra-round corners, pastels</string>
     <string name="studio">Studio</string>

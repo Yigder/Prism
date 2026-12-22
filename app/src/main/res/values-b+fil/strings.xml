@@ -2787,7 +2787,6 @@
     <string name="show_lyrics">Ipakita ang lyrics</string>
     <string name="back_10_seconds">Bumalik nang 10 segundo</string>
     <string name="ahead_30_seconds">Sumulong nang 30 segundo</string>
-    <string name="radio_3">%1$s radio</string>
     <string name="prism_doesn_t_know_a_best">Hindi pa alam ng Prism ang pinakamagandang bahagi ng \"%1$s\", kaya magpe-play ito mula sa simula</string>
     <string name="videos_play_on_this_phone_while">Sa phone na ito nagpe-play ang mga video. Habang nagka-cast, kanta ang napupunta sa speaker o TV</string>
     <string name="couldn_t_get_this_song_ready">Hindi maihanda ang kantang ito</string>
@@ -3029,6 +3028,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Purong itim, manipis na icon, malalim na asul</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradient</string>
     <string name="mono_type_neon_light_sharp_corners">Mono na font, neon na liwanag, matutulis na sulok</string>
     <string name="rounded_type_extra_round_corners_pastels">Bilugang font, sobrang bilog na sulok, mga pastel</string>
     <string name="studio">Studio</string>

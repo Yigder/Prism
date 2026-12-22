@@ -2788,7 +2788,6 @@
     <string name="show_lyrics">Mostra i testi</string>
     <string name="back_10_seconds">Indietro di 10 secondi</string>
     <string name="ahead_30_seconds">Avanti di 30 secondi</string>
-    <string name="radio_3">Radio di %1$s</string>
     <string name="prism_doesn_t_know_a_best">Prism non conosce ancora una parte migliore per \"%1$s\", quindi lo riproduce dall\'inizio</string>
     <string name="videos_play_on_this_phone_while">I video vengono riprodotti su questo telefono. Durante la trasmissione, l\'altoparlante o la TV riceve il brano</string>
     <string name="couldn_t_get_this_song_ready">Impossibile preparare questo brano</string>
@@ -3030,6 +3029,7 @@
     <string name="midnight">Midnight</string>
     <string name="pure_black_thin_icons_a_deep">Nero puro, icone sottili, un blu profondo</string>
     <string name="neon">Neon</string>
+    <string name="gradient">Gradiente</string>
     <string name="mono_type_neon_light_sharp_corners">Carattere mono, luce al neon, angoli netti</string>
     <string name="rounded_type_extra_round_corners_pastels">Carattere arrotondato, angoli extra arrotondati, colori pastello</string>
     <string name="studio">Studio</string>

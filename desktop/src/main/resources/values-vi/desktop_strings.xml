@@ -391,9 +391,6 @@
     <string name="d_guide_links_title">Liên kết và tệp</string>
     <string name="d_guide_links_body">Dán hoặc kéo thả bất kỳ liên kết YouTube Music, YouTube hay prism:// nào vào Prism để mở ngay.</string>
     <string name="d_whats_new_intro">Có gì mới trong Prism Desktop %1$s.</string>
-    <string name="d_whats_new_ambient">Màn hình thư giãn: ảnh bìa lớn, đồng hồ và lời bài hát trực tiếp, mở từ menu trình phát hoặc bằng Ctrl+Shift+A.</string>
-    <string name="d_whats_new_links">Mở liên kết YouTube Music và prism:// bằng cách dán vào Tìm kiếm hoặc kéo thả vào cửa sổ.</string>
-    <string name="d_whats_new_blend">Blend: chia sẻ gu nhạc của bạn dưới dạng mã QR cho điện thoại của bạn bè, hoặc dán mã của họ vào Thư viện → Blend.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Tải xuống %1$s MB, chiếm %2$s MB trên máy tính này</string>
     <string name="d_sing_separates_each_song_s_voice">Hát cùng tách giọng hát của từng bài khỏi phần nhạc ngay trên máy tính này, không cần máy chủ. Cần tải xuống một lần: %1$s.</string>
