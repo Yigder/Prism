@@ -152,7 +152,7 @@ class RoundFourFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BRO
 
     @Test fun stoppingDownloadsAsksInItsOwnWords() {
         setUi(1f) { DownloadsInfo(emptyList()) }
-        container.downloadState.value = (1..3).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) }
+        container.showDownloads((1..3).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) })
         compose.waitForIdle()
         compose.onNodeWithText(tr(R.string.cancel)).performClick()
         compose.waitForIdle()

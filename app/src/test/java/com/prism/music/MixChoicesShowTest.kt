@@ -61,6 +61,8 @@ class MixChoicesShowTest {
         c.settings.setGenreMixes(6)
         compose.waitUntil(30_000) { c.settings.current.behavior.genreMixes == 6 }
         settings = c.settings.current
+        // Told to the screen now: written from here, it waits for the next write on the screen, which on a busy PC may never come.
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
         compose.waitUntil(30_000) { mixes() == 5 }
     }
 }

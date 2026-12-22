@@ -167,7 +167,7 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
     // ------------------------------------------------------------------ 4. Manage downloads in Offline mode
 
     private fun queueSixtyFour() {
-        container.downloadState.value = (1..64).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) }
+        container.showDownloads((1..64).associate { "s$it" to DownloadInfo(Song("s$it", "Song $it", emptyList()), Download.STATE_QUEUED, 0f, 0L) })
     }
 
     @Test fun manageDownloadsSaysWhyNothingMovesInOfflineMode() {

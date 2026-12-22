@@ -329,9 +329,12 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     /** Bytes each running download had at the last look, and how many looks in a row it hasn't moved. */
     private val progressSeen = HashMap<String, Pair<Long, Int>>()
 
+    /** The first read of what's downloaded: until it's done, [downloads] is empty whatever the phone holds. */
+    internal val firstRead: kotlinx.coroutines.Job
+
     init {
         ensureDownloadChannel(context)
-        scope.launch(Dispatchers.IO) {
+        firstRead = scope.launch(Dispatchers.IO) {
             val map = mutableMapOf<String, DownloadInfo>()
             val parts = mutableMapOf<String, Download>()
             val stuck = mutableListOf<String>()
