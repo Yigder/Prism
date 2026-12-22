@@ -22,6 +22,9 @@ import com.prism.music.data.model.Song
 import com.prism.music.data.model.UNKNOWN_ARTIST
 import kotlinx.coroutines.flow.Flow
 
+/** A liked song's id and when it was liked ([SongDao.likeTimes]). */
+data class LikeTime(val id: String, val likedAt: Long)
+
 @Entity(tableName = "songs")
 data class SongEntity(
     @PrimaryKey val id: String,
@@ -333,12 +336,13 @@ interface SongDao {
     @Transaction
     suspend fun put(song: Song, change: (SongEntity) -> SongEntity = { it }) = upsert(change(song.toEntity(get(song.id))))
 
-    /** [put] for many, all in one transaction; [change] also gets each song's place in [songs]. */
+    /** [put] for many, all in one transaction; [change] also gets each song's place in [songs]. Rows that stay as they are aren't written. */
     @Transaction
     suspend fun putAll(songs: List<Song>, change: (Int, SongEntity) -> SongEntity = { _, row -> row }) {
         // Chunked: SQLite caps bound parameters at 999 on older Android versions.
         val have = songs.map { it.id }.chunked(500).flatMap { getAll(it) }.associateBy { it.id }
-        upsertAll(songs.mapIndexed { i, s -> change(i, s.toEntity(have[s.id])) })
+        val rows = songs.mapIndexed { i, s -> change(i, s.toEntity(have[s.id])) }.filter { it != have[it.id] }
+        if (rows.isNotEmpty()) upsertAll(rows)
     }
 
     @Query("SELECT * FROM songs WHERE liked = 1 ORDER BY likedAt DESC")
@@ -353,6 +357,10 @@ interface SongDao {
 
     @Query("SELECT id FROM songs WHERE liked = 1")
     fun likedIdsFlow(): Flow<List<String>>
+
+    /** Every like and when it was made. */
+    @Query("SELECT id, likedAt FROM songs WHERE liked = 1")
+    suspend fun likeTimes(): List<LikeTime>
 
     @Query("UPDATE songs SET liked = :liked, likedAt = :at WHERE id = :id")
     suspend fun setLiked(id: String, liked: Boolean, at: Long)
