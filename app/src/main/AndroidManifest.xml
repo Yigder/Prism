@@ -553,6 +553,10 @@
         <receiver
             android:name=".widget.WidgetActionReceiver"
             android:exported="false" />
+        <!-- A tap on a song or list in another Prism app (the family door): Prism's own, never anyone else's. -->
+        <receiver
+            android:name=".family.DoorTapReceiver"
+            android:exported="false" />
 
         <!-- The downloads notification's Cancel (1.7.8). -->
         <receiver
