@@ -5847,6 +5847,9 @@
     <string name="lyric_share_chooser">แชร์บรรทัดเนื้อเพลง</string>
     <string name="lyric_share_pick">เลือกเพื่อแชร์</string>
     <string name="lyric_share_failed">สร้างรูปภาพไม่ได้</string>
+    <string name="lyric_share_video">แชร์เป็นวิดีโอ</string>
+    <string name="lyric_share_video_making">กำลังสร้างวิดีโอ… %1$d%%</string>
+    <string name="lyric_share_video_failed">สร้างวิดีโอไม่ได้</string>
     <string name="spot_session_followed_artists_sub">ด้วยแอปนักพัฒนาของคุณเองหรือการดาวน์โหลดข้อมูล</string>
     <string name="spot_session_followed_artists_info">การลงชื่อเข้าใช้บนหน้าของ Spotify จะอ่านได้เฉพาะเพลงที่ชอบและเพลย์ลิสต์ของคุณ นำศิลปินที่ติดตามมาจากการดาวน์โหลดข้อมูล Spotify ในนำประวัติของคุณมา หรือเชื่อมต่อด้วยแอปนักพัฒนาของคุณเอง</string>
     <string name="spot_session_followed_artists_data">การดาวน์โหลดข้อมูล Spotify</string>

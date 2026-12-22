@@ -5940,6 +5940,9 @@
     <string name="lyric_share_chooser">Söz satırlarını paylaş</string>
     <string name="lyric_share_pick">Paylaşmak için seç</string>
     <string name="lyric_share_failed">Görsel oluşturulamadı</string>
+    <string name="lyric_share_video">Video olarak paylaş</string>
+    <string name="lyric_share_video_making">Video hazırlanıyor… %%%1$d</string>
+    <string name="lyric_share_video_failed">Video oluşturulamadı</string>
     <string name="spot_session_followed_artists_sub">Kendi geliştirici uygulamanla veya veri indirmesiyle</string>
     <string name="spot_session_followed_artists_info">Spotify\'ın sayfasında oturum açmak yalnızca beğendiğin şarkıları ve çalma listelerini okur. Takip ettiğin sanatçıları Geçmişini getir bölümünden bir Spotify veri indirmesiyle getir ya da kendi geliştirici uygulamanla bağlan.</string>
     <string name="spot_session_followed_artists_data">Spotify veri indirmesi</string>

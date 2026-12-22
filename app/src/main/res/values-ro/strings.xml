@@ -6033,6 +6033,9 @@
     <string name="lyric_share_chooser">Distribuie rânduri din versuri</string>
     <string name="lyric_share_pick">Alege pentru distribuire</string>
     <string name="lyric_share_failed">Imaginea nu a putut fi creată</string>
+    <string name="lyric_share_video">Distribuie ca videoclip</string>
+    <string name="lyric_share_video_making">Se creează videoclipul… %1$d%%</string>
+    <string name="lyric_share_video_failed">Videoclipul nu a putut fi creat</string>
     <string name="spot_session_followed_artists_sub">Cu aplicația ta de dezvoltator sau cu datele descărcate</string>
     <string name="spot_session_followed_artists_info">Conectarea pe pagina Spotify citește doar melodiile apreciate și playlisturile. Adu artiștii urmăriți din datele descărcate de pe Spotify, în Adu-ți istoricul, sau conectează-te cu propria aplicație de dezvoltator.</string>
     <string name="spot_session_followed_artists_data">Date descărcate de pe Spotify</string>

@@ -5847,6 +5847,9 @@
     <string name="lyric_share_chooser">Bagikan baris lirik</string>
     <string name="lyric_share_pick">Pilih untuk dibagikan</string>
     <string name="lyric_share_failed">Tidak bisa membuat gambar</string>
+    <string name="lyric_share_video">Bagikan sebagai video</string>
+    <string name="lyric_share_video_making">Membuat video… %1$d%%</string>
+    <string name="lyric_share_video_failed">Tidak bisa membuat video</string>
     <string name="spot_session_followed_artists_sub">Dengan aplikasi developer milikmu atau download data</string>
     <string name="spot_session_followed_artists_info">Login di halaman Spotify hanya membaca lagu yang kamu sukai dan playlist. Bawa artis yang kamu ikuti lewat download data Spotify di Bawa riwayatmu, atau sambungkan dengan aplikasi developer milikmu.</string>
     <string name="spot_session_followed_artists_data">Download data Spotify</string>

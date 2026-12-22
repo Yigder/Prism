@@ -6126,6 +6126,9 @@
     <string name="lyric_share_chooser">Udostępnij wersy tekstu</string>
     <string name="lyric_share_pick">Wybierz do udostępnienia</string>
     <string name="lyric_share_failed">Nie udało się utworzyć obrazu</string>
+    <string name="lyric_share_video">Udostępnij jako wideo</string>
+    <string name="lyric_share_video_making">Tworzenie wideo… %1$d%%</string>
+    <string name="lyric_share_video_failed">Nie udało się utworzyć wideo</string>
     <string name="spot_session_followed_artists_sub">Z własną aplikacją deweloperską lub pobranymi danymi</string>
     <string name="spot_session_followed_artists_info">Logowanie na stronie Spotify odczytuje tylko polubione utwory i playlisty. Obserwowanych wykonawców przeniesiesz z pobranych danych Spotify w sekcji Przenieś swoją historię albo połącz się przez własną aplikację deweloperską.</string>
     <string name="spot_session_followed_artists_data">Pobrane dane Spotify</string>

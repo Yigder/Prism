@@ -5940,6 +5940,9 @@
     <string name="lyric_share_chooser">লিরিক্সের লাইন শেয়ার করুন</string>
     <string name="lyric_share_pick">শেয়ারের জন্য বাছুন</string>
     <string name="lyric_share_failed">ছবিটি বানানো যায়নি</string>
+    <string name="lyric_share_video">ভিডিও হিসেবে শেয়ার</string>
+    <string name="lyric_share_video_making">ভিডিও বানানো হচ্ছে… %1$d%%</string>
+    <string name="lyric_share_video_failed">ভিডিওটি বানানো যায়নি</string>
     <string name="spot_session_followed_artists_sub">নিজের ডেভেলপার অ্যাপ বা ডেটা ডাউনলোড দিয়ে</string>
     <string name="spot_session_followed_artists_info">Spotify-এর পেজে সাইন ইন করলে শুধু আপনার পছন্দের গান আর প্লেলিস্ট পড়া হয়। ফলো করা শিল্পীদের আপনার ইতিহাস নিয়ে আসুন থেকে Spotify-এর ডেটা ডাউনলোড দিয়ে আনুন, অথবা নিজের ডেভেলপার অ্যাপ দিয়ে কানেক্ট করুন।</string>
     <string name="spot_session_followed_artists_data">Spotify ডেটা ডাউনলোড</string>

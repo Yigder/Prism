@@ -5847,6 +5847,9 @@
     <string name="lyric_share_chooser">歌詞の行を共有</string>
     <string name="lyric_share_pick">選んで共有</string>
     <string name="lyric_share_failed">画像を作成できませんでした</string>
+    <string name="lyric_share_video">動画で共有</string>
+    <string name="lyric_share_video_making">動画を作成中… %1$d%%</string>
+    <string name="lyric_share_video_failed">動画を作成できませんでした</string>
     <string name="spot_session_followed_artists_sub">自分の開発者アプリかデータのダウンロードを利用</string>
     <string name="spot_session_followed_artists_info">Spotify のページでのログインでは、いいねした曲とプレイリストしか読み込めません。フォロー中のアーティストは、「履歴を持ってくる」で Spotify のデータから取り込むか、自分の開発者アプリで接続してください。</string>
     <string name="spot_session_followed_artists_data">Spotify のデータのダウンロード</string>

@@ -5940,6 +5940,9 @@
     <string name="lyric_share_chooser">Songtekstregels delen</string>
     <string name="lyric_share_pick">Kies om te delen</string>
     <string name="lyric_share_failed">Kon de afbeelding niet maken</string>
+    <string name="lyric_share_video">Delen als video</string>
+    <string name="lyric_share_video_making">Video maken… %1$d%%</string>
+    <string name="lyric_share_video_failed">Kon de video niet maken</string>
     <string name="spot_session_followed_artists_sub">Met je eigen ontwikkelaarsapp of een gegevensdownload</string>
     <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen, of koppel met je eigen ontwikkelaarsapp.</string>
     <string name="spot_session_followed_artists_data">Gegevensdownload van Spotify</string>

@@ -5847,6 +5847,9 @@
     <string name="lyric_share_chooser">가사 줄 공유</string>
     <string name="lyric_share_pick">골라서 공유</string>
     <string name="lyric_share_failed">이미지를 만들지 못했어요</string>
+    <string name="lyric_share_video">동영상으로 공유</string>
+    <string name="lyric_share_video_making">동영상 만드는 중… %1$d%%</string>
+    <string name="lyric_share_video_failed">동영상을 만들지 못했어요</string>
     <string name="spot_session_followed_artists_sub">내 개발자 앱이나 데이터 다운로드로 가져오기</string>
     <string name="spot_session_followed_artists_info">Spotify 페이지에서 로그인하면 좋아요 표시한 곡과 재생목록만 읽어요. 팔로우한 아티스트는 \'내 기록 가져오기\'에서 Spotify 데이터 다운로드로 가져오거나 내 개발자 앱으로 연결하세요.</string>
     <string name="spot_session_followed_artists_data">Spotify 데이터 다운로드</string>
