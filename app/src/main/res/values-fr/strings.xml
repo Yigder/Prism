@@ -6059,8 +6059,6 @@
     <string name="lyric_share_video">Partager en vidéo</string>
     <string name="lyric_share_video_making">Création de la vidéo… %1$d %%</string>
     <string name="lyric_share_video_failed">Impossible de créer la vidéo</string>
-    <string name="spot_session_followed_artists_sub">Avec votre appli de développeur ou un téléchargement de données</string>
-    <string name="spot_session_followed_artists_info">La connexion sur la page de Spotify lit seulement vos titres likés et vos playlists. Importez les artistes que vous suivez depuis un téléchargement de données Spotify dans Importer votre historique, ou connectez-vous avec votre propre appli de développeur.</string>
     <string name="spot_session_followed_artists_sub">Avec un téléchargement de données</string>
     <string name="spot_session_followed_artists_info">La connexion sur la page de Spotify lit seulement vos titres likés et vos playlists. Importez les artistes que vous suivez depuis un téléchargement de données Spotify dans Importer votre historique.</string>
     <string name="spot_session_followed_artists_data">Téléchargement de données Spotify</string>

@@ -6152,8 +6152,6 @@
     <string name="lyric_share_video">Sdílet jako video</string>
     <string name="lyric_share_video_making">Vytváření videa… %1$d %%</string>
     <string name="lyric_share_video_failed">Video se nepodařilo vytvořit</string>
-    <string name="spot_session_followed_artists_sub">Přes vlastní vývojářskou aplikaci nebo stažená data</string>
-    <string name="spot_session_followed_artists_info">Přihlášení na stránce Spotify načte jen oblíbené skladby a playlisty. Sledované interprety přenes ze stažených dat ze Spotify v části Přenes si svou historii, nebo se připoj přes vlastní vývojářskou aplikaci.</string>
     <string name="spot_session_followed_artists_sub">Ze stažených dat</string>
     <string name="spot_session_followed_artists_info">Přihlášení na stránce Spotify načte jen oblíbené skladby a playlisty. Sledované interprety přenes ze stažených dat ze Spotify v části Přenes si svou historii.</string>
     <string name="spot_session_followed_artists_data">Stažená data ze Spotify</string>

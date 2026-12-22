@@ -5966,8 +5966,6 @@
     <string name="lyric_share_video">اشتراک‌گذاری به‌صورت ویدیو</string>
     <string name="lyric_share_video_making">در حال ساخت ویدیو… ‏%1$d%%</string>
     <string name="lyric_share_video_failed">ساخت ویدیو ممکن نشد</string>
-    <string name="spot_session_followed_artists_sub">با برنامهٔ توسعه‌دهندهٔ خودتان یا دادهٔ دانلودی</string>
-    <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید، یا با برنامهٔ توسعه‌دهندهٔ خودتان وصل شوید.</string>
     <string name="spot_session_followed_artists_sub">با دادهٔ دانلودی</string>
     <string name="spot_session_followed_artists_info">ورود از صفحهٔ Spotify فقط آهنگ‌های پسندیده و فهرست‌های پخش شما را می‌خواند. هنرمندانی را که دنبال می‌کنید از دادهٔ دانلودی Spotify در «سابقهٔ خود را بیاورید» وارد کنید.</string>
     <string name="spot_session_followed_artists_data">دادهٔ دانلودی Spotify</string>

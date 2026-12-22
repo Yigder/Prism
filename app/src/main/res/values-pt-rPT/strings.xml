@@ -6059,8 +6059,6 @@
     <string name="lyric_share_video">Partilhar como vídeo</string>
     <string name="lyric_share_video_making">A criar o vídeo… %1$d%%</string>
     <string name="lyric_share_video_failed">Não foi possível criar o vídeo</string>
-    <string name="spot_session_followed_artists_sub">Com a tua app de programador ou os dados transferidos</string>
-    <string name="spot_session_followed_artists_info">Iniciar sessão na página do Spotify só lê as músicas de que gostaste e as playlists. Traz os artistas que segues a partir dos dados transferidos do Spotify em Traz o teu histórico, ou liga com a tua própria app de programador.</string>
     <string name="spot_session_followed_artists_sub">Com os dados transferidos</string>
     <string name="spot_session_followed_artists_info">Iniciar sessão na página do Spotify só lê as músicas de que gostaste e as playlists. Traz os artistas que segues a partir dos dados transferidos do Spotify em Traz o teu histórico.</string>
     <string name="spot_session_followed_artists_data">Dados transferidos do Spotify</string>

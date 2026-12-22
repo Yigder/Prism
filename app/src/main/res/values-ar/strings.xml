@@ -6338,8 +6338,6 @@
     <string name="lyric_share_video">مشاركة كفيديو</string>
     <string name="lyric_share_video_making">جارٍ إنشاء الفيديو… ‏%1$d%%</string>
     <string name="lyric_share_video_failed">تعذّر إنشاء الفيديو</string>
-    <string name="spot_session_followed_artists_sub">باستخدام تطبيق المطوّر الخاص بك أو تنزيل البيانات</string>
-    <string name="spot_session_followed_artists_info">تسجيل الدخول في صفحة Spotify يقرأ فقط الأغاني التي نالت إعجابك وقوائم التشغيل. أحضِر الفنانين الذين تتابعهم من تنزيل بيانات Spotify في «أحضِر سجلّك»، أو اتصل بتطبيق المطوّر الخاص بك.</string>
     <string name="spot_session_followed_artists_sub">عبر تنزيل البيانات</string>
     <string name="spot_session_followed_artists_info">تسجيل الدخول في صفحة Spotify يقرأ فقط الأغاني التي نالت إعجابك وقوائم التشغيل. أحضِر الفنانين الذين تتابعهم من تنزيل بيانات Spotify في «أحضِر سجلّك».</string>
     <string name="spot_session_followed_artists_data">تنزيل بيانات Spotify</string>

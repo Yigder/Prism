@@ -5873,8 +5873,6 @@
     <string name="lyric_share_video">以视频形式分享</string>
     <string name="lyric_share_video_making">正在制作视频… %1$d%%</string>
     <string name="lyric_share_video_failed">无法生成视频</string>
-    <string name="spot_session_followed_artists_sub">通过你自己的开发者应用或数据下载</string>
-    <string name="spot_session_followed_artists_info">在 Spotify 页面登录只会读取你喜欢的歌曲和播放列表。关注的艺人可在“导入你的听歌记录”中通过 Spotify 数据下载导入，或使用你自己的开发者应用连接。</string>
     <string name="spot_session_followed_artists_sub">通过数据下载</string>
     <string name="spot_session_followed_artists_info">在 Spotify 页面登录只会读取你喜欢的歌曲和播放列表。关注的艺人可在“导入你的听歌记录”中通过 Spotify 数据下载导入。</string>
     <string name="spot_session_followed_artists_data">Spotify 数据下载</string>

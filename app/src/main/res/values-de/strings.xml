@@ -5966,8 +5966,6 @@
     <string name="lyric_share_video">Als Video teilen</string>
     <string name="lyric_share_video_making">Video wird erstellt… %1$d %%</string>
     <string name="lyric_share_video_failed">Das Video konnte nicht erstellt werden</string>
-    <string name="spot_session_followed_artists_sub">Mit eigener Entwickler-App oder Datendownload</string>
-    <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“, oder verbinde dich mit deiner eigenen Entwickler-App.</string>
     <string name="spot_session_followed_artists_sub">Mit einem Datendownload</string>
     <string name="spot_session_followed_artists_info">Die Anmeldung auf der Spotify-Seite liest nur deine Lieblingssongs und Playlists. Hol die Künstler, denen du folgst, aus einem Datendownload von Spotify unter „Deinen Verlauf mitbringen“.</string>
     <string name="spot_session_followed_artists_data">Datendownload von Spotify</string>

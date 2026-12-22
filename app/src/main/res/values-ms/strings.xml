@@ -5873,8 +5873,6 @@
     <string name="lyric_share_video">Kongsi sebagai video</string>
     <string name="lyric_share_video_making">Membuat video… %1$d%%</string>
     <string name="lyric_share_video_failed">Tidak dapat membuat video</string>
-    <string name="spot_session_followed_artists_sub">Dengan aplikasi pembangun anda sendiri atau muat turun data</string>
-    <string name="spot_session_followed_artists_info">Log masuk pada halaman Spotify hanya membaca lagu yang anda sukai dan senarai main. Bawa artis yang anda ikuti daripada muat turun data Spotify dalam Bawa sejarah anda, atau sambungkan dengan aplikasi pembangun anda sendiri.</string>
     <string name="spot_session_followed_artists_sub">Dengan muat turun data</string>
     <string name="spot_session_followed_artists_info">Log masuk pada halaman Spotify hanya membaca lagu yang anda sukai dan senarai main. Bawa artis yang anda ikuti daripada muat turun data Spotify dalam Bawa sejarah anda.</string>
     <string name="spot_session_followed_artists_data">Muat turun data Spotify</string>

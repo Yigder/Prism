@@ -5966,8 +5966,6 @@
     <string name="lyric_share_video">Κοινοποίηση ως βίντεο</string>
     <string name="lyric_share_video_making">Δημιουργία βίντεο… %1$d%%</string>
     <string name="lyric_share_video_failed">Δεν ήταν δυνατή η δημιουργία του βίντεο</string>
-    <string name="spot_session_followed_artists_sub">Με δική σου εφαρμογή προγραμματιστή ή λήψη δεδομένων</string>
-    <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου», ή σύνδεσε με δική σου εφαρμογή προγραμματιστή.</string>
     <string name="spot_session_followed_artists_sub">Με λήψη δεδομένων</string>
     <string name="spot_session_followed_artists_info">Η σύνδεση στη σελίδα του Spotify διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist σου. Φέρε τους καλλιτέχνες που ακολουθείς από μια λήψη δεδομένων του Spotify στο «Φέρε το ιστορικό σου».</string>
     <string name="spot_session_followed_artists_data">Λήψη δεδομένων Spotify</string>
