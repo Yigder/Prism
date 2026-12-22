@@ -197,6 +197,7 @@ fun PrismDesktopShell(
     val actions = libraryActions ?: fallbackActions
 
     var searchQuery by remember { mutableStateOf("") }
+    var searchAsked by remember { mutableStateOf(false) }
     var isSearchFocused by remember { mutableStateOf(false) }
     val searchFocusRequester = remember { FocusRequester() }
 
@@ -339,6 +340,7 @@ fun PrismDesktopShell(
                 } else if (target.route != null) {
                     fullPlayerOpen = false
                     navigator.navigate(target.route)
+                    if ((target.route as? Route.Search)?.query?.isEmpty() == true) searchAsked = true
                 }
             }
             // (Explorer starts one Prism per selected file, each handing over its own: gathered into one queue.)
@@ -456,7 +458,7 @@ fun PrismDesktopShell(
         if (navigator.current !is Route.Search) {
             navigator.navigate(Route.Search(searchQuery))
         }
-        runCatching { searchFocusRequester.requestFocus() }
+        searchAsked = true
     }
 
     val shortcutActions = remember(player, navigator, onToggleMiniPlayer) {
@@ -640,6 +642,8 @@ fun PrismDesktopShell(
                     currentRoute = navigator.current,
                     searchQuery = searchQuery,
                     searchFocusRequester = searchFocusRequester,
+                    searchAsked = searchAsked,
+                    onSearchAsked = { searchAsked = false },
                     onSearchQueryChange = { q ->
                         searchQuery = q
                         if (navigator.current is Route.Search) {
@@ -670,7 +674,10 @@ fun PrismDesktopShell(
                         Route.Home -> HomeScreen(
                             musicSource = musicSource,
                             onPlaySongs = { songs, startIndex -> player.playTapped(songs, startIndex, tapSource(songs)) },
-                            onNavigate = { navigator.navigate(it) },
+                            onNavigate = {
+                                navigator.navigate(it)
+                                if (it is Route.Search && it.query.isEmpty()) searchAsked = true
+                            },
                             forYou = forYou,
                             listening = listening,
                             accountName = account?.name,

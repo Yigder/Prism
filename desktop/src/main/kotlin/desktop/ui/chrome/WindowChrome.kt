@@ -251,6 +251,9 @@ fun DesktopSidebar(
     accountName: String? = null,
     /** A narrow window: the icon rail whatever the settings say (each name is its tooltip). */
     forceRail: Boolean = false,
+    /** Search was asked for (Ctrl K, `/`, a shortcut): the box takes the cursor, the rail's opens first. */
+    searchAsked: Boolean = false,
+    onSearchAsked: () -> Unit = {},
 ) {
     val s = PrismDesktopTheme.settings
     val colors = PrismDesktopTheme.colors
@@ -281,8 +284,14 @@ fun DesktopSidebar(
             ) {
                 Box(Modifier.desktopTourAnchor(desktop.ui.tour.DesktopTourAnchor.SIDEBAR_SEARCH)) {
                     if (rail) {
-                        RailSearch(currentRoute, searchQuery, searchFocusRequester, onSearchQueryChange, onSearchSubmit, onSearchFocusChanged, onNavigate, width)
+                        RailSearch(currentRoute, searchQuery, searchFocusRequester, onSearchQueryChange, onSearchSubmit, onSearchFocusChanged, onNavigate, width, searchAsked, onSearchAsked)
                     } else {
+                        LaunchedEffect(searchAsked) {
+                            if (searchAsked) {
+                                runCatching { searchFocusRequester.requestFocus() }
+                                onSearchAsked()
+                            }
+                        }
                         SidebarSearchBox(
                             currentRoute, searchQuery, searchFocusRequester, onSearchQueryChange, onSearchSubmit, onSearchFocusChanged, onNavigate,
                             compact = s.navBarSize == NavBarSize.COMPACT,
@@ -494,7 +503,7 @@ private fun SidebarSearchBox(
 
 /**
  * The rail's search: a button that opens the search box beside the rail (Ctrl K opens it too, as it goes to the search
- * page). Typing goes to the search page as in the full sidebar.
+ * page; going back to that page doesn't). Typing goes to the search page as in the full sidebar.
  */
 @Composable
 private fun RailSearch(
@@ -506,11 +515,19 @@ private fun RailSearch(
     onSearchFocusChanged: (Boolean) -> Unit,
     onNavigate: (Route) -> Unit,
     railWidth: Dp,
+    asked: Boolean,
+    onAsked: () -> Unit,
 ) {
     val colors = PrismDesktopTheme.colors
     var open by remember { mutableStateOf(false) }
-    val onSearch = currentRoute is Route.Search
-    LaunchedEffect(onSearch) { if (onSearch) open = true }
+    // Opened only when search is asked for, not by merely being on the search page (Back to it).
+    LaunchedEffect(asked) {
+        if (asked) {
+            // A box already open takes the cursor; one opened now takes it below, once it is there.
+            if (open) runCatching { searchFocusRequester.requestFocus() } else open = true
+            onAsked()
+        }
+    }
     Box(Modifier.padding(bottom = 8.dp)) {
         Box(
             Modifier

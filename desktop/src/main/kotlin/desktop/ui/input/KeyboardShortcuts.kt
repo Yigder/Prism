@@ -31,7 +31,7 @@ const val SEEK_STEP_MS = 10_000L
 
 /**
  * Pure shortcut dispatcher for Prism Desktop.
- * Space, `/`, M and Shift+arrows are ignored whenever a text field has focus so typing is never interrupted.
+ * Space, `/`, M, Shift+arrows and Ctrl+arrows are ignored whenever a text field has focus so typing is never interrupted.
  */
 fun handleDesktopKey(
     key: Key,

@@ -72,13 +72,14 @@ class SidebarPlayerBarUiTest {
     @After
     fun resetPack() { ChromeIcons.packOverride = null }
 
-    private fun sidebar(settings: AppSettings, route: Route = Route.Home, onNavigate: (Route) -> Unit = {}) {
+    private fun sidebar(settings: AppSettings, route: Route = Route.Home, searchAsked: Boolean = false, onNavigate: (Route) -> Unit = {}) {
         rule.setContent {
             PrismDesktopTheme(settings = settings, systemDark = false) {
                 Row(Modifier.height(700.dp)) {
                     DesktopSidebar(
                         currentRoute = route, searchQuery = "", searchFocusRequester = remember { FocusRequester() },
                         onSearchQueryChange = {}, onSearchSubmit = {}, onSearchFocusChanged = {}, onNavigate = onNavigate,
+                        searchAsked = searchAsked,
                     )
                 }
             }
@@ -154,6 +155,20 @@ class SidebarPlayerBarUiTest {
         rule.onAllNodesWithContentDescription("Home").assertCountEquals(1)
         rule.onAllNodesWithTag("sidebar_search_input").assertCountEquals(0)
         rule.onNodeWithTag("sidebar_search_button").performClick()
+        rule.onNodeWithTag("sidebar_search_input").assertIsDisplayed()
+    }
+
+    @Test
+    fun theRailsBoxStaysShutOnTheSearchPageUntilSearchIsAskedFor() {
+        sidebar(base.copy(navLabels = NavLabels.NEVER), route = Route.Search("lantern"))
+        rule.waitForIdle()
+        rule.onAllNodesWithTag("sidebar_search_input").assertCountEquals(0)
+    }
+
+    @Test
+    fun askingForSearchOpensTheRailsBox() {
+        sidebar(base.copy(navLabels = NavLabels.NEVER), route = Route.Search("lantern"), searchAsked = true)
+        rule.waitForIdle()
         rule.onNodeWithTag("sidebar_search_input").assertIsDisplayed()
     }
 
