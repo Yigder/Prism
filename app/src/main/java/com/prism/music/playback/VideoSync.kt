@@ -29,7 +29,6 @@ import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToLong
-import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
@@ -205,7 +204,8 @@ class VideoSync(
         val file = File.createTempFile("sync_${id.filter { it.isLetterOrDigit() }}_", ".part", context.cacheDir)
         try {
             http.newCall(Request.Builder().url(a.url).header("Range", "bytes=0-$end").build()).execute().use { r ->
-                if (!r.isSuccessful) return null
+                // Thrown, not null: a refused download says nothing about whether the two line up.
+                if (!r.isSuccessful) throw java.io.IOException("audio returned HTTP ${r.code}")
                 file.outputStream().use { out ->
                     // Looked at every 64 KB: a measure no longer wanted stops fetching at once (#845).
                     val input = r.body.byteStream()
@@ -218,21 +218,21 @@ class VideoSync(
                     }
                 }
             }
-            val pcm = decodePcm(file, seconds, wanted) ?: return null
-            frameMs = (pcm.rate / 100) * 1000.0 / pcm.rate
-            return bandFeatures(pcm.samples, pcm.rate, pcm.count) { if (!wanted()) throw NoLongerWanted() }
+            val sound = decodePcm(file, seconds, a.durationSec, wanted) ?: return null
+            frameMs = (sound.rate / 100) * 1000.0 / sound.rate
+            return sound.bands
         } finally {
             file.delete()
         }
     }
 
-    private class Pcm(val samples: FloatArray, val count: Int, val rate: Int)
+    private class Sound(val bands: Array<FloatArray>, val rate: Int)
 
     /**
      * Streaming equivalent of [bandFeatures]: accepts mono PCM in pieces of any size without holding the whole
      * song's samples, and stores frames in fixed segments so unknown lengths never trigger doubling copies.
      */
-    class BandStream(sr: Int) {
+    class BandStream(sr: Int, private val onward: () -> Unit = {}) {
         private val hop = (sr / 100).coerceAtLeast(1)
         private val edges = IntArray(BANDS + 1) { b ->
             val f = 80.0 * (5000.0 / 80.0).pow(b.toDouble() / BANDS)
@@ -256,8 +256,10 @@ class VideoSync(
                 src += take
                 var pos = 0
                 while (bufLen - pos >= WINDOW + hop) {
+                    // (Every 5 s of the sound.)
+                    if (frames % 500 == 0) onward()
                     for (i in 0 until WINDOW) { re[i] = buf[pos + i] * hann[i]; im[i] = 0f }
-                    fft(re, im)
+                    radix2Fft(re, im)
                     if (chunkPos == CHUNK_FRAMES) {
                         for (b in 0 until BANDS) chunks[b].add(FloatArray(CHUNK_FRAMES))
                         chunkPos = 0
@@ -298,11 +300,11 @@ class VideoSync(
     }
 
     /**
-     * The first [seconds] of audio as mono PCM, decimated to roughly 11–12 kHz. One array for it (it used to be made
-     * twice over and copied once more: 27 MB for a 190-second video).
+     * The band features of the first [seconds] of audio, as mono decimated to roughly 11–12 kHz, taken as it's decoded
+     * (the whole sound is never held: it was 27 MB for a 190-second video). [known]: the length the stream says it has.
      */
     /** (Decoding and matching stop as well once nobody wants it: they are minutes of work at the lowest priority.) */
-    private fun decodePcm(file: File, seconds: Int, wanted: () -> Boolean): Pcm? {
+    private fun decodePcm(file: File, seconds: Int, known: Long, wanted: () -> Boolean): Sound? {
         val ex = MediaExtractor()
         var codec: MediaCodec? = null
         try {
@@ -318,12 +320,20 @@ class VideoSync(
             var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
             var isFloat = false
             var factor = max(1, rate / 11025)
-            var out = FloatArray(seconds * (rate / factor) + 1)
+            var limit = seconds * (rate / factor) + 1
             var count = 0
+            val block = FloatArray(4096)
+            var filled = 0
+            var bands: BandStream? = null
+            fun hand() {
+                val to = bands ?: BandStream(rate / factor) { if (!wanted()) throw NoLongerWanted() }.also { bands = it }
+                to.add(block, filled)
+                filled = 0
+            }
             val mono = Downmix()
             val info = MediaCodec.BufferInfo()
             var inputDone = false
-            while (count < out.size) {
+            while (count < limit) {
                 if (!wanted()) throw NoLongerWanted()
                 if (!inputDone) {
                     val i = dec.dequeueInputBuffer(5_000)
@@ -347,15 +357,20 @@ class VideoSync(
                     isFloat = f.containsKey(MediaFormat.KEY_PCM_ENCODING) && f.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
                     if (count == 0) {
                         factor = max(1, rate / 11025)
-                        val size = seconds * (rate / factor) + 1
-                        if (out.size != size) out = FloatArray(size)
+                        limit = seconds * (rate / factor) + 1
                     }
                 } else if (o >= 0) {
                     val buf = dec.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder())
                     buf.position(info.offset)
                     buf.limit(info.offset + info.size)
                     val frames = info.size / (channels * (if (isFloat) 4 else 2))
-                    mono.add(buf, frames, channels, isFloat, factor) { v -> if (count < out.size) out[count++] = v }
+                    mono.add(buf, frames, channels, isFloat, factor) { v ->
+                        if (count < limit) {
+                            count++
+                            block[filled++] = v
+                            if (filled == block.size) hand()
+                        }
+                    }
                     dec.releaseOutputBuffer(o, false)
                     if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
                 } else if (inputDone && o == MediaCodec.INFO_TRY_AGAIN_LATER && count > 0) {
@@ -364,13 +379,13 @@ class VideoSync(
                 }
             }
             val sr = rate / factor
-            if (count < sr * 30) return null
-            if (DUMP) runCatching {
-                val bb = java.nio.ByteBuffer.allocate(count * 4).order(ByteOrder.LITTLE_ENDIAN)
-                for (i in 0 until count) bb.putFloat(out[i])
-                File(context.getExternalFilesDir(null), "pcm_${file.nameWithoutExtension}_$sr.f32").writeBytes(bb.array())
+            if (count < sr * 30) {
+                // Cut short (the stream says it's longer): an error, so it isn't remembered as a pair that doesn't line up.
+                if (known > 32) throw java.io.IOException("only ${count / sr} s of $known s decoded")
+                return null
             }
-            return Pcm(out, count, sr)
+            hand()
+            return Sound(bands!!.finish(), sr)
         } finally {
             runCatching { codec?.stop() }
             runCatching { codec?.release() }
@@ -380,7 +395,6 @@ class VideoSync(
 
     companion object {
         private const val TAG = "VideoSync"
-        private const val DUMP = false
         /** Diagnostics hook (tests print it). */
         var log: (String) -> Unit = { Log.d(TAG, it) }
         /**
@@ -421,71 +435,9 @@ class VideoSync(
         /** FFT window of [bandFeatures], in samples: a frame's energy is that of the window starting at it. */
         const val WINDOW = 512
 
-        private fun fft(re: FloatArray, im: FloatArray) {
-            val n = re.size
-            var j = 0
-            for (i in 1 until n) {
-                var bit = n shr 1
-                while (j and bit != 0) { j = j xor bit; bit = bit shr 1 }
-                j = j xor bit
-                if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t }
-            }
-            var len = 2
-            while (len <= n) {
-                val ang = -2 * PI / len
-                val wr = cos(ang).toFloat(); val wi = sin(ang).toFloat()
-                var i = 0
-                while (i < n) {
-                    var cr = 1f; var ci = 0f
-                    for (k in 0 until len / 2) {
-                        val ar = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci
-                        val ai = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr
-                        re[i + k + len / 2] = re[i + k] - ar; im[i + k + len / 2] = im[i + k] - ai
-                        re[i + k] += ar; im[i + k] += ai
-                        val nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr
-                    }
-                    i += len
-                }
-                len = len shl 1
-            }
-        }
-
         /** Log energy in 16 log-spaced bands (80 Hz – 5 kHz), every 10 ms. Indexed [band][frame]. */
-        fun bandFeatures(pcm: FloatArray, sr: Int, count: Int = pcm.size, onward: () -> Unit = {}): Array<FloatArray> {
-            val hop = sr / 100
-            val frames = max(0, (count - WINDOW) / hop)
-            val edges = IntArray(BANDS + 1) { b ->
-                val f = 80.0 * (5000.0 / 80.0).pow(b.toDouble() / BANDS)
-                (f * WINDOW / sr).toInt().coerceIn(1, WINDOW / 2)
-            }
-            val hann = FloatArray(WINDOW) { (0.5 - 0.5 * cos(2 * PI * it / (WINDOW - 1))).toFloat() }
-            val outBands = Array(BANDS) { FloatArray(frames) }
-            val re = FloatArray(WINDOW); val im = FloatArray(WINDOW)
-            for (t in 0 until frames) {
-                // (Every 5 s of the sound.)
-                if (t % 500 == 0) onward()
-                val off = t * hop
-                for (i in 0 until WINDOW) { re[i] = pcm[off + i] * hann[i]; im[i] = 0f }
-                fft(re, im)
-                for (b in 0 until BANDS) {
-                    var e = 0f
-                    for (k in edges[b] until max(edges[b] + 1, edges[b + 1])) e += re[k] * re[k] + im[k] * im[k]
-                    outBands[b][t] = ln(e + 1e-6f)
-                }
-            }
-            return outBands
-        }
-
-        /** Rises in each band's energy (onsets), pooled over [pool] frames. */
-        private fun onsets(bands: Array<FloatArray>, pool: Int): Array<FloatArray> = Array(bands.size) { b ->
-            val x = bands[b]
-            val n = x.size / pool
-            FloatArray(n) { i ->
-                var s = 0f
-                for (j in i * pool until i * pool + pool) if (j >= 2) s += max(0f, x[j] - x[j - 2])
-                s
-            }
-        }
+        fun bandFeatures(pcm: FloatArray, sr: Int, count: Int = pcm.size, onward: () -> Unit = {}): Array<FloatArray> =
+            BandStream(sr, onward).apply { add(pcm, count) }.finish()
 
         /** Multi-band normalised cross-correlation of x (song excerpt) at each start offset in y. */
         private fun ncc(x: Array<FloatArray>, y: Array<FloatArray>, lagFrom: Int = 0, lagTo: Int = Int.MAX_VALUE): FloatArray {

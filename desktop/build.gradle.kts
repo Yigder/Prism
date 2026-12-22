@@ -332,6 +332,7 @@ val copyShared by tasks.registering(Sync::class) {
             // desktop/picture (B28): the phone's music-video sync (its matching: desktop.video.DesktopVideoSync decodes).
             "com/prism/music/playback/VideoSync.kt",
             "com/prism/music/playback/Downmix.kt",
+            "com/prism/music/playback/Radix2Fft.kt",
         )
         // desktop/devices: the shared servers (the web remote, the casting media server) listen on the one address
         // DesktopBind names (this computer's home network card; 127.0.0.1 until one is picked, and in every test), never on
