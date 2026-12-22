@@ -258,17 +258,19 @@ fun SingButton(song: Song, onNeedsDownload: () -> Unit) {
                     var y = down.position.y
                     var last = startLevel
                     SingUi.say(voiceWord(startLevel))
-                    while (true) {
-                        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                        if (!change.pressed) break
-                        y += change.positionChange().y
-                        change.consume()
-                        val v = (startLevel + (down.position.y - y) / travel).coerceIn(0f, 1f)
-                        // A tick at none, half and full.
-                        if (listOf(0f, 0.5f, 1f).any { m -> (last < m && v >= m) || (last > m && v <= m) }) haptics.tick()
-                        if (v != last) { sing.setLevel(v); SingUi.say(voiceWord(v)); last = v }
-                    }
-                    SingUi.holding = false
+                    // (The button may go while it's held, the next song being one that can't be sung: let go of then too.)
+                    try {
+                        while (true) {
+                            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                            if (!change.pressed) break
+                            y += change.positionChange().y
+                            change.consume()
+                            val v = (startLevel + (down.position.y - y) / travel).coerceIn(0f, 1f)
+                            // A tick at none, half and full.
+                            if (listOf(0f, 0.5f, 1f).any { m -> (last < m && v >= m) || (last > m && v <= m) }) haptics.tick()
+                            if (v != last) { sing.setLevel(v); SingUi.say(voiceWord(v)); last = v }
+                        }
+                    } finally { SingUi.holding = false }
                     scope.launch { if (reduce) grow.snapTo(0f) else grow.animateTo(0f, tween(220)) }
                 }
             },
