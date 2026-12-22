@@ -91,6 +91,28 @@ What changed in each release. Older releases are described on the [Releases page
 - **Windows Canvas:** after a long pause, the moving cover starts again with the music instead of staying still.
 - **Windows covers:** sharp in the player, kept on the computer so they show at once next time, and let go from memory while Prism is minimized or in the tray. A downloaded song has its cover's colors offline too.
 
+### A check of the whole app
+
+Prism's whole code was read for faults before this release. What you may notice:
+
+- **Library:** lists longer than 500, and lists cut short by a bad connection, no longer lose items. Likes keep the date they were made, so "Liked this month" is right. Switching channel or leaving Library while it loads no longer mixes accounts.
+- **Backup and restore:** a restore survives being cut short, and a backup from a newer Prism is refused instead of half read. Copying account playlists into Prism takes lists of up to 10,000 songs and never drops songs when a read fails.
+- **Imports:** more of your imported likes reach YouTube after an interrupted run, and long mixes no longer count twice in new imports.
+- **Downloads:** unfinished ones go on after a restart, and a bad update download can be tried again.
+- **Playback:** Radio from the notification and the car uses the app's own radio, a crossfade waits under a voice message, and clearing a long queue is quick.
+- **Casting:** muting no longer pauses, and skipping while a song loads behaves.
+- **Android Auto:** kept playlists and albums open offline, with up to 1,000 songs instead of 200. Lyrics try again after a failure and follow the source you picked.
+- **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics.
+- **Links:** `/live/` and `/embed/` links open the song.
+- **Smart playlists:** Random order stays the same while you play, and artist and album rules match other alphabets in upper or lower case.
+- **Looks:** Undo also takes back a Look's icons and font.
+- **Settings:** a damaged settings file no longer stops Prism from starting. A copy of it is kept.
+- **Pages** that failed to load offline load again when the connection is back.
+- **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
+- **Foldables:** half open, the lyrics, queue and stats stay above the fold.
+- **Right-to-left languages:** sliders, song swipes, the color picker and the equalizer follow the direction you drag.
+- **Prism for Windows:** the seek bar moves the song when you let go, uploads and imports go on when you leave the page, links with a list play the list, several files open as one queue, long episodes take less memory, sound comes back after the output was unplugged, songs on an unplugged drive stay listed, and About has Check for updates.
+
 ## 1.9.0
 
 ### Prism, everywhere
