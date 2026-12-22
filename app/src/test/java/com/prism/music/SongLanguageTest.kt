@@ -46,7 +46,7 @@ class SongLanguageTest {
     private val english = "I was walking in the rain and you were on my mind, all the things that we have said are what I want to find, it is just the way you are when the night is over"
     private val spanish = "Yo no sé por qué tú estás en el mar cuando la luna se va, mi vida es una canción que quiero cantar con los dos y todo sin ti está muy mal"
     private val hindi = "tera mera pyaar hai ye dil ki baat hai, main tu jo mile toh kya baat ho, tere bin main nahi jo tu hai mera, ye dil bhi tera hai, meri jaan se tu ho"
-    private val koreanPop = "오늘 밤 너와 나 춤을 춰 끝까지 달려가 baby you and me all night long, 심장이 뛰는 소리를 들어 봐 I just want to be with you and the music is all we have in this night"
+    private val koreanPop = "오늘 밤 너와 나 춤을 춰 끝까지 달려가 baby you and me all night long, 심장이 뛰는 소리를 들어 봐 I just want to be with you and the music is all we have in this night".let { "$it $it" }
 
     @Test fun savedLyricsSettleIt() {
         assertEquals(setOf("en"), guess("Umbrella Days", lyrics = english))

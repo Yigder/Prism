@@ -108,7 +108,8 @@ object SongLanguage {
     private fun ofWords(lyrics: String): Set<String> {
         val words = Regex("[\\p{IsLatin}]+").findAll(lyrics.lowercase()).map { it.value }.toList()
         if (words.size < 30) return emptySet()
-        val share = smallWords.mapValues { (_, theirs) -> words.count { it in theirs } / words.size.toDouble() }
+        // Three different ones at least: "na na na" is no Polish, though "na" is.
+        val share = smallWords.mapValues { (_, theirs) -> words.filter { it in theirs }.let { if (it.toSet().size < 3) 0.0 else it.size / words.size.toDouble() } }
         val best = share.values.max()
         if (best < 0.10) return emptySet()
         return share.filterValues { it >= 0.08 && it >= best / 2 }.keys.flatMapTo(HashSet()) { it.split(' ') }

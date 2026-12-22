@@ -45,6 +45,21 @@ class SessionLanguageTest {
         assertEquals(emptySet<String>(), taste.language())
     }
 
+    /** Pushed back, they gather at the end of the queue and may come in a row before the next batch lands. */
+    @Test fun songsPushedBackThatComeAllTheSameDontTurnTheSession() {
+        hear("ko", "ko", "ko", "ko", "ko")
+        assertEquals(setOf("ko"), taste.language())
+        val waiting = List(8) { song("ja") }
+        assertEquals(List(8) { SessionTaste.OTHER_LANGUAGE }, waiting.map(taste::pushedDown))
+        waiting.forEachIndexed { k, s ->
+            taste.heardThrough(s)
+            assertEquals("after ${k + 1}, not Japanese", false, "ja" in taste.language())
+        }
+        assertEquals("Korean songs aren't pushed down for it", false, pushed("ko"))
+        hear("ja", "ja", "ja", "ja")
+        assertEquals("what the radio brings anew does count", setOf("ja"), taste.language())
+    }
+
     @Test fun songsThereIsNoTellingOfAgreeWithNothing() {
         hear("hi", "hi", "hi", "?", "?")
         assertEquals(emptySet<String>(), taste.language())

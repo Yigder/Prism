@@ -4,8 +4,9 @@ import com.prism.music.data.model.Song
 
 /**
  * What the listener makes of a radio while it plays (1.9.2), so what comes next goes along with it: the artists whose
- * songs they keep skipping, the song they liked last, and the language most of what they hear is in. Only for this session: it's in memory, nothing of it is
- * stored, and it starts over after [IDLE_MS] with nothing heard (as [com.prism.music.playback.SessionHeard] does).
+ * songs they keep skipping, the song they liked last, and the language most of what they hear is in. Only for this
+ * session: it's in memory, nothing of it is stored, and it starts over after [IDLE_MS] with nothing heard (as
+ * [com.prism.music.playback.SessionHeard] does).
  *
  * [RecFeedback] is the slow memory (a song skipped rests for weeks); this is the quick one, about the artist, today.
  */
@@ -22,7 +23,15 @@ class SessionTaste(
     /** Liked while a queue was playing, and not followed up by a batch yet. */
     private var likedSong: Song? = null
     /** The last [LANGUAGE_SONGS] songs heard through, newest last. */
-    private val heard = ArrayDeque<Song>()
+    private val heard = ArrayDeque<Heard>()
+    /** [counts]: whether it speaks for a language ([foreign]). */
+    private class Heard(val song: Song, val counts: Boolean)
+    /**
+     * The songs pushed down for their language. They gather at the end of the queue, and when they're heard all the same,
+     * however many in a row, that doesn't make theirs the session's language: only what the radio brings anew, or the
+     * listener picks, does.
+     */
+    private val foreign = HashSet<String>()
     /** A song the listener picked that may be in another language than those before it, and how many were heard since. */
     private var turn: Song? = null
     private var sinceTurn = 0
@@ -47,6 +56,7 @@ class SessionTaste(
     private fun forget() {
         likedSong = null
         heard.clear()
+        foreign.clear()
         turn = null
         if (skips.isNotEmpty() || spoken.isNotEmpty()) { skips.clear(); spoken = emptySet(); version++ }
     }
@@ -67,7 +77,7 @@ class SessionTaste(
     @Synchronized fun heardThrough(song: Song) {
         if (!touch()) return
         welcome(song)
-        heard += song
+        heard += Heard(song, song.id !in foreign)
         while (heard.size > LANGUAGE_SONGS) heard.removeFirst()
         sinceTurn++
     }
@@ -79,12 +89,13 @@ class SessionTaste(
     @Synchronized fun chosen(song: Song) {
         if (!touch()) return
         welcome(song)
+        foreign -= song.id
         turn = song
         sinceTurn = 0
     }
 
     /** The songs [language] goes by, to be looked up before it's asked. */
-    @Synchronized fun languageSongs(): List<Song> = if (counts()) heard + listOfNotNull(turn) else emptyList()
+    @Synchronized fun languageSongs(): List<Song> = if (counts()) heard.map { it.song } + listOfNotNull(turn) else emptyList()
 
     /**
      * What the session is sung in: what [LANGUAGE_AGREE] of the last [LANGUAGE_SONGS] songs heard could all be; empty when
@@ -96,7 +107,10 @@ class SessionTaste(
         turn?.let { picked ->
             val its = languageOf(picked)
             val before = agreed(heard.dropLast(sinceTurn))
-            if (SongLanguage.clash(its, before)) while (heard.size > sinceTurn) heard.removeFirst()
+            if (SongLanguage.clash(its, before)) {
+                while (heard.size > sinceTurn) heard.removeFirst()
+                foreign.clear()
+            }
             // Not known yet: asked again next time, when it may be (its lyrics come as it plays).
             if (its.isNotEmpty() || before.isEmpty()) turn = null
         }
@@ -105,9 +119,9 @@ class SessionTaste(
         return now
     }
 
-    private fun agreed(songs: List<Song>): Set<String> {
+    private fun agreed(songs: List<Heard>): Set<String> {
         if (songs.size < LANGUAGE_AGREE) return emptySet()
-        return songs.flatMap { languageOf(it) }.groupingBy { it }.eachCount().filterValues { it >= LANGUAGE_AGREE }.keys.toSet()
+        return songs.filter { it.counts }.flatMap { languageOf(it.song) }.groupingBy { it }.eachCount().filterValues { it >= LANGUAGE_AGREE }.keys.toSet()
     }
 
     /** [song] was liked: its artist is welcome again, and the radio's next batch brings some songs near it. */
@@ -137,7 +151,9 @@ class SessionTaste(
     @Synchronized fun pushedDown(song: Song): Int {
         if (skips.isEmpty() && spoken.isEmpty() || !counts()) return 0
         val skipped = ((skips[artistOf(song)]?.size ?: 0) - ENOUGH_SKIPS + 1).coerceAtLeast(0)
-        return if (skipped < OTHER_LANGUAGE && spoken.isNotEmpty() && SongLanguage.clash(languageOf(song), spoken)) OTHER_LANGUAGE else skipped
+        if (spoken.isEmpty() || !SongLanguage.clash(languageOf(song), spoken)) return skipped
+        foreign += song.id
+        return maxOf(skipped, OTHER_LANGUAGE)
     }
 
     companion object {

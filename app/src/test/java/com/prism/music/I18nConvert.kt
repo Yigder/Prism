@@ -323,6 +323,8 @@ class I18nConvert {
             "AudioDiagnostics.kt", "MainThreadWatch.kt", "CrashLog.kt", "NerdStats.kt",
             // The equalizer's preset names are stored as the listener's choice (shown translated later, by name).
             "AudioEffects.kt",
+            // Letters and small words of many languages, to tell a lyric's language by: compared with, never shown (1.9.2).
+            "SongLanguage.kt",
         )
 
         fun slug(s: String): String {

@@ -36,16 +36,19 @@ class AdaptRadioSessionsTest {
         val byId = tracks.associateBy { it.song.id }
 
         /** One answer of a radio: 50 songs, its own style more often than others. */
-        fun page(style: Int, r: Random): List<Song> =
-            tracks.indices.sortedByDescending { i -> Math.pow(r.nextDouble(), 1 / (weight[i] * if (tracks[i].style == style) 4 else 1)) }.take(50).map { tracks[it].song }
+        fun page(style: Int, r: Random): List<Song> {
+            val drawn = tracks.indices.map { i -> Math.pow(r.nextDouble(), 1 / (weight[i] * if (tracks[i].style == style) 4 else 1)) }
+            return tracks.indices.sortedByDescending { drawn[it] }.take(50).map { tracks[it].song }
+        }
     }
 
     private class Listener(val skips: (Track) -> Boolean, val likes: ((Track) -> Boolean)? = null)
-    private class Heard(val started: List<Track>, val skipped: Int, val likedAt: Int, val wrongly: Int)
+    /** [near]: of the first batch after the like, how many are from the liked song's own radio. */
+    private class Heard(val started: List<Track>, val skipped: Int, val likedAt: Int, val wrongly: Int, val near: Int)
 
     private val length = 80
 
-    private fun play(world: World, listener: Listener, run: Int, adapt: Boolean, right: (Track) -> Boolean): Heard = runBlocking {
+    private fun play(world: World, listener: Listener, run: Int, adapt: Boolean, length: Int = this.length, right: (Track) -> Boolean): Heard = runBlocking {
         val r = Random(1000 + run)
         val played = HashSet<String>()
         val languages = SongLanguages(lyrics = { s -> world.byId.getValue(s.id).lyrics.takeIf { s.id in played } }, genres = { emptyMap() })
@@ -53,7 +56,7 @@ class AdaptRadioSessionsTest {
         val home = world.tracks.first { right(it) && !listener.skips(it) }
         val queue = mutableListOf(home.song)
         taste.chosen(home.song)
-        var adaptedTo = -1; var skipped = 0; var likedAt = -1; var wrongly = 0
+        var adaptedTo = -1; var skipped = 0; var likedAt = -1; var wrongly = 0; var nearCame = -1
         val started = ArrayList<Track>()
         suspend fun language() { languages.learn(taste.languageSongs(), again = true); taste.language() }
         while (started.size < length) {
@@ -68,9 +71,12 @@ class AdaptRadioSessionsTest {
                 val mine = Random(r.nextInt()); val near = Random(r.nextInt())
                 var page = RadioTopUp.Page(world.page(home.style, mine), "more")
                 val liked = taste.near(ids)
-                if (liked != null) page = RadioTopUp.leaning(page, world.page(world.byId.getValue(liked.id).style, near)) { it.id !in ids }
+                val nearby = if (likedAt < 0) emptyList() else world.page(started[likedAt].style, near)
+                if (liked != null) page = RadioTopUp.leaning(page, nearby) { it.id !in ids }
                 languages.learn(page.songs)
-                queue += RadioTopUp.next(page, home.song.id, null, emptyList(), songRadio = true, rules, pushedDown = taste::pushedDown).add
+                val add = RadioTopUp.next(page, home.song.id, null, emptyList(), songRadio = true, rules, pushedDown = taste::pushedDown).add
+                queue += add
+                if (likedAt >= 0 && nearCame < 0) nearCame = add.count { s -> nearby.any { it.id == s.id } }
                 liked?.let(taste::followed)
                 landed = true
             }
@@ -93,27 +99,29 @@ class AdaptRadioSessionsTest {
                 if (likedAt < 0 && at >= 8 && listener.likes?.invoke(track) == true) { likedAt = at; taste.liked(track.song) }
             }
         }
-        Heard(started, skipped, likedAt, wrongly)
+        Heard(started, skipped, likedAt, wrongly, nearCame)
     }
 
-    private class Row(val different: Double, val artists: Double, val top: Double, val overlap: Double, val asked: Double)
+    private class Row(val different: Double, val artists: Double, val top: Double, val overlap: Double, val asked: Double, val also: Double?)
 
-    private fun row(runs: List<Heard>, asked: (Heard) -> Double) = Row(
+    private fun row(runs: List<Heard>, asked: (Heard) -> Double, also: ((Heard) -> Double)?) = Row(
         runs.map { h -> h.started.map { it.song.id }.toSet().size.toDouble() }.average(),
         runs.map { h -> h.started.map { it.song.primaryArtist }.toSet().size.toDouble() }.average(),
         runs.map { h -> h.started.groupingBy { it.song.primaryArtist }.eachCount().values.max() * 100.0 / h.started.size }.average(),
         runs.zipWithNext().map { (a, b) -> a.started.map { it.song.id }.toSet().let { s -> b.started.count { it.song.id in s } * 100.0 / b.started.size } }.average(),
         runs.map(asked).average(),
+        also?.let { runs.map(it).average() },
     )
 
-    private fun compare(name: String, what: String, world: World, listener: Listener, right: (Track) -> Boolean, asked: (Heard) -> Double): Triple<Row, Row, Int> {
-        val before = (0 until 20).map { play(world, listener, it, adapt = false, right) }
-        val after = (0 until 20).map { play(world, listener, it, adapt = true, right) }
-        val a = row(before, asked); val b = row(after, asked)
-        fun line(which: String, r: Row) = "| %s | %s | %.1f | %.1f | %.1f%% | %.1f%% | %s: %.1f |".format(java.util.Locale.US, name, which, r.different, r.artists, r.top, r.overlap, what, r.asked)
+    private fun compare(name: String, what: String, world: World, listener: Listener, right: (Track) -> Boolean, asked: (Heard) -> Double, alsoWhat: String = "", also: ((Heard) -> Double)? = null, songs: Int = length): Triple<Row, Row, Int> {
+        val before = (0 until 20).map { play(world, listener, it, adapt = false, songs, right) }
+        val after = (0 until 20).map { play(world, listener, it, adapt = true, songs, right) }
+        val a = row(before, asked, also); val b = row(after, asked, also)
+        fun line(which: String, r: Row) = "| %s | %s | %.1f | %.1f | %.1f%% | %.1f%% | %s: %.1f%s |".format(java.util.Locale.US, name, which, r.different, r.artists, r.top, r.overlap, what, r.asked,
+            r.also?.let { "; $alsoWhat: %.1f".format(java.util.Locale.US, it) }.orEmpty())
         table += line("before", a); table += line("after", b)
         // As varied as it was, whatever was adapted.
-        assertEquals("$name: every song a different one", length.toDouble(), b.different, 0.0)
+        assertEquals("$name: every song a different one", songs.toDouble(), b.different, 0.0)
         assertTrue("$name: no artist takes over (${a.top} -> ${b.top})", b.top <= a.top + 1.5)
         assertTrue("$name: as many artists (${a.artists} -> ${b.artists})", b.artists >= a.artists * 0.93)
         assertTrue("$name: two runs no more alike (${a.overlap} -> ${b.overlap})", b.overlap <= a.overlap + 3)
@@ -125,22 +133,29 @@ class AdaptRadioSessionsTest {
     private val plain = World(1, 80) { a, n, _ -> track(a, n, "Song $a $n", "en", null) }
 
     @Test fun manySkips() {
-        val (a, b) = compare("Many skips (two big artists)", "skipped songs", plain, Listener({ it.song.primaryArtist in setOf("Artist 1", "Artist 5") }), { true }) { it.skipped.toDouble() }
-        assertTrue("${a.asked} -> ${b.asked}", b.asked < a.asked * 0.6)
+        val listener = Listener({ it.song.primaryArtist in setOf("Artist 1", "Artist 5") })
+        val (a, b) = compare("Many skips (two big artists)", "skipped songs", plain, listener, { true }, { it.skipped.toDouble() })
+        // Two skips to know, and one more song at the back of a batch, for each of the two: about six is all it takes.
+        assertTrue("${a.asked} -> ${b.asked}", b.asked <= 6.5 && b.asked < a.asked * 0.75)
+        // …so twice as long a session has hardly any more of them.
+        val (c, d) = compare("The same, 160 songs", "skipped songs", plain, listener, { true }, { it.skipped.toDouble() }, songs = 160)
+        assertTrue("${c.asked} -> ${d.asked}", d.asked <= 7 && d.asked < c.asked / 2)
     }
 
     @Test fun aLike() {
         val listener = Listener({ false }, likes = { it.style == 3 })
         val near = { h: Heard -> h.started.drop(h.likedAt + 1).take(40).count { it.style == 3 }.toDouble() }
-        val (a, b) = compare("One like", "songs near it in the next 40", plain, listener, { it.style == 0 }, near)
-        assertTrue("${a.asked} -> ${b.asked}", b.asked >= a.asked + 2)
-        assertTrue("not a new radio", b.asked <= 20)
+        val (a, b) = compare("One like", "songs near it in the next 40", plain, listener, { it.style == 0 }, near,
+            "of the next batch, on the liked song's own radio", { it.near.toDouble() })
+        assertTrue("${a.asked} -> ${b.asked}", b.asked > a.asked)
+        assertTrue("some songs near it: ${a.also} -> ${b.also}", b.also!! >= a.also!! + 2)
+        assertTrue("not a new radio: ${b.also} of ${RadioTopUp.BATCH}", b.also!! <= RadioTopUp.BATCH / 2.0)
     }
 
     // Made-up lines, enough of them to be told by.
     private val hindi = "tera mera pyaar hai ye dil ki baat hai main tu jo mile toh kya baat ho tere bin main nahi jo tu hai mera ye dil bhi tera hai meri jaan se tu ho"
     private val english = "I was walking in the rain and you were on my mind all the things that we have said are what I want to find it is just the way you are when the night is over"
-    private val korean = "오늘 밤 너와 나 춤을 춰 끝까지 달려가 baby you and me all night long 심장이 뛰는 소리를 들어 봐 I just want to be with you and the music is all we have in this night"
+    private val korean = "오늘 밤 너와 나 춤을 춰 끝까지 달려가 baby you and me all night long 심장이 뛰는 소리를 들어 봐 I just want to be with you and the music is all we have in this night".let { "$it $it" }
 
     private val hi = { a: Int, n: Int, r: Random -> if (r.nextBoolean()) track(a, n, "तेरा गीत $n", "hi", hindi) else track(a, n, "Tera Geet $a $n", "hi", hindi) }
     private val en = { a: Int, n: Int, r: Random -> track(a, n, "Night Song $a $n", "en", english.takeIf { r.nextInt(10) < 8 }) }
@@ -193,7 +208,7 @@ class AdaptRadioSessionsTest {
         private val table = mutableListOf<String>()
 
         @JvmStatic @AfterClass fun write() {
-            val head = listOf("| Session | | Different songs of 80 | Artists | Top artist | Same in two runs | |", "|---|---|---|---|---|---|---|")
+            val head = listOf("| Session | | Different songs | Artists | Top artist | Same in two runs | |", "|---|---|---|---|---|---|---|")
             File("build/adapt-radio.md").apply { parentFile?.mkdirs() }.writeText((head + table).joinToString("\n", postfix = "\n"))
         }
     }

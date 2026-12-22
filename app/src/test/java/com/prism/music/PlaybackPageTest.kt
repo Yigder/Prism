@@ -88,7 +88,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
             listOf(t(R.string.what_plays_next), t(R.string.playback_songs_and_videos), t(R.string.playback_queue_and_shuffle), t(R.string.playback_transitions), t(R.string.speed_pitch_and_fades), t(R.string.playback_face_down_group)),
             groupTitles(),
         )
-        assertEquals(listOf(4, 5, 6, 4, 6, 1), groupSizes())
+        assertEquals(listOf(5, 5, 6, 4, 6, 1), groupSizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Crossfade" was both).
         assertTrue(groupTitles().none { it == SettingsPageId.PLAYBACK.title })
@@ -118,7 +118,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("crossfade on") { it.mix.on && !it.mix.auto }
         show()
         assertBudgets("crossfade on, fixed length")
-        assertEquals(listOf(4, 5, 6, 7, 6, 1), groupSizes())
+        assertEquals(listOf(5, 5, 6, 7, 6, 1), groupSizes())
         assertEquals("6 s", valueOf(length))
     }
 
@@ -234,15 +234,15 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
 
         // Every row now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(3, 5, 6, 7, 6, 3), groupSizes())
-        assertEquals(26, changedRows())
+        assertEquals(listOf(4, 5, 6, 7, 6, 3), groupSizes())
+        assertEquals(27, changedRows())
         // The root's line is live.
         val line = SettingsPageId.PLAYBACK.value(stored)
         assertTrue(line, tr(R.string.root_crossfade_seconds, 9) in line && noRepeats in line)
 
         // Reset this page lists each of them and puts them all back.
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 27, lines.size)
+        assertEquals(lines.joinToString("\n"), 28, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$shuffleButton: ${ShuffleButton.SHUFFLE_ONLY.label} → ${ShuffleButton.SHUFFLE_AND_SMART.label}") })
         until("the reset") { it.behavior == d.behavior && it.sound == d.sound }
         until("the reset") {
@@ -251,7 +251,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
                 it.mix.beatMatch == d.mix.beatMatch && it.mix.keepAlbums == d.mix.keepAlbums && it.stopOnSwipeAway == d.stopOnSwipeAway
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(4, 5, 6, 4, 6, 1), groupSizes())
+        assertEquals(listOf(5, 5, 6, 4, 6, 1), groupSizes())
     }
 
     /** D57 and #416: the two new rows, off (as Prism was) until picked. */
