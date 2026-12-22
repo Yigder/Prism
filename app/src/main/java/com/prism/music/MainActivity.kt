@@ -670,10 +670,23 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         com.prism.music.ui.screens.PartyLinkSheets { leavePlayers(); navigator.go(Routes.TOGETHER) }
         // Desk mode (#265, 1.8.0, off unless switched on): the ambient screen while charging and playing.
         com.prism.music.ui.tv.AmbientHost(onTv = false)
+        // A link from another app that opened Prism on a page (1.9.2): Back there goes back to that app, not to a Home
+        // never visited. Not Prism's own links, nor one that reaches a Prism already open (Back keeps to its pages).
+        var openedOn by rememberSaveable { mutableStateOf<String?>(null) }
+        val openedBy = remember { deepLink.value?.takeIf { it.scheme != "prism" && start == root } }
+        LaunchedEffect(backStack?.id) {
+            // Home reached some other way (the Home tab): from here on Prism is being used.
+            if (navController.currentBackStackEntry?.destination?.route == root) openedOn = null
+        }
         LaunchedEffect(Unit) {
             // A page opened from outside Prism is there to be seen: over the full player it opened behind it.
             val linked = Navigator(navController, openPlayer = { playerOpen = true }, onGo = leavePlayers)
-            deepLink.collect { uri -> if (uri != null) { handleDeepLink(uri, linked, c); deepLink.value = null } }
+            deepLink.collect { uri ->
+                if (uri == null) return@collect
+                handleDeepLink(uri, linked, c)
+                if (uri === openedBy) openedOn = navController.currentBackStackEntry?.takeIf { it.destination.route != root }?.id
+                deepLink.value = null
+            }
         }
 
         val selectTab: (String) -> Unit = { r ->
@@ -915,6 +928,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         }
                     }
                   }
+                }
+
+                // After the pages (it outranks their own Back to Home), and under whatever covers them.
+                val activity = androidx.activity.compose.LocalActivity.current
+                androidx.activity.compose.BackHandler(openedOn != null && backStack?.id == openedOn && !playerOpen && !live.open && !selection.selecting) {
+                    activity?.finish()
                 }
 
                 // Wide windows: the tabs in a rail down the start edge, the mini player along the bottom beside it.

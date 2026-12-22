@@ -24,6 +24,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 - **Back on a page that didn't load:** an album or artist page opened offline has its Back button on screen.
 - **Back stops the music, on TV:** Android no longer keeps the stopped player listed.
+- **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
 
 ## 1.9.1
