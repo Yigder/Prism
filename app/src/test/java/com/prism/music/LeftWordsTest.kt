@@ -49,4 +49,10 @@ class LeftWordsTest {
         assertFalse(written("ui/screens/EqualizerScreen.kt", "preset = tr(R.string.custom)"))
         assertFalse(written("ui/screens/EqualizerScreen.kt", "{ it ?: tr(R.string.as_set) }"))
     }
+
+    /** screens3-B11. */
+    @Test fun theYearsChartAndAnUnnamedPlaylistHaveNoEnglishOfTheirOwn() {
+        assertFalse(written("ui/screens/ReplayScreen.kt", "listOf(\"J\", \"F\""))
+        assertFalse(written("ui/screens/LikedPlaylistSheet.kt", "\"Playlist\""))
+    }
 }
