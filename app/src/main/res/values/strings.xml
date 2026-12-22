@@ -6113,6 +6113,19 @@
     <string name="car_forget_keywords">forget remove car bluetooth device</string>
     <string name="car_needs_screen_on">Turn on Keep the screen on in the car first</string>
     <string name="car_needs_marked">Mark your car first</string>
+    <!-- 1.9.2: picked devices whose connecting plays on (Settings, Car). -->
+    <string name="resume_connect">Play when a device connects</string>
+    <string name="resume_connect_info">Pick your car or headphones once. When they connect, Prism plays on from where it stopped. It doesn\'t start during a call or an alarm, over another app\'s sound, or after the sleep timer. If you paused before they went off, it waits an hour. Whether it works depends on your phone and your car.</string>
+    <string name="resume_connect_add">Add a device</string>
+    <string name="resume_connect_remove">Tap to remove</string>
+    <string name="resume_connect_pick">Tap to add</string>
+    <string name="resume_connect_none">No paired headphones, speakers or cars found. Turn on Bluetooth and pair yours in Android\'s settings first.</string>
+    <string name="resume_connect_permission">Prism needs Android\'s Nearby devices permission to see your paired devices.</string>
+    <string name="resume_connect_refused">Android didn\'t add this device</string>
+    <string name="resume_connect_offers">This phone doesn\'t let Prism start by itself, so you get a notification to tap instead.</string>
+    <string name="resume_connect_ready">%1$s connected</string>
+    <string name="resume_connect_tap">Tap to play on from where you stopped</string>
+    <string name="resume_connect_keywords">autoplay auto resume start music headphones car bluetooth connect</string>
     <!-- #407: a playlist's ⋯ menu; the icon it pins starts the playlist playing. -->
     <string name="add_to_home_screen">Add to Home screen</string>
     <!-- #262: a widget's background, Android 12+. -->

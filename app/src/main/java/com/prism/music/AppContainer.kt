@@ -288,6 +288,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         // How the last run ended, when it wasn't a Java crash (killed for memory, ANR, native crash: #103), off the
         // main thread (an ANR's trace can be large).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { CrashLog.recordExits(this@PrismApp) } }
+        // 1.9.2: after a restored backup's settings are in ([Backup.applyRestoredSettings], above).
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { kotlinx.coroutines.delay(8_000); runCatching { container.resumeOnConnect.tidy() } }
         com.prism.music.playback.MainThreadWatch.toLogcat = BuildConfig.APPLICATION_ID.endsWith(".dev")
         container.scope.launch {
             container.settings.flow.map { it.audioDiagnostics }.distinctUntilChanged().collectLatest { on ->
@@ -1055,6 +1057,8 @@ class AppContainer(val app: Application) {
     val cast by castHolder
     /** Casting right now; asking doesn't set up Prism Connect's casting (the notification asks at every update). */
     val castingNow: Boolean get() = castHolder.isInitialized() && cast.casting
+    /** "Play when a device connects" (1.9.2, Settings → Car). */
+    val resumeOnConnect by lazy { com.prism.music.playback.ResumeOnConnect(app, this) }
     private val webRemoteMade = lazy { com.prism.music.connect.WebRemote(app, this) }
     /** Prism Connect: Prism played from a browser on the same Wi-Fi (Settings → Prism Connect). */
     val webRemote by webRemoteMade

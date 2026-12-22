@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">ভুলে যান সরান গাড়ি Bluetooth ডিভাইস forget car</string>
     <string name="car_needs_screen_on">আগে \"গাড়িতে স্ক্রিন চালু রাখুন\" চালু করুন</string>
     <string name="car_needs_marked">আগে আপনার গাড়ি চিহ্নিত করুন</string>
+    <string name="resume_connect">ডিভাইস সংযুক্ত হলে চালান</string>
+    <string name="resume_connect_info">আপনার গাড়ি বা হেডফোন একবার বেছে নিন। সেটি সংযুক্ত হলে Prism যেখানে থেমেছিল সেখান থেকে চালায়। কল বা অ্যালার্মের সময়, অন্য অ্যাপের শব্দের ওপর, বা স্লিপ টাইমারের পরে এটি শুরু হয় না। ডিভাইসটি বিচ্ছিন্ন হওয়ার আগে আপনি বিরতি দিয়ে থাকলে এটি এক ঘণ্টা অপেক্ষা করে। কাজ করবে কি না তা আপনার ফোন ও গাড়ির ওপর নির্ভর করে।</string>
+    <string name="resume_connect_add">ডিভাইস যোগ করুন</string>
+    <string name="resume_connect_remove">সরাতে ট্যাপ করুন</string>
+    <string name="resume_connect_pick">যোগ করতে ট্যাপ করুন</string>
+    <string name="resume_connect_none">পেয়ার করা কোনো হেডফোন, স্পিকার বা গাড়ি পাওয়া যায়নি। আগে Bluetooth চালু করে Android-এর সেটিংসে আপনারটি পেয়ার করুন।</string>
+    <string name="resume_connect_permission">আপনার পেয়ার করা ডিভাইস দেখতে Prism-এর Android-এর কাছাকাছি ডিভাইসের অনুমতি দরকার।</string>
+    <string name="resume_connect_refused">Android এই ডিভাইসটি যোগ করেনি</string>
+    <string name="resume_connect_offers">এই ফোন Prism-কে নিজে থেকে শুরু হতে দেয় না, তাই আপনি ট্যাপ করার জন্য একটি বিজ্ঞপ্তি পাবেন।</string>
+    <string name="resume_connect_ready">%1$s সংযুক্ত হয়েছে</string>
+    <string name="resume_connect_tap">যেখানে থেমেছিলেন সেখান থেকে চালাতে ট্যাপ করুন</string>
+    <string name="resume_connect_keywords">অটোপ্লে আবার শুরু গান হেডফোন গাড়ি ব্লুটুথ সংযোগ autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">এই শোয়ের পর্বে খুঁজুন</string>
     <string name="no_episodes_of_this_show_for">এই শোয়ের কোনো পর্বের শিরোনাম বা বিবরণে \"%1$s\" নেই।</string>

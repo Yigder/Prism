@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">elfelejt eltávolít autó bluetooth eszköz</string>
     <string name="car_needs_screen_on">Előbb kapcsold be a Képernyő bekapcsolva tartása az autóban lehetőséget</string>
     <string name="car_needs_marked">Előbb jelöld meg az autódat</string>
+    <string name="resume_connect">Lejátszás eszköz csatlakozásakor</string>
+    <string name="resume_connect_info">Válaszd ki egyszer az autódat vagy a fejhallgatódat. Amikor csatlakozik, a Prism onnan játszik tovább, ahol abbamaradt. Nem indul el hívás vagy ébresztés közben, más alkalmazás hangja mellett, sem az elalváskapcsoló után. Ha a lecsatlakozás előtt szüneteltetted, egy órát vár. Hogy működik-e, az a telefonodtól és az autódtól függ.</string>
+    <string name="resume_connect_add">Eszköz hozzáadása</string>
+    <string name="resume_connect_remove">Koppints az eltávolításhoz</string>
+    <string name="resume_connect_pick">Koppints a hozzáadáshoz</string>
+    <string name="resume_connect_none">Nincs párosított fejhallgató, hangszóró vagy autó. Előbb kapcsold be a Bluetootht, és párosítsd a tiédet az Android beállításaiban.</string>
+    <string name="resume_connect_permission">A Prismnek az Android Közeli eszközök engedélyére van szüksége, hogy lássa a párosított eszközeidet.</string>
+    <string name="resume_connect_refused">Az Android nem adta hozzá ezt az eszközt</string>
+    <string name="resume_connect_offers">Ez a telefon nem engedi, hogy a Prism magától elinduljon, ezért helyette egy értesítést kapsz, amire koppinthatsz.</string>
+    <string name="resume_connect_ready">Csatlakozott: %1$s</string>
+    <string name="resume_connect_tap">Koppints a folytatáshoz onnan, ahol abbahagytad</string>
+    <string name="resume_connect_keywords">automatikus lejátszás folytatás zene fejhallgató autó bluetooth csatlakozás autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Keresés a műsor epizódjai között</string>
     <string name="no_episodes_of_this_show_for">A műsor egyik epizódjának címében vagy leírásában sincs benne: \"%1$s\".</string>

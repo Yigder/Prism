@@ -6078,6 +6078,18 @@
     <string name="car_forget_keywords">забыть удалить машина bluetooth устройство</string>
     <string name="car_needs_screen_on">Сначала включи «Не гасить экран в машине»</string>
     <string name="car_needs_marked">Сначала отметь свою машину</string>
+    <string name="resume_connect">Играть при подключении устройства</string>
+    <string name="resume_connect_info">Один раз выбери свою машину или наушники. Когда они подключатся, Prism продолжит с того места, где остановился. Он не начнёт во время звонка или будильника, поверх звука другого приложения или после таймера сна. Если музыка стояла на паузе до отключения, он ждёт час. Сработает ли это, зависит от телефона и машины.</string>
+    <string name="resume_connect_add">Добавить устройство</string>
+    <string name="resume_connect_remove">Нажми, чтобы убрать</string>
+    <string name="resume_connect_pick">Нажми, чтобы добавить</string>
+    <string name="resume_connect_none">Сопряжённых наушников, колонок или машин не найдено. Сначала включи Bluetooth и выполни сопряжение в настройках Android.</string>
+    <string name="resume_connect_permission">Prism нужно разрешение Android «Устройства поблизости», чтобы видеть сопряжённые устройства.</string>
+    <string name="resume_connect_refused">Android не добавил это устройство</string>
+    <string name="resume_connect_offers">Этот телефон не даёт Prism начинать самому, поэтому вместо этого придёт уведомление, на которое можно нажать.</string>
+    <string name="resume_connect_ready">Подключено: %1$s</string>
+    <string name="resume_connect_tap">Нажми, чтобы продолжить с места остановки</string>
+    <string name="resume_connect_keywords">автовоспроизведение продолжить возобновить музыка наушники машина bluetooth блютуз подключение autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Поиск по выпускам этого шоу</string>
     <string name="no_episodes_of_this_show_for">В названии или описании выпусков этого шоу нет \"%1$s\".</string>

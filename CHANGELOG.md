@@ -28,6 +28,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Chapters:** a podcast episode or a long video that has chapters shows the one playing by the seek bar. Tap it, or Chapters in the ⋯ menu, to see them all and jump to one (#168).
 - **Tablets use the room:** song lists in two columns, the artist beside their music, and more shortcuts, genres and moods across Home and Search.
 - **Keep playing through short sounds:** when another app plays a notification or a voice, the music can go on at full volume. Settings → Playback → When another app makes a sound, which also holds Pause; lowering the volume stays the default.
+- **Play when a device connects:** pick your car or headphones once in Settings → Car, and Prism plays on from where it stopped when they connect. A trial, off until you pick a device; whether it works depends on your phone and your car.
 - **Linux:** A first Linux build of the desktop app to try, from chewygander's work.
 - **Three phone settings reach Windows:** show the output device as an icon, square music video cards on Home, and leave Milestones off Replay. Music video cards on Home are now wide unless you pick Square.
 

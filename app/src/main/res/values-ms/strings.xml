@@ -5814,6 +5814,18 @@
     <string name="car_forget_keywords">lupakan buang kereta bluetooth peranti</string>
     <string name="car_needs_screen_on">Hidupkan Kekalkan skrin hidup dalam kereta dahulu</string>
     <string name="car_needs_marked">Tandakan kereta anda dahulu</string>
+    <string name="resume_connect">Main apabila peranti bersambung</string>
+    <string name="resume_connect_info">Pilih kereta atau fon kepala anda sekali sahaja. Apabila bersambung, Prism menyambung main dari tempat ia berhenti. Ia tidak bermula semasa panggilan atau penggera, di atas bunyi apl lain atau selepas pemasa tidur. Jika anda menjeda sebelum sambungan terputus, ia menunggu sejam. Sama ada ia berfungsi bergantung pada telefon dan kereta anda.</string>
+    <string name="resume_connect_add">Tambah peranti</string>
+    <string name="resume_connect_remove">Ketik untuk alih keluar</string>
+    <string name="resume_connect_pick">Ketik untuk tambah</string>
+    <string name="resume_connect_none">Tiada fon kepala, pembesar suara atau kereta berpasangan ditemui. Hidupkan Bluetooth dan pasangkan peranti anda dalam tetapan Android dahulu.</string>
+    <string name="resume_connect_permission">Prism memerlukan kebenaran Peranti berdekatan Android untuk melihat peranti berpasangan anda.</string>
+    <string name="resume_connect_refused">Android tidak menambah peranti ini</string>
+    <string name="resume_connect_offers">Telefon ini tidak membenarkan Prism bermula sendiri, jadi anda akan mendapat pemberitahuan untuk diketik.</string>
+    <string name="resume_connect_ready">%1$s bersambung</string>
+    <string name="resume_connect_tap">Ketik untuk sambung main dari tempat anda berhenti</string>
+    <string name="resume_connect_keywords">main automatik sambung semula muzik fon kepala kereta bluetooth autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Cari episod rancangan ini</string>
     <string name="no_episodes_of_this_show_for">Tiada episod rancangan ini yang mempunyai \"%1$s\" dalam tajuk atau perihalannya.</string>

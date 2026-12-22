@@ -5814,6 +5814,18 @@
     <string name="car_forget_keywords">해제 삭제 잊기 자동차 bluetooth 블루투스 기기</string>
     <string name="car_needs_screen_on">먼저 자동차에서 화면 켜 두기를 켜세요</string>
     <string name="car_needs_marked">먼저 내 자동차를 지정하세요</string>
+    <string name="resume_connect">기기가 연결되면 재생</string>
+    <string name="resume_connect_info">자동차나 헤드폰을 한 번만 선택하세요. 연결되면 Prism이 멈춘 곳부터 이어서 재생합니다. 통화나 알람 중, 다른 앱에서 소리가 날 때, 취침 타이머가 끝난 뒤에는 시작하지 않습니다. 연결이 끊기기 전에 일시정지했다면 한 시간 동안 기다립니다. 작동 여부는 휴대전화와 자동차에 따라 다릅니다.</string>
+    <string name="resume_connect_add">기기 추가</string>
+    <string name="resume_connect_remove">탭하여 삭제</string>
+    <string name="resume_connect_pick">탭하여 추가</string>
+    <string name="resume_connect_none">페어링된 헤드폰, 스피커, 자동차가 없습니다. 먼저 Bluetooth를 켜고 Android 설정에서 페어링하세요.</string>
+    <string name="resume_connect_permission">페어링된 기기를 보려면 Android의 근처 기기 권한이 필요합니다.</string>
+    <string name="resume_connect_refused">Android가 이 기기를 추가하지 않았습니다</string>
+    <string name="resume_connect_offers">이 휴대전화에서는 Prism이 스스로 시작할 수 없어서 대신 탭할 수 있는 알림이 표시됩니다.</string>
+    <string name="resume_connect_ready">%1$s 연결됨</string>
+    <string name="resume_connect_tap">탭하면 멈춘 곳부터 이어서 재생합니다</string>
+    <string name="resume_connect_keywords">자동 재생 이어서 음악 헤드폰 이어폰 자동차 블루투스 연결 autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">이 프로그램의 에피소드 검색</string>
     <string name="no_episodes_of_this_show_for">이 프로그램에는 제목이나 설명에 \"%1$s\"이(가) 들어간 에피소드가 없어요.</string>

@@ -454,6 +454,7 @@ Home & library	library_hide_buttons	D		Library > Playlists' hidden action button
 Player	video_fill_fullscreen	D		A full-screen music video covers the screen, cropped	Waits for full-screen video on the desktop
 Not on a page	tv_backdrop_style	C		TV player background: color mesh or blurred cover	TV only
 Car	car_folders	C		Android Auto browse folders	
+Car	resume_devices	C		Bluetooth devices whose connecting plays on	Phone only
 Car	car_hold_seeks	C		Holding a car button seeks	
 Lyrics & Sing	floating_lyrics_size	D		Floating lyrics bubble text size	Waits for a text size on the desktop's lyrics window (its window can be resized)
 Home & library	playlist_length_format	D		How a playlist's length is written	Waits for playlist length on the desktop's playlist pages

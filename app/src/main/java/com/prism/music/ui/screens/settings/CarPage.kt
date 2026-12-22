@@ -121,6 +121,9 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
     val screenChanged = reset.add(tr(R.string.car_screen_on), s.behavior.carScreenOn, d.behavior.carScreenOn, onOff) { prefs.setCarScreenOn(it) }
     val holdChanged = reset.add(tr(R.string.gb_car_hold_seeks), s.behavior.carHoldSeeks, d.behavior.carHoldSeeks, onOff) { prefs.setCarHoldSeeks(it) }
     val container = LocalContainer.current
+    val resume = container.resumeOnConnect
+    val resumeChanged = reset.add(tr(R.string.resume_connect), s.behavior.resumeDevices, d.behavior.resumeDevices, ::resumeDevicesValue) { resume.removeAll() }
+    var pickingResume by remember { mutableStateOf(false) }
     // Said after a tap that found no Bluetooth output; gone when a car is marked or forgotten, or the page is left.
     var notBluetooth by remember(s.behavior.carDeviceKey) { mutableStateOf(false) }
 
@@ -190,8 +193,14 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
                     prefs.setCarDevice("", "")
                 }
             }
+            // 1.9.2: headphones too; the row's own name says "a device". Not on a TV, nor on a phone without Bluetooth.
+            if (resume.possible) LinkRow(
+                tr(R.string.resume_connect), value = resumeDevicesValue(s.behavior.resumeDevices), info = tr(R.string.resume_connect_info),
+                changed = resumeChanged,
+            ) { pickingResume = true }
         }
     }
+    if (pickingResume) ResumeDevicesSheet(resume) { pickingResume = false }
 }
 
 /** "Use the device playing now as my car"'s line: the car marked, or none yet, or why a tap marked nothing. */
@@ -302,5 +311,6 @@ val carIndex: List<SettingEntry> by lazy {
         SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_screen_on), tr(R.string.car_screen_on_keywords)),
         SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_mark), tr(R.string.car_mark_keywords), needs = carScreenOnNeeded),
         SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_forget), tr(R.string.car_forget_keywords), needs = carMarkedNeeded),
+        SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.resume_connect), tr(R.string.resume_connect_keywords)),
     )
 }

@@ -5990,6 +5990,18 @@
     <string name="car_forget_keywords">לשכוח להסיר רכב Bluetooth מכשיר forget car</string>
     <string name="car_needs_screen_on">קודם צריך להפעיל את ״להשאיר את המסך דלוק ברכב״</string>
     <string name="car_needs_marked">קודם צריך לסמן את הרכב שלך</string>
+    <string name="resume_connect">ניגון כשמכשיר מתחבר</string>
+    <string name="resume_connect_info">בוחרים פעם אחת את הרכב או האוזניות. כשהם מתחברים, Prism ממשיך מהמקום שבו עצר. הוא לא מתחיל בזמן שיחה או התראה מעוררת, מעל צליל של אפליקציה אחרת או אחרי טיימר השינה. אם השהית לפני שהם התנתקו, הוא מחכה שעה. אם זה יעבוד תלוי בטלפון וברכב.</string>
+    <string name="resume_connect_add">הוספת מכשיר</string>
+    <string name="resume_connect_remove">יש להקיש כדי להסיר</string>
+    <string name="resume_connect_pick">יש להקיש כדי להוסיף</string>
+    <string name="resume_connect_none">לא נמצאו אוזניות, רמקולים או רכבים משויכים. קודם צריך להפעיל Bluetooth ולשייך את המכשיר בהגדרות Android.</string>
+    <string name="resume_connect_permission">כדי לראות את המכשירים המשויכים, Prism צריך את ההרשאה של Android למכשירים בקרבת מקום.</string>
+    <string name="resume_connect_refused">Android לא הוסיף את המכשיר הזה</string>
+    <string name="resume_connect_offers">הטלפון הזה לא מאפשר ל-Prism להתחיל לבד, ולכן תופיע במקום זה התראה שאפשר להקיש עליה.</string>
+    <string name="resume_connect_ready">%1$s מחובר</string>
+    <string name="resume_connect_tap">יש להקיש כדי להמשיך מהמקום שבו עצרת</string>
+    <string name="resume_connect_keywords">ניגון אוטומטי המשך מוזיקה אוזניות רכב אוטו בלוטות חיבור autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">חיפוש בפרקים של התוכנית הזו</string>
     <string name="no_episodes_of_this_show_for">אף פרק של התוכנית הזו לא כולל \"%1$s\" בכותרת או בתיאור.</string>

@@ -481,6 +481,11 @@ data class BehaviorPrefs(
     /** I262 (1.8.9.6, #791): the folders Android Auto's root lists, by id ("home,foryou,recent,library"), in the listener's order; "" is the usual four. */
     val carFolders: String = "",
     /**
+     * 1.9.2, off (empty) unless a device is picked: the Bluetooth devices whose connecting plays on, "address|name" a line
+     * ([com.prism.music.playback.ResumeRules.devices]).
+     */
+    val resumeDevices: String = "",
+    /**
      * #484 (1.8.8.5): "Keep the screen on in the player": the screen stays on while the full player is open and music
      * plays. Off by default. See [com.prism.music.ui.player.playerKeepsScreenOn].
      */
@@ -2907,6 +2912,8 @@ class SettingsRepository(
         val carDeviceKey = stringPreferencesKey("car_device_key")
         val carDeviceName = stringPreferencesKey("car_device_name")
         val carFolders = stringPreferencesKey("car_folders")
+        /** 1.9.2 ([BehaviorPrefs.resumeDevices]). */
+        val resumeDevices = stringPreferencesKey("resume_devices")
         // 1.8.8.5 (#484, [BehaviorPrefs.playerScreenOn]).
         val playerScreenOn = booleanPreferencesKey("player_screen_on")
         // 1.8.8.5 (#422, [BehaviorPrefs.sidewaysVideoFull]).
@@ -3177,7 +3184,7 @@ class SettingsRepository(
                 // 1.8.8: whether Sing's button shows on the lyrics is how you use Sing, not a look.
                 "lyrics_sing_button",
                 // 1.8.8.5 (#616): the screen in a car without Android Auto, and which Bluetooth device is the car: this phone's own.
-                "car_screen_on", "car_device_key", "car_device_name", "car_folders",
+                "car_screen_on", "car_device_key", "car_device_name", "car_folders", "resume_devices",
                 // 1.8.8.5 (#550): Canvas moving in battery saver is about the phone's battery, not a look.
                 "canvas_moves_in_saver",
                 // #779: and on a warm phone.
@@ -3541,6 +3548,7 @@ class SettingsRepository(
                 carDeviceKey = p[K.carDeviceKey] ?: d.behavior.carDeviceKey,
                 carDeviceName = p[K.carDeviceName] ?: d.behavior.carDeviceName,
                 carFolders = p[K.carFolders] ?: d.behavior.carFolders,
+                resumeDevices = p[K.resumeDevices] ?: d.behavior.resumeDevices,
                 playerScreenOn = p[K.playerScreenOn] ?: d.behavior.playerScreenOn,
                 sidewaysVideoFull = p[K.sidewaysVideoFull] ?: d.behavior.sidewaysVideoFull,
                 locatePlaying = p[K.locatePlaying] ?: d.behavior.locatePlaying,
@@ -4634,6 +4642,8 @@ class SettingsRepository(
     fun setCarScreenOn(v: Boolean) = edit { it[K.carScreenOn] = v }
     /** I262: the car's root folders, a comma list of ids; blank puts the usual four back. */
     fun setCarFolders(v: String) = edit { if (v.isBlank()) it.remove(K.carFolders) else it[K.carFolders] = v }
+    /** 1.9.2: blank is off. Set by [com.prism.music.playback.ResumeOnConnect], which keeps Android's own list in step. */
+    fun setResumeDevices(v: String) = edit { if (v.isBlank()) it.remove(K.resumeDevices) else it[K.resumeDevices] = v }
     fun setPlayerScreenOn(v: Boolean) = edit { it[K.playerScreenOn] = v }
     fun setSidewaysVideoFull(v: Boolean) = edit { it[K.sidewaysVideoFull] = v }
     fun setVideoFillFullscreen(v: Boolean) = edit { it[K.videoFillFullscreen] = v }

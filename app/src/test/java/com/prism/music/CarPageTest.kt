@@ -260,7 +260,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         assertTrue(mine.all { it.group == auto || it.group == buttons || it.group == bluetoothCar })
         assertEquals(7, mine.count { it.group == auto })
         assertEquals(2, mine.count { it.group == buttons })
-        assertEquals(3, mine.count { it.group == bluetoothCar })
+        assertEquals(4, mine.count { it.group == bluetoothCar })
     }
 
     /**
@@ -311,6 +311,49 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         assertTrue(forgetNeeds.on(d.copy(behavior = d.behavior.copy(carScreenOn = true, carDeviceKey = "bt:x"))))
         tap(screenOn)
         until("off") { !it.behavior.carScreenOn }
+    }
+
+    /**
+     * 1.9.2: "Play when a device connects", off until a device is picked in its sheet; there only on a phone with
+     * Bluetooth. The sheet's rows are the picked devices (a tap takes one off) and Add.
+     */
+    @Test fun playWhenADeviceConnects() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        val title = t(R.string.resume_connect)
+        assertFalse("no Bluetooth, no row", container.resumeOnConnect.possible)
+        org.robolectric.Shadows.shadowOf(app.packageManager).setSystemFeature(android.content.pm.PackageManager.FEATURE_BLUETOOTH, true)
+        org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.BLUETOOTH_CONNECT)
+        show()
+        assertBudgets("with Bluetooth")
+        assertNoTextCutOff("with Bluetooth")
+        assertEquals(listOf(5, 2, 2), groupSizes())
+        assertEquals(SettingsTags.ROW_LINK, typeOf(title))
+        assertEquals("off by default", t(R.string.off), valueOf(title))
+        assertEquals("", stored.behavior.resumeDevices)
+        assertTrue(SettingsIndex.search("resume when headphones connect").any { it.title == title } || SettingsIndex.search("headphones").any { it.title == title })
+        // The words promise nothing for every car.
+        assertTrue("depends on your phone and your car" in t(R.string.resume_connect_info))
+
+        tap(title)
+        val add = t(R.string.resume_connect_add)
+        assertTrue(hasRow(add))
+        assertFalse(compose.onAllNodes(androidx.compose.ui.test.hasText(t(R.string.resume_connect_none))).fetchSemanticsNodes().isNotEmpty())
+        tap(add)
+        assertEquals("nothing paired: it says so", 1, compose.onAllNodes(androidx.compose.ui.test.hasText(t(R.string.resume_connect_none))).fetchSemanticsNodes().size)
+
+        container.settings.setResumeDevices("AA:BB:CC:DD:EE:FF|My Car\n11:22:33:44:55:66|Buds")
+        until("two devices") { it.behavior.resumeDevices.lines().size == 2 }
+        assertEquals("My Car, Buds", valueOf(title))
+        assertEquals(1, changedRows())
+        assertEquals(t(R.string.resume_connect_remove), valueOf("Buds"))
+        tap("Buds")
+        until("one taken off") { it.behavior.resumeDevices == "AA:BB:CC:DD:EE:FF|My Car" }
+        assertFalse(hasRow("Buds"))
+        swipeSheetAway()
+        val lines = resetLines(confirm = true)
+        assertTrue(lines.toString(), lines.any { it.startsWith("$title: My Car") })
+        until("the reset") { it.behavior.resumeDevices.isEmpty() }
+        assertEquals(t(R.string.off), valueOf(title))
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

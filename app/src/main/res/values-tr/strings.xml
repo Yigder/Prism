@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">unut kaldır araba bluetooth cihaz</string>
     <string name="car_needs_screen_on">Önce Arabada ekranı açık tut ayarını aç</string>
     <string name="car_needs_marked">Önce arabanı işaretle</string>
+    <string name="resume_connect">Cihaz bağlanınca çal</string>
+    <string name="resume_connect_info">Arabanı veya kulaklığını bir kez seç. Bağlandığında Prism kaldığı yerden çalmaya devam eder. Arama veya alarm sırasında, başka bir uygulamanın sesi üzerine ya da uyku zamanlayıcısından sonra başlamaz. Bağlantı kesilmeden önce duraklattıysan bir saat bekler. Çalışıp çalışmaması telefonuna ve arabana bağlıdır.</string>
+    <string name="resume_connect_add">Cihaz ekle</string>
+    <string name="resume_connect_remove">Kaldırmak için dokun</string>
+    <string name="resume_connect_pick">Eklemek için dokun</string>
+    <string name="resume_connect_none">Eşleştirilmiş kulaklık, hoparlör veya araba bulunamadı. Önce Bluetooth\'u aç ve cihazını Android ayarlarında eşleştir.</string>
+    <string name="resume_connect_permission">Prism\'in eşleştirilmiş cihazlarını görmesi için Android\'in Yakındaki cihazlar izni gerekir.</string>
+    <string name="resume_connect_refused">Android bu cihazı eklemedi</string>
+    <string name="resume_connect_offers">Bu telefon Prism\'in kendiliğinden başlamasına izin vermiyor, bunun yerine dokunabileceğin bir bildirim alırsın.</string>
+    <string name="resume_connect_ready">%1$s bağlandı</string>
+    <string name="resume_connect_tap">Kaldığın yerden çalmak için dokun</string>
+    <string name="resume_connect_keywords">otomatik çal devam et sürdür müzik kulaklık araba bluetooth bağlan autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Bu programın bölümlerinde ara</string>
     <string name="no_episodes_of_this_show_for">Bu programın hiçbir bölümünün başlığında veya açıklamasında \"%1$s\" yok.</string>

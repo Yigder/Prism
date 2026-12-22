@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">भूलें हटाएं कार bluetooth ब्लूटूथ डिवाइस</string>
     <string name="car_needs_screen_on">पहले कार में स्क्रीन चालू रखें चालू करें</string>
     <string name="car_needs_marked">पहले अपनी कार चिह्नित करें</string>
+    <string name="resume_connect">डिवाइस कनेक्ट होने पर चलाएँ</string>
+    <string name="resume_connect_info">अपनी कार या हेडफ़ोन एक बार चुनें। उनके कनेक्ट होने पर Prism वहीं से चलाता है जहाँ रुका था। यह कॉल या अलार्म के दौरान, दूसरे ऐप की आवाज़ के ऊपर या स्लीप टाइमर के बाद शुरू नहीं होता। अगर डिस्कनेक्ट होने से पहले आपने रोक दिया था, तो यह एक घंटा इंतज़ार करता है। यह काम करेगा या नहीं, यह आपके फ़ोन और कार पर निर्भर है।</string>
+    <string name="resume_connect_add">डिवाइस जोड़ें</string>
+    <string name="resume_connect_remove">हटाने के लिए टैप करें</string>
+    <string name="resume_connect_pick">जोड़ने के लिए टैप करें</string>
+    <string name="resume_connect_none">कोई पेयर किया हुआ हेडफ़ोन, स्पीकर या कार नहीं मिली। पहले Bluetooth चालू करें और Android की सेटिंग में अपना डिवाइस पेयर करें।</string>
+    <string name="resume_connect_permission">आपके पेयर किए डिवाइस देखने के लिए Prism को Android की आस-पास के डिवाइस वाली अनुमति चाहिए।</string>
+    <string name="resume_connect_refused">Android ने यह डिवाइस नहीं जोड़ा</string>
+    <string name="resume_connect_offers">यह फ़ोन Prism को अपने आप शुरू नहीं होने देता, इसलिए आपको टैप करने के लिए सूचना मिलेगी।</string>
+    <string name="resume_connect_ready">%1$s कनेक्ट हुआ</string>
+    <string name="resume_connect_tap">जहाँ रुके थे वहीं से चलाने के लिए टैप करें</string>
+    <string name="resume_connect_keywords">ऑटोप्ले अपने आप फिर शुरू संगीत हेडफ़ोन कार ब्लूटूथ कनेक्ट autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">इस शो के एपिसोड खोजें</string>
     <string name="no_episodes_of_this_show_for">इस शो के किसी एपिसोड के शीर्षक या विवरण में \"%1$s\" नहीं है।</string>

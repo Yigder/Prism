@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">kalimutan alisin kotse bluetooth device forget car</string>
     <string name="car_needs_screen_on">I-on muna ang Panatilihing bukas ang screen sa kotse</string>
     <string name="car_needs_marked">Markahan muna ang kotse mo</string>
+    <string name="resume_connect">Mag-play kapag may kumonektang device</string>
+    <string name="resume_connect_info">Piliin nang isang beses ang kotse o headphones mo. Kapag kumonekta ito, itutuloy ng Prism ang tugtog kung saan ito huminto. Hindi ito magsisimula habang may tawag o alarm, habang may tunog ang ibang app, o pagkatapos ng sleep timer. Kung nag-pause ka bago ito nadiskonekta, maghihintay ito nang isang oras. Nakadepende sa telepono at kotse mo kung gagana ito.</string>
+    <string name="resume_connect_add">Magdagdag ng device</string>
+    <string name="resume_connect_remove">I-tap para alisin</string>
+    <string name="resume_connect_pick">I-tap para idagdag</string>
+    <string name="resume_connect_none">Walang nakitang naka-pair na headphones, speaker o kotse. I-on muna ang Bluetooth at i-pair ang sa iyo sa settings ng Android.</string>
+    <string name="resume_connect_permission">Kailangan ng Prism ang pahintulot ng Android na Nearby devices para makita ang mga naka-pair mong device.</string>
+    <string name="resume_connect_refused">Hindi idinagdag ng Android ang device na ito</string>
+    <string name="resume_connect_offers">Hindi hinahayaan ng teleponong ito na kusang magsimula ang Prism, kaya notification na ita-tap ang makukuha mo.</string>
+    <string name="resume_connect_ready">Nakakonekta ang %1$s</string>
+    <string name="resume_connect_tap">I-tap para ituloy kung saan ka huminto</string>
+    <string name="resume_connect_keywords">autoplay kusang tugtog ituloy simulan musika headphones kotse bluetooth konekta resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Hanapin sa mga episode ng show na ito</string>
     <string name="no_episodes_of_this_show_for">Walang episode ng show na ito na may \"%1$s\" sa pamagat o paglalarawan.</string>

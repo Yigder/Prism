@@ -90,6 +90,10 @@ class SettingsReachTest {
             "kept_playlists", SettingsPageId.DOWNLOADS_DATA, "$settingsDir/DownloadsDataPage.kt", "c.keptPlaylists.set(",
             "download/PlaylistDownloads.kt", "setKeptPlaylist", "the Playlists kept downloaded sheet ticks through KeptPlaylists (it also starts the download)",
         ),
+        Indirect(
+            "resume_devices", SettingsPageId.CAR, "$settingsDir/CarPage.kt", "container.resumeOnConnect", "playback/ResumeOnConnect.kt", "setResumeDevices",
+            "Play when a device connects' sheet adds and removes through ResumeOnConnect (Android's own list of allowed devices goes with it)",
+        ),
     )
 
     /** Keys two root entries write, each with why that is one setting in two places and not two settings. */

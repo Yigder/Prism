@@ -6078,6 +6078,18 @@
     <string name="car_forget_keywords">zapomenout odebrat auto Bluetooth zařízení forget car</string>
     <string name="car_needs_screen_on">Nejdřív zapněte Nechat v autě displej zapnutý</string>
     <string name="car_needs_marked">Nejdřív označte své auto</string>
+    <string name="resume_connect">Hrát po připojení zařízení</string>
+    <string name="resume_connect_info">Jednou vyber své auto nebo sluchátka. Když se připojí, Prism hraje dál tam, kde skončil. Nespustí se během hovoru nebo budíku, přes zvuk jiné aplikace ani po časovači spánku. Pokud hudbu pozastavíš, než se zařízení odpojí, počká hodinu. Zda to funguje, záleží na tvém telefonu a autě.</string>
+    <string name="resume_connect_add">Přidat zařízení</string>
+    <string name="resume_connect_remove">Klepnutím odebereš</string>
+    <string name="resume_connect_pick">Klepnutím přidáš</string>
+    <string name="resume_connect_none">Nenašla se žádná spárovaná sluchátka, reproduktory ani auta. Nejdřív zapni Bluetooth a spáruj je v nastavení Androidu.</string>
+    <string name="resume_connect_permission">Prism potřebuje oprávnění Androidu Zařízení v okolí, aby viděl tvá spárovaná zařízení.</string>
+    <string name="resume_connect_refused">Android toto zařízení nepřidal</string>
+    <string name="resume_connect_offers">Tento telefon nedovolí, aby se Prism spustil sám, takže místo toho dostaneš oznámení, na které klepneš.</string>
+    <string name="resume_connect_ready">Připojeno: %1$s</string>
+    <string name="resume_connect_tap">Klepnutím hraješ dál tam, kde se přestalo</string>
+    <string name="resume_connect_keywords">automaticky přehrát pokračovat hudba sluchátka auto bluetooth připojit autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Hledat v epizodách tohoto pořadu</string>
     <string name="no_episodes_of_this_show_for">Žádná epizoda tohoto pořadu nemá \"%1$s\" v názvu ani v popisu.</string>

@@ -970,7 +970,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * plain notification of its own (never the playing one's id), and leaves.
      */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (!standby) return super.onStartCommand(intent, flags, startId)
+        if (!standby) {
+            when (intent?.action) {
+                ResumeOnConnect.ACTION_RESUME -> resumeOnConnect(tapped = false)
+                ResumeOnConnect.ACTION_RESUME_TAPPED -> resumeOnConnect(tapped = true)
+            }
+            return super.onStartCommand(intent, flags, startId)
+        }
         runCatching { standbyForeground() }.onFailure {
             AudioDiagnostics.log("control", "a second playback service could not go to the foreground: ${it.javaClass.simpleName}")
         }
@@ -978,7 +984,45 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         return START_NOT_STICKY
     }
 
+    /**
+     * "Play when a device connects" (1.9.2): started in the background by [ResumeOnConnect]. To the foreground first, with a
+     * note of its own (Android gives a background app no audio focus before that), and playing in the same turn, so
+     * nothing of Media3's takes the service out of the foreground in between; the playing notification then takes over.
+     */
+    private fun resumeOnConnect(tapped: Boolean) {
+        val resume = c.resumeOnConnect
+        try {
+            plainForeground(RESUME_NOTIFICATION_ID)
+        } catch (e: RuntimeException) {
+            resume.startFailed(e.javaClass.simpleName)
+            return
+        }
+        if (tapped || resume.mayStart()) {
+            if (player.mediaItemCount == 0) savedResumption(this)?.let { r ->
+                c.queue.source.value = QueueSource(QueueKind.OTHER, r.title)
+                player.setMediaItems(queueItems(r.songs, r.marked, r.placed), r.index, r.positionMs)
+            }
+            if (player.mediaItemCount > 0) {
+                if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                if (player.playbackState == Player.STATE_ENDED) player.seekTo(0, 0)
+                player.play()
+            }
+        }
+        // The note goes when it isn't needed (Android takes it away itself once the playing one is up).
+        val leave = {
+            if (!player.playWhenReady) androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
+            androidx.core.app.NotificationManagerCompat.from(this).cancel(RESUME_NOTIFICATION_ID)
+        }
+        if (!player.playWhenReady) leave() else scope.launch { delay(RESUME_NOTE_MS); leave() }
+    }
+
     private fun standbyForeground() {
+        plainForeground(STANDBY_NOTIFICATION_ID)
+        androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
+    }
+
+    /** Into the foreground with a plain, silent notification of its own ([id] is never the playing one's). */
+    private fun plainForeground(id: Int) {
         val manager = androidx.core.app.NotificationManagerCompat.from(this)
         val channel = DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager.getNotificationChannel(channel) == null) {
@@ -990,10 +1034,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val note = androidx.core.app.NotificationCompat.Builder(this, channel)
             .setSmallIcon(R.drawable.ic_notification).setSilent(true).build()
         androidx.core.app.ServiceCompat.startForeground(
-            this, STANDBY_NOTIFICATION_ID, note,
+            this, id, note,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0,
         )
-        androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
@@ -1531,6 +1574,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
         if (playWhenReady) carQuietPrepare = false
+        c.resumeOnConnect.playChanged(playWhenReady, byListener = reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
         // #216: the explicit song left current when none that may play came after it stays paused, whatever presses Play.
         if (!playWhenReady || c.queue.followingHost) return
         val song = player.currentMediaItem?.toSong() ?: return
@@ -4513,6 +4557,9 @@ private const val STUCK_TRIES = 2
 
 /** The standby service's moment in the foreground (#569): its own id, never Media3's 1001 that the playing one uses. */
 private const val STANDBY_NOTIFICATION_ID = 1569
+/** "Play when a device connects": the plain notification it starts with, and how long the playing one has to take over. */
+private const val RESUME_NOTIFICATION_ID = 1570
+private const val RESUME_NOTE_MS = 5_000L
 
 internal fun decoderLost(error: PlaybackException): Boolean =
     (error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED || error.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED) &&

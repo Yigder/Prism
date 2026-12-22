@@ -23,12 +23,14 @@ class TvManifestTest {
         for (f in listOf(
             "android.software.leanback", "android.hardware.touchscreen", "android.hardware.wifi", "android.hardware.camera",
             "android.hardware.camera.autofocus", "android.hardware.microphone",
+            // 1.9.2: "Play when a device connects".
+            "android.hardware.bluetooth", "android.software.companion_device_setup",
         )) assertEquals("$f must be declared required=false", "false", features[f])
-        // Permissions that would imply more hardware (telephony, location, Bluetooth) need it declared too.
+        // Permissions that would imply more hardware (telephony, location) need it declared too; Bluetooth is, above.
         val permissions = elements("uses-permission").map { it.getAttributeNS(ns, "name") }
         for (p in permissions) assertTrue(
             "$p implies hardware a TV may lack: declare its uses-feature required=false",
-            listOf("BLUETOOTH", "LOCATION", "CALL_PHONE", "READ_PHONE", "SMS", "NFC").none { p.contains(it) },
+            listOf("LOCATION", "CALL_PHONE", "READ_PHONE", "SMS", "NFC").none { p.contains(it) },
         )
     }
 

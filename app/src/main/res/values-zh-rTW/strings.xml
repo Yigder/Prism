@@ -5814,6 +5814,18 @@
     <string name="car_forget_keywords">忘記 移除 車用 汽車 藍牙 裝置</string>
     <string name="car_needs_screen_on">請先開啟「在車上保持螢幕恆亮」</string>
     <string name="car_needs_marked">請先標記你的車</string>
+    <string name="resume_connect">裝置連線時播放</string>
+    <string name="resume_connect_info">選擇一次你的汽車或耳機。它們連線後，Prism 會從停止的地方繼續播放。通話或鬧鐘期間、其他應用程式正在發出聲音時，或睡眠定時器結束後，不會開始播放。如果你在中斷連線前暫停了，它會等一小時。能否運作取決於你的手機和汽車。</string>
+    <string name="resume_connect_add">新增裝置</string>
+    <string name="resume_connect_remove">點一下即可移除</string>
+    <string name="resume_connect_pick">點一下即可新增</string>
+    <string name="resume_connect_none">找不到已配對的耳機、喇叭或汽車。請先開啟藍牙，並在 Android 設定中配對。</string>
+    <string name="resume_connect_permission">Prism 需要 Android 的「鄰近裝置」權限才能看到已配對的裝置。</string>
+    <string name="resume_connect_refused">Android 沒有新增這部裝置</string>
+    <string name="resume_connect_offers">這支手機不允許 Prism 自行開始播放，因此你會收到可以點按的通知。</string>
+    <string name="resume_connect_ready">%1$s 已連線</string>
+    <string name="resume_connect_tap">點一下即可從停止的地方繼續播放</string>
+    <string name="resume_connect_keywords">自動播放 繼續 恢復 音樂 耳機 汽車 藍牙 連線 autoplay resume bluetooth</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">搜尋此節目的單集</string>
     <string name="no_episodes_of_this_show_for">此節目沒有標題或說明中含有「%1$s」的單集。</string>

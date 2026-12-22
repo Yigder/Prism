@@ -5902,6 +5902,18 @@
     <string name="car_forget_keywords">ξέχασε αφαίρεση αυτοκίνητο Bluetooth συσκευή forget car</string>
     <string name="car_needs_screen_on">Ενεργοποίησε πρώτα το «Η οθόνη μένει αναμμένη στο αυτοκίνητο»</string>
     <string name="car_needs_marked">Σημείωσε πρώτα το αυτοκίνητό σου</string>
+    <string name="resume_connect">Αναπαραγωγή όταν συνδέεται συσκευή</string>
+    <string name="resume_connect_info">Διάλεξε μία φορά το αυτοκίνητο ή τα ακουστικά σου. Όταν συνδεθούν, το Prism συνεχίζει από εκεί που σταμάτησε. Δεν ξεκινά σε κλήση ή ξυπνητήρι, πάνω από τον ήχο άλλης εφαρμογής ή μετά τον χρονοδιακόπτη ύπνου. Αν έκανες παύση πριν αποσυνδεθούν, περιμένει μία ώρα. Το αν λειτουργεί εξαρτάται από το τηλέφωνο και το αυτοκίνητό σου.</string>
+    <string name="resume_connect_add">Προσθήκη συσκευής</string>
+    <string name="resume_connect_remove">Πάτησε για αφαίρεση</string>
+    <string name="resume_connect_pick">Πάτησε για προσθήκη</string>
+    <string name="resume_connect_none">Δεν βρέθηκαν συζευγμένα ακουστικά, ηχεία ή αυτοκίνητα. Άνοιξε πρώτα το Bluetooth και κάνε σύζευξη στις ρυθμίσεις του Android.</string>
+    <string name="resume_connect_permission">Το Prism χρειάζεται την άδεια «Συσκευές σε κοντινή απόσταση» του Android για να βλέπει τις συζευγμένες συσκευές σου.</string>
+    <string name="resume_connect_refused">Το Android δεν πρόσθεσε αυτή τη συσκευή</string>
+    <string name="resume_connect_offers">Αυτό το τηλέφωνο δεν αφήνει το Prism να ξεκινά μόνο του, οπότε θα παίρνεις μια ειδοποίηση για να πατήσεις.</string>
+    <string name="resume_connect_ready">Συνδέθηκε: %1$s</string>
+    <string name="resume_connect_tap">Πάτησε για να συνεχίσεις από εκεί που σταμάτησες</string>
+    <string name="resume_connect_keywords">αυτόματη αναπαραγωγή συνέχεια μουσική ακουστικά αυτοκίνητο bluetooth σύνδεση autoplay resume</string>
     <!-- 1.8.8.5 car screen on -->
     <string name="search_this_show_s_episodes">Αναζήτηση στα επεισόδια αυτής της εκπομπής</string>
     <string name="no_episodes_of_this_show_for">Κανένα επεισόδιο αυτής της εκπομπής δεν έχει το \"%1$s\" στον τίτλο ή στην περιγραφή του.</string>
