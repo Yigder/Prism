@@ -2400,7 +2400,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     /** The playing song has all loaded, so the player is on to the next one: that one stays next. */
-    private fun nextIsReady(): Boolean = player.duration.let { it != C.TIME_UNSET && it > 0 && player.bufferedPosition >= it }
+    internal var nextIsReady: () -> Boolean = { player.duration.let { it != C.TIME_UNSET && it > 0 && player.bufferedPosition >= it } }
 
     /** Autoplay's look for more songs, while it's out, and the queue it's for. */
     @Volatile private var autoplayJob: kotlinx.coroutines.Job? = null
