@@ -28,6 +28,8 @@ import com.prism.music.data.prefs.PlaylistLengthFormat
 import com.prism.music.download.DownloadInfo
 import com.prism.music.playback.NerdStats
 import com.prism.music.ui.player.PlayheadScrubber
+import com.prism.music.ui.player.playedPart
+import com.prism.music.ui.player.songLength
 import com.prism.music.ui.player.QualityLabel
 import com.prism.music.ui.screens.DownloadsInfo
 import com.prism.music.ui.screens.PlayerPartsPreview
@@ -103,6 +105,17 @@ class RoundFourFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BRO
         val out = ArrayList<TextLayoutResult>()
         compose.onNodeWithTag("quality").fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(out)
         assertEquals("nothing cut off", false, out.first().isLineEllipsized(0))
+    }
+
+    /** Round 9 (tablet): after a restart the paused song has a place but no length yet; the bar was full, at 0:00. */
+    @Test fun aSongNotOpenedYetKeepsItsPlaceOnTheBar() {
+        val song = Song("s1", "Song", durationSec = 260)
+        assertEquals("the length it came with", 260_000L, songLength(0L, song))
+        assertEquals("the player's own once it has one", 261_500L, songLength(261_500L, song))
+        assertEquals("a tenth played", 0.1f, playedPart(26_000L, songLength(0L, song)), 0.001f)
+        assertEquals("no length at all: an empty bar", 0f, playedPart(26_000L, songLength(0L, null)), 0f)
+        setUi(1f) { Box(Modifier.width(312.dp)) { PlayheadScrubber(mutableLongStateOf(26_000L), 0L) } }
+        compose.onNodeWithText("0:26").assertExists()
     }
 
     @Test fun aPinPutsSpeedDialOnHome() {
