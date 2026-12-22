@@ -149,13 +149,17 @@ class HeadphoneEq(
     suspend fun search(query: String): List<Entry> {
         val words = normalize(query).split(' ').filter { it.isNotBlank() }
         if (words.isEmpty()) return emptyList()
-        return index().asSequence()
-            .map { it to normalize(it.name) }
-            .filter { (_, n) -> words.all { w -> n.contains(w) } }
-            .sortedWith(compareBy({ (_, n) -> if (n.startsWith(words.first())) 0 else 1 }, { (e, _) -> SOURCE_RANK.indexOf(e.source).let { if (it < 0) 99 else it } }, { (_, n) -> n.length }))
-            .map { it.first }
-            .take(60)
-            .toList()
+        val all = index()
+        // Thousands of names, each cleaned up: not on the thread that draws the typing.
+        return withContext(Dispatchers.Default) {
+            all.asSequence()
+                .map { it to normalize(it.name) }
+                .filter { (_, n) -> words.all { w -> n.contains(w) } }
+                .sortedWith(compareBy({ (_, n) -> if (n.startsWith(words.first())) 0 else 1 }, { (e, _) -> SOURCE_RANK.indexOf(e.source).let { if (it < 0) 99 else it } }, { (_, n) -> n.length }))
+                .map { it.first }
+                .take(60)
+                .toList()
+        }
     }
 
     /** The correction for [e], from its ParametricEQ.txt. */
