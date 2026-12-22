@@ -695,6 +695,7 @@ fun PrismDesktopShell(
                             onNavigate = { navigator.navigate(it) },
                             onPlayTapped = { songs, i -> player.playTapped(songs, i, playlistSource(route.id)) },
                             onShuffleSongs = { songs -> player.playList(songs, 0, playlistSource(route.id), shuffle = true) },
+                            songActions = songActions,
                         )
                         Route.Explore -> ExploreScreen(
                             musicSource = musicSource,

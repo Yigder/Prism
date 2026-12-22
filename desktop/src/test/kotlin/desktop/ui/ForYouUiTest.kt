@@ -1,6 +1,9 @@
 package desktop.ui
 
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -23,6 +26,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
+import javax.imageio.ImageIO
 
 private class FakeForYou(
     mixes: List<Mix>,
@@ -70,6 +75,24 @@ class ForYouUiTest {
         rule.onNodeWithTag("mix_play").performClick()
         rule.waitForIdle()
         assertEquals(songs to 0, player.playQueueCalls.last())
+    }
+
+    @Test
+    fun aMixsSongsHaveTheSameMenuAsAnAlbums() {
+        rule.setContent { PrismDesktopTheme { PrismDesktopShell(player = FakePlayer(), searchSource = search, musicSource = ytHome, forYou = FakeForYou(listOf(daily))) } }
+        rule.waitForIdle()
+        rule.onNodeWithTag("home_made_for_you_item_daily:1").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("song_menu_s2").performScrollTo().assertIsDisplayed()
+        shot("mix-rows", rule.onNodeWithTag("screen_mix"))
+        rule.onNodeWithTag("song_menu_s2").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("song_menu_add_playlist").assertIsDisplayed()
+    }
+
+    private fun shot(name: String, node: SemanticsNodeInteraction) {
+        val dir = File("build/shots/left-pcui").apply { mkdirs() }
+        ImageIO.write(node.captureToImage().toAwtImage(), "png", File(dir, "$name.png"))
     }
 
     @Test
