@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.ui.screens.SetupScreen
 import com.prism.music.ui.screens.WelcomeScreen
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismTheme
@@ -32,7 +34,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** "Prism Music" on the welcome page, at normal and at the largest text; pictures go to build/appname/. */
+/** "Prism Music" on the welcome page and the first set-up step, at normal and at the largest text; pictures go to build/appname/. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi", application = android.app.Application::class)
@@ -49,17 +51,25 @@ class AppNameShotsTest {
         Strings.resources = null
     }
 
-    @Test fun welcomeAtNormalText() = shot(1f, "welcome")
+    @Test fun welcomeAtNormalText() = shot(1f, "welcome", welcome)
 
-    @Test fun welcomeAtTheLargestText() = shot(2f, "welcome-largest")
+    @Test fun welcomeAtTheLargestText() = shot(2f, "welcome-largest", welcome)
 
-    private fun shot(fontScale: Float, file: String) {
+    @Test fun setUpAtNormalText() = shot(1f, "setup", setUp)
+
+    @Test fun setUpAtTheLargestText() = shot(2f, "setup-largest", setUp)
+
+    private val welcome: @Composable () -> Unit = { WelcomeScreen(onSignIn = {}, onAccount = {}, onSkip = {}) }
+
+    private val setUp: @Composable () -> Unit = { SetupScreen(onAccount = {}, onSignIn = {}, onImport = {}, onDone = {}) }
+
+    private fun shot(fontScale: Float, file: String, page: @Composable () -> Unit) {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides made.value, LocalDensity provides Density(d.density, fontScale)) {
                 PrismTheme(AppSettings(), artworkColor = null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                        WelcomeScreen(onSignIn = {}, onAccount = {}, onSkip = {})
+                        page()
                     }
                 }
             }
