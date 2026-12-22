@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">I Download intelligenti tengono pronti offline i brani che ascolterai più probabilmente: fino a 1 GB, con Wi-Fi. Cambialo quando vuoi in Impostazioni → Download e dati.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Caricamento di \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" non è stato letto per intero: solo %2$s.</string>
     <string name="song_details">Dettagli del brano</string>
     <string name="song_details_plays">Riproduzioni su YouTube Music</string>
     <string name="song_details_views">Visualizzazioni su YouTube</string>

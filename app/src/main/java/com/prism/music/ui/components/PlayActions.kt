@@ -64,9 +64,16 @@ sealed interface Playable {
     ) : Playable
 }
 
-/** [target]'s songs, or null after saying why not: they didn't load, or there are fewer than [atLeast] ([few]). */
-private suspend fun songsOrSay(c: AppContainer, context: android.content.Context, target: Playable, title: String, atLeast: Int = 1, few: () -> String = { "" }): Pair<List<Song>, QueueSource>? {
-    val loaded = runCatching { whileLoading(context, title) { songsFor(c, target, shuffle = false, mix = false) } }.getOrNull()
+/**
+ * [target]'s songs, or null after saying why not: they didn't load, or there are fewer than [atLeast] ([few]).
+ * [all]: every song of it (for adding to a playlist) rather than as many as a queue takes, saying so when some are left.
+ */
+internal suspend fun songsOrSay(c: AppContainer, context: android.content.Context, target: Playable, title: String, atLeast: Int = 1, all: Boolean = false, few: () -> String = { "" }): Pair<List<Song>, QueueSource>? {
+    var cut = false
+    val loaded = runCatching {
+        whileLoading(context, title) { songsFor(c, target, shuffle = false, mix = false, limit = if (all) PLAYLIST_ADD_LIMIT else PLAYLIST_QUEUE_LIMIT) { cut = all } }
+    }.getOrNull()
+    if (loaded != null && cut) sayCut(context, title, loaded.first.size)
     if (loaded != null && loaded.first.size >= atLeast) return loaded
     Toast.makeText(context, if (loaded == null) tr(R.string.couldn_t_load, title) else few(), Toast.LENGTH_SHORT).show()
     return null
@@ -242,7 +249,7 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
         // Every song of it into one of your playlists, as a song's menu does for one (Reddit R8).
         val addTo = if (item is ArtistItem) emptyList() else listOf(ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) {
             c.scope.launch(Dispatchers.Main) {
-                val loaded = songsOrSay(c, context, target, title) { tr(R.string.nothing_to_add_in, title) } ?: return@launch
+                val loaded = songsOrSay(c, context, target, title, all = true) { tr(R.string.nothing_to_add_in, title) } ?: return@launch
                 adding = loaded.first
             }
         })
@@ -378,15 +385,24 @@ private val PLAYLIST_IN_LINK = Regex("[?&]list=([A-Za-z0-9_-]+)")
 fun copyToPrism(c: AppContainer, context: android.content.Context, id: String, title: String) {
     Toast.makeText(context, tr(R.string.copying, title), Toast.LENGTH_SHORT).show()
     c.scope.launch(Dispatchers.Main) {
-        val songs = runCatching { withContext(Dispatchers.IO) { c.ytm.playlistAll(id, 5000).songs } }.getOrNull()
+        var cut = false
+        val songs = runCatching { withContext(Dispatchers.IO) { c.ytm.playlistAll(id, PLAYLIST_ADD_LIMIT) { cut = true }.songs } }.getOrNull()
         if (songs.isNullOrEmpty()) {
             Toast.makeText(context, if (songs == null) tr(R.string.couldn_t_load, title) else tr(R.string.has_no_songs_to_copy, title), Toast.LENGTH_SHORT).show()
             return@launch
         }
         c.prismLibrary.create(title, songs)
+        if (cut) sayCut(context, title, songs.size)
         Toast.makeText(context, tr(R.string.saved_as_a_prism_playlist, title, com.prism.music.data.model.songCount(songs.size)), Toast.LENGTH_SHORT).show()
     }
 }
+
+/** As many songs of a playlist as adding it to one of yours takes (YouTube Music's own playlists stop at 5,000). */
+internal const val PLAYLIST_ADD_LIMIT = 10_000
+
+/** Says that only the first [count] songs of [title] were read. */
+private fun sayCut(context: android.content.Context, title: String, count: Int) =
+    Toast.makeText(context, tr(R.string.list_cut_at, title, com.prism.music.data.model.songCount(count)), Toast.LENGTH_LONG).show()
 
 /** What a queue starts from: its first songs, what it's called, and how to get the rest of them ([rest]: a page each time). */
 private class ListStart(val songs: List<Song>, val source: QueueSource, val rest: (suspend () -> List<Song>?)? = null)
@@ -425,8 +441,8 @@ private suspend fun listStart(c: AppContainer, target: Playable, shuffle: Boolea
     return ListStart(songs, source, rest.takeIf { token != null })
 }
 
-/** The songs to queue for [target], and what the queue is called. */
-private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean, mix: Boolean): Pair<List<Song>, QueueSource> = when (target) {
+/** The songs to queue for [target], and what the queue is called. A playlist is read up to [limit] songs, else [notAll]. */
+private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean, mix: Boolean, limit: Int = PLAYLIST_QUEUE_LIMIT, notAll: () -> Unit = {}): Pair<List<Song>, QueueSource> = when (target) {
     Playable.Liked -> c.library.likedShown.value to QueueSource(QueueKind.PLAYLIST, tr(R.string.liked_songs))
     Playable.Downloads -> c.downloads.completedSongs() to QueueSource(QueueKind.PLAYLIST, tr(R.string.downloads))
     is Playable.Page -> target.load()
@@ -442,7 +458,7 @@ private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean
             else if (!item.pagedOnYouTube()) radio(c, item.seedVideoId, item.id, item.params, item.title)
             else com.prism.music.data.foryou.MadeForYou.filterDisliked(
                 item.id,
-                orKept(c, item.id.removePrefix("VL")) { c.ytm.playlistAll(item.id, PLAYLIST_QUEUE_LIMIT) }.songs,
+                orKept(c, item.id.removePrefix("VL")) { c.ytm.playlistAll(item.id, limit, notAll) }.songs,
                 c.library.dislikedIds.value,
             ) to QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id.removePrefix("VL"), page = item)
         is ArtistItem -> {

@@ -4575,6 +4575,7 @@
     <string name="smart_downloads_offer_body">«Умные загрузки» держат готовыми офлайн песни, которые ты, скорее всего, включишь: до 1 GB, по Wi-Fi. Измени это в любой момент в Настройки → Скачанное и трафик.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Загружается «%1$s»…</string>
+    <string name="list_cut_at">«%1$s» прочитано не полностью: только %2$s.</string>
     <string name="song_details">О песне</string>
     <string name="song_details_plays">Прослушиваний в YouTube Music</string>
     <string name="song_details_views">Просмотров на YouTube</string>

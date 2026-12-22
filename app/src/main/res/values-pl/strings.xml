@@ -4575,6 +4575,7 @@
     <string name="smart_downloads_offer_body">Inteligentne pobieranie trzyma gotowe offline piosenki, które prawdopodobnie odtworzysz: do 1 GB, przez Wi-Fi. Zmienisz to w każdej chwili w Ustawienia → Pobrane i dane.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Wczytywanie „%1$s”…</string>
+    <string name="list_cut_at">Nie udało się wczytać całości „%1$s”: tylko %2$s.</string>
     <string name="song_details">Informacje o utworze</string>
     <string name="song_details_plays">Odtworzenia w YouTube Music</string>
     <string name="song_details_views">Wyświetlenia w YouTube</string>

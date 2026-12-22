@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">Tải xuống thông minh giữ sẵn các bài bạn có thể sẽ nghe để dùng ngoại tuyến: tối đa 1 GB, qua Wi-Fi. Đổi bất cứ lúc nào trong Cài đặt → Tải xuống &amp; dữ liệu.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Đang tải \"%1$s\"…</string>
+    <string name="list_cut_at">Chưa đọc hết \"%1$s\": chỉ %2$s.</string>
     <string name="song_details">Chi tiết bài hát</string>
     <string name="song_details_plays">Lượt phát trên YouTube Music</string>
     <string name="song_details_views">Lượt xem trên YouTube</string>

@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">Descărcările inteligente țin pregătite offline melodiile pe care probabil le vei asculta: până la 1 GB, pe Wi-Fi. Schimbă oricând în Setări → Descărcări și date.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Se încarcă „%1$s”…</string>
+    <string name="list_cut_at">„%1$s” nu s-a citit în întregime: doar %2$s.</string>
     <string name="song_details">Detaliile melodiei</string>
     <string name="song_details_plays">Redări pe YouTube Music</string>
     <string name="song_details_views">Vizualizări pe YouTube</string>

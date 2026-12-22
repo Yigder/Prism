@@ -4705,6 +4705,7 @@
     <string name="smart_downloads_offer_body">تُبقي التنزيلات الذكية الأغاني التي ستشغّلها غالبًا جاهزة دون اتصال: حتى 1 GB، عبر Wi-Fi. غيّر ذلك في أي وقت من الإعدادات ← التنزيلات والبيانات.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">جارٍ تحميل «%1$s»…</string>
+    <string name="list_cut_at">لم تُقرأ «%1$s» كاملةً: فقط %2$s.</string>
     <string name="song_details">تفاصيل الأغنية</string>
     <string name="song_details_plays">مرات التشغيل على YouTube Music</string>
     <string name="song_details_views">المشاهدات على YouTube</string>

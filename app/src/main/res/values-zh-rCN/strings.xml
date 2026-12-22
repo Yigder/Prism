@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">智能下载会把你可能会播放的歌曲准备好供离线使用：最多 1 GB，通过 Wi-Fi。随时可在“设置 → 下载和数据”中更改。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在加载“%1$s”…</string>
+    <string name="list_cut_at">“%1$s”没有读完整：只读到%2$s。</string>
     <string name="song_details">歌曲详情</string>
     <string name="song_details_plays">在 YouTube Music 上的播放次数</string>
     <string name="song_details_views">在 YouTube 上的观看次数</string>

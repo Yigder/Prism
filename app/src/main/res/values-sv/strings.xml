@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">Smarta nedladdningar håller de låtar du troligen spelar redo offline: upp till 1 GB, på Wi-Fi. Ändra när du vill under Inställningar → Nedladdningar &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Läser in \"%1$s\"…</string>
+    <string name="list_cut_at">Hela \"%1$s\" lästes inte: bara %2$s.</string>
     <string name="song_details">Låtinformation</string>
     <string name="song_details_plays">Lyssningar på YouTube Music</string>
     <string name="song_details_views">Visningar på YouTube</string>

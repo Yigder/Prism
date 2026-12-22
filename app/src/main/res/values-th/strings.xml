@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">ดาวน์โหลดอัจฉริยะจะเตรียมเพลงที่คุณน่าจะฟังไว้ใช้แบบออฟไลน์ สูงสุด 1 GB ผ่าน Wi-Fi เปลี่ยนได้ทุกเมื่อใน การตั้งค่า → ดาวน์โหลดและข้อมูล</string>
     <!-- 1.8.2 -->
     <string name="loading_list">กำลังโหลด \"%1$s\"…</string>
+    <string name="list_cut_at">อ่าน \"%1$s\" ได้ไม่ครบ: ได้แค่ %2$s</string>
     <string name="song_details">รายละเอียดเพลง</string>
     <string name="song_details_plays">การเล่นบน YouTube Music</string>
     <string name="song_details_views">ยอดดูบน YouTube</string>

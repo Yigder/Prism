@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">As Transferências inteligentes deixam prontas offline as músicas que provavelmente vais ouvir: até 1 GB, por Wi-Fi. Altera quando quiseres em Definições → Transferências e dados.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">A carregar \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" não foi lida por inteiro: apenas %2$s.</string>
     <string name="song_details">Detalhes da música</string>
     <string name="song_details_plays">Reproduções no YouTube Music</string>
     <string name="song_details_views">Visualizações no YouTube</string>

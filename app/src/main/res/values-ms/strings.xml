@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">Muat Turun Pintar menyediakan lagu yang mungkin anda mainkan untuk kegunaan luar talian: sehingga 1 GB, melalui Wi-Fi. Tukar pada bila-bila masa dalam Tetapan → Muat turun &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuatkan \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" tidak dibaca sepenuhnya: hanya %2$s.</string>
     <string name="song_details">Butiran lagu</string>
     <string name="song_details_plays">Main di YouTube Music</string>
     <string name="song_details_views">Tontonan di YouTube</string>

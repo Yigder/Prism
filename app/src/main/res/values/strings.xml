@@ -238,6 +238,7 @@
     <string name="added_to_your_library">Added to your library</string>
     <string name="copying">Copying \"%1$s\"…</string>
     <string name="loading_list">Loading \"%1$s\"…</string>
+    <string name="list_cut_at">Not all of \"%1$s\" was read: only %2$s.</string>
     <string name="has_no_songs_to_copy">\"%1$s\" has no songs to copy</string>
     <string name="saved_as_a_prism_playlist">Saved \"%1$s\" as a Prism playlist (%2$s)</string>
     <string name="no_mix">No mix</string>

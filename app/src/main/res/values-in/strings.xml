@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">Download Pintar menyiapkan lagu yang kemungkinan besar diputar agar siap offline: hingga 1 GB, lewat Wi-Fi. Ubah kapan saja di Setelan → Download &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuat \"%1$s\"…</string>
+    <string name="list_cut_at">\"%1$s\" tidak terbaca seluruhnya: hanya %2$s.</string>
     <string name="song_details">Detail lagu</string>
     <string name="song_details_plays">Pemutaran di YouTube Music</string>
     <string name="song_details_views">Tayangan di YouTube</string>

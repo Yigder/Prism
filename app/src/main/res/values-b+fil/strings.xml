@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">Pinapanatiling handa offline ng Smart Downloads ang mga kantang malamang mong pakinggan: hanggang 1 GB, sa Wi-Fi. Baguhin ito anumang oras sa Mga Setting → Mga download at data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Nilo-load ang \"%1$s\"…</string>
+    <string name="list_cut_at">Hindi nabasa ang buong \"%1$s\": %2$s lang.</string>
     <string name="song_details">Mga detalye ng kanta</string>
     <string name="song_details_plays">Mga play sa YouTube Music</string>
     <string name="song_details_views">Mga view sa YouTube</string>

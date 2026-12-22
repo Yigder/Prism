@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">הורדות חכמות מכינות למצב לא מקוון את השירים שסביר שתשמיעו: עד 1 GB, ב-Wi-Fi. אפשר לשנות זאת בכל זמן בהגדרות ← הורדות ונתונים.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">טוען את ״%1$s״…</string>
+    <string name="list_cut_at">לא כל ״%1$s״ נקרא: רק %2$s.</string>
     <string name="song_details">פרטי השיר</string>
     <string name="song_details_plays">השמעות ב-YouTube Music</string>
     <string name="song_details_views">צפיות ב-YouTube</string>

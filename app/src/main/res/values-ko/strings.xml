@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">스마트 다운로드는 들을 가능성이 높은 곡을 오프라인용으로 준비해 둬요: 최대 1 GB, Wi-Fi에서요. 설정 → 다운로드 및 데이터에서 언제든 바꿀 수 있어요.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" 불러오는 중…</string>
+    <string name="list_cut_at">\"%1$s\"을(를) 모두 읽지 못했어요: %2$s만 읽었어요.</string>
     <string name="song_details">곡 정보</string>
     <string name="song_details_plays">YouTube Music 재생 수</string>
     <string name="song_details_views">YouTube 조회수</string>

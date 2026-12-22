@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">Descargas inteligentes mantiene listas sin conexión las canciones que probablemente escucharás: hasta 1 GB, con Wi-Fi. Cámbialo cuando quieras en Configuración → Descargas y datos.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Cargando \"%1$s\"…</string>
+    <string name="list_cut_at">No se leyó todo \"%1$s\": solo %2$s.</string>
     <string name="song_details">Detalles de la canción</string>
     <string name="song_details_plays">Reproducciones en YouTube Music</string>
     <string name="song_details_views">Visualizaciones en YouTube</string>

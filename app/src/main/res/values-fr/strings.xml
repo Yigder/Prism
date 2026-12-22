@@ -4510,6 +4510,7 @@
     <string name="smart_downloads_offer_body">Les Téléchargements intelligents gardent prêts hors ligne les titres que vous écouterez probablement : jusqu’à 1 GB, en Wi-Fi. Modifiez cela à tout moment dans Paramètres → Téléchargements et données.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Chargement de « %1$s »…</string>
+    <string name="list_cut_at">« %1$s » n’a pas été lu en entier : seulement %2$s.</string>
     <string name="song_details">Détails du titre</string>
     <string name="song_details_plays">Écoutes sur YouTube Music</string>
     <string name="song_details_views">Vues sur YouTube</string>

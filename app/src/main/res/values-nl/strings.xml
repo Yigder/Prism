@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">Slimme downloads houdt de songs die je waarschijnlijk gaat afspelen offline klaar: tot 1 GB, via Wi-Fi. Wijzig het altijd in Instellingen → Downloads &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" laden…</string>
+    <string name="list_cut_at">\"%1$s\" is niet helemaal gelezen: alleen %2$s.</string>
     <string name="song_details">Nummerdetails</string>
     <string name="song_details_plays">Afspeelbeurten op YouTube Music</string>
     <string name="song_details_views">Weergaven op YouTube</string>

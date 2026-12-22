@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">智慧下載會把你可能會播放的歌曲準備好供離線使用：最多 1 GB，透過 Wi-Fi。隨時可在「設定」→「下載和數據」中變更。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在載入「%1$s」…</string>
+    <string name="list_cut_at">「%1$s」沒有讀完整：只讀到%2$s。</string>
     <string name="song_details">歌曲詳細資料</string>
     <string name="song_details_plays">在 YouTube Music 上的播放次數</string>
     <string name="song_details_views">在 YouTube 上的觀看次數</string>

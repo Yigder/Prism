@@ -4575,6 +4575,7 @@
     <string name="smart_downloads_offer_body">Chytré stahování připraví offline písně, které budeš nejspíš přehrávat: až 1 GB, přes Wi-Fi. Kdykoli to změníš v Nastavení → Stahování a data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Načítá se „%1$s“…</string>
+    <string name="list_cut_at">„%1$s“ se nepodařilo načíst celé: jen %2$s.</string>
     <string name="song_details">Podrobnosti o skladbě</string>
     <string name="song_details_plays">Přehrání v YouTube Music</string>
     <string name="song_details_views">Zhlédnutí na YouTube</string>

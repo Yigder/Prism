@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">Οι Έξυπνες λήψεις κρατούν έτοιμα εκτός σύνδεσης τα τραγούδια που πιθανώς θα παίξεις: έως 1 GB, μέσω Wi-Fi. Άλλαξέ το όποτε θέλεις στις Ρυθμίσεις → Λήψεις &amp; δεδομένα.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Φόρτωση του «%1$s»…</string>
+    <string name="list_cut_at">Δεν διαβάστηκε όλο το «%1$s»: μόνο %2$s.</string>
     <string name="song_details">Λεπτομέρειες τραγουδιού</string>
     <string name="song_details_plays">Αναπαραγωγές στο YouTube Music</string>
     <string name="song_details_views">Προβολές στο YouTube</string>

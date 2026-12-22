@@ -4575,6 +4575,7 @@
     <string name="smart_downloads_offer_body">«Розумні завантаження» тримають готовими офлайн пісні, які ти, імовірно, увімкнеш: до 1 GB, через Wi-Fi. Змінюй будь-коли в Налаштування → Завантаження й дані.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Завантажується «%1$s»…</string>
+    <string name="list_cut_at">«%1$s» прочитано не повністю: лише %2$s.</string>
     <string name="song_details">Про пісню</string>
     <string name="song_details_plays">Прослуховувань у YouTube Music</string>
     <string name="song_details_views">Переглядів на YouTube</string>

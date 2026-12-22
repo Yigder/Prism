@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">স্মার্ট ডাউনলোড আপনি যে গানগুলো চালাতে পারেন সেগুলো অফলাইনের জন্য তৈরি রাখে: 1 GB পর্যন্ত, Wi-Fi-তে। যখন খুশি সেটিংস → ডাউনলোড ও ডেটা-তে বদলাতে পারবেন।</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" লোড হচ্ছে…</string>
+    <string name="list_cut_at">\"%1$s\"-এর সবটা পড়া যায়নি: শুধু %2$s।</string>
     <string name="song_details">গানের তথ্য</string>
     <string name="song_details_plays">YouTube Music-এ প্লে</string>
     <string name="song_details_views">YouTube-এ ভিউ</string>

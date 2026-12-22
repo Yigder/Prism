@@ -4445,6 +4445,7 @@
     <string name="smart_downloads_offer_body">دانلود هوشمند آهنگ‌هایی را که احتمالاً پخش می‌کنید برای شنیدن بدون اینترنت آماده نگه می‌دارد: تا 1 GB، با Wi-Fi. هر زمان خواستید در تنظیمات ← دانلودها و داده تغییرش دهید.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">در حال بارگیری «%1$s»…</string>
+    <string name="list_cut_at">همهٔ «%1$s» خوانده نشد: فقط %2$s.</string>
     <string name="song_details">جزئیات آهنگ</string>
     <string name="song_details_plays">پخش‌ها در YouTube Music</string>
     <string name="song_details_views">بازدیدها در YouTube</string>

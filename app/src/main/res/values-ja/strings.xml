@@ -4380,6 +4380,7 @@
     <string name="smart_downloads_offer_body">スマートダウンロードは、よく再生しそうな曲をオフライン用に準備しておきます（最大 1 GB、Wi-Fi 接続時）。「設定 → ダウンロードとデータ」でいつでも変更できます。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">「%1$s」を読み込み中…</string>
+    <string name="list_cut_at">「%1$s」をすべて読み込めませんでした（%2$sのみ）。</string>
     <string name="song_details">曲の詳細</string>
     <string name="song_details_plays">YouTube Music での再生回数</string>
     <string name="song_details_views">YouTube での視聴回数</string>
