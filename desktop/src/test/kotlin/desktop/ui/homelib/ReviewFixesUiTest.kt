@@ -97,7 +97,11 @@ class ReviewFixesUiTest {
         val s = HomeLibKit.settings { copy(home = home.copy(shortcuts = HomeShortcut.entries.toList())) }
         rule.setContent {
             PrismDesktopTheme(settings = s, systemDark = false) {
-                HomeScreen(musicSource = FakeSource(), onPlaySongs = { _, _ -> }, onNavigate = { navigated += it })
+                HomeScreen(
+                    // With nothing at all to show, Home says so instead.
+                    musicSource = FakeSource(shelves = listOf(com.prism.music.data.model.Shelf("Made-up shelf", items = listOf(com.prism.music.data.model.SongItem(songs.first()))))),
+                    onPlaySongs = { _, _ -> }, onNavigate = { navigated += it },
+                )
             }
         }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("home_tile_LIKED", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }

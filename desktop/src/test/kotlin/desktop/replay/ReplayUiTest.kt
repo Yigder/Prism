@@ -175,8 +175,8 @@ class ReplayUiTest {
         rule.waitForIdle()
         // The button was at the end of the first hundred, so that end is in view and one more page is made; not all of them.
         assertEquals(2 * SONGS_PAGE, count(ReplayPageTags.SONG))
-        // The page's end comes into view: the next page is made.
-        node(ReplayPageTags.MORE_SONGS).performScrollTo()
+        // The page's end comes into view: the next page is made (and the end's mark is gone while it's scrolled to).
+        runCatching { node(ReplayPageTags.MORE_SONGS).performScrollTo() }
         rule.waitUntil(10_000) { count(ReplayPageTags.SONG) > 2 * SONGS_PAGE }
     }
 }

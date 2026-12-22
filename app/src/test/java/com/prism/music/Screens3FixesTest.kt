@@ -69,7 +69,7 @@ class Screens3FixesTest {
             pending?.let { PendingLookDialog(it) }
         }
         compose.onNodeWithText("Save").performClick()
-        compose.waitUntil(10_000) { ShadowToast.getTextOfLatestToast() == "Saved to your Looks" }
+        compose.waitUntil(10_000) { compose.waitForIdle(); ShadowToast.getTextOfLatestToast() == "Saved to your Looks" }
     }
 
     @Test fun theLooksSheetsUpdateKeepsItsUndo() {

@@ -146,7 +146,7 @@ class TvPagesLoadTest {
         compose.waitForIdle()
         assertEquals(emptyList<Shelf>(), got)
         online = true
-        compose.waitUntil(5_000) { got == listOf(shelf) }
+        compose.waitUntil(5_000) { compose.waitForIdle(); got == listOf(shelf) }
     }
 
     /** B7: a search that fails says so (it kept the last search's results, or showed just "Songs"). */
