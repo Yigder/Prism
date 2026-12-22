@@ -6360,6 +6360,10 @@
     <string name="device_sync_failed">تعذّرت المزامنة: %1$s</string>
     <string name="device_sync_forget">انسَ هذا الجهاز</string>
     <string name="device_sync_forget_detail">يتوقف %1$s عن المزامنة. يبقى تسجيل دخولك.</string>
+    <string name="device_sync_off">مزامنة قوائم التشغيل متوقفة</string>
+    <string name="device_sync_off_why">لم يتمكن Prism من قراءة الملف الذي يضم قوائم التشغيل، فاحتفظ به جانبًا وأوقف مزامنة قوائم التشغيل. لم يُحذف شيء من أجهزتك الأخرى أو من حسابك على YouTube.</string>
+    <string name="device_sync_start_again">البدء من جديد بما هو موجود هنا</string>
+    <string name="device_sync_start_again_detail">تعود إلى هنا قوائم التشغيل الموجودة على أجهزتك المتزامنة. لا يُحذف شيء من أي مكان، ويبقى الملف القديم على هذا الجهاز.</string>
     <string name="device_sync_pair">اقرن جهازًا</string>
     <string name="device_sync_scan">امسح رمز QR الظاهر على حاسوبك بالكاميرا</string>
     <string name="device_sync_where">على حاسوبك، افتح %1$s ← %2$s ← %3$s ← %4$s.</string>

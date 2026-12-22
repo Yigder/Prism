@@ -89,8 +89,12 @@ class PrismLibrary(private val dir: File) {
      * Whether the file could be read (or there was none yet). False: sync leaves the library alone this run, so a file
      * that didn't read never deletes the other devices' playlists. Declared before [data], which reads the file.
      */
-    @Volatile var readable: Boolean = true
-        private set
+    val readable: Boolean get() = _whole.value
+    private val _whole = MutableStateFlow(true)
+    /** [readable], as it changes: Settings → Sync says when it's false and offers to [startAgain]. */
+    val whole: StateFlow<Boolean> = _whole
+    /** prism.json itself didn't read, and is still where it was (under [lock]). */
+    private var unread = false
     private val file = File(dir, "prism.json")
     private val damaged = File(dir, DAMAGED)
     /**
@@ -463,20 +467,43 @@ class PrismLibrary(private val dir: File) {
     private fun read(): PrismLibraryFile {
         // A library that didn't read was put aside in an earlier run ([write]): what was made since isn't all of it, and
         // sync would send the rest out as deleted.
-        if (damaged.isFile) readable = false
+        if (damaged.isFile) _whole.value = false
         return runCatching {
             if (!file.isFile) PrismLibraryFile()
             else InnerTube.json.decodeFromString(PrismLibraryFile.serializer(), file.readText())
-        }.getOrElse { readable = false; PrismLibraryFile() }
+        }.getOrElse { _whole.value = false; unread = true; PrismLibraryFile() }
     }
+
+    /**
+     * The playlists here now are the library from here on, though its file didn't read once ([readable] false): sync and
+     * the YouTube mirror go by them again. Nothing is deleted: the damaged file stays beside this one, under a name of its
+     * own ([KEPT]). Only once the old sync store and the mirrors' links are gone (PhoneSync.startAgain and the desktop's):
+     * against them, a playlist missing here would read as deleted. False: a file couldn't be written or renamed, and
+     * sync still leaves the library alone.
+     */
+    fun startAgain(): Boolean {
+        synchronized(lock) {
+            if (readable) return true
+            if (!write(data.value)) return false
+            // Last: while it has its name, the next start leaves the library alone too.
+            if (damaged.isFile && runCatching { Files.move(damaged.toPath(), keptAside().toPath(), StandardCopyOption.ATOMIC_MOVE) }.isFailure) return false
+            _whole.value = true
+        }
+        com.prism.music.sync.SyncSignal.changed()
+        return true
+    }
+
+    /** A name no kept file has yet: [KEPT], "[KEPT]-2" and so on. */
+    private fun keptAside(): File = generateSequence(1) { it + 1 }.map { File(dir, if (it == 1) KEPT else "$KEPT-$it") }.first { !it.exists() }
 
     /**
      * The whole library to prism.json, through a temporary file beside it moved over it in one step (called under
      * [lock]). Only the atomic move: a plain one may delete the old file first. If it fails, prism.json stays as it was
      * and the next change writes it again. The new file is on the disk before the move: a power cut right after it left
-     * an empty one. A file that didn't read is kept as [DAMAGED], not written over.
+     * an empty one. A file that didn't read is kept as [DAMAGED], not written over (a second one as [KEPT]). Whether it
+     * went through.
      */
-    private fun write(lib: PrismLibraryFile) {
+    private fun write(lib: PrismLibraryFile): Boolean =
         runCatching {
             dir.mkdirs()
             val tmp = File(dir, "prism.json.tmp")
@@ -484,16 +511,22 @@ class PrismLibrary(private val dir: File) {
                 it.write(InnerTube.json.encodeToString(PrismLibraryFile.serializer(), lib).toByteArray())
                 it.fd.sync()
             }
-            if (!readable && file.isFile && !damaged.isFile) Files.move(file.toPath(), damaged.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            if (unread) {
+                if (file.isFile) Files.move(file.toPath(), (if (damaged.isFile) keptAside() else damaged).toPath(), StandardCopyOption.ATOMIC_MOVE)
+                unread = false
+            }
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-        }
-    }
+        }.isSuccess
 
     companion object {
         /** Prism playlists' ids start with this. */
         const val PREFIX = "prism:"
         /** A library file that didn't read, kept beside the new one. While it's there, sync leaves the library alone. */
         const val DAMAGED = "prism.json.bad"
+        /** The same file once the listener chose to go on from what's here ([startAgain]): kept, and nothing reads it. */
+        const val KEPT = "prism.json.kept"
+        /** A damaged library file kept beside the one in use: not for a backup. */
+        fun isKeptAside(name: String) = name == DAMAGED || name.startsWith(KEPT)
         /** The most playlists, albums or folders, and songs in one playlist, another device's library brings. */
         private const val MAX_BROUGHT = 5_000
         private const val MAX_SONGS = 20_000

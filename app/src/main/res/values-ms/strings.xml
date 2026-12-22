@@ -5905,6 +5905,10 @@
     <string name="device_sync_failed">Tidak dapat menyegerakkan: %1$s</string>
     <string name="device_sync_forget">Lupakan peranti ini</string>
     <string name="device_sync_forget_detail">%1$s berhenti disegerakkan. Log masuk anda kekal.</string>
+    <string name="device_sync_off">Penyegerakan senarai main dimatikan</string>
+    <string name="device_sync_off_why">Prism tidak dapat membaca fail yang menyimpan senarai main anda, jadi fail itu diketepikan dan penyegerakan senarai main dihentikan. Tiada apa-apa dipadamkan pada peranti anda yang lain atau dalam akaun YouTube anda.</string>
+    <string name="device_sync_start_again">Mula semula dengan apa yang ada di sini</string>
+    <string name="device_sync_start_again_detail">Senarai main pada peranti anda yang disegerakkan akan kembali ke sini. Tiada apa-apa dipadamkan di mana-mana, dan fail lama kekal pada peranti ini.</string>
     <string name="device_sync_pair">Pasangkan peranti</string>
     <string name="device_sync_scan">Imbas kod QR pada komputer anda dengan kamera</string>
     <string name="device_sync_where">Pada komputer, buka %1$s → %2$s → %3$s → %4$s.</string>

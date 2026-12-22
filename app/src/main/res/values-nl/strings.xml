@@ -5996,6 +5996,10 @@
     <string name="device_sync_failed">Synchroniseren mislukt: %1$s</string>
     <string name="device_sync_forget">Dit apparaat vergeten</string>
     <string name="device_sync_forget_detail">%1$s synchroniseert niet meer. Je aanmelding blijft.</string>
+    <string name="device_sync_off">Playlists synchroniseren staat uit</string>
+    <string name="device_sync_off_why">Prism kon het bestand met je playlists niet lezen. Het is daarom apart gezet en playlists worden niet meer gesynchroniseerd. Er is niets verwijderd op je andere apparaten of in je YouTube-account.</string>
+    <string name="device_sync_start_again">Opnieuw beginnen met wat hier staat</string>
+    <string name="device_sync_start_again_detail">Playlists van je gesynchroniseerde apparaten komen hier terug. Er wordt nergens iets verwijderd en het oude bestand blijft op dit apparaat.</string>
     <string name="device_sync_pair">Een apparaat koppelen</string>
     <string name="device_sync_scan">Scan de QR-code op je computer met je camera</string>
     <string name="device_sync_where">Open op je computer %1$s → %2$s → %3$s → %4$s.</string>

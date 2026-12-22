@@ -123,9 +123,7 @@ class FileSyncStorage(private val dir: File) : SyncStorage {
      * Makes the rename itself durable before the log may be cleared: the folder is synced where the system allows it
      * (Linux and Android). Windows can't open a folder for that; its rename (MoveFileEx) is written through already.
      */
-    private fun syncDir() {
-        runCatching { java.nio.channels.FileChannel.open(dir.toPath(), java.nio.file.StandardOpenOption.READ).use { it.force(true) } }
-    }
+    private fun syncDir() = syncFolder(dir)
 
     @Synchronized override fun readLog(): ByteArray = if (log.isFile) log.readBytes() else ByteArray(0)
 
@@ -137,6 +135,29 @@ class FileSyncStorage(private val dir: File) : SyncStorage {
     @Synchronized override fun clearLog() {
         if (log.isFile) FileOutputStream(log, false).use { it.fd.sync() }
     }
+
+    companion object {
+        /**
+         * Takes the store in [dir] away whole, so the next use starts a new one: the folder is moved aside in one step
+         * (never half a store, which would go on under the same identity from an older point) and then deleted. False:
+         * it couldn't be moved, and it is as it was.
+         */
+        fun wipe(dir: File): Boolean {
+            val old = File(dir.absoluteFile.parentFile, dir.name + ".old")
+            old.deleteRecursively()
+            if (dir.exists()) {
+                if (runCatching { Files.move(dir.toPath(), old.toPath(), StandardCopyOption.ATOMIC_MOVE) }.isFailure) return false
+                syncFolder(old.parentFile)
+                old.deleteRecursively()
+            }
+            return true
+        }
+    }
+}
+
+/** What was made, renamed or deleted in [dir] is on the disk, where the system can say so (not Windows: nothing then). */
+internal fun syncFolder(dir: File) {
+    runCatching { java.nio.channels.FileChannel.open(dir.toPath(), java.nio.file.StandardOpenOption.READ).use { it.force(true) } }
 }
 
 /**

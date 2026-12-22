@@ -5996,6 +5996,10 @@
     <string name="device_sync_failed">همگام‌سازی نشد: %1$s</string>
     <string name="device_sync_forget">فراموش کردن این دستگاه</string>
     <string name="device_sync_forget_detail">%1$s دیگر همگام نمی‌شود. ورود شما می‌ماند.</string>
+    <string name="device_sync_off">همگام‌سازی فهرست‌های پخش خاموش است</string>
+    <string name="device_sync_off_why">Prism نتوانست فایل فهرست‌های پخش شما را بخواند، پس آن را کنار گذاشت و همگام‌سازی فهرست‌های پخش را متوقف کرد. چیزی از دستگاه‌های دیگرتان یا حساب YouTube شما پاک نشده است.</string>
+    <string name="device_sync_start_again">شروع دوباره با آنچه اینجاست</string>
+    <string name="device_sync_start_again_detail">فهرست‌های پخش دستگاه‌های همگام‌شده‌تان به اینجا برمی‌گردند. هیچ‌جا چیزی پاک نمی‌شود و فایل قدیمی روی این دستگاه می‌ماند.</string>
     <string name="device_sync_pair">جفت کردن دستگاه</string>
     <string name="device_sync_scan">کد QR روی رایانه‌تان را با دوربین اسکن کنید</string>
     <string name="device_sync_where">روی رایانه، %1$s ← %2$s ← %3$s ← %4$s را باز کنید.</string>

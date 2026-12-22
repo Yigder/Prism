@@ -70,6 +70,9 @@ class PrismPlaylistMirror(
         on = { settings.current.library.mirror },
     )
 
+    /** Before the library starts again from what's here ([PrismLibrary.startAgain]): no mirror counts as a deleted playlist's. */
+    fun letGoOfAll(): Boolean = engine.letGoOfAll()
+
     private val _offer = MutableStateFlow(false)
     /** The question at pairing is up. */
     val offer: StateFlow<Boolean> = _offer

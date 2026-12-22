@@ -5996,6 +5996,10 @@
     <string name="device_sync_failed">Kunde inte synka: %1$s</string>
     <string name="device_sync_forget">Glöm den här enheten</string>
     <string name="device_sync_forget_detail">%1$s slutar synka. Din inloggning finns kvar.</string>
+    <string name="device_sync_off">Synkningen av spellistor är av</string>
+    <string name="device_sync_off_why">Prism kunde inte läsa filen med dina spellistor, så den lades åt sidan och spellistor slutade synkas. Inget har raderats på dina andra enheter eller i ditt YouTube-konto.</string>
+    <string name="device_sync_start_again">Börja om med det som finns här</string>
+    <string name="device_sync_start_again_detail">Spellistor på dina synkade enheter kommer tillbaka hit. Inget raderas någonstans, och den gamla filen blir kvar på den här enheten.</string>
     <string name="device_sync_pair">Para ihop en enhet</string>
     <string name="device_sync_scan">Skanna QR-koden på datorn med kameran</string>
     <string name="device_sync_where">Öppna %1$s → %2$s → %3$s → %4$s på datorn.</string>

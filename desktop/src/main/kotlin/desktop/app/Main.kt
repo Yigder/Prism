@@ -652,6 +652,8 @@ fun main(args: Array<String>) {
                     sync.set(s)
                     // Settings → Sync and the QR pairing's first sync use the runner; the home-network link carries it.
                     signIn.sync = s.control
+                    signIn.playlistsWhole = ownLibrary.playlists.whole
+                    signIn.startAgain = { playlistMirror.letGoOfAll() && s.startAgain() }
                     // Signed in or out: likes stop or start again over home sync.
                     appScope.launch {
                         signIn.account.map { it != null }.distinctUntilChanged().drop(1).collect { s.signedInChanged(it) }

@@ -385,6 +385,36 @@ class SyncRunnerTest {
         assertEquals(0, pc.servingCount())
     }
 
+    /** 1.9.2: a library whose file didn't read counts again only once the old store is gone, and not at all if it isn't. */
+    @Test
+    fun aFreshStartTakesTheOldStoreAwayBeforeTheLibraryCounts() = runBlocking {
+        val phone = Device(phonePeer, pcPeer)
+        pair(phone, Device(pcPeer, phonePeer))
+        val order = ArrayList<String>()
+        assertFalse(phone.runner.afresh({ order += "wipe"; false }) { order += "library"; true })
+        assertEquals(listOf("wipe"), order)
+        assertFalse(phone.runner.afresh({ true }) { false })
+        order.clear()
+        assertTrue(phone.runner.afresh({ order += "wipe"; true }) { order += "library"; true })
+        assertEquals(listOf("wipe", "library"), order)
+        assertEquals("it syncs after it", 1, phone.runner.syncAll())
+    }
+
+    /** The store goes whole: what's opened after it is a new, empty one. */
+    @Test
+    fun aWipedStoreIsGoneWhole() {
+        val root = java.nio.file.Files.createTempDirectory("syncwipe").toFile()
+        val dir = java.io.File(root, "sync")
+        assertTrue("nothing there yet", FileSyncStorage.wipe(dir))
+        FileSyncStorage(dir).appendLog("a line\n".toByteArray())
+        java.io.File(root, "sync.old").mkdirs()
+        java.io.File(root, "sync.old/left.over").writeText("from a stopped one")
+        assertTrue(FileSyncStorage.wipe(dir))
+        assertEquals(emptyList<String>(), root.list()!!.toList())
+        assertEquals(0, FileSyncStorage(dir).readLog().size)
+        root.deleteRecursively()
+    }
+
     /** Fix round 3, item 3: an exchange the other device ran settles this one's "didn't answer". */
     @Test
     fun anExchangeTheOtherDeviceRanSettlesThisOnesDidntAnswer() = runBlocking {

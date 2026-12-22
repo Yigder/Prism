@@ -6178,6 +6178,10 @@
     <string name="device_sync_failed">Synchronizace se nezdařila: %1$s</string>
     <string name="device_sync_forget">Zapomenout toto zařízení</string>
     <string name="device_sync_forget_detail">%1$s se přestane synchronizovat. Vaše přihlášení zůstane.</string>
+    <string name="device_sync_off">Synchronizace playlistů je vypnutá</string>
+    <string name="device_sync_off_why">Prism nemohl přečíst soubor s vašimi playlisty, proto ho odložil stranou a přestal playlisty synchronizovat. Na ostatních zařízeních ani v účtu YouTube se nic nesmazalo.</string>
+    <string name="device_sync_start_again">Začít znovu s tím, co je tady</string>
+    <string name="device_sync_start_again_detail">Playlisty z vašich synchronizovaných zařízení se sem vrátí. Nikde se nic nesmaže a starý soubor zůstane v tomto zařízení.</string>
     <string name="device_sync_pair">Spárovat zařízení</string>
     <string name="device_sync_scan">Naskenujte fotoaparátem QR kód na počítači</string>
     <string name="device_sync_where">Na počítači otevřete %1$s → %2$s → %3$s → %4$s.</string>

@@ -6087,6 +6087,10 @@
     <string name="device_sync_failed">Synchronisation impossible : %1$s</string>
     <string name="device_sync_forget">Oublier cet appareil</string>
     <string name="device_sync_forget_detail">%1$s ne se synchronise plus. Votre connexion reste.</string>
+    <string name="device_sync_off">La synchro des playlists est désactivée</string>
+    <string name="device_sync_off_why">Prism n\'a pas pu lire le fichier qui contient vos playlists. Il l\'a donc mis de côté et a arrêté de synchroniser les playlists. Rien n\'a été supprimé sur vos autres appareils ni dans votre compte YouTube.</string>
+    <string name="device_sync_start_again">Repartir de ce qui est ici</string>
+    <string name="device_sync_start_again_detail">Les playlists de vos appareils synchronisés reviennent ici. Rien n\'est supprimé nulle part, et l\'ancien fichier reste sur cet appareil.</string>
     <string name="device_sync_pair">Associer un appareil</string>
     <string name="device_sync_scan">Scannez le code QR de votre ordinateur avec votre appareil photo</string>
     <string name="device_sync_where">Sur votre ordinateur, ouvrez %1$s → %2$s → %3$s → %4$s.</string>

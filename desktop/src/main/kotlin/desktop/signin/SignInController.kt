@@ -13,12 +13,14 @@ import desktop.signin.connect.PairingStore
 import desktop.signin.connect.PendingSwitch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.InetAddress
 
@@ -70,6 +72,10 @@ class SignInController(
      * runner as it starts (DesktopSync needs [syncPairings], made here first).
      */
     @Volatile var sync: SyncControl = syncControl ?: PendingSyncControl(syncPairings)
+
+    /** Whether this computer's playlist file read, and starting again from what's here when it didn't: set with [sync]. */
+    @Volatile var playlistsWhole: StateFlow<Boolean> = MutableStateFlow(true)
+    @Volatile var startAgain: suspend () -> Boolean = { false }
 
     /**
      * The screens that need the Connect listener now: the sign-in page's phone panel and Settings → Sync's QR share one
@@ -248,6 +254,11 @@ class SignInController(
         override val signedOut: StateFlow<Boolean> get() = _signedOut
         override val suspended: StateFlow<Set<String>> get() = syncPairings.suspended
         override fun typedAddress(): String? = this@SignInController.typedAddress()
+        override val playlistsWhole: StateFlow<Boolean> get() = this@SignInController.playlistsWhole
+        // Not cut short by leaving the page.
+        override suspend fun startAgain(): Boolean = withContext(Dispatchers.IO + NonCancellable) {
+            runCatching { this@SignInController.startAgain() }.getOrDefault(false)
+        }
     }
 
     /** This computer's address and the port it listens on, as typed on the phone when the camera can't read the QR. */
@@ -310,10 +321,15 @@ interface SyncPanel {
     val signedOut: StateFlow<Boolean> get() = NO
     /** Sync pairings suspended (synced with another YouTube account): listed with that, until paired again. */
     val suspended: StateFlow<Set<String>> get() = NONE
+    /** False: the playlists' file here didn't read, so sync leaves them alone until [startAgain]. */
+    val playlistsWhole: StateFlow<Boolean> get() = YES
+    /** The playlists here now are the library again (PrismLibrary.startAgain, after sync's store and the mirrors' links). */
+    suspend fun startAgain(): Boolean = false
 
     companion object {
         private val NO_PROBLEM: StateFlow<String?> = MutableStateFlow(null)
         private val NO: StateFlow<Boolean> = MutableStateFlow(false)
+        private val YES: StateFlow<Boolean> = MutableStateFlow(true)
         private val NONE: StateFlow<Set<String>> = MutableStateFlow(emptySet())
     }
 }

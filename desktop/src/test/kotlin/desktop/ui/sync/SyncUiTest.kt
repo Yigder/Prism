@@ -56,6 +56,29 @@ class SyncUiTest {
         override fun typedAddress(): String? = "192.168.1.5"
         override val signedOut = MutableStateFlow(false)
         override val suspended = MutableStateFlow<Set<String>>(emptySet())
+        override val playlistsWhole = MutableStateFlow(true)
+        var works = false
+        override suspend fun startAgain(): Boolean = works.also { if (it) playlistsWhole.value = true }
+    }
+
+    /** 1.9.2: a playlist file that didn't read is said here, with starting again from what's here; gone once that worked. */
+    @Test fun aDamagedPlaylistFileIsSaidAndCanBeStartedAgain() {
+        val panel = FakePanel(PendingSyncControl(MemorySyncPairings()))
+        showSettings(panel, TestSettings.fresh())
+        rule.onNodeWithText(tr(R.string.device_sync_off)).assertDoesNotExist()
+        panel.playlistsWhole.value = false
+        rule.waitForIdle()
+        rule.onNodeWithText(tr(R.string.device_sync_off_why)).assertExists()
+        rule.onNodeWithText(tr(R.string.device_sync_off)).performScrollTo().performClick()
+        rule.onNodeWithText(tr(R.string.device_sync_start_again_detail)).assertExists()
+        rule.onNodeWithText(tr(R.string.device_sync_start_again)).performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText(tr(R.string.something_went_wrong)).assertExists()
+        panel.works = true
+        rule.onNodeWithText(tr(R.string.device_sync_start_again)).performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText(tr(R.string.device_sync_off)).assertDoesNotExist()
+        rule.onNodeWithText(tr(R.string.device_sync_start_again)).assertDoesNotExist()
     }
 
     @Test fun theFirstSyncsLinesInPlainWords() {

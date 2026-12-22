@@ -5996,6 +5996,10 @@
     <string name="device_sync_failed">Eşitlenemedi: %1$s</string>
     <string name="device_sync_forget">Bu cihazı unut</string>
     <string name="device_sync_forget_detail">%1$s artık eşitlenmez. Oturumun kalır.</string>
+    <string name="device_sync_off">Çalma listesi eşitlemesi kapalı</string>
+    <string name="device_sync_off_why">Prism çalma listelerinin tutulduğu dosyayı okuyamadı, bu yüzden dosyayı kenara ayırdı ve çalma listelerini eşitlemeyi durdurdu. Diğer cihazlarında veya YouTube hesabında hiçbir şey silinmedi.</string>
+    <string name="device_sync_start_again">Buradakilerle yeniden başla</string>
+    <string name="device_sync_start_again_detail">Eşitlenen cihazlarındaki çalma listeleri buraya geri gelir. Hiçbir yerde hiçbir şey silinmez ve eski dosya bu cihazda kalır.</string>
     <string name="device_sync_pair">Cihaz eşle</string>
     <string name="device_sync_scan">Bilgisayarındaki QR kodunu kameranla tara</string>
     <string name="device_sync_where">Bilgisayarında %1$s → %2$s → %3$s → %4$s yolunu aç.</string>

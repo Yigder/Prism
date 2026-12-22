@@ -6178,6 +6178,10 @@
     <string name="device_sync_failed">Не вдалося синхронізувати: %1$s</string>
     <string name="device_sync_forget">Забути цей пристрій</string>
     <string name="device_sync_forget_detail">%1$s більше не синхронізується. Вхід в обліковий запис лишається.</string>
+    <string name="device_sync_off">Синхронізацію плейлистів вимкнено</string>
+    <string name="device_sync_off_why">Prism не зміг прочитати файл із вашими плейлистами, тому відклав його й перестав синхронізувати плейлисти. На інших ваших пристроях і в акаунті YouTube нічого не видалено.</string>
+    <string name="device_sync_start_again">Почати знову з того, що є тут</string>
+    <string name="device_sync_start_again_detail">Плейлисти з ваших синхронізованих пристроїв повернуться сюди. Ніде нічого не видалиться, а старий файл залишиться на цьому пристрої.</string>
     <string name="device_sync_pair">Під’єднати пристрій</string>
     <string name="device_sync_scan">Відскануйте камерою QR-код на комп’ютері</string>
     <string name="device_sync_where">На комп’ютері відкрийте %1$s → %2$s → %3$s → %4$s.</string>

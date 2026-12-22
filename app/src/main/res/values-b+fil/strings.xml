@@ -5996,6 +5996,10 @@
     <string name="device_sync_failed">Hindi ma-sync: %1$s</string>
     <string name="device_sync_forget">Kalimutan ang device na ito</string>
     <string name="device_sync_forget_detail">Hihinto sa pag-sync ang %1$s. Mananatili ang iyong sign-in.</string>
+    <string name="device_sync_off">Naka-off ang pag-sync ng playlist</string>
+    <string name="device_sync_off_why">Hindi nabasa ng Prism ang file na may mga playlist mo, kaya itinabi nito ang file at itinigil ang pag-sync ng mga playlist. Walang na-delete sa iba mong device o sa YouTube account mo.</string>
+    <string name="device_sync_start_again">Magsimula ulit sa kung ano ang narito</string>
+    <string name="device_sync_start_again_detail">Babalik dito ang mga playlist na nasa mga naka-sync mong device. Walang made-delete kahit saan, at mananatili ang lumang file sa device na ito.</string>
     <string name="device_sync_pair">Mag-pair ng device</string>
     <string name="device_sync_scan">I-scan gamit ang camera ang QR code sa iyong computer</string>
     <string name="device_sync_where">Sa iyong computer, buksan ang %1$s → %2$s → %3$s → %4$s.</string>

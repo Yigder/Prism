@@ -5905,6 +5905,10 @@
     <string name="device_sync_failed">Không đồng bộ được: %1$s</string>
     <string name="device_sync_forget">Quên thiết bị này</string>
     <string name="device_sync_forget_detail">%1$s ngừng đồng bộ. Đăng nhập của bạn vẫn giữ nguyên.</string>
+    <string name="device_sync_off">Đồng bộ danh sách phát đang tắt</string>
+    <string name="device_sync_off_why">Prism không đọc được tệp chứa danh sách phát của bạn nên đã giữ riêng tệp đó và ngừng đồng bộ danh sách phát. Không có gì bị xóa trên các thiết bị khác hay trong tài khoản YouTube của bạn.</string>
+    <string name="device_sync_start_again">Bắt đầu lại từ những gì có ở đây</string>
+    <string name="device_sync_start_again_detail">Danh sách phát trên các thiết bị đã đồng bộ sẽ trở lại đây. Không có gì bị xóa ở bất cứ đâu, và tệp cũ vẫn ở trên thiết bị này.</string>
     <string name="device_sync_pair">Ghép nối thiết bị</string>
     <string name="device_sync_scan">Quét mã QR trên máy tính bằng camera</string>
     <string name="device_sync_where">Trên máy tính, mở %1$s → %2$s → %3$s → %4$s.</string>

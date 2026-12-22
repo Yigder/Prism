@@ -6072,6 +6072,10 @@
     <string name="device_sync_failed">Couldn\'t sync: %1$s</string>
     <string name="device_sync_forget">Forget this device</string>
     <string name="device_sync_forget_detail">%1$s stops syncing. Your sign-in stays.</string>
+    <string name="device_sync_off">Playlist sync is off</string>
+    <string name="device_sync_off_why">Prism couldn\'t read the file that holds your playlists, so it kept that file aside and stopped syncing playlists. Nothing was deleted on your other devices or in your YouTube account.</string>
+    <string name="device_sync_start_again">Start again from what\'s here</string>
+    <string name="device_sync_start_again_detail">Playlists on your synced devices come back here. Nothing is deleted anywhere, and the old file stays on this device.</string>
     <string name="device_sync_pair">Pair a device</string>
     <string name="device_sync_scan">Scan the QR code on your computer with your camera</string>
     <string name="device_sync_where">On your computer, open %1$s → %2$s → %3$s → %4$s.</string>

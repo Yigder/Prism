@@ -385,6 +385,8 @@ class BackupPartsTest {
         phone()
         write("files/library/prism.json.tmp", "half")
         write("files/library/prism.json.bad", "damaged")
+        write("files/library/prism.json.kept", "damaged once")
+        write("files/library/prism.json.kept-2", "damaged twice")
         write("files/looks/cover.part", "half")
         write("shared_prefs/search.xml.bak", "old searches")
         fun taken(part: BackupPart) = Backup.filesToBackUp(data, files, setOf(part)).map { it.relativeTo(data).invariantSeparatorsPath }

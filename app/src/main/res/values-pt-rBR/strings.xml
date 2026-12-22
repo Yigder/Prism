@@ -6087,6 +6087,10 @@
     <string name="device_sync_failed">Não foi possível sincronizar: %1$s</string>
     <string name="device_sync_forget">Esquecer este dispositivo</string>
     <string name="device_sync_forget_detail">%1$s para de sincronizar. Seu login continua.</string>
+    <string name="device_sync_off">A sincronização de playlists está desativada</string>
+    <string name="device_sync_off_why">O Prism não conseguiu ler o arquivo que guarda suas playlists, então separou esse arquivo e parou de sincronizar playlists. Nada foi excluído nos seus outros dispositivos nem na sua conta do YouTube.</string>
+    <string name="device_sync_start_again">Recomeçar com o que está aqui</string>
+    <string name="device_sync_start_again_detail">As playlists dos seus dispositivos sincronizados voltam para cá. Nada é excluído em lugar nenhum, e o arquivo antigo fica neste dispositivo.</string>
     <string name="device_sync_pair">Parear um dispositivo</string>
     <string name="device_sync_scan">Escaneie o QR code no seu computador com a câmera</string>
     <string name="device_sync_where">No computador, abra %1$s → %2$s → %3$s → %4$s.</string>

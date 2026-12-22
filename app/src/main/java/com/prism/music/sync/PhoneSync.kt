@@ -115,6 +115,14 @@ class PhoneSync(
     private fun full() = runner.held(SyncFailure.FULL)
 
     /**
+     * Sync goes on from the playlists here, after their file didn't read ([PrismLibrary.startAgain]): its old store goes
+     * first, so this phone is a new device to the others and the first exchange only adds. The mirrors' links are let go
+     * before this (AppContainer.startLibraryAgain). False: something couldn't be written, and nothing syncs as before.
+     */
+    suspend fun startAgain(): Boolean =
+        runner.afresh({ store.set(null); FileSyncStorage.wipe(File(filesDir, DIR)) }) { parts.library.startAgain() }
+
+    /**
      * A change of this device's written straight to the store (a play, a removal), off the caller's thread: the store
      * may still be opening. Then an exchange without a scan (the change is its own).
      */

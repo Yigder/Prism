@@ -5905,6 +5905,10 @@
     <string name="device_sync_failed">ซิงค์ไม่ได้: %1$s</string>
     <string name="device_sync_forget">ลืมอุปกรณ์นี้</string>
     <string name="device_sync_forget_detail">%1$s จะหยุดซิงค์ การลงชื่อเข้าใช้ของคุณยังอยู่</string>
+    <string name="device_sync_off">การซิงค์เพลย์ลิสต์ปิดอยู่</string>
+    <string name="device_sync_off_why">Prism อ่านไฟล์ที่เก็บเพลย์ลิสต์ของคุณไม่ได้ จึงแยกไฟล์นั้นเก็บไว้และหยุดซิงค์เพลย์ลิสต์ ไม่มีอะไรถูกลบในอุปกรณ์อื่นหรือในบัญชี YouTube ของคุณ</string>
+    <string name="device_sync_start_again">เริ่มใหม่จากสิ่งที่มีอยู่ที่นี่</string>
+    <string name="device_sync_start_again_detail">เพลย์ลิสต์ในอุปกรณ์ที่ซิงค์ไว้จะกลับมาที่นี่ ไม่มีอะไรถูกลบจากที่ใด และไฟล์เดิมจะยังอยู่ในอุปกรณ์นี้</string>
     <string name="device_sync_pair">จับคู่อุปกรณ์</string>
     <string name="device_sync_scan">สแกนคิวอาร์โค้ดบนคอมพิวเตอร์ด้วยกล้อง</string>
     <string name="device_sync_where">บนคอมพิวเตอร์ เปิด %1$s → %2$s → %3$s → %4$s</string>
