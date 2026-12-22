@@ -4953,6 +4953,9 @@
     <string name="car_lines_wrap_two">2 行に折り返す</string>
     <string name="playback_shuffle_button">シャッフルボタン</string>
     <string name="playback_shuffle_button_info">シャッフルとスマートシャッフル：タップするたびに、オフ → シャッフル → スマートシャッフル → オフと切り替わります。シャッフルのみ：ボタンはシャッフルのオンとオフだけを切り替えます。</string>
+    <string name="shuffle_order_any">順不同</string>
+    <string name="shuffle_order_fresh">ご無沙汰の曲を先に</string>
+    <string name="shuffle_order_info">「ご無沙汰の曲を先に」は、ここ数日で聴いた曲を後ろのほうに回します。除外される曲はありません。短いリストと、履歴を一時停止している間は、順不同のままです。</string>
     <string name="playback_keep_shuffle">次のリストでもシャッフルを続ける</string>
     <string name="playback_keep_shuffle_info">前のキューがシャッフルだった場合、リストでタップした曲を最初に再生し、そのリストの残りをシャッフルします。ラジオ、1 曲だけの再生、動画はそのままです。</string>
     <string name="playback_face_down_pause">伏せると一時停止</string>

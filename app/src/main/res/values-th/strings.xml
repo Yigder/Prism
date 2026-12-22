@@ -4953,6 +4953,9 @@
     <string name="car_lines_wrap_two">ตัดเป็นสองบรรทัด</string>
     <string name="playback_shuffle_button">ปุ่มสุ่มเพลง</string>
     <string name="playback_shuffle_button_info">สุ่มเพลงและสุ่มเพลงอัจฉริยะ: แตะแต่ละครั้งจะเปลี่ยนจากปิด เป็นสุ่มเพลง เป็นสุ่มเพลงอัจฉริยะ แล้วกลับเป็นปิด สุ่มเพลงอย่างเดียว: ปุ่มจะแค่เปิดและปิดสุ่มเพลง</string>
+    <string name="shuffle_order_any">ลำดับใดก็ได้</string>
+    <string name="shuffle_order_fresh">เพลงสดใหม่ก่อน</string>
+    <string name="shuffle_order_info">เพลงสดใหม่ก่อนจะย้ายเพลงที่คุณฟังในช่วงไม่กี่วันที่ผ่านมาไปไว้ช่วงท้าย ไม่มีเพลงใดถูกตัดออก รายการสั้น ๆ และการสุ่มขณะหยุดประวัติชั่วคราวจะเรียงแบบใดก็ได้</string>
     <string name="playback_keep_shuffle">สุ่มเพลงต่อในรายการถัดไป</string>
     <string name="playback_keep_shuffle_info">ถ้าคิวล่าสุดสุ่มอยู่ เพลงที่คุณแตะในรายการจะเล่นก่อน และเพลงที่เหลือในรายการนั้นจะถูกสุ่ม วิทยุ เพลงเดี่ยว และวิดีโอจะไม่เปลี่ยน</string>
     <string name="playback_face_down_pause">หยุดชั่วคราวเมื่อคว่ำโทรศัพท์</string>

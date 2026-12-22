@@ -5184,6 +5184,9 @@
     <string name="car_lines_wrap_two">Перенести на два</string>
     <string name="playback_shuffle_button">Кнопка перемішування</string>
     <string name="playback_shuffle_button_info">Перемішати й розумне перемішування: кожне торкання перемикає з вимк. на «Перемішати», далі на «Розумне перемішування» й знову на вимк. Лише перемішати: кнопка просто вмикає й вимикає перемішування.</string>
+    <string name="shuffle_order_any">Будь-який порядок</string>
+    <string name="shuffle_order_fresh">Спочатку свіже</string>
+    <string name="shuffle_order_info">«Спочатку свіже» відсуває ближче до кінця пісні, які ви слухали останніми днями. Нічого не пропускається. Короткі списки й перемішування з призупиненою історією лишаються в будь-якому порядку.</string>
     <string name="playback_keep_shuffle">Зберігати перемішування для наступного списку</string>
     <string name="playback_keep_shuffle_info">Якщо минула черга була перемішана, пісня, яку ти торкаєш у списку, грає першою, а решта списку перемішується. Радіо, окремі пісні й відео лишаються як є.</string>
     <string name="playback_face_down_pause">Пауза екраном донизу</string>

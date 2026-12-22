@@ -5030,6 +5030,9 @@
     <string name="car_lines_wrap_two">I-wrap sa dalawa</string>
     <string name="playback_shuffle_button">Button ng Shuffle</string>
     <string name="playback_shuffle_button_info">Shuffle at Smart Shuffle: bawat tap ay mula off papuntang Shuffle, papuntang Smart Shuffle at balik sa off. Shuffle lang: ino-on at ino-off lang ng button ang Shuffle.</string>
+    <string name="shuffle_order_any">Kahit anong ayos</string>
+    <string name="shuffle_order_fresh">Sariwa muna</string>
+    <string name="shuffle_order_info">Inililipat ng Sariwa muna ang mga kantang narinig mo nitong mga nakaraang araw papunta sa dulo. Walang naiiwan. Ang maiikling listahan, at ang pag-shuffle habang naka-pause ang history, ay nananatili sa kahit anong ayos.</string>
     <string name="playback_keep_shuffle">Panatilihing naka-shuffle sa susunod na listahan</string>
     <string name="playback_keep_shuffle_info">Kapag naka-shuffle ang huling queue, ang kantang tina-tap mo sa isang listahan ang unang tutugtog at isa-shuffle ang natitira sa listahang iyon. Hindi ginagalaw ang mga radio, solong kanta at video.</string>
     <string name="playback_face_down_pause">I-pause kapag nakataob</string>

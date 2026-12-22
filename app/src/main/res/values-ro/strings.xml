@@ -5107,6 +5107,9 @@
     <string name="car_lines_wrap_two">Pe două rânduri</string>
     <string name="playback_shuffle_button">Butonul Amestecă</string>
     <string name="playback_shuffle_button_info">Amestecă și Amestecare inteligentă: fiecare atingere trece de la dezactivat la Amestecă, la Amestecare inteligentă și înapoi la dezactivat. Doar Amestecă: butonul doar pornește și oprește amestecarea.</string>
+    <string name="shuffle_order_any">Orice ordine</string>
+    <string name="shuffle_order_fresh">Cele proaspete întâi</string>
+    <string name="shuffle_order_info">„Cele proaspete întâi” mută spre final melodiile ascultate în ultimele zile. Nu se omite nimic. Listele scurte și amestecarea cu istoricul în pauză rămân în orice ordine.</string>
     <string name="playback_keep_shuffle">Păstrează amestecarea pentru lista următoare</string>
     <string name="playback_keep_shuffle_info">Când ultima coadă era amestecată, melodia pe care o atingi într-o listă e redată prima, iar restul listei e amestecat. Radiourile, melodiile individuale și videoclipurile rămân cum sunt.</string>
     <string name="playback_face_down_pause">Întrerupe când e cu fața în jos</string>

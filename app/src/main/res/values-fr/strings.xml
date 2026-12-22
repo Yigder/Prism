@@ -5107,6 +5107,9 @@
     <string name="car_lines_wrap_two">Sur deux lignes</string>
     <string name="playback_shuffle_button">Bouton Lecture aléatoire</string>
     <string name="playback_shuffle_button_info">Aléatoire et Aléatoire intelligent : chaque appui passe de désactivé à Lecture aléatoire, puis à Lecture aléatoire intelligente, puis à nouveau à désactivé. Aléatoire uniquement : le bouton ne fait qu’activer et désactiver la Lecture aléatoire.</string>
+    <string name="shuffle_order_any">N’importe quel ordre</string>
+    <string name="shuffle_order_fresh">La fraîcheur d’abord</string>
+    <string name="shuffle_order_info">« La fraîcheur d’abord » repousse vers la fin les titres écoutés ces derniers jours. Rien n’est laissé de côté. Les listes courtes, et la lecture aléatoire quand l’historique est en pause, restent dans n’importe quel ordre.</string>
     <string name="playback_keep_shuffle">Garder l’aléatoire pour la liste suivante</string>
     <string name="playback_keep_shuffle_info">Quand la dernière file d’attente était en aléatoire, le titre sur lequel vous appuyez dans une liste est lu en premier et le reste de la liste est mélangé. Les radios, les titres seuls et les vidéos ne changent pas.</string>
     <string name="playback_face_down_pause">Pause écran retourné</string>

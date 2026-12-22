@@ -466,6 +466,8 @@ data class BehaviorPrefs(
     val keepShuffle: Boolean = false,
     /** D57 (1.8.4): what the Shuffle button steps through. */
     val shuffleButton: ShuffleButton = ShuffleButton.SHUFFLE_AND_SMART,
+    /** 1.9.2: what order shuffle deals: any, or songs heard lately toward the end. */
+    val shuffleOrder: ShuffleOrderPick = ShuffleOrderPick.ANY,
     /** Q1 (1.8.8.5): where Add to queue puts songs (at the end, as before, or next, in the order added). */
     val addToQueue: AddToQueue = AddToQueue.AT_THE_END,
     /** Q2 (1.8.8.5, #453): a song tapped in a list plays the list from it (as before), or plays now and keeps the queue. */
@@ -956,6 +958,12 @@ data class CanvasKinds(val covers: Boolean, val videos: Boolean) {
 /** D57 (1.8.4): the Shuffle button goes off → shuffle → Smart Shuffle → off (as before), or only on and off. */
 enum class ShuffleButton(val label: String) {
     SHUFFLE_AND_SMART(tr(R.string.shuffle_button_both)), SHUFFLE_ONLY(tr(R.string.shuffle_button_only)),
+}
+
+/** 1.9.2: how shuffle orders the songs ([com.prism.music.playback.FreshShuffle]). */
+enum class ShuffleOrderPick(val label: String) {
+    ANY(tr(R.string.shuffle_order_any)),
+    FRESH(tr(R.string.shuffle_order_fresh)),
 }
 
 /**
@@ -2912,6 +2920,7 @@ class SettingsRepository(
         val lyricsOffsetMs = intPreferencesKey("lyrics_offset_ms")
         val keepShuffle = booleanPreferencesKey("keep_shuffle")
         val shuffleButton = stringPreferencesKey("shuffle_button")
+        val shuffleOrder = stringPreferencesKey("shuffle_order")
         val addToQueue = stringPreferencesKey("add_to_queue")
         val tapSong = stringPreferencesKey("tap_song")
         val playedTap = stringPreferencesKey("played_tap")
@@ -3170,7 +3179,7 @@ class SettingsRepository(
                 // 1.8.1 (#296, #263): what Prism keeps of your listening.
                 "history_paused_until", "play_count_seconds", "play_count_account",
                 // 1.8.4 (#406, #404, #416, D57, PR #400, D54): how Prism behaves, not how it looks.
-                "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "car_lyrics_lines", "locate_playing",
+                "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "shuffle_order", "car_lyrics_lines", "locate_playing",
                 // 1.8.5: Replay's notices and game, pausing face down, and the small cover's tap over the lyrics (#464).
                 "recap_notify", "milestone_notify", "replay_hide_milestones", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
                 // 1.8.6 ([CanvasPrefs]): where a canvas comes from, its controls, its quality and its data: behaviour, not a look.
@@ -3545,6 +3554,7 @@ class SettingsRepository(
                 lyricsOffsetMs = (p[K.lyricsOffsetMs] ?: d.behavior.lyricsOffsetMs).coerceIn(BehaviorPrefs.LYRICS_OFFSET_MS),
                 keepShuffle = p[K.keepShuffle] ?: d.behavior.keepShuffle,
                 shuffleButton = p.enum(K.shuffleButton, d.behavior.shuffleButton),
+                shuffleOrder = p.enum(K.shuffleOrder, d.behavior.shuffleOrder),
                 addToQueue = p.enum(K.addToQueue, d.behavior.addToQueue),
                 tapSong = p.enum(K.tapSong, d.behavior.tapSong),
                 playedTap = p.enum(K.playedTap, d.behavior.playedTap),
@@ -4634,6 +4644,7 @@ class SettingsRepository(
         it[K.canvasSpotifyOffered] = true
     }
     fun setShuffleButton(v: ShuffleButton) = edit { it[K.shuffleButton] = v.name }
+    fun setShuffleOrder(v: ShuffleOrderPick) = edit { it[K.shuffleOrder] = v.name }
     fun setAddToQueue(v: AddToQueue) = edit { it[K.addToQueue] = v.name }
     fun setTapSong(v: TapSong) = edit { it[K.tapSong] = v.name }
     fun setPlayedTap(v: PlayedTap) = edit { it[K.playedTap] = v.name }

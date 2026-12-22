@@ -5184,6 +5184,9 @@
     <string name="car_lines_wrap_two">Zawijaj na dwie</string>
     <string name="playback_shuffle_button">Przycisk losowania</string>
     <string name="playback_shuffle_button_info">Losowo i Inteligentne losowanie: każde kliknięcie przechodzi od wyłączonego do Losowo, do Inteligentnego losowania i z powrotem do wyłączonego. Tylko Losowo: przycisk tylko włącza i wyłącza Losowo.</string>
+    <string name="shuffle_order_any">Dowolna kolejność</string>
+    <string name="shuffle_order_fresh">Najpierw świeże</string>
+    <string name="shuffle_order_info">Najpierw świeże przesuwa bliżej końca utwory słuchane w ostatnich dniach. Nic nie jest pomijane. Krótkie listy oraz losowanie przy wstrzymanej historii pozostają w dowolnej kolejności.</string>
     <string name="playback_keep_shuffle">Losowo także dla następnej listy</string>
     <string name="playback_keep_shuffle_info">Gdy ostatnia kolejka była losowa, utwór kliknięty na liście gra jako pierwszy, a reszta tej listy jest losowana. Radia, pojedyncze utwory i filmy zostają bez zmian.</string>
     <string name="playback_face_down_pause">Wstrzymuj ekranem w dół</string>

@@ -5030,6 +5030,9 @@
     <string name="car_lines_wrap_two">Auf zwei umbrechen</string>
     <string name="playback_shuffle_button">Shuffle-Taste</string>
     <string name="playback_shuffle_button_info">Shuffle und Smart Shuffle: Jedes Tippen geht von Aus zu Shuffle zu Smart Shuffle und zurück zu Aus. Nur Shuffle: Die Taste schaltet nur Shuffle an und aus.</string>
+    <string name="shuffle_order_any">Beliebig</string>
+    <string name="shuffle_order_fresh">Frisches zuerst</string>
+    <string name="shuffle_order_info">„Frisches zuerst“ schiebt Songs, die du in den letzten Tagen gehört hast, weiter nach hinten. Nichts wird ausgelassen. Kurze Listen und Shuffle bei pausiertem Verlauf bleiben beliebig.</string>
     <string name="playback_keep_shuffle">Shuffle für die nächste Liste anlassen</string>
     <string name="playback_keep_shuffle_info">War die letzte Warteschlange geshuffelt, spielt ein Song, den du in einer Liste antippst, zuerst und der Rest der Liste wird geshuffelt. Radios, einzelne Songs und Videos bleiben unverändert.</string>
     <string name="playback_face_down_pause">Pausieren, wenn umgedreht</string>

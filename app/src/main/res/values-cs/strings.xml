@@ -5184,6 +5184,9 @@
     <string name="car_lines_wrap_two">Zalomit na dva</string>
     <string name="playback_shuffle_button">Tlačítko náhodného přehrávání</string>
     <string name="playback_shuffle_button_info">Náhodně a Chytré náhodné přehrávání: každé klepnutí přepne z vypnuto na Náhodně, pak na Chytré náhodné přehrávání a zpět na vypnuto. Jen Náhodně: tlačítko jen zapíná a vypíná Náhodně.</string>
+    <string name="shuffle_order_any">Libovolné pořadí</string>
+    <string name="shuffle_order_fresh">Čerstvé napřed</string>
+    <string name="shuffle_order_info">Čerstvé napřed posouvá skladby, které jste slyšeli v posledních dnech, ke konci. Nic se nevynechá. U krátkých seznamů a při pozastavené historii zůstává pořadí libovolné.</string>
     <string name="playback_keep_shuffle">Nechat náhodné přehrávání i pro další seznam</string>
     <string name="playback_keep_shuffle_info">Když byla poslední fronta zamíchaná, skladba, na kterou klepneš v seznamu, hraje první a zbytek seznamu se zamíchá. Rádia, jednotlivé skladby a videa zůstávají beze změny.</string>
     <string name="playback_face_down_pause">Pozastavit displejem dolů</string>

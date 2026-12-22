@@ -5486,6 +5486,9 @@
     <string name="tap_song_info">Plays the list from that song: the list replaces your queue. Plays it now, keeps your queue: the song plays straight away and everything you had coming up still follows it.</string>
     <string name="tap_song_keywords">tap click song list album playlist replace queue keep</string>
     <string name="playback_shuffle_button_info">Shuffle and Smart Shuffle: each tap goes from off to Shuffle to Smart Shuffle and back to off. Shuffle only: the button just turns Shuffle on and off.</string>
+    <string name="shuffle_order_any">Any order</string>
+    <string name="shuffle_order_fresh">Fresh first</string>
+    <string name="shuffle_order_info">Fresh first moves songs you heard in the last few days toward the end. Nothing is left out. Short lists, and shuffles while history is paused, stay in any order.</string>
     <string name="playback_keep_shuffle">Keep shuffle on for the next list</string>
     <string name="playback_keep_shuffle_info">When the last queue was shuffled, a song you tap in a list plays first and the rest of that list is shuffled. Radios, single songs and videos are left alone.</string>
     <string name="playback_face_down_pause">Pause when face down</string>

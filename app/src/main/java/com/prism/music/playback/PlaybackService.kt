@@ -3666,6 +3666,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (n < 2) return
         val cur = player.currentMediaItemIndex.coerceIn(0, n - 1)
         player.setShuffleOrder(HistoryShuffleOrder.shuffled(n, cur) { player.currentMediaItemIndex })
+        // 1.9.2: "Fresh first", once the caller has turned shuffle on.
+        if (FreshShuffle.on(c)) scope.launch { player.leanShuffleFresh(c) }
     }
 
     /** I297 (1.8.9.6, #812): which presses of the car's next / previous are a hold ([CarHoldSeek]). */

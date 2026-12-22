@@ -4953,6 +4953,9 @@
     <string name="car_lines_wrap_two">Xuống thành hai dòng</string>
     <string name="playback_shuffle_button">Nút Phát ngẫu nhiên</string>
     <string name="playback_shuffle_button_info">Phát ngẫu nhiên và Trộn bài thông minh: mỗi lần nhấn chuyển từ tắt sang Phát ngẫu nhiên, sang Trộn bài thông minh rồi trở về tắt. Chỉ Phát ngẫu nhiên: nút chỉ bật và tắt Phát ngẫu nhiên.</string>
+    <string name="shuffle_order_any">Thứ tự bất kỳ</string>
+    <string name="shuffle_order_fresh">Bài lâu chưa nghe trước</string>
+    <string name="shuffle_order_info">Bài lâu chưa nghe trước đẩy những bài bạn đã nghe trong vài ngày qua về gần cuối. Không bài nào bị bỏ sót. Danh sách ngắn, và khi lịch sử đang tạm dừng, vẫn theo thứ tự bất kỳ.</string>
     <string name="playback_keep_shuffle">Giữ phát ngẫu nhiên cho danh sách tiếp theo</string>
     <string name="playback_keep_shuffle_info">Khi danh sách chờ trước đang phát ngẫu nhiên, bài bạn nhấn trong một danh sách sẽ phát trước và phần còn lại của danh sách đó được trộn. Radio, bài lẻ và video giữ nguyên.</string>
     <string name="playback_face_down_pause">Tạm dừng khi úp màn hình</string>
