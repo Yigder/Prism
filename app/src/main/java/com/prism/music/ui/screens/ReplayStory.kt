@@ -6,7 +6,6 @@ import com.prism.music.trp
 import com.prism.music.data.db.mergeUploads
 import com.prism.music.ui.theme.PrismIcons
 import android.content.Context
-import android.content.Intent
 import android.widget.Toast
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedContent
@@ -68,7 +67,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -76,10 +74,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -95,7 +91,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.content.FileProvider
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -121,13 +118,12 @@ import com.prism.music.ui.theme.ArtistTypography
 import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
-import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import kotlin.math.PI
 import kotlin.math.cos
@@ -211,6 +207,10 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
     val s = c.rewind.snapshot(year)
     lap("snapshot")
     val lead = s.artists.firstOrNull()
+    // Alongside the page and genre waits, not after them (B8).
+    val photos = c.scope.launch {
+        c.library.fetchArtistPhotos((s.artists.take(5) + (s.newArtists ?: emptyList()).take(6)).map { it.artistId to it.artistName })
+    }
     // The page the snapshot's photo came from, looked up once; a kept year waits for it as before, the year under way
     // gives it a moment and takes it on the top artist's slide if it's slower (I83, [rewindArtistLater]).
     val leadPage = lead?.artistId?.let { id ->
@@ -220,9 +220,6 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
     lap("page")
     val leadType = leadType(c, lead, leadPage)
     lap("genre")
-    val photos = c.scope.launch {
-        c.library.fetchArtistPhotos((s.artists.take(5) + (s.newArtists ?: emptyList()).take(6)).map { it.artistId to it.artistName })
-    }
     withTimeoutOrNull(6_000) { photos.join() }
     lap("photos")
     val genreSongs = s.genreSongs.mapNotNull { (g, id) -> s.songs.firstOrNull { it.songId == id }?.let { g to it } }.toMap()
@@ -247,7 +244,9 @@ private fun includesLine(c: AppContainer): String? =
 /** The top artist's signature typeface, by their page's audience and genre (the standard one without an id). */
 private suspend fun leadType(c: AppContainer, lead: ArtistPlays?, page: com.prism.music.data.model.ArtistPage?): ArtistType {
     if (lead?.artistId == null) return ArtistTypography.standard
-    val genre = withTimeoutOrNull(3_000) { runCatching { c.meta.artistGenre(lead.artistName) }.getOrNull() }
+    // Looked up outside this coroutine: its blocking request can't be cancelled, only no longer waited for.
+    val asked = c.scope.async(Dispatchers.IO) { runCatching { c.meta.artistGenre(lead.artistName) }.getOrNull() }
+    val genre = withTimeoutOrNull(3_000) { asked.await() }
     return ArtistTypography.forArtist(lead.artistId, genre, ArtistTypography.parseAudience(page?.subscribers))
 }
 
@@ -289,6 +288,12 @@ internal suspend fun loadReplayStory(c: AppContainer, period: Period): ReplaySto
     return loadPeriodStory(c, period)
 }
 
+/** How many dates [from] to [to] touch: by the calendar, so a 25-hour day isn't counted as two. */
+internal fun daysCovered(from: Long, to: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): Int {
+    fun day(t: Long) = java.time.Instant.ofEpochMilli(t).atZone(zone).toLocalDate().toEpochDay()
+    return (day(to) - day(from) + 1).toInt()
+}
+
 private suspend fun loadPeriodStory(c: AppContainer, period: Period): ReplayStory = withContext(Dispatchers.IO) {
     val (from, to) = range(period)
     // Prism's plays, plus the imported sources the listener counts (1.8.1).
@@ -314,7 +319,7 @@ private suspend fun loadPeriodStory(c: AppContainer, period: Period): ReplayStor
             Period.Kind.TODAY -> Triple(from - 86_400_000, to - 86_400_000, tr(R.string.this_time_yesterday))
             Period.Kind.WEEK -> Triple(from - 7 * 86_400_000L, to - 7 * 86_400_000L, tr(R.string.the_same_time_last_week))
             // Any days: as many days just before them.
-            Period.Kind.DAYS -> (to - from).let { span -> Triple(from - span - 1, from - 1, trp(R.plurals.the_n_days_before, (span / 86_400_000 + 1).toInt())) }
+            Period.Kind.DAYS -> (to - from).let { span -> Triple(from - span - 1, from - 1, trp(R.plurals.the_n_days_before, daysCovered(from, to))) }
             Period.Kind.YEAR, Period.Kind.ALL -> Triple(0L, -1L, null)
         }
     }
@@ -332,13 +337,14 @@ private suspend fun loadPeriodStory(c: AppContainer, period: Period): ReplayStor
 
     // The top artist's photo and signature typeface, as on their artist page.
     val lead = artists.firstOrNull()
-    val leadPage = lead?.artistId?.let { id -> withTimeoutOrNull(5_000) { runCatching { c.ytm.artist(id) }.getOrNull() } }
-    val leadGenre = lead?.let { withTimeoutOrNull(3_000) { runCatching { c.meta.artistGenre(it.artistName) }.getOrNull() } }
-    val leadType = if (lead?.artistId != null) ArtistTypography.forArtist(lead.artistId, leadGenre, ArtistTypography.parseAudience(leadPage?.subscribers)) else ArtistTypography.standard
     // Artist photos for the artist slides; the story waits a little for them rather than showing album covers.
+    // Alongside the page and genre waits, not after them (B8).
     val photos = c.scope.launch {
         c.library.fetchArtistPhotos((artists.take(5) + (newArtists ?: emptyList()).take(6)).map { it.artistId to it.artistName })
     }
+    // Through the cache: waiting on it can be given up, a direct blocking lookup can't.
+    val leadPage = lead?.artistId?.let { id -> withTimeoutOrNull(5_000) { c.rewind.artistPage(id) } }
+    val leadType = leadType(c, lead, leadPage)
     withTimeoutOrNull(6_000) { photos.join() }
 
     ReplayStory(
@@ -434,15 +440,44 @@ private fun slidesFor(s: ReplayStory): List<Slide> {
  * between them, on its own player so the main queue is left alone.
  */
 @OptIn(UnstableApi::class)
-private class StoryAudio(context: Context, c: AppContainer) {
+internal class StoryAudio(context: Context, c: AppContainer) {
     private val bestParts = c.bestParts
-    private val player = ExoPlayer.Builder(context)
+    internal val player = ExoPlayer.Builder(context)
         .setMediaSourceFactory(PrismMediaSourceFactory(c.playbackDataSourceFactory(), c.videoDataSourceFactory()))
+        // Music like the player's: calls and other apps stop it, and so does pulling the headphones out.
+        .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
+        .setHandleAudioBecomingNoisy(true)
         .build().apply { volume = 0f; repeatMode = Player.REPEAT_MODE_ONE }
+    /** The headphones came out: the story goes mute, so the next slide doesn't start on the speaker. */
+    var onNoisy: () -> Unit = {}
+    private var away = false
+    private var resume = false
+
+    init {
+        player.addListener(object : Player.Listener {
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY) onNoisy()
+            }
+        })
+    }
+
+    /** Off the screen (the app left, the screen off) the story is silent; back, it goes on. */
+    fun onScreen(on: Boolean) {
+        if (on == !away) return
+        away = !on
+        if (on) { if (resume) player.play() } else { resume = player.playWhenReady; player.pause() }
+    }
+
+    private fun start() { if (away) resume = true else player.play() }
     var current by mutableStateOf<Song?>(null)
         private set
     var muted = false
-        set(v) { field = v; player.volume = if (v) 0f else player.volume.coerceAtLeast(if (current != null) 1f else 0f) }
+        set(v) {
+            val was = field
+            field = v
+            player.volume = if (v) 0f else player.volume.coerceAtLeast(if (current != null) 1f else 0f)
+            if (was && !v && current != null) start()
+        }
     private var job: Job? = null
 
     fun play(song: Song, scope: kotlinx.coroutines.CoroutineScope) {
@@ -456,7 +491,7 @@ private class StoryAudio(context: Context, c: AppContainer) {
             val start = best ?: if (song.durationSec > 90) (song.durationSec * 0.33).toLong().coerceIn(30, 80) * 1000 else 0L
             player.setMediaItem(song.toMediaItem(), start)
             player.prepare()
-            player.play()
+            if (!muted || player.playWhenReady) start()
             withTimeoutOrNull(8_000) { while (player.playbackState != Player.STATE_READY) delay(40) }
             ramp(1f, 1_400)
         }
@@ -520,6 +555,17 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
     val audio = remember { StoryAudio(context, c) }
     val handedOff = remember { booleanArrayOf(false) }
     val slideLayer = rememberGraphicsLayer()
+
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        audio.onNoisy = { muted = true }
+        val watch = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) audio.onScreen(false)
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START) audio.onScreen(true)
+        }
+        lifecycle.addObserver(watch)
+        onDispose { lifecycle.removeObserver(watch) }
+    }
 
     // Like the big streaming apps: your music pauses for the story and picks up again after it.
     DisposableEffect(Unit) {
@@ -1648,12 +1694,18 @@ private fun Summary(s: ReplayStory, modifier: Modifier, onReplay: () -> Unit, on
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.reveal(700), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            var saving by remember { mutableStateOf(false) }
             if (c.settings.current.isLoggedIn) Pill(if (s.rewind) tr(R.string.save_top_100) else tr(R.string.save_playlist), PrismIcons.PlaylistAdd) {
-                scope.launch {
+                if (saving) return@Pill
+                saving = true
+                val app = context.applicationContext
+                // In the app's scope: closing the story mustn't leave the playlist made but unlisted.
+                c.scope.launch(Dispatchers.Main) {
                     val name = if (s.rewind) tr(R.string.top_100_of, s.title) else tr(R.string.replay, s.title)
                     val id = runCatching { c.ytm.createPlaylist(name, s.songs.take(100).map { it.songId }, if (s.rewind) tr(R.string.made_with_prism_rewind) else tr(R.string.made_with_prism_replay)) }.getOrNull()
-                    Toast.makeText(context, if (id != null) tr(R.string.saved_to_youtube_music, name) else tr(R.string.couldn_t_create_playlist), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(app, if (id != null) tr(R.string.saved_to_youtube_music, name) else tr(R.string.couldn_t_create_playlist), Toast.LENGTH_SHORT).show()
                     if (id != null) c.library.created(id, name, minOf(s.songs.size, 100))
+                    saving = false
                 }
             }
             Pill(tr(R.string.watch_again), PrismIcons.Refresh, onClick = onReplay)

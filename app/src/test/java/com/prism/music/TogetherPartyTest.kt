@@ -499,6 +499,15 @@ class TogetherPartyTest {
         assertFalse(c.queue.followingHost)
     }
 
+    /** 1.9.1 audit B1: why a join failed is said on the page, which was gone while joining. */
+    @Test fun aFailedJoinIsSaidAsNews() {
+        val (server, _) = hostedBy { Msg.Denied("made-up reason") }
+        val why = join(server)
+        assertNotNull(why)
+        assertEquals(TogetherState.Idle, together.state.value)
+        assertEquals(why, together.lastNews.value)
+    }
+
     /** Review 2: one session at a time: joining while hosting, or joining twice, is refused, and the first goes on. */
     @Test fun oneSessionAtATime() {
         hosting()

@@ -101,7 +101,7 @@ internal fun tvSignOut(c: AppContainer) {
     c.library.forgetAccount()
     TvHomeShelves.clear()
     TvHomeOwn.clear()
-    runCatching { android.webkit.CookieManager.getInstance().removeAllCookies(null) }
+    com.prism.music.ui.screens.forgetGoogleCookies(c.spotify.bySession)
 }
 
 /** How long Home's shelves count as fresh (YouTube's Home changes through the day, not by the minute). */

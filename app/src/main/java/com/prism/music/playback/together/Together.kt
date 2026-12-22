@@ -575,7 +575,12 @@ class Together(private val app: Application, private val c: AppContainer) {
         // (Another session may still be giving the queue back.)
         ending?.join()
         val why = v.visit.enter(host, port, code, label)
-        if (why != null) { v.visit.leave(); release(v); return@withContext why }
+        if (why != null) {
+            v.visit.leave()
+            // Said on the page too (the screen that asked left it while joining), unless another session took over.
+            synchronized(guard) { if (release(v)) _lastNews.value = why }
+            return@withContext why
+        }
         // (Left meanwhile: a scan started since is someone else's.)
         if (!holds(v)) return@withContext null
         stopDiscovery()

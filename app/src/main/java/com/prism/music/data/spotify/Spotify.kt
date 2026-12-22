@@ -20,7 +20,9 @@ import com.prism.music.playback.AudioDiagnostics
 import com.prism.music.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -371,7 +373,7 @@ class Spotify(private val c: AppContainer) {
     val playlistFilling: StateFlow<Map<String, SpotifyPlaylists.Fill>> get() = playlists.filling
 
     /** "Refresh now": the playlists read again at once (a copy just made in Spotify appears), whatever the day's run did. */
-    fun refreshPlaylistsNow(): Job = c.scope.launch { run(SpotifyFeature.PLAYLISTS) }
+    fun refreshPlaylistsNow(): Deferred<Boolean> = c.scope.async { run(SpotifyFeature.PLAYLISTS) }
 
     /** "Followed playlists too" (the sign-in only): on, they are read at once; off, the ones already in stay. */
     fun setFollowedToo(on: Boolean) {
@@ -404,14 +406,14 @@ class Spotify(private val c: AppContainer) {
      * Runs [f] once, if connected, on and not paused; its guard hears how it went. From the background job
      * ([scheduled]): the playlists and likes are read again daily on Wi-Fi, or on mobile data too when
      * [com.prism.music.data.prefs.BehaviorPrefs.spotifyMobileData] is on (songs matched since are put in their
-     * playlists at every run), the top weekly, recent plays every time.
+     * playlists at every run), the top weekly, recent plays every time. True when it ran and worked.
      */
     suspend fun run(f: SpotifyFeature, scheduled: Boolean = false, unmetered: Boolean = true, now: Long = System.currentTimeMillis()) = running.getValue(f).withLock {
-        if (!store.connected || !_options.value.on(f)) return@withLock
+        if (!store.connected || !_options.value.on(f)) return@withLock false
         // Recent plays and the top lists exist only on the Web API, which refuses a session (the A16 trial, 2026-11-15).
-        if (store.sessionOn && (f == SpotifyFeature.RECENT || f == SpotifyFeature.TOP)) return@withLock
+        if (store.sessionOn && (f == SpotifyFeature.RECENT || f == SpotifyFeature.TOP)) return@withLock false
         val guard = guards.getValue(f)
-        if (!guard.mayRun()) return@withLock
+        if (!guard.mayRun()) return@withLock false
         val daily = dailyReReadAllowed(scheduled, unmetered, c.settings.current.behavior.spotifyMobileData)
         try {
             when (f) {
@@ -426,6 +428,7 @@ class Spotify(private val c: AppContainer) {
             }
             guard.succeeded()
             matchSoon()
+            return@withLock true
         } catch (e: CancellationException) {
             throw e
         } catch (e: SpotifyError.Revoked) {
@@ -438,6 +441,7 @@ class Spotify(private val c: AppContainer) {
             // Offline, whatever the error says, it isn't Spotify's doing.
             if (c.network.isOnline()) guard.failed(e)
         }
+        false
     }
 
     /**

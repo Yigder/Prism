@@ -37,7 +37,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -119,10 +118,8 @@ fun TogetherScreen(bottomPadding: Dp) {
 private fun Idle() {
     val c = LocalContainer.current
     val nearby by c.together.nearby.collectAsState()
-    val scope = rememberCoroutineScope()
     var joinTarget by remember { mutableStateOf<NearbySession?>(null) }
     var manual by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
     // Looks for sessions while this page is open.
     DisposableEffect(Unit) {
         c.together.startDiscovery()
@@ -158,19 +155,19 @@ private fun Idle() {
             }
             Item(tr(R.string.join_with_an_address), tr(R.string.if_a_session_doesn_t_show), onClick = { manual = true })
         }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 8.dp)) }
     }
     joinTarget?.let { n ->
         JoinDialog(n.name, askAddress = false, onDismiss = { joinTarget = null }) { _, code ->
             joinTarget = null
-            scope.launch { error = c.together.join(n.host, n.port, code, n.name) }
+            // The app's scope: joining takes this part of the page away, and a failure is said as news.
+            c.scope.launch { c.together.join(n.host, n.port, code, n.name) }
         }
     }
     if (manual) JoinDialog(tr(R.string.a_session), askAddress = true, onDismiss = { manual = false }) { address, code ->
         manual = false
         val host = address.substringBefore(':').trim()
         val port = address.substringAfter(':', "").trim().toIntOrNull() ?: Together.PORT
-        scope.launch { error = c.together.join(host, port, code, host) }
+        c.scope.launch { c.together.join(host, port, code, host) }
     }
 }
 
