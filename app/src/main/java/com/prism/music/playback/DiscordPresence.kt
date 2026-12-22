@@ -188,10 +188,11 @@ class DiscordPresence(
             put("application_id", APP_ID)
             val cover = song.thumbnail?.let { coverUrl(it) }
             val asset = cover?.let { art[it] }
+            val coverText = (song.album?.title ?: song.title).take(128)
             if (asset != null) putJsonObject("assets") {
                 put("large_image", asset)
-                put("large_text", (song.album?.title ?: song.title).take(128))
-            } else if (cover != null) fetchArt(song.id, cover)
+                put("large_text", coverText)
+            } else if (cover != null) fetchArt(song.id, cover, coverText)
         }
         put("details", song.title.take(128))
         put("state", (if (song.isEpisode) song.primaryArtist else tr(R.string.by_2, song.artists.joinToString(", ") { it.name })).take(128).ifBlank { tr(R.string.app_name) })
@@ -211,7 +212,7 @@ class DiscordPresence(
     }
 
     /** Asks Discord to take in [cover] for Prism's application, then sends the presence again with it (same song). */
-    private fun fetchArt(songId: String, cover: String) {
+    private fun fetchArt(songId: String, cover: String, coverText: String) {
         scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             // Read here, off the main thread: the first read asks the Keystore.
             val token = token() ?: return@launch
@@ -239,14 +240,20 @@ class DiscordPresence(
                 null
             } ?: return@launch
             art[cover] = "mp:$path"
-            // Still the same song: send it again, now with its cover.
-            if (lastKey?.startsWith("$songId|") == true) {
-                val now = pending ?: return@launch
-                pending = buildJsonObject {
-                    now.forEach { (k, v) -> put(k, v) }
-                    putJsonObject("assets") { put("large_image", "mp:$path") }
+            // On the main thread, where [show] changes what's pending.
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                // Still the same song: send it again, now with its cover.
+                if (lastKey?.startsWith("$songId|") == true) {
+                    val now = pending ?: return@withContext
+                    pending = buildJsonObject {
+                        now.forEach { (k, v) -> put(k, v) }
+                        putJsonObject("assets") {
+                            put("large_image", "mp:$path")
+                            put("large_text", coverText)
+                        }
+                    }
+                    if (ready) sendPresence()
                 }
-                if (ready) sendPresence()
             }
         }
     }
@@ -345,6 +352,9 @@ class DiscordPresence(
                 7, 9 -> { AudioDiagnostics.log("discord", "Discord asked to reconnect (op ${msg["op"]})"); retry() } // Discord asks for a reconnect / the session is no longer valid.
             }
         }
+
+        // Answered, or a close Discord starts never finishes and [onClosed] isn't called.
+        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { webSocket.close(1000, null) }
 
         override fun onClosed(webSocket: WebSocket, code: Int, reason: String) = run {
             if (webSocket === socket) AudioDiagnostics.log("discord", "closed by Discord: code $code${reason.take(80).let { if (it.isBlank()) "" else " ($it)" }}")
