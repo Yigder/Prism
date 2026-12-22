@@ -80,6 +80,17 @@ class TogetherProtocolTest {
         assertEquals(50, Msg.People(List(900) { Msg.Person(it, "n".repeat(900), "in") }).cleaned().size)
     }
 
+    /** The first song is the one the host plays: when it can't be followed (a file on that phone), none is, rather than the next one. */
+    @Test
+    fun aSongThatCantBeFollowedIsNotTheNextOne() {
+        val file = song.copy(id = Song.LOCAL_PREFIX + "7", title = "A file")
+        val next = song.copy(id = "abcdefghijk", title = "Next")
+        fun shown(vararg songs: Song) = Msg.State(songs.toList(), 0, playing = true, sentAt = 0).cleaned().songs.map { it.id }
+        assertEquals(emptyList<String>(), shown(file, song, next))
+        assertEquals(listOf(song.id, next.id), shown(song, file, next))
+        assertEquals(emptyList<String>(), shown())
+    }
+
     @Test
     fun aGuestsWishesAreCounted() {
         var now = 0L
