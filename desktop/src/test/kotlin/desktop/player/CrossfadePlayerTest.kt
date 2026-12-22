@@ -390,6 +390,27 @@ class CrossfadePlayerTest {
         assertEquals("at its start", 0L, p.state.value.positionMs)
     }
 
+    /**
+     * A list of only explicit songs while they're hidden, with "Blend when I skip" on: nothing starts and it says so, and
+     * the music faded out for it is heard again (it played on silently).
+     */
+    @Test fun aListWithNothingLeftToPlayLeavesTheMusicHeard() {
+        prefs = PlayerPrefs(spatial = false, mix = mix(on = false, skipBlend = true), explicit = com.prism.music.data.prefs.ExplicitContent.SKIP)
+        val p = player(mapOf("a" to left, "x" to right))
+        val cap = PlayerTest.Capture(p.engine).also { p.engine.taps += it }
+        p.playQueue(listOf(song("a")))
+        await("playing") { p.state.value.playing && p.positionNow() > 500 }
+        p.playQueue(listOf(song("x").copy(explicit = true)))
+        await("it says so", 5_000) { p.state.value.error != null }
+        assertEquals("the queue stays", listOf("a"), p.state.value.queue.map { it.id })
+        await("the music is heard again", 5_000) {
+            val pcm = cap.samples()
+            val low = (0 until pcm.size / 2).lastOrNull { pcm[2 * it] < 0.01f } ?: 0
+            low > 4_800 && pcm.size / 2 > low + 24_000 && pcm[pcm.size - 2] > 0.49f
+        }
+        assertTrue(p.state.value.playing)
+    }
+
     /** Pause and Play during the short fade-out of a skip: the song chosen plays, not the one left. */
     @Test fun pauseAndPlayDuringASkipsFadeStillSkips() {
         prefs = PlayerPrefs(spatial = false, mix = mix(on = false, skipBlend = true, light = true))
