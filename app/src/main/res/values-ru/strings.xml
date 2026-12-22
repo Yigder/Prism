@@ -4886,6 +4886,8 @@
     <string name="rss_link_refused">Эта ссылка ведёт туда, куда Prism не заходит.</string>
     <string name="rss_episode_gone">Подкаста с этим эпизодом больше нет на этом телефоне.</string>
     <string name="rss_episode_wont_play">Этот эпизод не воспроизводится. Возможно, у сервера подкаста проблемы.</string>
+    <string name="rss_keeps_changing">Сервер подкаста постоянно менял файл этого эпизода. Повторите попытку позже.</string>
+    <string name="rss_web_page">Сервер подкаста прислал веб-страницу вместо выпуска.</string>
     <string name="opml_import">Импортировать из файла</string>
     <string name="opml_export">Экспортировать в файл</string>
     <string name="opml_export_note">В файле хранятся адреса ваших RSS-подкастов. В некоторых есть личные ключи, поэтому делитесь им осторожно. У передач, на которые вы подписаны в YouTube, нет ленты, и в файл они не входят.</string>

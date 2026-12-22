@@ -4685,6 +4685,8 @@
     <string name="rss_link_refused">そのリンクは Prism が移動しない場所を指しています。</string>
     <string name="rss_episode_gone">このエピソードの番組は、もうこのスマホにありません。</string>
     <string name="rss_episode_wont_play">このエピソードを再生できませんでした。ポッドキャストのサーバーに問題があるかもしれません。</string>
+    <string name="rss_keeps_changing">ポッドキャストのサーバーがこのエピソードのファイルを何度も変更しました。しばらくしてからもう一度お試しください。</string>
+    <string name="rss_web_page">ポッドキャストのサーバーから、エピソードではなくウェブページが届きました。</string>
     <string name="opml_import">ファイルからインポート</string>
     <string name="opml_export">ファイルにエクスポート</string>
     <string name="opml_export_note">ファイルには RSS 番組のアドレスが含まれます。非公開キーを含むものもあるため、共有には注意してください。YouTube でフォローしている番組にはフィードがないため、含まれません。</string>

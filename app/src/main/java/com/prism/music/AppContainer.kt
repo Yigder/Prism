@@ -763,6 +763,8 @@ class AppContainer(val app: Application) {
         com.prism.music.data.podcast.RssPodcasts(
             File(app.filesDir, com.prism.music.data.podcast.RssPodcasts.DIR),
             com.prism.music.data.podcast.RssGuard.feedClient(TestHooks.network),
+            // A downloaded episode stays listed in its show when it leaves the feed, so its audio link stays too.
+            held = { id -> id in downloadCache.keys },
         )
     }
     /** A subscription list (OPML) being imported into [rssPodcasts]; it goes on when the Podcasts page is left. */
@@ -1445,7 +1447,7 @@ class AppContainer(val app: Application) {
     }
 
     /** A download was removed (or is being fetched again): its format no longer binds the next one. */
-    fun forgetDownloadFormat(id: String) = downloadFormats.edit().remove(id).apply()
+    fun forgetDownloadFormat(id: String) = downloadFormats.edit().remove(id).remove(com.prism.music.data.podcast.RssDownloadSource.MARK + id).apply()
 
     /** The format (itag) a download came down in, when it's known (recorded since 1.7.7.1). */
     fun downloadedItag(id: String): Int? = readFormat(downloadFormats, id)?.itag
@@ -1455,6 +1457,8 @@ class AppContainer(val app: Application) {
         private const val STREAMED = "streamed:"
         /** The swipe feed's googlevideo chunk ([feedHttp]). */
         private const val FEED_CHUNK_BYTES = 256L * 1024
+        /** A podcast's picture is kept up to this size ([saveFeedCover]). */
+        private const val MAX_FEED_COVER_BYTES = 10L * 1024 * 1024
 
         /** The saved preferences [downloadSoundOf] reads (with the downloads in a backup). */
         const val DOWNLOAD_SOUNDS = "download_sound_from"
@@ -1595,7 +1599,7 @@ class AppContainer(val app: Application) {
             .setCacheWriteDataSinkFactory(null)
             .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
         val songs = ResolvingDataSource.Factory(downloadsFirst) { spec -> resolveAudio(spec, true) }
-        val rss = rssDataSourceFactory()
+        val rss = rssPlaybackSourceFactory()
         return DataSource.Factory { com.prism.music.data.podcast.RssOrSongSource(rss.createDataSource(), songs.createDataSource()) }
     }
 
@@ -1658,6 +1662,38 @@ class AppContainer(val app: Application) {
         }
     }
 
+    /** A downloaded episode from Downloads, with no feed or network needed; else streamed. Never part of a download. */
+    private fun rssPlaybackSourceFactory(): DataSource.Factory {
+        val saved = CacheDataSource.Factory().setCache(downloadCache).setCacheWriteDataSinkFactory(null)
+        val streamed = rssDataSourceFactory()
+        return DataSource.Factory {
+            com.prism.music.data.podcast.RssSavedFirst(saved.createDataSource(), streamed.createDataSource()) { id ->
+                downloadedWhole(id).also { whole ->
+                    if (whole) { streamDetails[id] = "Downloaded" to null; onStreamResolved?.invoke(id) }
+                }
+            }
+        }
+    }
+
+    private fun rssDownloadSourceFactory(): DataSource.Factory {
+        val http = OkHttpDataSource.Factory(rssHttp(DataKind.DOWNLOADS)).setUserAgent(com.prism.music.data.podcast.RssGuard.userAgent)
+            .setContentTypePredicate { !com.prism.music.data.podcast.RssDownloadSource.isWebPage(it) }
+        return DataSource.Factory {
+            com.prism.music.data.podcast.RssDownloadSource(http.createDataSource(), { rssPodcasts.audioUrl(it) }, downloadFormats) { downloadCache.removeResource(it) }
+        }
+    }
+
+    /** Keeps a feed show's or episode's picture for offline, asked for through the feeds' guarded client. Blocking. */
+    fun saveFeedCover(url: String) {
+        runCatching {
+            val request = okhttp3.Request.Builder().url(url).header("User-Agent", com.prism.music.data.podcast.RssGuard.userAgent).build()
+            rssHttp(DataKind.COVERS).newCall(request).execute().use { r ->
+                val source = r.body.source()
+                if (r.isSuccessful && !source.request(MAX_FEED_COVER_BYTES + 1)) artwork.saveBytes(url, source.readByteArray())
+            }
+        }
+    }
+
     /** A music video's picture: from Downloads when all of it is saved there (key `video:<id>`), else streamed (never cached, [pictureKey]). */
     fun videoDataSourceFactory(): DataSource.Factory {
         val http = OkHttpDataSource.Factory(streamHttp)
@@ -1680,7 +1716,7 @@ class AppContainer(val app: Application) {
     /**
      * I307b: an episode from a feed that publishes a video file, in video mode: that file, read through the feed
      * client ([com.prism.music.data.podcast.RssGuard]'s, which holds nothing of YouTube's), never kept in a cache (a
-     * video is big, and Downloads don't take feed episodes).
+     * video is big, and a downloaded episode is its sound).
      */
     private fun rssVideoDataSourceFactory(): DataSource.Factory = com.prism.music.data.podcast.rssVideoDataSourceFactory(
         { id -> rssPodcasts.videoUrl(id) },
@@ -1722,12 +1758,14 @@ class AppContainer(val app: Application) {
                 streams.invalidate(if (key.startsWith("video:")) id else downloadSoundOf(id) ?: id, refused = code == 403)
             }
         }
-        return ResolvingDataSource.Factory(upstream) { spec ->
+        val songs = ResolvingDataSource.Factory(upstream) { spec ->
             val id = spec.uri.lastPathSegment
             if (spec.uri.scheme == "prism" && spec.uri.authority == "video" && id != null) {
                 spec.buildUpon().setUri(resolveVideoUrl(id)).setKey("video:$id").build()
             } else resolveAudio(spec, false)
         }
+        val rss = rssDownloadSourceFactory()
+        return DataSource.Factory { com.prism.music.data.podcast.RssOrSongSource(rss.createDataSource(), songs.createDataSource()) }
     }
 
     /**

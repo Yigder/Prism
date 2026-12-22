@@ -5020,6 +5020,8 @@
     <string name="rss_link_refused">هذا الرابط يؤدي إلى مكان لا يذهب إليه Prism.</string>
     <string name="rss_episode_gone">برنامج هذه الحلقة لم يعد على هذا الهاتف.</string>
     <string name="rss_episode_wont_play">تعذّر تشغيل هذه الحلقة. قد يواجه خادم البودكاست مشكلة.</string>
+    <string name="rss_keeps_changing">ظل خادم البودكاست يغيّر ملف هذه الحلقة. حاول مرة أخرى لاحقًا.</string>
+    <string name="rss_web_page">أرسل خادم البودكاست صفحة ويب بدلًا من الحلقة.</string>
     <string name="opml_import">استيراد من ملف</string>
     <string name="opml_export">تصدير إلى ملف</string>
     <string name="opml_export_note">يحتوي الملف على عناوين برامج RSS لديك. بعضها يتضمن مفاتيح خاصة، فشاركه بحذر. البرامج التي تتابعها على YouTube ليست لها خلاصة وليست فيه.</string>

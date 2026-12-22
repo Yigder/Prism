@@ -4685,6 +4685,8 @@
     <string name="rss_link_refused">ลิงก์นั้นนำไปยังที่ที่ Prism จะไม่ไป</string>
     <string name="rss_episode_gone">รายการของตอนนี้ไม่อยู่บนโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="rss_episode_wont_play">เล่นตอนนี้ไม่ได้ เซิร์ฟเวอร์ของพอดแคสต์อาจมีปัญหา</string>
+    <string name="rss_keeps_changing">เซิร์ฟเวอร์ของพอดแคสต์เปลี่ยนไฟล์ของตอนนี้อยู่เรื่อย ๆ ลองใหม่ภายหลัง</string>
+    <string name="rss_web_page">เซิร์ฟเวอร์ของพอดแคสต์ส่งหน้าเว็บมาแทนตอน</string>
     <string name="opml_import">นำเข้าจากไฟล์</string>
     <string name="opml_export">ส่งออกเป็นไฟล์</string>
     <string name="opml_export_note">ไฟล์นี้มีที่อยู่ของรายการ RSS ของคุณ บางรายการมีคีย์ส่วนตัว จึงควรแชร์อย่างระวัง รายการที่คุณติดตามบน YouTube ไม่มีฟีดและไม่อยู่ในไฟล์</string>

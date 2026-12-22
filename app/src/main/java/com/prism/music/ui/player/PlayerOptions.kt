@@ -205,7 +205,7 @@ fun PlayerOptionsSheet(
                 if (!song.isRss) SheetIconButton(PrismIcons.Share, tr(R.string.share)) { sharing = true }
             }
             // An episode has no radio and goes in no playlist: download and sleep.
-            QuickActions(listOfNotNull(downloadItem.takeIf { !song.isRss }, sleepItem.tile(MenuAction.SLEEP))) { runAction(it, close) }
+            QuickActions(listOfNotNull(downloadItem, sleepItem.tile(MenuAction.SLEEP))) { runAction(it, close) }
             ActionGroup(tr(R.string.episode), episode) { runAction(it, close) }
         }
         return

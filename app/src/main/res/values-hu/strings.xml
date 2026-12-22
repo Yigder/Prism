@@ -4752,6 +4752,8 @@
     <string name="rss_link_refused">Ez a hivatkozás olyan helyre vezet, ahová a Prism nem megy.</string>
     <string name="rss_episode_gone">Ennek az epizódnak a műsora már nincs a telefonon.</string>
     <string name="rss_episode_wont_play">Ez az epizód nem szólalt meg. Lehet, hogy a podcast szerverével van baj.</string>
+    <string name="rss_keeps_changing">A podcast szervere folyton megváltoztatta az epizód fájlját. Próbáld újra később.</string>
+    <string name="rss_web_page">A podcast szervere az epizód helyett egy weboldalt küldött.</string>
     <string name="opml_import">Importálás fájlból</string>
     <string name="opml_export">Exportálás fájlba</string>
     <string name="opml_export_note">A fájl az RSS-műsoraid címeit tartalmazza. Némelyikben privát kulcs van, ezért körültekintően oszd meg. A YouTube-on követett műsoroknak nincs hírcsatornájuk, így nincsenek benne.</string>

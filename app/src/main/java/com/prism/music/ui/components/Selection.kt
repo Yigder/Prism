@@ -134,10 +134,10 @@ object SelectionPlan {
 
     /**
      * Download the ones that aren't yet; with every one on the phone already, take the downloads off (asked first).
-     * Files on the phone and feed episodes aren't downloaded.
+     * Files on the phone aren't downloaded.
      */
     fun download(songs: Collection<Song>, downloaded: (Song) -> Boolean): Pair<Boolean, List<Song>> {
-        val loadable = songs.filter { !it.isLocal && !it.isRss }
+        val loadable = songs.filter { !it.isLocal }
         val allDown = loadable.isNotEmpty() && loadable.all(downloaded)
         return if (allDown) false to loadable else true to loadable.filterNot(downloaded)
     }

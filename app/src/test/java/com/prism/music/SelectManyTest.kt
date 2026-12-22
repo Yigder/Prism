@@ -97,7 +97,7 @@ class SelectManyTest {
         assertEquals(true to listOf(b), SelectionPlan.download(listOf(b)) { it.id in down })
         assertEquals("many: only what's missing", true to listOf(b, c), SelectionPlan.download(listOf(a, b, c)) { it.id in down })
         assertEquals("all on the phone: remove them", false to listOf(a), SelectionPlan.download(listOf(a)) { it.id in down })
-        assertEquals("files and episodes aren't downloaded", true to listOf(b), SelectionPlan.download(listOf(b, file, episode)) { false })
+        assertEquals("files aren't downloaded; episodes are", true to listOf(b, episode), SelectionPlan.download(listOf(b, file, episode)) { false })
     }
 
     @Test fun playlistsTakeAllButEpisodes() {

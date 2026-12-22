@@ -105,7 +105,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         // Candidates: what you play and like, plus recommendations seeded from your strongest favourites.
         val scored = HashMap<String, Pair<Song, Double>>()
         fun consider(song: Song, score: Double) {
-            if (song.durationSec > 1200 || song.isVideo || song.isLocal || c.library.isDisliked(song.id) || c.exclusions.blocks(song)) return
+            if (song.durationSec > 1200 || song.isVideo || song.isLocal || song.isRss || c.library.isDisliked(song.id) || c.exclusions.blocks(song)) return
             val prev = scored[song.id]
             if (prev == null || prev.second < score) scored[song.id] = song to score
         }
