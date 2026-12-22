@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism منی پلیئر</string>
     <string name="d_close_mini_player">منی پلیئر بند کریں</string>
     <string name="d_close_player">پلیئر بند کریں</string>
+    <string name="d_hide_side_panel">سائیڈ پینل چھپائیں</string>
+    <string name="d_show_side_panel">سائیڈ پینل دکھائیں</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s آ گیا ہے</string>
@@ -386,7 +388,7 @@
     <string name="d_tour_step_player">مکمل بول اور اپنی قطار کھولنے کے لیے پلیئر بار پر کلک کریں۔</string>
     <string name="d_tour_step_library">پسندیدہ گانوں، پلے لسٹس، پوڈکاسٹس اور Blend کے لیے لائبریری کھولیں۔</string>
     <string name="d_tour_step_settings">لُک چننے، آواز ٹھیک کرنے یا گائیڈ پڑھنے کے لیے ترتیبات کھولیں۔</string>
-    <string name="d_guide_playing_body">چلانے یا روکنے کے لیے Space، گانا چھوڑنے کے لیے Ctrl+بائیں/دائیں، آواز کے لیے Ctrl+اوپر/نیچے، اور منی پلیئر کے لیے Ctrl+M دبائیں۔</string>
+    <string name="d_guide_playing_body">چلانے یا روکنے کے لیے Space، گانا چھوڑنے کے لیے Ctrl+بائیں/دائیں، آواز کے لیے Ctrl+اوپر/نیچے، اور منی پلیئر کے لیے Ctrl+M دبائیں۔ Shift+بائیں/دائیں 10 سیکنڈ پیچھے/آگے لے جاتا ہے، اور M آواز بند کرتا ہے۔</string>
     <string name="d_guide_lyrics_body">پوری ونڈو میں بول اور قطار کے لیے Ctrl+L دبائیں، یا پرسکون اسکرین کے لیے Ctrl+Shift+A دبائیں (Esc اسے بند کرتا ہے)۔</string>
     <string name="d_guide_library_body">آپ کے پسندیدہ گانے اور پلے لسٹس YouTube Music کے ساتھ ہم آہنگ رہتے ہیں۔ QR کوڈ یا پیسٹ کیے گئے کوڈ سے دوست کے ساتھ پسندیں ملانے کے لیے لائبریری میں Blend استعمال کریں۔</string>
     <string name="d_guide_looks_body">ترتیبات ← لُکس میں رنگ، شیشہ، پس منظر اور فونٹس اپنی مرضی کے مطابق بنائیں، یا اپنے فون سے لُک کوڈ پیسٹ کریں۔</string>

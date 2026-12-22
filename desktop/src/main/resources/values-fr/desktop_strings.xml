@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Mini-lecteur Prism</string>
     <string name="d_close_mini_player">Fermer le mini-lecteur</string>
     <string name="d_close_player">Fermer le lecteur</string>
+    <string name="d_hide_side_panel">Masquer le panneau latéral</string>
+    <string name="d_show_side_panel">Afficher le panneau latéral</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s est disponible</string>
@@ -387,7 +389,7 @@
     <string name="d_tour_step_player">Cliquez sur la barre du lecteur pour ouvrir les paroles complètes et votre file d\'attente.</string>
     <string name="d_tour_step_library">Ouvrez la Bibliothèque pour vos titres likés, playlists, podcasts et Blends.</string>
     <string name="d_tour_step_settings">Ouvrez les Paramètres pour choisir un Look, régler le son ou lire le Guide.</string>
-    <string name="d_guide_playing_body">Appuyez sur Espace pour lire ou mettre en pause, sur Ctrl+Gauche/Droite pour changer de titre, sur Ctrl+Haut/Bas pour le volume et sur Ctrl+M pour le mini-lecteur.</string>
+    <string name="d_guide_playing_body">Appuyez sur Espace pour lire ou mettre en pause, sur Ctrl+Gauche/Droite pour changer de titre, sur Ctrl+Haut/Bas pour le volume et sur Ctrl+M pour le mini-lecteur. Maj+Gauche/Droite avance ou recule de 10 secondes, et M coupe le son.</string>
     <string name="d_guide_lyrics_body">Appuyez sur Ctrl+L pour les paroles en plein écran et votre file d\'attente, ou sur Ctrl+Maj+A pour l\'écran de bureau Ambiance, calme (Échap le ferme).</string>
     <string name="d_guide_library_body">Vos titres likés et vos playlists restent synchronisés avec YouTube Music. Utilisez Blend dans la Bibliothèque pour mélanger vos goûts avec ceux d\'un ami via un QR code ou un code collé.</string>
     <string name="d_guide_looks_body">Personnalisez les couleurs, le verre, les arrière-plans et les polices dans Paramètres → Looks, ou collez un code Look depuis votre téléphone.</string>

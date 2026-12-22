@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">Prism Mini Player</string>
     <string name="d_close_mini_player">Isara ang mini player</string>
     <string name="d_close_player">Isara ang player</string>
+    <string name="d_hide_side_panel">Itago ang side panel</string>
+    <string name="d_show_side_panel">Ipakita ang side panel</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Labas na ang Prism %1$s</string>
@@ -386,7 +388,7 @@
     <string name="d_tour_step_player">I-click ang player bar para buksan ang buong lyrics at ang queue mo.</string>
     <string name="d_tour_step_library">Buksan ang Library para sa mga nagustuhan mo, playlist, podcast, at Blend.</string>
     <string name="d_tour_step_settings">Buksan ang Mga Setting para pumili ng Look, ayusin ang tunog, o basahin ang Guide.</string>
-    <string name="d_guide_playing_body">Pindutin ang Space para mag-play o mag-pause, Ctrl+Kaliwa/Kanan para lumaktaw, Ctrl+Taas/Baba para sa volume, at Ctrl+M para sa mini player.</string>
+    <string name="d_guide_playing_body">Pindutin ang Space para mag-play o mag-pause, Ctrl+Kaliwa/Kanan para lumaktaw, Ctrl+Taas/Baba para sa volume, at Ctrl+M para sa mini player. Tumatalon nang 10 segundo ang Shift+Kaliwa/Kanan, at nagmu-mute ang M.</string>
     <string name="d_guide_lyrics_body">Pindutin ang Ctrl+L para sa lyrics na buong window at ang queue mo, o Ctrl+Shift+A para sa kalmadong Ambient desk screen (isinasara ito ng Esc).</string>
     <string name="d_guide_library_body">Naka-sync sa YouTube Music ang mga nagustuhan mo at ang mga playlist mo. Gamitin ang Blend sa Library para pagsamahin ang panlasa ninyo ng kaibigan mo gamit ang QR code o na-paste na code.</string>
     <string name="d_guide_looks_body">I-customize ang mga kulay, glass, background, at font sa Mga Setting → Mga Look, o mag-paste ng Look code mula sa phone mo.</string>

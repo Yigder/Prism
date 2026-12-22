@@ -127,6 +127,8 @@
     <string name="d_prism_mini_player">มินิเพลเยอร์ Prism</string>
     <string name="d_close_mini_player">ปิดมินิเพลเยอร์</string>
     <string name="d_close_player">ปิดเพลเยอร์</string>
+    <string name="d_hide_side_panel">ซ่อนแผงด้านข้าง</string>
+    <string name="d_show_side_panel">แสดงแผงด้านข้าง</string>
 
     <!-- Update banner (UpdateStrings) -->
     <string name="d_update_is_out">Prism %1$s ออกแล้ว</string>
@@ -385,7 +387,7 @@
     <string name="d_tour_step_player">คลิกแถบเครื่องเล่นเพื่อเปิดเนื้อเพลงเต็มและคิวเพลงของคุณ</string>
     <string name="d_tour_step_library">เปิดคลังเพลงเพื่อดูเพลงที่ชอบ เพลย์ลิสต์ พอดแคสต์ และ Blend</string>
     <string name="d_tour_step_settings">เปิดการตั้งค่าเพื่อเลือกลุค ปรับเสียง หรืออ่านคู่มือ</string>
-    <string name="d_guide_playing_body">กด Space เพื่อเล่นหรือหยุดชั่วคราว Ctrl+ซ้าย/ขวา เพื่อข้ามเพลง Ctrl+ขึ้น/ลง เพื่อปรับระดับเสียง และ Ctrl+M เพื่อเปิดมินิเพลเยอร์</string>
+    <string name="d_guide_playing_body">กด Space เพื่อเล่นหรือหยุดชั่วคราว Ctrl+ซ้าย/ขวา เพื่อข้ามเพลง Ctrl+ขึ้น/ลง เพื่อปรับระดับเสียง และ Ctrl+M เพื่อเปิดมินิเพลเยอร์ Shift+ซ้าย/ขวา ข้าม 10 วินาที และ M ปิดเสียง</string>
     <string name="d_guide_lyrics_body">กด Ctrl+L เพื่อดูเนื้อเพลงเต็มหน้าต่างและคิวเพลง หรือ Ctrl+Shift+A เพื่อเปิดหน้าจอบรรยากาศแบบสงบ (กด Esc เพื่อปิด)</string>
     <string name="d_guide_library_body">เพลงที่ชอบและเพลย์ลิสต์ของคุณซิงค์กับ YouTube Music อยู่เสมอ ใช้ Blend ในคลังเพลงเพื่อผสมรสนิยมกับเพื่อนผ่านรหัส QR หรือรหัสที่วาง</string>
     <string name="d_guide_looks_body">ปรับแต่งสี กระจก พื้นหลัง และแบบอักษรได้ที่การตั้งค่า → ลุค หรือวางรหัสลุคจากโทรศัพท์ของคุณ</string>
