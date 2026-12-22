@@ -3,6 +3,7 @@ package desktop.ui.library
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -64,6 +65,25 @@ class SmartAndTagsUiTest {
 
     @After
     fun tearDown() = db.close()
+
+    @Test
+    fun savingTwiceInARowMakesOneSmartPlaylist() {
+        var saves = 0
+        rule.setContent {
+            PrismDesktopTheme {
+                SmartEditorDialog(own = own, listId = null, currentSongId = null, onSaved = { saves++ }, onDismiss = {})
+            }
+        }
+        rule.onNodeWithTag("smart_starter_fast_liked").performClick()
+        rule.waitForIdle()
+        val click = rule.onNodeWithTag("smart_save").fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        rule.runOnUiThread { click(); click() }
+        rule.waitUntil(5_000) { saves > 0 }
+        Thread.sleep(500)
+        rule.waitForIdle()
+        assertEquals(1, own.lists.value.count { it.smart != null })
+        assertEquals(1, saves)
+    }
 
     @Test
     fun smartEditorCreatesFastAndLikedAndViewerDisplaysSongs() {
