@@ -161,4 +161,16 @@ class DesktopUnitTest {
         assertTrue(nav.forward())
         assertEquals(Route.Search("jazz"), nav.current)
     }
+
+    /** Each typed letter of a search takes the place of the last: Back leaves the search in one press. */
+    @Test
+    fun replaceSwapsTheCurrentPageWithoutAddingToTheHistory() {
+        val nav = DesktopNavigator(Route.Home)
+        nav.navigate(Route.Search("m"))
+        nav.replace(Route.Search("ma"))
+        nav.replace(Route.Search("made"))
+        assertEquals(Route.Search("made"), nav.current)
+        nav.back()
+        assertEquals(Route.Home, nav.current)
+    }
 }

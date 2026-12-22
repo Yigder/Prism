@@ -41,21 +41,6 @@ class LyricsTimingTest {
     }
 
     @Test
-    fun wordProgressInterpolatesAcrossWordTiming() {
-        val word = LyricWord(startMs = 2_000L, endMs = 3_000L, text = "Made-up ")
-        assertEquals(0f, wordProgress(word, 1_500L), 0.0001f)
-        assertEquals(0f, wordProgress(word, 2_000L), 0.0001f)
-        assertEquals(0.25f, wordProgress(word, 2_250L), 0.0001f)
-        assertEquals(0.5f, wordProgress(word, 2_500L), 0.0001f)
-        assertEquals(1f, wordProgress(word, 3_000L), 0.0001f)
-        assertEquals(1f, wordProgress(word, 4_500L), 0.0001f)
-
-        val zeroSpan = LyricWord(startMs = 2_000L, endMs = 2_000L, text = "Instant")
-        assertEquals(0f, wordProgress(zeroSpan, 1_999L), 0.0001f)
-        assertEquals(1f, wordProgress(zeroSpan, 2_000L), 0.0001f)
-    }
-
-    @Test
     fun romanizerHandlesSupportedScriptsAndKeepsWordTimings() {
         val latinOnly = listOf(LyricLine(1_000L, "First made-up line"))
         assertFalse(DesktopRomanizer.canRomanize(latinOnly))

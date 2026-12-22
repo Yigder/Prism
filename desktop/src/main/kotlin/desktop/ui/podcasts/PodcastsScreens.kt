@@ -89,6 +89,8 @@ private data class PodcastSearchState(
     val loading: Boolean,
     val shows: List<PodcastItem> = emptyList(),
     val episodes: List<Song> = emptyList(),
+    /** Both online look-ups failed. */
+    val failed: Boolean = false,
 )
 
 /**
@@ -128,7 +130,7 @@ fun PodcastsScreen(
             )
     }
 
-    val searchState by produceState<PodcastSearchState?>(null, query, rssShows, podcasts) {
+    val searchState by produceState<PodcastSearchState?>(null, query, rssShows, podcasts, retryTick) {
         val q = query.trim()
         if (q.length < 2) {
             value = null
@@ -147,7 +149,7 @@ fun PodcastsScreen(
         val (ytShows, ytEps) = podcasts.search(q)
         val allShows = (localShows + ytShows.orEmpty()).distinctBy { it.id }
         val allEps = (localEps + ytEps.orEmpty()).distinctBy { it.id }
-        value = PodcastSearchState(q, loading = false, shows = allShows, episodes = allEps)
+        value = PodcastSearchState(q, loading = false, shows = allShows, episodes = allEps, failed = ytShows == null && ytEps == null)
     }
 
     Column(
@@ -203,6 +205,16 @@ fun PodcastsScreen(
             ) {
                 if (activeSearch.loading && activeSearch.shows.isEmpty() && activeSearch.episodes.isEmpty()) {
                     ScreenLoadingState(label = tr(R.string.d_podcasts_searching), tag = "podcasts_searching", modifier = Modifier.fillMaxWidth())
+                } else if (activeSearch.failed && activeSearch.shows.isEmpty() && activeSearch.episodes.isEmpty()) {
+                    // Offline is not "Nothing found".
+                    ScreenErrorState(
+                        title = tr(R.string.d_podcasts_error),
+                        message = tr(R.string.d_search_unreachable),
+                        onRetry = { retryTick++ },
+                        tag = "podcasts_search_error",
+                        retryTag = "podcasts_search_retry",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 } else if (!activeSearch.loading && activeSearch.shows.isEmpty() && activeSearch.episodes.isEmpty()) {
                     ScreenEmptyState(
                         title = tr(R.string.nothing_found),
@@ -624,7 +636,9 @@ private fun YouTubeShowScreen(
     val page = (state as? YouTubeShowState.Ready)?.page
     val showItem = page?.let { PodcastItem(it.id, it.title, it.author?.name.orEmpty(), it.thumbnail) }
 
-    LaunchedEffect(query, want, page) {
+    // A press after a failed load asks again, even when the number wanted is what it already was.
+    var again by remember(showId) { mutableIntStateOf(0) }
+    LaunchedEffect(query, want, page, again) {
         val pg = page ?: return@LaunchedEffect
         val sh = showItem ?: return@LaunchedEffect
         if (query.isBlank() || nextToken == null) return@LaunchedEffect
@@ -772,6 +786,7 @@ private fun YouTubeShowScreen(
                                     onClick = {
                                         if (query.isNotBlank()) {
                                             want = shown.size + EpisodeSearch.AT_ONCE
+                                            again++
                                         } else {
                                             val token = nextToken ?: return@TextButton
                                             loadingMore = true

@@ -41,6 +41,7 @@ import com.prism.music.data.model.CollectionKind
 import com.prism.music.data.model.CollectionPage
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
+import desktop.ui.components.loadResult
 import desktop.data.ListeningData
 import desktop.data.MusicSource
 import androidx.compose.foundation.horizontalScroll
@@ -225,8 +226,9 @@ private fun CollectionDetailScreen(
     var uiState by remember(id, kind, musicSource) { mutableStateOf<CollectionUiState>(CollectionUiState.Loading) }
 
     LaunchedEffect(id, kind, musicSource, retryTick, playlistsVersion) {
-        uiState = CollectionUiState.Loading
-        uiState = runCatching { load() }
+        // Read again (a song removed, a rename) with the list left where it is.
+        if (uiState !is CollectionUiState.Ready) uiState = CollectionUiState.Loading
+        uiState = loadResult { load() }
             .fold(
                 onSuccess = { CollectionUiState.Ready(it) },
                 onFailure = { CollectionUiState.Error(desktop.offline.offlineErrorMessage(it, "Could not load ${kind.name.lowercase()}")) },
@@ -261,8 +263,6 @@ private fun CollectionDetailScreen(
 
             is CollectionUiState.Ready -> {
                 val page = state.page
-                val playable = remember(page.songs) { page.songs.filter { !it.unavailable } }
-
                 if (page.songs.isEmpty() && page.title.isBlank()) {
                     ScreenEmptyState(
                         title = if (kind == CollectionKind.ALBUM) com.prism.music.tr(com.prism.music.R.string.d_collection_album_not_found) else com.prism.music.tr(com.prism.music.R.string.d_collection_playlist_empty),
@@ -285,6 +285,8 @@ private fun CollectionDetailScreen(
                     (genreFilter?.let { g -> page.songs.filter { genres[it.id] == g } } ?: page.songs)
                         .filter { com.prism.music.data.ExplicitFilter.shows(explicit, it) }
                 }
+                // Play, Shuffle and a clicked song follow the genre picked, as the phone does.
+                val playable = remember(shownSongs) { shownSongs.filter { !it.unavailable } }
                 // Theme & colors → "Playing song in the page's color": the playing row's title in the picture's color.
                 val pageMark = if (settings.view.playingInPageColor) desktop.ui.theme.rememberPageColor(page.thumbnail) else null
                 // desktop/sound (B21): Mix it yourself, between a playlist's songs as they stand in it.
@@ -413,7 +415,8 @@ private fun CollectionDetailScreen(
                                     songActions.onMessage,
                                 )
                                 // Download every song here (desktop/offline, B22); a playlist then stays downloaded (B23).
-                                desktop.ui.offline.DownloadListButton(playable, if (kind == CollectionKind.PLAYLIST) pageId else null, "${tagPrefix}_download")
+                                val downloadable = remember(page.songs) { page.songs.filter { !it.unavailable } }
+                                desktop.ui.offline.DownloadListButton(downloadable, if (kind == CollectionKind.PLAYLIST) pageId else null, "${tagPrefix}_download")
                                 // Its own section on Home (the phone's Pin to Home, 1.7.6): its songs under its name.
                                 if (onSetHomeLayout != null && (page.title.isNotBlank() || initialTitle.isNotBlank())) {
                                     val pin = OwnSections.pinFor(kind == CollectionKind.ALBUM, id, page.title.ifBlank { initialTitle }, page.thumbnail)

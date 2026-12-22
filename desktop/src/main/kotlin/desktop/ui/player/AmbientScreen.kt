@@ -60,6 +60,7 @@ import desktop.player.PlayerState
 import desktop.ui.components.CoverArt
 import desktop.ui.components.accessibleButtonSemantics
 import desktop.ui.components.desktopFocusRing
+import desktop.ui.components.loadResult
 import desktop.ui.lyrics.LyricsLoader
 import desktop.ui.lyrics.activeLineIndex
 import desktop.ui.theme.PrismDesktopTheme
@@ -158,16 +159,17 @@ fun AmbientScreen(
     val drift = if (still) DpOffset.Zero else ambientDrift(clockMs)
 
     val lyrics by produceState<Lyrics?>(null, song?.id, lyricsLoader) {
-        value = song?.let { runCatching { lyricsLoader.load(it) }.getOrNull() }
+        value = null // Not the song before's lines while these are read.
+        value = song?.let { loadResult { lyricsLoader.load(it) }.getOrNull() }
     }
     val lyricLines = lyrics?.takeIf { it.synced }?.lines.orEmpty()
-    val activeLine by produceState<String?>(null, lyricLines, state.playing, song?.id, hidden) {
+    val activeLine by produceState<String?>(null, lyricLines, state.playing, song?.id, hidden, settings.behavior.lyricsOffsetMs) {
         if (lyricLines.isEmpty()) {
             value = null
             return@produceState
         }
         while (!hidden) {
-            val idx = activeLineIndex(lyricLines, positionNow())
+            val idx = activeLineIndex(lyricLines, positionNow() + settings.behavior.lyricsOffsetMs)
             value = lyricLines.getOrNull(idx)?.takeIf { !it.isGap && it.text.isNotBlank() }?.text
             if (!state.playing) break
             delay(LYRIC_TICK_MS)

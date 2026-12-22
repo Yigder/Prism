@@ -385,12 +385,7 @@ private fun SectionsRow(
                 Box(Modifier.weight(1f)) {
                     SwitchRow(cfg.titled(), cfg.visible) { v -> onChange(layout.toMutableList().also { it[i] = cfg.copy(visible = v) }) }
                 }
-                IconButton(onClick = { onChange(layout.toMutableList().apply { add(i - 1, removeAt(i)) }) }, enabled = i > 0) {
-                    Icon(PrismIcons.named("ChevronUp"), tr(R.string.move_up), Modifier.size(18.dp))
-                }
-                IconButton(onClick = { onChange(layout.toMutableList().apply { add(i + 1, removeAt(i)) }) }, enabled = i < layout.lastIndex) {
-                    Icon(PrismIcons.named("ChevronDown"), tr(R.string.move_down), Modifier.size(18.dp))
-                }
+                desktop.ui.settings.MoveButtons(up = i > 0, down = i < layout.lastIndex) { by -> onChange(layout.toMutableList().apply { add(i + by, removeAt(i)) }) }
                 // A pin or a rule section is the listener's own: it can go (Prism's and YouTube's are only hidden).
                 if (desktop.ui.screens.OwnSections.isOwn(cfg.key)) IconButton(
                     onClick = { onChange(layout.filterNot { it.key == cfg.key }) }, modifier = Modifier.testTag("home_section_remove_${cfg.key}"),

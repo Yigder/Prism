@@ -30,7 +30,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -60,7 +59,6 @@ import desktop.ui.components.SongActions
 import desktop.ui.components.TrackRow
 import desktop.ui.state.Route
 import desktop.ui.theme.PrismDesktopTheme
-import kotlinx.coroutines.launch
 import java.io.File
 
 /** Tags for tests. */
@@ -105,34 +103,17 @@ fun UploadsScreen(
     val tap = onPlayTapped ?: onPlaySongs
     val colors = PrismDesktopTheme.colors
     val spacing = PrismDesktopTheme.spacing
-    val scope = rememberCoroutineScope()
     val lists by uploads.lists.collectAsState()
     val state by uploads.state.collectAsState()
     val uploading by uploads.uploading.collectAsState()
     var tab by remember { mutableStateOf(UploadsTab.SONGS) }
-    var message by remember { mutableStateOf<String?>(null) }
+    val message by uploads.message.collectAsState()
     var deleting by remember { mutableStateOf<Song?>(null) }
 
-    LaunchedEffect(isLoggedIn, state) {
-        if (!isLoggedIn) {
-            deleting = null
-            message = null
-        } else if (state is DesktopUploads.State.Idle) {
-            // In the screen's scope, not this effect's: the load's own Loading / Ready restarts the effect, which would
-            // cancel it after the songs' first page, before the albums, artists and later pages came.
-            scope.launch { uploads.load() }
-        }
-    }
-
-    fun send(file: File) {
-        if (uploads.uploading.value != null) return
-        message = null
-        scope.launch {
-            message = uploads.upload(file).fold(
-                onSuccess = { tr(R.string.uploaded_s_it_shows_up_here, it) },
-                onFailure = { tr(R.string.couldn_t_upload_it_s, it.message ?: it.javaClass.simpleName) },
-            )
-        }
+    // Each opening asks again unless the whole list is in (a failed or part-read one); Idle is another account.
+    LaunchedEffect(isLoggedIn, state is DesktopUploads.State.Idle) {
+        if (!isLoggedIn) deleting = null
+        else if (state != DesktopUploads.State.Ready(false)) uploads.open()
     }
 
     if (isLoggedIn) deleting?.let { song ->
@@ -143,25 +124,19 @@ fun UploadsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     deleting = null
-                    scope.launch {
-                        message = uploads.delete(song).fold(
-                            onSuccess = { tr(R.string.deleted_from_your_uploads) },
-                            onFailure = { tr(R.string.couldn_t_delete_it_s, it.message ?: it.javaClass.simpleName) },
-                        )
-                    }
+                    uploads.remove(song)
                 }, modifier = Modifier.testTag(UploadsTags.DELETE_YES)) { Text(tr(R.string.delete)) }
             },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text(tr(R.string.cancel)) } },
         )
     }
 
-    val currentSend by androidx.compose.runtime.rememberUpdatedState(::send)
     val dropTarget = remember(uploads) {
         object : DragAndDropTarget {
             override fun onDrop(event: DragAndDropEvent): Boolean {
                 val files = (event.dragData() as? DragData.FilesList)?.readFiles().orEmpty()
                 val file = files.firstNotNullOfOrNull { runCatching { File(java.net.URI(it)) }.getOrNull() } ?: return false
-                currentSend(file)
+                uploads.send(file)
                 return true
             }
         }
@@ -179,11 +154,11 @@ fun UploadsScreen(
             if (isLoggedIn) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SecondaryActionButton(
                     label = tr(R.string.refresh_uploads), icon = PrismIcons.Refresh,
-                    onClick = { message = null; scope.launch { uploads.load(force = true) } }, tag = UploadsTags.REFRESH,
+                    onClick = { uploads.open(force = true) }, tag = UploadsTags.REFRESH,
                 )
                 PrimaryActionButton(
                     label = tr(R.string.upload_a_song), icon = PrismIcons.named("Upload"), enabled = uploading == null,
-                    onClick = { pickFile()?.let(::send) }, tag = UploadsTags.UPLOAD,
+                    onClick = { pickFile()?.let(uploads::send) }, tag = UploadsTags.UPLOAD,
                 )
             }
         }
@@ -218,7 +193,7 @@ fun UploadsScreen(
             }
             is DesktopUploads.State.Failed -> if (empty) {
                 ScreenErrorState(
-                    title = tr(R.string.uploads_couldn_t_load), message = s.message, onRetry = { scope.launch { uploads.load(force = true) } },
+                    title = tr(R.string.uploads_couldn_t_load), message = s.message, onRetry = { uploads.open(force = true) },
                     tag = "uploads_error", retryTag = "uploads_retry", modifier = Modifier.weight(1f),
                 )
                 return@Column

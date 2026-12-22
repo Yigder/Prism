@@ -248,7 +248,6 @@ class DesktopShellUiTest {
                 PrismDesktopShell(
                     player = player,
                     searchSource = emptySearch,
-                    miniPlayerOpen = miniOpen,
                     onToggleMiniPlayer = { miniOpen = !miniOpen },
                 )
             }
