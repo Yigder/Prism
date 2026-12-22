@@ -275,7 +275,8 @@ object DoorNow {
 
     private fun picture(url: String?): String? {
         val u = hiRes(url, 544) ?: return null
-        return if (u.startsWith("android.resource:")) u else ArtworkProvider.contentUri(u).toString()
+        // Only addresses that open as a picture for another app.
+        return if (u.startsWith("android.resource:")) null else ArtworkProvider.contentUri(u).toString()
     }
 
     private fun pressTap(context: Context, action: String, code: Int): PendingIntent = PendingIntent.getBroadcast(
