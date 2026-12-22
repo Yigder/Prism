@@ -109,7 +109,8 @@ internal fun tvSoundRows(s: com.prism.music.data.prefs.AppSettings, prefs: com.p
         TvSettingAction.Choose(AudioQuality.entries.map { q -> q.label to { prefs.setAudioQuality(q) } }),
     ),
     TvSettingRow(TvSetting(tr(R.string.tv_same_loudness), on = s.normalize, info = tr(R.string.tv_same_loudness_info)), TvSettingAction.Flip({ prefs.setNormalize(it) }, s.normalize)),
-) + tvCrossfadeRows(s, prefs)
+) + tvCrossfadeRows(s, prefs) +
+    TvSettingRow(TvSetting(tr(R.string.tv_stop_on_back), on = s.tv.stopOnBack), TvSettingAction.Flip({ prefs.setTvStopOnBack(it) }, s.tv.stopOnBack))
 
 /** Choices offered for the lyrics' size and Prism's text size (as on the phone's Text size). */
 private val SIZES = listOf(0.85f, 1f, 1.15f, 1.3f)

@@ -365,7 +365,7 @@ internal fun ReplayContent(
             .toList().sortedByDescending { it.second }.take(6)
         value = ReplayData(
             totalMs = dao.totalMs(from, to), plays = dao.count(from, to), activeDays = dao.activeDays(from, to),
-            songCount = dao.songCount(from, to), songs = songs, artists = dao.topArtists(from, to, 12), months = dao.monthly(from, to), genres = genres,
+            songCount = dao.songCount(from, to), songs = songs, artists = dao.topArtists(from, to, 20), months = dao.monthly(from, to), genres = genres,
             top250 = top, timeline = runCatching { loadTimeline(dao, period, from, to) }.getOrNull(),
         )
         // Fill in genres for the top tracks in the background so the next visit is richer.
@@ -412,6 +412,7 @@ internal fun ReplayContent(
     // The 1.8.5 sections' data, read once a period (and when the counted histories change), when the section first shows.
     val clockHeld = remember(period, counted) { mutableStateOf<ClockData?>(null) }
     val calendarHeld = remember(period, counted) { mutableStateOf<CalendarData?>(null) }
+    val hidesMilestones = c.settings.flow.collectAsState().value.behavior.replayHidesMilestones
     val milestonesHeld = remember(counted) { mutableStateOf<List<ShownMilestone>?>(null) }
     val still = LocalAppSettings.current.let { it.performanceMode || it.reduceMotion }
     var pickingDates by remember { mutableStateOf(false) }
@@ -503,7 +504,7 @@ internal fun ReplayContent(
             val thumbs by c.library.artistThumbs.collectAsState()
             LaunchedEffect(d.artists) { c.library.fetchArtistPhotos(d.artists.map { it.artistId to it.artistName }) }
             SectionHeader(tr(R.string.top_artists))
-            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            LazyRow(Modifier.testTag(ReplayTags.ARTISTS), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 itemsIndexed(d.artists) { i, a ->
                     Column(
                         Modifier.width(112.dp).clip(RoundedCornerShape(16.dp)).clickable(enabled = a.artistId != null) { a.artistId?.let { nav.go(Routes.artist(it)) } },
@@ -538,7 +539,7 @@ internal fun ReplayContent(
             }
         }
         // 1.8.5: milestones (of all your listening, not the period's); nothing at all when there are none.
-        item(key = "milestones") { MilestonesSection(milestonesHeld) }
+        if (!hidesMilestones) item(key = "milestones") { MilestonesSection(milestonesHeld) }
         // "Finish the lyric" (1.8.5): draws nothing unless its setting is on and enough songs have saved lyrics.
         item(key = "finish_lyric") { FinishLyricCard() }
         item { SectionHeader(tr(R.string.top_songs_3)) }
@@ -823,6 +824,7 @@ internal fun ReplaySongRow(i: Int, s: SongPlays, modifier: Modifier = Modifier, 
 internal object ReplayTags {
     const val HERO_LABEL = "replay.hero.label"
     const val SHOW_ALL_SONGS = "replay.songs.showAll"
+    const val ARTISTS = "replay.artists"
     const val CLOCK = "replay.clock"
     const val CLOCK_GRID = "replay.clock.grid"
     const val CLOCK_DAY = "replay.clock.day"

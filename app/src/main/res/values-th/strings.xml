@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">คุณภาพเสียง</string>
     <string name="tv_same_loudness">ความดังเท่ากันทุกเพลง</string>
     <string name="tv_same_loudness_info">เพลงจะเล่นด้วยความดังใกล้เคียงกัน เพลงที่เบาจึงไม่ทำให้ต้องคว้ารีโมต</string>
+    <string name="tv_stop_on_back">หยุดเพลงเมื่อออกด้วยปุ่มย้อนกลับ</string>
     <string name="tv_lyrics_size">ขนาดเนื้อเพลง</string>
     <string name="tv_sing_on_tv">ร้องเพลงบนทีวีเครื่องนี้</string>
     <string name="tv_sing_info">ร้องเพลงจะเอาเสียงร้องออกจากเพลงบนทีวีเครื่องนี้ โดยไม่ใช้เซิร์ฟเวอร์ ต้องดาวน์โหลดครั้งเดียว และการตรวจจะวัดความเร็วด้วยเพลงที่กำลังเล่น ทีวีที่ช้าเกินกว่าจะตามเพลงทันจะได้ใช้วิธีด่วนแทน: เอาเสียงที่อยู่ตรงกลางของมิกซ์ออก</string>
@@ -4293,6 +4294,7 @@
     <string name="link_refused">%1$s ตอบกลับแล้ว แต่ Prism ที่นั่นไม่รับการเชื่อมต่อ เปิด Prism บนอุปกรณ์นั้น แล้วลองอีกครั้ง</string>
     <string name="link_other_network">โทรศัพท์นี้ไม่ได้อยู่ในเครือข่ายเดียวกับ %1$s ทั้งสองเครื่องใช้ Wi-Fi เดียวกันหรือไม่</string>
     <string name="link_no_answer">%1$s อยู่ใน Wi-Fi นี้แต่ไม่ตอบกลับ Prism เปิดอยู่ที่นั่นหรือไม่ ถ้าเปิดอยู่ Wi-Fi ของคุณอาจกันไม่ให้อุปกรณ์ติดต่อกัน (การแยกไคลเอ็นต์ พบบ่อยในเครือข่ายสำหรับแขก)</string>
+    <string name="link_mobile_data">โทรศัพท์เครื่องนี้ใช้อินเทอร์เน็ตมือถืออยู่ เปิด Wi-Fi แล้วเชื่อมต่อเครือข่ายเดียวกับ %1$s</string>
     <string name="link_tap_to_try_again">ไม่ตอบกลับ แตะเพื่อลองอีกครั้ง</string>
     <string name="tv_pair_step_where">บนโทรศัพท์ ในเครื่องเล่นของ Prism แตะบรรทัดที่มีเครื่องหมายแคสต์ใต้ปุ่มควบคุม (แตะธรรมดา ไม่ใช่กดค้าง) หรือ ⋯ → เล่นบนลำโพงหรือทีวี จากนั้นแตะ รีโมต ข้าง %1$s</string>
     <string name="tv_pair_step_sign_in">จากนั้นแตะ “ลงชื่อเข้าใช้บนทีวีเครื่องนี้” บนโทรศัพท์ ต่อไปจะเสนอให้ย้ายคลังเพลงและเพลย์ลิสต์ด้วย (ภายหลัง: รีโมต → ย้าย Prism ของฉัน)</string>
@@ -5315,6 +5317,7 @@
     <string name="rw_found_line">ได้ยินครั้งแรกจากวิทยุของ Prism, สุ่มเพลงอัจฉริยะ, DJ หรือมิกซ์ แล้วเล่นซ้ำอีกหลายต่อหลายครั้ง</string>
     <string name="rw_milestones_title">หลักไมล์แห่งปีของคุณ</string>
     <string name="milestones">หลักไมล์</string>
+    <string name="replay_show_title">แสดงใน Replay</string>
     <string name="ms_new">ใหม่</string>
     <string name="ms_and_more">(อีก %1$d)</string>
     <string name="ms_song_plays">คุณเล่น %1$s ไปแล้ว %2$d ครั้ง</string>

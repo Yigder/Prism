@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">איכות הצליל</string>
     <string name="tv_same_loudness">אותה עוצמה לכל שיר</string>
     <string name="tv_same_loudness_info">השירים מתנגנים בעוצמה דומה, כך ששיר שקט לא ישלח אתכם לשלט.</string>
+    <string name="tv_stop_on_back">עצירת המוזיקה ביציאה עם הלחצן ״חזרה״</string>
     <string name="tv_lyrics_size">גודל המילים</string>
     <string name="tv_sing_on_tv">שירה בטלוויזיה הזו</string>
     <string name="tv_sing_info">״שירה״ מסירה את הקול משיר בטלוויזיה הזו, בלי שרת. צריך הורדה חד-פעמית; הבדיקה מודדת את המהירות עם השיר שמתנגן. טלוויזיה איטית מדי מכדי לעמוד בקצב מקבלת במקום זאת את הדרך המהירה: מה שנמצא באמצע המיקס מוסר.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s ענה, אבל Prism שם לא מקבל חיבורים. פתחו את Prism עליו ונסו שוב.</string>
     <string name="link_other_network">הטלפון הזה לא נמצא באותה רשת כמו %1$s. האם שניהם באותה רשת Wi-Fi?</string>
     <string name="link_no_answer">%1$s נמצא ב-Wi-Fi הזה אבל לא ענה. האם Prism פתוח שם? אם כן, ייתכן שה-Wi-Fi שלכם לא מאפשר למכשירים להגיע זה לזה (בידוד לקוחות, נפוץ ברשתות אורחים).</string>
+    <string name="link_mobile_data">הטלפון הזה משתמש בנתונים סלולריים. יש להפעיל Wi-Fi ולהתחבר לאותה רשת כמו %1$s.</string>
     <string name="link_tap_to_try_again">אין מענה. הקישו כדי לנסות שוב</string>
     <string name="tv_pair_step_where">בטלפון, בנגן של Prism, הקישו על השורה עם סמל ההעברה מתחת לפקדים (הקשה רגילה, לא לחיצה ארוכה), או ⋯ ← השמעה ברמקול או בטלוויזיה. אחר כך הקישו על שלט ליד %1$s</string>
     <string name="tv_pair_step_sign_in">אחר כך הקישו בטלפון על „התחברות בטלוויזיה הזו”. לאחר מכן הוא יציע להעביר גם את הספרייה והפלייליסטים (מאוחר יותר: שלט ← להעביר את ה-Prism שלי)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">נשמעו לראשונה ברדיו של Prism, בערבוב חכם, ב־DJ או במיקס, ואז הושמעו שוב ושוב.</string>
     <string name="rw_milestones_title">אבני הדרך של השנה שלך</string>
     <string name="milestones">אבני דרך</string>
+    <string name="replay_show_title">הצגה ב-Replay</string>
     <string name="ms_new">אבן דרך חדשה</string>
     <string name="ms_and_more">(+%1$d נוספות)</string>
     <string name="ms_song_plays">השמעת את %1$s %2$d פעמים</string>

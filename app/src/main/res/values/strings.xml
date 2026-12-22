@@ -3812,6 +3812,7 @@
     <string name="rw_found_line">First heard on Prism\'s radio, Smart Shuffle, DJ or a mix, then played again and again.</string>
     <string name="rw_milestones_title">YOUR YEAR\'S MILESTONES</string>
     <string name="milestones">Milestones</string>
+    <string name="replay_show_title">Show on Replay</string>
     <string name="ms_new">New milestone</string>
     <string name="ms_and_more">(+%1$d more)</string>
     <string name="ms_song_plays">You\'ve played %1$s %2$d times</string>
@@ -4794,6 +4795,7 @@
     <string name="tv_sound_quality">Sound quality</string>
     <string name="tv_same_loudness">Same loudness for every song</string>
     <string name="tv_same_loudness_info">Songs play at about the same loudness, so a quiet one doesn\'t make you reach for the remote.</string>
+    <string name="tv_stop_on_back">Stop the music when you leave with Back</string>
     <string name="tv_lyrics_size">Lyrics size</string>
     <string name="tv_sing_on_tv">Sing on this TV</string>
     <string name="tv_sing_info">Sing takes the voice out of a song on this TV, with no server. It needs a one-time download; the check times it with the song that\'s playing. A TV too slow to keep up gets the quick way instead: what\'s in the middle of the mix is taken out.</string>
@@ -4985,6 +4987,7 @@
     <string name="link_refused">%1$s answered, but Prism there isn\'t taking connections. Open Prism on it, then try again.</string>
     <string name="link_other_network">This phone isn\'t on the same network as %1$s. Are both on the same Wi-Fi?</string>
     <string name="link_no_answer">%1$s is on this Wi-Fi but didn\'t answer. Is Prism open there? If it is, your Wi-Fi may keep devices from reaching each other (client isolation, common on guest networks).</string>
+    <string name="link_mobile_data">This phone is on mobile data. Turn on Wi-Fi and join the same network as %1$s.</string>
     <string name="link_tap_to_try_again">Didn\'t answer. Tap to try again</string>
     <string name="tv_pair_step_where">On your phone, in Prism\'s player, tap the line with the cast mark under the controls (a tap, not a long press), or ⋯ → Play on a speaker or TV. Then tap Remote next to %1$s</string>
     <string name="tv_pair_step_sign_in">Then tap “Sign in on this TV” on your phone. It offers to bring your library and playlists next (later: Remote → Bring my Prism)</string>

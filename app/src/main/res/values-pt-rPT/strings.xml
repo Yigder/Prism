@@ -4190,6 +4190,7 @@
     <string name="tv_sound_quality">Qualidade do som</string>
     <string name="tv_same_loudness">Mesmo volume para cada música</string>
     <string name="tv_same_loudness_info">As músicas tocam com um volume parecido, para que uma mais baixa não o faça pegar no comando.</string>
+    <string name="tv_stop_on_back">Parar a música ao sair com Anterior</string>
     <string name="tv_lyrics_size">Tamanho da letra</string>
     <string name="tv_sing_on_tv">Cantar nesta TV</string>
     <string name="tv_sing_info">Cantar retira a voz de uma música nesta TV, sem servidor. Precisa de uma transferência única; a verificação mede a velocidade com a música que está a tocar. Uma TV demasiado lenta para acompanhar usa antes o modo rápido: é retirado o que está no centro da mistura.</string>
@@ -4399,6 +4400,7 @@
     <string name="link_refused">%1$s respondeu, mas o Prism nesse dispositivo não está a aceitar ligações. Abra o Prism nele e tente novamente.</string>
     <string name="link_other_network">Este telemóvel não está na mesma rede que %1$s. Estão ambos na mesma rede Wi-Fi?</string>
     <string name="link_no_answer">%1$s está nesta rede Wi-Fi, mas não respondeu. O Prism está aberto lá? Se estiver, a sua rede Wi-Fi pode estar a impedir os dispositivos de comunicarem entre si (isolamento de clientes, comum em redes de convidados).</string>
+    <string name="link_mobile_data">Este telemóvel está a usar dados móveis. Ative o Wi-Fi e ligue-se à mesma rede que %1$s.</string>
     <string name="link_tap_to_try_again">Não respondeu. Toque para tentar novamente</string>
     <string name="tv_pair_step_where">No telemóvel, no leitor do Prism, toque na linha com o símbolo de transmitir por baixo dos controlos (um toque, sem manter premido), ou ⋯ → Reproduzir num altifalante ou TV. Depois toque em Comando ao lado de %1$s</string>
     <string name="tv_pair_step_sign_in">Depois toque em “Iniciar sessão nesta TV” no telemóvel. A seguir propõe levar também a sua biblioteca e playlists (mais tarde: Comando → Levar o meu Prism)</string>
@@ -5471,6 +5473,7 @@
     <string name="rw_found_line">Ouvidas primeiro na rádio do Prism, no Aleatório inteligente, no DJ ou num mix, e depois tocadas vezes sem conta.</string>
     <string name="rw_milestones_title">OS MARCOS DO TEU ANO</string>
     <string name="milestones">Marcos</string>
+    <string name="replay_show_title">Mostrar no Replay</string>
     <string name="ms_new">Novo marco</string>
     <string name="ms_and_more">(+%1$d mais)</string>
     <string name="ms_song_plays">Ouviste %1$s %2$d vezes</string>

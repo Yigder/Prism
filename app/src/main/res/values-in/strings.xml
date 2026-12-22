@@ -4084,6 +4084,7 @@
     <string name="tv_sound_quality">Kualitas suara</string>
     <string name="tv_same_loudness">Volume sama untuk setiap lagu</string>
     <string name="tv_same_loudness_info">Lagu diputar dengan volume yang kurang lebih sama, jadi lagu yang pelan tidak membuat Anda meraih remote.</string>
+    <string name="tv_stop_on_back">Hentikan musik saat keluar dengan tombol Kembali</string>
     <string name="tv_lyrics_size">Ukuran lirik</string>
     <string name="tv_sing_on_tv">Bernyanyi di TV ini</string>
     <string name="tv_sing_info">Bernyanyi menghapus vokal dari lagu langsung di TV ini, tanpa server. Perlu unduhan satu kali; pemeriksaan mengukur kecepatannya dengan lagu yang sedang diputar. TV yang terlalu lambat untuk mengikuti lagu mendapat cara cepat sebagai gantinya: apa yang ada di tengah campuran dihapus.</string>
@@ -4293,6 +4294,7 @@
     <string name="link_refused">%1$s menjawab, tetapi Prism di sana tidak menerima koneksi. Buka Prism di sana, lalu coba lagi.</string>
     <string name="link_other_network">Ponsel ini tidak berada di jaringan yang sama dengan %1$s. Apakah keduanya di Wi-Fi yang sama?</string>
     <string name="link_no_answer">%1$s ada di Wi-Fi ini tetapi tidak menjawab. Apakah Prism terbuka di sana? Jika ya, Wi-Fi Anda mungkin mencegah perangkat saling terhubung (isolasi klien, umum di jaringan tamu).</string>
+    <string name="link_mobile_data">Ponsel ini memakai data seluler. Aktifkan Wi-Fi dan sambungkan ke jaringan yang sama dengan %1$s.</string>
     <string name="link_tap_to_try_again">Tidak menjawab. Ketuk untuk mencoba lagi</string>
     <string name="tv_pair_step_where">Di ponsel, di pemutar Prism, ketuk baris dengan tanda cast di bawah kontrol (ketuk biasa, bukan tekan lama), atau ⋯ → Putar di speaker atau TV. Lalu ketuk Remote di samping %1$s</string>
     <string name="tv_pair_step_sign_in">Lalu ketuk “Masuk di TV ini” di ponsel. Setelah itu ponsel menawarkan untuk membawa koleksi dan playlist Anda juga (nanti: Remote → Bawa Prism saya)</string>
@@ -5315,6 +5317,7 @@
     <string name="rw_found_line">Pertama kali didengar di radio Prism, Acak Pintar, DJ, atau sebuah mix, lalu diputar lagi dan lagi.</string>
     <string name="rw_milestones_title">PENCAPAIAN TAHUNMU</string>
     <string name="milestones">Pencapaian</string>
+    <string name="replay_show_title">Tampilkan di Replay</string>
     <string name="ms_new">Pencapaian baru</string>
     <string name="ms_and_more">(+%1$d lagi)</string>
     <string name="ms_song_plays">Kamu sudah memutar %1$s sebanyak %2$d kali</string>

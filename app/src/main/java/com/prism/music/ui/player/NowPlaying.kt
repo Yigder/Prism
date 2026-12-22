@@ -399,8 +399,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val opensOn = remember { pageMemory?.opensOn(playing.isEpisode) ?: PlayerPage.COVER }
     // Opened on a page, its controls start as opening that page would start them ("Full screen" hides them).
     val openPanelControls = opensOn == PlayerPage.COVER || settings.view.panelPlayer != com.prism.music.data.prefs.PanelPlayer.HIDDEN
-    var lyricsOpen by rememberSaveable { mutableStateOf(opensOn == PlayerPage.LYRICS) }
-    var queueOpen by rememberSaveable { mutableStateOf(opensOn == PlayerPage.QUEUE) }
+    // #891: a tablet's right-hand pane opens as it was left, closed included. A phone on its side keeps its pane.
+    val paneClosable = com.prism.music.ui.theme.LocalWindowLayout.current.let { it.twoPanePlayer && !it.shortLandscape }
+    val sideMemory = remember { SidePaneMemory(view.context) }
+    val sideSaved = remember { sideMemory.opensOn() }
+    val sideRules = remember { paneClosable && sideSaved != null }
+    var lyricsOpen by rememberSaveable { mutableStateOf(!sideRules && opensOn == PlayerPage.LYRICS) }
+    var queueOpen by rememberSaveable { mutableStateOf(if (sideRules) sideSaved == SidePane.QUEUE else opensOn == PlayerPage.QUEUE) }
+    var sideClosed by rememberSaveable { mutableStateOf(sideSaved == SidePane.CLOSED) }
     var lyricsControlsOpen by remember { mutableStateOf(openPanelControls) }
     var queueControlsOpen by remember { mutableStateOf(openPanelControls) }
     var showProviders by remember { mutableStateOf(false) }
@@ -457,7 +463,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     PlayerSystemBars(view, navBand)
     // Lyrics on screen keep it awake (a wide player shows them unless its other pane is picked), and so does a music
     // video while it plays (GitHub #169: the screen went off mid-video).
-    val lyricsInView = lyricsOpen || (wide && !queueOpen && !statsOpen)
+    val sideShut = paneClosable && sideClosed && !lyricsOpen && !queueOpen && !statsOpen
+    // Only what the listener does is kept, so an untouched player stays as it comes.
+    val keepSide = { if (paneClosable) sideMemory.keep(if (queueOpen) SidePane.QUEUE else if (sideClosed) SidePane.CLOSED else SidePane.LYRICS) }
+    val lyricsInView = lyricsOpen || (wide && !queueOpen && !statsOpen && !sideShut)
     val awake = lyricsInView || (videoMode && isPlaying)
     DisposableEffect(awake) {
         view.keepScreenOn = awake
@@ -572,7 +581,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             // #280: with "Reopen on the last page", Back leaves the player on that page: stepping back to the cover first
             // would make the cover the last page every time.
             lyricsOpen && !wide -> if (pageMemory != null) slideClosed() else closeLyrics()
-            queueOpen -> if (pageMemory != null && !wide) slideClosed() else queueOpen = false
+            queueOpen -> if (pageMemory != null && !wide) slideClosed() else { queueOpen = false; if (wide) keepSide() }
             statsOpen -> statsOpen = false
             else -> slideClosed()
         }
@@ -1153,13 +1162,19 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (wide) WidePlayerContent(
             song, isPlaying, buffering, position, hasNext, hasPrevious, videoMode, videoAvailable, lyricsState, covered,
             canvas, canvasSaved, artRequest, volume,
-            pane = when { queueOpen -> PlayerPane.QUEUE; statsOpen -> PlayerPane.STATS; else -> PlayerPane.LYRICS },
+            pane = when { queueOpen -> PlayerPane.QUEUE; statsOpen -> PlayerPane.STATS; sideShut -> null; else -> PlayerPane.LYRICS },
             onPane = { p ->
                 // The lyrics are the wide player's resting pane; the flags only say when another one is picked.
                 lyricsOpen = false
                 queueOpen = p == PlayerPane.QUEUE
                 statsOpen = p == PlayerPane.STATS
+                if (p == PlayerPane.LYRICS) sideClosed = false
+                if (p != PlayerPane.STATS) keepSide()
             },
+            paneClosable = paneClosable,
+            // Queue or stats off: back to what was under them (the lyrics, or nothing).
+            onPaneRest = { queueOpen = false; statsOpen = false; keepSide() },
+            onPaneClose = { lyricsOpen = false; queueOpen = false; statsOpen = false; sideClosed = true; keepSide() },
             dismissGesture = dismissGesture,
             onMore = { showActions = true },
             onLyricsSource = { showProviders = true },
