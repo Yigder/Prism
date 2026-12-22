@@ -69,6 +69,8 @@ class AdaptQueueTest {
         PlaybackServices.running = null
         clean()
         c.settings.setAdaptRadio(true)
+        // Back on before the next test reads it.
+        repeat(200) { if (!c.settings.current.behavior.adaptRadio) { idle(20); Thread.sleep(10) } }
         idle()
     }
 
