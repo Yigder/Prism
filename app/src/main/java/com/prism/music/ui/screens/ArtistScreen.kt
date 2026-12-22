@@ -12,6 +12,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -117,6 +118,8 @@ import com.prism.music.ui.components.ShareTarget
 import com.prism.music.ui.components.SignatureSample
 import com.prism.music.ui.components.SongActionsSheet
 import com.prism.music.ui.components.SongRow
+import com.prism.music.ui.components.columns
+import com.prism.music.ui.components.wideRoom
 import com.prism.music.ui.components.dissolveBottom
 import com.prism.music.ui.components.frostFill
 import com.prism.music.ui.components.playable
@@ -1086,7 +1089,7 @@ internal fun shelfMoreRoute(shelf: Shelf): String? = shelf.moreBrowseId?.let { i
  * page), so every song is listed and the page's own title stands for the heading (#69: it showed the first six under
  * an empty heading).
  */
-fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whole: Boolean = false, place: Int = 0, open: (BrowseItem) -> Unit) {
+fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whole: Boolean = false, place: Int = 0, two: Boolean = false, open: (BrowseItem) -> Unit) {
     val songs = shelf.items.filterIsInstance<SongItem>().map { it.song }
     // Keys carry the shelf's [place] on the page and each row's own: two shelves can share a title, and a shelf can list
     // a song twice (#346's "Key was already used" crash).
@@ -1096,7 +1099,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whol
             SectionHeader(shelf.title, onMore = shelfMoreRoute(shelf)?.let { route -> { nav.go(route) } })
         }
         val shown = if (whole) songs else songs.take(6)
-        items(shown.size, key = { i -> "s:$place:$i:" + shown[i].id }) { i ->
+        columns(shown, whole && two, key = { i, s -> "s:$place:$i:" + s.id }) { i, _ ->
             val c = LocalContainer.current
             SongRow(shown[i]) { c.player.playTapped(songs, i, QueueSource(QueueKind.OTHER, shelf.title)) }
         }
@@ -1131,6 +1134,9 @@ fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) 
     }
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     var sort by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(ReleaseSort.NEWEST) }
+    val window = com.prism.music.ui.theme.LocalWindowLayout.current
+    BoxWithConstraints {
+    val two = window.wideRoom(maxWidth)
     com.prism.music.ui.components.SubPage(title.ifBlank { tr(R.string.browse) }, bottomPadding) {
         when (val s = load.state) {
             Load.Loading -> item { LoadingState() }
@@ -1144,10 +1150,11 @@ fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) 
                     // down the page, rather than one sideways carousel.
                     shelf.items.none { it is SongItem } && (shelf.grid || s.value.size == 1) ->
                         cardGrid(shelf, place, showTitle = s.value.size > 1) { nav.open(it, onSong) }
-                    else -> shelfItems(shelf, whole = s.value.size == 1, place = place) { nav.open(it, onSong) }
+                    else -> shelfItems(shelf, whole = s.value.size == 1, place = place, two = two) { nav.open(it, onSong) }
                 }
             }
         }
+    }
     }
 }
 
