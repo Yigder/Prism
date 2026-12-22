@@ -99,13 +99,13 @@ fun PodcastsScreen(bottomPadding: Dp) {
     val load = rememberLoad("podcasts:$signedIn") {
         coroutineScope {
             val shows = async { if (signedIn) runCatching { c.ytm.libraryPodcasts() }.getOrDefault(emptyList()) else emptyList() }
-            val saved = async { if (signedIn) c.ytm.savedEpisodes() else emptyList() }
+            val saved = async { runCatching { if (signedIn) c.ytm.savedEpisodes() else emptyList() } }
             // YouTube decides by the network's country whether there's a Podcasts page at all: where there isn't
             // (Egypt, #18) it answers "Requested entity was not found", signed in or not. The rest of the page still shows.
             val home = async { runCatching { c.ytm.podcastsHome() } }
             val h = home.await()
             val yours = shows.await()
-            val later = saved.await()
+            val later = saved.await().getOrDefault(emptyList())
             if (h.isFailure && yours.isEmpty() && later.isEmpty() && h.exceptionOrNull() !is com.prism.music.data.innertube.InnerTubeException) throw h.exceptionOrNull()!!
             PodcastsHome(yours, later, h.getOrDefault(emptyList()))
         }
