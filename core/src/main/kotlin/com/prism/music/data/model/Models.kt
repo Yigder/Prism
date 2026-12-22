@@ -107,6 +107,12 @@ data class PlaylistItem(
     val owned: Boolean = false,
 ) : BrowseItem
 
+/**
+ * The listener's own playlists first, the rest after them, each in its order: "Add to playlist" offers these. Someone
+ * else's stays offered ([PlaylistItem.owned] is also false for a collaborative one, which takes songs).
+ */
+fun List<PlaylistItem>.ownedFirst(): List<PlaylistItem> = sortedByDescending { it.owned }
+
 data class ArtistItem(
     override val id: String,
     override val title: String,

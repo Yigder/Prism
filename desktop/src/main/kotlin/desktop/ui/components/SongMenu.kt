@@ -39,6 +39,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.prism.music.data.model.ownedFirst
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import desktop.ui.theme.PrismDesktopTheme
@@ -264,7 +265,7 @@ fun AddToPlaylistDialog(
     val colors = PrismDesktopTheme.colors
     val shapes = PrismDesktopTheme.shapes
     val editablePlaylists = remember(playlists) {
-        playlists.filter { it.id != "LM" && !it.isMix }
+        playlists.filter { it.id != "LM" && !it.isMix }.ownedFirst()
     }
 
     AlertDialog(

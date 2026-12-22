@@ -84,6 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.prism.music.data.model.ownedFirst
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.BrowseItem
@@ -1144,7 +1145,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
         com.prism.music.data.PrismAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
     }
     val mine = prismLists.filter { it.smart == null && it.id !in shadowedCopies }.map { it.item() } +
-        (if (signedIn) playlists.filterIsInstance<PlaylistItem>().filter { !it.id.startsWith("LM") && !it.isMix } else emptyList())
+        (if (signedIn) playlists.filterIsInstance<PlaylistItem>().filter { !it.id.startsWith("LM") && !it.isMix }.ownedFirst() else emptyList())
     val shown = if (query.isBlank()) mine else mine.filter { it.title.contains(query.trim(), ignoreCase = true) }
     // #246 (1.8.1): the playlists that already have it, from what's on the phone (Prism playlists, the kept copies of
     // playlists opened before, what was added since): nothing is asked from YouTube for the marks.
