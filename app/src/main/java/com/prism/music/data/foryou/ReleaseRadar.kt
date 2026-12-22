@@ -131,7 +131,7 @@ class ReleaseRadar(private val c: AppContainer) {
             runCatching { withContext(Dispatchers.IO) { c.ytm.librarySubscriptions() } }.getOrNull().orEmpty().map { FavoriteRef(it.id, it.title) }
         val library = c.library.artists.value.map { FavoriteRef(it.id, it.title) }
         val turn = prefs.getInt(TURN, 0)
-        val list = watchList(starred, played, followed, library, turn) { c.exclusions.isArtistExcluded(it.id, it.name) }
+        val list = watchList(starred, played, followed, library, turn) { c.exclusions.isArtistExcluded(it.id, it.name) || c.exclusions.isArtistNotNow(it.id, it.name) }
         prefs.edit().putInt(TURN, turn + 1).apply()
         return list
     }
@@ -168,7 +168,7 @@ class ReleaseRadar(private val c: AppContainer) {
         if (!force && prefs.getString(PLAYLIST_WEEK, null) == week && c.db.mixes().get(MadeForYou.RADAR) != null) return
         val releases = c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, 14) }
         val size = if (c.settings.current.behavior.longMixes) MadeForYou.LONG_MIX else MAX_SONGS
-        val songs = radarSongs(releases, size, c.library::isDisliked) { r ->
+        val songs = radarSongs(releases, size, { c.library.isDisliked(it) || c.exclusions.isSongNotNow(it) }) { r ->
             runCatching { withContext(Dispatchers.IO) { c.ytm.album(r.id) } }.getOrNull()
         }
         val artists = releases.map { it.artistName }.distinct()

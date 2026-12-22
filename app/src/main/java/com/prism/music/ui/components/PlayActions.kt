@@ -420,13 +420,13 @@ private suspend fun listStart(c: AppContainer, target: Playable, shuffle: Boolea
             val chunk = c.ytm.playlistPage(token!!)
             token = chunk.next
             count += chunk.songs.size
-            val kept = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, chunk.songs, c.library.dislikedIds.value)
+            val kept = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, chunk.songs, c.library.leftOut())
             if (kept.isNotEmpty()) return@rest kept
         }
         null
     }
     val mode = c.settings.current.behavior.explicitContent
-    var songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, page.songs, c.library.dislikedIds.value).distinctBy { it.id }
+    var songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, page.songs, c.library.leftOut()).distinctBy { it.id }
     while (songs.none { com.prism.music.data.ExplicitFilter.plays(mode, it) }) songs = (songs + (rest() ?: break)).distinctBy { it.id }
     return ListStart(songs, source, rest.takeIf { token != null })
 }
@@ -449,7 +449,7 @@ private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean
             else com.prism.music.data.foryou.MadeForYou.filterDisliked(
                 item.id,
                 orKept(c, item.id.removePrefix("VL")) { c.ytm.playlistAll(item.id, PLAYLIST_QUEUE_LIMIT) }.songs,
-                c.library.dislikedIds.value,
+                c.library.leftOut(),
             ) to QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id.removePrefix("VL"), page = item)
         is ArtistItem -> {
             val a = c.ytm.artist(item.id)

@@ -80,7 +80,7 @@ object BringOver {
     val PREFS = listOf("artist_prefs", "song_versions", "lyric_offsets", "best_part_mine", "exclusions", "dislikes")
 
     /** Preferences that hold a list: the two sides' lists are joined rather than one kept. */
-    private val LIST_KEYS = mapOf("artist_prefs" to setOf("favorites"), "exclusions" to setOf("artists", "playlists", "songs"), "dislikes" to setOf("ids"))
+    private val LIST_KEYS = mapOf("artist_prefs" to setOf("favorites"), "exclusions" to setOf("artists", "playlists", "songs", "not_now_songs", "not_now_artists"), "dislikes" to setOf("ids"))
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val idPattern = Regex("[A-Za-z0-9_-]{11}")
@@ -251,9 +251,12 @@ object BringOver {
             name == "exclusions" -> {
                 val a = (mine as? String)?.let { runCatching { json.decodeFromString(excluded, it) }.getOrNull() }.orEmpty()
                 val b = (incoming as? String)?.let { runCatching { json.decodeFromString(excluded, it) }.getOrNull() } ?: return null
-                val add = b.filter { e -> e.id.length <= MAX_KEY && a.none { it.id == e.id || (key == "artists" && it.name.equals(e.name, ignoreCase = true)) } }
+                val byName = key == "artists" || key == "not_now_artists"
+                fun same(x: Excluded, y: Excluded) = x.id == y.id || (byName && x.name.equals(y.name, ignoreCase = true))
+                // One already here is kept, unless the incoming "not now" ends later.
+                val add = b.filter { e -> e.id.length <= MAX_KEY && a.none { same(it, e) && it.until >= e.until } }
                     .distinctBy { it.id }.map { it.copy(name = it.name.take(200)) }
-                if (add.isEmpty()) null else "s:" + json.encodeToString(excluded, a + add)
+                if (add.isEmpty()) null else "s:" + json.encodeToString(excluded, a.filterNot { old -> add.any { same(old, it) } } + add)
             }
             name == "dislikes" -> {
                 val a = (mine as? Set<*>)?.filterIsInstance<String>().orEmpty().toSet()

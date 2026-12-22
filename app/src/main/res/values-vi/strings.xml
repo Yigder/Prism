@@ -767,6 +767,13 @@
     <string name="exclusions">Loại trừ</string>
     <string name="what_prism_leaves_out_of_your">Những gì Prism bỏ ra khỏi đề xuất cho bạn</string>
     <string name="bring_back">Khôi phục</string>
+    <string name="not_now_30_days">Để sau (30 ngày)</string>
+    <string name="not_now_left_out">Đã tạm ẩn 30 ngày</string>
+    <string name="not_now_note">Không xuất hiện trong lựa chọn của Prism cho đến hạn. Gu nghe nhạc của bạn vẫn giữ nguyên.</string>
+    <string name="recommend_again">Đề xuất lại</string>
+    <plurals name="n_days_left">
+        <item quantity="other">Còn %d ngày</item>
+    </plurals>
     <string name="artists_not_to_play">Nghệ sĩ không phát</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Không bao giờ có trong đài phát, tự động phát, Trộn bài thông minh, mix của bạn hay Tải xuống thông minh. Khi bạn chủ động yêu cầu, họ vẫn phát.</string>
     <string name="playlists_left_out_of_your_taste">Danh sách phát không tính vào gu nhạc</string>

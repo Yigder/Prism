@@ -767,6 +767,14 @@
     <string name="exclusions">Ausschlüsse</string>
     <string name="what_prism_leaves_out_of_your">Was Prism aus deinen Empfehlungen weglässt</string>
     <string name="bring_back">Zurückholen</string>
+    <string name="not_now_30_days">Gerade nicht (30 Tage)</string>
+    <string name="not_now_left_out">Für 30 Tage ausgeblendet</string>
+    <string name="not_now_note">Bis zum Ablauf nicht in Prisms Vorschlägen. Dein Geschmacksprofil bleibt, wie es ist.</string>
+    <string name="recommend_again">Wieder empfehlen</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Noch %d Tag</item>
+        <item quantity="other">Noch %d Tage</item>
+    </plurals>
     <string name="artists_not_to_play">Künstler, die nicht gespielt werden</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Nie in Radios, Autoplay, Smart Shuffle, deinen Mixen oder Smart Downloads. Wenn du sie selbst auswählst, werden sie trotzdem gespielt.</string>
     <string name="playlists_left_out_of_your_taste">Playlists, die nicht zu deinem Geschmack zählen</string>

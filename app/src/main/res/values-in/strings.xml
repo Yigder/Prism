@@ -767,6 +767,13 @@
     <string name="exclusions">Pengecualian</string>
     <string name="what_prism_leaves_out_of_your">Yang dikecualikan Prism dari rekomendasimu</string>
     <string name="bring_back">Kembalikan</string>
+    <string name="not_now_30_days">Jangan dulu (30 hari)</string>
+    <string name="not_now_left_out">Disisihkan selama 30 hari</string>
+    <string name="not_now_note">Tidak muncul di pilihan Prism sampai tanggalnya. Selera Anda tetap sama.</string>
+    <string name="recommend_again">Rekomendasikan lagi</string>
+    <plurals name="n_days_left">
+        <item quantity="other">Tersisa %d hari</item>
+    </plurals>
     <string name="artists_not_to_play">Artis yang tidak diputar</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Tidak pernah ada di radio, putar otomatis, Acak Pintar, mix kamu, atau Download Pintar. Jika diminta, tetap diputar.</string>
     <string name="playlists_left_out_of_your_taste">Playlist yang dikecualikan dari seleramu</string>

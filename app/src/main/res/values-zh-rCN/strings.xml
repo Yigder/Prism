@@ -767,6 +767,13 @@
     <string name="exclusions">排除项</string>
     <string name="what_prism_leaves_out_of_your">Prism 不纳入你推荐的内容</string>
     <string name="bring_back">恢复</string>
+    <string name="not_now_30_days">暂时不听（30 天）</string>
+    <string name="not_now_left_out">30 天内不再推荐</string>
+    <string name="not_now_note">到期前不会出现在 Prism 的推荐中，你的口味记录保持不变。</string>
+    <string name="recommend_again">恢复推荐</string>
+    <plurals name="n_days_left">
+        <item quantity="other">还剩 %d 天</item>
+    </plurals>
     <string name="artists_not_to_play">不播放的艺人</string>
     <string name="never_in_radios_autoplay_smart_shuffle">绝不出现在电台、自动播放、智能随机播放、你的合辑或智能下载中。你主动点播时仍会播放。</string>
     <string name="playlists_left_out_of_your_taste">不计入口味的播放列表</string>

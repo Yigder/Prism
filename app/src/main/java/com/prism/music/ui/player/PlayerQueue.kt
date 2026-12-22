@@ -112,14 +112,21 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     // takes the mark off, and likes it again if marking it is what unliked it.
     val notForMe: (QueueEntry) -> Unit = { entry ->
         val liked = c.library.isLiked(entry.song.id)
+        val notNow = c.exclusions.notNowSongs.value.firstOrNull { it.id == entry.song.id }
         c.library.setDisliked(entry.song, true)
         pc.removeForUndo(entry.index)?.let { putBack ->
             undo = entry.song.title to {
                 putBack()
                 c.library.setDisliked(entry.song, false)
                 if (liked) c.library.setLiked(entry.song, true)
+                notNow?.let { c.exclusions.setSongNotNow(it, true) }
             }
         }
+    }
+    // "Not now" takes it out the same way, and Undo puts both back.
+    val notNow: (QueueEntry) -> Unit = { entry ->
+        val back = c.library.setSongNotNow(entry.song)
+        pc.removeForUndo(entry.index)?.let { putBack -> undo = entry.song.title to { putBack(); back() } }
     }
 
     // A queue made for editing (R11, #159): hold a song to pick several and move or take them out together; each song's
@@ -147,6 +154,7 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
                 com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
             ),
             onNotForMe = { notForMe(e) },
+            onNotNow = { notNow(e) },
         ) { menuFor = null }
     }
     adding?.let { songs -> com.prism.music.ui.components.PlaylistPicker(songs, tr(R.string.from_your_queue)) { adding = null } }

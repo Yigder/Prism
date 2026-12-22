@@ -1698,7 +1698,7 @@ class AppContainer(val app: Application) {
         plays.learnAll(r.songPairs(), com.prism.music.data.meta.PairSource.RADIO)
         val base = if (settings.current.radioSongsOnly) r.songsOnly(keepFirst) else r
         // I38 (#625): disliked songs stay out of YouTube's mixes and radios.
-        val filtered = base.copy(songs = com.prism.music.data.foryou.MadeForYou.filterRadio(base.songs, library.dislikedIds.value, keepFirst))
+        val filtered = base.copy(songs = com.prism.music.data.foryou.MadeForYou.filterRadio(base.songs, library.leftOut(), keepFirst))
         return filtered.also { queue.counterparts.putAll(it.counterparts) }
     }
 

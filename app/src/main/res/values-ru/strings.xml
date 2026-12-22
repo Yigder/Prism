@@ -767,6 +767,16 @@
     <string name="exclusions">Исключения</string>
     <string name="what_prism_leaves_out_of_your">Что Prism не учитывает в твоих рекомендациях</string>
     <string name="bring_back">Вернуть</string>
+    <string name="not_now_30_days">Не сейчас (30 дней)</string>
+    <string name="not_now_left_out">Скрыто на 30 дней</string>
+    <string name="not_now_note">До этой даты не появится в подборках Prism. Ваш вкус не меняется.</string>
+    <string name="recommend_again">Снова рекомендовать</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Остался %d день</item>
+        <item quantity="few">Осталось %d дня</item>
+        <item quantity="many">Осталось %d дней</item>
+        <item quantity="other">Осталось %d дня</item>
+    </plurals>
     <string name="artists_not_to_play">Исполнители, которых не включать</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Никогда в радио, автовоспроизведении, умном перемешивании, твоих миксах или умных загрузках. Если ты сам их включишь, они сыграют.</string>
     <string name="playlists_left_out_of_your_taste">Плейлисты вне твоих вкусов</string>

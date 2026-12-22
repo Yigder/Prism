@@ -178,7 +178,25 @@ class LibraryRepository(private val c: AppContainer) {
 
     fun isDisliked(id: String) = id in dislikedIds.value
 
+    /** Songs Prism's own mixes and radios drop right away: "Not for me", and "Not now" until its date. */
+    fun leftOut(disliked: Set<String> = dislikedIds.value): Set<String> =
+        c.exclusions.songsNotNow().let { if (it.isEmpty()) disliked else disliked + it }
+
+    /** "Not now (30 days)" on a song; it replaces "Not for me". Returns what Undo does. */
+    fun setSongNotNow(song: Song): () -> Unit {
+        val wasDisliked = isDisliked(song.id)
+        if (wasDisliked) setDisliked(song, false)
+        val e = com.prism.music.data.foryou.Excluded(song.id, "${song.title} · ${song.artistText}", song.thumbnail)
+        c.exclusions.setSongNotNow(e, true)
+        return {
+            c.exclusions.setSongNotNow(e, false)
+            if (wasDisliked) setDisliked(song, true)
+        }
+    }
+
     fun setDisliked(song: Song, disliked: Boolean) {
+        // "Not for me" replaces "Not now".
+        if (disliked) c.exclusions.setSongNotNow(com.prism.music.data.foryou.Excluded(song.id, song.title), false)
         val next = if (disliked) dislikedIds.value + song.id else dislikedIds.value - song.id
         dislikedIds.value = next
         dislikePrefs.edit().putStringSet("ids", next).apply()

@@ -767,6 +767,14 @@
     <string name="exclusions">Uitsluitingen</string>
     <string name="what_prism_leaves_out_of_your">Wat Prism uit je aanbevelingen weglaat</string>
     <string name="bring_back">Terughalen</string>
+    <string name="not_now_30_days">Nu even niet (30 dagen)</string>
+    <string name="not_now_left_out">30 dagen overgeslagen</string>
+    <string name="not_now_note">Tot de einddatum niet in de selecties van Prism. Je smaak blijft zoals die is.</string>
+    <string name="recommend_again">Weer aanbevelen</string>
+    <plurals name="n_days_left">
+        <item quantity="one">Nog %d dag</item>
+        <item quantity="other">Nog %d dagen</item>
+    </plurals>
     <string name="artists_not_to_play">Artiesten om niet af te spelen</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Nooit in radio\'s, automatisch afspelen, Slimme shuffle, je mixen of Slimme downloads. Als je erom vraagt, spelen ze wel.</string>
     <string name="playlists_left_out_of_your_taste">Playlists die niet meetellen voor je smaak</string>

@@ -767,6 +767,14 @@
     <string name="exclusions">موارد کنارگذاشته</string>
     <string name="what_prism_leaves_out_of_your">آنچه Prism از پیشنهادهای شما کنار می‌گذارد</string>
     <string name="bring_back">برگرداندن</string>
+    <string name="not_now_30_days">فعلاً نه (۳۰ روز)</string>
+    <string name="not_now_left_out">برای ۳۰ روز کنار گذاشته شد</string>
+    <string name="not_now_note">تا پایان این مدت در انتخاب‌های Prism نمی‌آید. سلیقه‌تان تغییری نمی‌کند.</string>
+    <string name="recommend_again">دوباره پیشنهاد بده</string>
+    <plurals name="n_days_left">
+        <item quantity="one">%d روز مانده</item>
+        <item quantity="other">%d روز مانده</item>
+    </plurals>
     <string name="artists_not_to_play">هنرمندانی که پخش نشوند</string>
     <string name="never_in_radios_autoplay_smart_shuffle">هرگز در رادیوها، پخش خودکار، پخش تصادفی هوشمند، میکس‌ها یا دانلود هوشمند نمی‌آیند. اگر خودتان بخواهید، باز هم پخش می‌شوند.</string>
     <string name="playlists_left_out_of_your_taste">فهرست‌های پخش کنارگذاشته از سلیقه شما</string>

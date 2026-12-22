@@ -705,6 +705,7 @@ internal fun ArtistTopBar(
                             { menu = false; c.exclusions.setArtist(com.prism.music.data.foryou.Excluded(page.id, page.name, page.thumbnail), !out) },
                             leadingIcon = { Icon(PrismIcons.Block, null) },
                         )
+                        ArtistNotNowItem(com.prism.music.data.foryou.Excluded(page.id, page.name, page.thumbnail)) { menu = false }
                         // I335: a wrong flag on the AI list (only with "Skip AI-made songs" on and the artist on the list).
                         val aiSongs = c.exclusions.aiSongs
                         val aiAllowed by c.exclusions.aiAllowed.collectAsState()
@@ -1238,4 +1239,28 @@ private fun ReleaseCard(item: BrowseItem, modifier: Modifier, open: (BrowseItem)
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(bottom = 4.dp),
         )
     }
+}
+
+/** The artist menu's "Not now (30 days)", with Undo (back to "Don't play this artist" if it was that); while on, "Recommend again". */
+@Composable
+internal fun ArtistNotNowItem(artist: com.prism.music.data.foryou.Excluded, close: () -> Unit) {
+    val c = LocalContainer.current
+    val away by c.exclusions.notNowArtists.collectAsState()
+    val on = away.any { c.exclusions.daysLeft(it) > 0 && (it.id == artist.id || it.name.equals(artist.name, true)) }
+    DropdownMenuItem(
+        { Text(if (on) tr(R.string.recommend_again) else tr(R.string.not_now_30_days)) },
+        {
+            close()
+            if (on) c.exclusions.setArtistNotNow(artist, false)
+            else {
+                val forGood = c.exclusions.isArtistExcluded(artist.id, artist.name)
+                c.exclusions.setArtistNotNow(artist, true)
+                c.looks.offerUndo(tr(R.string.not_now_left_out)) {
+                    c.exclusions.setArtistNotNow(artist, false)
+                    if (forGood) c.exclusions.setArtist(artist, true)
+                }
+            }
+        },
+        leadingIcon = { Icon(if (on) PrismIcons.Undo else PrismIcons.Timer, null) },
+    )
 }

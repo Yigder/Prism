@@ -767,6 +767,14 @@
     <string name="exclusions">বাদ দেওয়া</string>
     <string name="what_prism_leaves_out_of_your">আপনার সাজেশন থেকে Prism যা বাদ রাখে</string>
     <string name="bring_back">ফিরিয়ে আনুন</string>
+    <string name="not_now_30_days">এখন নয় (৩০ দিন)</string>
+    <string name="not_now_left_out">৩০ দিনের জন্য বাদ দেওয়া হলো</string>
+    <string name="not_now_note">নির্দিষ্ট তারিখ পর্যন্ত Prism-এর বাছাই থেকে বাদ। আপনার রুচি আগের মতোই থাকবে।</string>
+    <string name="recommend_again">আবার সুপারিশ করুন</string>
+    <plurals name="n_days_left">
+        <item quantity="one">%d দিন বাকি</item>
+        <item quantity="other">%d দিন বাকি</item>
+    </plurals>
     <string name="artists_not_to_play">যে শিল্পীদের চালানো হবে না</string>
     <string name="never_in_radios_autoplay_smart_shuffle">রেডিও, অটোপ্লে, স্মার্ট শাফেল, আপনার মিক্স বা স্মার্ট ডাউনলোডে কখনও নয়। চাইলে তবুও চলবে।</string>
     <string name="playlists_left_out_of_your_taste">আপনার রুচি থেকে বাদ রাখা প্লেলিস্ট</string>

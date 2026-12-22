@@ -767,6 +767,13 @@
     <string name="exclusions">除外</string>
     <string name="what_prism_leaves_out_of_your">Prism がおすすめから除外するもの</string>
     <string name="bring_back">元に戻す</string>
+    <string name="not_now_30_days">今はいい（30日間）</string>
+    <string name="not_now_left_out">30日間おすすめから外しました</string>
+    <string name="not_now_note">期限まで Prism のおすすめに出ません。好みの分析は変わりません。</string>
+    <string name="recommend_again">おすすめに戻す</string>
+    <plurals name="n_days_left">
+        <item quantity="other">残り%d日</item>
+    </plurals>
     <string name="artists_not_to_play">再生しないアーティスト</string>
     <string name="never_in_radios_autoplay_smart_shuffle">ラジオ、自動再生、スマートシャッフル、ミックス、スマートダウンロードには入りません。自分で選べば再生されます。</string>
     <string name="playlists_left_out_of_your_taste">好みから除外するプレイリスト</string>

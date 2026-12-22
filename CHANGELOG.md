@@ -4,6 +4,10 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+### New
+
+- **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
+
 ## 1.9.1
 
 ### New

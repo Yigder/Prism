@@ -158,7 +158,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         smartIds.forEach { id ->
             val st = downloads[id]?.state
             when {
-                c.library.isDisliked(id) -> { c.downloads.remove(id, byListener = false); removed++ }
+                c.library.isDisliked(id) || c.exclusions.isSongNotNow(id) -> { c.downloads.remove(id, byListener = false); removed++ }
                 st == Download.STATE_QUEUED && id !in addIds && canAdd -> { c.downloads.remove(id, byListener = false); removed++ }
                 st == Download.STATE_QUEUED && id !in target -> { c.downloads.remove(id, byListener = false); removed++ }
                 st == Download.STATE_COMPLETED && id !in target && rotated < 25 -> { c.downloads.remove(id, byListener = false); rotated++ }

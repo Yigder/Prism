@@ -767,6 +767,14 @@
     <string name="exclusions">Undantag</string>
     <string name="what_prism_leaves_out_of_your">Det som Prism utesluter ur dina rekommendationer</string>
     <string name="bring_back">Ta tillbaka</string>
+    <string name="not_now_30_days">Inte nu (30 dagar)</string>
+    <string name="not_now_left_out">Borttagen i 30 dagar</string>
+    <string name="not_now_note">Visas inte i Prisms urval förrän tiden gått ut. Din smak påverkas inte.</string>
+    <string name="recommend_again">Rekommendera igen</string>
+    <plurals name="n_days_left">
+        <item quantity="one">%d dag kvar</item>
+        <item quantity="other">%d dagar kvar</item>
+    </plurals>
     <string name="artists_not_to_play">Artister som inte ska spelas</string>
     <string name="never_in_radios_autoplay_smart_shuffle">Aldrig i radio, autouppspelning, Smart blandning, dina mixar eller Smarta nedladdningar. Om du ber om dem spelas de ändå.</string>
     <string name="playlists_left_out_of_your_taste">Spellistor som utesluts ur din smak</string>

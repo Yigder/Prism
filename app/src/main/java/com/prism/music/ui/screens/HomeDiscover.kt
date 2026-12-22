@@ -31,7 +31,7 @@ internal fun DiscoverMixSection(cfg: HomeSectionConfig, online: Boolean) {
     LaunchedEffect(id) { c.scope.launch { runCatching { c.discover.refresh(id) } } }
     val mixes by c.discover.mixes.collectAsState()
     val mix = mixes[id] ?: return
-    val disliked by c.library.dislikedIds.collectAsState()
+    val disliked = com.prism.music.ui.components.leftOutSongs()
     // Offline, only what plays without a connection (new songs mostly don't); disliked songs leave right away (I338 #625).
     val songs = remember(mix, online, disliked) {
         val clean = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, disliked)

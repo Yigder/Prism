@@ -497,7 +497,7 @@ private suspend fun playTop(c: com.prism.music.AppContainer, item: BrowseItem) {
             is SongItem -> c.player.playSingle(item.song)
             is AlbumItem -> c.player.playQueue(c.ytm.album(item.id).songs, 0, QueueSource(QueueKind.ALBUM, item.title, originId = item.id, page = item))
             is PlaylistItem -> {
-                val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.dislikedIds.value)
+                val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.leftOut())
                 if (songs.isNotEmpty()) c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id, page = item))
             }
             is ArtistItem -> {
