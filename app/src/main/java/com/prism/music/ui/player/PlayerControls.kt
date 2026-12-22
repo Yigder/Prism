@@ -550,15 +550,18 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         Box(Modifier.fillMaxWidth().offset(y = (-9).dp).heightIn(min = 16.dp)) {
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
-                if (left) Text(
-                    if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
-                    style = times, color = Color.White.copy(alpha = 0.55f),
-                    modifier = Modifier
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
-                        .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
-                )
+            // The bar fills and seeks left to right in every language (ThinSlider), so its times stand with it.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
+                    if (left) Text(
+                        if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
+                        style = times, color = Color.White.copy(alpha = 0.55f),
+                        modifier = Modifier
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+                            .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
+                    )
+                }
             }
             // What's between the times keeps clear of both, at the largest font too (round 4, A16: "Downloaded · Opus 160
             // kbps" lay over them). The room is the song's own length, the widest a time gets, so nothing moves as it plays.
@@ -718,36 +721,39 @@ internal fun TransportButtons(
     // With shuffle and repeat beside it, play's touch area gives a little room back (narrow phones).
     val playTouch = if (snug) 58.dp else if (compact) 76.dp else if (modes) 80.dp else 92.dp
     val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
-        if (modes) shuffle()
-        val prevIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Backward else PrismIcons.Previous
-        val nextIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Forward else PrismIcons.Next
-        val skip = if (style == TransportStyle.GLYPHS) skipSize else skipSize * 0.82f
-        // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
-        val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
-        val back = if (holdMs > 0) ({ onSeekBy(-holdMs) }) else null
-        val ahead = if (holdMs > 0) ({ onSeekBy(holdMs) }) else null
-        // A podcast episode skips within itself, as podcast players do: back 15 s, ahead 30 s.
-        if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_BACK_S, ahead = false, touch = 53.dp) { onSeekBy(-EPISODE_BACK_S * 1000L) }
-            else PreviousGlyph(prevIcon, skip, if (style == TransportStyle.GLYPHS) 0.85f else 1f, previousEnabled, holdSeek = back, onPrevious = onPrevious, onPreviousSong = onPreviousSong)
-        }
-        if (style == TransportStyle.GLYPHS) {
-            if (isLoading) {
-                LoadingPause(Modifier.size(playTouch), onPlayPause) {
-                    CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
+    // Media controls keep their places right to left too: the glyphs don't mirror, so Next would point back.
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+            if (modes) shuffle()
+            val prevIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Backward else PrismIcons.Previous
+            val nextIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Forward else PrismIcons.Next
+            val skip = if (style == TransportStyle.GLYPHS) skipSize else skipSize * 0.82f
+            // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
+            val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
+            val back = if (holdMs > 0) ({ onSeekBy(-holdMs) }) else null
+            val ahead = if (holdMs > 0) ({ onSeekBy(holdMs) }) else null
+            // A podcast episode skips within itself, as podcast players do: back 15 s, ahead 30 s.
+            if (skips || episode) {
+                if (episode) SkipGlyph(EPISODE_BACK_S, ahead = false, touch = 53.dp) { onSeekBy(-EPISODE_BACK_S * 1000L) }
+                else PreviousGlyph(prevIcon, skip, if (style == TransportStyle.GLYPHS) 0.85f else 1f, previousEnabled, holdSeek = back, onPrevious = onPrevious, onPreviousSong = onPreviousSong)
+            }
+            if (style == TransportStyle.GLYPHS) {
+                if (isLoading) {
+                    LoadingPause(Modifier.size(playTouch), onPlayPause) {
+                        CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
+                    }
+                } else {
+                    TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { onPlayPause() }
                 }
             } else {
-                TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { onPlayPause() }
+                PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
             }
-        } else {
-            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { onPlayPause() }
+            if (skips || episode) {
+                if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { onSeekBy(EPISODE_AHEAD_S * 1000L) }
+                else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { onNext() }
+            }
+            if (modes) repeat()
         }
-        if (skips || episode) {
-            if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { onSeekBy(EPISODE_AHEAD_S * 1000L) }
-            else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { onNext() }
-        }
-        if (modes) repeat()
     }
 }
 
