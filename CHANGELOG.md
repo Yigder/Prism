@@ -35,6 +35,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Linux:** A first Linux build of the desktop app to try, from chewygander's work.
 - **Three phone settings reach Windows:** show the output device as an icon, square music video cards on Home, and leave Milestones off Replay. Music video cards on Home are now wide unless you pick Square.
 - **Share songs as Spotify links:** for friends who use Spotify. Turn it on under Settings → Accounts & sharing, with Spotify connected, on the phone and on Windows. With no sure match, no internet or a slow answer you get the usual link (#892, #800).
+- **Open Spotify song and album links:** share, tap or paste one, and Prism finds the same song or album on YouTube Music. When it isn't sure, it asks which one you mean. On Windows, paste the link into search (#800).
+- **Fresh shuffle:** in Settings, Playback, set Shuffle to "Fresh first" and songs you heard in the last few days come later. Nothing is left out. Off until you pick it.
+- **Two new playlist sorts:** Least played and Not played lately.
 
 ### Fixed
 
