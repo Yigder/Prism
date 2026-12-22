@@ -71,6 +71,7 @@ object LooksTags {
     const val RESET_CONFIRM = "settings_looks_reset_confirm"
     const val NAME = "settings_looks_name"
     const val NEXT = "settings_looks_next"
+    const val PENDING = "settings_looks_pending"
     fun card(id: String) = "settings_look_$id"
 }
 
@@ -144,7 +145,19 @@ object LooksPage : PageSpec {
             AlertDialog(
                 onDismissRequest = { pending = null },
                 title = { Text(look.name) },
-                text = { Text(tr(R.string.you_see_a_look_first_and)) },
+                // Shown before anything changes, as on the phone: its page in its colors, and what taking it changes.
+                text = {
+                    if (looks == null) Text(tr(R.string.you_see_a_look_first_and))
+                    else Column(Modifier.testTag(LooksTags.PENDING), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        val s = remember(look) { looks.preview(look) }
+                        PageSample(rememberColors(s, com.prism.music.ui.theme.isAppDark(s)), Modifier.fillMaxWidth().height(160.dp))
+                        val changes = remember(look) { looks.changes(look) }
+                        Text(
+                            (changes?.let { "$it. " } ?: tr(R.string.it_looks_just_like_yours_now)) + tr(R.string.a_look_only_changes_how_prism),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                },
                 confirmButton = {
                     TextButton(onClick = {
                         pending = null

@@ -38,6 +38,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.test.captureToImage
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -121,6 +123,10 @@ class LooksExtrasUiTest {
         // The Look is shown first: Use this Look applies it.
         rule.waitUntil(10_000) { rule.onAllNodesWithTag(LooksTags.USE).fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithTag(CommunityTags.DIALOG).assertCountEquals(0)
+        rule.onNodeWithTag(LooksTags.PENDING, useUnmergedTree = true).assertIsDisplayed()
+        val dir = java.io.File("build/shots/left-pcui").apply { mkdirs() }
+        val dialog = rule.onNode(androidx.compose.ui.test.isDialog()).captureToImage().toAwtImage()
+        javax.imageio.ImageIO.write(dialog, "png", java.io.File(dir, "look-dialog.png"))
     }
 
     @Test fun anUnreadableGallerySaysWhy() {
