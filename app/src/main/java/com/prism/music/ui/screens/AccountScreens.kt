@@ -289,11 +289,12 @@ fun PrismAccountScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Uni
                         PrismOutlinedButton({
                             if (bringing != null) return@PrismOutlinedButton
                             bringing = tr(R.string.starting)
-                            scope.launch {
+                            // The app's scope: leaving the page must not stop the copy half-way.
+                            c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
                                 val r = runCatching { c.account.bringOver { bringing = it } }.getOrNull()
                                 bringing = null
                                 Toast.makeText(
-                                    context,
+                                    context.applicationContext,
                                     if (r == null) tr(R.string.couldn_t_reach_youtube_music_try)
                                     else tr(R.string.copied_playlists_albums_and_artists, trp(R.plurals.n_playlists, r.playlists), trp(R.plurals.n_albums, r.albums), trp(R.plurals.n_artists, r.artists)) + if (r.failed > 0) trp(R.plurals.n_playlists_couldn_t_be_read, r.failed) else "",
                                     Toast.LENGTH_LONG,

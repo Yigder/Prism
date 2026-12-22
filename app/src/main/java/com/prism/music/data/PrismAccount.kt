@@ -9,10 +9,13 @@ import com.prism.music.data.mirror.MirrorMarker
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.PlaylistItem
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import java.io.File
@@ -104,10 +107,11 @@ class PrismAccount(private val c: AppContainer) {
      * Copies the signed-in YouTube Music library into Prism: each playlist becomes a Prism playlist (copied again on a
      * later run, songs and all, rather than twice), saved albums are saved in Prism, and the library's artists are
      * starred here (on this phone only). The account itself isn't changed. [progress] gets "3 of 12 playlists…".
+     * One run at a time: a second tap waits and then only updates, rather than copying every playlist twice.
      */
-    suspend fun bringOver(progress: (String) -> Unit = {}): Brought = withContext(Dispatchers.IO) {
+    suspend fun bringOver(progress: (String) -> Unit = {}): Brought = bringing.withLock { withContext(Dispatchers.IO) {
         if (!c.settings.current.isLoggedIn) return@withContext Brought(0, 0, 0, 0)
-        runCatching { c.library.sync() }
+        orNullUnlessCancelled { c.library.sync() }
         // Prism's own mirrors in the account (B3) are never brought in as new playlists: by this device's links before
         // any read, by Prism's marker once read.
         val mirrors = c.playlistMirror.engine.mirrorIds()
@@ -116,20 +120,21 @@ class PrismAccount(private val c: AppContainer) {
         val brought = (_profile.value?.brought ?: emptyMap()).toMutableMap()
         var copied = 0
         var failed = 0
-        lists.forEachIndexed { i, p ->
+        copyEach(lists, { it.id }, brought, keep = { so -> _profile.value?.let { write(it.copy(brought = so)) } }) { i, p, copyId ->
             progress(tr(R.string.playlists_of, i + 1, lists.size))
-            val page = runCatching { c.ytm.playlistAll(p.id) }.getOrNull()
-            if (page == null) { failed++; return@forEachIndexed }
-            if (isPrismMirror(p.id, page.description, mirrors)) return@forEachIndexed
+            val page = orNullUnlessCancelled { c.ytm.playlistAll(p.id) }
+            if (page == null) { failed++; return@copyEach null }
+            if (isPrismMirror(p.id, page.description, mirrors)) return@copyEach null
             val songs = page.songs.filterNot { it.isLive }
-            val existing = brought[p.id]?.let { c.prismLibrary.list(it) }
+            val existing = copyId?.let { c.prismLibrary.list(it) }
+            copied++
             if (existing != null) {
                 c.prismLibrary.rename(existing.id, p.title, existing.description)
                 c.prismLibrary.replace(existing.id, songs)
+                existing.id
             } else {
-                brought[p.id] = c.prismLibrary.create(p.title, songs, tr(R.string.from_youtube_music))
+                c.prismLibrary.create(p.title, songs, tr(R.string.from_youtube_music))
             }
-            copied++
         }
         progress(tr(R.string.albums_and_artists))
         val now = System.currentTimeMillis()
@@ -140,11 +145,13 @@ class PrismAccount(private val c: AppContainer) {
         val starred = c.artistPrefs.favorites.value.map { it.id }.toSet()
         // Only the artists the account follows (#182): the library's artist list also holds the artist of every
         // library song, which starred ~1,000 artists for one listener.
-        val artists = runCatching { c.ytm.librarySubscriptions() }.getOrDefault(emptyList())
+        val artists = orNullUnlessCancelled { c.ytm.librarySubscriptions() }.orEmpty()
         artists.filter { it.id !in starred }.forEach { a -> c.artistPrefs.setFavorite(FavoriteArtist(a.id, a.title, a.thumbnail), true) }
         _profile.value?.let { write(it.copy(brought = brought, broughtAt = now)) }
         Brought(copied, albums.size, artists.size, failed)
-    }
+    } }
+
+    private val bringing = Mutex()
 
     /**
      * #653: deletes all kept Prism playlist copies created by [bringOver] and clears their mapping from the profile.
@@ -160,6 +167,24 @@ class PrismAccount(private val c: AppContainer) {
     }
 
     companion object {
+        /**
+         * Runs [copy] for each of [items] (it gets the copy made last time, if any, and answers the copy's id, or null for
+         * none). The mapping is [keep]t after every one, so a run cut off part-way doesn't copy the same playlists again.
+         */
+        internal suspend fun <T> copyEach(
+            items: List<T>, key: (T) -> String, brought: MutableMap<String, String>,
+            keep: (Map<String, String>) -> Unit, copy: suspend (Int, T, String?) -> String?,
+        ) {
+            items.forEachIndexed { i, item ->
+                val id = copy(i, item, brought[key(item)]) ?: return@forEachIndexed
+                brought[key(item)] = id
+                keep(brought.toMap())
+            }
+        }
+
+        private suspend fun <T> orNullUnlessCancelled(read: suspend () -> T): T? =
+            try { read() } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+
         /**
          * Release check 1.9.0 B3: one of Prism's own YouTube mirrors ("Keep Prism's playlists in your YouTube account"),
          * known by this device's links ([mirrorIds]) or by Prism's marker in its [description]. Bring over leaves it
