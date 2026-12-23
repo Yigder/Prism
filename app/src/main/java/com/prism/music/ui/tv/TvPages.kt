@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -351,7 +352,8 @@ internal fun androidx.compose.foundation.layout.BoxScope.TvPanel(name: String, o
                 .tvHoldsFocus(),
         ) {
             content()
-            TvSongMenuHost(menu)
+            // As wide as the queue's panel (the only one with songs), which it covers.
+            TvSongMenuHost(menu, Modifier.width(TV_QUEUE_WIDTH))
         }
     }
 }

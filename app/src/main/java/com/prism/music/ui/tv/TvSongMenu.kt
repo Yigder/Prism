@@ -128,9 +128,12 @@ private fun Modifier.tvFreshPress(): Modifier {
     }
 }
 
-/** Draws [menu]'s panel when a song's is open, and gives focus back to its item as the panel goes. */
+/**
+ * Draws [menu]'s panel when a song's is open, and gives focus back to its item as the panel goes. [modifier]: the
+ * panel's, for a host that needs it wider (over the queue, so none of the queue shows beside it).
+ */
 @Composable
-fun BoxScope.TvSongMenuHost(menu: TvSongMenu) {
+fun BoxScope.TvSongMenuHost(menu: TvSongMenu, modifier: Modifier = Modifier) {
     val memory = LocalTvFocusMemory.current
     val screen = LocalTvScreen.current
     LaunchedEffect(menu.returning) {
@@ -144,7 +147,7 @@ fun BoxScope.TvSongMenuHost(menu: TvSongMenu) {
     // Each opening starts on the panel's first action.
     remember(o) { memory.lastFocused.remove("$screen/$PANEL_SONG"); true }
     val close = { menu.close() }
-    TvPanel(PANEL_SONG, close) { TvActionPanel(o.title, o.actions(close), Modifier.tvFreshPress()) }
+    TvPanel(PANEL_SONG, close) { TvActionPanel(o.title, o.actions(close), modifier.tvFreshPress()) }
 }
 
 private const val PANEL_SONG = "song"

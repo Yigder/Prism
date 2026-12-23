@@ -2,6 +2,7 @@ package com.prism.music
 
 import android.app.Application
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -108,7 +109,7 @@ class TvSongMenuTest {
                 val memory = remember { TvFocusMemory() }
                 val menu = remember { TvSongMenu() }
                 CompositionLocalProvider(LocalContainer provides c, LocalTvFocusMemory provides memory, LocalTvScreen provides "c", LocalTvSongMenu provides menu) {
-                    Box(Modifier.fillMaxSize()) { content(); TvSongMenuHost(menu) }
+                    Box(Modifier.fillMaxSize().background(androidx.tv.material3.MaterialTheme.colorScheme.background)) { content(); TvSongMenuHost(menu) }
                 }
             }
         }
@@ -267,6 +268,10 @@ class TvSongMenuTest {
         back()
         compose.waitUntil(5_000) { focusedOn("$TAG_QUEUE/1") }
         assertEquals("only the menu closed: the queue is still there", true, shown(TAG_QUEUE))
+        hold("$TAG_QUEUE/1")
+        press("$TAG_ACTIONS/0", Key.DirectionLeft)
+        compose.waitUntil(5_000) { focusedOn("$TAG_QUEUE/1") }
+        assertEquals("Left closes only the menu too", true, shown(TAG_QUEUE))
     }
 
     @Test fun theHintIsSaidOnce() {

@@ -195,6 +195,8 @@ internal fun tvFit(solid: Int, gaps: Int, room: Int): TvFit {
     return TvFit(share, room / (solid + gaps * share))
 }
 
+internal val TV_QUEUE_WIDTH = 460.dp
+
 /**
  * The queue (TV): a panel over the player's right side, the playing song first, the rest under "Up next". Focus
  * opens on the next song; OK plays it, holding OK (or Menu) opens its menu (play next, remove: [onHold], whose
@@ -208,7 +210,7 @@ fun BoxScope.TvQueuePanel(
     val scheme = MaterialTheme.colorScheme
     Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(Color.Transparent, scheme.background.copy(alpha = 0.85f)))))
     Column(
-        modifier.align(Alignment.CenterEnd).fillMaxHeight().width(460.dp).tvGlass(TvShapes.panelStart, TvPanelOverPage).padding(vertical = 27.dp, horizontal = 24.dp).testTag(TAG_QUEUE),
+        modifier.align(Alignment.CenterEnd).fillMaxHeight().width(TV_QUEUE_WIDTH).tvGlass(TvShapes.panelStart, TvPanelOverPage).padding(vertical = 27.dp, horizontal = 24.dp).testTag(TAG_QUEUE),
     ) {
         Text(tr(R.string.up_next), style = MaterialTheme.typography.headlineSmall, color = scheme.onSurface)
         if (source != null) Text(tr(R.string.tv_playing_from, source), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
