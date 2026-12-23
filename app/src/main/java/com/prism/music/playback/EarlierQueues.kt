@@ -62,9 +62,6 @@ internal class EarlierQueues(private val dir: File, private val scope: Coroutine
         scope.launch(disk) { runCatching { make()?.let(::put) } }
     }
 
-    /** [keep] from queue.json's [text]: the queue about to be replaced while no player is up to ask. */
-    fun keepSaved(text: String, autoplayTitle: String) = keep { fromSaved(text, autoplayTitle, System.currentTimeMillis()) }
-
     /** Null when it's gone, unreadable or empty (which, put on the player, would empty the queue). */
     suspend fun read(id: String): EarlierQueue? = withContext(disk) { decode(File(dir, id))?.takeIf { it.queue.songs.isNotEmpty() } }
 
@@ -95,12 +92,15 @@ internal class EarlierQueues(private val dir: File, private val scope: Coroutine
 
     private fun put(entry: EarlierQueue) {
         dir.mkdirs()
+        // What a write cut short left behind: each file has a name of its own, so no later write takes its place.
+        dir.listFiles { f -> f.name.endsWith(".tmp") }?.forEach { it.delete() }
         val old = load()
         // The new one first: a write that fails leaves what was there.
-        writeAtomically(File(dir, "${entry.at}-${System.nanoTime()}.json"), InnerTube.json.encodeToString(EarlierQueue.serializer(), entry))
+        val file = File(dir, "${entry.at}-${System.nanoTime()}.json")
+        writeAtomically(file, InnerTube.json.encodeToString(EarlierQueue.serializer(), entry))
         val (same, others) = old.partition { it.second.sameList(entry) }
         (same + others.drop(KEPT - 1)).forEach { it.first.delete() }
-        publish(load())
+        publish(listOf(file to entry) + others)
     }
 
     private fun publish(all: List<Pair<File, EarlierQueue>>) {
@@ -141,8 +141,12 @@ internal class EarlierQueues(private val dir: File, private val scope: Coroutine
                 (0 until player.mediaItemCount).any { player.getMediaItemAt(it).placedMark }
         }
 
-        fun fromSaved(text: String, autoplayTitle: String, at: Long): EarlierQueue? {
-            val q = runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), text) }.getOrNull() ?: return null
+        /** The queue saved as queue.json's [text], at the newer [place] if there is one ([savedPlace]); null when it wasn't used. */
+        fun fromSaved(text: String, autoplayTitle: String, at: Long, place: QueuePlace? = null): EarlierQueue? {
+            val q = runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), text) }.getOrNull()?.let { q ->
+                val (index, position) = PlaceKeeper.start(q.songs.map { it.id }, q.index, q.positionMs, place, placeIsNewer = true)
+                q.copy(index = index, positionMs = position)
+            } ?: return null
             val first = if (q.shuffle) q.shuffleOrder.firstOrNull() ?: 0 else 0
             if (q.index == first && q.queued.isEmpty() && q.marked.isEmpty() && q.placed.isEmpty()) return null
             return entry(q, QueueSource(QueueKind.OTHER, q.title), autoplayTitle, at)

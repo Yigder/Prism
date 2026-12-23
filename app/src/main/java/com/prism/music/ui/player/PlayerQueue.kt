@@ -181,7 +181,8 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
 
     // 1.9.2: queues something else replaced, at the end; not during a party, whose queue isn't the listener's.
     val earlier by pc.earlier.rows.collectAsState()
-    LaunchedEffect(Unit) { pc.earlier.reload() }
+    // (Read from the phone once: up to five long queues. From then on the list is told of each change.)
+    LaunchedEffect(Unit) { if (pc.earlier.rows.value.isEmpty()) pc.earlier.reload() }
     val earlierShown = earlier.isNotEmpty() && !c.isTv && !c.queue.partyHolds && !c.queue.followingHost &&
         com.prism.music.ui.player.live.LocalAwayPlayer.current == null
 

@@ -805,19 +805,26 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * Something new is about to replace the queue: it is kept when it was used ([EarlierQueues.snapshot]). Called before
      * anything about the queue changes. Never in the way of what was asked for.
      */
-    private fun keepEarlier() {
+    private fun keepEarlier() { queueBefore()?.let(earlier::keep) }
+
+    /** What [keepEarlier] keeps, put together off the main thread; null when there's nothing to keep. */
+    internal fun queueBefore(): (() -> EarlierQueue?)? {
         // (A new queue still waiting on the fade-out: the one on the player was looked at when that was asked for, and
         // what's known about the queue is the new one's by now.)
-        if (c.isTv || heldForQueue != null) return
-        runCatching {
+        if (c.isTv || heldForQueue != null) return null
+        return runCatching {
             val p = player
-            if (p != null) EarlierQueues.snapshot(p, c.queue, tr(R.string.autoplay))?.let(earlier::keep)
-            // The service is gone and will put queue.json's queue back before the new one takes its place.
-            else if (!c.queue.partyHolds && !c.queue.followingHost) {
+            val autoplay = tr(R.string.autoplay)
+            // The service is gone and will put queue.json's queue back before the new one takes its place. Or a party's
+            // songs are lined up: the listener's own queue is the saved one, and the new one will be saved over it.
+            if (c.queue.partyHolds || p == null && !c.queue.followingHost) {
                 val saved = java.io.File(context.filesDir, "queue.json")
-                if (saved.exists()) earlier.keepSaved(saved.readText(), tr(R.string.autoplay))
+                if (!saved.exists()) return null
+                val text = saved.readText(); val place = savedPlace(context); val at = System.currentTimeMillis()
+                return { EarlierQueues.fromSaved(text, autoplay, at, place) }
             }
-        }.onFailure { AudioDiagnostics.log("queue", "the queue before couldn't be kept: $it") }
+            p?.let { EarlierQueues.snapshot(it, c.queue, autoplay) }
+        }.onFailure { AudioDiagnostics.log("queue", "the queue before couldn't be kept: $it") }.getOrNull()
     }
 
     /**
@@ -825,14 +832,25 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * The queue it takes over from is kept in its place, so nothing is lost. Not during a party.
      */
     fun playEarlier(id: String) {
+        // (Whatever is asked for while it's being read is the later wish.)
+        val asked = ++playToken
         scope.launch {
             val entry = earlier.read(id) ?: return@launch earlier.reload()
-            if (c.queue.partyHolds || c.queue.followingHost) return@launch
-            val replaced = player?.let { EarlierQueues.snapshot(it, c.queue, tr(R.string.autoplay), force = true) }
-            if (replaced == null) keepEarlier()
-            val smart = entry.queue.smart && entry.queue.shuffle
-            service?.dropAutoplay()
-            bringBack(com.prism.music.data.innertube.InnerTube.json.encodeToString(SavedQueue.serializer(), entry.queue), entry.source)
+            // A long one's items take a while to make. (I6: the phone's files under the ids they have now.)
+            val (q, items) = withContext(Dispatchers.Default) {
+                val q = entry.queue.let { it.copy(songs = c.localMusic.relinked(it.songs)) }
+                q to queueItems(q.songs, q.marked.toSet(), q.placed.toSet())
+            }
+            if (asked != playToken || c.queue.partyHolds || c.queue.followingHost) return@launch
+            val smart = q.smart && q.shuffle
+            // Asked once it is this one's turn: a new queue still fading in, or the saved one a service puts back as it
+            // comes up, is the one that goes.
+            var replaced: (() -> EarlierQueue?)? = null
+            withPlayer { p ->
+                replaced = runCatching { EarlierQueues.snapshot(p, c.queue, tr(R.string.autoplay), force = true) }.getOrNull()
+                service?.dropAutoplay()
+            }
+            bringBack(q, entry.source) { items }
             val token = playToken
             withPlayer { p ->
                 if (token != playToken) return@withPlayer
@@ -843,10 +861,14 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 ensureStarted()
                 p.play()
                 service?.maybeAutoplay()
-                // Saved as the queue there is before its entry goes.
-                saveLineUp()
-                earlier.remove(id)
-                replaced?.let(earlier::keep)
+                // Saved as the queue there is before its entry goes; off the main thread, as it may be a long one.
+                val before = replaced
+                val saved = { ok: Boolean ->
+                    if (ok) earlier.remove(id)
+                    before?.let(earlier::keep)
+                    Unit
+                }
+                service?.saveQueue(then = saved) ?: run { saveLineUp(); saved(true) }
             }
         }
     }
@@ -878,7 +900,12 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         ensureStarted()
         // 1.8.8: with "Blend when I skip" on, the song playing fades out over 200 ms before the new queue takes over.
         // Whatever is asked after this (a seek into the new queue, say) waits for it to start, and then runs in order.
-        startOrHold { p -> startNow(p, songs, startIndex, source, shuffle, startVideo, startMs, rest, dj, wasSmart, token, sameList, kept) }
+        val cold = player == null
+        startOrHold { p ->
+            // (A service that only came up now has put the saved queue's back.)
+            if (cold && token == playToken) c.queue.source.value = source
+            startNow(p, songs, startIndex, source, shuffle, startVideo, startMs, rest, dj, wasSmart, token, sameList, kept)
+        }
     }
 
     /** I24: the listener's queued songs still to come that a new list keeps ([QueueEdit.keptForNewList]); none as Prism comes. */
@@ -1283,6 +1310,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     fun bringBack(text: String?, source: QueueSource?) {
         val q = text?.let { runCatching { com.prism.music.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), it) }.getOrNull() } ?: SavedQueue(emptyList(), 0, 0, "")
+        bringBack(q, source) { queueItems(q.songs, q.marked.toSet(), q.placed.toSet()) }
+    }
+
+    /** [bringBack] with [q]'s songs as the player's [items]. */
+    private fun bringBack(q: SavedQueue, source: QueueSource?, items: () -> List<androidx.media3.common.MediaItem>) {
         val token = ++playToken
         stopFill()
         withPlayer { p ->
@@ -1302,7 +1334,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
                 return@withPlayer
             }
-            p.setMediaItems(queueItems(q.songs, q.marked.toSet(), q.placed.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            p.setMediaItems(items(), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
             // (Its first song's change was noted for the queue before.)
             c.queue.heard = null
             val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
@@ -1354,13 +1386,17 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         c.dj.setOn(false)
         c.queue.smartShuffle.value = false
         c.queue.smartPicks.value = emptySet()
-        c.queue.source.value = QueueSource(QueueKind.OTHER, title)
+        val source = QueueSource(QueueKind.OTHER, title)
+        c.queue.source.value = source
         c.queue.autoplayContinuation = null
         c.queue.autoplayStart.value = -1
         c.queue.userQueued.value = emptySet()
         ensureStarted()
+        val cold = player == null
         withPlayer { p ->
             if (asked.over) return@withPlayer
+            // (As in [startQueue].)
+            if (cold && !asked.overtaken) c.queue.source.value = source
             asked.begin()
             val start = index.coerceIn(0, songs.lastIndex)
             c.queue.newQueue()
@@ -1439,7 +1475,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun stop() = withPlayer { p ->
         ++playToken
         stopFill()
-        keepEarlier()
+        // (A party's songs: the listener's own queue is still the saved one, and comes back after it.)
+        if (!c.queue.partyHolds) keepEarlier()
         c.queue.newQueue()
         p.stop()
         p.clearMediaItems()

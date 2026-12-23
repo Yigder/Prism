@@ -173,13 +173,15 @@ internal fun resumptionOf(queueText: String?, place: QueuePlace?): Resumption? {
 internal fun savedResumption(context: Context): Resumption? {
     val queueFile = File(context.filesDir, "queue.json")
     val queueText = runCatching { queueFile.readText() }.getOrNull() ?: return null
-    val placeFile = File(context.filesDir, "queue-place.json")
-    val place = runCatching {
-        if (!placeFile.exists() || placeFile.lastModified() < queueFile.lastModified()) null
-        else InnerTube.json.decodeFromString(QueuePlace.serializer(), placeFile.readText())
-    }.getOrNull()
-    return resumptionOf(queueText, place)
+    return resumptionOf(queueText, savedPlace(context))
 }
+
+/** The place in the saved queue (`queue-place.json`), when it was kept after `queue.json` was written. */
+internal fun savedPlace(context: Context): QueuePlace? = runCatching {
+    val placeFile = File(context.filesDir, "queue-place.json")
+    if (!placeFile.exists() || placeFile.lastModified() < File(context.filesDir, "queue.json").lastModified()) null
+    else InnerTube.json.decodeFromString(QueuePlace.serializer(), placeFile.readText())
+}.getOrNull()
 
 /** A saved queue's songs as the player's items, the listener's added copies and moved songs marked again. */
 internal fun queueItems(songs: List<Song>, marked: Set<Int>, placed: Set<Int> = emptySet()) = songs.mapIndexed { i, s ->
@@ -3902,9 +3904,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * Writes what's lined up to queue.json. [now]: on this thread, for the last save as the service ends (1.7.9.3: it
      * went through [scope], which onDestroy cancels right after, so the final save could be dropped and the queue from
      * before came back; the in-app test PlaybackModesTest failed on it about every other run). Other saves go through
-     * one writer, in order, and every write goes to a temporary file first, then takes the real one's place.
+     * one writer, in order, and every write goes to a temporary file first, then takes the real one's place. [then]: once
+     * that is done, on the writer's thread, with whether it worked.
      */
-    internal fun saveQueue(now: Boolean = false) {
+    internal fun saveQueue(now: Boolean = false, then: (Boolean) -> Unit = {}) {
         // (A party by link's songs aren't the listener's queue: that stays saved, [QueueState.partyHolds].)
         if (!::player.isInitialized || c.queue.partyHolds) return
         val count = player.mediaItemCount
@@ -3915,7 +3918,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (count > 0) heldSongs = true else if (!heldSongs) return
         val text = queueTextOf(player, c.queue)
         placeKeeper.saved(currentPlace())
-        if (now) writeQueue(text()) else scope.launch(queueWriter) { writeQueue(text()) }
+        if (now) then(writeQueue(text())) else scope.launch(queueWriter) { then(writeQueue(text())) }
     }
 
     /** Whether this service's player has held songs yet (see [saveQueue]). */
@@ -3923,9 +3926,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     private val queueWriter = Dispatchers.IO.limitedParallelism(1)
 
-    @Synchronized private fun writeQueue(text: String) {
-        runCatching { writeAtomically(queueFile, text) }
-    }
+    @Synchronized private fun writeQueue(text: String): Boolean = runCatching { writeAtomically(queueFile, text) }.isSuccess
 
     private fun restoreQueue() {
         val q = runCatching { InnerTube.json.decodeFromString(SavedQueue.serializer(), queueFile.readText()) }.getOrNull() ?: return
@@ -4174,8 +4175,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // ---- Playing what a controller picked
 
         /** The queue there is, for "Earlier queues": asked before a car's or a spoken request changes anything about it. */
-        private fun queueBefore(): (() -> EarlierQueue?)? = if (c.isTv) null
-            else runCatching { EarlierQueues.snapshot(player, c.queue, tr(R.string.autoplay)) }.getOrNull()
+        private fun queueBefore(): (() -> EarlierQueue?)? = c.player.queueBefore()
 
         /** A car or voice request starts a new queue: the old one's added songs and Autoplay start go, as on the phone. */
         private fun forgetOldQueue(before: (() -> EarlierQueue?)?) {
