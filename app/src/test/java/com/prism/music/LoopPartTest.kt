@@ -306,7 +306,7 @@ class LoopPartTest {
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
             PrismTheme(settings, artworkColor = null) {
-                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav, LocalWindowLayout provides WindowLayout(360, 780, false)) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav, LocalWindowLayout provides androidx.compose.ui.platform.LocalConfiguration.current.let { WindowLayout(it.screenWidthDp, it.screenHeightDp, false) }) {
                     Box(Modifier.fillMaxSize()) { body() }
                 }
             }
@@ -335,10 +335,13 @@ class LoopPartTest {
 
     private fun shots(suffix: String) {
         play(from = 5_000)
+        // The wide player's moving parts never let the clock settle: it's stepped by hand.
+        compose.mainClock.autoAdvance = false
         content { NowPlayingScreen(onCollapse = {}) }
+        compose.mainClock.advanceTimeBy(1_500)
         assertEquals(0, tags())
         compose.runOnUiThread { assertTrue(loop.set(4_000, 12_000)) }
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1_500)
         assertEquals(1, tags())
         picture("loop-player$suffix")
     }
@@ -347,7 +350,7 @@ class LoopPartTest {
         shots("")
         compose.onNodeWithText(app.getString(R.string.loop_chip, "0:04", "0:12")).assertExists()
         compose.onNodeWithContentDescription(app.getString(R.string.loop_end)).performClick()
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(500)
         assertFalse(loop.on)
         assertEquals(0, tags())
     }
@@ -359,6 +362,9 @@ class LoopPartTest {
 
     @Config(qualifiers = "w800dp-h360dp-land-xhdpi")
     @Test fun inLandscape() = shots("-land")
+
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi")
+    @Test fun onATablet() = shots("-tablet")
 
     @Config(qualifiers = "ar-w360dp-h780dp-xhdpi")
     @Test fun rightToLeft() = shots("-rtl")
