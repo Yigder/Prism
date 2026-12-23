@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">প্লেলিস্ট লোড করুন</string>
     <string name="imp_link_reading">প্লেলিস্ট পড়া হচ্ছে…</string>
     <string name="imp_link_truncated">এই প্লেলিস্টে লিংকে দেখানোর চেয়ে বেশি গান আছে, তাই শুধু প্রথম %1$sটি পড়া হয়েছে। Prism-এ Spotify-তে সাইন ইন করলে সবগুলো আসবে।</string>
+    <string name="imp_link_cut_retry">শুধু প্রথম %1$sটি গান এসেছে। আবার চেষ্টা করুন।</string>
     <string name="imp_link_already_here">এই প্লেলিস্টের সব গান ইতিমধ্যেই Prism-এ রয়েছে।</string>
     <string name="imp_link_bad">এটি Spotify প্লেলিস্ট লিংক বলে মনে হচ্ছে না।</string>
     <string name="imp_link_private">এই প্লেলিস্টটি খোলা যায়নি। Spotify-এ এটি পাবলিক করা আছে কিনা দেখুন।</string>

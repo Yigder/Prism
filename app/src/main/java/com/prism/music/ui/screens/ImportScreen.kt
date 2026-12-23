@@ -257,12 +257,20 @@ fun ImportScreen(
                             }
                         }
                         if (item.truncated) {
+                            // I464: signed in already, so it doesn't ask for that: the read failed and can be tried again.
                             Text(
-                                tr(R.string.imp_link_truncated, formatCount(item.tracks.size)),
+                                tr(if (item.fullReadFailed) R.string.imp_link_cut_retry else R.string.imp_link_truncated, formatCount(item.tracks.size)),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = scheme.onSurfaceVariant,
                                 modifier = Modifier.testTag("import-link-truncated"),
                             )
+                            if (item.fullReadFailed) {
+                                PrismOutlinedButton(
+                                    onClick = { load(item.playlist.uri.orEmpty()) },
+                                    modifier = Modifier.testTag("import-link-retry"),
+                                    enabled = !bringing,
+                                ) { Text(tr(R.string.try_again)) }
+                            }
                         }
                         if (alreadyHere) {
                             Text(

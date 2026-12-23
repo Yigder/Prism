@@ -6180,6 +6180,7 @@
     <string name="imp_link_load">Carica playlist</string>
     <string name="imp_link_reading">Lettura della playlist…</string>
     <string name="imp_link_truncated">Questa playlist ha più brani di quanti ne mostri un link, quindi sono stati letti solo i primi %1$s. Accedendo a Spotify in Prism arrivano tutti.</string>
+    <string name="imp_link_cut_retry">Sono arrivati solo i primi %1$s brani. Riprova.</string>
     <string name="imp_link_already_here">Tutti i brani di questa playlist sono già in Prism.</string>
     <string name="imp_link_bad">Questo non sembra un link a una playlist di Spotify.</string>
     <string name="imp_link_private">Impossibile aprire questa playlist. Assicurati che sia pubblica su Spotify.</string>

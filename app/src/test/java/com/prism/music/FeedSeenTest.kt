@@ -39,6 +39,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.ConcurrentHashMap
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -154,6 +155,27 @@ class FeedSeenTest {
         compose.onNodeWithTag("feedNotForMe").performClick()
         compose.waitForIdle()
         idleUntil({ "the card that took its place wasn't remembered: ${remembered()}" }) { remembered() == keys("s0", "s1", "s2") }
+    }
+
+    /** #899: the next card's stream is asked for before its start is known, and nothing further or after leaving. */
+    @Test fun theNextSongsStreamIsAskedForAtOnceAndNotAfterLeaving() {
+        quietModel()
+        val asked = ConcurrentHashMap.newKeySet<String>()
+        compose.runOnUiThread {
+            model.askForStream = { asked += it }
+            flow<List<FeedModel.Card>>("_cards").value = listOf("s0", "s1", "s2", "s3").map { FeedModel.Card(song(it)) }
+            model.onScreen(0)
+        }
+        idleUntil({ "the next song's stream wasn't asked for: $asked" }) { asked.containsAll(setOf("s0", "s1")) }
+        assertEquals(setOf("s0", "s1"), asked.toSet())
+        idleUntil({ "the card on screen wasn't remembered" }) { remembered().isNotEmpty() }
+        assertEquals("the next one is ready, not shown", keys("s0"), remembered())
+        compose.runOnUiThread {
+            compose.activity.viewModelStore.clear()
+            model.onScreen(2)
+        }
+        repeat(20) { Thread.sleep(10); shadowOf(Looper.getMainLooper()).idle() }
+        assertEquals("nothing is asked for once the feed is closed", setOf("s0", "s1"), asked.toSet())
     }
 
     @Test fun cardsThatArriveWithNoScreenAreNotRemembered() {

@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">پلے لسٹ لوڈ کریں</string>
     <string name="imp_link_reading">پلے لسٹ پڑھی جا رہی ہے…</string>
     <string name="imp_link_truncated">اس پلے لسٹ میں لنک کے دکھائے گئے گانوں سے زیادہ گانے ہیں، اس لیے صرف پہلے %1$s پڑھے گئے۔ Prism میں Spotify پر سائن اِن کرنے سے سب آ جاتے ہیں۔</string>
+    <string name="imp_link_cut_retry">صرف پہلے %1$s گانے آئے۔ دوبارہ کوشش کریں۔</string>
     <string name="imp_link_already_here">اس پلے لسٹ کے تمام گانے پہلے ہی Prism میں موجود ہیں۔</string>
     <string name="imp_link_bad">یہ Spotify پلے لسٹ کا لنک نہیں لگتا۔</string>
     <string name="imp_link_private">یہ پلے لسٹ کھولی نہیں جا سکی۔ یقینی بنائیں کہ یہ Spotify پر عوامی ہے۔</string>

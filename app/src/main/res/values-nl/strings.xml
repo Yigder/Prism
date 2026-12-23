@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">Afspeellijst laden</string>
     <string name="imp_link_reading">Afspeellijst lezen…</string>
     <string name="imp_link_truncated">Deze afspeellijst heeft meer nummers dan een link laat zien, dus alleen de eerste %1$s zijn gelezen. Inloggen bij Spotify in Prism haalt ze allemaal binnen.</string>
+    <string name="imp_link_cut_retry">Alleen de eerste %1$s nummers zijn binnengekomen. Probeer het opnieuw.</string>
     <string name="imp_link_already_here">Alle nummers in deze afspeellijst staan al in Prism.</string>
     <string name="imp_link_bad">Dit lijkt geen Spotify-afspeellijstlink te zijn.</string>
     <string name="imp_link_private">Kan deze afspeellijst niet openen. Zorg dat deze op Spotify openbaar staat.</string>

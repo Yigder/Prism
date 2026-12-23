@@ -6275,6 +6275,7 @@
     <string name="imp_link_load">Wczytaj playlistę</string>
     <string name="imp_link_reading">Wczytywanie playlisty…</string>
     <string name="imp_link_truncated">Ta playlista ma więcej utworów, niż pokazuje link, więc przeczytano tylko pierwsze %1$s. Zalogowanie do Spotify w Prismie sprowadzi wszystkie.</string>
+    <string name="imp_link_cut_retry">Dotarło tylko pierwsze %1$s utworów. Spróbuj ponownie.</string>
     <string name="imp_link_already_here">Wszystkie utwory z tej playlisty są już w Prism.</string>
     <string name="imp_link_bad">To nie wygląda na link do playlisty Spotify.</string>
     <string name="imp_link_private">Nie udało się otworzyć tej playlisty. Upewnij się, że jest publiczna na Spotify.</string>

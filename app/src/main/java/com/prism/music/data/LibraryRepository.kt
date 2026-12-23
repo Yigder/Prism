@@ -270,10 +270,14 @@ class LibraryRepository(private val c: AppContainer) {
     fun setLiked(many: List<Song>, liked: Boolean) {
         val likable = many.filter { !it.isRss }
         if (likable.isEmpty()) return
-        c.scope.launch(Dispatchers.IO) { likable.forEach { runCatching { likeNow(it, liked) } } }
+        c.scope.launch(Dispatchers.IO) {
+            // #870: one line for the whole pick, not one a song.
+            if (downloadsOnLike(liked, c.settings.current.downloadLikes, c.isTv)) c.downloads.noteAutomatic("liked songs", likable)
+            likable.forEach { runCatching { likeNow(it, liked, note = false) } }
+        }
     }
 
-    private suspend fun likeNow(song: Song, liked: Boolean) {
+    private suspend fun likeNow(song: Song, liked: Boolean, note: Boolean = true) {
         // Liked or unliked here: the listener's own from now on, not another device's.
         com.prism.music.sync.PhoneSync.noteReceivedLikes(receivedLikesPrefs, remove = listOf(song.id))
         // L1 (1.8.8.5, #609): kept as it is here until a sync sees it on the account, whatever YouTube answered. Said before
@@ -287,7 +291,10 @@ class LibraryRepository(private val c: AppContainer) {
         c.lastFm.liked(song, liked)
         // A file on the phone is liked in Prism only: there's nothing to download or tell YouTube.
         if (song.isLocal) return
-        if (downloadsOnLike(liked, c.settings.current.downloadLikes, c.isTv)) c.downloads.download(song)
+        if (downloadsOnLike(liked, c.settings.current.downloadLikes, c.isTv)) {
+            if (note) c.downloads.noteAutomatic("liked song", listOf(song))
+            c.downloads.download(song)
+        }
         if (forAccount) runCatching { c.ytm.like(song.id, liked) }.onFailure { lastError.value = tr(R.string.couldn_t_sync_like, it.friendlyMessage()) }
     }
 
@@ -410,7 +417,9 @@ class LibraryRepository(private val c: AppContainer) {
             if (!read.complete) com.prism.music.playback.AudioDiagnostics.log("likes", "read ${fetched.size} likes, not all of them: none taken away")
             if (settled.resend.isNotEmpty()) com.prism.music.playback.AudioDiagnostics.log("likes", "${settled.resend.size} not on the account yet: sent again")
             settled.resend.forEach { (id, liked) -> run.ensureActive(); runCatching { c.ytm.like(id, liked) } }
-            likesToDownload(c.settings.current.downloadLikes, c.isTv, before, remote).forEach { c.downloads.download(it) }
+            val newLikes = likesToDownload(c.settings.current.downloadLikes, c.isTv, before, remote)
+            c.downloads.noteAutomatic("liked songs from the account", newLikes)
+            newLikes.forEach { c.downloads.download(it) }
             reloadPlaylists(run)
             readAlbums(run)
             readInto(artists, run, "artists", { it is ArtistItem }) { c.ytm.libraryArtists() }

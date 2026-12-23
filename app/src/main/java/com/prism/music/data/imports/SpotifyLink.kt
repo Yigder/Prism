@@ -1,6 +1,8 @@
 package com.prism.music.data.imports
 
+import com.prism.music.data.spotify.SpotifyError
 import com.prism.music.data.spotify.SpotifyTrack
+import com.prism.music.playback.AudioDiagnostics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -14,6 +16,7 @@ import kotlinx.serialization.json.longOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Reads a public Spotify playlist from its share link without a Spotify sign-in or API key.
@@ -50,6 +53,8 @@ object SpotifyLink {
             val coverUrl: String?,
             /** True when the playlist is longer than the [EMBED_CAP] songs the link's page lists, and was not read in full. */
             val truncated: Boolean = false,
+            /** I464: cut although the listener is signed in to Spotify, because reading the whole playlist failed. */
+            val fullReadFailed: Boolean = false,
         ) : Outcome()
 
         sealed class Error : Outcome() {
@@ -215,11 +220,18 @@ object SpotifyLink {
 
         var tracks = embed.tracks
         var truncated = embed.rawCount >= EMBED_CAP
+        var fullReadFailed = false
         if (truncated && fullRead != null) {
-            val whole = runCatching { fullRead(ref.id) }.getOrNull()
+            val read = runCatching { fullRead(ref.id) }
+            read.exceptionOrNull()?.let { if (it is CancellationException) throw it }
+            val whole = read.getOrNull()
             if (whole != null && whole.isNotEmpty() && whole.size >= tracks.size) {
                 tracks = whole
                 truncated = false
+            } else {
+                fullReadFailed = true
+                val why = read.exceptionOrNull()?.let(::why) ?: whole?.let { "${it.size} songs, fewer than the link's page" } ?: "no answer"
+                AudioDiagnostics.log("imports", "spotify_link: full read failed ($why), kept the link's ${tracks.size} songs")
             }
         }
 
@@ -230,8 +242,12 @@ object SpotifyLink {
             tracks = clean.map { LibraryTrack(it.title, it.artist, it.album, it.uri) },
             uri = "spotify:playlist:${ref.id}",
         )
-        Outcome.Loaded(playlist = playlist, tracks = clean, coverUrl = embed.coverUrl, truncated = truncated)
+        Outcome.Loaded(playlist = playlist, tracks = clean, coverUrl = embed.coverUrl, truncated = truncated, fullReadFailed = fullReadFailed)
     }
+
+    /** What failed, for the log: the error's kind and Spotify's status code only, never its message (it may hold an address). */
+    private fun why(e: Throwable): String =
+        e.javaClass.simpleName + ((e as? SpotifyError.Unavailable)?.let { " HTTP ${it.code}" } ?: "")
 
     private fun resolveRef(rawInput: String, http: OkHttpClient): Ref? {
         parse(rawInput)?.let { return it }

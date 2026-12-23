@@ -185,7 +185,16 @@ class SpotifyLinkTest {
                 as SpotifyLink.Outcome.Loaded
             assertEquals(100, outcome.tracks.size)
             assertTrue(outcome.truncated)
+            assertTrue(outcome.fullReadFailed)
         }
+    }
+
+    @Test fun signedOutACutPlaylistIsNotAFailedRead() = runBlocking {
+        val id = "5siKKcOnuhWQdX4RHe3Zbb"
+        val outcome = SpotifyLink.fetch("https://open.spotify.com/playlist/$id", embedOnlyClient(id, hugeEmbed(id, 100)))
+            as SpotifyLink.Outcome.Loaded
+        assertTrue(outcome.truncated)
+        assertFalse(outcome.fullReadFailed)
     }
 
     @Test fun theRequestSendsTheBrowserAgentPrismAlreadyUsesNothingCustom() = runBlocking {

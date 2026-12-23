@@ -6275,6 +6275,7 @@
     <string name="imp_link_load">Načíst playlist</string>
     <string name="imp_link_reading">Načítání playlistu…</string>
     <string name="imp_link_truncated">Tento playlist má víc skladeb, než odkaz ukazuje, proto se přečetlo jen prvních %1$s. Přihlášení ke Spotify v Prismu přinese všechny.</string>
+    <string name="imp_link_cut_retry">Přišlo jen prvních %1$s skladeb. Zkuste to znovu.</string>
     <string name="imp_link_already_here">Všechny skladby z tohoto playlistu už v Prismu jsou.</string>
     <string name="imp_link_bad">Toto nevypadá jako odkaz na playlist Spotify.</string>
     <string name="imp_link_private">Tento playlist se nepodařilo otevřít. Zkontrolujte, že je na Spotify veřejný.</string>

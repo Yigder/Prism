@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">Tải danh sách phát</string>
     <string name="imp_link_reading">Đang đọc danh sách phát…</string>
     <string name="imp_link_truncated">Danh sách này có nhiều bài hơn liên kết hiển thị, nên chỉ đọc được %1$s bài đầu. Đăng nhập Spotify trong Prism sẽ lấy được tất cả.</string>
+    <string name="imp_link_cut_retry">Chỉ lấy được %1$s bài đầu. Hãy thử lại.</string>
     <string name="imp_link_already_here">Tất cả bài hát trong danh sách phát này đã có trong Prism.</string>
     <string name="imp_link_bad">Đây không giống liên kết danh sách phát Spotify.</string>
     <string name="imp_link_private">Không thể mở danh sách phát này. Hãy đảm bảo danh sách đang ở chế độ công khai trên Spotify.</string>

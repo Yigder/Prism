@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">加载歌单</string>
     <string name="imp_link_reading">正在读取歌单…</string>
     <string name="imp_link_truncated">此歌单的歌曲比链接显示的更多，因此只读取了前 %1$s 首。在 Prism 中登录 Spotify 即可导入全部。</string>
+    <string name="imp_link_cut_retry">只读取到前 %1$s 首歌曲。请重试。</string>
     <string name="imp_link_already_here">此歌单中的所有歌曲都已在 Prism 中。</string>
     <string name="imp_link_bad">这看起来不是 Spotify 歌单链接。</string>
     <string name="imp_link_private">无法打开此歌单。请确认它已在 Spotify 中设为公开。</string>

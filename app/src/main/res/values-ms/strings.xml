@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">Muatkan senarai main</string>
     <string name="imp_link_reading">Membaca senarai main…</string>
     <string name="imp_link_truncated">Senarai main ini mempunyai lebih banyak lagu daripada yang ditunjukkan pautan, jadi hanya %1$s pertama dibaca. Log masuk ke Spotify dalam Prism akan membawa semuanya.</string>
+    <string name="imp_link_cut_retry">Hanya %1$s lagu pertama yang sampai. Cuba lagi.</string>
     <string name="imp_link_already_here">Semua lagu dalam senarai main ini sudah ada dalam Prism.</string>
     <string name="imp_link_bad">Itu tidak kelihatan seperti pautan senarai main Spotify.</string>
     <string name="imp_link_private">Tidak dapat membuka senarai main ini. Pastikan ia ditetapkan kepada awam di Spotify.</string>

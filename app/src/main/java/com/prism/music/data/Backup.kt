@@ -180,7 +180,7 @@ class Backup(private val c: AppContainer) {
         if (!f.exists()) return
         val songs = runCatching { InnerTube.json.decodeFromString(BackupManifest.serializer(), f.readText()).downloads }.getOrDefault(emptyList())
         f.delete()
-        c.downloads.downloadAll(songs)
+        c.downloads.downloadAll(songs, rule = com.prism.music.download.AUTO_RESTORED_BACKUP)
     }
 
     // ------------------------------------------------------------ Bring your Prism (1.8.0)

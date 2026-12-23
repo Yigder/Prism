@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">بارگیری پلی‌لیست</string>
     <string name="imp_link_reading">در حال خواندن پلی‌لیست…</string>
     <string name="imp_link_truncated">این پلی‌لیست آهنگ‌های بیشتری از آنچه پیوند نشان می‌دهد دارد، برای همین فقط %1$s آهنگ اول خوانده شد. با ورود به Spotify در Prism همه آن‌ها می‌آیند.</string>
+    <string name="imp_link_cut_retry">فقط %1$s آهنگ اول رسید. دوباره تلاش کنید.</string>
     <string name="imp_link_already_here">همه آهنگ‌های این پلی‌لیست از قبل در Prism هستند.</string>
     <string name="imp_link_bad">این شبیه لینک پلی‌لیست Spotify نیست.</string>
     <string name="imp_link_private">باز کردن این پلی‌لیست ممکن نشد. مطمئن شوید در Spotify عمومی است.</string>

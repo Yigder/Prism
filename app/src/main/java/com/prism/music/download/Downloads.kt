@@ -48,6 +48,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
+/** #870: rules named from screen or backup code, as the diagnostics log writes them (English, never shown). */
+const val AUTO_RESTORED_BACKUP = "restored backup"
+const val AUTO_LIKED_TURNED_ON = "download liked songs turned on"
 const val DOWNLOAD_CHANNEL = "downloads_quiet"
 private const val LEGACY_DOWNLOAD_CHANNEL = "downloads"
 
@@ -831,8 +834,28 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         if (unfinished.isNotEmpty()) removeMany(unfinished)
     }
 
-    /** A list's download: everything on it, but for the songs marked to skip (#221). */
-    fun downloadAll(songs: List<Song>) = PlaylistDownloads.wanted(songs, c.downloadSkips.ids.value, rowsKeptAs()).forEach(::download)
+    /**
+     * A list's download: everything on it, but for the songs marked to skip (#221). [rule]: set when no tap on a download
+     * button asked for it ([noteAutomatic]).
+     */
+    fun downloadAll(songs: List<Song>, rule: String? = null) {
+        val wanted = PlaylistDownloads.wanted(songs, c.downloadSkips.ids.value, rowsKeptAs())
+        rule?.let { noteAutomatic(it, wanted) }
+        wanted.forEach(::download)
+    }
+
+    /**
+     * #870: what started downloads on its own, in the diagnostics log: one line a batch with the [rule] and how many of
+     * [songs] are still to come down (no names, no account). Say it before queuing them.
+     */
+    fun noteAutomatic(rule: String, songs: List<Song>) {
+        if (!com.prism.music.playback.AudioDiagnostics.enabled) return
+        val n = songs.count { song ->
+            val state = _downloads.value[keptAs(song.id)]?.state
+            !song.isLocal && state != Download.STATE_COMPLETED && state != Download.STATE_DOWNLOADING && state != Download.STATE_QUEUED
+        }
+        if (n > 0) com.prism.music.playback.AudioDiagnostics.log("download", "automatic, $rule: $n ${if (n == 1) "song" else "songs"}")
+    }
 
     /**
      * Marks a song to skip in lists' downloads, or takes that back (#221). One still to come or failed stops there, so it

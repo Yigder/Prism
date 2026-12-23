@@ -234,7 +234,9 @@ class KeptPlaylists(private val c: AppContainer) {
         // What the download list says, not what's been loaded of it yet: a finished song added again would be fetched again.
         val known = d.knownIds() ?: return
         val deleted = synchronized(deletedLock) { deleted(id) }
-        PlaylistDownloads.toFetch(songs, c.downloadSkips.ids.value, c.downloadStandIns.value, known, d.failures.value.keys, deleted).forEach(d::download)
+        val fetch = PlaylistDownloads.toFetch(songs, c.downloadSkips.ids.value, c.downloadStandIns.value, known, d.failures.value.keys, deleted)
+        d.noteAutomatic("playlist kept downloaded", fetch)
+        fetch.forEach(d::download)
     }
 
     private companion object {

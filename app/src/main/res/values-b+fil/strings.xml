@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">I-load ang playlist</string>
     <string name="imp_link_reading">Binabasa ang playlist…</string>
     <string name="imp_link_truncated">Mas maraming kanta ang playlist na ito kaysa sa ipinapakita ng link, kaya ang unang %1$s lang ang nabasa. Maisasama ang lahat kapag nag-sign in ka sa Spotify sa Prism.</string>
+    <string name="imp_link_cut_retry">Ang unang %1$s kanta lang ang nakuha. Subukan ulit.</string>
     <string name="imp_link_already_here">Nasa Prism na ang lahat ng kanta sa playlist na ito.</string>
     <string name="imp_link_bad">Hindi mukhang link ng playlist sa Spotify iyan.</string>
     <string name="imp_link_private">Hindi mabuksan ang playlist na ito. Siguraduhing pampubliko ito sa Spotify.</string>

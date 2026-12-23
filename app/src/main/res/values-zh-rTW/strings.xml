@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">載入播放清單</string>
     <string name="imp_link_reading">正在讀取播放清單…</string>
     <string name="imp_link_truncated">這份播放清單的歌曲比連結顯示的更多，因此只讀取了前 %1$s 首。在 Prism 中登入 Spotify 即可匯入全部。</string>
+    <string name="imp_link_cut_retry">只讀取到前 %1$s 首歌曲。請再試一次。</string>
     <string name="imp_link_already_here">此播放清單中的所有歌曲都已在 Prism 中。</string>
     <string name="imp_link_bad">這看起來不是 Spotify 播放清單連結。</string>
     <string name="imp_link_private">無法開啟此播放清單。請確認它已在 Spotify 中設為公開。</string>

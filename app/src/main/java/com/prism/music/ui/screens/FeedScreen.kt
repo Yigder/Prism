@@ -113,6 +113,8 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
     private var fetching = false
     private val starting = HashSet<String>()
     private val looked = HashSet<String>()
+    /** What asks for a song's stream link ahead of its player (a test watches it). */
+    internal var askForStream: (String) -> Unit = { c.streams.resolve(it) }
 
     init { more() }
 
@@ -182,6 +184,10 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
     private fun startsAhead() {
         val list = _cards.value
         if (list.isEmpty()) return
+        // #899: a card's player waits for its start (the heat curve and lyrics, up to 5 s), and only then asked for its
+        // stream link. The songs that get players have their links asked for now, beside that wait (the resolver never
+        // looks one song up twice at once).
+        for (i in FeedPreload.window(current, list.size, c.dataSaving()).players) lookUp(list[i].song.id)
         for (i in current..minOf(current + 2, list.lastIndex)) {
             val song = list[i].song
             if (list[i].startMs != null || !starting.add(song.id)) continue
@@ -212,10 +218,12 @@ class FeedModel(app: Application) : AndroidViewModel(app) {
         // The main player stays paused while the feed plays, and after (the listener resumes it).
         if (play && wanted.isNotEmpty() && c.player.isPlaying.value) c.player.setPlaying(false)
         players.show(wanted, play)
-        for (i in window.lookups) {
-            val id = list[i].song.id
-            if (looked.add(id)) viewModelScope.launch(Dispatchers.IO) { runCatching { c.streams.resolve(id) } }
-        }
+        for (i in window.lookups) lookUp(list[i].song.id)
+    }
+
+    private fun lookUp(id: String) {
+        if (c.availableOffline(id) || !looked.add(id)) return
+        viewModelScope.launch(Dispatchers.IO) { runCatching { askForStream(id) } }
     }
 
     override fun onCleared() {

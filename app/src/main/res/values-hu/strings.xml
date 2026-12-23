@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">Lista betöltése</string>
     <string name="imp_link_reading">Lejátszási lista olvasása…</string>
     <string name="imp_link_truncated">Ennek a listának több száma van, mint amennyit egy link mutat, ezért csak az első %1$s lett beolvasva. Ha a Prismben bejelentkezel a Spotifyba, mind bekerül.</string>
+    <string name="imp_link_cut_retry">Csak az első %1$s szám érkezett meg. Próbáld újra.</string>
     <string name="imp_link_already_here">A lista minden dala már benne van a Prismben.</string>
     <string name="imp_link_bad">Ez nem tűnik Spotify-lejátszási lista hivatkozásának.</string>
     <string name="imp_link_private">Nem sikerült megnyitni a listát. Ellenőrizd, hogy nyilvános-e a Spotify-on.</string>

@@ -6465,6 +6465,7 @@
     <string name="imp_link_load">تحميل القائمة</string>
     <string name="imp_link_reading">جارٍ قراءة القائمة…</string>
     <string name="imp_link_truncated">تحتوي هذه القائمة على أغانٍ أكثر مما يعرضه الرابط، لذا قُرئت أول %1$s فقط. تسجيل الدخول إلى Spotify في Prism يجلبها كلها.</string>
+    <string name="imp_link_cut_retry">وصلت أول %1$s أغنية فقط. أعد المحاولة.</string>
     <string name="imp_link_already_here">كل أغاني هذه القائمة موجودة بالفعل في Prism.</string>
     <string name="imp_link_bad">لا يبدو هذا كرابط قائمة تشغيل Spotify.</string>
     <string name="imp_link_private">تعذر فتح هذه القائمة. تأكد من أنها عامة على Spotify.</string>

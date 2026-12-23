@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">โหลดเพลย์ลิสต์</string>
     <string name="imp_link_reading">กำลังอ่านเพลย์ลิสต์…</string>
     <string name="imp_link_truncated">เพลย์ลิสต์นี้มีเพลงมากกว่าที่ลิงก์แสดง จึงอ่านได้เพียง %1$s เพลงแรก การลงชื่อเข้าใช้ Spotify ใน Prism จะนำเข้ามาได้ทั้งหมด</string>
+    <string name="imp_link_cut_retry">ได้มาเพียง %1$s เพลงแรก ลองอีกครั้ง</string>
     <string name="imp_link_already_here">เพลงทั้งหมดในเพลย์ลิสต์นี้อยู่ใน Prism แล้ว</string>
     <string name="imp_link_bad">นี่ดูไม่เหมือนลิงก์เพลย์ลิสต์ของ Spotify</string>
     <string name="imp_link_private">เปิดเพลย์ลิสต์นี้ไม่ได้ โปรดตรวจสอบว่าตั้งเป็นสาธารณะบน Spotify แล้ว</string>

@@ -5990,6 +5990,7 @@
     <string name="imp_link_load">Muat playlist</string>
     <string name="imp_link_reading">Membaca playlist…</string>
     <string name="imp_link_truncated">Playlist ini punya lebih banyak lagu daripada yang ditampilkan tautan, jadi hanya %1$s pertama yang terbaca. Masuk ke Spotify di Prism akan membawa semuanya.</string>
+    <string name="imp_link_cut_retry">Hanya %1$s lagu pertama yang masuk. Coba lagi.</string>
     <string name="imp_link_already_here">Semua lagu di playlist ini sudah ada di Prism.</string>
     <string name="imp_link_bad">Ini tidak tampak seperti tautan playlist Spotify.</string>
     <string name="imp_link_private">Tidak dapat membuka playlist ini. Pastikan playlist bersifat publik di Spotify.</string>

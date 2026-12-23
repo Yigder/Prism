@@ -6085,6 +6085,7 @@
     <string name="imp_link_load">Φόρτωση λίστας</string>
     <string name="imp_link_reading">Ανάγνωση λίστας…</string>
     <string name="imp_link_truncated">Αυτή η playlist έχει περισσότερα τραγούδια από όσα δείχνει ο σύνδεσμος, γι\' αυτό διαβάστηκαν μόνο τα πρώτα %1$s. Αν συνδεθείτε στο Spotify μέσα στο Prism, θα έρθουν όλα.</string>
+    <string name="imp_link_cut_retry">Ήρθαν μόνο τα πρώτα %1$s τραγούδια. Δοκιμάστε ξανά.</string>
     <string name="imp_link_already_here">Κάθε τραγούδι αυτής της λίστας υπάρχει ήδη στο Prism.</string>
     <string name="imp_link_bad">Αυτός δεν μοιάζει με σύνδεσμο λίστας Spotify.</string>
     <string name="imp_link_private">Δεν ήταν δυνατό το άνοιγμα αυτής της λίστας. Βεβαιωθείτε ότι είναι δημόσια στο Spotify.</string>
