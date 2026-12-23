@@ -19,7 +19,7 @@ class PrismNameGuardTest {
     // A word of its own (after "\n" too), not a feature's name ("Prism Canvas"), not the full name, not "Prism-1.9.2.apk".
     // Endings count: "Prismben" and "Prisms" are "Prism" alone.
     private val alone = Regex(
-        """(?:(?<![A-Za-z0-9_./])|(?<=\\n))Prism(?![ -](?:Music|Canvas|Connect|Spatial|Blend|Rewind|Replay|Sample|Account|Home))(?!-%1\${'$'}s)""",
+        """(?:(?<![A-Za-z0-9_./])|(?<=\\n))Prism(?![ -](?:Music|Canvas|Connect|Spatial|Blend|Rewind|Replay|Sample|Account))(?!-%1\${'$'}s)""",
     )
 
     private fun strings(file: File): List<Pair<String, String>> {

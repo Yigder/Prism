@@ -13,7 +13,7 @@ class PrismNameGuardTest {
     private fun file(path: String) = listOf(File(path), File("desktop", path)).first { it.exists() }
 
     private val alone = Regex(
-        """(?:(?<![A-Za-z0-9_./])|(?<=\\n))Prism(?![ -](?:Music|Canvas|Connect|Spatial|Blend|Rewind|Replay|Sample|Account|Home))(?!-%1\${'$'}s)""",
+        """(?:(?<![A-Za-z0-9_./])|(?<=\\n))Prism(?![ -](?:Music|Canvas|Connect|Spatial|Blend|Rewind|Replay|Sample|Account))(?!-%1\${'$'}s)""",
     )
 
     @Test fun noStringSaysPrismAloneUnlessItIsListed() {
