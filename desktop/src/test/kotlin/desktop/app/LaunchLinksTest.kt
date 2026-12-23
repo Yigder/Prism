@@ -94,6 +94,10 @@ class LaunchLinksTest {
         }
         assertNull(LaunchLinks.parseLink("https://open.spotify.com/playlist/$id"))
         assertNull(LaunchLinks.parseLink("spotify track"))
+        // The other services' links are opened the same way.
+        for (text in listOf("https://www.deezer.com/track/3135556", "https://music.apple.com/us/album/discovery/697194953", "tidal.com/track/1550546")) {
+            assertTrue(text, LaunchLinks.parseLink(text) is LaunchTarget.Spotify)
+        }
     }
 
     @Test
