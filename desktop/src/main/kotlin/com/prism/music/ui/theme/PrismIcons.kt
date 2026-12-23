@@ -40,6 +40,7 @@ object PrismIcons {
     val Check get() = named("Check")
     val CheckCircle get() = named("CheckCircle")
     val ChevronDown get() = named("ChevronDown")
+    val ChevronUp get() = named("ChevronUp")
     val ChevronRight get() = named("ChevronRight")
     val Close get() = named("Close")
     val Copy get() = named("Copy")
