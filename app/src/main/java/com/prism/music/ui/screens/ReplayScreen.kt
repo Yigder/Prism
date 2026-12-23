@@ -1104,7 +1104,7 @@ private fun rememberCardName(): TextLayoutResult? {
     val style = MaterialTheme.typography.labelSmall.copy(
         color = ink, fontSize = size, lineHeight = TextUnit.Unspecified, letterSpacing = 0.4.em, fontWeight = FontWeight.Black,
     )
-    return if (named) remember(measurer, style) { measurer.measure("PRISM", style, maxLines = 1, softWrap = false) } else null
+    return if (named) remember(measurer, style) { measurer.measure("PRISM MUSIC", style, maxLines = 1, softWrap = false) } else null
 }
 
 /** The share button of a section: the section's picture, with "My Prism Replay · [title] · [period]" beside it. */

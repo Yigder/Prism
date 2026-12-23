@@ -40,7 +40,7 @@ data class Renderer(
             val about = listOf(manufacturer, model).filter { it.isNotBlank() && !name.contains(it, ignoreCase = true) }.joinToString(" ")
             return when (kind) {
                 RendererKind.GOOGLE_CAST -> listOf(about, "Google Cast").filter { it.isNotBlank() }.joinToString(" · ")
-                RendererKind.PRISM_TV -> "Prism TV"
+                RendererKind.PRISM_TV -> "Prism Music TV"
                 RendererKind.UPNP -> about.ifBlank { "Speaker or TV" }
             }
         }

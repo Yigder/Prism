@@ -165,7 +165,7 @@ fun SongStoryCard(card: SongCard, cover: ImageBitmap?) {
                 Text(card.footer, color = Color.White.copy(alpha = 0.7f), style = TextStyle(fontFamily = font, fontSize = 8.sp))
                 if (card.named) {
                     Spacer(Modifier.height(2.dp))
-                    Text("PRISM", color = Color.White, style = TextStyle(fontFamily = font, letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+                    Text("PRISM MUSIC", color = Color.White, style = TextStyle(fontFamily = font, letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
                 }
             }
         }

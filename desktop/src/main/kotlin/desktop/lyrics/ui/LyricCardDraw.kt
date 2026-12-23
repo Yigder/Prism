@@ -64,7 +64,7 @@ class CardText(val layouts: List<TextLayoutResult>, val height: Int, val gap: In
 private val BREAKS = Regex("[\\s\\u0E00-\\u0EFF\\u1000-\\u109F\\u1780-\\u17FF\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u2013\\u2014/-]+")
 
 /** Prism's name as the pictures carry it (the phone's), its size on a card (px) and the room it keeps beside the song. */
-private const val NAME = "PRISM"
+private const val NAME = "PRISM MUSIC"
 private const val NAME_SIZE = 26f
 private const val NAME_GAP = 28
 

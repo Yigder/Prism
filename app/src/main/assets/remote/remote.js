@@ -48,10 +48,10 @@
   async function send(path, body, failText) {
     try {
       const r = await api(path, body);
-      if (!r.ok) toast(failText || "Prism couldn't do that");
+      if (!r.ok) toast(failText || "Prism Music couldn't do that");
       return r.ok;
     } catch (e) {
-      if (e.message !== 'not paired') toast("Can't reach Prism");
+      if (e.message !== 'not paired') toast("Can't reach Prism Music");
       return false;
     }
   }
@@ -73,7 +73,7 @@
     $('app').hidden = true;
     $('pair').hidden = false;
     setBackdrop(null);
-    document.title = 'Prism Remote';
+    document.title = 'Prism Music Remote';
     setTimeout(() => $('code').focus(), 50);
   }
 
@@ -140,7 +140,7 @@
       if (r.status === 429) err.textContent = `Too many tries. Wait ${j.seconds || 60} seconds, then use the code on the phone.`;
       else err.textContent = "That code doesn't match. Check the one on your phone (a new one shows after each pairing).";
     } catch (ex) {
-      err.textContent = "Can't reach Prism on your phone.";
+      err.textContent = "Can't reach Prism Music on your phone.";
     } finally {
       button.disabled = false;
     }
@@ -177,13 +177,13 @@
     stateAt = performance.now();
     const song = s.song;
     $('title').textContent = song ? song.title : 'Nothing playing';
-    $('artist').textContent = song ? song.artist : 'Play something on Prism, or search here';
+    $('artist').textContent = song ? song.artist : 'Play something on Prism Music, or search here';
     $('source').textContent = s.source || '';
     $('output').textContent = s.output === 'This phone' ? '' : `Playing on ${s.output}`;
     const art = $('art');
     if (song && song.art) { if (art.getAttribute('src') !== song.art) art.src = song.art; } else art.removeAttribute('src');
     setBackdrop(song && song.art);
-    document.title = song ? `${song.title} · ${song.artist}` : 'Prism Remote';
+    document.title = song ? `${song.title} · ${song.artist}` : 'Prism Music Remote';
 
     const play = $('play');
     play.innerHTML = s.playing ? ICON.pause : ICON.play;
@@ -491,7 +491,7 @@
   });
 
   async function playSong(song, mode) {
-    const ok = await send('/api/play', { song, mode }, "Prism couldn't play that");
+    const ok = await send('/api/play', { song, mode }, "Prism Music couldn't play that");
     if (ok) toast(mode === 'now' ? `Playing ${song.title}` : mode === 'next' ? `${song.title} plays next` : `${song.title} added to the queue`);
   }
 

@@ -146,7 +146,7 @@ private fun YourEqPresets(eq: EqSettings, onApply: (EqSettings) -> Unit) {
                     androidx.compose.material3.DropdownMenu(menuFor == p, { menuFor = null }) {
                         androidx.compose.material3.DropdownMenuItem({ Text(tr(R.string.share_as_a_code)) }, {
                             menuFor = null
-                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "${p.name}: an equalizer preset for Prism\n${EqPresetStore.code(p)}"), null))
+                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "${p.name}: an equalizer preset for Prism Music\n${EqPresetStore.code(p)}"), null))
                         })
                         androidx.compose.material3.DropdownMenuItem({ Text(tr(R.string.save_the_equalizer_as_it_is_2)) }, { menuFor = null; c.eqPresets.save(p.name, eq) })
                         androidx.compose.material3.DropdownMenuItem({ Text(tr(R.string.delete)) }, { menuFor = null; c.eqPresets.delete(p.name) })

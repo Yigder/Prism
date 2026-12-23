@@ -1164,7 +1164,7 @@ class YouTubeMusic(
     suspend fun artist(browseId: String): ArtistPage {
         if (browseId.startsWith(ARTIST_BY_NAME)) {
             val name = browseId.removePrefix(ARTIST_BY_NAME)
-            return artist(artistIdByName(name) ?: throw java.io.IOException("Couldn't find $name in Prism Music"))
+            return artist(artistIdByName(name) ?: throw java.io.IOException("Couldn't find $name on YouTube Music"))
         }
         if (Parser.isUploadArtist(browseId)) return uploadArtist(browseId)
         val res = browse(browseId)

@@ -557,7 +557,7 @@ object LyricShare {
     }
 
     /** Prism's name as the song cards write it, its size on a 1080 wide card and the room kept before it. */
-    private const val NAME = "PRISM"
+    private const val NAME = "PRISM MUSIC"
     private const val NAME_SIZE = 26f
     private const val NAME_GAP = 28
 
