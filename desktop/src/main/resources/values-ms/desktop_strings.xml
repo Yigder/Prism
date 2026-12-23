@@ -384,7 +384,7 @@
     <string name="d_tour_step_player">Klik bar pemain untuk membuka lirik penuh dan baris gilir anda.</string>
     <string name="d_tour_step_library">Buka Pustaka untuk lagu yang disukai, senarai main, podcast dan Blend anda.</string>
     <string name="d_tour_step_settings">Buka Tetapan untuk memilih Gaya, melaras bunyi atau membaca Panduan.</string>
-    <string name="d_guide_playing_body">Tekan Space untuk main atau jeda, Ctrl+Kiri/Kanan untuk langkau, Ctrl+Atas/Bawah untuk kelantangan, dan Ctrl+M untuk pemain mini. Shift+Kiri/Kanan melompat 10 saat, dan M meredam bunyi.</string>
+    <string name="d_guide_playing_body">Tekan Space untuk main atau jeda, Ctrl+Kiri/Kanan untuk langkau, Ctrl+Atas/Bawah untuk kelantangan, dan Ctrl+M untuk pemain mini. Shift+Kiri/Kanan melompat 10 saat, dan M meredam bunyi. F11 memenuhi seluruh skrin, dan Esc untuk kembali.</string>
     <string name="d_guide_lyrics_body">Tekan Ctrl+L untuk lirik tetingkap penuh dan baris gilir anda, atau Ctrl+Shift+A untuk skrin meja Ambien yang tenang (Esc menutupnya).</string>
     <string name="d_guide_library_body">Lagu yang disukai dan senarai main anda kekal disegerakkan dengan YouTube Music. Gunakan Blend dalam Pustaka untuk menggabungkan citarasa dengan rakan melalui kod QR atau kod yang ditampal.</string>
     <string name="d_guide_looks_body">Sesuaikan warna, kaca, latar dan fon dalam Tetapan → Gaya, atau tampal kod Gaya daripada telefon anda.</string>

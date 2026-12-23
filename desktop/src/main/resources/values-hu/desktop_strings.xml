@@ -385,7 +385,7 @@
     <string name="d_tour_step_player">Kattints a lejátszósávra a teljes dalszöveg és a lejátszási sor megnyitásához.</string>
     <string name="d_tour_step_library">A Könyvtárban találod a kedvelt dalaidat, lejátszási listáidat, podcastjaidat és Blendjeidet.</string>
     <string name="d_tour_step_settings">A Beállításokban arculatot választhatsz, hangolhatod a hangzást, vagy elolvashatod az Útmutatót.</string>
-    <string name="d_guide_playing_body">A szóköz elindítja vagy szünetelteti a lejátszást, a Ctrl+Balra/Jobbra lép a dalok között, a Ctrl+Fel/Le a hangerőt állítja, a Ctrl+M pedig megnyitja a minilejátszót. A Shift+Balra/Jobbra 10 másodpercet ugrik, az M pedig némít.</string>
+    <string name="d_guide_playing_body">A szóköz elindítja vagy szünetelteti a lejátszást, a Ctrl+Balra/Jobbra lép a dalok között, a Ctrl+Fel/Le a hangerőt állítja, a Ctrl+M pedig megnyitja a minilejátszót. A Shift+Balra/Jobbra 10 másodpercet ugrik, az M pedig némít. Az F11 teljes képernyőre vált, az Esc pedig visszalép.</string>
     <string name="d_guide_lyrics_body">A Ctrl+L teljes ablakos dalszöveget és a lejátszási sort nyitja meg, a Ctrl+Shift+A pedig a nyugodt Hangulat asztali képernyőt (az Esc bezárja).</string>
     <string name="d_guide_library_body">A kedvelt dalaid és a lejátszási listáid szinkronban maradnak a YouTube Musickal. A Könyvtár Blend funkciójával QR-kóddal vagy beillesztett kóddal keverheted az ízlésedet egy baráttal.</string>
     <string name="d_guide_looks_body">A színeket, az üveghatást, a hátteret és a betűtípusokat a Beállítások → Arculatok alatt szabhatod testre, vagy illessz be egy arculatkódot a telefonodról.</string>

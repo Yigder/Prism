@@ -24,6 +24,8 @@ data class ShortcutActions(
     val onToggleAmbient: () -> Unit = {},
     val onSeekBy: (Long) -> Unit = {},
     val onToggleMute: () -> Unit = {},
+    /** F11; false where there is no window to fill. */
+    val onToggleFullScreen: () -> Boolean = { false },
 )
 
 /** How far Shift+Left and Shift+Right seek. */
@@ -75,6 +77,7 @@ fun handleDesktopKey(
     if (!isCtrl && !isAlt && !isShift) {
         return when (key) {
             Key.Escape -> actions.onEscape()
+            Key.F11 -> actions.onToggleFullScreen()
             Key.Spacebar -> {
                 if (isTextFieldFocused) false else { actions.onTogglePlay(); true }
             }

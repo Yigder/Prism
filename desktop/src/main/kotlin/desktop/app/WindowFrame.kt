@@ -61,6 +61,9 @@ internal class WindowMaximizer {
     private var back: Rectangle? = null
     private var filled: Rectangle? = null
 
+    /** The bounds to go back to, once it has been maximized. */
+    val normalBounds: Rectangle? get() = back
+
     /** Still where [maximize] put it (screen scaling may round a pixel or two). */
     fun isMaximized(now: Rectangle): Boolean = filled?.let {
         maxOf(Math.abs(it.x - now.x), Math.abs(it.y - now.y), Math.abs(it.width - now.width), Math.abs(it.height - now.height)) <= 2

@@ -385,7 +385,7 @@
     <string name="d_tour_step_player">Klicka på spelarfältet för att öppna hela låttexten och din kö.</string>
     <string name="d_tour_step_library">Öppna Bibliotek för dina gillade låtar, spellistor, poddar och Blend.</string>
     <string name="d_tour_step_settings">Öppna Inställningar för att välja en Look, justera ljudet eller läsa Guiden.</string>
-    <string name="d_guide_playing_body">Tryck på mellanslag för att spela eller pausa, Ctrl+vänster/höger för att hoppa mellan låtar, Ctrl+upp/ned för volym och Ctrl+M för minispelaren. Skift+vänster/höger hoppar 10 sekunder och M stänger av ljudet.</string>
+    <string name="d_guide_playing_body">Tryck på mellanslag för att spela eller pausa, Ctrl+vänster/höger för att hoppa mellan låtar, Ctrl+upp/ned för volym och Ctrl+M för minispelaren. Skift+vänster/höger hoppar 10 sekunder och M stänger av ljudet. F11 fyller hela skärmen och Esc går tillbaka.</string>
     <string name="d_guide_lyrics_body">Tryck på Ctrl+L för låttext i helfönster och din kö, eller Ctrl+Shift+A för den lugna vilskärmen (Esc stänger den).</string>
     <string name="d_guide_library_body">Dina gillade låtar och spellistor hålls synkade med YouTube Music. Använd Blend i Bibliotek för att blanda smaker med en vän via QR-kod eller inklistrad kod.</string>
     <string name="d_guide_looks_body">Anpassa färger, glas, bakgrunder och typsnitt under Inställningar → Looks, eller klistra in en Look-kod från din telefon.</string>

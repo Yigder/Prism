@@ -79,8 +79,16 @@ fun PlayerMenu(
                 DropdownMenuItem(text = { Text(menuLabel(a)) }, onClick = { go(a) }, modifier = Modifier.testTag("player_menu_${a.name.lowercase()}"))
             }
         }
+        val fullScreen = desktop.app.LocalFullScreen.current
+        if (onAmbient != null || fullScreen != null) HorizontalDivider()
+        if (fullScreen != null) {
+            DropdownMenuItem(
+                text = { Text(tr(if (fullScreen.on) R.string.exit_full_screen else R.string.full_screen)) },
+                onClick = { onDismiss(); fullScreen.toggle() },
+                modifier = Modifier.testTag("player_menu_full_screen"),
+            )
+        }
         if (onAmbient != null) {
-            HorizontalDivider()
             DropdownMenuItem(
                 text = { Text(tr(R.string.tv_ambient_screen)) },
                 onClick = { onDismiss(); onAmbient() },
