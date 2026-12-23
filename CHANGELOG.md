@@ -86,6 +86,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Windows:** a radio station whose connection drops is opened again, instead of the next song coming on.
 - **Windows:** Prism follows the proxy set in Windows, so it works behind a VPN or company network that uses one (#867).
 - **Windows window:** maximizing leaves the taskbar in view, a maximized window can be dragged back down, and the corners are easier to grab (#875).
+- **Windows keys:** the shortcuts work as soon as Prism opens and after you close the full player, without a click first. Esc in a full-screen video goes back to the player instead of closing it.
 - **Windows queue:** with Shuffle on, it shows the songs in the order they'll play.
 - **Windows, minimized or in the tray:** what nobody can see now stops: lyrics, moving backgrounds, visualizer, Canvas and video. It is all in the right place when you open the window again. Canvas is still found for each song, so it is ready when you come back; "Pause Canvas while hidden", in Player > Canvas, stops that too.
 - **Windows Canvas:** after a long pause, the moving cover starts again with the music instead of staying still.

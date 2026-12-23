@@ -1,6 +1,7 @@
 package desktop.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -216,7 +219,14 @@ fun PrismDesktopShell(
     // The phone's song is gone: its player closes.
     val liveThere = live?.there == true
     LaunchedEffect(liveThere) { if (!liveThere && fullPlayerTheirs) fullPlayerOpen = false }
-    LaunchedEffect(fullPlayerOpen) { if (!fullPlayerOpen) handedOver = false }
+    // The song's video filling the window (the full player's "Full screen"): Esc and closing the player take it back into the player.
+    val musicVideos = desktop.video.LocalMusicVideos.current
+    fun leaveFullVideo(): Boolean {
+        if (musicVideos == null || !musicVideos.mode.value || musicVideos.where.value != desktop.video.MusicVideos.Where.FULL_WINDOW) return false
+        musicVideos.show(desktop.video.MusicVideos.Where.PLAYER)
+        return true
+    }
+    LaunchedEffect(fullPlayerOpen) { if (!fullPlayerOpen) { handedOver = false; leaveFullVideo() } }
     // desktop/finish-m9: Ambient / desk screen (B50).
     var ambientOpen by remember { mutableStateOf(false) }
     // desktop/finish-m9 (B46): First steps closing card and What's new dialog.
@@ -486,6 +496,8 @@ fun PrismDesktopShell(
                 when {
                     desktop.ui.tour.DesktopCoach.run != null -> { desktop.ui.tour.DesktopCoach.skip(); true }
                     ambientOpen -> { ambientOpen = false; true }
+                    // Only while the video is really there to leave (the phone's player and a song without one draw none).
+                    fullPlayerOpen && !fullPlayerTheirs && musicVideos?.video?.value != null && leaveFullVideo() -> true
                     fullPlayerOpen -> { fullPlayerOpen = false; true }
                     else -> false
                 }
@@ -503,10 +515,22 @@ fun PrismDesktopShell(
 
     // Any text field with the keyboard, not the sidebar's search alone. (The page below isn't indented for this.)
     var typing by remember { mutableStateOf(false) }
+    // Keys only come while something inside has the focus: as Prism opens, and after what had it is gone (the full player
+    // closed), the shell takes it, so the shortcuts work without a click first.
+    val shellFocus = remember { FocusRequester() }
+    var focusInside by remember { mutableStateOf(false) }
+    LaunchedEffect(focusInside, windowFocused) {
+        if (focusInside || !windowFocused) return@LaunchedEffect
+        // A window coming back gives the focus to what had it before; only what is still without one a moment later is for the shell.
+        delay(100)
+        runCatching { shellFocus.requestFocus() }
+    }
     desktop.ui.input.WatchTyping({ typing = it }) {
     Column(
         modifier = modifier
             .fillMaxSize()
+            .onFocusChanged { focusInside = it.hasFocus }
+            .focusRequester(shellFocus)
             .background(colors.windowGradientEnd)
             .drawBehind {
                 drawRect(
@@ -519,7 +543,8 @@ fun PrismDesktopShell(
             }
             .onPreviewKeyEvent { event ->
                 handleDesktopKeyEvent(event, isSearchFocused || typing, shortcutActions)
-            },
+            }
+            .focusable(),
     ) {
         if (ambientOpen) {
             WithPlayhead(ticking) { now -> desktop.ui.player.AmbientScreen(
