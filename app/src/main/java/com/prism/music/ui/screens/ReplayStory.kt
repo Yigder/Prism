@@ -782,7 +782,7 @@ private val body = TextStyle(fontSize = 19.sp, lineHeight = 26.sp, fontWeight = 
  * (a figure counting up): the size stays put meanwhile.
  */
 @Composable
-private fun FitText(text: String, givenStyle: TextStyle, modifier: Modifier = Modifier, widest: String = text, oneLine: Boolean = true) {
+internal fun FitText(text: String, givenStyle: TextStyle, modifier: Modifier = Modifier, widest: String = text, oneLine: Boolean = true) {
     val style = remember(text, givenStyle) { spacedFor(text, givenStyle) }
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
