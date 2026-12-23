@@ -100,14 +100,15 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Library:** lists longer than 500, and lists cut short by a bad connection, no longer lose items. Likes keep the date they were made, so "Liked this month" is right. Switching channel or leaving Library while it loads no longer mixes accounts.
 - **Backup and restore:** a restore survives being cut short, and a backup from a newer Prism is refused instead of half read. Copying account playlists into Prism takes lists of up to 10,000 songs and never drops songs when a read fails.
 - **Imports:** more of your imported likes reach YouTube after an interrupted run, and long mixes no longer count twice in new imports.
-- **Downloads:** unfinished ones go on after a restart, and a bad update download can be tried again.
+- **Downloads:** unfinished ones go on after a restart, and a bad update download can be tried again. One that failed says "Failed" in the song's menu, and a tap tries it again.
 - **Playback:** Radio from the notification and the car uses the app's own radio, a crossfade waits under a voice message, and clearing a long queue is quick.
 - **Casting:** muting no longer pauses, and skipping while a song loads behaves.
 - **Android Auto:** kept playlists and albums open offline, with up to 1,000 songs instead of 200. Lyrics try again after a failure and follow the source you picked.
-- **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics.
+- **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics. Typewriter lyrics keep Center and Right.
 - **Links:** `/live/` and `/embed/` links open the song.
 - **Smart playlists:** Random order stays the same while you play, and artist and album rules match other alphabets in upper or lower case.
 - **Looks:** Undo also takes back a Look's icons and font.
+- **Status bar:** the clock and battery stay readable when night turns to day with the player open, and on Sync lyrics and Share to LRCLIB in light mode.
 - **Settings:** a damaged settings file no longer stops Prism from starting. A copy of it is kept.
 - **Pages** that failed to load offline load again when the connection is back.
 - **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
