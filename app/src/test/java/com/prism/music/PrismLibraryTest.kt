@@ -309,4 +309,46 @@ class PrismLibraryTest {
         assertEquals(PrismLibrary(one).albums.value, PrismLibrary(many).albums.value)
         one.deleteRecursively(); many.deleteRecursively()
     }
+
+    /** F9: a deleted playlist is kept for 30 days, comes back as it was, and only then is gone for good. */
+    @Test
+    fun aDeletedPlaylistIsKeptThirtyDays() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val gone = ArrayList<String>()
+        lib.onDeleted = { gone += it }
+        val id = lib.create("Road", listOf(song("a"), song("local:1")))
+        val folder = lib.createFolder("Trips", id)
+        lib.delete(id)
+        assertNull(lib.list(id))
+        assertEquals("nothing of it is forgotten yet", emptyList<String>(), gone)
+        assertFalse("never brought to another device", "Road" in lib.forBringing())
+
+        // It is still there next time, and comes back with its songs and folder.
+        val again = PrismLibrary(dir)
+        again.onDeleted = { gone += it }
+        assertEquals(listOf("Road"), again.deleted.value.map { it.title })
+        assertEquals(30, again.deleted.value.single().daysLeft(again.deleted.value.single().deletedAt))
+        assertTrue(again.restore(id))
+        assertEquals(listOf("a", "local:1"), again.list(id)!!.songs.map { it.id })
+        assertEquals(folder, again.folderOf(id)?.id)
+        assertTrue(again.deleted.value.isEmpty())
+
+        again.delete(id)
+        val at = again.deleted.value.single().deletedAt
+        val day = 24L * 60 * 60 * 1000
+        again.purgeDeleted(at + 30 * day - 1)
+        assertEquals(1, again.deleted.value.size)
+        again.purgeDeleted(at + 30 * day)
+        assertTrue(again.deleted.value.isEmpty())
+        assertEquals(listOf(id), gone)
+        assertFalse(again.restore(id))
+
+        val other = again.create("Second")
+        again.delete(other)
+        again.deleteForever(other)
+        assertTrue(PrismLibrary(dir).deleted.value.isEmpty())
+        assertEquals(listOf(id, other), gone)
+        dir.deleteRecursively()
+    }
 }

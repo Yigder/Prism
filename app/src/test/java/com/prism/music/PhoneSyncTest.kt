@@ -284,4 +284,44 @@ class PhoneSyncTest {
         assertEquals(300L, other.prefs(PhoneSync.LYRIC_OFFSETS).getLong("vid_aaaaaa1", 0))
         assertTrue(phone.runner.engine()!!.quarantined().isEmpty())
     }
+
+    /** F9: a delete goes to the other device (which keeps a copy too), and a restore there brings it back here. */
+    @Test
+    fun aDeletedPlaylistCanBeRestoredOnTheOtherDevice() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up road trip", listOf(song("vid_aaaaaa1"), song("vid_bbbbbb2")))
+        val folder = phone.library.createFolder("Made-up folder", list)
+        phone.runner.runFirstSync(otherPeer)
+        phone.library.delete(list)
+        assertEquals(1, phone.runner.syncAll())
+        assertNull(other.library.list(list))
+        assertEquals("Made-up road trip", other.library.deletedCopy(list)!!.title)
+        Thread.sleep(5)
+        assertTrue(other.library.restore(list))
+        assertEquals(1, other.runner.syncAll())
+        for (d in listOf(phone, other)) {
+            assertEquals(listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(list)!!.songs.map { it.id })
+            assertEquals(folder, d.library.folderOf(list)?.id)
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
+
+    /** F9: deleted and restored here without a sync in between, after the other device's delete: the restore wins. */
+    @Test
+    fun aRestoreWinsOverAnOlderDelete() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1")))
+        phone.runner.runFirstSync(otherPeer)
+        other.library.delete(list)
+        other.runner.engine()!!.scan()
+        Thread.sleep(5)
+        phone.library.delete(list)
+        assertTrue(phone.library.restore(list))
+        assertEquals(1, phone.runner.syncAll())
+        other.runner.syncAll()
+        for (d in listOf(phone, other)) {
+            assertEquals(listOf("vid_aaaaaa1"), d.library.list(list)?.songs?.map { it.id })
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
 }
