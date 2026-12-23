@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">کتابخانه، تاریخچه و تنظیمات Prism روی این گوشی با محتوای پشتیبان جایگزین می‌شود و بعد Prism دوباره باز می‌شود.</string>
     <string name="couldn_t_restore">بازیابی ممکن نشد: %1$s</string>
     <string name="restore">بازیابی</string>
+    <string name="deleted_playlist_named">«%1$s» حذف شد</string>
+    <string name="recently_deleted">اخیراً حذف‌شده</string>
+    <string name="delete_now">اکنون حذف شود</string>
+    <string name="restored_as_a_new_playlist">به‌صورت فهرست پخش جدید بازیابی شد</string>
     <string name="restoring">در حال بازیابی…</string>
     <string name="backup">پشتیبان</string>
     <string name="back_up">پشتیبان‌گیری</string>

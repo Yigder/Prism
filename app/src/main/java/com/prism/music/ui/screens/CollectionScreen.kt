@@ -1568,11 +1568,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             PrismTextButton(onClick = {
                 deleting = false
                 if (keptNow) c.keptPlaylists.set(page.id, false)
-                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.leave(); return@PrismTextButton }
+                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); offerDeleteUndo(c, context, page.id); nav.leave(); return@PrismTextButton }
                 c.scope.launch(Dispatchers.Main) {
                     c.library.deletePlaylist(PlaylistItem(page.id, title, "", page.thumbnail))
                         // Only while this page is still the one shown: otherwise Back would take another page away.
-                        .onSuccess { if (scope.isActive) nav.leave() }
+                        .onSuccess { offerDeleteUndo(c, context, page.id); if (scope.isActive) nav.leave() }
                         .onFailure { Toast.makeText(context.applicationContext, tr(R.string.couldn_t_delete, title, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
                 }
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }

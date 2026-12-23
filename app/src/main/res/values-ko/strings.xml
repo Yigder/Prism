@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">이 휴대전화에 있는 Prism의 보관함, 기록, 설정이 백업 내용으로 바뀌고 Prism이 다시 시작돼요.</string>
     <string name="couldn_t_restore">복원할 수 없어요: %1$s</string>
     <string name="restore">복원</string>
+    <string name="deleted_playlist_named">‘%1$s’ 삭제됨</string>
+    <string name="recently_deleted">최근 삭제됨</string>
+    <string name="delete_now">지금 삭제</string>
+    <string name="restored_as_a_new_playlist">새 재생목록으로 복원했습니다</string>
     <string name="restoring">복원 중…</string>
     <string name="backup">백업</string>
     <string name="back_up">백업하기</string>

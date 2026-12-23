@@ -11,9 +11,13 @@ import com.prism.music.data.lyrics.UserLyricsStore
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.SettingsRepository
+import com.prism.music.sync.FileSyncStorage
+import com.prism.music.sync.LibraryKinds
 import com.prism.music.sync.LookKinds
 import com.prism.music.sync.PhoneSync
+import com.prism.music.sync.SyncEngine
 import com.prism.music.sync.SyncKinds
+import com.prism.music.sync.SyncStore
 import com.prism.music.sync.SyncTransport
 import com.prism.music.sync.control.MemorySyncPairings
 import com.prism.music.sync.control.SyncPeer
@@ -283,5 +287,113 @@ class PhoneSyncTest {
         assertEquals(300L, offsets.getLong("vid_aaaaaa1", 0))
         assertEquals(300L, other.prefs(PhoneSync.LYRIC_OFFSETS).getLong("vid_aaaaaa1", 0))
         assertTrue(phone.runner.engine()!!.quarantined().isEmpty())
+    }
+
+    /** F9: a delete goes to the other device (which keeps a copy too), and a restore there brings it back here. */
+    @Test
+    fun aDeletedPlaylistCanBeRestoredOnTheOtherDevice() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up road trip", listOf(song("vid_aaaaaa1"), song("vid_bbbbbb2")))
+        val folder = phone.library.createFolder("Made-up folder", list)
+        phone.runner.runFirstSync(otherPeer)
+        phone.library.delete(list)
+        assertEquals(1, phone.runner.syncAll())
+        assertNull(other.library.list(list))
+        assertEquals("Made-up road trip", other.library.deletedCopy(list)!!.title)
+        val back = other.library.restore(list)!!
+        assertEquals(1, other.runner.syncAll())
+        for (d in listOf(phone, other)) {
+            assertEquals(listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(back)!!.songs.map { it.id })
+            assertEquals(folder, d.library.folderOf(back)?.id)
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
+
+    /** Deleted on one device, then renamed on the other before they met: the rename wins, and its songs are still there. */
+    @Test
+    fun aRenameWinsOverADeleteWithTheSongs() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1"), song("vid_bbbbbb2")))
+        phone.runner.runFirstSync(otherPeer)
+        other.library.delete(list)
+        other.runner.engine()!!.scan()
+        Thread.sleep(5)
+        phone.library.rename(list, "Made-up better mix", "")
+        assertEquals(1, phone.runner.syncAll())
+        assertEquals(1, other.runner.syncAll())
+        for (d in listOf(phone, other)) {
+            assertEquals(d.name, "Made-up better mix", d.library.list(list)!!.title)
+            assertEquals(d.name, listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(list)!!.songs.map { it.id })
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
+
+    /** F9: a file on the phone never syncs, so a restore on the other device leaves the copy here, which still has it. */
+    @Test
+    fun aRestoreElsewhereWithoutEverySongKeepsTheCopy() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1"), song("local:1")))
+        phone.runner.runFirstSync(otherPeer)
+        phone.library.delete(list)
+        assertEquals(1, phone.runner.syncAll())
+        val back = other.library.restore(list)!!
+        assertEquals(1, other.runner.syncAll())
+        assertEquals(listOf("vid_aaaaaa1"), phone.library.list(back)!!.songs.map { it.id })
+        assertEquals(listOf("vid_aaaaaa1", "local:1"), phone.library.deletedCopy(list)!!.list!!.songs.map { it.id })
+    }
+
+    /** F9: deleted and restored here without a sync in between, after the other device's delete: the restore wins. */
+    @Test
+    fun aRestoreWinsOverAnOlderDelete() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1")))
+        phone.runner.runFirstSync(otherPeer)
+        other.library.delete(list)
+        other.runner.engine()!!.scan()
+        phone.library.delete(list)
+        val back = phone.library.restore(list)!!
+        assertEquals(1, phone.runner.syncAll())
+        other.runner.syncAll()
+        for (d in listOf(phone, other)) {
+            assertEquals(listOf(back), d.library.lists.value.map { it.id })
+            assertEquals(listOf("vid_aaaaaa1"), d.library.list(back)!!.songs.map { it.id })
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
+
+    /** F12: nesting goes across, and an older Prism in the pair (it doesn't know the kind) never writes it away. */
+    @Test
+    fun aFolderInsideAFolderGoesAcrossAndAnOlderPrismKeepsIt() = runBlocking {
+        val (phone, other) = devices()
+        val outer = phone.library.createFolder("Made-up outer")
+        val inner = phone.library.createFolder("Made-up inner")
+        phone.library.moveFolder(inner, outer)
+        phone.runner.runFirstSync(otherPeer)
+        fun nested(d: Device) = d.library.folders.value.first { it.id == inner }.parent
+        assertEquals(outer, nested(other))
+        other.library.moveFolder(inner, null)
+        assertEquals(1, other.runner.syncAll())
+        assertNull(nested(phone))
+        phone.library.moveFolder(inner, outer)
+        assertEquals(1, phone.runner.syncAll())
+        assertEquals(outer, nested(other))
+
+        // The older build: the same store and library kinds, without the new one, and its own library file.
+        val oldDir = File(app.filesDir, "dev-old").apply { deleteRecursively(); mkdirs() }
+        val oldLibrary = PrismLibrary(oldDir)
+        val oldStore = SyncStore.open(FileSyncStorage(File(oldDir, "sync")), newDeviceId = { "old" })
+        val old = SyncEngine(oldStore, LibraryKinds.all(oldLibrary) { oldStore }.filterNot { it.name == SyncKinds.FOLDER_IN })
+        val new = phone.runner.engine()!!
+        fun carry(from: SyncEngine, to: SyncEngine, fromKey: String, toKey: String) {
+            to.receive(from.answer(to.hello(fromKey), toKey), fromKey)
+        }
+        carry(new, old, "phone", "old")
+        old.scan()
+        assertEquals(listOf("Made-up inner", "Made-up outer"), oldLibrary.folders.value.map { it.name }.sorted())
+        oldLibrary.renameFolder(inner, "Made-up renamed")
+        old.scan()
+        carry(old, new, "old", "phone")
+        assertEquals("Made-up renamed", phone.library.folders.value.first { it.id == inner }.name)
+        assertEquals(outer, nested(phone))
     }
 }

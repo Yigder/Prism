@@ -48,7 +48,7 @@ class OwnLibrary(
     private val genres: suspend (List<Song>) -> Map<String, String> = { emptyMap() },
 ) {
     private val libraryDir = File(dataDir, "library")
-    val playlists = PrismLibrary(libraryDir)
+    val playlists = PrismLibrary(libraryDir).also { it.purgeDeleted() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     /** The runner for each database (it keeps a little of what it learned between runs). */

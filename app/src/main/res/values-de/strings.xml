@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Mediathek, Verlauf und Einstellungen von Prism auf diesem Handy werden durch die des Backups ersetzt, dann startet Prism neu.</string>
     <string name="couldn_t_restore">Wiederherstellen fehlgeschlagen: %1$s</string>
     <string name="restore">Wiederherstellen</string>
+    <string name="deleted_playlist_named">„%1$s“ gelöscht</string>
+    <string name="recently_deleted">Kürzlich gelöscht</string>
+    <string name="delete_now">Jetzt löschen</string>
+    <string name="restored_as_a_new_playlist">Als neue Playlist wiederhergestellt</string>
     <string name="restoring">Wird wiederhergestellt…</string>
     <string name="backup">Backup</string>
     <string name="back_up">Sichern</string>

@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Bu telefondaki Prism kitaplığı, geçmişi ve ayarları yedektekilerle değiştirilir, ardından Prism yeniden başlar.</string>
     <string name="couldn_t_restore">Geri yüklenemedi: %1$s</string>
     <string name="restore">Geri yükle</string>
+    <string name="deleted_playlist_named">“%1$s” silindi</string>
+    <string name="recently_deleted">Son silinenler</string>
+    <string name="delete_now">Şimdi sil</string>
+    <string name="restored_as_a_new_playlist">Yeni bir oynatma listesi olarak geri yüklendi</string>
     <string name="restoring">Geri yükleniyor…</string>
     <string name="backup">Yedek</string>
     <string name="back_up">Yedekle</string>

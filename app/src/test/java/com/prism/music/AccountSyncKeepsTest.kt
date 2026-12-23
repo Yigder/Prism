@@ -113,7 +113,12 @@ class AccountSyncKeepsTest {
     private val made = lazy { TestHooks.network = net.interceptor; AppContainer(RuntimeEnvironment.getApplication()) }
     private val c by made
 
-    @After fun close() { TestHooks.network = null; made.closeAfterTest() }
+    @After fun close() {
+        // Signed out again: the settings store is shared with the JVM's other tests (PhoneSyncTest's likes only go signed out).
+        if (made.isInitialized()) runBlocking { c.settings.logout(); withTimeoutOrNull(10_000) { while (c.settings.current.isLoggedIn) delay(20) } }
+        TestHooks.network = null
+        made.closeAfterTest()
+    }
 
     private fun song(n: Int) = "s%010d".format(n)
     private fun album(id: String) = AlbumItem(id, "Made-up $id", "Someone", null)
@@ -264,6 +269,116 @@ class AccountSyncKeepsTest {
         held.go.countDown()
         assertTrue(delete.await().isFailure)
         assertEquals(setOf("PLnew", "PLone", "PLtwo"), c.library.playlists.value.map { it.id }.toSet())
+    }
+
+    // ---- F9: Recently deleted
+
+    /** A playlist "PLone" of [n] songs that can be deleted and made again; [other] answers first. */
+    private fun account(n: Int, other: (String, String) -> Pair<Int, String>? = { _, _ -> null }) {
+        net.answer = { endpoint, body, _ ->
+            other(endpoint, body) ?: when {
+                endpoint == "browse" && "\"VLPLone\"" in body -> 200 to FakeAccountNet.songs((1..n).map(::song))
+                endpoint == "playlist/delete" -> 200 to "{}"
+                endpoint == "playlist/create" -> 200 to """{"playlistId":"PLmade"}"""
+                else -> null
+            }
+        }
+    }
+    private fun keptSongs() = c.prismLibrary.deletedCopy("PLone")?.songs?.map { it.id }
+
+    /** The page that asked is left while YouTube is asked: the delete ends as it would have, with its copy kept. */
+    @Test fun aDeleteGoesOnWhenThePageThatAskedIsLeft() = runBlocking {
+        val held = FakeAccountNet.Held()
+        account(2) { endpoint, _ -> if (endpoint == "playlist/delete") held.here(); null }
+        signIn()
+        c.library.playlists.value = listOf(playlist("PLone"))
+        val page = launch(Dispatchers.Default) { c.library.deletePlaylist(playlist("PLone")) }
+        until("asked") { held.reached.count == 0L }
+        assertEquals("kept before YouTube is asked", listOf(song(1), song(2)), keptSongs())
+        c.offline.saveLibrary(listOf(playlist("PLone")), emptyList(), emptyList())
+        page.cancel()
+        held.go.countDown()
+        page.join()
+        assertEquals(listOf(song(1), song(2)), keptSongs())
+        assertEquals("the offline copy knows too", emptyList<String>(), c.offline.library()!!.playlists.map { it.id })
+    }
+
+    /** A refresh while the songs are read still lists the playlist: it goes again once YouTube has deleted it. */
+    @Test fun aRefreshDuringADeleteDoesntBringItBack() = runBlocking {
+        val held = FakeAccountNet.Held()
+        account(2) { endpoint, _ -> if (endpoint == "browse") held.here(); null }
+        signIn()
+        c.library.playlists.value = listOf(playlist("PLone"))
+        val delete = async(Dispatchers.Default) { c.library.deletePlaylist(playlist("PLone")) }
+        until("reading") { held.reached.count == 0L }
+        c.library.playlists.value = listOf(playlist("PLone"), playlist("PLtwo"))
+        held.go.countDown()
+        assertTrue(delete.await().isSuccess)
+        assertEquals(listOf("PLtwo"), c.library.playlists.value.map { it.id })
+    }
+
+    /** YouTube refused: nothing was deleted, so no copy stays. */
+    @Test fun aRefusedDeleteKeepsNoCopy() = runBlocking {
+        account(2) { endpoint, _ -> if (endpoint == "playlist/delete") 500 to "{}" else null }
+        signIn()
+        c.library.playlists.value = listOf(playlist("PLone"))
+        assertTrue(c.library.deletePlaylist(playlist("PLone")).isFailure)
+        assertEquals(null, keptSongs())
+    }
+
+    /** The copy has all of a long playlist; one whose read stopped short keeps what came and knows it isn't all. */
+    @Test fun aLongPlaylistsCopyHasAllItsSongs() = runBlocking {
+        var stops = false
+        account(2) { _, body ->
+            when {
+                "\"VLPLone\"" in body -> 200 to FakeAccountNet.songs((1..1500).map(::song), "p2")
+                "\"p2\"" in body -> 200 to FakeAccountNet.moreSongs((1501..2500).map(::song), "p3")
+                "\"p3\"" in body -> if (stops) 500 to "{}" else 200 to FakeAccountNet.moreSongs((2501..2600).map(::song))
+                else -> null
+            }
+        }
+        signIn()
+        c.library.deletePlaylist(playlist("PLone"))
+        assertEquals(2600, keptSongs()!!.size)
+        assertEquals(false, c.prismLibrary.deletedCopy("PLone")!!.short)
+        stops = true
+        c.library.deletePlaylist(playlist("PLone"))
+        assertEquals(2500, keptSongs()!!.size)
+        assertEquals(true, c.prismLibrary.deletedCopy("PLone")!!.short)
+    }
+
+    /** The delete's answer was an error though it's the listener's own: its songs are kept, not only its link. */
+    @Test fun anOwnPlaylistKeepsItsSongsWhateverYouTubeAnswers() = runBlocking {
+        account(2) { endpoint, _ -> when (endpoint) { "playlist/delete" -> 500 to "{}"; "like/removelike" -> 200 to "{}"; else -> null } }
+        signIn()
+        assertTrue(c.library.deletePlaylist(playlist("PLone").copy(owned = true)).isSuccess)
+        assertEquals(listOf(song(1), song(2)), keptSongs())
+    }
+
+    /** Undo and Restore, or Restore twice: one new playlist. */
+    @Test fun twoRestoresMakeOnePlaylist() = runBlocking {
+        val held = FakeAccountNet.Held()
+        account(2) { endpoint, _ -> if (endpoint == "playlist/create") held.here(); null }
+        signIn()
+        c.library.deletePlaylist(playlist("PLone"))
+        val first = async(Dispatchers.Default) { c.library.restoreDeleted("PLone") }
+        until("asked") { held.reached.count == 0L }
+        val second = async(Dispatchers.Default) { c.library.restoreDeleted("PLone") }
+        delay(300)
+        held.go.countDown()
+        assertTrue(first.await().isSuccess && second.await().isSuccess)
+        assertEquals(1, net.bodies("playlist/create").size)
+        assertEquals(null, keptSongs())
+    }
+
+    /** Only the first 50 songs went in: it says so, and the copy with all of them stays. */
+    @Test fun aRestoreWithoutEverySongKeepsTheCopy() = runBlocking {
+        account(60) { endpoint, _ -> if (endpoint == "browse/edit_playlist") 500 to "{}" else null }
+        signIn()
+        c.library.deletePlaylist(playlist("PLone"))
+        val said = c.library.restoreDeleted("PLone").getOrThrow().toString()
+        assertEquals(60, keptSongs()?.size)
+        assertTrue(said, "50" in said && "60" in said)
     }
 
     // ---- dataAa B6

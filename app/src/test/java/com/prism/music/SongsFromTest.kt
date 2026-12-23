@@ -75,6 +75,16 @@ class SongsFromTest {
         assertEquals("then it's kept whole", 2, reads)
     }
 
+    @Test fun aReadCanGoPastAQueuesSongs() = runBlocking {
+        var n = 0
+        val read = readPlaylist(page(listOf("a"), continuation = "next"), page = {
+            n++
+            chunk((1..1000).map { "$n-$it" }, next = if (n < 4) "next" else null)
+        }, retryMs = 0, max = 5000)
+        assertEquals(4001, read.songs.size)
+        assertTrue(read.complete)
+    }
+
     @Test fun everyPageOfAPlaylistIsRead() = runBlocking {
         val read = readPlaylist(page(listOf("a", "b"), continuation = "next"), page = { token ->
             assertEquals("next", token)

@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Η βιβλιοθήκη, το ιστορικό και οι ρυθμίσεις του Prism σε αυτό το τηλέφωνο αντικαθίστανται με αυτά του αντιγράφου και μετά το Prism κάνει επανεκκίνηση.</string>
     <string name="couldn_t_restore">Δεν ήταν δυνατή η επαναφορά: %1$s</string>
     <string name="restore">Επαναφορά</string>
+    <string name="deleted_playlist_named">Διαγράφηκε: «%1$s»</string>
+    <string name="recently_deleted">Διαγράφηκαν πρόσφατα</string>
+    <string name="delete_now">Διαγραφή τώρα</string>
+    <string name="restored_as_a_new_playlist">Επαναφέρθηκε ως νέα λίστα αναπαραγωγής</string>
     <string name="restoring">Επαναφορά…</string>
     <string name="backup">Αντίγραφο ασφαλείας</string>
     <string name="back_up">Δημιουργία αντιγράφου</string>

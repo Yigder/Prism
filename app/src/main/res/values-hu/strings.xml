@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">A Prism könyvtára, előzményei és beállításai ezen a telefonon a mentésben lévőkre cserélődnek, aztán a Prism újraindul.</string>
     <string name="couldn_t_restore">Nem sikerült a visszaállítás: %1$s</string>
     <string name="restore">Visszaállítás</string>
+    <string name="deleted_playlist_named">Törölve: „%1$s”</string>
+    <string name="recently_deleted">Nemrég törölt</string>
+    <string name="delete_now">Törlés most</string>
+    <string name="restored_as_a_new_playlist">Új lejátszási listaként visszaállítva</string>
     <string name="restoring">Visszaállítás…</string>
     <string name="backup">Biztonsági mentés</string>
     <string name="back_up">Mentés</string>

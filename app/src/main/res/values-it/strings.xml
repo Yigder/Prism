@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">La raccolta, la cronologia e le impostazioni di Prism su questo telefono vengono sostituite con quelle del backup, poi Prism si riavvia.</string>
     <string name="couldn_t_restore">Impossibile ripristinare: %1$s</string>
     <string name="restore">Ripristina</string>
+    <string name="deleted_playlist_named">“%1$s” eliminata</string>
+    <string name="recently_deleted">Eliminate di recente</string>
+    <string name="delete_now">Elimina ora</string>
+    <string name="restored_as_a_new_playlist">Ripristinata come nuova playlist</string>
     <string name="restoring">Ripristino…</string>
     <string name="backup">Backup</string>
     <string name="back_up">Fai il backup</string>

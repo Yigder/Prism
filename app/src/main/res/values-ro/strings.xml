@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Biblioteca, istoricul și setările Prism de pe telefon sunt înlocuite cu cele din backup, apoi Prism repornește.</string>
     <string name="couldn_t_restore">Nu s-a putut restaura: %1$s</string>
     <string name="restore">Restaurează</string>
+    <string name="deleted_playlist_named">„%1$s” a fost șters</string>
+    <string name="recently_deleted">Șterse recent</string>
+    <string name="delete_now">Șterge acum</string>
+    <string name="restored_as_a_new_playlist">Restaurat ca playlist nou</string>
     <string name="restoring">Se restaurează…</string>
     <string name="backup">Backup</string>
     <string name="back_up">Fă backup</string>

@@ -30,6 +30,8 @@ data class PrismList(
      * last of them for what plays it without opening it (Home, Android Auto, a tile's menu).
      */
     val smart: SmartRules? = null,
+    /** The id it was deleted under, when it came back from "Recently deleted" ([PrismLibrary.restore]). */
+    val restoredFrom: String? = null,
 ) {
     fun item() = PlaylistItem(
         id, title,
@@ -69,7 +71,44 @@ data class SavedPlaylist(
 
 /** A folder of playlists in Library (1.7.6): Prism's own, YouTube's and saved ones alike, by id. */
 @Serializable
-data class PlaylistFolder(val id: String, val name: String, val playlists: List<String> = emptyList(), val createdAt: Long)
+data class PlaylistFolder(
+    val id: String,
+    val name: String,
+    val playlists: List<String> = emptyList(),
+    val createdAt: Long,
+    /** The folder this one sits in (F12, two levels at most): read it through [PrismLibrary.parentOf], never alone. */
+    val parent: String? = null,
+)
+
+/**
+ * A deleted playlist's kept copy, for "Recently deleted" (30 days). [list]: one of Prism's own, as it was. [songs]: one
+ * of the listener's on YouTube (restoring makes a new one). [saved]: one saved from someone else. Kept in a file of its
+ * own, so it is never synced, mirrored or brought to another device as a playlist. [short]: YouTube didn't give all of
+ * its songs before it was deleted.
+ */
+@Serializable
+data class DeletedPlaylist(
+    val id: String,
+    val title: String,
+    val deletedAt: Long,
+    val list: PrismList? = null,
+    val songs: List<Song> = emptyList(),
+    val saved: SavedPlaylist? = null,
+    val folder: String? = null,
+    val thumbnail: String? = null,
+    val short: Boolean = false,
+) {
+    /** Whole days left before it goes for good (1 on the last day); 0 once it's due. */
+    fun daysLeft(now: Long): Int = ((deletedAt + KEEP_MS - now + DAY_MS - 1) / DAY_MS).coerceAtLeast(0).toInt()
+
+    companion object {
+        private const val DAY_MS = 24L * 60 * 60 * 1000
+        const val KEEP_MS = 30 * DAY_MS
+    }
+}
+
+@Serializable
+private data class DeletedFile(val playlists: List<DeletedPlaylist> = emptyList())
 
 @Serializable
 private data class PrismLibraryFile(
@@ -110,6 +149,11 @@ class PrismLibrary(private val dir: File) {
     private val _playlists = MutableStateFlow(data.value.playlists)
     private val _folders = MutableStateFlow(data.value.folders)
 
+    private val deletedFile = File(dir, DELETED)
+    private val _deleted = MutableStateFlow(readDeleted())
+    /** Deleted playlists' kept copies, the last deleted first ("Recently deleted"). */
+    val deleted: StateFlow<List<DeletedPlaylist>> = _deleted
+
     /** Library's playlist folders, in the order they were made. */
     val folders: StateFlow<List<PlaylistFolder>> = _folders
 
@@ -129,8 +173,32 @@ class PrismLibrary(private val dir: File) {
         lib.copy(folders = lib.folders.map { if (it.id == id) it.copy(name = name.trim().ifBlank { it.name }) else it })
     }
 
-    /** The folder goes; its playlists go back to Library's list. */
-    fun deleteFolder(id: String) = change { lib -> lib.copy(folders = lib.folders.filterNot { it.id == id }) }
+    /**
+     * The folder goes and what was inside moves up: folders in it come to Library's list, its playlists to the folder it
+     * sat in, or to Library's list.
+     */
+    fun deleteFolder(id: String) = change { lib ->
+        val gone = lib.folders.firstOrNull { it.id == id } ?: return@change lib
+        val outer = parentOf(gone, lib.folders)?.id
+        lib.copy(folders = lib.folders.filterNot { it.id == id }.map { f ->
+            val freed = if (f.parent == id) f.copy(parent = null) else f
+            if (freed.id == outer) freed.copy(playlists = freed.playlists + gone.playlists) else freed
+        })
+    }
+
+    /** Puts the folder [id] in the folder [into], or back in Library's list when it's null. Ignored if [canHold] says no. */
+    fun moveFolder(id: String, into: String?) = change { lib ->
+        val folder = lib.folders.firstOrNull { it.id == id } ?: return@change lib
+        if (into != null && lib.folders.none { it.id == into && canHold(it, folder, lib.folders) }) return@change lib
+        lib.copy(folders = lib.folders.map { f ->
+            when (f.id) {
+                id -> f.copy(parent = into)
+                // It shows at the top, so whatever it still says it sits in (two moves at once on two devices) goes.
+                into -> f.copy(parent = null)
+                else -> f
+            }
+        })
+    }
 
     /** Puts the playlist in [folderId] (out of any other), or out of every folder when it's null. */
     fun moveToFolder(playlistId: String, folderId: String?) = change { lib ->
@@ -167,10 +235,12 @@ class PrismLibrary(private val dir: File) {
 
     private fun add(title: String, description: String, songs: List<Song>, smart: SmartRules? = null): String {
         val now = System.currentTimeMillis()
-        val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
+        val id = newId()
         change { it.copy(lists = listOf(PrismList(id, title, description, songs, now, now, smart = smart)) + it.lists) }
         return id
     }
+
+    private fun newId() = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
 
     /** A smart playlist's new name and rules. */
     fun setSmart(id: String, title: String, rules: SmartRules) = edit(id) { it.copy(title = title.trim().ifBlank { it.title }, smart = rules.ordered()) }
@@ -187,13 +257,120 @@ class PrismLibrary(private val dir: File) {
 
     fun rename(id: String, title: String, description: String) = edit(id) { it.copy(title = title.trim().ifBlank { it.title }, description = description.trim()) }
 
+    /** Deletes one of Prism's playlists; a copy stays in [deleted] for 30 days. */
     fun delete(id: String) {
+        // Kept first: a stop between the two writes leaves the playlist, not neither.
+        list(id)?.let { keepDeleted(copyOf(it, folderOf(id)?.id)) }
         change { it.copy(lists = it.lists.filterNot { l -> l.id == id }, folders = it.folders.without(setOf(id))) }
-        onDeleted(id)
         deleteListeners.forEach { runCatching { it(id) } }
     }
 
-    /** A playlist of Prism's own was deleted (1.8.8: its saved transitions go with it, [TransitionStore.forgetPlaylist]). */
+    private fun copyOf(l: PrismList, folder: String?) = DeletedPlaylist(l.id, l.title, System.currentTimeMillis(), list = l, folder = folder)
+
+    fun deletedCopy(id: String): DeletedPlaylist? = _deleted.value.firstOrNull { samePlaylist(it.id, id) }
+
+    /** Keeps [copy] in "Recently deleted" (in place of an older one of the same playlist). */
+    fun keepDeleted(copy: DeletedPlaylist) {
+        var over = emptyList<DeletedPlaylist>()
+        changeDeleted { all ->
+            val next = listOf(copy) + all.filterNot { samePlaylist(it.id, copy.id) }
+            over = next.drop(MAX_DELETED)
+            next.take(MAX_DELETED)
+        }
+        over.forEach { onDeleted(it.id) }
+    }
+
+    /**
+     * Brings a kept copy back: one of Prism's own as it was (and into its folder), a saved one saved again. The id it
+     * is back under; null: nothing kept that this can bring back (a playlist of the listener's on YouTube is made again
+     * by the app).
+     *
+     * One of Prism's own gets a new id ([PrismList.restoredFrom] keeps the old one): to sync it is a new playlist, so no
+     * older deletion can take it, and a paired Prism of an earlier version takes its songs too (under the old id its
+     * sync engine would read the empty playlist it first makes as every song removed).
+     */
+    fun restore(id: String): String? = synchronized(lock) { restoreNow(id) }
+
+    private fun restoreNow(id: String): String? {
+        val copy = deletedCopy(id) ?: return null
+        val list = copy.list
+        val saved = copy.saved
+        if (list == null && saved == null) return null
+        val now = System.currentTimeMillis()
+        // Here again already, with all its songs (a stop before the copy went, say): it stays as it is.
+        val here = returned(copy, _lists.value)
+        val back = if (list == null) copy.id else here?.id ?: newId()
+        change { lib ->
+            val next = when {
+                list == null -> lib.copy(playlists = listOf(saved!!.copy(savedAt = now)) + lib.playlists.filterNot { samePlaylist(it.id, saved.id) })
+                here != null -> lib
+                else -> lib.copy(lists = listOf(list.copy(id = back, updatedAt = now, restoredFrom = list.id)) + lib.lists)
+            }
+            next.copy(folders = next.folders.map { f ->
+                if (f.id == copy.folder && f.playlists.none { samePlaylist(it, back) }) f.copy(playlists = f.playlists + back) else f
+            })
+        }
+        dropDeleted(copy.id)
+        return back
+    }
+
+    /** The kept copy goes, without [onDeleted]: the playlist is back. */
+    fun dropDeleted(id: String) = changeDeleted { all -> all.filterNot { samePlaylist(it.id, id) } }
+
+    /** "Delete now": the kept copy goes for good. */
+    fun deleteForever(id: String) {
+        val copy = deletedCopy(id) ?: return
+        dropDeleted(copy.id)
+        onDeleted(copy.id)
+    }
+
+    /** Copies kept for 30 days go for good. */
+    fun purgeDeleted(now: Long = System.currentTimeMillis()) {
+        _deleted.value.filter { it.daysLeft(now) == 0 }.forEach { deleteForever(it.id) }
+    }
+
+    /**
+     * The playlist among [lists] that [copy] is back as (restored here or on another device); null while it has fewer
+     * songs than the copy (they come after its details, and songs on the phone never do).
+     */
+    private fun returned(copy: DeletedPlaylist, lists: List<PrismList>): PrismList? = copy.list?.let { was ->
+        lists.firstOrNull { l ->
+            (l.id == was.id || l.restoredFrom == was.id) && (l.smart != null || l.songs.mapTo(HashSet()) { it.id }.containsAll(was.songs.map { it.id }))
+        }
+    }
+
+    /** A kept copy of a playlist that is here again has nothing left to do. */
+    private fun dropReturned() {
+        if (_deleted.value.isNotEmpty()) changeDeleted { all -> all.filter { returned(it, _lists.value) == null } }
+    }
+
+    private fun readDeleted(): List<DeletedPlaylist> = runCatching {
+        if (!deletedFile.isFile) emptyList()
+        else InnerTube.json.decodeFromString(DeletedFile.serializer(), deletedFile.readText()).playlists
+    }.getOrElse {
+        // Put aside, not written over.
+        runCatching { Files.move(deletedFile.toPath(), File(dir, "$DELETED.bad").toPath(), StandardCopyOption.REPLACE_EXISTING) }
+        emptyList()
+    }
+
+    private fun changeDeleted(f: (List<DeletedPlaylist>) -> List<DeletedPlaylist>) {
+        synchronized(lock) {
+            val next = f(_deleted.value)
+            if (next == _deleted.value) return
+            _deleted.value = next
+            runCatching {
+                dir.mkdirs()
+                val tmp = File(dir, "$DELETED.tmp")
+                java.io.FileOutputStream(tmp).use {
+                    it.write(InnerTube.json.encodeToString(DeletedFile.serializer(), DeletedFile(next)).toByteArray())
+                    it.fd.sync()
+                }
+                Files.move(tmp.toPath(), deletedFile.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+            }
+        }
+    }
+
+    /** A playlist is gone for good (1.8.8: its saved transitions go with it, [TransitionStore.forgetPlaylist]). */
     @Volatile var onDeleted: (String) -> Unit = {}
 
     /** More to tell when a playlist is deleted (sync 1b: its YouTube mirror goes too, [PrismPlaylistMirror]). */
@@ -321,6 +498,7 @@ class PrismLibrary(private val dir: File) {
                 folders = outFolders,
             )
         }
+        dropReturned()
         return lists to albums
     }
 
@@ -341,22 +519,31 @@ class PrismLibrary(private val dir: File) {
             val front = ArrayList<PrismList>()
             for ((id, l) in changed) {
                 if (!isPrismList(id)) continue
-                if (l == null) { if (byId.remove(id) != null) gone += id; continue }
+                if (l == null) {
+                    val was = byId.remove(id) ?: continue
+                    gone += id
+                    // Kept before the library is written without it, as in [delete].
+                    keepDeleted(copyOf(was, lib.folders.firstOrNull { f -> id in f.playlists }?.id))
+                    continue
+                }
                 val title = l.title.take(200)
                 val description = l.description.take(2_000)
                 val have = byId[id]
                 // The same details again (a retry, an echo): the list stays as it is, where it is.
-                if (have != null && have.title == title && have.description == description && have.createdAt == l.createdAt && have.smart == l.smart) continue
+                if (have != null && have.title == title && have.description == description && have.createdAt == l.createdAt &&
+                    have.smart == l.smart && have.restoredFrom == l.restoredFrom
+                ) continue
                 byId.remove(id)
                 // When the details last changed, as the other device says (now, if it doesn't).
                 val at = l.updatedAt.takeIf { it > 0 } ?: now
                 front += (have ?: PrismList(id, title, createdAt = l.createdAt, updatedAt = at)).copy(
                     title = title, description = description, createdAt = l.createdAt, smart = l.smart, updatedAt = at,
+                    restoredFrom = l.restoredFrom,
                 )
             }
             lib.copy(lists = front + byId.values, folders = if (gone.isEmpty()) lib.folders else lib.folders.without(gone.toSet()))
         }
-        gone.forEach { onDeleted(it) }
+        dropReturned()
     }
 
     /** Other devices' changes to playlists' songs: each list made exactly these songs (smart ones and unknown ids left alone). */
@@ -375,6 +562,7 @@ class PrismLibrary(private val dir: File) {
             }
             if (!moved) lib else lib.copy(lists = out.sortedByDescending { it.updatedAt })
         }
+        dropReturned()
     }
 
     /** Other devices' saved albums: id → the album, or null: unsaved. */
@@ -410,6 +598,18 @@ class PrismLibrary(private val dir: File) {
             for ((id, f) in changed) if (f != null && out.none { it.id == id }) out += f.copy(name = f.name.take(100), playlists = emptyList())
             lib.copy(folders = out.sortedBy { it.createdAt })
         }
+    }
+
+    /**
+     * Other devices' nesting (F12): folder id → the folder it sits in, or null: none. Kept as it comes, even when that
+     * folder isn't here: [parentOf] shows it at the top until it is.
+     */
+    fun syncFolderParents(changed: Map<String, String?>, comesLater: (String) -> Boolean = { false }) {
+        if (changed.isEmpty()) return
+        checkReadable()
+        changed.entries.firstOrNull { (id, parent) -> parent != null && _folders.value.none { it.id == id } && comesLater(id) }
+            ?.let { throw IllegalStateException("the folder ${it.key} isn't here yet") }
+        change { lib -> lib.copy(folders = lib.folders.map { f -> if (f.id in changed) f.copy(parent = changed[f.id]?.take(80)) else f }) }
     }
 
     /**
@@ -525,8 +725,31 @@ class PrismLibrary(private val dir: File) {
         const val DAMAGED = "prism.json.bad"
         /** The same file once the listener chose to go on from what's here ([startAgain]): kept, and nothing reads it. */
         const val KEPT = "prism.json.kept"
+        /**
+         * The folder [f] sits in, among [all]; null when it's in Library's list. A folder that says it sits in one that
+         * is gone, or in one that is itself inside another (two devices moving at once), shows in Library's list, so
+         * there are never loops or a third level.
+         */
+        fun parentOf(f: PlaylistFolder, all: List<PlaylistFolder>): PlaylistFolder? {
+            val outer = all.firstOrNull { it.id == f.parent && it.id != f.id } ?: return null
+            return outer.takeIf { all.none { it.id == outer.parent } }
+        }
+
+        /** The folders inside the folder [id]. */
+        fun insideOf(id: String, all: List<PlaylistFolder>): List<PlaylistFolder> = all.filter { parentOf(it, all)?.id == id }
+
+        /** Whether [folder] can go into [outer]: [outer] is at the top, and [folder] has no folders of its own. */
+        fun canHold(outer: PlaylistFolder, folder: PlaylistFolder, all: List<PlaylistFolder>): Boolean =
+            outer.id != folder.id && parentOf(outer, all) == null && insideOf(folder.id, all).isEmpty()
+
+        /** [f]'s playlists, then those of the folders inside it. */
+        fun playlistsIn(f: PlaylistFolder, all: List<PlaylistFolder>): List<String> = f.playlists + insideOf(f.id, all).flatMap { it.playlists }
+
+        /** The deleted playlists' kept copies, beside the library. */
+        const val DELETED = "deleted.json"
+        private const val MAX_DELETED = 100
         /** A damaged library file kept beside the one in use: not for a backup. */
-        fun isKeptAside(name: String) = name == DAMAGED || name.startsWith(KEPT)
+        fun isKeptAside(name: String) = name == DAMAGED || name.startsWith(KEPT) || name == "$DELETED.bad"
         /** The most playlists, albums or folders, and songs in one playlist, another device's library brings. */
         private const val MAX_BROUGHT = 5_000
         private const val MAX_SONGS = 20_000

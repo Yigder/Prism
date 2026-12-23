@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Knihovna, historie a nastavení Prismu v tomto telefonu se nahradí těmi ze zálohy a Prism se restartuje.</string>
     <string name="couldn_t_restore">Obnovení se nezdařilo: %1$s</string>
     <string name="restore">Obnovit</string>
+    <string name="deleted_playlist_named">Smazáno: „%1$s“</string>
+    <string name="recently_deleted">Nedávno smazané</string>
+    <string name="delete_now">Smazat hned</string>
+    <string name="restored_as_a_new_playlist">Obnoveno jako nový playlist</string>
     <string name="restoring">Obnovování…</string>
     <string name="backup">Záloha</string>
     <string name="back_up">Zálohovat</string>

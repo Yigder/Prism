@@ -406,6 +406,10 @@
     <string name="prism_s_library_history_and_settings">Prism\'s library, history and settings on this phone are replaced with the backup\'s, then Prism restarts.</string>
     <string name="couldn_t_restore">Couldn\'t restore: %1$s</string>
     <string name="restore">Restore</string>
+    <string name="deleted_playlist_named">Deleted “%1$s”</string>
+    <string name="recently_deleted">Recently deleted</string>
+    <string name="delete_now">Delete now</string>
+    <string name="restored_as_a_new_playlist">Restored as a new playlist</string>
     <string name="restoring">Restoring…</string>
     <string name="backup">Backup</string>
     <string name="back_up">Back up</string>

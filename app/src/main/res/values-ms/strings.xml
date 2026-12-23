@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">Pustaka, sejarah dan tetapan Prism pada telefon ini akan digantikan dengan yang ada dalam sandaran, kemudian Prism dimulakan semula.</string>
     <string name="couldn_t_restore">Tidak dapat memulihkan: %1$s</string>
     <string name="restore">Pulihkan</string>
+    <string name="deleted_playlist_named">“%1$s” dipadamkan</string>
+    <string name="recently_deleted">Baru dipadamkan</string>
+    <string name="delete_now">Padam sekarang</string>
+    <string name="restored_as_a_new_playlist">Dipulihkan sebagai senarai main baharu</string>
     <string name="restoring">Memulihkan…</string>
     <string name="backup">Sandaran</string>
     <string name="back_up">Sandarkan</string>

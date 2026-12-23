@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">このスマホの Prism のライブラリ、履歴、設定がバックアップの内容に置き換わり、Prism が再起動します。</string>
     <string name="couldn_t_restore">復元できませんでした：%1$s</string>
     <string name="restore">復元</string>
+    <string name="deleted_playlist_named">「%1$s」を削除しました</string>
+    <string name="recently_deleted">最近削除した項目</string>
+    <string name="delete_now">今すぐ削除</string>
+    <string name="restored_as_a_new_playlist">新しいプレイリストとして復元しました</string>
     <string name="restoring">復元中…</string>
     <string name="backup">バックアップ</string>
     <string name="back_up">バックアップ</string>

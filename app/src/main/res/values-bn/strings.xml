@@ -365,6 +365,10 @@
     <string name="prism_s_library_history_and_settings">এই ফোনে Prism-এর লাইব্রেরি, ইতিহাস আর সেটিংস ব্যাকআপেরগুলো দিয়ে বদলে দেওয়া হবে, তারপর Prism রিস্টার্ট হবে।</string>
     <string name="couldn_t_restore">রিস্টোর করা যায়নি: %1$s</string>
     <string name="restore">রিস্টোর</string>
+    <string name="deleted_playlist_named">“%1$s” মোছা হয়েছে</string>
+    <string name="recently_deleted">সম্প্রতি মোছা</string>
+    <string name="delete_now">এখনই মুছুন</string>
+    <string name="restored_as_a_new_playlist">নতুন প্লেলিস্ট হিসেবে ফিরিয়ে আনা হয়েছে</string>
     <string name="restoring">রিস্টোর হচ্ছে…</string>
     <string name="backup">ব্যাকআপ</string>
     <string name="back_up">ব্যাকআপ করুন</string>

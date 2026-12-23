@@ -17,6 +17,11 @@ object SyncKinds {
     const val FOLDER = "folder"
     /** Which folder a playlist sits in (one at most): id the playlist's (any kind); value the folder id. */
     const val FOLDER_OF = "folder.of"
+    /**
+     * Which folder a folder sits in (1.9.2): id the inner folder's; value the outer's id. A kind of its own, not a field
+     * of [FOLDER]: an older Prism would write its folder back without the field, taking it away everywhere.
+     */
+    const val FOLDER_IN = "folder.in"
     /** An album saved to the library: id the album's browse id; value the saved album. */
     const val ALBUM = "album"
     /** A YouTube playlist saved (bookmarked) without an account: id as opened; value the bookmark. */
