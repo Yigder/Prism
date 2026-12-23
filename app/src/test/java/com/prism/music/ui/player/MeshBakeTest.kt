@@ -128,7 +128,7 @@ class MeshBakeTest {
 
     @Test fun theBakedMeshLooksLikeTheBlurredOne() = looksLikeTheBlurredMesh(seam = 0, intensity = 1f)
 
-    @Test fun theBakedMeshUnderAFullBleedCoverLooksLikeTheBlurredOne() = looksLikeTheBlurredMesh(seam = 240, intensity = 1.4f)
+    @Test fun theBakedMeshUnderAFullBleedCoverLooksLikeTheBlurredOne() = looksLikeTheBlurredMesh(seam = 240, intensity = 0.7f)
 
     /** Hard-edged colors, which the blur has much more to do on: still the same. */
     @Test fun aHardEdgedMeshBlursTheSame() = looksLikeTheBlurredMesh(seam = 0, intensity = 1f, smooth = false)
