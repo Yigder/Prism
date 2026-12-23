@@ -451,9 +451,17 @@ class LyricsToFilesTest {
         until("no copies left") { copies().isEmpty() }
     }
 
+    /** Tests have no network and Android 10's own image isn't on every PC: Android 11's, saying it is 10. */
+    private fun asAndroid10(test: () -> Unit) {
+        val real = android.os.Build.VERSION.SDK_INT
+        fun say(sdk: Int) = org.robolectric.util.ReflectionHelpers.setStaticField(android.os.Build.VERSION::class.java, "SDK_INT", sdk)
+        say(29)
+        try { test() } finally { say(real) }
+    }
+
     /** uishareda-B8: Android 10 asks about each file another app made, and then they're written. */
-    @Config(sdk = [29])
-    @Test fun android10AsksForEachFileAndThenWritesThem() {
+    @Config(sdk = [30])
+    @Test fun android10AsksForEachFileAndThenWritesThem() = asAndroid10 {
         val songs = (1..2).map { Song("local:$it", "Song $it", listOf(ArtistRef("Nova")), durationSec = 100) }
         val phone = songs.mapIndexed { i, s -> put(i + 1, res("v23.mp3")).also { it.setLastModified(1) } to LocalMusic.Track(s, uri(i + 1), 0, 0, 0, 0, "audio/mpeg", 1) }
         c.localMusic.setTracksForTest(phone.map { it.second })

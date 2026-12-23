@@ -202,7 +202,8 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
     @Test fun searchDoesNotOfferRowsThatAreNotOnThePage() {
         val tablet = tr(R.string.tabs_on_a_tablet)
         setUi { SettingsSearchResults(tablet, SettingsIndex.search(tablet), AppSettings()) {} }
-        // The words searched for are on no row: the one result would have been it.
-        compose.onNodeWithText(tr(R.string.no_settings_match, tablet)).assertExists()
+        // Search knows the row, and a phone's results leave it out. (Layout, which does match, may be there.)
+        assertTrue(SettingsIndex.search(tablet).any { it.title == tablet })
+        compose.onNodeWithText(tablet).assertDoesNotExist()
     }
 }

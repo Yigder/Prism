@@ -503,7 +503,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertBudgets("Spotify signed in")
         assertEquals(listOf(accounts, otherServices, spotify, sharing), headings())
         // Your playlists, Liked Songs, Followed artists (#696), Also on mobile data (I55), Disconnect Spotify.
-        assertEquals(listOf(5, 1, 5, 1, 3), groupSizes())
+        assertEquals(listOf(5, 1, 5, 1, 4), groupSizes()) // 1.9.2: Sharing gained "Prism name on shared cards"
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_playlists)))
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_session_likes)))
         assertEquals(SettingsTags.ROW_LINK, type(t(R.string.imp_artists)))
