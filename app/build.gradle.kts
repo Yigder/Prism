@@ -772,8 +772,6 @@ tasks.withType<Test>().configureEach {
     // alone). A larger heap plus a fresh JVM every 150 classes keeps a full run inside it.
     maxHeapSize = "2g"
     setForkEvery(150)
-    // -PtestForks=3 runs the classes in that many JVMs side by side (2 GB each, and as many workers): whole runs on a free PC.
-    maxParallelForks = (project.findProperty("testForks") as String?)?.toIntOrNull()?.coerceIn(1, 4) ?: 1
     // Unit tests that reach real services are @Category(LiveNetwork::class) (app/src/test/.../LiveNetwork.kt): left out
     // of normal runs; -Plive runs everything, -PliveOnly only them. -PnoNetwork sends the test JVM's HTTP(S) through a
     // dead proxy, which shows any test that reaches the network without the mark.
