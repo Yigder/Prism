@@ -232,6 +232,7 @@ class BuildRadioTest {
         assertEquals(2, kept.items.value.size)
         kept.rename(one.id, "Night")
         kept.rename(one.id, "  ")
+        assertEquals("kept again, it keeps its name", "Night", kept.save(one.recipe).name)
         val again = SavedRadios(app).items.value.first { it.id == one.id }
         assertEquals("Night", again.name)
         assertEquals(setOf(RadioChip.CALM), again.recipe.chips)

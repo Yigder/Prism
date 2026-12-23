@@ -32,10 +32,10 @@ class SavedRadios(context: Context) {
             .filter { it.recipe.picks.isNotEmpty() }
     }
 
-    /** Keeps [recipe] as [name]; the same recipe kept again is renamed and moves to the front. */
-    fun save(recipe: RadioRecipe, name: String, now: Long = System.currentTimeMillis()): SavedRadio {
+    /** Keeps [recipe] as [name]; the same recipe kept again moves to the front, keeping its name unless given one. */
+    fun save(recipe: RadioRecipe, name: String = "", now: Long = System.currentTimeMillis()): SavedRadio {
         val old = items_.value.firstOrNull { it.recipe == recipe }
-        val kept = SavedRadio(old?.id ?: "r$now", name.trim().ifBlank { defaultName(recipe) }, recipe, now)
+        val kept = SavedRadio(old?.id ?: "r$now", name.trim().ifBlank { old?.name ?: defaultName(recipe) }, recipe, now)
         write((listOf(kept) + items_.value.filter { it.id != kept.id }).take(KEEP))
         return kept
     }
