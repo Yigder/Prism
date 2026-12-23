@@ -61,6 +61,15 @@ class SessionTaste(
         if (skips.isNotEmpty() || spoken.isNotEmpty()) { skips.clear(); spoken = emptySet(); version++ }
     }
 
+    /** The artists (lower case) pushed down for their skips right now. */
+    @Synchronized fun pushedArtists(): List<String> = if (counts()) skips.filterValues { it.size >= ENOUGH_SKIPS }.keys.toList() else emptyList()
+
+    /** "Bring back" in "Your taste": today's skips of [artist] are forgotten. */
+    @Synchronized fun bringBack(artist: String) = welcome(artist.trim().lowercase())
+
+    /** "Start fresh": the session is forgotten, as after a long break. */
+    @Synchronized fun startFresh() = forget()
+
     /** Whether what was noted still counts. */
     private fun counts() = on() && now() - lastAt < IDLE_MS
 
@@ -139,8 +148,10 @@ class SessionTaste(
     /** A batch near [song] is in the queue: the next one goes on as before. */
     @Synchronized fun followed(song: Song) { if (likedSong?.id == song.id) likedSong = null }
 
-    private fun welcome(song: Song) {
-        val theirs = skips.remove(artistOf(song)) ?: return
+    private fun welcome(song: Song) = welcome(artistOf(song))
+
+    private fun welcome(artist: String) {
+        val theirs = skips.remove(artist) ?: return
         if (theirs.size >= ENOUGH_SKIPS) version++
     }
 

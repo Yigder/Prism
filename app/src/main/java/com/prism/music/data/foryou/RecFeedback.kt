@@ -119,6 +119,18 @@ class RecFeedback(context: Context) {
     /** The songs the swipe feed showed in the last [FEED_DAYS] days (at [now]): key → when. */
     fun feedSeen(now: Long = System.currentTimeMillis()): Map<String, Long> = state.feed.filterValues { now - it < FEED_MS }
 
+    /** The songs with skips still remembered ([turnedDown] says which of them are left out). */
+    fun skippedSongs(): Set<String> = state.skipped.keys
+
+    /** The artists (lower case) whose songs are held back ([artistDoubt]). */
+    fun doubtedArtists(): List<String> = state.artistSkips.keys.filter { artistDoubt(it) > 0.0 }
+
+    /** "Bring back" in "Your taste": [songId]'s skips are forgotten. */
+    fun forgiveSong(songId: String) = change { it.copy(skipped = it.skipped - songId) }
+
+    /** The same for an artist. */
+    fun forgiveArtist(artist: String) = change { it.copy(artistSkips = it.artistSkips - artist.lowercase()) }
+
     /** Everything forgotten (Settings → Recommendations → start over). */
     fun clear() = change { State() }
 

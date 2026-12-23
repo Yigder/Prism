@@ -171,6 +171,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
                 tr(R.string.mix_songs_title), listOf(false, true), b.longMixes, longText,
                 info = tr(R.string.mix_songs_info), changed = longMixesChanged,
             ) { prefs.setLongMixes(it) }
+            LinkRow(tr(R.string.taste_title), info = tr(R.string.taste_intro)) { nav.go(Routes.TASTE) }
             LinkRow(tr(R.string.make_my_mixes_again), value = tr(R.string.fresh_daily_mixes_now), action = true) {
                 c.scope.launch { c.forYou.refresh(force = true) }
                 Toast.makeText(context, tr(R.string.making_your_mixes), Toast.LENGTH_SHORT).show()
@@ -385,6 +386,7 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, podcasts, tr(R.string.new_episode_notifications), tr(R.string.episode_alerts_keywords)),
         SettingEntry(page, mixes, tr(R.string.genre_mixes_title), tr(R.string.genre_mixes_keywords)),
         SettingEntry(page, mixes, tr(R.string.mix_songs_title), tr(R.string.mix_songs_keywords)),
+        SettingEntry(page, mixes, tr(R.string.taste_title), tr(R.string.taste_keywords)),
         SettingEntry(page, mixes, tr(R.string.make_my_mixes_again), tr(R.string.daily_mix_refresh_recommendations)),
         SettingEntry(page, radios, tr(R.string.tune_familiar_new), radioWords),
         SettingEntry(page, radios, tr(R.string.tune_hits_deep), radioWords),
