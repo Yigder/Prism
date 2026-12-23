@@ -102,6 +102,3 @@ object RadioBlend {
         return out
     }
 }
-
-/** The genres "Build a radio" offers before the listener's own plays have any ([com.prism.music.data.meta.Genres] names). */
-val STARTER_GENRES = listOf("Pop", "Hip-hop", "Rock", "Indie & alternative", "Jazz", "Classical")

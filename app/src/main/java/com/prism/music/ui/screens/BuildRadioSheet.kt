@@ -44,7 +44,6 @@ import com.prism.music.data.foryou.PickKind
 import com.prism.music.data.foryou.RadioChip
 import com.prism.music.data.foryou.RadioPick
 import com.prism.music.data.foryou.RadioRecipe
-import com.prism.music.data.foryou.STARTER_GENRES
 import com.prism.music.data.foryou.radioPick
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.meta.Genres
@@ -88,7 +87,7 @@ private fun BuildRadioSheet(initial: RadioRecipe, onDismiss: () -> Unit) {
     }
     val genres by produceState(emptyList<String>()) {
         val mine = runCatching { c.yourMusic.topGenres() }.getOrDefault(emptyList())
-        value = (mine + STARTER_GENRES).distinct().take(6).map { Genres.shown(it) }
+        value = (mine + Genres.STARTERS).distinct().take(6).map { Genres.shown(it) }
     }
     PrismSheet(onDismiss) { close ->
         BuildRadioContent(

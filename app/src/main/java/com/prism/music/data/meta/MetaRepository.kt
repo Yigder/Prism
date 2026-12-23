@@ -38,6 +38,9 @@ import kotlin.math.abs
  * into the nearest of these rather than getting categories of their own.
  */
 object Genres {
+    /** The genres "Build a radio" (F17) offers before the listener's own plays have any. */
+    val STARTERS = listOf("Pop", "Hip-hop", "Rock", "Indie & alternative", "Jazz", "Classical")
+
     /** A genre (Prism's own, kept and matched in English) as the listener reads it, for the screen. */
     fun shown(genre: String): String = when (genre) {
         "Reggae & caribbean" -> com.prism.music.R.string.genre_reggae
