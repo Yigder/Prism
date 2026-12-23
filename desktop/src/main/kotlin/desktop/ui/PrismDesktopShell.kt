@@ -258,6 +258,9 @@ fun PrismDesktopShell(
     var sidebarPlaylists by remember { mutableStateOf<List<PlaylistItem>>(emptyList()) }
 
     var statusMessage by remember { mutableStateOf<String?>(null) }
+    // The last thing put away, with its Undo, for a while (the phone's note).
+    var undoNote by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
+    LaunchedEffect(undoNote) { if (undoNote != null) { delay(8_000); undoNote = null } }
     var addToPlaylistSong by remember { mutableStateOf<Song?>(null) }
     var newPlaylistOpen by remember { mutableStateOf(false) }
     var newPlaylistFirstSong by remember { mutableStateOf<Song?>(null) }
@@ -451,7 +454,21 @@ fun PrismDesktopShell(
         onEditTags = ownLibrary?.let { { song -> tagTarget = song } },
         onSignIn = openSignIn,
         onMessage = { statusMessage = it },
+        onStartRadio = onStartRadio,
+        onOpenArtist = { a -> a.id?.let { fullPlayerOpen = false; navigator.navigate(Route.Artist(it, a.name)) } },
+        onOpenAlbum = { a -> a.id?.let { fullPlayerOpen = false; navigator.navigate(Route.Album(it, a.title)) } },
+        putAway = forYou.putAway,
+        onUndo = { text, undo -> statusMessage = null; undoNote = text to undo },
     )
+    // What else "Not for me" does, as on the phone: the like and a smart download go, and YouTube Music is told.
+    val offlineNow = desktop.offline.LocalOffline.current
+    androidx.compose.runtime.SideEffect {
+        forYou.putAway?.onDisliked = { song, disliked ->
+            if (disliked && song.id in actions.likedIds.value) toggleLikeFor(song)
+            offlineNow?.downloads?.let { if (disliked && song.id in it.smartIds()) it.remove(song.id) }
+            scope.launch { actions.tellDislike(song, disliked) }
+        }
+    }
 
     fun cycleRepeat() {
         val next = when (playerState.repeat) {
@@ -935,7 +952,9 @@ fun PrismDesktopShell(
                             )
                         } else PlaceholderSectionScreen(title = route.tag, subtitle = "", tag = "screen_tag")
                         is Route.Settings -> if (settingsContent != null) {
-                            settingsContent(route.page) { navigator.navigate(Route.Settings(it)) }
+                            androidx.compose.runtime.CompositionLocalProvider(desktop.foryou.LocalPutAway provides forYou.putAway) {
+                                settingsContent(route.page) { navigator.navigate(Route.Settings(it)) }
+                            }
                         } else PlaceholderSectionScreen(title = com.prism.music.tr(com.prism.music.R.string.settings), subtitle = "", tag = "screen_settings")
                         Route.SignIn -> if (signIn != null) SignInScreen(signIn, extra = {
                             if (libraryImporter != null || startupNotice != null) BringLibraryCard(libraryImporter, signIn.pickBackup)
@@ -979,6 +998,7 @@ fun PrismDesktopShell(
                     }
 
                     (statusMessage ?: live?.message)?.let { StatusToast(it, Modifier.align(Alignment.BottomCenter)) }
+                        ?: undoNote?.let { (text, undo) -> UndoToast(text, { undoNote = null; undo() }, Modifier.align(Alignment.BottomCenter)) }
                 }
             }
         }
@@ -1157,6 +1177,26 @@ private val LIBRARY_SOURCE = desktop.player.QueueSource(desktop.player.QueueSour
  */
 internal fun tapSource(songs: List<com.prism.music.data.model.Song>, list: desktop.player.QueueSource = desktop.player.QueueSource.NONE) =
     if (songs.size == 1) desktop.player.QueueSource(desktop.player.QueueSource.Kind.SINGLE, songs[0].id) else list
+
+/** [StatusToast] with an Undo beside it. */
+@Composable
+private fun UndoToast(text: String, onUndo: () -> Unit, modifier: Modifier) {
+    val colors = PrismDesktopTheme.colors
+    Surface(
+        shape = PrismDesktopTheme.shapes.pill,
+        color = colors.chipActiveBg,
+        contentColor = colors.chipActiveText,
+        shadowElevation = 6.dp,
+        modifier = modifier.padding(bottom = 16.dp).testTag("undo_note"),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp).weight(1f, fill = false))
+            androidx.compose.material3.TextButton(onClick = onUndo, modifier = Modifier.testTag("undo_note_button")) {
+                Text(com.prism.music.tr(com.prism.music.R.string.undo), color = colors.chipActiveText)
+            }
+        }
+    }
+}
 
 /** One line for a moment at the foot of the page: what was done, or why it wasn't. */
 @Composable

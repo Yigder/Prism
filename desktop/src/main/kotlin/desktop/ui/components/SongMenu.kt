@@ -39,9 +39,16 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.prism.music.R
+import com.prism.music.data.model.AlbumRef
+import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.ownedFirst
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
+import com.prism.music.tr
+import desktop.foryou.PutAway
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import desktop.ui.theme.PrismDesktopTheme
 import desktop.ui.theme.PrismIcons
 
@@ -63,6 +70,14 @@ data class SongActions(
     val copyText: (String) -> Unit = SongLinks::toClipboard,
     /** What a song extra changed ("Cover changed"), for the window's status line. */
     val onMessage: (String) -> Unit = {},
+    /** Start radio, Go to artist and Go to album; null leaves the row out. */
+    val onStartRadio: ((Song) -> Unit)? = null,
+    val onOpenArtist: ((ArtistRef) -> Unit)? = null,
+    val onOpenAlbum: ((AlbumRef) -> Unit)? = null,
+    /** "Not for me" and "Not now"; null leaves them out. */
+    val putAway: PutAway? = null,
+    /** A line with Undo, after something was put away. */
+    val onUndo: (String, () -> Unit) -> Unit = { _, _ -> },
 ) {
     companion object {
         val None = SongActions(enabled = false)
@@ -120,6 +135,8 @@ fun SongMenuButton(
     var extraOpen by remember { mutableStateOf<desktop.ui.extras.SongExtra?>(null) }
     if (extras != null) extraOpen?.let { e -> desktop.ui.extras.SongExtraDialog(e, song, extras, actions.onMessage) { extraOpen = null } }
 
+    var pickArtist by remember { mutableStateOf<Pair<String, List<Pair<String, () -> Unit>>>?>(null) }
+
     Box(modifier = modifier) {
         Box(
             modifier = Modifier
@@ -149,6 +166,7 @@ fun SongMenuButton(
                     actions.onPlayNext(song)
                 },
                 modifier = Modifier.testTag("song_menu_play_next"),
+                leadingIcon = { MenuIcon("PlaylistPlay") },
             )
             DropdownMenuItem(
                 text = { Text(com.prism.music.tr(com.prism.music.R.string.add_to_queue)) },
@@ -157,6 +175,15 @@ fun SongMenuButton(
                     actions.onAddToQueue(song)
                 },
                 modifier = Modifier.testTag("song_menu_add_queue"),
+                leadingIcon = { MenuIcon("QueueMusic") },
+            )
+            // A radio of a podcast episode is music radio, and a file on this computer isn't on YouTube.
+            val startRadio = actions.onStartRadio
+            if (startRadio != null && !song.isLocal && !song.isEpisode) DropdownMenuItem(
+                text = { Text(tr(R.string.start_radio)) },
+                onClick = { onExpandedChange(false); startRadio(song) },
+                modifier = Modifier.testTag("song_menu_radio"),
+                leadingIcon = { MenuIcon("Radio") },
             )
             HorizontalDivider()
             DropdownMenuItem(
@@ -173,6 +200,7 @@ fun SongMenuButton(
                     actions.onToggleLike(song)
                 },
                 modifier = Modifier.testTag("song_menu_like"),
+                leadingIcon = { MenuIcon("Heart", filled = isLiked) },
             )
             DropdownMenuItem(
                 text = {
@@ -183,6 +211,7 @@ fun SongMenuButton(
                     if (actions.signedIn) actions.onAddToPlaylist(song) else actions.onSignIn()
                 },
                 modifier = Modifier.testTag("song_menu_add_playlist"),
+                leadingIcon = { MenuIcon("PlaylistAdd") },
             )
             // Download, or Remove download (desktop/offline, B22).
             desktop.ui.offline.DownloadMenuItem(song) { onExpandedChange(false) }
@@ -194,8 +223,27 @@ fun SongMenuButton(
                         actions.onEditTags.invoke(song)
                     },
                     modifier = Modifier.testTag("song_menu_tags"),
+                    leadingIcon = { MenuIcon("Tag") },
                 )
             }
+            // As the phone: a picked version's album and artists (it plays as that recording).
+            val shown = com.prism.music.data.SongVersions.shownOf(song)
+            val album = shown.album?.takeIf { !song.isLocal && !it.id.isNullOrBlank() }
+            val openAlbum = actions.onOpenAlbum
+            if (album != null && openAlbum != null) DropdownMenuItem(
+                text = { Text(tr(R.string.go_to_album)) },
+                onClick = { onExpandedChange(false); openAlbum(album) },
+                modifier = Modifier.testTag("song_menu_album"),
+                leadingIcon = { MenuIcon("Album") },
+            )
+            val linked = if (song.isLocal || song.isRss) emptyList() else shown.artists.filter { !it.id.isNullOrBlank() && it.name.isNotBlank() }.distinctBy { it.id }
+            val openArtist = actions.onOpenArtist
+            if (linked.isNotEmpty() && openArtist != null) DropdownMenuItem(
+                text = { Text(tr(R.string.go_to_artist)) },
+                onClick = { onExpandedChange(false); if (linked.size == 1) openArtist(linked[0]) else pickArtist = tr(R.string.go_to_artist) to linked.map { a -> a.name to { openArtist(a) } } },
+                modifier = Modifier.testTag("song_menu_artist"),
+                leadingIcon = { MenuIcon("Person") },
+            )
             // The song's link, in Settings → Accounts & sharing's kind (YouTube Music or YouTube).
             val youtubeLinks = PrismDesktopTheme.settings.shareYoutubeLinks
             // I449: its Spotify link instead, when that's on and Spotify is connected.
@@ -208,6 +256,7 @@ fun SongMenuButton(
                     if (spotify != null) spotify.copyLink(song, usual, actions.copyText, actions.onMessage) else actions.copyText(usual)
                 },
                 modifier = Modifier.testTag("song_menu_copy_link"),
+                leadingIcon = { MenuIcon("Link") },
             )
             if (extras != null) {
                 HorizontalDivider()
@@ -230,14 +279,27 @@ fun SongMenuButton(
                         },
                         onClick = { onExpandedChange(false); extraOpen = extra },
                         modifier = Modifier.testTag("song_menu_${extra.name.lowercase()}"),
+                        leadingIcon = {
+                            MenuIcon(
+                                when (extra) {
+                                    desktop.ui.extras.SongExtra.CREDITS -> "Info"
+                                    desktop.ui.extras.SongExtra.DETAILS -> "Replay"
+                                    desktop.ui.extras.SongExtra.VERSIONS -> "SwapVertical"
+                                    desktop.ui.extras.SongExtra.COVER -> "Photo"
+                                },
+                            )
+                        },
                     )
                 }
             }
+            val putAway = actions.putAway
+            if (putAway != null && !song.isEpisode) PutAwayRows(song, actions, putAway, { onExpandedChange(false) }) { title, choices -> pickArtist = title to choices }
             if (onTransition != null) {
                 DropdownMenuItem(
                     text = { Text(com.prism.music.tr(com.prism.music.R.string.transition_to_the_next_song)) },
                     onClick = { onExpandedChange(false); onTransition() },
                     modifier = Modifier.testTag("song_menu_transition"),
+                    leadingIcon = { MenuIcon("Sync") },
                 )
             }
             if (onRemoveFromPlaylist != null) {
@@ -250,10 +312,109 @@ fun SongMenuButton(
                         if (actions.signedIn) onRemoveFromPlaylist() else actions.onSignIn()
                     },
                     modifier = Modifier.testTag("song_menu_remove_playlist"),
+                    leadingIcon = { MenuIcon("PlaylistRemove") },
                 )
             }
         }
+        // Several artists: which one.
+        DropdownMenu(pickArtist != null, { pickArtist = null }, modifier = Modifier.testTag("song_menu_which_artist")) {
+            pickArtist?.let { (title, choices) ->
+                Text(title, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                choices.forEachIndexed { i, (name, act) ->
+                    DropdownMenuItem(text = { Text(name) }, onClick = { pickArtist = null; act() }, modifier = Modifier.testTag("song_menu_which_artist_$i"))
+                }
+            }
+        }
     }
+}
+
+/** The phone's icon [name], beside a menu row's words. */
+@Composable
+internal fun MenuIcon(name: String, filled: Boolean = false) {
+    Icon(com.prism.music.ui.theme.PrismIcons.named(name, filled), contentDescription = null, modifier = Modifier.size(18.dp))
+}
+
+/**
+ * "Not for me" and "Not now (30 days)" (the song, then its artist), as the phone does them; while one is on, the row
+ * takes it back.
+ */
+@Composable
+private fun PutAwayRows(
+    song: Song,
+    actions: SongActions,
+    putAway: PutAway,
+    close: () -> Unit,
+    /** Opens the which-artist list: its title, then each name and what picking it does. */
+    pick: (String, List<Pair<String, () -> Unit>>) -> Unit,
+) {
+    val changes by putAway.changes.collectAsState()
+    val awaySongs by putAway.exclusions.notNowSongs.collectAsState()
+    val awayArtists by putAway.exclusions.notNowArtists.collectAsState()
+    val disliked = remember(changes, song.id) { putAway.isDisliked(song.id) }
+    val songAway = remember(awaySongs, song.id) { putAway.exclusions.isSongNotNow(song.id) }
+    val notForMe = tr(R.string.not_for_me)
+    val leftOut = tr(R.string.not_now_left_out)
+    val got = tr(R.string.got_it_prism_will_steer_clear)
+    val later = tr(R.string.not_now_30_days)
+    val again = tr(R.string.recommend_again)
+
+    HorizontalDivider()
+    DropdownMenuItem(
+        text = { Text(notForMe) },
+        onClick = {
+            close()
+            if (disliked) putAway.setDisliked(song, false)
+            else {
+                // Undo puts back what marking it took away: the like and "Not now" (the phone's queue does the same).
+                val liked = song.id in actions.likedIds
+                val notNow = putAway.exclusions.notNowSongs.value.firstOrNull { it.id == song.id }
+                putAway.setDisliked(song, true)
+                actions.onUndo(got) {
+                    putAway.setDisliked(song, false)
+                    if (liked) actions.onToggleLike(song)
+                    notNow?.let { putAway.exclusions.setSongNotNow(it, true); com.prism.music.data.foryou.Exclusions.reloadAll() }
+                }
+            }
+        },
+        modifier = Modifier.testTag("song_menu_not_for_me").semantics { selected = disliked },
+        leadingIcon = { MenuIcon("ThumbDown", filled = disliked) },
+    )
+    DropdownMenuItem(
+        text = { Text(if (songAway) again else later) },
+        onClick = {
+            close()
+            if (songAway) putAway.recommendSongAgain(song) else actions.onUndo(leftOut, putAway.setSongNotNow(song))
+        },
+        modifier = Modifier.testTag("song_menu_not_now"),
+        leadingIcon = { MenuIcon(if (songAway) "Undo" else "Timer") },
+    )
+    val artists = song.artists.filter { it.name.isNotBlank() }.distinctBy { it.id ?: it.name.lowercase() }
+    if (artists.isEmpty()) return
+    fun away(a: ArtistRef) = awayArtists.any { putAway.exclusions.daysLeft(it) > 0 && (it.id == a.id || it.name.equals(a.name, ignoreCase = true)) }
+    fun toggle(a: ArtistRef) {
+        if (away(a)) putAway.recommendArtistAgain(a) else actions.onUndo(leftOut, putAway.setArtistNotNow(a))
+    }
+    val only = artists.singleOrNull()
+    val onlyAway = only != null && away(only)
+    DropdownMenuItem(
+        text = {
+            // The artist's name under the words tells it from the song's row.
+            Column {
+                Text(if (onlyAway) again else later)
+                Text(
+                    only?.name ?: song.artistText, style = MaterialTheme.typography.bodySmall, color = PrismDesktopTheme.colors.material.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        onClick = {
+            close()
+            if (only != null) toggle(only)
+            else pick(later, artists.map { a -> (if (away(a)) "$again: ${a.name}" else a.name) to { toggle(a) } })
+        },
+        modifier = Modifier.testTag("song_menu_artist_not_now"),
+        leadingIcon = { MenuIcon(if (onlyAway) "Undo" else "Timer") },
+    )
 }
 
 /** Dialog listing the user's playlists plus a "New playlist" option for adding [song]. */

@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -159,7 +160,12 @@ fun MixScreen(
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = spacing.xl, vertical = spacing.md).testTag("screen_mix"),
     ) {
-        val m = mix
+        // As on the phone: what has been put away since the mix was made leaves it at once.
+        val putAway = songActions.putAway
+        val changes = putAway?.changes?.collectAsState()?.value
+        val away = putAway?.exclusions?.notNowSongs?.collectAsState()?.value
+        val gone = remember(changes, away) { putAway?.songsPutAway().orEmpty() }
+        val m = mix?.let { it.copy(songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(it.id, it.songs, gone)) }
         when {
             !loaded -> ScreenLoadingState(label = tr(R.string.d_loading_named, initialTitle.ifBlank { tr(R.string.d_mix_fallback) }), tag = "mix_loading", modifier = Modifier.weight(1f))
             m == null || m.songs.isEmpty() -> ScreenEmptyState(

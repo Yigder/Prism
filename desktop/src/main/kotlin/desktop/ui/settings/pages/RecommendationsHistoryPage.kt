@@ -1,6 +1,12 @@
 package desktop.ui.settings.pages
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.prism.music.R
 import com.prism.music.data.HistoryPause
 import com.prism.music.data.PlayCount
@@ -9,11 +15,13 @@ import com.prism.music.tr
 import com.prism.music.ui.screens.ShowOption
 import com.prism.music.ui.screens.settings.ShowChipsRow
 import com.prism.music.ui.screens.settings.ChoiceRow
+import com.prism.music.ui.screens.settings.LinkRow
 import com.prism.music.ui.screens.settings.PickListRow
 import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.screens.worded
 import desktop.app.Os
+import desktop.foryou.LocalPutAway
 import desktop.ui.settings.DesktopWords
 import desktop.ui.settings.Group
 import desktop.ui.settings.PageContext
@@ -68,11 +76,17 @@ object RecommendationsHistoryPage : PageSpec {
         val tune = b.radioTune
         SettingsPageFrame(SettingsPage.RECOMMENDATIONS_HISTORY, ctx, keys) {
             // Notices come from the tray icon: without a tray (some Linux desktops) there's nothing to switch.
-            if (Os.trayWorks) Group(tr(R.string.made_for_you)) {
-                SwitchRow(
+            Group(tr(R.string.made_for_you)) {
+                if (Os.trayWorks) SwitchRow(
                     DesktopWords.WINDOWS_NOTIFICATION, s.releaseNotifications,
                     info = tr(R.string.when_a_starred_artist_puts_out), changed = s.releaseNotifications != d.releaseNotifications,
                 ) { prefs.setReleaseNotifications(it) }
+                val putAway = LocalPutAway.current
+                var excluded by remember { mutableStateOf(false) }
+                LinkRow(
+                    tr(R.string.exclusions), Modifier.testTag("settings_exclusions"), info = tr(R.string.what_prism_leaves_out_of_your), enabled = putAway != null,
+                ) { excluded = true }
+                if (excluded && putAway != null) ExclusionsDialog(putAway) { excluded = false }
             }
             Group(tr(R.string.tune_radios), info = tr(R.string.d_override_tune_radios_info)) {
                 val asItComes = d.behavior.radioTune
