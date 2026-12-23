@@ -38,6 +38,7 @@ What changed in each release. Older releases are described on the [Releases page
 - Songs in a playlist that can't be played here any more: **Find them** looks for another recording of each and puts the ones you pick in their place.
 - **Smooth order** in a playlist's sort menu: the whole list in DJ mode's order, to look at first and then save as a new playlist.
 - Color mesh: the movement slider now changes only the movement, and skin tones and oranges are no longer pushed as strong (#906).
+- **Same loudness for every song** no longer makes quiet, dynamic songs or steady bass sound rough. Songs it used to lift a lot now play a little softer.
 - Smart playlists can filter by **title**, **year** and when you last played the **artist**.
 - Local files has a **Folders** section, laid out like the folders on your phone (#775, #858).
 - **Save as a file**: a playlist, your Liked songs or an album as an M3U8 or CSV file.
