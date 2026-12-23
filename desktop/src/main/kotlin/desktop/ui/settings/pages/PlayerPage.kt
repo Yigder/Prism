@@ -131,6 +131,10 @@ private enum class CoverAnimation {
 private val desktopParts: List<PlayerPart>
     get() = PlayerPart.entries - PlayerPart.HANDLE - PlayerPart.NAV_BAND - PlayerPart.CROSSFADE
 
+/** The ⋯ menu's actions a computer offers: looping a part is the phone's only, for now. */
+private val desktopActions: List<MenuAction>
+    get() = MenuAction.entries - MenuAction.LOOP
+
 /** The ⋯ menu's actions in words (the phone's menuLabel). */
 internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.ADD_TO_PLAYLIST -> tr(R.string.add_to_playlist)
@@ -169,6 +173,7 @@ internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.VIDEO_DOWNLOAD -> tr(R.string.download_video)
     MenuAction.LISTEN_TOGETHER -> tr(R.string.listen_together)
     MenuAction.BEST_PART -> tr(R.string.your_best_part)
+    MenuAction.LOOP -> tr(R.string.loop_a_part)
     MenuAction.SPOTIFY_CANVAS -> tr(R.string.spotify_canvas)
     MenuAction.ANIMATED_COVER -> tr(R.string.animated_cover)
     MenuAction.CANVAS -> tr(R.string.prism_canvas)
@@ -442,10 +447,10 @@ private fun MenuRow(ctx: PageContext) {
         changed = parts.menuHidden != ctx.d.view.parts.menuHidden || parts.menuTiles != ctx.d.view.parts.menuTiles,
     ) { open = true }
     if (open) SheetOfRows(tr(R.string.settings_player_edit_menu), { open = false }) {
-        OrderRow(tr(R.string.settings_player_edit_menu), MenuAction.entries, parts.menuTiles, ::menuLabel, changed = parts.menuTiles != ctx.d.view.parts.menuTiles) {
+        OrderRow(tr(R.string.settings_player_edit_menu), desktopActions, parts.menuTiles - MenuAction.LOOP, ::menuLabel, changed = parts.menuTiles != ctx.d.view.parts.menuTiles) {
             ctx.prefs.setMenuTiles(it.take(MenuAction.MAX_TILES))
         }
-        MenuAction.entries.forEach { a ->
+        desktopActions.forEach { a ->
             SwitchRow(menuLabel(a), a !in parts.menuHidden) { ctx.prefs.setMenuShown(a, it) }
         }
     }

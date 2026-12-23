@@ -321,6 +321,15 @@ fun PlayerOptionsSheet(
         MenuAction.BEST_PART,
         ActionItem(PrismIcons.Flame, tr(R.string.your_best_part), value = c.bestParts.mine(song.id)?.let { "%d:%02d".format(it / 60_000, it / 1000 % 60) }) { BestPartEditor.open = true },
     )
+    // 1.9.2: "Loop a part" of the song playing.
+    val playing by c.player.currentSong.collectAsState()
+    val looped by c.player.loop.part.collectAsState()
+    if (playing?.id == song.id && c.player.loop.offered(song.isLive, songLength(c.player.shownDuration, song))) {
+        put(
+            MenuAction.LOOP,
+            ActionItem(PrismIcons.Repeat, tr(R.string.loop_a_part), value = looped?.takeIf { it.songId == song.id }?.let { tr(R.string.loop_chip, formatTime(it.startMs), formatTime(it.endMs)) }, active = looped != null) { LoopEditor.open = true },
+        )
+    }
     // Which video the song's loop comes from: offered for every song while Canvas uses music videos, also one with no
     // loop yet (the listener may know a video Prism didn't find or wouldn't take).
     val storedSettings by c.settings.stored.collectAsState()
@@ -527,6 +536,7 @@ internal fun menuIcon(a: MenuAction): ImageVector = when (a) {
     MenuAction.VIDEO_DOWNLOAD -> PrismIcons.Video
     MenuAction.LISTEN_TOGETHER -> PrismIcons.Groups
     MenuAction.BEST_PART -> PrismIcons.Flame
+    MenuAction.LOOP -> PrismIcons.Repeat
     MenuAction.SPOTIFY_CANVAS -> PrismIcons.AnimatedCover
     MenuAction.ANIMATED_COVER -> PrismIcons.AnimatedCover
     MenuAction.CANVAS -> PrismIcons.Video
@@ -576,6 +586,7 @@ internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.VIDEO_DOWNLOAD -> tr(R.string.download_video)
     MenuAction.LISTEN_TOGETHER -> tr(R.string.listen_together)
     MenuAction.BEST_PART -> tr(R.string.your_best_part)
+    MenuAction.LOOP -> tr(R.string.loop_a_part)
     MenuAction.SPOTIFY_CANVAS -> tr(R.string.spotify_canvas)
     MenuAction.ANIMATED_COVER -> tr(R.string.animated_cover)
     MenuAction.CANVAS -> tr(R.string.prism_canvas)

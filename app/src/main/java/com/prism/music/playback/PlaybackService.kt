@@ -668,7 +668,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // An explicit song that's passed over isn't blended into: the skip passes over it, or stops and says so.
             allowed = { from, to -> maySkipBlend(from, to) && to.toSong()?.let { com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, it) } != false },
             warm = { item, isNext -> isNext || item.mediaId.startsWith(Song.LOCAL_PREFIX) || c.availableOffline(item.mediaId) },
-            held = { c.cast.casting || togetherNow() },
+            // (While a part loops, a skip is a plain one: no blend starts from that song.)
+            held = { c.cast.casting || togetherNow() || c.player.loop.on },
             speed = { musicSpeed },
             pitch = ::pitchNow,
             curve = { c.settings.current.sound.crossfadeCurve },
@@ -742,6 +743,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
         c.cast.attach(player, object : com.prism.music.connect.Cast.Hooks {
             override fun beforeCasting() {
+                c.player.loop.end()
                 mix.stopBlend()
                 scanJob?.cancel()
                 if (c.sing.onNow) c.sing.setOn(false)
@@ -1170,7 +1172,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     // ------------------------------------------------------------ Player events
 
     /** Id of the song being swapped in place (song ↔ video, audio ↔ live): the same listen goes on. */
-    private var swappingInPlace: String? = null
+    internal var swappingInPlace: String? = null
+        private set
 
     /** Replaces the item at [idx] with another form of the same song, without counting a new play. */
     private fun swapInPlace(idx: Int, item: MediaItem) {

@@ -486,6 +486,10 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     val blendMark = blend?.takeIf { settings.view.crossfadeMark && it.songId == current?.id && blendShape?.fadesOut != true }
         ?.let { (it.startMs.toFloat() / duration).takeIf { f -> f in 0.01f..0.99f } }
     val times = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
+    // 1.9.2: a looped part's two ends are marked on the bar.
+    val looped by pc.loop.part.collectAsState()
+    val loopMarks = looped?.takeIf { away == null && it.songId == current?.id }
+        ?.let { listOf(it.startMs, it.endMs).map { ms -> (ms.toFloat() / duration).coerceIn(0f, 1f) } }.orEmpty()
     // #168: an episode's or a long video's chapters; the one at the playhead (or under the finger) takes the middle.
     val chapters = rememberChapters(current, durationMs)
     val chapter = if (chapters.isEmpty()) -1 else com.prism.music.data.Chapters.indexAt(chapters, (shown * duration).toLong())
@@ -548,7 +552,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
             thumb = knob != com.prism.music.data.prefs.ScrubberThumb.NONE,
             thumbShape = knob,
             spectrum = true,
-            marks = listOfNotNull(bestMark, blendMark),
+            marks = listOfNotNull(bestMark, blendMark) + loopMarks,
             fill = fill,
             wave = wave,
             pulse = pulse?.let { level -> { level.floatValue } },
@@ -587,6 +591,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
                 if (chapter >= 0) ChapterLine(chapters[chapter].title, openChapters, Modifier.align(Alignment.Center)) else centerLabel()
             }
         }
+        if (away == null) LoopChip()
     }
 }
 
