@@ -147,24 +147,31 @@ class YourMusic(private val c: AppContainer) {
     /** A mix from your music by id (for its page), from the last [sections]. */
     fun mix(id: String): Mix? = lastSections?.mixes?.firstOrNull { it.id == id }
 
+    private fun listener(s: Snapshot, play: (Song) -> Boolean) = LibraryMixes.Listener(
+        day = LocalDate.now().toString(),
+        songs = s.songs.values.filter(play),
+        liking = { s.model.score(it) },
+        rest = { rest(s, it) },
+        resting = { Variety.resting(s.lately[it] ?: 0, s.last[it]?.let { t -> (System.currentTimeMillis() - t) / 3_600_000.0 }, c.recFeedback.servedDaysAgo(it)) },
+        genreOf = { s.genres[it] },
+        artistPlays = s.events.groupingBy { s.songs[it.songId]?.primaryArtist.orEmpty() }.eachCount().filterKeys { it.isNotBlank() },
+        coListen = s.coListen,
+        offline = { c.availableOffline(it) },
+    )
+
+    /** "Your taste": the genres in the order the genre mixes go by, over every song a mix can be made from. */
+    suspend fun topGenres(): List<String> = withContext(Dispatchers.Default) {
+        val s = snapshot()
+        LibraryMixes.genres(listener(s) { ok(it) && !it.isVideo }).map { it.first }
+    }
+
     /**
      * Mixes from your music: one for each of your top genres and artists, made from songs you know (played, liked,
      * downloaded, on the phone), best first with a day's shuffle; and, when there's enough, what's ready offline.
      */
     private fun libraryMixes(s: Snapshot, play: (Song) -> Boolean): List<Mix> {
         val choices = c.settings.current.behavior
-        val listener = LibraryMixes.Listener(
-            day = LocalDate.now().toString(),
-            songs = s.songs.values.filter(play),
-            liking = { s.model.score(it) },
-            rest = { rest(s, it) },
-            resting = { Variety.resting(s.lately[it] ?: 0, s.last[it]?.let { t -> (System.currentTimeMillis() - t) / 3_600_000.0 }, c.recFeedback.servedDaysAgo(it)) },
-            genreOf = { s.genres[it] },
-            artistPlays = s.events.groupingBy { s.songs[it.songId]?.primaryArtist.orEmpty() }.eachCount().filterKeys { it.isNotBlank() },
-            coListen = s.coListen,
-            offline = { c.availableOffline(it) },
-        )
-        return LibraryMixes.make(listener, MadeForYou.genreMixes(choices.genreMixes), choices.longMixes).map { d ->
+        return LibraryMixes.make(listener(s, play), MadeForYou.genreMixes(choices.genreMixes), choices.longMixes).map { d ->
             val list = d.songs
             when {
                 d.id.startsWith("lib:genre:") -> Mix(d.id, tr(R.string.your_mix, com.prism.music.data.meta.Genres.word(d.key)), MadeForYou.namesLine(artists(list)), artists(list).take(4), color(d.key), s.at, list)

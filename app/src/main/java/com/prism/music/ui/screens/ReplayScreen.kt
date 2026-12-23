@@ -443,6 +443,8 @@ internal fun ReplayContent(
         }
         // #296: while history is paused, Replay says so (and how to turn it back on).
         if (historyPaused) item { HistoryPausedNote() }
+        // 1.9.2: what the picks lean on. Here for a new listener too, and whatever period is picked.
+        item(key = "taste") { YourTasteCard { nav.go(Routes.TASTE) } }
         item {
             // Any dates (#149): today, this week, any month, or the days you pick, beside the usual ones.
             // 1.8.4 (D58, D59): yesterday, last week and last month sit beside today, this week and this month.

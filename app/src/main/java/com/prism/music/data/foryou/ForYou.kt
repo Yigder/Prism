@@ -206,10 +206,30 @@ class ForYou(private val c: AppContainer) {
         }.also { tops[artist.id] = it }
     }
 
+    /** The plays the artists are weighed by: every counted play, and each like as half a play a week old. */
+    private fun plays(data: Listening) =
+        data.events.mapNotNull { e -> data.songs[e.songId]?.let { MadeForYou.Play(e.songId, it.primaryArtist, e.timestamp) } } +
+            data.liked.map { MadeForYou.Play(it.id, it.primaryArtist, data.now - 7 * DAY, 0.5) }
+
+    /** "Your taste": the artists as the Daily Mixes weigh them, and every song Prism knows the listener by. */
+    class Weighed(val artists: List<TasteArtist>, val songs: Map<String, Song>)
+
+    class TasteArtist(val id: String?, val name: String)
+
+    /** The [count] heaviest artists, but those turned off for good; null with nothing heard or liked yet. */
+    suspend fun weighedArtists(count: Int = 10): Weighed? = withContext(Dispatchers.IO) {
+        val data = Listening.load(c) ?: return@withContext null
+        val ids = HashMap<String, String>()
+        data.songs.values.forEach { s -> s.artists.firstOrNull()?.let { a -> a.id?.let { ids.putIfAbsent(a.name, it) } } }
+        val artists = MadeForYou.topArtists(plays(data).filter { it.artist.isNotBlank() }, data.now, Int.MAX_VALUE)
+            .asSequence().map { TasteArtist(ids[it], it) }
+            .filterNot { c.exclusions.isArtistExcluded(it.id, it.name) }.take(count).toList()
+        Weighed(artists, data.songs)
+    }
+
     private suspend fun makeDaily(data: Listening) {
         val day = LocalDate.now().toString()
-        val plays = data.events.mapNotNull { e -> data.songs[e.songId]?.let { MadeForYou.Play(e.songId, it.primaryArtist, e.timestamp) } } +
-            data.liked.map { MadeForYou.Play(it.id, it.primaryArtist, data.now - 7 * DAY, 0.5) }
+        val plays = plays(data)
         val genres = artistGenres(MadeForYou.topArtists(plays.filter { it.artist.isNotBlank() }, data.now), data)
         val clusters = MadeForYou.clusters(plays.filter { it.artist.isNotBlank() }, genres, data.now)
         val taste = taste(data)

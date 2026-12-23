@@ -57,6 +57,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     private val releases = t(R.string.new_release_notifications)
     private val mixesAgain = t(R.string.make_my_mixes_again)
     private val exclusions = t(R.string.exclusions)
+    private val taste = t(R.string.taste_title)
     private val forget = t(R.string.forget_skipped_suggestions)
     private val newness = t(R.string.tune_familiar_new)
     private val depth = t(R.string.tune_hits_deep)
@@ -117,7 +118,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings ("Bring your history" is a row of History: its group was named as its row).
         assertEquals(listOf(gMade, t(R.string.podcasts), gMixes, gRadios, gHistory, gReplay), groupTitles())
-        assertEquals(listOf(7, 1, 3, 3, 3, 6), groupSizes())
+        assertEquals(listOf(7, 1, 4, 3, 3, 6), groupSizes())
         // 1.9.1 (#865, #577): both as Prism always made them.
         for (row in listOf(genreMixes, mixSongs)) assertEquals(SettingsTags.ROW_CHOICE, typeOf(row))
         assertEquals("3", valueOf(genreMixes))
@@ -127,7 +128,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // Each row is the type the ledger gives it, and says its state.
-        for (link in listOf(artists, mixesAgain, exclusions, forget)) assertEquals(link, SettingsTags.ROW_LINK, typeOf(link))
+        for (link in listOf(artists, taste, mixesAgain, exclusions, forget)) assertEquals(link, SettingsTags.ROW_LINK, typeOf(link))
         assertFalse("Bring your history is on Accounts & sharing since 1.8.7.6", hasRow(bring))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(releases))
         for (slider in listOf(newness, depth, energy)) {
@@ -186,7 +187,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     @Test fun everyStoredSettingHasItsControl() {
         show(over = signedIn)
         val d = AppSettings()
-        assertEquals("signed in, History has its third setting", listOf(7, 1, 3, 3, 4, 6), groupSizes())
+        assertEquals("signed in, History has its third setting", listOf(7, 1, 4, 3, 4, 6), groupSizes())
 
         // release_notifications
         tap(releases)
@@ -264,7 +265,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
 
         // Every row with a setting now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(7, 1, 3, 3, 4, 6), groupSizes())
+        assertEquals(listOf(7, 1, 4, 3, 4, 6), groupSizes())
         assertEquals(18, changedRows())
 
         // Reset this page lists each of them and puts them all back (history is recorded again).
@@ -303,9 +304,10 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
     /** Your artists and Exclusions stay their own screens, behind Link rows (Bring your history is on Accounts & sharing). */
     @Test fun theLinkRowsOpenTheirScreens() {
         show()
-        addRoutes(Routes.PICK_ARTISTS, Routes.EXCLUSIONS, Routes.BRING_HISTORY)
+        addRoutes(Routes.PICK_ARTISTS, Routes.EXCLUSIONS, Routes.BRING_HISTORY, Routes.TASTE)
         opens(artists, Routes.PICK_ARTISTS)
         opens(exclusions, Routes.EXCLUSIONS)
+        opens(taste, Routes.TASTE)
         // "Forget skipped suggestions" does it at once and says so, as before (it never asked first).
         tap(forget)
         assertEquals(t(R.string.suggestions_start_fresh), ShadowToast.getTextOfLatestToast())
@@ -321,7 +323,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         show()
         addRoutes(Routes.BRING_HISTORY)
         compose.waitUntil(5_000) { hasRow(shapeMixes) }
-        assertEquals("with a history brought in, its switch shows", listOf(7, 1, 3, 3, 4, 6), groupSizes())
+        assertEquals("with a history brought in, its switch shows", listOf(7, 1, 4, 3, 4, 6), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(shapeMixes))
         assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
 
@@ -372,7 +374,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.group.isNotBlank() }
         val lost = mine.filter { it.group !in drawn }
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
-        for (title in listOf(artists, releases, mixesAgain, exclusions, skipAi, forget, newness, depth, energy, pause, countAfter, account, shapeMixes, hours, themeColors, storyType, notices, finishLyric, countFrom)) {
+        for (title in listOf(artists, releases, taste, mixesAgain, exclusions, skipAi, forget, newness, depth, energy, pause, countAfter, account, shapeMixes, hours, themeColors, storyType, notices, finishLyric, countFrom)) {
             assertEquals(title, 1, mine.count { it.title == title })
         }
         // The three notices are in one row's sheet: each one's name finds that row.
