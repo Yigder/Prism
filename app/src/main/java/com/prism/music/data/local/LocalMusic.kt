@@ -362,6 +362,20 @@ class LocalMusic(
         return songs.map { s -> if (!s.isLocal || s.id in known || OpenedAudio.uriOf(s.id) != null) s else relink(s, tracks) ?: s }
     }
 
+    /** A folder of the Folders section (1.9.2): the folders in it and the files right in it. "": the top. */
+    data class Folder(val path: String, val name: String, val folders: List<Folder>, val tracks: List<Track>) {
+        /** Files here and in every folder below. */
+        val count: Int = tracks.size + folders.sumOf { it.count }
+
+        /** The folder at [wanted], here or below. */
+        fun find(wanted: String): Folder? =
+            if (wanted == path) this else folders.firstOrNull { wanted.startsWith(it.path, ignoreCase = true) }?.find(wanted)
+
+        /** The path of the folder [wanted] is in. */
+        fun parentOf(wanted: String): String = folders.firstOrNull { wanted != it.path && wanted.startsWith(it.path, ignoreCase = true) }
+            ?.let { it.parentOf(wanted).ifEmpty { it.path } } ?: ""
+    }
+
     companion object {
         /**
          * I6: the file in [tracks] that [song] (a file's song under an id no longer listed) is now: the same title and
@@ -498,20 +512,6 @@ class LocalMusic(
                     parentSkipped = skips.any { !it.equals(path, ignoreCase = true) && path.startsWith(it, ignoreCase = true) },
                 )
             }
-        }
-
-        /** A folder of the Folders section (1.9.2): the folders in it and the files right in it. "": the top. */
-        data class Folder(val path: String, val name: String, val folders: List<Folder>, val tracks: List<Track>) {
-            /** Files here and in every folder below. */
-            val count: Int = tracks.size + folders.sumOf { it.count }
-
-            /** The folder at [wanted], here or below. */
-            fun find(wanted: String): Folder? =
-                if (wanted == path) this else folders.firstOrNull { wanted.startsWith(it.path, ignoreCase = true) }?.find(wanted)
-
-            /** The path of the folder [wanted] is in. */
-            fun parentOf(wanted: String): String = folders.firstOrNull { wanted != it.path && wanted.startsWith(it.path, ignoreCase = true) }
-                ?.let { it.parentOf(wanted).ifEmpty { it.path } } ?: ""
         }
 
         /** [tracks] by the folders they're in, from the top; names as [folderRows] gives them, so storages stay apart. */
