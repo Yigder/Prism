@@ -192,7 +192,7 @@ class SmartPlaylistsTest {
     @Test fun titleRule() {
         assertEquals("any case", listOf("a"), ids(SmartRule(SmartField.TITLE, text = "ALPH")))
         assertEquals(listOf("b", "c", "d", file.id, "f"), ids(SmartRule(SmartField.TITLE, not = true, text = "alph")))
-        assertEquals("nothing typed yet", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "")))
+        assertEquals("nothing typed yet: everything, as with Artist and Album", ids(SmartRule(SmartField.ARTIST, text = "")), ids(SmartRule(SmartField.TITLE, text = "")))
         assertEquals("% is a letter here", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "%")))
         assertEquals("_ too", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "_lpha")))
         assertEquals("quotes are letters", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "' OR \"1\"='1")))

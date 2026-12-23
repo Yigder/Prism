@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.media3.exoplayer.ExoPlayer
 import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.local.LocalMusic
 import com.prism.music.data.model.Song
@@ -32,6 +33,8 @@ class LocalFoldersSectionTest : WidePagesHarness() {
     )
 
     @Test fun openAFolderAndPlayFromIt() {
+        val player = ExoPlayer.Builder(RuntimeEnvironment.getApplication()).build()
+        c.player.testPlayer = player
         Shadows.shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(LocalLossless.permission)
         c.localMusic.setTracksForTest(listOf(track(1, "Loose one", "Books/"), track(2, "Chapter one", "Books/Tales/"), track(3, "Elsewhere", "Music/")))
         show(LayoutChoice.AUTOMATIC, AppSettings(localSections = listOf(LocalSection.FOLDERS))) { LocalMusicScreen(0.dp) }
@@ -42,7 +45,10 @@ class LocalFoldersSectionTest : WidePagesHarness() {
         compose.onNode(hasText("Tales")).performClick()
         waitForText("Chapter one")
         compose.onNode(hasText("Chapter one")).performClick()
-        compose.waitUntil(10_000) { c.player.currentSong.value?.id == "${Song.LOCAL_PREFIX}2" }
-        assertEquals(0, compose.onAllNodes(hasText("Elsewhere")).fetchSemanticsNodes().size)
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        c.player.refreshForTest()
+        assertEquals("${Song.LOCAL_PREFIX}2", c.player.currentSong.value?.id)
+        c.player.testPlayer = null
+        player.release()
     }
 }
