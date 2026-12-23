@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">uzamsal ses genişlik</string>
     <string name="prism_spatial_intensity">Prism Spatial yoğunluğu</string>
     <string name="turn_on_prism_spatial_first">Önce Prism Spatial\'ı aç</string>
+    <string name="mono_sound">Mono ses</string>
+    <string name="mono_sound_info">İki kulak da her şeyi duyar</string>
+    <string name="off_while_mono_sound_is_on">Mono ses açıkken kapalı</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ekolayzır bas güçlendirme tiz ses yüksekliği kulaklık düzeltmesi autoeq harman hedefi</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum çizgisi altı çizili söylenen söz</string>
     <string name="language">Dil</string>

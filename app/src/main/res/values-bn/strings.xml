@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">স্প্যাশিয়াল অডিও প্রস্থ</string>
     <string name="prism_spatial_intensity">Prism Spatial-এর তীব্রতা</string>
     <string name="turn_on_prism_spatial_first">আগে Prism Spatial চালু করুন</string>
+    <string name="mono_sound">মনো সাউন্ড</string>
+    <string name="mono_sound_info">দুই কানেই সবকিছু শোনা যায়</string>
+    <string name="off_while_mono_sound_is_on">মনো সাউন্ড চালু থাকলে বন্ধ থাকে</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq বেস বুস্ট ট্রেবল লাউডনেস হেডফোন সংশোধন autoeq harman target ইকুয়ালাইজার</string>
     <string name="spectrum_line_underline_sung_lyric">বর্ণালি রেখা নিচে দাগ গাওয়া লিরিক</string>
     <string name="language">ভাষা</string>

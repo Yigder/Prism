@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">เสียงรอบทิศทาง ความกว้าง</string>
     <string name="prism_spatial_intensity">ความเข้มของ Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">เปิด Prism Spatial ก่อน</string>
+    <string name="mono_sound">เสียงโมโน</string>
+    <string name="mono_sound_info">หูทั้งสองข้างได้ยินครบทุกเสียง</string>
+    <string name="off_while_mono_sound_is_on">ปิดขณะเปิดเสียงโมโน</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq อีควอไลเซอร์ เบส เพิ่มเบส เสียงแหลม ความดัง หูฟัง ปรับเสียง autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">เส้นสเปกตรัม ขีดเส้นใต้ เนื้อเพลงที่กำลังร้อง</string>
     <string name="language">ภาษา</string>

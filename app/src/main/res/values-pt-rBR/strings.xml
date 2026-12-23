@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">áudio espacial largura</string>
     <string name="prism_spatial_intensity">Intensidade do Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Ative o Prism Spatial primeiro</string>
+    <string name="mono_sound">Som mono</string>
+    <string name="mono_sound_info">Os dois ouvidos ouvem tudo</string>
+    <string name="off_while_mono_sound_is_on">Desativado enquanto o som mono está ativado</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq equalizador reforço de graves agudos loudness fones correção autoeq curva harman</string>
     <string name="spectrum_line_underline_sung_lyric">espectro linha sublinhado letra cantada</string>
     <string name="language">Idioma</string>

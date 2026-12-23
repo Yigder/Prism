@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">sunet spațial lățime</string>
     <string name="prism_spatial_intensity">Intensitatea Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Pornește întâi Prism Spatial</string>
+    <string name="mono_sound">Sunet mono</string>
+    <string name="mono_sound_info">Ambele urechi aud totul</string>
+    <string name="off_while_mono_sound_is_on">Oprit cât timp sunetul mono este pornit</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq egalizator bas amplificare înalte intensitate căști corecție autoeq ținta harman</string>
     <string name="spectrum_line_underline_sung_lyric">spectru linie subliniere vers cântat</string>
     <string name="language">Limbă</string>

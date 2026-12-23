@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">spatial audio lapad width</string>
     <string name="prism_spatial_intensity">Tindi ng Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">I-on muna ang Prism Spatial</string>
+    <string name="mono_sound">Mono na tunog</string>
+    <string name="mono_sound_info">Naririnig ng dalawang tainga ang lahat</string>
+    <string name="off_while_mono_sound_is_on">Naka-off habang naka-on ang Mono na tunog</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq bass boost treble loudness headphone correction autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">spectrum linya guhit sa ilalim kinakantang lyric</string>
     <string name="language">Wika</string>

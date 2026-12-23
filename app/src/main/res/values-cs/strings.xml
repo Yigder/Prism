@@ -1649,6 +1649,9 @@
     <string name="spatial_audio_width">prostorový zvuk šířka</string>
     <string name="prism_spatial_intensity">Intenzita Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Nejdřív zapni Prism Spatial</string>
+    <string name="mono_sound">Mono zvuk</string>
+    <string name="mono_sound_info">Obě uši slyší všechno</string>
+    <string name="off_while_mono_sound_is_on">Vypnuto, dokud je zapnutý mono zvuk</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ekvalizér basy zesílení výšky hlasitost korekce sluchátek autoeq harman cíl</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum čára podtržení zpívaný text</string>
     <string name="language">Jazyk</string>

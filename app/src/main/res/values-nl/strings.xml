@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">ruimtelijke audio breedte</string>
     <string name="prism_spatial_intensity">Intensiteit van Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Zet eerst Prism Spatial aan</string>
+    <string name="mono_sound">Monogeluid</string>
+    <string name="mono_sound_info">Beide oren horen alles</string>
+    <string name="off_while_mono_sound_is_on">Uit zolang monogeluid aanstaat</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq basversterking hoge tonen loudness koptelefoon correctie autoeq harman doel</string>
     <string name="spectrum_line_underline_sung_lyric">spectrum lijn onderstreping gezongen songtekst</string>
     <string name="language">Taal</string>

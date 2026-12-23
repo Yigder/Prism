@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">térhatású hang szélesség</string>
     <string name="prism_spatial_intensity">Prism Spatial intenzitása</string>
     <string name="turn_on_prism_spatial_first">Előbb kapcsold be a Prism Spatialt</string>
+    <string name="mono_sound">Monó hang</string>
+    <string name="mono_sound_info">Mindkét fül mindent hall</string>
+    <string name="off_while_mono_sound_is_on">Kikapcsolva, amíg a monó hang be van kapcsolva</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq basszuskiemelés magas hangosság fejhallgató korrekció autoeq harman cél</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum vonal aláhúzás énekelt dalszövegsor</string>
     <string name="language">Nyelv</string>

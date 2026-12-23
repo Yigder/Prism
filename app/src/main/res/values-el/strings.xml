@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">χωρικός ήχος πλάτος</string>
     <string name="prism_spatial_intensity">Ένταση Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Ενεργοποίησε πρώτα το Prism Spatial</string>
+    <string name="mono_sound">Μονοφωνικός ήχος</string>
+    <string name="mono_sound_info">Και τα δύο αυτιά ακούν τα πάντα</string>
+    <string name="off_while_mono_sound_is_on">Ανενεργό όσο είναι ενεργός ο μονοφωνικός ήχος</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ισοσταθμιστής ενίσχυση μπάσων πρίμα ένταση διόρθωση ακουστικών autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">φάσμα γραμμή υπογράμμιση στίχος που τραγουδιέται</string>
     <string name="language">Γλώσσα</string>

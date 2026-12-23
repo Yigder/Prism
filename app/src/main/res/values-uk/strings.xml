@@ -1649,6 +1649,9 @@
     <string name="spatial_audio_width">просторовий звук ширина</string>
     <string name="prism_spatial_intensity">Інтенсивність Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Спершу ввімкни Prism Spatial</string>
+    <string name="mono_sound">Монозвук</string>
+    <string name="mono_sound_info">Обидва вуха чують усе</string>
+    <string name="off_while_mono_sound_is_on">Вимкнено, доки ввімкнено монозвук</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq еквалайзер підсилення басів високі гучність навушники корекція autoeq harman ціль</string>
     <string name="spectrum_line_underline_sung_lyric">спектр лінія підкреслення рядок що звучить</string>
     <string name="language">Мова</string>

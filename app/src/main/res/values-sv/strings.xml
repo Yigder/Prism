@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">rumsligt ljud bredd</string>
     <string name="prism_spatial_intensity">Intensitet för Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Slå på Prism Spatial först</string>
+    <string name="mono_sound">Monoljud</string>
+    <string name="mono_sound_info">Båda öronen hör allt</string>
+    <string name="off_while_mono_sound_is_on">Av medan monoljud är på</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq bas förstärkning diskant loudness hörlurar korrigering autoeq harman mål</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum linje understrykning sjungen textrad</string>
     <string name="language">Språk</string>

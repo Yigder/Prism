@@ -1651,6 +1651,9 @@
     <string name="spatial_audio_width">صوت مكاني عرض</string>
     <string name="prism_spatial_intensity">شدة Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">فعّل Prism Spatial أولًا</string>
+    <string name="mono_sound">صوت أحادي</string>
+    <string name="mono_sound_info">تسمع كلتا الأذنين كل شيء</string>
+    <string name="off_while_mono_sound_is_on">متوقف أثناء تشغيل الصوت الأحادي</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq تعزيز الجهير الحدة جهارة سماعات تصحيح autoeq harman target معادل صوتي</string>
     <string name="spectrum_line_underline_sung_lyric">خط الطيف تسطير سطر الكلمات المُغنّى</string>
     <string name="language">اللغة</string>

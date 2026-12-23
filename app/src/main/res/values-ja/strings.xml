@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">空間オーディオ 広がり</string>
     <string name="prism_spatial_intensity">Prism Spatial の強さ</string>
     <string name="turn_on_prism_spatial_first">先に Prism Spatial をオンにしてください</string>
+    <string name="mono_sound">モノラル音声</string>
+    <string name="mono_sound_info">両耳ですべての音が聞こえます</string>
+    <string name="off_while_mono_sound_is_on">モノラル音声がオンの間はオフになります</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq イコライザ 低音 ブースト 高音 ラウドネス ヘッドホン 補正 autoeq harman ターゲット</string>
     <string name="spectrum_line_underline_sung_lyric">スペクトル 線 下線 歌っている 歌詞</string>
     <string name="language">言語</string>

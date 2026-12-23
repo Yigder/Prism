@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">공간 음향 폭</string>
     <string name="prism_spatial_intensity">Prism Spatial 강도</string>
     <string name="turn_on_prism_spatial_first">먼저 Prism Spatial을 켜세요</string>
+    <string name="mono_sound">모노 사운드</string>
+    <string name="mono_sound_info">양쪽 귀에서 모든 소리가 들립니다</string>
+    <string name="off_while_mono_sound_is_on">모노 사운드가 켜져 있는 동안 꺼집니다</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq 이퀄라이저 저음 강화 고음 라우드니스 헤드폰 보정 autoeq harman 타깃</string>
     <string name="spectrum_line_underline_sung_lyric">스펙트럼 선 밑줄 부르는 가사</string>
     <string name="language">언어</string>

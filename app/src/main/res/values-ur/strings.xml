@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">اسپیشل آڈیو چوڑائی</string>
     <string name="prism_spatial_intensity">Prism Spatial کی شدت</string>
     <string name="turn_on_prism_spatial_first">پہلے Prism Spatial آن کریں</string>
+    <string name="mono_sound">مونو آواز</string>
+    <string name="mono_sound_info">دونوں کانوں میں سب کچھ سنائی دیتا ہے</string>
+    <string name="off_while_mono_sound_is_on">مونو آواز چلتے وقت بند رہتا ہے</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ایکوالائزر باس بوسٹ ٹریبل لاؤڈنیس ہیڈ فون درستگی autoeq harman ہدف</string>
     <string name="spectrum_line_underline_sung_lyric">اسپیکٹرم لکیر نیچے لکیر گایا گیا بول</string>
     <string name="language">زبان</string>

@@ -53,6 +53,7 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
     private val spatial = t(R.string.prism_spatial)
     private val intensity = t(R.string.intensity)
     private val equalizer = t(R.string.equalizer)
+    private val mono = t(R.string.mono_sound)
     private val skipSilence = t(R.string.skip_silence)
 
     private val signedIn: (AppSettings) -> AppSettings = { it.copy(cookie = "SAPISID=test") }
@@ -65,7 +66,7 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         assertBudgets("defaults")
         assertEquals(listOf(t(R.string.quality), t(R.string.sound)), groupTitles())
         // A fresh install: lossless on (so no quality to pick), not signed in; Normalize on.
-        assertEquals(listOf(3, 5), groupSizes())
+        assertEquals(listOf(3, 6), groupSizes())
         assertEquals(0, changedRows())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(lossless))
         assertEquals(SettingsTags.ROW_LINK, typeOf(allowFiles))
@@ -91,12 +92,12 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         // Lossless with Data saver, signed in: lossless, the files row, mobile quality, Premium, video quality.
         show { signedIn(it).copy(dataSaver = true) }
         assertBudgets("lossless, Data saver, signed in, Spatial")
-        assertEquals(listOf(5, 6), groupSizes())
+        assertEquals(listOf(5, 7), groupSizes())
         assertTrue(hasRow(mobileOnly) && hasRow(premium) && hasRow(intensity))
         // Without lossless: one row for both qualities.
         container.settings.setLossless(false)
         until("lossless off") { !it.lossless }
-        assertEquals(listOf(4, 6), groupSizes())
+        assertEquals(listOf(4, 7), groupSizes())
         assertTrue(hasRow(streaming))
         assertFalse(hasRow(mobileOnly) || hasRow(allowFiles) || hasRow(scanAgain))
     }
@@ -160,6 +161,13 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         slide(intensity, 0.5f)
         until("soft_spatial_amount") { abs(it.spatialAmount - 0.5f) < 0.01f }
         assertEquals("50%", valueOf(intensity))
+        // mono_sound: Prism Spatial is off while it's on, and says so.
+        tap(mono)
+        until("mono_sound") { it.sound.monoSound }
+        assertEquals(t(R.string.off_while_mono_sound_is_on), valueOf(spatial))
+        assertFalse(hasRow(intensity))
+        tap(mono)
+        until("mono_sound off") { !it.sound.monoSound }
         // skip_silence, skip_silence_episodes: one choice.
         choose(skipSilence, TrimSilence.SONGS.label)
         until("skip_silence") { it.skipSilence && !it.sound.skipSilenceEpisodes }
@@ -167,7 +175,7 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         until("skip_silence_episodes") { !it.skipSilence && it.sound.skipSilenceEpisodes }
 
         assertBudgets("everything changed")
-        assertEquals(listOf(5, 6), groupSizes())
+        assertEquals(listOf(5, 7), groupSizes())
 
         // Reset this page: what it lists goes back; lossless stays on (it is how Prism comes) with its files.
         val lines = resetLines(confirm = true)

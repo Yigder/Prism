@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">صدای فضایی پهنا</string>
     <string name="prism_spatial_intensity">شدت Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">اول Prism Spatial را روشن کنید</string>
+    <string name="mono_sound">صدای مونو</string>
+    <string name="mono_sound_info">هر دو گوش همه‌چیز را می‌شنوند</string>
+    <string name="off_while_mono_sound_is_on">تا وقتی صدای مونو روشن است خاموش است</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq اکولایزر تقویت بیس تریبل بلندی هدفون اصلاح autoeq هدف harman</string>
     <string name="spectrum_line_underline_sung_lyric">خط طیفی زیرخط متن خوانده‌شده</string>
     <string name="language">زبان</string>

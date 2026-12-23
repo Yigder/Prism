@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">אודיו מרחבי רוחב</string>
     <string name="prism_spatial_intensity">עוצמת Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">קודם הפעל את Prism Spatial</string>
+    <string name="mono_sound">צליל מונו</string>
+    <string name="mono_sound_info">שתי האוזניים שומעות הכול</string>
+    <string name="off_while_mono_sound_is_on">כבוי כל עוד צליל המונו פועל</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq אקולייזר הגברת בס טרבל עוצמה אוזניות תיקון autoeq יעד harman</string>
     <string name="spectrum_line_underline_sung_lyric">קו ספקטרום קו תחתון שורה מושרת</string>
     <string name="language">שפה</string>

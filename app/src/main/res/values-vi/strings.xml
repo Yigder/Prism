@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">độ rộng âm thanh không gian</string>
     <string name="prism_spatial_intensity">Cường độ Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Hãy bật Prism Spatial trước</string>
+    <string name="mono_sound">Âm thanh đơn âm</string>
+    <string name="mono_sound_info">Cả hai tai đều nghe thấy mọi âm thanh</string>
+    <string name="off_while_mono_sound_is_on">Tắt khi đang bật âm thanh đơn âm</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq tăng âm trầm âm cao độ lớn tai nghe hiệu chỉnh autoeq chuẩn harman bộ chỉnh âm</string>
     <string name="spectrum_line_underline_sung_lyric">đường quang phổ gạch chân lời đang hát</string>
     <string name="language">Ngôn ngữ</string>

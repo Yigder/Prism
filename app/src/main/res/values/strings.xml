@@ -1867,6 +1867,9 @@
     <string name="spatial_audio_width">spatial audio width</string>
     <string name="prism_spatial_intensity">Prism Spatial intensity</string>
     <string name="turn_on_prism_spatial_first">Turn on Prism Spatial first</string>
+    <string name="mono_sound">Mono sound</string>
+    <string name="mono_sound_info">Both ears hear everything</string>
+    <string name="off_while_mono_sound_is_on">Off while Mono sound is on</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq bass boost treble loudness headphone correction autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">spectrum line underline sung lyric</string>
     <string name="language">Language</string>

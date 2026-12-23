@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">audio spatial largeur</string>
     <string name="prism_spatial_intensity">Intensité de Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Activez d’abord Prism Spatial</string>
+    <string name="mono_sound">Son mono</string>
+    <string name="mono_sound_info">Les deux oreilles entendent tout</string>
+    <string name="off_while_mono_sound_is_on">Désactivé tant que le son mono est activé</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq égaliseur basses amplification aigus loudness casque correction autoeq harman cible</string>
     <string name="spectrum_line_underline_sung_lyric">spectre ligne souligner paroles chantées</string>
     <string name="language">Langue</string>

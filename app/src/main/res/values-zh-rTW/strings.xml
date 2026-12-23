@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">空間音訊 寬度</string>
     <string name="prism_spatial_intensity">Prism Spatial 強度</string>
     <string name="turn_on_prism_spatial_first">請先開啟 Prism Spatial</string>
+    <string name="mono_sound">單聲道</string>
+    <string name="mono_sound_info">兩隻耳朵都能聽到全部聲音</string>
+    <string name="off_while_mono_sound_is_on">開啟單聲道時停用</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq 等化器 低音增強 高音 響度 耳機 校正 autoeq harman 目標</string>
     <string name="spectrum_line_underline_sung_lyric">光譜 線條 底線 正在唱 歌詞</string>
     <string name="language">語言</string>

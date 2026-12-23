@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">audio ruang lebar</string>
     <string name="prism_spatial_intensity">Keamatan Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Hidupkan Prism Spatial dahulu</string>
+    <string name="mono_sound">Bunyi mono</string>
+    <string name="mono_sound_info">Kedua-dua telinga mendengar semuanya</string>
+    <string name="off_while_mono_sound_is_on">Dimatikan semasa bunyi mono dihidupkan</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq penggalak bes trebel kenyaringan fon kepala pembetulan autoeq sasaran harman</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum garis garis bawah lirik dinyanyikan</string>
     <string name="language">Bahasa</string>
