@@ -59,6 +59,9 @@
     <string name="update">Cập nhật</string>
     <string name="save_as_new">Lưu thành bản mới</string>
     <string name="save_as_a_look">Lưu thành Phong cách</string>
+    <string name="save_as_a_file">Lưu thành tệp</string>
+    <string name="m3u8_playlist">Danh sách phát M3U8</string>
+    <string name="csv_spreadsheet">Bảng tính CSV</string>
     <string name="share">Chia sẻ</string>
     <string name="go_back_to_as_saved">Quay về %1$s như đã lưu</string>
     <string name="restart_prism_to_see_its_icons">Khởi động lại Prism để thấy biểu tượng của nó</string>

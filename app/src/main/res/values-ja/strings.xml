@@ -59,6 +59,9 @@
     <string name="update">更新</string>
     <string name="save_as_new">新規保存</string>
     <string name="save_as_a_look">ルックとして保存</string>
+    <string name="save_as_a_file">ファイルとして保存</string>
+    <string name="m3u8_playlist">M3U8プレイリスト</string>
+    <string name="csv_spreadsheet">CSVスプレッドシート</string>
     <string name="share">共有</string>
     <string name="go_back_to_as_saved">保存時の %1$s に戻す</string>
     <string name="restart_prism_to_see_its_icons">アイコンを反映するには Prism を再起動してください</string>

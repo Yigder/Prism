@@ -59,6 +59,9 @@
     <string name="update">Uppdatera</string>
     <string name="save_as_new">Spara som ny</string>
     <string name="save_as_a_look">Spara som Look</string>
+    <string name="save_as_a_file">Spara som fil</string>
+    <string name="m3u8_playlist">M3U8-spellista</string>
+    <string name="csv_spreadsheet">CSV-kalkylblad</string>
     <string name="share">Dela</string>
     <string name="go_back_to_as_saved">Gå tillbaka till %1$s som den sparades</string>
     <string name="restart_prism_to_see_its_icons">Starta om Prism för att se dess ikoner</string>

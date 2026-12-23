@@ -59,6 +59,9 @@
     <string name="update">Обновить</string>
     <string name="save_as_new">Сохранить как новый</string>
     <string name="save_as_a_look">Сохранить как стиль</string>
+    <string name="save_as_a_file">Сохранить в файл</string>
+    <string name="m3u8_playlist">Плейлист M3U8</string>
+    <string name="csv_spreadsheet">Таблица CSV</string>
     <string name="share">Поделиться</string>
     <string name="go_back_to_as_saved">Вернуть «%1$s» как сохранено</string>
     <string name="restart_prism_to_see_its_icons">Перезапусти Prism, чтобы увидеть его значки</string>

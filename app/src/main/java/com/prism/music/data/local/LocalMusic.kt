@@ -76,6 +76,22 @@ class LocalMusic(
 
     fun track(id: String): Track? = byId[id]
 
+    /** Where the phone's files among [songs] are, by id, for a playlist saved as a file (1.9.2). */
+    fun paths(songs: List<Song>): Map<String, String> {
+        val wanted = songs.filter { it.isLocal }.mapTo(HashSet()) { it.id }
+        if (wanted.isEmpty() || !hasPermission()) return emptyMap()
+        val out = HashMap<String, String>()
+        @Suppress("DEPRECATION") // The path other players read; no newer column gives it.
+        val columns = arrayOf(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.DATA)
+        context.contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, columns, null, null, null)?.use { c ->
+            while (c.moveToNext()) {
+                val id = Song.LOCAL_PREFIX + c.getLong(0)
+                if (id in wanted) c.getString(1)?.let { out[id] = it }
+            }
+        }
+        return out
+    }
+
     internal fun setTracksForTest(list: List<Track>) {
         _tracks.value = list
         byId = list.associateBy { it.song.id }

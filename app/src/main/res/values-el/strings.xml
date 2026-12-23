@@ -59,6 +59,9 @@
     <string name="update">Ενημέρωση</string>
     <string name="save_as_new">Αποθήκευση ως νέο</string>
     <string name="save_as_a_look">Αποθήκευση ως στυλ</string>
+    <string name="save_as_a_file">Αποθήκευση ως αρχείο</string>
+    <string name="m3u8_playlist">Λίστα αναπαραγωγής M3U8</string>
+    <string name="csv_spreadsheet">Υπολογιστικό φύλλο CSV</string>
     <string name="share">Κοινοποίηση</string>
     <string name="go_back_to_as_saved">Επιστροφή στο %1$s όπως αποθηκεύτηκε</string>
     <string name="restart_prism_to_see_its_icons">Κάνε επανεκκίνηση του Prism για να δεις τα εικονίδιά του</string>

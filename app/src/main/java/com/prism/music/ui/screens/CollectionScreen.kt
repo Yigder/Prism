@@ -991,6 +991,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     LaunchedEffect(live.page.title) { title = live.page.title }
     var description by remember(page.id) { mutableStateOf(page.description) }
     var pageMenu by remember { mutableStateOf(false) }
+    // The whole list, whatever is filtered on the page, once its last page of songs is in.
+    val saveAsFile = com.prism.music.ui.components.rememberSaveAsFile(title) {
+        live.loadingMore.first { !it }
+        live.songs.value
+    }
     fun shareTarget(): ShareTarget = when (type) {
         CollectionType.ALBUM -> ShareTarget(title, page.artists.joinToString(", ") { it.name }.ifBlank { page.subtitle }, page.releaseKind ?: tr(R.string.album), art, ShareLinks.album(page.id))
         CollectionType.PLAYLIST -> ShareTarget(
@@ -1431,6 +1436,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         Toast.makeText(context, if (out) tr(R.string.its_plays_count_towards_your_recommendations) else tr(R.string.its_plays_won_t_shape_your), Toast.LENGTH_SHORT).show()
                     })
                 }
+                if (songs.isNotEmpty() && (type == CollectionType.PLAYLIST || type == CollectionType.PRISM || type == CollectionType.LIKED || type == CollectionType.ALBUM))
+                    add(SheetItem(PrismIcons.Upload, tr(R.string.save_as_a_file)) { saveAsFile() })
                 // I399: pin or unpin this album or playlist on Home's Speed dial.
                 val dialPin = when (type) {
                     CollectionType.ALBUM -> com.prism.music.data.SpeedDialPin("album", page.id, title, page.artists.joinToString(", ") { it.name }.ifBlank { page.subtitle }, art, playlistId = page.playlistId)

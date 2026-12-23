@@ -59,6 +59,9 @@
     <string name="update">Güncelle</string>
     <string name="save_as_new">Yeni olarak kaydet</string>
     <string name="save_as_a_look">Görünüm olarak kaydet</string>
+    <string name="save_as_a_file">Dosya olarak kaydet</string>
+    <string name="m3u8_playlist">M3U8 çalma listesi</string>
+    <string name="csv_spreadsheet">CSV e-tablosu</string>
     <string name="share">Paylaş</string>
     <string name="go_back_to_as_saved">%1$s Görünümüne kaydedildiği gibi dön</string>
     <string name="restart_prism_to_see_its_icons">Simgelerini görmek için Prism\'i yeniden başlat</string>

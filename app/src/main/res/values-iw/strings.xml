@@ -59,6 +59,9 @@
     <string name="update">עדכון</string>
     <string name="save_as_new">שמירה כחדש</string>
     <string name="save_as_a_look">שמירה כמראה</string>
+    <string name="save_as_a_file">שמירה כקובץ</string>
+    <string name="m3u8_playlist">פלייליסט M3U8</string>
+    <string name="csv_spreadsheet">גיליון אלקטרוני CSV</string>
     <string name="share">שיתוף</string>
     <string name="go_back_to_as_saved">חזרה ל-%1$s כפי שנשמר</string>
     <string name="restart_prism_to_see_its_icons">הפעל מחדש את Prism כדי לראות את הסמלים שלו</string>

@@ -59,6 +59,9 @@
     <string name="update">اپ ڈیٹ کریں</string>
     <string name="save_as_new">نئے کے طور پر محفوظ کریں</string>
     <string name="save_as_a_look">لُک کے طور پر محفوظ کریں</string>
+    <string name="save_as_a_file">فائل کے طور پر محفوظ کریں</string>
+    <string name="m3u8_playlist">M3U8 پلے لسٹ</string>
+    <string name="csv_spreadsheet">CSV اسپریڈ شیٹ</string>
     <string name="share">شیئر کریں</string>
     <string name="go_back_to_as_saved">محفوظ شدہ %1$s پر واپس جائیں</string>
     <string name="restart_prism_to_see_its_icons">اس کے آئیکنز دیکھنے کے لیے Prism دوبارہ شروع کریں</string>

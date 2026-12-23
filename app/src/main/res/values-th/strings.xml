@@ -59,6 +59,9 @@
     <string name="update">อัปเดต</string>
     <string name="save_as_new">บันทึกเป็นอันใหม่</string>
     <string name="save_as_a_look">บันทึกเป็นลุค</string>
+    <string name="save_as_a_file">บันทึกเป็นไฟล์</string>
+    <string name="m3u8_playlist">เพลย์ลิสต์ M3U8</string>
+    <string name="csv_spreadsheet">สเปรดชีต CSV</string>
     <string name="share">แชร์</string>
     <string name="go_back_to_as_saved">กลับไปใช้ %1$s ตามที่บันทึกไว้</string>
     <string name="restart_prism_to_see_its_icons">รีสตาร์ท Prism เพื่อดูไอคอน</string>

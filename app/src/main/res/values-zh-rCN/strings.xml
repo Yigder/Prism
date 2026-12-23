@@ -59,6 +59,9 @@
     <string name="update">更新</string>
     <string name="save_as_new">另存为新风格</string>
     <string name="save_as_a_look">保存为风格</string>
+    <string name="save_as_a_file">保存为文件</string>
+    <string name="m3u8_playlist">M3U8 播放列表</string>
+    <string name="csv_spreadsheet">CSV 表格</string>
     <string name="share">分享</string>
     <string name="go_back_to_as_saved">恢复为已保存的“%1$s”</string>
     <string name="restart_prism_to_see_its_icons">重启 Prism 即可看到它的图标</string>

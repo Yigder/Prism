@@ -59,6 +59,9 @@
     <string name="update">Aktualizovat</string>
     <string name="save_as_new">Uložit jako nový</string>
     <string name="save_as_a_look">Uložit jako vzhled</string>
+    <string name="save_as_a_file">Uložit jako soubor</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Tabulka CSV</string>
     <string name="share">Sdílet</string>
     <string name="go_back_to_as_saved">Vrátit se k uloženému vzhledu %1$s</string>
     <string name="restart_prism_to_see_its_icons">Restartuj Prism, aby se ukázaly jeho ikony</string>

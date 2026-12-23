@@ -59,6 +59,9 @@
     <string name="update">به‌روزرسانی</string>
     <string name="save_as_new">ذخیره به‌عنوان جدید</string>
     <string name="save_as_a_look">ذخیره به‌عنوان پوسته</string>
+    <string name="save_as_a_file">ذخیره به‌صورت فایل</string>
+    <string name="m3u8_playlist">فهرست پخش M3U8</string>
+    <string name="csv_spreadsheet">صفحه‌گسترده CSV</string>
     <string name="share">اشتراک‌گذاری</string>
     <string name="go_back_to_as_saved">بازگشت به %1$s همان‌طور که ذخیره شده</string>
     <string name="restart_prism_to_see_its_icons">Prism را دوباره باز کنید تا آیکون‌هایش را ببینید</string>

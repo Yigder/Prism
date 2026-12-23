@@ -59,6 +59,9 @@
     <string name="update">Bijwerken</string>
     <string name="save_as_new">Opslaan als nieuw</string>
     <string name="save_as_a_look">Opslaan als Look</string>
+    <string name="save_as_a_file">Opslaan als bestand</string>
+    <string name="m3u8_playlist">M3U8-afspeellijst</string>
+    <string name="csv_spreadsheet">CSV-spreadsheet</string>
     <string name="share">Delen</string>
     <string name="go_back_to_as_saved">Terug naar %1$s zoals opgeslagen</string>
     <string name="restart_prism_to_see_its_icons">Start Prism opnieuw om de iconen te zien</string>

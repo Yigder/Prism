@@ -59,6 +59,9 @@
     <string name="update">Kemas kini</string>
     <string name="save_as_new">Simpan sebagai baharu</string>
     <string name="save_as_a_look">Simpan sebagai Gaya</string>
+    <string name="save_as_a_file">Simpan sebagai fail</string>
+    <string name="m3u8_playlist">Senarai main M3U8</string>
+    <string name="csv_spreadsheet">Hamparan CSV</string>
     <string name="share">Kongsi</string>
     <string name="go_back_to_as_saved">Kembali ke %1$s seperti yang disimpan</string>
     <string name="restart_prism_to_see_its_icons">Mulakan semula Prism untuk melihat ikonnya</string>

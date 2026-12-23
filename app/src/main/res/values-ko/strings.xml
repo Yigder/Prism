@@ -59,6 +59,9 @@
     <string name="update">업데이트</string>
     <string name="save_as_new">새로 저장</string>
     <string name="save_as_a_look">룩으로 저장</string>
+    <string name="save_as_a_file">파일로 저장</string>
+    <string name="m3u8_playlist">M3U8 재생목록</string>
+    <string name="csv_spreadsheet">CSV 스프레드시트</string>
     <string name="share">공유</string>
     <string name="go_back_to_as_saved">저장된 %1$s(으)로 되돌리기</string>
     <string name="restart_prism_to_see_its_icons">아이콘을 보려면 Prism을 다시 시작하세요</string>

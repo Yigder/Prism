@@ -59,6 +59,9 @@
     <string name="update">Atualizar</string>
     <string name="save_as_new">Guardar como novo</string>
     <string name="save_as_a_look">Guardar como Visual</string>
+    <string name="save_as_a_file">Guardar como ficheiro</string>
+    <string name="m3u8_playlist">Lista de reprodução M3U8</string>
+    <string name="csv_spreadsheet">Folha de cálculo CSV</string>
     <string name="share">Partilhar</string>
     <string name="go_back_to_as_saved">Voltar a %1$s como foi guardado</string>
     <string name="restart_prism_to_see_its_icons">Reinicia o Prism para veres os ícones</string>

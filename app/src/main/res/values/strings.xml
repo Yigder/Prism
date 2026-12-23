@@ -62,6 +62,9 @@
     <string name="update">Update</string>
     <string name="save_as_new">Save as new</string>
     <string name="save_as_a_look">Save as a Look</string>
+    <string name="save_as_a_file">Save as a file</string>
+    <string name="m3u8_playlist">M3U8 playlist</string>
+    <string name="csv_spreadsheet">CSV spreadsheet</string>
     <string name="share">Share</string>
     <string name="go_back_to_as_saved">Go back to %1$s as saved</string>
     <string name="restart_prism_to_see_its_icons">Restart Prism to see its icons</string>

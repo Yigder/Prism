@@ -59,6 +59,9 @@
     <string name="update">I-update</string>
     <string name="save_as_new">I-save bilang bago</string>
     <string name="save_as_a_look">I-save bilang Look</string>
+    <string name="save_as_a_file">I-save bilang file</string>
+    <string name="m3u8_playlist">M3U8 na playlist</string>
+    <string name="csv_spreadsheet">CSV na spreadsheet</string>
     <string name="share">I-share</string>
     <string name="go_back_to_as_saved">Bumalik sa %1$s gaya ng naka-save</string>
     <string name="restart_prism_to_see_its_icons">I-restart ang Prism para makita ang mga icon nito</string>

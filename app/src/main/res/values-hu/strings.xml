@@ -59,6 +59,9 @@
     <string name="update">Frissítés</string>
     <string name="save_as_new">Mentés újként</string>
     <string name="save_as_a_look">Mentés arculatként</string>
+    <string name="save_as_a_file">Mentés fájlba</string>
+    <string name="m3u8_playlist">M3U8 lejátszási lista</string>
+    <string name="csv_spreadsheet">CSV táblázat</string>
     <string name="share">Megosztás</string>
     <string name="go_back_to_as_saved">Vissza a mentett állapothoz: %1$s</string>
     <string name="restart_prism_to_see_its_icons">Indítsd újra a Prismet az ikonok megjelenítéséhez</string>

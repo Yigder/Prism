@@ -59,6 +59,9 @@
     <string name="update">Actualizează</string>
     <string name="save_as_new">Salvează ca nou</string>
     <string name="save_as_a_look">Salvează ca Look</string>
+    <string name="save_as_a_file">Salvează ca fișier</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Foaie de calcul CSV</string>
     <string name="share">Distribuie</string>
     <string name="go_back_to_as_saved">Revino la %1$s cum l-ai salvat</string>
     <string name="restart_prism_to_see_its_icons">Repornește Prism ca să-i vezi pictogramele</string>
