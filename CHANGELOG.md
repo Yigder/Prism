@@ -77,6 +77,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **The swipe feed moves on sooner:** the next song's link is asked for ahead of time (#899).
 - **Library search:** swipe a song to add it to the queue, as in the other lists (#903).
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism says so and offers Try again instead of asking you to sign in.
+- **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
+- **Google speaker groups:** streamed songs go to a group as they come, about a tenth of the data, which should end the constant buffering (#793).
 
 ## 1.9.1
 
