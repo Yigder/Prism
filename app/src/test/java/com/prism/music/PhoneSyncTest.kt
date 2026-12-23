@@ -300,12 +300,11 @@ class PhoneSyncTest {
         assertEquals(1, phone.runner.syncAll())
         assertNull(other.library.list(list))
         assertEquals("Made-up road trip", other.library.deletedCopy(list)!!.title)
-        Thread.sleep(5)
-        assertTrue(other.library.restore(list))
+        val back = other.library.restore(list)!!
         assertEquals(1, other.runner.syncAll())
         for (d in listOf(phone, other)) {
-            assertEquals(listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(list)!!.songs.map { it.id })
-            assertEquals(folder, d.library.folderOf(list)?.id)
+            assertEquals(listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(back)!!.songs.map { it.id })
+            assertEquals(folder, d.library.folderOf(back)?.id)
             assertNull(d.library.deletedCopy(list))
         }
     }
@@ -318,13 +317,13 @@ class PhoneSyncTest {
         phone.runner.runFirstSync(otherPeer)
         other.library.delete(list)
         other.runner.engine()!!.scan()
-        Thread.sleep(5)
         phone.library.delete(list)
-        assertTrue(phone.library.restore(list))
+        val back = phone.library.restore(list)!!
         assertEquals(1, phone.runner.syncAll())
         other.runner.syncAll()
         for (d in listOf(phone, other)) {
-            assertEquals(listOf("vid_aaaaaa1"), d.library.list(list)?.songs?.map { it.id })
+            assertEquals(listOf(back), d.library.lists.value.map { it.id })
+            assertEquals(listOf("vid_aaaaaa1"), d.library.list(back)!!.songs.map { it.id })
             assertNull(d.library.deletedCopy(list))
         }
     }

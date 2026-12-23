@@ -595,7 +595,12 @@ class LibraryRepository(private val c: AppContainer) {
         val copy = c.prismLibrary.deletedCopy(id) ?: return@withContext Result.success(false)
         val signedIn = c.settings.current.isLoggedIn
         if (copy.list != null || (copy.saved != null && !signedIn)) {
-            c.prismLibrary.restore(id)
+            val back = c.prismLibrary.restore(id)
+            // One of Prism's own is back under a new id: what was kept by the old one goes with it.
+            if (back != null && back != copy.id) {
+                runCatching { c.transitions.move(copy.id, back) }
+                if (copy.id in pinned.value) { setPinned(copy.id, false); setPinned(back, true) }
+            }
             return@withContext Result.success(false)
         }
         runCatching {

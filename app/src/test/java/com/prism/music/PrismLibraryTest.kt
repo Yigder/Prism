@@ -330,26 +330,26 @@ class PrismLibraryTest {
         again.onDeleted = { gone += it }
         assertEquals(listOf("Road"), again.deleted.value.map { it.title })
         assertEquals(30, again.deleted.value.single().daysLeft(again.deleted.value.single().deletedAt))
-        assertTrue(again.restore(id))
-        assertEquals(listOf("a", "local:1"), again.list(id)!!.songs.map { it.id })
-        assertEquals(folder, again.folderOf(id)?.id)
+        val back = again.restore(id)!!
+        assertEquals(listOf("a", "local:1"), again.list(back)!!.songs.map { it.id })
+        assertEquals(folder, again.folderOf(back)?.id)
         assertTrue(again.deleted.value.isEmpty())
 
-        again.delete(id)
+        again.delete(back)
         val at = again.deleted.value.single().deletedAt
         val day = 24L * 60 * 60 * 1000
         again.purgeDeleted(at + 30 * day - 1)
         assertEquals(1, again.deleted.value.size)
         again.purgeDeleted(at + 30 * day)
         assertTrue(again.deleted.value.isEmpty())
-        assertEquals(listOf(id), gone)
-        assertFalse(again.restore(id))
+        assertEquals(listOf(back), gone)
+        assertNull(again.restore(back))
 
         val other = again.create("Second")
         again.delete(other)
         again.deleteForever(other)
         assertTrue(PrismLibrary(dir).deleted.value.isEmpty())
-        assertEquals(listOf(id, other), gone)
+        assertEquals(listOf(back, other), gone)
         dir.deleteRecursively()
     }
 
