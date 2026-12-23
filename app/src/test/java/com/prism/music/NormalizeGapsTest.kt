@@ -17,7 +17,7 @@ import kotlin.math.sin
 /**
  * #210 (1.8.0): "Normalize volume" evens out big level gaps between songs. It used to lift a song by at most 6 dB and
  * lower one by at most 12, so a quiet recording stayed quiet next to a loud master: now a song is lifted as far as its
- * own peaks allow (and the 6 dB the limiter may take off them), and lowered as far as it needs.
+ * own peaks allow (and the 3 dB the limiter may take off them; 6 until 1.9.2, I461), and lowered as far as it needs.
  */
 class NormalizeGapsTest {
     private val rate = 11_025
@@ -64,13 +64,13 @@ class NormalizeGapsTest {
         val s = song(0.03).also { for (i in it.indices step rate / 2) for (j in 0 until 40) if (i + j < it.size) it[i + j] = 0.97f }
         val (lufs, peak) = measure(s)
         val gain = NormalizerProcessor.gainFor(-14f, lufs, peak)
-        assertTrue("lifted at most the limiter's 6 dB over its headroom ($gain dB, peak $peak dBFS)", gain <= -1f - peak + 6f + 0.01f)
+        assertTrue("lifted at most the limiter's 3 dB over its headroom ($gain dB, peak $peak dBFS)", gain <= -1f - peak + 3f + 0.01f)
         assertTrue("never over the ceiling", play(s, gain).maxOf { abs(it) } <= 0.891f)
     }
 
-    @Test fun withoutAPeakFigureItLiftsAsBefore() {
-        // A song only YouTube's figure is known for: at most 6 dB up, as before.
-        assertEquals(6f, NormalizerProcessor.gainFor(-14f, -30f, null), 0.001f)
+    @Test fun withoutAPeakFigureItLiftsALittle() {
+        // A song only YouTube's figure is known for: at most 3 dB up.
+        assertEquals(3f, NormalizerProcessor.gainFor(-14f, -30f, null), 0.001f)
         assertEquals(-20f, NormalizerProcessor.gainFor(-14f, 6f, null), 0.001f)
     }
 
