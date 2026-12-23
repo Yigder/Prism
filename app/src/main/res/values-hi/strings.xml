@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">आख़िरी बार बजा</string>
     <string name="rule_added">आपकी लाइब्रेरी में जोड़ा गया</string>
     <string name="rule_never_played">कभी नहीं बजा</string>
+    <string name="rule_artist_last_played">कलाकार आख़िरी बार बजा</string>
+    <string name="rule_newer">नए Prism का नियम</string>
+    <string name="smart_info_title">वे गाने जिनके शीर्षक में आपके लिखे शब्द हों। उदाहरण: \"remix\" से रीमिक्स मिलते हैं।</string>
+    <string name="smart_info_year">इन सालों में रिलीज़ हुए गाने। कोई एक सिरा खाली छोड़ सकते हैं। उदाहरण: नब्बे के दशक के लिए 1990 से 1999।</string>
+    <string name="smart_year_unknown">जिन गानों का साल पता नहीं, वे छोड़ दिए जाते हैं।</string>
+    <string name="smart_info_artist_last_played">गाने के कलाकार का कोई भी गाना आपने आख़िरी बार कब बजाया। उदाहरण: पिछले 90 दिनों में नहीं से वे कलाकार मिलते हैं जिन्हें आपने काफ़ी समय से नहीं सुना।</string>
+    <string name="smart_info_newer">Prism के नए संस्करण में बना। यह सहेजा रहता है, पर यह संस्करण इसे इस्तेमाल नहीं करता।</string>
     <string name="rule_is">हां</string>
     <string name="rule_isn_t">नहीं</string>
     <string name="rule_from">से</string>

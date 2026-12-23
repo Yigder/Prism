@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Τελευταία φορά που έπαιξε</string>
     <string name="rule_added">Προστέθηκε στη βιβλιοθήκη σου</string>
     <string name="rule_never_played">Δεν έπαιξε ποτέ</string>
+    <string name="rule_artist_last_played">Τελευταία ακρόαση καλλιτέχνη</string>
+    <string name="rule_newer">Κανόνας από νεότερο Prism</string>
+    <string name="smart_info_title">Τραγούδια με τις λέξεις που γράφεις οπουδήποτε στον τίτλο τους. Παράδειγμα: το «remix» βρίσκει ρεμίξ.</string>
+    <string name="smart_info_year">Τραγούδια που κυκλοφόρησαν αυτά τα χρόνια. Το ένα άκρο μπορεί να μείνει κενό. Παράδειγμα: από 1990 έως 1999 για τα ενενήντα.</string>
+    <string name="smart_year_unknown">Τα τραγούδια χωρίς γνωστή χρονιά μένουν εκτός.</string>
+    <string name="smart_info_artist_last_played">Πότε άκουσες τελευταία φορά οποιοδήποτε τραγούδι του καλλιτέχνη. Παράδειγμα: όχι τις τελευταίες 90 ημέρες βρίσκει καλλιτέχνες που έχεις καιρό να ακούσεις.</string>
+    <string name="smart_info_newer">Φτιάχτηκε σε νεότερη έκδοση του Prism. Διατηρείται, αλλά αυτή η έκδοση δεν τον χρησιμοποιεί.</string>
     <string name="rule_is">Είναι</string>
     <string name="rule_isn_t">Δεν είναι</string>
     <string name="rule_from">Από</string>

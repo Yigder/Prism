@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Son çalınma</string>
     <string name="rule_added">Kitaplığına eklenme</string>
     <string name="rule_never_played">Hiç çalınmamış</string>
+    <string name="rule_artist_last_played">Sanatçı en son dinlendi</string>
+    <string name="rule_newer">Daha yeni Prism\'den kural</string>
+    <string name="smart_info_title">Başlığında yazdığın sözcükler geçen şarkılar. Örnek: \"remix\" remiksleri bulur.</string>
+    <string name="smart_info_year">Bu yıllarda çıkan şarkılar. Uçlardan biri boş kalabilir. Örnek: doksanlar için 1990\'dan 1999\'a.</string>
+    <string name="smart_year_unknown">Yılı bilinmeyen şarkılar dışarıda kalır.</string>
+    <string name="smart_info_artist_last_played">Şarkının sanatçısından herhangi bir şarkıyı en son ne zaman dinlediğin. Örnek: son 90 günde değil, bir süredir dinlemediğin sanatçıları bulur.</string>
+    <string name="smart_info_newer">Prism\'in daha yeni bir sürümünde oluşturuldu. Saklanır ama bu sürüm onu kullanmaz.</string>
     <string name="rule_is">Evet</string>
     <string name="rule_isn_t">Hayır</string>
     <string name="rule_from">En az</string>

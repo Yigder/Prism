@@ -4761,6 +4761,13 @@
     <string name="rule_last_played">Terakhir dimainkan</string>
     <string name="rule_added">Ditambah ke pustaka anda</string>
     <string name="rule_never_played">Tidak pernah dimainkan</string>
+    <string name="rule_artist_last_played">Artis terakhir dimainkan</string>
+    <string name="rule_newer">Peraturan daripada Prism lebih baharu</string>
+    <string name="smart_info_title">Lagu yang tajuknya mengandungi perkataan yang anda taip. Contoh: \"remix\" mencari versi remix.</string>
+    <string name="smart_info_year">Lagu yang dikeluarkan pada tahun-tahun ini. Satu hujung boleh dikosongkan. Contoh: 1990 hingga 1999 untuk era sembilan puluhan.</string>
+    <string name="smart_year_unknown">Lagu tanpa tahun yang diketahui tidak disertakan.</string>
+    <string name="smart_info_artist_last_played">Bila kali terakhir anda memainkan mana-mana lagu artis lagu itu. Contoh: bukan dalam 90 hari lepas mencari artis yang sudah lama tidak anda dengar.</string>
+    <string name="smart_info_newer">Dibuat dalam versi Prism yang lebih baharu. Ia disimpan, tetapi versi ini tidak menggunakannya.</string>
     <string name="rule_is">Ya</string>
     <string name="rule_isn_t">Bukan</string>
     <string name="rule_from">Dari</string>

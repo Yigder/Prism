@@ -4907,6 +4907,13 @@
     <string name="rule_last_played">הושמע לאחרונה</string>
     <string name="rule_added">נוסף לספרייה</string>
     <string name="rule_never_played">אף פעם לא הושמע</string>
+    <string name="rule_artist_last_played">האמן הושמע לאחרונה</string>
+    <string name="rule_newer">כלל מגרסה חדשה של Prism</string>
+    <string name="smart_info_title">שירים שהמילים שהקלדת מופיעות בשם שלהם. דוגמה: \"remix\" מוצא רמיקסים.</string>
+    <string name="smart_info_year">שירים שיצאו בשנים האלה. אפשר להשאיר קצה אחד ריק. דוגמה: מ-1990 עד 1999 לשנות התשעים.</string>
+    <string name="smart_year_unknown">שירים ששנתם לא ידועה נשארים בחוץ.</string>
+    <string name="smart_info_artist_last_played">מתי השמעת לאחרונה שיר כלשהו של אמן השיר. דוגמה: לא ב-90 הימים האחרונים מוצא אמנים שלא שמעת מזמן.</string>
+    <string name="smart_info_newer">נוצר בגרסה חדשה יותר של Prism. הוא נשמר, אבל הגרסה הזו לא משתמשת בו.</string>
     <string name="rule_is">כן</string>
     <string name="rule_isn_t">לא</string>
     <string name="rule_from">מ</string>

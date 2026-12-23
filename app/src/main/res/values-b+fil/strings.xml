@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Huling pinatugtog</string>
     <string name="rule_added">Idinagdag sa library mo</string>
     <string name="rule_never_played">Hindi pa napatugtog</string>
+    <string name="rule_artist_last_played">Huling pinatugtog ang artist</string>
+    <string name="rule_newer">Panuntunan mula sa mas bagong Prism</string>
+    <string name="smart_info_title">Mga kantang may mga salitang tina-type mo saanman sa pamagat. Halimbawa: \"remix\" ay makakahanap ng mga remix.</string>
+    <string name="smart_info_year">Mga kantang inilabas sa mga taong ito. Puwedeng iwanang blangko ang alinmang dulo. Halimbawa: 1990 hanggang 1999 para sa dekada nobenta.</string>
+    <string name="smart_year_unknown">Hindi isinasama ang mga kantang walang alam na taon.</string>
+    <string name="smart_info_artist_last_played">Kailan mo huling pinatugtog ang alinmang kanta ng artist ng kanta. Halimbawa: hindi sa huling 90 araw ay makakahanap ng mga artist na matagal mo nang hindi naririnig.</string>
+    <string name="smart_info_newer">Ginawa sa mas bagong bersyon ng Prism. Nakatago ito, pero hindi ito ginagamit ng bersyong ito.</string>
     <string name="rule_is">Oo</string>
     <string name="rule_isn_t">Hindi</string>
     <string name="rule_from">Mula</string>

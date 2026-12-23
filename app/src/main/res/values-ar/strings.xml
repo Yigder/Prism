@@ -5126,6 +5126,13 @@
     <string name="rule_last_played">آخر تشغيل</string>
     <string name="rule_added">أُضيفت إلى مكتبتك</string>
     <string name="rule_never_played">لم تُشغَّل قط</string>
+    <string name="rule_artist_last_played">آخر تشغيل للفنان</string>
+    <string name="rule_newer">قاعدة من إصدار أحدث من Prism</string>
+    <string name="smart_info_title">الأغاني التي يحتوي عنوانها على الكلمات التي تكتبها. مثال: \"remix\" يجد نسخ الريمكس.</string>
+    <string name="smart_info_year">الأغاني الصادرة في هذه السنوات. يمكن ترك أحد الطرفين فارغًا. مثال: من 1990 إلى 1999 للتسعينيات.</string>
+    <string name="smart_year_unknown">تُستبعد الأغاني التي لا تُعرف سنة إصدارها.</string>
+    <string name="smart_info_artist_last_played">متى شغّلت آخر مرة أي أغنية لفنان الأغنية. مثال: ليس خلال آخر 90 يومًا يجد فنانين لم تسمعهم منذ مدة.</string>
+    <string name="smart_info_newer">أُنشئت في إصدار أحدث من Prism. تبقى محفوظة، لكن هذا الإصدار لا يستخدمها.</string>
     <string name="rule_is">نعم</string>
     <string name="rule_isn_t">لا</string>
     <string name="rule_from">من</string>

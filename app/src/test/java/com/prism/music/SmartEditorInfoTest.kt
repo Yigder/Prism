@@ -35,7 +35,8 @@ class SmartEditorInfoTest {
         // The yes-or-no rules say what "Isn't" does instead.
         val yesOrNo = setOf(SmartField.LIKED, SmartField.DOWNLOADED, SmartField.NEVER_PLAYED)
         yesOrNo.forEach { assertTrue("${it.name} says what Isn't does", tr(R.string.rule_isn_t) in smartFieldInfo(it)) }
-        SmartField.entries.filter { it !in yesOrNo }.forEach {
+        // (A newer Prism's rule has nothing to give an example of.)
+        SmartField.entries.filter { it !in yesOrNo && it != SmartField.UNKNOWN }.forEach {
             assertTrue("${it.name} gives an example", "Example" in smartFieldInfo(it))
         }
     }

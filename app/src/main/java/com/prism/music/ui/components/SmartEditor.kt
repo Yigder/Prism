@@ -98,6 +98,10 @@ fun smartFieldLabel(f: SmartField): String = when (f) {
     SmartField.LAST_PLAYED -> tr(R.string.rule_last_played)
     SmartField.ADDED -> tr(R.string.rule_added)
     SmartField.NEVER_PLAYED -> tr(R.string.rule_never_played)
+    SmartField.TITLE -> tr(R.string.title)
+    SmartField.YEAR -> tr(R.string.year)
+    SmartField.ARTIST_LAST_PLAYED -> tr(R.string.rule_artist_last_played)
+    SmartField.UNKNOWN -> tr(R.string.rule_newer)
 }
 
 /** What a rule on [f] matches, with an example: behind the ⓘ beside the rule's name (#570). */
@@ -118,6 +122,10 @@ fun smartFieldInfo(f: SmartField): String = when (f) {
     SmartField.LAST_PLAYED -> tr(R.string.smart_info_last_played)
     SmartField.ADDED -> tr(R.string.smart_info_added)
     SmartField.NEVER_PLAYED -> tr(R.string.smart_info_never_played)
+    SmartField.TITLE -> tr(R.string.smart_info_title)
+    SmartField.YEAR -> tr(R.string.smart_info_year) + " " + tr(R.string.smart_year_unknown)
+    SmartField.ARTIST_LAST_PLAYED -> tr(R.string.smart_info_artist_last_played)
+    SmartField.UNKNOWN -> tr(R.string.smart_info_newer)
 }
 
 /** The editor's title with its ⓘ: what a smart playlist is and how its rules add up (#570). */
@@ -167,7 +175,8 @@ fun newRule(f: SmartField): SmartRule = when (f) {
     SmartField.LOUDNESS -> SmartRule(f, min = -10.0)
     SmartField.KEY, SmartField.GOES_WITH -> SmartRule(f, text = "8A")
     SmartField.PLAYS -> SmartRule(f, min = 5.0)
-    SmartField.LAST_PLAYED, SmartField.ADDED -> SmartRule(f, min = 30.0)
+    SmartField.LAST_PLAYED, SmartField.ADDED, SmartField.ARTIST_LAST_PLAYED -> SmartRule(f, min = 30.0)
+    SmartField.YEAR -> SmartRule(f, min = 2000.0, max = 2009.0)
     else -> SmartRule(f)
 }
 
@@ -287,8 +296,8 @@ private fun AddRuleButton(onAdd: (SmartField) -> Unit) {
         DropdownMenu(open, { open = false }) {
             val groups = listOf(
                 tr(R.string.sound) to SmartField.entries.filter { it.sound },
-                tr(R.string.library) to listOf(SmartField.LIKED, SmartField.DOWNLOADED, SmartField.ON_PHONE, SmartField.TAG, SmartField.GENRE, SmartField.ARTIST, SmartField.ALBUM),
-                tr(R.string.your_listening) to listOf(SmartField.PLAYS, SmartField.LAST_PLAYED, SmartField.ADDED, SmartField.NEVER_PLAYED),
+                tr(R.string.library) to listOf(SmartField.LIKED, SmartField.DOWNLOADED, SmartField.ON_PHONE, SmartField.TAG, SmartField.GENRE, SmartField.ARTIST, SmartField.ALBUM, SmartField.TITLE, SmartField.YEAR),
+                tr(R.string.your_listening) to listOf(SmartField.PLAYS, SmartField.LAST_PLAYED, SmartField.ARTIST_LAST_PLAYED, SmartField.ADDED, SmartField.NEVER_PLAYED),
             )
             groups.forEachIndexed { gi, (label, fields) ->
                 if (gi > 0) HorizontalDivider()
@@ -339,14 +348,21 @@ private fun RuleCard(r: SmartRule, index: Int, onChange: (SmartRule) -> Unit, on
                         tags.forEach { t -> PrismChip(r.text == t.tag, { onChange(r.copy(text = t.tag)) }, t.tag, icon = PrismIcons.Tag) }
                     }
                 }
-                SmartField.GENRE, SmartField.ARTIST, SmartField.ALBUM -> {
+                SmartField.GENRE, SmartField.ARTIST, SmartField.ALBUM, SmartField.TITLE -> {
                     isOrNot()
                     var text by remember(index, r.field) { mutableStateOf(r.text.orEmpty()) }
                     PrismTextField(text, { text = it.take(100); onChange(r.copy(text = it.take(100))) }, Modifier.fillMaxWidth().testTag("ruleText:$index"), singleLine = true,
                         placeholder = { Text(if (r.field == SmartField.GENRE) tr(R.string.genre_example) else smartFieldLabel(r.field)) })
                 }
                 SmartField.LIKED, SmartField.DOWNLOADED, SmartField.ON_PHONE, SmartField.NEVER_PLAYED -> isOrNot()
-                SmartField.LAST_PLAYED, SmartField.ADDED -> {
+                SmartField.YEAR -> {
+                    isOrNot()
+                    Range(r, tr(R.string.rule_from), tr(R.string.rule_to), onChange, whole = true)
+                    Text(tr(R.string.smart_year_unknown), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                // A newer Prism's rule: nothing to set, only to keep or remove.
+                SmartField.UNKNOWN -> Unit
+                SmartField.LAST_PLAYED, SmartField.ADDED, SmartField.ARTIST_LAST_PLAYED -> {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrismChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_within))
                         PrismChip(r.not, { onChange(r.copy(not = true)) }, tr(R.string.rule_not_within))

@@ -56,7 +56,7 @@ class OwnLibrary(
 
     private fun runnerFor(db: PrismDatabase): SmartPlaylists =
         runner?.takeIf { it.first === db }?.second
-            ?: SmartPlaylists(db, { emptyList() }, { emptyList() }, genres).also { runner = db to it }
+            ?: SmartPlaylists(db, { emptyList() }, { emptyList() }, genres, { com.prism.music.data.knownYears(it, emptyMap(), playlists.albums.value) }).also { runner = db to it }
 
     /** Every Prism playlist, smart ones included, the newest change first. */
     val lists: StateFlow<List<PrismList>> get() = playlists.lists

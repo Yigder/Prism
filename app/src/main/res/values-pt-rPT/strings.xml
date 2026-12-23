@@ -4907,6 +4907,13 @@
     <string name="rule_last_played">Ouvida pela última vez</string>
     <string name="rule_added">Adicionada à tua biblioteca</string>
     <string name="rule_never_played">Nunca ouvida</string>
+    <string name="rule_artist_last_played">Artista ouvido pela última vez</string>
+    <string name="rule_newer">Regra de um Prism mais recente</string>
+    <string name="smart_info_title">Músicas com as palavras que escrever em qualquer parte do título. Exemplo: \"remix\" encontra remisturas.</string>
+    <string name="smart_info_year">Músicas lançadas nestes anos. Uma das pontas pode ficar vazia. Exemplo: de 1990 a 1999 para os anos noventa.</string>
+    <string name="smart_year_unknown">As músicas sem ano conhecido ficam de fora.</string>
+    <string name="smart_info_artist_last_played">Quando ouviste pela última vez qualquer música do artista. Exemplo: não nos últimos 90 dias encontra artistas que não ouves há algum tempo.</string>
+    <string name="smart_info_newer">Criada numa versão mais recente do Prism. É mantida, mas esta versão não a usa.</string>
     <string name="rule_is">É</string>
     <string name="rule_isn_t">Não é</string>
     <string name="rule_from">De</string>

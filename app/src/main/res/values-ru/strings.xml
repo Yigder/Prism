@@ -4980,6 +4980,13 @@
     <string name="rule_last_played">Последнее прослушивание</string>
     <string name="rule_added">Добавлена в библиотеку</string>
     <string name="rule_never_played">Ни разу не играла</string>
+    <string name="rule_artist_last_played">Исполнителя слушали</string>
+    <string name="rule_newer">Правило из новой версии Prism</string>
+    <string name="smart_info_title">Песни, в названии которых есть введённые вами слова. Пример: «remix» найдёт ремиксы.</string>
+    <string name="smart_info_year">Песни, вышедшие в эти годы. Один край можно оставить пустым. Пример: с 1990 по 1999 для девяностых.</string>
+    <string name="smart_year_unknown">Песни без известного года не входят.</string>
+    <string name="smart_info_artist_last_played">Когда вы в последний раз слушали любую песню этого исполнителя. Пример: не за последние 90 дней найдёт тех, кого вы давно не слушали.</string>
+    <string name="smart_info_newer">Создано в более новой версии Prism. Правило сохраняется, но эта версия его не применяет.</string>
     <string name="rule_is">Да</string>
     <string name="rule_isn_t">Нет</string>
     <string name="rule_from">От</string>

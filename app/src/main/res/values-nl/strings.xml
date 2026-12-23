@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Laatst gespeeld</string>
     <string name="rule_added">Toegevoegd aan je bibliotheek</string>
     <string name="rule_never_played">Nooit gespeeld</string>
+    <string name="rule_artist_last_played">Artiest laatst afgespeeld</string>
+    <string name="rule_newer">Regel uit een nieuwere Prism</string>
+    <string name="smart_info_title">Nummers met de woorden die je typt ergens in de titel. Voorbeeld: ‘remix’ vindt remixen.</string>
+    <string name="smart_info_year">Nummers die in deze jaren zijn uitgebracht. Eén kant mag leeg blijven. Voorbeeld: 1990 tot 1999 voor de jaren negentig.</string>
+    <string name="smart_year_unknown">Nummers zonder bekend jaar vallen erbuiten.</string>
+    <string name="smart_info_artist_last_played">Wanneer je voor het laatst een nummer van de artiest hebt afgespeeld. Voorbeeld: niet in de laatste 90 dagen vindt artiesten die je een tijd niet hebt gehoord.</string>
+    <string name="smart_info_newer">Gemaakt in een nieuwere versie van Prism. De regel blijft bewaard, maar deze versie gebruikt hem niet.</string>
     <string name="rule_is">Is</string>
     <string name="rule_isn_t">Is niet</string>
     <string name="rule_from">Van</string>

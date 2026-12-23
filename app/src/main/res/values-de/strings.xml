@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Zuletzt gespielt</string>
     <string name="rule_added">Zur Mediathek hinzugefügt</string>
     <string name="rule_never_played">Nie gespielt</string>
+    <string name="rule_artist_last_played">Künstler zuletzt gespielt</string>
+    <string name="rule_newer">Regel aus neuerem Prism</string>
+    <string name="smart_info_title">Songs, deren Titel die eingegebenen Wörter irgendwo enthält. Beispiel: „remix“ findet Remixe.</string>
+    <string name="smart_info_year">Songs, die in diesen Jahren erschienen sind. Ein Ende kann leer bleiben. Beispiel: 1990 bis 1999 für die Neunziger.</string>
+    <string name="smart_year_unknown">Songs ohne bekanntes Jahr bleiben außen vor.</string>
+    <string name="smart_info_artist_last_played">Wann du zuletzt irgendeinen Song des Künstlers gespielt hast. Beispiel: nicht in den letzten 90 Tagen findet Künstler, die du länger nicht gehört hast.</string>
+    <string name="smart_info_newer">In einer neueren Prism-Version erstellt. Die Regel bleibt erhalten, wird hier aber nicht angewendet.</string>
     <string name="rule_is">Ist</string>
     <string name="rule_isn_t">Ist nicht</string>
     <string name="rule_from">Von</string>

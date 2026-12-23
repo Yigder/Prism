@@ -4980,6 +4980,13 @@
     <string name="rule_last_played">Ostatnio grane</string>
     <string name="rule_added">Dodane do biblioteki</string>
     <string name="rule_never_played">Nigdy nie grane</string>
+    <string name="rule_artist_last_played">Ostatnio słuchany wykonawca</string>
+    <string name="rule_newer">Reguła z nowszego Prisma</string>
+    <string name="smart_info_title">Utwory z wpisanymi słowami w dowolnym miejscu tytułu. Przykład: „remix” znajduje remiksy.</string>
+    <string name="smart_info_year">Utwory wydane w tych latach. Jeden koniec może zostać pusty. Przykład: od 1990 do 1999 dla lat dziewięćdziesiątych.</string>
+    <string name="smart_year_unknown">Utwory bez znanego roku są pomijane.</string>
+    <string name="smart_info_artist_last_played">Kiedy ostatnio słuchałeś dowolnego utworu wykonawcy. Przykład: nie w ostatnich 90 dniach znajduje dawno niesłuchanych wykonawców.</string>
+    <string name="smart_info_newer">Utworzona w nowszej wersji Prisma. Zostaje zachowana, ale ta wersja jej nie używa.</string>
     <string name="rule_is">Jest</string>
     <string name="rule_isn_t">Nie jest</string>
     <string name="rule_from">Od</string>

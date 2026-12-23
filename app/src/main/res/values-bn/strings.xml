@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">শেষ বাজানো</string>
     <string name="rule_added">লাইব্রেরিতে যোগ হয়েছে</string>
     <string name="rule_never_played">কখনো বাজানো হয়নি</string>
+    <string name="rule_artist_last_played">শিল্পীকে শেষ শোনা</string>
+    <string name="rule_newer">নতুন Prism-এর নিয়ম</string>
+    <string name="smart_info_title">যে গানের শিরোনামে আপনার লেখা শব্দগুলো আছে। উদাহরণ: \"remix\" দিলে রিমিক্স পাওয়া যায়।</string>
+    <string name="smart_info_year">এই বছরগুলোতে প্রকাশিত গান। যেকোনো প্রান্ত ফাঁকা রাখা যায়। উদাহরণ: নব্বইয়ের দশকের জন্য 1990 থেকে 1999।</string>
+    <string name="smart_year_unknown">যে গানের বছর জানা নেই সেগুলো বাদ যায়।</string>
+    <string name="smart_info_artist_last_played">গানটির শিল্পীর যেকোনো গান আপনি শেষ কবে শুনেছেন। উদাহরণ: গত ৯০ দিনে নয় দিলে অনেকদিন না শোনা শিল্পী পাওয়া যায়।</string>
+    <string name="smart_info_newer">Prism-এর নতুন সংস্করণে তৈরি। এটি রাখা থাকে, তবে এই সংস্করণ ব্যবহার করে না।</string>
     <string name="rule_is">হ্যাঁ</string>
     <string name="rule_isn_t">না</string>
     <string name="rule_from">থেকে</string>

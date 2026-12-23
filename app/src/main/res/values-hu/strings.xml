@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">Utoljára játszva</string>
     <string name="rule_added">Könyvtárhoz adva</string>
     <string name="rule_never_played">Soha nem játszott</string>
+    <string name="rule_artist_last_played">Az előadó utoljára játszva</string>
+    <string name="rule_newer">Újabb Prism szabálya</string>
+    <string name="smart_info_title">Azok a dalok, amelyek címében szerepelnek a beírt szavak. Példa: a „remix” megtalálja a remixeket.</string>
+    <string name="smart_info_year">Az ezekben az években megjelent dalok. Az egyik vége üresen maradhat. Példa: 1990-től 1999-ig a kilencvenes évekhez.</string>
+    <string name="smart_year_unknown">Az ismeretlen évű dalok kimaradnak.</string>
+    <string name="smart_info_artist_last_played">Mikor játszottad utoljára a dal előadójának bármelyik dalát. Példa: nem az utóbbi 90 napban azokat az előadókat adja, akiket rég hallottál.</string>
+    <string name="smart_info_newer">A Prism újabb verziójában készült. Megmarad, de ez a verzió nem használja.</string>
     <string name="rule_is">Igen</string>
     <string name="rule_isn_t">Nem</string>
     <string name="rule_from">Ettől</string>

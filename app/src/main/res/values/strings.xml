@@ -5236,6 +5236,13 @@
     <string name="rule_last_played">Last played</string>
     <string name="rule_added">Added to your library</string>
     <string name="rule_never_played">Never played</string>
+    <string name="rule_artist_last_played">Artist last played</string>
+    <string name="rule_newer">Rule from a newer Prism</string>
+    <string name="smart_info_title">Songs whose title has the words you type anywhere in it. Example: \"remix\" finds remixes.</string>
+    <string name="smart_info_year">Songs released in these years. Either end can stay empty. Example: from 1990 to 1999 for the nineties.</string>
+    <string name="smart_year_unknown">Songs without a known year are left out.</string>
+    <string name="smart_info_artist_last_played">When you last played any song by the song’s artist. Example: not in the last 90 days finds artists you haven’t heard in a while.</string>
+    <string name="smart_info_newer">Made in a newer version of Prism. It’s kept, but this version doesn’t use it.</string>
     <string name="rule_is">Is</string>
     <string name="rule_isn_t">Isn\'t</string>
     <string name="rule_from">From</string>

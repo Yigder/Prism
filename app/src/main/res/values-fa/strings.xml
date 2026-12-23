@@ -4834,6 +4834,13 @@
     <string name="rule_last_played">آخرین پخش</string>
     <string name="rule_added">افزوده به کتابخانه</string>
     <string name="rule_never_played">هرگز پخش نشده</string>
+    <string name="rule_artist_last_played">آخرین پخش هنرمند</string>
+    <string name="rule_newer">قانونی از Prism جدیدتر</string>
+    <string name="smart_info_title">آهنگ‌هایی که واژه‌های نوشته‌شده در جایی از عنوانشان هست. مثال: «remix» ریمیکس‌ها را پیدا می‌کند.</string>
+    <string name="smart_info_year">آهنگ‌هایی که در این سال‌ها منتشر شده‌اند. می‌توان یک سر را خالی گذاشت. مثال: از 1990 تا 1999 برای دههٔ نود.</string>
+    <string name="smart_year_unknown">آهنگ‌هایی که سالشان معلوم نیست کنار گذاشته می‌شوند.</string>
+    <string name="smart_info_artist_last_played">آخرین باری که آهنگی از هنرمند این آهنگ پخش کرده‌اید. مثال: «نه در ۹۰ روز گذشته» هنرمندانی را پیدا می‌کند که مدتی نشنیده‌اید.</string>
+    <string name="smart_info_newer">در نسخهٔ جدیدتر Prism ساخته شده است. نگه داشته می‌شود، اما این نسخه از آن استفاده نمی‌کند.</string>
     <string name="rule_is">هست</string>
     <string name="rule_isn_t">نیست</string>
     <string name="rule_from">از</string>

@@ -814,7 +814,10 @@ class AppContainer(val app: Application) {
     val tags by lazy { com.prism.music.data.TagStore(db, scope, java.io.File(app.filesDir, "library")) }
     /** Smart playlists' songs (1.8.3): asked for when one opens, never at start. */
     val smart by lazy {
-        com.prism.music.data.SmartPlaylists(db, { downloads.completedSongs() }, { localMusic.tracks.value.map { it.song } }, { meta.cachedGenres(it) })
+        com.prism.music.data.SmartPlaylists(
+            db, { downloads.completedSongs() }, { localMusic.tracks.value.map { it.song } }, { meta.cachedGenres(it) },
+            { songs -> com.prism.music.data.knownYears(songs, localMusic.tracks.value.associate { it.song.id to it.year }, prismLibrary.albums.value) },
+        )
     }
     /**
      * Whole playlists for Library → Songs' "From" (1.8.3, #382): Prism's own from the phone, YouTube's page after page
