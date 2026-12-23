@@ -59,6 +59,9 @@
     <string name="update">업데이트</string>
     <string name="save_as_new">새로 저장</string>
     <string name="save_as_a_look">룩으로 저장</string>
+    <string name="save_as_a_file">파일로 저장</string>
+    <string name="m3u8_playlist">M3U8 재생목록</string>
+    <string name="csv_spreadsheet">CSV 스프레드시트</string>
     <string name="share">공유</string>
     <string name="go_back_to_as_saved">저장된 %1$s(으)로 되돌리기</string>
     <string name="restart_prism_to_see_its_icons">아이콘을 보려면 Prism을 다시 시작하세요</string>
@@ -1744,6 +1747,9 @@
     <string name="offline_likes">오프라인 좋아요</string>
     <string name="offline_cache_storage_space">오프라인 캐시 저장공간 용량</string>
     <string name="space_to_use">사용할 공간</string>
+    <string name="dd_space_plus_yours">%1$s, 내 다운로드는 별도</string>
+    <string name="dd_space_counts">스마트 다운로드가 추가한 곡과 스트리밍에서 남겨 둔 곡만 셉니다. 직접 다운로드한 곡은 별도예요.</string>
+    <string name="dd_split">내 다운로드: %1$d곡(%2$s). 스마트 다운로드가 추가: %3$d곡(%4$s). 스마트 다운로드의 곡만 그 공간에 포함돼요.</string>
     <string name="storage_cache_size_gb">저장공간 캐시 크기 gb 용량</string>
     <string name="smart_downloads_on_mobile_data">모바일 데이터에서 스마트 다운로드</string>
     <string name="clear_smart_downloads">스마트 다운로드 지우기</string>
@@ -4812,6 +4818,13 @@
     <string name="rule_last_played">마지막 재생</string>
     <string name="rule_added">보관함에 추가</string>
     <string name="rule_never_played">들은 적 없음</string>
+    <string name="rule_artist_last_played">아티스트를 마지막으로 들은 때</string>
+    <string name="rule_newer">새 버전 Prism의 규칙</string>
+    <string name="smart_info_title">제목 어딘가에 입력한 말이 들어 있는 곡이에요. 예: \"remix\"는 리믹스를 찾아요.</string>
+    <string name="smart_info_year">이 기간에 발매된 곡이에요. 한쪽은 비워 둘 수 있어요. 예: 90년대는 1990부터 1999까지.</string>
+    <string name="smart_year_unknown">연도를 알 수 없는 곡은 빠져요.</string>
+    <string name="smart_info_artist_last_played">그 곡 아티스트의 아무 곡이나 마지막으로 들은 때예요. 예: 최근 90일 이내가 아님으로 한동안 안 들은 아티스트를 찾아요.</string>
+    <string name="smart_info_newer">더 새로운 버전의 Prism에서 만든 규칙이에요. 그대로 보관되지만 이 버전에서는 쓰지 않아요.</string>
     <string name="rule_is">예</string>
     <string name="rule_isn_t">아니요</string>
     <string name="rule_from">부터</string>

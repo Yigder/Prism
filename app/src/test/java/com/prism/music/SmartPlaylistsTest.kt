@@ -3,6 +3,7 @@ package com.prism.music
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.prism.music.data.SavedAlbum
 import com.prism.music.data.SmartField
 import com.prism.music.data.SmartMatch
 import com.prism.music.data.SmartPlaylists
@@ -12,13 +13,19 @@ import com.prism.music.data.SmartRules
 import com.prism.music.data.SmartSort
 import com.prism.music.data.db.PlayEventEntity
 import com.prism.music.data.db.PrismDatabase
+import com.prism.music.data.db.ReleaseEntity
 import com.prism.music.data.db.SongTagEntity
 import com.prism.music.data.db.SongTraitsEntity
 import com.prism.music.data.db.toEntity
+import com.prism.music.data.innertube.InnerTube
+import com.prism.music.data.knownYears
 import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -51,8 +58,9 @@ class SmartPlaylistsTest {
 
     private var downloads = listOf(down)
     private var files = listOf(file)
+    private var years = emptyMap<String, Int>()
     private var genres = mapOf("a" to "Pop", "c" to "Rock", "f" to "Pop")
-    private val smart = SmartPlaylists(db, { downloads }, { files }, { songs -> genres.filterKeys { k -> songs.any { it.id == k } } })
+    private val smart = SmartPlaylists(db, { downloads }, { files }, { songs -> genres.filterKeys { k -> songs.any { it.id == k } } }, { years })
 
     @Before fun seed() = runBlocking {
         db.songs().upsertAll(listOf(a.toEntity().copy(liked = true, likedAt = now - day), b.toEntity().copy(lastPlayed = now - 2 * day), c.toEntity(), d.toEntity(), stranger.toEntity()))
@@ -178,6 +186,68 @@ class SmartPlaylistsTest {
         assertEquals("with all: only those the other rules keep", 1, smart.run(fastAndTagged, now).unmeasured)
         assertEquals(listOf("d"), smart.unmeasuredIds(fastAndTagged, 10, now))
         assertEquals("no Sound rule, nothing to measure", 0, smart.run(SmartRules(listOf(SmartRule(SmartField.LIKED))), now).unmeasured)
+    }
+
+    /** 1.9.2: "Title contains". */
+    @Test fun titleRule() {
+        assertEquals("any case", listOf("a"), ids(SmartRule(SmartField.TITLE, text = "ALPH")))
+        assertEquals(listOf("b", "c", "d", file.id, "f"), ids(SmartRule(SmartField.TITLE, not = true, text = "alph")))
+        assertEquals("nothing typed yet: everything, as with Artist and Album", ids(SmartRule(SmartField.ARTIST, text = "")), ids(SmartRule(SmartField.TITLE, text = "")))
+        assertEquals("% is a letter here", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "%")))
+        assertEquals("_ too", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "_lpha")))
+        assertEquals("quotes are letters", emptyList<String>(), ids(SmartRule(SmartField.TITLE, text = "' OR \"1\"='1")))
+        runBlocking { db.songs().upsertAll(listOf(Song("q", "100% \"Q's\"").toEntity().copy(liked = true))) }
+        assertEquals(listOf("q"), ids(SmartRule(SmartField.TITLE, text = "0% \"q's")))
+    }
+
+    /** 1.9.2: years only where Prism knows them; songs without one are left out, turned round or not. */
+    @Test fun yearRule() = runBlocking {
+        years = mapOf(file.id to 1999, "f" to 2010)
+        db.releases().insertAll(listOf(ReleaseEntity("MPa", "UCa", "Ana Lane", "Morning", "Album", 2005, null, null, null, now, false)))
+        assertEquals("a range", listOf("a", file.id), ids(SmartRule(SmartField.YEAR, min = 1999.0, max = 2009.0)))
+        assertEquals("open-ended", listOf("a", "f"), ids(SmartRule(SmartField.YEAR, min = 2000.0)))
+        assertEquals(listOf(file.id), ids(SmartRule(SmartField.YEAR, max = 1999.0)))
+        assertEquals(listOf("f"), ids(SmartRule(SmartField.YEAR, not = true, min = 1999.0, max = 2009.0)))
+        assertEquals("any known year", listOf("a", file.id, "f"), ids(SmartRule(SmartField.YEAR)))
+    }
+
+    @Test fun yearsFromFilesAndSavedAlbums() {
+        val albums = listOf(SavedAlbum("MPa", "Morning", "Album \u2022 Ana Lane \u2022 2004", savedAt = 0), SavedAlbum("MPz", "1999", "Album", savedAt = 0))
+        assertEquals(mapOf("a" to 2004, file.id to 1987), knownYears(listOf(a, b, file), mapOf(file.id to 1987, "b" to 0), albums))
+    }
+
+    /** 1.9.2: "Artist last played", by any of the artist's songs. */
+    @Test fun artistLastPlayedRule() = runBlocking {
+        // b's artist was played two days ago, c's 100 days ago; e is another song by c's, never played itself.
+        db.songs().upsertAll(listOf(Song("e", "Easy", listOf(ArtistRef("Cee", null))).toEntity().copy(liked = true)))
+        assertEquals(listOf("b"), ids(SmartRule(SmartField.ARTIST_LAST_PLAYED, min = 30.0)))
+        assertEquals("played, but not lately", listOf("c", "e"), ids(SmartRule(SmartField.ARTIST_LAST_PLAYED, not = true, min = 30.0)))
+        assertEquals(listOf("b", "c", "e"), ids(SmartRule(SmartField.ARTIST_LAST_PLAYED, min = 365.0)))
+    }
+
+    /** What 1.8.3 to 1.9.1 wrote reads as before and is written the same; newer rules sit where they don't look. */
+    @Test fun olderAndNewerSavedRules() {
+        val old = """{"rules":[{"field":"BPM","min":120.0},{"field":"LIKED","not":true}],"match":"ANY","sort":"TITLE","limit":25}"""
+        val read = InnerTube.json.decodeFromString(SmartRules.serializer(), old)
+        assertEquals(SmartRules(listOf(SmartRule(SmartField.BPM, min = 120.0), SmartRule(SmartField.LIKED, not = true)), SmartMatch.ANY, SmartSort.TITLE, 25), read)
+        assertEquals(old, InnerTube.json.encodeToString(SmartRules.serializer(), read))
+
+        val mixed = SmartRules(listOf(SmartRule(SmartField.TITLE, text = "live"), SmartRule(SmartField.LIKED), SmartRule(SmartField.YEAR, min = 2000.0))).ordered()
+        val written = InnerTube.json.parseToJsonElement(InnerTube.json.encodeToString(SmartRules.serializer(), mixed)).jsonObject
+        fun fields(key: String) = written.getValue(key).jsonArray.map { it.jsonObject.getValue("field").jsonPrimitive.content }
+        assertEquals("all an older Prism reads", listOf("LIKED"), fields("rules"))
+        assertEquals(listOf("TITLE", "YEAR"), fields("more"))
+        assertEquals(mixed, InnerTube.json.decodeFromString(SmartRules.serializer(), written.toString()))
+    }
+
+    @Test fun aRuleFromANewerPrismIsKeptAndNotUsed() {
+        val json = """{"rules":[{"field":"LIKED"}],"sort":"TITLE","more":[{"field":"MOOD","text":"calm","how":3}]}"""
+        val read = InnerTube.json.decodeFromString(SmartRules.serializer(), json)
+        assertEquals(listOf(SmartField.LIKED, SmartField.UNKNOWN), read.rules.map { it.field })
+        assertEquals(listOf("a"), ids(*read.rules.toTypedArray()))
+        assertEquals("nothing to go by: no songs, not all of them", emptyList<String>(), ids(read.rules[1]))
+        assertEquals(listOf("a"), ids(*read.rules.toTypedArray(), match = SmartMatch.ANY))
+        assertTrue(InnerTube.json.encodeToString(SmartRules.serializer(), read).contains("""{"field":"MOOD","text":"calm","how":3}"""))
     }
 
     @Test fun followsWhatThePhoneHas() {

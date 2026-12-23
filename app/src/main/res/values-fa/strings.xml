@@ -59,6 +59,9 @@
     <string name="update">به‌روزرسانی</string>
     <string name="save_as_new">ذخیره به‌عنوان جدید</string>
     <string name="save_as_a_look">ذخیره به‌عنوان پوسته</string>
+    <string name="save_as_a_file">ذخیره به‌صورت فایل</string>
+    <string name="m3u8_playlist">فهرست پخش M3U8</string>
+    <string name="csv_spreadsheet">صفحه‌گسترده CSV</string>
     <string name="share">اشتراک‌گذاری</string>
     <string name="go_back_to_as_saved">بازگشت به %1$s همان‌طور که ذخیره شده</string>
     <string name="restart_prism_to_see_its_icons">Prism را دوباره باز کنید تا آیکون‌هایش را ببینید</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">آفلاین پسندیده‌ها</string>
     <string name="offline_cache_storage_space">آفلاین حافظه موقت فضای ذخیره‌سازی</string>
     <string name="space_to_use">فضای قابل استفاده</string>
+    <string name="dd_space_plus_yours">%1$s، به‌علاوهٔ دانلودهای شما</string>
+    <string name="dd_space_counts">فقط آنچه دانلود هوشمند اضافه کرده و آهنگ‌های نگه‌داشته‌شده از پخش آنلاین حساب می‌شود. دانلودهای خودتان جداست.</string>
+    <string name="dd_split">دانلودهای شما: %1$d (%2$s). افزودهٔ دانلود هوشمند: %3$d (%4$s). فقط آهنگ‌های دانلود هوشمند در فضای آن حساب می‌شوند.</string>
     <string name="storage_cache_size_gb">فضای ذخیره‌سازی حافظه موقت اندازه gb</string>
     <string name="smart_downloads_on_mobile_data">دانلود هوشمند با داده تلفن همراه</string>
     <string name="clear_smart_downloads">پاک کردن دانلودهای هوشمند</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">آخرین پخش</string>
     <string name="rule_added">افزوده به کتابخانه</string>
     <string name="rule_never_played">هرگز پخش نشده</string>
+    <string name="rule_artist_last_played">آخرین پخش هنرمند</string>
+    <string name="rule_newer">قانونی از Prism جدیدتر</string>
+    <string name="smart_info_title">آهنگ‌هایی که واژه‌های نوشته‌شده در جایی از عنوانشان هست. مثال: «remix» ریمیکس‌ها را پیدا می‌کند.</string>
+    <string name="smart_info_year">آهنگ‌هایی که در این سال‌ها منتشر شده‌اند. می‌توان یک سر را خالی گذاشت. مثال: از 1990 تا 1999 برای دههٔ نود.</string>
+    <string name="smart_year_unknown">آهنگ‌هایی که سالشان معلوم نیست کنار گذاشته می‌شوند.</string>
+    <string name="smart_info_artist_last_played">آخرین باری که آهنگی از هنرمند این آهنگ پخش کرده‌اید. مثال: «نه در ۹۰ روز گذشته» هنرمندانی را پیدا می‌کند که مدتی نشنیده‌اید.</string>
+    <string name="smart_info_newer">در نسخهٔ جدیدتر Prism ساخته شده است. نگه داشته می‌شود، اما این نسخه از آن استفاده نمی‌کند.</string>
     <string name="rule_is">هست</string>
     <string name="rule_isn_t">نیست</string>
     <string name="rule_from">از</string>

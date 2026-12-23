@@ -59,6 +59,9 @@
     <string name="update">Güncelle</string>
     <string name="save_as_new">Yeni olarak kaydet</string>
     <string name="save_as_a_look">Görünüm olarak kaydet</string>
+    <string name="save_as_a_file">Dosya olarak kaydet</string>
+    <string name="m3u8_playlist">M3U8 çalma listesi</string>
+    <string name="csv_spreadsheet">CSV e-tablosu</string>
     <string name="share">Paylaş</string>
     <string name="go_back_to_as_saved">%1$s Görünümüne kaydedildiği gibi dön</string>
     <string name="restart_prism_to_see_its_icons">Simgelerini görmek için Prism\'i yeniden başlat</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">çevrimdışı beğeniler</string>
     <string name="offline_cache_storage_space">çevrimdışı önbellek depolama alan</string>
     <string name="space_to_use">Kullanılacak alan</string>
+    <string name="dd_space_plus_yours">%1$s, indirdiklerin hariç</string>
+    <string name="dd_space_counts">Yalnızca Akıllı İndirmeler\'in eklediklerini ve akıştan saklanan şarkıları sayar. Kendi indirdiklerin buna dahil değildir.</string>
+    <string name="dd_split">Senin indirdiklerin: %1$d (%2$s). Akıllı İndirmeler\'in ekledikleri: %3$d (%4$s). Bu alana yalnızca Akıllı İndirmeler\'in şarkıları sayılır.</string>
     <string name="storage_cache_size_gb">depolama önbellek boyut gb</string>
     <string name="smart_downloads_on_mobile_data">Mobil veride Akıllı İndirmeler</string>
     <string name="clear_smart_downloads">Akıllı İndirmeleri temizle</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">Son çalınma</string>
     <string name="rule_added">Kitaplığına eklenme</string>
     <string name="rule_never_played">Hiç çalınmamış</string>
+    <string name="rule_artist_last_played">Sanatçı en son dinlendi</string>
+    <string name="rule_newer">Daha yeni Prism\'den kural</string>
+    <string name="smart_info_title">Başlığında yazdığın sözcükler geçen şarkılar. Örnek: \"remix\" remiksleri bulur.</string>
+    <string name="smart_info_year">Bu yıllarda çıkan şarkılar. Uçlardan biri boş kalabilir. Örnek: doksanlar için 1990\'dan 1999\'a.</string>
+    <string name="smart_year_unknown">Yılı bilinmeyen şarkılar dışarıda kalır.</string>
+    <string name="smart_info_artist_last_played">Şarkının sanatçısından herhangi bir şarkıyı en son ne zaman dinlediğin. Örnek: son 90 günde değil, bir süredir dinlemediğin sanatçıları bulur.</string>
+    <string name="smart_info_newer">Prism\'in daha yeni bir sürümünde oluşturuldu. Saklanır ama bu sürüm onu kullanmaz.</string>
     <string name="rule_is">Evet</string>
     <string name="rule_isn_t">Hayır</string>
     <string name="rule_from">En az</string>

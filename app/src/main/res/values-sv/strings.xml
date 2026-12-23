@@ -59,6 +59,9 @@
     <string name="update">Uppdatera</string>
     <string name="save_as_new">Spara som ny</string>
     <string name="save_as_a_look">Spara som Look</string>
+    <string name="save_as_a_file">Spara som fil</string>
+    <string name="m3u8_playlist">M3U8-spellista</string>
+    <string name="csv_spreadsheet">CSV-kalkylblad</string>
     <string name="share">Dela</string>
     <string name="go_back_to_as_saved">Gå tillbaka till %1$s som den sparades</string>
     <string name="restart_prism_to_see_its_icons">Starta om Prism för att se dess ikoner</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">offline gillade</string>
     <string name="offline_cache_storage_space">offline cache lagring utrymme</string>
     <string name="space_to_use">Utrymme att använda</string>
+    <string name="dd_space_plus_yours">%1$s, plus dina nedladdningar</string>
+    <string name="dd_space_counts">Räknar bara det som Smarta nedladdningar har lagt till och låtar som sparats från strömning. Dina egna nedladdningar kommer utöver det.</string>
+    <string name="dd_split">Dina nedladdningar: %1$d (%2$s). Tillagda av Smarta nedladdningar: %3$d (%4$s). Bara de sistnämnda räknas in i utrymmet.</string>
     <string name="storage_cache_size_gb">lagring cache storlek gb</string>
     <string name="smart_downloads_on_mobile_data">Smarta nedladdningar på mobildata</string>
     <string name="clear_smart_downloads">Rensa Smarta nedladdningar</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">Senast spelad</string>
     <string name="rule_added">Tillagd i ditt bibliotek</string>
     <string name="rule_never_played">Aldrig spelad</string>
+    <string name="rule_artist_last_played">Artisten senast spelad</string>
+    <string name="rule_newer">Regel från en nyare Prism</string>
+    <string name="smart_info_title">Låtar med orden du skriver någonstans i titeln. Exempel: ”remix” hittar remixer.</string>
+    <string name="smart_info_year">Låtar som släpptes under de här åren. Ena änden kan lämnas tom. Exempel: 1990 till 1999 för nittiotalet.</string>
+    <string name="smart_year_unknown">Låtar utan känt år tas inte med.</string>
+    <string name="smart_info_artist_last_played">När du senast spelade någon låt av låtens artist. Exempel: inte de senaste 90 dagarna hittar artister du inte hört på ett tag.</string>
+    <string name="smart_info_newer">Skapad i en nyare version av Prism. Den sparas, men den här versionen använder den inte.</string>
     <string name="rule_is">Är</string>
     <string name="rule_isn_t">Är inte</string>
     <string name="rule_from">Från</string>

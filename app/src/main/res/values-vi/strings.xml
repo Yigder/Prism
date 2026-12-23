@@ -59,6 +59,9 @@
     <string name="update">Cập nhật</string>
     <string name="save_as_new">Lưu thành bản mới</string>
     <string name="save_as_a_look">Lưu thành Phong cách</string>
+    <string name="save_as_a_file">Lưu thành tệp</string>
+    <string name="m3u8_playlist">Danh sách phát M3U8</string>
+    <string name="csv_spreadsheet">Bảng tính CSV</string>
     <string name="share">Chia sẻ</string>
     <string name="go_back_to_as_saved">Quay về %1$s như đã lưu</string>
     <string name="restart_prism_to_see_its_icons">Khởi động lại Prism để thấy biểu tượng của nó</string>
@@ -1744,6 +1747,9 @@
     <string name="offline_likes">ngoại tuyến đã thích</string>
     <string name="offline_cache_storage_space">ngoại tuyến bộ nhớ đệm bộ nhớ dung lượng</string>
     <string name="space_to_use">Dung lượng sử dụng</string>
+    <string name="dd_space_plus_yours">%1$s, chưa tính phần bạn tự tải</string>
+    <string name="dd_space_counts">Chỉ tính những gì Tải xuống thông minh đã thêm và bài hát giữ lại khi phát trực tuyến. Nội dung bạn tự tải xuống nằm ngoài mức này.</string>
+    <string name="dd_split">Bạn tự tải: %1$d (%2$s). Tải xuống thông minh thêm: %3$d (%4$s). Chỉ bài hát của Tải xuống thông minh được tính vào dung lượng của nó.</string>
     <string name="storage_cache_size_gb">bộ nhớ bộ nhớ đệm kích thước gb</string>
     <string name="smart_downloads_on_mobile_data">Tải xuống thông minh khi dùng dữ liệu di động</string>
     <string name="clear_smart_downloads">Xóa Tải xuống thông minh</string>
@@ -4812,6 +4818,13 @@
     <string name="rule_last_played">Lần nghe cuối</string>
     <string name="rule_added">Thêm vào thư viện</string>
     <string name="rule_never_played">Chưa từng nghe</string>
+    <string name="rule_artist_last_played">Lần cuối nghe nghệ sĩ</string>
+    <string name="rule_newer">Quy tắc từ Prism mới hơn</string>
+    <string name="smart_info_title">Bài hát có các từ bạn gõ ở bất kỳ đâu trong tên. Ví dụ: \"remix\" tìm các bản remix.</string>
+    <string name="smart_info_year">Bài hát phát hành trong những năm này. Có thể để trống một đầu. Ví dụ: từ 1990 đến 1999 cho thập niên chín mươi.</string>
+    <string name="smart_year_unknown">Bài hát không rõ năm sẽ không được tính.</string>
+    <string name="smart_info_artist_last_played">Lần cuối bạn phát bất kỳ bài nào của nghệ sĩ bài hát đó. Ví dụ: không trong 90 ngày qua sẽ tìm ra nghệ sĩ lâu rồi bạn chưa nghe.</string>
+    <string name="smart_info_newer">Được tạo trong phiên bản Prism mới hơn. Quy tắc vẫn được giữ, nhưng phiên bản này không dùng.</string>
     <string name="rule_is">Có</string>
     <string name="rule_isn_t">Không</string>
     <string name="rule_from">Từ</string>

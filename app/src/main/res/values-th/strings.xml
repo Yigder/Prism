@@ -59,6 +59,9 @@
     <string name="update">อัปเดต</string>
     <string name="save_as_new">บันทึกเป็นอันใหม่</string>
     <string name="save_as_a_look">บันทึกเป็นลุค</string>
+    <string name="save_as_a_file">บันทึกเป็นไฟล์</string>
+    <string name="m3u8_playlist">เพลย์ลิสต์ M3U8</string>
+    <string name="csv_spreadsheet">สเปรดชีต CSV</string>
     <string name="share">แชร์</string>
     <string name="go_back_to_as_saved">กลับไปใช้ %1$s ตามที่บันทึกไว้</string>
     <string name="restart_prism_to_see_its_icons">รีสตาร์ท Prism เพื่อดูไอคอน</string>
@@ -1744,6 +1747,9 @@
     <string name="offline_likes">ออฟไลน์ ชอบ</string>
     <string name="offline_cache_storage_space">ออฟไลน์ แคช พื้นที่เก็บข้อมูล พื้นที่</string>
     <string name="space_to_use">พื้นที่ที่ใช้ได้</string>
+    <string name="dd_space_plus_yours">%1$s ไม่รวมที่คุณดาวน์โหลดเอง</string>
+    <string name="dd_space_counts">นับเฉพาะเพลงที่ดาวน์โหลดอัจฉริยะเพิ่มและเพลงที่เก็บไว้จากการสตรีม เพลงที่คุณดาวน์โหลดเองแยกต่างหาก</string>
+    <string name="dd_split">ที่คุณดาวน์โหลด: %1$d (%2$s) ดาวน์โหลดอัจฉริยะเพิ่ม: %3$d (%4$s) พื้นที่ของดาวน์โหลดอัจฉริยะนับเฉพาะเพลงที่มันเพิ่ม</string>
     <string name="storage_cache_size_gb">พื้นที่เก็บข้อมูล แคช ขนาด gb</string>
     <string name="smart_downloads_on_mobile_data">ดาวน์โหลดอัจฉริยะเมื่อใช้อินเทอร์เน็ตมือถือ</string>
     <string name="clear_smart_downloads">ล้างดาวน์โหลดอัจฉริยะ</string>
@@ -4812,6 +4818,13 @@
     <string name="rule_last_played">เล่นล่าสุด</string>
     <string name="rule_added">เพิ่มในคลังเพลง</string>
     <string name="rule_never_played">ไม่เคยเล่น</string>
+    <string name="rule_artist_last_played">เล่นศิลปินล่าสุด</string>
+    <string name="rule_newer">กฎจาก Prism รุ่นใหม่กว่า</string>
+    <string name="smart_info_title">เพลงที่มีคำที่คุณพิมพ์อยู่ในชื่อเพลง ตัวอย่าง: \"remix\" จะพบเพลงรีมิกซ์</string>
+    <string name="smart_info_year">เพลงที่ออกในปีช่วงนี้ เว้นด้านใดด้านหนึ่งว่างได้ ตัวอย่าง: 1990 ถึง 1999 สำหรับยุคเก้าศูนย์</string>
+    <string name="smart_year_unknown">เพลงที่ไม่ทราบปีจะไม่ถูกรวม</string>
+    <string name="smart_info_artist_last_played">ครั้งล่าสุดที่คุณเล่นเพลงใดก็ได้ของศิลปินเพลงนั้น ตัวอย่าง: ไม่ใช่ใน 90 วันล่าสุด จะพบศิลปินที่ไม่ได้ฟังมาสักพัก</string>
+    <string name="smart_info_newer">สร้างใน Prism รุ่นใหม่กว่า กฎยังถูกเก็บไว้ แต่รุ่นนี้ไม่ได้ใช้</string>
     <string name="rule_is">ใช่</string>
     <string name="rule_isn_t">ไม่ใช่</string>
     <string name="rule_from">ตั้งแต่</string>

@@ -59,6 +59,9 @@
     <string name="update">अपडेट करें</string>
     <string name="save_as_new">नए रूप में सेव करें</string>
     <string name="save_as_a_look">लुक के रूप में सेव करें</string>
+    <string name="save_as_a_file">फ़ाइल के रूप में सेव करें</string>
+    <string name="m3u8_playlist">M3U8 प्लेलिस्ट</string>
+    <string name="csv_spreadsheet">CSV स्प्रेडशीट</string>
     <string name="share">शेयर करें</string>
     <string name="go_back_to_as_saved">%1$s पर वापस जाएं, जैसा सेव किया था</string>
     <string name="restart_prism_to_see_its_icons">इसके आइकन देखने के लिए Prism रीस्टार्ट करें</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">ऑफ़लाइन पसंद</string>
     <string name="offline_cache_storage_space">ऑफ़लाइन कैश स्टोरेज जगह</string>
     <string name="space_to_use">इस्तेमाल के लिए जगह</string>
+    <string name="dd_space_plus_yours">%1$s, और आपके डाउनलोड अलग</string>
+    <string name="dd_space_counts">इसमें सिर्फ़ स्मार्ट डाउनलोड के जोड़े गाने और स्ट्रीमिंग से रखे गए गाने गिने जाते हैं। आपके अपने डाउनलोड इससे अलग हैं।</string>
+    <string name="dd_split">आपके डाउनलोड: %1$d (%2$s)। स्मार्ट डाउनलोड के जोड़े: %3$d (%4$s)। उसकी जगह में सिर्फ़ स्मार्ट डाउनलोड के गाने गिने जाते हैं।</string>
     <string name="storage_cache_size_gb">स्टोरेज कैश साइज़ gb</string>
     <string name="smart_downloads_on_mobile_data">मोबाइल डेटा पर स्मार्ट डाउनलोड</string>
     <string name="clear_smart_downloads">स्मार्ट डाउनलोड साफ़ करें</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">आख़िरी बार बजा</string>
     <string name="rule_added">आपकी लाइब्रेरी में जोड़ा गया</string>
     <string name="rule_never_played">कभी नहीं बजा</string>
+    <string name="rule_artist_last_played">कलाकार आख़िरी बार बजा</string>
+    <string name="rule_newer">नए Prism का नियम</string>
+    <string name="smart_info_title">वे गाने जिनके शीर्षक में आपके लिखे शब्द हों। उदाहरण: \"remix\" से रीमिक्स मिलते हैं।</string>
+    <string name="smart_info_year">इन सालों में रिलीज़ हुए गाने। कोई एक सिरा खाली छोड़ सकते हैं। उदाहरण: नब्बे के दशक के लिए 1990 से 1999।</string>
+    <string name="smart_year_unknown">जिन गानों का साल पता नहीं, वे छोड़ दिए जाते हैं।</string>
+    <string name="smart_info_artist_last_played">गाने के कलाकार का कोई भी गाना आपने आख़िरी बार कब बजाया। उदाहरण: पिछले 90 दिनों में नहीं से वे कलाकार मिलते हैं जिन्हें आपने काफ़ी समय से नहीं सुना।</string>
+    <string name="smart_info_newer">Prism के नए संस्करण में बना। यह सहेजा रहता है, पर यह संस्करण इसे इस्तेमाल नहीं करता।</string>
     <string name="rule_is">हां</string>
     <string name="rule_isn_t">नहीं</string>
     <string name="rule_from">से</string>

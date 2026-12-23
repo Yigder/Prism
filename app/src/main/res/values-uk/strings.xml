@@ -59,6 +59,9 @@
     <string name="update">Оновити</string>
     <string name="save_as_new">Зберегти як новий</string>
     <string name="save_as_a_look">Зберегти як Стиль</string>
+    <string name="save_as_a_file">Зберегти у файл</string>
+    <string name="m3u8_playlist">Плейлист M3U8</string>
+    <string name="csv_spreadsheet">Таблиця CSV</string>
     <string name="share">Поділитися</string>
     <string name="go_back_to_as_saved">Повернутися до збереженого %1$s</string>
     <string name="restart_prism_to_see_its_icons">Перезапусти Prism, щоб побачити його значки</string>
@@ -1747,6 +1750,9 @@
     <string name="offline_likes">офлайн вподобання</string>
     <string name="offline_cache_storage_space">офлайн кеш сховище місце</string>
     <string name="space_to_use">Доступне місце</string>
+    <string name="dd_space_plus_yours">%1$s, не рахуючи твоїх завантажень</string>
+    <string name="dd_space_counts">Враховується лише те, що додали «Розумні завантаження», і пісні, збережені зі стримінгу. Твої власні завантаження — понад це.</string>
+    <string name="dd_split">Твої завантаження: %1$d (%2$s). Додано «Розумними завантаженнями»: %3$d (%4$s). У їхнє місце входять лише їхні пісні.</string>
     <string name="storage_cache_size_gb">сховище кеш розмір gb</string>
     <string name="smart_downloads_on_mobile_data">Розумні завантаження в мобільній мережі</string>
     <string name="clear_smart_downloads">Очистити Розумні завантаження</string>
@@ -5061,6 +5067,13 @@
     <string name="rule_last_played">Востаннє зіграна</string>
     <string name="rule_added">Додана до бібліотеки</string>
     <string name="rule_never_played">Жодного разу не грала</string>
+    <string name="rule_artist_last_played">Виконавця слухали</string>
+    <string name="rule_newer">Правило з новішої версії Prism</string>
+    <string name="smart_info_title">Пісні, у назві яких є введені слова. Приклад: «remix» знайде ремікси.</string>
+    <string name="smart_info_year">Пісні, що вийшли в ці роки. Один край можна залишити порожнім. Приклад: з 1990 по 1999 для дев’яностих.</string>
+    <string name="smart_year_unknown">Пісні без відомого року не входять.</string>
+    <string name="smart_info_artist_last_played">Коли ти востаннє слухав будь-яку пісню цього виконавця. Приклад: не за останні 90 днів знайде тих, кого ти давно не слухав.</string>
+    <string name="smart_info_newer">Створено в новішій версії Prism. Правило зберігається, але ця версія його не застосовує.</string>
     <string name="rule_is">Так</string>
     <string name="rule_isn_t">Ні</string>
     <string name="rule_from">Від</string>

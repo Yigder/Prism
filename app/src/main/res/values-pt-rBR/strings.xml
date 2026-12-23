@@ -59,6 +59,9 @@
     <string name="update">Atualizar</string>
     <string name="save_as_new">Salvar como novo</string>
     <string name="save_as_a_look">Salvar como Look</string>
+    <string name="save_as_a_file">Salvar como arquivo</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Planilha CSV</string>
     <string name="share">Compartilhar</string>
     <string name="go_back_to_as_saved">Voltar ao %1$s como foi salvo</string>
     <string name="restart_prism_to_see_its_icons">Reinicie o Prism para ver os ícones dele</string>
@@ -1746,6 +1749,9 @@
     <string name="offline_likes">offline curtidas</string>
     <string name="offline_cache_storage_space">offline cache armazenamento espaço</string>
     <string name="space_to_use">Espaço a usar</string>
+    <string name="dd_space_plus_yours">%1$s, mais os seus downloads</string>
+    <string name="dd_space_counts">Conta só o que os Downloads inteligentes adicionaram e as músicas guardadas do streaming. Seus próprios downloads ficam de fora.</string>
+    <string name="dd_split">Seus downloads: %1$d (%2$s). Adicionados pelos Downloads inteligentes: %3$d (%4$s). Só estes últimos contam no espaço deles.</string>
     <string name="storage_cache_size_gb">armazenamento cache tamanho gb</string>
     <string name="smart_downloads_on_mobile_data">Downloads inteligentes nos dados móveis</string>
     <string name="clear_smart_downloads">Limpar Downloads inteligentes</string>
@@ -4978,6 +4984,13 @@
     <string name="rule_last_played">Tocada pela última vez</string>
     <string name="rule_added">Adicionada à sua biblioteca</string>
     <string name="rule_never_played">Nunca tocada</string>
+    <string name="rule_artist_last_played">Artista tocado pela última vez</string>
+    <string name="rule_newer">Regra de um Prism mais novo</string>
+    <string name="smart_info_title">Músicas com as palavras digitadas em qualquer parte do título. Exemplo: \"remix\" encontra remixes.</string>
+    <string name="smart_info_year">Músicas lançadas nesses anos. Uma das pontas pode ficar vazia. Exemplo: de 1990 a 1999 para os anos noventa.</string>
+    <string name="smart_year_unknown">Músicas sem ano conhecido ficam de fora.</string>
+    <string name="smart_info_artist_last_played">Quando você tocou pela última vez qualquer música do artista. Exemplo: não nos últimos 90 dias encontra artistas que você não ouve há um tempo.</string>
+    <string name="smart_info_newer">Criada em uma versão mais nova do Prism. Ela é mantida, mas esta versão não a usa.</string>
     <string name="rule_is">É</string>
     <string name="rule_isn_t">Não é</string>
     <string name="rule_from">De</string>

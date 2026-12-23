@@ -59,6 +59,9 @@
     <string name="update">Mettre à jour</string>
     <string name="save_as_new">Enregistrer comme nouveau</string>
     <string name="save_as_a_look">Enregistrer comme Look</string>
+    <string name="save_as_a_file">Enregistrer dans un fichier</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Feuille de calcul CSV</string>
     <string name="share">Partager</string>
     <string name="go_back_to_as_saved">Revenir à %1$s tel qu’enregistré</string>
     <string name="restart_prism_to_see_its_icons">Redémarrez Prism pour voir ses icônes</string>
@@ -1746,6 +1749,9 @@
     <string name="offline_likes">hors ligne j’aime</string>
     <string name="offline_cache_storage_space">hors ligne cache stockage espace</string>
     <string name="space_to_use">Espace à utiliser</string>
+    <string name="dd_space_plus_yours">%1$s, plus vos téléchargements</string>
+    <string name="dd_space_counts">Ne compte que ce qu’ont ajouté les Téléchargements intelligents et les titres gardés depuis le streaming. Vos propres téléchargements sont en plus.</string>
+    <string name="dd_split">Vos téléchargements : %1$d (%2$s). Ajoutés par les Téléchargements intelligents : %3$d (%4$s). Seuls ces derniers comptent dans leur espace.</string>
     <string name="storage_cache_size_gb">stockage cache taille go gb</string>
     <string name="smart_downloads_on_mobile_data">Téléchargements intelligents avec les données mobiles</string>
     <string name="clear_smart_downloads">Effacer les Téléchargements intelligents</string>
@@ -4978,6 +4984,13 @@
     <string name="rule_last_played">Dernière écoute</string>
     <string name="rule_added">Ajouté à votre bibliothèque</string>
     <string name="rule_never_played">Jamais écouté</string>
+    <string name="rule_artist_last_played">Dernière écoute de l’artiste</string>
+    <string name="rule_newer">Règle d’un Prism plus récent</string>
+    <string name="smart_info_title">Les titres dont le nom contient, n’importe où, les mots que vous saisissez. Exemple : « remix » trouve les remix.</string>
+    <string name="smart_info_year">Les titres sortis durant ces années. Une borne peut rester vide. Exemple : de 1990 à 1999 pour les années quatre-vingt-dix.</string>
+    <string name="smart_year_unknown">Les titres sans année connue sont laissés de côté.</string>
+    <string name="smart_info_artist_last_played">Quand vous avez écouté pour la dernière fois un titre de l’artiste. Exemple : pas ces 90 derniers jours trouve des artistes que vous n’avez pas entendus depuis longtemps.</string>
+    <string name="smart_info_newer">Créée avec une version plus récente de Prism. Elle est conservée, mais cette version ne l’utilise pas.</string>
     <string name="rule_is">Est</string>
     <string name="rule_isn_t">N’est pas</string>
     <string name="rule_from">De</string>

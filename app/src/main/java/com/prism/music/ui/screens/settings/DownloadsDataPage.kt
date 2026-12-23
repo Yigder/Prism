@@ -314,7 +314,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
         }
         // Not "Smart Downloads": that is its first row's name (§2.7).
         group(tr(R.string.dd_downloaded_for_you)) {
-            SwitchRow(tr(R.string.smart_downloads), s.smartDownloads, info = tr(R.string.one_space_for_music_on_your), changed = smartChanged, onChange = setSmart)
+            SwitchRow(tr(R.string.smart_downloads), s.smartDownloads, info = tr(R.string.one_space_for_music_on_your) + "\n" + tr(R.string.dd_space_counts), changed = smartChanged, onChange = setSmart)
             val picks by c.downloads.smartIds.collectAsState()
             val downloads by c.downloadState.collectAsState()
             val used = picks.sumOf { downloads[it]?.bytes ?: 0L } + cacheBytes
@@ -325,10 +325,10 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
             // How many songs that is, what is used and what the phone has free: figures, behind the ⓘ.
             val room = smartSongEstimate(s.offlineGb, s.behavior.downloadQuality.effective(s.audioQuality)).let { n ->
                 trp(R.plurals.about_n_songs_used, n.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), "%,d".format(n), usedText)
-            }.format(freeGb) + if (s.offlineGb > freeGb) tr(R.string.it_stops_when_storage_runs_low) else ""
+            }.format(freeGb) + (if (s.offlineGb > freeGb) tr(R.string.it_stops_when_storage_runs_low) else "") + "\n" + tr(R.string.dd_space_counts)
             SliderRow(
                 tr(R.string.space_to_use), sizes.indexOfFirst { it >= s.offlineGb }.let { if (it < 0) sizes.lastIndex else it }.toFloat(),
-                0f..sizes.lastIndex.toFloat(), { formatGb(size(it)) }, steps = sizes.size - 2, info = room, changed = spaceChanged,
+                0f..sizes.lastIndex.toFloat(), { tr(R.string.dd_space_plus_yours, formatGb(size(it))) }, steps = sizes.size - 2, info = room, changed = spaceChanged,
             ) { setSpace(size(it)) }
             ClearRow(
                 tr(R.string.clear_smart_downloads), value = tr(R.string.dd_space_used, usedText),

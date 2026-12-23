@@ -59,6 +59,9 @@
     <string name="update">اپ ڈیٹ کریں</string>
     <string name="save_as_new">نئے کے طور پر محفوظ کریں</string>
     <string name="save_as_a_look">لُک کے طور پر محفوظ کریں</string>
+    <string name="save_as_a_file">فائل کے طور پر محفوظ کریں</string>
+    <string name="m3u8_playlist">M3U8 پلے لسٹ</string>
+    <string name="csv_spreadsheet">CSV اسپریڈ شیٹ</string>
     <string name="share">شیئر کریں</string>
     <string name="go_back_to_as_saved">محفوظ شدہ %1$s پر واپس جائیں</string>
     <string name="restart_prism_to_see_its_icons">اس کے آئیکنز دیکھنے کے لیے Prism دوبارہ شروع کریں</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">آف لائن پسند</string>
     <string name="offline_cache_storage_space">آف لائن کیش اسٹوریج جگہ</string>
     <string name="space_to_use">استعمال کی جگہ</string>
+    <string name="dd_space_plus_yours">%1$s، آپ کے ڈاؤن لوڈز الگ</string>
+    <string name="dd_space_counts">صرف وہ گنا جاتا ہے جو سمارٹ ڈاؤن لوڈز نے شامل کیا اور سٹریمنگ سے رکھے گئے گانے۔ آپ کے اپنے ڈاؤن لوڈز اس سے الگ ہیں۔</string>
+    <string name="dd_split">آپ کے ڈاؤن لوڈز: %1$d (%2$s)۔ سمارٹ ڈاؤن لوڈز نے شامل کیے: %3$d (%4$s)۔ اس کی جگہ میں صرف سمارٹ ڈاؤن لوڈز کے گانے گنے جاتے ہیں۔</string>
     <string name="storage_cache_size_gb">اسٹوریج کیش سائز gb</string>
     <string name="smart_downloads_on_mobile_data">موبائل ڈیٹا پر سمارٹ ڈاؤن لوڈز</string>
     <string name="clear_smart_downloads">سمارٹ ڈاؤن لوڈز صاف کریں</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">آخری بار چلا</string>
     <string name="rule_added">آپ کی لائبریری میں شامل</string>
     <string name="rule_never_played">کبھی نہیں چلا</string>
+    <string name="rule_artist_last_played">فنکار آخری بار چلا</string>
+    <string name="rule_newer">نئے Prism کا اصول</string>
+    <string name="smart_info_title">وہ گانے جن کے عنوان میں آپ کے لکھے الفاظ ہوں۔ مثال: \"remix\" سے ری مکس ملتے ہیں۔</string>
+    <string name="smart_info_year">ان سالوں میں ریلیز ہونے والے گانے۔ کوئی ایک سرا خالی رہ سکتا ہے۔ مثال: نوے کی دہائی کے لیے 1990 سے 1999۔</string>
+    <string name="smart_year_unknown">جن گانوں کا سال معلوم نہیں وہ شامل نہیں ہوتے۔</string>
+    <string name="smart_info_artist_last_played">آپ نے گانے کے فنکار کا کوئی بھی گانا آخری بار کب چلایا۔ مثال: پچھلے 90 دنوں میں نہیں سے وہ فنکار ملتے ہیں جنہیں آپ نے کافی عرصے سے نہیں سنا۔</string>
+    <string name="smart_info_newer">Prism کے نئے ورژن میں بنایا گیا۔ یہ محفوظ رہتا ہے، لیکن یہ ورژن اسے استعمال نہیں کرتا۔</string>
     <string name="rule_is">ہاں</string>
     <string name="rule_isn_t">نہیں</string>
     <string name="rule_from">سے</string>

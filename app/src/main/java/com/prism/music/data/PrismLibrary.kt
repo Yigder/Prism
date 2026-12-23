@@ -163,7 +163,7 @@ class PrismLibrary(private val dir: File) {
 
     /** A new smart playlist (1.8.3); its id. Its songs come when it's first worked out. */
     fun createSmart(title: String, rules: SmartRules): String =
-        add(title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), rules)
+        add(title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), rules.ordered())
 
     private fun add(title: String, description: String, songs: List<Song>, smart: SmartRules? = null): String {
         val now = System.currentTimeMillis()
@@ -173,7 +173,7 @@ class PrismLibrary(private val dir: File) {
     }
 
     /** A smart playlist's new name and rules. */
-    fun setSmart(id: String, title: String, rules: SmartRules) = edit(id) { it.copy(title = title.trim().ifBlank { it.title }, smart = rules) }
+    fun setSmart(id: String, title: String, rules: SmartRules) = edit(id) { it.copy(title = title.trim().ifBlank { it.title }, smart = rules.ordered()) }
 
     /**
      * What a smart playlist found, kept for what plays it unopened: neither its place among the playlists nor its

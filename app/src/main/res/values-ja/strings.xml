@@ -59,6 +59,9 @@
     <string name="update">更新</string>
     <string name="save_as_new">新規保存</string>
     <string name="save_as_a_look">ルックとして保存</string>
+    <string name="save_as_a_file">ファイルとして保存</string>
+    <string name="m3u8_playlist">M3U8プレイリスト</string>
+    <string name="csv_spreadsheet">CSVスプレッドシート</string>
     <string name="share">共有</string>
     <string name="go_back_to_as_saved">保存時の %1$s に戻す</string>
     <string name="restart_prism_to_see_its_icons">アイコンを反映するには Prism を再起動してください</string>
@@ -1744,6 +1747,9 @@
     <string name="offline_likes">オフライン いいね</string>
     <string name="offline_cache_storage_space">オフライン キャッシュ ストレージ 容量</string>
     <string name="space_to_use">使用する容量</string>
+    <string name="dd_space_plus_yours">%1$s＋自分のダウンロード</string>
+    <string name="dd_space_counts">数えるのは、スマートダウンロードが追加した曲と、再生して残した曲だけです。自分でダウンロードした曲は別です。</string>
+    <string name="dd_split">自分のダウンロード: %1$d曲（%2$s）。スマートダウンロードが追加: %3$d曲（%4$s）。容量に数えるのはスマートダウンロードの曲だけです。</string>
     <string name="storage_cache_size_gb">ストレージ キャッシュ サイズ gb 容量</string>
     <string name="smart_downloads_on_mobile_data">モバイルデータでのスマートダウンロード</string>
     <string name="clear_smart_downloads">スマートダウンロードを消去</string>
@@ -4812,6 +4818,13 @@
     <string name="rule_last_played">最終再生</string>
     <string name="rule_added">ライブラリに追加</string>
     <string name="rule_never_played">未再生</string>
+    <string name="rule_artist_last_played">アーティストの最終再生</string>
+    <string name="rule_newer">新しい Prism のルール</string>
+    <string name="smart_info_title">タイトルのどこかに、入力した語を含む曲です。例：「remix」でリミックスが見つかります。</string>
+    <string name="smart_info_year">この期間に発表された曲です。片方は空欄でも構いません。例：90年代なら1990から1999。</string>
+    <string name="smart_year_unknown">年がわからない曲は含まれません。</string>
+    <string name="smart_info_artist_last_played">その曲のアーティストの曲を最後に再生した時期です。例：過去90日以外で、しばらく聴いていないアーティストが見つかります。</string>
+    <string name="smart_info_newer">新しいバージョンの Prism で作られたルールです。保存はされますが、このバージョンでは使われません。</string>
     <string name="rule_is">はい</string>
     <string name="rule_isn_t">いいえ</string>
     <string name="rule_from">から</string>

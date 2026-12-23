@@ -59,6 +59,9 @@
     <string name="update">Perbarui</string>
     <string name="save_as_new">Simpan sebagai baru</string>
     <string name="save_as_a_look">Simpan sebagai Look</string>
+    <string name="save_as_a_file">Simpan sebagai file</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Spreadsheet CSV</string>
     <string name="share">Bagikan</string>
     <string name="go_back_to_as_saved">Kembali ke %1$s seperti saat disimpan</string>
     <string name="restart_prism_to_see_its_icons">Mulai ulang Prism untuk melihat ikonnya</string>
@@ -1744,6 +1747,9 @@
     <string name="offline_likes">offline suka</string>
     <string name="offline_cache_storage_space">offline cache penyimpanan ruang</string>
     <string name="space_to_use">Ruang yang dipakai</string>
+    <string name="dd_space_plus_yours">%1$s, di luar download milikmu</string>
+    <string name="dd_space_counts">Hanya menghitung yang ditambahkan Download Pintar dan lagu yang disimpan dari streaming. Download milikmu di luar itu.</string>
+    <string name="dd_split">Download milikmu: %1$d (%2$s). Ditambahkan Download Pintar: %3$d (%4$s). Hanya lagu dari Download Pintar yang dihitung ke ruangnya.</string>
     <string name="storage_cache_size_gb">penyimpanan cache ukuran gb</string>
     <string name="smart_downloads_on_mobile_data">Download Pintar dengan data seluler</string>
     <string name="clear_smart_downloads">Hapus Download Pintar</string>
@@ -4812,6 +4818,13 @@
     <string name="rule_last_played">Terakhir diputar</string>
     <string name="rule_added">Ditambahkan ke koleksi</string>
     <string name="rule_never_played">Belum pernah diputar</string>
+    <string name="rule_artist_last_played">Artis terakhir diputar</string>
+    <string name="rule_newer">Aturan dari Prism yang lebih baru</string>
+    <string name="smart_info_title">Lagu yang judulnya memuat kata yang kamu ketik. Contoh: \"remix\" menemukan versi remix.</string>
+    <string name="smart_info_year">Lagu yang dirilis pada tahun-tahun ini. Salah satu ujung boleh kosong. Contoh: 1990 sampai 1999 untuk era sembilan puluhan.</string>
+    <string name="smart_year_unknown">Lagu tanpa tahun yang diketahui tidak disertakan.</string>
+    <string name="smart_info_artist_last_played">Kapan terakhir kamu memutar lagu apa pun dari artis lagu itu. Contoh: tidak dalam 90 hari terakhir menemukan artis yang sudah lama tidak kamu dengar.</string>
+    <string name="smart_info_newer">Dibuat di versi Prism yang lebih baru. Tetap disimpan, tetapi versi ini tidak memakainya.</string>
     <string name="rule_is">Ya</string>
     <string name="rule_isn_t">Bukan</string>
     <string name="rule_from">Dari</string>

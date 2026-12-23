@@ -59,6 +59,9 @@
     <string name="update">Aktualizovat</string>
     <string name="save_as_new">Uložit jako nový</string>
     <string name="save_as_a_look">Uložit jako vzhled</string>
+    <string name="save_as_a_file">Uložit jako soubor</string>
+    <string name="m3u8_playlist">Playlist M3U8</string>
+    <string name="csv_spreadsheet">Tabulka CSV</string>
     <string name="share">Sdílet</string>
     <string name="go_back_to_as_saved">Vrátit se k uloženému vzhledu %1$s</string>
     <string name="restart_prism_to_see_its_icons">Restartuj Prism, aby se ukázaly jeho ikony</string>
@@ -1747,6 +1750,9 @@
     <string name="offline_likes">offline oblíbené</string>
     <string name="offline_cache_storage_space">offline mezipaměť úložiště místo</string>
     <string name="space_to_use">Místo k použití</string>
+    <string name="dd_space_plus_yours">%1$s plus tvoje stažené</string>
+    <string name="dd_space_counts">Počítá se jen to, co přidalo Chytré stahování, a skladby ponechané ze streamování. Tvoje vlastní stažené jsou navíc.</string>
+    <string name="dd_split">Tvoje stažené: %1$d (%2$s). Přidalo Chytré stahování: %3$d (%4$s). Do jeho místa se počítají jen jeho skladby.</string>
     <string name="storage_cache_size_gb">úložiště mezipaměť velikost gb</string>
     <string name="smart_downloads_on_mobile_data">Chytré stahování na mobilních datech</string>
     <string name="clear_smart_downloads">Vymazat Chytré stahování</string>
@@ -5061,6 +5067,13 @@
     <string name="rule_last_played">Naposledy přehráno</string>
     <string name="rule_added">Přidáno do knihovny</string>
     <string name="rule_never_played">Nikdy nepřehráno</string>
+    <string name="rule_artist_last_played">Interpret naposledy přehrán</string>
+    <string name="rule_newer">Pravidlo z novějšího Prismu</string>
+    <string name="smart_info_title">Skladby, v jejichž názvu jsou napsaná slova. Příklad: „remix“ najde remixy.</string>
+    <string name="smart_info_year">Skladby vydané v těchto letech. Jeden konec může zůstat prázdný. Příklad: 1990 až 1999 pro devadesátá léta.</string>
+    <string name="smart_year_unknown">Skladby bez známého roku se vynechají.</string>
+    <string name="smart_info_artist_last_played">Kdy jsi naposledy přehrál jakoukoli skladbu interpreta dané skladby. Příklad: ne za posledních 90 dní najde interprety, které jsi dlouho neslyšel.</string>
+    <string name="smart_info_newer">Vytvořeno v novější verzi Prismu. Zůstává uložené, ale tato verze ho nepoužívá.</string>
     <string name="rule_is">Je</string>
     <string name="rule_isn_t">Není</string>
     <string name="rule_from">Od</string>

@@ -59,6 +59,9 @@
     <string name="update">I-update</string>
     <string name="save_as_new">I-save bilang bago</string>
     <string name="save_as_a_look">I-save bilang Look</string>
+    <string name="save_as_a_file">I-save bilang file</string>
+    <string name="m3u8_playlist">M3U8 na playlist</string>
+    <string name="csv_spreadsheet">CSV na spreadsheet</string>
     <string name="share">I-share</string>
     <string name="go_back_to_as_saved">Bumalik sa %1$s gaya ng naka-save</string>
     <string name="restart_prism_to_see_its_icons">I-restart ang Prism para makita ang mga icon nito</string>
@@ -1745,6 +1748,9 @@
     <string name="offline_likes">offline mga like</string>
     <string name="offline_cache_storage_space">offline cache storage puwang</string>
     <string name="space_to_use">Puwang na gagamitin</string>
+    <string name="dd_space_plus_yours">%1$s, bukod pa ang mga download mo</string>
+    <string name="dd_space_counts">Binibilang lang ang idinagdag ng Smart Downloads at ang mga kantang itinabi mula sa streaming. Hiwalay ang sarili mong mga download.</string>
+    <string name="dd_split">Mga download mo: %1$d (%2$s). Idinagdag ng Smart Downloads: %3$d (%4$s). Mga kanta lang ng Smart Downloads ang binibilang sa puwang nito.</string>
     <string name="storage_cache_size_gb">storage cache laki gb</string>
     <string name="smart_downloads_on_mobile_data">Smart Downloads sa mobile data</string>
     <string name="clear_smart_downloads">I-clear ang Smart Downloads</string>
@@ -4895,6 +4901,13 @@
     <string name="rule_last_played">Huling pinatugtog</string>
     <string name="rule_added">Idinagdag sa library mo</string>
     <string name="rule_never_played">Hindi pa napatugtog</string>
+    <string name="rule_artist_last_played">Huling pinatugtog ang artist</string>
+    <string name="rule_newer">Panuntunan mula sa mas bagong Prism</string>
+    <string name="smart_info_title">Mga kantang may mga salitang tina-type mo saanman sa pamagat. Halimbawa: \"remix\" ay makakahanap ng mga remix.</string>
+    <string name="smart_info_year">Mga kantang inilabas sa mga taong ito. Puwedeng iwanang blangko ang alinmang dulo. Halimbawa: 1990 hanggang 1999 para sa dekada nobenta.</string>
+    <string name="smart_year_unknown">Hindi isinasama ang mga kantang walang alam na taon.</string>
+    <string name="smart_info_artist_last_played">Kailan mo huling pinatugtog ang alinmang kanta ng artist ng kanta. Halimbawa: hindi sa huling 90 araw ay makakahanap ng mga artist na matagal mo nang hindi naririnig.</string>
+    <string name="smart_info_newer">Ginawa sa mas bagong bersyon ng Prism. Nakatago ito, pero hindi ito ginagamit ng bersyong ito.</string>
     <string name="rule_is">Oo</string>
     <string name="rule_isn_t">Hindi</string>
     <string name="rule_from">Mula</string>
