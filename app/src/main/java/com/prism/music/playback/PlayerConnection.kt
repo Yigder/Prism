@@ -1024,7 +1024,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             order.drop(order.indexOf(p.currentMediaItemIndex) + 1)
                 .filter { p.getMediaItemAt(it).mediaId == chosen.id }.sortedDescending().forEach { removeAt(it) }
         }
-        putNext(p, listOf(toPlay))
+        // It plays at once: straight after the song heard, blend or not, so that the player's own next is it.
+        putNext(p, listOf(toPlay), p.currentMediaItemIndex)
         val next = p.nextMediaItemIndex
         if (next != C.INDEX_UNSET) skipTo(next)
     }
@@ -1105,13 +1106,12 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         if (!placed.sameOrderAs(o)) p.setShuffleOrder(placed)
     }
 
-    /** [songs] straight after the current song in the order they play. */
-    private fun putNext(p: ExoPlayer, songs: List<Song>) {
+    /** [songs] straight after the current song (the one at [from]) in the order they play. */
+    private fun putNext(p: ExoPlayer, songs: List<Song>, from: Int = queueFrom(p)) {
         // #368: a song already coming up moves up (it used to go in a second time). Next already: nothing moves,
         // so a stream or a blend being got ready for it carries on.
         val order = playOrder(p)
         val playing = p.currentMediaItemIndex
-        val from = queueFrom(p)
         // Going back with a blend, the song being left is ahead of the one picked: it's still heard, so it never moves.
         val coming = order.drop(order.indexOf(from) + 1)
         val ahead = coming.filter { it != playing }
@@ -1119,7 +1119,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val ids = songs.map { it.id }
         if (coming.take(ids.size).map { p.getMediaItemAt(it).mediaId } == ids) {
             c.queue.userQueued.value = c.queue.userQueued.value + ids
-            ahead.take(ids.size).forEach { markIfCopied(p, it) }
+            coming.take(ids.size).forEach { markIfCopied(p, it) }
             return
         }
         val moving = QueueEdit.copiesMovingUp(aheadIds, ids).map { ahead[it] }.sortedDescending()
@@ -1162,11 +1162,15 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                         i
                     }
                 }
+                val playing = p.currentMediaItemIndex
+                val lastInOrder = playOrder(p).last()
                 insertQueued(p, at, songs)
                 // 1.8.8.5 check: shuffled, placed in the play order itself, straight after [after] (it is below [at], so
                 // its index didn't move): by the queue index alone, with the playing song last in the queue a second add
                 // went to the end of the order, and with it below the queued songs (after a tap) in front of them.
                 if (nextInOrder) playAfter(p, after, at, songs.size)
+                // During a skip-blend, straight after the song being left reads as Play next: the end of the order instead.
+                else if (cur != playing && at == playing + 1) playAfter(p, if (lastInOrder >= at) lastInOrder + songs.size else lastInOrder, at, songs.size)
             }
         }
     }
@@ -1598,8 +1602,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** The songs at [indices] play straight after the current one, in the order they're in now. */
     fun moveNext(indices: Collection<Int>) = withPlayer { p ->
-        val cur = p.currentMediaItemIndex
-        val picked = inPlayOrder(p, indices).filter { it != cur }
+        val cur = queueFrom(p)
+        val picked = inPlayOrder(p, indices).filter { it != cur && it != p.currentMediaItemIndex }
         if (picked.isEmpty()) return@withPlayer
         c.queue.userQueued.value = c.queue.userQueued.value + picked.map { p.getMediaItemAt(it).mediaId }
         picked.forEach { markIfCopied(p, it) }

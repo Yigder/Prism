@@ -321,6 +321,47 @@ class Queue189Test {
         assertEquals(listOf("s2", "x", "s3", "s4"), handedOver(2).take(4))
     }
 
+    @Test fun aSongTappedDuringASkipBlendIsTheOneThatPlays() {
+        c.settings.setTapSong(com.prism.music.data.prefs.TapSong.KEEPS_THE_QUEUE)
+        settled { it.behavior.tapSong == com.prism.music.data.prefs.TapSong.KEEPS_THE_QUEUE }
+        c.player.playQueue(list, 3, playlist)
+        for (picked in listOf(4, 2)) {
+            c.player.testBlendTarget = picked
+            val id = "tapped$picked"
+            c.player.playTapped(listOf(Song(id, "Tapped")), 0, QueueSource(QueueKind.PLAYLIST, "Another", originId = "PLother"))
+            assertEquals(id, player.currentMediaItem?.mediaId)
+        }
+    }
+
+    @Test fun shuffledAddToQueueDuringASkipBlendStillPlays() {
+        // The song being left is the last in the list, and more are to come in the shuffled order.
+        c.player.playQueue(list, 7, playlist)
+        c.player.toggleShuffle()
+        assertEquals(7, player.currentMediaItemIndex)
+        val picked = player.nextMediaItemIndex
+        val before = ids()
+        c.player.testBlendTarget = picked
+        c.player.addToQueue(listOf(Song("x", "X")), null)
+        assertEquals(before + "x", ids())
+    }
+
+    @Test fun moveUpNextDuringASkipBlendGoesAfterTheSongPicked() {
+        c.player.playQueue(list, 0, playlist)
+        c.player.testBlendTarget = 1
+        c.player.moveNext(listOf(1, 5, 6))
+        assertEquals(listOf("s1", "s5", "s6", "s2"), handedOver(1).take(4))
+    }
+
+    @Test fun shuffledMoveUpNextDuringASkipBlendGoesAfterTheSongPicked() {
+        c.player.playQueue(list, 0, playlist)
+        c.player.toggleShuffle()
+        val before = ids()
+        val o = order()
+        c.player.testBlendTarget = o[1]
+        c.player.moveNext(listOf(o[5]))
+        assertEquals(listOf(before[1], before[5], before[2]), handedOver(o[1]).take(3))
+    }
+
     // ---- I116
 
     @Test fun i116TheQueueScrollsOnlyNearItsEnds() {
