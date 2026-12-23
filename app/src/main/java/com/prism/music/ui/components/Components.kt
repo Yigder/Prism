@@ -942,6 +942,9 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
     val standIns by c.downloadStandIns.collectAsState()
     val dl = downloads.forRow(song.id, standIns)
     val downloaded = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
+    // A failed one says so, and a tap tries it again.
+    val failed = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_FAILED
+    val going = dl != null && !failed
     val together by c.together.state.collectAsState()
     // A file on the phone isn't on YouTube: no radio, download, sharing, YouTube playlists, or sending it to a session.
     val local = song.isLocal
@@ -981,10 +984,14 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // #471: named for what a tap does once it's downloaded (it read "Downloaded", and nobody found how to remove one).
         slot(MenuAction.DOWNLOAD, if (local || rss) null else ActionItem(
             if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
-            value = if (!downloaded && dl != null) "${dl.percent.toInt().coerceAtLeast(0)}%" else null,
+            value = when {
+                failed -> tr(R.string.failed)
+                !downloaded && dl != null -> "${dl.percent.toInt().coerceAtLeast(0)}%"
+                else -> null
+            },
             // Closes with the tap when the "Waiting for Wi-Fi" bar is about to show: the sheet is a window over it (I296).
-            active = downloaded, keepOpen = dl != null || !c.downloads.wouldHint(song),
-        ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.downloadFromTap(song) }),
+            active = downloaded, keepOpen = going || !c.downloads.wouldHint(song),
+        ) { if (going) c.downloads.remove(song.id) else c.downloads.downloadFromTap(song) }),
     )
     val go = listOfNotNull(
         // Straight to its most replayed stretch (or its chorus).
