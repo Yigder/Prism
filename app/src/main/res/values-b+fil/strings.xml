@@ -3164,6 +3164,7 @@
     <string name="prism_music_took_too_long_to">Masyadong natagalan sumagot ang Prism Music. Subukan ulit.</string>
     <string name="couldn_t_connect_securely_on_public">Hindi makakonekta nang ligtas. Nasa pampublikong Wi-Fi o VPN ka ba? Sumubok ng ibang network.</string>
     <string name="youtube_is_limiting_requests_right_now">Nililimitahan ng YouTube ang mga request ngayon. Subukan ulit pagkalipas ng ilang minuto.</string>
+    <string name="youtube_is_refusing_connection">Tinatanggihan ng YouTube ang mga request mula sa koneksyon mo sa internet ngayon. Subukan ulit mamaya, o sa ibang koneksyon.</string>
     <string name="prism_music_is_having_trouble_right">May problema ang Prism Music ngayon. Subukan ulit mamaya.</string>
     <string name="pairing_codes_when_another_device_wants">Mga pairing code kapag gustong mag-play dito ng ibang device</string>
     <string name="new_releases">Mga bagong release</string>

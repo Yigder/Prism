@@ -791,7 +791,7 @@ class LyricsRepository(
         // A refusal of the timed request alone (400, 403, 404) still leaves the plain text to ask for.
         try { ytm.syncedLyrics(id) }
         catch (e: kotlinx.coroutines.CancellationException) { throw e }
-        catch (e: InnerTubeException) { if (e.code == 429 || e.code >= 500) throw e else null }
+        catch (e: InnerTubeException) { if (e is com.prism.music.data.innertube.YouTubeRefusedException || e.code == 429 || e.code >= 500) throw e else null }
         catch (e: java.io.IOException) { throw e }
         catch (e: Exception) { null }
             ?.let { return it }

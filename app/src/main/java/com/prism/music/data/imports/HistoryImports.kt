@@ -505,7 +505,7 @@ class HistoryImports(private val c: AppContainer) {
     // ---- Matching (from ImportMatchWorker)
 
     private val matcher = TrackMatcher { q ->
-        c.ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
+        c.ytm.searchByItself(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
     }
 
     /**
@@ -586,7 +586,7 @@ class HistoryImports(private val c: AppContainer) {
         override fun playlistExists(id: String): Boolean = c.prismLibrary.list(id) != null
 
         override suspend fun saveAlbum(album: LibraryAlbum): Boolean {
-            val found = c.ytm.search("${album.title} ${album.artist}", SearchFilter.ALBUMS).items.filterIsInstance<AlbumItem>()
+            val found = c.ytm.searchByItself("${album.title} ${album.artist}", SearchFilter.ALBUMS).items.filterIsInstance<AlbumItem>()
             delay(PAUSE_MS)
             val want = ImportKeys.core(album.title)
             val artist = ImportKeys.norm(ImportKeys.mainArtist(album.artist))
@@ -596,7 +596,7 @@ class HistoryImports(private val c: AppContainer) {
         }
 
         override suspend fun starArtist(name: String): Boolean {
-            val found = c.ytm.search(name, SearchFilter.ARTISTS).items.filterIsInstance<ArtistItem>()
+            val found = c.ytm.searchByItself(name, SearchFilter.ARTISTS).items.filterIsInstance<ArtistItem>()
             delay(PAUSE_MS)
             val hit = found.firstOrNull { ImportKeys.norm(it.title) == ImportKeys.norm(name) } ?: return false
             if (!c.artistPrefs.isFavorite(hit.id)) c.artistPrefs.setFavorite(FavoriteArtist(hit.id, hit.title, hit.thumbnail), true)

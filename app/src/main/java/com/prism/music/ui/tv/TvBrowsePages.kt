@@ -75,9 +75,15 @@ fun TvSearchPlace(nav: TvNav) {
     var failed by remember { mutableStateOf<String?>(null) }
     var submitted by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     // Sent again as well: a search that failed is asked again.
+    var sent by remember { androidx.compose.runtime.mutableIntStateOf(submitted) }
     LaunchedEffect(query, submitted) {
+        val tapped = submitted != sent
+        sent = submitted
         if (query.isBlank()) { result = null; failed = null; return@LaunchedEffect }
         delay(TYPE_PAUSE_MS)
+        // Typed, not sent: nothing goes while YouTube refuses searches.
+        val refused = if (tapped) null else c.ytm.refusal("search")
+        if (refused != null) { result = null; failed = refused.friendlyMessage(); answered = query; return@LaunchedEffect }
         val taste = runCatching { c.taste.searchTaste() }.getOrDefault(SearchRank.Taste.NONE)
         try {
             result = withContext(Dispatchers.Default) { c.ytm.searchTop(query.trim(), taste) }

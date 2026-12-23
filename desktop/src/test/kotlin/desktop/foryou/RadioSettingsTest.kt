@@ -96,6 +96,16 @@ class RadioSettingsTest {
         assertTrue(fresh.isNotEmpty())
     }
 
+    /** While YouTube refuses radio requests, top-ups don't ask it; a radio the listener just started is tried. */
+    @Test fun aRefusedRadioIsOnlyAskedByATap() {
+        val f = RadioFeeder(radio, own, null, RecFeedback(ctx), Exclusions(ctx), prefs = { RadioPrefs(source = AutoplaySource.MIXED) }, refused = { true })
+        val auto = more(f)
+        assertEquals(0, youtubeAsked.get())
+        assertTrue("your music goes on: $auto", auto.isNotEmpty() && auto.all { it.startsWith("o") })
+        more(f, songRadio = true)
+        assertTrue(youtubeAsked.get() > 0)
+    }
+
     @Test fun aTunedRadioAsksWhatsKnownOfTheSongs() {
         var askedTune: RadioTune? = null
         // Newness all the way up: songs heard before are left out (as long as enough are left).

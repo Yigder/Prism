@@ -3161,6 +3161,7 @@
     <string name="prism_music_took_too_long_to">Prism Music의 응답이 너무 늦어요. 다시 시도하세요.</string>
     <string name="couldn_t_connect_securely_on_public">안전하게 연결할 수 없어요. 공용 Wi-Fi나 VPN을 쓰고 있나요? 다른 네트워크로 시도해 보세요.</string>
     <string name="youtube_is_limiting_requests_right_now">지금 YouTube가 요청을 제한하고 있어요. 몇 분 후 다시 시도하세요.</string>
+    <string name="youtube_is_refusing_connection">지금 YouTube가 사용 중인 인터넷 연결의 요청을 거부하고 있어요. 나중에 다시 시도하거나 다른 연결을 사용하세요.</string>
     <string name="prism_music_is_having_trouble_right">지금 Prism Music에 문제가 있어요. 잠시 후 다시 시도하세요.</string>
     <string name="pairing_codes_when_another_device_wants">다른 기기가 여기서 재생하려고 할 때의 페어링 코드</string>
     <string name="new_releases">최신 음악</string>

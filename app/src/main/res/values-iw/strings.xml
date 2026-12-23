@@ -3167,6 +3167,7 @@
     <string name="prism_music_took_too_long_to">ל-Prism Music לקח יותר מדי זמן לענות. נסה שוב.</string>
     <string name="couldn_t_connect_securely_on_public">לא ניתן להתחבר בצורה מאובטחת. ב-Wi-Fi ציבורי או ב-VPN? נסה רשת אחרת.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube מגביל בקשות כרגע. נסה שוב בעוד כמה דקות.</string>
+    <string name="youtube_is_refusing_connection">YouTube דוחה כרגע בקשות מחיבור האינטרנט שלך. נסה שוב מאוחר יותר, או בחיבור אחר.</string>
     <string name="prism_music_is_having_trouble_right">ל-Prism Music יש בעיה כרגע. נסה שוב בעוד מעט.</string>
     <string name="pairing_codes_when_another_device_wants">קודי התאמה כשמכשיר אחר רוצה לנגן כאן</string>
     <string name="new_releases">הוצאות חדשות</string>

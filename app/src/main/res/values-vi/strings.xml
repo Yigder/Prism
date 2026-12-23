@@ -3161,6 +3161,7 @@
     <string name="prism_music_took_too_long_to">Prism Music phản hồi quá lâu. Hãy thử lại.</string>
     <string name="couldn_t_connect_securely_on_public">Không kết nối an toàn được. Bạn đang dùng Wi-Fi công cộng hoặc VPN? Hãy thử mạng khác.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube đang giới hạn yêu cầu. Hãy thử lại sau vài phút.</string>
+    <string name="youtube_is_refusing_connection">YouTube đang từ chối yêu cầu từ kết nối Internet của bạn. Hãy thử lại sau hoặc dùng kết nối khác.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music đang gặp sự cố. Hãy thử lại sau ít phút.</string>
     <string name="pairing_codes_when_another_device_wants">Mã ghép nối khi thiết bị khác muốn phát nhạc ở đây</string>
     <string name="new_releases">Bản phát hành mới</string>

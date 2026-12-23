@@ -600,7 +600,8 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
     /** Starts failed downloads again: all of them, or only those in [only] (song ids). [auto]: not asked for by the listener. */
     fun retryFailed(only: Set<String>? = null, auto: Boolean = false) {
-        if (!c.network.isOnline()) return
+        // Retries Prism makes by itself wait while YouTube is refusing the connection.
+        if (!c.network.isOnline() || (auto && c.ytm.refusal() != null)) return
         val now = System.currentTimeMillis()
         val failed = runCatching {
             buildList {

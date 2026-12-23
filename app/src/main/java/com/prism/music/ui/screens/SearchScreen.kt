@@ -177,9 +177,17 @@ fun SearchScreen(bottomPadding: Dp) {
         history(context).edit().putString("q", recents.joinToString("\n")).apply()
     }
 
+    var retry by remember { mutableIntStateOf(0) }
+    // Whether the listener asked for the next search with a tap: one typed by itself waits while YouTube refuses.
+    val tapped = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    fun askAgain() {
+        if (c.ytm.refusal("search") != null) { tapped.set(true); retry++ }
+    }
+
     fun submit(q: String) {
         if (q.isBlank()) return
         query = q; live = q.trim()
+        askAgain()
         focus.clearFocus()
         // A pasted Spotify song or album link (#800) opens it; a link isn't kept among the recent searches.
         val spotify = com.prism.music.data.imports.SpotifyItem.findIn(q)
@@ -223,10 +231,15 @@ fun SearchScreen(bottomPadding: Dp) {
         delay(320)
         live = query.trim()
     }
-    var retry by remember { mutableIntStateOf(0) }
     LaunchedEffect(live, filter, onPhone, retry) {
         if (live.isBlank()) { top = null; list = null; return@LaunchedEffect }
         if (onPhone) { loading = false; return@LaunchedEffect }
+        val refused = c.ytm.refusal("search")
+        if (!tapped.getAndSet(false) && refused != null) {
+            val words = refused.friendlyMessage()
+            top = Load.Err(words); list = Load.Err(words); continuation = null; loading = false
+            return@LaunchedEffect
+        }
         loading = true
         // The last search's next page isn't this one's.
         continuation = null
@@ -373,7 +386,7 @@ fun SearchScreen(bottomPadding: Dp) {
         com.prism.music.ui.components.ChipRow(
             chipOrder(settings.searchChips), { if (it == null) onPhone else !onPhone && it == filter }, { it?.label ?: tr(R.string.on_this_phone) },
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 4.dp),
-        ) { if (it == null) onPhone = true else { onPhone = false; filter = it } }
+        ) { if (it == null) onPhone = true else { onPhone = false; filter = it; askAgain() } }
         Box(Modifier.fillMaxWidth().height(3.dp).padding(horizontal = 16.dp)) {
             if (loading) com.prism.music.ui.components.PrismProgressBar(null, Modifier.fillMaxWidth())
         }
@@ -382,7 +395,7 @@ fun SearchScreen(bottomPadding: Dp) {
         else if (filter == SearchFilter.TOP) {
             when (val r = top) {
                 null, Load.Loading -> LoadingState()
-                is Load.Err -> ErrorState(r.message) { retry++ }
+                is Load.Err -> ErrorState(r.message) { tapped.set(true); retry++ }
                 is Load.Ok -> TopResults(r.value, live, inLibrary, onPhoneHits, lyricHits, bottomPadding, onSeeAll = { filter = it }, onSeePhone = { onPhone = true }, open = open, onSongs = { songs, i ->
                     saveQuery(live); focus.clearFocus()
                     c.player.playTapped(songs, i, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.search)))
@@ -394,7 +407,7 @@ fun SearchScreen(bottomPadding: Dp) {
             }
         } else when (val r = list) {
             null, Load.Loading -> LoadingState()
-            is Load.Err -> ErrorState(r.message) { retry++ }
+            is Load.Err -> ErrorState(r.message) { tapped.set(true); retry++ }
             is Load.Ok -> BoxWithConstraints(Modifier.fillMaxSize()) {
                 // Songs two to a row where there's room (1.9.2).
                 val two = com.prism.music.ui.theme.LocalWindowLayout.current.wideRoom(maxWidth) && r.value.all { it is SongItem }

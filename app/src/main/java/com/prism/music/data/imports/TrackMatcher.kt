@@ -36,7 +36,7 @@ data class MatchResult(val status: MatchStatus, val song: Song?, val candidates:
 class TrackMatcher(private val search: suspend (String) -> List<Song>) {
     suspend fun match(t: TrackToMatch): MatchResult {
         t.isrc?.takeIf { it.isNotBlank() }?.let { isrc ->
-            val r = judge(t, runCatching { search(isrc) }.getOrDefault(emptyList()))
+            val r = judge(t, orNone { search(isrc) })
             if (r.status == MatchStatus.SURE) return r
         }
         val found = search(queryFor(t))
@@ -44,11 +44,15 @@ class TrackMatcher(private val search: suspend (String) -> List<Song>) {
         val r = judge(t, found)
         // A title with words in brackets YouTube writes otherwise: once more with the title alone.
         if (r.status == MatchStatus.NONE && ImportKeys.core(t.title) != ImportKeys.norm(t.title)) {
-            val again = judge(t, runCatching { search(plainQuery(t)) }.getOrDefault(emptyList()))
+            val again = judge(t, orNone { search(plainQuery(t)) })
             if (again.status != MatchStatus.NONE) return again
         }
         return r
     }
+
+    /** A search that may fail without failing the song: a refused one stops it, or it would read as "not found". */
+    private suspend fun orNone(search: suspend () -> List<Song>): List<Song> =
+        runCatching { search() }.getOrElse { if (it is com.prism.music.data.innertube.YouTubeRefusedException) throw it; emptyList() }
 
     companion object {
         const val SURE_MS = 3_000L

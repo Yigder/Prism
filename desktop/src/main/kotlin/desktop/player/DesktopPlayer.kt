@@ -1973,6 +1973,7 @@ class DesktopPlayer(
             chain.any { it is UnknownHostException || it is ConnectException || it is NoRouteToHostException } -> tr(R.string.you_re_offline_check_your_connection)
             chain.any { it is SocketTimeoutException } -> tr(R.string.prism_music_took_too_long_to)
             chain.any { it is SSLException } -> tr(R.string.couldn_t_connect_securely_on_public)
+            chain.any { it is com.prism.music.data.innertube.YouTubeRefusedException } -> tr(R.string.youtube_is_refusing_connection)
             else -> chain.firstOrNull { it is StreamException }?.message?.takeIf { it.isNotBlank() }
                 ?: chain.mapNotNull { it.message }.firstOrNull { it.isNotBlank() && it.length <= 160 && !it.contains("Exception") && !it.startsWith("java.") }
                 ?: tr(R.string.playback_failed)

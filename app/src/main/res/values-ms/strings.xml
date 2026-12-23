@@ -3161,6 +3161,7 @@
     <string name="prism_music_took_too_long_to">Prism Music mengambil masa terlalu lama untuk menjawab. Cuba lagi.</string>
     <string name="couldn_t_connect_securely_on_public">Tidak dapat bersambung dengan selamat. Menggunakan Wi-Fi awam atau VPN? Cuba rangkaian lain.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube sedang mengehadkan permintaan sekarang. Cuba lagi dalam beberapa minit.</string>
+    <string name="youtube_is_refusing_connection">YouTube sedang menolak permintaan daripada sambungan internet anda sekarang. Cuba lagi nanti, atau dengan sambungan lain.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music sedang menghadapi masalah sekarang. Cuba lagi sebentar nanti.</string>
     <string name="pairing_codes_when_another_device_wants">Kod gandingan apabila peranti lain mahu bermain di sini</string>
     <string name="new_releases">Keluaran baharu</string>

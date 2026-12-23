@@ -1,6 +1,8 @@
 package com.prism.music.data.innertube
 
 import com.prism.music.core.CoreLog
+import com.prism.music.core.CoreStrings
+import com.prism.music.core.CoreText
 import com.prism.music.data.prefs.AccountSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,7 +21,21 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.util.Locale
 
-class InnerTubeException(message: String, val code: Int = 0) : IOException(message)
+open class InnerTubeException(message: String, val code: Int = 0) : IOException(message)
+
+/**
+ * Google takes this internet connection for automated (a VPN, shared or mobile internet, many searches) and answers with
+ * HTTP 403 or 429 and its own "Sorry..." page instead of YouTube's. Says nothing of the song, the search or the sign-in,
+ * and asking again makes it worse.
+ */
+class YouTubeRefusedException(code: Int) : InnerTubeException(CoreStrings.text(CoreText.YOUTUBE_IS_REFUSING_CONNECTION), code) {
+    companion object {
+        /** Whether a refusal is Google's page. A refusal of YouTube's own is JSON (I346, retried as before). */
+        fun isPage(code: Int, subtype: String?, path: String, text: String): Boolean =
+            (code == 403 || code == 429) && subtype != "json" && !text.trimStart().startsWith("{") &&
+                (path.startsWith("/sorry") || listOf("<title>Sorry", "unusual traffic", "automated queries").any { text.contains(it, ignoreCase = true) })
+    }
+}
 
 /**
  * Minimal client for YouTube Music's private "InnerTube" API (the same API the
@@ -43,6 +59,8 @@ class InnerTube(
         const val BASE = "https://music.youtube.com/youtubei/v1/"
         const val ORIGIN = "https://music.youtube.com"
         private const val REFRESH_GAP_MS = 10_000L
+        /** How long what Prism does by itself leaves alone what Google has just refused. */
+        const val REFUSED_WAIT_MS = 2 * 60_000L
         private const val CLOCK_OFF_MS = 5 * 60_000L
         const val USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
@@ -253,11 +271,34 @@ class InnerTube(
         }
     }
 
+    /** When Google last refused each kind of request ([kindOf]), with the code; a good answer of that kind clears it. */
+    private val refused = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, Int>>()
+    internal var clock: () -> Long = System::currentTimeMillis
+
+    private fun kindOf(req: Request): String =
+        req.url.encodedPath.substringAfter("/youtubei/v1/").let { if ("search" in it) "search" else it }
+
+    /**
+     * The refusal still standing for [kind] ("search", "next", "player", "browse"; blank: any), or null. Only what Prism
+     * does by itself asks: what the listener taps is always tried.
+     */
+    fun refusal(kind: String = ""): YouTubeRefusedException? = refused.entries
+        .firstOrNull { (k, v) -> (kind.isEmpty() || k == kind) && clock() - v.first < REFUSED_WAIT_MS }
+        ?.let { YouTubeRefusedException(it.value.second) }
+
+    /** Google's page came instead of an answer: kept, and said once in the log, without the page (it holds the address). */
+    private fun noteRefused(kind: String, code: Int) {
+        val news = refusal() == null
+        refused[kind] = clock() to code
+        if (news) runCatching { CoreLog.diag("network", "Google is refusing this internet connection (HTTP $code, its own page) on $kind") }
+    }
+
     /** [send] once more, after [refreshAfterRefusal], when YouTube said 403. The second answer stands, whatever it is. */
     private inline fun <T> retryOnce403(send: () -> T): T = try {
         send()
     } catch (e: InnerTubeException) {
-        if (e.code != 403) throw e
+        // Google's page: not a stale version or visitor id, and another request only adds to what it counts.
+        if (e.code != 403 || e is YouTubeRefusedException) throw e
         CoreLog.w("InnerTube", "YouTube Music answered 403; reading its client version and visitor id again, then once more")
         refreshAfterRefusal()
         send()
@@ -389,10 +430,14 @@ class InnerTube(
             came(resp)
             val text = resp.body.string()
             if (!resp.isSuccessful) {
+                if (YouTubeRefusedException.isPage(resp.code, resp.body.contentType()?.subtype, resp.request.url.encodedPath, text)) {
+                    noteRefused(kindOf(req), resp.code)
+                    throw YouTubeRefusedException(resp.code)
+                }
                 val msg = if (itsMessage) runCatching { json.parseToJsonElement(text).str("error", "message") }.getOrNull() else null
                 throw InnerTubeException(msg ?: "$service returned HTTP ${resp.code}", resp.code)
             }
-            json.parseToJsonElement(text).jsonObject
+            json.parseToJsonElement(text).jsonObject.also { refused.remove(kindOf(req)) }
         }
 
     private fun postOnce(endpoint: String, body: JsonObject, query: String, anonymous: Boolean = false, trim: Trim = trimNow): JsonObject {

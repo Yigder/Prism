@@ -86,7 +86,7 @@ class LyricSearch(
     }
 
     private suspend fun onYouTube(g: GeniusHit): Hit? {
-        val songs = ytm.search("${g.title} ${g.artist}", SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
+        val songs = ytm.searchByItself("${g.title} ${g.artist}", SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
         val title = key(bare(g.title))
         val artist = key(g.artist)
         val song = songs.firstOrNull { s ->

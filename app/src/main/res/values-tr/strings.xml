@@ -3164,6 +3164,7 @@
     <string name="prism_music_took_too_long_to">Prism Music\'in yanıt vermesi çok uzun sürdü. Tekrar dene.</string>
     <string name="couldn_t_connect_securely_on_public">Güvenli bağlantı kurulamadı. Halka açık bir Wi-Fi\'da ya da VPN\'de misin? Başka bir ağ dene.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube şu an istekleri sınırlıyor. Birkaç dakika sonra tekrar dene.</string>
+    <string name="youtube_is_refusing_connection">YouTube şu an internet bağlantından gelen istekleri reddediyor. Daha sonra ya da başka bir bağlantıyla tekrar dene.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music şu an sorun yaşıyor. Biraz sonra tekrar dene.</string>
     <string name="pairing_codes_when_another_device_wants">Başka bir cihaz burada çalmak istediğinde eşleme kodları</string>
     <string name="new_releases">Yeni çıkanlar</string>
