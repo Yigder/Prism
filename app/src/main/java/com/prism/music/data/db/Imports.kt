@@ -116,6 +116,10 @@ interface ImportDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertPlays(plays: List<ImportedPlayEntity>): List<Long>
 
+    /** Every play's [ImportedPlayEntity.sourceId] from [origin], to pass over ones brought before. */
+    @Query("SELECT sourceId FROM imported_plays WHERE origin = :origin AND sourceId IS NOT NULL")
+    suspend fun sourceIds(origin: String): List<String>
+
     @Query("SELECT * FROM import_matches WHERE songKey IN (:keys)")
     suspend fun matches(keys: List<String>): List<ImportMatchEntity>
 

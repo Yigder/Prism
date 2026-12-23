@@ -4127,6 +4127,16 @@
     <string name="imp_takeout_detail">سابقهٔ تماشای Google Takeout</string>
     <string name="imp_lastfm_detail">اسکرابل‌های شما، به‌عنوان %1$s</string>
     <string name="imp_lastfm_connect">اول Last.fm را وصل کنید</string>
+    <string name="imp_client_source">برنامهٔ دیگر</string>
+    <string name="imp_client_detail">پشتیبان از InnerTune, Metrolist, ArchiveTune, ViVi یا Echo</string>
+    <string name="imp_client_info">برنامهٔ دیگر: در InnerTune, Metrolist, ArchiveTune, ViVi یا Echo پشتیبان بسازید و همان فایل را انتخاب کنید. فقط پایگاه دادهٔ آهنگ‌ها خوانده می‌شود، نه تنظیمات. خروجی CSV برنامهٔ ViVi هم برای آهنگ‌های پسندیده کار می‌کند.</string>
+    <string name="imp_client_totals_only">این فایل فقط مجموع زمان گوش دادن به هر آهنگ را دارد، نه زمان پخش آن را، پس پخش‌ها را نمی‌توان آورد.</string>
+    <string name="imp_client_cant_read">Prism هنوز نمی‌تواند این فایل را بخواند.</string>
+    <string name="imp_client_too_big">این فایل برای یک کتابخانهٔ موسیقی بیش از حد بزرگ است.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s پخش کنار گذاشته شد: بدون آهنگ، یا با زمانی نادرست</item>
+        <item quantity="other">%s پخش کنار گذاشته شد: بدون آهنگ، یا با زمانی نادرست</item>
+    </plurals>
     <string name="imp_reading">در حال خواندن… تا الان %1$s پخش</string>
     <string name="imp_reading_lastfm">در حال خواندن اسکرابل‌های شما… صفحهٔ %1$s از %2$s</string>
     <string name="imp_nothing_found">چیزی که Prism بتواند بیاورد در آن نبود. فایل zip را همان‌طور که رسیده یا فایل‌های JSON داخل آن را انتخاب کنید.</string>

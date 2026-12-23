@@ -4239,6 +4239,18 @@
     <string name="imp_takeout_detail">Історія переглядів із Google Takeout</string>
     <string name="imp_lastfm_detail">Твої скроблінги, як %1$s</string>
     <string name="imp_lastfm_connect">Спершу підключи Last.fm</string>
+    <string name="imp_client_source">Інший застосунок</string>
+    <string name="imp_client_detail">Резервна копія з InnerTune, Metrolist, ArchiveTune, ViVi або Echo</string>
+    <string name="imp_client_info">Інший застосунок: зроби резервну копію в InnerTune, Metrolist, ArchiveTune, ViVi або Echo і вибери цей файл. Читається лише база треків, налаштування — ніколи. Підійде й CSV-експорт ViVi, для улюблених треків.</string>
+    <string name="imp_client_totals_only">У цьому файлі є лише загальний час прослуховування кожного треку, без дат, тому прослуховування перенести не можна.</string>
+    <string name="imp_client_cant_read">Prism ще не вміє читати цей файл.</string>
+    <string name="imp_client_too_big">Цей файл завеликий для музичної бібліотеки.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">Пропущено прослуховувань: %s (немає треку або неможливий час)</item>
+        <item quantity="few">Пропущено прослуховувань: %s (немає треку або неможливий час)</item>
+        <item quantity="many">Пропущено прослуховувань: %s (немає треку або неможливий час)</item>
+        <item quantity="other">Пропущено прослуховувань: %s (немає треку або неможливий час)</item>
+    </plurals>
     <string name="imp_reading">Читаємо… поки прослуховувань: %1$s</string>
     <string name="imp_reading_lastfm">Читаємо твої скроблінги… сторінка %1$s з %2$s</string>
     <string name="imp_nothing_found">У ньому немає нічого, що Prism може перенести. Вибери zip таким, яким він прийшов, або файли JSON із нього.</string>

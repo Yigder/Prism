@@ -4760,6 +4760,16 @@
     <string name="imp_takeout_detail">Google Takeout\'s watch history</string>
     <string name="imp_lastfm_detail">Your scrobbles, as %1$s</string>
     <string name="imp_lastfm_connect">Connect Last.fm first</string>
+    <string name="imp_client_source">Another app</string>
+    <string name="imp_client_detail">Backup from InnerTune, Metrolist, ArchiveTune, ViVi or Echo</string>
+    <string name="imp_client_info">Another app: make a backup in InnerTune, Metrolist, ArchiveTune, ViVi or Echo and pick that file. Only its song database is read, never its settings. ViVi’s CSV export works too, for liked songs.</string>
+    <string name="imp_client_totals_only">This file has only each song’s total listening time, not when you played it, so plays can’t be brought.</string>
+    <string name="imp_client_cant_read">Prism can’t read this one yet.</string>
+    <string name="imp_client_too_big">This file is too large to be a music library.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s play left out: no song, or a time that can’t be right</item>
+        <item quantity="other">%s plays left out: no song, or a time that can’t be right</item>
+    </plurals>
     <string name="imp_reading">Reading… %1$s plays so far</string>
     <string name="imp_reading_lastfm">Reading your scrobbles… page %1$s of %2$s</string>
     <string name="imp_nothing_found">Nothing Prism can bring was in it. Pick the zip as it came, or the JSON files in it.</string>

@@ -4127,6 +4127,16 @@
     <string name="imp_takeout_detail">Google Takeouts visningshistorik</string>
     <string name="imp_lastfm_detail">Dina scrobblingar, som %1$s</string>
     <string name="imp_lastfm_connect">Anslut Last.fm först</string>
+    <string name="imp_client_source">Annan app</string>
+    <string name="imp_client_detail">Säkerhetskopia från InnerTune, Metrolist, ArchiveTune, ViVi eller Echo</string>
+    <string name="imp_client_info">Annan app: gör en säkerhetskopia i InnerTune, Metrolist, ArchiveTune, ViVi eller Echo och välj den filen. Bara låtdatabasen läses, aldrig inställningarna. ViVi:s CSV-export fungerar också, för gillade låtar.</string>
+    <string name="imp_client_totals_only">Filen har bara den totala lyssningstiden för varje låt, inte när du spelade den, så uppspelningar kan inte tas med.</string>
+    <string name="imp_client_cant_read">Prism kan inte läsa den här filen än.</string>
+    <string name="imp_client_too_big">Filen är för stor för att vara ett musikbibliotek.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s uppspelning utelämnad: ingen låt, eller en omöjlig tid</item>
+        <item quantity="other">%s uppspelningar utelämnade: ingen låt, eller en omöjlig tid</item>
+    </plurals>
     <string name="imp_reading">Läser… %1$s spelningar hittills</string>
     <string name="imp_reading_lastfm">Läser dina scrobblingar… sida %1$s av %2$s</string>
     <string name="imp_nothing_found">Det fanns inget i den som Prism kan ta med. Välj zip-filen som den kom, eller JSON-filerna i den.</string>

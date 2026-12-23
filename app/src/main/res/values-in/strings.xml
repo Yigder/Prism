@@ -4071,6 +4071,15 @@
     <string name="imp_takeout_detail">Riwayat tontonan Google Takeout</string>
     <string name="imp_lastfm_detail">Scrobble-mu, sebagai %1$s</string>
     <string name="imp_lastfm_connect">Hubungkan Last.fm dulu</string>
+    <string name="imp_client_source">Aplikasi lain</string>
+    <string name="imp_client_detail">Cadangan dari InnerTune, Metrolist, ArchiveTune, ViVi, atau Echo</string>
+    <string name="imp_client_info">Aplikasi lain: buat cadangan di InnerTune, Metrolist, ArchiveTune, ViVi, atau Echo lalu pilih file itu. Hanya database lagunya yang dibaca, tidak pernah pengaturannya. Ekspor CSV ViVi juga bisa, untuk lagu yang disukai.</string>
+    <string name="imp_client_totals_only">File ini hanya berisi total waktu dengar tiap lagu, bukan kapan diputar, jadi riwayat pemutaran tidak bisa dibawa.</string>
+    <string name="imp_client_cant_read">Prism belum bisa membaca file ini.</string>
+    <string name="imp_client_too_big">File ini terlalu besar untuk sebuah koleksi musik.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">%s pemutaran dilewati: tanpa lagu, atau waktunya tidak mungkin</item>
+    </plurals>
     <string name="imp_reading">Membaca… %1$s putaran sejauh ini</string>
     <string name="imp_reading_lastfm">Membaca scrobble-mu… halaman %1$s dari %2$s</string>
     <string name="imp_nothing_found">Tidak ada yang bisa dibawa Prism di dalamnya. Pilih zip apa adanya seperti saat dikirim, atau file JSON di dalamnya.</string>

@@ -4127,6 +4127,16 @@
     <string name="imp_takeout_detail">A Google Takeout megtekintési előzményei</string>
     <string name="imp_lastfm_detail">A scrobble-jaid, %1$s néven</string>
     <string name="imp_lastfm_connect">Előbb kapcsold össze a Last.fm-et</string>
+    <string name="imp_client_source">Másik alkalmazás</string>
+    <string name="imp_client_detail">Biztonsági mentés innen: InnerTune, Metrolist, ArchiveTune, ViVi vagy Echo</string>
+    <string name="imp_client_info">Másik alkalmazás: készíts biztonsági mentést itt: InnerTune, Metrolist, ArchiveTune, ViVi vagy Echo, és válaszd ki azt a fájlt. Csak a dalok adatbázisát olvassa be, a beállításokat soha. A ViVi CSV-exportja is működik, a kedvelt dalokhoz.</string>
+    <string name="imp_client_totals_only">Ez a fájl csak az egyes dalok teljes hallgatási idejét tartalmazza, azt nem, hogy mikor szóltak, így a lejátszások nem hozhatók át.</string>
+    <string name="imp_client_cant_read">Ezt a Prism még nem tudja beolvasni.</string>
+    <string name="imp_client_too_big">Ez a fájl túl nagy egy zenei könyvtárhoz.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s lejátszás kimaradt: nincs hozzá dal, vagy lehetetlen az időpontja</item>
+        <item quantity="other">%s lejátszás kimaradt: nincs hozzá dal, vagy lehetetlen az időpontja</item>
+    </plurals>
     <string name="imp_reading">Beolvasás… eddig %1$s lejátszás</string>
     <string name="imp_reading_lastfm">Scrobble-jaid beolvasása… %1$s. oldal / %2$s</string>
     <string name="imp_nothing_found">Nem volt benne semmi, amit a Prism át tudna hozni. Válaszd ki a zipet úgy, ahogy érkezett, vagy a benne lévő JSON fájlokat.</string>

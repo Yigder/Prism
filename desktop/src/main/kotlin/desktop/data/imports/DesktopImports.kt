@@ -161,7 +161,7 @@ class DesktopImports(
                         library += r.library; kinds += r.kinds; skipped += r.skippedFiles
                     }
                     ImportSource.TAKEOUT -> if (TakeoutHistory.read(f.name, s, onEntry = { entries++ }, onPlay = count)) kinds += FileKind.TAKEOUT_HISTORY else skipped++
-                    ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                    ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE, ImportSource.CLIENT -> Unit
                 }
             }
         }
@@ -211,7 +211,7 @@ class DesktopImports(
                             // Read file by file so a long history is stored as it's read, not held whole.
                             ImportSource.SPOTIFY -> SpotifyExport.read(f.name, s, SpotifyExport.Options(accountHistory = !extended, library = false), sink)
                             ImportSource.TAKEOUT -> TakeoutHistory.read(f.name, s, onPlay = sink)
-                            ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                            ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE, ImportSource.CLIENT -> Unit
                         }
                     }
                     drain()

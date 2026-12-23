@@ -4183,6 +4183,17 @@
     <string name="imp_takeout_detail">היסטוריית הצפייה מ-Google Takeout</string>
     <string name="imp_lastfm_detail">הסקרובלים שלך, בתור %1$s</string>
     <string name="imp_lastfm_connect">קודם חבר את Last.fm</string>
+    <string name="imp_client_source">אפליקציה אחרת</string>
+    <string name="imp_client_detail">גיבוי מ-InnerTune, Metrolist, ArchiveTune, ViVi או Echo</string>
+    <string name="imp_client_info">אפליקציה אחרת: צור גיבוי ב-InnerTune, Metrolist, ArchiveTune, ViVi או Echo ובחר את הקובץ. נקרא רק מסד הנתונים של השירים, לעולם לא ההגדרות. גם ייצוא ה-CSV של ViVi עובד, לשירים שאהבת.</string>
+    <string name="imp_client_totals_only">בקובץ הזה יש רק זמן ההאזנה הכולל לכל שיר, לא מתי השמעת אותו, ולכן אי אפשר להביא את ההשמעות.</string>
+    <string name="imp_client_cant_read">Prism עדיין לא יכול לקרוא את הקובץ הזה.</string>
+    <string name="imp_client_too_big">הקובץ הזה גדול מדי לספריית מוזיקה.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">השמעות שהושמטו: %s (בלי שיר, או עם זמן שלא ייתכן)</item>
+        <item quantity="two">השמעות שהושמטו: %s (בלי שיר, או עם זמן שלא ייתכן)</item>
+        <item quantity="other">השמעות שהושמטו: %s (בלי שיר, או עם זמן שלא ייתכן)</item>
+    </plurals>
     <string name="imp_reading">קורא… %1$s השמעות עד עכשיו</string>
     <string name="imp_reading_lastfm">קורא את הסקרובלים שלך… עמוד %1$s מתוך %2$s</string>
     <string name="imp_nothing_found">לא היה בו שום דבר ש-Prism יכול להביא. בחר את ה-zip כמו שהגיע, או את קובצי ה-JSON שבתוכו.</string>

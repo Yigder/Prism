@@ -4127,6 +4127,16 @@
     <string name="imp_takeout_detail">Wiedergabeverlauf aus Google Takeout</string>
     <string name="imp_lastfm_detail">Deine Scrobbles, als %1$s</string>
     <string name="imp_lastfm_connect">Verbinde zuerst Last.fm</string>
+    <string name="imp_client_source">Andere App</string>
+    <string name="imp_client_detail">Backup aus InnerTune, Metrolist, ArchiveTune, ViVi oder Echo</string>
+    <string name="imp_client_info">Andere App: Erstelle in InnerTune, Metrolist, ArchiveTune, ViVi oder Echo ein Backup und wähle diese Datei. Gelesen wird nur die Songdatenbank, nie die Einstellungen. Auch der CSV-Export von ViVi funktioniert, für Lieblingssongs.</string>
+    <string name="imp_client_totals_only">Diese Datei enthält nur die gesamte Hörzeit je Song, nicht, wann du ihn gehört hast. Wiedergaben können daher nicht übernommen werden.</string>
+    <string name="imp_client_cant_read">Das kann Prism noch nicht lesen.</string>
+    <string name="imp_client_too_big">Diese Datei ist zu groß für eine Musikmediathek.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s Wiedergabe ausgelassen: kein Song oder unmögliche Zeit</item>
+        <item quantity="other">%s Wiedergaben ausgelassen: kein Song oder unmögliche Zeit</item>
+    </plurals>
     <string name="imp_reading">Wird gelesen… bisher %1$s Wiedergaben</string>
     <string name="imp_reading_lastfm">Deine Scrobbles werden gelesen… Seite %1$s von %2$s</string>
     <string name="imp_nothing_found">Darin war nichts, was Prism mitbringen kann. Wähle die ZIP-Datei, so wie sie kam, oder die JSON-Dateien darin.</string>

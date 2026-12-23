@@ -4071,6 +4071,15 @@
     <string name="imp_takeout_detail">ประวัติการดูจาก Google Takeout</string>
     <string name="imp_lastfm_detail">การสครอบเบิลของคุณ ในชื่อ %1$s</string>
     <string name="imp_lastfm_connect">เชื่อมต่อ Last.fm ก่อน</string>
+    <string name="imp_client_source">แอปอื่น</string>
+    <string name="imp_client_detail">ข้อมูลสำรองจาก InnerTune, Metrolist, ArchiveTune, ViVi หรือ Echo</string>
+    <string name="imp_client_info">แอปอื่น: สำรองข้อมูลใน InnerTune, Metrolist, ArchiveTune, ViVi หรือ Echo แล้วเลือกไฟล์นั้น อ่านเฉพาะฐานข้อมูลเพลง ไม่อ่านการตั้งค่า ใช้ไฟล์ CSV ที่ส่งออกจาก ViVi ได้ด้วย สำหรับเพลงที่ชอบ</string>
+    <string name="imp_client_totals_only">ไฟล์นี้มีเพียงเวลาฟังรวมของแต่ละเพลง ไม่มีข้อมูลว่าเล่นเมื่อใด จึงนำประวัติการเล่นเข้ามาไม่ได้</string>
+    <string name="imp_client_cant_read">Prism ยังอ่านไฟล์นี้ไม่ได้</string>
+    <string name="imp_client_too_big">ไฟล์นี้ใหญ่เกินกว่าจะเป็นคลังเพลง</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">ข้ามการเล่น %s ครั้ง: ไม่มีเพลง หรือเวลาไม่ถูกต้อง</item>
+    </plurals>
     <string name="imp_reading">กำลังอ่าน… ได้ %1$s การเล่นแล้ว</string>
     <string name="imp_reading_lastfm">กำลังอ่านการสครอบเบิลของคุณ… หน้า %1$s จาก %2$s</string>
     <string name="imp_nothing_found">ไม่มีอะไรในนั้นที่ Prism นำมาได้ เลือกไฟล์ zip ตามที่ได้มา หรือไฟล์ JSON ที่อยู่ข้างใน</string>

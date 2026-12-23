@@ -233,7 +233,7 @@ class HistoryImports(private val c: AppContainer) {
                         library += r.library; kinds += r.kinds; skipped += r.skippedFiles
                     }
                     ImportSource.TAKEOUT -> if (TakeoutHistory.read(nameOf(u), s, onEntry = { entries++ }, onPlay = count)) kinds += FileKind.TAKEOUT_HISTORY else skipped++
-                    ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                    ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE, ImportSource.CLIENT -> Unit
                 }
             }
         }
@@ -280,7 +280,7 @@ class HistoryImports(private val c: AppContainer) {
                                     .let { library += it.library }
                             }
                             ImportSource.TAKEOUT -> if (choice.history) TakeoutHistory.read(nameOf(u), s, onPlay = batched(sink, plays) { runBlocking { drain() } })
-                            ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                            ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE, ImportSource.CLIENT -> Unit
                         }
                     }
                     drain()
@@ -307,6 +307,40 @@ class HistoryImports(private val c: AppContainer) {
         if (plays.size >= HistoryImporter.BATCH) {
             flush()
             reading.value = reading.value?.let { it.copy(plays = it.plays + HistoryImporter.BATCH) }
+        }
+    }
+
+    private val client by lazy { ClientImport(c.db, c.prismLibrary, prefs) }
+
+    /** Another client's backup, read and counted before anything is brought in. Throws [ClientBackup.Unreadable]. */
+    suspend fun previewClient(uri: Uri): Pair<ClientBackup.Data, ClientImport.News> = withContext(Dispatchers.IO) {
+        val stream = c.app.contentResolver.openInputStream(uri) ?: throw ClientBackup.Unreadable()
+        val data = stream.use { ClientBackup.read(it, java.io.File(c.app.cacheDir, "client-import"), { m -> AudioDiagnostics.log("imports", m) }) }
+        data to client.preview(data)
+    }
+
+    suspend fun bringClient(data: ClientBackup.Data, choice: ClientImport.Choice): HistoryImporter.Stats = lock.withLock {
+        withContext(Dispatchers.IO) {
+            reading.value = Reading(ImportSource.CLIENT, 0)
+            try {
+                val brought = client.bring(data, choice, keep = ::keepLikes)
+                val new = brought.liked.mapTo(HashSet()) { it.id }
+                // Liked here and kept through library sync already; this likes them on the account, only if asked.
+                c.scope.launch {
+                    likeAll(
+                        brought.liked, likeHere = { _, s -> s.id in new },
+                        onAccount = c.settings.current.isLoggedIn && _likeOnAccount.value,
+                        likeThere = { id -> runCatching { c.ytm.like(id, true) }.isSuccess },
+                        keep = ::keepLikes, unkeep = ::unkeepLike,
+                    )
+                }
+                noteImport(ImportSource.CLIENT)
+                afterImport()
+                AudioDiagnostics.log("imports", "client: ${brought.stats}")
+                brought.stats
+            } finally {
+                reading.value = null
+            }
         }
     }
 

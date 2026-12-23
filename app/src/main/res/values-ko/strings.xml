@@ -4071,6 +4071,15 @@
     <string name="imp_takeout_detail">Google Takeout의 시청 기록</string>
     <string name="imp_lastfm_detail">내 스크로블, %1$s 계정</string>
     <string name="imp_lastfm_connect">먼저 Last.fm을 연결하세요</string>
+    <string name="imp_client_source">다른 앱</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi, Echo의 백업</string>
+    <string name="imp_client_info">다른 앱: InnerTune, Metrolist, ArchiveTune, ViVi, Echo에서 백업을 만든 뒤 그 파일을 선택하세요. 곡 데이터베이스만 읽고 설정은 읽지 않습니다. ViVi의 CSV 내보내기도 됩니다(좋아요 표시한 곡).</string>
+    <string name="imp_client_totals_only">이 파일에는 곡별 총 감상 시간만 있고 언제 재생했는지는 없어서 재생 기록은 가져올 수 없습니다.</string>
+    <string name="imp_client_cant_read">Prism이 아직 이 파일을 읽을 수 없습니다.</string>
+    <string name="imp_client_too_big">음악 보관함이라기에는 파일이 너무 큽니다.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">재생 %s건 제외: 곡이 없거나 시간이 올바르지 않음</item>
+    </plurals>
     <string name="imp_reading">읽는 중… 지금까지 재생 %1$s회</string>
     <string name="imp_reading_lastfm">스크로블을 읽는 중… %2$s페이지 중 %1$s페이지</string>
     <string name="imp_nothing_found">Prism이 가져올 수 있는 항목이 없어요. 받은 그대로의 zip 파일이나 그 안의 JSON 파일을 고르세요.</string>
