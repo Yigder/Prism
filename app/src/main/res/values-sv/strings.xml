@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Radera de %1$s sparade musikvideorna? Låtarna förblir nedladdade.</string>
     <string name="your_lossless_files_stay_on_the">" Dina %1$s förlustfria filer blir kvar på telefonen; de försvinner bara från Nedladdningar."</string>
     <string name="light">Ljus</string>
+    <string name="theme_light">Ljus</string>
+    <string name="weight_light">Lätt</string>
     <string name="progress_and_play_the_playing_song">Förlopp och Spela, låten som spelas, reglage</string>
     <string name="accent">Accent</string>
     <string name="artist_names_and_links_stars_and">Artistnamn och länkar, stjärnor och bockar</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">I mitten</string>
     <string name="title_size">Titelstorlek</string>
     <string name="title_weight">Titelvikt</string>
-    <string name="light_is_prism_s_own_and">Tunn är Prisms egen och följer Text &amp; ikoner → Vikt. Fet gör även artistens namn kraftigare.</string>
+    <string name="light_is_prism_s_own_and">Lätt är Prisms egen och följer Text &amp; ikoner → Vikt. Fet gör även artistens namn kraftigare.</string>
     <string name="scrolling_titles">Rullande titlar</string>
     <string name="a_long_title_scrolls_across_off">En lång titel rullar förbi (av: den slutar med …)</string>
     <string name="times_under_the_progress_bar">Tider under förloppsfältet</string>

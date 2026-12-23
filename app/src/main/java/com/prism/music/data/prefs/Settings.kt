@@ -37,7 +37,7 @@ private val Context.dataStore by preferencesDataStore(
 )
 @Volatile private var settingsFile: File? = null
 
-enum class ThemeMode(val label: String) { SYSTEM(tr(R.string.system)), LIGHT(tr(R.string.light)), DARK(tr(R.string.dark)) }
+enum class ThemeMode(val label: String) { SYSTEM(tr(R.string.system)), LIGHT(tr(R.string.theme_light)), DARK(tr(R.string.dark)) }
 enum class ColorSource(val label: String) { ARTWORK(tr(R.string.widget_now_playing)), DYNAMIC(tr(R.string.wallpaper)), CUSTOM(tr(R.string.custom)) }
 // CLEAR: see-through glass. Its own word (1.8.0): the shared "clear" is the verb ("Clear history"), and translations
 // read it as "erase" (消去, Hapus…).
@@ -229,7 +229,7 @@ val LyricsStyle.wordByWord: Boolean get() = this == LyricsStyle.KARAOKE || this 
 enum class LyricsGapMark(val label: String) { DOTS(tr(R.string.three_dots)), NOTE(tr(R.string.music_note)) }
 
 /** How heavy all of Prism's text is, against its own weights (1.7.7). */
-enum class TypeWeight(val label: String, val shift: Int) { LIGHT(tr(R.string.light), -100), REGULAR(tr(R.string.regular), 0), BOLD(tr(R.string.bold), 100) }
+enum class TypeWeight(val label: String, val shift: Int) { LIGHT(tr(R.string.weight_light), -100), REGULAR(tr(R.string.regular), 0), BOLD(tr(R.string.bold), 100) }
 /** How far apart letters sit (1.7.7), in em added to each style's own. */
 enum class TypeSpacing(val label: String, val em: Float) { TIGHT(tr(R.string.tight), -0.015f), NORMAL(tr(R.string.normal), 0f), WIDE(tr(R.string.wide), 0.03f) }
 
@@ -250,7 +250,7 @@ data class TypeLook(
  * others set the title outright, and Bold makes the artist's name heavier too.
  */
 enum class PlayerTitleWeight(val label: String, val title: androidx.compose.ui.text.font.FontWeight?, val artist: androidx.compose.ui.text.font.FontWeight?) {
-    LIGHT(tr(R.string.light), null, null),
+    LIGHT(tr(R.string.weight_light), null, null),
     REGULAR(tr(R.string.regular), androidx.compose.ui.text.font.FontWeight.Normal, null),
     BOLD(tr(R.string.bold), androidx.compose.ui.text.font.FontWeight.Bold, androidx.compose.ui.text.font.FontWeight.SemiBold),
 }
@@ -1588,7 +1588,7 @@ enum class VolumeControl(val label: String) { PHONE(tr(R.string.the_phone_s_volu
 enum class LyricsColor(val label: String) { WHITE(tr(R.string.white)), SPECTRUM(tr(R.string.your_light)), ACCENT(tr(R.string.accent)), COVER(tr(R.string.from_the_cover)), CUSTOM(tr(R.string.your_color)) }
 
 /** How heavy the lyrics are; the sung word grows two steps bolder (Prism and Bold card). [LIGHT] as 1.7. */
-enum class LyricsWeight(val label: String, val weight: Int) { THIN(tr(R.string.thin), 200), LIGHT(tr(R.string.light), 300), REGULAR(tr(R.string.regular), 400), MEDIUM(tr(R.string.medium), 500), BOLD(tr(R.string.bold), 700) }
+enum class LyricsWeight(val label: String, val weight: Int) { THIN(tr(R.string.thin), 200), LIGHT(tr(R.string.weight_light), 300), REGULAR(tr(R.string.regular), 400), MEDIUM(tr(R.string.medium), 500), BOLD(tr(R.string.bold), 700) }
 
 /** Where the line being sung settles on the lyrics page ([fraction] of the way down). [TOP] as 1.7. */
 enum class LyricsPosition(val label: String, val note: String, val fraction: Float) {

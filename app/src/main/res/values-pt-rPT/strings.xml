@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Eliminar os %1$s vídeos de música guardados? As músicas continuam transferidas.</string>
     <string name="your_lossless_files_stay_on_the">" Os teus %1$s ficheiros sem perdas ficam no telemóvel; só saem das Transferências."</string>
     <string name="light">Luz</string>
+    <string name="theme_light">Claro</string>
+    <string name="weight_light">Leve</string>
     <string name="progress_and_play_the_playing_song">Progresso e Reproduzir, a música a tocar, interruptores</string>
     <string name="accent">Destaque</string>
     <string name="artist_names_and_links_stars_and">Nomes e links de artistas, estrelas e visto</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">Ao centro</string>
     <string name="title_size">Tamanho do título</string>
     <string name="title_weight">Espessura do título</string>
-    <string name="light_is_prism_s_own_and">Fina é a do Prism e segue Texto e ícones → Espessura. Negrito também torna o nome do artista mais forte.</string>
+    <string name="light_is_prism_s_own_and">Leve é a do Prism e segue Texto e ícones → Espessura. Negrito também torna o nome do artista mais forte.</string>
     <string name="scrolling_titles">Títulos em movimento</string>
     <string name="a_long_title_scrolls_across_off">Um título longo desliza pelo ecrã (desativado: termina com …)</string>
     <string name="times_under_the_progress_bar">Tempos por baixo da barra de progresso</string>

@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">¿Eliminar los %1$s videos musicales guardados? Las canciones siguen descargadas.</string>
     <string name="your_lossless_files_stay_on_the">" Tus %1$s archivos sin pérdida se quedan en el teléfono; solo salen de Descargas."</string>
     <string name="light">Luz</string>
+    <string name="theme_light">Claro</string>
+    <string name="weight_light">Ligera</string>
     <string name="progress_and_play_the_playing_song">Progreso y Reproducir, la canción que suena, interruptores</string>
     <string name="accent">Acento</string>
     <string name="artist_names_and_links_stars_and">Nombres y enlaces de artistas, estrellas y marcas</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">En el centro</string>
     <string name="title_size">Tamaño del título</string>
     <string name="title_weight">Grosor del título</string>
-    <string name="light_is_prism_s_own_and">Ligero es el propio de Prism y sigue Texto e íconos → Grosor. Negrita también hace más grueso el nombre del artista.</string>
+    <string name="light_is_prism_s_own_and">Ligera es la propia de Prism y sigue Texto e íconos → Grosor. Negrita también hace más grueso el nombre del artista.</string>
     <string name="scrolling_titles">Títulos desplazables</string>
     <string name="a_long_title_scrolls_across_off">Un título largo se desplaza (desactivado: termina en …)</string>
     <string name="times_under_the_progress_bar">Tiempos bajo la barra de progreso</string>

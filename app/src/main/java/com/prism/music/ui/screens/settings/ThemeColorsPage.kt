@@ -98,7 +98,7 @@ private val page = SettingsPageId.THEME_COLORS
 
 /** **Theme**: the three theme chips and the Pure black switch as one choice. Black is Dark on true black. */
 enum class ThemeChoice(val label: String) {
-    SYSTEM(tr(R.string.system)), LIGHT(tr(R.string.light)), DARK(tr(R.string.dark)), BLACK(tr(R.string.black)),
+    SYSTEM(tr(R.string.system)), LIGHT(tr(R.string.theme_light)), DARK(tr(R.string.dark)), BLACK(tr(R.string.black)),
 }
 
 /** The stored theme ([mode], [pureBlack]) as the one control shows it. Pure black only shows as Black with Dark. */

@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Kaydedilen %1$s müzik videosu silinsin mi? Şarkılar indirilmiş olarak kalır.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s kayıpsız dosyan telefonda kalır; yalnızca İndirilenler\'den çıkar."</string>
     <string name="light">Işık</string>
+    <string name="theme_light">Açık</string>
+    <string name="weight_light">Hafif</string>
     <string name="progress_and_play_the_playing_song">İlerleme ve Oynat, çalan şarkı, anahtarlar</string>
     <string name="accent">Vurgu</string>
     <string name="artist_names_and_links_stars_and">Sanatçı adları ve bağlantıları, yıldızlar ve onay işaretleri</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">Ortada</string>
     <string name="title_size">Başlık boyutu</string>
     <string name="title_weight">Başlık kalınlığı</string>
-    <string name="light_is_prism_s_own_and">İnce, Prism\'in kendi kalınlığıdır ve Metin ve simgeler → Kalınlık ayarını izler. Kalın, sanatçının adını da kalınlaştırır.</string>
+    <string name="light_is_prism_s_own_and">Hafif, Prism\'in kendi kalınlığıdır ve Metin ve simgeler → Kalınlık ayarını izler. Kalın, sanatçının adını da kalınlaştırır.</string>
     <string name="scrolling_titles">Kayan başlıklar</string>
     <string name="a_long_title_scrolls_across_off">Uzun bir başlık kayarak geçer (kapalıyken … ile biter)</string>
     <string name="times_under_the_progress_bar">İlerleme çubuğunun altında süreler</string>

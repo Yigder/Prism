@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">저장된 뮤직비디오 %1$s을(를) 삭제할까요? 곡은 다운로드된 상태로 남아요.</string>
     <string name="your_lossless_files_stay_on_the">" 무손실 파일 %1$s은(는) 휴대전화에 그대로 남고, 다운로드 목록에서만 빠져요."</string>
     <string name="light">빛</string>
+    <string name="theme_light">라이트</string>
+    <string name="weight_light">조금 가늘게</string>
     <string name="progress_and_play_the_playing_song">진행 표시줄과 재생, 재생 중인 곡, 스위치</string>
     <string name="accent">강조 색상</string>
     <string name="artist_names_and_links_stars_and">아티스트 이름과 링크, 별표와 체크 표시</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">가운데</string>
     <string name="title_size">제목 크기</string>
     <string name="title_weight">제목 굵기</string>
-    <string name="light_is_prism_s_own_and">가늘게는 Prism 기본값으로 텍스트 및 아이콘 → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
+    <string name="light_is_prism_s_own_and">조금 가늘게는 Prism 기본값으로 텍스트 및 아이콘 → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
     <string name="scrolling_titles">제목 스크롤</string>
     <string name="a_long_title_scrolls_across_off">긴 제목이 옆으로 흘러가요(끄면 …로 끝나요)</string>
     <string name="times_under_the_progress_bar">진행 표시줄 아래 시간</string>

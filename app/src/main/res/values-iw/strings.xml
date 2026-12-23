@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">למחוק את %1$s הקליפים השמורים? השירים נשארים מורדים.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s קובצי ה-Lossless שלך נשארים בטלפון; הם רק יוצאים מההורדות."</string>
     <string name="light">אור</string>
+    <string name="theme_light">בהיר</string>
+    <string name="weight_light">קל</string>
     <string name="progress_and_play_the_playing_song">התקדמות והפעלה, השיר שמתנגן, מתגים</string>
     <string name="accent">הדגשה</string>
     <string name="artist_names_and_links_stars_and">שמות אומנים וקישורים, כוכבים וסימוני וי</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">באמצע</string>
     <string name="title_size">גודל השם</string>
     <string name="title_weight">עובי השם</string>
-    <string name="light_is_prism_s_own_and">״דק״ הוא של Prism, ופועל לפי טקסט וסמלים ← עובי. ״מודגש״ מעבה גם את שם האומן.</string>
+    <string name="light_is_prism_s_own_and">״קל״ הוא של Prism, ופועל לפי טקסט וסמלים ← עובי. ״מודגש״ מעבה גם את שם האומן.</string>
     <string name="scrolling_titles">שמות נגללים</string>
     <string name="a_long_title_scrolls_across_off">שם ארוך נגלל לרוחב (כבוי: הוא נגמר ב-…)</string>
     <string name="times_under_the_progress_bar">זמנים מתחת לסרגל ההתקדמות</string>

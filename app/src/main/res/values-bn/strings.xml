@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">সেভ করা %1$sটি মিউজিক ভিডিও মুছবেন? গানগুলো ডাউনলোড করাই থাকবে।</string>
     <string name="your_lossless_files_stay_on_the">" আপনার %1$sটি লসলেস ফাইল ফোনেই থাকবে; শুধু ডাউনলোড থেকে সরে যাবে।"</string>
     <string name="light">আলো</string>
+    <string name="theme_light">লাইট</string>
+    <string name="weight_light">হালকা</string>
     <string name="progress_and_play_the_playing_song">অগ্রগতি আর প্লে, যে গান চলছে, সুইচ</string>
     <string name="accent">অ্যাকসেন্ট</string>
     <string name="artist_names_and_links_stars_and">শিল্পীর নাম আর লিঙ্ক, তারা আর টিক চিহ্ন</string>

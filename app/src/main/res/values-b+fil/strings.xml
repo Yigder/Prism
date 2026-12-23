@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Burahin ang %1$s na naka-save na music video? Mananatiling naka-download ang mga kanta.</string>
     <string name="your_lossless_files_stay_on_the">" Mananatili sa phone ang %1$s lossless file mo; aalis lang sila sa Mga Download."</string>
     <string name="light">Liwanag</string>
+    <string name="theme_light">Maliwanag</string>
+    <string name="weight_light">Light</string>
     <string name="progress_and_play_the_playing_song">Progress at Play, ang nagpe-play na kanta, mga switch</string>
     <string name="accent">Accent</string>
     <string name="artist_names_and_links_stars_and">Mga pangalan at link ng artist, mga bituin at tsek</string>

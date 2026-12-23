@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">%1$s موزیک‌ویدیوی ذخیره‌شده حذف شود؟ آهنگ‌ها دانلودشده می‌مانند.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s فایل بی‌اتلاف شما روی گوشی می‌مانند؛ فقط از دانلودها بیرون می‌روند."</string>
     <string name="light">نور</string>
+    <string name="theme_light">روشن</string>
+    <string name="weight_light">سبک</string>
     <string name="progress_and_play_the_playing_song">پیشرفت و پخش، آهنگ در حال پخش، کلیدها</string>
     <string name="accent">رنگ شاخص</string>
     <string name="artist_names_and_links_stars_and">نام و پیوند هنرمندان، ستاره‌ها و تیک‌ها</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">در وسط</string>
     <string name="title_size">اندازه عنوان</string>
     <string name="title_weight">ضخامت عنوان</string>
-    <string name="light_is_prism_s_own_and">«نازک» مال خود Prism است و از متن و آیکون‌ها ← ضخامت پیروی می‌کند. «پررنگ» نام هنرمند را هم پررنگ‌تر می‌کند.</string>
+    <string name="light_is_prism_s_own_and">«سبک» مال خود Prism است و از متن و آیکون‌ها ← ضخامت پیروی می‌کند. «پررنگ» نام هنرمند را هم پررنگ‌تر می‌کند.</string>
     <string name="scrolling_titles">عنوان‌های متحرک</string>
     <string name="a_long_title_scrolls_across_off">عنوان طولانی حرکت می‌کند (خاموش: با … تمام می‌شود)</string>
     <string name="times_under_the_progress_bar">زمان‌ها زیر نوار پیشرفت</string>

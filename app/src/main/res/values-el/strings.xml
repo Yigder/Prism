@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Διαγραφή των %1$s αποθηκευμένων μουσικών βίντεο; Τα τραγούδια παραμένουν στις λήψεις.</string>
     <string name="your_lossless_files_stay_on_the">" Τα %1$s αρχεία lossless σου μένουν στο τηλέφωνο· απλώς φεύγουν από τις Λήψεις."</string>
     <string name="light">Φως</string>
+    <string name="theme_light">Ανοιχτό</string>
+    <string name="weight_light">Ελαφρύ</string>
     <string name="progress_and_play_the_playing_song">Πρόοδος και Αναπαραγωγή, το τραγούδι που παίζει, διακόπτες</string>
     <string name="accent">Έμφαση</string>
     <string name="artist_names_and_links_stars_and">Ονόματα και σύνδεσμοι καλλιτεχνών, αστέρια και τικ</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">Στη μέση</string>
     <string name="title_size">Μέγεθος τίτλου</string>
     <string name="title_weight">Πάχος τίτλου</string>
-    <string name="light_is_prism_s_own_and">Το Λεπτό είναι του Prism και ακολουθεί το Κείμενο &amp; εικονίδια → Πάχος. Το Έντονο κάνει και το όνομα του καλλιτέχνη πιο έντονο.</string>
+    <string name="light_is_prism_s_own_and">Το Ελαφρύ είναι του Prism και ακολουθεί το Κείμενο &amp; εικονίδια → Πάχος. Το Έντονο κάνει και το όνομα του καλλιτέχνη πιο έντονο.</string>
     <string name="scrolling_titles">Κυλιόμενοι τίτλοι</string>
     <string name="a_long_title_scrolls_across_off">Ένας μεγάλος τίτλος κυλά οριζόντια (ανενεργό: τελειώνει με …)</string>
     <string name="times_under_the_progress_bar">Χρόνοι κάτω από τη γραμμή προόδου</string>

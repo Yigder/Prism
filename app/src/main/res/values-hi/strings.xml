@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">सेव किए गए %1$s म्यूज़िक वीडियो मिटाएं? गाने डाउनलोड रहेंगे।</string>
     <string name="your_lossless_files_stay_on_the">" आपकी %1$s लॉसलेस फ़ाइलें फ़ोन पर रहती हैं; वे बस डाउनलोड से हट जाती हैं।"</string>
     <string name="light">रोशनी</string>
+    <string name="theme_light">लाइट</string>
+    <string name="weight_light">हल्का</string>
     <string name="progress_and_play_the_playing_song">प्रोग्रेस और प्ले, चल रहा गाना, स्विच</string>
     <string name="accent">एक्सेंट</string>
     <string name="artist_names_and_links_stars_and">कलाकारों के नाम और लिंक, स्टार और टिक</string>

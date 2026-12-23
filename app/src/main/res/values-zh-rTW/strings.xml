@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">要刪除已儲存的 %1$s 部音樂影片嗎？歌曲仍會保持下載狀態。</string>
     <string name="your_lossless_files_stay_on_the">" 你的 %1$s 個無損音質檔案會留在手機上，只是不再顯示於「下載」中。"</string>
     <string name="light">光線</string>
+    <string name="theme_light">淺色</string>
+    <string name="weight_light">較細</string>
     <string name="progress_and_play_the_playing_song">進度和播放按鈕、正在播放的歌曲、開關</string>
     <string name="accent">強調色</string>
     <string name="artist_names_and_links_stars_and">藝人名稱和連結、星號和勾號</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">置中</string>
     <string name="title_size">標題大小</string>
     <string name="title_weight">標題粗細</string>
-    <string name="light_is_prism_s_own_and">「細」是 Prism 自己的設定，會跟隨「文字和圖示」→「粗細」。「粗」也會讓藝人名稱變粗。</string>
+    <string name="light_is_prism_s_own_and">「較細」是 Prism 自己的設定，會跟隨「文字和圖示」→「粗細」。「粗」也會讓藝人名稱變粗。</string>
     <string name="scrolling_titles">捲動標題</string>
     <string name="a_long_title_scrolls_across_off">較長的標題會橫向捲動（關閉時以 … 結尾）</string>
     <string name="times_under_the_progress_bar">進度列下方的時間</string>

@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">保存した %1$s 件のミュージック ビデオを削除しますか？ 曲はダウンロードされたまま残ります。</string>
     <string name="your_lossless_files_stay_on_the">" %1$s 件のロスレス ファイルはスマホに残り、ダウンロードから外れるだけです。"</string>
     <string name="light">光</string>
+    <string name="theme_light">ライト</string>
+    <string name="weight_light">やや細い</string>
     <string name="progress_and_play_the_playing_song">再生位置と再生ボタン、再生中の曲、スイッチ</string>
     <string name="accent">アクセント</string>
     <string name="artist_names_and_links_stars_and">アーティスト名とリンク、星、チェックマーク</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">中央</string>
     <string name="title_size">タイトルのサイズ</string>
     <string name="title_weight">タイトルの太さ</string>
-    <string name="light_is_prism_s_own_and">「細い」は Prism 独自のもので、文字とアイコン → 太さに従います。「太い」ではアーティスト名も太くなります。</string>
+    <string name="light_is_prism_s_own_and">「やや細い」は Prism 独自のもので、文字とアイコン → 太さに従います。「太い」ではアーティスト名も太くなります。</string>
     <string name="scrolling_titles">タイトルのスクロール</string>
     <string name="a_long_title_scrolls_across_off">長いタイトルが横にスクロールします（オフ：… で省略）</string>
     <string name="times_under_the_progress_bar">プログレスバーの下の時間</string>

@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Usunąć zapisane teledyski (%1$s)? Utwory zostaną pobrane.</string>
     <string name="your_lossless_files_stay_on_the">" Twoje bezstratne pliki (%1$s) zostaną na telefonie; znikną tylko z Pobranych."</string>
     <string name="light">Światło</string>
+    <string name="theme_light">Jasny</string>
+    <string name="weight_light">Lekka</string>
     <string name="progress_and_play_the_playing_song">Postęp i Odtwórz, odtwarzany utwór, przełączniki</string>
     <string name="accent">Akcent</string>
     <string name="artist_names_and_links_stars_and">Nazwy wykonawców i linki, gwiazdki i znaczniki</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">Pośrodku</string>
     <string name="title_size">Rozmiar tytułu</string>
     <string name="title_weight">Grubość tytułu</string>
-    <string name="light_is_prism_s_own_and">Cienka to grubość Prism, zgodna z Tekst i ikony → Grubość. Pogrubiona pogrubia też nazwę wykonawcy.</string>
+    <string name="light_is_prism_s_own_and">Lekka to grubość Prism, zgodna z Tekst i ikony → Grubość. Pogrubiona pogrubia też nazwę wykonawcy.</string>
     <string name="scrolling_titles">Przewijane tytuły</string>
     <string name="a_long_title_scrolls_across_off">Długi tytuł przewija się (po wyłączeniu kończy się …)</string>
     <string name="times_under_the_progress_bar">Czas pod paskiem postępu</string>

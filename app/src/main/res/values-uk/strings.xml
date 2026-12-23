@@ -577,6 +577,8 @@
     <string name="delete_the_saved_music_videos_the">Видалити збережені музичні відео (%1$s)? Пісні залишаться завантаженими.</string>
     <string name="your_lossless_files_stay_on_the">" Твої файли без втрат (%1$s) залишаться на телефоні; вони лише зникнуть із Завантажень."</string>
     <string name="light">Світло</string>
+    <string name="theme_light">Світла</string>
+    <string name="weight_light">Легка</string>
     <string name="progress_and_play_the_playing_song">Прогрес і «Відтворити», пісня, що грає, перемикачі</string>
     <string name="accent">Акцент</string>
     <string name="artist_names_and_links_stars_and">Імена й посилання виконавців, зірочки й позначки</string>
@@ -1065,7 +1067,7 @@
     <string name="in_the_middle">Посередині</string>
     <string name="title_size">Розмір назви</string>
     <string name="title_weight">Товщина назви</string>
-    <string name="light_is_prism_s_own_and">Тонка — власна Prism, вона слідує за Текст і значки → Товщина. Жирна робить жирнішим і ім\'я виконавця.</string>
+    <string name="light_is_prism_s_own_and">Легка — власна Prism, вона слідує за Текст і значки → Товщина. Жирна робить жирнішим і ім\'я виконавця.</string>
     <string name="scrolling_titles">Прокручування назв</string>
     <string name="a_long_title_scrolls_across_off">Довга назва прокручується (вимкнено: закінчується на …)</string>
     <string name="times_under_the_progress_bar">Час під смугою прогресу</string>

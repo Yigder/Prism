@@ -119,7 +119,7 @@ fun LightThumb(c: ThemeColors) = Box(Modifier.fillMaxSize().background(Brush.hor
 fun DarkAndLight(s: AppSettings, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         PageSample(rememberColors(s, true), Modifier.weight(1f).fillMaxHeight(), com.prism.music.tr(com.prism.music.R.string.dark))
-        PageSample(rememberColors(s, false), Modifier.weight(1f).fillMaxHeight(), com.prism.music.tr(com.prism.music.R.string.light))
+        PageSample(rememberColors(s, false), Modifier.weight(1f).fillMaxHeight(), com.prism.music.tr(com.prism.music.R.string.theme_light))
     }
 }
 
