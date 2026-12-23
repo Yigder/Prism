@@ -124,6 +124,8 @@ class ArtworkMesh internal constructor(internal val image: ImageBitmap)
 private const val GRID = 6
 private const val TEX = 32
 private const val VIBRANCE = 1.12f
+/** What takes [VIBRANCE]'s place in the middle of the orange and skin hues (I463). */
+private const val SKIN_VIBRANCE = 0.9f
 private const val FLOOR = 0.045f
 
 private val meshCache = object : LinkedHashMap<String, ArtworkMesh>(0, 0.75f, true) {
@@ -232,7 +234,7 @@ fun ArtworkMeshBackdrop(
     seam: Dp = 0.dp,
     /**
      * Settings → Player → Background (1.7.4): [speed] 0 holds it still (as before), up to 1 it drifts and breathes
-     * slowly; [intensity] its colors' strength (1 as before); [blur] how soft (1 as before).
+     * slowly; [intensity] its colors' strength (1 as made, and never more); [blur] how soft (1 as before).
      */
     speed: Float = 0f,
     intensity: Float = 1f,
@@ -286,10 +288,9 @@ fun ArtworkMeshBackdrop(
             while (true) androidx.compose.animation.core.withInfiniteAnimationFrameNanos { drift.advance(it, move.loopMs) }
         } finally { drift.hold() }
     }
-    val tone = remember(intensity) {
-        if (kotlin.math.abs(intensity - 1f) < 0.01f) null
-        else androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(intensity) })
-    }
+    // Never stronger than as made (#906): the movement slider used to store up to 1.5 here.
+    val strength = intensity.coerceAtMost(1f)
+    val tone = remember(strength) { meshTone(strength) }
     val blurs = liveBlur && Build.VERSION.SDK_INT >= 31
     val density = androidx.compose.ui.platform.LocalDensity.current
     val radiusPx = with(density) { (32.dp * blur.coerceIn(0.3f, 2f)).toPx() }
@@ -299,7 +300,7 @@ fun ArtworkMeshBackdrop(
     var laidOut by remember { mutableStateOf(IntSize.Zero) }
     val at = if (laidOut != IntSize.Zero) laidOut else window
     fun keyOf(m: ArtworkMesh?) = if (m == null || !blurs || !baked || at.width <= 0 || at.height <= 0) null
-        else MeshBakeKey(m, at.width, at.height, seamPx.coerceIn(0f, at.height.toFloat()).roundToInt(), radiusPx, intensity)
+        else MeshBakeKey(m, at.width, at.height, seamPx.coerceIn(0f, at.height.toFloat()).roundToInt(), radiusPx, strength)
     val shownKey = keyOf(shown); val incomingKey = keyOf(incoming)
     // The last one whose picture couldn't be made (out of memory, say): that song is drawn under the system's blur.
     var failed by remember { mutableStateOf<MeshBakeKey?>(null) }
@@ -366,6 +367,11 @@ private fun DrawScope.drawDeepening(area: androidx.compose.ui.geometry.Size) {
     // Its ends given: a brush left to find them takes the scope's size, not the rectangle's.
     drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.08f), 0.55f to Color.Black.copy(alpha = 0.22f), 1f to Color.Black.copy(alpha = 0.42f), startY = 0f, endY = area.height), size = area)
 }
+
+/** The color filter for a mesh softer than as made ([strength] under 1), else none. */
+private fun meshTone(strength: Float): androidx.compose.ui.graphics.ColorFilter? =
+    if (strength > 0.99f) null
+    else androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(strength) })
 
 /** What one blurred mesh picture is made for: the mesh, the size it's drawn at, where its seam is, the blur, the colors' strength. */
 internal data class MeshBakeKey(val mesh: ArtworkMesh, val width: Int, val height: Int, val seamPx: Int, val radiusPx: Float, val intensity: Float)
@@ -443,8 +449,7 @@ internal fun bakeMeshBlur(mesh: ArtworkMesh, width: Int, height: Int, seamPx: In
     val sw = ((width + step - 1) / step).coerceAtLeast(1)
     val sh = ((height + step - 1) / step).coerceAtLeast(1)
     val kx = sw / width.toFloat(); val ky = sh / height.toFloat()
-    val tone = if (kotlin.math.abs(intensity - 1f) < 0.01f) null
-        else androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(intensity) })
+    val tone = meshTone(intensity.coerceAtMost(1f))
     val img = ImageBitmap(sw, sh)
     androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(
         androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(img),
@@ -622,7 +627,18 @@ internal fun capLuminance(bmp: Bitmap, ceiling: Double): Bitmap {
     return out
 }
 
-private fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
+/**
+ * #906 (I463): how much a cover color of [hue] (degrees) and [sat] gets its saturation raised. Skin and orange are
+ * darkened under the white type with their saturation kept, which already turns them a strong orange, so they're held
+ * back: in full from 18 to 35 degrees, easing to nothing at red (2) and yellow (55), and not at all for greyish colors.
+ */
+private fun meshVibrance(hue: Float, sat: Float): Float {
+    fun ease(t: Float) = t.coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
+    val skin = ease((hue - 2f) / 16f) * ease((55f - hue) / 20f) * ease((sat - 0.15f) / 0.3f)
+    return VIBRANCE + (SKIN_VIBRANCE - VIBRANCE) * skin
+}
+
+internal fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
     val w = src.width
     val h = src.height
     if (w < 1 || h < 1) return null
@@ -646,7 +662,7 @@ private fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
         val c = cnt[i].coerceAtLeast(1)
         val hsl = FloatArray(3)
         ColorUtils.colorToHSL(argb((r[i] / c).toInt(), (g[i] / c).toInt(), (b[i] / c).toInt()), hsl)
-        hsl[1] = (hsl[1] * VIBRANCE).coerceAtMost(1f)
+        hsl[1] = (hsl[1] * meshVibrance(hsl[0], hsl[1])).coerceAtMost(1f)
         hsl[2] = hsl[2].coerceAtLeast(FLOOR)
         ceiled(hsl)
     }
