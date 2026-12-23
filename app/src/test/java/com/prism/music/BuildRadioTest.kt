@@ -17,7 +17,10 @@ import com.prism.music.data.innertube.YouTubeRefusedException
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.HomeSections
+import com.prism.music.playback.QueueKind
+import com.prism.music.playback.QueueSource
 import com.prism.music.playback.RadioBuilder
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -75,8 +78,12 @@ class BuildRadioTest {
     ) : RadioBuilder.Source {
         val asked = mutableListOf<String>()
         var ownAsked = 0
+        /** The picks whose answer waits for [gate]. */
+        var slow = emptySet<String>()
+        val gate = CompletableDeferred<Unit>()
         override suspend fun fetch(pick: RadioPick): RadioBuilder.Answer? {
             asked += pick.id
+            if (pick.id in slow) gate.await()
             val i = pick.id.filter { it.isDigit() }.toInt()
             if (i == refused) throw YouTubeRefusedException(403)
             if (i in fails) throw java.io.IOException("no")
@@ -178,6 +185,30 @@ class BuildRadioTest {
         builder(Fake(empty = setOf(1, 2))).start(RadioRecipe(listOf(artist(1), artist(2))))
         until("said") { tr(R.string.couldn_t_start_the_radio) in errors }
         assertEquals(emptyList<String>(), queue())
+    }
+
+    @Test fun whatWasPutOnMeanwhileKeepsPlaying() {
+        val source = Fake().apply { slow = setOf("artist1") }
+        builder(source).start(RadioRecipe(listOf(artist(1), artist(2))))
+        until("asked") { source.asked.isNotEmpty() }
+        c.player.playQueue(listOf(song("album1"), song("album2")), 0, QueueSource(QueueKind.ALBUM, "An album"))
+        until("album") { queue() == listOf("album1", "album2") && player!!.playWhenReady }
+        source.gate.complete(Unit)
+        repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(60)); Thread.sleep(5) }
+        assertEquals(listOf("album1", "album2"), queue())
+    }
+
+    @Test fun aRadioLeftHalfAskedGoesOnWhenTheNextOneFails() {
+        val source = Fake(empty = setOf(9)).apply { slow = setOf("artist2") }
+        val radios = builder(source)
+        radios.start(RadioRecipe(listOf(artist(1), artist(2))))
+        until("second pick asked") { "artist2" in source.asked && queue().isNotEmpty() }
+        val first = c.queue.source.value
+        assertTrue(radios.filling(first))
+        radios.start(RadioRecipe(listOf(artist(9))))
+        until("said") { tr(R.string.couldn_t_start_the_radio) in errors }
+        assertEquals(first, c.queue.source.value)
+        assertTrue("autoplay waits for ever", !radios.filling(first))
     }
 
     @Test fun offlineAndListeningAlongDoNotStart() {

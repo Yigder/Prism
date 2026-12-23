@@ -95,6 +95,8 @@ class RadioBuilder(
         val first = recipe.picks.firstOrNull() ?: return false
         blocked()?.let { c.player.reportError(it); return false }
         job?.cancel()
+        // The radio playing now has all it will get from its picks: autoplay carries it on should the new one never start.
+        run?.filling = false
         job = c.scope.launch(Dispatchers.Main.immediate) { build(recipe, name ?: tr(R.string.radio, first.title), "$ORIGIN${savedId ?: System.nanoTime()}") }
         return true
     }
@@ -103,7 +105,10 @@ class RadioBuilder(
         val picks = recipe.picks
         val tune = recipe.tune(c.settings.current.behavior.radioTune)
         var mine: Run? = null
-        fun replaced() = mine?.let { run !== it || c.queue.source.value != it.source } == true
+        val before = c.queue.source.value
+        // Before this radio has a song: something else the listener has put on since is left playing.
+        fun replaced() = mine?.let { run !== it || c.queue.source.value != it.source }
+            ?: (c.queue.source.value != before && c.player.player?.playWhenReady == true)
         // A song starts playing now, as "Start radio" does; its radio and the others' come behind it.
         picks.first().song?.let { song ->
             val src = QueueSource(QueueKind.RADIO, title, seedId = song.id, originId = origin)
