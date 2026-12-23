@@ -24,8 +24,8 @@ class SettingsWords1885Test {
     @Test fun theNewNames() {
         assertEquals("Always shown", VideoControls.ALWAYS.label)
         assertEquals("YouTube Music (LyricFind)", LyricsSource.YTMUSIC.label)
-        // "Prism Music" stays for Autoplay and the end of the queue.
-        assertEquals("Prism Music", tr(R.string.prism_music))
+        // 1.9.2: "Prism Music" is the app, so the catalog's choice for the end of the queue says "YouTube Music".
+        assertEquals("YouTube Music", tr(R.string.prism_music))
         assertEquals("Same loudness", tr(R.string.normalized))
         assertEquals("Make a Prism account", tr(R.string.make_a_prism_account))
         assertEquals("Your light", tr(R.string.the_light))

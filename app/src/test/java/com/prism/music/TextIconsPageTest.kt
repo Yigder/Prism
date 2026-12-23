@@ -215,7 +215,7 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         compose.onNodeWithTag(SettingsTags.RESET_ITEM).performClick()
         val listed = compose.onAllNodes(hasTestTag(SettingsTags.RESET_CHANGE)).fetchSemanticsNodes().map { it.config[SemanticsProperties.Text].joinToString { t -> t.text } }
         assertEquals(
-            listOf("Font: System → Prism's own", "Icon style: Filled → Outline", "Songs' covers: Circle → Rounded", "Square video covers: Off → On"),
+            listOf("Font: System → Prism Music's own", "Icon style: Filled → Outline", "Songs' covers: Circle → Rounded", "Square video covers: Off → On"),
             listed,
         )
         compose.onNodeWithTag(SettingsTags.RESET_CONFIRM).performClick()

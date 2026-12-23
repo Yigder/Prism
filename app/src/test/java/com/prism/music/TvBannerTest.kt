@@ -66,7 +66,8 @@ class TvBannerTest {
                     Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(96.dp).align(Alignment.CenterStart).offset(x = (-12).dp))
                     val name = TextStyle(fontFamily = outfit, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, lineHeight = 31.sp, color = Color.White, letterSpacing = (-0.3).sp)
                     Column(Modifier.align(Alignment.CenterStart).offset(x = 62.dp, y = (-2).dp).wrapContentSize(unbounded = true)) {
-                        for (word in listOf("Prism", "Music")) Text(word, style = name, maxLines = 1, softWrap = false)
+                        // One text, so the line height holds between the two lines.
+                        Text("Prism\nMusic", style = name, maxLines = 2, softWrap = false)
                     }
                 }
             }
