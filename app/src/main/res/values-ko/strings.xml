@@ -5977,6 +5977,7 @@
     <string name="imp_link_load">플레이리스트 불러오기</string>
     <string name="imp_link_reading">플레이리스트 읽는 중…</string>
     <string name="imp_link_truncated">이 플레이리스트에는 링크가 보여 주는 것보다 곡이 더 많아서 처음 %1$s곡만 읽었습니다. Prism에서 Spotify에 로그인하면 전부 가져옵니다.</string>
+    <string name="imp_link_cut_retry">처음 %1$s곡만 가져왔습니다. 다시 시도해 주세요.</string>
     <string name="imp_link_already_here">이 플레이리스트의 모든 곡이 이미 Prism에 있습니다.</string>
     <string name="imp_link_bad">Spotify 플레이리스트 링크가 아닌 것 같습니다.</string>
     <string name="imp_link_private">이 플레이리스트를 열 수 없습니다. Spotify에서 공개로 설정되어 있는지 확인하세요.</string>

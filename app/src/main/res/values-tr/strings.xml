@@ -6070,6 +6070,7 @@
     <string name="imp_link_load">Listeyi yükle</string>
     <string name="imp_link_reading">Çalma listesi okunuyor…</string>
     <string name="imp_link_truncated">Bu listede bağlantının gösterdiğinden fazla şarkı var, bu yüzden yalnızca ilk %1$s okundu. Prism\'de Spotify\'a giriş yapmak hepsini getirir.</string>
+    <string name="imp_link_cut_retry">Yalnızca ilk %1$s şarkı geldi. Tekrar dene.</string>
     <string name="imp_link_already_here">Bu çalma listesindeki tüm şarkılar zaten Prism\'de.</string>
     <string name="imp_link_bad">Bu bir Spotify çalma listesi bağlantısına benzemiyor.</string>
     <string name="imp_link_private">Bu çalma listesi açılamadı. Spotify\'da herkese açık olduğundan emin olun.</string>

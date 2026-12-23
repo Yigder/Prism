@@ -6163,6 +6163,7 @@
     <string name="imp_link_load">טעינת פלייליסט</string>
     <string name="imp_link_reading">קורא פלייליסט…</string>
     <string name="imp_link_truncated">בפלייליסט הזה יש יותר שירים ממה שקישור מציג, ולכן נקראו רק %1$s הראשונים. התחברות ל-Spotify בתוך Prism תביא את כולם.</string>
+    <string name="imp_link_cut_retry">הגיעו רק %1$s השירים הראשונים. כדאי לנסות שוב.</string>
     <string name="imp_link_already_here">כל השירים בפלייליסט הזה כבר נמצאים ב-Prism.</string>
     <string name="imp_link_bad">זה לא נראה כמו קישור לפלייליסט של Spotify.</string>
     <string name="imp_link_private">לא ניתן לפתוח את הפלייליסט הזה. ודא שהוא מוגדר כציבורי ב-Spotify.</string>

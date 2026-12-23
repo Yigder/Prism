@@ -6070,6 +6070,7 @@
     <string name="imp_link_load">Playlist laden</string>
     <string name="imp_link_reading">Playlist wird gelesen…</string>
     <string name="imp_link_truncated">Diese Playlist hat mehr Titel, als ein Link zeigt, deshalb wurden nur die ersten %1$s gelesen. Wenn du dich in Prism bei Spotify anmeldest, kommen alle.</string>
+    <string name="imp_link_cut_retry">Nur die ersten %1$s Titel sind angekommen. Versuch es noch einmal.</string>
     <string name="imp_link_already_here">Alle Titel dieser Playlist sind bereits in Prism.</string>
     <string name="imp_link_bad">Das sieht nicht nach einem Spotify-Playlist-Link aus.</string>
     <string name="imp_link_private">Diese Playlist konnte nicht geöffnet werden. Stelle sicher, dass sie auf Spotify öffentlich ist.</string>

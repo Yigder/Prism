@@ -5977,6 +5977,7 @@
     <string name="imp_link_load">プレイリストを読み込む</string>
     <string name="imp_link_reading">プレイリストを読み込み中…</string>
     <string name="imp_link_truncated">このプレイリストにはリンクで表示できる以上の曲があるため、最初の %1$s 曲のみ読み込みました。Prism で Spotify にサインインすると、すべて取り込めます。</string>
+    <string name="imp_link_cut_retry">最初の %1$s 曲しか読み込めませんでした。もう一度お試しください。</string>
     <string name="imp_link_already_here">このプレイリストの曲はすべて Prism に追加済みです。</string>
     <string name="imp_link_bad">Spotify プレイリストのリンクではないようです。</string>
     <string name="imp_link_private">このプレイリストを開けませんでした。Spotify で公開設定になっているか確認してください。</string>

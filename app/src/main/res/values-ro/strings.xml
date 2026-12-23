@@ -6163,6 +6163,7 @@
     <string name="imp_link_load">Încarcă playlistul</string>
     <string name="imp_link_reading">Se citește playlistul…</string>
     <string name="imp_link_truncated">Această listă are mai multe melodii decât arată un link, așa că au fost citite doar primele %1$s. Conectarea la Spotify în Prism le aduce pe toate.</string>
+    <string name="imp_link_cut_retry">Au ajuns doar primele %1$s melodii. Încearcă din nou.</string>
     <string name="imp_link_already_here">Toate melodiile din acest playlist sunt deja în Prism.</string>
     <string name="imp_link_bad">Acesta nu pare un link de playlist Spotify.</string>
     <string name="imp_link_private">Nu s-a putut deschide acest playlist. Asigură-te că este public pe Spotify.</string>

@@ -397,8 +397,8 @@ class HistoryImports(private val c: AppContainer) {
     suspend fun fetchSpotifyLink(raw: String): SpotifyLink.Outcome {
         val auth = c.app.getSharedPreferences(com.prism.music.data.spotify.SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE)
         val fullRead: (suspend (String) -> List<com.prism.music.data.spotify.SpotifyTrack>?)? = when {
-            com.prism.music.data.spotify.SpotifyStore.sessionIn(auth) -> { id -> runCatching { ownSessionPlaylist(id) }.getOrNull() }
-            com.prism.music.data.spotify.SpotifyStore.connectedIn(auth) -> { id -> runCatching { com.prism.music.data.spotify.ApiLibrary(c.spotify.api).playlistItems(id, 200) }.getOrNull() }
+            com.prism.music.data.spotify.SpotifyStore.sessionIn(auth) -> { id -> ownSessionPlaylist(id) }
+            com.prism.music.data.spotify.SpotifyStore.connectedIn(auth) -> { id -> com.prism.music.data.spotify.ApiLibrary(c.spotify.api).playlistItems(id, 200) }
             else -> null
         }
         return SpotifyLink.fetch(rawInput = raw, http = c.http, fullRead = fullRead)

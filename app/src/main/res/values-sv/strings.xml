@@ -6070,6 +6070,7 @@
     <string name="imp_link_load">Läs in spellista</string>
     <string name="imp_link_reading">Läser spellista…</string>
     <string name="imp_link_truncated">Den här spellistan har fler låtar än en länk visar, så bara de första %1$s lästes. Logga in på Spotify i Prism så kommer alla med.</string>
+    <string name="imp_link_cut_retry">Bara de första %1$s låtarna kom med. Försök igen.</string>
     <string name="imp_link_already_here">Alla låtar i den här spellistan finns redan i Prism.</string>
     <string name="imp_link_bad">Det där ser inte ut som en Spotify-spellistelänk.</string>
     <string name="imp_link_private">Kunde inte öppna den här spellistan. Kontrollera att den är offentlig på Spotify.</string>

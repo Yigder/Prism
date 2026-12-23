@@ -6256,6 +6256,7 @@
     <string name="imp_link_load">Загрузить плейлист</string>
     <string name="imp_link_reading">Чтение плейлиста…</string>
     <string name="imp_link_truncated">В этом плейлисте больше треков, чем показывает ссылка, поэтому прочитаны только первые %1$s. Вход в Spotify в Prism загрузит все.</string>
+    <string name="imp_link_cut_retry">Загрузились только первые %1$s треков. Попробуйте ещё раз.</string>
     <string name="imp_link_already_here">Все треки этого плейлиста уже есть в Prism.</string>
     <string name="imp_link_bad">Это не похоже на ссылку на плейлист Spotify.</string>
     <string name="imp_link_private">Не удалось открыть этот плейлист. Убедитесь, что он открытый в Spotify.</string>

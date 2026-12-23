@@ -6070,6 +6070,7 @@
     <string name="imp_link_load">प्लेलिस्ट लोड करें</string>
     <string name="imp_link_reading">प्लेलिस्ट पढ़ी जा रही है…</string>
     <string name="imp_link_truncated">इस प्लेलिस्ट में लिंक से दिखने वाले गानों से ज़्यादा गाने हैं, इसलिए सिर्फ़ पहले %1$s पढ़े गए। Prism में Spotify पर साइन इन करने से सब आ जाते हैं।</string>
+    <string name="imp_link_cut_retry">सिर्फ़ पहले %1$s गाने आए। फिर से कोशिश करें।</string>
     <string name="imp_link_already_here">इस प्लेलिस्ट के सभी गाने पहले से Prism में हैं।</string>
     <string name="imp_link_bad">यह Spotify प्लेलिस्ट लिंक नहीं लगता।</string>
     <string name="imp_link_private">यह प्लेलिस्ट नहीं खुल सकी। सुनिश्चित करें कि यह Spotify पर पब्लिक है।</string>

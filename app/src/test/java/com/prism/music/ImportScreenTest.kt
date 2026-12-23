@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
@@ -21,6 +22,8 @@ import androidx.navigation.compose.rememberNavController
 import com.prism.music.data.imports.LibraryNews
 import com.prism.music.data.imports.SpotifyLink
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.data.spotify.SpotifyError
+import com.prism.music.playback.AudioDiagnostics
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -160,5 +163,57 @@ class ImportScreenTest {
         compose.onNodeWithTag("import-link-truncated").assertIsDisplayed()
         compose.onNodeWithText(expectedNotice).assertIsDisplayed()
         compose.onNodeWithTag("import-link-bring").assertIsDisplayed().assertIsEnabled()
+    }
+
+    /** I464: signed in and the full read failed: no "sign in" words, a Try again that reads again, and one log line saying why. */
+    @Test fun aFailedSignedInReadSaysTryAgainReadsAgainAndLogsWhy() {
+        val id = "5siKKcOnuhWQdX4RHe3Zbb"
+        val items = (1..100).joinToString(",") { i ->
+            """{"uri":"spotify:track:t$i","title":"Track $i","subtitle":"Artist $i","duration":200000,"entityType":"track"}"""
+        }
+        val html = """
+            <html><body><script id="__NEXT_DATA__" type="application/json">
+            {"props":{"pageProps":{"state":{"data":{"entity":{"type":"playlist","id":"$id","name":"Long Mix","trackList":[$items]}}}}}}
+            </script></body></html>
+        """.trimIndent()
+        val canned = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder()
+                .request(chain.request())
+                .protocol(Protocol.HTTP_1_1)
+                .code(200)
+                .message("OK")
+                .body(html.toResponseBody("text/html".toMediaType()))
+                .build()
+        }.build()
+        val app = RuntimeEnvironment.getApplication()
+        val log = java.io.File(app.filesDir, "diagnostics/audio.log")
+        AudioDiagnostics.init(app)
+        AudioDiagnostics.setEnabled(true) { "test" }
+        try {
+            AudioDiagnostics.clear { "test" }
+            var reads = 0
+            render(AppSettings(themeMode = ThemeMode.DARK)) { raw ->
+                SpotifyLink.fetch(raw, canned, fullRead = {
+                    reads++
+                    throw SpotifyError.Unavailable(502, "https://example.com/?token=secret-token")
+                })
+            }
+            compose.onNodeWithTag("import-link-field").performTextInput("https://open.spotify.com/playlist/$id")
+            compose.onNodeWithTag("import-link-load").performClick()
+            compose.waitUntil(5_000) {
+                compose.onAllNodes(androidx.compose.ui.test.hasTestTag("import-link-retry")).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText(tr(R.string.imp_link_cut_retry, "100")).assertExists()
+            compose.onNodeWithText(tr(R.string.imp_link_truncated, "100")).assertDoesNotExist()
+            compose.waitUntil(5_000) { log.exists() && log.readText().contains("full read failed") }
+            val lines = log.readText().lines().filter { "full read failed" in it }
+            assertEquals(1, lines.size)
+            assertTrue(lines[0], "Unavailable HTTP 502" in lines[0])
+            assertTrue(lines[0], "secret-token" !in lines[0] && "Long Mix" !in lines[0] && id !in lines[0])
+            compose.onNodeWithTag("import-link-retry").performScrollTo().performClick()
+            compose.waitUntil(5_000) { reads == 2 }
+        } finally {
+            AudioDiagnostics.setEnabled(false) { "" }
+        }
     }
 }

@@ -6163,6 +6163,7 @@
     <string name="imp_link_load">Carregar lista</string>
     <string name="imp_link_reading">A ler lista…</string>
     <string name="imp_link_truncated">Esta lista tem mais músicas do que uma ligação mostra, por isso só foram lidas as primeiras %1$s. Iniciar sessão no Spotify no Prism traz todas.</string>
+    <string name="imp_link_cut_retry">Só chegaram as primeiras %1$s músicas. Tenta de novo.</string>
     <string name="imp_link_already_here">Todas as músicas desta lista já estão no Prism.</string>
     <string name="imp_link_bad">Isto não parece uma ligação de lista do Spotify.</string>
     <string name="imp_link_private">Não foi possível abrir esta lista. Certifique-se de que está pública no Spotify.</string>
