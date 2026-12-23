@@ -39,6 +39,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Smooth order** in a playlist's sort menu: the whole list in DJ mode's order, to look at first and then save as a new playlist.
 - Color mesh: the movement slider now changes only the movement, and skin tones and oranges are no longer pushed as strong (#906).
 - **Same loudness for every song** no longer makes quiet, dynamic songs or steady bass sound rough. Songs it used to lift a lot now play a little softer.
+- Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.
+- Folders can now hold other folders, one level deep (#709).
+- Fixed: a playlist deleted on one device and renamed on another before they synced could come back empty.
 - Smart playlists can filter by **title**, **year** and when you last played the **artist**.
 - Local files has a **Folders** section, laid out like the folders on your phone (#775, #858).
 - **Save as a file**: a playlist, your Liked songs or an album as an M3U8 or CSV file.
