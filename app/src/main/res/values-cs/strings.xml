@@ -2321,6 +2321,18 @@
     <string name="forget_my_best_part">Zapomenout mou nejlepší část</string>
     <string name="sleep_timer">Časovač spánku</string>
     <string name="stops_when_this_song_ends">Zastaví se, až tato skladba skončí</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Po %d skladbě</item>
+        <item quantity="few">Po %d skladbách</item>
+        <item quantity="many">Po %d skladby</item>
+        <item quantity="other">Po %d skladbách</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Zbývá %d skladba</item>
+        <item quantity="few">Zbývají %d skladby</item>
+        <item quantity="many">Zbývá %d skladby</item>
+        <item quantity="other">Zbývá %d skladeb</item>
+    </plurals>
     <string name="stops_in_min">Zastaví se za %1$s min</string>
     <string name="end_of_song">Konec skladby</string>
     <string name="close">Zavřít</string>

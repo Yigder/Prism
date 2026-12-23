@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">فراموش کردن بهترین بخش من</string>
     <string name="sleep_timer">تایمر خواب</string>
     <string name="stops_when_this_song_ends">با پایان این آهنگ متوقف می‌شود</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">پس از %d آهنگ</item>
+        <item quantity="other">پس از %d آهنگ</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d آهنگ مانده</item>
+        <item quantity="other">%d آهنگ مانده</item>
+    </plurals>
     <string name="stops_in_min">%1$s دقیقه دیگر متوقف می‌شود</string>
     <string name="end_of_song">پایان آهنگ</string>
     <string name="close">بستن</string>

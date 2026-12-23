@@ -2320,6 +2320,16 @@
     <string name="forget_my_best_part">Uită partea mea cea mai bună</string>
     <string name="sleep_timer">Temporizator de somn</string>
     <string name="stops_when_this_song_ends">Se oprește când se termină această melodie</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">După %d melodie</item>
+        <item quantity="few">După %d melodii</item>
+        <item quantity="other">După %d de melodii</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">A mai rămas %d melodie</item>
+        <item quantity="few">Au mai rămas %d melodii</item>
+        <item quantity="other">Au mai rămas %d de melodii</item>
+    </plurals>
     <string name="stops_in_min">Se oprește în %1$s min</string>
     <string name="end_of_song">Finalul melodiei</string>
     <string name="close">Închide</string>

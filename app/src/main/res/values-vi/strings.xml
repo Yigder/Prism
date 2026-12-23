@@ -2318,6 +2318,12 @@
     <string name="forget_my_best_part">Quên đoạn hay nhất của tôi</string>
     <string name="sleep_timer">Hẹn giờ ngủ</string>
     <string name="stops_when_this_song_ends">Dừng khi bài này kết thúc</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">Sau %d bài hát</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">Còn %d bài hát</item>
+    </plurals>
     <string name="stops_in_min">Dừng sau %1$s phút</string>
     <string name="end_of_song">Hết bài</string>
     <string name="close">Đóng</string>

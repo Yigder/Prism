@@ -2318,6 +2318,12 @@
     <string name="forget_my_best_part">自分の聴きどころを削除</string>
     <string name="sleep_timer">スリープタイマー</string>
     <string name="stops_when_this_song_ends">この曲が終わったら停止</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">%d曲後</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">残り%d曲</item>
+    </plurals>
     <string name="stops_in_min">%1$s 分後に停止</string>
     <string name="end_of_song">曲の終わり</string>
     <string name="close">閉じる</string>

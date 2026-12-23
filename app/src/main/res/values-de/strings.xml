@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">Meine beste Stelle vergessen</string>
     <string name="sleep_timer">Sleep-Timer</string>
     <string name="stops_when_this_song_ends">Stoppt am Ende dieses Songs</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Nach %d Song</item>
+        <item quantity="other">Nach %d Songs</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Noch %d Song</item>
+        <item quantity="other">Noch %d Songs</item>
+    </plurals>
     <string name="stops_in_min">Stoppt in %1$s Min.</string>
     <string name="end_of_song">Ende des Songs</string>
     <string name="close">Schließen</string>

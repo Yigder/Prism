@@ -2320,6 +2320,16 @@
     <string name="forget_my_best_part">שכחת הקטע הכי טוב שלי</string>
     <string name="sleep_timer">טיימר שינה</string>
     <string name="stops_when_this_song_ends">נעצר כשהשיר הזה נגמר</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">אחרי שיר %d</item>
+        <item quantity="two">אחרי %d שירים</item>
+        <item quantity="other">אחרי %d שירים</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">נשאר שיר %d</item>
+        <item quantity="two">נשארו %d שירים</item>
+        <item quantity="other">נשארו %d שירים</item>
+    </plurals>
     <string name="stops_in_min">נעצר בעוד %1$s דק׳</string>
     <string name="end_of_song">סוף השיר</string>
     <string name="close">סגירה</string>

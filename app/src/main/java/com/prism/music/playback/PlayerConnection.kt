@@ -1816,8 +1816,32 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** The sleep timer is set to pause when the current song ends. */
     val sleepEndOfSong: StateFlow<Boolean> = _sleepEndOfSong
 
+    private val _sleepSongs = MutableStateFlow(0)
+    /** "After N songs": how many are still to play to their end, this one included; 2 or more (the last is [sleepEndOfSong]). */
+    val sleepSongs: StateFlow<Int> = _sleepSongs
+
+    fun setSleepSongs(songs: Int) {
+        setSleepTimer(0)
+        if (songs > 1) _sleepSongs.value = songs else setSleepEndOfSong(true)
+    }
+
+    /** A song played to its end (or blended into the next); a skip isn't one, and doesn't count. */
+    fun sleepSongPlayed() {
+        when (val left = _sleepSongs.value) {
+            0 -> Unit
+            2 -> setSleepEndOfSong(true)
+            else -> _sleepSongs.value = left - 1
+        }
+    }
+
+    override fun onPlaybackStateChanged(playbackState: Int) {
+        // The queue ran out before the count did: nothing is left to stop.
+        if (playbackState == Player.STATE_ENDED) _sleepSongs.value = 0
+    }
+
     fun setSleepEndOfSong(on: Boolean) {
         _sleepEndOfSong.value = on
+        _sleepSongs.value = 0
         if (on) _sleepAt.value = 0
         withPlayer {
             it.pauseAtEndOfMediaItems = on || partyStops
@@ -1841,6 +1865,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     fun setSleepTimer(minutes: Int) {
         if (_sleepEndOfSong.value) setSleepEndOfSong(false)
+        _sleepSongs.value = 0
         _sleepAt.value = if (minutes <= 0) 0 else System.currentTimeMillis() + minutes * 60_000L
         if (minutes > 0) scope.launch {
             val target = _sleepAt.value

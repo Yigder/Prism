@@ -2613,6 +2613,14 @@
     <string name="forget_my_best_part">Forget my best part</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="stops_when_this_song_ends">Stops when this song ends</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">After %d song</item>
+        <item quantity="other">After %d songs</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d song left</item>
+        <item quantity="other">%d songs left</item>
+    </plurals>
     <string name="stops_in_min">Stops in %1$s min</string>
     <string name="end_of_song">End of song</string>
     <string name="close">Close</string>

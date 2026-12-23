@@ -2320,6 +2320,16 @@
     <string name="forget_my_best_part">Esquecer minha melhor parte</string>
     <string name="sleep_timer">Timer de sono</string>
     <string name="stops_when_this_song_ends">Para quando esta música terminar</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Após %d música</item>
+        <item quantity="many">Após %d de músicas</item>
+        <item quantity="other">Após %d músicas</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Falta %d música</item>
+        <item quantity="many">Faltam %d de músicas</item>
+        <item quantity="other">Faltam %d músicas</item>
+    </plurals>
     <string name="stops_in_min">Para em %1$s min</string>
     <string name="end_of_song">Fim da música</string>
     <string name="close">Fechar</string>

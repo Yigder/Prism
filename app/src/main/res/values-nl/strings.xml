@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">Mijn beste stuk vergeten</string>
     <string name="sleep_timer">Slaaptimer</string>
     <string name="stops_when_this_song_ends">Stopt als dit nummer afgelopen is</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Na %d nummer</item>
+        <item quantity="other">Na %d nummers</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Nog %d nummer</item>
+        <item quantity="other">Nog %d nummers</item>
+    </plurals>
     <string name="stops_in_min">Stopt over %1$s min</string>
     <string name="end_of_song">Einde van nummer</string>
     <string name="close">Sluiten</string>

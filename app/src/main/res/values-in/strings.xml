@@ -2318,6 +2318,12 @@
     <string name="forget_my_best_part">Lupakan bagian terbaikku</string>
     <string name="sleep_timer">Timer tidur</string>
     <string name="stops_when_this_song_ends">Berhenti saat lagu ini berakhir</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">Setelah %d lagu</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">%d lagu lagi</item>
+    </plurals>
     <string name="stops_in_min">Berhenti dalam %1$s mnt</string>
     <string name="end_of_song">Akhir lagu</string>
     <string name="close">Tutup</string>

@@ -2318,6 +2318,12 @@
     <string name="forget_my_best_part">忘记我的精华片段</string>
     <string name="sleep_timer">睡眠定时器</string>
     <string name="stops_when_this_song_ends">这首歌结束时停止</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">%d 首歌后</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">还剩 %d 首</item>
+    </plurals>
     <string name="stops_in_min">%1$s 分钟后停止</string>
     <string name="end_of_song">歌曲结束时</string>
     <string name="close">关闭</string>

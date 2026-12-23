@@ -1221,6 +1221,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Next pressed (or another song picked) before this one had its say: a skip, for recommendations' sake. Going
         // back isn't one, nor is a blend's hand-over, a host's move, or Prism moving on by itself.
         val handedOver = ::mix.isInitialized && mix.handingOver
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT || handedOver) c.player.sleepSongPlayed()
         flushPlayTime(
             skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !wentBack && !handedOver && !c.queue.followingHost &&
                 (prismLeft == null || prismLeft != trackedSong?.id),

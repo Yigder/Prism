@@ -2,6 +2,7 @@ package com.prism.music.ui.player
 
 import com.prism.music.R
 import com.prism.music.tr
+import com.prism.music.trp
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 import com.prism.music.ui.components.PrismSlider
@@ -335,6 +336,7 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
     val pc = LocalContainer.current.player
     val sleepAt by pc.sleepAt.collectAsState()
     val endOfSong by pc.sleepEndOfSong.collectAsState()
+    val songs by pc.sleepSongs.collectAsState()
     var customOpen by remember { mutableStateOf(false) }
     var hours by remember { mutableIntStateOf(0) }
     var minutes by remember { mutableIntStateOf(30) }
@@ -346,9 +348,13 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
             if (!customOpen) {
                 Column {
                     if (endOfSong) Text(tr(R.string.stops_when_this_song_ends), color = MaterialTheme.colorScheme.primary)
+                    else if (songs > 0) Text(trp(R.plurals.n_songs_left, songs, songs), color = MaterialTheme.colorScheme.primary)
                     else if (sleepAt > 0) Text(tr(R.string.stops_in_min, ((sleepAt - System.currentTimeMillis()) / 60_000).coerceAtLeast(0) + 1), color = MaterialTheme.colorScheme.primary)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(endOfSong, { pc.setSleepEndOfSong(true); onDismiss() }, { Text(tr(R.string.end_of_song)) })
+                        listOf(2, 3, 5, 10).forEach { n ->
+                            FilterChip(false, { pc.setSleepSongs(n); onDismiss() }, { Text(trp(R.plurals.after_n_songs, n, n)) })
+                        }
                         listOf(5, 10, 15, 30, 45, 60, 90).forEach { m ->
                             FilterChip(false, { pc.setSleepTimer(m); onDismiss() }, { Text(tr(R.string.min, m)) })
                         }
@@ -403,7 +409,7 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
         },
         dismissButton = if (customOpen) ({
             PrismTextButton(onClick = { customOpen = false }) { Text(tr(R.string.back)) }
-        }) else if (sleepAt > 0 || endOfSong) ({
+        }) else if (sleepAt > 0 || endOfSong || songs > 0) ({
             PrismTextButton(onClick = { pc.setSleepTimer(0); pc.setSleepEndOfSong(false); onDismiss() }) { Text(tr(R.string.turn_off)) }
         }) else null,
     )

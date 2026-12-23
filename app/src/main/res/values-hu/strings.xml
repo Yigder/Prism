@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">A legjobb részem elfelejtése</string>
     <string name="sleep_timer">Elalváskapcsoló</string>
     <string name="stops_when_this_song_ends">Leáll, amikor ez a dal véget ér</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d dal után</item>
+        <item quantity="other">%d dal után</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Még %d dal</item>
+        <item quantity="other">Még %d dal</item>
+    </plurals>
     <string name="stops_in_min">Leáll %1$s perc múlva</string>
     <string name="end_of_song">Dal vége</string>
     <string name="close">Bezárás</string>

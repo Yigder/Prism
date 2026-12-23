@@ -2321,6 +2321,18 @@
     <string name="forget_my_best_part">Забыть мой лучший момент</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="stops_when_this_song_ends">Остановится, когда закончится эта песня</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">После %d песни</item>
+        <item quantity="few">После %d песен</item>
+        <item quantity="many">После %d песен</item>
+        <item quantity="other">После %d песни</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Осталась %d песня</item>
+        <item quantity="few">Осталось %d песни</item>
+        <item quantity="many">Осталось %d песен</item>
+        <item quantity="other">Осталось %d песни</item>
+    </plurals>
     <string name="stops_in_min">Остановится через %1$s мин</string>
     <string name="end_of_song">Конец песни</string>
     <string name="close">Закрыть</string>

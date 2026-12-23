@@ -2323,6 +2323,22 @@
     <string name="forget_my_best_part">نسيان أفضل جزء لدي</string>
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="stops_when_this_song_ends">يتوقف عند انتهاء هذه الأغنية</string>
+    <plurals name="after_n_songs">
+        <item quantity="zero">بعد %d أغنية</item>
+        <item quantity="one">بعد أغنية واحدة (%d)</item>
+        <item quantity="two">بعد أغنيتين (%d)</item>
+        <item quantity="few">بعد %d أغانٍ</item>
+        <item quantity="many">بعد %d أغنية</item>
+        <item quantity="other">بعد %d أغنية</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="zero">متبقٍ %d أغنية</item>
+        <item quantity="one">متبقية أغنية واحدة (%d)</item>
+        <item quantity="two">متبقية أغنيتان (%d)</item>
+        <item quantity="few">متبقٍ %d أغانٍ</item>
+        <item quantity="many">متبقٍ %d أغنية</item>
+        <item quantity="other">متبقٍ %d أغنية</item>
+    </plurals>
     <string name="stops_in_min">يتوقف بعد %1$s د</string>
     <string name="end_of_song">نهاية الأغنية</string>
     <string name="close">إغلاق</string>

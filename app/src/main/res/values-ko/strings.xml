@@ -2318,6 +2318,12 @@
     <string name="forget_my_best_part">내 하이라이트 삭제</string>
     <string name="sleep_timer">취침 타이머</string>
     <string name="stops_when_this_song_ends">이 곡이 끝나면 정지</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">%d곡 후</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">%d곡 남음</item>
+    </plurals>
     <string name="stops_in_min">%1$s분 후 정지</string>
     <string name="end_of_song">곡이 끝날 때</string>
     <string name="close">닫기</string>

@@ -2320,6 +2320,16 @@
     <string name="forget_my_best_part">Dimentica la mia parte migliore</string>
     <string name="sleep_timer">Timer di spegnimento</string>
     <string name="stops_when_this_song_ends">Si ferma alla fine di questo brano</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Dopo %d brano</item>
+        <item quantity="many">Dopo %d di brani</item>
+        <item quantity="other">Dopo %d brani</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Manca %d brano</item>
+        <item quantity="many">Mancano %d di brani</item>
+        <item quantity="other">Mancano %d brani</item>
+    </plurals>
     <string name="stops_in_min">Si ferma tra %1$s min</string>
     <string name="end_of_song">Fine del brano</string>
     <string name="close">Chiudi</string>

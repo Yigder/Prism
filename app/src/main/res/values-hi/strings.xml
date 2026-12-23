@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">मेरा सबसे अच्छा हिस्सा भूलें</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="stops_when_this_song_ends">यह गाना खत्म होने पर रुकेगा</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d गाने के बाद</item>
+        <item quantity="other">%d गानों के बाद</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d गाना बाकी</item>
+        <item quantity="other">%d गाने बाकी</item>
+    </plurals>
     <string name="stops_in_min">%1$s मि में रुकेगा</string>
     <string name="end_of_song">गाने के अंत में</string>
     <string name="close">बंद करें</string>

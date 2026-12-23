@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">Ξέχασε το δικό μου καλύτερο σημείο</string>
     <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
     <string name="stops_when_this_song_ends">Σταματά όταν τελειώσει αυτό το τραγούδι</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Μετά από %d τραγούδι</item>
+        <item quantity="other">Μετά από %d τραγούδια</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Απομένει %d τραγούδι</item>
+        <item quantity="other">Απομένουν %d τραγούδια</item>
+    </plurals>
     <string name="stops_in_min">Σταματά σε %1$s λεπ.</string>
     <string name="end_of_song">Τέλος τραγουδιού</string>
     <string name="close">Κλείσιμο</string>

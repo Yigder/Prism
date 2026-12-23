@@ -2319,6 +2319,14 @@
     <string name="forget_my_best_part">Kalimutan ang pinakamagandang bahagi ko</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="stops_when_this_song_ends">Hihinto pagkatapos ng kantang ito</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Pagkatapos ng %d kanta</item>
+        <item quantity="other">Pagkatapos ng %d na kanta</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d kanta na lang</item>
+        <item quantity="other">%d na kanta na lang</item>
+    </plurals>
     <string name="stops_in_min">Hihinto sa loob ng %1$s min</string>
     <string name="end_of_song">Katapusan ng kanta</string>
     <string name="close">Isara</string>

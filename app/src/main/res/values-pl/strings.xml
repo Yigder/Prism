@@ -2321,6 +2321,18 @@
     <string name="forget_my_best_part">Zapomnij mój najlepszy fragment</string>
     <string name="sleep_timer">Wyłącznik czasowy</string>
     <string name="stops_when_this_song_ends">Zatrzyma się po tym utworze</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Po %d utworze</item>
+        <item quantity="few">Po %d utworach</item>
+        <item quantity="many">Po %d utworach</item>
+        <item quantity="other">Po %d utworu</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Został %d utwór</item>
+        <item quantity="few">Zostały %d utwory</item>
+        <item quantity="many">Zostało %d utworów</item>
+        <item quantity="other">Zostało %d utworu</item>
+    </plurals>
     <string name="stops_in_min">Zatrzyma się za %1$s min</string>
     <string name="end_of_song">Koniec utworu</string>
     <string name="close">Zamknij</string>
