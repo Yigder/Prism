@@ -150,15 +150,15 @@ class SignInWatchTest {
         assertEquals("four of YouTube's own", SignInWatch.mark("SAPISID=a"), ended)
     }
 
-    /** What such a page costs today: the request twice, and the web page read again (once in ten seconds at most). */
-    @Test fun aSorryPageIsAskedForTwice() {
+    /** Such a page costs one request a try: not sent again, and the web page isn't read again for it. */
+    @Test fun aSorryPageIsAskedForOnce() {
         ask(times = 1)
         page = 403 to SORRY
         answer = { 403 to SORRY }
         asked.clear()
         ask(times = 3)
-        assertEquals(6, asked.count { "/youtubei/v1/" in it })
-        assertEquals(1, asked.count { "/youtubei/v1/" !in it })
+        assertEquals(3, asked.count { "/youtubei/v1/" in it })
+        assertEquals(0, asked.count { "/youtubei/v1/" !in it })
     }
 
     /** With the phone's clock wrong YouTube refuses the signature made from it, whatever the sign-in. */
