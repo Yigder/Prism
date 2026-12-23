@@ -966,6 +966,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                 meshToo = settings.player.background != com.prism.music.data.prefs.PlayerBackground.GRADIENT &&
                                     settings.player.background != com.prism.music.data.prefs.PlayerBackground.ONE_COLOR,
                                 blurStrength = settings.player.blur,
+                                reflectToo = settings.player.background == com.prism.music.data.prefs.PlayerBackground.REFLECT_BLUR,
                             )
                         }
                     }

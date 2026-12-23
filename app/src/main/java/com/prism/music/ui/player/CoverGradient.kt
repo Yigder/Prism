@@ -220,7 +220,7 @@ fun rememberCoverGradient(url: String?): CoverGradient? {
 fun CoverGradientBackdrop(gradient: CoverGradient?, depth: Float, modifier: Modifier = Modifier) {
     val stops = gradient?.stops(depth)
     val quick = com.prism.music.ui.theme.LocalUi.current.reduceMotion
-    val spec = tween<Color>(if (quick) 0 else 900, easing = FastOutSlowInEasing)
+    val spec = tween<Color>(if (quick) 0 else 450, easing = FastOutSlowInEasing)
     val top by animateColorAsState(Color(stops?.top ?: PlayerFallbackBackdrop.toArgb()), spec, label = "gradientTop")
     val middle by animateColorAsState(Color(stops?.middle ?: PlayerFallbackBackdrop.toArgb()), spec, label = "gradientMiddle")
     val foot by animateColorAsState(Color(stops?.foot ?: PlayerFallbackBackdrop.toArgb()), spec, label = "gradientFoot")

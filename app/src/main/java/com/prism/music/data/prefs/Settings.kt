@@ -1388,6 +1388,8 @@ enum class MiniProgress(val label: String) { LINE(tr(R.string.line)), FILL(tr(R.
 /** What's behind the full player. */
 enum class PlayerBackground(val label: String) {
     MESH(tr(R.string.color_mesh)), BLUR(tr(R.string.blurred_cover)),
+    /** Blurred cover background with a progressively blurred vertical reflection below the full-bleed cover. */
+    REFLECT_BLUR(tr(R.string.reflect_blur)),
     /** The background picked for Home in Appearance → Backgrounds, in its dark version. */
     APPEARANCE(tr(R.string.your_background)),
     THEME(tr(R.string.theme)), BLACK(tr(R.string.black)),
@@ -2268,7 +2270,7 @@ data class AppSettings(
             visualizer = if (visualizerPaused) VisualizerStyle.OFF else visualizer,
             meshSpeed = if (moving) 0f else meshSpeed,
             player = player.copy(background = when {
-                glass && player.background == PlayerBackground.BLUR -> PlayerBackground.MESH
+                glass && (player.background == PlayerBackground.BLUR || player.background == PlayerBackground.REFLECT_BLUR) -> PlayerBackground.MESH
                 moving && player.background == PlayerBackground.APPEARANCE -> PlayerBackground.MESH
                 else -> player.background
             }),

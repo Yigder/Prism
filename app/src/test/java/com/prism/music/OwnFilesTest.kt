@@ -157,12 +157,12 @@ class OwnFilesTest {
         assertNull(only.match(s, lossless = true, lossy = false))
         only.linked = mapOf(s.id to mp3.uri)
         assertNull("not even the file sync tied to it", only.match(s, lossless = true, lossy = false))
-        // Lossless files match as in 1.8.0: loose artist, ±4 s.
+        // Lossless files match by title & artist without rejecting on duration (Atmos/lossless masters vary in length).
         val flac = lossless(21, "Get Lucky", "Daft Punk", 251)
         val both = store(mp3, flac)
         assertSame(flac, both.match(s, lossless = true, lossy = false))
         assertSame(flac, both.match(s.copy(artists = emptyList()), lossless = true, lossy = false))
-        assertNull(both.match(s.copy(durationSec = 260), lossless = true, lossy = false))
+        assertSame(flac, both.match(s.copy(durationSec = 260), lossless = true, lossy = false))
     }
 
     @Test fun losslessWinsOverYourFileEvenWhenTheFileIsTied() {

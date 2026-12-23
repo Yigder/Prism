@@ -159,7 +159,7 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
         val bgPick = s.player.background.resolve(dark)
         when (bgPick) {
             PlayerBackground.MESH -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(hues[0].copy(alpha = 0.85f), hues[1].copy(alpha = 0.55f), Color.Black))))
-            PlayerBackground.BLUR -> {
+            PlayerBackground.BLUR, PlayerBackground.REFLECT_BLUR -> {
                 StandIn(song, Modifier.fillMaxSize().blur(60.dp), RoundedCornerShape(0.dp), hues)
                 Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = previewVeil(s.player.backdropShow))))
             }

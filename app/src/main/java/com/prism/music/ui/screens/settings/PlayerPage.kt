@@ -189,6 +189,10 @@ internal fun PlayerLayoutRows() {
             ) { prefs.setPlayerCoverSharp(it) }
             if (!s.player.coverSharp) SliderRow(tr(R.string.softness), s.player.blur, 0.5f..1.5f, ::percent, changed = ch("player_blur")) { prefs.setPlayerBlur(it) }
         }
+        PlayerBackground.REFLECT_BLUR -> {
+            ShowBackgroundRow()
+            SliderRow(tr(R.string.softness), s.player.blur, 0.5f..1.5f, ::percent, changed = ch("player_blur")) { prefs.setPlayerBlur(it) }
+        }
         PlayerBackground.APPEARANCE -> {
             val own = s.backdrops[com.prism.music.ui.theme.PLAYER_BACKDROP]
             LinkRow(
@@ -740,8 +744,8 @@ val playerIndex: List<SettingEntry> by lazy {
             // Layout
             SettingEntry(page, g.layout, tr(R.string.layout), tr(R.string.player_layout_standard_cover_lyrics_minimal)),
             SettingEntry(page, g.layout, tr(R.string.tonearm), tr(R.string.vinyl_record_turntable_arm_needle) + " " + tr(R.string.tonearm_classic) + " " + tr(R.string.tonearm_turntable), needs = turnOn(tr(R.string.vinyl_layout)) { it.player.layout == PlayerLayout.VINYL }),
-            SettingEntry(page, g.layout, tr(R.string.background), tr(R.string.player_blur_cover_color) + " " + tr(R.string.cover_gradient) + " " + tr(R.string.one_color) + " " + tr(R.string.look)),
-            SettingEntry(page, g.layout, tr(R.string.show_background), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR, PlayerBackground.APPEARANCE)),
+            SettingEntry(page, g.layout, tr(R.string.background), tr(R.string.player_blur_cover_color) + " " + tr(R.string.reflect_blur) + " " + tr(R.string.cover_gradient) + " " + tr(R.string.one_color) + " " + tr(R.string.look)),
+            SettingEntry(page, g.layout, tr(R.string.show_background), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR, PlayerBackground.REFLECT_BLUR, PlayerBackground.APPEARANCE)),
             SettingEntry(page, g.layout, tr(R.string.gradient_depth), tr(R.string.gradient_depth_info), needs = bg(R.string.cover_gradient, PlayerBackground.GRADIENT, PlayerBackground.ONE_COLOR)),
             // 1.8.0: Motion and Colors are one slider (old names still find it).
             SettingEntry(
@@ -749,7 +753,7 @@ val playerIndex: List<SettingEntry> by lazy {
                 tr(R.string.mesh_background_drift_animate_move_still) + " " + tr(R.string.mesh_background_saturation_vivid_soft_rich) + " " + tr(R.string.motion) + " " + tr(R.string.colors),
                 needs = Needs(tr(R.string.turn_on_first, PlayerBackground.MESH.label)) { it.player.background == PlayerBackground.MESH },
             ),
-            SettingEntry(page, g.layout, tr(R.string.softness), tr(R.string.blur_background_strength_soft_clear), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR)),
+            SettingEntry(page, g.layout, tr(R.string.softness), tr(R.string.blur_background_strength_soft_clear), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR, PlayerBackground.REFLECT_BLUR)),
             // I302 (#815).
             SettingEntry(page, g.layout, tr(R.string.cover_picture), tr(R.string.cover_picture_keywords), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR)),
             SettingEntry(

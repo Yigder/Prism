@@ -226,10 +226,24 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** Settings → Lyrics → timing (#404), as last read: for every song, on top of [lyricOffset]. */
     private var lyricsSettingMs = 0
 
+    private val _localQualities = MutableStateFlow(com.prism.music.data.local.LocalLossless.SongQualities())
+    /** Available local quality versions (Dolby Atmos / Lossless / Lossy) for the currently playing song. */
+    val localQualities: StateFlow<com.prism.music.data.local.LocalLossless.SongQualities> = _localQualities
+    private val _activeLocalQuality = MutableStateFlow<com.prism.music.data.local.LocalQuality?>(null)
+    /** Active local quality tier playing for the current song, or null when streaming. */
+    val activeLocalQuality: StateFlow<com.prism.music.data.local.LocalQuality?> = _activeLocalQuality
+    private val _qualitySwitching = MutableStateFlow(false)
+    /** True briefly while swapping between Dolby Atmos and Lossless files. */
+    val qualitySwitching: StateFlow<Boolean> = _qualitySwitching
+    private var localQualityJob: kotlinx.coroutines.Job? = null
+
     init {
         // A change applies at once, while the song plays: every reader of the lyrics' time goes through [lyricShift].
         scope.launch {
             c.settings.flow.map { it.behavior.lyricsOffsetMs }.distinctUntilChanged().collect { lyricsSettingMs = it; updateShift() }
+        }
+        scope.launch {
+            c.localLossless.scanGeneration.collect { refreshLocalQualities(_current.value) }
         }
     }
     private var syncKey: String? = null
@@ -1689,7 +1703,74 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             while (i != C.INDEX_UNSET && size < tl.windowCount) { add(i); i = tl.getPreviousWindowIndex(i, Player.REPEAT_MODE_OFF, p.shuffleModeEnabled) }
         }.asReversed()
         if (song != null && (changed || song.isLive != wasLive)) checkVideo(song)
+        if (changed) {
+            _activeLocalQuality.value = song?.let { s ->
+                c.localLossless.matched[s.id]?.quality ?: when (item?.qualityTag) {
+                    "atmos" -> com.prism.music.data.local.LocalQuality.ATMOS
+                    "lossless" -> com.prism.music.data.local.LocalQuality.LOSSLESS
+                    else -> null
+                }
+            }
+            refreshLocalQualities(song)
+        }
         updateLyricTiming()
+    }
+
+    internal fun noteLocalQuality(songId: String, quality: com.prism.music.data.local.LocalQuality?) {
+        if (_current.value?.id == songId) _activeLocalQuality.value = quality
+    }
+
+    /** Switches the playing song between its local Dolby Atmos and Lossless files with time matching. */
+    fun setLocalQuality(target: com.prism.music.data.local.LocalQuality) {
+        val s = service ?: return
+        if (_qualitySwitching.value) return
+        _qualitySwitching.value = true
+        scope.launch {
+            try {
+                s.setLocalQuality(target)
+                refresh()
+            } finally {
+                _qualitySwitching.value = false
+            }
+        }
+    }
+
+    private fun refreshLocalQualities(song: Song?) {
+        localQualityJob?.cancel()
+        if (song == null || song.isVideo || song.isLive || song.isEpisode) {
+            _localQualities.value = com.prism.music.data.local.LocalLossless.SongQualities()
+            return
+        }
+        localQualityJob = scope.launch {
+            val (variants, selfTrack) = withContext(Dispatchers.IO) {
+                val self = if (song.isLocal) c.localMusic.track(song.id)?.let { c.localLossless.trackForLocal(it) } else null
+                val v = c.localLossless.variants(
+                    song,
+                    selfTrack = self,
+                    lossless = true,
+                    atmos = true,
+                    lossy = true,
+                    strictLossy = false,
+                )
+                v to self
+            }
+            if (_current.value?.id != song.id) return@launch
+            _localQualities.value = variants
+            val matchedQuality = c.localLossless.matched[song.id]?.quality
+            if (matchedQuality != null) {
+                _activeLocalQuality.value = matchedQuality
+            } else if (_activeLocalQuality.value == null) {
+                _activeLocalQuality.value = selfTrack?.quality
+                    ?: when (player?.currentMediaItem?.qualityTag) {
+                        "atmos" -> com.prism.music.data.local.LocalQuality.ATMOS
+                        "lossless" -> com.prism.music.data.local.LocalQuality.LOSSLESS
+                        else -> null
+                    }
+            }
+            if (variants.hasBothAtmosAndLossless) {
+                c.localQualitySync.prefetch(variants.lossless!!, variants.atmos!!)
+            }
+        }
     }
 
     /** Called when a music video failed to load; the button stays usable so it can be tried again. */

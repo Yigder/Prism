@@ -99,7 +99,7 @@ internal fun rememberLockPlayerLook(s: AppSettings, art: String?, hidden: Boolea
     // Only the one that's up is worked out, as on the player.
     val mesh = rememberArtworkMesh(cover.takeIf { bg == PlayerBackground.MESH || bg == PlayerBackground.WHITE })
     val gradient = rememberCoverGradient(cover.takeIf { bg == PlayerBackground.GRADIENT || bg == PlayerBackground.ONE_COLOR })
-    val blur = rememberFullArtworkBlur(cover.takeIf { bg == PlayerBackground.BLUR || (bg == PlayerBackground.APPEARANCE && appearanceFromCover(s)) }, s.player.blur)
+    val blur = rememberFullArtworkBlur(cover.takeIf { bg == PlayerBackground.BLUR || bg == PlayerBackground.REFLECT_BLUR || (bg == PlayerBackground.APPEARANCE && appearanceFromCover(s)) }, s.player.blur)
     val fill = scrubberFill(s.scrubberColor, cover)
     return LockPlayerLook(
         ground = { LockPlayerGround(s, mesh, blur, gradient, hidden) },
@@ -119,7 +119,7 @@ internal fun LockPlayerGround(s: AppSettings, mesh: ArtworkMesh?, blur: ImageBit
         when (s.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())) {
             PlayerBackground.MESH, PlayerBackground.WHITE ->
                 if (!hidden) ArtworkMeshBackdrop(mesh, speed = 0f, intensity = s.meshIntensity, blur = s.player.blur, liveBlur = false)
-            PlayerBackground.BLUR -> if (!hidden) {
+            PlayerBackground.BLUR, PlayerBackground.REFLECT_BLUR -> if (!hidden) {
                 FullArtworkBlurBackdrop(blur, scrim = 1.3f - 0.95f * show.coerceAtLeast(0f))
                 Blackout(show)
             }

@@ -53,5 +53,25 @@ data class CachedFormat(val itag: Int, val length: Long, val lmt: String? = null
             139, 140, 141 -> "AAC"
             else -> null
         }
+
+        /** The container MIME type an audio itag uses; null when unknown. */
+        fun containerOf(itag: Int): String? = when (itag) {
+            249, 250, 251, 774 -> "audio/webm"
+            139, 140, 141 -> "audio/mp4"
+            else -> null
+        }
+
+        /** The standard sample rate (Hz) for a YouTube audio itag; 0 when unknown. */
+        fun sampleRateOf(itag: Int): Int = when (itag) {
+            249, 250, 251, 774 -> 48_000
+            139, 140, 141 -> 44_100
+            else -> 0
+        }
+
+        /** The standard channel count for a YouTube audio itag; 0 when unknown. */
+        fun channelsOf(itag: Int): Int = when (itag) {
+            249, 250, 251, 774, 139, 140, 141 -> 2
+            else -> 0
+        }
     }
 }

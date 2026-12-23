@@ -86,7 +86,7 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
         }
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                if (enabled()) syncSoon()
+                if (c.localLossless.hasPermission()) syncSoon()
             }
         }
         runCatching { context.contentResolver.registerContentObserver(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, observer) }
@@ -98,19 +98,25 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
         pending = c.scope.launch { delay(15_000); sync() }
     }
 
-    /** Rescans the phone for lossless files and adds any new ones to Downloads. */
+    /** Rescans the phone for local files and adds any synced lossless/own files to Downloads. */
     suspend fun sync(lookUp: Boolean = true) = withContext(Dispatchers.IO) {
         mutex.withLock {
             if (!enabled()) {
                 c.localLossless.linked = emptyMap()
+                c.localLossless.setLinkedAll(emptyMap())
                 _songs.value = emptyMap()
+                // Always index all local Atmos, Lossless, and Lossy files (no network lookups) when audio permission
+                // is granted, so local files always play instead of streaming and the quality toggle works immediately.
+                if (c.localLossless.hasPermission()) {
+                    c.localLossless.scan(lossless = true, lossy = true, atmos = true, includeAllLossy = true)
+                }
                 return@withLock
             }
             val kinds = kinds()
-            c.localLossless.scan(lossless = kinds.lossless, lossy = kinds.lossy)
+            c.localLossless.scan(lossless = true, lossy = true, atmos = true, includeAllLossy = true)
             val tracks = c.localLossless.tracks
             val present = tracks.map { it.key }.toSet()
-            // Files that are gone take their song out of Downloads. Only the kinds this scan looked for: your own files'
+            // Files that are gone take their song out of Downloads. Only the kinds this sync looks for: your own files'
             // matches are kept while their switch is off, so turning it back on doesn't look them all up again.
             fun scanned(key: String) = if (OwnFiles.isOwnKey(key)) kinds.lossy else kinds.lossless
             links.all.keys.filter { it !in present && scanned(it) }.let { gone ->
@@ -119,13 +125,15 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
             misses.all.keys.filter { it !in present && scanned(it) }.let { gone ->
                 if (gone.isNotEmpty()) misses.edit().apply { gone.forEach { remove(it) } }.apply()
             }
-            publish(tracks)
+            publish(tracks, kinds)
 
             if (!lookUp || (lookUpForTest == null && !online())) return@withLock
             val now = System.currentTimeMillis()
             // Already matched, or found nothing lately (a week for lossless files; your own files, of which a phone may
             // hold thousands, only after [OwnFiles.MISS_RETRY_MS] or once the file changes, whose key then changes too).
             val todo = tracks.filter { t ->
+                val wantedBySync = if (t.lossy) kinds.lossy && PlaySourceRule.beatsStream(t) else kinds.lossless
+                if (!wantedBySync) return@filter false
                 val key = t.key
                 !links.contains(key) && now - misses.getLong(key, 0L) > (if (t.lossy) OwnFiles.MISS_RETRY_MS else 7 * 86_400_000L)
             }.take(MAX_LOOKUPS)
@@ -143,7 +151,7 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
                         links.edit().putString(key, InnerTube.json.encodeToString(Song.serializer(), song)).apply()
                         found++
                         // Shows up in Downloads as it's found, not all at the end.
-                        if (found % 5 == 0) publish(tracks)
+                        if (found % 5 == 0) publish(tracks, kinds)
                     } else {
                         misses.edit().putLong(key, now).apply()
                     }
@@ -151,28 +159,35 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
                 }
             } finally {
                 _working.value = false
-                publish(tracks)
+                publish(tracks, kinds)
             }
             Log.i("LosslessSync", "${tracks.count { !it.lossy }} lossless files, ${tracks.count { it.lossy }} of your own; looked up ${todo.size}, matched $found")
             Unit
         }
     }
 
-    private fun publish(tracks: List<LocalLossless.Track>) {
+    private fun publish(tracks: List<LocalLossless.Track>, kinds: OwnFiles.Kinds = kinds()) {
         val byKey = tracks.associateBy { it.key }
         val out = LinkedHashMap<String, Pair<Song, LocalLossless.Track>>()
+        val allBySong = LinkedHashMap<String, MutableList<android.net.Uri>>()
         for ((key, json) in links.all) {
             val track = byKey[key] ?: continue
+            if (track.lossy && !kinds.lossy) continue
+            if (!track.lossy && !kinds.lossless) continue
             val song = runCatching { InnerTube.json.decodeFromString(Song.serializer(), json as String) }.getOrNull() ?: continue
-            // Two files of one song: the lossless one wins over your own lossy one ([PlaySourceRule]); else the first.
+            allBySong.getOrPut(song.id) { ArrayList() }.let { list ->
+                if (track.uri !in list) list += track.uri
+            }
+            // Two files of one song: the lossless/Atmos one wins over your own lossy one ([PlaySourceRule]); else the first.
             val had = out[song.id]
             if (had == null || PlaySourceRule.choose(listOf(had.second, track)) !== had.second) out[song.id] = song to track
         }
         c.localLossless.linked = out.mapValues { it.value.second.uri }
+        c.localLossless.setLinkedAll(allBySong)
         _songs.value = out.filterKeys { !hidden.contains(it) }
     }
 
-    /** The YouTube Music song a file is: same title, same artist, about the same length. */
+    /** The YouTube Music song a lossless/Atmos file is: same title and artist (duration differences allowed). */
     private suspend fun lookUp(t: LocalLossless.Track): Song? {
         lookUpForTest?.let { return it(t) }
         if (t.lossy) return lookUpOwn(t)
@@ -180,11 +195,10 @@ class LosslessSync(private val context: Context, private val c: AppContainer) {
         val artist = norm(t.artist.substringBefore(";").substringBefore(","))
         val results = c.ytm.search("${t.artist} ${t.title}".trim(), SearchFilter.SONGS).items
             .mapNotNull { (it as? SongItem)?.song }.filter { !it.isVideo }
-        fun lengthOk(s: Song, slack: Int) = s.durationSec <= 0 || t.durationMs <= 0 || kotlin.math.abs(t.durationMs / 1000 - s.durationSec) <= slack
         fun titleOk(s: Song) = norm(s.title).let { it == title || it.contains(title) || title.contains(it) }
         fun artistOk(s: Song) = artist.isBlank() || s.artists.any { a -> norm(a.name).let { it.isNotBlank() && (it.contains(artist) || artist.contains(it)) } }
-        return results.firstOrNull { titleOk(it) && artistOk(it) && lengthOk(it, 4) }
-            ?: results.firstOrNull { titleOk(it) && lengthOk(it, 2) && t.durationMs > 0 && it.durationSec > 0 }
+        val matches = results.filter { titleOk(it) && artistOk(it) }
+        return matches.firstOrNull { norm(it.title) == title } ?: matches.firstOrNull()
     }
 
     /**

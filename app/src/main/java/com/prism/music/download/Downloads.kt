@@ -693,11 +693,10 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 
     fun isDownloaded(id: String) = _downloads.value[id]?.state == Download.STATE_COMPLETED
 
-    /** #385: this song plays from a file on the phone, by the same matcher and settings playback uses. */
-    fun playsFromPhone(song: Song): Boolean {
-        val kinds = com.prism.music.data.local.OwnFiles.kinds(c.settings.current)
-        return kinds.any && c.localLossless.match(song, lossless = kinds.lossless, lossy = kinds.lossy, note = false) != null
-    }
+    /** #385: this song plays from a file on the phone, by the same matcher playback uses. */
+    fun playsFromPhone(song: Song): Boolean =
+        c.localLossless.hasPermission() &&
+            c.localLossless.match(song, lossless = true, lossy = true, note = false, strictLossy = false) != null
 
     /** True when this song is only here as a lossless file on the phone (not downloaded by Prism). */
     fun isLosslessOnly(id: String) = id in _lossless.value && id !in _media.value

@@ -10,24 +10,28 @@ import com.prism.music.data.model.hiRes
 
 const val EXTRA_SONG = "prism.song"
 const val EXTRA_VIDEO = "prism.video"
+/** Explicit local quality override ("atmos" or "lossless") so ExoPlayer rebuilds the MediaSource on swap. */
+const val EXTRA_QUALITY = "prism.quality"
 /** I111: set on a copy the listener put in the queue (Play next, Add to queue), see [QueueEdit.queuedByListener]. */
 const val EXTRA_QUEUED = "prism.queued"
 
 /**
- * prism://audio/<id>[?video=<videoId>] – resolved to a real stream URL at load time.
+ * prism://audio/<id>[?video=<videoId>][&quality=atmos|lossless] – resolved to a real stream URL at load time.
  * Live streams are prism://live/<id>, resolved to their HLS manifest, which carries the picture too: their video mode
  * keeps the same URI (so switching doesn't reload the stream) and only turns the video track on.
  */
-fun Song.toMediaItem(videoId: String? = null): MediaItem {
+fun Song.toMediaItem(videoId: String? = null, quality: String? = null): MediaItem {
     val uri = if (isLive) Uri.Builder().scheme("prism").authority("live").appendPath(id).build()
     else Uri.Builder().scheme("prism").authority("audio").appendPath(id).apply {
         if (videoId != null) appendQueryParameter("video", videoId)
+        if (quality != null) appendQueryParameter("quality", quality)
         // The listener's own upload (#101): asked for as their account from the start.
         if (isUpload) appendQueryParameter("upload", "1")
     }.build()
     val extras = Bundle().apply {
         putString(EXTRA_SONG, InnerTube.json.encodeToString(Song.serializer(), this@toMediaItem))
         if (videoId != null) putString(EXTRA_VIDEO, videoId)
+        if (quality != null) putString(EXTRA_QUALITY, quality)
     }
     // #328: shown as the version picked to play in its place (the item itself stays the song, for history and likes).
     val shown = com.prism.music.data.SongVersions.shownOf(this)
@@ -60,6 +64,7 @@ fun MediaItem.toSong(): Song? = mediaMetadata.extras?.getString(EXTRA_SONG)?.let
 }
 
 val MediaItem.videoModeId: String? get() = mediaMetadata.extras?.getString(EXTRA_VIDEO)
+val MediaItem.qualityTag: String? get() = mediaMetadata.extras?.getString(EXTRA_QUALITY)
 
 /** I111: this item is a copy the listener put in the queue. */
 val MediaItem.queuedMark: Boolean get() = mediaMetadata.extras?.getBoolean(EXTRA_QUEUED) == true

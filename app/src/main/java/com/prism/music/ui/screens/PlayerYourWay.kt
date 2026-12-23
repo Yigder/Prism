@@ -664,6 +664,35 @@ internal fun PlayerBackgroundSample(pick: com.prism.music.data.prefs.PlayerBackg
             com.prism.music.data.prefs.PlayerBackground.BLUR ->
                 if (art == null) Box(Modifier.fillMaxSize().background(standIn).background(Color.Black.copy(alpha = 0.5f)))
                 else com.prism.music.ui.player.FullArtworkBlurBackdrop(com.prism.music.ui.player.rememberFullArtworkBlur(art, s.player.blur))
+            com.prism.music.data.prefs.PlayerBackground.REFLECT_BLUR -> {
+                if (art == null) Box(Modifier.fillMaxSize().background(standIn).background(Color.Black.copy(alpha = 0.55f)))
+                else com.prism.music.ui.player.FullArtworkBlurBackdrop(com.prism.music.ui.player.rememberFullArtworkBlur(art, s.player.blur))
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val heroH = maxHeight * 0.52f
+                    if (art != null) {
+                        com.prism.music.ui.player.HeroReflectionLayer(
+                            reflection = com.prism.music.ui.player.rememberHeroReflection(art, s.player.blur),
+                            heroHeight = heroH,
+                            heroFade = 0.42f,
+                            fit = false,
+                            alpha = { 1f },
+                        )
+                    } else {
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        0.00f to Color.Transparent,
+                                        0.38f to Color(SAMPLE_GRADIENT.second).copy(alpha = 0.42f),
+                                        0.62f to Color(SAMPLE_GRADIENT.lead).copy(alpha = 0.28f),
+                                        1.00f to Color.Transparent,
+                                    ),
+                                ),
+                        )
+                    }
+                }
+            }
             com.prism.music.data.prefs.PlayerBackground.APPEARANCE -> {
                 val (style, photo) = com.prism.music.ui.theme.Backdrop.parse(
                     s.backdrops[com.prism.music.ui.theme.PLAYER_BACKDROP] ?: s.backdrops[com.prism.music.ui.theme.BackdropScreen.HOME.name],

@@ -230,7 +230,7 @@ fun CanvasPlayer(
     }
 
     // 1.8.6 (R2): it comes in from the cover over half a second, never pops.
-    val alpha by animateFloatAsState(if (clip.rendered) 1f else 0f, tween(if (clip.rendered) 500 else 320), label = "canvasAlpha")
+    val alpha by animateFloatAsState(if (clip.rendered) 1f else 0f, tween(if (clip.rendered) 300 else 240), label = "canvasAlpha")
     // In over the loop's last moments; gone at once when the real first frame is under it.
     val stillAlpha by animateFloatAsState(
         if (restart.shown && still != null) 1f else 0f, androidx.compose.animation.core.snap(), label = "canvasRestart",
@@ -282,11 +282,12 @@ fun CanvasPlayer(
                 scaleType = android.widget.ImageView.ScaleType.MATRIX
                 this.alpha = 0f
             }
-            FadingFrame(ctx).apply {
+            val frame = FadingFrame(ctx).apply {
                 layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 addView(tv)
                 addView(firstFrame)
             }
+            frame
         },
         update = { frame ->
             val tv = frame.getChildAt(0) as TextureView
@@ -296,7 +297,11 @@ fun CanvasPlayer(
             frame.visibility = if (hold) android.view.View.INVISIBLE else android.view.View.VISIBLE
             tv.alpha = alpha * presentationAlpha()
             place(tv)
-            if (Build.VERSION.SDK_INT >= 31) tv.bottomFade(bottomFade) else frame.fade = bottomFade
+            frame.wanted = bottomFade
+            // The fade is drawn by the frame (a layer masked once for the video and its kept first frame), never as a
+            // render effect on the TextureView itself: on the A52 (Adreno 618, Android 14) that washed the clip out
+            // and blanked the backdrop behind it.
+            frame.fade = bottomFade
             // The kept first frame, placed exactly where the video draws it.
             val picture = still
             if (firstFrame.drawable == null || (firstFrame.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap !== picture) firstFrame.setImageBitmap(picture)
@@ -310,7 +315,6 @@ fun CanvasPlayer(
                     setScale(tv.width.toFloat() / picture.width * t[0], tv.height.toFloat() / picture.height * t[1])
                     postTranslate(t[2], t[3])
                 }
-                if (Build.VERSION.SDK_INT >= 31) firstFrame.bottomFade(bottomFade)
             }
         },
         modifier = modifier,
@@ -579,7 +583,7 @@ internal object CanvasPlayers {
         // Clips come from the phone when they've played before (or were saved), else stream and are kept.
         val sources = DefaultMediaSourceFactory(c.canvasStore.playerSourceFactory({ source.clip }) { source.keep })
         val side = com.prism.music.data.canvas.canvasMaxSide(context)
-        val player = ExoPlayer.Builder(context.applicationContext).setMediaSourceFactory(sources)
+        val player = ExoPlayer.Builder(context.applicationContext, SdrCanvasRenderersFactory(context.applicationContext)).setMediaSourceFactory(sources)
             // A clip of a few seconds, looping, mostly read from the phone: a few seconds ahead is plenty. With the
             // player's defaults (50 s, up to 128 MB for video) it kept loading further loops of the same clip and
             // held ~50 MB of it in memory (heap dump on the budget emulator, 1.7.6).
@@ -624,6 +628,53 @@ internal object CanvasPlayers {
 }
 
 /**
+ * Whether the canvas decoder should be asked for SDR output. A TextureView can't show HDR (Android 12–14 draw it
+ * washed out, near white: the A52, 1.9.0), so on Android 12+ an HDR clip (PQ/HLG), or one that isn't plain H.264
+ * and may carry HDR only inside its stream, is tone-mapped by the decoder. Asking it of an SDR clip changes nothing.
+ */
+internal fun wantsSdrToneMapping(colorTransfer: Int, codecMimeType: String?, sdkInt: Int): Boolean =
+    sdkInt >= 31 && (colorTransfer == C.COLOR_TRANSFER_ST2084 || colorTransfer == C.COLOR_TRANSFER_HLG || codecMimeType != MimeTypes.VIDEO_H264)
+
+/** The canvas players' renderers: video only (they play muted), with the decoder asked for SDR when [wantsSdrToneMapping]. */
+@OptIn(UnstableApi::class)
+internal class SdrCanvasRenderersFactory(context: Context) : androidx.media3.exoplayer.DefaultRenderersFactory(context) {
+    override fun buildVideoRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: androidx.media3.exoplayer.mediacodec.MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        eventHandler: android.os.Handler,
+        eventListener: androidx.media3.exoplayer.video.VideoRendererEventListener,
+        allowedVideoJoiningTimeMs: Long,
+        out: java.util.ArrayList<androidx.media3.exoplayer.Renderer>,
+    ) {
+        val builder = androidx.media3.exoplayer.video.MediaCodecVideoRenderer.Builder(context)
+            .setMediaCodecSelector(mediaCodecSelector)
+            .setAllowedJoiningTimeMs(allowedVideoJoiningTimeMs)
+            .setEnableDecoderFallback(enableDecoderFallback)
+            .setEventHandler(eventHandler)
+            .setEventListener(eventListener)
+            .setMaxDroppedFramesToNotify(MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY)
+        out += object : androidx.media3.exoplayer.video.MediaCodecVideoRenderer(builder) {
+            override fun getMediaFormat(
+                format: androidx.media3.common.Format,
+                codecMimeType: String,
+                codecMaxValues: CodecMaxValues,
+                codecOperatingRate: Float,
+                deviceNeedsNoPostProcessWorkaround: Boolean,
+                tunnelingAudioSessionId: Int,
+            ): android.media.MediaFormat {
+                val mediaFormat = super.getMediaFormat(format, codecMimeType, codecMaxValues, codecOperatingRate, deviceNeedsNoPostProcessWorkaround, tunnelingAudioSessionId)
+                if (wantsSdrToneMapping(format.colorInfo?.colorTransfer ?: androidx.media3.common.Format.NO_VALUE, codecMimeType, Build.VERSION.SDK_INT)) {
+                    mediaFormat.setInteger(android.media.MediaFormat.KEY_COLOR_TRANSFER_REQUEST, android.media.MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
+                }
+                return mediaFormat
+            }
+        }
+    }
+}
+
+/**
  * Crop the video into the view (a TextureView stretches by default): centred for an animated cover; for a loop from a
  * music video ([loop]) its black bars are cut off first and the crop sits where the loop says ([VideoClip.cropX]).
  */
@@ -656,12 +707,35 @@ internal fun cropTransform(viewW: Float, viewH: Float, aspect: Float, bars: com.
     return floatArrayOf(frameW / viewW, frameH / viewH, -(left * frameW + spareX * cropX.coerceIn(0f, 1f)), -(top * frameH + spareY / 2f))
 }
 
+/** Smooth 8-stop cosine S-curve DstIn alpha mask matching [heroBottomFadeBrush] (avoids harsh linear fade creases). */
+internal val CANVAS_FADE_COLORS = intArrayOf(
+    0xFF000000.toInt(),
+    0xF5000000.toInt(),
+    0xD6000000.toInt(),
+    0xA1000000.toInt(),
+    0x61000000,
+    0x29000000,
+    0x0A000000,
+    0x00000000,
+)
+internal val CANVAS_FADE_STOPS = floatArrayOf(0.00f, 0.12f, 0.26f, 0.42f, 0.58f, 0.74f, 0.88f, 1.00f)
+
+internal fun bottomFadeShader(h: Float, fraction: Float, inset: Float = 0f): LinearGradient =
+    LinearGradient(
+        0f,
+        h * (1f - inset - fraction),
+        0f,
+        h * (1f - inset),
+        CANVAS_FADE_COLORS,
+        CANVAS_FADE_STOPS,
+        Shader.TileMode.CLAMP,
+    )
+
 /** Dissolve the bottom edge on the view's own node (a Compose mask can't reach video frames). */
 @RequiresApi(31)
 internal fun android.view.View.bottomFade(fraction: Float, inset: Float = 0f) {
     if (fraction <= 0.001f || height <= 0) { setRenderEffect(null); return }
-    val h = height.toFloat()
-    val gradient = LinearGradient(0f, h * (1f - inset - fraction), 0f, h * (1f - inset), android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
+    val gradient = bottomFadeShader(height.toFloat(), fraction, inset)
     setRenderEffect(RenderEffect.createBlendModeEffect(RenderEffect.createOffsetEffect(0f, 0f), RenderEffect.createShaderEffect(gradient), BlendMode.DST_IN))
 }
 
@@ -682,7 +756,7 @@ internal class FadingFrame(context: Context) : FrameLayout(context) {
     override fun dispatchDraw(canvas: Canvas) {
         if (fade <= 0.001f) { super.dispatchDraw(canvas); return }
         val h = height.toFloat()
-        paint.shader = LinearGradient(0f, h * (1f - inset - fade), 0f, h * (1f - inset), android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        paint.shader = bottomFadeShader(h, fade, inset)
         val layer = canvas.saveLayer(0f, 0f, width.toFloat(), h, null)
         super.dispatchDraw(canvas)
         canvas.drawRect(0f, 0f, width.toFloat(), h, paint)

@@ -60,6 +60,8 @@ import kotlin.math.roundToInt
 
 /** Plain-language codec name from a codec / mime string ("opus" → "Opus", "mp4a.40.2" → "AAC"). */
 fun codecName(codec: String): String = when {
+    codec.contains("eac3-joc", true) || codec.contains("ec+3", true) || codec.contains("ac-4", true) || codec.contains("ac4", true) -> "Dolby Atmos"
+    codec.contains("eac3", true) || codec.contains("ec-3", true) -> "Dolby Atmos"
     codec.contains("opus", true) -> tr(R.string.opus)
     codec.contains("mp4a", true) || codec.contains("aac", true) -> "AAC"
     codec.contains("vorbis", true) -> tr(R.string.vorbis)

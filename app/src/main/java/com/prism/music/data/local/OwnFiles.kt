@@ -27,16 +27,29 @@ object OwnFiles {
         "audio/aac", "audio/x-aac", "audio/aacp",
         "audio/ogg", "application/ogg", "audio/opus", "audio/x-opus+ogg", "audio/vorbis", "audio/x-vorbis+ogg",
     )
-    /** MP4 audio: AAC or ALAC inside, which only the file itself says. */
-    val MP4_MIMES = listOf("audio/mp4", "audio/x-m4a", "audio/m4a", "audio/mp4a-latm")
+    /** MP4 audio: AAC, ALAC, or Dolby Atmos (E-AC-3 JOC / AC-4) inside, which only the file itself says. */
+    val MP4_MIMES = listOf("audio/mp4", "audio/x-m4a", "audio/m4a", "audio/mp4a-latm", "audio/mp4a")
+    /** Dolby Atmos / Dolby Digital Plus JOC / AC-4 MIME types reported directly or probed from MP4/M4A. */
+    val ATMOS_MIMES = listOf("audio/eac3-joc", "audio/eac3", "audio/ec3", "audio/x-eac3", "audio/ac4")
 
-    fun isLossyMime(mime: String): Boolean = mime.lowercase().let { it in LOSSY_MIMES || it in MP4_MIMES }
+    fun isAtmosMime(mime: String): Boolean {
+        val m = mime.lowercase()
+        return m in ATMOS_MIMES || m.contains("eac3") || m.contains("ec-3") || m.contains("ec+3") || m.contains("ac4") || m.contains("ac-4")
+    }
+
+    fun isLosslessMime(mime: String): Boolean {
+        val m = mime.lowercase()
+        return m.contains("flac") || m.contains("alac") || m.contains("wav") || m.contains("wave") || m.contains("aif")
+    }
+
+    fun isLossyMime(mime: String): Boolean = !isAtmosMime(mime) && mime.lowercase().let { it in LOSSY_MIMES || it in MP4_MIMES }
 
     /** "MP3", "AAC", "Opus" or "Ogg" for a lossy file, by its MIME type and, for Ogg, its name (.opus); null otherwise. */
     fun formatOf(mime: String, name: String = ""): String? {
         val m = mime.lowercase()
         val ext = name.substringAfterLast('.', "").lowercase()
         return when {
+            isAtmosMime(m) -> null
             m in listOf("audio/mpeg", "audio/mp3", "audio/mpeg3", "audio/x-mpeg", "audio/x-mp3") -> "MP3"
             m in MP4_MIMES || m in listOf("audio/aac", "audio/x-aac", "audio/aacp") -> "AAC"
             m.contains("opus") || (ext == "opus" && m in LOSSY_MIMES) -> "Opus"

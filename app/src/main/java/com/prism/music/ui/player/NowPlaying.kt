@@ -155,8 +155,8 @@ private val DISMISS_STRIP = 32.dp
 private const val PANEL_SWIPE_PX = 90f
 private val ART_BOX_TOP_PAD = 8.dp
 /** Bottom padding of the player's cover+title box (#651: trimmed to balance the gap around the current lyric line). */
-internal val ART_BOX_BOTTOM_PAD = 10.dp
-internal val ART_BOX_BOTTOM_PAD_ROOMY = 8.dp
+internal val ART_BOX_BOTTOM_PAD = 6.dp
+internal val ART_BOX_BOTTOM_PAD_ROOMY = 4.dp
 /** How far the title may drop below the cover toward the scrubber, when the screen has room to spare. */
 private val TITLE_DROP_MAX = 24.dp
 /** Width of one circle button beside the title, the gap between buttons, and the gap after the title. */
@@ -231,6 +231,20 @@ private fun stripBalanced(parts: List<com.prism.music.data.prefs.DeckPart>, gaps
 internal fun canvasEdgeBanner(edgeCover: Boolean, fills: Boolean, hasLoop: Boolean): Boolean = edgeCover && !fills && hasLoop
 
 internal fun heroTarget(heroMode: Boolean, picture: Boolean, canvas: Boolean): Boolean = heroMode && (picture || canvas)
+
+/**
+ * Alpha of [HeroReflectionLayer] behind the full-bleed banner (still cover or banner Canvas).
+ * Unlike the static cover's alpha, banner Canvas ([!canvasBehind]) keeps the reflection alive underneath its bottom
+ * fade while full-screen Canvas ([canvasBehind]) hides it cleanly via [coverOverCanvas].
+ */
+internal fun heroReflectionAlpha(
+    heroVisible: Float,
+    canvasBehind: Boolean,
+    canvasBehindShown: Float,
+    collapsed: Float,
+    fullBlur: Float,
+    blackout: Float,
+): Float = (heroVisible * coverOverCanvas(canvasBehind, canvasBehindShown, collapsed) * (1f - fullBlur) * (1f - blackout)).coerceIn(0f, 1f)
 
 /**
  * The last song's picture stays under the new one only while that one loads (#244). A song whose own picture can't be
@@ -383,6 +397,15 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val hasNext by pc.hasNext.collectAsState()
     val hasPrevious by pc.hasPrevious.collectAsState()
     val liked by c.library.likedIds.collectAsState()
+    val localQualities by pc.localQualities.collectAsState()
+    val activeLocalQuality by pc.activeLocalQuality.collectAsState()
+    val qualitySwitching by pc.qualitySwitching.collectAsState()
+    val hasQualityLogo = (localQualities.hasBothAtmosAndLossless || singleQualityFor(localQualities, activeLocalQuality, videoMode, skippingTo != null) != null) && !videoMode && skippingTo == null
+    LaunchedEffect(song.id) {
+        if (c.localLossless.hasPermission() && c.localLossless.found.value < 0) {
+            c.localLossless.scan(lossless = true, lossy = true, atmos = true, includeAllLossy = true)
+        }
+    }
 
     // #280: "Reopen on the last page". Nothing's read or written with it off.
     val pageMemory = remember(settings.behavior.playerRemembersPage) { if (settings.behavior.playerRemembersPage) PlayerPageMemory(view.context) else null }
@@ -707,6 +730,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // ---------------------------------------------------------------- Artwork
     // The cover picked for the song or its album (#305), else its own.
     val songArt = c.covers.art(song)
+    WarmNextSongArt(settings)
     val artUrl = hiRes(songArt, 1200)
     // Decoded at full size whatever size the cover is first laid out at (#86): opened mid-animation or with lyrics
     // open it starts out small, and the picture decoded for that size was then stretched over the whole cover.
@@ -804,6 +828,18 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         fullBlur < 0.5f && !(settings.immersivePlayer && (!videoMode || settings.view.immersiveVideo))
     PlayerInk.light = inkLight
     DisposableEffect(Unit) { onDispose { PlayerInk.light = false } }
+    val brightBackdrop = rememberBackdropIsBright(
+        playerBg = playerBg,
+        blurImage = blurImage,
+        sharpImage = sharpImage,
+        mesh = mesh,
+        coverGradient = coverGradient,
+        backdropShow = settings.player.backdropShow,
+        gradientDepth = settings.view.gradientDepth,
+        fullBlur = fullBlur,
+        canvasBehind = canvasBehind,
+        videoBehind = videoBehind,
+    )
     // The status bar's and the navigation bar's icons dark over it too.
     DisposableEffect(inkLight, settings.player.navBand) {
         if (!inkLight) return@DisposableEffect onDispose {}
@@ -981,7 +1017,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         return
     }
 
-    androidx.compose.runtime.CompositionLocalProvider(LocalVisualizer provides viz) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalVisualizer provides viz,
+        LocalPlayerBackdropBright provides brightBackdrop,
+    ) {
     Box(
         Modifier
             .fillMaxSize()
@@ -1015,6 +1054,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             com.prism.music.data.prefs.PlayerBackground.BLUR -> {
                 FullArtworkBlurBackdrop(sharpImage ?: blurImage, scrim = 1.3f - 0.95f * settings.player.backdropShow.coerceAtLeast(0f))
                 // #309: below 0 the slider darkens on, to black at its start.
+                backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
+            }
+            com.prism.music.data.prefs.PlayerBackground.REFLECT_BLUR -> {
+                FullArtworkBlurBackdrop(blurImage, scrim = 1.3f - 0.95f * settings.player.backdropShow.coerceAtLeast(0f))
                 backdropBlackout(settings.player.backdropShow).takeIf { it > 0f }?.let { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = it))) }
             }
             com.prism.music.data.prefs.PlayerBackground.APPEARANCE -> {
@@ -1083,25 +1126,40 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             )
         }
 
-        // ------------------------------------------------ Full-bleed banner (+ canvas)
+        // ------------------------------------------------ Full-bleed banner (+ Reflect blur & canvas)
         if (heroMode && heroHeight > 0.dp && !(collapsePastHalf && heroVisible() < 0.001f)) {
             // "Whole cover" (#175): the square cover isn't cropped to the banner's shape; it sits whole on a blurred,
             // cropped copy of itself that fills the rest.
             val fit = settings.view.bleedFit == com.prism.music.data.prefs.BleedFit.FIT
+            val heroAlpha: () -> Float = { heroVisible() * (1f - canvasCover) * coverOverCanvas(canvasBehind, canvasBehindShown, p()) }
+            val reflectBlur = playerBg == com.prism.music.data.prefs.PlayerBackground.REFLECT_BLUR
+            val effectiveFade = if (reflectBlur) maxOf(heroFade, 0.32f) else heroFade
+            if (reflectBlur) {
+                val blackout = backdropBlackout(settings.player.backdropShow)
+                HeroReflectionLayer(
+                    reflection = rememberHeroReflection(songArt, settings.player.blur),
+                    heroHeight = heroHeight,
+                    heroFade = effectiveFade,
+                    fit = fit,
+                    alpha = { heroReflectionAlpha(heroVisible(), canvasBehind, canvasBehindShown, p(), fullBlur, blackout) },
+                )
+            }
             Box(
                 Modifier
                     .fillMaxWidth()
                     .height(heroHeight)
                     .graphicsLayer {
-                        alpha = heroVisible() * (1f - canvasCover) * coverOverCanvas(canvasBehind, canvasBehindShown, p())
+                        alpha = heroAlpha()
                         compositingStrategy = CompositingStrategy.Offscreen
                     }
                     .drawWithContent {
                         drawContent()
-                        drawRect(
-                            Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height * (1f - heroFade), endY = size.height),
-                            blendMode = BlendMode.DstIn,
-                        )
+                        val brush = if (reflectBlur) {
+                            heroBottomFadeBrush(startY = size.height * (1f - effectiveFade), endY = size.height)
+                        } else {
+                            Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height * (1f - heroFade), endY = size.height)
+                        }
+                        drawRect(brush, blendMode = BlendMode.DstIn)
                     },
             ) {
                 // Prism's own software frost of the cover, so it's soft below Android 12 too.
@@ -1126,7 +1184,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                 CanvasPlayer(
                     clip, canvasSaved, isPlaying,
                     Modifier.fillMaxWidth().height(heroHeight),
-                    bottomFade = heroFade,
+                    bottomFade = effectiveFade,
                     presentationAlpha = { heroT.value * (1f - 2f * p()).coerceIn(0f, 1f) * canvasBlendAlpha(blendState.value, song.id) },
                     onCoverChanged = { canvasCover = it },
                 )
@@ -1684,7 +1742,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     ) {
                         // #293: closer together over a full-bleed picture ("More room for the picture").
                         val tightDeck = bleedRoomy && !lyricsOpen && !queueOpen && !statsOpen
-                        val deckGap = if (compact) 6.dp else if (tightDeck) 8.dp else if (roomyCover) 12.dp else 18.dp
+                        val deckGap = if (compact) 4.dp else if (tightDeck) 6.dp else if (roomyCover) 10.dp else 14.dp
                         // With the lyrics open: Sing's one button at their lower right (1.7.8, V; their source is a line
                         // at their end), and the source as a button at the lower left when asked for (1.7.9).
                         // 1.9.0 Karaoke (preview): Sing's score, with "Score my singing" on.
@@ -1714,14 +1772,48 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 .filter { !compactPanel || it != com.prism.music.data.prefs.DeckPart.BUTTONS }
                             // #329: what's hidden leaves no hole; the hidden volume bar's room is shared between the gaps.
                             val spacing = deckSpacing(parts, settings.shows(PlayerPart.VOLUME), small, tight = tightDeck || compact)
+                            val qualityStats = rememberQualityNerdStats()
+                            val hasMinimalQuality = hasQualityLogo || lossyBadgeFor(
+                                stats = qualityStats,
+                                qualities = localQualities,
+                                active = activeLocalQuality,
+                                videoMode = videoMode,
+                                skipping = skippingTo != null,
+                                showStreamQuality = settings.showQuality,
+                            ) != null
+                            var centerChipVisible by remember { mutableStateOf(false) }
                             spacing.parts.forEachIndexed { i, part ->
                                 when (part) {
                                     com.prism.music.data.prefs.DeckPart.STRIP -> CurrentLyricStrip(lyricsState, isPlaying && !covered && !controlsGone, overScrubber = stripOverScrubber(spacing.parts, i), singleLine = compact, onClick = openLyrics)
-                                    com.prism.music.data.prefs.DeckPart.SCRUBBER -> PlayheadScrubber(position, pc.shownDuration) {
-                                        // Settings → Player → "Stream quality" hides it (the full stats stay in the ⋯ menu).
-                                        // In a song's opening seconds the middle offers its best part instead, while it's still ahead.
-                                        // Q0 (1.8.8.5): nothing during a skip-blend; until the hand-over the stream is still the old song's.
-                                        if (!SingWord() && !BestPartChip() && settings.showQuality && skippingTo == null) QualityLabel(Modifier.align(Alignment.Center), selected = statsOpen) { toggleStats() }
+                                    com.prism.music.data.prefs.DeckPart.SCRUBBER -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        PlayheadScrubber(position, pc.shownDuration) {
+                                            // Settings → Player → "Stream quality" hides it (the full stats stay in the ⋯ menu).
+                                            // In a song's opening seconds the middle offers its best part instead, while it's still ahead.
+                                            // Q0 (1.8.8.5): nothing during a skip-blend; until the hand-over the stream is still the old song's.
+                                            val shown = SingWord() || BestPartChip()
+                                            if (centerChipVisible != shown) SideEffect { centerChipVisible = shown }
+                                            if (!shown && !hasMinimalQuality && settings.showQuality && skippingTo == null) {
+                                                QualityLabel(
+                                                    Modifier.align(Alignment.Center),
+                                                    selected = statsOpen,
+                                                ) { toggleStats() }
+                                            }
+                                        }
+                                        LocalQualityBar(
+                                            songKey = song.id,
+                                            qualities = localQualities,
+                                            active = activeLocalQuality,
+                                            switching = qualitySwitching,
+                                            videoMode = videoMode,
+                                            skipping = skippingTo != null,
+                                            statsSelected = statsOpen,
+                                            compact = small || compact,
+                                            stats = qualityStats,
+                                            showStreamQuality = settings.showQuality,
+                                            bestPartVisible = centerChipVisible,
+                                            onSelect = { pc.setLocalQuality(it) },
+                                            onOpenStats = { toggleStats() },
+                                        )
                                     }
                                     com.prism.music.data.prefs.DeckPart.TRANSPORT ->
                                         TransportRow(
@@ -1741,7 +1833,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 // The gaps the deck always had after each part (none after the last); Small keeps them tight.
                                 spacing.gaps.getOrNull(i)?.let { Spacer(Modifier.height(it)) }
                             }
-                            Spacer(Modifier.height((if (small) 6.dp else deckGap) + spacing.below))
+                            Spacer(Modifier.height((if (small) 4.dp else deckGap) + spacing.below))
                         }
                         val smallDeck = (lyricsOpen || queueOpen) && panelPlayer == com.prism.music.data.prefs.PanelPlayer.SMALL
                         // The device line, with the sleep timer beside it while one is set (on its own when the line is hidden).
@@ -2308,3 +2400,29 @@ internal fun PlayerCoverImage(
 internal fun lyricsDeckHides(
     lyricsOpen: Boolean, controlsOpen: Boolean, volumeDragging: Boolean, singControls: Boolean, controlsStay: Boolean, karaokeScoring: Boolean,
 ): Boolean = lyricsOpen && controlsOpen && !volumeDragging && !singControls && !controlsStay && !karaokeScoring
+
+/**
+ * The next song's cover, blurred background (and Reflect blur's reflection) made while this one plays, so they're in
+ * the moment it starts instead of being worked out then. A little after the song starts, not at the same moment.
+ */
+@Composable
+private fun WarmNextSongArt(settings: com.prism.music.data.prefs.AppSettings) {
+    val c = LocalContainer.current
+    val queue by c.player.queue.collectAsState()
+    val index by c.player.currentIndex.collectAsState()
+    val next = remember(queue, index) { queue.indexOfFirst { it.index == index }.takeIf { it >= 0 }?.let { queue.getOrNull(it + 1)?.song } }
+    val art = next?.let { c.covers.art(it) } ?: return
+    val context = LocalContext.current
+    val bg = settings.player.background
+    LaunchedEffect(art, settings.fullBleedArtwork, bg, settings.player.blur) {
+        kotlinx.coroutines.delay(2_000)
+        runCatching {
+            warmPlayerArt(
+                context, art, settings.fullBleedArtwork,
+                meshToo = bg == com.prism.music.data.prefs.PlayerBackground.MESH,
+                blurStrength = settings.player.blur,
+                reflectToo = bg == com.prism.music.data.prefs.PlayerBackground.REFLECT_BLUR,
+            )
+        }
+    }
+}

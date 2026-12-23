@@ -117,7 +117,7 @@ class LocalMusic(
         // Music only (not ringtones, recordings or podcasts' downloads), and long enough to be a song. Some FLACs come in
         // with no length or not marked as music (Reddit, 1.7.6): FLAC is never a ringtone or a recording, so it's taken
         // either way, and a file with no length has it read from the file below.
-        val flac = "${MediaStore.Audio.Media.MIME_TYPE} IN ('audio/flac', 'audio/x-flac')"
+        val flac = "${MediaStore.Audio.Media.MIME_TYPE} IN ('audio/flac', 'audio/x-flac', 'audio/eac3', 'audio/eac3-joc', 'audio/ec3', 'audio/x-eac3', 'audio/ac4')"
         val selection = "(${MediaStore.Audio.Media.IS_MUSIC} != 0 OR $flac) AND " +
             "(${MediaStore.Audio.Media.DURATION} >= ? OR ${MediaStore.Audio.Media.DURATION} IS NULL OR ${MediaStore.Audio.Media.DURATION} = 0)"
         // Whether each album has artwork, looked at once per album (asking for art that isn't there fails every time the
@@ -331,7 +331,10 @@ class LocalMusic(
         private const val MIN_DURATION_MS = 20_000L
 
         /** Kinds of file kept when nothing can read their length: song formats, never a ringtone's or a recording's. */
-        private val KEPT_WITHOUT_LENGTH = setOf("audio/mp4", "audio/x-m4a", "audio/m4a", "audio/alac", "audio/flac", "audio/x-flac")
+        private val KEPT_WITHOUT_LENGTH = setOf(
+            "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/alac", "audio/flac", "audio/x-flac",
+            "audio/eac3", "audio/eac3-joc", "audio/ec3", "audio/x-eac3", "audio/ac4",
+        )
 
         /**
          * The length a file is listed with, in ms (0: not known), or null to leave it out (shorter than a song, or of

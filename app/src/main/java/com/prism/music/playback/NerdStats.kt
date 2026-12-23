@@ -40,6 +40,8 @@ data class NerdStats(
 fun fileFormatName(mime: String): String {
     val sub = mime.substringAfter('/').removePrefix("x-").lowercase()
     return when {
+        sub.contains("eac3-joc") || sub.contains("ec+3") || sub == "ac4" || sub == "ac-4" -> "Dolby Atmos"
+        sub == "eac3" || sub == "ec3" || sub == "ec-3" -> "Dolby Atmos"
         sub == "wav" || sub == "wave" || sub == "vnd.wave" -> "WAV"
         sub.startsWith("aif") -> "AIFF"
         sub == "mpeg" || sub == "mp3" -> "MP3"

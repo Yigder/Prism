@@ -557,6 +557,9 @@ class AudioEffects(
             AudioFormat.ENCODING_PCM_32BIT -> "PCM 32-bit"
             AudioFormat.ENCODING_OPUS -> "Opus (offload)"
             AudioFormat.ENCODING_AAC_LC -> "AAC (offload)"
+            AudioFormat.ENCODING_E_AC3_JOC -> "Dolby Atmos (E-AC-3 JOC)"
+            AudioFormat.ENCODING_E_AC3 -> "Dolby Digital Plus (E-AC-3)"
+            AudioFormat.ENCODING_AC4 -> "Dolby AC-4"
             else -> "Encoding $encoding"
         }
     }

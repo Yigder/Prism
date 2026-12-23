@@ -117,6 +117,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.unit.lerp
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.testTag
 import com.prism.music.data.prefs.ImmersiveArt
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.rememberHaptics
@@ -140,13 +143,30 @@ private fun lyricsAxis(): androidx.compose.ui.text.font.FontFamily? {
     return remember(choice) { choice?.let(com.prism.music.ui.theme.AppFonts::axis) }
 }
 
+/** Persists one-time tutorial hints for Immersive mode (e.g. swipe up from the bottom to leave). */
+internal object ImmersiveHints {
+    private const val PREFS = "immersive_hints"
+    private const val KEY_EXIT_SWIPE_SEEN = "exit_swipe_seen"
+
+    fun hasSeenExitSwipe(context: android.content.Context): Boolean =
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .getBoolean(KEY_EXIT_SWIPE_SEEN, false)
+
+    fun markExitSwipeSeen(context: android.content.Context) {
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_EXIT_SWIPE_SEEN, true)
+            .apply()
+    }
+}
+
 /**
  * Immersive mode (the player's ⋯ menu): the cover fills the screen (its animated version when it has one) and the
  * lyrics play over its lower part, a line at a time, as in a lyric video. How much of the cover shows is up to the
  * listener ([ImmersiveArt]): zoomed out, it sits at the top and dissolves into a blurred copy of itself. Nothing else
  * shows; a tap brings up a settings button for a few seconds (back to the normal player, artwork size, lyrics timing
  * and source, the song's options). Swipe left or right for the next or previous song, as on the normal player; a drag
- * down closes the player.
+ * down closes the player; swiping up from the bottom reveals a Leave immersive mode button (or exits directly when pulled further).
  */
 @Composable
 fun ImmersivePlayer(
@@ -170,6 +190,7 @@ fun ImmersivePlayer(
     onCollapse: () -> Unit,
 ) {
     val view = LocalView.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     val c = LocalContainer.current
     val settings by c.settings.flow.collectAsState()
     val art = settings.immersiveArt
@@ -184,6 +205,27 @@ fun ImmersivePlayer(
     // A press on the controls keeps them up a while longer.
     var poke by remember { mutableStateOf(0) }
     LaunchedEffect(button, menu, pressing, poke) { if (button && !menu && !pressing) { delay(4000); button = false } }
+
+    // Swipe up from the bottom reveals the Leave immersive mode pill (auto-hides after 4.5 s); pulling higher exits immediately.
+    var exitPillShown by remember { mutableStateOf(false) }
+    var exitPullProgress by remember { mutableFloatStateOf(0f) }
+    var exitDirectReady by remember { mutableStateOf(false) }
+    LaunchedEffect(exitPillShown) { if (exitPillShown) { delay(4500); exitPillShown = false } }
+
+    // First-time user tutorial explaining the swipe-up-from-bottom exit gesture.
+    var showExitTutorial by remember { mutableStateOf(false) }
+    val dismissTutorial: () -> Unit = {
+        showExitTutorial = false
+        ImmersiveHints.markExitSwipeSeen(context)
+    }
+    LaunchedEffect(Unit) {
+        if (!ImmersiveHints.hasSeenExitSwipe(context)) {
+            delay(650)
+            if (!ImmersiveHints.hasSeenExitSwipe(context) && !exitPillShown) {
+                showExitTutorial = true
+            }
+        }
+    }
 
     // Edge to edge for real: the system bars hide (a swipe from the edge shows them for a moment), and the screen stays on.
     DisposableEffect(Unit) {
@@ -220,12 +262,64 @@ fun ImmersivePlayer(
                     CustomAccessibilityAction(tr(R.string.close_the_player)) { onCollapse(); true },
                 )
             }
-            .pointerInput(Unit) { detectTapGestures(onTap = { button = !button }) }
             .pointerInput(Unit) {
+                detectTapGestures(
+                    onTap = {
+                        if (exitPillShown) exitPillShown = false else button = !button
+                    },
+                )
+            }
+            .pointerInput(Unit) {
+                val showMark = 64.dp.toPx()
+                val directExitMark = 176.dp.toPx()
+                var upMarked = false
+                var directMarked = false
                 detectVerticalDragGestures(
-                    onDragEnd = { if (drag > 220f) onCollapse(); drag = 0f },
-                    onDragCancel = { drag = 0f },
-                ) { change, amount -> change.consume(); drag += amount }
+                    onDragStart = {
+                        drag = 0f
+                        exitPullProgress = 0f
+                        exitDirectReady = false
+                        upMarked = false
+                        directMarked = false
+                    },
+                    onDragEnd = {
+                        val up = -drag
+                        when {
+                            drag > 220f -> onCollapse()
+                            up >= directExitMark -> {
+                                dismissTutorial()
+                                haptics.gestureEnd()
+                                onExit()
+                            }
+                            up >= showMark -> {
+                                dismissTutorial()
+                                exitPillShown = true
+                            }
+                        }
+                        drag = 0f
+                        exitPullProgress = 0f
+                        exitDirectReady = false
+                    },
+                    onDragCancel = {
+                        drag = 0f
+                        exitPullProgress = 0f
+                        exitDirectReady = false
+                    },
+                ) { change, amount ->
+                    change.consume()
+                    drag += amount
+                    val up = (-drag).coerceAtLeast(0f)
+                    exitPullProgress = (up / showMark).coerceIn(0f, 1f)
+                    exitDirectReady = up >= directExitMark
+                    if (up >= showMark && !upMarked) {
+                        upMarked = true
+                        haptics.threshold()
+                    }
+                    if (up >= directExitMark && !directMarked) {
+                        directMarked = true
+                        haptics.tick()
+                    }
+                }
             }
             .pointerInput(Unit) {
                 val mark = 72.dp.toPx()
@@ -386,6 +480,55 @@ fun ImmersivePlayer(
                     onHeld = { haptics.gestureEnd(); onExit() },
                 )
             }
+        }
+
+        val controlsShown = button || menu || settings.immersiveControls
+        val bottomAnchor by androidx.compose.animation.core.animateDpAsState(
+            targetValue = insets.calculateBottomPadding() + if (controlsShown) 112.dp else 32.dp,
+            animationSpec = tween(240, easing = FastOutSlowInEasing),
+            label = "immersiveBottomAnchor",
+        )
+
+        // ---- Swipe-up Leave immersive mode button: follows the finger up and pins briefly for a single tap.
+        val showExitPill = (exitPillShown || exitPullProgress > 0.08f) && !menu
+        val livePullAlpha = if (exitPillShown) 1f else exitPullProgress.coerceIn(0f, 1f)
+        AnimatedVisibility(
+            visible = showExitPill,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = bottomAnchor),
+            enter = fadeIn(tween(180)) + slideInVertically(tween(220)) { it / 2 },
+            exit = fadeOut(tween(260)) + slideOutVertically(tween(240)) { it / 2 },
+        ) {
+            ImmersiveExitPill(
+                directReady = exitDirectReady,
+                pullAlpha = livePullAlpha,
+                onClick = {
+                    dismissTutorial()
+                    exitPillShown = false
+                    haptics.click()
+                    onExit()
+                },
+            )
+        }
+
+        // ---- First-time user tutorial for leaving immersive mode by swiping up from the bottom.
+        AnimatedVisibility(
+            visible = showExitTutorial && !showExitPill && !menu,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(horizontal = 24.dp)
+                .padding(bottom = bottomAnchor),
+            enter = fadeIn(tween(320)) + slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it / 2 },
+            exit = fadeOut(tween(220)) + slideOutVertically(tween(220)) { it / 2 },
+        ) {
+            ImmersiveExitTutorial(
+                reduceMotion = settings.reduceMotion,
+                onDismiss = {
+                    haptics.tick()
+                    dismissTutorial()
+                },
+            )
         }
     }
 
@@ -782,4 +925,136 @@ private fun ImmersiveGlyph(icon: androidx.compose.ui.graphics.vector.ImageVector
         Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = description, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, description, Modifier.size(26.dp), tint = Color.White) }
+}
+
+/** Floating frosted-glass pill revealed by swiping up from the bottom of Immersive mode. */
+@Composable
+internal fun ImmersiveExitPill(
+    directReady: Boolean,
+    pullAlpha: Float = 1f,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val label = tr(R.string.leave_immersive_mode)
+    val borderBrush = if (directReady) {
+        com.prism.music.ui.theme.PrismTokens.spectrumRing()
+    } else {
+        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.28f), Color.White.copy(alpha = 0.06f)))
+    }
+    Row(
+        modifier
+            .testTag("immersiveExitButton")
+            .graphicsLayer {
+                alpha = pullAlpha.coerceIn(0f, 1f)
+                val s = if (directReady) 1.04f else 0.94f + 0.06f * pullAlpha.coerceIn(0f, 1f)
+                scaleX = s
+                scaleY = s
+            }
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.42f))
+            .background(Color.White.copy(alpha = if (directReady) 0.16f else 0.11f))
+            .border(if (directReady) 1.2.dp else 0.8.dp, borderBrush, CircleShape)
+            .clickable(onClickLabel = label, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(PrismIcons.FullscreenExit, null, Modifier.size(18.dp), tint = Color.White)
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Medium,
+            color = Color.White,
+            maxLines = 1,
+        )
+    }
+}
+
+/** First-time frosted-glass tutorial teaching the swipe-up-from-bottom exit gesture in Immersive mode. */
+@Composable
+internal fun ImmersiveExitTutorial(
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+    onDismiss: () -> Unit,
+) {
+    val bobOffset = if (reduceMotion) {
+        0f
+    } else {
+        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "swipeHintBob")
+        val y by transition.animateFloat(
+            initialValue = 2.5f,
+            targetValue = -3.5f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                animation = tween(900, easing = FastOutSlowInEasing),
+                repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
+            ),
+            label = "swipeChevronY",
+        )
+        y
+    }
+    val shape = RoundedCornerShape(22.dp)
+    Column(
+        modifier
+            .testTag("immersiveExitTutorial")
+            .widthIn(max = 312.dp)
+            .clip(shape)
+            .background(Color.Black.copy(alpha = 0.52f))
+            .background(Color.White.copy(alpha = 0.10f))
+            .border(
+                0.8.dp,
+                Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.26f), Color.White.copy(alpha = 0.05f))),
+                shape,
+            )
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                PrismIcons.ChevronUp,
+                null,
+                Modifier
+                    .size(20.dp)
+                    .graphicsLayer { translationY = bobOffset.dp.toPx() },
+                tint = Color.White,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            tr(R.string.immersive_swipe_up_title),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            tr(R.string.immersive_swipe_up_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = Color.White.copy(alpha = 0.78f),
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(12.dp))
+        Box(
+            Modifier
+                .testTag("immersiveTutorialGotIt")
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable(onClick = onDismiss)
+                .padding(horizontal = 20.dp, vertical = 7.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                tr(R.string.immersive_tutorial_got_it),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.Black,
+            )
+        }
+    }
 }

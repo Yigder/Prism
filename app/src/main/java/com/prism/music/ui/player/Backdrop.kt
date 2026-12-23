@@ -11,6 +11,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -199,11 +201,17 @@ internal fun playerCoverRequest(context: android.content.Context, url: String?, 
  * player then has them in its first frame rather than taking them mid-slide. Only while Prism is on screen (nothing
  * here runs for a song that changes with the phone in a pocket). On the main thread, the work off it.
  */
-internal suspend fun warmPlayerArt(context: android.content.Context, art: String, fullBleed: Boolean, meshToo: Boolean, blurStrength: Float) {
+internal suspend fun warmPlayerArt(context: android.content.Context, art: String, fullBleed: Boolean, meshToo: Boolean, blurStrength: Float, reflectToo: Boolean = false) {
     if (meshToo && meshCache[art] == null) buildMesh(context, art)
     val step = blurStep(blurStrength)
     val key = blurKey(art, step)
     if (blurCache[key] == null) buildBlur(context, art, step)?.let { blurCache[key] = it }
+    // Reflect blur: the cover's reflection too, so it's there the moment the song starts.
+    if (reflectToo && synchronized(reflectionCache) { reflectionCache[key] } == null) {
+        runCatching { decodeSmall(context, art, 160) }.getOrNull()
+            ?.let { bmp -> withContext(Dispatchers.Default) { buildHeroReflection(bmp, blurStrength) } }
+            ?.let { built -> synchronized(reflectionCache) { reflectionCache[key] = built } }
+    }
     // Last: a picture with one address whatever the size (a file's cover) keeps one copy in memory, the last one asked for.
     SingletonImageLoader.get(context).execute(playerCoverRequest(context, hiRes(art, 1200), fullBleed))
 }
@@ -253,7 +261,7 @@ fun ArtworkMeshBackdrop(
         if (current == null) { shown = next; return@LaunchedEffect }
         incoming = next
         fade.snapTo(0f)
-        fade.animateTo(1f, tween(900, easing = FastOutSlowInEasing))
+        fade.animateTo(1f, tween(450, easing = FastOutSlowInEasing))
         shown = next
         incoming = null
     }
@@ -578,7 +586,7 @@ internal fun capLuminance(bmp: Bitmap, ceiling: Double): Bitmap {
     return out
 }
 
-private fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
+internal fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
     val w = src.width
     val h = src.height
     if (w < 1 || h < 1) return null
@@ -645,14 +653,17 @@ fun rememberFullArtworkBlur(url: String?, strength: Float = 1f, sharp: Boolean =
     val context = LocalContext.current
     val step = blurStep(strength)
     val key = url?.let { sharpBlurKey(it, step, sharp) }
+    // The last song's blur stays up until the new one is made, so the background never dips to dark in between.
+    val held = remember { mutableStateOf<ImageBitmap?>(null) }
     var image by remember(key) { mutableStateOf(key?.let(blurCache::get)) }
+    LaunchedEffect(image) { image?.let { held.value = it } }
     LaunchedEffect(key) {
         if (url == null || key == null || image != null) return@LaunchedEffect
         val blurred = (if (sharp) buildSharp(context, url) else buildBlur(context, url, step)) ?: return@LaunchedEffect
         blurCache[key] = blurred
         image = blurred
     }
-    return image
+    return image ?: held.value.takeIf { key != null }
 }
 
 private fun blurStep(strength: Float) = (strength.coerceIn(0.4f, 1.8f) * 10).roundToInt()
@@ -678,13 +689,36 @@ private suspend fun buildSharp(context: android.content.Context, url: String): I
     return withContext(Dispatchers.Default) { capLuminance(bmp.copy(Bitmap.Config.ARGB_8888, true), BLUR_CEILING) }.asImageBitmap()
 }
 
+/** How long a new song's cover, blurred background and reflection take to come in over the last one's. */
+internal const val PLAYER_ART_SWAP_MS = 280
+
 @Composable
 fun FullArtworkBlurBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier, scrim: Float = 1f) {
-    val a by animateFloatAsState(if (image != null) 1f else 0f, tween(320), label = "blurImg")
+    val a by animateFloatAsState(if (image != null) 1f else 0f, tween(PLAYER_ART_SWAP_MS), label = "blurImg")
+    // The new song's blur fades in over the last one's, which stays whole underneath: no dip to dark between them.
+    var current by remember { mutableStateOf(image) }
+    var leaving by remember { mutableStateOf<ImageBitmap?>(null) }
+    val mix = remember { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(image) {
+        if (image === current) return@LaunchedEffect
+        val last = current
+        if (last == null || image == null) { leaving = null; current = image; return@LaunchedEffect }
+        mix.snapTo(0f)
+        leaving = last
+        current = image
+        mix.animateTo(1f, tween(PLAYER_ART_SWAP_MS, easing = FastOutSlowInEasing))
+        leaving = null
+    }
     Box(modifier.fillMaxSize().background(PlayerFallbackBackdrop)) {
-        image?.let {
+        leaving?.let {
             val painter = remember(it) { BitmapPainter(it) }
             Image(painter, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = a; scaleX = 1.15f; scaleY = 1.15f })
+        }
+        current?.let {
+            val painter = remember(it) { BitmapPainter(it) }
+            Image(painter, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
+                alpha = a * (if (leaving != null) mix.value else 1f); scaleX = 1.15f; scaleY = 1.15f
+            })
         }
         Canvas(Modifier.fillMaxSize()) {
             drawRect(Brush.verticalGradient(
@@ -693,4 +727,210 @@ fun FullArtworkBlurBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier, 
         }
     }
 }
+
+/** Pre-blurred cover stitched seamlessly to its vertically mirrored reflection directly below the cover edge. */
+@Immutable
+class HeroReflection internal constructor(
+    internal val image: ImageBitmap,
+    /** Fraction of [image] height occupied by the cover itself (the rest below is the vertically mirrored reflection). */
+    internal val seamFraction: Float,
+)
+
+private val reflectionCache = object : LinkedHashMap<String, HeroReflection>(0, 0.75f, true) {
+    override fun removeEldestEntry(eldest: Map.Entry<String, HeroReflection>) = size > 8
+}
+
+/** How far below the full-bleed cover the blurred reflection extends, as a fraction of the cover's height. */
+internal const val HERO_REFLECTION_BELOW = 0.85f
+
+/** Peak luminance of the frosted hero reflection so vivid colors stay rich while bright covers stay readable. */
+private const val HERO_REFLECTION_CEILING = 0.58
+
+/**
+ * Stitches [src] (top) to a vertically mirrored copy of its lower portion (bottom) and builds a progressive
+ * Gaussian blur across the seam: a silky frosted blur near the cover edge smoothly deepening into ambient
+ * mist further down, so the sharp cover melts into a seamless glass-like reflection with zero horizon line.
+ */
+internal fun buildHeroReflection(src: Bitmap, blurStrength: Float = 1f): HeroReflection? {
+    val w = src.width
+    val h = src.height
+    if (w < 2 || h < 2) return null
+    val refH = (h * HERO_REFLECTION_BELOW).roundToInt().coerceAtLeast(1)
+    val totalH = h + refH
+    val srcPx = IntArray(w * h)
+    src.getPixels(srcPx, 0, w, 0, 0, w, h)
+    val stitched = IntArray(w * totalH)
+    // Top: original cover rows (0 until h)
+    System.arraycopy(srcPx, 0, stitched, 0, w * h)
+    // Bottom: vertically mirrored cover rows starting right at the bottom edge (h - 1 down to 0)
+    for (ry in 0 until refH) {
+        val sy = (h - 1 - ry).coerceIn(0, h - 1)
+        System.arraycopy(srcPx, sy * w, stitched, (h + ry) * w, w)
+    }
+    val strength = blurStrength.coerceIn(0.5f, 1.5f)
+    val nearSigma = (w * 0.032f * strength).coerceIn(2f, 12f)
+    val farSigma = (w * 0.115f * strength).coerceIn(7f, 32f)
+    val nearPx = stitched.copyOf()
+    val farPx = stitched.copyOf()
+    gaussianBlur(nearPx, w, totalH, nearSigma, nearSigma)
+    gaussianBlur(farPx, w, totalH, farSigma, farSigma)
+
+    // Progressive vertical blend: frosted near the cover's bottom fade & seam, melting into deep mist below.
+    val outPx = IntArray(w * totalH)
+    val rampStart = h * 0.68f
+    val rampEnd = h * 1.48f
+    val rampSpan = (rampEnd - rampStart).coerceAtLeast(1f)
+    for (y in 0 until totalH) {
+        val u = ((y - rampStart) / rampSpan).coerceIn(0f, 1f)
+        val t = (0.5 - 0.5 * kotlin.math.cos(u * Math.PI)).toFloat()
+        val inv = 1f - t
+        val row = y * w
+        for (x in 0 until w) {
+            val idx = row + x
+            val a = nearPx[idx]
+            val b = farPx[idx]
+            val r = (((a shr 16) and 0xFF) * inv + ((b shr 16) and 0xFF) * t + 0.5f).toInt().coerceIn(0, 255)
+            val g = (((a shr 8) and 0xFF) * inv + ((b shr 8) and 0xFF) * t + 0.5f).toInt().coerceIn(0, 255)
+            val bl = ((a and 0xFF) * inv + (b and 0xFF) * t + 0.5f).toInt().coerceIn(0, 255)
+            outPx[idx] = (0xFF shl 24) or (r shl 16) or (g shl 8) or bl
+        }
+    }
+    val bmp = Bitmap.createBitmap(outPx, w, totalH, Bitmap.Config.ARGB_8888)
+    capLuminance(bmp, HERO_REFLECTION_CEILING)
+    bmp.prepareToDraw()
+    return HeroReflection(bmp.asImageBitmap(), h.toFloat() / totalH.toFloat())
+}
+
+@Composable
+fun rememberHeroReflection(url: String?, blurStrength: Float = 1f): HeroReflection? {
+    val context = LocalContext.current
+    val step = blurStep(blurStrength)
+    val key = url?.let { blurKey(it, step) }
+    val held = remember { mutableStateOf<HeroReflection?>(null) }
+    var reflection by remember(key) {
+        mutableStateOf(if (key == null) null else synchronized(reflectionCache) { reflectionCache[key] } ?: held.value)
+    }
+    LaunchedEffect(reflection) { held.value = reflection }
+    LaunchedEffect(key) {
+        if (url == null || key == null) return@LaunchedEffect
+        synchronized(reflectionCache) { reflectionCache[key] }?.let { reflection = it; return@LaunchedEffect }
+        val bmp = runCatching { decodeSmall(context, url, 160) }.getOrNull() ?: return@LaunchedEffect
+        val built = withContext(Dispatchers.Default) { buildHeroReflection(bmp, blurStrength) } ?: return@LaunchedEffect
+        synchronized(reflectionCache) { reflectionCache[key] = built }
+        reflection = built
+    }
+    return reflection
+}
+
+/** Smooth cosine S-curve DstIn fade brush for the bottom of a full-bleed cover (avoids linear edge kinks). */
+internal fun heroBottomFadeBrush(startY: Float, endY: Float): Brush = Brush.verticalGradient(
+    0.00f to Color.Black,
+    0.12f to Color.Black.copy(alpha = 0.96f),
+    0.26f to Color.Black.copy(alpha = 0.84f),
+    0.42f to Color.Black.copy(alpha = 0.63f),
+    0.58f to Color.Black.copy(alpha = 0.38f),
+    0.74f to Color.Black.copy(alpha = 0.16f),
+    0.88f to Color.Black.copy(alpha = 0.04f),
+    1.00f to Color.Transparent,
+    startY = startY,
+    endY = endY,
+)
+
+/**
+ * Draws the progressively blurred cover + vertically mirrored reflection directly behind the full-bleed cover's
+ * bottom fade, carrying the cover's exact bottom edge colors down into the player backdrop with zero seam.
+ */
+@Composable
+internal fun HeroReflectionLayer(
+    reflection: HeroReflection?,
+    heroHeight: Dp,
+    heroFade: Float,
+    fit: Boolean,
+    alpha: () -> Float,
+    modifier: Modifier = Modifier,
+) {
+    val ref = reflection ?: return
+    // The last song's reflection dissolves into the new one (quickly) rather than cutting over.
+    var current by remember { mutableStateOf(ref) }
+    var leaving by remember { mutableStateOf<HeroReflection?>(null) }
+    val mix = remember { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(ref) {
+        if (ref === current) return@LaunchedEffect
+        mix.snapTo(0f)
+        leaving = current
+        current = ref
+        mix.animateTo(1f, tween(PLAYER_ART_SWAP_MS, easing = FastOutSlowInEasing))
+        leaving = null
+    }
+    val totalHeight = heroHeight * (1f + HERO_REFLECTION_BELOW)
+    Canvas(
+        modifier
+            .fillMaxWidth()
+            .height(totalHeight)
+            .graphicsLayer {
+                this.alpha = alpha()
+                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen
+            },
+    ) {
+        val heroPx = size.height / (1f + HERO_REFLECTION_BELOW)
+        fun drawReflection(r: HeroReflection, a: Float) {
+            val img = r.image
+            val srcSeamY = (img.height * r.seamFraction).roundToInt().coerceIn(1, img.height - 1)
+            // Compute horizontal crop matching ContentScale.Crop for the cover box so x-coordinates align 1:1 with the sharp cover.
+            val coverAspect = size.width / heroPx.coerceAtLeast(1f)
+            val srcCoverAspect = img.width.toFloat() / srcSeamY.toFloat()
+            val (srcX, srcW) = if (!fit && srcCoverAspect > coverAspect) {
+                val cw = (srcSeamY * coverAspect).roundToInt().coerceIn(1, img.width)
+                ((img.width - cw) / 2) to cw
+            } else {
+                0 to img.width
+            }
+            drawImage(
+                image = img,
+                srcOffset = IntOffset(srcX, 0),
+                srcSize = IntSize(srcW, img.height),
+                dstOffset = IntOffset.Zero,
+                dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+                alpha = a,
+                filterQuality = FilterQuality.Medium,
+            )
+        }
+        val t = mix.value
+        leaving?.takeIf { t < 1f }?.let { drawReflection(it, 1f) }
+        drawReflection(current, if (leaving != null) t else 1f)
+        // Gentle legibility veil behind the title/artist rows so white text stays crisp even on bright covers,
+        // while keeping the reflection right at the seam luminous and true to the artwork.
+        val veilTop = heroPx * 0.90f
+        drawRect(
+            Brush.verticalGradient(
+                0.00f to Color.Transparent,
+                0.24f to Color.Black.copy(alpha = 0.16f),
+                0.56f to Color.Black.copy(alpha = 0.30f),
+                1.00f to Color.Transparent,
+                startY = veilTop,
+                endY = size.height,
+            ),
+        )
+        // Progressive-blur feather: rises smoothly under the cover's fade zone, peaks cleanly across the seam,
+        // then dissolves organically into the player's backdrop blur below.
+        val seamFrac = 1f / (1f + HERO_REFLECTION_BELOW)
+        val fadeSpan = maxOf(heroFade, 0.32f)
+        val startFrac = ((1f - fadeSpan * 1.12f) * seamFrac).coerceIn(0f, seamFrac)
+        val peakFrac = ((1f - fadeSpan * 0.38f) * seamFrac).coerceIn(startFrac + 0.01f, seamFrac)
+        drawRect(
+            Brush.verticalGradient(
+                0.00f to Color.Transparent,
+                startFrac to Color.Transparent,
+                peakFrac to Color.Black.copy(alpha = 0.98f),
+                seamFrac to Color.Black.copy(alpha = 0.96f),
+                (seamFrac + (1f - seamFrac) * 0.24f) to Color.Black.copy(alpha = 0.78f),
+                (seamFrac + (1f - seamFrac) * 0.50f) to Color.Black.copy(alpha = 0.44f),
+                (seamFrac + (1f - seamFrac) * 0.76f) to Color.Black.copy(alpha = 0.16f),
+                1.00f to Color.Transparent,
+            ),
+            blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+        )
+    }
+}
+
 

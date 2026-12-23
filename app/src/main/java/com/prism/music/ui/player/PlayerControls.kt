@@ -205,7 +205,7 @@ fun ThinSlider(
     Box(
         modifier
             .fillMaxWidth()
-            .height(activeHeight + 22.dp)
+            .height(activeHeight + 18.dp)
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -518,7 +518,18 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
             markTag = com.prism.music.ui.screens.TRANSITION_PLAYER_MARK_TAG,
             markLabel = tr(R.string.transition_edit),
         )
-        Box(Modifier.fillMaxWidth().offset(y = (-9).dp).heightIn(min = 16.dp)) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .animateContentSize(tween(280, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                .heightIn(min = 16.dp)
+                .layout { measurable, constraints ->
+                    val p = measurable.measure(constraints)
+                    val lift = 7.dp.roundToPx()
+                    val h = (p.height - lift).coerceAtLeast(10.dp.roundToPx())
+                    layout(p.width, h) { p.placeRelative(0, -lift) }
+                },
+        ) {
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -1801,8 +1812,9 @@ fun PlayerMarquee(text: androidx.compose.ui.text.AnnotatedString, style: TextSty
  */
 fun qualityText(stats: com.prism.music.playback.NerdStats): String {
     val codec = stats.codec.takeIf { it.isNotBlank() }?.let(::codecName).orEmpty()
-    val lossless = stats.source.startsWith("Lossless") ||
-        listOf("flac", "alac", "wav", "pcm", "aiff", "raw").any { stats.codec.contains(it, true) }
+    val atmos = stats.source.startsWith("Dolby Atmos") || com.prism.music.data.local.OwnFiles.isAtmosMime(stats.codec)
+    val lossless = !atmos && (stats.source.startsWith("Lossless") ||
+        listOf("flac", "alac", "wav", "pcm", "aiff", "raw").any { stats.codec.contains(it, true) })
     return when {
         stats.source == "Downloaded" -> {
             val detail = when {
@@ -1814,6 +1826,13 @@ fun qualityText(stats: com.prism.music.playback.NerdStats): String {
         // One of your own files (#314): "MP3 · 320 kbps, from your file".
         stats.source.startsWith(com.prism.music.data.local.OwnFiles.SOURCE + " · ") ->
             tr(R.string.x_from_your_file, stats.source.removePrefix(com.prism.music.data.local.OwnFiles.SOURCE + " · "))
+        atmos -> {
+            listOfNotNull(
+                "Dolby Atmos",
+                stats.streamBitrateKbps.takeIf { it > 0 }?.let { "$it kbps" },
+                stats.sampleRate.takeIf { it > 0 }?.let(::sampleRateText),
+            ).joinToString(" · ")
+        }
         lossless -> {
             // The file's own format when Prism knows it ("On this phone · WAV", "Lossless · FLAC on this phone").
             val named = Regex("\\b(WAV|AIFF|FLAC|ALAC)\\b").find(stats.source)?.value
