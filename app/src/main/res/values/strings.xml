@@ -5255,6 +5255,11 @@
     <string name="gone_searching">Searching %1$d of %2$d…</string>
     <string name="gone_no_match">No match found</string>
     <string name="gone_unread">The new songs were added, but the playlist couldn\'t be read, so nothing was taken out</string>
+    <string name="smooth_order">Smooth order</string>
+    <string name="smooth_order_name">%1$s (smooth)</string>
+    <string name="smooth_order_saved">Saved as %1$s</string>
+    <string name="smooth_order_save_new">Save as a new playlist</string>
+    <string name="smooth_order_keep">Keep this order</string>
     <string name="measure_now">Measure now</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Measuring the songs on this phone. On Wi-Fi, the others are measured too.</string>
     <string name="smart_fast_and_liked">Fast and liked</string>

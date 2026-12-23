@@ -4771,6 +4771,11 @@
     <string name="gone_searching">正在尋找第 %1$d 首，共 %2$d 首…</string>
     <string name="gone_no_match">找不到相符的歌曲</string>
     <string name="gone_unread">新歌曲已加入，但無法讀取播放清單，因此沒有移除任何歌曲</string>
+    <string name="smooth_order">順暢排序</string>
+    <string name="smooth_order_name">%1$s（順暢）</string>
+    <string name="smooth_order_saved">已儲存為 %1$s</string>
+    <string name="smooth_order_save_new">儲存為新播放清單</string>
+    <string name="smooth_order_keep">保留此順序</string>
     <string name="measure_now">立即測量</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">正在測量這支手機上的歌曲。連上 Wi-Fi 時也會測量其他歌曲。</string>
     <string name="smart_fast_and_liked">快節奏且已按讚</string>

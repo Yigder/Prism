@@ -4853,6 +4853,11 @@
     <string name="gone_searching">Keresés: %1$d / %2$d…</string>
     <string name="gone_no_match">Nincs találat</string>
     <string name="gone_unread">Az új dalok bekerültek, de a lejátszási listát nem sikerült beolvasni, ezért semmi sem lett eltávolítva</string>
+    <string name="smooth_order">Gördülékeny sorrend</string>
+    <string name="smooth_order_name">%1$s (gördülékeny)</string>
+    <string name="smooth_order_saved">Mentve: %1$s</string>
+    <string name="smooth_order_save_new">Mentés új lejátszási listaként</string>
+    <string name="smooth_order_keep">Sorrend megtartása</string>
     <string name="measure_now">Mérés most</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">A telefonon lévő dalok mérése folyik. Wi-Fin a többié is.</string>
     <string name="smart_fast_and_liked">Gyors és kedvelt</string>

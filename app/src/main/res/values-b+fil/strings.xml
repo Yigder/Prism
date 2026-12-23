@@ -4853,6 +4853,11 @@
     <string name="gone_searching">Hinahanap ang %1$d sa %2$d…</string>
     <string name="gone_no_match">Walang nahanap na tugma</string>
     <string name="gone_unread">Naidagdag ang mga bagong kanta, pero hindi mabasa ang playlist, kaya walang inalis</string>
+    <string name="smooth_order">Swabeng ayos</string>
+    <string name="smooth_order_name">%1$s (swabe)</string>
+    <string name="smooth_order_saved">Na-save bilang %1$s</string>
+    <string name="smooth_order_save_new">I-save bilang bagong playlist</string>
+    <string name="smooth_order_keep">Panatilihin ang ayos na ito</string>
     <string name="measure_now">Sukatin ngayon</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Sinusukat ang mga kanta sa phone na ito. Sa Wi-Fi, pati ang iba.</string>
     <string name="smart_fast_and_liked">Mabilis at gusto</string>

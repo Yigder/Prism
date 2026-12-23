@@ -5017,6 +5017,11 @@
     <string name="gone_searching">Шукаю %1$d з %2$d…</string>
     <string name="gone_no_match">Збігів немає</string>
     <string name="gone_unread">Нові пісні додано, але прочитати плейлист не вдалося, тому нічого не прибрано</string>
+    <string name="smooth_order">Плавний порядок</string>
+    <string name="smooth_order_name">%1$s (плавно)</string>
+    <string name="smooth_order_saved">Збережено як %1$s</string>
+    <string name="smooth_order_save_new">Зберегти як новий плейлист</string>
+    <string name="smooth_order_keep">Залишити цей порядок</string>
     <string name="measure_now">Виміряти зараз</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Вимірюються пісні на цьому телефоні. Через Wi-Fi — і решта.</string>
     <string name="smart_fast_and_liked">Швидкі й улюблені</string>

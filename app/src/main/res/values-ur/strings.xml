@@ -4853,6 +4853,11 @@
     <string name="gone_searching">%2$d میں سے %1$d تلاش کر رہے ہیں…</string>
     <string name="gone_no_match">کوئی مماثلت نہیں ملی</string>
     <string name="gone_unread">نئے گانے شامل ہو گئے، مگر پلے لسٹ پڑھی نہیں جا سکی، اس لیے کچھ نہیں ہٹایا گیا</string>
+    <string name="smooth_order">ہموار ترتیب</string>
+    <string name="smooth_order_name">%1$s (ہموار)</string>
+    <string name="smooth_order_saved">%1$s کے نام سے محفوظ ہوا</string>
+    <string name="smooth_order_save_new">نئی پلے لسٹ کے طور پر محفوظ کریں</string>
+    <string name="smooth_order_keep">یہی ترتیب رکھیں</string>
     <string name="measure_now">ابھی ناپیں</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">اس فون کے گانے ناپے جا رہے ہیں۔ Wi-Fi پر باقی بھی۔</string>
     <string name="smart_fast_and_liked">تیز اور پسندیدہ</string>

@@ -4853,6 +4853,11 @@
     <string name="gone_searching">%2$d में से %1$d खोज रहे हैं…</string>
     <string name="gone_no_match">कोई मिलान नहीं मिला</string>
     <string name="gone_unread">नए गाने जुड़ गए, पर प्लेलिस्ट पढ़ी नहीं जा सकी, इसलिए कुछ नहीं हटाया गया</string>
+    <string name="smooth_order">स्मूद क्रम</string>
+    <string name="smooth_order_name">%1$s (स्मूद)</string>
+    <string name="smooth_order_saved">%1$s नाम से सेव हुई</string>
+    <string name="smooth_order_save_new">नई प्लेलिस्ट के रूप में सेव करें</string>
+    <string name="smooth_order_keep">यही क्रम रखें</string>
     <string name="measure_now">अभी मापें</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">इस फ़ोन के गाने मापे जा रहे हैं। Wi-Fi पर बाकी भी।</string>
     <string name="smart_fast_and_liked">तेज़ और पसंद किए</string>

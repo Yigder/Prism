@@ -5017,6 +5017,11 @@
     <string name="gone_searching">Hledám %1$d z %2$d…</string>
     <string name="gone_no_match">Žádná shoda</string>
     <string name="gone_unread">Nové skladby byly přidány, ale playlist se nepodařilo načíst, takže se nic neodebralo</string>
+    <string name="smooth_order">Plynulé pořadí</string>
+    <string name="smooth_order_name">%1$s (plynule)</string>
+    <string name="smooth_order_saved">Uloženo jako %1$s</string>
+    <string name="smooth_order_save_new">Uložit jako nový playlist</string>
+    <string name="smooth_order_keep">Ponechat toto pořadí</string>
     <string name="measure_now">Změřit teď</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Měří se skladby v tomto telefonu. Na Wi-Fi i ostatní.</string>
     <string name="smart_fast_and_liked">Rychlé a oblíbené</string>

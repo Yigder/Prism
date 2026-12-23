@@ -4853,6 +4853,11 @@
     <string name="gone_searching">%2$dটির মধ্যে %1$dটি খোঁজা হচ্ছে…</string>
     <string name="gone_no_match">কোনো মিল পাওয়া যায়নি</string>
     <string name="gone_unread">নতুন গানগুলো যোগ হয়েছে, কিন্তু প্লেলিস্টটি পড়া যায়নি, তাই কিছু সরানো হয়নি</string>
+    <string name="smooth_order">মসৃণ ক্রম</string>
+    <string name="smooth_order_name">%1$s (মসৃণ)</string>
+    <string name="smooth_order_saved">%1$s নামে সেভ হয়েছে</string>
+    <string name="smooth_order_save_new">নতুন প্লেলিস্ট হিসেবে সেভ করুন</string>
+    <string name="smooth_order_keep">এই ক্রমই রাখুন</string>
     <string name="measure_now">এখনই মাপুন</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">এই ফোনের গানগুলো মাপা হচ্ছে। Wi-Fi-তে বাকিগুলোও।</string>
     <string name="smart_fast_and_liked">দ্রুত ও পছন্দের</string>

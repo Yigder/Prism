@@ -4853,6 +4853,11 @@
     <string name="gone_searching">Suche %1$d von %2$d …</string>
     <string name="gone_no_match">Nichts Passendes gefunden</string>
     <string name="gone_unread">Die neuen Songs wurden hinzugefügt, aber die Playlist konnte nicht gelesen werden, daher wurde nichts entfernt</string>
+    <string name="smooth_order">Fließende Reihenfolge</string>
+    <string name="smooth_order_name">%1$s (fließend)</string>
+    <string name="smooth_order_saved">Als %1$s gespeichert</string>
+    <string name="smooth_order_save_new">Als neue Playlist speichern</string>
+    <string name="smooth_order_keep">Diese Reihenfolge behalten</string>
     <string name="measure_now">Jetzt messen</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Die Songs auf diesem Handy werden gemessen. Im WLAN auch die anderen.</string>
     <string name="smart_fast_and_liked">Schnell und gelikt</string>

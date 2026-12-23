@@ -4853,6 +4853,11 @@
     <string name="gone_searching">جستجوی %1$d از %2$d…</string>
     <string name="gone_no_match">موردی پیدا نشد</string>
     <string name="gone_unread">آهنگ‌های جدید اضافه شدند، اما فهرست پخش خوانده نشد، پس چیزی حذف نشد</string>
+    <string name="smooth_order">ترتیب روان</string>
+    <string name="smooth_order_name">%1$s (روان)</string>
+    <string name="smooth_order_saved">با نام %1$s ذخیره شد</string>
+    <string name="smooth_order_save_new">ذخیره به‌عنوان فهرست پخش جدید</string>
+    <string name="smooth_order_keep">همین ترتیب بماند</string>
     <string name="measure_now">اکنون اندازه بگیر</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">آهنگ‌های این گوشی اندازه‌گیری می‌شوند. با Wi-Fi بقیه هم.</string>
     <string name="smart_fast_and_liked">تند و پسندیده</string>

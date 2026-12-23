@@ -4771,6 +4771,11 @@
     <string name="gone_searching">Mencari %1$d dari %2$d…</string>
     <string name="gone_no_match">Tidak ada yang cocok</string>
     <string name="gone_unread">Lagu baru sudah ditambahkan, tetapi playlist tidak bisa dibaca, jadi tidak ada yang dihapus</string>
+    <string name="smooth_order">Urutan mulus</string>
+    <string name="smooth_order_name">%1$s (mulus)</string>
+    <string name="smooth_order_saved">Disimpan sebagai %1$s</string>
+    <string name="smooth_order_save_new">Simpan sebagai playlist baru</string>
+    <string name="smooth_order_keep">Pertahankan urutan ini</string>
     <string name="measure_now">Ukur sekarang</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Lagu di ponsel ini sedang diukur. Lewat Wi-Fi, yang lain juga.</string>
     <string name="smart_fast_and_liked">Cepat dan disukai</string>

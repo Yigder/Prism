@@ -4771,6 +4771,11 @@
     <string name="gone_searching">%2$d 曲中 %1$d 曲目を検索中…</string>
     <string name="gone_no_match">一致する曲がありません</string>
     <string name="gone_unread">新しい曲は追加されましたが、プレイリストを読み込めなかったため、何も削除していません</string>
+    <string name="smooth_order">なめらかな順番</string>
+    <string name="smooth_order_name">%1$s（なめらか）</string>
+    <string name="smooth_order_saved">「%1$s」として保存しました</string>
+    <string name="smooth_order_save_new">新しいプレイリストとして保存</string>
+    <string name="smooth_order_keep">この順番にする</string>
     <string name="measure_now">今すぐ測定</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">このスマホにある曲を測定しています。Wi-Fi ではほかの曲も測定します。</string>
     <string name="smart_fast_and_liked">速くてお気に入り</string>

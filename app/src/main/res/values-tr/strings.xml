@@ -4853,6 +4853,11 @@
     <string name="gone_searching">%1$d / %2$d aranıyor…</string>
     <string name="gone_no_match">Eşleşme bulunamadı</string>
     <string name="gone_unread">Yeni şarkılar eklendi ama çalma listesi okunamadı, bu yüzden hiçbir şey çıkarılmadı</string>
+    <string name="smooth_order">Akıcı sıra</string>
+    <string name="smooth_order_name">%1$s (akıcı)</string>
+    <string name="smooth_order_saved">%1$s olarak kaydedildi</string>
+    <string name="smooth_order_save_new">Yeni çalma listesi olarak kaydet</string>
+    <string name="smooth_order_keep">Bu sırayı koru</string>
     <string name="measure_now">Şimdi ölç</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Bu telefondaki şarkılar ölçülüyor. Wi-Fi’da diğerleri de.</string>
     <string name="smart_fast_and_liked">Hızlı ve beğenilen</string>

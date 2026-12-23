@@ -4771,6 +4771,11 @@
     <string name="gone_searching">%2$d곡 중 %1$d곡 검색 중…</string>
     <string name="gone_no_match">일치하는 곡이 없어요</string>
     <string name="gone_unread">새 곡은 추가했지만 재생목록을 읽을 수 없어 아무것도 빼지 않았어요</string>
+    <string name="smooth_order">부드러운 순서</string>
+    <string name="smooth_order_name">%1$s (부드럽게)</string>
+    <string name="smooth_order_saved">%1$s(으)로 저장했어요</string>
+    <string name="smooth_order_save_new">새 재생목록으로 저장</string>
+    <string name="smooth_order_keep">이 순서 유지</string>
     <string name="measure_now">지금 측정</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">이 휴대전화에 있는 곡을 측정하고 있어요. Wi-Fi에서는 나머지 곡도 측정해요.</string>
     <string name="smart_fast_and_liked">빠르고 좋아한 곡</string>

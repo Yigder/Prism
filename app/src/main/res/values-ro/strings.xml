@@ -4935,6 +4935,11 @@
     <string name="gone_searching">Se caută %1$d din %2$d…</string>
     <string name="gone_no_match">Nicio potrivire</string>
     <string name="gone_unread">Melodiile noi au fost adăugate, dar playlistul nu a putut fi citit, așa că nu s-a scos nimic</string>
+    <string name="smooth_order">Ordine fluidă</string>
+    <string name="smooth_order_name">%1$s (fluid)</string>
+    <string name="smooth_order_saved">Salvat ca %1$s</string>
+    <string name="smooth_order_save_new">Salvează ca playlist nou</string>
+    <string name="smooth_order_keep">Păstrează această ordine</string>
     <string name="measure_now">Măsoară acum</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Se măsoară melodiile de pe acest telefon. Pe Wi-Fi, și celelalte.</string>
     <string name="smart_fast_and_liked">Rapide și apreciate</string>

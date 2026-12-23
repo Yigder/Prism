@@ -4771,6 +4771,11 @@
     <string name="gone_searching">กำลังค้นหา %1$d จาก %2$d…</string>
     <string name="gone_no_match">ไม่พบเพลงที่ตรงกัน</string>
     <string name="gone_unread">เพิ่มเพลงใหม่แล้ว แต่อ่านเพลย์ลิสต์ไม่ได้ จึงไม่ได้นำอะไรออก</string>
+    <string name="smooth_order">ลำดับลื่นไหล</string>
+    <string name="smooth_order_name">%1$s (ลื่นไหล)</string>
+    <string name="smooth_order_saved">บันทึกเป็น %1$s แล้ว</string>
+    <string name="smooth_order_save_new">บันทึกเป็นเพลย์ลิสต์ใหม่</string>
+    <string name="smooth_order_keep">ใช้ลำดับนี้</string>
     <string name="measure_now">วัดเลย</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">กำลังวัดเพลงในโทรศัพท์นี้ เมื่อใช้ Wi-Fi จะวัดเพลงอื่นด้วย</string>
     <string name="smart_fast_and_liked">เร็วและถูกใจ</string>

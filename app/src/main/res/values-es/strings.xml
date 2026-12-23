@@ -4935,6 +4935,11 @@
     <string name="gone_searching">Buscando %1$d de %2$d…</string>
     <string name="gone_no_match">No se encontró ninguna coincidencia</string>
     <string name="gone_unread">Se añadieron las canciones nuevas, pero no se pudo leer la playlist, así que no se quitó nada</string>
+    <string name="smooth_order">Orden fluido</string>
+    <string name="smooth_order_name">%1$s (fluido)</string>
+    <string name="smooth_order_saved">Guardada como %1$s</string>
+    <string name="smooth_order_save_new">Guardar como playlist nueva</string>
+    <string name="smooth_order_keep">Conservar este orden</string>
     <string name="measure_now">Medir ahora</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Se miden las canciones de este teléfono. Con Wi-Fi, también las demás.</string>
     <string name="smart_fast_and_liked">Rápidas y con me gusta</string>

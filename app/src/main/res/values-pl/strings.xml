@@ -5017,6 +5017,11 @@
     <string name="gone_searching">Szukam %1$d z %2$d…</string>
     <string name="gone_no_match">Brak dopasowania</string>
     <string name="gone_unread">Nowe utwory zostały dodane, ale nie udało się odczytać playlisty, więc nic nie usunięto</string>
+    <string name="smooth_order">Płynna kolejność</string>
+    <string name="smooth_order_name">%1$s (płynnie)</string>
+    <string name="smooth_order_saved">Zapisano jako %1$s</string>
+    <string name="smooth_order_save_new">Zapisz jako nową playlistę</string>
+    <string name="smooth_order_keep">Zachowaj tę kolejność</string>
     <string name="measure_now">Zmierz teraz</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Mierzę utwory z tego telefonu. Przez Wi-Fi także pozostałe.</string>
     <string name="smart_fast_and_liked">Szybkie i polubione</string>

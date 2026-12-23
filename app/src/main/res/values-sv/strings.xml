@@ -4853,6 +4853,11 @@
     <string name="gone_searching">Söker %1$d av %2$d …</string>
     <string name="gone_no_match">Ingen träff</string>
     <string name="gone_unread">De nya låtarna lades till, men spellistan gick inte att läsa, så inget togs bort</string>
+    <string name="smooth_order">Mjuk ordning</string>
+    <string name="smooth_order_name">%1$s (mjuk)</string>
+    <string name="smooth_order_saved">Sparad som %1$s</string>
+    <string name="smooth_order_save_new">Spara som ny spellista</string>
+    <string name="smooth_order_keep">Behåll den här ordningen</string>
     <string name="measure_now">Mät nu</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Låtarna på den här telefonen mäts. På wifi mäts de andra också.</string>
     <string name="smart_fast_and_liked">Snabba och gillade</string>

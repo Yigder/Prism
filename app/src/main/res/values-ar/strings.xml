@@ -5181,6 +5181,11 @@
     <string name="gone_searching">جارٍ البحث %1$d من %2$d…</string>
     <string name="gone_no_match">لم يُعثر على تطابق</string>
     <string name="gone_unread">أُضيفت الأغاني الجديدة، لكن تعذرت قراءة قائمة التشغيل، لذا لم يُحذف شيء</string>
+    <string name="smooth_order">ترتيب سلس</string>
+    <string name="smooth_order_name">%1$s (سلس)</string>
+    <string name="smooth_order_saved">حُفظت باسم %1$s</string>
+    <string name="smooth_order_save_new">حفظ كقائمة تشغيل جديدة</string>
+    <string name="smooth_order_keep">الإبقاء على هذا الترتيب</string>
     <string name="measure_now">القياس الآن</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">يجري قياس الأغاني الموجودة على هذا الهاتف. وعلى شبكة Wi-Fi تُقاس البقية أيضًا.</string>
     <string name="smart_fast_and_liked">سريعة ومحبوبة</string>
