@@ -309,6 +309,25 @@ class PhoneSyncTest {
         }
     }
 
+    /** Deleted on one device, then renamed on the other before they met: the rename wins, and its songs are still there. */
+    @Test
+    fun aRenameWinsOverADeleteWithTheSongs() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1"), song("vid_bbbbbb2")))
+        phone.runner.runFirstSync(otherPeer)
+        other.library.delete(list)
+        other.runner.engine()!!.scan()
+        Thread.sleep(5)
+        phone.library.rename(list, "Made-up better mix", "")
+        assertEquals(1, phone.runner.syncAll())
+        assertEquals(1, other.runner.syncAll())
+        for (d in listOf(phone, other)) {
+            assertEquals(d.name, "Made-up better mix", d.library.list(list)!!.title)
+            assertEquals(d.name, listOf("vid_aaaaaa1", "vid_bbbbbb2"), d.library.list(list)!!.songs.map { it.id })
+            assertNull(d.library.deletedCopy(list))
+        }
+    }
+
     /** F9: deleted and restored here without a sync in between, after the other device's delete: the restore wins. */
     @Test
     fun aRestoreWinsOverAnOlderDelete() = runBlocking {
