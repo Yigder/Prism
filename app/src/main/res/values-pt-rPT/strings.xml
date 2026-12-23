@@ -6190,8 +6190,8 @@
     <string name="sp_item_opening">A procurar no YouTube Music…</string>
     <string name="sp_item_choose">Qual deles é?</string>
     <string name="sp_item_not_found">“%1$s”, de %2$s, não foi encontrado no YouTube Music.</string>
-    <string name="sp_item_dead">Essa ligação do Spotify não leva a uma música nem a um álbum.</string>
-    <string name="sp_item_failed">Não foi possível ler essa ligação do Spotify. Tente novamente.</string>
+    <string name="sp_item_dead">Essa ligação do %1$s não leva a uma música nem a um álbum.</string>
+    <string name="sp_item_failed">Não foi possível ler essa ligação do %1$s. Tente novamente.</string>
     <string name="imp_link_tunemymusic">De outro serviço</string>
     <string name="show_playing_from_playlist">Mostrar de onde está a tocar</string>
     <string name="show_playing_from_playlist_info">Mostra \"A tocar de\" com o nome da playlist no leitor e na fila. Toque para abrir a playlist.</string>

@@ -6095,8 +6095,8 @@
     <string name="sp_item_opening">Wird auf YouTube Music gesucht…</string>
     <string name="sp_item_choose">Welches ist es?</string>
     <string name="sp_item_not_found">„%1$s“ von %2$s wurde auf YouTube Music nicht gefunden.</string>
-    <string name="sp_item_dead">Dieser Spotify-Link führt zu keinem Song oder Album.</string>
-    <string name="sp_item_failed">Dieser Spotify-Link konnte nicht gelesen werden. Versuche es erneut.</string>
+    <string name="sp_item_dead">Dieser %1$s-Link führt zu keinem Song oder Album.</string>
+    <string name="sp_item_failed">Dieser %1$s-Link konnte nicht gelesen werden. Versuche es erneut.</string>
     <string name="imp_link_tunemymusic">Von einem anderen Dienst</string>
     <string name="show_playing_from_playlist">Anzeigen, woher abgespielt wird</string>
     <string name="show_playing_from_playlist_info">Zeigt \"Wiedergabe aus\" mit dem Namen der Playlist im Player und in der Warteschlange. Tippe darauf, um die Playlist zu öffnen.</string>

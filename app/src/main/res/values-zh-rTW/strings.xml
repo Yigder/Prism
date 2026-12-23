@@ -6000,8 +6000,8 @@
     <string name="sp_item_opening">正在 YouTube Music 上尋找…</string>
     <string name="sp_item_choose">是哪一個？</string>
     <string name="sp_item_not_found">在 YouTube Music 上找不到 %2$s 的《%1$s》。</string>
-    <string name="sp_item_dead">這個 Spotify 連結沒有指向歌曲或專輯。</string>
-    <string name="sp_item_failed">無法讀取這個 Spotify 連結。請再試一次。</string>
+    <string name="sp_item_dead">這個 %1$s 連結沒有指向歌曲或專輯。</string>
+    <string name="sp_item_failed">無法讀取這個 %1$s 連結。請再試一次。</string>
     <string name="imp_link_tunemymusic">從其他服務</string>
     <string name="show_playing_from_playlist">顯示播放來源</string>
     <string name="show_playing_from_playlist_info">在播放器和佇列中顯示帶有播放清單名稱的「播放自」。輕觸即可開啟該播放清單。</string>

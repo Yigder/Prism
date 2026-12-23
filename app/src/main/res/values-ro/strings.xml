@@ -6190,8 +6190,8 @@
     <string name="sp_item_opening">Se caută pe YouTube Music…</string>
     <string name="sp_item_choose">Care este?</string>
     <string name="sp_item_not_found">„%1$s” de %2$s nu a fost găsit pe YouTube Music.</string>
-    <string name="sp_item_dead">Acel link Spotify nu duce la o melodie sau la un album.</string>
-    <string name="sp_item_failed">Linkul Spotify nu a putut fi citit. Încearcă din nou.</string>
+    <string name="sp_item_dead">Acel link %1$s nu duce la o melodie sau la un album.</string>
+    <string name="sp_item_failed">Linkul %1$s nu a putut fi citit. Încearcă din nou.</string>
     <string name="imp_link_tunemymusic">Din alt serviciu</string>
     <string name="show_playing_from_playlist">Afișează sursa redării</string>
     <string name="show_playing_from_playlist_info">Afișează \"Se redă din\" cu numele playlistului în player și în coadă. Atinge pentru a deschide playlistul.</string>

@@ -6095,8 +6095,8 @@
     <string name="sp_item_opening">YouTube Music पर खोजा जा रहा है…</string>
     <string name="sp_item_choose">इनमें से कौन-सा है?</string>
     <string name="sp_item_not_found">%2$s का “%1$s” YouTube Music पर नहीं मिला।</string>
-    <string name="sp_item_dead">इस Spotify लिंक पर कोई गाना या एल्बम नहीं है।</string>
-    <string name="sp_item_failed">यह Spotify लिंक पढ़ा नहीं जा सका। फिर से कोशिश करें।</string>
+    <string name="sp_item_dead">इस %1$s लिंक पर कोई गाना या एल्बम नहीं है।</string>
+    <string name="sp_item_failed">यह %1$s लिंक पढ़ा नहीं जा सका। फिर से कोशिश करें।</string>
     <string name="imp_link_tunemymusic">किसी अन्य सेवा से</string>
     <string name="show_playing_from_playlist">दिखाएं कि कहां से चल रहा है</string>
     <string name="show_playing_from_playlist_info">प्लेयर और कतार में प्लेलिस्ट के नाम के साथ \"से चल रहा है\" दिखाता है। प्लेलिस्ट खोलने के लिए इस पर टैप करें।</string>

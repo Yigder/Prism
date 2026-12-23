@@ -959,7 +959,7 @@ fun main(args: Array<String>) {
                                     }
                                 },
                                 findSpotify = { link ->
-                                    com.prism.music.data.imports.SpotifyItem.find(
+                                    com.prism.music.data.imports.LinkItem.find(
                                         link,
                                         net.http,
                                         searchSongs = { q -> ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items.filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song } },

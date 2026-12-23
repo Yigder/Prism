@@ -1,5 +1,6 @@
 package com.prism.music
 
+import com.prism.music.data.imports.LinkItem
 import com.prism.music.data.imports.SpotifyItem
 import com.prism.music.data.imports.SpotifyLink
 import com.prism.music.data.model.AlbumItem
@@ -48,7 +49,7 @@ class SpotifyItemTest {
 
     private fun song(id: String, title: String, artist: String, seconds: Int) = Song(id, title, listOf(ArtistRef(artist)), durationSec = seconds)
 
-    private class Run(val outcome: SpotifyItem.Outcome, val asked: List<Request>, val searches: List<String>)
+    private class Run(val outcome: LinkItem.Outcome, val asked: List<Request>, val searches: List<String>)
 
     private fun run(
         input: String,
@@ -58,12 +59,12 @@ class SpotifyItemTest {
     ): Run = runBlocking {
         val seen = mutableListOf<Request>()
         val searches = mutableListOf<String>()
-        val outcome = SpotifyItem.find(input, client(seen, handler), { searches += it; songs }, { searches += it; albums })
+        val outcome = LinkItem.find(input, client(seen, handler), { searches += it; songs }, { searches += it; albums })
         Run(outcome, seen, searches)
     }
 
     @Test fun readsEveryFormOfASongAndAlbumLink() {
-        val track = SpotifyItem.Ref(SpotifyItem.Kind.TRACK, trackId)
+        val track = LinkItem.Ref(LinkItem.Kind.TRACK, trackId)
         for (link in listOf(
             "https://open.spotify.com/track/$trackId",
             "https://open.spotify.com/track/$trackId?si=abc123",
@@ -72,7 +73,7 @@ class SpotifyItemTest {
             "spotify:track:$trackId",
             "Listen: https://open.spotify.com/track/$trackId.",
         )) assertEquals(link, track, SpotifyItem.parse(link))
-        val album = SpotifyItem.Ref(SpotifyItem.Kind.ALBUM, albumId)
+        val album = LinkItem.Ref(LinkItem.Kind.ALBUM, albumId)
         assertEquals(album, SpotifyItem.parse("https://open.spotify.com/album/$albumId"))
         assertEquals(album, SpotifyItem.parse("https://open.spotify.com/intl-pt/album/$albumId?si=x"))
         assertEquals(album, SpotifyItem.parse("spotify:album:$albumId"))
@@ -103,7 +104,7 @@ class SpotifyItemTest {
         val r = run("https://open.spotify.com/intl-de/track/$trackId?si=abc", songs = listOf(song("aaaaaaaaaaa", "Creep", "Radiohead", 238))) {
             response(it, 200, trackPage)
         }
-        assertEquals("aaaaaaaaaaa", (r.outcome as SpotifyItem.Outcome.PlaySong).song.id)
+        assertEquals("aaaaaaaaaaa", (r.outcome as LinkItem.Outcome.PlaySong).song.id)
         assertEquals(listOf("https://open.spotify.com/embed/track/$trackId"), r.asked.map { it.url.toString() })
         assertNull(r.asked.single().header("Authorization"))
         assertNull(r.asked.single().header("Cookie"))
@@ -112,34 +113,34 @@ class SpotifyItemTest {
     @Test fun aSureAlbumIsOpened() {
         val album = AlbumItem("MPREb_pablo", "Pablo Honey", "Album • Radiohead • 1993", null)
         val r = run("spotify:album:$albumId", albums = listOf(album)) { response(it, 200, albumPage) }
-        assertEquals(album, (r.outcome as SpotifyItem.Outcome.OpenAlbum).album)
+        assertEquals(album, (r.outcome as LinkItem.Outcome.OpenAlbum).album)
     }
 
     @Test fun anUnsureMatchIsOfferedAsAChoice() {
         // The same song, 11 seconds longer than Spotify's.
         val r = run("spotify:track:$trackId", songs = listOf(song("bbbbbbbbbbb", "Creep", "Radiohead", 250))) { response(it, 200, trackPage) }
-        assertEquals(listOf("bbbbbbbbbbb"), (r.outcome as SpotifyItem.Outcome.Songs).songs.map { it.id })
+        assertEquals(listOf("bbbbbbbbbbb"), (r.outcome as LinkItem.Outcome.Songs).songs.map { it.id })
         val other = AlbumItem("MPREb_other", "Pablo Honey (Collector's Edition)", "Album • Radiohead • 2009", null)
         val a = run("spotify:album:$albumId", albums = listOf(other)) { response(it, 200, albumPage) }
-        assertEquals(listOf(other), (a.outcome as SpotifyItem.Outcome.Albums).albums)
+        assertEquals(listOf(other), (a.outcome as LinkItem.Outcome.Albums).albums)
     }
 
     @Test fun nothingOnYouTubeMusicIsSaid() {
         val r = run("spotify:track:$trackId") { response(it, 200, trackPage) }
-        assertEquals("Creep", (r.outcome as SpotifyItem.Outcome.NotFound).info.title)
+        assertEquals("Creep", (r.outcome as LinkItem.Outcome.NotFound).info.title)
     }
 
     @Test fun aDeadLinkIsSaidToBeOne() {
         val gone = run("spotify:track:$trackId") { response(it, 200, page("""{"status":404}""")) }
-        assertEquals(SpotifyItem.Outcome.Dead, gone.outcome)
+        assertEquals(LinkItem.Outcome.Dead, gone.outcome)
         assertTrue(gone.searches.isEmpty())
-        assertEquals(SpotifyItem.Outcome.Dead, run("spotify:track:$trackId") { response(it, 404) }.outcome)
+        assertEquals(LinkItem.Outcome.Dead, run("spotify:track:$trackId") { response(it, 404) }.outcome)
     }
 
     @Test fun aRedirectToAForeignHostIsRefused() {
         for (input in listOf("spotify:track:$trackId", "https://spotify.link/abc123")) {
             val r = run(input) { response(it, 302, location = "https://evil.example/track/$trackId") }
-            assertEquals(input, SpotifyItem.Outcome.Unreadable, r.outcome)
+            assertEquals(input, LinkItem.Outcome.Unreadable, r.outcome)
             assertEquals("only Spotify was asked", 1, r.asked.size)
         }
         val plain = run("spotify:track:$trackId") { response(it, 302, location = "http://open.spotify.com/embed/track/$trackId") }
@@ -151,21 +152,21 @@ class SpotifyItemTest {
             if (it.url.host == "spotify.link") response(it, 307, location = "https://open.spotify.com/track/$trackId?si=x")
             else response(it, 200, trackPage)
         }
-        assertTrue(r.outcome is SpotifyItem.Outcome.PlaySong)
+        assertTrue(r.outcome is LinkItem.Outcome.PlaySong)
         val list = run("https://spotify.link/abc123") { response(it, 307, location = "https://open.spotify.com/playlist/$playlistId") }
-        assertEquals("https://open.spotify.com/playlist/$playlistId", (list.outcome as SpotifyItem.Outcome.Playlist).link)
+        assertEquals("https://open.spotify.com/playlist/$playlistId", (list.outcome as LinkItem.Outcome.Playlist).link)
     }
 
     @Test fun offlineAsksNoSearch() {
         val r = run("spotify:track:$trackId") { throw UnknownHostException("open.spotify.com") }
-        assertEquals(SpotifyItem.Outcome.Offline, r.outcome)
+        assertEquals(LinkItem.Outcome.Offline, r.outcome)
         assertTrue(r.searches.isEmpty())
     }
 
     @Test fun aPageNotAsExpectedPlaysNothing() {
         for (body in listOf("<html>Log in</html>", page("{}"), entity("""{"type":"episode","name":"x","artists":[{"name":"y"}]}"""))) {
             val r = run("spotify:track:$trackId") { response(it, 200, body) }
-            assertEquals(body, SpotifyItem.Outcome.Unreadable, r.outcome)
+            assertEquals(body, LinkItem.Outcome.Unreadable, r.outcome)
             assertTrue(r.searches.isEmpty())
         }
     }

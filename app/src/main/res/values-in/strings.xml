@@ -6000,8 +6000,8 @@
     <string name="sp_item_opening">Mencari di YouTube Music…</string>
     <string name="sp_item_choose">Yang mana?</string>
     <string name="sp_item_not_found">“%1$s” oleh %2$s tidak ditemukan di YouTube Music.</string>
-    <string name="sp_item_dead">Link Spotify itu tidak mengarah ke lagu atau album.</string>
-    <string name="sp_item_failed">Tidak dapat membaca link Spotify itu. Coba lagi.</string>
+    <string name="sp_item_dead">Link %1$s itu tidak mengarah ke lagu atau album.</string>
+    <string name="sp_item_failed">Tidak dapat membaca link %1$s itu. Coba lagi.</string>
     <string name="imp_link_tunemymusic">Dari layanan lain</string>
     <string name="show_playing_from_playlist">Tampilkan asal pemutaran</string>
     <string name="show_playing_from_playlist_info">Menampilkan \"Memutar dari\" dengan nama playlist di pemutar dan di antrean. Ketuk untuk membuka playlist.</string>

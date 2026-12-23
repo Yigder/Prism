@@ -148,6 +148,50 @@
                 <data android:pathPattern="/intl-.*/track/.*" />
                 <data android:pathPattern="/intl-.*/album/.*" />
             </intent-filter>
+            <!-- Apple Music, Deezer and TIDAL song and album links (#800), as Spotify's above. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="music.apple.com" />
+                <data android:pathPrefix="/album/" />
+                <data android:pathPrefix="/song/" />
+                <data android:pathPattern="/../album/.*" />
+                <data android:pathPattern="/../song/.*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="deezer.com" />
+                <data android:host="www.deezer.com" />
+                <data android:pathPrefix="/track/" />
+                <data android:pathPrefix="/album/" />
+                <data android:pathPattern="/../track/.*" />
+                <data android:pathPattern="/../album/.*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="link.deezer.com" />
+                <data android:pathPrefix="/" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="tidal.com" />
+                <data android:host="listen.tidal.com" />
+                <data android:pathPrefix="/track/" />
+                <data android:pathPrefix="/album/" />
+                <data android:pathPrefix="/browse/track/" />
+                <data android:pathPrefix="/browse/album/" />
+            </intent-filter>
             <!-- YouTube / YouTube Music links shared from other apps ("Play in Prism"). -->
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />

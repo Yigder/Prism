@@ -6475,8 +6475,8 @@
     <string name="sp_item_opening">جارٍ البحث عنه في YouTube Music…</string>
     <string name="sp_item_choose">أيّها المقصود؟</string>
     <string name="sp_item_not_found">لم يتم العثور على «%1$s» لـ %2$s في YouTube Music.</string>
-    <string name="sp_item_dead">رابط Spotify هذا لا يؤدي إلى أغنية أو ألبوم.</string>
-    <string name="sp_item_failed">تعذّرت قراءة رابط Spotify هذا. حاول مرة أخرى.</string>
+    <string name="sp_item_dead">رابط %1$s هذا لا يؤدي إلى أغنية أو ألبوم.</string>
+    <string name="sp_item_failed">تعذّرت قراءة رابط %1$s هذا. حاول مرة أخرى.</string>
     <string name="imp_link_tunemymusic">من خدمة أخرى</string>
     <string name="show_playing_from_playlist">إظهار مصدر التشغيل</string>
     <string name="show_playing_from_playlist_info">يعرض \"التشغيل من\" مع اسم قائمة التشغيل في المشغّل وفي قائمة الانتظار. اضغط عليه لفتح قائمة التشغيل.</string>

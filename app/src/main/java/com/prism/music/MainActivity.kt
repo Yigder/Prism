@@ -358,8 +358,8 @@ open class MainActivity : ComponentActivity() {
                 ?: Toast.makeText(this, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
             return Uri.parse("prism://looks")
         }
-        // A Spotify song or album link shared to Prism, or opened with it (#800): found on YouTube Music, over the app.
-        com.prism.music.data.imports.SpotifyItem.inIntent(intent?.action, intent?.getStringExtra(Intent.EXTRA_TEXT), intent?.dataString)?.let {
+        // A Spotify, Apple Music, Deezer or TIDAL song or album link shared to or opened with Prism (#800).
+        com.prism.music.data.imports.LinkItem.inIntent(intent?.action, intent?.getStringExtra(Intent.EXTRA_TEXT), intent?.dataString)?.let {
             container.imports.pendingItem.value = it
             return null
         }
