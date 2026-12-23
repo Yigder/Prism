@@ -4,6 +4,8 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## 1.9.2
 
+The new things below are in the Android app; a line says so when it is on Windows too, or only there.
+
 ### New
 
 - **Prism is now Prism Music:** the app has its full name under the icon, in every sentence and all 32 languages, on TV, on the Windows window and in the installer. "Prism" on its own is now the family of apps. Nothing else changes, and updates keep your library and settings.
@@ -23,7 +25,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Lyric cards on Windows too:** the same five styles, shown before you save or copy the card.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
 - **Share a lyric card as a video:** when a song has word-by-word lyrics, the words fill in as they are sung, in all five styles, tall or square. It is silent and at most 15 seconds long.
-- **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts.
+- **Each podcast keeps its speed:** the playback speed you pick is remembered for that show, across episodes and restarts, on the phone and on Windows.
 - **Download episodes from shows added by RSS:** save one to play without internet, with the same Download button, Downloads page and Wi-Fi rules as songs. An episode's video isn't saved.
 - **Move your podcasts in and out:** import the shows your old podcast app saved as an OPML file, or export the ones you added by RSS. Both are under Add a podcast by RSS.
 - **Chapters:** a podcast episode or a long video that has chapters shows the one playing by the seek bar. Tap it, or Chapters in the ⋯ menu, to see them all and jump to one (#168).
