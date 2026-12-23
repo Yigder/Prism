@@ -4894,7 +4894,47 @@
         <item quantity="many">%d titres ne sont pas encore mesurés</item>
         <item quantity="other">%d titres ne sont pas encore mesurés</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d titre ne peut pas être lu ici</item>
+        <item quantity="many">%d titres ne peuvent pas être lus ici</item>
+        <item quantity="other">%d titres ne peuvent pas être lus ici</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Le retrouver</item>
+        <item quantity="many">Les retrouver</item>
+        <item quantity="other">Les retrouver</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Utiliser %d nouveau titre</item>
+        <item quantity="many">Utiliser %d nouveaux titres</item>
+        <item quantity="other">Utiliser %d nouveaux titres</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d titre remplacé</item>
+        <item quantity="many">%d titres remplacés</item>
+        <item quantity="other">%d titres remplacés</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d titre reste tel quel</item>
+        <item quantity="many">%d titres restent tels quels</item>
+        <item quantity="other">%d titres restent tels quels</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d nouveau titre est à la fin de la playlist</item>
+        <item quantity="many">%d nouveaux titres sont à la fin de la playlist</item>
+        <item quantity="other">%d nouveaux titres sont à la fin de la playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d ancien titre est toujours là, à côté du nouveau</item>
+        <item quantity="many">%d anciens titres sont toujours là, à côté des nouveaux</item>
+        <item quantity="other">%d anciens titres sont toujours là, à côté des nouveaux</item>
+    </plurals>
     <string name="measuring_n_of_n">Mesure %1$d sur %2$d…</string>
+    <string name="gone_own_hint">Chaque titre choisi prend la place de l’ancien. Rien ne change sans votre confirmation.</string>
+    <string name="gone_other_hint">Chaque titre choisi est lu à la place de l’ancien. La liste elle-même ne change pas.</string>
+    <string name="gone_searching">Recherche %1$d sur %2$d…</string>
+    <string name="gone_no_match">Aucune correspondance</string>
+    <string name="gone_unread">Les nouveaux titres ont été ajoutés, mais la playlist n’a pas pu être lue : rien n’a été retiré</string>
     <string name="measure_now">Mesurer maintenant</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Les titres de ce téléphone sont mesurés. En Wi-Fi, les autres aussi.</string>
     <string name="smart_fast_and_liked">Rapides et aimés</string>

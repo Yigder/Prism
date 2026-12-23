@@ -4894,7 +4894,47 @@
         <item quantity="two">%d שירים עדיין לא נמדדו</item>
         <item quantity="other">%d שירים עדיין לא נמדדו</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">לא ניתן להשמיע כאן שיר %d</item>
+        <item quantity="two">לא ניתן להשמיע כאן %d שירים</item>
+        <item quantity="other">לא ניתן להשמיע כאן %d שירים</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">למצוא אותו</item>
+        <item quantity="two">למצוא אותם</item>
+        <item quantity="other">למצוא אותם</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">להשתמש בשיר חדש (%d)</item>
+        <item quantity="two">להשתמש ב־%d שירים חדשים</item>
+        <item quantity="other">להשתמש ב־%d שירים חדשים</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">שיר %d הוחלף</item>
+        <item quantity="two">%d שירים הוחלפו</item>
+        <item quantity="other">%d שירים הוחלפו</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">שיר %d נשאר כפי שהיה</item>
+        <item quantity="two">%d שירים נשארו כפי שהיו</item>
+        <item quantity="other">%d שירים נשארו כפי שהיו</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">שיר חדש (%d) נמצא בסוף הפלייליסט</item>
+        <item quantity="two">%d שירים חדשים נמצאים בסוף הפלייליסט</item>
+        <item quantity="other">%d שירים חדשים נמצאים בסוף הפלייליסט</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">שיר ישן (%d) עדיין שם, ליד החדש</item>
+        <item quantity="two">%d שירים ישנים עדיין שם, ליד החדשים</item>
+        <item quantity="other">%d שירים ישנים עדיין שם, ליד החדשים</item>
+    </plurals>
     <string name="measuring_n_of_n">מודד %1$d מתוך %2$d…</string>
+    <string name="gone_own_hint">כל שיר שתבחרו תופס את מקומו של הישן. שום דבר לא משתנה עד לאישור.</string>
+    <string name="gone_other_hint">כל שיר שתבחרו יתנגן במקום הישן. הרשימה עצמה לא משתנה.</string>
+    <string name="gone_searching">מחפש %1$d מתוך %2$d…</string>
+    <string name="gone_no_match">לא נמצאה התאמה</string>
+    <string name="gone_unread">השירים החדשים נוספו, אבל לא ניתן היה לקרוא את הפלייליסט, ולכן שום דבר לא הוסר</string>
     <string name="measure_now">למדוד עכשיו</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">השירים שבטלפון הזה נמדדים. ב-Wi-Fi גם השאר.</string>
     <string name="smart_fast_and_liked">מהירים ואהובים</string>

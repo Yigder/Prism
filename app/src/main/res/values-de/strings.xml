@@ -4819,7 +4819,40 @@
         <item quantity="one">%d Song ist noch nicht gemessen</item>
         <item quantity="other">%d Songs sind noch nicht gemessen</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d Song kann hier nicht abgespielt werden</item>
+        <item quantity="other">%d Songs können hier nicht abgespielt werden</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Suchen</item>
+        <item quantity="other">Suchen</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d neuen Song verwenden</item>
+        <item quantity="other">%d neue Songs verwenden</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d Song ersetzt</item>
+        <item quantity="other">%d Songs ersetzt</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d Song bleibt, wie er war</item>
+        <item quantity="other">%d Songs bleiben, wie sie waren</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d neuer Song steht am Ende der Playlist</item>
+        <item quantity="other">%d neue Songs stehen am Ende der Playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d alter Song ist noch da, neben dem neuen</item>
+        <item quantity="other">%d alte Songs sind noch da, neben den neuen</item>
+    </plurals>
     <string name="measuring_n_of_n">Messe %1$d von %2$d …</string>
+    <string name="gone_own_hint">Jeder ausgewählte Song nimmt den Platz des alten ein. Erst nach deiner Bestätigung ändert sich etwas.</string>
+    <string name="gone_other_hint">Jeder ausgewählte Song wird anstelle des alten gespielt. Die Liste selbst bleibt unverändert.</string>
+    <string name="gone_searching">Suche %1$d von %2$d …</string>
+    <string name="gone_no_match">Nichts Passendes gefunden</string>
+    <string name="gone_unread">Die neuen Songs wurden hinzugefügt, aber die Playlist konnte nicht gelesen werden, daher wurde nichts entfernt</string>
     <string name="measure_now">Jetzt messen</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Die Songs auf diesem Handy werden gemessen. Im WLAN auch die anderen.</string>
     <string name="smart_fast_and_liked">Schnell und gelikt</string>

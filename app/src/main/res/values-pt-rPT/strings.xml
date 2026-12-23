@@ -4894,7 +4894,47 @@
         <item quantity="many">%d músicas ainda não foram medidas</item>
         <item quantity="other">%d músicas ainda não foram medidas</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d música não pode ser reproduzida aqui</item>
+        <item quantity="many">%d músicas não podem ser reproduzidas aqui</item>
+        <item quantity="other">%d músicas não podem ser reproduzidas aqui</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Encontrar</item>
+        <item quantity="many">Encontrar</item>
+        <item quantity="other">Encontrar</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Usar %d música nova</item>
+        <item quantity="many">Usar %d músicas novas</item>
+        <item quantity="other">Usar %d músicas novas</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d música substituída</item>
+        <item quantity="many">%d músicas substituídas</item>
+        <item quantity="other">%d músicas substituídas</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d música fica como estava</item>
+        <item quantity="many">%d músicas ficam como estavam</item>
+        <item quantity="other">%d músicas ficam como estavam</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d música nova está no fim da playlist</item>
+        <item quantity="many">%d músicas novas estão no fim da playlist</item>
+        <item quantity="other">%d músicas novas estão no fim da playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d música antiga continua lá, ao lado da nova</item>
+        <item quantity="many">%d músicas antigas continuam lá, ao lado das novas</item>
+        <item quantity="other">%d músicas antigas continuam lá, ao lado das novas</item>
+    </plurals>
     <string name="measuring_n_of_n">A medir %1$d de %2$d…</string>
+    <string name="gone_own_hint">Cada música escolhida fica no lugar da antiga. Nada muda até confirmar.</string>
+    <string name="gone_other_hint">Cada música escolhida toca no lugar da antiga. A lista em si não muda.</string>
+    <string name="gone_searching">A procurar %1$d de %2$d…</string>
+    <string name="gone_no_match">Nenhuma correspondência</string>
+    <string name="gone_unread">As músicas novas foram adicionadas, mas não foi possível ler a playlist, por isso nada foi removido</string>
     <string name="measure_now">Medir agora</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">As músicas deste telemóvel estão a ser medidas. Com Wi-Fi, as outras também.</string>
     <string name="smart_fast_and_liked">Rápidas e com gosto</string>

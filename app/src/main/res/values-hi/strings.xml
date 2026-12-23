@@ -4819,7 +4819,40 @@
         <item quantity="one">%d गाना अभी मापा नहीं गया</item>
         <item quantity="other">%d गाने अभी मापे नहीं गए</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d गाना यहाँ नहीं चल सकता</item>
+        <item quantity="other">%d गाने यहाँ नहीं चल सकते</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">इसे खोजें</item>
+        <item quantity="other">इन्हें खोजें</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d नया गाना लगाएँ</item>
+        <item quantity="other">%d नए गाने लगाएँ</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d गाना बदला गया</item>
+        <item quantity="other">%d गाने बदले गए</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d गाना पहले जैसा रहा</item>
+        <item quantity="other">%d गाने पहले जैसे रहे</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d नया गाना प्लेलिस्ट के आखिर में है</item>
+        <item quantity="other">%d नए गाने प्लेलिस्ट के आखिर में हैं</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d पुराना गाना अब भी नए के साथ मौजूद है</item>
+        <item quantity="other">%d पुराने गाने अब भी नए गानों के साथ मौजूद हैं</item>
+    </plurals>
     <string name="measuring_n_of_n">%2$d में से %1$d माप रहे हैं…</string>
+    <string name="gone_own_hint">आपका चुना हर गाना पुराने की जगह लेता है। पुष्टि करने तक कुछ नहीं बदलता।</string>
+    <string name="gone_other_hint">आपका चुना हर गाना पुराने की जगह बजता है। सूची खुद नहीं बदलती।</string>
+    <string name="gone_searching">%2$d में से %1$d खोज रहे हैं…</string>
+    <string name="gone_no_match">कोई मिलान नहीं मिला</string>
+    <string name="gone_unread">नए गाने जुड़ गए, पर प्लेलिस्ट पढ़ी नहीं जा सकी, इसलिए कुछ नहीं हटाया गया</string>
     <string name="measure_now">अभी मापें</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">इस फ़ोन के गाने मापे जा रहे हैं। Wi-Fi पर बाकी भी।</string>
     <string name="smart_fast_and_liked">तेज़ और पसंद किए</string>

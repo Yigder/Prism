@@ -491,8 +491,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val disliked = com.prism.music.ui.components.leftOutSongs()
     // I38 (#625): disliked songs leave made-for-you playlists (YouTube's mixes and Prism's own), not the listener's own lists.
     val hideDisliked = type == CollectionType.MIX || (type == CollectionType.PLAYLIST && com.prism.music.data.foryou.MadeForYou.isMadeForYouPlaylist(live.page.id))
-    val songs = remember(rawSongs, disliked, hideDisliked) {
-        if (hideDisliked && disliked.isNotEmpty()) rawSongs.filterNot { it.id in disliked } else rawSongs
+    // F13 (1.9.2): a song that can't be played here but has a picked version plays as that version.
+    val versions by c.versions.picks.collectAsState()
+    val songs = remember(rawSongs, disliked, hideDisliked, versions) {
+        com.prism.music.data.GoneSongs.withPicks(if (hideDisliked && disliked.isNotEmpty()) rawSongs.filterNot { it.id in disliked } else rawSongs, versions.keys)
     }
     val loadingMore by live.loadingMore.collectAsState()
     val page = live.page.copy(songs = songs)
@@ -669,6 +671,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             if (state == Download.STATE_COMPLETED) done++ else if (state != null && state != Download.STATE_FAILED) going++
         }
         done to going
+    }
+    // F13: the playlist's songs that can't be played here, for the line that offers to find them.
+    val gone = remember(songs, downloads, standIns) {
+        if (type != CollectionType.PLAYLIST && type != CollectionType.PRISM && type != CollectionType.LIKED) emptyList()
+        else com.prism.music.data.GoneSongs.of(songs, versions.keys) { downloads.forRow(it, standIns)?.state == Download.STATE_COMPLETED }
     }
     // The footer counts what can play, as the header does: a dimmed row isn't a song you can hear (round 4, A16).
     val counted = playableCollectionSongs(visible, ready = null)
@@ -1152,6 +1159,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 if (smartRules != null && (live.unmeasured > 0 || measuring != null)) item("measure") {
                     SmartMeasureRow(smartRules, live.unmeasured, measuring)
                 }
+                if (gone.isNotEmpty() && !rearranging) item("gone") { GoneSongsLine(type, live, gone, smartRules != null) }
                 // Rearranging (#140): the songs in the playlist's own order, to hold and move; nothing else in the way.
                 if (rearranging) {
                     rearrangeSongs(

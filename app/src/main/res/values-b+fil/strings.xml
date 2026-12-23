@@ -4819,7 +4819,40 @@
         <item quantity="one">%d kanta ang hindi pa nasusukat</item>
         <item quantity="other">%d kanta ang hindi pa nasusukat</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d kanta ang hindi mapapatugtog dito</item>
+        <item quantity="other">%d kanta ang hindi mapapatugtog dito</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Hanapin ito</item>
+        <item quantity="other">Hanapin ang mga ito</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Gamitin ang %d bagong kanta</item>
+        <item quantity="other">Gamitin ang %d bagong kanta</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d kanta ang napalitan</item>
+        <item quantity="other">%d kanta ang napalitan</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d kanta ang nanatili sa dati</item>
+        <item quantity="other">%d kanta ang nanatili sa dati</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d bagong kanta ang nasa dulo ng playlist</item>
+        <item quantity="other">%d bagong kanta ang nasa dulo ng playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d lumang kanta ang nandoon pa, katabi ng bago</item>
+        <item quantity="other">%d lumang kanta ang nandoon pa, katabi ng mga bago</item>
+    </plurals>
     <string name="measuring_n_of_n">Sinusukat ang %1$d sa %2$d…</string>
+    <string name="gone_own_hint">Bawat kantang pipiliin mo ay papalit sa puwesto ng luma. Walang magbabago hangga’t hindi ka nagkukumpirma.</string>
+    <string name="gone_other_hint">Bawat kantang pipiliin mo ay tutugtog kapalit ng luma. Hindi binabago ang mismong listahan.</string>
+    <string name="gone_searching">Hinahanap ang %1$d sa %2$d…</string>
+    <string name="gone_no_match">Walang nahanap na tugma</string>
+    <string name="gone_unread">Naidagdag ang mga bagong kanta, pero hindi mabasa ang playlist, kaya walang inalis</string>
     <string name="measure_now">Sukatin ngayon</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Sinusukat ang mga kanta sa phone na ito. Sa Wi-Fi, pati ang iba.</string>
     <string name="smart_fast_and_liked">Mabilis at gusto</string>

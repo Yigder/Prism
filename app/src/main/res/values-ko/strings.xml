@@ -4744,7 +4744,33 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d곡이 아직 측정되지 않았어요</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d곡은 여기에서 재생할 수 없어요</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">찾기</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">새 곡 %d개 사용</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">%d곡을 바꿨어요</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d곡은 그대로예요</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">새 곡 %d개는 재생목록 끝에 있어요</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">이전 곡 %d개가 새 곡 옆에 그대로 있어요</item>
+    </plurals>
     <string name="measuring_n_of_n">%2$d곡 중 %1$d곡 측정 중…</string>
+    <string name="gone_own_hint">고른 곡이 이전 곡의 자리를 대신해요. 확인하기 전에는 아무것도 바뀌지 않아요.</string>
+    <string name="gone_other_hint">고른 곡이 이전 곡 대신 재생돼요. 목록 자체는 바뀌지 않아요.</string>
+    <string name="gone_searching">%2$d곡 중 %1$d곡 검색 중…</string>
+    <string name="gone_no_match">일치하는 곡이 없어요</string>
+    <string name="gone_unread">새 곡은 추가했지만 재생목록을 읽을 수 없어 아무것도 빼지 않았어요</string>
     <string name="measure_now">지금 측정</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">이 휴대전화에 있는 곡을 측정하고 있어요. Wi-Fi에서는 나머지 곡도 측정해요.</string>
     <string name="smart_fast_and_liked">빠르고 좋아한 곡</string>

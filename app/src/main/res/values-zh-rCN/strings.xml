@@ -4744,7 +4744,33 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d 首歌还没有测量</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d 首歌在这里无法播放</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">查找</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">使用 %d 首新歌</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">已替换 %d 首歌</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d 首歌保持原样</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">%d 首新歌在播放列表末尾</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">%d 首旧歌仍在新歌旁边</item>
+    </plurals>
     <string name="measuring_n_of_n">正在测量第 %1$d 首，共 %2$d 首…</string>
+    <string name="gone_own_hint">你选的歌会放到旧歌的位置。确认之前不会有任何改动。</string>
+    <string name="gone_other_hint">你选的歌会代替旧歌播放。列表本身不会改动。</string>
+    <string name="gone_searching">正在查找第 %1$d 首，共 %2$d 首…</string>
+    <string name="gone_no_match">没有找到匹配</string>
+    <string name="gone_unread">新歌已添加，但无法读取播放列表，因此没有移除任何歌曲</string>
     <string name="measure_now">立即测量</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">正在测量这台手机上的歌曲。连上 Wi-Fi 时也会测量其他歌曲。</string>
     <string name="smart_fast_and_liked">快节奏且已喜欢</string>

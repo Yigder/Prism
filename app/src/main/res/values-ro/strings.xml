@@ -4894,7 +4894,47 @@
         <item quantity="few">%d melodii nu sunt încă măsurate</item>
         <item quantity="other">%d de melodii nu sunt încă măsurate</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d melodie nu poate fi redată aici</item>
+        <item quantity="few">%d melodii nu pot fi redate aici</item>
+        <item quantity="other">%d de melodii nu pot fi redate aici</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Găsește-o</item>
+        <item quantity="few">Găsește-le</item>
+        <item quantity="other">Găsește-le</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Folosește %d melodie nouă</item>
+        <item quantity="few">Folosește %d melodii noi</item>
+        <item quantity="other">Folosește %d de melodii noi</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d melodie înlocuită</item>
+        <item quantity="few">%d melodii înlocuite</item>
+        <item quantity="other">%d de melodii înlocuite</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d melodie rămâne cum era</item>
+        <item quantity="few">%d melodii rămân cum erau</item>
+        <item quantity="other">%d de melodii rămân cum erau</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d melodie nouă e la finalul playlistului</item>
+        <item quantity="few">%d melodii noi sunt la finalul playlistului</item>
+        <item quantity="other">%d de melodii noi sunt la finalul playlistului</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d melodie veche e încă acolo, lângă cea nouă</item>
+        <item quantity="few">%d melodii vechi sunt încă acolo, lângă cele noi</item>
+        <item quantity="other">%d de melodii vechi sunt încă acolo, lângă cele noi</item>
+    </plurals>
     <string name="measuring_n_of_n">Se măsoară %1$d din %2$d…</string>
+    <string name="gone_own_hint">Fiecare melodie aleasă ia locul celei vechi. Nimic nu se schimbă până nu confirmi.</string>
+    <string name="gone_other_hint">Fiecare melodie aleasă se redă în locul celei vechi. Lista în sine nu se schimbă.</string>
+    <string name="gone_searching">Se caută %1$d din %2$d…</string>
+    <string name="gone_no_match">Nicio potrivire</string>
+    <string name="gone_unread">Melodiile noi au fost adăugate, dar playlistul nu a putut fi citit, așa că nu s-a scos nimic</string>
     <string name="measure_now">Măsoară acum</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Se măsoară melodiile de pe acest telefon. Pe Wi-Fi, și celelalte.</string>
     <string name="smart_fast_and_liked">Rapide și apreciate</string>

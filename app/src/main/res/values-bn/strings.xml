@@ -4819,7 +4819,40 @@
         <item quantity="one">%dটি গান এখনো মাপা হয়নি</item>
         <item quantity="other">%dটি গান এখনো মাপা হয়নি</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%dটি গান এখানে চালানো যায় না</item>
+        <item quantity="other">%dটি গান এখানে চালানো যায় না</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">এটি খুঁজুন</item>
+        <item quantity="other">এগুলো খুঁজুন</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%dটি নতুন গান ব্যবহার করুন</item>
+        <item quantity="other">%dটি নতুন গান ব্যবহার করুন</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%dটি গান বদলানো হয়েছে</item>
+        <item quantity="other">%dটি গান বদলানো হয়েছে</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%dটি গান আগের মতোই থাকল</item>
+        <item quantity="other">%dটি গান আগের মতোই থাকল</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%dটি নতুন গান প্লেলিস্টের শেষে আছে</item>
+        <item quantity="other">%dটি নতুন গান প্লেলিস্টের শেষে আছে</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%dটি পুরনো গান এখনো নতুনটির পাশে আছে</item>
+        <item quantity="other">%dটি পুরনো গান এখনো নতুনগুলোর পাশে আছে</item>
+    </plurals>
     <string name="measuring_n_of_n">%2$dটির মধ্যে %1$dটি মাপা হচ্ছে…</string>
+    <string name="gone_own_hint">আপনার বেছে নেওয়া প্রতিটি গান পুরনোটির জায়গা নেয়। আপনি নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না।</string>
+    <string name="gone_other_hint">আপনার বেছে নেওয়া প্রতিটি গান পুরনোটির জায়গায় বাজবে। তালিকাটি বদলায় না।</string>
+    <string name="gone_searching">%2$dটির মধ্যে %1$dটি খোঁজা হচ্ছে…</string>
+    <string name="gone_no_match">কোনো মিল পাওয়া যায়নি</string>
+    <string name="gone_unread">নতুন গানগুলো যোগ হয়েছে, কিন্তু প্লেলিস্টটি পড়া যায়নি, তাই কিছু সরানো হয়নি</string>
     <string name="measure_now">এখনই মাপুন</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">এই ফোনের গানগুলো মাপা হচ্ছে। Wi-Fi-তে বাকিগুলোও।</string>
     <string name="smart_fast_and_liked">দ্রুত ও পছন্দের</string>

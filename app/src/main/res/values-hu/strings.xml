@@ -4819,7 +4819,40 @@
         <item quantity="one">%d dal még nincs lemérve</item>
         <item quantity="other">%d dal még nincs lemérve</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d dal itt nem játszható le</item>
+        <item quantity="other">%d dal itt nem játszható le</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Megkeresés</item>
+        <item quantity="other">Megkeresés</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d új dal használata</item>
+        <item quantity="other">%d új dal használata</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d dal lecserélve</item>
+        <item quantity="other">%d dal lecserélve</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d dal maradt, ahogy volt</item>
+        <item quantity="other">%d dal maradt, ahogy volt</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d új dal a lejátszási lista végén van</item>
+        <item quantity="other">%d új dal a lejátszási lista végén van</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d régi dal még ott van az új mellett</item>
+        <item quantity="other">%d régi dal még ott van az újak mellett</item>
+    </plurals>
     <string name="measuring_n_of_n">Mérés: %1$d / %2$d…</string>
+    <string name="gone_own_hint">Minden kiválasztott dal a régi helyére kerül. A megerősítésig semmi sem változik.</string>
+    <string name="gone_other_hint">Minden kiválasztott dal a régi helyett szól. Maga a lista nem változik.</string>
+    <string name="gone_searching">Keresés: %1$d / %2$d…</string>
+    <string name="gone_no_match">Nincs találat</string>
+    <string name="gone_unread">Az új dalok bekerültek, de a lejátszási listát nem sikerült beolvasni, ezért semmi sem lett eltávolítva</string>
     <string name="measure_now">Mérés most</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">A telefonon lévő dalok mérése folyik. Wi-Fin a többié is.</string>
     <string name="smart_fast_and_liked">Gyors és kedvelt</string>
