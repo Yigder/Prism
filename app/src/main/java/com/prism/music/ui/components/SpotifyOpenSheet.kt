@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.OfflineMode
-import com.prism.music.data.imports.SpotifyItem
+import com.prism.music.data.imports.LinkItem
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.Song
@@ -35,7 +35,7 @@ import com.prism.music.tr
 import com.prism.music.ui.theme.LocalContainer
 
 /**
- * A Spotify song or album link on its way (#800): nothing until one is waiting in `imports.pendingItem`. A sure match
+ * A song or album link from Spotify, Apple Music, Deezer or TIDAL on its way (#800): nothing until one is waiting in `imports.pendingItem`. A sure match
  * plays or opens and the sheet goes; otherwise it shows the near matches to pick from, or says plainly what went wrong.
  */
 @Composable
@@ -43,21 +43,21 @@ fun SpotifyItemOpener(onPlay: (Song) -> Unit, onAlbum: (String) -> Unit, onImpor
     val c = LocalContainer.current
     val pending by c.imports.pendingItem.collectAsState()
     val link = pending ?: return
-    var outcome by remember(link) { mutableStateOf<SpotifyItem.Outcome?>(null) }
+    var outcome by remember(link) { mutableStateOf<LinkItem.Outcome?>(null) }
     fun done() {
         c.imports.pendingItem.compareAndSet(link, null)
     }
 
     LaunchedEffect(link) {
-        val found = if (c.network.isOfflineMode()) SpotifyItem.Outcome.Offline else SpotifyItem.find(
+        val found = if (c.network.isOfflineMode()) LinkItem.Outcome.Offline else LinkItem.find(
             link, c.http,
             searchSongs = { q -> c.ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } },
             searchAlbums = { q -> c.ytm.search(q, SearchFilter.ALBUMS).items.filterIsInstance<AlbumItem>() },
         )
         when (found) {
-            is SpotifyItem.Outcome.PlaySong -> { onPlay(found.song); done() }
-            is SpotifyItem.Outcome.OpenAlbum -> { onAlbum(found.album.id); done() }
-            is SpotifyItem.Outcome.Playlist -> { onImport(found.link); done() }
+            is LinkItem.Outcome.PlaySong -> { onPlay(found.song); done() }
+            is LinkItem.Outcome.OpenAlbum -> { onAlbum(found.album.id); done() }
+            is LinkItem.Outcome.Playlist -> { onImport(found.link); done() }
             else -> outcome = found
         }
     }
@@ -73,11 +73,11 @@ fun SpotifyItemOpener(onPlay: (Song) -> Unit, onAlbum: (String) -> Unit, onImpor
                     PrismSpinner(Modifier.size(24.dp))
                     Text(tr(R.string.sp_item_opening), style = MaterialTheme.typography.bodyLarge)
                 }
-                is SpotifyItem.Outcome.Songs -> {
+                is LinkItem.Outcome.Songs -> {
                     Choose(o.info)
                     o.songs.forEach { song -> SongRow(song, onClick = { close { onPlay(song) } }) }
                 }
-                is SpotifyItem.Outcome.Albums -> {
+                is LinkItem.Outcome.Albums -> {
                     Choose(o.info)
                     o.albums.forEach { album ->
                         Row(
@@ -96,11 +96,11 @@ fun SpotifyItemOpener(onPlay: (Song) -> Unit, onAlbum: (String) -> Unit, onImpor
                 else -> {
                     Text(
                         when (o) {
-                            is SpotifyItem.Outcome.NotFound -> tr(R.string.sp_item_not_found, o.info.title, o.info.artistText)
-                            SpotifyItem.Outcome.Dead -> tr(R.string.sp_item_dead)
-                            SpotifyItem.Outcome.Offline -> OfflineMode.message(c.network.isOfflineMode())
-                            SpotifyItem.Outcome.SearchFailed -> tr(R.string.couldn_t_reach_youtube_music_try)
-                            else -> tr(R.string.sp_item_failed)
+                            is LinkItem.Outcome.NotFound -> tr(R.string.sp_item_not_found, o.info.title, o.info.artistText)
+                            LinkItem.Outcome.Dead -> tr(R.string.sp_item_dead, LinkItem.serviceOf(link).label)
+                            LinkItem.Outcome.Offline -> OfflineMode.message(c.network.isOfflineMode())
+                            LinkItem.Outcome.SearchFailed -> tr(R.string.couldn_t_reach_youtube_music_try)
+                            else -> tr(R.string.sp_item_failed, LinkItem.serviceOf(link).label)
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
@@ -113,7 +113,7 @@ fun SpotifyItemOpener(onPlay: (Song) -> Unit, onAlbum: (String) -> Unit, onImpor
 }
 
 @Composable
-private fun Choose(info: SpotifyItem.Info) {
+private fun Choose(info: LinkItem.Info) {
     Text(tr(R.string.sp_item_choose), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
     Text(
         "${info.title} · ${info.artistText}",

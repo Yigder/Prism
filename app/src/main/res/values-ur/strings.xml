@@ -6078,8 +6078,8 @@
     <string name="sp_item_opening">YouTube Music پر تلاش جاری ہے…</string>
     <string name="sp_item_choose">ان میں سے کون سا؟</string>
     <string name="sp_item_not_found">%2$s کا “%1$s” YouTube Music پر نہیں ملا۔</string>
-    <string name="sp_item_dead">اس Spotify لنک پر کوئی گانا یا البم نہیں ہے۔</string>
-    <string name="sp_item_failed">یہ Spotify لنک پڑھا نہیں جا سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="sp_item_dead">اس %1$s لنک پر کوئی گانا یا البم نہیں ہے۔</string>
+    <string name="sp_item_failed">یہ %1$s لنک پڑھا نہیں جا سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="imp_link_tunemymusic">کسی اور سروس سے</string>
     <string name="show_playing_from_playlist">دکھائیں کہ کہاں سے چل رہا ہے</string>
     <string name="show_playing_from_playlist_info">پلیئر اور قطار میں پلے لسٹ کے نام کے ساتھ \"سے چل رہا ہے\" دکھاتا ہے۔ پلے لسٹ کھولنے کے لیے اس پر ٹیپ کریں۔</string>

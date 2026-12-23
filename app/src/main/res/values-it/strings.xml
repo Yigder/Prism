@@ -6171,8 +6171,8 @@
     <string name="sp_item_opening">Ricerca su YouTube Music…</string>
     <string name="sp_item_choose">Qual è?</string>
     <string name="sp_item_not_found">“%1$s” di %2$s non è stato trovato su YouTube Music.</string>
-    <string name="sp_item_dead">Quel link di Spotify non porta a un brano o a un album.</string>
-    <string name="sp_item_failed">Impossibile leggere quel link di Spotify. Riprova.</string>
+    <string name="sp_item_dead">Quel link di %1$s non porta a un brano o a un album.</string>
+    <string name="sp_item_failed">Impossibile leggere quel link di %1$s. Riprova.</string>
     <string name="imp_link_tunemymusic">Da un altro servizio</string>
     <string name="show_playing_from_playlist">Mostra da dove viene riprodotto</string>
     <string name="show_playing_from_playlist_info">Mostra \"In riproduzione da\" con il nome della playlist nel lettore e nella coda. Toccalo per aprire la playlist.</string>

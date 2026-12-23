@@ -6078,8 +6078,8 @@
     <string name="sp_item_opening">Αναζήτηση στο YouTube Music…</string>
     <string name="sp_item_choose">Ποιο είναι;</string>
     <string name="sp_item_not_found">Το «%1$s» από %2$s δεν βρέθηκε στο YouTube Music.</string>
-    <string name="sp_item_dead">Αυτός ο σύνδεσμος Spotify δεν οδηγεί σε τραγούδι ή άλμπουμ.</string>
-    <string name="sp_item_failed">Δεν ήταν δυνατή η ανάγνωση του συνδέσμου Spotify. Δοκιμάστε ξανά.</string>
+    <string name="sp_item_dead">Αυτός ο σύνδεσμος %1$s δεν οδηγεί σε τραγούδι ή άλμπουμ.</string>
+    <string name="sp_item_failed">Δεν ήταν δυνατή η ανάγνωση του συνδέσμου %1$s. Δοκιμάστε ξανά.</string>
     <string name="imp_link_tunemymusic">Από άλλη υπηρεσία</string>
     <string name="show_playing_from_playlist">Εμφάνιση προέλευσης αναπαραγωγής</string>
     <string name="show_playing_from_playlist_info">Εμφανίζει το \"Αναπαραγωγή από\" με το όνομα της λίστας στο πρόγραμμα αναπαραγωγής και στην ουρά. Πατήστε το για να ανοίξετε τη λίστα.</string>

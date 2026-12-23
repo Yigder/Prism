@@ -6078,8 +6078,8 @@
     <string name="sp_item_opening">YouTube Music\'te aranıyor…</string>
     <string name="sp_item_choose">Hangisi?</string>
     <string name="sp_item_not_found">%2$s sanatçısının “%1$s” adlı eseri YouTube Music\'te bulunamadı.</string>
-    <string name="sp_item_dead">Bu Spotify bağlantısı bir şarkıya veya albüme gitmiyor.</string>
-    <string name="sp_item_failed">Bu Spotify bağlantısı okunamadı. Tekrar deneyin.</string>
+    <string name="sp_item_dead">Bu %1$s bağlantısı bir şarkıya veya albüme gitmiyor.</string>
+    <string name="sp_item_failed">Bu %1$s bağlantısı okunamadı. Tekrar deneyin.</string>
     <string name="imp_link_tunemymusic">Başka bir hizmetten</string>
     <string name="show_playing_from_playlist">Nereden çalındığını göster</string>
     <string name="show_playing_from_playlist_info">Oynatıcıda ve sırada çalma listesi adıyla \"Şuradan çalınıyor\" satırını gösterir. Çalma listesini açmak için dokunun.</string>

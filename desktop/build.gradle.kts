@@ -115,7 +115,11 @@ val copyShared by tasks.registering(Sync::class) {
             "com/prism/music/data/imports/TakeoutHistory.kt",
             "com/prism/music/data/imports/LastFmHistory.kt",
             "com/prism/music/data/imports/TrackMatcher.kt",
-            // #800: a Spotify song or album link pasted into search (desktop.app.LaunchLinks).
+            // #800: a song or album link from another service pasted into search (desktop.app.LaunchLinks).
+            "com/prism/music/data/imports/LinkItem.kt",
+            "com/prism/music/data/imports/AppleItem.kt",
+            "com/prism/music/data/imports/DeezerItem.kt",
+            "com/prism/music/data/imports/TidalItem.kt",
             "com/prism/music/data/imports/SpotifyItem.kt",
             "com/prism/music/data/imports/LibraryJob.kt",
             // Last.fm's look before an import, and "Count history from"'s rows (desktop/finish-m4).

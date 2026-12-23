@@ -5985,8 +5985,8 @@
     <string name="sp_item_opening">Mencari di YouTube Music…</string>
     <string name="sp_item_choose">Yang mana satu?</string>
     <string name="sp_item_not_found">“%1$s” oleh %2$s tidak ditemui di YouTube Music.</string>
-    <string name="sp_item_dead">Pautan Spotify itu tidak membawa ke lagu atau album.</string>
-    <string name="sp_item_failed">Tidak dapat membaca pautan Spotify itu. Cuba lagi.</string>
+    <string name="sp_item_dead">Pautan %1$s itu tidak membawa ke lagu atau album.</string>
+    <string name="sp_item_failed">Tidak dapat membaca pautan %1$s itu. Cuba lagi.</string>
     <string name="imp_link_tunemymusic">Daripada perkhidmatan lain</string>
     <string name="show_playing_from_playlist">Tunjukkan asal mainan</string>
     <string name="show_playing_from_playlist_info">Menunjukkan \"Dimainkan daripada\" dengan nama senarai main pada pemain dan dalam giliran. Ketik untuk membuka senarai main.</string>

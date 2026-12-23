@@ -6078,8 +6078,8 @@
     <string name="sp_item_opening">Hinahanap sa YouTube Music…</string>
     <string name="sp_item_choose">Alin dito?</string>
     <string name="sp_item_not_found">Hindi nahanap sa YouTube Music ang “%1$s” ni %2$s.</string>
-    <string name="sp_item_dead">Walang kanta o album sa Spotify link na iyon.</string>
-    <string name="sp_item_failed">Hindi mabasa ang Spotify link na iyon. Subukan ulit.</string>
+    <string name="sp_item_dead">Walang kanta o album sa %1$s link na iyon.</string>
+    <string name="sp_item_failed">Hindi mabasa ang %1$s link na iyon. Subukan ulit.</string>
     <string name="imp_link_tunemymusic">Mula sa ibang serbisyo</string>
     <string name="show_playing_from_playlist">Ipakita kung saan nagpe-play</string>
     <string name="show_playing_from_playlist_info">Ipinapakita ang \"Nagpe-play mula sa\" kasama ang pangalan ng playlist sa player at sa queue. I-tap ito para buksan ang playlist.</string>
