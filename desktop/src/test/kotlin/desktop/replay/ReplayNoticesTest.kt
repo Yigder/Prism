@@ -108,6 +108,6 @@ class ReplayNoticesTest {
         val colors = (0 until 20).map { img.getRGB(img.width * it / 20, img.height / 2) }.toSet()
         assertTrue(colors.size > 1)
         assertEquals("Rewind 2026 my clock.png", SharePicture.fileName("Rewind 2026: my/clock?"))
-        assertEquals("Prism.png", SharePicture.fileName("  "))
+        assertEquals("Prism Music.png", SharePicture.fileName("  "))
     }
 }

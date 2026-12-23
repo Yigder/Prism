@@ -82,7 +82,7 @@ class DesktopStringsTest {
             assertEquals("Bring your YouTube Music", SignInStrings.TITLE)
             assertEquals("About Prism Music", AboutStrings.ABOUT_PRISM)
             assertEquals("Bring your library from your phone", BringLibraryStrings.TITLE)
-            assertEquals("Prism %1\$s is out", UpdateStrings.IS_OUT)
+            assertEquals("Prism Music %1\$s is out", UpdateStrings.IS_OUT)
             assertEquals("Couldn't sync like: %1\$s", LibraryStrings.COULDNT_SYNC_LIKE)
         }
     }
