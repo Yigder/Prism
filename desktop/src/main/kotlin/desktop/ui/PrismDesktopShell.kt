@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
@@ -519,6 +520,7 @@ fun PrismDesktopShell(
     // closed), the shell takes it, so the shortcuts work without a click first.
     val shellFocus = remember { FocusRequester() }
     var focusInside by remember { mutableStateOf(false) }
+    var focusOnAPart by remember { mutableStateOf(false) }
     LaunchedEffect(focusInside, windowFocused) {
         if (focusInside || !windowFocused) return@LaunchedEffect
         // A window coming back gives the focus to what had it before; only what is still without one a moment later is for the shell.
@@ -529,7 +531,7 @@ fun PrismDesktopShell(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .onFocusChanged { focusInside = it.hasFocus }
+            .onFocusChanged { focusInside = it.hasFocus; focusOnAPart = it.hasFocus && !it.isFocused }
             .focusRequester(shellFocus)
             .background(colors.windowGradientEnd)
             .drawBehind {
@@ -544,6 +546,8 @@ fun PrismDesktopShell(
             .onPreviewKeyEvent { event ->
                 handleDesktopKeyEvent(event, isSearchFocused || typing, shortcutActions)
             }
+            // Never a stop of its own for Tab: it can't take the focus from something inside.
+            .focusProperties { canFocus = !focusOnAPart }
             .focusable(),
     ) {
         if (ambientOpen) {
