@@ -39,6 +39,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Smooth order** in a playlist's sort menu: the whole list in DJ mode's order, to look at first and then save as a new playlist.
 - Color mesh: the movement slider now changes only the movement, and skin tones and oranges are no longer pushed as strong (#906).
 - **Same loudness for every song** no longer makes quiet, dynamic songs or steady bass sound rough. Songs it used to lift a lot now play a little softer.
+- **Your taste**, from Replay and from Settings: the artists and genres your mixes lean on, what is turned down now and how to bring it back, and a way to start fresh.
+- **Why this song?** in a song's menu on your Daily Mixes and the time-of-day mix says why it was picked.
 - **Earlier queues**: at the end of the queue, the last five queues something else replaced. Tap one to go on where it stopped.
 - Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.
 - Folders can now hold other folders, one level deep (#709).
