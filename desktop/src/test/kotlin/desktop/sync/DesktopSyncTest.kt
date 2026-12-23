@@ -488,7 +488,8 @@ class DesktopSyncTest {
     fun everyKindTakesTheSameChangesTwiceAndEndsTheSame() = runBlocking {
         val (phone, pc) = pair()
         val mix = phone.library.create("Made-up mix", listOf(song(A), song(B)))
-        phone.library.createFolder("Made-up folder", mix)
+        val inner = phone.library.createFolder("Made-up folder", mix)
+        phone.library.moveFolder(inner, phone.library.createFolder("Made-up outer folder"))
         phone.library.saveAlbum(SavedAlbum("MPREb_madeup1", "Made-up Album", "Made-up Artist", "https://lh3.googleusercontent.com/x", savedAt = 5))
         phone.db.write { d -> d.songs().upsert(song(A).toEntity()); d.tags().add(listOf(SongTagEntity("gym", A, 10))) }
         phone.like(B, 11)
