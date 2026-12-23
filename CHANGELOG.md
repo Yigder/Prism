@@ -63,7 +63,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Pairing with a computer or another phone:** when this phone is on mobile data and can't reach it, Prism says so and what to do.
 - **Lock screen player:** it goes away when Prism is closed, and after its ten minutes of pause even if the phone slept (#861).
 - **Android Auto:** Home, Made for you, Recents and Library at the top show their icons again instead of white squares (#900).
-- **Android Auto:** holding next or previous waits a little longer before it moves inside the song, and one hold is one jump of 10 seconds (#812).
+- **Android Auto:** a song that is in two lists plays on in the list you opened last, so Liked songs no longer seem to shuffle (#913).
+- **Android Auto:** with holding to seek on, cars that send a held next or previous as two quick presses now move inside the song without skipping first. Some cars send it another way, and those still skip first (#812 stays open).
 - **Spotify links:** long playlists come in whole when you are signed in to Spotify (without it, Spotify lists only the first 100 songs), and one you deleted can be imported again (#865).
 - **Back:** tapping it twice quickly no longer leaves an empty screen.
 - **Links:** a page opened from a link while the full player is up shows in front, not behind the player.
