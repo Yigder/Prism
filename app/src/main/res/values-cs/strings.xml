@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Diagnostika přehrávání Prismu</string>
     <string name="now_playing">Právě hraje</string>
     <string name="next_in_queue">Další ve frontě</string>
+    <string name="earlier_queues">Dřívější fronty</string>
+    <string name="earlier_queue_cut">Dlouhá fronta: uloženo jen 2 000 skladeb</string>
     <string name="next_from">Další z: %1$s</string>
     <string name="show_me">Ukaž mi to</string>
     <string name="that_look_code_couldn_t_be">Kód vzhledu se nepodařilo přečíst</string>

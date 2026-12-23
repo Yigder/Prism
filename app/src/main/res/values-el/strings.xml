@@ -2752,6 +2752,8 @@
     <string name="prism_playback_diagnostics">Διαγνωστικά αναπαραγωγής Prism</string>
     <string name="now_playing">Παίζει τώρα</string>
     <string name="next_in_queue">Επόμενο στην ουρά</string>
+    <string name="earlier_queues">Προηγούμενες ουρές</string>
+    <string name="earlier_queue_cut">Μεγάλη ουρά: κρατήθηκαν μόνο 2.000 τραγούδια</string>
     <string name="next_from">Επόμενα από: %1$s</string>
     <string name="show_me">Δείξε μου</string>
     <string name="that_look_code_couldn_t_be">Δεν ήταν δυνατή η ανάγνωση αυτού του κωδικού στυλ</string>

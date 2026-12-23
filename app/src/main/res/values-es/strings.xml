@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">Diagnóstico de reproducción de Prism</string>
     <string name="now_playing">Reproduciendo</string>
     <string name="next_in_queue">Siguiente en la cola</string>
+    <string name="earlier_queues">Colas anteriores</string>
+    <string name="earlier_queue_cut">Cola larga: solo se guardaron 2000 canciones</string>
     <string name="next_from">A continuación de: %1$s</string>
     <string name="show_me">Muéstrame</string>
     <string name="that_look_code_couldn_t_be">No se pudo leer ese código de Look</string>

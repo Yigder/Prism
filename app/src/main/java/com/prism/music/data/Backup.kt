@@ -408,7 +408,7 @@ class Backup(private val c: AppContainer) {
         private val FILE_PARTS: Map<String, BackupPart?> = buildMap {
             listOf("library", "blends", "covers", "offline", "artwork").forEach { put(it, BackupPart.LIBRARY) }
             // 1.8.1: imports/ holds the library a data download is still bringing over (its plays are in the database).
-            listOf("rewind", "waves", "queue.json", "queue-place.json", "imports", com.prism.music.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
+            listOf("rewind", "waves", "queue.json", "queue-place.json", "earlier-queues", "imports", com.prism.music.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
             put("account", BackupPart.ACCOUNTS)
             // What the Spotify connection read (which Prism playlists show which Spotify ones, the likes' sync state).
             put(com.prism.music.data.spotify.Spotify.DIR, BackupPart.ACCOUNTS)

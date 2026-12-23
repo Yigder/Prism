@@ -2749,6 +2749,8 @@
     <string name="prism_playback_diagnostics">Diagnostik pemutaran Prism</string>
     <string name="now_playing">Sedang Diputar</string>
     <string name="next_in_queue">Berikutnya di antrean</string>
+    <string name="earlier_queues">Antrean sebelumnya</string>
+    <string name="earlier_queue_cut">Antrean panjang: hanya 2.000 lagu yang disimpan</string>
     <string name="next_from">Berikutnya dari: %1$s</string>
     <string name="show_me">Tunjukkan</string>
     <string name="that_look_code_couldn_t_be">Kode Look itu tidak dapat dibaca</string>

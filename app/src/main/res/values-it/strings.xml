@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">Diagnostica della riproduzione di Prism</string>
     <string name="now_playing">In riproduzione</string>
     <string name="next_in_queue">Prossimo in coda</string>
+    <string name="earlier_queues">Code precedenti</string>
+    <string name="earlier_queue_cut">Coda lunga: conservati solo 2.000 brani</string>
     <string name="next_from">Prossimi da: %1$s</string>
     <string name="show_me">Mostrami</string>
     <string name="that_look_code_couldn_t_be">Impossibile leggere quel codice Look</string>

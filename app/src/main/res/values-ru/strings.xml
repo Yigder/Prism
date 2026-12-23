@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Диагностика воспроизведения Prism</string>
     <string name="now_playing">Сейчас играет</string>
     <string name="next_in_queue">Далее в очереди</string>
+    <string name="earlier_queues">Прошлые очереди</string>
+    <string name="earlier_queue_cut">Длинная очередь: сохранено только 2000 треков</string>
     <string name="next_from">Далее из: %1$s</string>
     <string name="show_me">Показать</string>
     <string name="that_look_code_couldn_t_be">Не удалось прочитать код стиля</string>

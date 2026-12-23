@@ -2752,6 +2752,8 @@
     <string name="prism_playback_diagnostics">Diagnostics ng playback ng Prism</string>
     <string name="now_playing">Nagpe-play ngayon</string>
     <string name="next_in_queue">Susunod sa queue</string>
+    <string name="earlier_queues">Mga naunang queue</string>
+    <string name="earlier_queue_cut">Mahabang queue: 2,000 kanta lang ang itinago</string>
     <string name="next_from">Susunod mula sa: %1$s</string>
     <string name="show_me">Ipakita sa akin</string>
     <string name="that_look_code_couldn_t_be">Hindi mabasa ang code ng Look na iyan</string>
