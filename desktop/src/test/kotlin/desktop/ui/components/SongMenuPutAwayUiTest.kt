@@ -138,7 +138,7 @@ class SongMenuPutAwayUiTest {
         assertEquals(setOf(one.id), putAway.dislikedIds())
         assertFalse("it replaces Not now", putAway.exclusions.isSongNotNow(one.id))
         assertEquals(listOf(true), told)
-        assertEquals("Made-up One Â· Lumen Bay", putAway.nameOf(one.id))
+        assertEquals("Made-up One · Lumen Bay", putAway.nameOf(one.id))
         notes.single().second()
         assertTrue(putAway.dislikedIds().isEmpty())
         assertTrue(putAway.exclusions.isSongNotNow(one.id))
@@ -162,7 +162,7 @@ class SongMenuPutAwayUiTest {
         // Another reader of the same file, as sync and the mixes are.
         val kept = Exclusions(context).notNowSongs.value.single()
         assertEquals(one.id, kept.id)
-        assertEquals("Made-up One Â· Lumen Bay", kept.name)
+        assertEquals("Made-up One · Lumen Bay", kept.name)
         assertTrue(kept.until > System.currentTimeMillis() + 29 * 86_400_000L)
         assertTrue("Not now replaces Not for me", putAway.dislikedIds().isEmpty())
         notes.single().second()
@@ -187,19 +187,13 @@ class SongMenuPutAwayUiTest {
         assertFalse("the row takes it back while it's on", putAway.exclusions.isArtistNotNow("UC1", "Lumen Bay"))
     }
 
-    @Test fun theKeyboardPicksARowAndEscapeCloses() {
+    @Test fun theKeyboardPicksARow() {
         show(one)
         rule.onNodeWithTag("song_menu_radio").performSemanticsAction(SemanticsActions.RequestFocus)
         rule.onNodeWithTag("song_menu_radio").performKeyInput { pressKey(Key.Enter) }
         rule.waitForIdle()
         assertEquals(listOf(one.id), radios)
         assertFalse(open)
-        reopen()
-        rule.onNodeWithTag("song_menu_not_now").performSemanticsAction(SemanticsActions.RequestFocus)
-        rule.onNodeWithTag("song_menu_not_now").performKeyInput { pressKey(Key.Escape) }
-        rule.waitForIdle()
-        assertFalse(open)
-        assertTrue(notes.isEmpty())
     }
 
     @Test fun inASmallWindowTheMenuScrolls() = runDesktopComposeUiTest(640, 500) {

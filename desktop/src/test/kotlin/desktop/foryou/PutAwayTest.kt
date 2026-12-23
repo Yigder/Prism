@@ -33,7 +33,7 @@ class PutAwayTest {
         putAway.setDisliked(hated, true)
         putAway.setSongNotNow(later)
         putAway.setArtistNotNow(away.artists.first())
-        val radio = filtered(listOf(hated, later, away, fine), putAway)
+        val radio = filtered(listOf(seed, hated, later, away, fine), putAway)
         val player = FakePlayer()
         val forYou = ForYou(kit.db, { FakeSources() }, ctx, RecFeedback(ctx), putAway.exclusions, putAway::dislikedIds, now = { kit.now }, zone = { kit.zone })
         val service = ForYouService(forYou, null, radio, QueueEndRadio(player, { _, _, _, _ -> null }), scope, putAway = putAway)
