@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">اسپیشل آڈیو چوڑائی</string>
     <string name="prism_spatial_intensity">Prism Spatial کی شدت</string>
     <string name="turn_on_prism_spatial_first">پہلے Prism Spatial آن کریں</string>
+    <string name="mono_sound">مونو آواز</string>
+    <string name="mono_sound_info">دونوں کانوں میں سب کچھ سنائی دیتا ہے</string>
+    <string name="off_while_mono_sound_is_on">مونو آواز چلتے وقت بند رہتا ہے</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ایکوالائزر باس بوسٹ ٹریبل لاؤڈنیس ہیڈ فون درستگی autoeq harman ہدف</string>
     <string name="spectrum_line_underline_sung_lyric">اسپیکٹرم لکیر نیچے لکیر گایا گیا بول</string>
     <string name="language">زبان</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">اس ٹریک کے بول نہیں</string>
     <string name="change_lyrics_source">بولوں کا ذریعہ بدلیں</string>
     <string name="lyrics_from">بول از %1$s</string>
+    <string name="back_to_the_sung_line">گائی جا رہی سطر پر واپس جائیں</string>
     <string name="karaoke">" · کراؤکی"</string>
     <string name="downloading_japanese_kanji_readings">جاپانی کانجی کا تلفظ ڈاؤن لوڈ ہو رہا ہے… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">جاپانی کانجی کا تلفظ ڈاؤن لوڈ نہیں ہو سکا۔ دوبارہ کوشش کے لیے ٹیپ کریں</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">میرا بہترین حصہ بھول جائیں</string>
     <string name="sleep_timer">سلیپ ٹائمر</string>
     <string name="stops_when_this_song_ends">یہ گانا ختم ہونے پر رکتا ہے</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d گانے کے بعد</item>
+        <item quantity="other">%d گانوں کے بعد</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d گانا باقی</item>
+        <item quantity="other">%d گانے باقی</item>
+    </plurals>
     <string name="stops_in_min">%1$s منٹ میں رکے گا</string>
     <string name="end_of_song">گانے کا اختتام</string>
     <string name="close">بند کریں</string>

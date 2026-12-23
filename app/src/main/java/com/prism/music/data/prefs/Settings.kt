@@ -1432,6 +1432,8 @@ data class SoundPrefs(
     val skipBlend: Boolean = false,
     /** I103 (1.8.9.5, D4): "Compatible equalizer", the plain 5-band Equalizer in place of DynamicsProcessing. Off by default. */
     val eqCompatible: Boolean = false,
+    /** "Mono sound" (1.9.2): both ears hear everything; Prism Spatial is off while it's on. Off by default. */
+    val monoSound: Boolean = false,
 )
 
 /** The longest fixed crossfade, in seconds (#351; it was 12). [com.prism.music.playback.MixEngine] and its tail player are good for it. */
@@ -3029,6 +3031,7 @@ class SettingsRepository(
         val crossfadeCurve = stringPreferencesKey("crossfade_curve")
         val normalizeTarget = intPreferencesKey("normalize_target")
         val normalizeAlbums = booleanPreferencesKey("normalize_albums")
+        val monoSound = booleanPreferencesKey("mono_sound")
         val musicSpeedDefault = floatPreferencesKey("music_speed")
         val musicPitchDefault = intPreferencesKey("music_pitch")
         val skipSilenceEpisodes = booleanPreferencesKey("skip_silence_episodes")
@@ -3123,7 +3126,7 @@ class SettingsRepository(
                 "merge_liked_videos", "volume_control", "app_volume", "speed_dial_youtube_only", "swipe_tabs",
                 "onboarded", "new_install_look", "setup_step", "cookie", "visitor_data", "data_sync_id", "auth_user", "discord_presence", "account_name", "account_email",
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
-                "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
+                "soft_spatial", "soft_spatial_amount", "mono_sound", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
                 "sing_cache_mb", "dj_flow", "release_notifications", "rewind_notification", "web_remote", "handoff_available",
                 "car_lyrics", "car_lyrics_style", "car_lyrics_on_phone", "car_lyrics_keep_title", "auto_grid", "nerd_stats",
@@ -3501,6 +3504,7 @@ class SettingsRepository(
                 ownLossyFiles = p[K.ownLossyFiles] ?: d.sound.ownLossyFiles,
                 skipBlend = p[K.skipBlend] ?: d.sound.skipBlend,
                 eqCompatible = p[K.eqCompatible] ?: d.sound.eqCompatible,
+                monoSound = p[K.monoSound] ?: d.sound.monoSound,
             ),
             behavior = BehaviorPrefs(
                 lockPortrait = p[K.lockPortrait] ?: d.behavior.lockPortrait,
@@ -4745,6 +4749,7 @@ class SettingsRepository(
     fun setCrossfadeCurve(v: CrossfadeCurve) = edit { it[K.crossfadeCurve] = v.name }
     fun setNormalizeTarget(v: Int) = edit { it[K.normalizeTarget] = v.coerceIn(-30, -5) }
     fun setNormalizeAlbums(v: Boolean) = edit { it[K.normalizeAlbums] = v }
+    fun setMonoSound(v: Boolean) = edit { it[K.monoSound] = v }
     fun setMusicDefaults(speed: Float, pitch: Int) = edit {
         it[K.musicSpeedDefault] = speed.coerceIn(0.5f, 2f); it[K.musicPitchDefault] = pitch.coerceIn(-12, 12)
     }

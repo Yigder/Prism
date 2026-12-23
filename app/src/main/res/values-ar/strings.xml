@@ -1651,6 +1651,9 @@
     <string name="spatial_audio_width">صوت مكاني عرض</string>
     <string name="prism_spatial_intensity">شدة Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">فعّل Prism Spatial أولًا</string>
+    <string name="mono_sound">صوت أحادي</string>
+    <string name="mono_sound_info">تسمع كلتا الأذنين كل شيء</string>
+    <string name="off_while_mono_sound_is_on">متوقف أثناء تشغيل الصوت الأحادي</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq تعزيز الجهير الحدة جهارة سماعات تصحيح autoeq harman target معادل صوتي</string>
     <string name="spectrum_line_underline_sung_lyric">خط الطيف تسطير سطر الكلمات المُغنّى</string>
     <string name="language">اللغة</string>
@@ -2232,6 +2235,7 @@
     <string name="no_lyrics_for_this_track">لا توجد كلمات لهذا المقطع</string>
     <string name="change_lyrics_source">تغيير مصدر الكلمات</string>
     <string name="lyrics_from">الكلمات من %1$s</string>
+    <string name="back_to_the_sung_line">العودة إلى السطر الذي يُغنّى الآن</string>
     <string name="karaoke">" · كاريوكي"</string>
     <string name="downloading_japanese_kanji_readings">جارٍ تنزيل قراءات الكانجي اليابانية… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">تعذّر تنزيل قراءات الكانجي اليابانية. انقر للمحاولة مرة أخرى</string>
@@ -2319,6 +2323,22 @@
     <string name="forget_my_best_part">نسيان أفضل جزء لدي</string>
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="stops_when_this_song_ends">يتوقف عند انتهاء هذه الأغنية</string>
+    <plurals name="after_n_songs">
+        <item quantity="zero">بعد %d أغنية</item>
+        <item quantity="one">بعد أغنية واحدة (%d)</item>
+        <item quantity="two">بعد أغنيتين (%d)</item>
+        <item quantity="few">بعد %d أغانٍ</item>
+        <item quantity="many">بعد %d أغنية</item>
+        <item quantity="other">بعد %d أغنية</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="zero">متبقٍ %d أغنية</item>
+        <item quantity="one">متبقية أغنية واحدة (%d)</item>
+        <item quantity="two">متبقية أغنيتان (%d)</item>
+        <item quantity="few">متبقٍ %d أغانٍ</item>
+        <item quantity="many">متبقٍ %d أغنية</item>
+        <item quantity="other">متبقٍ %d أغنية</item>
+    </plurals>
     <string name="stops_in_min">يتوقف بعد %1$s د</string>
     <string name="end_of_song">نهاية الأغنية</string>
     <string name="close">إغلاق</string>

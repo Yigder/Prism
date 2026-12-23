@@ -39,7 +39,7 @@ class FeedPlayers(
 
     private inner class Slot(val want: Want) {
         var retried = false
-        val player: ExoPlayer = ExoPlayer.Builder(context)
+        val player: ExoPlayer = ExoPlayer.Builder(context, monoRenderers(context))
             .setLoadControl(
                 DefaultLoadControl.Builder()
                     // A clip's worth, not a song's: start after a second is in.

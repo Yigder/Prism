@@ -1649,6 +1649,9 @@
     <string name="spatial_audio_width">пространственный звук ширина</string>
     <string name="prism_spatial_intensity">Интенсивность Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Сначала включи Prism Spatial</string>
+    <string name="mono_sound">Монозвук</string>
+    <string name="mono_sound_info">Оба уха слышат всё</string>
+    <string name="off_while_mono_sound_is_on">Отключено, пока включён монозвук</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq эквалайзер басы усиление высокие громкость наушники коррекция autoeq harman</string>
     <string name="spectrum_line_underline_sung_lyric">спектр линия подчёркивание звучащая строка</string>
     <string name="language">Язык</string>
@@ -2230,6 +2233,7 @@
     <string name="no_lyrics_for_this_track">Для этого трека нет текста</string>
     <string name="change_lyrics_source">Сменить источник текста</string>
     <string name="lyrics_from">Текст: %1$s</string>
+    <string name="back_to_the_sung_line">Вернуться к поющейся строке</string>
     <string name="karaoke">" · Караоке"</string>
     <string name="downloading_japanese_kanji_readings">Скачиваем чтения японских кандзи… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Не удалось скачать чтения японских кандзи. Нажми, чтобы повторить</string>
@@ -2317,6 +2321,18 @@
     <string name="forget_my_best_part">Забыть мой лучший момент</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="stops_when_this_song_ends">Остановится, когда закончится эта песня</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">После %d песни</item>
+        <item quantity="few">После %d песен</item>
+        <item quantity="many">После %d песен</item>
+        <item quantity="other">После %d песни</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Осталась %d песня</item>
+        <item quantity="few">Осталось %d песни</item>
+        <item quantity="many">Осталось %d песен</item>
+        <item quantity="other">Осталось %d песни</item>
+    </plurals>
     <string name="stops_in_min">Остановится через %1$s мин</string>
     <string name="end_of_song">Конец песни</string>
     <string name="close">Закрыть</string>

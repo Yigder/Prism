@@ -1649,6 +1649,9 @@
     <string name="spatial_audio_width">dźwięk przestrzenny szerokość</string>
     <string name="prism_spatial_intensity">Intensywność Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Najpierw włącz Prism Spatial</string>
+    <string name="mono_sound">Dźwięk mono</string>
+    <string name="mono_sound_info">Oboje uszu słyszy wszystko</string>
+    <string name="off_while_mono_sound_is_on">Wyłączone, gdy włączony jest dźwięk mono</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq korektor wzmocnienie basów soprany tony wysokie głośność słuchawki korekcja autoeq harman</string>
     <string name="spectrum_line_underline_sung_lyric">widmo linia podkreślenie śpiewany tekst</string>
     <string name="language">Język</string>
@@ -2230,6 +2233,7 @@
     <string name="no_lyrics_for_this_track">Brak tekstu tego utworu</string>
     <string name="change_lyrics_source">Zmień źródło tekstu</string>
     <string name="lyrics_from">Tekst z: %1$s</string>
+    <string name="back_to_the_sung_line">Wróć do śpiewanego wersu</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Pobieranie odczytów japońskich kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Nie udało się pobrać odczytów japońskich kanji. Kliknij, by spróbować ponownie</string>
@@ -2317,6 +2321,18 @@
     <string name="forget_my_best_part">Zapomnij mój najlepszy fragment</string>
     <string name="sleep_timer">Wyłącznik czasowy</string>
     <string name="stops_when_this_song_ends">Zatrzyma się po tym utworze</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Po %d utworze</item>
+        <item quantity="few">Po %d utworach</item>
+        <item quantity="many">Po %d utworach</item>
+        <item quantity="other">Po %d utworu</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Został %d utwór</item>
+        <item quantity="few">Zostały %d utwory</item>
+        <item quantity="many">Zostało %d utworów</item>
+        <item quantity="other">Zostało %d utworu</item>
+    </plurals>
     <string name="stops_in_min">Zatrzyma się za %1$s min</string>
     <string name="end_of_song">Koniec utworu</string>
     <string name="close">Zamknij</string>

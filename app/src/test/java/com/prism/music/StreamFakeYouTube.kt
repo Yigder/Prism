@@ -51,6 +51,13 @@ internal class StreamFakeYouTube(private val context: Context, account: Boolean,
     /** NewPipe's requests (its own web client's), which get nothing here, unless [newPipe]. */
     val newPipeAsks = AtomicInteger()
 
+    /**
+     * How far YouTube's clock is ahead of the phone's (ms). Set, NewPipe's answers carry that time as their `Date`, and
+     * their links run out [newPipeLinksLast] seconds after it, as YouTube's `expire=` says it: in its own time.
+     */
+    @Volatile var serverAheadMs: Long? = null
+    @Volatile var newPipeLinksLast = 21600L
+
     /** How many playable answers were given so far. */
     fun answers(): Int = answer.get()
 
@@ -126,13 +133,16 @@ internal class StreamFakeYouTube(private val context: Context, account: Boolean,
             path.endsWith("/player") -> newPipePlayer(id!!, "WEB", formats = false)
             else -> "{$pad}"
         }
-        return Response.Builder().request(req).protocol(Protocol.HTTP_1_1).code(200).message("fake")
-            .body(text.toResponseBody("application/json".toMediaType())).build()
+        val response = Response.Builder().request(req).protocol(Protocol.HTTP_1_1).code(200).message("fake")
+            .body(text.toResponseBody("application/json".toMediaType()))
+        serverAheadMs?.let { response.headers(okhttp3.Headers.Builder().add("Date", java.util.Date(System.currentTimeMillis() + it)).build()) }
+        return response.build()
     }
 
     private fun newPipePlayer(id: String, client: String, formats: Boolean): String {
         val n = if (formats) answer.incrementAndGet() else 0
-        fun f(itag: Int, mime: String, more: String) = """{"itag":$itag,"mimeType":"$mime","url":"https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=answer$n&itag=$itag&expire=9999999999&clen=1000&c=$client&np=1",""" +
+        val expire = serverAheadMs?.let { (System.currentTimeMillis() + it) / 1000 + newPipeLinksLast } ?: 9999999999
+        fun f(itag: Int, mime: String, more: String) = """{"itag":$itag,"mimeType":"$mime","url":"https://rr1---sn-test.googlevideo.com/videoplayback?id=o-$id&ei=answer$n&itag=$itag&expire=$expire&clen=1000&c=$client&np=1",""" +
             """"contentLength":"1000","approxDurationMs":"200000","initRange":{"start":"0","end":"1"},"indexRange":{"start":"2","end":"3"},$more}"""
         val list = if (!formats) "" else f(251, "audio/webm; codecs=\\\"opus\\\"", """"averageBitrate":130000,"bitrate":130000,"audioSampleRate":"48000","audioChannels":2""") + "," +
             f(137, "video/mp4; codecs=\\\"avc1.640028\\\"", """"bitrate":4000000,"height":1080,"width":1920,"fps":24,"qualityLabel":"1080p"""")

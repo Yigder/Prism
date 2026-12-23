@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">χωρικός ήχος πλάτος</string>
     <string name="prism_spatial_intensity">Ένταση Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Ενεργοποίησε πρώτα το Prism Spatial</string>
+    <string name="mono_sound">Μονοφωνικός ήχος</string>
+    <string name="mono_sound_info">Και τα δύο αυτιά ακούν τα πάντα</string>
+    <string name="off_while_mono_sound_is_on">Ανενεργό όσο είναι ενεργός ο μονοφωνικός ήχος</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ισοσταθμιστής ενίσχυση μπάσων πρίμα ένταση διόρθωση ακουστικών autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">φάσμα γραμμή υπογράμμιση στίχος που τραγουδιέται</string>
     <string name="language">Γλώσσα</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">Δεν υπάρχουν στίχοι για αυτό το κομμάτι</string>
     <string name="change_lyrics_source">Αλλαγή πηγής στίχων</string>
     <string name="lyrics_from">Στίχοι από %1$s</string>
+    <string name="back_to_the_sung_line">Επιστροφή στον στίχο που ακούγεται</string>
     <string name="karaoke">" · Καραόκε"</string>
     <string name="downloading_japanese_kanji_readings">Λήψη αναγνώσεων ιαπωνικών kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Δεν ήταν δυνατή η λήψη των αναγνώσεων ιαπωνικών kanji. Πάτα για να ξαναδοκιμάσεις</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">Ξέχασε το δικό μου καλύτερο σημείο</string>
     <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
     <string name="stops_when_this_song_ends">Σταματά όταν τελειώσει αυτό το τραγούδι</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Μετά από %d τραγούδι</item>
+        <item quantity="other">Μετά από %d τραγούδια</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Απομένει %d τραγούδι</item>
+        <item quantity="other">Απομένουν %d τραγούδια</item>
+    </plurals>
     <string name="stops_in_min">Σταματά σε %1$s λεπ.</string>
     <string name="end_of_song">Τέλος τραγουδιού</string>
     <string name="close">Κλείσιμο</string>

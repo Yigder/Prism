@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">ruimtelijke audio breedte</string>
     <string name="prism_spatial_intensity">Intensiteit van Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Zet eerst Prism Spatial aan</string>
+    <string name="mono_sound">Monogeluid</string>
+    <string name="mono_sound_info">Beide oren horen alles</string>
+    <string name="off_while_mono_sound_is_on">Uit zolang monogeluid aanstaat</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq basversterking hoge tonen loudness koptelefoon correctie autoeq harman doel</string>
     <string name="spectrum_line_underline_sung_lyric">spectrum lijn onderstreping gezongen songtekst</string>
     <string name="language">Taal</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">Geen songtekst voor dit nummer</string>
     <string name="change_lyrics_source">Bron van songtekst wijzigen</string>
     <string name="lyrics_from">Songtekst van %1$s</string>
+    <string name="back_to_the_sung_line">Terug naar de gezongen regel</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Uitspraak van Japanse kanji downloaden… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Kan de uitspraak van Japanse kanji niet downloaden. Tik om het opnieuw te proberen</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">Mijn beste stuk vergeten</string>
     <string name="sleep_timer">Slaaptimer</string>
     <string name="stops_when_this_song_ends">Stopt als dit nummer afgelopen is</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Na %d nummer</item>
+        <item quantity="other">Na %d nummers</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Nog %d nummer</item>
+        <item quantity="other">Nog %d nummers</item>
+    </plurals>
     <string name="stops_in_min">Stopt over %1$s min</string>
     <string name="end_of_song">Einde van nummer</string>
     <string name="close">Sluiten</string>

@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">spatial audio lapad width</string>
     <string name="prism_spatial_intensity">Tindi ng Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">I-on muna ang Prism Spatial</string>
+    <string name="mono_sound">Mono na tunog</string>
+    <string name="mono_sound_info">Naririnig ng dalawang tainga ang lahat</string>
+    <string name="off_while_mono_sound_is_on">Naka-off habang naka-on ang Mono na tunog</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq bass boost treble loudness headphone correction autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">spectrum linya guhit sa ilalim kinakantang lyric</string>
     <string name="language">Wika</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">Walang lyrics ang track na ito</string>
     <string name="change_lyrics_source">Palitan ang source ng lyrics</string>
     <string name="lyrics_from">Lyrics mula sa %1$s</string>
+    <string name="back_to_the_sung_line">Bumalik sa linyang kinakanta</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Dina-download ang mga pagbasa ng Japanese kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Hindi ma-download ang mga pagbasa ng Japanese kanji. I-tap para subukan ulit</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">Kalimutan ang pinakamagandang bahagi ko</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="stops_when_this_song_ends">Hihinto pagkatapos ng kantang ito</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Pagkatapos ng %d kanta</item>
+        <item quantity="other">Pagkatapos ng %d na kanta</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d kanta na lang</item>
+        <item quantity="other">%d na kanta na lang</item>
+    </plurals>
     <string name="stops_in_min">Hihinto sa loob ng %1$s min</string>
     <string name="end_of_song">Katapusan ng kanta</string>
     <string name="close">Isara</string>

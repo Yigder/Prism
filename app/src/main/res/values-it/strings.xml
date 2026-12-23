@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">audio spaziale ampiezza</string>
     <string name="prism_spatial_intensity">Intensità di Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Prima attiva Prism Spatial</string>
+    <string name="mono_sound">Audio mono</string>
+    <string name="mono_sound_info">Entrambe le orecchie sentono tutto</string>
+    <string name="off_while_mono_sound_is_on">Disattivato mentre l\'audio mono è attivo</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq bassi potenziamento alti loudness cuffie correzione autoeq harman target</string>
     <string name="spectrum_line_underline_sung_lyric">spettro linea sottolinea testo cantato</string>
     <string name="language">Lingua</string>
@@ -2229,6 +2232,7 @@
     <string name="no_lyrics_for_this_track">Nessun testo per questa traccia</string>
     <string name="change_lyrics_source">Cambia fonte dei testi</string>
     <string name="lyrics_from">Testi da %1$s</string>
+    <string name="back_to_the_sung_line">Torna al verso cantato</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Download delle letture dei kanji giapponesi… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Impossibile scaricare le letture dei kanji giapponesi. Tocca per riprovare</string>
@@ -2316,6 +2320,16 @@
     <string name="forget_my_best_part">Dimentica la mia parte migliore</string>
     <string name="sleep_timer">Timer di spegnimento</string>
     <string name="stops_when_this_song_ends">Si ferma alla fine di questo brano</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Dopo %d brano</item>
+        <item quantity="many">Dopo %d di brani</item>
+        <item quantity="other">Dopo %d brani</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Manca %d brano</item>
+        <item quantity="many">Mancano %d di brani</item>
+        <item quantity="other">Mancano %d brani</item>
+    </plurals>
     <string name="stops_in_min">Si ferma tra %1$s min</string>
     <string name="end_of_song">Fine del brano</string>
     <string name="close">Chiudi</string>

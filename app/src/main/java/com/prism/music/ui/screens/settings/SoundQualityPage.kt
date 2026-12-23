@@ -109,6 +109,7 @@ fun SoundQualityPage(bottomPadding: Dp, find: String? = null, showBack: Boolean 
     val albumsChanged = reset.add(tr(R.string.albums_as_they_are), s.sound.normalizeAlbums, d.sound.normalizeAlbums, onOff) { prefs.setNormalizeAlbums(it) }
     val spatialChanged = reset.add(tr(R.string.prism_spatial), s.spatial, d.spatial, onOff) { prefs.setSpatial(it) }
     val intensityChanged = reset.add(tr(R.string.prism_spatial_intensity), s.spatialAmount, d.spatialAmount, ::percent) { prefs.setSpatialAmount(it) }
+    val monoChanged = reset.add(tr(R.string.mono_sound), s.sound.monoSound, d.sound.monoSound, onOff) { prefs.setMonoSound(it) }
     val silenceChanged = reset.add(tr(R.string.skip_silence), silence, SoundChoices.trimSilence(d), { it.label }) { SoundChoices.setTrimSilence(prefs, it) }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
@@ -175,14 +176,18 @@ fun SoundQualityPage(bottomPadding: Dp, find: String? = null, showBack: Boolean 
             ) { LoudnessSample(it) }
             if (s.normalize) SwitchRow(tr(R.string.albums_as_they_are), s.sound.normalizeAlbums, info = tr(R.string.while_an_album_plays_through_every), changed = albumsChanged) { prefs.setNormalizeAlbums(it) }
             // A software spatializer, so it works without Dolby Atmos or spatial-audio hardware.
-            SwitchRow(tr(R.string.prism_spatial), s.spatial, info = tr(R.string.software_spatial_audio_a_wider_stage), changed = spatialChanged) { prefs.setSpatial(it) }
-            if (s.spatial) SliderRow(tr(R.string.intensity), s.spatialAmount, 0.1f..1f, ::percent, changed = intensityChanged) { prefs.setSpatialAmount(it) }
+            SwitchRow(
+                tr(R.string.prism_spatial), s.spatial && !s.sound.monoSound, info = tr(R.string.software_spatial_audio_a_wider_stage), changed = spatialChanged,
+                value = if (s.sound.monoSound) tr(R.string.off_while_mono_sound_is_on) else null, enabled = !s.sound.monoSound,
+            ) { prefs.setSpatial(it) }
+            if (s.spatial && !s.sound.monoSound) SliderRow(tr(R.string.intensity), s.spatialAmount, 0.1f..1f, ::percent, changed = intensityChanged) { prefs.setSpatialAmount(it) }
             LinkRow(
                 tr(R.string.equalizer),
                 value = if (s.eq.enabled) tr(R.string.on, EqPresets.label(s.eq.preset)) else tr(R.string.off),
                 info = tr(R.string.equalizer_info),
                 changed = s.eq.enabled,
             ) { nav.go(Routes.EQ) }
+            SwitchRow(tr(R.string.mono_sound), s.sound.monoSound, info = tr(R.string.mono_sound_info), changed = monoChanged) { prefs.setMonoSound(it) }
             // #325: plainer names, and "Songs only".
             ChoiceRow(
                 tr(R.string.skip_silence), TrimSilence.entries, silence, { it.label },
@@ -365,6 +370,7 @@ val soundQualityIndex: List<SettingEntry> by lazy {
             // I103: the switch is on the Equalizer screen itself (Sound quality has no room for an Equalizer group); the result
             // opens this group, at the Equalizer row (only Customize Home's lines carry a route of their own).
             SettingEntry(page, sound, tr(R.string.compatible_equalizer), tr(R.string.equalizer) + " " + tr(R.string.compatible_equalizer_keywords)),
+            SettingEntry(page, sound, tr(R.string.mono_sound), tr(R.string.mono_sound_info)),
             SettingEntry(page, sound, tr(R.string.skip_silence), tr(R.string.trim_silence_songs_gaps) + " " + tr(R.string.trim_silence) + " " + tr(R.string.skip_silence_in_podcasts) + " " + tr(R.string.trim_silence_episodes_pauses_talk)),
         )
     }

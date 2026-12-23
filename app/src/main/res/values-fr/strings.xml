@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">audio spatial largeur</string>
     <string name="prism_spatial_intensity">Intensité de Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Activez d’abord Prism Spatial</string>
+    <string name="mono_sound">Son mono</string>
+    <string name="mono_sound_info">Les deux oreilles entendent tout</string>
+    <string name="off_while_mono_sound_is_on">Désactivé tant que le son mono est activé</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq égaliseur basses amplification aigus loudness casque correction autoeq harman cible</string>
     <string name="spectrum_line_underline_sung_lyric">spectre ligne souligner paroles chantées</string>
     <string name="language">Langue</string>
@@ -2229,6 +2232,7 @@
     <string name="no_lyrics_for_this_track">Pas de paroles pour ce titre</string>
     <string name="change_lyrics_source">Changer la source des paroles</string>
     <string name="lyrics_from">Paroles de %1$s</string>
+    <string name="back_to_the_sung_line">Revenir à la ligne chantée</string>
     <string name="karaoke">" · Karaoké"</string>
     <string name="downloading_japanese_kanji_readings">Téléchargement des lectures des kanji japonais… %1$s %%</string>
     <string name="couldn_t_download_the_japanese_kanji">Impossible de télécharger les lectures des kanji japonais. Appuyez pour réessayer</string>
@@ -2316,6 +2320,16 @@
     <string name="forget_my_best_part">Oublier mon meilleur passage</string>
     <string name="sleep_timer">Minuteur de mise en veille</string>
     <string name="stops_when_this_song_ends">S’arrête à la fin de ce titre</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Après %d titre</item>
+        <item quantity="many">Après %d de titres</item>
+        <item quantity="other">Après %d titres</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Encore %d titre</item>
+        <item quantity="many">Encore %d de titres</item>
+        <item quantity="other">Encore %d titres</item>
+    </plurals>
     <string name="stops_in_min">S’arrête dans %1$s min</string>
     <string name="end_of_song">Fin du titre</string>
     <string name="close">Fermer</string>

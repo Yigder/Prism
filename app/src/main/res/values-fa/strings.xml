@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">صدای فضایی پهنا</string>
     <string name="prism_spatial_intensity">شدت Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">اول Prism Spatial را روشن کنید</string>
+    <string name="mono_sound">صدای مونو</string>
+    <string name="mono_sound_info">هر دو گوش همه‌چیز را می‌شنوند</string>
+    <string name="off_while_mono_sound_is_on">تا وقتی صدای مونو روشن است خاموش است</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq اکولایزر تقویت بیس تریبل بلندی هدفون اصلاح autoeq هدف harman</string>
     <string name="spectrum_line_underline_sung_lyric">خط طیفی زیرخط متن خوانده‌شده</string>
     <string name="language">زبان</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">این قطعه متن ندارد</string>
     <string name="change_lyrics_source">تغییر منبع متن آهنگ</string>
     <string name="lyrics_from">متن از %1$s</string>
+    <string name="back_to_the_sung_line">بازگشت به خطی که خوانده می‌شود</string>
     <string name="karaoke">" · کارائوکه"</string>
     <string name="downloading_japanese_kanji_readings">در حال دانلود خوانش کانجی ژاپنی… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">دانلود خوانش کانجی ژاپنی ممکن نشد. برای تلاش دوباره ضربه بزنید</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">فراموش کردن بهترین بخش من</string>
     <string name="sleep_timer">تایمر خواب</string>
     <string name="stops_when_this_song_ends">با پایان این آهنگ متوقف می‌شود</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">پس از %d آهنگ</item>
+        <item quantity="other">پس از %d آهنگ</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d آهنگ مانده</item>
+        <item quantity="other">%d آهنگ مانده</item>
+    </plurals>
     <string name="stops_in_min">%1$s دقیقه دیگر متوقف می‌شود</string>
     <string name="end_of_song">پایان آهنگ</string>
     <string name="close">بستن</string>

@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">स्पेशियल ऑडियो चौड़ाई</string>
     <string name="prism_spatial_intensity">Prism Spatial की तीव्रता</string>
     <string name="turn_on_prism_spatial_first">पहले Prism Spatial चालू करें</string>
+    <string name="mono_sound">मोनो ध्वनि</string>
+    <string name="mono_sound_info">दोनों कानों में सब कुछ सुनाई देता है</string>
+    <string name="off_while_mono_sound_is_on">मोनो ध्वनि चालू रहने पर बंद</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq बेस बूस्ट ट्रेबल लाउडनेस हेडफ़ोन करेक्शन autoeq harman टारगेट इक्वलाइज़र</string>
     <string name="spectrum_line_underline_sung_lyric">स्पेक्ट्रम लाइन रेखांकन गाया गया बोल</string>
     <string name="language">भाषा</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">इस ट्रैक के बोल नहीं हैं</string>
     <string name="change_lyrics_source">बोल का सोर्स बदलें</string>
     <string name="lyrics_from">बोल %1$s से</string>
+    <string name="back_to_the_sung_line">गाई जा रही पंक्ति पर लौटें</string>
     <string name="karaoke">" · कराओके"</string>
     <string name="downloading_japanese_kanji_readings">जापानी कांजी के उच्चारण डाउनलोड हो रहे हैं… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">जापानी कांजी के उच्चारण डाउनलोड नहीं हो सके। फिर से कोशिश करने के लिए टैप करें</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">मेरा सबसे अच्छा हिस्सा भूलें</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="stops_when_this_song_ends">यह गाना खत्म होने पर रुकेगा</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d गाने के बाद</item>
+        <item quantity="other">%d गानों के बाद</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d गाना बाकी</item>
+        <item quantity="other">%d गाने बाकी</item>
+    </plurals>
     <string name="stops_in_min">%1$s मि में रुकेगा</string>
     <string name="end_of_song">गाने के अंत में</string>
     <string name="close">बंद करें</string>

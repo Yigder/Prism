@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">áudio espacial largura</string>
     <string name="prism_spatial_intensity">Intensidade do Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Ative o Prism Spatial primeiro</string>
+    <string name="mono_sound">Som mono</string>
+    <string name="mono_sound_info">Os dois ouvidos ouvem tudo</string>
+    <string name="off_while_mono_sound_is_on">Desativado enquanto o som mono está ativado</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq equalizador reforço de graves agudos loudness fones correção autoeq curva harman</string>
     <string name="spectrum_line_underline_sung_lyric">espectro linha sublinhado letra cantada</string>
     <string name="language">Idioma</string>
@@ -2229,6 +2232,7 @@
     <string name="no_lyrics_for_this_track">Sem letra para esta faixa</string>
     <string name="change_lyrics_source">Mudar a fonte da letra</string>
     <string name="lyrics_from">Letra de %1$s</string>
+    <string name="back_to_the_sung_line">Voltar ao verso cantado</string>
     <string name="karaoke">" · Karaokê"</string>
     <string name="downloading_japanese_kanji_readings">Baixando as leituras de kanji em japonês… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Não foi possível baixar as leituras de kanji em japonês. Toque para tentar de novo</string>
@@ -2316,6 +2320,16 @@
     <string name="forget_my_best_part">Esquecer minha melhor parte</string>
     <string name="sleep_timer">Timer de sono</string>
     <string name="stops_when_this_song_ends">Para quando esta música terminar</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Após %d música</item>
+        <item quantity="many">Após %d de músicas</item>
+        <item quantity="other">Após %d músicas</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Falta %d música</item>
+        <item quantity="many">Faltam %d de músicas</item>
+        <item quantity="other">Faltam %d músicas</item>
+    </plurals>
     <string name="stops_in_min">Para em %1$s min</string>
     <string name="end_of_song">Fim da música</string>
     <string name="close">Fechar</string>

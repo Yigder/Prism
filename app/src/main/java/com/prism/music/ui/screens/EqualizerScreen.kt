@@ -105,9 +105,10 @@ fun EqualizerScreen(bottomPadding: Dp) {
                 Group(tr(R.string.prism_spatial)) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                         Text(tr(R.string.software_spatial_audio), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                        PrismSwitch(s.spatial, { c.settings.setSpatial(it) })
+                        PrismSwitch(s.spatial && !s.sound.monoSound, { c.settings.setSpatial(it) }, enabled = !s.sound.monoSound)
                     }
-                    if (s.spatial) SliderRow(tr(R.string.intensity), "${(s.spatialAmount * 100).toInt()}%", s.spatialAmount, 0.1f..1f) { c.settings.setSpatialAmount(it) }
+                    if (s.sound.monoSound) Text(tr(R.string.off_while_mono_sound_is_on), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (s.spatial && !s.sound.monoSound) SliderRow(tr(R.string.intensity), "${(s.spatialAmount * 100).toInt()}%", s.spatialAmount, 0.1f..1f) { c.settings.setSpatialAmount(it) }
                 }
             }
     }

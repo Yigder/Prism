@@ -1649,6 +1649,9 @@
     <string name="spatial_audio_width">prostorový zvuk šířka</string>
     <string name="prism_spatial_intensity">Intenzita Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Nejdřív zapni Prism Spatial</string>
+    <string name="mono_sound">Mono zvuk</string>
+    <string name="mono_sound_info">Obě uši slyší všechno</string>
+    <string name="off_while_mono_sound_is_on">Vypnuto, dokud je zapnutý mono zvuk</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ekvalizér basy zesílení výšky hlasitost korekce sluchátek autoeq harman cíl</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum čára podtržení zpívaný text</string>
     <string name="language">Jazyk</string>
@@ -2230,6 +2233,7 @@
     <string name="no_lyrics_for_this_track">K této skladbě nejsou texty</string>
     <string name="change_lyrics_source">Změnit zdroj textů</string>
     <string name="lyrics_from">Texty z: %1$s</string>
+    <string name="back_to_the_sung_line">Zpět na právě zpívaný řádek</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Stahování čtení japonských kandži… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Čtení japonských kandži se nepodařilo stáhnout. Klepni a zkus to znovu</string>
@@ -2317,6 +2321,18 @@
     <string name="forget_my_best_part">Zapomenout mou nejlepší část</string>
     <string name="sleep_timer">Časovač spánku</string>
     <string name="stops_when_this_song_ends">Zastaví se, až tato skladba skončí</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">Po %d skladbě</item>
+        <item quantity="few">Po %d skladbách</item>
+        <item quantity="many">Po %d skladby</item>
+        <item quantity="other">Po %d skladbách</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Zbývá %d skladba</item>
+        <item quantity="few">Zbývají %d skladby</item>
+        <item quantity="many">Zbývá %d skladby</item>
+        <item quantity="other">Zbývá %d skladeb</item>
+    </plurals>
     <string name="stops_in_min">Zastaví se za %1$s min</string>
     <string name="end_of_song">Konec skladby</string>
     <string name="close">Zavřít</string>

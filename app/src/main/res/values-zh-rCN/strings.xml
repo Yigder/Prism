@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">空间音频 宽度</string>
     <string name="prism_spatial_intensity">Prism Spatial 强度</string>
     <string name="turn_on_prism_spatial_first">请先开启 Prism Spatial</string>
+    <string name="mono_sound">单声道</string>
+    <string name="mono_sound_info">两只耳朵都能听到全部声音</string>
+    <string name="off_while_mono_sound_is_on">开启单声道时停用</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq 均衡器 低音增强 高音 响度 耳机校正 autoeq harman 目标</string>
     <string name="spectrum_line_underline_sung_lyric">光谱 线条 下划线 演唱中 歌词</string>
     <string name="language">语言</string>
@@ -2227,6 +2230,7 @@
     <string name="no_lyrics_for_this_track">这首曲目没有歌词</string>
     <string name="change_lyrics_source">更改歌词来源</string>
     <string name="lyrics_from">歌词来自 %1$s</string>
+    <string name="back_to_the_sung_line">回到正在唱的歌词</string>
     <string name="karaoke">" · 逐字"</string>
     <string name="downloading_japanese_kanji_readings">正在下载日语汉字读音… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">无法下载日语汉字读音。点按重试</string>
@@ -2314,6 +2318,12 @@
     <string name="forget_my_best_part">忘记我的精华片段</string>
     <string name="sleep_timer">睡眠定时器</string>
     <string name="stops_when_this_song_ends">这首歌结束时停止</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">%d 首歌后</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">还剩 %d 首</item>
+    </plurals>
     <string name="stops_in_min">%1$s 分钟后停止</string>
     <string name="end_of_song">歌曲结束时</string>
     <string name="close">关闭</string>

@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">uzamsal ses genişlik</string>
     <string name="prism_spatial_intensity">Prism Spatial yoğunluğu</string>
     <string name="turn_on_prism_spatial_first">Önce Prism Spatial\'ı aç</string>
+    <string name="mono_sound">Mono ses</string>
+    <string name="mono_sound_info">İki kulak da her şeyi duyar</string>
+    <string name="off_while_mono_sound_is_on">Mono ses açıkken kapalı</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq ekolayzır bas güçlendirme tiz ses yüksekliği kulaklık düzeltmesi autoeq harman hedefi</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum çizgisi altı çizili söylenen söz</string>
     <string name="language">Dil</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">Bu parçanın sözleri yok</string>
     <string name="change_lyrics_source">Söz kaynağını değiştir</string>
     <string name="lyrics_from">Sözlerin kaynağı: %1$s</string>
+    <string name="back_to_the_sung_line">Söylenen satıra dön</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Japonca kanji okunuşları indiriliyor… %%%1$s</string>
     <string name="couldn_t_download_the_japanese_kanji">Japonca kanji okunuşları indirilemedi. Tekrar denemek için dokun</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">Belirlediğim en iyi kısmı unut</string>
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
     <string name="stops_when_this_song_ends">Bu şarkı bitince durur</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d şarkıdan sonra</item>
+        <item quantity="other">%d şarkıdan sonra</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">%d şarkı kaldı</item>
+        <item quantity="other">%d şarkı kaldı</item>
+    </plurals>
     <string name="stops_in_min">%1$s dk sonra durur</string>
     <string name="end_of_song">Şarkının sonu</string>
     <string name="close">Kapat</string>

@@ -1646,6 +1646,9 @@
     <string name="spatial_audio_width">audio ruang lebar</string>
     <string name="prism_spatial_intensity">Keamatan Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Hidupkan Prism Spatial dahulu</string>
+    <string name="mono_sound">Bunyi mono</string>
+    <string name="mono_sound_info">Kedua-dua telinga mendengar semuanya</string>
+    <string name="off_while_mono_sound_is_on">Dimatikan semasa bunyi mono dihidupkan</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq penggalak bes trebel kenyaringan fon kepala pembetulan autoeq sasaran harman</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum garis garis bawah lirik dinyanyikan</string>
     <string name="language">Bahasa</string>
@@ -2227,6 +2230,7 @@
     <string name="no_lyrics_for_this_track">Tiada lirik untuk lagu ini</string>
     <string name="change_lyrics_source">Tukar sumber lirik</string>
     <string name="lyrics_from">Lirik daripada %1$s</string>
+    <string name="back_to_the_sung_line">Kembali ke baris yang sedang dinyanyikan</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Memuat turun bacaan kanji Jepun… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Tidak dapat memuat turun bacaan kanji Jepun. Ketik untuk mencuba lagi</string>
@@ -2314,6 +2318,12 @@
     <string name="forget_my_best_part">Lupakan bahagian terbaik saya</string>
     <string name="sleep_timer">Pemasa tidur</string>
     <string name="stops_when_this_song_ends">Berhenti apabila lagu ini tamat</string>
+    <plurals name="after_n_songs">
+        <item quantity="other">Selepas %d lagu</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="other">%d lagu lagi</item>
+    </plurals>
     <string name="stops_in_min">Berhenti dalam %1$s min</string>
     <string name="end_of_song">Hujung lagu</string>
     <string name="close">Tutup</string>

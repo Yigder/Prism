@@ -449,7 +449,7 @@ private fun slidesFor(s: ReplayStory): List<Slide> {
 @OptIn(UnstableApi::class)
 internal class StoryAudio(context: Context, c: AppContainer) {
     private val bestParts = c.bestParts
-    internal val player = ExoPlayer.Builder(context)
+    internal val player = ExoPlayer.Builder(context, com.prism.music.playback.monoRenderers(context))
         .setMediaSourceFactory(PrismMediaSourceFactory(c.playbackDataSourceFactory(), c.videoDataSourceFactory()))
         // Music like the player's: calls and other apps stop it, and so does pulling the headphones out.
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)

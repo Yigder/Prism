@@ -1304,7 +1304,8 @@ private fun PlayerButtonGlyph(
         PlayerButton.SLEEP -> {
             val at by pc.sleepAt.collectAsState()
             val end by pc.sleepEndOfSong.collectAsState()
-            BottomGlyph(PrismIcons.Moon, tr(R.string.sleep_timer), at > 0 || end, { onButton(b) }, width)
+            val songs by pc.sleepSongs.collectAsState()
+            BottomGlyph(PrismIcons.Moon, tr(R.string.sleep_timer), at > 0 || end || songs > 0, { onButton(b) }, width)
         }
         PlayerButton.SING -> {
             val on by c.sing.on.collectAsState()
@@ -1553,11 +1554,12 @@ fun SleepBadge(modifier: Modifier = Modifier) {
     val c = LocalContainer.current
     val sleepAt by c.player.sleepAt.collectAsState()
     val endOfSong by c.player.sleepEndOfSong.collectAsState()
-    if (sleepAt <= 0 && !endOfSong) return
+    val songs by c.player.sleepSongs.collectAsState()
+    if (sleepAt <= 0 && !endOfSong && songs == 0) return
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(sleepAt, lifecycle) { if (sleepAt > 0) lifecycle.tickWhileShown(15_000) { now = System.currentTimeMillis() } }
-    val left = if (endOfSong) tr(R.string.song_end) else tr(R.string.min, ((sleepAt - now) / 60_000).coerceAtLeast(0) + 1)
+    val left = if (endOfSong) tr(R.string.song_end) else if (songs > 0) com.prism.music.trp(R.plurals.n_songs_left, songs, songs) else tr(R.string.min, ((sleepAt - now) / 60_000).coerceAtLeast(0) + 1)
     var open by remember { mutableStateOf(false) }
     Row(
         modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).clickable { open = true }

@@ -1648,6 +1648,9 @@
     <string name="spatial_audio_width">sunet spațial lățime</string>
     <string name="prism_spatial_intensity">Intensitatea Prism Spatial</string>
     <string name="turn_on_prism_spatial_first">Pornește întâi Prism Spatial</string>
+    <string name="mono_sound">Sunet mono</string>
+    <string name="mono_sound_info">Ambele urechi aud totul</string>
+    <string name="off_while_mono_sound_is_on">Oprit cât timp sunetul mono este pornit</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq egalizator bas amplificare înalte intensitate căști corecție autoeq ținta harman</string>
     <string name="spectrum_line_underline_sung_lyric">spectru linie subliniere vers cântat</string>
     <string name="language">Limbă</string>
@@ -2229,6 +2232,7 @@
     <string name="no_lyrics_for_this_track">Nu există versuri pentru această piesă</string>
     <string name="change_lyrics_source">Schimbă sursa versurilor</string>
     <string name="lyrics_from">Versuri de la %1$s</string>
+    <string name="back_to_the_sung_line">Înapoi la versul cântat</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Se descarcă citirile kanji japoneze… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Citirile kanji japoneze nu s-au putut descărca. Atinge ca să încerci din nou</string>
@@ -2316,6 +2320,16 @@
     <string name="forget_my_best_part">Uită partea mea cea mai bună</string>
     <string name="sleep_timer">Temporizator de somn</string>
     <string name="stops_when_this_song_ends">Se oprește când se termină această melodie</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">După %d melodie</item>
+        <item quantity="few">După %d melodii</item>
+        <item quantity="other">După %d de melodii</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">A mai rămas %d melodie</item>
+        <item quantity="few">Au mai rămas %d melodii</item>
+        <item quantity="other">Au mai rămas %d de melodii</item>
+    </plurals>
     <string name="stops_in_min">Se oprește în %1$s min</string>
     <string name="end_of_song">Finalul melodiei</string>
     <string name="close">Închide</string>

@@ -214,6 +214,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private val transitionFx = TransitionFx(shiftMs = { edges.skippedMs })
     private val spatial = SpatialAudioProcessor()
+    private val mono = MonoProcessor()
     /** Told of each stream looked up; a field, so this service takes back only its own ([onDestroy]). */
     private val streamResolved: (String) -> Unit = { id -> scope.launch { applyStreamStats(id) } }
     /** "Pause when muted" (#157). */
@@ -363,7 +364,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Lossless mode keeps hi-res files (24-bit FLAC) at full resolution instead of rounding to 16-bit.
         val renderers = object : DefaultRenderersFactory(this) {
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink {
-                val floatOutput = enableFloatOutput || c.settings.current.lossless
+                // Not float with "Mono sound": hi-res songs would skip the chain, and its mixing with it.
+                val floatOutput = enableFloatOutput || c.settings.current.let { it.lossless && !it.sound.monoSound }
                 // I106: hi-res PCM skips the chain below on float output, tee included, so the sink taps it itself.
                 return VisualizerSink(DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(floatOutput)
@@ -374,7 +376,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // was left out (#210).
                     .setAudioProcessorChain(
                         EdgeSilenceProcessor.Chain(
-                            edges, listOfNotNull(soundProbe, vocals, edges, transitionFx, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(),
+                            edges, listOfNotNull(soundProbe, vocals, edges, transitionFx, mono, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(),
                         )
                     )
                     .build(), floatOutput)
@@ -558,7 +560,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     onVideosOffChanged(off)
                 }
         }
-        scope.launch { c.settings.flow.map { it.spatial to it.spatialAmount }.distinctUntilChanged().collect { (on, amount) -> spatial.configure(on, amount) } }
+        // Prism Spatial is off while "Mono sound" is on: it would spread the two ears apart again.
+        scope.launch {
+            c.settings.flow.map { Triple(it.sound.monoSound, it.spatial, it.spatialAmount) }.distinctUntilChanged()
+                .collect { (one, on, amount) -> MonoProcessor.on = one; spatial.configure(on && !one, amount) }
+        }
         scope.launch { c.settings.flow.map { it.normalize }.distinctUntilChanged().collect { applyNormalization() } }
         // Prism's own volume (#116), when the player's slider is set to it; full otherwise (the phone's volume rules).
         scope.launch {
@@ -876,7 +882,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** [buildTailPlayer] at [gainDb]: a skip-blend's head plays the chosen song at its own normalization (1.8.8). */
     private fun buildTailPlayer(shift: ShiftProcessor, gainDb: Float, fx: TransitionFx? = null, level: LevelMeter? = null): ExoPlayer {
         val s = c.settings.current
-        val tailSpatial = SpatialAudioProcessor().apply { configure(s.spatial, s.spatialAmount) }
+        val tailSpatial = SpatialAudioProcessor().apply { configure(s.spatial && !s.sound.monoSound, s.spatialAmount) }
         val tailNormalizer = NormalizerProcessor().apply { setGainDb(gainDb) }
         // The same headphone correction as the main player, so a blend doesn't change the sound.
         val tailEq = ParametricEqProcessor().apply { c.headphoneEq.active.value.let { configure(it?.profile, it?.strength ?: 1f) } }
@@ -886,9 +892,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val renderers = object : AudioOnlyRenderers(this) {
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
                 DefaultAudioSink.Builder(context)
-                    .setEnableFloatOutput(enableFloatOutput || s.lossless)
+                    .setEnableFloatOutput(enableFloatOutput || (s.lossless && !s.sound.monoSound))
                     .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                    .setAudioProcessors(listOfNotNull(shift, fx, tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
+                    .setAudioProcessors(listOfNotNull(shift, fx, MonoProcessor(), tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
                     .build()
 
             override fun buildAudioRenderers(
@@ -1215,6 +1221,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Next pressed (or another song picked) before this one had its say: a skip, for recommendations' sake. Going
         // back isn't one, nor is a blend's hand-over, a host's move, or Prism moving on by itself.
         val handedOver = ::mix.isInitialized && mix.handingOver
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT || handedOver) c.player.sleepSongPlayed()
         flushPlayTime(
             skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK && !wentBack && !handedOver && !c.queue.followingHost &&
                 (prismLeft == null || prismLeft != trackedSong?.id),
@@ -4382,7 +4389,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     outputSampleRate = audioTrackConfig.sampleRate,
                     offload = audioTrackConfig.offload,
                     spatializer = c.settings.current.let { s ->
-                        if (s.spatial) "Prism Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
+                        if (s.spatial && !s.sound.monoSound) "Prism Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
                     },
                 )
             }

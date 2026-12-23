@@ -1647,6 +1647,9 @@
     <string name="spatial_audio_width">térhatású hang szélesség</string>
     <string name="prism_spatial_intensity">Prism Spatial intenzitása</string>
     <string name="turn_on_prism_spatial_first">Előbb kapcsold be a Prism Spatialt</string>
+    <string name="mono_sound">Monó hang</string>
+    <string name="mono_sound_info">Mindkét fül mindent hall</string>
+    <string name="off_while_mono_sound_is_on">Kikapcsolva, amíg a monó hang be van kapcsolva</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq basszuskiemelés magas hangosság fejhallgató korrekció autoeq harman cél</string>
     <string name="spectrum_line_underline_sung_lyric">spektrum vonal aláhúzás énekelt dalszövegsor</string>
     <string name="language">Nyelv</string>
@@ -2228,6 +2231,7 @@
     <string name="no_lyrics_for_this_track">Ehhez a számhoz nincs dalszöveg</string>
     <string name="change_lyrics_source">Dalszöveg forrásának módosítása</string>
     <string name="lyrics_from">Dalszöveg forrása: %1$s</string>
+    <string name="back_to_the_sung_line">Vissza az éppen énekelt sorhoz</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Japán kandzsiolvasatok letöltése… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Nem sikerült letölteni a japán kandzsiolvasatokat. Koppints az újrapróbáláshoz</string>
@@ -2315,6 +2319,14 @@
     <string name="forget_my_best_part">A legjobb részem elfelejtése</string>
     <string name="sleep_timer">Elalváskapcsoló</string>
     <string name="stops_when_this_song_ends">Leáll, amikor ez a dal véget ér</string>
+    <plurals name="after_n_songs">
+        <item quantity="one">%d dal után</item>
+        <item quantity="other">%d dal után</item>
+    </plurals>
+    <plurals name="n_songs_left">
+        <item quantity="one">Még %d dal</item>
+        <item quantity="other">Még %d dal</item>
+    </plurals>
     <string name="stops_in_min">Leáll %1$s perc múlva</string>
     <string name="end_of_song">Dal vége</string>
     <string name="close">Bezárás</string>

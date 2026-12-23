@@ -67,6 +67,15 @@ class NewPipeDownloader(private val client: OkHttpClient, private val ipv4Client
             ipv4.set(true)
             try { return block() } finally { ipv4.remove() }
         }
+
+        /** How far ahead of the phone's clock YouTube's was, by the Date of the last POST answer on this thread. */
+        private val ahead = ThreadLocal<Long>()
+
+        /** [block]'s result, and how far ahead YouTube's clock ran while it asked (0 if no answer said). */
+        fun <T> withServerAhead(block: () -> T): Pair<T, Long> {
+            ahead.remove()
+            try { return block() to (ahead.get() ?: 0L) } finally { ahead.remove() }
+        }
     }
 
     override fun execute(request: Request): NpResponse {
@@ -87,6 +96,8 @@ class NewPipeDownloader(private val client: OkHttpClient, private val ipv4Client
         }
         client.newCall(builder.build()).execute().use { r ->
             if (r.code == 429) throw ReCaptchaException("reCaptcha challenge requested", request.url())
+            // POST answers only: a cached GET would carry an old Date.
+            if (request.httpMethod() == "POST") r.headers.getDate("Date")?.let { ahead.set(it.time - System.currentTimeMillis()) }
             return NpResponse(r.code, r.message, r.headers.toMultimap(), r.body.string(), r.request.url.toString())
         }
     }
@@ -1411,7 +1422,9 @@ class StreamResolver(
     }
 
     private fun anonymousFormats(videoId: String, ipv4: Boolean = false): Formats {
-        val info = NewPipeDownloader.ipv4Only(ipv4) { StreamInfo.getInfo(ServiceList.YouTube, "https://www.youtube.com/watch?v=$videoId") }
+        val (info, serverAhead) = NewPipeDownloader.withServerAhead {
+            NewPipeDownloader.ipv4Only(ipv4) { StreamInfo.getInfo(ServiceList.YouTube, "https://www.youtube.com/watch?v=$videoId") }
+        }
         fun clen(s: org.schabi.newpipe.extractor.stream.Stream) =
             s.itagItem?.contentLength?.takeIf { it > 0 } ?: queryParameter(s.content, "clen")?.toLongOrNull() ?: -1
         val audio = info.audioStreams.filter { it.isUrl && it.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP }.map { a ->
@@ -1432,8 +1445,9 @@ class StreamResolver(
             sampleRate = 0, channels = 0, contentLength = clen(v), height = v.height, fps = v.fps,
         ) { v.content }
         val progressive = { v: VideoStream -> v.isUrl && v.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP }
+        // A link's expire= is YouTube's time; what it is compared with is the phone's, which may be days off.
         val expire = info.audioStreams.firstOrNull()?.content?.let { queryParameter(it, "expire")?.toLongOrNull() }
-            ?.let { it * 1000 - 10 * 60_000 } ?: (System.currentTimeMillis() + 60 * 60_000)
+            ?.let { it * 1000 - serverAhead - 10 * 60_000 } ?: (System.currentTimeMillis() + 60 * 60_000)
         val live = info.streamType == StreamType.LIVE_STREAM || info.streamType == StreamType.AUDIO_LIVE_STREAM
         // #168: NewPipe's answer has it too, as HTML.
         runCatching { info.description?.content?.let { Descriptions.put(videoId, plainLines(it)) } }
