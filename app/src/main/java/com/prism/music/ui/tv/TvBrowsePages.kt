@@ -112,6 +112,7 @@ fun TvSearchPlace(nav: TvNav) {
         if (item is SongItem) { c.player.playTappedSingle(item.song); nav.go(TvRoute.Player) }
         else open(c, nav, item, listOf(item), 0, query, radio = false) { scope.launch { it() } }
     }
+    val menu = LocalTvSongMenu.current
     TvSearchScreen(
         query,
         onType = { typing = true },
@@ -138,6 +139,8 @@ fun TvSearchPlace(nav: TvNav) {
         submitted = submitted,
         current = answered == query,
         message = failed ?: tr(R.string.no_results).takeIf { answered == query && r != null && r.top == null && songs.isEmpty() && rows.isEmpty() },
+        holdSong = { s -> menu.holdFor(c, nav, songs.firstOrNull { it.id == s.id }?.song) },
+        holdItem = { item -> menu.holdFor(c, nav, ((listOfNotNull(r?.top) + rows.flatMap { it.second }).firstOrNull { it.id == item.id } as? SongItem)?.song) },
     )
 }
 
@@ -176,6 +179,7 @@ fun TvLibraryPlace(nav: TvNav) {
     val settings by c.settings.flow.collectAsState()
     val sync by c.library.syncState.collectAsState()
     val syncError by c.library.lastError.collectAsState()
+    val menu = LocalTvSongMenu.current
     TvLibraryScreen(
         labels, tab.ordinal, { tab = TvLibraryTab.entries[it] },
         shown,
@@ -185,5 +189,6 @@ fun TvLibraryPlace(nav: TvNav) {
         },
         // Prism's own lists and history show signed out too; an empty tab says why, and how to fill it.
         empty = { TvLibraryEmpty(settings.isLoggedIn, sync, syncError) { nav.go(TvRoute.Pair(signIn = true)) } },
+        hold = { item -> menu.holdFor(c, nav, (items.firstOrNull { it.id == item.id } as? SongItem)?.song) },
     )
 }

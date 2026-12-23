@@ -3997,6 +3997,7 @@
     <string name="tv_library_signed_out">로그인하면 YouTube Music의 재생목록, 앨범, 아티스트, 좋아요 표시한 노래를 여기서 볼 수 있어요.</string>
     <string name="tv_search_how">검색 줄에서 OK를 누르면 리모컨으로 입력할 수 있어요.</string>
     <string name="tv_search_voice_how">또는 옆의 마이크를 고르고 노래, 아티스트, 앨범을 말하세요.</string>
+    <string name="tv_hold_hint">노래에서 OK를 길게 누르면 더 많은 옵션이 나와요</string>
     <string name="sing_quick_slow">이 휴대전화는 전체 분리를 하기에 너무 느려서, 따라 부르기가 빠른 방식을 사용해요: 보통 목소리가 있는 믹스 가운데의 소리를 빼요. 덜 깔끔하고, 모노 곡은 그대로 재생돼요.</string>
     <string name="sing_mono_song">이 곡은 모노예요: 빠른 방식으로는 목소리를 뺄 수 없어서 그대로 재생돼요.</string>
     <string name="tv_sing_measured">이 TV는 곡이 재생되는 속도의 %1$s배로 곡을 분리합니다.</string>

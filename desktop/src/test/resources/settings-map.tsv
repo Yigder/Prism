@@ -438,6 +438,7 @@ Not on a page	cast_mark	X	look	Dead key (still in Looks)
 Not on a page	tv_ambient_minutes	C		TV ambient delay	TV only
 Not on a page	tv_lyrics_scale	C		TV lyric size	TV only
 Not on a page	tv_welcomed	X		TV welcome shown	
+Not on a page	tv_hold_hint_seen	C		TV note about holding OK on a song was shown	TV only
 Not on a page	tv_home_layout	C		TV Home rows	TV only
 Not on a page	tv_backdrop_dim	C		TV background darkness	TV only
 Not on a page	tv_ambient_black	C		TV black rest screen	TV only

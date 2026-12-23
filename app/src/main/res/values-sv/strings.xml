@@ -4053,6 +4053,7 @@
     <string name="tv_library_signed_out">Logga in för att se dina spellistor, album, artister och gillade låtar från YouTube Music här.</string>
     <string name="tv_search_how">Tryck på OK på sökraden för att skriva med fjärrkontrollen.</string>
     <string name="tv_search_voice_how">Eller välj mikrofonen bredvid och säg en låt, artist eller ett album.</string>
+    <string name="tv_hold_hint">Håll in OK på en låt för fler val</string>
     <string name="sing_quick_slow">Den här telefonen är för långsam för den fullständiga separeringen, så Sjung använder det snabba sättet: det tar bort det som ligger mitt i mixen, där rösten brukar ligga. Det blir mindre rent, och en monolåt förblir som den är.</string>
     <string name="sing_mono_song">Den här låten är i mono: det snabba sättet kan inte ta bort rösten, så den spelas som den är.</string>
     <string name="tv_sing_measured">Den här tv:n separerar låtar %1$s× så snabbt som de spelas.</string>

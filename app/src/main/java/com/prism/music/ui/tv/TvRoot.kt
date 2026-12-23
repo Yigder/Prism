@@ -165,9 +165,11 @@ fun TvRoot(link: kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?> = re
                 null -> Unit
             }
         }
+        // A held OK on a song opens its actions over whatever is shown (TvSongMenu.kt).
+        val songMenu = remember { TvSongMenu(tvHoldHint(c)) }
         // Over everything, when the room has gone quiet while music plays; nothing is drawn under it meanwhile (no
         // lyrics or progress moving unseen), and each page comes back as it was.
-        CompositionLocalProvider(LocalTvFocusMemory provides memory) { AmbientHost(onTv = true) { Box(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalTvFocusMemory provides memory, LocalTvSongMenu provides songMenu) { AmbientHost(onTv = true) { Box(Modifier.fillMaxSize()) {
             // Prism's Aura behind every place and page: the frost of what's playing (or played last).
             TvAura()
             // The side navigation stays put while the places change beside it (focus moves from it into the new place);
@@ -193,6 +195,7 @@ fun TvRoot(link: kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?> = re
                     }
                 }
             }
+            TvSongMenuHost(songMenu)
             // A phone bringing its Prism here: a card in the corner over any screen (never takes focus).
             TvBringBanner()
         } } }

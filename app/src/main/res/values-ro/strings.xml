@@ -4109,6 +4109,7 @@
     <string name="tv_library_signed_out">Conectează-te ca să vezi aici playlisturile, albumele, artiștii și melodiile apreciate din YouTube Music.</string>
     <string name="tv_search_how">Apasă OK pe rândul de căutare ca să scrii cu telecomanda.</string>
     <string name="tv_search_voice_how">Sau alege microfonul de lângă el și spune o melodie, un artist sau un album.</string>
+    <string name="tv_hold_hint">Ține apăsat OK pe o melodie pentru mai multe</string>
     <string name="sing_quick_slow">Acest telefon e prea lent pentru separarea completă, așa că Cântă folosește metoda rapidă: scoate ce se află în mijlocul mixajului, unde e de obicei vocea. E mai puțin curat, iar o melodie mono rămâne cum e.</string>
     <string name="sing_mono_song">Această melodie e mono: metoda rapidă nu îi poate scoate vocea, așa că se aude cum e.</string>
     <string name="tv_sing_measured">Acest televizor separă melodiile de %1$s× mai repede decât se aud.</string>

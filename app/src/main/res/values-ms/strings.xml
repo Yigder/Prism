@@ -3997,6 +3997,7 @@
     <string name="tv_library_signed_out">Log masuk untuk melihat senarai main, album, artis dan lagu yang anda suka dari YouTube Music di sini.</string>
     <string name="tv_search_how">Tekan OK pada baris carian untuk menaip dengan alat kawalan jauh.</string>
     <string name="tv_search_voice_how">Atau pilih mikrofon di sebelahnya dan sebut lagu, artis atau album.</string>
+    <string name="tv_hold_hint">Tahan OK pada lagu untuk lagi pilihan</string>
     <string name="sing_quick_slow">Telefon ini terlalu perlahan untuk pemisahan penuh, jadi Nyanyi menggunakan cara pantas: ia membuang apa yang berada di tengah campuran, tempat suara biasanya berada. Hasilnya kurang bersih, dan lagu mono kekal seperti asal.</string>
     <string name="sing_mono_song">Lagu ini mono: cara pantas tidak dapat membuang suaranya, jadi ia dimainkan seperti asal.</string>
     <string name="tv_sing_measured">TV ini memisahkan lagu %1$s× lebih laju daripada lagu dimainkan.</string>

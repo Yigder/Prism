@@ -4109,6 +4109,7 @@
     <string name="tv_library_signed_out">Accedi per vedere qui le tue playlist, gli album, gli artisti e i brani che ti piacciono di YouTube Music.</string>
     <string name="tv_search_how">Premi OK sulla riga di ricerca per scrivere con il telecomando.</string>
     <string name="tv_search_voice_how">Oppure scegli il microfono accanto e di\' un brano, un artista o un album.</string>
+    <string name="tv_hold_hint">Tieni premuto OK su un brano per altre opzioni</string>
     <string name="sing_quick_slow">Questo telefono è troppo lento per la separazione completa, quindi Canta usa il modo rapido: toglie ciò che sta al centro del mix, dove di solito c\'è la voce. È meno pulito, e un brano mono resta com\'è.</string>
     <string name="sing_mono_song">Questo brano è mono: il modo rapido non riesce a toglierne la voce, quindi si sente com\'è.</string>
     <string name="tv_sing_measured">Questa TV separa i brani %1$s× più veloce di quanto suonino.</string>

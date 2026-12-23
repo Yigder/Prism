@@ -4053,6 +4053,7 @@
     <string name="tv_library_signed_out">Log in om hier je playlists, albums, artiesten en favoriete nummers van YouTube Music te zien.</string>
     <string name="tv_search_how">Druk op OK op de zoekregel om met de afstandsbediening te typen.</string>
     <string name="tv_search_voice_how">Of kies de microfoon ernaast en zeg een nummer, artiest of album.</string>
+    <string name="tv_hold_hint">Houd OK ingedrukt op een nummer voor meer</string>
     <string name="sing_quick_slow">Deze telefoon is te traag voor de volledige scheiding, dus Meezingen gebruikt de snelle manier: het haalt weg wat in het midden van de mix zit, waar de stem meestal zit. Dat is minder zuiver, en een monosong blijft zoals hij is.</string>
     <string name="sing_mono_song">Deze song is mono: de snelle manier kan de stem er niet uit halen, dus hij speelt zoals hij is.</string>
     <string name="tv_sing_measured">Deze tv scheidt songs %1$s× zo snel als ze spelen.</string>

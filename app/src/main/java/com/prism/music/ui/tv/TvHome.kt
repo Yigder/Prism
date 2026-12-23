@@ -77,6 +77,8 @@ fun TvHomeScreen(
     heroAt: Int = 0,
     /** Customize Home, at the end of Home. */
     onCustomize: (() -> Unit)? = null,
+    /** A held OK on a card ([tvHold]). */
+    hold: (row: Int, index: Int) -> TvHold? = { _, _ -> null },
 ) {
     val scheme = MaterialTheme.colorScheme
     val heroShown = playing && heroAt >= 0
@@ -135,7 +137,7 @@ fun TvHomeScreen(
                             val first = heroIndex != 0 && r == 0 && i == 0
                             TvCard(
                                 item.art, item.title, item.subtitle, { onItem(r, i) },
-                                modifier = Modifier.tvItem("$TAG_HOME/row$r/$i", entry = first),
+                                modifier = Modifier.tvItem("$TAG_HOME/row$r/$i", entry = first).tvHold(hold(r, i)),
                                 round = item.kind == TvItem.Kind.ARTIST,
                             )
                         }

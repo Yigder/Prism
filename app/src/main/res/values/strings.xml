@@ -4703,6 +4703,7 @@
     <string name="tv_library_signed_out">Sign in to see your playlists, albums, artists and liked songs from YouTube Music here.</string>
     <string name="tv_search_how">Press OK on the search line to type with your remote.</string>
     <string name="tv_search_voice_how">Or pick the microphone beside it and say a song, artist or album.</string>
+    <string name="tv_hold_hint">Hold OK on a song for more</string>
     <string name="sing_quick_slow">This phone is too slow for the full separation, so Sing uses the quick way: it takes out what\'s in the middle of the mix, where the voice usually is. It\'s less clean, and a mono song stays as it is.</string>
     <string name="sing_mono_song">This song is in mono: the quick way can\'t take its voice out, so it plays as it is.</string>
     <string name="tv_sing_measured">This TV separates songs %1$s× as fast as they play.</string>

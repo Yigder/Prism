@@ -3997,6 +3997,7 @@
     <string name="tv_library_signed_out">ログインすると、YouTube Music のプレイリスト、アルバム、アーティスト、高く評価した曲がここに表示されます。</string>
     <string name="tv_search_how">検索欄で OK を押すと、リモコンで入力できます。</string>
     <string name="tv_search_voice_how">または横のマイクを選んで、曲名、アーティスト、アルバムを話してください。</string>
+    <string name="tv_hold_hint">曲で OK を長押しすると、その他の操作が表示されます</string>
     <string name="sing_quick_slow">このスマホは完全な分離には遅すぎるため、シングは簡易モードを使います：ふつう歌声がある、ミックスの中央の音を取り除きます。仕上がりはやや粗く、モノラルの曲はそのままです。</string>
     <string name="sing_mono_song">この曲はモノラルです：簡易モードでは歌声を取り除けないため、そのまま再生されます。</string>
     <string name="tv_sing_measured">このテレビは再生速度の%1$s倍の速さで曲を分離します。</string>
