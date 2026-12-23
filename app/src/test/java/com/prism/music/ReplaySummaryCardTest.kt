@@ -99,9 +99,9 @@ class ReplaySummaryCardTest {
                 }
             }
         }
-        compose.onNodeWithText("PRISM").assertExists()
+        compose.onNodeWithText("PRISM MUSIC").assertExists()
         named = false
-        compose.onNodeWithText("PRISM").assertDoesNotExist()
+        compose.onNodeWithText("PRISM MUSIC").assertDoesNotExist()
         compose.onNodeWithText("A title").assertExists()
     }
 

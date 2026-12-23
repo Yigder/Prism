@@ -58,13 +58,13 @@ class LyricCardNameTest {
             val where = "$shape/$ground/${if (art == null) "no cover" else "cover"}: $box"
             assertTrue(where, box != null && box.left > on.width / 2 && box.top > on.height / 2)
             // Small: the name's own letters, on one row.
-            assertTrue(where, box!!.width() <= 220 && box.height() <= 40)
+            assertTrue(where, box!!.width() <= 320 && box.height() <= 40)
             if (art != null) save("name-${shape.name.lowercase()}-${ground.name.lowercase()}", on)
         }
     }
 
     @Test
-    fun aLongTitleGivesWayAndNeverReachesTheName() {
+    fun aLongTitleOrArtistGivesWayAndNeverReachesTheName() {
         for (shape in LyricCardShape.entries) for (ground in LyricCardGround.entries) {
             val short = card(shape, ground, true)
             val box = difference(short, card(shape, ground, false))!!
@@ -75,6 +75,10 @@ class LyricCardNameTest {
             val changed = difference(named, card(shape, ground, false, title = long))!!
             assertTrue("$shape/$ground: $changed", changed.top > box.top - 90 && changed.bottom <= box.bottom + 20)
             save("name-long-${shape.name.lowercase()}-${ground.name.lowercase()}", named)
+            // The artist shares the name's row and ends before it.
+            val wide = card(shape, ground, true, artist = long)
+            val beside = Bitmap.createBitmap(wide, box.left, box.top, box.width(), box.height())
+            assertTrue("$shape/$ground: the name is as with a short artist", beside.sameAs(Bitmap.createBitmap(short, box.left, box.top, box.width(), box.height())))
         }
     }
 
@@ -85,10 +89,10 @@ class LyricCardNameTest {
             val off = card(shape, ground, false, title = hebrew)
             // Only the name's corner: the left third, on the song's rows. A left-to-right artist stays under the title.
             val changed = difference(on, off)!!
-            assertTrue("$shape/$ground: $changed", changed.left < on.width / 3 && changed.top > on.height / 2 && changed.width() <= 220)
+            assertTrue("$shape/$ground: $changed", changed.left < on.width / 3 && changed.top > on.height / 2 && changed.width() <= 320)
             // And the other way round: a right-to-left artist stays under a left-to-right title.
             val other = difference(card(shape, ground, true, artist = hebrew), card(shape, ground, false, artist = hebrew))!!
-            assertTrue("$shape/$ground: $other", other.left > on.width / 2 && other.width() <= 220)
+            assertTrue("$shape/$ground: $other", other.left > on.width / 2 && other.width() <= 320)
             save("name-rtl-${shape.name.lowercase()}-${ground.name.lowercase()}", on)
         }
     }

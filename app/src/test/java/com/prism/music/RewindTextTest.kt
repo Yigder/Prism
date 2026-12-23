@@ -34,7 +34,7 @@ class RewindTextTest {
     }
 
     @Test fun englishCardLineIsAsBefore() {
-        assertEquals("85h 18m. Your top songs and artists, your year in Prism, and more", rewindCardLine("85h 18m"))
+        assertEquals("85h 18m. Your top songs and artists, your year in Prism Music, and more", rewindCardLine("85h 18m"))
         assertEquals("3h", hoursAndMinutes(180))
         assertEquals("116h", monthBarLabel(116 * 3_600_000L, hours = true))
         assertEquals("<1h", monthBarLabel(20 * 60_000L, hours = true))

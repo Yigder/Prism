@@ -79,7 +79,7 @@ class LibraryImporterTest {
         DesktopDatabase.open(File(tmp.newFolder("desktop"), "prism.db")).use { db ->
             val i = importer(db)
             i.start(File(tmp.root, "notes.txt").apply { writeText("not a backup") })
-            assertEquals(BringState.Failed("That file isn't a Prism backup"), settled(i))
+            assertEquals(BringState.Failed("That file isn't a Prism Music backup"), settled(i))
             i.dismiss()
             i.start(TestBackups.backup(tmp, db = null))
             assertEquals(BringState.NoLibrary, settled(i))

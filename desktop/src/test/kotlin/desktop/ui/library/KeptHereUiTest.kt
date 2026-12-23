@@ -94,7 +94,7 @@ class KeptHereUiTest {
         rule.onNodeWithTag("library_playlists_item_prism:drive").performScrollTo().performClick()
         soon("smart_song_d1")
         rule.onNodeWithText("Late night drive").assertIsDisplayed()
-        rule.onNodeWithText("Prism playlist", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("Prism Music playlist", substring = true).assertIsDisplayed()
         // No rules to edit, and it isn't deleted (on the phone too) from here.
         assertEquals(0, count("smart_edit_rules")); assertEquals(0, count("smart_delete"))
         rule.onNodeWithTag("smart_play").performClick()

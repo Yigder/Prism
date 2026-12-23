@@ -142,7 +142,7 @@ class PhoneBackupTest {
                 PhoneBackup.read(f, work).close()
                 fail("read a backup with an entry twice")
             } catch (e: PhoneBackupException) {
-                assertEquals("That file isn't a Prism backup", e.message)
+                assertEquals("That file isn't a Prism Music backup", e.message)
             }
             assertEquals(emptyList<String>(), work.list()?.toList().orEmpty())
         }
@@ -163,7 +163,7 @@ class PhoneBackupTest {
             PhoneBackup.read(f, work).close()
             fail("read a damaged backup")
         } catch (e: PhoneBackupException) {
-            assertEquals("That file isn't a Prism backup", e.message)
+            assertEquals("That file isn't a Prism Music backup", e.message)
         }
         assertEquals(emptyList<String>(), work.list()?.toList().orEmpty())
     }
@@ -214,7 +214,7 @@ class PhoneBackupTest {
                 PhoneBackup.read(f, work).use { importLibrary(it, desktop, keepIn = File(tmp.root, "kept")) }
                 fail("a version 14 database came in")
             } catch (e: PhoneBackupException) {
-                assertEquals("That backup is from a newer Prism; update first", e.message)
+                assertEquals("That backup is from a newer Prism Music; update first", e.message)
             }
             assertEquals(0, runBlocking { desktop.db.desktopLibrary().songCount() })
         }
@@ -247,7 +247,7 @@ class PhoneBackupTest {
                 PhoneBackup.read(f, work).use { importLibrary(it, desktop, keepIn = File(tmp.root, "kept")) }
                 fail("a broken database came in")
             } catch (e: PhoneBackupException) {
-                assertEquals("That file isn't a Prism backup", e.message)
+                assertEquals("That file isn't a Prism Music backup", e.message)
             }
             assertEquals("[00:02.00] desktop line", runBlocking { desktop.lyrics.get("d1", "LRCLIB") }?.content)
         }
@@ -264,13 +264,13 @@ class PhoneBackupTest {
             }
             assertEquals("nothing left unpacked", emptyList<String>(), work.list()?.toList().orEmpty())
         }
-        val notPrism = "That file isn't a Prism backup"
+        val notPrism = "That file isn't a Prism Music backup"
         refused(zip(text("prism-backup.json", manifest(app = ""))), notPrism)
         refused(zip(text("prism-backup.json", manifest(bring = true))), notPrism)
         refused(zip(text("readme.txt", "hello")), notPrism)
         refused(zip(text("prism-backup.json", "{not json")), notPrism)
         refused(File(tmp.root, "plain.zip").apply { writeText("not a zip at all") }, notPrism)
-        refused(zip(text("prism-backup.json", manifest(format = 3))), "That backup is from a newer Prism; update first")
+        refused(zip(text("prism-backup.json", manifest(format = 3))), "That backup is from a newer Prism Music; update first")
     }
 
     /** Entries that try to climb out, or are bigger than they could be, never land anywhere. */
@@ -376,7 +376,7 @@ class PhoneBackupTest {
                     importLibrary(b, desktop, keepIn = File(tmp.root, "kept"))
                     fail("a version 14 database was brought in")
                 } catch (e: PhoneBackupException) {
-                    assertEquals("That backup is from a newer Prism; update first", e.message)
+                    assertEquals("That backup is from a newer Prism Music; update first", e.message)
                 }
                 // The backup's own file wasn't touched either.
                 assertArrayEquals(newer.readBytes(), b.database!!.db.readBytes())
@@ -404,7 +404,7 @@ class PhoneBackupTest {
                     importLibrary(b, desktop, keepIn = File(tmp.root, "kept"))
                     fail("junk was brought in")
                 } catch (e: PhoneBackupException) {
-                    assertEquals("That file isn't a Prism backup", e.message)
+                    assertEquals("That file isn't a Prism Music backup", e.message)
                 }
             }
             assertEquals(0, runBlocking { desktop.db.desktopLibrary().songCount() })

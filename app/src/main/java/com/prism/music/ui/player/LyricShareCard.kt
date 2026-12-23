@@ -389,7 +389,7 @@ object LyricShare {
 
         /**
          * The song: its cover small ([art] pixels; 0 for none) beside its title and artist, mirrored for a right-to-left title.
-         * Prism's name, when it is on, sits at the far end on the artist's line; the title and artist end before it.
+         * Prism's name, when it is on, sits at the far end on the artist's line; only the artist ends before it.
          */
         private fun footer(left: Int, top: Int, width: Int, height: Int, art: Int = 150, titleSize: Float = 46f, artistSize: Float = 36f) {
             val artTop = top + (height - art) / 2f
@@ -414,7 +414,7 @@ object LyricShare {
             val japanese = isJapanese(listOf(title, artist) + lines)
             val tp = paint(context, titleSize, 700, colors.ink, japanese)
             val ap = paint(context, artistSize, 400, colors.quiet, japanese)
-            val tl = StaticLayout.Builder.obtain(title, 0, title.length, tp, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+            val tl = StaticLayout.Builder.obtain(title, 0, title.length, tp, width - room).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
             // The artist sits under the title, on its side, whichever way their own letters run.
             val al = StaticLayout.Builder.obtain(artist, 0, artist.length, ap, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
@@ -423,7 +423,7 @@ object LyricShare {
             var ty = top + (height - blockH) / 2f
             if (mark != null) canvas.drawText(NAME, (if (rtl) left else left + width - markW).toFloat(), ty + tl.height + 10 + al.getLineBaseline(0), mark)
             for (l in listOf(tl, al)) {
-                canvas.save(); canvas.translate(textLeft.toFloat(), ty); l.draw(canvas); canvas.restore()
+                canvas.save(); canvas.translate((if (l === tl && rtl) left else textLeft).toFloat(), ty); l.draw(canvas); canvas.restore()
                 ty += l.height + 10
             }
         }

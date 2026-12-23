@@ -115,17 +115,19 @@ class ShareCardsTest {
             fun card(title: String, named: Boolean, artist: String = "Made-up Artist") = ShareCards.lyricPng(lines, title, artist, cover, shape, ground, named = named)
             val on = card("Song", true)
             val box = difference(on, card("Song", false))!!
-            assertTrue("$shape/$ground: $box", box.x > 540 && box.y > size(on).second / 2 && box.width <= 220 && box.height <= 40)
+            assertTrue("$shape/$ground: $box", box.x > 540 && box.y > size(on).second / 2 && box.width <= 320 && box.height <= 40)
             // A long title gives way: the name stays as it was.
             val long = card("A very long made up song title that cannot possibly fit on one row of any of these cards at all", true)
             fun part(png: ByteArray) = ImageIO.read(ByteArrayInputStream(png)).getRGB(box.x, box.y, box.width, box.height, null, 0, box.width)
             assertArrayEquals("$shape/$ground", part(on), part(long))
+            val longArtist = card("Song", true, "A very long made up artist name that cannot possibly fit on one row of any of these cards at all")
+            assertArrayEquals("$shape/$ground: long artist", part(on), part(longArtist))
             // Right to left: the name goes to the left.
             val rtl = difference(card("\u05E9\u05D9\u05E8", true), card("\u05E9\u05D9\u05E8", false))!!
-            assertTrue("$shape/$ground: $rtl", rtl.x < 360 && rtl.y > size(on).second / 2 && rtl.width <= 220)
+            assertTrue("$shape/$ground: $rtl", rtl.x < 360 && rtl.y > size(on).second / 2 && rtl.width <= 320)
             // The artist stays on the title's side, whichever way its own letters run: only the name comes and goes.
             val mixed = difference(card("Song", true, "\u05E9\u05D9\u05E8"), card("Song", false, "\u05E9\u05D9\u05E8"))!!
-            assertTrue("$shape/$ground: $mixed", mixed.x > 540 && mixed.width <= 220)
+            assertTrue("$shape/$ground: $mixed", mixed.x > 540 && mixed.width <= 320)
             File(dir, "name-rtl-${shape.name.lowercase()}-${ground.name.lowercase()}.png").writeBytes(card("\u05E9\u05D9\u05E8", true))
             File(dir, "name-${shape.name.lowercase()}-${ground.name.lowercase()}.png").writeBytes(on)
         }

@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.requiredSize
@@ -38,8 +39,8 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Prism TV's banner (1.8.0, plan §3): the 320×180 picture TV launchers show for Prism, drawn from the app icon's Prism
- * mark and background with the name in Prism's typeface (Outfit). `PRISM_TV_BANNER=write` draws it into
+ * Prism TV's banner (1.8.0, plan §3): the 320×180 picture TV launchers show for Prism Music, drawn from the app icon's
+ * mark and background with the name on two lines ("Prism" over "Music") in the app's typeface (Outfit). `PRISM_TV_BANNER=write` draws it into
  * res/drawable-xhdpi/tv_banner.png; otherwise the test checks the committed banner is that size and not blank.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -63,11 +64,10 @@ class TvBannerTest {
                 ) {
                     // The 108-unit icon grid: the mark spans 32-76 of it, so at 96 dp it is ~39 dp wide; its left edge at 16 dp.
                     Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(96.dp).align(Alignment.CenterStart).offset(x = (-12).dp))
-                    Text(
-                        "Prism", Modifier.align(Alignment.CenterStart).offset(x = 62.dp, y = (-2).dp).wrapContentSize(unbounded = true),
-                        style = TextStyle(fontFamily = outfit, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, color = Color.White, letterSpacing = (-0.3).sp),
-                        maxLines = 1, softWrap = false,
-                    )
+                    val name = TextStyle(fontFamily = outfit, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, lineHeight = 31.sp, color = Color.White, letterSpacing = (-0.3).sp)
+                    Column(Modifier.align(Alignment.CenterStart).offset(x = 62.dp, y = (-2).dp).wrapContentSize(unbounded = true)) {
+                        for (word in listOf("Prism", "Music")) Text(word, style = name, maxLines = 1, softWrap = false)
+                    }
                 }
             }
             val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
@@ -82,5 +82,10 @@ class TvBannerTest {
         var bright = 0
         for (y in 0 until bmp.height step 2) for (x in 0 until bmp.width step 2) if ((bmp.getPixel(x, y) and 0xFF) > 200) bright++
         assertTrue("banner looks blank ($bright bright pixels)", bright > 200)
+        // The name: ink in both lines to the right of the mark, and none at the right edge.
+        fun ink(xs: IntRange, ys: IntRange) = xs.sumOf { x -> ys.count { y -> (bmp.getPixel(x, y) and 0xFF) > 200 } }
+        assertTrue("\"Prism\" on the first line", ink(124 until 320, 30 until 86) > 400)
+        assertTrue("\"Music\" on the second line", ink(124 until 320, 94 until 150) > 400)
+        assertEquals("a clear margin at the right", 0, ink(296 until 320, 0 until 180))
     }
 }

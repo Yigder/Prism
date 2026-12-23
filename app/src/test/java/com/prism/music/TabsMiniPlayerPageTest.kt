@@ -57,7 +57,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         "Navigation bar › Style", "Navigation bar › Labels", "Navigation bar › Height", "Navigation bar › Background",
         "Navigation bar › The tab you're on", "Navigation bar › Hide the tab's line", "Navigation bar › Shrink while scrolling",
         // The tabs' list starts with its first tab.
-        "Tabs › Home", "Tabs › Open Prism on",
+        "Tabs › Home", "Tabs › Open Prism Music on",
         "Mini player › Style", "Mini player › Larger cover", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress",
         "Mini player › Mini player progress color", "Mini player › Tint with the cover's color",
         "Pages › Layout", "Pages › Spacing", "Pages › Page titles", "Pages › Album & playlist cards", "Pages › Status bar",
@@ -83,7 +83,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         fun type(group: String, title: String) = typeOf(rowNode(group, title))
         for ((g, t) in listOf(
             bar to "Style", bar to "Height", bar to "The tab you're on",
-            tabs to "Open Prism on", mini to "Style", mini to "Mini player buttons", mini to "Progress", mini to "Mini player progress color",
+            tabs to "Open Prism Music on", mini to "Style", mini to "Mini player buttons", mini to "Progress", mini to "Mini player progress color",
             pages to "Spacing", pages to "Page titles", pages to "Album & playlist cards", pages to "Status bar",
         )) assertEquals("$g › $t", SettingsTags.ROW_CHOICE, type(g, t))
         assertEquals(SettingsTags.ROW_LINK, type(bar, "Background"))
@@ -98,7 +98,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertEquals(listTag, type(tabs, "Home"))
         assertEquals("Floating", valueOf(rowNode(bar, "Style")))
         assertEquals("Plain", valueOf(rowNode(bar, "The tab you're on")))
-        assertEquals("Home", valueOf(rowNode(tabs, "Open Prism on")))
+        assertEquals("Home", valueOf(rowNode(tabs, "Open Prism Music on")))
         assertEquals("Play/pause · Next", valueOf(rowNode(mini, "Mini player buttons")))
         assertEquals("Your light", valueOf(rowNode(mini, "Mini player progress color")))
         assertEquals("Shown", valueOf(rowNode(pages, "Status bar")))
@@ -159,7 +159,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         await("the reset") { stored.behavior.tabBarPosition == TabBarPosition.SIDE }
     }
 
-    /** nav_tabs, tab_names, start_tab: the tabs' list works as it did (tick, move, rename), with "Open Prism on" under it. */
+    /** nav_tabs, tab_names, start_tab: the tabs' list works as it did (tick, move, rename), with "Open Prism Music on" under it. */
     @Test fun theTabsListStillTicksMovesAndRenames() {
         show()
         assertEquals(listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.REPLAY), stored.navTabs)
@@ -179,10 +179,10 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         await("tab_names") { stored.tabNames[NavTab.LIBRARY] == "Shelf" }
         compose.onNode(hasText("Shelf") and androidx.compose.ui.test.hasAnyAncestor(hasTestTag(listTag)), useUnmergedTree = true).assertExists()
         compose.onNode(hasText("Library") and androidx.compose.ui.test.hasAnyAncestor(hasTestTag(listTag)), useUnmergedTree = true).assertExists()
-        // Open Prism on: one of the tabs in the bar, by the name it has now.
-        chip(tabs, "Open Prism on", "Shelf")
+        // Open Prism Music on: one of the tabs in the bar, by the name it has now.
+        chip(tabs, "Open Prism Music on", "Shelf")
         await("start_tab") { stored.startTab == NavTab.LIBRARY }
-        assertEquals("Shelf", valueOf(rowNode(tabs, "Open Prism on")))
+        assertEquals("Shelf", valueOf(rowNode(tabs, "Open Prism Music on")))
         assertBudgets()
     }
 
