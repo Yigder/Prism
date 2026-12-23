@@ -2759,6 +2759,8 @@
     <string name="prism_playback_diagnostics">Prism 播放诊断</string>
     <string name="now_playing">正在播放</string>
     <string name="next_in_queue">队列中的下一首</string>
+    <string name="earlier_queues">之前的队列</string>
+    <string name="earlier_queue_cut">队列过长：仅保留 2,000 首歌曲</string>
     <string name="next_from">接下来来自：%1$s</string>
     <string name="show_me">带我看看</string>
     <string name="that_look_code_couldn_t_be">无法读取该风格代码</string>

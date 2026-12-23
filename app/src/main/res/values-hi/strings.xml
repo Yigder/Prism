@@ -2762,6 +2762,8 @@
     <string name="prism_playback_diagnostics">Prism प्लेबैक डायग्नोस्टिक्स</string>
     <string name="now_playing">अभी चल रहा है</string>
     <string name="next_in_queue">कतार में अगला</string>
+    <string name="earlier_queues">पिछली कतारें</string>
+    <string name="earlier_queue_cut">लंबी कतार: केवल 2,000 गाने रखे गए</string>
     <string name="next_from">अगला यहां से: %1$s</string>
     <string name="show_me">मुझे दिखाएं</string>
     <string name="that_look_code_couldn_t_be">वह लुक कोड पढ़ा नहीं जा सका</string>

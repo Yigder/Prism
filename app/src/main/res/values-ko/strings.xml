@@ -2759,6 +2759,8 @@
     <string name="prism_playback_diagnostics">Prism 재생 진단</string>
     <string name="now_playing">지금 재생 중</string>
     <string name="next_in_queue">대기열의 다음 곡</string>
+    <string name="earlier_queues">이전 대기열</string>
+    <string name="earlier_queue_cut">긴 대기열: 2,000곡만 보관됨</string>
     <string name="next_from">다음 재생: %1$s</string>
     <string name="show_me">보여 주세요</string>
     <string name="that_look_code_couldn_t_be">룩 코드를 읽을 수 없어요</string>

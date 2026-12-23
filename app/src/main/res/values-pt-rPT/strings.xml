@@ -2765,6 +2765,8 @@
     <string name="prism_playback_diagnostics">Diagnóstico da reprodução do Prism</string>
     <string name="now_playing">A tocar agora</string>
     <string name="next_in_queue">A seguir na fila</string>
+    <string name="earlier_queues">Filas anteriores</string>
+    <string name="earlier_queue_cut">Fila longa: apenas 2000 músicas mantidas</string>
     <string name="next_from">A seguir de: %1$s</string>
     <string name="show_me">Mostrar</string>
     <string name="that_look_code_couldn_t_be">Não foi possível ler esse código de Visual</string>

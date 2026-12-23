@@ -2768,6 +2768,8 @@
     <string name="prism_playback_diagnostics">Діагностика відтворення Prism</string>
     <string name="now_playing">Зараз грає</string>
     <string name="next_in_queue">Далі в черзі</string>
+    <string name="earlier_queues">Попередні черги</string>
+    <string name="earlier_queue_cut">Довга черга: збережено лише 2000 пісень</string>
     <string name="next_from">Далі з: %1$s</string>
     <string name="show_me">Покажи</string>
     <string name="that_look_code_couldn_t_be">Не вдалося прочитати код Стилю</string>

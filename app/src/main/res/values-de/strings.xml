@@ -2762,6 +2762,8 @@
     <string name="prism_playback_diagnostics">Prism-Wiedergabediagnose</string>
     <string name="now_playing">Läuft gerade</string>
     <string name="next_in_queue">Als Nächstes in der Warteschlange</string>
+    <string name="earlier_queues">Frühere Warteschlangen</string>
+    <string name="earlier_queue_cut">Lange Warteschlange: nur 2.000 Songs behalten</string>
     <string name="next_from">Als Nächstes aus: %1$s</string>
     <string name="show_me">Zeig es mir</string>
     <string name="that_look_code_couldn_t_be">Dieser Look-Code konnte nicht gelesen werden</string>

@@ -57,6 +57,21 @@ class QueueState {
     val userQueued = MutableStateFlow<Set<String>>(emptySet())
     /** Playing along with a Listen Together host: their queue decides what's next (no autoplay or skipping here). */
     @Volatile var followingHost = false
+    /**
+     * Ids of the songs heard from the queue lined up, for "Earlier queues" (1.9.2): one replaced after a single song and
+     * no change isn't kept. Null: it was restored, not started here. Main thread.
+     */
+    var heard: MutableSet<String>? = null
+    /** The listener added, moved or removed songs in this queue. */
+    var changedByHand = false
+
+    fun heardSong(id: String) { heard?.add(id) }
+
+    /** A new queue is about to go on the player. */
+    fun newQueue() {
+        heard = HashSet()
+        changedByHand = false
+    }
     /** The song the listener just picked ([listenerPicked]), until the player gets to it: going there is no "Previous". */
     @Volatile var listenerPick: String? = null
     /** The song Prism is about to move on from itself: leaving it is no skip of the listener's. */

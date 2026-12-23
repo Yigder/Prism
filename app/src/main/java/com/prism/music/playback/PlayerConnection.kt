@@ -797,7 +797,84 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             }
         }?.also { c.queue.counterparts[it.id] = video.id }
 
+    // ---- 1.9.2, F14: "Earlier queues".
+
+    internal val earlier by lazy { EarlierQueues(java.io.File(context.filesDir, "earlier-queues"), c.scope) }
+
+    /**
+     * Something new is about to replace the queue: it is kept when it was used ([EarlierQueues.snapshot]). Called before
+     * anything about the queue changes. Never in the way of what was asked for.
+     */
+    private fun keepEarlier() { queueBefore()?.let(earlier::keep) }
+
+    /** What [keepEarlier] keeps, put together off the main thread; null when there's nothing to keep. */
+    internal fun queueBefore(): (() -> EarlierQueue?)? {
+        // (A new queue still waiting on the fade-out: the one on the player was looked at when that was asked for, and
+        // what's known about the queue is the new one's by now.)
+        if (c.isTv || heldForQueue != null) return null
+        return runCatching {
+            val p = player
+            val autoplay = tr(R.string.autoplay)
+            // The service is gone and will put queue.json's queue back before the new one takes its place. Or a party's
+            // songs are lined up: the listener's own queue is the saved one, and the new one will be saved over it.
+            if (c.queue.partyHolds || p == null && !c.queue.followingHost) {
+                val saved = java.io.File(context.filesDir, "queue.json")
+                if (!saved.exists()) return null
+                val text = saved.readText(); val place = savedPlace(context); val at = System.currentTimeMillis()
+                return { EarlierQueues.fromSaved(text, autoplay, at, place) }
+            }
+            p?.let { EarlierQueues.snapshot(it, c.queue, autoplay) }
+        }.onFailure { AudioDiagnostics.log("queue", "the queue before couldn't be kept: $it") }.getOrNull()
+    }
+
+    /**
+     * A tap on an earlier queue: it comes back at its song and place, with shuffle and repeat as they were, and plays.
+     * The queue it takes over from is kept in its place, so nothing is lost. Not during a party.
+     */
+    fun playEarlier(id: String) {
+        // (Whatever is asked for while it's being read is the later wish.)
+        val asked = ++playToken
+        scope.launch {
+            val entry = earlier.read(id) ?: return@launch earlier.reload()
+            // A long one's items take a while to make. (I6: the phone's files under the ids they have now.)
+            val (q, items) = withContext(Dispatchers.Default) {
+                val q = entry.queue.let { it.copy(songs = c.localMusic.relinked(it.songs)) }
+                q to queueItems(q.songs, q.marked.toSet(), q.placed.toSet())
+            }
+            if (asked != playToken || c.queue.partyHolds || c.queue.followingHost) return@launch
+            val smart = q.smart && q.shuffle
+            // Asked once it is this one's turn: a new queue still fading in, or the saved one a service puts back as it
+            // comes up, is the one that goes.
+            var replaced: (() -> EarlierQueue?)? = null
+            withPlayer { p ->
+                replaced = runCatching { EarlierQueues.snapshot(p, c.queue, tr(R.string.autoplay), force = true) }.getOrNull()
+                service?.dropAutoplay()
+            }
+            bringBack(q, entry.source) { items }
+            val token = playToken
+            withPlayer { p ->
+                if (token != playToken) return@withPlayer
+                c.queue.newQueue()
+                // It was worth keeping once: it still is, whatever is heard of it from here.
+                c.queue.changedByHand = true
+                c.queue.smartShuffle.value = smart
+                ensureStarted()
+                p.play()
+                service?.maybeAutoplay()
+                // Saved as the queue there is before its entry goes; off the main thread, as it may be a long one.
+                val before = replaced
+                val saved = { ok: Boolean ->
+                    if (ok) earlier.remove(id)
+                    before?.let(earlier::keep)
+                    Unit
+                }
+                service?.saveQueue(then = saved) ?: run { saveLineUp(); saved(true) }
+            }
+        }
+    }
+
     private fun startQueue(songs: List<Song>, startIndex: Int, source: QueueSource, shuffle: Boolean, startVideo: String?, startMs: Long = 0, rest: (suspend () -> List<Song>?)? = null) {
+        keepEarlier()
         stopFill()
         // Before the player starts: autoplay would otherwise see a short first page as a queue nearly over.
         c.queue.filling = rest != null
@@ -823,7 +900,12 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         ensureStarted()
         // 1.8.8: with "Blend when I skip" on, the song playing fades out over 200 ms before the new queue takes over.
         // Whatever is asked after this (a seek into the new queue, say) waits for it to start, and then runs in order.
-        startOrHold { p -> startNow(p, songs, startIndex, source, shuffle, startVideo, startMs, rest, dj, wasSmart, token, sameList, kept) }
+        val cold = player == null
+        startOrHold { p ->
+            // (A service that only came up now has put the saved queue's back.)
+            if (cold && token == playToken) c.queue.source.value = source
+            startNow(p, songs, startIndex, source, shuffle, startVideo, startMs, rest, dj, wasSmart, token, sameList, kept)
+        }
     }
 
     /** I24: the listener's queued songs still to come that a new list keeps ([QueueEdit.keptForNewList]); none as Prism comes. */
@@ -898,6 +980,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             // #845: the player opens on it, so its picture is loaded with its sound.
             if (startVideo != null) service?.expectPicture()
             c.listenerPicked(list[first])
+            c.queue.newQueue()
             p.setMediaItems(list.mapIndexed { i, s -> s.toMediaItem(if (i == first) startVideo else null) }, first, startMs.coerceAtLeast(0))
             // The song it starts on first, the rest in a new order.
             if (shuffled) reshuffle(p)
@@ -980,6 +1063,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         asked()
         ++playToken
         stopFill()
+        keepEarlier()
         // I197 (#731): "Just played" is what was heard before, in the order heard: shuffled, that's the play order up to
         // the song playing, not the queue's places before it. From another song's menu, the one playing joins it too.
         val order = playOrder(p)
@@ -987,6 +1071,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val heard = order.take(if (other) now + 1 else now).map { p.getMediaItemAt(it) }
         p.shuffleModeEnabled = false
         c.listenerPicked(start ?: song)
+        c.queue.newQueue()
         if (start != null) {
             p.setMediaItems(heard + start.toMediaItem(), heard.size, 0)
         } else {
@@ -995,6 +1080,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             if (at > 0) p.removeMediaItems(0, at)
             if (heard.isNotEmpty()) p.addMediaItems(0, heard)
         }
+        if (p.playWhenReady) p.currentMediaItem?.mediaId?.let(c.queue::heardSong)
         // As a new queue would be: this song and the radio to follow, in order. I197 (#731): what was played before it
         // stays where it is, under "Just played".
         djNext = false
@@ -1077,6 +1163,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val auto = c.queue.autoplayStart.value
         if (auto >= at) c.queue.autoplayStart.value = auto + songs.size
         c.queue.userQueued.value = c.queue.userQueued.value + songs.map { it.id }
+        c.queue.changedByHand = true
     }
 
     /**
@@ -1119,6 +1206,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val ahead = order.drop(order.indexOf(p.currentMediaItemIndex) + 1)
         val aheadIds = ahead.map { p.getMediaItemAt(it).mediaId }
         val ids = songs.map { it.id }
+        c.queue.changedByHand = true
         if (aheadIds.take(ids.size) == ids) {
             c.queue.userQueued.value = c.queue.userQueued.value + ids
             ahead.take(ids.size).forEach { markIfCopied(p, it) }
@@ -1222,6 +1310,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     fun bringBack(text: String?, source: QueueSource?) {
         val q = text?.let { runCatching { com.prism.music.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), it) }.getOrNull() } ?: SavedQueue(emptyList(), 0, 0, "")
+        bringBack(q, source) { queueItems(q.songs, q.marked.toSet(), q.placed.toSet()) }
+    }
+
+    /** [bringBack] with [q]'s songs as the player's [items]. */
+    private fun bringBack(q: SavedQueue, source: QueueSource?, items: () -> List<androidx.media3.common.MediaItem>) {
         val token = ++playToken
         stopFill()
         withPlayer { p ->
@@ -1233,6 +1326,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             c.queue.source.value = source ?: QueueSource(QueueKind.OTHER, q.title)
             c.queue.autoplayContinuation = null
             p.playWhenReady = false
+            c.queue.changedByHand = false
             if (q.songs.isEmpty()) {
                 p.stop()
                 p.clearMediaItems()
@@ -1240,7 +1334,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
                 return@withPlayer
             }
-            p.setMediaItems(queueItems(q.songs, q.marked.toSet(), q.placed.toSet()), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            p.setMediaItems(items(), q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            // (Its first song's change was noted for the queue before.)
+            c.queue.heard = null
             val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
             if (shuffled) p.setShuffleOrder(HistoryShuffleOrder(q.shuffleOrder.toIntArray()) { p.currentMediaItemIndex })
             p.shuffleModeEnabled = shuffled
@@ -1257,6 +1353,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * once (its Play plays it, then autoplay as after any song tapped).
      */
     fun cue(song: Song) {
+        keepEarlier()
         ++playToken
         stopFill()
         djNext = false
@@ -1268,6 +1365,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         ensureStarted()
         withPlayer { p ->
             c.listenerPicked(song)
+            c.queue.newQueue()
             p.setMediaItems(listOf(song.toMediaItem()), 0, 0)
             p.prepare()
             p.playWhenReady = false
@@ -1281,21 +1379,27 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     fun takeOver(songs: List<Song>, index: Int, positionMs: Long, playing: Boolean, order: List<Int>?, repeat: Int, title: String): TakeOver? {
         if (songs.isEmpty()) return null
+        keepEarlier()
         val asked = TakeOver(++playToken)
         stopFill()
         djNext = false
         c.dj.setOn(false)
         c.queue.smartShuffle.value = false
         c.queue.smartPicks.value = emptySet()
-        c.queue.source.value = QueueSource(QueueKind.OTHER, title)
+        val source = QueueSource(QueueKind.OTHER, title)
+        c.queue.source.value = source
         c.queue.autoplayContinuation = null
         c.queue.autoplayStart.value = -1
         c.queue.userQueued.value = emptySet()
         ensureStarted()
+        val cold = player == null
         withPlayer { p ->
             if (asked.over) return@withPlayer
+            // (As in [startQueue].)
+            if (cold && !asked.overtaken) c.queue.source.value = source
             asked.begin()
             val start = index.coerceIn(0, songs.lastIndex)
+            c.queue.newQueue()
             p.setMediaItems(songs.map { it.toMediaItem() }, start, positionMs.coerceAtLeast(0))
             p.repeatMode = repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
             val shuffled = order != null && order.size == songs.size && order.sorted() == songs.indices.toList()
@@ -1371,6 +1475,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun stop() = withPlayer { p ->
         ++playToken
         stopFill()
+        // (A party's songs: the listener's own queue is still the saved one, and comes back after it.)
+        if (!c.queue.partyHolds) keepEarlier()
+        c.queue.newQueue()
         p.stop()
         p.clearMediaItems()
         c.queue.autoplayStart.value = -1
@@ -1494,6 +1601,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // it is still to come: N2, a played one's mark doesn't count), or the list's own copy of it would show there in
         // its place.
         val gone = it.getMediaItemAt(index)
+        c.queue.changedByHand = true
         if (gone.queuedMark && !copyComing(it, index)) c.queue.userQueued.value = c.queue.userQueued.value - gone.mediaId
         it.removeMediaItem(index)
         val auto = c.queue.autoplayStart.value
@@ -1546,7 +1654,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         }
     }
     fun move(from: Int, to: Int) = withPlayer {
-        if (from != to && from in 0 until it.mediaItemCount) markPlaced(it, from)
+        if (from != to && from in 0 until it.mediaItemCount) {
+            markPlaced(it, from)
+            c.queue.changedByHand = true
+        }
         it.moveMediaItem(from, to)
     }
 
@@ -1572,6 +1683,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     private fun shift(p: ExoPlayer, indices: List<Int>, to: (MutableList<Int>, Int) -> Int) {
         val plan = QueueEdit.plan(p.mediaItemCount, indices, c.queue.autoplayStart.value, to)
         indices.forEach { markPlaced(p, it) }
+        c.queue.changedByHand = true
         plan.moves.forEach { (from, at) -> p.moveMediaItem(from, at) }
         c.queue.autoplayStart.value = plan.autoplayStart
     }
@@ -1617,6 +1729,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val cur = p.currentMediaItemIndex
         val picked = inPlayOrder(p, indices).filter { it != cur }
         if (picked.isEmpty()) return@withPlayer
+        c.queue.changedByHand = true
         c.queue.userQueued.value = c.queue.userQueued.value + picked.map { p.getMediaItemAt(it).mediaId }
         picked.forEach { markIfCopied(p, it) }
         if (p.shuffleModeEnabled) {
@@ -1633,6 +1746,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val cur = p.currentMediaItemIndex
         val picked = inPlayOrder(p, indices).filter { it != cur }
         if (picked.isEmpty()) return@withPlayer
+        c.queue.changedByHand = true
         if (p.shuffleModeEnabled) {
             picked.forEach { s -> playOrder(p).lastOrNull { it != s }?.let { last -> moveInPlayOrder(s, last, after = true) } }
             return@withPlayer
@@ -1657,6 +1771,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     private fun takeOut(p: ExoPlayer, indices: Collection<Int>) {
         val going = indices.toHashSet()
         if (going.isEmpty()) return
+        c.queue.changedByHand = true
         val notComing = going.mapNotNullTo(HashSet()) { i -> p.getMediaItemAt(i).takeIf { it.queuedMark }?.mediaId }
         if (notComing.isNotEmpty()) {
             val order = playOrder(p)
@@ -1708,6 +1823,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun moveInPlayOrder(index: Int, beside: Int, after: Boolean) = withPlayer { p ->
         if (!p.shuffleModeEnabled) return@withPlayer
         if (index in 0 until p.mediaItemCount) markPlaced(p, index)
+        c.queue.changedByHand = true
         val order = p.shuffleOrder as? HistoryShuffleOrder ?: HistoryShuffleOrder(playOrder(p).toIntArray()) { p.currentMediaItemIndex }
         p.setShuffleOrder(order.placed(index, beside, after))
     }

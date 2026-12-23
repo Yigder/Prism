@@ -2765,6 +2765,8 @@
     <string name="prism_playback_diagnostics">אבחון השמעה של Prism</string>
     <string name="now_playing">מתנגן עכשיו</string>
     <string name="next_in_queue">הבא בתור</string>
+    <string name="earlier_queues">תורים קודמים</string>
+    <string name="earlier_queue_cut">תור ארוך: נשמרו רק 2,000 שירים</string>
     <string name="next_from">הבא מתוך: %1$s</string>
     <string name="show_me">תראה לי</string>
     <string name="that_look_code_couldn_t_be">לא ניתן לקרוא את קוד המראה הזה</string>
