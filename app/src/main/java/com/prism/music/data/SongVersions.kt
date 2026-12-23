@@ -42,7 +42,7 @@ class SongVersions(private val prefs: SharedPreferences) {
 
     /**
      * The recording to fetch from YouTube for [songId]: its pick, unless that's a file on the phone, which is never
-     * streamed (casting, downloads and scans then use the song's own).
+     * streamed (downloads and scans then use the song's own).
      */
     fun streamedOf(songId: String): String? = of(songId)?.takeUnless { it.startsWith(Song.LOCAL_PREFIX) }
 
