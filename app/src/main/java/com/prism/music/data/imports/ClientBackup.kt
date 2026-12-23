@@ -160,9 +160,10 @@ object ClientBackup {
 
     private fun database(file: File, log: (String) -> Unit, now: Long, zone: ZoneId): Data {
         // Read-only; a database still in write-ahead mode may need to be opened for writing (it's our own copy).
-        val db = runCatching { open(file, SQLiteDatabase.OPEN_READONLY).also { tables(it) } }
-            .getOrElse { open(file, SQLiteDatabase.OPEN_READWRITE) }
-        return db.use { read(it, log, now, zone) }
+        val readOnly = runCatching {
+            open(file, SQLiteDatabase.OPEN_READONLY).also { db -> runCatching { tables(db) }.onFailure { db.close() }.getOrThrow() }
+        }
+        return readOnly.getOrElse { open(file, SQLiteDatabase.OPEN_READWRITE) }.use { read(it, log, now, zone) }
     }
 
     private fun tables(db: SQLiteDatabase): Set<String> =

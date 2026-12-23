@@ -41,6 +41,8 @@ import java.util.zip.ZipOutputStream
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
+// Android's own SQLite, so write-ahead mode behaves as on a phone.
+@org.robolectric.annotation.SQLiteMode(org.robolectric.annotation.SQLiteMode.Mode.NATIVE)
 class ClientImportTest {
     private val context get() = RuntimeEnvironment.getApplication()
     private val dir = File(context.cacheDir, "client-test").apply { deleteRecursively(); mkdirs() }
@@ -65,7 +67,7 @@ class ClientImportTest {
 
     /** The tables these apps share; [metrolist] adds its event columns, [liked] the newer apps' likedDate. */
     private fun database(name: String, liked: Boolean = true, metrolist: Boolean = false, fill: SQLiteDatabase.() -> Unit = {}): File {
-        val file = File(dir, name)
+        val file = File(dir, name).apply { delete() }
         SQLiteDatabase.openOrCreateDatabase(file, null).use { d ->
             d.execSQL("CREATE TABLE song (id TEXT PRIMARY KEY, title TEXT, duration INTEGER, thumbnailUrl TEXT, albumId TEXT, albumName TEXT, liked INTEGER, totalPlayTime INTEGER, isLocal INTEGER DEFAULT 0${if (liked) ", likedDate INTEGER" else ""})")
             d.execSQL("CREATE TABLE artist (id TEXT PRIMARY KEY, name TEXT)")
