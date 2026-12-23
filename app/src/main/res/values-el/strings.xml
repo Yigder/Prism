@@ -4830,7 +4830,45 @@
         <item quantity="one">%d τραγούδι δεν έχει μετρηθεί ακόμα</item>
         <item quantity="other">%d τραγούδια δεν έχουν μετρηθεί ακόμα</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d τραγούδι δεν μπορεί να παιχτεί εδώ</item>
+        <item quantity="other">%d τραγούδια δεν μπορούν να παιχτούν εδώ</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Εύρεσή του</item>
+        <item quantity="other">Εύρεσή τους</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Χρήση %d νέου τραγουδιού</item>
+        <item quantity="other">Χρήση %d νέων τραγουδιών</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Αντικαταστάθηκε %d τραγούδι</item>
+        <item quantity="other">Αντικαταστάθηκαν %d τραγούδια</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d τραγούδι μένει όπως ήταν</item>
+        <item quantity="other">%d τραγούδια μένουν όπως ήταν</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d νέο τραγούδι βρίσκεται στο τέλος της λίστας</item>
+        <item quantity="other">%d νέα τραγούδια βρίσκονται στο τέλος της λίστας</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d παλιό τραγούδι υπάρχει ακόμα, δίπλα στο νέο</item>
+        <item quantity="other">%d παλιά τραγούδια υπάρχουν ακόμα, δίπλα στα νέα</item>
+    </plurals>
     <string name="measuring_n_of_n">Μέτρηση %1$d από %2$d…</string>
+    <string name="gone_own_hint">Κάθε τραγούδι που διαλέγεις παίρνει τη θέση του παλιού. Τίποτα δεν αλλάζει μέχρι να επιβεβαιώσεις.</string>
+    <string name="gone_other_hint">Κάθε τραγούδι που διαλέγεις παίζει στη θέση του παλιού. Η ίδια η λίστα δεν αλλάζει.</string>
+    <string name="gone_searching">Αναζήτηση %1$d από %2$d…</string>
+    <string name="gone_no_match">Δεν βρέθηκε αντιστοιχία</string>
+    <string name="gone_unread">Τα νέα τραγούδια προστέθηκαν, αλλά η λίστα δεν διαβάστηκε, οπότε δεν αφαιρέθηκε τίποτα</string>
+    <string name="smooth_order">Ομαλή σειρά</string>
+    <string name="smooth_order_name">%1$s (ομαλή)</string>
+    <string name="smooth_order_saved">Αποθηκεύτηκε ως %1$s</string>
+    <string name="smooth_order_save_new">Αποθήκευση ως νέα λίστα</string>
+    <string name="smooth_order_keep">Διατήρηση αυτής της σειράς</string>
     <string name="measure_now">Μέτρηση τώρα</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Μετριούνται τα τραγούδια αυτού του τηλεφώνου. Με Wi-Fi και τα υπόλοιπα.</string>
     <string name="smart_fast_and_liked">Γρήγορα και αγαπημένα</string>

@@ -4982,7 +4982,59 @@
         <item quantity="many">%d пісень ще не виміряні</item>
         <item quantity="other">%d пісні ще не виміряні</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d пісню тут не можна відтворити</item>
+        <item quantity="few">%d пісні тут не можна відтворити</item>
+        <item quantity="many">%d пісень тут не можна відтворити</item>
+        <item quantity="other">%d пісні тут не можна відтворити</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Знайти</item>
+        <item quantity="few">Знайти</item>
+        <item quantity="many">Знайти</item>
+        <item quantity="other">Знайти</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Взяти %d нову пісню</item>
+        <item quantity="few">Взяти %d нові пісні</item>
+        <item quantity="many">Взяти %d нових пісень</item>
+        <item quantity="other">Взяти %d нової пісні</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Замінено %d пісню</item>
+        <item quantity="few">Замінено %d пісні</item>
+        <item quantity="many">Замінено %d пісень</item>
+        <item quantity="other">Замінено %d пісні</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d пісня лишилася як була</item>
+        <item quantity="few">%d пісні лишилися як були</item>
+        <item quantity="many">%d пісень лишилися як були</item>
+        <item quantity="other">%d пісні лишилися як були</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d нова пісня в кінці плейлиста</item>
+        <item quantity="few">%d нові пісні в кінці плейлиста</item>
+        <item quantity="many">%d нових пісень у кінці плейлиста</item>
+        <item quantity="other">%d нової пісні в кінці плейлиста</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d стара пісня ще там, поруч із новою</item>
+        <item quantity="few">%d старі пісні ще там, поруч із новими</item>
+        <item quantity="many">%d старих пісень ще там, поруч із новими</item>
+        <item quantity="other">%d старої пісні ще там, поруч із новими</item>
+    </plurals>
     <string name="measuring_n_of_n">Вимірюю %1$d з %2$d…</string>
+    <string name="gone_own_hint">Кожна вибрана пісня стане на місце старої. Без підтвердження нічого не зміниться.</string>
+    <string name="gone_other_hint">Кожна вибрана пісня гратиме замість старої. Сам список не змінюється.</string>
+    <string name="gone_searching">Шукаю %1$d з %2$d…</string>
+    <string name="gone_no_match">Збігів немає</string>
+    <string name="gone_unread">Нові пісні додано, але прочитати плейлист не вдалося, тому нічого не прибрано</string>
+    <string name="smooth_order">Плавний порядок</string>
+    <string name="smooth_order_name">%1$s (плавно)</string>
+    <string name="smooth_order_saved">Збережено як %1$s</string>
+    <string name="smooth_order_save_new">Зберегти як новий плейлист</string>
+    <string name="smooth_order_keep">Залишити цей порядок</string>
     <string name="measure_now">Виміряти зараз</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Вимірюються пісні на цьому телефоні. Через Wi-Fi — і решта.</string>
     <string name="smart_fast_and_liked">Швидкі й улюблені</string>

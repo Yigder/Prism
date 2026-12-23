@@ -4754,7 +4754,38 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d 首歌曲尚未測量</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d 首歌曲在這裡無法播放</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">尋找</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">使用 %d 首新歌曲</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">已替換 %d 首歌曲</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d 首歌曲維持原狀</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">%d 首新歌曲在播放清單末端</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">%d 首舊歌曲仍在新歌曲旁邊</item>
+    </plurals>
     <string name="measuring_n_of_n">正在測量第 %1$d 首，共 %2$d 首…</string>
+    <string name="gone_own_hint">你選的歌曲會放到舊歌曲的位置。確認前不會有任何變更。</string>
+    <string name="gone_other_hint">你選的歌曲會代替舊歌曲播放。清單本身不會變更。</string>
+    <string name="gone_searching">正在尋找第 %1$d 首，共 %2$d 首…</string>
+    <string name="gone_no_match">找不到相符的歌曲</string>
+    <string name="gone_unread">新歌曲已加入，但無法讀取播放清單，因此沒有移除任何歌曲</string>
+    <string name="smooth_order">順暢排序</string>
+    <string name="smooth_order_name">%1$s（順暢）</string>
+    <string name="smooth_order_saved">已儲存為 %1$s</string>
+    <string name="smooth_order_save_new">儲存為新播放清單</string>
+    <string name="smooth_order_keep">保留此順序</string>
     <string name="measure_now">立即測量</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">正在測量這支手機上的歌曲。連上 Wi-Fi 時也會測量其他歌曲。</string>
     <string name="smart_fast_and_liked">快節奏且已按讚</string>

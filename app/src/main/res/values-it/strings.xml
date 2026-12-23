@@ -4906,7 +4906,52 @@
         <item quantity="many">%d brani non sono ancora misurati</item>
         <item quantity="other">%d brani non sono ancora misurati</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d brano non si può riprodurre qui</item>
+        <item quantity="many">%d brani non si possono riprodurre qui</item>
+        <item quantity="other">%d brani non si possono riprodurre qui</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Trovalo</item>
+        <item quantity="many">Trovali</item>
+        <item quantity="other">Trovali</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Usa %d nuovo brano</item>
+        <item quantity="many">Usa %d nuovi brani</item>
+        <item quantity="other">Usa %d nuovi brani</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d brano sostituito</item>
+        <item quantity="many">%d brani sostituiti</item>
+        <item quantity="other">%d brani sostituiti</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d brano resta com’era</item>
+        <item quantity="many">%d brani restano com’erano</item>
+        <item quantity="other">%d brani restano com’erano</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d nuovo brano è in fondo alla playlist</item>
+        <item quantity="many">%d nuovi brani sono in fondo alla playlist</item>
+        <item quantity="other">%d nuovi brani sono in fondo alla playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d vecchio brano è ancora lì, accanto al nuovo</item>
+        <item quantity="many">%d vecchi brani sono ancora lì, accanto ai nuovi</item>
+        <item quantity="other">%d vecchi brani sono ancora lì, accanto ai nuovi</item>
+    </plurals>
     <string name="measuring_n_of_n">Misuro %1$d di %2$d…</string>
+    <string name="gone_own_hint">Ogni brano che scegli prende il posto di quello vecchio. Nulla cambia finché non confermi.</string>
+    <string name="gone_other_hint">Ogni brano che scegli suona al posto di quello vecchio. L’elenco in sé non cambia.</string>
+    <string name="gone_searching">Cerco %1$d di %2$d…</string>
+    <string name="gone_no_match">Nessuna corrispondenza</string>
+    <string name="gone_unread">I nuovi brani sono stati aggiunti, ma non è stato possibile leggere la playlist, quindi nulla è stato rimosso</string>
+    <string name="smooth_order">Ordine fluido</string>
+    <string name="smooth_order_name">%1$s (fluido)</string>
+    <string name="smooth_order_saved">Salvata come %1$s</string>
+    <string name="smooth_order_save_new">Salva come nuova playlist</string>
+    <string name="smooth_order_keep">Mantieni questo ordine</string>
     <string name="measure_now">Misura ora</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Vengono misurati i brani su questo telefono. Con il Wi-Fi anche gli altri.</string>
     <string name="smart_fast_and_liked">Veloci e piaciuti</string>

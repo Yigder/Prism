@@ -4830,7 +4830,45 @@
         <item quantity="one">%d گانا ابھی ناپا نہیں گیا</item>
         <item quantity="other">%d گانے ابھی ناپے نہیں گئے</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d گانا یہاں نہیں چل سکتا</item>
+        <item quantity="other">%d گانے یہاں نہیں چل سکتے</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">اسے تلاش کریں</item>
+        <item quantity="other">انہیں تلاش کریں</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d نیا گانا استعمال کریں</item>
+        <item quantity="other">%d نئے گانے استعمال کریں</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d گانا بدل دیا گیا</item>
+        <item quantity="other">%d گانے بدل دیے گئے</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d گانا پہلے جیسا رہا</item>
+        <item quantity="other">%d گانے پہلے جیسے رہے</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d نیا گانا پلے لسٹ کے آخر میں ہے</item>
+        <item quantity="other">%d نئے گانے پلے لسٹ کے آخر میں ہیں</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d پرانا گانا ابھی بھی نئے کے ساتھ موجود ہے</item>
+        <item quantity="other">%d پرانے گانے ابھی بھی نئے گانوں کے ساتھ موجود ہیں</item>
+    </plurals>
     <string name="measuring_n_of_n">%2$d میں سے %1$d ناپ رہے ہیں…</string>
+    <string name="gone_own_hint">آپ کا چنا ہوا ہر گانا پرانے کی جگہ لیتا ہے۔ تصدیق کرنے تک کچھ نہیں بدلتا۔</string>
+    <string name="gone_other_hint">آپ کا چنا ہوا ہر گانا پرانے کی جگہ چلتا ہے۔ فہرست خود نہیں بدلتی۔</string>
+    <string name="gone_searching">%2$d میں سے %1$d تلاش کر رہے ہیں…</string>
+    <string name="gone_no_match">کوئی مماثلت نہیں ملی</string>
+    <string name="gone_unread">نئے گانے شامل ہو گئے، مگر پلے لسٹ پڑھی نہیں جا سکی، اس لیے کچھ نہیں ہٹایا گیا</string>
+    <string name="smooth_order">ہموار ترتیب</string>
+    <string name="smooth_order_name">%1$s (ہموار)</string>
+    <string name="smooth_order_saved">%1$s کے نام سے محفوظ ہوا</string>
+    <string name="smooth_order_save_new">نئی پلے لسٹ کے طور پر محفوظ کریں</string>
+    <string name="smooth_order_keep">یہی ترتیب رکھیں</string>
     <string name="measure_now">ابھی ناپیں</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">اس فون کے گانے ناپے جا رہے ہیں۔ Wi-Fi پر باقی بھی۔</string>
     <string name="smart_fast_and_liked">تیز اور پسندیدہ</string>

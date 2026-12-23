@@ -4830,7 +4830,45 @@
         <item quantity="one">%d låt är inte mätt än</item>
         <item quantity="other">%d låtar är inte mätta än</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d låt kan inte spelas här</item>
+        <item quantity="other">%d låtar kan inte spelas här</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Hitta den</item>
+        <item quantity="other">Hitta dem</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Använd %d ny låt</item>
+        <item quantity="other">Använd %d nya låtar</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d låt ersattes</item>
+        <item quantity="other">%d låtar ersattes</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d låt är kvar som förut</item>
+        <item quantity="other">%d låtar är kvar som förut</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d ny låt ligger sist i spellistan</item>
+        <item quantity="other">%d nya låtar ligger sist i spellistan</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d gammal låt finns kvar, bredvid den nya</item>
+        <item quantity="other">%d gamla låtar finns kvar, bredvid de nya</item>
+    </plurals>
     <string name="measuring_n_of_n">Mäter %1$d av %2$d …</string>
+    <string name="gone_own_hint">Varje låt du väljer tar den gamlas plats. Inget ändras förrän du bekräftar.</string>
+    <string name="gone_other_hint">Varje låt du väljer spelas i stället för den gamla. Själva listan ändras inte.</string>
+    <string name="gone_searching">Söker %1$d av %2$d …</string>
+    <string name="gone_no_match">Ingen träff</string>
+    <string name="gone_unread">De nya låtarna lades till, men spellistan gick inte att läsa, så inget togs bort</string>
+    <string name="smooth_order">Mjuk ordning</string>
+    <string name="smooth_order_name">%1$s (mjuk)</string>
+    <string name="smooth_order_saved">Sparad som %1$s</string>
+    <string name="smooth_order_save_new">Spara som ny spellista</string>
+    <string name="smooth_order_keep">Behåll den här ordningen</string>
     <string name="measure_now">Mät nu</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Låtarna på den här telefonen mäts. På wifi mäts de andra också.</string>
     <string name="smart_fast_and_liked">Snabba och gillade</string>

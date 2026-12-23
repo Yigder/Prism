@@ -4982,7 +4982,59 @@
         <item quantity="many">%d utworów nie jest jeszcze zmierzonych</item>
         <item quantity="other">%d utworu nie jest jeszcze zmierzone</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d utworu nie można tu odtworzyć</item>
+        <item quantity="few">%d utworów nie można tu odtworzyć</item>
+        <item quantity="many">%d utworów nie można tu odtworzyć</item>
+        <item quantity="other">%d utworu nie można tu odtworzyć</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Znajdź go</item>
+        <item quantity="few">Znajdź je</item>
+        <item quantity="many">Znajdź je</item>
+        <item quantity="other">Znajdź je</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Użyj %d nowego utworu</item>
+        <item quantity="few">Użyj %d nowych utworów</item>
+        <item quantity="many">Użyj %d nowych utworów</item>
+        <item quantity="other">Użyj %d nowego utworu</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Zastąpiono %d utwór</item>
+        <item quantity="few">Zastąpiono %d utwory</item>
+        <item quantity="many">Zastąpiono %d utworów</item>
+        <item quantity="other">Zastąpiono %d utworu</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d utwór zostaje bez zmian</item>
+        <item quantity="few">%d utwory zostają bez zmian</item>
+        <item quantity="many">%d utworów zostaje bez zmian</item>
+        <item quantity="other">%d utworu zostaje bez zmian</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d nowy utwór jest na końcu playlisty</item>
+        <item quantity="few">%d nowe utwory są na końcu playlisty</item>
+        <item quantity="many">%d nowych utworów jest na końcu playlisty</item>
+        <item quantity="other">%d nowego utworu jest na końcu playlisty</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d stary utwór nadal tam jest, obok nowego</item>
+        <item quantity="few">%d stare utwory nadal tam są, obok nowych</item>
+        <item quantity="many">%d starych utworów nadal tam jest, obok nowych</item>
+        <item quantity="other">%d starego utworu nadal tam jest, obok nowych</item>
+    </plurals>
     <string name="measuring_n_of_n">Mierzę %1$d z %2$d…</string>
+    <string name="gone_own_hint">Każdy wybrany utwór zajmuje miejsce starego. Nic się nie zmieni, dopóki nie potwierdzisz.</string>
+    <string name="gone_other_hint">Każdy wybrany utwór zagra zamiast starego. Sama lista się nie zmienia.</string>
+    <string name="gone_searching">Szukam %1$d z %2$d…</string>
+    <string name="gone_no_match">Brak dopasowania</string>
+    <string name="gone_unread">Nowe utwory zostały dodane, ale nie udało się odczytać playlisty, więc nic nie usunięto</string>
+    <string name="smooth_order">Płynna kolejność</string>
+    <string name="smooth_order_name">%1$s (płynnie)</string>
+    <string name="smooth_order_saved">Zapisano jako %1$s</string>
+    <string name="smooth_order_save_new">Zapisz jako nową playlistę</string>
+    <string name="smooth_order_keep">Zachowaj tę kolejność</string>
     <string name="measure_now">Zmierz teraz</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Mierzę utwory z tego telefonu. Przez Wi-Fi także pozostałe.</string>
     <string name="smart_fast_and_liked">Szybkie i polubione</string>

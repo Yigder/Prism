@@ -4982,7 +4982,59 @@
         <item quantity="many">%d skladby ještě není změřeno</item>
         <item quantity="other">%d skladeb ještě není změřeno</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d skladbu tady nelze přehrát</item>
+        <item quantity="few">%d skladby tady nelze přehrát</item>
+        <item quantity="many">%d skladby tady nelze přehrát</item>
+        <item quantity="other">%d skladeb tady nelze přehrát</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Najít ji</item>
+        <item quantity="few">Najít je</item>
+        <item quantity="many">Najít je</item>
+        <item quantity="other">Najít je</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Použít %d novou skladbu</item>
+        <item quantity="few">Použít %d nové skladby</item>
+        <item quantity="many">Použít %d nové skladby</item>
+        <item quantity="other">Použít %d nových skladeb</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Nahrazena %d skladba</item>
+        <item quantity="few">Nahrazeny %d skladby</item>
+        <item quantity="many">Nahrazeno %d skladby</item>
+        <item quantity="other">Nahrazeno %d skladeb</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d skladba zůstává, jak byla</item>
+        <item quantity="few">%d skladby zůstávají, jak byly</item>
+        <item quantity="many">%d skladby zůstává, jak byla</item>
+        <item quantity="other">%d skladeb zůstává, jak bylo</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d nová skladba je na konci playlistu</item>
+        <item quantity="few">%d nové skladby jsou na konci playlistu</item>
+        <item quantity="many">%d nové skladby je na konci playlistu</item>
+        <item quantity="other">%d nových skladeb je na konci playlistu</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d stará skladba tam stále je, vedle nové</item>
+        <item quantity="few">%d staré skladby tam stále jsou, vedle nových</item>
+        <item quantity="many">%d staré skladby tam stále je, vedle nových</item>
+        <item quantity="other">%d starých skladeb tam stále je, vedle nových</item>
+    </plurals>
     <string name="measuring_n_of_n">Měřím %1$d z %2$d…</string>
+    <string name="gone_own_hint">Každá vybraná skladba zaujme místo té staré. Dokud nepotvrdíte, nic se nezmění.</string>
+    <string name="gone_other_hint">Každá vybraná skladba se přehraje místo té staré. Samotný seznam se nemění.</string>
+    <string name="gone_searching">Hledám %1$d z %2$d…</string>
+    <string name="gone_no_match">Žádná shoda</string>
+    <string name="gone_unread">Nové skladby byly přidány, ale playlist se nepodařilo načíst, takže se nic neodebralo</string>
+    <string name="smooth_order">Plynulé pořadí</string>
+    <string name="smooth_order_name">%1$s (plynule)</string>
+    <string name="smooth_order_saved">Uloženo jako %1$s</string>
+    <string name="smooth_order_save_new">Uložit jako nový playlist</string>
+    <string name="smooth_order_keep">Ponechat toto pořadí</string>
     <string name="measure_now">Změřit teď</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Měří se skladby v tomto telefonu. Na Wi-Fi i ostatní.</string>
     <string name="smart_fast_and_liked">Rychlé a oblíbené</string>

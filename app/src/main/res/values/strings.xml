@@ -5232,7 +5232,45 @@
         <item quantity="one">%d song isn\'t measured yet</item>
         <item quantity="other">%d songs aren\'t measured yet</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d song can\'t be played here</item>
+        <item quantity="other">%d songs can\'t be played here</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Find it</item>
+        <item quantity="other">Find them</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Use %d new song</item>
+        <item quantity="other">Use %d new songs</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Replaced %d song</item>
+        <item quantity="other">Replaced %d songs</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d song stays as it was</item>
+        <item quantity="other">%d songs stay as they were</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d new song is at the end of the playlist</item>
+        <item quantity="other">%d new songs are at the end of the playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d old song is still there, next to its new one</item>
+        <item quantity="other">%d old songs are still there, next to their new ones</item>
+    </plurals>
     <string name="measuring_n_of_n">Measuring %1$d of %2$d…</string>
+    <string name="gone_own_hint">Each song you pick takes the old one\'s place. Nothing changes until you confirm.</string>
+    <string name="gone_other_hint">Each song you pick plays in the old one\'s place. The list itself isn\'t changed.</string>
+    <string name="gone_searching">Searching %1$d of %2$d…</string>
+    <string name="gone_no_match">No match found</string>
+    <string name="gone_unread">The new songs were added, but the playlist couldn\'t be read, so nothing was taken out</string>
+    <string name="smooth_order">Smooth order</string>
+    <string name="smooth_order_name">%1$s (smooth)</string>
+    <string name="smooth_order_saved">Saved as %1$s</string>
+    <string name="smooth_order_save_new">Save as a new playlist</string>
+    <string name="smooth_order_keep">Keep this order</string>
     <string name="measure_now">Measure now</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Measuring the songs on this phone. On Wi-Fi, the others are measured too.</string>
     <string name="smart_fast_and_liked">Fast and liked</string>

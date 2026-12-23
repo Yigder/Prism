@@ -4982,7 +4982,59 @@
         <item quantity="many">%d песен ещё не измерены</item>
         <item quantity="other">%d песни ещё не измерены</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d песню здесь нельзя воспроизвести</item>
+        <item quantity="few">%d песни здесь нельзя воспроизвести</item>
+        <item quantity="many">%d песен здесь нельзя воспроизвести</item>
+        <item quantity="other">%d песни здесь нельзя воспроизвести</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Найти</item>
+        <item quantity="few">Найти</item>
+        <item quantity="many">Найти</item>
+        <item quantity="other">Найти</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">Взять %d новую песню</item>
+        <item quantity="few">Взять %d новые песни</item>
+        <item quantity="many">Взять %d новых песен</item>
+        <item quantity="other">Взять %d новой песни</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">Заменена %d песня</item>
+        <item quantity="few">Заменены %d песни</item>
+        <item quantity="many">Заменено %d песен</item>
+        <item quantity="other">Заменено %d песни</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d песня осталась как была</item>
+        <item quantity="few">%d песни остались как были</item>
+        <item quantity="many">%d песен остались как были</item>
+        <item quantity="other">%d песни остались как были</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d новая песня в конце плейлиста</item>
+        <item quantity="few">%d новые песни в конце плейлиста</item>
+        <item quantity="many">%d новых песен в конце плейлиста</item>
+        <item quantity="other">%d новой песни в конце плейлиста</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d старая песня ещё там, рядом с новой</item>
+        <item quantity="few">%d старые песни ещё там, рядом с новыми</item>
+        <item quantity="many">%d старых песен ещё там, рядом с новыми</item>
+        <item quantity="other">%d старой песни ещё там, рядом с новыми</item>
+    </plurals>
     <string name="measuring_n_of_n">Измеряю %1$d из %2$d…</string>
+    <string name="gone_own_hint">Каждая выбранная песня встанет на место старой. Без подтверждения ничего не изменится.</string>
+    <string name="gone_other_hint">Каждая выбранная песня будет играть вместо старой. Сам список не меняется.</string>
+    <string name="gone_searching">Ищу %1$d из %2$d…</string>
+    <string name="gone_no_match">Совпадений нет</string>
+    <string name="gone_unread">Новые песни добавлены, но прочитать плейлист не удалось, поэтому ничего не убрано</string>
+    <string name="smooth_order">Плавный порядок</string>
+    <string name="smooth_order_name">%1$s (плавно)</string>
+    <string name="smooth_order_saved">Сохранено как %1$s</string>
+    <string name="smooth_order_save_new">Сохранить как новый плейлист</string>
+    <string name="smooth_order_keep">Оставить этот порядок</string>
     <string name="measure_now">Измерить сейчас</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Измеряются песни на этом телефоне. По Wi-Fi — и остальные.</string>
     <string name="smart_fast_and_liked">Быстрые и любимые</string>

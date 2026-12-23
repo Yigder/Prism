@@ -5134,7 +5134,73 @@
         <item quantity="many">%d أغنية لم تُقَس بعد</item>
         <item quantity="other">%d أغنية لم تُقَس بعد</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="zero">لا يمكن تشغيل %d أغنية هنا</item>
+        <item quantity="one">لا يمكن تشغيل %d أغنية هنا</item>
+        <item quantity="two">لا يمكن تشغيل %d أغنيتين هنا</item>
+        <item quantity="few">لا يمكن تشغيل %d أغانٍ هنا</item>
+        <item quantity="many">لا يمكن تشغيل %d أغنية هنا</item>
+        <item quantity="other">لا يمكن تشغيل %d أغنية هنا</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="zero">البحث عنها</item>
+        <item quantity="one">البحث عنها</item>
+        <item quantity="two">البحث عنهما</item>
+        <item quantity="few">البحث عنها</item>
+        <item quantity="many">البحث عنها</item>
+        <item quantity="other">البحث عنها</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="zero">استخدام %d أغنية جديدة</item>
+        <item quantity="one">استخدام %d أغنية جديدة</item>
+        <item quantity="two">استخدام %d أغنيتين جديدتين</item>
+        <item quantity="few">استخدام %d أغانٍ جديدة</item>
+        <item quantity="many">استخدام %d أغنية جديدة</item>
+        <item quantity="other">استخدام %d أغنية جديدة</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="zero">تم استبدال %d أغنية</item>
+        <item quantity="one">تم استبدال %d أغنية</item>
+        <item quantity="two">تم استبدال %d أغنيتين</item>
+        <item quantity="few">تم استبدال %d أغانٍ</item>
+        <item quantity="many">تم استبدال %d أغنية</item>
+        <item quantity="other">تم استبدال %d أغنية</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="zero">بقيت %d أغنية كما كانت</item>
+        <item quantity="one">بقيت %d أغنية كما كانت</item>
+        <item quantity="two">بقيت %d أغنيتان كما كانتا</item>
+        <item quantity="few">بقيت %d أغانٍ كما كانت</item>
+        <item quantity="many">بقيت %d أغنية كما كانت</item>
+        <item quantity="other">بقيت %d أغنية كما كانت</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="zero">%d أغنية جديدة في آخر قائمة التشغيل</item>
+        <item quantity="one">%d أغنية جديدة في آخر قائمة التشغيل</item>
+        <item quantity="two">%d أغنيتان جديدتان في آخر قائمة التشغيل</item>
+        <item quantity="few">%d أغانٍ جديدة في آخر قائمة التشغيل</item>
+        <item quantity="many">%d أغنية جديدة في آخر قائمة التشغيل</item>
+        <item quantity="other">%d أغنية جديدة في آخر قائمة التشغيل</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="zero">%d أغنية قديمة ما زالت موجودة بجانب الجديدة</item>
+        <item quantity="one">%d أغنية قديمة ما زالت موجودة بجانب الجديدة</item>
+        <item quantity="two">%d أغنيتان قديمتان ما زالتا موجودتين بجانب الجديدتين</item>
+        <item quantity="few">%d أغانٍ قديمة ما زالت موجودة بجانب الجديدة</item>
+        <item quantity="many">%d أغنية قديمة ما زالت موجودة بجانب الجديدة</item>
+        <item quantity="other">%d أغنية قديمة ما زالت موجودة بجانب الجديدة</item>
+    </plurals>
     <string name="measuring_n_of_n">جارٍ قياس %1$d من %2$d…</string>
+    <string name="gone_own_hint">كل أغنية تختارها تأخذ مكان القديمة. لا يتغير شيء حتى تؤكد.</string>
+    <string name="gone_other_hint">كل أغنية تختارها تُشغَّل مكان القديمة. القائمة نفسها لا تتغير.</string>
+    <string name="gone_searching">جارٍ البحث %1$d من %2$d…</string>
+    <string name="gone_no_match">لم يُعثر على تطابق</string>
+    <string name="gone_unread">أُضيفت الأغاني الجديدة، لكن تعذرت قراءة قائمة التشغيل، لذا لم يُحذف شيء</string>
+    <string name="smooth_order">ترتيب سلس</string>
+    <string name="smooth_order_name">%1$s (سلس)</string>
+    <string name="smooth_order_saved">حُفظت باسم %1$s</string>
+    <string name="smooth_order_save_new">حفظ كقائمة تشغيل جديدة</string>
+    <string name="smooth_order_keep">الإبقاء على هذا الترتيب</string>
     <string name="measure_now">القياس الآن</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">يجري قياس الأغاني الموجودة على هذا الهاتف. وعلى شبكة Wi-Fi تُقاس البقية أيضًا.</string>
     <string name="smart_fast_and_liked">سريعة ومحبوبة</string>

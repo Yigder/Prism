@@ -4754,7 +4754,38 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">ยังไม่ได้วัด %d เพลง</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">เล่น %d เพลงที่นี่ไม่ได้</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">ค้นหาเพลง</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">ใช้เพลงใหม่ %d เพลง</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">แทนที่แล้ว %d เพลง</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d เพลงยังคงเดิม</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">เพลงใหม่ %d เพลงอยู่ท้ายเพลย์ลิสต์</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">เพลงเก่า %d เพลงยังอยู่ข้างเพลงใหม่</item>
+    </plurals>
     <string name="measuring_n_of_n">กำลังวัด %1$d จาก %2$d…</string>
+    <string name="gone_own_hint">เพลงที่คุณเลือกจะแทนที่ตำแหน่งของเพลงเก่า ไม่มีอะไรเปลี่ยนจนกว่าคุณจะยืนยัน</string>
+    <string name="gone_other_hint">เพลงที่คุณเลือกจะเล่นแทนเพลงเก่า ตัวรายการไม่เปลี่ยน</string>
+    <string name="gone_searching">กำลังค้นหา %1$d จาก %2$d…</string>
+    <string name="gone_no_match">ไม่พบเพลงที่ตรงกัน</string>
+    <string name="gone_unread">เพิ่มเพลงใหม่แล้ว แต่อ่านเพลย์ลิสต์ไม่ได้ จึงไม่ได้นำอะไรออก</string>
+    <string name="smooth_order">ลำดับลื่นไหล</string>
+    <string name="smooth_order_name">%1$s (ลื่นไหล)</string>
+    <string name="smooth_order_saved">บันทึกเป็น %1$s แล้ว</string>
+    <string name="smooth_order_save_new">บันทึกเป็นเพลย์ลิสต์ใหม่</string>
+    <string name="smooth_order_keep">ใช้ลำดับนี้</string>
     <string name="measure_now">วัดเลย</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">กำลังวัดเพลงในโทรศัพท์นี้ เมื่อใช้ Wi-Fi จะวัดเพลงอื่นด้วย</string>
     <string name="smart_fast_and_liked">เร็วและถูกใจ</string>

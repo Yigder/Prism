@@ -4830,7 +4830,45 @@
         <item quantity="one">%d şarkı henüz ölçülmedi</item>
         <item quantity="other">%d şarkı henüz ölçülmedi</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d şarkı burada çalınamıyor</item>
+        <item quantity="other">%d şarkı burada çalınamıyor</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Bul</item>
+        <item quantity="other">Bul</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d yeni şarkıyı kullan</item>
+        <item quantity="other">%d yeni şarkıyı kullan</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d şarkı değiştirildi</item>
+        <item quantity="other">%d şarkı değiştirildi</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d şarkı olduğu gibi kaldı</item>
+        <item quantity="other">%d şarkı olduğu gibi kaldı</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d yeni şarkı çalma listesinin sonunda</item>
+        <item quantity="other">%d yeni şarkı çalma listesinin sonunda</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d eski şarkı hâlâ yenisinin yanında duruyor</item>
+        <item quantity="other">%d eski şarkı hâlâ yenilerinin yanında duruyor</item>
+    </plurals>
     <string name="measuring_n_of_n">%1$d / %2$d ölçülüyor…</string>
+    <string name="gone_own_hint">Seçtiğin her şarkı eskisinin yerini alır. Onaylayana kadar hiçbir şey değişmez.</string>
+    <string name="gone_other_hint">Seçtiğin her şarkı eskisinin yerine çalar. Listenin kendisi değişmez.</string>
+    <string name="gone_searching">%1$d / %2$d aranıyor…</string>
+    <string name="gone_no_match">Eşleşme bulunamadı</string>
+    <string name="gone_unread">Yeni şarkılar eklendi ama çalma listesi okunamadı, bu yüzden hiçbir şey çıkarılmadı</string>
+    <string name="smooth_order">Akıcı sıra</string>
+    <string name="smooth_order_name">%1$s (akıcı)</string>
+    <string name="smooth_order_saved">%1$s olarak kaydedildi</string>
+    <string name="smooth_order_save_new">Yeni çalma listesi olarak kaydet</string>
+    <string name="smooth_order_keep">Bu sırayı koru</string>
     <string name="measure_now">Şimdi ölç</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Bu telefondaki şarkılar ölçülüyor. Wi-Fi’da diğerleri de.</string>
     <string name="smart_fast_and_liked">Hızlı ve beğenilen</string>

@@ -4830,7 +4830,45 @@
         <item quantity="one">%d آهنگ هنوز اندازه‌گیری نشده</item>
         <item quantity="other">%d آهنگ هنوز اندازه‌گیری نشده‌اند</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d آهنگ اینجا قابل پخش نیست</item>
+        <item quantity="other">%d آهنگ اینجا قابل پخش نیستند</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">پیدا کردن آن</item>
+        <item quantity="other">پیدا کردن آن‌ها</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">استفاده از %d آهنگ جدید</item>
+        <item quantity="other">استفاده از %d آهنگ جدید</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d آهنگ جایگزین شد</item>
+        <item quantity="other">%d آهنگ جایگزین شد</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d آهنگ همان‌طور که بود ماند</item>
+        <item quantity="other">%d آهنگ همان‌طور که بودند ماندند</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d آهنگ جدید در انتهای فهرست پخش است</item>
+        <item quantity="other">%d آهنگ جدید در انتهای فهرست پخش هستند</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d آهنگ قدیمی هنوز کنار آهنگ جدید است</item>
+        <item quantity="other">%d آهنگ قدیمی هنوز کنار آهنگ‌های جدید هستند</item>
+    </plurals>
     <string name="measuring_n_of_n">اندازه‌گیری %1$d از %2$d…</string>
+    <string name="gone_own_hint">هر آهنگی که انتخاب کنی جای قدیمی را می‌گیرد. تا تأیید نکنی چیزی تغییر نمی‌کند.</string>
+    <string name="gone_other_hint">هر آهنگی که انتخاب کنی به‌جای قدیمی پخش می‌شود. خود فهرست تغییر نمی‌کند.</string>
+    <string name="gone_searching">جستجوی %1$d از %2$d…</string>
+    <string name="gone_no_match">موردی پیدا نشد</string>
+    <string name="gone_unread">آهنگ‌های جدید اضافه شدند، اما فهرست پخش خوانده نشد، پس چیزی حذف نشد</string>
+    <string name="smooth_order">ترتیب روان</string>
+    <string name="smooth_order_name">%1$s (روان)</string>
+    <string name="smooth_order_saved">با نام %1$s ذخیره شد</string>
+    <string name="smooth_order_save_new">ذخیره به‌عنوان فهرست پخش جدید</string>
+    <string name="smooth_order_keep">همین ترتیب بماند</string>
     <string name="measure_now">اکنون اندازه بگیر</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">آهنگ‌های این گوشی اندازه‌گیری می‌شوند. با Wi-Fi بقیه هم.</string>
     <string name="smart_fast_and_liked">تند و پسندیده</string>

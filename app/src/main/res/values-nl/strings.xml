@@ -4830,7 +4830,45 @@
         <item quantity="one">%d nummer is nog niet gemeten</item>
         <item quantity="other">%d nummers zijn nog niet gemeten</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="one">%d nummer kan hier niet worden afgespeeld</item>
+        <item quantity="other">%d nummers kunnen hier niet worden afgespeeld</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="one">Zoek het</item>
+        <item quantity="other">Zoek ze</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="one">%d nieuw nummer gebruiken</item>
+        <item quantity="other">%d nieuwe nummers gebruiken</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="one">%d nummer vervangen</item>
+        <item quantity="other">%d nummers vervangen</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="one">%d nummer blijft zoals het was</item>
+        <item quantity="other">%d nummers blijven zoals ze waren</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="one">%d nieuw nummer staat aan het eind van de playlist</item>
+        <item quantity="other">%d nieuwe nummers staan aan het eind van de playlist</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="one">%d oud nummer staat er nog, naast het nieuwe</item>
+        <item quantity="other">%d oude nummers staan er nog, naast de nieuwe</item>
+    </plurals>
     <string name="measuring_n_of_n">%1$d van %2$d meten…</string>
+    <string name="gone_own_hint">Elk nummer dat je kiest, komt op de plek van het oude. Er verandert niets tot je bevestigt.</string>
+    <string name="gone_other_hint">Elk nummer dat je kiest, speelt in plaats van het oude. De lijst zelf verandert niet.</string>
+    <string name="gone_searching">%1$d van %2$d zoeken…</string>
+    <string name="gone_no_match">Niets gevonden</string>
+    <string name="gone_unread">De nieuwe nummers zijn toegevoegd, maar de playlist kon niet worden gelezen, dus er is niets verwijderd</string>
+    <string name="smooth_order">Vloeiende volgorde</string>
+    <string name="smooth_order_name">%1$s (vloeiend)</string>
+    <string name="smooth_order_saved">Opgeslagen als %1$s</string>
+    <string name="smooth_order_save_new">Opslaan als nieuwe playlist</string>
+    <string name="smooth_order_keep">Deze volgorde houden</string>
     <string name="measure_now">Nu meten</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">De nummers op deze telefoon worden gemeten. Op wifi ook de andere.</string>
     <string name="smart_fast_and_liked">Snel en geliket</string>

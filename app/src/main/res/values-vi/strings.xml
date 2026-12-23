@@ -4754,7 +4754,38 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d bài chưa được đo</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d bài không phát được ở đây</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">Tìm</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">Dùng %d bài mới</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">Đã thay %d bài</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d bài giữ nguyên</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">%d bài mới nằm ở cuối danh sách phát</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">%d bài cũ vẫn còn, bên cạnh bài mới</item>
+    </plurals>
     <string name="measuring_n_of_n">Đang đo %1$d / %2$d…</string>
+    <string name="gone_own_hint">Mỗi bài bạn chọn sẽ vào đúng chỗ bài cũ. Không có gì thay đổi cho đến khi bạn xác nhận.</string>
+    <string name="gone_other_hint">Mỗi bài bạn chọn sẽ phát thay cho bài cũ. Bản thân danh sách không đổi.</string>
+    <string name="gone_searching">Đang tìm %1$d / %2$d…</string>
+    <string name="gone_no_match">Không tìm thấy bài khớp</string>
+    <string name="gone_unread">Đã thêm các bài mới, nhưng không đọc được danh sách phát nên chưa gỡ bài nào</string>
+    <string name="smooth_order">Thứ tự mượt</string>
+    <string name="smooth_order_name">%1$s (mượt)</string>
+    <string name="smooth_order_saved">Đã lưu thành %1$s</string>
+    <string name="smooth_order_save_new">Lưu thành danh sách phát mới</string>
+    <string name="smooth_order_keep">Giữ thứ tự này</string>
     <string name="measure_now">Đo ngay</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Đang đo các bài trên điện thoại này. Khi có Wi-Fi, các bài khác cũng được đo.</string>
     <string name="smart_fast_and_liked">Nhanh và đã thích</string>

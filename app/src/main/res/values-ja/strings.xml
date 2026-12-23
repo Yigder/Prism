@@ -4754,7 +4754,38 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d 曲がまだ測定されていません</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d 曲はここでは再生できません</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">探す</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">新しい %d 曲を使う</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">%d 曲を置き換えました</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d 曲は元のままです</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">新しい %d 曲はプレイリストの最後にあります</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">古い %d 曲が新しい曲の横に残っています</item>
+    </plurals>
     <string name="measuring_n_of_n">%2$d 曲中 %1$d 曲を測定中…</string>
+    <string name="gone_own_hint">選んだ曲が古い曲の位置に入ります。確定するまで何も変わりません。</string>
+    <string name="gone_other_hint">選んだ曲が古い曲の代わりに再生されます。リスト自体は変わりません。</string>
+    <string name="gone_searching">%2$d 曲中 %1$d 曲目を検索中…</string>
+    <string name="gone_no_match">一致する曲がありません</string>
+    <string name="gone_unread">新しい曲は追加されましたが、プレイリストを読み込めなかったため、何も削除していません</string>
+    <string name="smooth_order">なめらかな順番</string>
+    <string name="smooth_order_name">%1$s（なめらか）</string>
+    <string name="smooth_order_saved">「%1$s」として保存しました</string>
+    <string name="smooth_order_save_new">新しいプレイリストとして保存</string>
+    <string name="smooth_order_keep">この順番にする</string>
     <string name="measure_now">今すぐ測定</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">このスマホにある曲を測定しています。Wi-Fi ではほかの曲も測定します。</string>
     <string name="smart_fast_and_liked">速くてお気に入り</string>

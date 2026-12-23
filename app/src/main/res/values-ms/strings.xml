@@ -4754,7 +4754,38 @@
     <plurals name="n_songs_aren_t_measured_yet">
         <item quantity="other">%d lagu belum diukur</item>
     </plurals>
+    <plurals name="gone_songs">
+        <item quantity="other">%d lagu tidak boleh dimainkan di sini</item>
+    </plurals>
+    <plurals name="gone_find">
+        <item quantity="other">Cari</item>
+    </plurals>
+    <plurals name="gone_apply">
+        <item quantity="other">Guna %d lagu baharu</item>
+    </plurals>
+    <plurals name="gone_replaced">
+        <item quantity="other">%d lagu diganti</item>
+    </plurals>
+    <plurals name="gone_kept">
+        <item quantity="other">%d lagu kekal seperti asal</item>
+    </plurals>
+    <plurals name="gone_at_end">
+        <item quantity="other">%d lagu baharu berada di hujung senarai main</item>
+    </plurals>
+    <plurals name="gone_both">
+        <item quantity="other">%d lagu lama masih ada, di sebelah yang baharu</item>
+    </plurals>
     <string name="measuring_n_of_n">Mengukur %1$d daripada %2$d…</string>
+    <string name="gone_own_hint">Setiap lagu yang anda pilih mengambil tempat lagu lama. Tiada apa berubah sehingga anda sahkan.</string>
+    <string name="gone_other_hint">Setiap lagu yang anda pilih dimainkan menggantikan lagu lama. Senarai itu sendiri tidak diubah.</string>
+    <string name="gone_searching">Mencari %1$d daripada %2$d…</string>
+    <string name="gone_no_match">Tiada padanan ditemui</string>
+    <string name="gone_unread">Lagu baharu telah ditambah, tetapi senarai main tidak dapat dibaca, jadi tiada apa dibuang</string>
+    <string name="smooth_order">Susunan lancar</string>
+    <string name="smooth_order_name">%1$s (lancar)</string>
+    <string name="smooth_order_saved">Disimpan sebagai %1$s</string>
+    <string name="smooth_order_save_new">Simpan sebagai senarai main baharu</string>
+    <string name="smooth_order_keep">Kekalkan susunan ini</string>
     <string name="measure_now">Ukur sekarang</string>
     <string name="on_wi_fi_songs_not_on_the_phone_are_measured_too">Lagu pada telefon ini sedang diukur. Melalui Wi-Fi, yang lain juga.</string>
     <string name="smart_fast_and_liked">Laju dan disukai</string>

@@ -491,8 +491,10 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val disliked = com.prism.music.ui.components.leftOutSongs()
     // I38 (#625): disliked songs leave made-for-you playlists (YouTube's mixes and Prism's own), not the listener's own lists.
     val hideDisliked = type == CollectionType.MIX || (type == CollectionType.PLAYLIST && com.prism.music.data.foryou.MadeForYou.isMadeForYouPlaylist(live.page.id))
-    val songs = remember(rawSongs, disliked, hideDisliked) {
-        if (hideDisliked && disliked.isNotEmpty()) rawSongs.filterNot { it.id in disliked } else rawSongs
+    // F13 (1.9.2): a song that can't be played here but has a picked version plays as that version.
+    val versions by c.versions.picks.collectAsState()
+    val songs = remember(rawSongs, disliked, hideDisliked, versions) {
+        com.prism.music.data.GoneSongs.withPicks(if (hideDisliked && disliked.isNotEmpty()) rawSongs.filterNot { it.id in disliked } else rawSongs, versions.keys)
     }
     val loadingMore by live.loadingMore.collectAsState()
     val page = live.page.copy(songs = songs)
@@ -530,6 +532,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         value = if (sort == SortMode.LEAST_PLAYED || sort == SortMode.NOT_PLAYED_LATELY) withContext(Dispatchers.IO) { c.library.playData() } else null
     }
     var sortMenu by remember { mutableStateOf(false) }
+    var smoothOpen by remember { mutableStateOf(false) }
     var query by rememberSaveable(page.id) { mutableStateOf("") }
     // #397 / #537 (L9): Downloads' All / Songs / Videos; a song saved with its music video counts as a video too.
     var downloadKind by rememberSaveable(page.id) { mutableStateOf(DownloadKind.ALL) }
@@ -669,6 +672,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             if (state == Download.STATE_COMPLETED) done++ else if (state != null && state != Download.STATE_FAILED) going++
         }
         done to going
+    }
+    // F13: the playlist's songs that can't be played here, for the line that offers to find them.
+    val gone = remember(songs, downloads, standIns) {
+        if (type != CollectionType.PLAYLIST && type != CollectionType.PRISM && type != CollectionType.LIKED) emptyList()
+        else com.prism.music.data.GoneSongs.of(songs, versions.keys) { downloads.forRow(it, standIns)?.state == Download.STATE_COMPLETED }
     }
     // The footer counts what can play, as the header does: a dimmed row isn't a song you can hear (round 4, A16).
     val counted = playableCollectionSongs(visible, ready = null)
@@ -874,6 +882,15 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         }
         else -> null
     }
+
+    if (smoothOpen) SmoothOrderSheet(
+        page.title, songs, loadingMore,
+        onKeep = if (type == CollectionType.PRISM && smartRules == null) { order ->
+            live.songs.value = order
+            c.prismLibrary.reorder(page.id, order)
+            pickSort(SortMode.DEFAULT)
+        } else null,
+    ) { smoothOpen = false }
 
     confirm?.let { (text, action) ->
         AlertDialog(
@@ -1152,6 +1169,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 if (smartRules != null && (live.unmeasured > 0 || measuring != null)) item("measure") {
                     SmartMeasureRow(smartRules, live.unmeasured, measuring)
                 }
+                if (gone.isNotEmpty() && !rearranging) item("gone") { GoneSongsLine(type, live, gone, smartRules != null) }
                 // Rearranging (#140): the songs in the playlist's own order, to hold and move; nothing else in the way.
                 if (rearranging) {
                     rearrangeSongs(
@@ -1195,6 +1213,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                                     SortMode.entries.filter { (it != SortMode.OLDEST || type in REVERSIBLE) && (it != SortMode.GENRE || showGenres) }.forEach { m ->
                                         DropdownMenuItem({ Text(sortLabel(m, type, page.owned)) }, { pickSort(m); sortMenu = false }, trailingIcon = { if (m == sort) Icon(PrismIcons.Check, null) })
                                     }
+                                    // F15 (1.9.2): the whole list in DJ mode's order, shown before anything is saved.
+                                    if (songs.size > 2) DropdownMenuItem({ Text(tr(R.string.smooth_order)) }, { smoothOpen = true; sortMenu = false }, Modifier.testTag("smoothOrderMenu"))
                                     HorizontalDivider()
                                     if (showGenres) DropdownMenuItem({ Text(tr(R.string.group_by_genre)) }, { toggleGenreGroups(); sortMenu = false }, trailingIcon = { if (groupByGenre) Icon(PrismIcons.Check, null) })
                                     DropdownMenuItem({ Text(tr(R.string.show_genres)) }, { c.settings.setPlaylistGenres(!showGenres); sortMenu = false }, trailingIcon = { if (showGenres) Icon(PrismIcons.Check, null) })
