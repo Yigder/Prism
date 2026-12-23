@@ -1199,7 +1199,7 @@
     <string name="top_artists">هنرمندان برتر</string>
     <string name="top_genres">ژانرهای برتر</string>
     <string name="taste_title">سلیقه شما</string>
-    <string name="taste_intro">آنچه Prism هنگام انتخاب برای شما به آن تکیه می‌کند</string>
+    <string name="taste_intro">آنچه Prism Music هنگام انتخاب برای شما به آن تکیه می‌کند</string>
     <string name="taste_artists_note">به همان ترتیبی که میکس‌های روزانه به آن‌ها وزن می‌دهند</string>
     <string name="taste_genres_note">به همان ترتیبی که میکس‌های ژانر پیش می‌روند</string>
     <string name="taste_turned_down">آنچه اکنون کنار گذاشته شده</string>
@@ -1208,7 +1208,7 @@
     <string name="taste_skipped_artist">اغلب رد می‌شود</string>
     <string name="taste_start_fresh">شروع از نو</string>
     <string name="taste_start_fresh_ask">شروع از نو؟</string>
-    <string name="taste_start_fresh_text">Prism فراموش می‌کند کدام پیشنهادها را رد کرده‌اید یا تا آخر شنیده‌اید و قبلاً چه چیزهایی پیشنهاد داده است. پسندها، تاریخچه، فهرست‌های پخش، آمار Replay و چیزهایی که خاموش کرده‌اید می‌مانند.</string>
+    <string name="taste_start_fresh_text">Prism Music فراموش می‌کند کدام پیشنهادها را رد کرده‌اید یا تا آخر شنیده‌اید و قبلاً چه چیزهایی پیشنهاد داده است. پسندها، تاریخچه، فهرست‌های پخش، آمار Replay و چیزهایی که خاموش کرده‌اید می‌مانند.</string>
     <string name="taste_keywords">سلیقه هنرمندان ژانر کنار گذاشته رد شده بازنشانی شروع از نو</string>
     <string name="why_title">چرا این آهنگ؟</string>
     <string name="why_found">با شروع از «%1$s»، آهنگی که می‌شناسید، پیدا شده است.</string>

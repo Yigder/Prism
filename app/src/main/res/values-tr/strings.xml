@@ -1199,7 +1199,7 @@
     <string name="top_artists">En çok dinlenen sanatçılar</string>
     <string name="top_genres">En çok dinlenen türler</string>
     <string name="taste_title">Müzik zevkin</string>
-    <string name="taste_intro">Prism senin için seçerken neye dayanıyor</string>
+    <string name="taste_intro">Prism Music senin için seçerken neye dayanıyor</string>
     <string name="taste_artists_note">Günlük mikslerinin verdiği ağırlık sırasıyla</string>
     <string name="taste_genres_note">Tür mikslerinin izlediği sırayla</string>
     <string name="taste_turned_down">Şu an geri planda</string>
@@ -1208,7 +1208,7 @@
     <string name="taste_skipped_artist">Sık sık atlanıyor</string>
     <string name="taste_start_fresh">Sıfırdan başla</string>
     <string name="taste_start_fresh_ask">Sıfırdan başlansın mı?</string>
-    <string name="taste_start_fresh_text">Prism hangi önerileri atladığını ya da sonuna kadar dinlediğini ve daha önce ne önerdiğini unutur. Beğenilerin, geçmişin, çalma listelerin, Replay sayıları ve kapattıkların kalır.</string>
+    <string name="taste_start_fresh_text">Prism Music hangi önerileri atladığını ya da sonuna kadar dinlediğini ve daha önce ne önerdiğini unutur. Beğenilerin, geçmişin, çalma listelerin, Replay sayıları ve kapattıkların kalır.</string>
     <string name="taste_keywords">zevk sanatçılar türler geri planda atlanan sıfırla sıfırdan başla</string>
     <string name="why_title">Neden bu şarkı?</string>
     <string name="why_found">Bildiğin bir şarkı olan “%1$s” temel alınarak bulundu.</string>

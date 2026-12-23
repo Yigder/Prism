@@ -1200,7 +1200,7 @@
     <string name="top_artists">האומנים המובילים</string>
     <string name="top_genres">הז׳אנרים המובילים</string>
     <string name="taste_title">הטעם שלך</string>
-    <string name="taste_intro">על מה Prism נשען כשהוא בוחר בשבילך</string>
+    <string name="taste_intro">על מה Prism Music נשען כשהוא בוחר בשבילך</string>
     <string name="taste_artists_note">לפי הסדר שבו המיקסים היומיים שוקלים אותם</string>
     <string name="taste_genres_note">לפי הסדר של מיקסי הז׳אנרים שלך</string>
     <string name="taste_turned_down">מושהים כרגע</string>
@@ -1209,7 +1209,7 @@
     <string name="taste_skipped_artist">מדולג לעיתים קרובות</string>
     <string name="taste_start_fresh">להתחיל מחדש</string>
     <string name="taste_start_fresh_ask">להתחיל מחדש?</string>
-    <string name="taste_start_fresh_text">Prism ישכח על אילו הצעות דילגת או שהאזנת להן עד הסוף, ומה כבר הציע. הלייקים, ההיסטוריה, הפלייליסטים, המספרים של Replay והדברים שכיבית נשארים.</string>
+    <string name="taste_start_fresh_text">Prism Music ישכח על אילו הצעות דילגת או שהאזנת להן עד הסוף, ומה כבר הציע. הלייקים, ההיסטוריה, הפלייליסטים, המספרים של Replay והדברים שכיבית נשארים.</string>
     <string name="taste_keywords">טעם אומנים ז׳אנרים מושהים דילוג איפוס להתחיל מחדש</string>
     <string name="why_title">למה השיר הזה?</string>
     <string name="why_found">נמצא בעקבות „%1$s”, שיר שמוכר לך.</string>

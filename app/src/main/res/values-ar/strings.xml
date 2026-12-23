@@ -1203,7 +1203,7 @@
     <string name="top_artists">أفضل الفنانين</string>
     <string name="top_genres">أفضل الأنواع</string>
     <string name="taste_title">ذوقك</string>
-    <string name="taste_intro">ما يعتمد عليه Prism عندما يختار لك</string>
+    <string name="taste_intro">ما يعتمد عليه Prism Music عندما يختار لك</string>
     <string name="taste_artists_note">بالترتيب الذي تعطيه لهم خلطاتك اليومية</string>
     <string name="taste_genres_note">بالترتيب الذي تتبعه خلطات الأنواع</string>
     <string name="taste_turned_down">ما هو مستبعد الآن</string>
@@ -1212,7 +1212,7 @@
     <string name="taste_skipped_artist">يتم تخطيه كثيرًا</string>
     <string name="taste_start_fresh">البدء من جديد</string>
     <string name="taste_start_fresh_ask">البدء من جديد؟</string>
-    <string name="taste_start_fresh_text">ينسى Prism الاقتراحات التي تخطيتها أو سمعتها كاملة، وما اقترحه من قبل. تبقى إعجاباتك وسجلك وقوائم التشغيل وأرقام Replay والأشياء التي أوقفتها.</string>
+    <string name="taste_start_fresh_text">ينسى Prism Music الاقتراحات التي تخطيتها أو سمعتها كاملة، وما اقترحه من قبل. تبقى إعجاباتك وسجلك وقوائم التشغيل وأرقام Replay والأشياء التي أوقفتها.</string>
     <string name="taste_keywords">ذوق فنانين أنواع مستبعد تخطي إعادة ضبط البدء من جديد</string>
     <string name="why_title">لماذا هذه الأغنية؟</string>
     <string name="why_found">عُثر عليها انطلاقًا من «%1$s»، وهي أغنية تعرفها.</string>

@@ -1198,7 +1198,7 @@
     <string name="top_artists">热门艺人</string>
     <string name="top_genres">热门流派</string>
     <string name="taste_title">你的口味</string>
-    <string name="taste_intro">Prism 为你挑歌时参考的内容</string>
+    <string name="taste_intro">Prism Music 为你挑歌时参考的内容</string>
     <string name="taste_artists_note">按每日合辑对他们的权重排序</string>
     <string name="taste_genres_note">按流派合辑采用的顺序排序</string>
     <string name="taste_turned_down">当前压下的内容</string>
@@ -1207,7 +1207,7 @@
     <string name="taste_skipped_artist">经常被跳过</string>
     <string name="taste_start_fresh">重新开始</string>
     <string name="taste_start_fresh_ask">重新开始？</string>
-    <string name="taste_start_fresh_text">Prism 会忘记你跳过或听完过哪些推荐，以及已经推荐过什么。你的喜欢、历史记录、播放列表、Replay 数据和你关闭的内容都会保留。</string>
+    <string name="taste_start_fresh_text">Prism Music 会忘记你跳过或听完过哪些推荐，以及已经推荐过什么。你的喜欢、历史记录、播放列表、Replay 数据和你关闭的内容都会保留。</string>
     <string name="taste_keywords">口味 艺人 流派 压下 跳过 重置 重新开始</string>
     <string name="why_title">为什么是这首歌？</string>
     <string name="why_found">从你熟悉的歌曲《%1$s》出发找到的。</string>

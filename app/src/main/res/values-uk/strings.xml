@@ -1201,7 +1201,7 @@
     <string name="top_artists">Топ-виконавці</string>
     <string name="top_genres">Топ-жанри</string>
     <string name="taste_title">Ваш смак</string>
-    <string name="taste_intro">На що спирається Prism, коли добирає для вас</string>
+    <string name="taste_intro">На що спирається Prism Music, коли добирає для вас</string>
     <string name="taste_artists_note">У тому порядку, як їх зважують мікси дня</string>
     <string name="taste_genres_note">У тому порядку, в якому йдуть ваші жанрові мікси</string>
     <string name="taste_turned_down">Зараз відсунуто</string>
@@ -1210,7 +1210,7 @@
     <string name="taste_skipped_artist">Часто пропускають</string>
     <string name="taste_start_fresh">Почати заново</string>
     <string name="taste_start_fresh_ask">Почати заново?</string>
-    <string name="taste_start_fresh_text">Prism забуде, які пропозиції ви пропустили чи дослухали і що вже пропонував. Вподобання, історія, плейлисти, цифри Replay і все, що ви вимкнули, залишаться.</string>
+    <string name="taste_start_fresh_text">Prism Music забуде, які пропозиції ви пропустили чи дослухали і що вже пропонував. Вподобання, історія, плейлисти, цифри Replay і все, що ви вимкнули, залишаться.</string>
     <string name="taste_keywords">смак виконавці жанри пропущене скинути почати заново</string>
     <string name="why_title">Чому ця пісня?</string>
     <string name="why_found">Знайдено, починаючи з «%1$s» — пісні, яку ви знаєте.</string>

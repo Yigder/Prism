@@ -1201,7 +1201,7 @@
     <string name="top_artists">Najczęstsi wykonawcy</string>
     <string name="top_genres">Najczęstsze gatunki</string>
     <string name="taste_title">Twój gust</string>
-    <string name="taste_intro">Na czym opiera się Prism, gdy wybiera dla ciebie</string>
+    <string name="taste_intro">Na czym opiera się Prism Music, gdy wybiera dla ciebie</string>
     <string name="taste_artists_note">W kolejności, w jakiej ważą ich twoje miksy dnia</string>
     <string name="taste_genres_note">W kolejności, w jakiej idą twoje miksy gatunkowe</string>
     <string name="taste_turned_down">Teraz odsunięte</string>
@@ -1210,7 +1210,7 @@
     <string name="taste_skipped_artist">Często pomijany</string>
     <string name="taste_start_fresh">Zacznij od nowa</string>
     <string name="taste_start_fresh_ask">Zacząć od nowa?</string>
-    <string name="taste_start_fresh_text">Prism zapomni, które propozycje pominięto lub odsłuchano do końca i co już zaproponował. Polubienia, historia, playlisty, liczby z Replay i to, co wyłączono, zostają.</string>
+    <string name="taste_start_fresh_text">Prism Music zapomni, które propozycje pominięto lub odsłuchano do końca i co już zaproponował. Polubienia, historia, playlisty, liczby z Replay i to, co wyłączono, zostają.</string>
     <string name="taste_keywords">gust wykonawcy gatunki odsunięte pominięte reset od nowa</string>
     <string name="why_title">Dlaczego ten utwór?</string>
     <string name="why_found">Znaleziony na podstawie „%1$s”, utworu, który znasz.</string>

@@ -1200,7 +1200,7 @@
     <string name="top_artists">Artiști de top</string>
     <string name="top_genres">Genuri de top</string>
     <string name="taste_title">Gusturile tale</string>
-    <string name="taste_intro">Pe ce se bazează Prism când alege pentru tine</string>
+    <string name="taste_intro">Pe ce se bazează Prism Music când alege pentru tine</string>
     <string name="taste_artists_note">În ordinea în care cântăresc în mixurile zilnice</string>
     <string name="taste_genres_note">În ordinea urmată de mixurile pe genuri</string>
     <string name="taste_turned_down">Date deoparte acum</string>
@@ -1209,7 +1209,7 @@
     <string name="taste_skipped_artist">Sărit des</string>
     <string name="taste_start_fresh">Ia-o de la capăt</string>
     <string name="taste_start_fresh_ask">O iei de la capăt?</string>
-    <string name="taste_start_fresh_text">Prism uită ce sugestii ai sărit sau ai ascultat până la capăt și ce ți-a propus deja. Aprecierile, istoricul, playlisturile, cifrele din Replay și ce ai dezactivat rămân.</string>
+    <string name="taste_start_fresh_text">Prism Music uită ce sugestii ai sărit sau ai ascultat până la capăt și ce ți-a propus deja. Aprecierile, istoricul, playlisturile, cifrele din Replay și ce ai dezactivat rămân.</string>
     <string name="taste_keywords">gusturi artiști genuri deoparte sărite resetare de la capăt</string>
     <string name="why_title">De ce această melodie?</string>
     <string name="why_found">Găsită pornind de la „%1$s”, o melodie pe care o știi.</string>

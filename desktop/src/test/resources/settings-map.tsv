@@ -321,6 +321,7 @@ Playback	pause_fade	A		Fade on pause
 Playback	skip_blend	A		Blend when skipping	Mix
 Sound & quality	soft_spatial	A		Spatial sound	
 Sound & quality	soft_spatial_amount	A		Spatial strength	
+Sound & quality	mono_sound	D		Mono sound	Windows has its own Mono audio
 Sound & quality	audio_quality	A		Streaming quality	
 Sound & quality	cellular_quality	C		Quality on mobile data	
 Sound & quality	premium_stream	A		Premium 256 kbps streams	

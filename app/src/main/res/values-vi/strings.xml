@@ -1198,7 +1198,7 @@
     <string name="top_artists">Nghệ sĩ hàng đầu</string>
     <string name="top_genres">Thể loại hàng đầu</string>
     <string name="taste_title">Gu của bạn</string>
-    <string name="taste_intro">Prism dựa vào đâu khi chọn nhạc cho bạn</string>
+    <string name="taste_intro">Prism Music dựa vào đâu khi chọn nhạc cho bạn</string>
     <string name="taste_artists_note">Theo thứ tự trọng số trong Mix hằng ngày của bạn</string>
     <string name="taste_genres_note">Theo thứ tự các mix thể loại của bạn</string>
     <string name="taste_turned_down">Đang tạm gạt</string>
@@ -1207,7 +1207,7 @@
     <string name="taste_skipped_artist">Thường bị bỏ qua</string>
     <string name="taste_start_fresh">Bắt đầu lại</string>
     <string name="taste_start_fresh_ask">Bắt đầu lại?</string>
-    <string name="taste_start_fresh_text">Prism sẽ quên những gợi ý bạn đã bỏ qua hoặc nghe hết, và những gì đã gợi ý. Lượt thích, lịch sử, danh sách phát, số liệu Replay và những gì bạn đã tắt vẫn còn.</string>
+    <string name="taste_start_fresh_text">Prism Music sẽ quên những gợi ý bạn đã bỏ qua hoặc nghe hết, và những gì đã gợi ý. Lượt thích, lịch sử, danh sách phát, số liệu Replay và những gì bạn đã tắt vẫn còn.</string>
     <string name="taste_keywords">gu nghệ sĩ thể loại tạm gạt bỏ qua đặt lại bắt đầu lại</string>
     <string name="why_title">Vì sao là bài này?</string>
     <string name="why_found">Được tìm thấy từ “%1$s”, một bài bạn đã biết.</string>

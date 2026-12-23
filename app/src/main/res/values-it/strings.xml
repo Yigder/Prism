@@ -1200,7 +1200,7 @@
     <string name="top_artists">Artisti top</string>
     <string name="top_genres">Generi top</string>
     <string name="taste_title">I tuoi gusti</string>
-    <string name="taste_intro">Su cosa si basa Prism quando sceglie per te</string>
+    <string name="taste_intro">Su cosa si basa Prism Music quando sceglie per te</string>
     <string name="taste_artists_note">Nell\'ordine in cui pesano nei tuoi Daily Mix</string>
     <string name="taste_genres_note">Nell\'ordine seguito dai tuoi mix di genere</string>
     <string name="taste_turned_down">Messi da parte ora</string>
@@ -1209,7 +1209,7 @@
     <string name="taste_skipped_artist">Saltato spesso</string>
     <string name="taste_start_fresh">Ricomincia da zero</string>
     <string name="taste_start_fresh_ask">Ricominciare da zero?</string>
-    <string name="taste_start_fresh_text">Prism dimentica quali suggerimenti hai saltato o ascoltato fino in fondo e cosa ti ha già proposto. Mi piace, cronologia, playlist, numeri di Replay e ciò che hai disattivato restano.</string>
+    <string name="taste_start_fresh_text">Prism Music dimentica quali suggerimenti hai saltato o ascoltato fino in fondo e cosa ti ha già proposto. Mi piace, cronologia, playlist, numeri di Replay e ciò che hai disattivato restano.</string>
     <string name="taste_keywords">gusti artisti generi messi da parte saltati reimposta ricomincia</string>
     <string name="why_title">Perché questo brano?</string>
     <string name="why_found">Trovato partendo da “%1$s”, un brano che conosci.</string>

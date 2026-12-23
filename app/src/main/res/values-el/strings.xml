@@ -1199,7 +1199,7 @@
     <string name="top_artists">Κορυφαίοι καλλιτέχνες</string>
     <string name="top_genres">Κορυφαία είδη</string>
     <string name="taste_title">Το γούστο σου</string>
-    <string name="taste_intro">Πού βασίζεται το Prism όταν διαλέγει για σένα</string>
+    <string name="taste_intro">Πού βασίζεται το Prism Music όταν διαλέγει για σένα</string>
     <string name="taste_artists_note">Με τη σειρά που τους ζυγίζουν τα Daily Mix σου</string>
     <string name="taste_genres_note">Με τη σειρά που ακολουθούν τα μιξ ειδών σου</string>
     <string name="taste_turned_down">Σε αναμονή τώρα</string>
@@ -1208,7 +1208,7 @@
     <string name="taste_skipped_artist">Παραλείπεται συχνά</string>
     <string name="taste_start_fresh">Από την αρχή</string>
     <string name="taste_start_fresh_ask">Να ξεκινήσουμε από την αρχή;</string>
-    <string name="taste_start_fresh_text">Το Prism ξεχνά ποιες προτάσεις παρέλειψες ή άκουσες ολόκληρες και τι έχει ήδη προτείνει. Τα «μου αρέσει», το ιστορικό, οι λίστες, οι αριθμοί του Replay και όσα απενεργοποίησες μένουν.</string>
+    <string name="taste_start_fresh_text">Το Prism Music ξεχνά ποιες προτάσεις παρέλειψες ή άκουσες ολόκληρες και τι έχει ήδη προτείνει. Τα «μου αρέσει», το ιστορικό, οι λίστες, οι αριθμοί του Replay και όσα απενεργοποίησες μένουν.</string>
     <string name="taste_keywords">γούστο καλλιτέχνες είδη αναμονή παράλειψη επαναφορά από την αρχή</string>
     <string name="why_title">Γιατί αυτό το τραγούδι;</string>
     <string name="why_found">Βρέθηκε ξεκινώντας από το «%1$s», ένα τραγούδι που ξέρεις.</string>

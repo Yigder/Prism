@@ -1199,7 +1199,7 @@
     <string name="top_artists">टॉप कलाकार</string>
     <string name="top_genres">टॉप शैलियां</string>
     <string name="taste_title">आपकी पसंद</string>
-    <string name="taste_intro">आपके लिए चुनते समय Prism किस पर भरोसा करता है</string>
+    <string name="taste_intro">आपके लिए चुनते समय Prism Music किस पर भरोसा करता है</string>
     <string name="taste_artists_note">उसी क्रम में जैसे आपके डेली मिक्स इन्हें महत्व देते हैं</string>
     <string name="taste_genres_note">उसी क्रम में जैसे आपके शैली मिक्स चलते हैं</string>
     <string name="taste_turned_down">अभी जो हटाया गया है</string>
@@ -1208,7 +1208,7 @@
     <string name="taste_skipped_artist">अक्सर छोड़ा गया</string>
     <string name="taste_start_fresh">नए सिरे से शुरू करें</string>
     <string name="taste_start_fresh_ask">नए सिरे से शुरू करें?</string>
-    <string name="taste_start_fresh_text">Prism भूल जाएगा कि आपने कौन-से सुझाव छोड़े या पूरे सुने, और पहले क्या सुझाया था। आपके लाइक, इतिहास, प्लेलिस्ट, Replay के आंकड़े और जो आपने बंद किया है वह रहेगा।</string>
+    <string name="taste_start_fresh_text">Prism Music भूल जाएगा कि आपने कौन-से सुझाव छोड़े या पूरे सुने, और पहले क्या सुझाया था। आपके लाइक, इतिहास, प्लेलिस्ट, Replay के आंकड़े और जो आपने बंद किया है वह रहेगा।</string>
     <string name="taste_keywords">पसंद कलाकार शैलियां हटाया गया छोड़ा रीसेट नए सिरे से</string>
     <string name="why_title">यह गाना क्यों?</string>
     <string name="why_found">“%1$s” से शुरू करके मिला, जो आपका जाना-पहचाना गाना है।</string>

@@ -1199,7 +1199,7 @@
     <string name="top_artists">সেরা শিল্পী</string>
     <string name="top_genres">সেরা ঘরানা</string>
     <string name="taste_title">আপনার রুচি</string>
-    <string name="taste_intro">আপনার জন্য বাছাই করার সময় Prism যার ওপর ভরসা করে</string>
+    <string name="taste_intro">আপনার জন্য বাছাই করার সময় Prism Music যার ওপর ভরসা করে</string>
     <string name="taste_artists_note">আপনার ডেইলি মিক্স যে ক্রমে এদের গুরুত্ব দেয়</string>
     <string name="taste_genres_note">আপনার ঘরানা মিক্স যে ক্রমে চলে</string>
     <string name="taste_turned_down">এখন যা সরিয়ে রাখা আছে</string>
@@ -1208,7 +1208,7 @@
     <string name="taste_skipped_artist">প্রায়ই বাদ দেওয়া হয়</string>
     <string name="taste_start_fresh">নতুন করে শুরু</string>
     <string name="taste_start_fresh_ask">নতুন করে শুরু করবেন?</string>
-    <string name="taste_start_fresh_text">কোন সাজেশন আপনি বাদ দিয়েছেন বা পুরো শুনেছেন এবং আগে কী সাজেস্ট করা হয়েছে, তা Prism ভুলে যাবে। আপনার লাইক, ইতিহাস, প্লেলিস্ট, Replay-র হিসাব আর যা বন্ধ করেছেন তা থাকবে।</string>
+    <string name="taste_start_fresh_text">কোন সাজেশন আপনি বাদ দিয়েছেন বা পুরো শুনেছেন এবং আগে কী সাজেস্ট করা হয়েছে, তা Prism Music ভুলে যাবে। আপনার লাইক, ইতিহাস, প্লেলিস্ট, Replay-র হিসাব আর যা বন্ধ করেছেন তা থাকবে।</string>
     <string name="taste_keywords">রুচি শিল্পী ঘরানা সরানো বাদ রিসেট নতুন করে শুরু</string>
     <string name="why_title">এই গানটি কেন?</string>
     <string name="why_found">আপনার চেনা গান “%1$s” থেকে শুরু করে এটি খুঁজে পাওয়া গেছে।</string>

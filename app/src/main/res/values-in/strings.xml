@@ -1198,7 +1198,7 @@
     <string name="top_artists">Artis teratas</string>
     <string name="top_genres">Genre teratas</string>
     <string name="taste_title">Seleramu</string>
-    <string name="taste_intro">Yang jadi pegangan Prism saat memilihkan lagu untukmu</string>
+    <string name="taste_intro">Yang jadi pegangan Prism Music saat memilihkan lagu untukmu</string>
     <string name="taste_artists_note">Sesuai urutan bobotnya di Mix Harian kamu</string>
     <string name="taste_genres_note">Sesuai urutan yang dipakai mix genre kamu</string>
     <string name="taste_turned_down">Sedang dikesampingkan</string>
@@ -1207,7 +1207,7 @@
     <string name="taste_skipped_artist">Sering dilewati</string>
     <string name="taste_start_fresh">Mulai dari awal</string>
     <string name="taste_start_fresh_ask">Mulai dari awal?</string>
-    <string name="taste_start_fresh_text">Prism melupakan saran mana yang kamu lewati atau dengarkan sampai habis, dan apa yang sudah disarankan. Lagu yang disukai, riwayat, playlist, angka Replay, dan yang kamu matikan tetap ada.</string>
+    <string name="taste_start_fresh_text">Prism Music melupakan saran mana yang kamu lewati atau dengarkan sampai habis, dan apa yang sudah disarankan. Lagu yang disukai, riwayat, playlist, angka Replay, dan yang kamu matikan tetap ada.</string>
     <string name="taste_keywords">selera artis genre dikesampingkan dilewati reset mulai dari awal</string>
     <string name="why_title">Kenapa lagu ini?</string>
     <string name="why_found">Ditemukan dengan berawal dari “%1$s”, lagu yang kamu kenal.</string>
