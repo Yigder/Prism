@@ -38,6 +38,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **Two new playlist sorts:** Least played and Not played lately.
 - **Prism name on shared cards:** lyric cards now carry the same small name as your other shared pictures, and Settings, Accounts & sharing has one switch for all of them. On by default.
 - **The support card comes sooner:** the one-time card on Home now shows after 30 hours of listening instead of 100. If you've already seen it, it won't come back.
+- **Mono sound:** both ears hear everything, for one earbud or hearing on one side. Settings → Sound quality. Prism Spatial is off while it's on. Hi-res songs follow the next time Prism starts.
+- **Sleep timer by songs:** stop after 2, 3, 5 or 10 songs. Skipped songs don't count, and the player shows how many are left.
+- **Back to the line being sung:** scroll through the lyrics and a small button takes you back, also while the music is paused (#764).
 
 ### Fixed
 
@@ -70,6 +73,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **On Windows, casting:** one failed send to a speaker no longer changes the sound format.
 - **On Windows, keys and lists:** Ctrl and the arrows no longer change the song while you type, a double click on Save makes one smart playlist, and "Add to playlist" lists your own first.
 - **On Windows, a Look you paste or open** is shown before you use it.
+- **A phone clock that is wrong** no longer makes Prism throw away good song links or keep using old ones.
 
 ## 1.9.1
 
