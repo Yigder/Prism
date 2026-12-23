@@ -4994,7 +4994,7 @@
         <item quantity="one">%1$s new · %2$s song to add to ones brought before</item>
         <item quantity="other">%1$s new · %2$s songs to add to ones brought before</item>
     </plurals>
-    <string name="imp_playlists_info">Brought again from a newer download, a playlist made before gets its new songs added, and none is made twice. Songs removed from it on Spotify aren\'t removed from Prism Music\'s copy: take them out in Prism Music if you like.</string>
+    <string name="imp_playlists_info">Brought again from a newer download, a playlist made before gets its new songs added, and none is made twice. Songs removed from it on Spotify aren\'t removed from Prism Music\'s copy: take them out in the app if you like.</string>
     <string name="imp_albums_new_detail">%1$s new, into your library</string>
     <string name="imp_artists_new_detail">%1$s new, starred</string>
     <string name="imp_keep_current">Keep it current</string>
@@ -5059,7 +5059,7 @@
     <string name="imp_live_no_plays">On. No plays yet</string>
     <string name="imp_live_plays_checked">%1$s plays · last checked %2$s</string>
     <string name="imp_live_none_checked">No plays from elsewhere yet · last checked %1$s</string>
-    <string name="imp_live_count_info">Counts what you play on YouTube Music outside Prism Music (its app, the website, a speaker), from the moment you turned it on. Songs you play in Prism Music aren\'t in it: Prism Music counts those already. To bring in what you played before, use Google Takeout in Bring your history.</string>
+    <string name="imp_live_count_info">Counts what you play on YouTube Music outside Prism Music (its app, the website, a speaker), from the moment you turned it on. Songs you play in Prism Music aren\'t in it: the app counts those already. To bring in what you played before, use Google Takeout in Bring your history.</string>
     <plurals name="imp_no_music_plays">
         <item quantity="one">Your history was read (%1$s entry), but it wasn\'t a YouTube Music play.</item>
         <item quantity="other">Your history was read (%1$s entries), but none of them were YouTube Music plays.</item>
@@ -5849,7 +5849,7 @@
     <string name="selftest_fix_lyrics">The lyrics service didn\'t answer: lyrics may be missing for a while.</string>
     <string name="selftest_fix_output">The volume is all the way down: turn it up.</string>
     <string name="selftest_fix_battery">Prism Music may be stopped in the background: allow it to run.</string>
-    <string name="selftest_fix_notifications">Prism Music can\'t show its player in the notifications: allow notifications for Prism Music.</string>
+    <string name="selftest_fix_notifications">Prism Music can\'t show its player in the notifications: allow notifications for the app.</string>
     <string name="selftest_not_signed_in">Not signed in</string>
     <string name="selftest_signed_in_on">Signed in on %1$s</string>
     <string name="selftest_premium_off">Premium quality is off</string>
@@ -6276,7 +6276,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Your other device didn\'t answer. Check that both are on the same Wi-Fi with Prism Music open.</string>
     <string name="sync_failed_not_paired">Your other device doesn\'t know this one anymore. Pair them again with the QR code.</string>
-    <string name="sync_failed_newer">Your other device has a newer Prism Music. Update Prism Music here to keep them in sync.</string>
+    <string name="sync_failed_newer">Your other device has a newer Prism Music. Update the app here to keep them in sync.</string>
     <string name="sync_failed_older">Update Prism Music on your other device to keep syncing.</string>
     <string name="sync_failed_data">Prism Music couldn\'t read its sync data on this device.</string>
     <string name="sync_failed_other">Something went wrong while syncing. Prism Music will try again.</string>
@@ -6286,7 +6286,7 @@
     <string name="sync_held_mass">A lot went missing at once on this device, so Prism Music held that back to keep your other devices safe. If you meant it, tap Sync now.</string>
     <string name="sync_failed_full">There\'s more to sync than fits on this device. What fits is in sync, and the rest waits.</string>
     <string name="sync_held_too_big">A few items are too big to sync and stay on this device.</string>
-    <string name="sync_held_newer">Some changes came from a newer Prism Music. They\'re kept for your other devices. Update Prism Music here to see them.</string>
+    <string name="sync_held_newer">Some changes came from a newer Prism Music. They\'re kept for your other devices. Update the app here to see them.</string>
     <string name="playback_transitions">Transitions</string>
     <string name="skip_ai_songs_title">Skip AI-made songs</string>
     <string name="skip_ai_songs_info">Leaves songs by AI artists out of the radios, autoplay, mixes and picks Prism Music makes for you, the same way \"Don\'t play this artist\" does. It uses a list of AI artists\' channels that comes with Prism Music (from Soul Over AI), and YouTube\'s own \"AI\" label on a picked song as it starts, which YouTube puts on only some AI songs. A song you tap yourself always plays. A few real artists may be on the list by mistake: \"Allow this artist\" in the artist\'s ⋯ menu puts one back.</string>
