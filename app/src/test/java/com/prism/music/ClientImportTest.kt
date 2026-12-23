@@ -223,6 +223,19 @@ class ClientImportTest {
         assertTrue(assertThrows(ClientBackup.Unreadable::class.java) { read(backup(), limits = ClientBackup.Limits(database = 1_000)) }.tooBig)
     }
 
+    @Test fun `a picked file of another kind is not read into memory`() {
+        val video = File(dir, "video.mp4").apply { writeBytes(ByteArray(4 shl 20) { 'a'.code.toByte() }) }
+        var left = 0
+        video.inputStream().use { file ->
+            assertThrows(ClientBackup.Unreadable::class.java) { ClientBackup.read(file, work, { m -> log += m }, now, zone) }
+            left = file.available()
+        }
+        assertTrue("$left bytes left unread", left > (3 shl 20))
+        // ViVi's names, but larger than a phone with little memory could hold.
+        val huge = File(dir, "huge.csv").apply { writeText("Title,Artists,Liked,Song_ID\n" + "x".repeat(9 shl 20)) }
+        assertTrue(assertThrows(ClientBackup.Unreadable::class.java) { read(huge) }.tooBig)
+    }
+
     @Test fun `ViVi's totals CSV brings likes and no plays`() = runBlocking {
         val csv = File(dir, "vivi.csv").apply {
             writeText(

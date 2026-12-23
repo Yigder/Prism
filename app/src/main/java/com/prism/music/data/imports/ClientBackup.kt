@@ -47,9 +47,11 @@ object ClientBackup {
     class Unreadable(val tooBig: Boolean = false) : Exception()
 
     /** What a file may unpack to: [database] and [csv] bytes, and past [freeOfRatio] at most [ratio] times what was read. */
-    class Limits(val database: Long = 512L shl 20, val csv: Long = 32L shl 20, val freeOfRatio: Long = 32L shl 20, val ratio: Int = 200)
+    class Limits(val database: Long = 512L shl 20, val csv: Long = 8L shl 20, val freeOfRatio: Long = 32L shl 20, val ratio: Int = 200)
 
     private const val DB = "song.db"
+    /** How much of a file is looked at to tell what it is. */
+    private const val HEAD = 4096
     private const val MAX_ENTRIES = 1_000
     private const val MAX_SONGS = 300_000
     private const val MAX_PLAYS = 1_000_000
@@ -76,8 +78,8 @@ object ClientBackup {
         try {
             val counted = Counting(input)
             val stream = counted.buffered(1 shl 16)
-            stream.mark(SQLITE.size)
-            val head = ByteArray(SQLITE.size)
+            stream.mark(HEAD)
+            val head = ByteArray(HEAD)
             var n = 0
             while (n < head.size) {
                 val r = stream.read(head, n, head.size - n)
@@ -89,7 +91,9 @@ object ClientBackup {
             when {
                 n >= 4 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte() && head[2] == 3.toByte() && head[3] == 4.toByte() ->
                     unzip(stream, counted, work, limits)
-                head.contentEquals(SQLITE) -> db.outputStream().use { copy(stream, it, limits.database) }
+                head.copyOf(SQLITE.size).contentEquals(SQLITE) -> db.outputStream().use { copy(stream, it, limits.database) }
+                // Anything can be picked: a file that doesn't start with the CSV's names isn't read any further.
+                !String(head, 0, n).contains("song_id", ignoreCase = true) -> throw Unreadable()
                 else -> {
                     val bytes = ByteArrayOutputStream()
                     copy(stream, bytes, limits.csv)
