@@ -105,7 +105,7 @@ class BringHistoryTest {
         // The sheet stays for the other sources: Back closes it, and the row says what counts now.
         device.pressBack()
         compose.waitUntil(5_000) { !compose.settingsSheetOpen() }
-        seeText("Plays in Prism · Spotify")
+        seeText("Plays in Prism Music · Spotify")
 
         // Replay says what it counts.
         // The Replay tab (its name may be hidden by the tab bar's label style; the tab still carries it), in the tab bar:

@@ -23,14 +23,14 @@ import org.junit.runner.RunWith
 /**
  * 1.8.7.6, Support Prism's 30-hour card (plan-1.8.7.6 §4.1 S4, §4.6 S-c): with 30 hours of plays on this phone and
  * Prism installed weeks ago, Home shows the card; "Don't show again" takes it away for good, also after the activity is
- * made again; with "I've supported Prism" on it never shows.
+ * made again; with "I've supported Prism Music" on it never shows.
  */
 @RunWith(AndroidJUnit4::class)
 class SupportAppTest {
     @get:Rule val compose = createEmptyComposeRule()
     @get:Rule val shots = ScreenshotOnFailure()
 
-    private val title = "30 hours of music with Prism"
+    private val title = "30 hours of music with Prism Music"
 
     @Before fun seed() {
         Fixture.ready()
