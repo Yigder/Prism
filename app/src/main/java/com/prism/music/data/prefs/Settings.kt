@@ -1501,7 +1501,7 @@ enum class NavBarFill(val label: String) { GLASS(tr(R.string.as_the_glass)), LIG
 /** The sections along the top of Local files, in the order the listener picked (#29). */
 enum class LocalSection(val label: String) {
     SONGS(tr(R.string.songs)), FAVOURITES(tr(R.string.favorites)), ARTISTS(tr(R.string.artists)), ALBUMS(tr(R.string.albums)),
-    ADDED_SONGS(tr(R.string.recently_added)), ADDED_ALBUMS(tr(R.string.added_albums)), DOWNLOADS(tr(R.string.downloads)),
+    FOLDERS(tr(R.string.folders)), ADDED_SONGS(tr(R.string.recently_added)), ADDED_ALBUMS(tr(R.string.added_albums)), DOWNLOADS(tr(R.string.downloads)),
 }
 
 enum class NavTab(val label: String) {

@@ -45,6 +45,8 @@ class LocalMusic(
         val size: Long,
         /** When the file last changed (seconds, the media store's). */
         val modified: Long = 0,
+        /** The folder it's in ([folderOf]); "" at the top of a storage. */
+        val folder: String = "",
     )
 
     private val _tracks = MutableStateFlow<List<Track>>(emptyList())
@@ -157,7 +159,7 @@ class LocalMusic(
                     out += Track(
                         song, uri, albumId,
                         // MediaStore's TRACK is disc × 1000 + track.
-                        c.getInt(6) % 1000, c.getInt(7), c.getLong(8) * 1000, c.getString(9) ?: "", c.getLong(10), c.getLong(13),
+                        c.getInt(6) % 1000, c.getInt(7), c.getLong(8) * 1000, c.getString(9) ?: "", c.getLong(10), c.getLong(13), folder,
                     )
                     folderName(c.getString(11))?.let { folders[id] = it }
                 }
@@ -480,6 +482,38 @@ class LocalMusic(
                     parentSkipped = skips.any { !it.equals(path, ignoreCase = true) && path.startsWith(it, ignoreCase = true) },
                 )
             }
+        }
+
+        /** A folder of the Folders section (1.9.2): the folders in it and the files right in it. "": the top. */
+        data class Folder(val path: String, val name: String, val folders: List<Folder>, val tracks: List<Track>) {
+            /** Files here and in every folder below. */
+            val count: Int = tracks.size + folders.sumOf { it.count }
+
+            /** The folder at [wanted], here or below. */
+            fun find(wanted: String): Folder? =
+                if (wanted == path) this else folders.firstOrNull { wanted.startsWith(it.path, ignoreCase = true) }?.find(wanted)
+
+            /** The path of the folder [wanted] is in. */
+            fun parentOf(wanted: String): String = folders.firstOrNull { wanted != it.path && wanted.startsWith(it.path, ignoreCase = true) }
+                ?.let { it.parentOf(wanted).ifEmpty { it.path } } ?: ""
+        }
+
+        /** [tracks] by the folders they're in, from the top; names as [folderRows] gives them, so storages stay apart. */
+        internal fun folderTree(tracks: List<Track>): Folder {
+            val rows = folderRows(tracks.filter { it.folder.isNotEmpty() }.groupingBy { it.folder }.eachCount(), emptySet())
+            val files = java.util.TreeMap<String, MutableList<Track>>(String.CASE_INSENSITIVE_ORDER)
+            tracks.forEach { files.getOrPut(it.folder) { mutableListOf() } += it }
+            var at = 0
+            // The rows are the tree in order: a folder's own follow it, one level deeper.
+            fun below(prefix: String, depth: Int): List<Folder> {
+                val out = mutableListOf<Folder>()
+                while (at < rows.size && rows[at].depth == depth && rows[at].path.startsWith(prefix, ignoreCase = true)) {
+                    val r = rows[at++]
+                    out += Folder(r.path, r.name, below(r.path, depth + 1), files[r.path].orEmpty())
+                }
+                return out
+            }
+            return Folder("", "", below("", 0), files[""].orEmpty())
         }
 
         /** "A; B" or "A / B" in a tag are several artists; "<unknown>" is none. */

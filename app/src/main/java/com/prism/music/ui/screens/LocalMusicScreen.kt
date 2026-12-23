@@ -236,13 +236,19 @@ fun LocalMusicScreen(bottomPadding: Dp) {
     var openArtist by rememberSaveable { mutableStateOf<String?>(null) }
     var openAlbum by rememberSaveable { mutableStateOf<Long?>(null) }
     var openRecent by rememberSaveable { mutableStateOf(false) }
+    var openFolder by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by remember { mutableStateOf(false) }
     var choosingFolders by remember { mutableStateOf(false) }
-    BackHandler(openArtist != null || openAlbum != null || openRecent) {
+    val tree = remember(tracks) { LocalMusic.folderTree(tracks) }
+    // One that's gone after a scan shows the top again.
+    val folder = openFolder?.let { tree.find(it) }
+    fun upAFolder() { openFolder = openFolder?.let { tree.parentOf(it).ifEmpty { null } } }
+    BackHandler(openArtist != null || openAlbum != null || openRecent || folder != null) {
         // An album opened from an artist goes back to the artist.
         when {
             openAlbum != null -> openAlbum = null
             openArtist != null -> openArtist = null
+            folder != null -> upAFolder()
             else -> openRecent = false
         }
     }
@@ -280,12 +286,16 @@ fun LocalMusicScreen(bottomPadding: Dp) {
     val section = sections.getOrNull(pager.currentPage)
     // "Go to the playing song" (D54) for whichever list of songs is showing.
     val locate = remember { LocateState() }
+    // A folder plays as it's listed: what's in its folders, then its own songs.
+    fun songsOf(f: LocalMusic.Folder): List<Song> = f.folders.flatMap { songsOf(it) } + sorted(f.tracks, sort).map { it.song }
     fun playable(): Pair<List<Song>, String> = when {
-        query.isNotBlank() && album == null && artist == null && !openRecent -> found to tr(R.string.local_files)
+        query.isNotBlank() && album == null && artist == null && folder == null && !openRecent -> found to tr(R.string.local_files)
         album != null -> album.tracks.map { it.song } to album.title
         artist != null -> artist.albums.flatMap { a -> a.tracks.filter { t -> t in artist.tracks } }.map { it.song } to artist.name
+        folder != null -> songsOf(folder) to folder.name
         openRecent -> recent to tr(R.string.recently_played)
         else -> when (section) {
+            LocalSection.FOLDERS -> songsOf(tree) to tr(R.string.local_files)
             LocalSection.FAVOURITES -> favourites to tr(R.string.favorites)
             LocalSection.ADDED_SONGS -> addedSongs to tr(R.string.recently_added)
             LocalSection.ADDED_ALBUMS -> addedAlbums.flatMap { a -> a.tracks.map { it.song } } to tr(R.string.added_albums)
@@ -297,8 +307,8 @@ fun LocalMusicScreen(bottomPadding: Dp) {
     Column(Modifier.fillMaxSize()) {
         // As a tab of its own (Settings → Layout & navigation) the top level has nothing to go back to.
         val isTab = com.prism.music.data.prefs.NavTab.LOCAL in settings.navTabs
-        val inside = openAlbum != null || openArtist != null || openRecent
-        val title = album?.title ?: artist?.name ?: (if (openRecent) tr(R.string.recently_played) else tr(R.string.local_files))
+        val inside = openAlbum != null || openArtist != null || openRecent || folder != null
+        val title = album?.title ?: artist?.name ?: folder?.name ?: (if (openRecent) tr(R.string.recently_played) else tr(R.string.local_files))
         // With no Back, the title takes its place at the very top, beside the buttons (#156, as in 1.6.9); with Back,
         // the buttons are on a bar at the top and the title under them, as on Prism's other pages.
         val titleOnTop = isTab && !inside
@@ -314,6 +324,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
                     when {
                         openAlbum != null -> openAlbum = null
                         openArtist != null -> openArtist = null
+                        folder != null -> upAFolder()
                         openRecent -> openRecent = false
                         else -> nav.back()
                     }
@@ -348,6 +359,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
             val sub = when {
                 album != null -> listOfNotNull(album.artist.ifBlank { null }, album.year.takeIf { it > 0 }?.toString(), songCount(album.tracks.size)).joinToString(" · ")
                 artist != null -> listOf(songCount(artist.tracks.size), trp(R.plurals.n_albums, artist.albums.size)).joinToString(" · ")
+                folder != null -> songCount(folder.count)
                 openRecent -> songCount(recent.size)
                 allowed && tracks.isNotEmpty() -> listOf(songCount(tracks.size), trp(R.plurals.n_albums, albums.size)).joinToString(" · ")
                 else -> null
@@ -370,6 +382,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
             }
             album != null -> TrackList(album.tracks.map { it.song }, album.title, bottomPadding, locate, numbered = true)
             artist != null -> ArtistPage(artist, bottomPadding) { openAlbum = it.id }
+            folder != null -> FolderPage(folder, sort, { saveOrders(orders.copy(songs = it)) }, bottomPadding, locate) { openFolder = it.path }
             openRecent -> if (recent.isEmpty()) EmptyState(PrismIcons.History, tr(R.string.nothing_played_yet), tr(R.string.songs_from_your_phone_that_you))
                 else TrackList(recent, tr(R.string.recently_played), bottomPadding, locate)
             else -> {
@@ -390,6 +403,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
                                 else SongsPage(favourites, sort, { saveOrders(orders.copy(songs = it)) }, tr(R.string.favorites), bottomPadding, locate)
                             LocalSection.ARTISTS -> ArtistsPage(remember(artists, orders.artists) { sortedArtists(artists, orders.artists) }, bottomPadding, orders.artists, { saveOrders(orders.copy(artists = it)) }) { openArtist = it.key }
                             LocalSection.ALBUMS -> AlbumsPage(remember(albums, orders.albums) { sortedAlbums(albums, orders.albums) }, bottomPadding, orders.albums, { saveOrders(orders.copy(albums = it)) }) { openAlbum = it.id }
+                            LocalSection.FOLDERS -> FolderPage(tree, sort, { saveOrders(orders.copy(songs = it)) }, bottomPadding, locate) { openFolder = it.path }
                             LocalSection.ADDED_SONGS -> TrackList(addedSongs, tr(R.string.recently_added), bottomPadding, locate)
                             LocalSection.ADDED_ALBUMS -> AlbumsPage(addedAlbums, bottomPadding) { openAlbum = it.id }
                             LocalSection.DOWNLOADS -> if (downloads.isEmpty()) EmptyState(PrismIcons.DownloadDone, tr(R.string.no_downloads_yet), tr(R.string.songs_you_download_in_prism_show))
@@ -501,15 +515,20 @@ private fun source(title: String) = QueueSource(QueueKind.LIBRARY, title)
 /**
  * Songs that play as a list from the one tapped; swipe one to queue it. Play and Shuffle are at the top of the page.
  * [header]: a row above the songs (the sort), whose list then keeps each song's row by the song, through a new order.
+ * [folders]: folder rows above that (the Folders section).
  */
 @Composable
-private fun TrackList(songs: List<Song>, title: String, bottomPadding: Dp, locate: LocateState, numbered: Boolean = false, header: (@Composable () -> Unit)? = null) {
+private fun TrackList(
+    songs: List<Song>, title: String, bottomPadding: Dp, locate: LocateState, numbered: Boolean = false, header: (@Composable () -> Unit)? = null,
+    folders: List<LocalMusic.Folder> = emptyList(), onFolder: (LocalMusic.Folder) -> Unit = {},
+) {
     val c = LocalContainer.current
     val current by c.player.currentSong.collectAsState()
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
     val playingAt = remember(songs, current?.id) { LocatePlaying.indexIn(songs, current?.id) }
     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(top = if (header == null) 4.dp else 0.dp, bottom = bottomPadding + 16.dp)) {
+            items(folders, key = { "f" + it.path }) { f -> FolderItem(f) { onFolder(f) } }
             if (header != null) item { header() }
             itemsIndexed(songs, key = { i, s -> if (header == null) "t" + s.id + ":" + i else "l" + s.id }) { i, s ->
                 SwipeToQueue(s, Modifier.locatePulse(locate, s.id)) {
@@ -518,7 +537,7 @@ private fun TrackList(songs: List<Song>, title: String, bottomPadding: Dp, locat
             }
         }
         // D54: the playing song's row is its place among the songs, after the header's.
-        LocatePlayingRow(locate, list, inList = playingAt >= 0, songId = current?.id, bottomPadding = bottomPadding) { playingAt + if (header == null) 0 else 1 }
+        LocatePlayingRow(locate, list, inList = playingAt >= 0, songId = current?.id, bottomPadding = bottomPadding) { folders.size + playingAt + if (header == null) 0 else 1 }
     }
 }
 
@@ -527,6 +546,33 @@ private fun TrackList(songs: List<Song>, title: String, bottomPadding: Dp, locat
 private fun SongsPage(songs: List<Song>, sort: Order<SongKey>, onSort: (Order<SongKey>) -> Unit, title: String, bottomPadding: Dp, locate: LocateState) {
     TrackList(songs, title, bottomPadding, locate) {
         SortRow(songCount(songs.size), tr(R.string.sort_songs), SongKey.entries, sort, { it.label }, { it.dirs }, onSort)
+    }
+}
+
+/** A folder's folders, then its own songs in the order chosen for Songs. */
+@Composable
+private fun FolderPage(
+    folder: LocalMusic.Folder, sort: Order<SongKey>, onSort: (Order<SongKey>) -> Unit, bottomPadding: Dp, locate: LocateState,
+    onOpen: (LocalMusic.Folder) -> Unit,
+) {
+    val songs = remember(folder, sort) { sorted(folder.tracks, sort).map { it.song } }
+    val header: (@Composable () -> Unit)? = if (songs.isEmpty()) null else {
+        { SortRow(songCount(songs.size), tr(R.string.sort_songs), SongKey.entries, sort, { it.label }, { it.dirs }, onSort) }
+    }
+    TrackList(songs, folder.name.ifEmpty { tr(R.string.local_files) }, bottomPadding, locate, header = header, folders = folder.folders, onFolder = onOpen)
+}
+
+@Composable
+private fun FolderItem(folder: LocalMusic.Folder, onClick: () -> Unit) {
+    val ui = LocalUi.current
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = ui.gap(7.dp)), verticalAlignment = Alignment.CenterVertically) {
+        Artwork(null, Modifier.size(56.dp), ui.albumArt, size = 226, placeholderIcon = PrismIcons.Folder)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(folder.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(songCount(folder.count), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        androidx.compose.material3.Icon(PrismIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
