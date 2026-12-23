@@ -36,6 +36,13 @@ class BroughtMessageTest {
         assertEquals("Brought 312 plays of 40 songs. Prism is matching them now, on Wi-Fi.", broughtMessage(stats(312, 10, songs = 40)))
     }
 
+    /** Another app's backup names each play's song: nothing is left to match, on Wi-Fi or not. */
+    @Test fun playsThatCameWithTheirSongsArentSaidToBeMatched() {
+        assertEquals("Added 1,312 plays and 2 liked songs.", broughtMessage(stats(1_312, 10, songs = 40, library = LibraryNews(liked = 2)), songsKnown = true))
+        assertEquals("Added 312 plays.", broughtMessage(stats(312, 10, songs = 40), songsKnown = true))
+        assertEquals("Already here: 1,204 plays", broughtMessage(stats(0, 1_204), songsKnown = true))
+    }
+
     @Test fun nothingNewIsAlreadyHere() {
         assertEquals("Already here: 1,204 plays", broughtMessage(stats(0, 1_204)))
         assertEquals("Couldn't read that", broughtMessage(null))

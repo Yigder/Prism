@@ -71,12 +71,14 @@ private fun day(ms: Long?): String = ms?.let { DateFormat.getDateInstance(DateFo
 
 /**
  * What an import brought, said after it: its plays ("Brought 312 plays of 40 songs…"), what its library added ("Added 3
- * liked songs and 12 playlist songs."), both, or that everything was already here.
+ * liked songs and 12 playlist songs."), both, or that everything was already here. [songsKnown]: the
+ * plays came with their songs (another app's backup), so nothing is left to match and it doesn't say so.
  */
-internal fun broughtMessage(stats: HistoryImporter.Stats?): String {
+internal fun broughtMessage(stats: HistoryImporter.Stats?, songsKnown: Boolean = false): String {
     stats ?: return tr(R.string.imp_cant_read)
     val lib = stats.library
     val added = listOfNotNull(
+        stats.stored.takeIf { songsKnown && it > 0 }?.let { tr(R.string.imp_n_plays, count(it)) },
         lib.liked.takeIf { it > 0 }?.let { trp(R.plurals.imp_n_liked_songs, it) },
         lib.playlists.takeIf { it > 0 }?.let { trp(R.plurals.imp_n_new_playlists, it) },
         lib.playlistSongs.takeIf { it > 0 }?.let { trp(R.plurals.imp_n_playlist_songs, it) },
@@ -87,7 +89,7 @@ internal fun broughtMessage(stats: HistoryImporter.Stats?): String {
         tr(R.string.imp_added, list)
     }
     return when {
-        stats.stored > 0 -> listOfNotNull(tr(R.string.imp_brought, count(stats.stored), count(stats.songs)), added).joinToString(" ")
+        stats.stored > 0 && !songsKnown -> listOfNotNull(tr(R.string.imp_brought, count(stats.stored), count(stats.songs)), added).joinToString(" ")
         added != null -> added
         stats.alreadyThere > 0 -> tr(R.string.imp_already_there, count(stats.alreadyThere))
         // Every play in it was one Prism played itself (it reports them to that history): counted already.
@@ -169,7 +171,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
     var skipPlaylists by remember(preview) { mutableStateOf(emptySet<Int>()) }
     var choosingPlaylists by remember { mutableStateOf(false) }
 
-    fun done(stats: HistoryImporter.Stats?) { message = broughtMessage(stats) }
+    fun done(stats: HistoryImporter.Stats?, songsKnown: Boolean = false) { message = broughtMessage(stats, songsKnown) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
         val s = source ?: return@rememberLauncherForActivityResult
@@ -353,7 +355,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                             onClick = {
                                 val choice = ClientImport.Choice(history && news.plays > 0, liked && news.liked > 0, playlists)
                                 client = null
-                                c.scope.launch { done(runCatching { imports.bringClient(data, choice) }.getOrNull()) }
+                                c.scope.launch { done(runCatching { imports.bringClient(data, choice) }.getOrNull(), songsKnown = true) }
                             },
                             enabled = reading == null && !news.isEmpty && ((history && news.plays > 0) || (liked && news.liked > 0) || (playlists && news.playlists + news.playlistSongs > 0)),
                         ) { Text(tr(R.string.imp_bring_them)) }
