@@ -162,7 +162,9 @@ class SettingsReachTest {
         // 468: "Suggested songs under playlists" (playlist_suggestions, 1.9.2 #880), D.
         // 469: "Adapt as I listen" (adapt_radio, 1.9.2 R1 and R2), D.
         // 470: "Keep playing" through short sounds (keep_volume_on_duck, 1.9.2 I445), C.
-        assertEquals("rows in the map", 470, map.size)
+        // 474: headphones and cars whose connecting plays on (resume_devices, 1.9.2), C; the shuffle's order (shuffle_order, 1.9.2),
+        // D; Spotify links and Prism's name on shared cards (share_spotify_links, name_on_cards, 1.9.2), A.
+        assertEquals("rows in the map", 474, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).
@@ -182,7 +184,8 @@ class SettingsReachTest {
         // 332: the live view's switch (live_view).
         // 333: Listen together's delay for each sound device (party_delays), Speakers, TVs & browser → Listen together.
         // 336: output_icon, home_square_videos and replay_hide_milestones are on Windows (1.9.2), A.
-        assertEquals("A and B settings in the map", 336, reachable.size)
+        // 338: share_spotify_links and name_on_cards (1.9.2), Accounts & sharing.
+        assertEquals("A and B settings in the map", 338, reachable.size)
         assertTrue("setters read from Settings.kt: ${setters.size}", setters.size > 300)
         // Looks holds no setting of its own (a Look is all of the look settings): the map has no rows for it.
         assertEquals("every page of the map is known", phonePages.keys - "Looks", map.map { it.page }.toSet() - "Not on a page")

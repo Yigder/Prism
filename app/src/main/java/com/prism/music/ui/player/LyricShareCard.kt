@@ -416,8 +416,9 @@ object LyricShare {
             val ap = paint(context, artistSize, 400, colors.quiet, japanese)
             val tl = StaticLayout.Builder.obtain(title, 0, title.length, tp, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
+            // The artist sits under the title, on its side, whichever way their own letters run.
             val al = StaticLayout.Builder.obtain(artist, 0, artist.length, ap, textW).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
-                .setAlignment(Layout.Alignment.ALIGN_NORMAL).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
+                .setAlignment(if (isRtl(artist) == rtl) Layout.Alignment.ALIGN_NORMAL else Layout.Alignment.ALIGN_OPPOSITE).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setIncludePad(false).build()
             val blockH = tl.height + 10 + al.height
             var ty = top + (height - blockH) / 2f
             if (mark != null) canvas.drawText(NAME, (if (rtl) left else left + width - markW).toFloat(), ty + tl.height + 10 + al.getLineBaseline(0), mark)

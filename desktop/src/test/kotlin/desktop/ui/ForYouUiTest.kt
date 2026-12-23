@@ -1,6 +1,7 @@
 package desktop.ui
 
 import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import com.prism.music.data.foryou.Discover
 import com.prism.music.data.foryou.Mix
 import com.prism.music.data.model.ArtistRef
@@ -81,7 +83,8 @@ class ForYouUiTest {
     fun aMixsSongsHaveTheSameMenuAsAnAlbums() {
         rule.setContent { PrismDesktopTheme { PrismDesktopShell(player = FakePlayer(), searchSource = search, musicSource = ytHome, forYou = FakeForYou(listOf(daily))) } }
         rule.waitForIdle()
-        rule.onNodeWithTag("home_made_for_you_item_daily:1").performScrollTo().performClick()
+        // Not a click at a place: a shelf that loads late (the holiday one, in December) moves the mix down under it.
+        rule.onNodeWithTag("home_made_for_you_item_daily:1").performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         rule.onNodeWithTag("song_menu_s2").performScrollTo().assertIsDisplayed()
         shot("mix-rows", rule.onNodeWithTag("screen_mix"))

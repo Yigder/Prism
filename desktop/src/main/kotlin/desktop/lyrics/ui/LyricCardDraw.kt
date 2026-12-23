@@ -34,6 +34,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -347,7 +348,8 @@ private class CardPainter(
         val textLeft = (if (rtl) left + taken else left + room).toFloat()
         val textW = (width - room - taken).coerceAtLeast(1)
         fun row(text: String, px: Float, weight: FontWeight, ink: Color) = measurer.measure(
-            text, cardStyle(px, weight, ink, japanese), overflow = TextOverflow.Ellipsis, maxLines = 1,
+            // Both on the title's side, whichever way their own letters run.
+            text, cardStyle(px, weight, ink, japanese).copy(textAlign = if (rtl) TextAlign.Right else TextAlign.Left), overflow = TextOverflow.Ellipsis, maxLines = 1,
             constraints = Constraints(minWidth = textW, maxWidth = textW),
         )
         val t = row(title, titleSize, FontWeight.Bold, colors.ink)

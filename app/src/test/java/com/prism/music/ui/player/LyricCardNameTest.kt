@@ -29,8 +29,8 @@ class LyricCardNameTest {
         for (x in 0 until 64) for (y in 0 until 64) b.setPixel(x, y, Color.rgb(x * 4, 60, 255 - y * 4))
     }
 
-    private fun card(shape: LyricCardShape, ground: LyricCardGround, named: Boolean, title: String = "Song", art: Bitmap? = cover()) =
-        LyricShare.render(ctx, lines, title, "Artist", art, shape, ground, named = named)
+    private fun card(shape: LyricCardShape, ground: LyricCardGround, named: Boolean, title: String = "Song", art: Bitmap? = cover(), artist: String = "Artist") =
+        LyricShare.render(ctx, lines, title, artist, art, shape, ground, named = named)
 
     /** The smallest box holding every pixel on which [a] and [b] differ; null when they are the same picture. */
     private fun difference(a: Bitmap, b: Bitmap): Rect? {
@@ -83,9 +83,12 @@ class LyricCardNameTest {
         for (shape in LyricCardShape.entries) for (ground in LyricCardGround.entries) {
             val on = card(shape, ground, true, title = hebrew)
             val off = card(shape, ground, false, title = hebrew)
-            // The name's corner: the left third, on the song's rows. (A left-to-right artist also moves over for it.)
+            // Only the name's corner: the left third, on the song's rows. A left-to-right artist stays under the title.
             val changed = difference(on, off)!!
-            assertTrue("$shape/$ground: $changed", changed.left < on.width / 3 && changed.top > on.height / 2)
+            assertTrue("$shape/$ground: $changed", changed.left < on.width / 3 && changed.top > on.height / 2 && changed.width() <= 220)
+            // And the other way round: a right-to-left artist stays under a left-to-right title.
+            val other = difference(card(shape, ground, true, artist = hebrew), card(shape, ground, false, artist = hebrew))!!
+            assertTrue("$shape/$ground: $other", other.left > on.width / 2 && other.width() <= 220)
             save("name-rtl-${shape.name.lowercase()}-${ground.name.lowercase()}", on)
         }
     }

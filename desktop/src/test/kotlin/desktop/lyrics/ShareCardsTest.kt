@@ -112,7 +112,7 @@ class ShareCardsTest {
     /** 1.9.2: "Prism name on shared cards" puts the name at the song's far end, and off takes only that away. */
     @Test fun lyricCardsCarryPrismsNameAtTheSongsFarEnd() {
         for (shape in LyricCardShape.entries) for (ground in LyricCardGround.entries) {
-            fun card(title: String, named: Boolean) = ShareCards.lyricPng(lines, title, "Made-up Artist", cover, shape, ground, named = named)
+            fun card(title: String, named: Boolean, artist: String = "Made-up Artist") = ShareCards.lyricPng(lines, title, artist, cover, shape, ground, named = named)
             val on = card("Song", true)
             val box = difference(on, card("Song", false))!!
             assertTrue("$shape/$ground: $box", box.x > 540 && box.y > size(on).second / 2 && box.width <= 220 && box.height <= 40)
@@ -122,7 +122,11 @@ class ShareCardsTest {
             assertArrayEquals("$shape/$ground", part(on), part(long))
             // Right to left: the name goes to the left.
             val rtl = difference(card("\u05E9\u05D9\u05E8", true), card("\u05E9\u05D9\u05E8", false))!!
-            assertTrue("$shape/$ground: $rtl", rtl.x < 360 && rtl.y > size(on).second / 2)
+            assertTrue("$shape/$ground: $rtl", rtl.x < 360 && rtl.y > size(on).second / 2 && rtl.width <= 220)
+            // The artist stays on the title's side, whichever way its own letters run: only the name comes and goes.
+            val mixed = difference(card("Song", true, "\u05E9\u05D9\u05E8"), card("Song", false, "\u05E9\u05D9\u05E8"))!!
+            assertTrue("$shape/$ground: $mixed", mixed.x > 540 && mixed.width <= 220)
+            File(dir, "name-rtl-${shape.name.lowercase()}-${ground.name.lowercase()}.png").writeBytes(card("\u05E9\u05D9\u05E8", true))
             File(dir, "name-${shape.name.lowercase()}-${ground.name.lowercase()}.png").writeBytes(on)
         }
         for (art in listOf(cover, null)) for (ground in LyricCardGround.entries) {
