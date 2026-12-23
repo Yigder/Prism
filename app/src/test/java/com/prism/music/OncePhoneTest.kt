@@ -62,7 +62,7 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h4000dp-xhdpi", application = android.app.Application::class)
 class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) {
-    private val pc = SyncPeer("pc-1", "Prism on DESK")
+    private val pc = SyncPeer("pc-1", "Prism Music on DESK")
 
     // ---------------------------------------------------------------- What may go
 
@@ -298,20 +298,20 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
 
     @Test fun theTitleAsksAboutBoth() {
         val t = onceTitle(OnceOffers.State.Ask(pc, OnceOffers.LastFmLine("mina", null), OnceOffers.SpotifyLine(true, null), 3))
-        assertEquals("Connect Prism on DESK to Last.fm and Spotify too?", t)
+        assertEquals("Connect Prism Music on DESK to Last.fm and Spotify too?", t)
     }
 
     @Test fun howItWentIsSaidWithTheCount() {
         fun lines(sent: OnceSender.Sent) = onceLines(OnceOffers.State.Told(pc, sent))
         assertEquals(
-            listOf("Last.fm is connected on Prism on DESK.", "Prism on DESK now asks you to sign in to Spotify.", "Settings copied to Prism on DESK: 12"),
+            listOf("Last.fm is connected on Prism Music on DESK.", "Prism Music on DESK now asks you to sign in to Spotify.", "Settings copied to Prism Music on DESK: 12"),
             lines(OnceSender.Sent(OnceResult.DONE, OnceResult.DONE, 12)),
         )
-        assertEquals(listOf("Last.fm wasn't set up on Prism on DESK. Try again."), lines(OnceSender.Sent(lastFm = OnceResult.TAKEN)))
+        assertEquals(listOf("Last.fm wasn't set up on Prism Music on DESK. Try again."), lines(OnceSender.Sent(lastFm = OnceResult.TAKEN)))
         assertEquals(listOf(tr(R.string.once_old, pc.name)), lines(OnceSender.Sent(problem = OnceSender.Can.Old)))
         assertEquals(listOf(tr(R.string.couldn_t_reach_is_prism_open, pc.name)), lines(OnceSender.Sent(problem = OnceSender.Can.Unreached)))
         sheet(OnceOffers.State.Told(pc, OnceSender.Sent(settings = 4)))
-        compose.onNode(hasText("Settings copied to Prism on DESK: 4")).assertExists()
+        compose.onNode(hasText("Settings copied to Prism Music on DESK: 4")).assertExists()
         compose.onNodeWithTag(OnceTags.DONE).assertExists()
     }
 

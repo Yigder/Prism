@@ -64,7 +64,7 @@ class CardText(val layouts: List<TextLayoutResult>, val height: Int, val gap: In
 private val BREAKS = Regex("[\\s\\u0E00-\\u0EFF\\u1000-\\u109F\\u1780-\\u17FF\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u2013\\u2014/-]+")
 
 /** Prism's name as the pictures carry it (the phone's), its size on a card (px) and the room it keeps beside the song. */
-private const val NAME = "PRISM"
+private const val NAME = "PRISM MUSIC"
 private const val NAME_SIZE = 26f
 private const val NAME_GAP = 28
 
@@ -340,22 +340,22 @@ private class CardPainter(
                 ) else drawRect(colors.ink.copy(alpha = 60f / 255f), Offset(artLeft, artTop), Size(art.toFloat(), art.toFloat()))
             }
         }
-        // The name keeps the far end of the artist's row; the title and artist give way to it.
+        // The name keeps the far end of the artist's row; only the artist gives way to it.
         val name = nameInk?.let {
             measurer.measure(NAME, cardStyle(NAME_SIZE, FontWeight.Black, it, false).copy(letterSpacing = 0.4.em), softWrap = false, maxLines = 1)
         }
         val taken = name?.let { it.size.width + NAME_GAP } ?: 0
         val textLeft = (if (rtl) left + taken else left + room).toFloat()
         val textW = (width - room - taken).coerceAtLeast(1)
-        fun row(text: String, px: Float, weight: FontWeight, ink: Color) = measurer.measure(
+        fun row(text: String, px: Float, weight: FontWeight, ink: Color, wide: Int = textW) = measurer.measure(
             // Both on the title's side, whichever way their own letters run.
             text, cardStyle(px, weight, ink, japanese).copy(textAlign = if (rtl) TextAlign.Right else TextAlign.Left), overflow = TextOverflow.Ellipsis, maxLines = 1,
-            constraints = Constraints(minWidth = textW, maxWidth = textW),
+            constraints = Constraints(minWidth = wide, maxWidth = wide),
         )
-        val t = row(title, titleSize, FontWeight.Bold, colors.ink)
+        val t = row(title, titleSize, FontWeight.Bold, colors.ink, width - room)
         val a = row(artist, artistSize, FontWeight.Normal, colors.quiet)
         var y = top + (height - (t.size.height + 10 + a.size.height)) / 2f
-        drawText(t, topLeft = Offset(textLeft, y))
+        drawText(t, topLeft = Offset(if (rtl) left.toFloat() else textLeft, y))
         y += t.size.height + 10
         drawText(a, topLeft = Offset(textLeft, y))
         if (name != null) {

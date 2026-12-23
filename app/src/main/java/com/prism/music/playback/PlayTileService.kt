@@ -87,7 +87,7 @@ open class PlayTileService : TileService() {
         tile.label = tr(R.string.app_name)
         tile.state = if (playing) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = Icon.createWithResource(this, if (playing) R.drawable.ic_w_pause else R.drawable.ic_w_play)
-        if (Build.VERSION.SDK_INT >= 29) tile.subtitle = song?.title ?: tr(R.string.widget_open)
+        if (Build.VERSION.SDK_INT >= 29) tile.subtitle = song?.title ?: tr(R.string.open)
         tile.contentDescription = song?.let { "${tr(if (playing) R.string.widget_pause else R.string.widget_play)} ${it.title}" } ?: tr(R.string.widget_open)
         tile.updateTile()
     }

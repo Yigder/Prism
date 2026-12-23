@@ -85,7 +85,7 @@ class WebRemoteTest {
         }
         assertEquals(401, get("/api/state").use { it.code })
         assertEquals(401, post("/api/control", """{"action":"pause"}""").use { it.code })
-        get("/").use { r -> assertEquals(200, r.code); assertTrue(r.body.string().contains("Prism Remote")) }
+        get("/").use { r -> assertEquals(200, r.code); assertTrue(r.body.string().contains("Prism Music Remote")) }
         assertEquals(200, get("/remote.js").use { it.code })
         assertEquals(404, get("/..%2Fstrings.xml").use { it.code })
     }

@@ -260,7 +260,7 @@ internal fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPale
             )
             if (com.prism.music.ui.theme.LocalAppSettings.current.behavior.nameOnCards) {
                 Spacer(Modifier.height(2.dp))
-                Text("PRISM", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+                Text("PRISM MUSIC", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
             }
         }
     }

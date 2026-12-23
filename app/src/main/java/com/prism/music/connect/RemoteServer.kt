@@ -177,7 +177,7 @@ class RemoteServer(
     )
 
     private fun handle(req: HttpRequest, res: HttpResponse) {
-        if (!Lan.hostIsLocalName(req.header("host"))) { res.text(403, "Open Prism's remote by the phone's address", security); return }
+        if (!Lan.hostIsLocalName(req.header("host"))) { res.text(403, "Open Prism Music's remote by the phone's address", security); return }
         val path = req.path
         if (!path.startsWith("/api/")) { page(path, res); return }
         val change = req.method == "POST"

@@ -38,7 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val OPML_NAME = "Prism podcasts.opml"
+private const val OPML_NAME = "Prism Music podcasts.opml"
 
 /** Moving the RSS shows in and out as a subscription list (OPML): [import] and [export] each open the file picker. */
 class OpmlActions(val import: () -> Unit, val export: () -> Unit)

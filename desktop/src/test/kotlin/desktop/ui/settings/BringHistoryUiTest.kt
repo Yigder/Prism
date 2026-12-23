@@ -101,7 +101,7 @@ class BringHistoryUiTest {
         rule.onNodeWithTag(BringHistoryTags.OPEN).performScrollTo().performClick()
         rule.onNodeWithTag(BringHistoryTags.TAKEOUT).performClick()
         waitFor(BringHistoryTags.MESSAGE)
-        rule.onNodeWithText("Nothing Prism can bring was in it", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("Nothing Prism Music can bring was in it", substring = true).assertIsDisplayed()
     }
 
     @Test fun needsALookTakesTheListenersPickAndRemovingTakesThePlays() {

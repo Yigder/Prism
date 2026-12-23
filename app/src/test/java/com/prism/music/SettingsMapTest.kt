@@ -293,7 +293,7 @@ class SettingsMapTest {
         // A page of before the rework finds the pages that took its settings over.
         assertEquals(
             setOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.TEXT_ICONS, SettingsPageId.PLAYER, SettingsPageId.LYRICS_SING, SettingsPageId.HOME_LIBRARY, SettingsPageId.TABS_MINI_PLAYER),
-            pagesFor("Customize Prism"),
+            pagesFor("Customize Prism Music"),
         )
         assertEquals(setOf(SettingsPageId.PLAYBACK, SettingsPageId.SOUND_QUALITY), pagesFor("Playback & sound"))
         assertEquals(setOf(SettingsPageId.GESTURES_BUTTONS), pagesFor("Controls & gestures"))

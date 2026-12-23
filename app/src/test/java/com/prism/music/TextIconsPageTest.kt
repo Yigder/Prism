@@ -84,11 +84,11 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         assertEquals(SettingsTags.ROW_SLIDER, type(shapes, "Card and cover corners"))
         assertEquals(SettingsTags.ROW_SWITCH, type(icons, "Likes as stars"))
         assertEquals(SettingsTags.ROW_SWITCH, type(shapes, "Square video covers"))
-        // Each says its value in words (Prism's own font: "Prism's own", W23 of 1.8.7.6, not "Prism").
-        assertEquals("Prism's own", valueOf(rowNode(text, "Font")))
-        assertEquals("Prism's own", valueOf(rowNode(text, "Heading style")))
-        assertEquals("Prism's own", valueOf(rowNode(icons, "Icon pack")))
-        assertEquals("Prism's own", valueOf(rowNode(buttons, "Switches, sliders and buttons")))
+        // Each says its value in words (Prism's own font: "Prism Music's own", W23 of 1.8.7.6, not "Prism").
+        assertEquals("Prism Music's own", valueOf(rowNode(text, "Font")))
+        assertEquals("Prism Music's own", valueOf(rowNode(text, "Heading style")))
+        assertEquals("Prism Music's own", valueOf(rowNode(icons, "Icon pack")))
+        assertEquals("Prism Music's own", valueOf(rowNode(buttons, "Switches, sliders and buttons")))
         assertEquals("100%", valueOf(rowNode(text, "App text size")))
         assertEquals("Same as the text", valueOf(rowNode(text, "Titles")))
         assertEquals("Regular, rounded ends", valueOf(rowNode(icons, "Icon weight")))
@@ -183,7 +183,7 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
     /** The icon style is kept apart from the settings ([IconStyle]); the app icon is the launcher's. */
     @Test fun iconRowsChangeWhatIsSaved() {
         show()
-        assertFalse("nothing to restart for yet", rowNames().any { it.endsWith("Restart Prism to see them") })
+        assertFalse("nothing to restart for yet", rowNames().any { it.endsWith("Restart Prism Music to see them") })
         pick(icons, "Icon style", "Filled")
         assertEquals(IconFill.FILLED, IconStyle.savedFill(app))
         pick(icons, "Icon pack", "Dots")
@@ -200,7 +200,7 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         assertEquals(AppIcon.SPECTRUM, AppIcons.current(app))
         assertEquals("Spectrum", valueOf(rowNode(icons, "App icon")))
         // Icons are built as Prism starts: the page says so once something changed.
-        assertEquals(SettingsTags.ROW_LINK, typeOf(rowNode(icons, "Restart Prism to see them")))
+        assertEquals(SettingsTags.ROW_LINK, typeOf(rowNode(icons, "Restart Prism Music to see them")))
         assertBudgets()
     }
 
@@ -215,7 +215,7 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         compose.onNodeWithTag(SettingsTags.RESET_ITEM).performClick()
         val listed = compose.onAllNodes(hasTestTag(SettingsTags.RESET_CHANGE)).fetchSemanticsNodes().map { it.config[SemanticsProperties.Text].joinToString { t -> t.text } }
         assertEquals(
-            listOf("Font: System → Prism's own", "Icon style: Filled → Outline", "Songs' covers: Circle → Rounded", "Square video covers: Off → On"),
+            listOf("Font: System → Prism Music's own", "Icon style: Filled → Outline", "Songs' covers: Circle → Rounded", "Square video covers: Off → On"),
             listed,
         )
         compose.onNodeWithTag(SettingsTags.RESET_CONFIRM).performClick()

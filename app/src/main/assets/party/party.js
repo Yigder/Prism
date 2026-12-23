@@ -45,7 +45,7 @@
     words = h.body.words;
     document.documentElement.lang = h.body.lang;
     document.documentElement.dir = h.body.dir;
-    document.title = `${words.title} · Prism`;
+    document.title = `${words.title} · Prism Music`;
     document.querySelectorAll('[data-word]').forEach((e) => { e.textContent = words[e.dataset.word]; });
     $('q').placeholder = words.find;
     $('q').setAttribute('aria-label', words.find);

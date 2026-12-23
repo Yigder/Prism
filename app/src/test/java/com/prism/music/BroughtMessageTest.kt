@@ -30,10 +30,10 @@ class BroughtMessageTest {
 
     @Test fun playsAndLibraryAreBothSaid() {
         assertEquals(
-            "Brought 312 plays of 40 songs. Prism is matching them now, on Wi-Fi. Added 2 liked songs.",
+            "Brought 312 plays of 40 songs. Prism Music is matching them now, on Wi-Fi. Added 2 liked songs.",
             broughtMessage(stats(312, 10, songs = 40, library = LibraryNews(liked = 2))),
         )
-        assertEquals("Brought 312 plays of 40 songs. Prism is matching them now, on Wi-Fi.", broughtMessage(stats(312, 10, songs = 40)))
+        assertEquals("Brought 312 plays of 40 songs. Prism Music is matching them now, on Wi-Fi.", broughtMessage(stats(312, 10, songs = 40)))
     }
 
     /** Another app's backup names each play's song: nothing is left to match, on Wi-Fi or not. */

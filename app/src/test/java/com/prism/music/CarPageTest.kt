@@ -275,7 +275,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(screenOn))
         assertFalse("nothing to mark with the switch off", hasRow(mark) || hasRow(forget))
         assertEquals(
-            "Keeps the screen on while Prism plays through your car's Bluetooth, for cars without Android Auto. Mark your car once while you're connected to it.",
+            "Keeps the screen on while Prism Music plays through your car's Bluetooth, for cars without Android Auto. Mark your car once while you're connected to it.",
             t(R.string.car_screen_on_info),
         )
         tap(screenOn)

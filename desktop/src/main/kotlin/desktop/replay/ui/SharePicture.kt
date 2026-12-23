@@ -38,7 +38,7 @@ object SharePicture {
     }
 
     /** A file name for [title]: "Prism Replay 2026.png", without characters Windows won't take. */
-    fun fileName(title: String): String = title.replace(Regex("""[\\/:*?"<>|]"""), " ").replace(Regex("\\s+"), " ").trim().ifEmpty { "Prism" } + ".png"
+    fun fileName(title: String): String = title.replace(Regex("""[\\/:*?"<>|]"""), " ").replace(Regex("\\s+"), " ").trim().ifEmpty { "Prism Music" } + ".png"
 
     /** Asks where to save [png] (Windows' save dialog, starting in Pictures) and writes it; null when cancelled. */
     fun saveAs(png: ByteArray, title: String, owner: Frame? = null): File? {

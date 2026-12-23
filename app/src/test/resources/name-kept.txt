@@ -1,0 +1,42 @@
+# Written by .claude/release-1.9.2/tools/name192.py: strings that may say "Prism" alone.
+# id <tab> how many times (* = any) <tab> why. A new string says "Prism Music", or gets a line here with a reason.
+a_prism_account_settings_at_the	1	"Prism Account" (translated in some languages)
+classic_prism	*	"Classic Prism", a look's name
+guide_topic_devices_line	*	Prism Connect (feature)
+here_s_my_prism_look_share	1	"Prism Look" (the shared look format); "Share to Prism" is the app
+keep_a_copy_of_its_playlists	*	Prism Account
+made_with_prism_replay	*	Prism Replay (feature)
+made_with_prism_rewind	*	Prism Rewind (feature)
+make_a_prism_account	*	Prism Account
+my_prism	*	"My Prism Replay" / "My Prism Rewind" (features)
+page_section_and_album_titles_can	*	"Prism" is the name of a typeface choice
+point_at_a_prism_look_s	*	A Prism Look's code
+prism_account	*	Prism Account
+prism_account_on_this_phone	*	Prism Account
+prism_canvas	*	Prism Canvas (feature)
+prism_connect	*	Prism Connect (feature)
+prism_s_looks	*	Prism's shared looks
+prism_sample	*	Prism Sample (the made-up artist in previews)
+prism_short	*	The name of the color preset, backdrop, avatar and Look (shared looks)
+prism_spatial	*	Prism Spatial (feature)
+prism_spatial_intensity	*	Prism Spatial (feature)
+prism_stripe	*	Prism stripe (a card style's name)
+remove_prism_account	*	Prism Account
+remove_your_prism_account	*	Prism Account
+same_look_in_all_prism_apps	*	All Prism apps (the family)
+same_look_in_all_prism_apps_info	*	Prism apps (the family)
+save_your_look_share_it_as	*	"Prism's repository": the GitHub repository is named Prism
+six_styles_prism_classic_karaoke_bold	*	"Prism" is the name of a lyrics style
+that_file_isn_t_a_prism	*	A Prism Look file
+that_isn_t_a_prism_blend	*	Prism Blend (feature)
+that_isn_t_a_prism_look	*	A Prism Look: the shared look format other Prism apps use too
+that_message_didn_t_hold_a	*	Prism Blend (feature)
+the_list_is_downloaded_from_prism	1	"Prism's GitHub repository" is the repository's name
+tour_180_lyrics_start	*	"Prism" is the name of a lyrics style
+tour_185_rewind_point_2	*	Prism Rewind (feature)
+tour_1876_canvas_point_2	*	Prism Canvas (feature)
+turn_on_prism_spatial_first	*	Prism Spatial (feature)
+who_you_are_in_prism_kept	*	Describes the Prism Account, the family's
+your_prism_account	*	Prism Account
+your_prism_account_is_ready	*	Prism Account
+your_youtube_music_sign_in_and	*	Prism Account

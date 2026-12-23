@@ -361,7 +361,7 @@ class FloatingLyrics internal constructor(
             gravity = Gravity.TOP or Gravity.LEFT
             x = start.first
             y = start.second
-            title = "Prism floating lyrics"
+            title = "Prism Music floating lyrics"
         }
         val added = runCatching { windows.addView(view, lp) }
         if (added.isFailure) {
