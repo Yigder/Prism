@@ -12,6 +12,7 @@ import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,8 @@ import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -543,9 +546,10 @@ class LibraryRepository(private val c: AppContainer) {
 
     /**
      * Deletes one of your playlists from YouTube Music; one you saved from someone else is just
-     * taken out of the library. Gone from the list straight away, put back if it fails.
+     * taken out of the library. Gone from the list straight away, put back if it fails. Goes on to its end when the
+     * screen that asked is left.
      */
-    suspend fun deletePlaylist(item: BrowseItem): Result<Unit> = withContext(Dispatchers.IO) {
+    suspend fun deletePlaylist(item: BrowseItem): Result<Unit> = withContext(Dispatchers.IO + NonCancellable) {
         val run = reads
         keptLoad.join()
         val before = playlists.value
@@ -553,12 +557,17 @@ class LibraryRepository(private val c: AppContainer) {
         // One just made here (#414) isn't put back by the next refresh.
         val wasPending = synchronized(pending) { pending.remove(item.id.removePrefix("VL")) }
         // Read before it goes, for "Recently deleted": its songs, and the folder it leaves below.
-        val songs = withTimeoutOrNull(COPY_READ_MS) { c.playlistSongs.refresh(item.id); c.playlistSongs.songs(item.id) }
+        val songs = songsToKeep(item.id)
         val folder = c.prismLibrary.folderOf(item.id)?.id
+        // Kept before YouTube is asked: a stop in between leaves the copy, not nothing.
+        if (songs != null) keepCopy(item, true, songs, folder)
         val owned = runCatching { c.ytm.deletePlaylist(item.id) }
         owned.recoverCatching { c.ytm.unsavePlaylist(item.id) }
             .onSuccess {
-                keepCopy(item, owned.isSuccess, songs, folder)
+                // An error can come after YouTube did delete it: the listener's own keeps its songs either way.
+                keepCopy(item, owned.isSuccess || (item as? PlaylistItem)?.owned == true, songs, folder)
+                // A refresh while its songs were read still listed it.
+                ifStill(run) { playlists.value = playlists.value.filterNot { PrismLibrary.samePlaylist(it.id, item.id) } }
                 if (c.likedPlaylist.playlistId.value == item.id) c.likedPlaylist.forget()
                 val pins = c.settings.current.home.playlists
                 if (pins.any { it.id == item.id }) c.settings.setHomePlaylists(pins.filterNot { it.id == item.id })
@@ -567,6 +576,7 @@ class LibraryRepository(private val c: AppContainer) {
                 persist(run, taken = true)
             }
             .onFailure {
+                c.prismLibrary.dropDeleted(item.id)
                 // Only this one goes back: the list may have changed meanwhile.
                 val at = before.indexOfFirst { it.id == item.id }
                 ifStill(run) {
@@ -577,22 +587,47 @@ class LibraryRepository(private val c: AppContainer) {
             }
     }
 
+    /**
+     * A playlist's songs for its kept copy: all of them, or, when the read stops or takes too long, those that came (or
+     * the copy kept for offline, if it has more), not [PlaylistRead.complete]. Null: none at all.
+     */
+    private suspend fun songsToKeep(id: String): PlaylistRead? {
+        c.playlistSongs.refresh(id)
+        val came = ArrayList<Song>()
+        val read = withTimeoutOrNull(COPY_READ_MS) {
+            try {
+                val first = c.ytm.playlist(id)
+                came += first.songs
+                readPlaylist(first, { token -> c.ytm.playlistPage(token).also { came += it.songs } }, max = COPY_MAX)
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null }
+        }
+        if (read?.complete == true) return read
+        val kept = (c.offline.page(id) ?: c.offline.page("VL$id"))?.songs.orEmpty()
+        return listOf(came, kept).map { l -> l.distinctBy { it.id } }.maxBy { it.size }.takeIf { it.isNotEmpty() }?.let { PlaylistRead(it, complete = false) }
+    }
+
     /** The deleted playlist kept for 30 days: the listener's own with its songs (not without them), a saved one as saved. */
-    private fun keepCopy(item: BrowseItem, owned: Boolean, songs: List<Song>?, folder: String?) {
-        if (owned && songs == null) return
+    private fun keepCopy(item: BrowseItem, owned: Boolean, songs: PlaylistRead?, folder: String?) {
+        // Gone for good: what was kept by its id goes too.
+        if (owned && songs == null) { c.prismLibrary.onDeleted(item.id); return }
         val now = System.currentTimeMillis()
         c.prismLibrary.keepDeleted(
-            if (owned) DeletedPlaylist(item.id, item.title, now, songs = songs.orEmpty(), folder = folder, thumbnail = item.thumbnail)
+            if (owned) DeletedPlaylist(item.id, item.title, now, songs = songs!!.songs, folder = folder, thumbnail = item.thumbnail, short = !songs.complete)
             else DeletedPlaylist(item.id, item.title, now, saved = SavedPlaylist(item.id, item.title, item.subtitle, item.thumbnail, now), folder = folder, thumbnail = item.thumbnail),
         )
     }
 
+    private val restoring = Mutex()
+
     /**
-     * Brings a kept copy back ([DeletedPlaylist]). True: it is a new playlist on YouTube Music (the deleted one can't come
-     * back). A failure keeps the copy.
+     * Brings a kept copy back ([DeletedPlaylist]), one at a time (Undo and Restore together make one playlist). What to
+     * tell the listener, if anything: it is a new playlist on YouTube Music (the deleted one can't come back), and how
+     * many of its songs went in when some didn't. The copy stays then, and after a failure.
      */
-    suspend fun restoreDeleted(id: String): Result<Boolean> = withContext(Dispatchers.IO) {
-        val copy = c.prismLibrary.deletedCopy(id) ?: return@withContext Result.success(false)
+    suspend fun restoreDeleted(id: String): Result<String?> = withContext(Dispatchers.IO) { restoring.withLock { restoreNow(id) } }
+
+    private suspend fun restoreNow(id: String): Result<String?> {
+        val copy = c.prismLibrary.deletedCopy(id) ?: return Result.success(null)
         val signedIn = c.settings.current.isLoggedIn
         if (copy.list != null || (copy.saved != null && !signedIn)) {
             val back = c.prismLibrary.restore(id)
@@ -601,22 +636,28 @@ class LibraryRepository(private val c: AppContainer) {
                 runCatching { c.transitions.move(copy.id, back) }
                 if (copy.id in pinned.value) { setPinned(copy.id, false); setPinned(back, true) }
             }
-            return@withContext Result.success(false)
+            return Result.success(null)
         }
-        runCatching {
+        return runCatching {
+            var say: String? = null
+            var whole = true
             val new = if (copy.saved != null) {
                 c.ytm.setLibrarySaved(copy.id.removePrefix("VL"), true)
                 refreshCollections()
                 copy.id
             } else {
-                val made = c.ytm.createPlaylist(copy.title, copy.songs.map { it.id }) ?: throw java.io.IOException(tr(R.string.couldn_t_make_the_playlist))
-                created(made, copy.title, copy.songs.size)
+                val ids = com.prism.music.data.innertube.YouTubeMusic.videoIdsFor(copy.songs.map { it.id })
+                var went = ids.size
+                val made = c.ytm.createPlaylist(copy.title, copy.songs.map { it.id }, onIn = { went = it }) ?: throw java.io.IOException(tr(R.string.couldn_t_make_the_playlist))
+                created(made, copy.title, went)
+                whole = went >= ids.size
+                say = tr(R.string.restored_as_a_new_playlist) + if (whole) "" else " · " + tr(R.string.imp_matching_n_of_n, went, ids.size)
                 runCatching { c.transitions.move(copy.id, made) }
                 made
             }
             copy.folder?.takeIf { f -> c.prismLibrary.folders.value.any { it.id == f } }?.let { c.prismLibrary.moveToFolder(new, it) }
-            c.prismLibrary.dropDeleted(id)
-            copy.saved == null
+            if (whole) c.prismLibrary.dropDeleted(id)
+            say
         }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
     }
 
@@ -930,6 +971,8 @@ class LibraryRepository(private val c: AppContainer) {
         internal const val PENDING_MS = 10 * 60_000L
         /** The longest a delete waits for the playlist's songs to be read. */
         private const val COPY_READ_MS = 30_000L
+        /** The most songs a playlist on YouTube Music holds. */
+        private const val COPY_MAX = 5_000
 
         /** When Library's playlists are asked for again after one is made (YouTube is slow to list it). */
         private val FOLLOW_UPS_MS = longArrayOf(5_000, 20_000, 60_000)

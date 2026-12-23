@@ -95,7 +95,7 @@ class PlaylistSongs(private val load: suspend (id: String) -> PlaylistRead) {
 
 /**
  * A whole playlist for Library → Songs' "From" (#473, based on PR #474 by Irobrine): [first] and then each page after
- * it, up to [PlaylistSongs.MAX] songs. A page that doesn't come is asked again ([PAGE_TRIES] times, [retryMs] more apart
+ * it, up to [max] songs. A page that doesn't come is asked again ([PAGE_TRIES] times, [retryMs] more apart
  * each time); if it still doesn't, the read is returned short and not [PlaylistRead.complete]. Cancelling the read (the
  * screen was left) is passed on, never turned into a short list.
  */
@@ -103,11 +103,12 @@ suspend fun readPlaylist(
     first: CollectionPage,
     page: suspend (String) -> YouTubeMusic.PlaylistChunk,
     retryMs: Long = PAGE_RETRY_MS,
+    max: Int = PlaylistSongs.MAX,
 ): PlaylistRead {
     val songs = first.songs.toMutableList()
     var token = first.continuation
     var empty = 0
-    while (token != null && songs.size < PlaylistSongs.MAX) {
+    while (token != null && songs.size < max) {
         val chunk = pageWithRetries(page, token, retryMs)
             ?: return PlaylistRead(songs.distinctBy { it.id }, complete = false)
         // A page none of whose rows could be read may still point to more: read on. Page after page of nothing is

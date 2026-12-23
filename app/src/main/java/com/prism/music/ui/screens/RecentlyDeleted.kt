@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.AppContainer
 import com.prism.music.R
 import com.prism.music.data.friendlyMessage
+import com.prism.music.data.model.songCount
 import com.prism.music.tr
 import com.prism.music.trp
 import com.prism.music.ui.components.PrismTextButton
@@ -34,11 +35,12 @@ import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-/** After a playlist was deleted: the Undo bar, while its copy is kept. */
+/** After a playlist was deleted: the Undo bar, while its copy is kept (saying so when that copy isn't the whole playlist). */
 internal fun offerDeleteUndo(c: AppContainer, context: Context, id: String) {
     val copy = c.prismLibrary.deletedCopy(id) ?: return
     val app = context.applicationContext
     c.looks.offerUndo(tr(R.string.deleted_playlist_named, copy.title)) { restoreDeletedPlaylist(c, app, copy.id) }
+    if (copy.short) Toast.makeText(app, tr(R.string.list_cut_at, copy.title, songCount(copy.songs.size)), Toast.LENGTH_LONG).show()
 }
 
 /** Brings a kept copy back, saying so when it couldn't be, or when YouTube got a new playlist for it. */
@@ -46,7 +48,7 @@ internal fun restoreDeletedPlaylist(c: AppContainer, context: Context, id: Strin
     val app = context.applicationContext
     c.scope.launch(Dispatchers.Main) {
         c.library.restoreDeleted(id)
-            .onSuccess { new -> if (new) Toast.makeText(app, tr(R.string.restored_as_a_new_playlist), Toast.LENGTH_LONG).show() }
+            .onSuccess { say -> if (say != null) Toast.makeText(app, say, Toast.LENGTH_LONG).show() }
             .onFailure { Toast.makeText(app, tr(R.string.couldn_t_restore, it.friendlyMessage()), Toast.LENGTH_LONG).show() }
     }
 }

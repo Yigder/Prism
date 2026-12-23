@@ -1317,9 +1317,10 @@ fun LibraryScreen(bottomPadding: Dp) {
                 PrismTextButton(onClick = {
                     deleting = null
                     if (com.prism.music.data.PrismLibrary.isPrismList(p.id)) { c.prismLibrary.delete(p.id); offerDeleteUndo(c, context, p.id); return@PrismTextButton }
-                    scope.launch {
+                    // Not the screen's scope: Undo, or why it failed, comes also when Library was left meanwhile.
+                    c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
                         c.library.deletePlaylist(p).onSuccess { offerDeleteUndo(c, context, p.id) }.onFailure {
-                            android.widget.Toast.makeText(context, tr(R.string.couldn_t_delete, p.title, it.friendlyMessage()), android.widget.Toast.LENGTH_LONG).show()
+                            android.widget.Toast.makeText(context.applicationContext, tr(R.string.couldn_t_delete, p.title, it.friendlyMessage()), android.widget.Toast.LENGTH_LONG).show()
                         }
                     }
                 }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }

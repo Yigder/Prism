@@ -83,7 +83,8 @@ data class PlaylistFolder(
 /**
  * A deleted playlist's kept copy, for "Recently deleted" (30 days). [list]: one of Prism's own, as it was. [songs]: one
  * of the listener's on YouTube (restoring makes a new one). [saved]: one saved from someone else. Kept in a file of its
- * own, so it is never synced, mirrored or brought to another device as a playlist.
+ * own, so it is never synced, mirrored or brought to another device as a playlist. [short]: YouTube didn't give all of
+ * its songs before it was deleted.
  */
 @Serializable
 data class DeletedPlaylist(
@@ -95,6 +96,7 @@ data class DeletedPlaylist(
     val saved: SavedPlaylist? = null,
     val folder: String? = null,
     val thumbnail: String? = null,
+    val short: Boolean = false,
 ) {
     /** Whole days left before it goes for good (1 on the last day); 0 once it's due. */
     fun daysLeft(now: Long): Int = ((deletedAt + KEEP_MS - now + DAY_MS - 1) / DAY_MS).coerceAtLeast(0).toInt()
