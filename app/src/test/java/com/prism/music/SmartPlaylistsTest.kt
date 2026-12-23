@@ -240,6 +240,15 @@ class SmartPlaylistsTest {
         assertEquals(mixed, InnerTube.json.decodeFromString(SmartRules.serializer(), written.toString()))
     }
 
+    /** A list without a limit reached the other device limited to 50 (found in 1.9.2). */
+    @Test fun noLimitSurvivesSync() {
+        val rules = SmartRules(listOf(SmartRule(SmartField.LIKED)), limit = null)
+        for (json in listOf(InnerTube.json, com.prism.music.sync.LibraryKinds.json)) {
+            assertEquals(rules, json.decodeFromString(SmartRules.serializer(), json.encodeToString(SmartRules.serializer(), rules)))
+        }
+        assertEquals("a limit is written as before", false, InnerTube.json.encodeToString(SmartRules.serializer(), rules.copy(limit = 50)).contains("all"))
+    }
+
     @Test fun aRuleFromANewerPrismIsKeptAndNotUsed() {
         val json = """{"rules":[{"field":"LIKED"}],"sort":"TITLE","more":[{"field":"MOOD","text":"calm","how":3}]}"""
         val read = InnerTube.json.decodeFromString(SmartRules.serializer(), json)

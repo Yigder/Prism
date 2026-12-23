@@ -112,6 +112,8 @@ object SmartRulesSerializer : KSerializer<SmartRules> {
         val sort: SmartSort = SmartSort.MOST_PLAYED,
         val limit: Int? = 50,
         @OptIn(ExperimentalSerializationApi::class) @EncodeDefault(EncodeDefault.Mode.NEVER) val more: List<JsonObject> = emptyList(),
+        /** No limit, said outright: sync leaves a null out, and a missing limit reads as 50. */
+        @OptIn(ExperimentalSerializationApi::class) @EncodeDefault(EncodeDefault.Mode.NEVER) val all: Boolean = false,
     )
 
     override val descriptor: SerialDescriptor = Wire.serializer().descriptor
@@ -120,7 +122,7 @@ object SmartRulesSerializer : KSerializer<SmartRules> {
         val json = (encoder as JsonEncoder).json
         fun written(r: SmartRule) = r.raw ?: json.encodeToJsonElement(SmartRule.serializer(), r).jsonObject
         val (more, rules) = value.rules.partition { it.field.newer }
-        encoder.encodeSerializableValue(Wire.serializer(), Wire(rules.map(::written), value.match, value.sort, value.limit, more.map(::written)))
+        encoder.encodeSerializableValue(Wire.serializer(), Wire(rules.map(::written), value.match, value.sort, value.limit, more.map(::written), value.limit == null))
     }
 
     override fun deserialize(decoder: Decoder): SmartRules {
@@ -131,7 +133,7 @@ object SmartRulesSerializer : KSerializer<SmartRules> {
             return if (SmartField.entries.none { it.name == name && it != SmartField.UNKNOWN }) SmartRule(SmartField.UNKNOWN, raw = o)
             else json.decodeFromJsonElement(SmartRule.serializer(), o)
         }
-        return SmartRules((wire.rules + wire.more).map(::read), wire.match, wire.sort, wire.limit)
+        return SmartRules((wire.rules + wire.more).map(::read), wire.match, wire.sort, if (wire.all) null else wire.limit)
     }
 }
 
