@@ -42,6 +42,8 @@ class SeasonalMixes internal constructor(
     private val unmetered: () -> Boolean,
     /** How long Home's row is shown before making ahead starts: Home's own loading goes first. */
     private val aheadAfterMs: Long = AHEAD_AFTER_MS,
+    /** Google refuses this connection's searches right now (YouTubeMusic.refusal): nothing is made ahead then. */
+    private val refused: () -> Boolean = { false },
 ) {
     constructor(c: AppContainer) : this(
         File(c.app.filesDir, "seasonal"),
@@ -52,6 +54,7 @@ class SeasonalMixes internal constructor(
         },
         { c.quietNetwork() },
         { c.network.isOnline() && !c.network.metered.value },
+        refused = { c.ytm.refusal("search") != null },
     )
 
     /** The clock the season is read from: the phone's own (its time zone too); a test sets a date of its own. */
@@ -146,7 +149,7 @@ class SeasonalMixes internal constructor(
                 if (kept(mix) != null) continue
                 background.withLock {
                     quietNetwork()
-                    if (!unmetered()) return@launch
+                    if (!unmetered() || refused()) return@launch
                     if (kept(mix) == null) runCatching { making(mix).await() }.onFailure { if (it is CancellationException) throw it }
                 }
             }

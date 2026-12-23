@@ -38,6 +38,8 @@ class HolidayMixesStore(
     private val build: suspend (HolidayMix, String) -> List<Song>,
     /** How long Home's row is shown before making ahead starts: Home's own loading goes first. */
     private val aheadAfterMs: Long = AHEAD_AFTER_MS,
+    /** Google refuses this connection's searches right now (YouTubeMusic.refusal): nothing is made ahead then. */
+    private val refused: () -> Boolean = { false },
 ) {
     /** The clock the season is read from; a test sets a date of its own. */
     @Volatile var clock: Clock? = null
@@ -98,7 +100,7 @@ class HolidayMixesStore(
             if (todo.isEmpty()) return@launch
             delay(aheadAfterMs)
             for (mix in todo) {
-                if (com.prism.music.data.OfflineMode.active) return@launch
+                if (com.prism.music.data.OfflineMode.active || refused()) return@launch
                 if (kept(mix) != null) continue
                 background.withLock {
                     if (kept(mix) == null) runCatching { making(mix).await() }.onFailure { if (it is CancellationException) throw it }
