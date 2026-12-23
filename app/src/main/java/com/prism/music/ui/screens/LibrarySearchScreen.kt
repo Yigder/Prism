@@ -146,7 +146,8 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
                 last = e.kind
                 item("${e.kind.name}:${e.item.id}") {
                     val s = (e.item as? SongItem)?.song
-                    if (s != null) SongRow(s) { c.player.playTapped(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
+                    // I459 (#903): swiped sideways it queues, as search results and the other lists do.
+                    if (s != null) com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { c.player.playTapped(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) } }
                     else ResultRow(e.item) { nav.open(e.item) { c.player.playTappedSingle(it.song) } }
                 }
             }
