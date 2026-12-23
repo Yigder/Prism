@@ -348,7 +348,7 @@ internal fun AccountCard() {
     }
     // #372, #373, #377: YouTube's own answers say it isn't taking Prism's requests as this account.
     val accountSeen by c.innerTube.seen.collectAsState()
-    if (s.isLoggedIn && accountSeen?.signedIn == false) Text(
+    if (s.isLoggedIn && accountSeen?.of(s)?.signedIn == false) Text(
         tr(R.string.youtube_no_longer_takes_this_sign_in), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
         style = MaterialTheme.typography.bodySmall, color = ink,
     )

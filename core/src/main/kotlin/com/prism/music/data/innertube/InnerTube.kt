@@ -14,6 +14,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import java.io.IOException
 import java.security.MessageDigest
 import java.util.Locale
@@ -42,6 +43,7 @@ class InnerTube(
         const val BASE = "https://music.youtube.com/youtubei/v1/"
         const val ORIGIN = "https://music.youtube.com"
         private const val REFRESH_GAP_MS = 10_000L
+        private const val CLOCK_OFF_MS = 5 * 60_000L
         const val USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
         private val JSON_TYPE = "application/json".toMediaType()
@@ -79,7 +81,7 @@ class InnerTube(
     @Volatile
     private var fetchedVisitor = ""
     /** Which sign-in (or none) something was read for. In memory only, never logged. */
-    private class ReadFor(account: AccountSettings) {
+    internal class ReadFor(account: AccountSettings) {
         val cookie = account.cookie
         private val authUser = account.authUser
         private val dataSyncId = account.dataSyncId
@@ -380,8 +382,11 @@ class InnerTube(
      * Sends [req] and reads the answer. Throws on a refusal, with YouTube's own words for it when [itsMessage] and it
      * gives any, else [service] and the code.
      */
-    private fun send(req: Request, service: String = "YouTube", itsMessage: Boolean = false, via: OkHttpClient = http): JsonObject =
+    private fun send(
+        req: Request, service: String = "YouTube", itsMessage: Boolean = false, via: OkHttpClient = http, came: (Response) -> Unit = {},
+    ): JsonObject =
         via.newCall(req).execute().use { resp ->
+            came(resp)
             val text = resp.body.string()
             if (!resp.isSuccessful) {
                 val msg = if (itsMessage) runCatching { json.parseToJsonElement(text).str("error", "message") }.getOrNull() else null
@@ -400,20 +405,48 @@ class InnerTube(
             .post(payload.toString().toRequestBody(JSON_TYPE))
             .applyHeaders(anonymous, trim)
             .build()
-        return send(req, "YouTube Music", itsMessage = true).also { if (!anonymous && current.isLoggedIn) noteSeen(it) }
+        if (anonymous || !current.isLoggedIn) return send(req, "YouTube Music", itsMessage = true)
+        val account = ReadFor(current)
+        // A phone whose clock is wrong is refused as well, with nothing wrong with its sign-in.
+        var clockRight = true
+        val answer = send(req, "YouTube Music", itsMessage = true) { r ->
+            r.headers.getDate("Date")?.let { clockRight = kotlin.math.abs(it.time - System.currentTimeMillis()) < CLOCK_OFF_MS }
+            if (r.code == 401 && clockRight) noteTaken(account, false, endpoint)
+        }
+        val said = YouTubeSeen.of(answer)
+        noteSeen(account, said)
+        said.signedIn?.let { yes -> if (yes || clockRight) noteTaken(account, yes, endpoint) }
+        return answer
+    }
+
+    /** What YouTube said of a request ([seen]), with the account it was sent as: it says nothing of another one. */
+    class SeenFor internal constructor(private val account: ReadFor, private val seen: YouTubeSeen) {
+        /** Its word on [s], or null when the request was another sign-in's. */
+        fun of(s: AccountSettings): YouTubeSeen? = seen.takeIf { account.still(s) }
     }
 
     /**
      * YouTube's own word on the last signed-in request: taken as the account or not (#372, #373, #377). Null until an
      * answer says. Settings tells the listener when it's no, so they aren't silently treated as signed out.
      */
-    val seen = kotlinx.coroutines.flow.MutableStateFlow<YouTubeSeen?>(null)
+    val seen = kotlinx.coroutines.flow.MutableStateFlow<SeenFor?>(null)
 
-    private fun noteSeen(answer: JsonObject) {
-        val now = YouTubeSeen.of(answer)
-        if (now.signedIn == null || now == seen.value) return
-        seen.value = now
+    /** Whether YouTube has ended the sign-in for good (1.9.2, I430), which one answer never decides. */
+    val signInWatch = SignInWatch()
+
+    private fun noteSeen(account: ReadFor, now: YouTubeSeen) {
+        val s = current
+        // (Signed out or switched while it was under way: that account's answer.)
+        if (now.signedIn == null || !account.still(s) || now == seen.value?.of(s)) return
+        seen.value = SeenFor(account, now)
         runCatching { CoreLog.diag("account", "YouTube takes Prism's requests as: ${now.text}") }
+    }
+
+    private fun noteTaken(account: ReadFor, taken: Boolean, endpoint: String) {
+        if (!account.still(current) || !signInWatch.heard(SignInWatch.mark(account.cookie), taken, endpoint)) return
+        // (Refused outright, no answer said so.)
+        noteSeen(account, YouTubeSeen(false, null))
+        runCatching { CoreLog.diag("account", "sign-in ended: YouTube no longer takes it") }
     }
 
     /**

@@ -151,7 +151,7 @@ fun SoundQualityPage(bottomPadding: Dp, find: String? = null, showBack: Boolean 
                     tr(R.string.premium_quality), s.premiumStream,
                     value = when {
                         !s.premiumStream -> null
-                        seen?.signedIn == false -> tr(R.string.youtube_no_longer_takes_this_sign_in)
+                        seen?.of(s)?.signedIn == false -> tr(R.string.youtube_no_longer_takes_this_sign_in)
                         premium == StreamResolver.PremiumState.MISSING && c.streams.premiumStateIsCurrent() -> tr(R.string.youtube_isnt_sending_256_kbps)
                         else -> tr(R.string.t_256_kbps_with_youtube_music_premium)
                     },
