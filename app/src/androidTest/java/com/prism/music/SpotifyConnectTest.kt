@@ -173,7 +173,8 @@ class SpotifyConnectTest {
         compose.waitUntil(10_000) { !c.spotify.connected }
         // Disconnect clears the sign-in first, then lets the features finish and takes the mirrored playlists away.
         compose.waitUntil(10_000) { c.prismLibrary.list(prismId) == null }
-        assertTrue(c.spotify.playlists.prismIds().isEmpty())
+        // Its record goes a moment after the playlist itself.
+        compose.waitUntil(10_000) { c.spotify.playlists.prismIds().isEmpty() }
         assertTrue("the tokens are gone", c.spotify.store.tokens() == null)
         compose.waitUntil(10_000) { spotifyJobs().isEmpty() }
         // Back to the one row that says it isn't connected (the guide is its sheet again).
