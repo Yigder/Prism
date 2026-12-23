@@ -6,21 +6,19 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### New
 
-- **Prism name on shared cards:** lyric cards now carry the same small name as your other shared pictures, and Settings, Accounts & sharing has one switch for all of them. On by default.
-- **The support card comes sooner:** the one-time card on Home now shows after 30 hours of listening instead of 100. If you've already seen it, it won't come back.
-- **New episode alerts for podcasts:** turn on "New episodes" in a show's ⋯ menu, and Prism tells you when it has one. Off until you turn it on.
 - **Prism is now Prism Music:** the app has its full name under the icon, on the Windows window and in the installer. Nothing else changes, and updates keep your library and settings.
-- **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
-- **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
-- **A better player in landscape:** a larger cover with room for the title, and your own cover gestures (tap, double tap, long press and swipes) work on it (#366, #479).
-- **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
-- **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
 - **Radios that listen back:** skip two songs by one artist right away and that artist's songs move back in radios and Autoplay, further with each skip, and hearing one through brings them back. Like a song, and some of the next ones are close to it. Only songs Prism picked move, and it's forgotten when the session ends. "Adapt as I listen" under Playback turns it off.
 - **Radios that keep to your language:** when most of the last few songs you heard share a language, songs clearly in another one move back in radios and Autoplay. Prism goes by the letters in titles, lyrics already on your phone and genres it knows, so it can't always tell, and a mixed session is left alone. The same switch turns it off.
 - **Suggested songs under your playlists:** a few songs that fit, each added with one tap, at the end of a playlist you can change. Off until you turn it on under Recommendations & history (#880).
 - **Continue on Home:** albums, playlists and podcasts you stopped halfway, in one row. A tap carries on where you left off. On for new installs, offered once to everyone else.
 - **For now on Home:** a row of what you usually play around this hour, on weekdays or weekends, from the history on your phone. Add it in Customize Home.
 - **Not now:** leave a song or an artist out of Prism's picks for 30 days from its ⋯ menu, without changing your taste. Undo right away, or bring it back under Exclusions.
+- **New episode alerts for podcasts:** turn on "New episodes" in a show's ⋯ menu, and Prism tells you when it has one. Off until you turn it on.
+- **Choose the layout:** Settings → Tabs & mini player → Layout can keep the phone's layout on a wide screen, or use the tablet's from 600 dp wide (#895).
+- **Full-screen video in a car holder:** previous, next and back to the song, with larger buttons, and a long title no longer runs under them.
+- **A better player in landscape:** a larger cover with room for the title, and your own cover gestures (tap, double tap, long press and swipes) work on it (#366, #479).
+- **Podcasts in Android Auto:** a Podcasts folder in Library with what you're partway through, your shows and their episodes, and it can be one of the four tabs (#459).
+- **Explore in Android Auto:** new releases, moods and genres, and charts in Library, or as one of the four tabs.
 - **See a lyric card before you share it:** after picking lines, Share shows the card. Swipe through five styles (Cover colors, Blurred cover, Inset, Paper and Cover) and pick Story or Square.
 - **Lyric cards on Windows too:** the same five styles, shown before you save or copy the card.
 - **Lyric cards remember your pick:** the shape and background you chose last are there the next time you share lines (#889).
@@ -38,6 +36,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Open Spotify song and album links:** share, tap or paste one, and Prism finds the same song or album on YouTube Music. When it isn't sure, it asks which one you mean. On Windows, paste the link into search (#800).
 - **Fresh shuffle:** in Settings, Playback, set Shuffle to "Fresh first" and songs you heard in the last few days come later. Nothing is left out. Off until you pick it.
 - **Two new playlist sorts:** Least played and Not played lately.
+- **Prism name on shared cards:** lyric cards now carry the same small name as your other shared pictures, and Settings, Accounts & sharing has one switch for all of them. On by default.
+- **The support card comes sooner:** the one-time card on Home now shows after 30 hours of listening instead of 100. If you've already seen it, it won't come back.
 
 ### Fixed
 
