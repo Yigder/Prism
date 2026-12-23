@@ -5679,6 +5679,19 @@
     <string name="spot_canvas_offer_text">O Prism pode tocar o vídeo curto em loop que o Spotify mostra com uma música, quando houver. Isso não é oficial e usa seu login do Spotify. O Prism Canvas aparece nas outras músicas. Você pode mudar isso depois em Player, em Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Rádio iniciado</string>
+    <string name="section_radios">Rádios</string>
+    <string name="build_radio">Criar uma rádio</string>
+    <string name="build_radio_hint">Escolha até cinco músicas, artistas ou gêneros.</string>
+    <string name="build_radio_card">Músicas, artistas ou gêneros</string>
+    <string name="build_radio_search">Buscar músicas, artistas ou gêneros</string>
+    <string name="build_radio_feel">Escolha o clima</string>
+    <string name="build_radio_new">Novo para mim</string>
+    <string name="build_radio_scanned">Calmo e Animado funcionam em músicas analisadas.</string>
+    <string name="build_radio_full">São cinco, o máximo de uma rádio.</string>
+    <string name="build_radio_remove">Remover %1$s</string>
+    <string name="build_radio_save">Salvar esta rádio</string>
+    <string name="build_radio_saved">Salva no Início e na Biblioteca</string>
+    <string name="build_radio_listening_along">Você está ouvindo junto. Saia da festa para iniciar sua própria rádio.</string>
     <string name="ls_sing_button">Mostrar o botão Cantar</string>
     <string name="ls_sing_button_info">O microfone embaixo da letra aberta. Desativado, o Cantar continua no menu ⋯ do player.</string>
     <string name="ls_sing_button_keywords">karaokê microfone mic ocultar letra botão cantar</string>

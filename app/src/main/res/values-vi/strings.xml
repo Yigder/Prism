@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Prism có thể phát video ngắn lặp lại mà Spotify hiển thị cùng bài hát, nếu có. Tính năng này không chính thức và dùng phiên đăng nhập Spotify của bạn. Prism Canvas hiển thị cho mọi bài khác. Bạn có thể đổi sau trong Trình phát, mục Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Đã bắt đầu đài phát</string>
+    <string name="section_radios">Đài phát</string>
+    <string name="build_radio">Tự tạo đài</string>
+    <string name="build_radio_hint">Chọn tối đa năm bài hát, nghệ sĩ hoặc thể loại.</string>
+    <string name="build_radio_card">Bài hát, nghệ sĩ hoặc thể loại</string>
+    <string name="build_radio_search">Tìm bài hát, nghệ sĩ hoặc thể loại</string>
+    <string name="build_radio_feel">Chọn tâm trạng</string>
+    <string name="build_radio_new">Mới với tôi</string>
+    <string name="build_radio_scanned">Êm dịu và Sôi động áp dụng cho bài hát đã quét.</string>
+    <string name="build_radio_full">Đã đủ năm, mức tối đa của một đài.</string>
+    <string name="build_radio_remove">Xóa %1$s</string>
+    <string name="build_radio_save">Lưu đài này</string>
+    <string name="build_radio_saved">Đã lưu vào Trang chủ và Thư viện</string>
+    <string name="build_radio_listening_along">Bạn đang nghe cùng người khác. Hãy rời tiệc để phát đài của riêng bạn.</string>
     <string name="ls_sing_button">Hiện nút Hát cùng</string>
     <string name="ls_sing_button_info">Micro dưới lời bài hát đang mở. Khi tắt, Hát cùng vẫn có trong menu ⋯ của trình phát.</string>
     <string name="ls_sing_button_keywords">karaoke micro mic ẩn lời bài hát nút hát cùng</string>

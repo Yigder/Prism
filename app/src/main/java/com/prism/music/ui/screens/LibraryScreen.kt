@@ -979,6 +979,8 @@ fun LibraryScreen(bottomPadding: Dp) {
                         } else playlistRows()
                       }
                       if (!rearranging) findField(playlistQuery, tr(R.string.search_playlists), myPlaylists.size + spotifyFollowed.size + folders.size) { playlistQuery = it }
+                      // F17: the radios kept from Build a radio; nothing while there are none.
+                      if (!searchingPlaylists && !rearranging && !onlyHidden && !onlyFolders && !onlyDownloadedLists && activePlaylistKind == PlaylistKind.ALL) item(key = "radios", span = { GridItemSpan(maxLineSpan) }) { LibraryRadios() }
                       // L4: pinned folders lead, above the tiles, however the playlists are sorted.
                       if (!searchingPlaylists && !rearranging && !onlyHidden && !onlyFolders && !onlyDownloadedLists && activePlaylistKind == PlaylistKind.ALL) items(topFolders, key = { "pf" + it.id }) { f -> folderTile(f) }
                       if (searchingPlaylists) {

@@ -261,7 +261,7 @@ class ContinueRowTest : HomePagesHarness() {
         onboarded()
         update()
         until("stored as it was") { it.home.layout.none { s -> s.key == HomeSections.CONTINUE } }
-        assertEquals(HomeSections.initial.map { it.key } - HomeSections.CONTINUE, keys())
+        assertEquals(HomeSections.initial.map { it.key } - HomeSections.CONTINUE - HomeSections.RADIOS, keys())
         assertFalse(stored.home.continueOffered)
         container.settings.setContinueOffered(false)
         until("answered") { it.home.continueOffered }

@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism वह छोटा लूप वाला वीडियो चला सकता है जो Spotify किसी गाने के साथ दिखाता है, जहाँ वह उपलब्ध है। यह अनौपचारिक है और आपके Spotify साइन इन का इस्तेमाल करता है। बाकी सभी गानों के लिए Prism Canvas दिखता है। आप इसे बाद में प्लेयर में, Canvas के नीचे बदल सकते हैं।</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">रेडियो शुरू हुआ</string>
+    <string name="section_radios">रेडियो</string>
+    <string name="build_radio">अपना रेडियो बनाएँ</string>
+    <string name="build_radio_hint">ज़्यादा से ज़्यादा पाँच गाने, कलाकार या शैलियाँ चुनें।</string>
+    <string name="build_radio_card">गाने, कलाकार या शैलियाँ</string>
+    <string name="build_radio_search">गाने, कलाकार या शैलियाँ खोजें</string>
+    <string name="build_radio_feel">मूड तय करें</string>
+    <string name="build_radio_new">मेरे लिए नया</string>
+    <string name="build_radio_scanned">शांत और जोशीला स्कैन किए गए गानों पर काम करते हैं।</string>
+    <string name="build_radio_full">पाँच हो गए, एक रेडियो में इतने ही आते हैं।</string>
+    <string name="build_radio_remove">%1$s हटाएँ</string>
+    <string name="build_radio_save">यह रेडियो सेव करें</string>
+    <string name="build_radio_saved">होम और लाइब्रेरी में सेव हुआ</string>
+    <string name="build_radio_listening_along">आप दूसरों के साथ सुन रहे हैं। अपना रेडियो शुरू करने के लिए पार्टी छोड़ें।</string>
     <string name="ls_sing_button">साथ गाएं बटन दिखाएं</string>
     <string name="ls_sing_button_info">खुले बोल के नीचे माइक्रोफ़ोन। बंद होने पर भी साथ गाएं प्लेयर के ⋯ मेन्यू में रहता है।</string>
     <string name="ls_sing_button_keywords">कराओके माइक्रोफ़ोन माइक छिपाएं बोल बटन साथ गाएं</string>

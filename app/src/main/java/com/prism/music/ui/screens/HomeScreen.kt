@@ -557,6 +557,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
                     when (cfg.key) {
                         HomeSections.GREETING -> GreetingSection(cfg, recent)
                         HomeSections.CONTINUE -> if (continueThere) ContinueSection(cfg, continueCards)
+                        HomeSections.RADIOS -> RadiosSection(cfg)
                         HomeSections.FOR_NOW -> if (forNow.isNotEmpty()) SongSection(cfg, cfg.titled(), tr(R.string.for_now_strapline), forNow)
                         HomeSections.QUICK_PICKS -> {
                             // When YouTube serves no picks, songs like your latest play stand in (from its radio, less

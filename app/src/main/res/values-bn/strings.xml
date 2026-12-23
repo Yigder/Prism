@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Spotify কোনো গানের সঙ্গে যে ছোট লুপ ভিডিও দেখায়, থাকলে Prism তা চালাতে পারে। এটি অনানুষ্ঠানিক এবং আপনার Spotify সাইন ইন ব্যবহার করে। বাকি সব গানে Prism Canvas দেখায়। পরে এটি প্লেয়ারে, Canvas-এর নিচে বদলাতে পারবেন।</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">রেডিও শুরু হয়েছে</string>
+    <string name="section_radios">রেডিও</string>
+    <string name="build_radio">রেডিও বানান</string>
+    <string name="build_radio_hint">সর্বোচ্চ পাঁচটি গান, শিল্পী বা ঘরানা বেছে নিন।</string>
+    <string name="build_radio_card">গান, শিল্পী বা ঘরানা</string>
+    <string name="build_radio_search">গান, শিল্পী বা ঘরানা খুঁজুন</string>
+    <string name="build_radio_feel">মেজাজ ঠিক করুন</string>
+    <string name="build_radio_new">আমার কাছে নতুন</string>
+    <string name="build_radio_scanned">শান্ত ও প্রাণবন্ত স্ক্যান করা গানে কাজ করে।</string>
+    <string name="build_radio_full">পাঁচটি হয়ে গেছে, একটি রেডিওতে এর বেশি হয় না।</string>
+    <string name="build_radio_remove">%1$s সরান</string>
+    <string name="build_radio_save">এই রেডিও সেভ করুন</string>
+    <string name="build_radio_saved">হোম ও লাইব্রেরিতে সেভ হয়েছে</string>
+    <string name="build_radio_listening_along">আপনি অন্যদের সাথে শুনছেন। নিজের রেডিও চালাতে পার্টি ছাড়ুন।</string>
     <string name="ls_sing_button">গলা মেলান বোতাম দেখান</string>
     <string name="ls_sing_button_info">খোলা লিরিক্সের নিচের মাইক্রোফোন। বন্ধ থাকলেও প্লেয়ারের ⋯ মেনুতে গলা মেলান থাকে।</string>
     <string name="ls_sing_button_keywords">কারাওকে মাইক্রোফোন মাইক লুকান লিরিক্স বোতাম গান গলা</string>

@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">A Prism le tudja játszani azt a rövid, ismétlődő videót, amelyet a Spotify egy dalhoz mutat, ha van neki. Ez nem hivatalos, és a Spotify-bejelentkezésedet használja. Minden más dalnál a Prism Canvas jelenik meg. Ezt később módosíthatod a Lejátszó oldal Canvas csoportjában.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Rádió elindítva</string>
+    <string name="section_radios">Rádiók</string>
+    <string name="build_radio">Rádió összeállítása</string>
+    <string name="build_radio_hint">Válassz legfeljebb öt dalt, előadót vagy műfajt.</string>
+    <string name="build_radio_card">Dalok, előadók vagy műfajok</string>
+    <string name="build_radio_search">Dalok, előadók vagy műfajok keresése</string>
+    <string name="build_radio_feel">Hangulat beállítása</string>
+    <string name="build_radio_new">Nekem új</string>
+    <string name="build_radio_scanned">A Nyugodt és az Energikus a beolvasott dalokon működik.</string>
+    <string name="build_radio_full">Ez öt, ennél több nem fér egy rádióba.</string>
+    <string name="build_radio_remove">%1$s eltávolítása</string>
+    <string name="build_radio_save">A rádió mentése</string>
+    <string name="build_radio_saved">Mentve a Kezdőlapra és a Könyvtárba</string>
+    <string name="build_radio_listening_along">Másokkal együtt hallgatsz. Saját rádió indításához lépj ki a buliból.</string>
     <string name="ls_sing_button">Éneklés gomb megjelenítése</string>
     <string name="ls_sing_button_info">A mikrofon a megnyitott dalszöveg alatt. Kikapcsolva az Éneklés továbbra is a lejátszó ⋯ menüjében van.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mikró elrejtés dalszöveg gomb éneklés</string>

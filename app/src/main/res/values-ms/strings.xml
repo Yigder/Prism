@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Prism boleh memainkan video ringkas berulang yang Spotify tunjukkan bersama lagu, jika ada. Ini tidak rasmi dan menggunakan log masuk Spotify anda. Prism Canvas dipaparkan untuk semua lagu lain. Anda boleh mengubahnya kemudian dalam Pemain, di bawah Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio dimulakan</string>
+    <string name="section_radios">Radio</string>
+    <string name="build_radio">Bina radio</string>
+    <string name="build_radio_hint">Pilih sehingga lima lagu, artis atau genre.</string>
+    <string name="build_radio_card">Lagu, artis atau genre</string>
+    <string name="build_radio_search">Cari lagu, artis atau genre</string>
+    <string name="build_radio_feel">Tetapkan suasana</string>
+    <string name="build_radio_new">Baharu bagi saya</string>
+    <string name="build_radio_scanned">Tenang dan Bertenaga berfungsi pada lagu yang telah diimbas.</string>
+    <string name="build_radio_full">Sudah lima, had untuk satu radio.</string>
+    <string name="build_radio_remove">Buang %1$s</string>
+    <string name="build_radio_save">Simpan radio ini</string>
+    <string name="build_radio_saved">Disimpan di Laman Utama dan Pustaka</string>
+    <string name="build_radio_listening_along">Anda sedang mendengar bersama. Tinggalkan parti untuk memulakan radio sendiri.</string>
     <string name="ls_sing_button">Tunjukkan butang Nyanyi</string>
     <string name="ls_sing_button_info">Mikrofon di bawah lirik yang dibuka. Jika dimatikan, Nyanyi masih ada dalam menu ⋯ pemain.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mik sembunyi lirik butang nyanyi</string>

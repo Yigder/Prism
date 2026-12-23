@@ -605,6 +605,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // A page is to be seen: whichever player is up makes way.
         val leavePlayers = { playerOpen = false; live.open = false }
         com.prism.music.ui.components.LyricsToFilesHost()
+        com.prism.music.ui.screens.BuildRadioHost()
         val haze = rememberHazeState()
         val backStack by navController.currentBackStackEntryAsState()
         val route = backStack?.destination?.route

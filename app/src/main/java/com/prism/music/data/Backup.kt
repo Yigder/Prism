@@ -352,7 +352,7 @@ class Backup(private val c: AppContainer) {
             // 1.9.2 (I430): how this phone's sign-in last ended.
             put(SignInEnd.PREFS, null)
             // playlist_covers (with files/covers below) holds songs' and albums' own covers too (#305, 1.8.1).
-            listOf("artist_prefs", "artist_thumbs", "playlist_covers", "library_order", "blend", "liked_playlist", "recent_collections", "continue_places", "song_versions")
+            listOf("artist_prefs", "artist_thumbs", "playlist_covers", "library_order", "blend", "liked_playlist", "recent_collections", "continue_places", "song_versions", "saved_radios")
                 .forEach { put(it, BackupPart.LIBRARY) }
             listOf(
                 "dislikes", "exclusions", "for_you", "for_you_feedback", com.prism.music.data.foryou.Discover.PREFS, "release_radar", "search", "episode_progress", "episode_played", "episode_speed", "episode_alerts", "best_part_mine",

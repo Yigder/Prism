@@ -5770,6 +5770,19 @@
     <string name="spot_canvas_offer_text">Prism może odtwarzać krótki zapętlony film, który Spotify pokazuje przy utworze, jeśli go ma. To funkcja nieoficjalna, korzysta z twojego logowania do Spotify. Przy pozostałych utworach pokazuje się Prism Canvas. Możesz to później zmienić w Odtwarzacz, w sekcji Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio uruchomione</string>
+    <string name="section_radios">Radia</string>
+    <string name="build_radio">Zbuduj radio</string>
+    <string name="build_radio_hint">Wybierz do pięciu utworów, wykonawców lub gatunków.</string>
+    <string name="build_radio_card">Utwory, wykonawcy lub gatunki</string>
+    <string name="build_radio_search">Szukaj utworów, wykonawców lub gatunków</string>
+    <string name="build_radio_feel">Ustaw nastrój</string>
+    <string name="build_radio_new">Nowe dla mnie</string>
+    <string name="build_radio_scanned">Spokojne i Energiczne działają na przeskanowanych utworach.</string>
+    <string name="build_radio_full">To już pięć, więcej nie zmieści się w jednym radiu.</string>
+    <string name="build_radio_remove">Usuń %1$s</string>
+    <string name="build_radio_save">Zapisz to radio</string>
+    <string name="build_radio_saved">Zapisano na stronie głównej i w bibliotece</string>
+    <string name="build_radio_listening_along">Słuchasz razem z innymi. Opuść imprezę, aby uruchomić własne radio.</string>
     <string name="ls_sing_button">Pokaż przycisk Śpiewaj</string>
     <string name="ls_sing_button_info">Mikrofon pod otwartym tekstem. Gdy wyłączone, Śpiewaj nadal jest w menu ⋯ odtwarzacza.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mik ukryj tekst przycisk śpiewaj</string>

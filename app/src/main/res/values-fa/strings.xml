@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism می‌تواند ویدیوی کوتاه تکرارشونده‌ای را که Spotify همراه یک آهنگ نشان می‌دهد، در صورت وجود پخش کند. این قابلیت غیررسمی است و از ورود شما به Spotify استفاده می‌کند. برای بقیهٔ آهنگ‌ها Prism Canvas نشان داده می‌شود. بعداً می‌توانید آن را در پخش‌کننده، زیر Canvas تغییر دهید.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">رادیو شروع شد</string>
+    <string name="section_radios">رادیوها</string>
+    <string name="build_radio">ساخت رادیو</string>
+    <string name="build_radio_hint">تا پنج آهنگ، هنرمند یا ژانر انتخاب کنید.</string>
+    <string name="build_radio_card">آهنگ، هنرمند یا ژانر</string>
+    <string name="build_radio_search">جست‌وجوی آهنگ، هنرمند یا ژانر</string>
+    <string name="build_radio_feel">حال‌وهوا را انتخاب کنید</string>
+    <string name="build_radio_new">تازه برای من</string>
+    <string name="build_radio_scanned">«آرام» و «پرانرژی» روی آهنگ‌های اسکن‌شده کار می‌کنند.</string>
+    <string name="build_radio_full">این پنج مورد است، بیشترین تعداد برای یک رادیو.</string>
+    <string name="build_radio_remove">حذف %1$s</string>
+    <string name="build_radio_save">ذخیره این رادیو</string>
+    <string name="build_radio_saved">در خانه و کتابخانه ذخیره شد</string>
+    <string name="build_radio_listening_along">دارید همراه دیگران گوش می‌دهید. برای شروع رادیوی خودتان از مهمانی خارج شوید.</string>
     <string name="ls_sing_button">نمایش دکمه همخوانی</string>
     <string name="ls_sing_button_info">میکروفون زیر متن آهنگ باز. اگر خاموش باشد، همخوانی همچنان در منوی ⋯ پخش‌کننده هست.</string>
     <string name="ls_sing_button_keywords">کارائوکه میکروفون میکروفن مخفی متن آهنگ دکمه همخوانی</string>

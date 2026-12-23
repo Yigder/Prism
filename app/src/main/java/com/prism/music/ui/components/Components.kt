@@ -85,6 +85,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.prism.music.data.foryou.radioPick
 import com.prism.music.data.model.ownedFirst
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
@@ -1007,7 +1008,10 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         slot(null, if (guest != null) ActionItem(PrismIcons.PersonAdd, tr(R.string.add_to_queue)) { c.together.suggest(song, next = false); toast(tr(R.string.sent_to, guest.hostName)) }
         else ActionItem(PrismIcons.QueueMusic, tr(R.string.add_to_queue)) { c.player.addToQueue(song) }),
         // A radio of a podcast episode is music radio: not offered for episodes.
-        slot(MenuAction.RADIO, if (song.isEpisode || local) null else ActionItem(PrismIcons.Radio, tr(R.string.radio_2)) { c.player.playRadio(song, announce = true) }),
+        slot(MenuAction.RADIO, if (song.isEpisode || local) null else ActionItem(
+            PrismIcons.Radio, tr(R.string.radio_2),
+            onLongClick = { c.radios.open(song.radioPick()) }, onLongClickLabel = tr(R.string.build_radio),
+        ) { c.player.playRadio(song, announce = true) }),
         // #471: named for what a tap does once it's downloaded (it read "Downloaded", and nobody found how to remove one).
         slot(MenuAction.DOWNLOAD, if (local) null else ActionItem(
             if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
@@ -1106,7 +1110,10 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
 }
 
 /** One extra row for [SongActionsSheet] or [PlayActionsSheet]; [danger] marks a delete. */
-data class SheetItem(val icon: ImageVector, val label: String, val danger: Boolean = false, val onClick: () -> Unit)
+data class SheetItem(
+    val icon: ImageVector, val label: String, val danger: Boolean = false,
+    val onLongClick: (() -> Unit)? = null, val onLongClickLabel: String? = null, val onClick: () -> Unit,
+)
 
 @Composable
 fun SheetAction(icon: ImageVector, label: String, onClick: () -> Unit) {

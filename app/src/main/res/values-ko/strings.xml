@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Spotify가 노래와 함께 보여주는 짧은 반복 영상이 있으면 Prism에서 재생할 수 있어요. 비공식이며 Spotify 로그인을 사용해요. 그 밖의 노래는 Prism Canvas가 보여줘요. 나중에 플레이어의 Canvas에서 바꿀 수 있어요.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">라디오를 시작했어요</string>
+    <string name="section_radios">라디오</string>
+    <string name="build_radio">라디오 만들기</string>
+    <string name="build_radio_hint">노래, 아티스트, 장르를 최대 5개까지 고르세요.</string>
+    <string name="build_radio_card">노래, 아티스트, 장르</string>
+    <string name="build_radio_search">노래, 아티스트, 장르 검색</string>
+    <string name="build_radio_feel">분위기 정하기</string>
+    <string name="build_radio_new">처음 듣는 곡</string>
+    <string name="build_radio_scanned">차분함과 에너지는 분석된 노래에 적용됩니다.</string>
+    <string name="build_radio_full">5개를 골랐어요. 라디오 하나에 최대 5개입니다.</string>
+    <string name="build_radio_remove">%1$s 삭제</string>
+    <string name="build_radio_save">이 라디오 저장</string>
+    <string name="build_radio_saved">홈과 보관함에 저장됨</string>
+    <string name="build_radio_listening_along">함께 듣는 중입니다. 내 라디오를 시작하려면 파티에서 나가세요.</string>
     <string name="ls_sing_button">따라 부르기 버튼 표시</string>
     <string name="ls_sing_button_info">가사를 열었을 때 아래에 나오는 마이크예요. 끄면 따라 부르기는 플레이어의 ⋯ 메뉴에 남아 있어요.</string>
     <string name="ls_sing_button_keywords">노래방 마이크 숨기기 가사 버튼 따라부르기</string>

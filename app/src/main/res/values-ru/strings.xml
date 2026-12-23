@@ -5770,6 +5770,19 @@
     <string name="spot_canvas_offer_text">Prism может воспроизводить короткое зацикленное видео, которое Spotify показывает с треком, если оно есть. Это неофициально и использует твой вход в Spotify. Для всех остальных треков показывается Prism Canvas. Это можно изменить позже в разделе Плеер, в группе Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Радио запущено</string>
+    <string name="section_radios">Радио</string>
+    <string name="build_radio">Собрать радио</string>
+    <string name="build_radio_hint">Выберите до пяти песен, исполнителей или жанров.</string>
+    <string name="build_radio_card">Песни, исполнители или жанры</string>
+    <string name="build_radio_search">Поиск песен, исполнителей или жанров</string>
+    <string name="build_radio_feel">Задайте настроение</string>
+    <string name="build_radio_new">Новое для меня</string>
+    <string name="build_radio_scanned">«Спокойное» и «Энергичное» работают с просканированными песнями.</string>
+    <string name="build_radio_full">Это пять, больше в одно радио не помещается.</string>
+    <string name="build_radio_remove">Убрать %1$s</string>
+    <string name="build_radio_save">Сохранить это радио</string>
+    <string name="build_radio_saved">Сохранено на главной и в медиатеке</string>
+    <string name="build_radio_listening_along">Вы слушаете вместе с другими. Выйдите из вечеринки, чтобы включить своё радио.</string>
     <string name="ls_sing_button">Показывать кнопку «Подпевай»</string>
     <string name="ls_sing_button_info">Микрофон под открытым текстом. Если выключено, «Подпевай» остаётся в меню ⋯ плеера.</string>
     <string name="ls_sing_button_keywords">караоке микрофон мик скрыть текст кнопка подпевай</string>

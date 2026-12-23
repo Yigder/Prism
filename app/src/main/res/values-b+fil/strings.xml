@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Maipe-play ng Prism ang maikling looping na video na ipinapakita ng Spotify kasama ng isang kanta, kung mayroon ito. Hindi ito opisyal at ginagamit nito ang Spotify sign-in mo. Prism Canvas ang lalabas sa lahat ng ibang kanta. Mababago mo ito mamaya sa Player, sa ilalim ng Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Nagsimula na ang radio</string>
+    <string name="section_radios">Mga radio</string>
+    <string name="build_radio">Gumawa ng radio</string>
+    <string name="build_radio_hint">Pumili ng hanggang limang kanta, artist, o genre.</string>
+    <string name="build_radio_card">Mga kanta, artist, o genre</string>
+    <string name="build_radio_search">Maghanap ng kanta, artist, o genre</string>
+    <string name="build_radio_feel">Piliin ang timpla</string>
+    <string name="build_radio_new">Bago sa akin</string>
+    <string name="build_radio_scanned">Gumagana ang Kalmado at Masigla sa mga kantang na-scan na.</string>
+    <string name="build_radio_full">Lima na iyan, ang pinakamarami para sa isang radio.</string>
+    <string name="build_radio_remove">Alisin ang %1$s</string>
+    <string name="build_radio_save">I-save ang radio na ito</string>
+    <string name="build_radio_saved">Na-save sa Home at Library</string>
+    <string name="build_radio_listening_along">Nakikinig ka kasabay ng iba. Umalis sa party para magsimula ng sarili mong radio.</string>
     <string name="ls_sing_button">Ipakita ang button na Kumanta</string>
     <string name="ls_sing_button_info">Ang mikropono sa ilalim ng bukas na lyrics. Kapag naka-off, nasa ⋯ menu pa rin ng player ang Kumanta.</string>
     <string name="ls_sing_button_keywords">karaoke mikropono mic itago lyrics button kumanta</string>

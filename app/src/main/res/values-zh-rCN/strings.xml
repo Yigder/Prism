@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Prism 可以播放 Spotify 随歌曲显示的短循环视频（如果有）。这是非官方的，并使用你的 Spotify 登录。其他歌曲显示 Prism Canvas。你之后可以在播放器的 Canvas 下更改。</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">电台已开始</string>
+    <string name="section_radios">电台</string>
+    <string name="build_radio">自建电台</string>
+    <string name="build_radio_hint">最多可选五个歌曲、歌手或流派。</string>
+    <string name="build_radio_card">歌曲、歌手或流派</string>
+    <string name="build_radio_search">搜索歌曲、歌手或流派</string>
+    <string name="build_radio_feel">选择氛围</string>
+    <string name="build_radio_new">没听过的</string>
+    <string name="build_radio_scanned">“舒缓”和“激昂”只对已扫描的歌曲有效。</string>
+    <string name="build_radio_full">已经五个了，一个电台最多这么多。</string>
+    <string name="build_radio_remove">移除%1$s</string>
+    <string name="build_radio_save">保存此电台</string>
+    <string name="build_radio_saved">已保存到首页和资料库</string>
+    <string name="build_radio_listening_along">你正在一起听。退出派对后即可开启自己的电台。</string>
     <string name="ls_sing_button">显示跟唱按钮</string>
     <string name="ls_sing_button_info">展开歌词下方的麦克风。关闭后，跟唱仍在播放器的 ⋯ 菜单中。</string>
     <string name="ls_sing_button_keywords">卡拉OK 麦克风 话筒 隐藏 歌词 按钮 跟唱</string>

@@ -4,6 +4,7 @@ import com.prism.music.ui.theme.PrismIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -62,18 +63,27 @@ class ActionItem(
     val keepOpen: Boolean = false,
     val danger: Boolean = false,
     val toggle: Boolean? = null,
+    /** Holding it does this instead, once the menu has closed (F17: "Start radio" held builds one). */
+    val onLongClick: (() -> Unit)? = null,
+    val onLongClickLabel: String? = null,
     val onClick: () -> Unit,
 )
 
+/** What holding [a] runs, as an action of its own (so the menu closes first). */
+private fun held(a: ActionItem): ActionItem? = a.onLongClick?.let { ActionItem(a.icon, a.label, onClick = it) }
+
 /** A tap on [a]: a switch ([ActionItem.toggle]) says its state to a screen reader; anything else is a plain button. */
-private fun Modifier.actionTap(a: ActionItem, onClick: () -> Unit): Modifier {
+private fun Modifier.actionTap(a: ActionItem, onLongClick: (() -> Unit)? = null, onClick: () -> Unit): Modifier {
+    if (a.toggle == null && onLongClick != null) {
+        return combinedClickable(onClickLabel = a.label, onLongClickLabel = a.onLongClickLabel, onLongClick = onLongClick, onClick = onClick)
+    }
     val on = a.toggle ?: return clickable(onClickLabel = a.label, onClick = onClick)
     val state = com.prism.music.tr(if (on) com.prism.music.R.string.on_2 else com.prism.music.R.string.off)
     return toggleable(on, role = androidx.compose.ui.semantics.Role.Switch) { onClick() }
         .semantics { stateDescription = state }
 }
 
-fun SheetItem.toAction() = ActionItem(icon, label, danger = danger, onClick = onClick)
+fun SheetItem.toAction() = ActionItem(icon, label, danger = danger, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel, onClick = onClick)
 
 /**
  * The menus behind ⋯ and a long press, in the app's frosted look: the sheet wears the
@@ -188,7 +198,7 @@ fun QuickActions(items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
         items.forEachIndexed { i, a ->
             val hue = com.prism.music.ui.theme.PrismTokens.hue(i * step)
             Column(
-                Modifier.weight(1f).clip(LocalUi.current.tile).actionTap(a) { onPick(a) }
+                Modifier.weight(1f).clip(LocalUi.current.tile).actionTap(a, held(a)?.let { h -> { onPick(h) } }) { onPick(a) }
                     .padding(horizontal = 4.dp, vertical = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
@@ -219,21 +229,21 @@ fun ActionGroup(title: String?, items: List<ActionItem>, onPick: (ActionItem) ->
         Column(Modifier.fillMaxWidth().pane(ui.card)) {
             items.forEachIndexed { i, a ->
                 if (i > 0) HorizontalDivider(Modifier.padding(start = 54.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
-                ActionRow(a) { onPick(a) }
+                ActionRow(a, held(a)?.let { h -> { onPick(h) } }) { onPick(a) }
             }
         }
     }
 }
 
 @Composable
-private fun ActionRow(a: ActionItem, onClick: () -> Unit) {
+private fun ActionRow(a: ActionItem, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val ink = when {
         a.danger -> scheme.error
         else -> scheme.onSurface
     }
     Row(
-        Modifier.fillMaxWidth().then(if (a.toggle != null) Modifier.actionTap(a, onClick) else Modifier.clickable(onClick = onClick))
+        Modifier.fillMaxWidth().then(if (a.toggle != null || onLongClick != null) Modifier.actionTap(a, onLongClick, onClick) else Modifier.clickable(onClick = onClick))
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

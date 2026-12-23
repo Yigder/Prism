@@ -5679,6 +5679,19 @@
     <string name="spot_canvas_offer_text">Prism poate reda scurtul videoclip în buclă pe care Spotify îl arată cu o melodie, dacă are unul. Este neoficial și folosește conectarea ta la Spotify. Prism Canvas apare pentru toate celelalte melodii. Poți schimba asta mai târziu în Player, la Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio pornit</string>
+    <string name="section_radios">Radiouri</string>
+    <string name="build_radio">Creează un radio</string>
+    <string name="build_radio_hint">Alege până la cinci melodii, artiști sau genuri.</string>
+    <string name="build_radio_card">Melodii, artiști sau genuri</string>
+    <string name="build_radio_search">Caută melodii, artiști sau genuri</string>
+    <string name="build_radio_feel">Alege starea</string>
+    <string name="build_radio_new">Nou pentru mine</string>
+    <string name="build_radio_scanned">Calm și Energic funcționează pe melodiile scanate.</string>
+    <string name="build_radio_full">Sunt cinci, maximul pentru un radio.</string>
+    <string name="build_radio_remove">Elimină %1$s</string>
+    <string name="build_radio_save">Salvează acest radio</string>
+    <string name="build_radio_saved">Salvat în Acasă și Bibliotecă</string>
+    <string name="build_radio_listening_along">Asculți împreună cu alții. Ieși din petrecere ca să pornești propriul radio.</string>
     <string name="ls_sing_button">Arată butonul Cântă</string>
     <string name="ls_sing_button_info">Microfonul de sub versurile deschise. Dezactivat, Cântă rămâne în meniul ⋯ al playerului.</string>
     <string name="ls_sing_button_keywords">karaoke microfon mic ascunde versuri buton cântă</string>

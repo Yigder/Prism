@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism, Spotify\'ın bir şarkıyla gösterdiği kısa döngü videosunu, varsa oynatabilir. Bu resmî değildir ve Spotify girişini kullanır. Diğer tüm şarkılarda Prism Canvas görünür. Bunu sonra Oynatıcı ayarlarında, Canvas altında değiştirebilirsin.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radyo başladı</string>
+    <string name="section_radios">Radyolar</string>
+    <string name="build_radio">Radyo oluştur</string>
+    <string name="build_radio_hint">En fazla beş şarkı, sanatçı veya tür seçin.</string>
+    <string name="build_radio_card">Şarkı, sanatçı veya tür</string>
+    <string name="build_radio_search">Şarkı, sanatçı veya tür ara</string>
+    <string name="build_radio_feel">Havayı seçin</string>
+    <string name="build_radio_new">Benim için yeni</string>
+    <string name="build_radio_scanned">Sakin ve Enerjik, taranmış şarkılarda çalışır.</string>
+    <string name="build_radio_full">Beş oldu, bir radyoda en fazla bu kadar.</string>
+    <string name="build_radio_remove">%1$s öğesini kaldır</string>
+    <string name="build_radio_save">Bu radyoyu kaydet</string>
+    <string name="build_radio_saved">Ana Sayfa ve Kitaplığa kaydedildi</string>
+    <string name="build_radio_listening_along">Birlikte dinliyorsunuz. Kendi radyonuzu başlatmak için partiden ayrılın.</string>
     <string name="ls_sing_button">Sing düğmesini göster</string>
     <string name="ls_sing_button_info">Açık sözlerin altındaki mikrofon. Kapalıyken Sing, oynatıcının ⋯ menüsünde durur.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mikrofon gizle sözler düğme sing</string>

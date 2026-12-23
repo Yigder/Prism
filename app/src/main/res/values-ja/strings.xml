@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Spotify が曲に用意している短いループ動画があれば、Prism で再生できます。非公式の機能で、Spotify のログイン情報を使います。それ以外の曲には Prism Canvas が表示されます。あとから「プレーヤー」の「Canvas」で変更できます。</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">ラジオを開始しました</string>
+    <string name="section_radios">ラジオ</string>
+    <string name="build_radio">ラジオを作る</string>
+    <string name="build_radio_hint">曲、アーティスト、ジャンルを5つまで選べます。</string>
+    <string name="build_radio_card">曲、アーティスト、ジャンル</string>
+    <string name="build_radio_search">曲、アーティスト、ジャンルを検索</string>
+    <string name="build_radio_feel">雰囲気を選ぶ</string>
+    <string name="build_radio_new">まだ知らない曲</string>
+    <string name="build_radio_scanned">「落ち着いた」と「エネルギッシュ」は解析済みの曲に働きます。</string>
+    <string name="build_radio_full">5つになりました。1つのラジオに入るのはここまでです。</string>
+    <string name="build_radio_remove">%1$s を削除</string>
+    <string name="build_radio_save">このラジオを保存</string>
+    <string name="build_radio_saved">ホームとライブラリに保存しました</string>
+    <string name="build_radio_listening_along">一緒に聴いている最中です。自分のラジオを始めるにはパーティーを抜けてください。</string>
     <string name="ls_sing_button">シングボタンを表示</string>
     <string name="ls_sing_button_info">歌詞を開いたときに下に出るマイクです。オフにしても、シングはプレーヤーの ⋯ メニューから使えます。</string>
     <string name="ls_sing_button_keywords">カラオケ マイク 非表示 歌詞 ボタン シング</string>

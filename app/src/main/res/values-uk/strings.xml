@@ -5770,6 +5770,19 @@
     <string name="spot_canvas_offer_text">Prism може відтворювати короткий відеоцикл, який Spotify показує разом із піснею, якщо він є. Це неофіційно й використовує твій вхід у Spotify. Для всіх інших пісень показується Prism Canvas. Змінити це можна пізніше в розділі Плеєр, у групі Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Радіо запущено</string>
+    <string name="section_radios">Радіо</string>
+    <string name="build_radio">Зібрати радіо</string>
+    <string name="build_radio_hint">Виберіть до п’яти пісень, виконавців або жанрів.</string>
+    <string name="build_radio_card">Пісні, виконавці або жанри</string>
+    <string name="build_radio_search">Пошук пісень, виконавців або жанрів</string>
+    <string name="build_radio_feel">Задайте настрій</string>
+    <string name="build_radio_new">Нове для мене</string>
+    <string name="build_radio_scanned">«Спокійне» та «Енергійне» працюють зі сканованими піснями.</string>
+    <string name="build_radio_full">Це п’ять, більше в одне радіо не вміщується.</string>
+    <string name="build_radio_remove">Прибрати %1$s</string>
+    <string name="build_radio_save">Зберегти це радіо</string>
+    <string name="build_radio_saved">Збережено на головній і в бібліотеці</string>
+    <string name="build_radio_listening_along">Ви слухаєте разом з іншими. Вийдіть із вечірки, щоб увімкнути власне радіо.</string>
     <string name="ls_sing_button">Показувати кнопку Співу</string>
     <string name="ls_sing_button_info">Мікрофон під відкритим текстом. Якщо вимкнено, Спів лишається в меню ⋯ плеєра.</string>
     <string name="ls_sing_button_keywords">караоке мікрофон мікро сховати текст кнопка спів</string>

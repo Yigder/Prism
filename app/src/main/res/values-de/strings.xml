@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism kann die kurze Videoschleife abspielen, die Spotify zu einem Song zeigt, wenn es eine hat. Das ist inoffiziell und nutzt deine Spotify-Anmeldung. Für alle anderen Songs erscheint Prism Canvas. Du kannst das später unter Player bei Canvas ändern.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio gestartet</string>
+    <string name="section_radios">Radios</string>
+    <string name="build_radio">Radio zusammenstellen</string>
+    <string name="build_radio_hint">Wähle bis zu fünf Songs, Künstler oder Genres.</string>
+    <string name="build_radio_card">Songs, Künstler oder Genres</string>
+    <string name="build_radio_search">Songs, Künstler oder Genres suchen</string>
+    <string name="build_radio_feel">Stimmung wählen</string>
+    <string name="build_radio_new">Neu für mich</string>
+    <string name="build_radio_scanned">Ruhig und Energiegeladen wirken bei gescannten Songs.</string>
+    <string name="build_radio_full">Das sind fünf, mehr passt nicht in ein Radio.</string>
+    <string name="build_radio_remove">%1$s entfernen</string>
+    <string name="build_radio_save">Dieses Radio speichern</string>
+    <string name="build_radio_saved">In Start und Bibliothek gespeichert</string>
+    <string name="build_radio_listening_along">Du hörst gerade mit. Verlasse die Party, um dein eigenes Radio zu starten.</string>
     <string name="ls_sing_button">Mitsingen-Button anzeigen</string>
     <string name="ls_sing_button_info">Das Mikrofon unter den geöffneten Songtexten. Ist es aus, bleibt Mitsingen im ⋯-Menü des Players.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mikro ausblenden songtext button mitsingen</string>

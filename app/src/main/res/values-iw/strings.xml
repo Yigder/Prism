@@ -5679,6 +5679,19 @@
     <string name="spot_canvas_offer_text">Prism יכול לנגן את הסרטון הקצר והחוזר ש-Spotify מציג עם שיר, אם יש לו כזה. זה לא רשמי ומשתמש בכניסה שלך ל-Spotify. לכל שאר השירים מוצג Prism Canvas. אפשר לשנות זאת אחר כך ב-נגן, תחת Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">הרדיו התחיל</string>
+    <string name="section_radios">תחנות רדיו</string>
+    <string name="build_radio">בניית רדיו</string>
+    <string name="build_radio_hint">אפשר לבחור עד חמישה שירים, אמנים או ז׳אנרים.</string>
+    <string name="build_radio_card">שירים, אמנים או ז׳אנרים</string>
+    <string name="build_radio_search">חיפוש שירים, אמנים או ז׳אנרים</string>
+    <string name="build_radio_feel">בחירת אווירה</string>
+    <string name="build_radio_new">חדש לי</string>
+    <string name="build_radio_scanned">״רגוע״ ו״אנרגטי״ פועלים על שירים שנסרקו.</string>
+    <string name="build_radio_full">אלה חמישה, המקסימום לרדיו אחד.</string>
+    <string name="build_radio_remove">הסרת %1$s</string>
+    <string name="build_radio_save">שמירת הרדיו</string>
+    <string name="build_radio_saved">נשמר בדף הבית ובספרייה</string>
+    <string name="build_radio_listening_along">אתם מאזינים יחד עם אחרים. צאו מהמסיבה כדי להפעיל רדיו משלכם.</string>
     <string name="ls_sing_button">הצגת כפתור השירה</string>
     <string name="ls_sing_button_info">המיקרופון מתחת למילים הפתוחות. כשהאפשרות כבויה, שירה עדיין זמינה בתפריט ⋯ של הנגן.</string>
     <string name="ls_sing_button_keywords">קריוקי מיקרופון מיק הסתרה מילים כפתור שירה</string>

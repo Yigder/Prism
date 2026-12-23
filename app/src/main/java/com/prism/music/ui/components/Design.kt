@@ -243,6 +243,8 @@ fun SubPage(
 fun PrismChip(
     selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifier = Modifier, icon: ImageVector? = null,
     idle: Color = Color.Unspecified, onLongClick: (() -> Unit)? = null, onLongClickLabel: String? = null,
+    /** Shown after the label: a removable chip's cross. */
+    trailing: ImageVector? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     val quiet = glassFill(1.2f)
@@ -260,7 +262,8 @@ fun PrismChip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(18.dp), tint = fg); Spacer(Modifier.width(6.dp)) }
-        Text(label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, if (trailing != null) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (trailing != null) { Spacer(Modifier.width(8.dp)); Icon(trailing, null, Modifier.size(18.dp), tint = fg) }
     }
 }
 

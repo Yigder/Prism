@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Το Prism μπορεί να παίζει το μικρό βίντεο σε επανάληψη που δείχνει το Spotify με ένα τραγούδι, όπου υπάρχει. Είναι ανεπίσημο και χρησιμοποιεί τη σύνδεσή σου στο Spotify. Για όλα τα άλλα τραγούδια εμφανίζεται το Prism Canvas. Μπορείς να το αλλάξεις αργότερα στην Οθόνη αναπαραγωγής, στο Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Το ραδιόφωνο ξεκίνησε</string>
+    <string name="section_radios">Ραδιόφωνα</string>
+    <string name="build_radio">Φτιάξτε ραδιόφωνο</string>
+    <string name="build_radio_hint">Διαλέξτε έως πέντε τραγούδια, καλλιτέχνες ή είδη.</string>
+    <string name="build_radio_card">Τραγούδια, καλλιτέχνες ή είδη</string>
+    <string name="build_radio_search">Αναζήτηση τραγουδιών, καλλιτεχνών ή ειδών</string>
+    <string name="build_radio_feel">Ορίστε τη διάθεση</string>
+    <string name="build_radio_new">Νέα για μένα</string>
+    <string name="build_radio_scanned">Το Ήρεμο και το Ενεργητικό λειτουργούν σε σαρωμένα τραγούδια.</string>
+    <string name="build_radio_full">Αυτά είναι πέντε, το μέγιστο για ένα ραδιόφωνο.</string>
+    <string name="build_radio_remove">Αφαίρεση: %1$s</string>
+    <string name="build_radio_save">Αποθήκευση αυτού του ραδιοφώνου</string>
+    <string name="build_radio_saved">Αποθηκεύτηκε στην Αρχική και στη Βιβλιοθήκη</string>
+    <string name="build_radio_listening_along">Ακούτε μαζί με άλλους. Βγείτε από το πάρτι για να ξεκινήσετε δικό σας ραδιόφωνο.</string>
     <string name="ls_sing_button">Εμφάνιση κουμπιού Τραγούδα</string>
     <string name="ls_sing_button_info">Το μικρόφωνο κάτω από τους ανοιχτούς στίχους. Όταν είναι ανενεργό, το Τραγούδα μένει στο μενού ⋯ της αναπαραγωγής.</string>
     <string name="ls_sing_button_keywords">καραόκε μικρόφωνο μικρόφωνο απόκρυψη στίχοι κουμπί τραγούδα</string>

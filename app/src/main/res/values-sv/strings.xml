@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism kan spela den korta videon i loop som Spotify visar med en låt, där den finns. Det här är inofficiellt och använder din Spotify-inloggning. Prism Canvas visas för alla andra låtar. Du kan ändra det senare i Spelare, under Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio startad</string>
+    <string name="section_radios">Radiostationer</string>
+    <string name="build_radio">Bygg en radio</string>
+    <string name="build_radio_hint">Välj upp till fem låtar, artister eller genrer.</string>
+    <string name="build_radio_card">Låtar, artister eller genrer</string>
+    <string name="build_radio_search">Sök låtar, artister eller genrer</string>
+    <string name="build_radio_feel">Välj stämning</string>
+    <string name="build_radio_new">Nytt för mig</string>
+    <string name="build_radio_scanned">Lugnt och Energiskt fungerar på skannade låtar.</string>
+    <string name="build_radio_full">Det är fem, mer får inte plats i en radio.</string>
+    <string name="build_radio_remove">Ta bort %1$s</string>
+    <string name="build_radio_save">Spara den här radion</string>
+    <string name="build_radio_saved">Sparad i Hem och Bibliotek</string>
+    <string name="build_radio_listening_along">Du lyssnar med andra. Lämna festen för att starta din egen radio.</string>
     <string name="ls_sing_button">Visa Sjung-knappen</string>
     <string name="ls_sing_button_info">Mikrofonen under den öppna låttexten. När den är av finns Sjung kvar i spelarens ⋯-meny.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mick dölj låttext knapp sjung</string>

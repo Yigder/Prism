@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism وہ مختصر لوپنگ ویڈیو چلا سکتا ہے جو Spotify گانے کے ساتھ دکھاتا ہے، جہاں وہ موجود ہو۔ یہ غیر سرکاری ہے اور آپ کا Spotify سائن ان استعمال کرتا ہے۔ باقی ہر گانے کے لیے Prism Canvas دکھائی دیتا ہے۔ آپ اسے بعد میں پلیئر میں، Canvas کے تحت بدل سکتے ہیں۔</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">ریڈیو شروع ہو گیا</string>
+    <string name="section_radios">ریڈیو</string>
+    <string name="build_radio">اپنا ریڈیو بنائیں</string>
+    <string name="build_radio_hint">زیادہ سے زیادہ پانچ گانے، فنکار یا اصناف چنیں۔</string>
+    <string name="build_radio_card">گانے، فنکار یا اصناف</string>
+    <string name="build_radio_search">گانے، فنکار یا اصناف تلاش کریں</string>
+    <string name="build_radio_feel">موڈ طے کریں</string>
+    <string name="build_radio_new">میرے لیے نیا</string>
+    <string name="build_radio_scanned">پرسکون اور پرجوش اسکین شدہ گانوں پر کام کرتے ہیں۔</string>
+    <string name="build_radio_full">پانچ ہو گئے، ایک ریڈیو میں اتنے ہی آتے ہیں۔</string>
+    <string name="build_radio_remove">%1$s ہٹائیں</string>
+    <string name="build_radio_save">یہ ریڈیو محفوظ کریں</string>
+    <string name="build_radio_saved">ہوم اور لائبریری میں محفوظ ہو گیا</string>
+    <string name="build_radio_listening_along">آپ دوسروں کے ساتھ سن رہے ہیں۔ اپنا ریڈیو شروع کرنے کے لیے پارٹی چھوڑیں۔</string>
     <string name="ls_sing_button">گائیں کا بٹن دکھائیں</string>
     <string name="ls_sing_button_info">کھلے بول کے نیچے مائیکروفون۔ بند ہو تو گائیں پلیئر کے ⋯ مینو میں رہتا ہے۔</string>
     <string name="ls_sing_button_keywords">کراوکی مائیکروفون مائیک چھپائیں بول بٹن گائیں</string>

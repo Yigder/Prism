@@ -9,7 +9,7 @@ package desktop.data.backup
 object PhoneParts {
     /** The phone's preference files (`shared_prefs/<name>.xml`) by part. */
     val PREFS: Map<String, BackupPart?> = buildMap {
-        listOf("artist_prefs", "artist_thumbs", "playlist_covers", "library_order", "blend", "liked_playlist", "recent_collections", "continue_places", "song_versions")
+        listOf("artist_prefs", "artist_thumbs", "playlist_covers", "library_order", "blend", "liked_playlist", "recent_collections", "continue_places", "song_versions", "saved_radios")
             .forEach { put(it, BackupPart.LIBRARY) }
         listOf(
             "dislikes", "exclusions", "for_you", "for_you_feedback", "discover", "release_radar", "search", "episode_progress", "episode_played", "episode_speed", "episode_alerts", "best_part_mine",

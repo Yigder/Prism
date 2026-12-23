@@ -5497,6 +5497,19 @@
     <string name="spot_canvas_offer_text">Prism เล่นวิดีโอสั้นที่เล่นวนซึ่ง Spotify แสดงกับเพลงได้ ถ้าเพลงนั้นมี สิ่งนี้ไม่เป็นทางการและใช้การลงชื่อเข้าใช้ Spotify ของคุณ เพลงอื่นทั้งหมดจะแสดง Prism Canvas คุณเปลี่ยนได้ภายหลังที่ เพลเยอร์ ในหัวข้อ Canvas</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">เริ่มวิทยุแล้ว</string>
+    <string name="section_radios">วิทยุ</string>
+    <string name="build_radio">สร้างวิทยุ</string>
+    <string name="build_radio_hint">เลือกเพลง ศิลปิน หรือแนวเพลงได้สูงสุดห้ารายการ</string>
+    <string name="build_radio_card">เพลง ศิลปิน หรือแนวเพลง</string>
+    <string name="build_radio_search">ค้นหาเพลง ศิลปิน หรือแนวเพลง</string>
+    <string name="build_radio_feel">เลือกอารมณ์</string>
+    <string name="build_radio_new">ใหม่สำหรับฉัน</string>
+    <string name="build_radio_scanned">ผ่อนคลายและมีพลังใช้ได้กับเพลงที่สแกนแล้ว</string>
+    <string name="build_radio_full">ครบห้ารายการแล้ว ซึ่งมากที่สุดต่อหนึ่งวิทยุ</string>
+    <string name="build_radio_remove">นำ %1$s ออก</string>
+    <string name="build_radio_save">บันทึกวิทยุนี้</string>
+    <string name="build_radio_saved">บันทึกไว้ในหน้าแรกและคลังแล้ว</string>
+    <string name="build_radio_listening_along">คุณกำลังฟังร่วมกับคนอื่น ออกจากปาร์ตี้เพื่อเริ่มวิทยุของคุณเอง</string>
     <string name="ls_sing_button">แสดงปุ่มร้องตาม</string>
     <string name="ls_sing_button_info">ไมโครโฟนใต้เนื้อเพลงที่เปิดอยู่ เมื่อปิด ร้องตามยังอยู่ในเมนู ⋯ ของเพลเยอร์</string>
     <string name="ls_sing_button_keywords">คาราโอเกะ ไมโครโฟน ไมค์ ซ่อน เนื้อเพลง ปุ่ม ร้องตาม</string>

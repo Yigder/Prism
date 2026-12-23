@@ -1,5 +1,6 @@
 package com.prism.music.ui.player
 
+import com.prism.music.data.foryou.radioPick
 import com.prism.music.R
 import com.prism.music.data.prefs.CanvasPrefs
 import com.prism.music.tr
@@ -231,7 +232,10 @@ fun PlayerOptionsSheet(
     // This song
     put(MenuAction.ADD_TO_PLAYLIST, ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true })
     put(MenuAction.TAGS, ActionItem(PrismIcons.Tag, tr(R.string.add_a_tag), value = com.prism.music.ui.components.tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true })
-    if (!local) put(MenuAction.RADIO, ActionItem(PrismIcons.Radio, tr(R.string.start_radio)) { c.player.playRadio(song, announce = true) })
+    if (!local) put(MenuAction.RADIO, ActionItem(
+        PrismIcons.Radio, tr(R.string.start_radio),
+        onLongClick = { c.radios.open(song.radioPick()) }, onLongClickLabel = tr(R.string.build_radio),
+    ) { c.player.playRadio(song, announce = true) })
     if (!local) put(MenuAction.DOWNLOAD, downloadItem)
     put(MenuAction.ALBUM, song.shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album)) { onCollapse(); nav.go(Routes.album(id)) } })
     com.prism.music.ui.components.goToArtists(song) { route -> onCollapse(); nav.go(route) }.takeIf { it.isNotEmpty() }?.let { items[MenuAction.ARTIST] = it }

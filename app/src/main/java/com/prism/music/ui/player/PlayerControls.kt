@@ -1,5 +1,6 @@
 package com.prism.music.ui.player
 
+import com.prism.music.data.foryou.radioPick
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.trp
@@ -1281,7 +1282,10 @@ private fun PlayerButtonGlyph(
                 { if (d != null) c.downloads.remove(s.id) else c.downloads.downloadFromTap(s) }, width, enabled = !s.isLocal && !s.isLive,
             )
         }
-        PlayerButton.RADIO -> BottomGlyph(PrismIcons.Radio, tr(R.string.start_radio), false, { pc.playRadio(s, announce = true) }, width, enabled = !s.isLocal)
+        PlayerButton.RADIO -> BottomGlyph(
+            PrismIcons.Radio, tr(R.string.start_radio), false, { pc.playRadio(s, announce = true) }, width, enabled = !s.isLocal,
+            onLongClick = { c.radios.open(s.radioPick()) }, onLongClickLabel = tr(R.string.build_radio),
+        )
         // Songs faster or slower (1.7.4), and higher or lower (1.7.8): a tap opens Speed & pitch; the speed shows while it isn't 1×.
         PlayerButton.SPEED -> {
             val speed by pc.musicSpeed.collectAsState()
@@ -1446,13 +1450,16 @@ private fun PillSegment(
 }
 
 @Composable
-internal fun BottomGlyph(icon: ImageVector, description: String, highlighted: Boolean, onClick: () -> Unit, width: Dp = 56.dp, enabled: Boolean = true, modifier: Modifier = Modifier) {
+internal fun BottomGlyph(icon: ImageVector, description: String, highlighted: Boolean, onClick: () -> Unit, width: Dp = 56.dp, enabled: Boolean = true, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, onLongClickLabel: String? = null) {
     val haptics = rememberHaptics()
     Box(
         modifier.size(width = width, height = BOTTOM_ACTION_SIZE).clip(CircleShape)
             .background(if (highlighted && enabled) Color.White.copy(alpha = 0.16f) else Color.Transparent)
             .semantics { selected = highlighted }
-            .clickable(remember { MutableInteractionSource() }, indication = null, enabled = enabled) { haptics.tick(); onClick() },
+            .combinedClickable(
+                remember { MutableInteractionSource() }, indication = null, enabled = enabled,
+                onLongClickLabel = onLongClickLabel, onLongClick = onLongClick, onClick = { haptics.tick(); onClick() },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, description, tint = Color.White.copy(alpha = when { !enabled -> 0.25f; highlighted -> 1f; else -> 0.7f }), modifier = Modifier.size(25.dp))

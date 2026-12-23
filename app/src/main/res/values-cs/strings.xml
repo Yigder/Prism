@@ -5770,6 +5770,19 @@
     <string name="spot_canvas_offer_text">Prism umí přehrát krátké smyčkové video, které Spotify ke skladbě zobrazuje, pokud ho má. Je to neoficiální a využívá to tvé přihlášení do Spotify. U všech ostatních skladeb se zobrazí Prism Canvas. Později to můžeš změnit v Přehrávači, v části Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Rádio spuštěno</string>
+    <string name="section_radios">Rádia</string>
+    <string name="build_radio">Sestavit rádio</string>
+    <string name="build_radio_hint">Vyberte až pět skladeb, interpretů nebo žánrů.</string>
+    <string name="build_radio_card">Skladby, interpreti nebo žánry</string>
+    <string name="build_radio_search">Hledat skladby, interprety nebo žánry</string>
+    <string name="build_radio_feel">Nastavte náladu</string>
+    <string name="build_radio_new">Pro mě nové</string>
+    <string name="build_radio_scanned">Klidné a Energické fungují u naskenovaných skladeb.</string>
+    <string name="build_radio_full">To je pět, víc se do jednoho rádia nevejde.</string>
+    <string name="build_radio_remove">Odebrat %1$s</string>
+    <string name="build_radio_save">Uložit toto rádio</string>
+    <string name="build_radio_saved">Uloženo na Domů a do knihovny</string>
+    <string name="build_radio_listening_along">Posloucháte spolu s ostatními. Chcete-li vlastní rádio, opusťte párty.</string>
     <string name="ls_sing_button">Zobrazit tlačítko Zpívání</string>
     <string name="ls_sing_button_info">Mikrofon pod otevřenými texty. Když je vypnuté, Zpívání zůstává v nabídce ⋯ přehrávače.</string>
     <string name="ls_sing_button_keywords">karaoke mikrofon mikrofón skrýt texty tlačítko zpívání</string>

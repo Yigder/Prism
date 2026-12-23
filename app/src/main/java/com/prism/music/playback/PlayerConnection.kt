@@ -967,8 +967,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * now carries on where it is, the radio lined up after it (#292: it started again from the top). [announce]: say
      * "Radio started" once its songs are in ([radioNotice]; the Radio buttons, 1.8.8).
      */
-    fun playRadio(song: Song, announce: Boolean = false) {
-        val source = QueueSource(QueueKind.RADIO, tr(R.string.radio, song.title), seedId = song.id)
+    fun playRadio(song: Song, announce: Boolean = false, from: QueueSource? = null) {
+        // [from]: a built radio's own queue name and origin (F17), which fills itself ([RadioBuilder]).
+        val source = from ?: QueueSource(QueueKind.RADIO, tr(R.string.radio, song.title), seedId = song.id)
         // Said only for a radio that gets going: not when the explicit filter leaves its first song out ([playable]).
         fun asked() { if (announce) radioNotice.asked(source) }
         val p = player

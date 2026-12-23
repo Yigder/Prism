@@ -1412,7 +1412,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             val items = buildList {
                 // D54: always here while the playing song is one of the songs shown.
                 locate.go?.let { go -> add(SheetItem(PrismIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }) }
-                if (radioId != null) add(SheetItem(PrismIcons.Radio, tr(R.string.start_radio)) { startRadio() })
+                if (radioId != null) add(SheetItem(PrismIcons.Radio, tr(R.string.start_radio), onLongClick = { c.radios.open() }, onLongClickLabel = tr(R.string.build_radio)) { startRadio() })
                 if (savableId != null && saved != null) add(
                     SheetItem(if (saved == true) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (saved == true) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) { toggleSaved() },
                 )

@@ -2339,6 +2339,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // A song's radio (Quick picks, "Radio" in a song's menu) keeps going whether or not Autoplay is on: that's what it is.
         val radio = src.isSongRadio
         if ((!c.settings.current.autoplay && !radio) || player.mediaItemCount == 0 || c.queue.followingHost || c.queue.filling) return
+        // F17: a built radio is still asking its picks: it lines the songs up itself.
+        if (c.radios.filling(src)) return
         // Song after song won't play: more of them wouldn't either. Looked at again once one is heard.
         if (refusals.holdsAutoplay) return
         // No music radio after a podcast episode.
@@ -2350,7 +2352,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val seed = c.queue.reseededFor(src) ?: src.seedId ?: player.getMediaItemAt(player.mediaItemCount - 1).mediaId.takeIf { it.isNotBlank() } ?: return
         val behavior = c.settings.current.behavior
         val noRepeats = behavior.autoplayNoRepeats
-        val tune = behavior.radioTune
+        // F17: a built radio's chips tune that radio only.
+        val tune = c.radios.tuneFor(src, behavior.radioTune)
         // Where the songs come from (Settings → Playback & sound → Autoplay from): your own music (Prism's radio, made on
         // the phone from your plays, likes, downloads and files), YouTube Music's radio, or both. A song's radio (Quick
         // picks, "Radio") is YouTube's; with no connection, or after a file on the phone, only your own music can follow.
@@ -2445,6 +2448,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // (Nothing was asked while refused: the radio's place in YouTube's list is kept.)
             if (c.ytm.refusal("next") == null) c.queue.autoplayContinuation = answer.continuation
             if (answer.seed != seed) c.queue.reseed(src, answer.seed)
+            // F17: a built radio goes on from each pick's radio in turn.
+            if (answer.add.isNotEmpty()) c.radios.turn(src)
             android.util.Log.i("PrismRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${answer.add.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
             if (answer.add.isNotEmpty()) {
                 if (c.queue.autoplayStart.value < 0) c.queue.autoplayStart.value = player.mediaItemCount

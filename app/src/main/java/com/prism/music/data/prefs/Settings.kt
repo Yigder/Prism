@@ -1842,6 +1842,8 @@ object HomeSections {
     /** 1.9.2: what's usually played at about this hour ([com.prism.music.data.foryou.ForNow]); only when added. */
     const val FOR_NOW = "local:for_now"
     const val FOR_NOW_TITLE = "For now"
+    /** Build a radio, and the radios kept (1.9.2, F17): on a new install's Home; added to another when one is first saved. */
+    const val RADIOS = "local:radios"
     /** A holiday mix pinned on its own: "pin:holiday:<mix key>". */
     const val HOLIDAY_PIN = "holiday"
     const val YT_PREFIX = "yt:shelf:"
@@ -1880,6 +1882,7 @@ object HomeSections {
             SEARCH -> com.prism.music.R.string.search
             CONTINUE -> com.prism.music.R.string.section_continue
             FOR_NOW -> com.prism.music.R.string.section_for_now
+            RADIOS -> com.prism.music.R.string.section_radios
             else -> return s
         }
         return s.copy(title = com.prism.music.tr(id))
@@ -1925,6 +1928,7 @@ object HomeSections {
         HomeSectionConfig(LOCAL_FILES, "Local files"),
         HomeSectionConfig(SEARCH, "Search"),
         HomeSectionConfig(FOR_NOW, FOR_NOW_TITLE, style = SectionStyle.LIST),
+        HomeSectionConfig(RADIOS, "Radios"),
     )
 
     /** What a fresh install's Home shows (and what Reset goes back to). */
@@ -1937,6 +1941,7 @@ object HomeSections {
         HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),
         HomeSectionConfig(ON_REPEAT, "On repeat"),
+        HomeSectionConfig(RADIOS, "Radios"),
         HomeSectionConfig("${YT_PREFIX}mixed for you", "Mixed for you"),
     )
 
@@ -4113,7 +4118,8 @@ class SettingsRepository(
         if (p[K.onboarded] != true) p[K.homeContinueOffered] = true
         else if (p[K.homeLayout] == null) p[K.homeLayout] = json.encodeToString(
             kotlinx.serialization.builtins.ListSerializer(HomeSectionConfig.serializer()),
-            HomeSections.initial.filterNot { it.key == HomeSections.CONTINUE },
+            // Nor the Radios row (F17): it comes with the first radio saved.
+            HomeSections.initial.filterNot { it.key == HomeSections.CONTINUE || it.key == HomeSections.RADIOS },
         )
         p[flag] = true
     }

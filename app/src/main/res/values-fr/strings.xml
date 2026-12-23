@@ -5679,6 +5679,19 @@
     <string name="spot_canvas_offer_text">Prism peut lire la courte vidéo en boucle que Spotify affiche avec un titre, quand il en a une. C’est non officiel et cela utilise votre connexion Spotify. Prism Canvas s’affiche pour tous les autres titres. Vous pouvez le modifier plus tard dans Lecteur, sous Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio lancée</string>
+    <string name="section_radios">Radios</string>
+    <string name="build_radio">Créer une radio</string>
+    <string name="build_radio_hint">Choisissez jusqu\'à cinq titres, artistes ou genres.</string>
+    <string name="build_radio_card">Titres, artistes ou genres</string>
+    <string name="build_radio_search">Rechercher titres, artistes ou genres</string>
+    <string name="build_radio_feel">Choisir l\'ambiance</string>
+    <string name="build_radio_new">Nouveau pour moi</string>
+    <string name="build_radio_scanned">Calme et Énergique agissent sur les titres analysés.</string>
+    <string name="build_radio_full">Cela fait cinq, le maximum pour une radio.</string>
+    <string name="build_radio_remove">Retirer %1$s</string>
+    <string name="build_radio_save">Enregistrer cette radio</string>
+    <string name="build_radio_saved">Enregistrée dans Accueil et Bibliothèque</string>
+    <string name="build_radio_listening_along">Vous écoutez avec d\'autres. Quittez la fête pour lancer votre propre radio.</string>
     <string name="ls_sing_button">Afficher le bouton Chanter</string>
     <string name="ls_sing_button_info">Le micro sous les paroles ouvertes. Désactivé, Chanter reste dans le menu ⋯ du lecteur.</string>
     <string name="ls_sing_button_keywords">karaoké micro microphone masquer paroles bouton chanter</string>

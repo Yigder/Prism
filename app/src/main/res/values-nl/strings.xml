@@ -5588,6 +5588,19 @@
     <string name="spot_canvas_offer_text">Prism kan de korte lusvideo afspelen die Spotify bij een nummer toont, als die er is. Dit is onofficieel en gebruikt je Spotify-inlog. Prism Canvas toont zich bij alle andere nummers. Je kunt dit later wijzigen bij Speler, onder Canvas.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">Radio gestart</string>
+    <string name="section_radios">Radio\'s</string>
+    <string name="build_radio">Radio samenstellen</string>
+    <string name="build_radio_hint">Kies maximaal vijf nummers, artiesten of genres.</string>
+    <string name="build_radio_card">Nummers, artiesten of genres</string>
+    <string name="build_radio_search">Zoek nummers, artiesten of genres</string>
+    <string name="build_radio_feel">Kies de sfeer</string>
+    <string name="build_radio_new">Nieuw voor mij</string>
+    <string name="build_radio_scanned">Rustig en Energiek werken op gescande nummers.</string>
+    <string name="build_radio_full">Dat zijn er vijf, meer past niet in een radio.</string>
+    <string name="build_radio_remove">%1$s verwijderen</string>
+    <string name="build_radio_save">Deze radio bewaren</string>
+    <string name="build_radio_saved">Bewaard in Home en Bibliotheek</string>
+    <string name="build_radio_listening_along">Je luistert mee. Verlaat het feestje om je eigen radio te starten.</string>
     <string name="ls_sing_button">Toon de Meezingen-knop</string>
     <string name="ls_sing_button_info">De microfoon onder de geopende songtekst. Uit: Meezingen staat nog in het ⋯-menu van de speler.</string>
     <string name="ls_sing_button_keywords">karaoke microfoon mic verbergen songtekst knop meezingen</string>
