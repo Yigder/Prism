@@ -643,8 +643,8 @@ internal fun ScrubberStyleSample(style: com.prism.music.data.prefs.ScrubberStyle
 
 // ---------------------------------------------------------------------------- Background
 
-/** Background movement [v] (0 still … 1 lively) as the mesh's speed and its colors' strength (1 = as the cover … 1.5). */
-fun meshMovement(v: Float): Pair<Float, Float> = if (v < 0.05f) 0f to 1f else v to 1f + 0.5f * v
+/** Background movement [v] (0 still … 1 lively) as the mesh's speed and its colors' strength, which stays 1 (#906). */
+fun meshMovement(v: Float): Pair<Float, Float> = if (v < 0.05f) 0f to 1f else v to 1f
 
 /**
  * Why the color mesh holds still though its movement is up (#284), or null: Reduce motion, Performance mode, or the

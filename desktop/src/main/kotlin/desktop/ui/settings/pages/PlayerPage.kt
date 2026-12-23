@@ -70,8 +70,8 @@ private fun backdropShowWords(at: Float): String {
     return worded(if (at < 0.01f) tr(R.string.dark) else if (show < 0.2f) tr(R.string.subtle) else if (show < 0.7f) tr(R.string.balanced) else tr(R.string.vivid), at)
 }
 
-/** The mesh's movement and how far its colors go, from one slider (the phone's meshMovement). */
-private fun meshMovement(v: Float): Pair<Float, Float> = if (v < 0.05f) 0f to 1f else v to 1f + 0.5f * v
+/** The mesh's movement and its colors' strength, which stays 1, from one slider (the phone's meshMovement). */
+private fun meshMovement(v: Float): Pair<Float, Float> = if (v < 0.05f) 0f to 1f else v to 1f
 
 private fun movementWords(speed: Float): String =
     if (speed < 0.05f) tr(R.string.still) else worded(if (speed < 0.5f) tr(R.string.gentle) else tr(R.string.lively), speed)
