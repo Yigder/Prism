@@ -166,6 +166,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
                 st == Download.STATE_COMPLETED && id !in target && rotated < 25 -> { c.downloads.remove(id, byListener = false); rotated++ }
             }
         }
+        c.downloads.noteAutomatic("smart downloads", toAdd)
         toAdd.forEach { song ->
             c.db.songs().put(song) { it.copy(smartDownload = true) }
             c.downloads.download(song)

@@ -193,7 +193,7 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
     // The setters that do more than store (as the switches of the page before did).
     val setLikes: (Boolean) -> Unit = {
         prefs.setDownloadLikes(it)
-        if (it) c.downloads.downloadAll(c.library.liked.value)
+        if (it) c.downloads.downloadAll(c.library.liked.value, rule = "download liked songs turned on")
     }
     val setSmart: (Boolean) -> Unit = {
         prefs.setSmartDownloads(it)
