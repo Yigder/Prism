@@ -74,6 +74,9 @@ What changed in each release. Older releases are described on the [Releases page
 - **On Windows, keys and lists:** Ctrl and the arrows no longer change the song while you type, a double click on Save makes one smart playlist, and "Add to playlist" lists your own first.
 - **On Windows, a Look you paste or open** is shown before you use it.
 - **A phone clock that is wrong** no longer makes Prism throw away good song links or keep using old ones.
+- **The swipe feed moves on sooner:** the next song's link is asked for ahead of time (#899).
+- **Library search:** swipe a song to add it to the queue, as in the other lists (#903).
+- **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism says so and offers Try again instead of asking you to sign in.
 
 ## 1.9.1
 
