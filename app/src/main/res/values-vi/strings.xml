@@ -2227,6 +2227,7 @@
     <string name="no_lyrics_for_this_track">Bài này không có lời</string>
     <string name="change_lyrics_source">Đổi nguồn lời bài hát</string>
     <string name="lyrics_from">Lời bài hát từ %1$s</string>
+    <string name="back_to_the_sung_line">Quay lại câu đang hát</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Đang tải cách đọc kanji tiếng Nhật… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Không tải được cách đọc kanji tiếng Nhật. Nhấn để thử lại</string>

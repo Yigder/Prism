@@ -2227,6 +2227,7 @@
     <string name="no_lyrics_for_this_track">这首曲目没有歌词</string>
     <string name="change_lyrics_source">更改歌词来源</string>
     <string name="lyrics_from">歌词来自 %1$s</string>
+    <string name="back_to_the_sung_line">回到正在唱的歌词</string>
     <string name="karaoke">" · 逐字"</string>
     <string name="downloading_japanese_kanji_readings">正在下载日语汉字读音… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">无法下载日语汉字读音。点按重试</string>

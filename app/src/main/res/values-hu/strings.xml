@@ -2228,6 +2228,7 @@
     <string name="no_lyrics_for_this_track">Ehhez a számhoz nincs dalszöveg</string>
     <string name="change_lyrics_source">Dalszöveg forrásának módosítása</string>
     <string name="lyrics_from">Dalszöveg forrása: %1$s</string>
+    <string name="back_to_the_sung_line">Vissza az éppen énekelt sorhoz</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Japán kandzsiolvasatok letöltése… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Nem sikerült letölteni a japán kandzsiolvasatokat. Koppints az újrapróbáláshoz</string>

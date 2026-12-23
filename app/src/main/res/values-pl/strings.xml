@@ -2230,6 +2230,7 @@
     <string name="no_lyrics_for_this_track">Brak tekstu tego utworu</string>
     <string name="change_lyrics_source">Zmień źródło tekstu</string>
     <string name="lyrics_from">Tekst z: %1$s</string>
+    <string name="back_to_the_sung_line">Wróć do śpiewanego wersu</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Pobieranie odczytów japońskich kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Nie udało się pobrać odczytów japońskich kanji. Kliknij, by spróbować ponownie</string>

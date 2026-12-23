@@ -2227,6 +2227,7 @@
     <string name="no_lyrics_for_this_track">這首曲目沒有歌詞</string>
     <string name="change_lyrics_source">變更歌詞來源</string>
     <string name="lyrics_from">歌詞來源：%1$s</string>
+    <string name="back_to_the_sung_line">回到正在唱的歌詞</string>
     <string name="karaoke">" · 卡拉 OK"</string>
     <string name="downloading_japanese_kanji_readings">正在下載日文漢字讀音… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">無法下載日文漢字讀音。輕觸即可重試</string>

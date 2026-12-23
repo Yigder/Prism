@@ -2228,6 +2228,7 @@
     <string name="no_lyrics_for_this_track">اس ٹریک کے بول نہیں</string>
     <string name="change_lyrics_source">بولوں کا ذریعہ بدلیں</string>
     <string name="lyrics_from">بول از %1$s</string>
+    <string name="back_to_the_sung_line">گائی جا رہی سطر پر واپس جائیں</string>
     <string name="karaoke">" · کراؤکی"</string>
     <string name="downloading_japanese_kanji_readings">جاپانی کانجی کا تلفظ ڈاؤن لوڈ ہو رہا ہے… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">جاپانی کانجی کا تلفظ ڈاؤن لوڈ نہیں ہو سکا۔ دوبارہ کوشش کے لیے ٹیپ کریں</string>

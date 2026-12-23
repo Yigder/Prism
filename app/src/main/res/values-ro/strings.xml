@@ -2229,6 +2229,7 @@
     <string name="no_lyrics_for_this_track">Nu există versuri pentru această piesă</string>
     <string name="change_lyrics_source">Schimbă sursa versurilor</string>
     <string name="lyrics_from">Versuri de la %1$s</string>
+    <string name="back_to_the_sung_line">Înapoi la versul cântat</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Se descarcă citirile kanji japoneze… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Citirile kanji japoneze nu s-au putut descărca. Atinge ca să încerci din nou</string>

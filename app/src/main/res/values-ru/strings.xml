@@ -2230,6 +2230,7 @@
     <string name="no_lyrics_for_this_track">Для этого трека нет текста</string>
     <string name="change_lyrics_source">Сменить источник текста</string>
     <string name="lyrics_from">Текст: %1$s</string>
+    <string name="back_to_the_sung_line">Вернуться к поющейся строке</string>
     <string name="karaoke">" · Караоке"</string>
     <string name="downloading_japanese_kanji_readings">Скачиваем чтения японских кандзи… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Не удалось скачать чтения японских кандзи. Нажми, чтобы повторить</string>

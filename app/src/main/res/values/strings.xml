@@ -2520,6 +2520,7 @@
     <string name="no_lyrics_for_this_track">No lyrics for this track</string>
     <string name="change_lyrics_source">Change lyrics source</string>
     <string name="lyrics_from">Lyrics from %1$s</string>
+    <string name="back_to_the_sung_line">Back to the line being sung</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Downloading Japanese kanji readings… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Couldn\'t download the Japanese kanji readings. Tap to try again</string>

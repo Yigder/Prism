@@ -2228,6 +2228,7 @@
     <string name="no_lyrics_for_this_track">Walang lyrics ang track na ito</string>
     <string name="change_lyrics_source">Palitan ang source ng lyrics</string>
     <string name="lyrics_from">Lyrics mula sa %1$s</string>
+    <string name="back_to_the_sung_line">Bumalik sa linyang kinakanta</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Dina-download ang mga pagbasa ng Japanese kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Hindi ma-download ang mga pagbasa ng Japanese kanji. I-tap para subukan ulit</string>

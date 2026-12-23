@@ -2227,6 +2227,7 @@
     <string name="no_lyrics_for_this_track">이 트랙에는 가사가 없어요</string>
     <string name="change_lyrics_source">가사 소스 변경</string>
     <string name="lyrics_from">가사 제공: %1$s</string>
+    <string name="back_to_the_sung_line">지금 부르는 줄로 돌아가기</string>
     <string name="karaoke">" · 노래방"</string>
     <string name="downloading_japanese_kanji_readings">일본어 한자 읽기 다운로드 중… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">일본어 한자 읽기를 다운로드할 수 없어요. 탭하여 다시 시도하세요</string>

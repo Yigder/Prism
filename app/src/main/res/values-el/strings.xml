@@ -2228,6 +2228,7 @@
     <string name="no_lyrics_for_this_track">Δεν υπάρχουν στίχοι για αυτό το κομμάτι</string>
     <string name="change_lyrics_source">Αλλαγή πηγής στίχων</string>
     <string name="lyrics_from">Στίχοι από %1$s</string>
+    <string name="back_to_the_sung_line">Επιστροφή στον στίχο που ακούγεται</string>
     <string name="karaoke">" · Καραόκε"</string>
     <string name="downloading_japanese_kanji_readings">Λήψη αναγνώσεων ιαπωνικών kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Δεν ήταν δυνατή η λήψη των αναγνώσεων ιαπωνικών kanji. Πάτα για να ξαναδοκιμάσεις</string>

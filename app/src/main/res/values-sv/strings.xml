@@ -2228,6 +2228,7 @@
     <string name="no_lyrics_for_this_track">Ingen låttext för det här spåret</string>
     <string name="change_lyrics_source">Byt källa för låttext</string>
     <string name="lyrics_from">Låttext från %1$s</string>
+    <string name="back_to_the_sung_line">Tillbaka till raden som sjungs</string>
     <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Laddar ned läsningar av japanska kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Det gick inte att ladda ned läsningarna av japanska kanji. Tryck för att försöka igen</string>
