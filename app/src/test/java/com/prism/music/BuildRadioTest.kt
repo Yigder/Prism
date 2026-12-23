@@ -120,7 +120,8 @@ class BuildRadioTest {
         val same = listOf(song("a", "X", "One"), song("b", "Y", "Two"))
         val again = listOf(song("a", "X", "One"), song("c", "Y", "Two"), song("d", "Z", "Three"))
         val mix = RadioBlend.mix(listOf(same, again), taken = listOf(song("d", "Z", "Three")))
-        assertEquals(listOf("a", "b"), mix.map { it.id }.sorted())
+        // "c" is "b" under another id: whichever pick comes to it first, it plays once.
+        assertEquals(listOf("a", "c"), mix.map { it.id }.sorted())
     }
 
     @Test fun atMostFivePicksAndNoneTwice() {

@@ -44,6 +44,7 @@ import com.prism.music.data.foryou.PickKind
 import com.prism.music.data.foryou.RadioChip
 import com.prism.music.data.foryou.RadioPick
 import com.prism.music.data.foryou.RadioRecipe
+import com.prism.music.data.foryou.STARTER_GENRES
 import com.prism.music.data.foryou.radioPick
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.meta.Genres
@@ -101,9 +102,6 @@ private fun BuildRadioSheet(initial: RadioRecipe, onDismiss: () -> Unit) {
     }
 }
 
-/** The genres offered before the listener's own plays have any. */
-private val STARTER_GENRES = listOf("Pop", "Hip-hop", "Rock", "Indie & alternative", "Jazz", "Classical")
-
 /**
  * What the search box finds: artists, songs and, last, the words as a genre. Two searches, one after the other, and none
  * while YouTube is refusing them.
@@ -147,7 +145,7 @@ internal fun BuildRadioContent(
         Column(Modifier.fillMaxWidth().weight(1f, fill = false).nestedScroll(KeepUpwardScroll).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             Text(tr(R.string.build_radio), style = MaterialTheme.typography.headlineSmall)
             Text(tr(R.string.build_radio_hint), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-            if (picks.isNotEmpty()) FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (picks.isNotEmpty()) FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 picks.forEach { p ->
                     val remove = tr(R.string.build_radio_remove, p.title)
                     PrismChip(
@@ -162,7 +160,7 @@ internal fun BuildRadioContent(
                 when {
                     query.isBlank() -> {
                         val left = genres.filter { g -> picks.none { it.key == RadioPick(PickKind.GENRE, g, g).key } }
-                        FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             left.forEach { g ->
                                 PrismChip(false, { onAdd(RadioPick(PickKind.GENRE, g, g)) }, g, Modifier.heightIn(min = 48.dp), icon = PrismIcons.Add)
                             }
@@ -178,7 +176,7 @@ internal fun BuildRadioContent(
             }
             Spacer(Modifier.height(16.dp))
             Text(tr(R.string.build_radio_feel), style = MaterialTheme.typography.titleSmall)
-            FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 RadioChip.entries.forEach { chip ->
                     PrismChip(
                         chip in recipe.chips, { onRecipe(recipe.copy(chips = RadioRecipe.toggled(recipe.chips, chip))) },
@@ -234,7 +232,11 @@ private fun FoundRow(pick: RadioPick, onClick: () -> Unit) {
         Artwork(
             pick.thumbnail, Modifier.size(44.dp),
             if (pick.kind == PickKind.ARTIST) CircleShape else com.prism.music.ui.theme.LocalUi.current.art,
-            size = 120, placeholderIcon = if (pick.kind == PickKind.GENRE) PrismIcons.Category else PrismIcons.Song,
+            size = 120, placeholderIcon = when (pick.kind) {
+                PickKind.ARTIST -> PrismIcons.Person
+                PickKind.GENRE -> PrismIcons.Category
+                PickKind.SONG -> PrismIcons.Song
+            },
         )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
