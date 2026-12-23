@@ -4060,6 +4060,15 @@
     <string name="imp_takeout_detail">Google Takeout の再生履歴</string>
     <string name="imp_lastfm_detail">%1$s としてのスクロブル</string>
     <string name="imp_lastfm_connect">先に Last.fm を接続してください</string>
+    <string name="imp_client_source">他のアプリ</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi、Echo のバックアップ</string>
+    <string name="imp_client_info">他のアプリ: InnerTune, Metrolist, ArchiveTune, ViVi、Echo でバックアップを作り、そのファイルを選んでください。読み込むのは曲のデータベースだけで、設定は読みません。ViVi の CSV エクスポートも使えます（いいねした曲のみ）。</string>
+    <string name="imp_client_totals_only">このファイルには曲ごとの合計再生時間しかなく、いつ再生したかがないため、再生履歴は取り込めません。</string>
+    <string name="imp_client_cant_read">このファイルは Prism ではまだ読み込めません。</string>
+    <string name="imp_client_too_big">このファイルは音楽ライブラリとしては大きすぎます。</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">%s 件の再生を除外しました（曲がないか、日時が正しくありません）</item>
+    </plurals>
     <string name="imp_reading">読み込み中… これまでに %1$s 回の再生</string>
     <string name="imp_reading_lastfm">スクロブルを読み込み中… %1$s / %2$s ページ</string>
     <string name="imp_nothing_found">Prism が取り込めるものは含まれていませんでした。届いたままの zip か、その中の JSON ファイルを選んでください。</string>

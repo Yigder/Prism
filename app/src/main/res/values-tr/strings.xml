@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">Google Takeout\'un izleme geçmişi</string>
     <string name="imp_lastfm_detail">Scrobble\'ların, %1$s olarak</string>
     <string name="imp_lastfm_connect">Önce Last.fm\'i bağla</string>
+    <string name="imp_client_source">Başka uygulama</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi veya Echo yedeği</string>
+    <string name="imp_client_info">Başka uygulama: InnerTune, Metrolist, ArchiveTune, ViVi veya Echo içinde bir yedek oluştur ve o dosyayı seç. Yalnızca şarkı veritabanı okunur, ayarlar asla. ViVi’nin CSV dışa aktarımı da beğenilen şarkılar için çalışır.</string>
+    <string name="imp_client_totals_only">Bu dosyada her şarkının yalnızca toplam dinleme süresi var, ne zaman çalındığı yok; bu yüzden çalmalar aktarılamaz.</string>
+    <string name="imp_client_cant_read">Prism bu dosyayı henüz okuyamıyor.</string>
+    <string name="imp_client_too_big">Bu dosya bir müzik kitaplığı için fazla büyük.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s çalma atlandı: şarkısı yok ya da zamanı olanaksız</item>
+        <item quantity="other">%s çalma atlandı: şarkısı yok ya da zamanı olanaksız</item>
+    </plurals>
     <string name="imp_reading">Okunuyor… şimdiye kadar %1$s dinleme</string>
     <string name="imp_reading_lastfm">Scrobble\'ların okunuyor… sayfa %1$s / %2$s</string>
     <string name="imp_nothing_found">İçinde Prism\'in getirebileceği bir şey yoktu. Zip\'i geldiği gibi veya içindeki JSON dosyalarını seç.</string>

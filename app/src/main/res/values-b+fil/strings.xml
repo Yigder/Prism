@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">Ang watch history ng Google Takeout</string>
     <string name="imp_lastfm_detail">Ang mga scrobble mo, bilang %1$s</string>
     <string name="imp_lastfm_connect">Ikonekta muna ang Last.fm</string>
+    <string name="imp_client_source">Ibang app</string>
+    <string name="imp_client_detail">Backup mula sa InnerTune, Metrolist, ArchiveTune, ViVi o Echo</string>
+    <string name="imp_client_info">Ibang app: gumawa ng backup sa InnerTune, Metrolist, ArchiveTune, ViVi o Echo at piliin ang file na iyon. Ang database lang ng mga kanta ang binabasa, hindi ang mga setting nito. Gumagana rin ang CSV export ng ViVi, para sa mga liked na kanta.</string>
+    <string name="imp_client_totals_only">Kabuuang oras ng pakikinig lang sa bawat kanta ang nasa file na ito, hindi kung kailan mo pinatugtog, kaya hindi madadala ang mga play.</string>
+    <string name="imp_client_cant_read">Hindi pa mabasa ng Prism ang file na ito.</string>
+    <string name="imp_client_too_big">Masyadong malaki ang file na ito para maging library ng musika.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s play ang hindi isinama: walang kanta, o imposibleng oras</item>
+        <item quantity="other">%s play ang hindi isinama: walang kanta, o imposibleng oras</item>
+    </plurals>
     <string name="imp_reading">Binabasa… %1$s play sa ngayon</string>
     <string name="imp_reading_lastfm">Binabasa ang mga scrobble mo… page %1$s ng %2$s</string>
     <string name="imp_nothing_found">Walang madadala ang Prism mula rito. Piliin ang zip gaya ng pagdating nito, o ang mga JSON file sa loob nito.</string>

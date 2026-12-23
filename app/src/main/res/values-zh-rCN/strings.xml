@@ -4060,6 +4060,15 @@
     <string name="imp_takeout_detail">Google Takeout 的观看记录</string>
     <string name="imp_lastfm_detail">你的播放记录，账户 %1$s</string>
     <string name="imp_lastfm_connect">请先连接 Last.fm</string>
+    <string name="imp_client_source">其他应用</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi 或 Echo 的备份</string>
+    <string name="imp_client_info">其他应用：在 InnerTune, Metrolist, ArchiveTune, ViVi 或 Echo 中创建备份，然后选择该文件。只读取歌曲数据库，绝不读取设置。ViVi 导出的 CSV 也可以，用于已点赞的歌曲。</string>
+    <string name="imp_client_totals_only">此文件只有每首歌的总收听时长，没有播放时间，因此无法导入播放记录。</string>
+    <string name="imp_client_cant_read">Prism 暂时还无法读取此文件。</string>
+    <string name="imp_client_too_big">此文件过大，不像音乐库。</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">已忽略 %s 次播放：没有对应歌曲，或时间不可能正确</item>
+    </plurals>
     <string name="imp_reading">正在读取… 目前 %1$s 次播放</string>
     <string name="imp_reading_lastfm">正在读取你的播放记录… 第 %1$s 页，共 %2$s 页</string>
     <string name="imp_nothing_found">里面没有 Prism 可以导入的内容。请选择原样收到的 zip，或其中的 JSON 文件。</string>

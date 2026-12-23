@@ -4168,6 +4168,17 @@
     <string name="imp_takeout_detail">Istoricul de vizionări din Google Takeout</string>
     <string name="imp_lastfm_detail">Scrobble-urile tale, ca %1$s</string>
     <string name="imp_lastfm_connect">Conectează mai întâi Last.fm</string>
+    <string name="imp_client_source">Altă aplicație</string>
+    <string name="imp_client_detail">Copie de rezervă din InnerTune, Metrolist, ArchiveTune, ViVi sau Echo</string>
+    <string name="imp_client_info">Altă aplicație: fă o copie de rezervă în InnerTune, Metrolist, ArchiveTune, ViVi sau Echo și alege fișierul. Se citește doar baza de date a melodiilor, niciodată setările. Funcționează și exportul CSV din ViVi, pentru melodiile apreciate.</string>
+    <string name="imp_client_totals_only">Fișierul are doar timpul total de ascultare al fiecărei melodii, nu și când ai ascultat-o, așa că redările nu pot fi aduse.</string>
+    <string name="imp_client_cant_read">Prism nu poate citi încă acest fișier.</string>
+    <string name="imp_client_too_big">Fișierul este prea mare pentru o bibliotecă muzicală.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">Redări omise: %s (fără melodie sau cu o oră imposibilă)</item>
+        <item quantity="few">Redări omise: %s (fără melodie sau cu o oră imposibilă)</item>
+        <item quantity="other">Redări omise: %s (fără melodie sau cu o oră imposibilă)</item>
+    </plurals>
     <string name="imp_reading">Se citește… redări până acum: %1$s</string>
     <string name="imp_reading_lastfm">Se citesc scrobble-urile… pagina %1$s din %2$s</string>
     <string name="imp_nothing_found">Nu era nimic ce poate aduce Prism. Alege arhiva zip așa cum a venit sau fișierele JSON din ea.</string>

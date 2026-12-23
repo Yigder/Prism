@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">Το ιστορικό παρακολούθησης από το Google Takeout</string>
     <string name="imp_lastfm_detail">Τα scrobbles σου, ως %1$s</string>
     <string name="imp_lastfm_connect">Σύνδεσε πρώτα το Last.fm</string>
+    <string name="imp_client_source">Άλλη εφαρμογή</string>
+    <string name="imp_client_detail">Αντίγραφο ασφαλείας από InnerTune, Metrolist, ArchiveTune, ViVi ή Echo</string>
+    <string name="imp_client_info">Άλλη εφαρμογή: φτιάξε αντίγραφο ασφαλείας στο InnerTune, Metrolist, ArchiveTune, ViVi ή Echo και διάλεξε αυτό το αρχείο. Διαβάζεται μόνο η βάση των τραγουδιών, ποτέ οι ρυθμίσεις. Λειτουργεί και η εξαγωγή CSV του ViVi, για τα αγαπημένα τραγούδια.</string>
+    <string name="imp_client_totals_only">Αυτό το αρχείο έχει μόνο τον συνολικό χρόνο ακρόασης κάθε τραγουδιού, όχι πότε το άκουσες, οπότε οι αναπαραγωγές δεν μπορούν να μεταφερθούν.</string>
+    <string name="imp_client_cant_read">Το Prism δεν μπορεί να το διαβάσει ακόμα.</string>
+    <string name="imp_client_too_big">Αυτό το αρχείο είναι πολύ μεγάλο για μουσική βιβλιοθήκη.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s αναπαραγωγή έμεινε έξω: χωρίς τραγούδι ή με αδύνατη ώρα</item>
+        <item quantity="other">%s αναπαραγωγές έμειναν έξω: χωρίς τραγούδι ή με αδύνατη ώρα</item>
+    </plurals>
     <string name="imp_reading">Ανάγνωση… %1$s αναπαραγωγές μέχρι τώρα</string>
     <string name="imp_reading_lastfm">Ανάγνωση των scrobbles σου… σελίδα %1$s από %2$s</string>
     <string name="imp_nothing_found">Δεν υπήρχε μέσα κάτι που μπορεί να φέρει το Prism. Διάλεξε το zip όπως ήρθε ή τα αρχεία JSON μέσα του.</string>

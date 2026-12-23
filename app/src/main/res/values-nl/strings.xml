@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">De kijkgeschiedenis uit Google Takeout</string>
     <string name="imp_lastfm_detail">Je scrobbles, als %1$s</string>
     <string name="imp_lastfm_connect">Koppel eerst Last.fm</string>
+    <string name="imp_client_source">Andere app</string>
+    <string name="imp_client_detail">Back-up van InnerTune, Metrolist, ArchiveTune, ViVi of Echo</string>
+    <string name="imp_client_info">Andere app: maak een back-up in InnerTune, Metrolist, ArchiveTune, ViVi of Echo en kies dat bestand. Alleen de database met nummers wordt gelezen, nooit de instellingen. De CSV-export van ViVi werkt ook, voor gelikete nummers.</string>
+    <string name="imp_client_totals_only">Dit bestand bevat alleen de totale luistertijd per nummer, niet wanneer je het afspeelde, dus afspeelbeurten kunnen niet worden meegenomen.</string>
+    <string name="imp_client_cant_read">Prism kan dit bestand nog niet lezen.</string>
+    <string name="imp_client_too_big">Dit bestand is te groot voor een muziekbibliotheek.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s afspeelbeurt overgeslagen: geen nummer, of een onmogelijke tijd</item>
+        <item quantity="other">%s afspeelbeurten overgeslagen: geen nummer, of een onmogelijke tijd</item>
+    </plurals>
     <string name="imp_reading">Bezig met lezen… tot nu toe %1$s keer afgespeeld</string>
     <string name="imp_reading_lastfm">Je scrobbles worden gelezen… pagina %1$s van %2$s</string>
     <string name="imp_nothing_found">Er stond niets in wat Prism kan meenemen. Kies het zip-bestand zoals het kwam, of de JSON-bestanden erin.</string>

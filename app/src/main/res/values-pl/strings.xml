@@ -4222,6 +4222,18 @@
     <string name="imp_takeout_detail">Historia oglądania z Google Takeout</string>
     <string name="imp_lastfm_detail">Twoje scrobble, jako %1$s</string>
     <string name="imp_lastfm_connect">Najpierw połącz Last.fm</string>
+    <string name="imp_client_source">Inna aplikacja</string>
+    <string name="imp_client_detail">Kopia zapasowa z InnerTune, Metrolist, ArchiveTune, ViVi lub Echo</string>
+    <string name="imp_client_info">Inna aplikacja: zrób kopię zapasową w InnerTune, Metrolist, ArchiveTune, ViVi lub Echo i wybierz ten plik. Czytana jest tylko baza utworów, nigdy ustawienia. Działa też eksport CSV z ViVi, dla polubionych utworów.</string>
+    <string name="imp_client_totals_only">Ten plik zawiera tylko łączny czas słuchania każdego utworu, bez dat odtworzeń, więc odtworzeń nie da się przenieść.</string>
+    <string name="imp_client_cant_read">Prism nie potrafi jeszcze odczytać tego pliku.</string>
+    <string name="imp_client_too_big">Ten plik jest za duży jak na bibliotekę muzyczną.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">Pominięte odtworzenia: %s (brak utworu lub niemożliwy czas)</item>
+        <item quantity="few">Pominięte odtworzenia: %s (brak utworu lub niemożliwy czas)</item>
+        <item quantity="many">Pominięte odtworzenia: %s (brak utworu lub niemożliwy czas)</item>
+        <item quantity="other">Pominięte odtworzenia: %s (brak utworu lub niemożliwy czas)</item>
+    </plurals>
     <string name="imp_reading">Odczytuję… odtworzeń do tej pory: %1$s</string>
     <string name="imp_reading_lastfm">Odczytuję twoje scrobble… strona %1$s z %2$s</string>
     <string name="imp_nothing_found">Nie było w nim niczego, co Prism może przenieść. Wybierz plik zip w takiej postaci, w jakiej przyszedł, albo pliki JSON w nim.</string>

@@ -4222,6 +4222,18 @@
     <string name="imp_takeout_detail">Historie sledování z Google Takeout</string>
     <string name="imp_lastfm_detail">Tvoje scrobbly jako %1$s</string>
     <string name="imp_lastfm_connect">Nejdřív připoj Last.fm</string>
+    <string name="imp_client_source">Jiná aplikace</string>
+    <string name="imp_client_detail">Záloha z InnerTune, Metrolist, ArchiveTune, ViVi nebo Echo</string>
+    <string name="imp_client_info">Jiná aplikace: vytvoř zálohu v InnerTune, Metrolist, ArchiveTune, ViVi nebo Echo a vyber ten soubor. Čte se jen databáze skladeb, nikdy nastavení. Funguje i export CSV z ViVi, pro oblíbené skladby.</string>
+    <string name="imp_client_totals_only">Tento soubor obsahuje jen celkovou dobu poslechu každé skladby, ne kdy hrála, takže přehrání přenést nejde.</string>
+    <string name="imp_client_cant_read">Tohle Prism zatím neumí přečíst.</string>
+    <string name="imp_client_too_big">Tento soubor je na hudební knihovnu příliš velký.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">Vynecháno %s přehrání: chybí skladba nebo čas nemůže být správný</item>
+        <item quantity="few">Vynechána %s přehrání: chybí skladba nebo čas nemůže být správný</item>
+        <item quantity="many">Vynecháno %s přehrání: chybí skladba nebo čas nemůže být správný</item>
+        <item quantity="other">Vynecháno %s přehrání: chybí skladba nebo čas nemůže být správný</item>
+    </plurals>
     <string name="imp_reading">Načítám… zatím přehrání: %1$s</string>
     <string name="imp_reading_lastfm">Načítám tvoje scrobbly… strana %1$s z %2$s</string>
     <string name="imp_nothing_found">Nebylo v tom nic, co by Prism mohl přenést. Vyber ZIP tak, jak přišel, nebo soubory JSON v něm.</string>

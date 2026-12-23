@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">Google Takeout کی واچ ہسٹری</string>
     <string name="imp_lastfm_detail">آپ کے اسکروبلز، بطور %1$s</string>
     <string name="imp_lastfm_connect">پہلے Last.fm جوڑیں</string>
+    <string name="imp_client_source">دوسری ایپ</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi یا Echo کا بیک اپ</string>
+    <string name="imp_client_info">دوسری ایپ: InnerTune, Metrolist, ArchiveTune, ViVi یا Echo میں بیک اپ بنائیں اور وہی فائل چنیں۔ صرف گانوں کا ڈیٹابیس پڑھا جاتا ہے، ترتیبات کبھی نہیں۔ پسندیدہ گانوں کے لیے ViVi کی CSV ایکسپورٹ بھی چلتی ہے۔</string>
+    <string name="imp_client_totals_only">اس فائل میں ہر گانا سننے کا صرف کل وقت ہے، یہ نہیں کہ کب چلایا، اس لیے پلے نہیں لائے جا سکتے۔</string>
+    <string name="imp_client_cant_read">Prism ابھی یہ فائل نہیں پڑھ سکتا۔</string>
+    <string name="imp_client_too_big">یہ فائل میوزک لائبریری کے لیے بہت بڑی ہے۔</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s پلے چھوڑ دیے گئے: کوئی گانا نہیں، یا وقت درست نہیں ہو سکتا</item>
+        <item quantity="other">%s پلے چھوڑ دیے گئے: کوئی گانا نہیں، یا وقت درست نہیں ہو سکتا</item>
+    </plurals>
     <string name="imp_reading">پڑھا جا رہا ہے… اب تک %1$s پلے</string>
     <string name="imp_reading_lastfm">آپ کے اسکروبلز پڑھے جا رہے ہیں… صفحہ %1$s از %2$s</string>
     <string name="imp_nothing_found">اس میں ایسا کچھ نہیں تھا جو Prism لا سکے۔ zip ویسے ہی چنیں جیسے آئی تھی، یا اس کے اندر کی JSON فائلیں۔</string>

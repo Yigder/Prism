@@ -4114,6 +4114,16 @@
     <string name="imp_takeout_detail">Google Takeout का वॉच इतिहास</string>
     <string name="imp_lastfm_detail">आपके स्क्रॉबल, %1$s के रूप में</string>
     <string name="imp_lastfm_connect">पहले Last.fm जोड़ें</string>
+    <string name="imp_client_source">दूसरा ऐप</string>
+    <string name="imp_client_detail">InnerTune, Metrolist, ArchiveTune, ViVi या Echo का बैकअप</string>
+    <string name="imp_client_info">दूसरा ऐप: InnerTune, Metrolist, ArchiveTune, ViVi या Echo में बैकअप बनाएँ और वही फ़ाइल चुनें। सिर्फ़ गानों का डेटाबेस पढ़ा जाता है, सेटिंग्स कभी नहीं। पसंद किए गए गानों के लिए ViVi का CSV एक्सपोर्ट भी चलता है।</string>
+    <string name="imp_client_totals_only">इस फ़ाइल में हर गाने को सुनने का सिर्फ़ कुल समय है, यह नहीं कि कब बजाया, इसलिए प्ले नहीं लाए जा सकते।</string>
+    <string name="imp_client_cant_read">Prism अभी इसे नहीं पढ़ सकता।</string>
+    <string name="imp_client_too_big">यह फ़ाइल म्यूज़िक लाइब्रेरी के लिए बहुत बड़ी है।</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s प्ले छोड़े गए: कोई गाना नहीं, या समय सही नहीं हो सकता</item>
+        <item quantity="other">%s प्ले छोड़े गए: कोई गाना नहीं, या समय सही नहीं हो सकता</item>
+    </plurals>
     <string name="imp_reading">पढ़ा जा रहा है… अब तक %1$s प्ले</string>
     <string name="imp_reading_lastfm">आपके स्क्रॉबल पढ़े जा रहे हैं… %2$s में से पेज %1$s</string>
     <string name="imp_nothing_found">इसमें ऐसा कुछ नहीं था जो Prism ला सके। zip को वैसे ही चुनें जैसे वह आया था, या उसके अंदर की JSON फ़ाइलें।</string>

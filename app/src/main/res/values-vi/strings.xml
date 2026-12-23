@@ -4060,6 +4060,15 @@
     <string name="imp_takeout_detail">Lịch sử xem từ Google Takeout</string>
     <string name="imp_lastfm_detail">Các lượt scrobble của bạn, với tên %1$s</string>
     <string name="imp_lastfm_connect">Hãy kết nối Last.fm trước</string>
+    <string name="imp_client_source">Ứng dụng khác</string>
+    <string name="imp_client_detail">Bản sao lưu từ InnerTune, Metrolist, ArchiveTune, ViVi hoặc Echo</string>
+    <string name="imp_client_info">Ứng dụng khác: tạo bản sao lưu trong InnerTune, Metrolist, ArchiveTune, ViVi hoặc Echo rồi chọn tệp đó. Chỉ đọc cơ sở dữ liệu bài hát, không bao giờ đọc phần cài đặt. Tệp CSV xuất từ ViVi cũng dùng được, cho bài hát đã thích.</string>
+    <string name="imp_client_totals_only">Tệp này chỉ có tổng thời gian nghe của mỗi bài, không có thời điểm phát, nên không thể chuyển lượt phát.</string>
+    <string name="imp_client_cant_read">Prism chưa đọc được tệp này.</string>
+    <string name="imp_client_too_big">Tệp này quá lớn để là một thư viện nhạc.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="other">Đã bỏ qua %s lượt phát: không có bài hát, hoặc thời gian không thể đúng</item>
+    </plurals>
     <string name="imp_reading">Đang đọc… đến giờ được %1$s lượt nghe</string>
     <string name="imp_reading_lastfm">Đang đọc các lượt scrobble… trang %1$s / %2$s</string>
     <string name="imp_nothing_found">Không có gì Prism có thể mang sang trong đó. Chọn tệp zip như khi nhận được, hoặc các tệp JSON trong đó.</string>

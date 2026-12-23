@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.db.ReviewRow
+import com.prism.music.data.imports.ClientBackup
+import com.prism.music.data.imports.ClientImport
 import com.prism.music.data.imports.HistoryImporter
 import com.prism.music.data.imports.HistoryImports
 import com.prism.music.data.imports.ImportPreview
@@ -107,6 +109,19 @@ internal fun pickedMessage(p: ImportPreview?): String? = when {
     else -> null
 }
 
+/** As [pickedMessage], for another client's backup: what to say instead of showing what's in it. */
+internal fun clientMessage(read: Pair<ClientBackup.Data, ClientImport.News>?, failed: Throwable?): String? {
+    if (read == null) return tr(if ((failed as? ClientBackup.Unreadable)?.tooBig == true) R.string.imp_client_too_big else R.string.imp_client_cant_read)
+    val (data, news) = read
+    return when {
+        data.songs.isEmpty() -> tr(R.string.imp_nothing_found)
+        news.isEmpty && data.totalsOnly -> tr(R.string.imp_client_totals_only) + " " + tr(R.string.imp_nothing_new)
+        news.isEmpty && data.plays.isEmpty() && data.liked.isEmpty() && data.playlists.isEmpty() -> tr(R.string.imp_nothing_found)
+        news.isEmpty -> tr(R.string.imp_nothing_new)
+        else -> null
+    }
+}
+
 /** "today", "1 day ago", "31 days ago": calendar days since [ms]. */
 private fun ago(ms: Long, now: Long = System.currentTimeMillis()): String {
     val zone = java.time.ZoneId.systemDefault()
@@ -143,6 +158,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
     var looking by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var removing by remember { mutableStateOf<ImportSource?>(null) }
+    var client by remember { mutableStateOf<Pair<ClientBackup.Data, ClientImport.News>?>(null) }
     var lastFmPeek by remember { mutableStateOf<com.prism.music.data.imports.LastFmPeek.Peek?>(null) }
     var history by remember { mutableStateOf(true) }
     var liked by remember { mutableStateOf(true) }
@@ -166,8 +182,18 @@ fun BringHistoryScreen(bottomPadding: Dp) {
         val (s, picked) = pickedNow ?: return@LaunchedEffect
         // Taken off at once; the look goes on in the page's scope (clearing it restarts this effect).
         imports.picked.value = null
-        uris = picked; preview = null; lastFmPeek = null; message = null; looking = true
+        uris = picked; preview = null; client = null; lastFmPeek = null; message = null; looking = true
         scope.launch {
+            if (s == ImportSource.CLIENT) {
+                val read = runCatching { imports.previewClient(picked.first()) }
+                looking = false
+                val said = clientMessage(read.getOrNull(), read.exceptionOrNull())
+                if (said != null) message = said else read.getOrNull()?.let {
+                    client = it
+                    history = it.second.plays > 0; liked = it.second.liked > 0; playlists = it.second.playlists > 0 || it.second.playlistSongs > 0
+                }
+                return@launch
+            }
             val p = runCatching { imports.preview(s, picked) }.getOrNull()
             looking = false
             val said = pickedMessage(p)
@@ -202,6 +228,10 @@ fun BringHistoryScreen(bottomPadding: Dp) {
             }
         }
     }
+    // Another client's backup is one file.
+    val onePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
+        if (picked != null) imports.picked.value = HistoryImports.Picked(ImportSource.CLIENT, listOf(picked))
+    }
     removing?.let { r ->
         AlertDialog(
             onDismissRequest = { removing = null },
@@ -214,7 +244,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
 
     SubPage(tr(R.string.imp_title), bottomPadding, subtitle = tr(R.string.imp_subtitle), horizontalPadding = 16.dp, spacing = 22.dp) {
         item(key = "from") {
-            Group(tr(R.string.imp_bring_from), info = tr(R.string.imp_bring_from_info)) {
+            Group(tr(R.string.imp_bring_from), info = tr(R.string.imp_bring_from_info) + "\n\n" + tr(R.string.imp_client_info)) {
                 Item(ImportSource.SPOTIFY.label, tr(R.string.imp_spotify_detail), onClick = { source = ImportSource.SPOTIFY; picker.launch(arrayOf("*/*")) }, icon = PrismIcons.Library)
                 Item(ImportSource.TAKEOUT.label, tr(R.string.imp_takeout_detail), onClick = { source = ImportSource.TAKEOUT; picker.launch(arrayOf("*/*")) }, icon = PrismIcons.History)
                 Item(
@@ -248,6 +278,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                     },
                     icon = PrismIcons.Replay,
                 )
+                Item(ImportSource.CLIENT.label, tr(R.string.imp_client_detail), onClick = { onePicker.launch(arrayOf("*/*")) }, icon = PrismIcons.Library)
             }
         }
         // 1.8.1: YouTube Music (live), the account's History page every few hours (off unless turned on here).
@@ -292,6 +323,41 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                             enabled = reading == null,
                         ) { Text(tr(R.string.imp_bring_them)) }
                         PrismTextButton(onClick = { lastFmPeek = null }) { Text(tr(R.string.cancel)) }
+                    }
+                }
+            }
+        }
+        client?.let { (data, news) ->
+            item(key = "client") {
+                Group(tr(R.string.imp_whats_in_it)) {
+                    if (data.totalsOnly) Note(tr(R.string.imp_client_totals_only))
+                    if (news.plays > 0) {
+                        Note(tr(R.string.imp_plays_range, count(news.plays), count(news.songs), day(news.firstAt), day(news.lastAt)))
+                        Toggle(tr(R.string.imp_history), tr(R.string.imp_history_detail), history) { history = it }
+                    }
+                    if (news.leftOut > 0) Note(trp(R.plurals.imp_client_left_out, news.leftOut, count(news.leftOut)))
+                    if (news.liked > 0) {
+                        Toggle(tr(R.string.imp_liked_songs), tr(R.string.imp_liked_detail, count(news.liked)), liked, info = tr(R.string.imp_liked_info)) { liked = it }
+                        if (liked && c.settings.current.isLoggedIn) {
+                            val onAccount by imports.likeOnAccount.collectAsState()
+                            Toggle(tr(R.string.imp_like_on_account), tr(R.string.imp_like_on_account_detail), onAccount, info = tr(R.string.imp_like_on_account_info)) { imports.setLikeOnAccount(it) }
+                        }
+                    }
+                    if (news.playlists > 0 || news.playlistSongs > 0) {
+                        val detail = if (news.playlistSongs > 0) trp(R.plurals.imp_playlists_new_count, news.playlistSongs, count(news.playlists), count(news.playlistSongs))
+                            else tr(R.string.imp_playlists_detail, count(news.playlists))
+                        Toggle(tr(R.string.imp_playlists), detail, playlists) { playlists = it }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PrismButton(
+                            onClick = {
+                                val choice = ClientImport.Choice(history && news.plays > 0, liked && news.liked > 0, playlists)
+                                client = null
+                                c.scope.launch { done(runCatching { imports.bringClient(data, choice) }.getOrNull()) }
+                            },
+                            enabled = reading == null && !news.isEmpty && ((history && news.plays > 0) || (liked && news.liked > 0) || (playlists && news.playlists + news.playlistSongs > 0)),
+                        ) { Text(tr(R.string.imp_bring_them)) }
+                        PrismTextButton(onClick = { client = null }) { Text(tr(R.string.cancel)) }
                     }
                 }
             }

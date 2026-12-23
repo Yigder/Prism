@@ -4168,6 +4168,17 @@
     <string name="imp_takeout_detail">O histórico de exibição do Google Takeout</string>
     <string name="imp_lastfm_detail">Seus scrobbles, como %1$s</string>
     <string name="imp_lastfm_connect">Conecte o Last.fm primeiro</string>
+    <string name="imp_client_source">Outro app</string>
+    <string name="imp_client_detail">Backup do InnerTune, Metrolist, ArchiveTune, ViVi ou Echo</string>
+    <string name="imp_client_info">Outro app: faça um backup no InnerTune, Metrolist, ArchiveTune, ViVi ou Echo e escolha esse arquivo. Só o banco de dados de músicas é lido, nunca as configurações. A exportação CSV do ViVi também funciona, para as músicas curtidas.</string>
+    <string name="imp_client_totals_only">Este arquivo só tem o tempo total de reprodução de cada música, não quando você ouviu, então as reproduções não podem ser trazidas.</string>
+    <string name="imp_client_cant_read">O Prism ainda não consegue ler este arquivo.</string>
+    <string name="imp_client_too_big">Este arquivo é grande demais para uma biblioteca de músicas.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s reprodução ignorada: sem música ou com horário impossível</item>
+        <item quantity="many">%s reproduções ignoradas: sem música ou com horário impossível</item>
+        <item quantity="other">%s reproduções ignoradas: sem música ou com horário impossível</item>
+    </plurals>
     <string name="imp_reading">Lendo… %1$s reproduções até agora</string>
     <string name="imp_reading_lastfm">Lendo seus scrobbles… página %1$s de %2$s</string>
     <string name="imp_nothing_found">Não havia nada que o Prism possa trazer. Escolha o zip como ele chegou, ou os arquivos JSON dentro dele.</string>

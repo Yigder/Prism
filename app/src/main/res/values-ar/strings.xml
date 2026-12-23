@@ -4330,6 +4330,20 @@
     <string name="imp_takeout_detail">سجل المشاهدة من Google Takeout</string>
     <string name="imp_lastfm_detail">تسجيلات استماعك، باسم %1$s</string>
     <string name="imp_lastfm_connect">اربط Last.fm أولًا</string>
+    <string name="imp_client_source">تطبيق آخر</string>
+    <string name="imp_client_detail">نسخة احتياطية من InnerTune, Metrolist, ArchiveTune, ViVi أو Echo</string>
+    <string name="imp_client_info">تطبيق آخر: أنشئ نسخة احتياطية في InnerTune, Metrolist, ArchiveTune, ViVi أو Echo واختر ذلك الملف. تُقرأ قاعدة بيانات الأغاني فقط، ولا تُقرأ إعداداته أبدًا. يعمل أيضًا ملف CSV المصدَّر من ViVi، للأغاني المعجب بها.</string>
+    <string name="imp_client_totals_only">يحتوي هذا الملف على إجمالي وقت الاستماع لكل أغنية فقط، وليس على وقت تشغيلها، لذا لا يمكن جلب مرات التشغيل.</string>
+    <string name="imp_client_cant_read">لا يستطيع Prism قراءة هذا الملف بعد.</string>
+    <string name="imp_client_too_big">هذا الملف أكبر من أن يكون مكتبة موسيقى.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="zero">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+        <item quantity="one">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+        <item quantity="two">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+        <item quantity="few">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+        <item quantity="many">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+        <item quantity="other">مرات تشغيل مستبعدة: %s (لا أغنية لها، أو وقتها غير صحيح)</item>
+    </plurals>
     <string name="imp_reading">جارٍ القراءة… مرات التشغيل حتى الآن: %1$s</string>
     <string name="imp_reading_lastfm">جارٍ قراءة تسجيلات استماعك… الصفحة %1$s من %2$s</string>
     <string name="imp_nothing_found">لم يكن فيه شيء يستطيع Prism إحضاره. اختر ملف zip كما وصل، أو ملفات JSON التي بداخله.</string>

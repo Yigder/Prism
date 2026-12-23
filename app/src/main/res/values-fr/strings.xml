@@ -4168,6 +4168,17 @@
     <string name="imp_takeout_detail">L’historique des vidéos regardées de Google Takeout</string>
     <string name="imp_lastfm_detail">Vos scrobbles, en tant que %1$s</string>
     <string name="imp_lastfm_connect">Connectez d’abord Last.fm</string>
+    <string name="imp_client_source">Autre appli</string>
+    <string name="imp_client_detail">Sauvegarde de InnerTune, Metrolist, ArchiveTune, ViVi ou Echo</string>
+    <string name="imp_client_info">Autre appli : faites une sauvegarde dans InnerTune, Metrolist, ArchiveTune, ViVi ou Echo et choisissez ce fichier. Seule la base des titres est lue, jamais les réglages. L’export CSV de ViVi fonctionne aussi, pour les titres likés.</string>
+    <string name="imp_client_totals_only">Ce fichier ne contient que le temps d’écoute total de chaque titre, pas les dates d’écoute : les écoutes ne peuvent pas être reprises.</string>
+    <string name="imp_client_cant_read">Prism ne sait pas encore lire ce fichier.</string>
+    <string name="imp_client_too_big">Ce fichier est trop volumineux pour une bibliothèque musicale.</string>
+    <plurals name="imp_client_left_out">
+        <item quantity="one">%s écoute laissée de côté : sans titre ou à une date impossible</item>
+        <item quantity="many">%s écoutes laissées de côté : sans titre ou à une date impossible</item>
+        <item quantity="other">%s écoutes laissées de côté : sans titre ou à une date impossible</item>
+    </plurals>
     <string name="imp_reading">Lecture… %1$s écoutes pour l’instant</string>
     <string name="imp_reading_lastfm">Lecture de vos scrobbles… page %1$s sur %2$s</string>
     <string name="imp_nothing_found">Rien de ce que Prism peut importer ne s’y trouvait. Choisissez le zip tel que reçu, ou les fichiers JSON qu’il contient.</string>
