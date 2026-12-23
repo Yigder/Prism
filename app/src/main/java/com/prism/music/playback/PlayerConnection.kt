@@ -1086,21 +1086,47 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         }
     }
 
+    /**
+     * The song the queue goes on from: the one playing, or during a skip-blend ("Blend when I skip") the one picked, which
+     * the screen already shows while the player is still on the one it leaves. 1.9.1 check: songs added in those seconds
+     * went in after the song being left, in front of the one picked, so the player's move jumped past them.
+     */
+    private fun queueFrom(p: ExoPlayer): Int =
+        (testBlendTarget ?: service?.blendTarget())?.takeIf { it in 0 until p.mediaItemCount } ?: p.currentMediaItemIndex
+
+    /** Tests: the place [PlaybackService.blendTarget] would give. */
+    internal var testBlendTarget: Int? = null
+
+    /** Shuffled, the [count] songs just put in at [at] play straight after [after], wherever their queue index puts them. */
+    private fun playAfter(p: ExoPlayer, after: Int, at: Int, count: Int) {
+        if (!p.shuffleModeEnabled) return
+        val o = p.shuffleOrder as? HistoryShuffleOrder ?: return
+        val placed = o.following(after, (at until at + count).toList())
+        if (!placed.sameOrderAs(o)) p.setShuffleOrder(placed)
+    }
+
     /** [songs] straight after the current song in the order they play. */
     private fun putNext(p: ExoPlayer, songs: List<Song>) {
         // #368: a song already coming up moves up (it used to go in a second time). Next already: nothing moves,
         // so a stream or a blend being got ready for it carries on.
         val order = playOrder(p)
-        val ahead = order.drop(order.indexOf(p.currentMediaItemIndex) + 1)
+        val playing = p.currentMediaItemIndex
+        val from = queueFrom(p)
+        // Going back with a blend, the song being left is ahead of the one picked: it's still heard, so it never moves.
+        val coming = order.drop(order.indexOf(from) + 1)
+        val ahead = coming.filter { it != playing }
         val aheadIds = ahead.map { p.getMediaItemAt(it).mediaId }
         val ids = songs.map { it.id }
-        if (aheadIds.take(ids.size) == ids) {
+        if (coming.take(ids.size).map { p.getMediaItemAt(it).mediaId } == ids) {
             c.queue.userQueued.value = c.queue.userQueued.value + ids
             ahead.take(ids.size).forEach { markIfCopied(p, it) }
             return
         }
-        QueueEdit.copiesMovingUp(aheadIds, ids).map { ahead[it] }.sortedDescending().forEach { removeAt(it) }
-        insertQueued(p, p.currentMediaItemIndex + 1, songs)
+        val moving = QueueEdit.copiesMovingUp(aheadIds, ids).map { ahead[it] }.sortedDescending()
+        moving.forEach { removeAt(it) }
+        val after = from - moving.count { it < from }
+        insertQueued(p, after + 1, songs)
+        if (from != playing) playAfter(p, after, after + 1, songs.size)
     }
 
     /**
@@ -1116,7 +1142,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 startWith(songs, source)
             } else {
                 val auto = c.queue.autoplayStart.value
-                val cur = p.currentMediaItemIndex
+                val cur = queueFrom(p)
                 val nextInOrder = c.settings.current.behavior.addToQueue == com.prism.music.data.prefs.AddToQueue.NEXT_IN_ORDER
                 // Q1: the song the add plays straight after (the listener's last queued song coming next, else the playing one).
                 val after = if (!nextInOrder) cur else playOrder(p).let { o ->
@@ -1140,10 +1166,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 // 1.8.8.5 check: shuffled, placed in the play order itself, straight after [after] (it is below [at], so
                 // its index didn't move): by the queue index alone, with the playing song last in the queue a second add
                 // went to the end of the order, and with it below the queued songs (after a tap) in front of them.
-                if (nextInOrder && p.shuffleModeEnabled) (p.shuffleOrder as? HistoryShuffleOrder)?.let { o ->
-                    val placed = o.following(after, (at until at + songs.size).toList())
-                    if (!placed.sameOrderAs(o)) p.setShuffleOrder(placed)
-                }
+                if (nextInOrder) playAfter(p, after, at, songs.size)
             }
         }
     }

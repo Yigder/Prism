@@ -83,6 +83,7 @@ class Queue189Test {
 
     @After fun tearDown() {
         c.player.testPlayer = null
+        c.player.testBlendTarget = null
         player.release()
         c.queue.smartShuffle.value = false
         c.queue.userQueued.value = emptySet()
@@ -271,6 +272,53 @@ class Queue189Test {
         c.player.move(4, 1)
         c.player.setQueued(1, true)
         assertEquals(listOf("s2", "x") to listOf("s1", "y", "s3"), sections())
+    }
+
+    // ---- 1.9.1 check: songs added while "Blend when I skip" is on its way to the song picked
+
+    /** The blend is over: the player moves to the song picked at [index], and these play from there. */
+    private fun handedOver(index: Int): List<String> {
+        c.player.testBlendTarget = null
+        player.seekToDefaultPosition(index)
+        return comingFromNow()
+    }
+
+    @Test fun playNextDuringASkipBlendGoesAfterTheSongPicked() {
+        c.player.playQueue(list, 0, playlist)
+        c.player.testBlendTarget = 1
+        c.player.playNext(listOf(Song("x", "X")), null)
+        c.player.playNext(listOf(list[4]), null)
+        assertEquals(listOf("s1", "s4", "x", "s2", "s3", "s5"), handedOver(1).take(6))
+    }
+
+    @Test fun addToQueueDuringASkipBlendGoesAfterTheSongPicked() {
+        choose(AddToQueue.NEXT_IN_ORDER)
+        c.player.playQueue(list, 0, playlist)
+        c.player.testBlendTarget = 1
+        c.player.addToQueue(listOf(Song("x", "X")), null)
+        c.player.addToQueue(listOf(Song("y", "Y")), null)
+        assertEquals(listOf("s1", "x", "y", "s2"), handedOver(1).take(4))
+    }
+
+    @Test fun shuffledPlayNextDuringASkipBlendGoesAfterTheSongPicked() {
+        shuffledFiveIn()
+        val picked = player.nextMediaItemIndex
+        val id = player.getMediaItemAt(picked).mediaId
+        val last = player.getMediaItemAt(order().last()).mediaId
+        c.player.testBlendTarget = picked
+        c.player.playNext(listOf(Song("x", "X")), null)
+        val now = (0 until player.mediaItemCount).first { player.getMediaItemAt(it).mediaId == id }
+        assertEquals(listOf(id, "x", last), handedOver(now))
+    }
+
+    @Test fun playNextWhileBlendingBackKeepsTheSongStillHeard() {
+        c.player.playQueue(list, 3, playlist)
+        c.player.testBlendTarget = 2
+        // The song being left itself, then another: neither takes it out from under the player.
+        c.player.playNext(listOf(list[3]), null)
+        c.player.playNext(listOf(Song("x", "X")), null)
+        assertEquals("s3", player.currentMediaItem?.mediaId)
+        assertEquals(listOf("s2", "x", "s3", "s4"), handedOver(2).take(4))
     }
 
     // ---- I116

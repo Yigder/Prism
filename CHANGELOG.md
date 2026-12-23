@@ -101,7 +101,7 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Backup and restore:** a restore survives being cut short, and a backup from a newer Prism is refused instead of half read. Copying account playlists into Prism takes lists of up to 10,000 songs and never drops songs when a read fails.
 - **Imports:** more of your imported likes reach YouTube after an interrupted run, and long mixes no longer count twice in new imports.
 - **Downloads:** unfinished ones go on after a restart, and a bad update download can be tried again. One that failed says "Failed" in the song's menu, and a tap tries it again.
-- **Playback:** Radio from the notification and the car uses the app's own radio, a crossfade waits under a voice message, and clearing a long queue is quick.
+- **Playback:** Radio from the notification and the car uses the app's own radio, a crossfade waits under a voice message, and clearing a long queue is quick. With "Blend when I skip" on, a song added with Play next while the skip is still blending plays next.
 - **Casting:** muting no longer pauses, and skipping while a song loads behaves.
 - **Android Auto:** kept playlists and albums open offline, with up to 1,000 songs instead of 200. Lyrics try again after a failure and follow the source you picked.
 - **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics. Typewriter lyrics keep Center and Right.
@@ -111,6 +111,8 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Picture-in-picture:** when the next song has no video, the small window shows its cover instead of the whole player squeezed in.
 - **Status bar:** the clock and battery stay readable when night turns to day with the player open, and on Sync lyrics and Share to LRCLIB in light mode.
 - **Settings:** a damaged settings file no longer stops Prism from starting. A copy of it is kept.
+- **Replay:** the big listening time fits its card at large text sizes.
+- **Translations:** "Light" as a theme and "Light" as a letter weight have their own words in every language.
 - **Pages** that failed to load offline load again when the connection is back.
 - **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
 - **Foldables:** half open, the lyrics, queue and stats stay above the fold.

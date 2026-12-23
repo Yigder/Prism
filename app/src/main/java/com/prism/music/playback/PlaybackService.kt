@@ -767,6 +767,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** #864: the sleep timer's "End of song" went on or off: the crossfade engine looks at once ([MixEngine.wake]). */
     internal fun songEndChanged() { if (::mix.isInitialized) mix.wake() }
 
+    /** The queue place of the song a skip-blend is on its way to, until the player itself has moved there; else null. */
+    internal fun blendTarget(): Int? = if (::skipFade.isInitialized) skipFade.shown?.index else null
+
     internal fun blendSeek(to: (positionMs: Long, durationMs: Long) -> Long): Boolean =
         ::skipFade.isInitialized && skipFade.seekChosen(to)
 
