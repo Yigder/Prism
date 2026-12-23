@@ -103,7 +103,9 @@ class LinkItemTest {
             "https://tidal.com/album/1550545" to LinkItem.Ref(album, "1550545"),
         )) {
             assertEquals(link, ref, LinkItem.parse(link))
-            assertTrue(link, LinkItem.findIn("Listen: $link") != null)
+            // A link without its https:// is taken only when it is all there is, as Spotify's.
+            val shared = if ("://" in link) "Listen: $link" else link
+            assertTrue(link, LinkItem.findIn(shared) != null)
         }
         for (other in listOf(
             "https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",
