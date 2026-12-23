@@ -258,6 +258,18 @@ class ClientImportTest {
         assertEquals(b, db.imports().match(match.songKey)!!.matchedId)
     }
 
+    @Test fun `new likes are kept through library sync before they are written`() = runBlocking {
+        db.songs().upsert(Song(b, "Beta", listOf(ArtistRef("Bob"))).toEntity().copy(liked = true, likedAt = 5))
+        val file = database("likes.db") { song(a, "Alpha", "Ann", liked = true); song(b, "Beta", "Bob", liked = true) }
+        val kept = ArrayList<String>()
+        importer.bring(read(file), ClientImport.Choice(), now) { ids ->
+            assertTrue(db.inTransaction())
+            kept += ids
+        }
+        // Not the one the listener had liked themselves: the account knows that one.
+        assertEquals(listOf(a), kept)
+    }
+
     @Test fun `a failure part way writes nothing`() = runBlocking {
         db.songs().upsert(Song(a, "Alpha", listOf(ArtistRef("Ann"))).toEntity())
         db.openHelper.writableDatabase.execSQL("CREATE TRIGGER stop BEFORE UPDATE OF liked ON songs BEGIN SELECT RAISE(ABORT, 'stop'); END")

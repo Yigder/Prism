@@ -323,9 +323,9 @@ class HistoryImports(private val c: AppContainer) {
         withContext(Dispatchers.IO) {
             reading.value = Reading(ImportSource.CLIENT, 0)
             try {
-                val brought = client.bring(data, choice)
+                val brought = client.bring(data, choice, keep = ::keepLikes)
                 val new = brought.liked.mapTo(HashSet()) { it.id }
-                // Liked here already; this keeps them through library sync, and likes them on the account only if asked.
+                // Liked here and kept through library sync already; this likes them on the account, only if asked.
                 c.scope.launch {
                     likeAll(
                         brought.liked, likeHere = { _, s -> s.id in new },

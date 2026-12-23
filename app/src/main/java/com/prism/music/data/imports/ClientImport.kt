@@ -57,7 +57,13 @@ class ClientImport(private val db: PrismDatabase, private val library: PrismLibr
         )
     }
 
-    suspend fun bring(data: ClientBackup.Data, choice: Choice, now: Long = System.currentTimeMillis()): Brought {
+    /**
+     * [keep] gets the songs about to be liked, before the like is written: an import cut off right after it leaves them
+     * kept in Prism, not un-liked by the next library sync ([HistoryImports.keptLikes]).
+     */
+    suspend fun bring(
+        data: ClientBackup.Data, choice: Choice, now: Long = System.currentTimeMillis(), keep: (Collection<String>) -> Unit = {},
+    ): Brought {
         var stored = 0
         var songCount = 0
         var newSongs = 0
@@ -78,6 +84,7 @@ class ClientImport(private val db: PrismDatabase, private val library: PrismLibr
             if (choice.likes) {
                 liked = newLikes(data)
                 addSongs(liked)
+                keep(liked.map { it.id })
                 // The other app's order, latest liked first.
                 liked.forEachIndexed { i, s -> db.songs().setLiked(s.id, true, now - i) }
             }
