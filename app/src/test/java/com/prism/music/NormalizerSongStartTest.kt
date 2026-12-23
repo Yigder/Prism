@@ -151,7 +151,7 @@ class NormalizerSongStartTest {
         val p = processor()
         startOf(p, "quiet")
         p.setGainDb(6f, songId = "quiet")
-        play(p, 0.5)
+        play(p, 0.5, peak = 0.3) // soft enough to stay off the limiter, which lets go slowly (I461)
         // A song picked: the service has its figure before the player's sound gets to it. The quiet song plays on as it was.
         p.setGainDb(-5f, songId = "loud")
         assertEquals(-4.5, play(p, 0.2, peak = 0.3).last(), 0.3)

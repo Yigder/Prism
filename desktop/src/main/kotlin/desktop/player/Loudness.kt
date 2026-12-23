@@ -20,7 +20,7 @@ object Leveling {
     /** The phone's TARGET_LUFS: the reference YouTube's loudnessDb is counted from. */
     const val REFERENCE_LUFS = -14f
     private const val CEILING_DB = -1f
-    private const val LIMITED_DB = 6f
+    private const val LIMITED_DB = 3f
     private const val MAX_LIFT_DB = 20f
     private const val MAX_CUT_DB = 24f
 

@@ -404,7 +404,7 @@ class MixTempo(
     /** The song's loudest sample (dBFS), once it's been scanned (by 1.8.0 or later). */
     fun peak(id: String): Float? = peakPrefs.getFloat(id, Float.NaN).takeIf { !it.isNaN() }
 
-    /** Measured before peaks were (1.8.0): Normalize can lift it no more than 6 dB until it's scanned again. */
+    /** Measured before peaks were (1.8.0): Normalize can lift it no more than 3 dB until it's scanned again. */
     private fun noPeak(id: String) = loudness(id) != null && !peakPrefs.contains(id)
 
     /** The song's key once it's been scanned for one (null for none clear, or not scanned yet). */

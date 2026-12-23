@@ -32,6 +32,10 @@ class NormalizerProcessor : BaseAudioProcessor() {
     private var float = false
     private var attack = 0f
     private var release = 0f
+    /** The leveled song's limiter (I461): frames it still holds a peak for, how many it holds one, its letting go per frame. */
+    private var held = 0
+    private var holdFrames = 0
+    private var letGo = 0f
 
     /**
      * Sets the song's gain in dB; it glides there over ~100 ms, or over [glideSec] seconds. A song already playing changes
@@ -92,8 +96,8 @@ class NormalizerProcessor : BaseAudioProcessor() {
          * The gain (dB) that brings a song measured at [lufs] to the [target] level; [peakDb]: its loudest sample (dBFS).
          * #210 (1.8.0): a quiet song is lifted as far as its peaks have room (up to the limiter's -1 dB ceiling) plus the
          * [LIMITED_DB] the limiter may take off them, so a quiet recording ends up as loud as a loud master and a soft
-         * passage with loud hits isn't flattened; without a peak figure, [LIMITED_DB] at most, as before 1.8.0 (when every
-         * song was lifted 6 dB at most and lowered 12 at most, which left big gaps).
+         * passage with loud hits isn't flattened; without a peak figure, [LIMITED_DB] at most.
+         * I461 (1.9.2): [LIMITED_DB] is 3, it was 6: a song that would need more stays a little quieter instead of distorting.
          */
         fun gainFor(target: Float, lufs: Float, peakDb: Float? = null): Float {
             val want = target - lufs
@@ -112,10 +116,14 @@ class NormalizerProcessor : BaseAudioProcessor() {
         /** The limiter's ceiling (dBFS): 0.89, as [queueInput] has it. */
         private const val CEILING_DB = -1f
         /** How much the limiter may take off a lifted song's peaks. */
-        private const val LIMITED_DB = 6f
+        private const val LIMITED_DB = 3f
         /** At most this much up (a very quiet recording's hiss stays down) or down. */
         private const val MAX_LIFT_DB = 20f
         private const val MAX_CUT_DB = 24f
+        /** How long the limiter holds a peak (s): longer than half a wave of the lowest bass, so it can't bend that wave. */
+        private const val HOLD_SEC = 0.03f
+        /** How slowly it lets go after that (s): 3 dB are back in about a quarter of a second. */
+        private const val LET_GO_SEC = 0.5f
     }
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
@@ -125,6 +133,8 @@ class NormalizerProcessor : BaseAudioProcessor() {
         float = enc == C.ENCODING_PCM_FLOAT
         attack = 1f - exp(-1f / (0.0008f * rate))
         release = 1f - exp(-1f / (0.15f * rate))
+        holdFrames = (HOLD_SEC * rate).roundToInt()
+        letGo = 1f - exp(-1f / (LET_GO_SEC * rate))
         return inputAudioFormat
     }
 
@@ -148,7 +158,9 @@ class NormalizerProcessor : BaseAudioProcessor() {
         val volGlide = 1f - exp(-1f / (0.03f * rate))
         val ceiling = 0.89f // -1 dBFS
         val samples = bytes / (if (float) 4 else 2)
-        for (s in 0 until samples) {
+        if (target != 1f || abs(gain - 1f) >= 1e-4f) {
+            level(inputBuffer, out, samples, target, glide, volTarget, volGlide, ceiling)
+        } else for (s in 0 until samples) { // no gain on the song: only Prism's own volume, exactly as before I461
             if (s % 2 == 0) {
                 gain += (target - gain) * glide
                 vol += (volTarget - vol) * volGlide
@@ -165,6 +177,40 @@ class NormalizerProcessor : BaseAudioProcessor() {
         inputBuffer.position(inputBuffer.limit())
         out.flip()
         if (t0 != 0L) AudioDiagnostics.processed("normalizer", t0, samples / inputAudioFormat.channelCount.coerceAtLeast(1), rate)
+    }
+
+    /**
+     * A song with a gain of its own, and the limiter that keeps its peaks under the ceiling. I461 (1.9.2): the limiter let
+     * go between the two halves of every bass wave and cut again on the next one, which bent the wave (2 % distortion on a
+     * 40 Hz tone, however little it had to take off) and made the music flutter. Now it holds a peak for [HOLD_SEC] and
+     * lets go slowly, both channels alike. It still cuts on the very sample that would go over, so it adds no delay.
+     */
+    private fun level(input: ByteBuffer, out: ByteBuffer, samples: Int, target: Float, glide: Float, volTarget: Float, volGlide: Float, ceiling: Float) {
+        val channels = inputAudioFormat.channelCount.coerceAtLeast(1)
+        val bytesEach = if (float) 4 else 2
+        var at = input.position()
+        for (f in 0 until samples / channels) {
+            gain += (target - gain) * glide
+            vol += (volTarget - vol) * volGlide
+            var g = gain * vol
+            var a = 0f
+            for (c in 0 until channels) {
+                val i = at + c * bytesEach
+                val x = abs(if (float) input.getFloat(i) else input.getShort(i) / 32768f)
+                if (x > a) a = x
+            }
+            a *= g
+            if (a >= env) {
+                env = a
+                held = holdFrames
+            } else if (held > 0) held-- else env += (a - env) * letGo
+            if (env > ceiling) g *= ceiling / env
+            for (c in 0 until channels) {
+                if (float) out.putFloat(input.getFloat(at) * g)
+                else out.putShort((input.getShort(at) / 32768f * g * 32767f).roundToInt().toShort())
+                at += bytesEach
+            }
+        }
     }
 
     /**
@@ -201,7 +247,10 @@ class NormalizerProcessor : BaseAudioProcessor() {
         // Across a gapless move to the next song the sound goes on without a break (the player plays the chain out to the
         // last song's end, then flushes it for the next one): there the limiter's hold goes on too, or a lifted album
         // clicked at every change of song (plan item 10, GaplessChainTest).
-        if (!drained) env = 0f
+        if (!drained) {
+            env = 0f
+            held = 0
+        }
         playedOut.clear()
     }
 
@@ -215,6 +264,7 @@ class NormalizerProcessor : BaseAudioProcessor() {
 
     override fun onReset() {
         env = 0f
+        held = 0
         playedOut.clear()
         periodUid = null
         songId = null
