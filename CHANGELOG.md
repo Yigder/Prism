@@ -35,6 +35,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Share songs as Spotify links:** for friends who use Spotify. Turn it on under Settings → Accounts & sharing, with Spotify connected, on the phone and on Windows. With no sure match, no internet or a slow answer you get the usual link (#892, #800).
 - **Open song and album links from Spotify, Apple Music, Deezer and TIDAL:** share, tap or paste one, and Prism finds the same song or album on YouTube Music. When it isn't sure, it asks which one you mean. On Windows, paste the link into search (#800).
 - **Move in from another app:** bring your plays, liked songs and playlists from an InnerTune, Metrolist, ArchiveTune, ViVi or Echo backup. Settings → Accounts & sharing → Bring your history → Another app. The file is read on your phone, and importing it twice adds nothing twice. ViVi's CSV file brings liked songs only. Replay and Rewind count the plays once you turn them on under Count history from (#470).
+- Songs in a playlist that can't be played here any more: **Find them** looks for another recording of each and puts the ones you pick in their place.
+- **Smooth order** in a playlist's sort menu: the whole list in DJ mode's order, to look at first and then save as a new playlist.
 - **Fresh shuffle:** in Settings, Playback, set Shuffle to "Fresh first" and songs you heard in the last few days come later. Nothing is left out. Off until you pick it.
 - **Two new playlist sorts:** Least played and Not played lately.
 - **Prism name on shared cards:** lyric cards now carry the same small name as your other shared pictures, and Settings, Accounts & sharing has one switch for all of them. On by default.
