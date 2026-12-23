@@ -71,7 +71,14 @@ data class SavedPlaylist(
 
 /** A folder of playlists in Library (1.7.6): Prism's own, YouTube's and saved ones alike, by id. */
 @Serializable
-data class PlaylistFolder(val id: String, val name: String, val playlists: List<String> = emptyList(), val createdAt: Long)
+data class PlaylistFolder(
+    val id: String,
+    val name: String,
+    val playlists: List<String> = emptyList(),
+    val createdAt: Long,
+    /** The folder this one sits in (F12, two levels at most): read it through [PrismLibrary.parentOf], never alone. */
+    val parent: String? = null,
+)
 
 /**
  * A deleted playlist's kept copy, for "Recently deleted" (30 days). [list]: one of Prism's own, as it was. [songs]: one
@@ -164,8 +171,32 @@ class PrismLibrary(private val dir: File) {
         lib.copy(folders = lib.folders.map { if (it.id == id) it.copy(name = name.trim().ifBlank { it.name }) else it })
     }
 
-    /** The folder goes; its playlists go back to Library's list. */
-    fun deleteFolder(id: String) = change { lib -> lib.copy(folders = lib.folders.filterNot { it.id == id }) }
+    /**
+     * The folder goes and what was inside moves up: folders in it come to Library's list, its playlists to the folder it
+     * sat in, or to Library's list.
+     */
+    fun deleteFolder(id: String) = change { lib ->
+        val gone = lib.folders.firstOrNull { it.id == id } ?: return@change lib
+        val outer = parentOf(gone, lib.folders)?.id
+        lib.copy(folders = lib.folders.filterNot { it.id == id }.map { f ->
+            val freed = if (f.parent == id) f.copy(parent = null) else f
+            if (freed.id == outer) freed.copy(playlists = freed.playlists + gone.playlists) else freed
+        })
+    }
+
+    /** Puts the folder [id] in the folder [into], or back in Library's list when it's null. Ignored if [canHold] says no. */
+    fun moveFolder(id: String, into: String?) = change { lib ->
+        val folder = lib.folders.firstOrNull { it.id == id } ?: return@change lib
+        if (into != null && lib.folders.none { it.id == into && canHold(it, folder, lib.folders) }) return@change lib
+        lib.copy(folders = lib.folders.map { f ->
+            when (f.id) {
+                id -> f.copy(parent = into)
+                // It shows at the top, so whatever it still says it sits in (two moves at once on two devices) goes.
+                into -> f.copy(parent = null)
+                else -> f
+            }
+        })
+    }
 
     /** Puts the playlist in [folderId] (out of any other), or out of every folder when it's null. */
     fun moveToFolder(playlistId: String, folderId: String?) = change { lib ->
@@ -548,6 +579,18 @@ class PrismLibrary(private val dir: File) {
     }
 
     /**
+     * Other devices' nesting (F12): folder id → the folder it sits in, or null: none. Kept as it comes, even when that
+     * folder isn't here: [parentOf] shows it at the top until it is.
+     */
+    fun syncFolderParents(changed: Map<String, String?>, comesLater: (String) -> Boolean = { false }) {
+        if (changed.isEmpty()) return
+        checkReadable()
+        changed.entries.firstOrNull { (id, parent) -> parent != null && _folders.value.none { it.id == id } && comesLater(id) }
+            ?.let { throw IllegalStateException("the folder ${it.key} isn't here yet") }
+        change { lib -> lib.copy(folders = lib.folders.map { f -> if (f.id in changed) f.copy(parent = changed[f.id]?.take(80)) else f }) }
+    }
+
+    /**
      * Other devices' placings: playlist id → the folder it is in, or null: in none. A folder this library doesn't have is
      * left alone (it was deleted here; the placing goes with it).
      */
@@ -661,6 +704,26 @@ class PrismLibrary(private val dir: File) {
         /** The same file once the listener chose to go on from what's here ([startAgain]): kept, and nothing reads it. */
         const val KEPT = "prism.json.kept"
         /** The deleted playlists' kept copies, beside the library. */
+        /**
+         * The folder [f] sits in, among [all]; null when it's in Library's list. A folder that says it sits in one that
+         * is gone, or in one that is itself inside another (two devices moving at once), shows in Library's list, so
+         * there are never loops or a third level.
+         */
+        fun parentOf(f: PlaylistFolder, all: List<PlaylistFolder>): PlaylistFolder? {
+            val outer = all.firstOrNull { it.id == f.parent && it.id != f.id } ?: return null
+            return outer.takeIf { all.none { it.id == outer.parent } }
+        }
+
+        /** The folders inside the folder [id]. */
+        fun insideOf(id: String, all: List<PlaylistFolder>): List<PlaylistFolder> = all.filter { parentOf(it, all)?.id == id }
+
+        /** Whether [folder] can go into [outer]: [outer] is at the top, and [folder] has no folders of its own. */
+        fun canHold(outer: PlaylistFolder, folder: PlaylistFolder, all: List<PlaylistFolder>): Boolean =
+            outer.id != folder.id && parentOf(outer, all) == null && insideOf(folder.id, all).isEmpty()
+
+        /** [f]'s playlists, then those of the folders inside it. */
+        fun playlistsIn(f: PlaylistFolder, all: List<PlaylistFolder>): List<String> = f.playlists + insideOf(f.id, all).flatMap { it.playlists }
+
         const val DELETED = "deleted.json"
         private const val MAX_DELETED = 100
         /** A damaged library file kept beside the one in use: not for a backup. */

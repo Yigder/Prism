@@ -788,7 +788,7 @@ class DesktopSyncTest {
         }
         // Only the kinds that are never scanned (songs, plays), or that none of these ids can belong to (a tag is
         // "tag/song", a Look "my-..."), or whose value is a folder that isn't here, pass them by.
-        assertEquals(setOf(com.prism.music.sync.DbKinds.SONG, SyncKinds.PLAY, SyncKinds.TAG, SyncKinds.LOOK, SyncKinds.FOLDER_OF), quiet)
+        assertEquals(setOf(com.prism.music.sync.DbKinds.SONG, SyncKinds.PLAY, SyncKinds.TAG, SyncKinds.LOOK, SyncKinds.FOLDER_OF, SyncKinds.FOLDER_IN), quiet)
         pc.settled()
         assertEquals(before, now())
         assertEquals(listOf(A, B), pc.library.list(id)!!.songs.map { it.id })

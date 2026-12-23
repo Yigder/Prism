@@ -14,6 +14,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.nio.file.Files
 
 /** Playlists and saved albums kept on the phone (no account): edits, and that they're still there next time. */
@@ -350,5 +351,58 @@ class PrismLibraryTest {
         assertTrue(PrismLibrary(dir).deleted.value.isEmpty())
         assertEquals(listOf(id, other), gone)
         dir.deleteRecursively()
+    }
+
+    /** F12: a folder can sit in one other folder, never deeper or in a loop, and deleting the outer one keeps what's in it. */
+    @Test
+    fun foldersGoOneLevelDeep() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val outer = lib.createFolder("Outer", "p1")
+        val inner = lib.createFolder("Inner", "p2")
+        val third = lib.createFolder("Third")
+        fun parent(id: String) = lib.folders.value.let { all -> PrismLibrary.parentOf(all.first { it.id == id }, all)?.id }
+        lib.moveFolder(inner, outer)
+        assertEquals(outer, parent(inner))
+        assertEquals(listOf("p1", "p2"), PrismLibrary.playlistsIn(lib.folders.value.first { it.id == outer }, lib.folders.value))
+        lib.moveFolder(third, inner) // no third level
+        lib.moveFolder(outer, third) // a folder with folders stays at the top
+        lib.moveFolder(outer, inner) // no loop
+        lib.moveFolder(outer, outer)
+        assertNull(parent(third))
+        assertNull(parent(outer))
+        assertEquals(outer, parent(inner))
+        assertEquals("still there next time", outer, PrismLibrary(dir).folders.value.first { it.id == inner }.parent)
+
+        // Two devices moving at once: both show at the top, nothing loops.
+        lib.syncFolderParents(mapOf(outer to inner))
+        assertNull(parent(outer))
+        assertNull(parent(inner))
+        lib.syncFolderParents(mapOf(outer to null))
+
+        lib.deleteFolder(outer)
+        assertNull(parent(inner))
+        assertEquals(listOf("p2"), lib.folders.value.first { it.id == inner }.playlists)
+        lib.moveFolder(third, inner)
+        lib.moveToFolder("p3", third)
+        lib.deleteFolder(third)
+        assertEquals("an inner folder's playlists move up", listOf("p2", "p3"), lib.folders.value.first { it.id == inner }.playlists)
+        dir.deleteRecursively()
+    }
+
+    /** F12: a library file from before folders could nest reads as it did, and a brought one keeps its nesting. */
+    @Test
+    fun nestedFoldersInFilesAndBackups() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        File(dir, "prism.json").writeText("""{"folders":[{"id":"folder:a","name":"Old","playlists":["p1"],"createdAt":1}]}""")
+        val lib = PrismLibrary(dir)
+        assertNull(lib.folders.value.single().parent)
+        val inner = lib.createFolder("Inner")
+        lib.moveFolder(inner, "folder:a")
+        val fresh = Files.createTempDirectory("prismlib").toFile()
+        val other = PrismLibrary(fresh)
+        other.mergeFrom(lib.forBringing())
+        assertEquals("folder:a", other.folders.value.first { it.id == inner }.parent)
+        dir.deleteRecursively(); fresh.deleteRecursively()
     }
 }

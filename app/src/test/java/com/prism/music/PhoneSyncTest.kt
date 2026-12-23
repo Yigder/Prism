@@ -11,9 +11,13 @@ import com.prism.music.data.lyrics.UserLyricsStore
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.SettingsRepository
+import com.prism.music.sync.FileSyncStorage
+import com.prism.music.sync.LibraryKinds
 import com.prism.music.sync.LookKinds
 import com.prism.music.sync.PhoneSync
+import com.prism.music.sync.SyncEngine
 import com.prism.music.sync.SyncKinds
+import com.prism.music.sync.SyncStore
 import com.prism.music.sync.SyncTransport
 import com.prism.music.sync.control.MemorySyncPairings
 import com.prism.music.sync.control.SyncPeer
@@ -323,5 +327,41 @@ class PhoneSyncTest {
             assertEquals(listOf("vid_aaaaaa1"), d.library.list(list)?.songs?.map { it.id })
             assertNull(d.library.deletedCopy(list))
         }
+    }
+
+    /** F12: nesting goes across, and an older Prism in the pair (it doesn't know the kind) never writes it away. */
+    @Test
+    fun aFolderInsideAFolderGoesAcrossAndAnOlderPrismKeepsIt() = runBlocking {
+        val (phone, other) = devices()
+        val outer = phone.library.createFolder("Made-up outer")
+        val inner = phone.library.createFolder("Made-up inner")
+        phone.library.moveFolder(inner, outer)
+        phone.runner.runFirstSync(otherPeer)
+        fun nested(d: Device) = d.library.folders.value.first { it.id == inner }.parent
+        assertEquals(outer, nested(other))
+        other.library.moveFolder(inner, null)
+        assertEquals(1, other.runner.syncAll())
+        assertNull(nested(phone))
+        phone.library.moveFolder(inner, outer)
+        assertEquals(1, phone.runner.syncAll())
+        assertEquals(outer, nested(other))
+
+        // The older build: the same store and library kinds, without the new one, and its own library file.
+        val oldDir = File(app.filesDir, "dev-old").apply { deleteRecursively(); mkdirs() }
+        val oldLibrary = PrismLibrary(oldDir)
+        val oldStore = SyncStore.open(FileSyncStorage(File(oldDir, "sync")), newDeviceId = { "old" })
+        val old = SyncEngine(oldStore, LibraryKinds.all(oldLibrary) { oldStore }.filterNot { it.name == SyncKinds.FOLDER_IN })
+        val new = phone.runner.engine()!!
+        fun carry(from: SyncEngine, to: SyncEngine, fromKey: String, toKey: String) {
+            to.receive(from.answer(to.hello(fromKey), toKey), fromKey)
+        }
+        carry(new, old, "phone", "old")
+        old.scan()
+        assertEquals(listOf("Made-up inner", "Made-up outer"), oldLibrary.folders.value.map { it.name }.sorted())
+        oldLibrary.renameFolder(inner, "Made-up renamed")
+        old.scan()
+        carry(old, new, "old", "phone")
+        assertEquals("Made-up renamed", phone.library.folders.value.first { it.id == inner }.name)
+        assertEquals(outer, nested(phone))
     }
 }

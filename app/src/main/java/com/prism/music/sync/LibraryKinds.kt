@@ -18,7 +18,8 @@ import java.lang.ref.SoftReference
  *
  * - [SyncKinds.PLAYLIST]: a Prism playlist's details (title, description, created time, smart rules), not its songs.
  * - [SyncKinds.PLAYLIST_SONG]: its songs, an ordered list (smart playlists' songs are worked out on each device, so not sent).
- * - [SyncKinds.FOLDER] and [SyncKinds.FOLDER_OF]: folders, and which folder each playlist sits in.
+ * - [SyncKinds.FOLDER], [SyncKinds.FOLDER_OF] and [SyncKinds.FOLDER_IN]: folders, which folder each playlist sits in,
+ *   and which folder a folder sits in.
  * - [SyncKinds.ALBUM], [SyncKinds.SAVED_PLAYLIST]: saved albums and bookmarked YouTube playlists.
  *
  * A file that couldn't be read ([PrismLibrary.readable] false) is never scanned, so it can't delete anything elsewhere.
@@ -43,7 +44,7 @@ object LibraryKinds {
 
     /** Every kind of the library file, owners before their lists. [store]: the sync store (the playlists' details compare with it). */
     fun all(library: PrismLibrary, store: () -> SyncStore? = { null }): List<DataKind> = listOf(
-        Playlists(library, store), Folders(library), FolderOf(library, store), Albums(library), SavedPlaylists(library), PlaylistSongs(library),
+        Playlists(library, store), Folders(library), FolderOf(library, store), FolderIn(library, store), Albums(library), SavedPlaylists(library), PlaylistSongs(library),
     )
 
     /**
@@ -188,6 +189,19 @@ object LibraryKinds {
 
         override fun applyIncoming(changed: Map<String, String?>) =
             library.syncFolderOf(changed) { folder -> store()?.value(SyncKinds.FOLDER, folder) != null }
+    }
+
+    class FolderIn(private val library: PrismLibrary, private val store: () -> SyncStore? = { null }) : RegisterKind {
+        override val name = SyncKinds.FOLDER_IN
+        override fun rows(): Map<String, String>? {
+            if (!library.readable) return null
+            val out = LinkedHashMap<String, String>()
+            for (f in library.folders.value) f.parent?.let { out[f.id] = it }
+            return out
+        }
+
+        override fun applyIncoming(changed: Map<String, String?>) =
+            library.syncFolderParents(changed) { folder -> store()?.value(SyncKinds.FOLDER, folder) != null }
     }
 
     class Albums(private val library: PrismLibrary) : RegisterKind {

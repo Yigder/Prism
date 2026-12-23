@@ -5,6 +5,7 @@ import com.prism.music.tr
 import com.prism.music.trp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +32,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.prism.music.data.PlaylistFolder
 import com.prism.music.data.PrismLibrary
 import com.prism.music.data.model.BrowseItem
 import com.prism.music.data.model.Song
@@ -109,12 +111,16 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
         return
     }
     val inside = folder.playlists.mapNotNull { pid -> all.firstOrNull { PrismLibrary.samePlaylist(it.id, pid) } }
+    val innerFolders = PrismLibrary.insideOf(folder.id, folders)
+    // The folder plays its own playlists, then those of the folders inside it.
+    val playable = PrismLibrary.playlistsIn(folder, folders).mapNotNull { pid -> all.firstOrNull { PrismLibrary.samePlaylist(it.id, pid) } }
+    var movingFolder by remember { mutableStateOf(false) }
     fun runFolder(action: (List<Song>, QueueSource) -> Unit) {
-        if (loading || inside.isEmpty()) return
+        if (loading || playable.isEmpty()) return
         loading = true
         scope.launch {
             try {
-                val songs = loadFolderSongs(inside) { pid -> c.prismLibrary.list(pid)?.songs ?: c.playlistSongs.songs(pid) }
+                val songs = loadFolderSongs(playable) { pid -> c.prismLibrary.list(pid)?.songs ?: c.playlistSongs.songs(pid) }
                 if (songs.isEmpty()) android.widget.Toast.makeText(context, tr(R.string.nothing_to_play_in, folder.name), android.widget.Toast.LENGTH_SHORT).show()
                 else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { action(songs, QueueSource(QueueKind.PLAYLIST, folder.name)) }
             } finally {
@@ -122,14 +128,19 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
             }
         }
     }
-    SubPage(folder.name, bottomPadding, subtitle = trp(R.plurals.n_playlists, inside.size), actions = {
+    SubPage(folder.name, bottomPadding, subtitle = trp(R.plurals.n_playlists, playable.size), actions = {
         RoundAction(PrismIcons.Edit, tr(R.string.rename_folder)) { renaming = true }
         RoundAction(PrismIcons.Delete, tr(R.string.take_the_folder_apart)) { c.prismLibrary.deleteFolder(id); nav.back() }
-        if (inside.isNotEmpty()) RoundAction(PrismIcons.More, tr(R.string.more), Modifier.testTag("folderMore")) { menuOpen = true }
+        if (playable.isNotEmpty() || canMoveFolder(folder, folders)) RoundAction(PrismIcons.More, tr(R.string.more), Modifier.testTag("folderMore")) { menuOpen = true }
     }) {
-        if (inside.isEmpty()) item {
+        items(innerFolders, key = { it.id }) { f ->
+            Box(Modifier.testTag("folder:${f.id}")) {
+                FolderRow(PrismIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size)) { nav.go(com.prism.music.ui.Routes.folder(f.id)) }
+            }
+        }
+        if (playable.isEmpty()) { if (innerFolders.isEmpty()) item {
             EmptyState(PrismIcons.Folder, tr(R.string.nothing_in_here_yet), tr(R.string.hold_a_playlist_in_library_playlists))
-        } else item(key = "folder-actions") {
+        } } else item(key = "folder-actions") {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -161,9 +172,10 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
             folder.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
         )
-        com.prism.music.ui.components.SheetAction(PrismIcons.QueueMusic, tr(R.string.add_folder_to_queue)) {
+        if (playable.isNotEmpty()) com.prism.music.ui.components.SheetAction(PrismIcons.QueueMusic, tr(R.string.add_folder_to_queue)) {
             close { runFolder { songs, source -> c.player.addToQueue(songs, source) } }
         }
+        if (canMoveFolder(folder, folders)) com.prism.music.ui.components.SheetAction(PrismIcons.Folder, tr(R.string.move_to_a_folder)) { close { movingFolder = true } }
         com.prism.music.ui.components.SheetAction(PrismIcons.Edit, tr(R.string.rename_folder)) { close { renaming = true } }
         com.prism.music.ui.components.SheetAction(PrismIcons.Delete, tr(R.string.take_the_folder_apart)) {
             close { c.prismLibrary.deleteFolder(id); nav.leave() }
@@ -171,11 +183,39 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
         Spacer(Modifier.height(16.dp))
     }
     if (renaming) FolderNameDialog(tr(R.string.rename_folder), folder.name, { renaming = false }) { c.prismLibrary.renameFolder(id, it); renaming = false }
+    if (movingFolder) MoveFolderSheet(folder) { movingFolder = false }
     menuFor?.let { p ->
         com.prism.music.ui.components.PlayActionsSheet(
             com.prism.music.ui.components.Playable.Of(p),
             extra = listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Folder, tr(R.string.take_out_of, folder.name)) { c.prismLibrary.moveToFolder(p.id, null) }),
         ) { menuFor = null }
+    }
+}
+
+/** Whether the folder can go anywhere (F12): into another folder, or out of the one it's in. */
+internal fun canMoveFolder(folder: PlaylistFolder, all: List<PlaylistFolder>): Boolean =
+    PrismLibrary.parentOf(folder, all) != null || all.any { PrismLibrary.canHold(it, folder, all) }
+
+/** Where a folder goes: into one of the folders in Library's list, or back to that list. */
+@Composable
+internal fun MoveFolderSheet(folder: PlaylistFolder, onDismiss: () -> Unit) {
+    val c = LocalContainer.current
+    val folders by c.prismLibrary.folders.collectAsState()
+    val current = PrismLibrary.parentOf(folder, folders)
+    com.prism.music.ui.components.PrismSheet(onDismiss = onDismiss) { close ->
+        Text(
+            folder.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+        )
+        folders.filter { it.id != current?.id && PrismLibrary.canHold(it, folder, folders) }.forEach { f ->
+            FolderRow(PrismIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size)) {
+                c.prismLibrary.moveFolder(folder.id, f.id); close {}
+            }
+        }
+        if (current != null) FolderRow(PrismIcons.Remove, tr(R.string.take_out_of, current.name), null) {
+            c.prismLibrary.moveFolder(folder.id, null); close {}
+        }
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -193,8 +233,10 @@ internal fun MoveToFolderSheet(playlist: BrowseItem, onDismiss: () -> Unit) {
     com.prism.music.ui.components.ActionSheet(c.covers.art(playlist), onDismiss) { close ->
         com.prism.music.ui.components.ActionHeader(c.covers.art(playlist), playlist.title, current?.let { tr(R.string.in_text, it.name) } ?: tr(R.string.move_to_a_folder), placeholderIcon = PrismIcons.QueueMusic)
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
-            folders.filter { it.id != current?.id }.forEach { f ->
-                FolderRow(PrismIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size)) {
+            // As a tree: each folder, then the folders inside it, indented.
+            val tree = folders.filter { PrismLibrary.parentOf(it, folders) == null }.flatMap { listOf(it) + PrismLibrary.insideOf(it.id, folders) }
+            tree.filter { it.id != current?.id }.forEach { f ->
+                FolderRow(PrismIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size), inner = PrismLibrary.parentOf(f, folders) != null) {
                     c.prismLibrary.moveToFolder(playlist.id, f.id); close {}
                 }
             }
@@ -207,9 +249,9 @@ internal fun MoveToFolderSheet(playlist: BrowseItem, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun FolderRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String?, onClick: () -> Unit) {
+private fun FolderRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String?, inner: Boolean = false, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = if (inner) 52.dp else 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)

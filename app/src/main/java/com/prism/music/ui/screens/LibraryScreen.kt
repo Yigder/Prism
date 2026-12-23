@@ -550,8 +550,13 @@ fun LibraryScreen(bottomPadding: Dp) {
     // L4 (#415, #475): the Folders chip shows only folders; a pinned folder sits at the very top, above the tiles.
     var showingFolders by rememberSaveable { mutableStateOf(false) }
     val onlyFolders = showingFolders && folders.isNotEmpty() && !(showingHidden && hiddenCount > 0) && !onlyDownloadedLists
-    val (topFolders, otherFolders) = remember(folders, pinned) { LibraryRepository.pinnedFolders(folders, pinned) }
+    // A folder inside another (F12) shows in that one; a pinned one is at the top too.
+    val (topFolders, otherFolders) = remember(folders, pinned) {
+        val (top, rest) = LibraryRepository.pinnedFolders(folders, pinned)
+        top to rest.filter { com.prism.music.data.PrismLibrary.parentOf(it, folders) == null }
+    }
     var folderMenu by remember { mutableStateOf<com.prism.music.data.PlaylistFolder?>(null) }
+    var movingFolder by remember { mutableStateOf<com.prism.music.data.PlaylistFolder?>(null) }
     // One folder action at a time (I170): a new tap replaces the one still loading; leaving the screen stops it.
     var folderJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { folderJob?.cancel() } }
@@ -859,10 +864,11 @@ fun LibraryScreen(bottomPadding: Dp) {
                         }
                       }
                       val folderTile: @Composable (com.prism.music.data.PlaylistFolder) -> Unit = { f ->
-                            val first = f.playlists.firstNotNullOfOrNull { id -> myPlaylists.firstOrNull { com.prism.music.data.PrismLibrary.samePlaylist(it.id, id) } }
+                            val held = com.prism.music.data.PrismLibrary.playlistsIn(f, folders)
+                            val first = held.firstNotNullOfOrNull { id -> myPlaylists.firstOrNull { com.prism.music.data.PrismLibrary.samePlaylist(it.id, id) } }
                             Box(Modifier.testTag("folder:${f.id}")) {
                                 ShortcutTile(
-                                    f.name, if (!settings.library.subtitles) "" else trp(R.plurals.folder_n_playlists, f.playlists.size),
+                                    f.name, if (!settings.library.subtitles) "" else trp(R.plurals.folder_n_playlists, held.size),
                                     PrismIcons.Folder, asList, art = first?.let { c.covers.art(it) }, onLongClick = { folderMenu = f },
                                 ) { nav.go(Routes.folder(f.id)) }
                             }
@@ -1259,12 +1265,13 @@ fun LibraryScreen(bottomPadding: Dp) {
             ),
         ) { menuFor = null }
     }
+    movingFolder?.let { f -> MoveFolderSheet(f) { movingFolder = null } }
     // L4 (#415) + I170 (#713): a folder's long press: open, play, shuffle, queue, or pin it to the top of Library.
     folderMenu?.let { f ->
         val context = androidx.compose.ui.platform.LocalContext.current
         val key = LibraryRepository.folderPin(f.id)
         val on = key in pinned
-        val inside = f.playlists.mapNotNull { pid -> myPlaylists.firstOrNull { com.prism.music.data.PrismLibrary.samePlaylist(it.id, pid) } }
+        val inside = com.prism.music.data.PrismLibrary.playlistsIn(f, folders).mapNotNull { pid -> myPlaylists.firstOrNull { com.prism.music.data.PrismLibrary.samePlaylist(it.id, pid) } }
         fun runFolder(action: (List<com.prism.music.data.model.Song>, com.prism.music.playback.QueueSource) -> Unit) {
             folderJob?.cancel()
             folderJob = scope.launch {
@@ -1287,6 +1294,7 @@ fun LibraryScreen(bottomPadding: Dp) {
             com.prism.music.ui.components.SheetAction(if (on) PrismIcons.PinFilled else PrismIcons.Pin, if (on) tr(R.string.unpin) else tr(R.string.pin_to_the_top)) {
                 close { c.library.setPinned(key, !on) }
             }
+            if (canMoveFolder(f, folders)) com.prism.music.ui.components.SheetAction(PrismIcons.Folder, tr(R.string.move_to_a_folder)) { close { movingFolder = f } }
             Spacer(Modifier.height(16.dp))
         }
     }

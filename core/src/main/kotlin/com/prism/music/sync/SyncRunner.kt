@@ -1124,7 +1124,7 @@ class SyncRunner(
         /** A kind's name in plain words (logs and the English fallback). */
         fun kindWords(kind: String): String = when (kind.substringBefore('#')) {
             SyncKinds.PLAYLIST, SyncKinds.PLAYLIST_SONG, SyncKinds.SAVED_PLAYLIST, SyncKinds.KEPT_PLAYLIST -> "playlists"
-            SyncKinds.FOLDER, SyncKinds.FOLDER_OF -> "folders"
+            SyncKinds.FOLDER, SyncKinds.FOLDER_OF, SyncKinds.FOLDER_IN -> "folders"
             SyncKinds.ALBUM -> "albums"
             SyncKinds.PLAY -> "Replay"
             SyncKinds.LOOK -> "Looks"
