@@ -25,6 +25,7 @@ object PhoneParts {
         put("stream_ways", null)
         // The look shared with the phone's other Prism apps.
         put("family_look", null)
+        put("sign_in_end", null)
         put("lastfm", BackupPart.ACCOUNTS)
         put("spotify", BackupPart.ACCOUNTS)
         put("spotify_auth", null)
