@@ -10,7 +10,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import com.prism.music.ui.player.LocalPip
 import com.prism.music.ui.player.PlayerScrubber
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -216,6 +219,24 @@ class PlayerHeldBarsAndArtTest {
         }
         fun left(time: String) = compose.onNodeWithText(time).fetchSemanticsNode().positionInRoot.x
         assertTrue("elapsed ${left("1:00")}, left ${left("−2:00")}", left("1:00") < left("−2:00"))
+    }
+
+    /** The small window with a song that has no video: its cover, not the whole player squeezed into it. */
+    @Test fun pictureInPictureShowsTheCoverWhenTheSongHasNoVideo() {
+        show { CompositionLocalProvider(LocalPip provides true) { NowPlayingScreen(onCollapse = {}) } }
+        compose.onNodeWithTag("pipCover").assertExists()
+        assertFalse(deckShown())
+        assertTrue(compose.onAllNodesWithText(track.title).fetchSemanticsNodes().isEmpty())
+        val cover = compose.onNodeWithTag("pipCover").fetchSemanticsNode()
+        assertEquals("whole", cover.size.width, cover.size.height)
+        val window = compose.onRoot().fetchSemanticsNode().size
+        assertEquals("centered", (window.height - cover.size.height) / 2f, cover.positionInRoot.y, 1f)
+
+        // A song with a video follows: the video, as before.
+        player.setMediaItems(listOf(track.toMediaItem("video000001")))
+        c.player.refreshForTest()
+        compose.waitForIdle()
+        compose.onNodeWithTag("pipCover").assertDoesNotExist()
     }
 
     @Test fun theOutputSheetShowsThePickedCover() {

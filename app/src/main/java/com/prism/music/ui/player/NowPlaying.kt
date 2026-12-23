@@ -37,6 +37,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -614,6 +615,15 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             playing, forceLandscape = fullscreenVideo && !inPip, pip = inPip, onExit = { leaveFullscreenVideo() },
             lyricsState = lyricsState, onOpenLyrics = { leaveFullscreenVideo(); openLyrics() },
         )
+        return
+    }
+    // The next song has no video while the small window is up: its cover alone, not the whole player squeezed into it.
+    if (inPip && !videoMode) {
+        Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+            com.prism.music.ui.components.Artwork(
+                c.covers.art(song), Modifier.aspectRatio(1f).testTag("pipCover"), androidx.compose.ui.graphics.RectangleShape,
+            )
+        }
         return
     }
 
