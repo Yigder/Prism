@@ -48,6 +48,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
+/** #870: rules named from screen or backup code, as the diagnostics log writes them (English, never shown). */
+const val AUTO_RESTORED_BACKUP = "restored backup"
+const val AUTO_LIKED_TURNED_ON = "download liked songs turned on"
 const val DOWNLOAD_CHANNEL = "downloads_quiet"
 private const val LEGACY_DOWNLOAD_CHANNEL = "downloads"
 
