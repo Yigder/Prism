@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">Rutor som ändras när du lyssnar</string>
     <string name="speed_dial_your_plays_first_info">YouTube skickar rutorna från sin webbplats till Prism. De är inte samma som i appen och följer inte alltid det du spelar. När det är på kommer det du har spelat mest på den här telefonen de senaste tre månaderna först, och YouTubes rutor fyller på resten.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube godkänner inte längre den här inloggningen. Logga ut och logga in igen.</string>
+    <string name="sign_in_ended_title">Du är utloggad från YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube har avslutat din inloggning. Tills du loggar in igen kanske vissa låtar inte spelas, och dina gillningar och spellistor uppdateras inte.</string>
+    <string name="sign_in_ended_restored">Din inloggning följer inte med när Prism återställs eller kopieras från en annan telefon. Logga in igen för att se dina gillningar och spellistor.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube skickar inte 256 kbit/s till det här kontot just nu, så låtar spelas i vanlig kvalitet</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Tillåt på låsskärmen</string>

@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">Các ô thay đổi theo những gì bạn nghe</string>
     <string name="speed_dial_your_plays_first_info">YouTube gửi cho Prism các ô của trang web, không phải các ô trong ứng dụng và không phải lúc nào cũng theo những gì bạn phát. Khi bật, những gì bạn phát nhiều nhất trên điện thoại này trong ba tháng qua sẽ xuất hiện trước, các ô của YouTube lấp phần còn lại.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube không còn chấp nhận lần đăng nhập này. Hãy đăng xuất rồi đăng nhập lại.</string>
+    <string name="sign_in_ended_title">Bạn đã bị đăng xuất khỏi YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube đã kết thúc lần đăng nhập của bạn. Cho đến khi bạn đăng nhập lại, một số bài hát có thể không phát được, còn lượt thích và danh sách phát của bạn sẽ không được cập nhật.</string>
+    <string name="sign_in_ended_restored">Thông tin đăng nhập không đi theo khi Prism được khôi phục hoặc sao chép từ điện thoại khác. Hãy đăng nhập lại để xem lượt thích và danh sách phát của bạn.</string>
     <string name="youtube_isnt_sending_256_kbps">Hiện YouTube không gửi 256 kbps cho tài khoản này, nên bài hát phát ở chất lượng thông thường</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Cho phép trên màn hình khóa</string>

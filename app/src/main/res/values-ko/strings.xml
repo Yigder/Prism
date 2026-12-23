@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">듣는 대로 바뀌는 타일</string>
     <string name="speed_dial_your_plays_first_info">YouTube는 Prism에 웹사이트용 타일을 보내는데, 앱의 타일과 다르고 내가 듣는 곡을 항상 따르지는 않습니다. 켜면 지난 3개월 동안 이 휴대전화에서 가장 많이 들은 곡이 먼저 나오고 나머지는 YouTube 타일로 채워집니다.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube에서 더 이상 이 로그인을 받지 않습니다. 로그아웃한 후 다시 로그인하세요.</string>
+    <string name="sign_in_ended_title">YouTube Music에서 로그아웃되었습니다</string>
+    <string name="sign_in_ended_youtube">YouTube에서 로그인을 종료했습니다. 다시 로그인할 때까지 일부 노래가 재생되지 않을 수 있으며 좋아요와 재생목록이 업데이트되지 않습니다.</string>
+    <string name="sign_in_ended_restored">Prism을 복원하거나 다른 휴대전화에서 복사하면 로그인은 함께 옮겨지지 않습니다. 좋아요와 재생목록을 보려면 다시 로그인하세요.</string>
     <string name="youtube_isnt_sending_256_kbps">지금은 YouTube가 이 계정에 256kbps를 보내지 않아 곡이 일반 음질로 재생됩니다</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">잠금 화면에서 허용</string>

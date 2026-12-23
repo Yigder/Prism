@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">聴くほど変わるタイル</string>
     <string name="speed_dial_your_plays_first_info">YouTube が Prism に送るのはウェブサイト用のタイルで、アプリのものとは異なり、聴いている曲に沿うとは限りません。オンにすると、過去 3 か月にこのスマホでよく聴いたものが先に並び、残りを YouTube のタイルが埋めます。</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube はこのログインを受け付けなくなりました。ログアウトしてもう一度ログインしてください。</string>
+    <string name="sign_in_ended_title">YouTube Music からログアウトされています</string>
+    <string name="sign_in_ended_youtube">YouTube がログインを終了しました。もう一度ログインするまで、一部の曲が再生できないことがあり、高評価とプレイリストは更新されません。</string>
+    <string name="sign_in_ended_restored">Prism を復元したり別のスマートフォンからコピーしたりしても、ログインは引き継がれません。高評価とプレイリストを表示するには、もう一度ログインしてください。</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube は現在このアカウントに 256 kbps を送っていないため、曲は通常の音質で再生されます</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">ロック画面での表示を許可</string>

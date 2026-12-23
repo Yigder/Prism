@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">Πλαίσια που αλλάζουν καθώς ακούς</string>
     <string name="speed_dial_your_plays_first_info">Το YouTube στέλνει στο Prism τα πλαίσια του ιστότοπού του, που δεν είναι ίδια με της εφαρμογής του και δεν ακολουθούν πάντα ό,τι ακούς. Όταν είναι ενεργό, πρώτα εμφανίζεται ό,τι άκουσες περισσότερο σε αυτό το τηλέφωνο τους τελευταίους τρεις μήνες και ακολουθούν του YouTube.</string>
     <string name="youtube_no_longer_takes_this_sign_in">Το YouTube δεν δέχεται πια αυτή τη σύνδεση. Αποσυνδέσου και συνδέσου ξανά.</string>
+    <string name="sign_in_ended_title">Έχεις αποσυνδεθεί από το YouTube Music</string>
+    <string name="sign_in_ended_youtube">Το YouTube τερμάτισε τη σύνδεσή σου. Μέχρι να συνδεθείς ξανά, μερικά τραγούδια μπορεί να μην παίζουν και τα «μου αρέσει» και οι playlist σου δεν θα ενημερώνονται.</string>
+    <string name="sign_in_ended_restored">Η σύνδεσή σου δεν μεταφέρεται όταν το Prism επαναφέρεται ή αντιγράφεται από άλλο τηλέφωνο. Συνδέσου ξανά για να δεις τα «μου αρέσει» και τις playlist σου.</string>
     <string name="youtube_isnt_sending_256_kbps">Το YouTube δεν στέλνει τώρα 256 kbps σε αυτόν τον λογαριασμό, οπότε τα τραγούδια παίζουν στη συνηθισμένη ποιότητα</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Να επιτρέπεται στην οθόνη κλειδώματος</string>

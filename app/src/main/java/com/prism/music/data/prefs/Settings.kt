@@ -31,7 +31,10 @@ private val Context.dataStore by preferencesDataStore(
     "prism_settings",
     // A file cut short (a phone dying mid-write) would otherwise stop every start; the bad copy is kept beside it.
     corruptionHandler = ReplaceFileCorruptionHandler {
-        settingsFile?.let { f -> runCatching { f.copyTo(File(f.path + ".damaged"), overwrite = true) } }
+        settingsFile?.let { f ->
+            runCatching { SettingsRepository.signInDamaged = SettingsRepository.heldSignIn(f.readBytes()) }
+            runCatching { f.copyTo(File(f.path + ".damaged"), overwrite = true) }
+        }
         emptyPreferences()
     },
 )
@@ -4112,6 +4115,11 @@ class SettingsRepository(
     }
 
     companion object {
+        /** This start found the settings file damaged, and there was a YouTube Music sign-in in it (1.9.2, I430). */
+        @Volatile internal var signInDamaged = false
+        /** Whether a settings file that couldn't be read ([damaged]: its bytes) held a sign-in. (Here: Windows copies this file.) */
+        internal fun heldSignIn(damaged: ByteArray): Boolean = String(damaged, Charsets.ISO_8859_1).contains("SAPISID=")
+
         private val lyricsOnPhoneSplit = booleanPreferencesKey("car_lyrics_on_phone_split_184")
 
         private val newInstallLookRepaired = booleanPreferencesKey("new_install_look_repaired_1876")

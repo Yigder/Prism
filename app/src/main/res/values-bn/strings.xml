@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">যে টাইল আপনার শোনার সাথে বদলায়</string>
     <string name="speed_dial_your_plays_first_info">YouTube, Prism-কে তার ওয়েবসাইটের টাইল পাঠায়, যা তার অ্যাপের টাইল নয় এবং সবসময় আপনার শোনা গান অনুসরণ করে না। চালু থাকলে, গত তিন মাসে এই ফোনে আপনি যা সবচেয়ে বেশি শুনেছেন তা আগে আসে, আর বাকিটা YouTube-এর টাইল দিয়ে ভরে।</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube আর এই সাইন-ইন গ্রহণ করছে না। সাইন আউট করে আবার সাইন ইন করুন।</string>
+    <string name="sign_in_ended_title">আপনি YouTube Music থেকে সাইন আউট হয়ে গেছেন</string>
+    <string name="sign_in_ended_youtube">YouTube আপনার সাইন-ইন শেষ করে দিয়েছে। আবার সাইন ইন না করা পর্যন্ত কিছু গান নাও চলতে পারে এবং আপনার লাইক ও প্লেলিস্ট আপডেট হবে না।</string>
+    <string name="sign_in_ended_restored">Prism পুনরুদ্ধার করলে বা অন্য ফোন থেকে কপি করলে আপনার সাইন-ইন সঙ্গে আসে না। আপনার লাইক ও প্লেলিস্ট দেখতে আবার সাইন ইন করুন।</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube এখন এই অ্যাকাউন্টে 256 kbps পাঠাচ্ছে না, তাই গান সাধারণ মানে বাজছে</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">লক স্ক্রিনে এটি অনুমতি দিন</string>

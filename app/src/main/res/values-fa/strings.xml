@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">کاشی‌هایی که با شنیدن شما تغییر می‌کنند</string>
     <string name="speed_dial_your_plays_first_info">YouTube کاشی‌های وب‌سایتش را برای Prism می‌فرستد که با کاشی‌های برنامه‌اش یکی نیستند و همیشه از آنچه پخش می‌کنید پیروی نمی‌کنند. اگر روشن باشد، اول آنچه در سه ماه گذشته در این گوشی بیشتر پخش کرده‌اید می‌آید و بقیه با کاشی‌های YouTube پر می‌شود.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube دیگر این ورود را نمی‌پذیرد. از حساب خارج شوید و دوباره وارد شوید.</string>
+    <string name="sign_in_ended_title">از YouTube Music خارج شده‌اید</string>
+    <string name="sign_in_ended_youtube">YouTube به ورود شما پایان داد. تا وقتی دوباره وارد نشوید، ممکن است بعضی آهنگ‌ها پخش نشوند و پسندیده‌ها و فهرست‌های پخش شما به‌روز نمی‌شوند.</string>
+    <string name="sign_in_ended_restored">وقتی Prism بازیابی یا از گوشی دیگری کپی می‌شود، ورود شما همراهش منتقل نمی‌شود. برای دیدن پسندیده‌ها و فهرست‌های پخش خود دوباره وارد شوید.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube فعلاً برای این حساب ۲۵۶ کیلوبیت‌برثانیه نمی‌فرستد، پس آهنگ‌ها با کیفیت معمول پخش می‌شوند</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">اجازه در صفحه قفل</string>

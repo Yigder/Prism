@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">ช่องที่เปลี่ยนไปตามการฟังของคุณ</string>
     <string name="speed_dial_your_plays_first_info">YouTube ส่งช่องจากเว็บไซต์มาให้ Prism ซึ่งไม่ใช่ช่องในแอปและไม่ได้ตามสิ่งที่คุณเล่นเสมอไป เมื่อเปิดไว้ สิ่งที่คุณเล่นมากที่สุดในโทรศัพท์เครื่องนี้ในสามเดือนที่ผ่านมาจะมาก่อน แล้วช่องของ YouTube จะเติมส่วนที่เหลือ</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube ไม่รับการลงชื่อเข้าใช้นี้อีกต่อไป โปรดออกจากระบบแล้วลงชื่อเข้าใช้อีกครั้ง</string>
+    <string name="sign_in_ended_title">คุณออกจากระบบ YouTube Music แล้ว</string>
+    <string name="sign_in_ended_youtube">YouTube สิ้นสุดการลงชื่อเข้าใช้ของคุณ จนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง บางเพลงอาจเล่นไม่ได้ และเพลงที่ชอบกับเพลย์ลิสต์ของคุณจะไม่อัปเดต</string>
+    <string name="sign_in_ended_restored">การลงชื่อเข้าใช้จะไม่ย้ายตามมาเมื่อกู้คืน Prism หรือคัดลอกจากโทรศัพท์เครื่องอื่น ลงชื่อเข้าใช้อีกครั้งเพื่อดูเพลงที่ชอบและเพลย์ลิสต์ของคุณ</string>
     <string name="youtube_isnt_sending_256_kbps">ขณะนี้ YouTube ไม่ได้ส่ง 256 kbps ให้บัญชีนี้ เพลงจึงเล่นในคุณภาพปกติ</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">อนุญาตบนหน้าจอล็อก</string>

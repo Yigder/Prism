@@ -4826,6 +4826,9 @@
     <string name="speed_dial_your_plays_first_sub">Riquadri che cambiano con i tuoi ascolti</string>
     <string name="speed_dial_your_plays_first_info">YouTube invia a Prism i riquadri del suo sito, che non sono quelli della sua app e non sempre seguono ciò che ascolti. Se è attivo, prima appare ciò che hai ascoltato di più su questo telefono negli ultimi tre mesi, poi quelli di YouTube riempiono il resto.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube non accetta più questo accesso. Esci e accedi di nuovo.</string>
+    <string name="sign_in_ended_title">Non hai più effettuato l\'accesso a YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube ha chiuso il tuo accesso. Finché non accedi di nuovo, alcuni brani potrebbero non essere riprodotti e i tuoi Mi piace e le tue playlist non si aggiorneranno.</string>
+    <string name="sign_in_ended_restored">Il tuo accesso non viene trasferito quando Prism viene ripristinato o copiato da un altro telefono. Accedi di nuovo per vedere i tuoi Mi piace e le tue playlist.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube non sta inviando 256 kbps a questo account, quindi i brani vengono riprodotti nella qualità consueta</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Consentilo nella schermata di blocco</string>

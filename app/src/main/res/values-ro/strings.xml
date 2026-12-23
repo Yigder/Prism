@@ -4826,6 +4826,9 @@
     <string name="speed_dial_your_plays_first_sub">Plăci care se schimbă pe măsură ce asculți</string>
     <string name="speed_dial_your_plays_first_info">YouTube îi trimite lui Prism plăcile de pe site-ul său, care nu sunt cele din aplicație și nu urmăresc mereu ce asculți. Când este activat, mai întâi apare ce ai ascultat cel mai mult pe acest telefon în ultimele trei luni, iar plăcile YouTube completează restul.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube nu mai acceptă această conectare. Deconectează-te și conectează-te din nou.</string>
+    <string name="sign_in_ended_title">Ai fost deconectat de la YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube ți-a încheiat conectarea. Până te conectezi din nou, este posibil ca unele melodii să nu fie redate, iar aprecierile și playlisturile tale nu se vor actualiza.</string>
+    <string name="sign_in_ended_restored">Conectarea ta nu se mută odată cu Prism când este restaurat sau copiat de pe alt telefon. Conectează-te din nou ca să-ți vezi aprecierile și playlisturile.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube nu trimite acum 256 kbps către acest cont, așa că melodiile se aud la calitatea obișnuită</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Permite pe ecranul de blocare</string>

@@ -10,6 +10,7 @@
         <exclude domain="sharedpref" path="connect_handoff.xml" />
         <exclude domain="sharedpref" path="spotify_auth.xml" />
         <exclude domain="sharedpref" path="stream_ways.xml" />
+        <exclude domain="sharedpref" path="sign_in_end.xml" />
         <!-- The Look shared with other Prism apps: theirs would be newer than a restored one. -->
         <exclude domain="sharedpref" path="family_look.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
@@ -24,6 +25,7 @@
         <exclude domain="sharedpref" path="connect_handoff.xml" />
         <exclude domain="sharedpref" path="spotify_auth.xml" />
         <exclude domain="sharedpref" path="stream_ways.xml" />
+        <exclude domain="sharedpref" path="sign_in_end.xml" />
         <!-- The Look shared with other Prism apps: theirs would be newer than a restored one. -->
         <exclude domain="sharedpref" path="family_look.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->

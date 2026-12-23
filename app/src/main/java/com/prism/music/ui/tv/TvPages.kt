@@ -98,6 +98,7 @@ internal object TvHomeShelves {
  * often shared), and its sign-in cookies.
  */
 internal fun tvSignOut(c: AppContainer) {
+    c.signInEnd.ended(com.prism.music.data.SignInEnd.Why.LISTENER, 0)
     c.settings.logout()
     c.library.forgetAccount()
     TvHomeShelves.clear()

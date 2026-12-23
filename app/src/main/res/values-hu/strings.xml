@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">Csempék, amelyek a hallgatásoddal változnak</string>
     <string name="speed_dial_your_plays_first_info">A YouTube a webhelye csempéit küldi a Prismnek, amelyek nem azonosak az alkalmazáséval, és nem mindig követik azt, amit hallgatsz. Ha be van kapcsolva, előbb az jön, amit az elmúlt három hónapban a legtöbbet hallgattál ezen a telefonon, a többit a YouTube csempéi töltik ki.</string>
     <string name="youtube_no_longer_takes_this_sign_in">A YouTube már nem fogadja el ezt a bejelentkezést. Jelentkezz ki, majd be újra.</string>
+    <string name="sign_in_ended_title">Ki vagy jelentkezve a YouTube Musicból</string>
+    <string name="sign_in_ended_youtube">A YouTube megszüntette a bejelentkezésedet. Amíg újra be nem jelentkezel, előfordulhat, hogy néhány dal nem szólal meg, a kedveléseid és a lejátszási listáid pedig nem frissülnek.</string>
+    <string name="sign_in_ended_restored">A bejelentkezésed nem kerül át, amikor a Prismet visszaállítod vagy egy másik telefonról másolod. Jelentkezz be újra, hogy lásd a kedveléseidet és a lejátszási listáidat.</string>
     <string name="youtube_isnt_sending_256_kbps">A YouTube most nem küld 256 kbps-t ennek a fióknak, ezért a dalok a szokásos minőségben szólnak</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Engedélyezés a lezárási képernyőn</string>

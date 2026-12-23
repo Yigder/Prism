@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">Mga tile na nagbabago habang nakikinig ka</string>
     <string name="speed_dial_your_plays_first_info">Ang ipinapadala ng YouTube sa Prism ay ang mga tile ng website nito, na hindi katulad ng nasa app nito at hindi laging sumusunod sa pinapatugtog mo. Kapag naka-on, mauuna ang pinakamadalas mong pinatugtog sa teleponong ito sa nakaraang tatlong buwan, at pupunuin ng sa YouTube ang natitira.</string>
     <string name="youtube_no_longer_takes_this_sign_in">Hindi na tinatanggap ng YouTube ang sign-in na ito. Mag-sign out at mag-sign in ulit.</string>
+    <string name="sign_in_ended_title">Naka-sign out ka sa YouTube Music</string>
+    <string name="sign_in_ended_youtube">Tinapos ng YouTube ang sign-in mo. Hangga\'t hindi ka nagsa-sign in ulit, maaaring hindi tumugtog ang ilang kanta at hindi maa-update ang mga like at playlist mo.</string>
+    <string name="sign_in_ended_restored">Hindi kasama ang sign-in mo kapag na-restore ang Prism o kinopya mula sa ibang telepono. Mag-sign in ulit para makita ang mga like at playlist mo.</string>
     <string name="youtube_isnt_sending_256_kbps">Hindi nagpapadala ang YouTube ng 256 kbps sa account na ito ngayon, kaya sa karaniwang kalidad tumutugtog ang mga kanta</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Payagan ito sa lock screen</string>

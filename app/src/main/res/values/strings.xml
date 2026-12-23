@@ -5163,6 +5163,9 @@
     <string name="speed_dial_your_plays_first_sub">Tiles that change as you listen</string>
     <string name="speed_dial_your_plays_first_info">YouTube sends Prism its website\'s tiles, which aren\'t the ones in its app and don\'t always follow what you play. On, what you\'ve played most on this phone in the last three months comes first, and YouTube\'s fill in after them.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube no longer takes this sign-in. Sign out and in again.</string>
+    <string name="sign_in_ended_title">You\'re signed out of YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube ended your sign-in. Until you sign in again, some songs may not play and your likes and playlists won\'t update.</string>
+    <string name="sign_in_ended_restored">Your sign-in doesn\'t move along when Prism is restored or copied from another phone. Sign in again to see your likes and playlists.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube isn\'t sending this account 256 kbps right now, so songs play at the usual quality</string>
     <string name="glass_on_more_of_the_screen_detail">Cards, chips, round buttons and the Undo bar</string>
     <string name="glass_on_more_of_the_screen_info">Cards and settings panels get a light falling on them and a brighter edge, chips and round buttons a brighter edge, and Frost reaches them all. They use no live blur, so they cost next to nothing, and they show on pages with a background behind them. The Undo bar is real glass while it\'s up. Performance mode turns this off. More places may follow.</string>

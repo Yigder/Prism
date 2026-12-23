@@ -4826,6 +4826,9 @@
     <string name="speed_dial_your_plays_first_sub">Des tuiles qui changent selon vos écoutes</string>
     <string name="speed_dial_your_plays_first_info">YouTube envoie à Prism les tuiles de son site, qui ne sont pas celles de son appli et ne suivent pas toujours ce que vous écoutez. Si c\'est activé, ce que vous avez le plus écouté sur ce téléphone ces trois derniers mois passe en premier, et celles de YouTube complètent le reste.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube n\'accepte plus cette connexion. Déconnectez-vous puis reconnectez-vous.</string>
+    <string name="sign_in_ended_title">Vous êtes déconnecté de YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube a mis fin à votre connexion. Tant que vous ne vous reconnectez pas, certains titres peuvent ne pas être lus, et vos J’aime et playlists ne seront pas mis à jour.</string>
+    <string name="sign_in_ended_restored">Votre connexion ne suit pas quand Prism est restauré ou copié depuis un autre téléphone. Reconnectez-vous pour voir vos J’aime et vos playlists.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube n\'envoie pas de 256 kbit/s à ce compte pour le moment : les titres sont lus en qualité habituelle</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">L\'autoriser sur l\'écran de verrouillage</string>

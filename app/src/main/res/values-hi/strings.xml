@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">टाइलें जो आपके सुनने के साथ बदलती हैं</string>
     <string name="speed_dial_your_plays_first_info">YouTube, Prism को अपनी वेबसाइट की टाइलें भेजता है, जो उसके ऐप वाली नहीं होतीं और हमेशा आपके सुने गानों के हिसाब से नहीं चलतीं। चालू होने पर, पिछले तीन महीनों में इस फ़ोन पर आपने जो सबसे ज़्यादा सुना वह पहले आता है, और बाकी जगह YouTube की टाइलें भरती हैं।</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube अब यह साइन-इन स्वीकार नहीं करता। साइन आउट करके फिर से साइन इन करें।</string>
+    <string name="sign_in_ended_title">आप YouTube Music से साइन आउट हो गए हैं</string>
+    <string name="sign_in_ended_youtube">YouTube ने आपका साइन-इन खत्म कर दिया है। जब तक आप फिर से साइन इन नहीं करते, कुछ गाने शायद न चलें और आपके लाइक और प्लेलिस्ट अपडेट नहीं होंगे।</string>
+    <string name="sign_in_ended_restored">Prism को रीस्टोर करने या दूसरे फ़ोन से कॉपी करने पर आपका साइन-इन साथ नहीं आता। अपने लाइक और प्लेलिस्ट देखने के लिए फिर से साइन इन करें।</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube अभी इस खाते को 256 kbps नहीं भेज रहा, इसलिए गाने सामान्य क्वालिटी में चल रहे हैं</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">लॉक स्क्रीन पर इसकी अनुमति दें</string>

@@ -4826,6 +4826,9 @@
     <string name="speed_dial_your_plays_first_sub">Mosaicos que cambian según lo que escuchas</string>
     <string name="speed_dial_your_plays_first_info">YouTube le envía a Prism los mosaicos de su sitio web, que no son los de su app y no siempre siguen lo que escuchas. Si lo activas, primero aparece lo que más has escuchado en este teléfono en los últimos tres meses, y los de YouTube completan el resto.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube ya no acepta este inicio de sesión. Cierra sesión y vuelve a iniciarla.</string>
+    <string name="sign_in_ended_title">Se ha cerrado tu sesión en YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube ha cerrado tu sesión. Hasta que vuelvas a iniciarla, puede que algunas canciones no suenen, y tus Me gusta y playlists no se actualizarán.</string>
+    <string name="sign_in_ended_restored">Tu sesión no se traslada cuando Prism se restaura o se copia desde otro teléfono. Vuelve a iniciar sesión para ver tus Me gusta y playlists.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube no le está enviando 256 kbps a esta cuenta por ahora, así que las canciones suenan con la calidad habitual</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Permitirlo en la pantalla de bloqueo</string>

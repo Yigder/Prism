@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">Tegels die veranderen terwijl je luistert</string>
     <string name="speed_dial_your_plays_first_info">YouTube stuurt Prism de tegels van zijn website. Die zijn anders dan in de app en volgen niet altijd wat je afspeelt. Als dit aan staat, komt eerst wat je de afgelopen drie maanden het meest op deze telefoon hebt afgespeeld, en vullen de tegels van YouTube de rest aan.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube accepteert deze aanmelding niet meer. Meld je af en weer aan.</string>
+    <string name="sign_in_ended_title">Je bent uitgelogd bij YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube heeft je aanmelding beëindigd. Tot je weer inlogt, worden sommige nummers misschien niet afgespeeld en worden je likes en playlists niet bijgewerkt.</string>
+    <string name="sign_in_ended_restored">Je aanmelding verhuist niet mee als Prism wordt teruggezet of vanaf een andere telefoon wordt gekopieerd. Log weer in om je likes en playlists te zien.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube stuurt op dit moment geen 256 kbps naar dit account, dus nummers spelen in de gewone kwaliteit</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Toestaan op het vergrendelscherm</string>

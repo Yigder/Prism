@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">隨你聆聽而變化的方塊</string>
     <string name="speed_dial_your_plays_first_info">YouTube 傳給 Prism 的是其網站上的方塊，與其應用程式中的不同，也不一定會跟著你的聆聽內容。開啟後，最近三個月你在這支手機上聽得最多的內容會排在前面，其餘由 YouTube 的方塊補上。</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube 不再接受這個登入。請登出後重新登入。</string>
+    <string name="sign_in_ended_title">你已登出 YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube 已結束你的登入。在你重新登入之前，部分歌曲可能無法播放，你喜歡的歌曲和播放清單也不會更新。</string>
+    <string name="sign_in_ended_restored">還原 Prism 或從其他手機複製時，登入狀態不會一起轉移。請重新登入以查看你喜歡的歌曲和播放清單。</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube 目前沒有傳送 256 kbps 給這個帳戶，因此歌曲會以一般音質播放</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">允許在鎖定畫面上顯示</string>

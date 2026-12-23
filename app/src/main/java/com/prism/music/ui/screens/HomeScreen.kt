@@ -505,6 +505,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
         settings.home.layout.none { it.key == HomeSections.CONTINUE } && !com.prism.music.ui.tour.FirstSteps.offersWait() &&
         // One ask at a time.
         !performanceOfferShows() && (smartAnswered == true || smartAnswered == false && settings.behavior.offlineMode)
+    val signInEnded by c.signInEnd.card.collectAsState()
     // Content melts away under the status bar once the greeting has scrolled off.
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 24 } }
     val edge by animateFloatAsState(if (scrolled) 1f else 0f, tween(220), label = "edge")
@@ -521,13 +522,26 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
             item(key = "update") { Column(Modifier.cardRoom()) { UpdateBanner() } }
+            // 1.9.2 (I430): signed out without the listener's doing.
+            item(key = "signInEnd") {
+                Column(Modifier.cardRoom()) {
+                    signInEnded?.let { why ->
+                        val nav = LocalNavigator.current
+                        SignInEndedCard(why, onDismiss = { c.signInEnd.dismiss() }) {
+                            // The sign-in page's own session is the one that ended: with it, the page would go straight back in.
+                            forgetGoogleCookies(c.spotify.bySession)
+                            nav.go(Routes.LOGIN)
+                        }
+                    }
+                }
+            }
             // 1.8.8 (plan-tour.md D11): neither offer while a new install's First steps is still to come.
             item(key = "performance") { Column(Modifier.cardRoom()) { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) PerformanceOffer() } }
             item(key = "smartDownloads") { Column(Modifier.cardRoom()) { if (!com.prism.music.ui.tour.FirstSteps.offersWait()) SmartDownloadsOffer(smartAnswered) { smartAnswered = true } } }
             item(key = "continueOffer") { Column(Modifier.cardRoom()) { if (continueOffer) ContinueOffer() } }
             // 1.8.7.6: the 100-hour card, never beside another offer (one ask at a time).
             item(key = "support") {
-                Column(Modifier.cardRoom()) { com.prism.music.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded || continueOffer) }
+                Column(Modifier.cardRoom()) { com.prism.music.ui.support.SupportHomeCard(otherOffer = signInEnded != null || performanceOfferShows() || smartAnswered != true && settings.onboarded || continueOffer) }
             }
             if (!online) item(key = "offline") { Column(Modifier.cardRoom()) { OfflineNote() } }
             if (online && home.state is Load.Loading && shelves.isEmpty()) item { LoadingState() }
@@ -779,6 +793,31 @@ internal fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
         Row(Modifier.align(Alignment.End)) {
             com.prism.music.ui.components.PrismTextButton(onClick = { answer(false) }) { Text(tr(R.string.not_now)) }
             com.prism.music.ui.components.PrismTextButton(onClick = { answer(true) }) { Text(tr(R.string.turn_on)) }
+        }
+    }
+}
+
+/** The YouTube Music sign-in ended without the listener's doing ([why]): said once, with the way back in (1.9.2, I430). */
+@Composable
+internal fun SignInEndedCard(why: com.prism.music.data.SignInEnd.Why, onDismiss: () -> Unit, onSignIn: () -> Unit) {
+    val ui = com.prism.music.ui.theme.LocalUi.current
+    Column(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp).testTag("signInEnded"),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(PrismIcons.Person, null, tint = MaterialTheme.colorScheme.onSurface)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(tr(R.string.sign_in_ended_title), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    tr(if (why == com.prism.music.data.SignInEnd.Why.RESTORED) R.string.sign_in_ended_restored else R.string.sign_in_ended_youtube),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Row(Modifier.align(Alignment.End)) {
+            com.prism.music.ui.components.PrismTextButton(onClick = onDismiss) { Text(tr(R.string.dismiss)) }
+            com.prism.music.ui.components.PrismTextButton(onClick = onSignIn) { Text(tr(R.string.sign_in)) }
         }
     }
 }

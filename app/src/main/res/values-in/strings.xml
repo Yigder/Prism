@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">Kotak yang berubah saat Anda mendengarkan</string>
     <string name="speed_dial_your_plays_first_info">YouTube mengirim kotak dari situs webnya ke Prism, yang bukan kotak di aplikasinya dan tidak selalu mengikuti yang Anda putar. Jika aktif, yang paling sering Anda putar di ponsel ini dalam tiga bulan terakhir muncul lebih dulu, lalu sisanya diisi kotak YouTube.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube tidak lagi menerima login ini. Logout lalu login lagi.</string>
+    <string name="sign_in_ended_title">Kamu sudah logout dari YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube mengakhiri login kamu. Sampai kamu login lagi, beberapa lagu mungkin tidak bisa diputar, dan suka serta playlist kamu tidak akan diperbarui.</string>
+    <string name="sign_in_ended_restored">Login kamu tidak ikut pindah saat Prism dipulihkan atau disalin dari ponsel lain. Login lagi untuk melihat suka dan playlist kamu.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube sedang tidak mengirim 256 kbps ke akun ini, jadi lagu diputar dengan kualitas biasa</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Izinkan di layar kunci</string>

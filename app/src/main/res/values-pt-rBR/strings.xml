@@ -4826,6 +4826,9 @@
     <string name="speed_dial_your_plays_first_sub">Blocos que mudam conforme você ouve</string>
     <string name="speed_dial_your_plays_first_info">O YouTube envia ao Prism os blocos do site dele, que não são os do app e nem sempre acompanham o que você toca. Ativado, o que você mais tocou neste celular nos últimos três meses vem primeiro, e os do YouTube completam o resto.</string>
     <string name="youtube_no_longer_takes_this_sign_in">O YouTube não aceita mais este login. Saia da conta e entre de novo.</string>
+    <string name="sign_in_ended_title">Você saiu do YouTube Music</string>
+    <string name="sign_in_ended_youtube">O YouTube encerrou o seu login. Até você entrar de novo, algumas músicas podem não tocar, e suas curtidas e playlists não serão atualizadas.</string>
+    <string name="sign_in_ended_restored">Seu login não vai junto quando o Prism é restaurado ou copiado de outro celular. Entre de novo para ver suas curtidas e playlists.</string>
     <string name="youtube_isnt_sending_256_kbps">O YouTube não está enviando 256 kbps para esta conta agora, então as músicas tocam na qualidade normal</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Permitir na tela de bloqueio</string>

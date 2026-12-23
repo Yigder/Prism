@@ -259,6 +259,7 @@ internal fun AccountCard() {
     val context = androidx.compose.ui.platform.LocalContext.current
     var confirmSignOut by remember { mutableStateOf(false) }
     fun signOut() {
+        c.signInEnd.ended(com.prism.music.data.SignInEnd.Why.LISTENER, 0)
         c.settings.logout()
         // The account's library kept for offline goes with it (copies in Prism stay: they're the Prism Account's).
         c.library.forgetAccount()

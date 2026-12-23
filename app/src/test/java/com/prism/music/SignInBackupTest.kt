@@ -36,7 +36,7 @@ class SignInBackupTest {
     }
 
     @Test fun signInFilesAreLeftOutOfAndroidsBackup() {
-        val signIns = listOf("discord.xml", "lastfm.xml", "connect_remote.xml", "connect_handoff.xml", "spotify_auth.xml")
+        val signIns = listOf("discord.xml", "lastfm.xml", "connect_remote.xml", "connect_handoff.xml", "spotify_auth.xml", "sign_in_end.xml")
         val res = listOf(File("src/main/res/xml"), File("app/src/main/res/xml")).first { it.isDirectory }
         for (name in listOf("data_extraction_rules.xml", "backup_rules.xml")) {
             val rules = File(res, name).readText()
@@ -74,5 +74,6 @@ class SignInBackupTest {
         // Restoring one's own backup on a new phone keeps its accounts: the mark of the old install mustn't come along.
         assertNull(Backup.prefsPart(RestoredInstall.PREFS))
         assertNull(Backup.prefsPart("discord"))
+        assertNull(Backup.prefsPart(com.prism.music.data.SignInEnd.PREFS))
     }
 }

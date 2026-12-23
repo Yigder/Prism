@@ -4688,6 +4688,9 @@
     <string name="speed_dial_your_plays_first_sub">Petak yang berubah semasa anda mendengar</string>
     <string name="speed_dial_your_plays_first_info">YouTube menghantar petak laman webnya kepada Prism, yang bukan petak dalam aplikasinya dan tidak selalu mengikut apa yang anda mainkan. Jika dihidupkan, apa yang paling kerap anda mainkan pada telefon ini dalam tiga bulan lalu muncul dahulu, dan petak YouTube mengisi selebihnya.</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube tidak lagi menerima log masuk ini. Log keluar dan log masuk semula.</string>
+    <string name="sign_in_ended_title">Anda telah dilog keluar daripada YouTube Music</string>
+    <string name="sign_in_ended_youtube">YouTube menamatkan log masuk anda. Sehingga anda log masuk semula, sesetengah lagu mungkin tidak dimainkan, dan suka serta senarai main anda tidak akan dikemas kini.</string>
+    <string name="sign_in_ended_restored">Log masuk anda tidak ikut berpindah apabila Prism dipulihkan atau disalin daripada telefon lain. Log masuk semula untuk melihat suka dan senarai main anda.</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube tidak menghantar 256 kbps kepada akaun ini buat masa ini, jadi lagu dimainkan pada kualiti biasa</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">Benarkan pada skrin kunci</string>

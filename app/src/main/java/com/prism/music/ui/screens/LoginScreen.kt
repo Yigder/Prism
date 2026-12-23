@@ -114,6 +114,10 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
         scope.launch {
             CookieManager.getInstance().flush()
             val (visitor, dataSync) = withTimeoutOrNull(10_000) { c.innerTube.sessionInfo(cookie) } ?: (null to null)
+            val before = c.settings.current
+            // 1.9.2 (I430): signed in again over a sign-in YouTube had ended. Another account never gets the last one's
+            // lists, or its likes still waiting to be sent; the same one keeps them.
+            if (before.isLoggedIn && com.prism.music.data.SignInEnd.otherAccount(before.dataSyncId, dataSync)) c.library.forgetAccount()
             c.settings.saveAccount(cookie, visitor.orEmpty(), dataSync.orEmpty())
             c.settings.setOnboarded(true)
             // Wait until the saved cookie is what requests will actually use,

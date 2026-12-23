@@ -179,12 +179,22 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             com.prism.music.data.RestoredInstall.check(this) {
                 // Signed out as Settings does: the account's library and Home kept for offline, and the sign-in page's
                 // cookies (Android's backup leaves those out now, but an older backup may have brought them).
+                container.settings.current.let { s ->
+                    if (s.isLoggedIn) runCatching {
+                        container.signInEnd.ended(com.prism.music.data.SignInEnd.Why.RESTORED, com.prism.music.data.innertube.SignInWatch.mark(s.cookie))
+                    }
+                }
                 container.settings.logout()
                 runCatching { container.library.forgetAccount() }
                 runCatching { android.webkit.CookieManager.getInstance().removeAllCookies(null) }
                 runCatching { container.lastFm.signOut() }
                 runCatching { container.discord.signOut() }
             }
+        }
+        // 1.9.2 (I430): when the sign-in ends without the listener's doing, Home says so once, and the log says why.
+        runCatching {
+            if (com.prism.music.data.prefs.SettingsRepository.signInDamaged) container.signInEnd.ended(com.prism.music.data.SignInEnd.Why.DAMAGED, 0)
+            container.signInEnd.follow(container.scope, container.innerTube, container.settings.flow)
         }
         // Whether any of Prism's screens is showing: what Android 12+ allows depends on it (DownloadRepository).
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
@@ -540,6 +550,8 @@ class AppContainer(val app: Application) {
     @Volatile private var resolverMade: StreamResolver? = null
 
     val innerTube = InnerTube(http, { settings.current }, settings::setVisitorData)
+    /** How the YouTube Music sign-in last ended, and what Home has to say about it (1.9.2, I430). */
+    val signInEnd by lazy { com.prism.music.data.SignInEnd(app.getSharedPreferences(com.prism.music.data.SignInEnd.PREFS, android.content.Context.MODE_PRIVATE)) }
     val ytm = YouTubeMusic(
         innerTube,
         songsEverywhere = { settings.current.let { it.radioSongsOnly && it.songsEverywhere } },

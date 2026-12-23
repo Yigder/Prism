@@ -4757,6 +4757,9 @@
     <string name="speed_dial_your_plays_first_sub">ٹائلیں جو آپ کے سننے کے ساتھ بدلتی ہیں</string>
     <string name="speed_dial_your_plays_first_info">YouTube، Prism کو اپنی ویب سائٹ کی ٹائلیں بھیجتا ہے، جو اس کی ایپ والی نہیں ہوتیں اور ہمیشہ آپ کے چلائے ہوئے گانوں کے مطابق نہیں ہوتیں۔ آن ہونے پر، پچھلے تین مہینوں میں اس فون پر آپ نے جو سب سے زیادہ چلایا وہ پہلے آتا ہے، اور باقی جگہ YouTube کی ٹائلیں بھرتی ہیں۔</string>
     <string name="youtube_no_longer_takes_this_sign_in">YouTube اب یہ سائن ان قبول نہیں کرتا۔ سائن آؤٹ کر کے دوبارہ سائن ان کریں۔</string>
+    <string name="sign_in_ended_title">آپ YouTube Music سے سائن آؤٹ ہو چکے ہیں</string>
+    <string name="sign_in_ended_youtube">YouTube نے آپ کا سائن ان ختم کر دیا ہے۔ جب تک آپ دوبارہ سائن ان نہیں کرتے، ہو سکتا ہے کچھ گانے نہ چلیں، اور آپ کے لائکس اور پلے لسٹس اپ ڈیٹ نہیں ہوں گے۔</string>
+    <string name="sign_in_ended_restored">جب Prism بحال کیا جائے یا کسی دوسرے فون سے کاپی کیا جائے تو آپ کا سائن ان ساتھ نہیں آتا۔ اپنے لائکس اور پلے لسٹس دیکھنے کے لیے دوبارہ سائن ان کریں۔</string>
     <string name="youtube_isnt_sending_256_kbps">YouTube اس وقت اس اکاؤنٹ کو 256 kbps نہیں بھیج رہا، اس لیے گانے عام کوالٹی میں چل رہے ہیں</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">لاک اسکرین پر اجازت دیں</string>
