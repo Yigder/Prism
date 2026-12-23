@@ -3154,6 +3154,7 @@
     <string name="prism_music_took_too_long_to">Prism Music zbyt długo nie odpowiadał. Spróbuj ponownie.</string>
     <string name="couldn_t_connect_securely_on_public">Nie udało się bezpiecznie połączyć. Publiczne Wi-Fi lub VPN? Spróbuj innej sieci.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube ogranicza teraz liczbę żądań. Spróbuj ponownie za kilka minut.</string>
+    <string name="youtube_is_refusing_connection">YouTube odrzuca teraz żądania z twojego połączenia internetowego. Spróbuj ponownie później albo przez inne połączenie.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music ma teraz problemy. Spróbuj za chwilę.</string>
     <string name="pairing_codes_when_another_device_wants">Kody parowania, gdy inne urządzenie chce tu odtwarzać</string>
     <string name="new_releases">Nowe wydania</string>

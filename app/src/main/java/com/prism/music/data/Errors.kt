@@ -5,6 +5,7 @@ import com.prism.music.tr
 import com.prism.music.core.CoreStrings
 import com.prism.music.core.CoreText
 import com.prism.music.data.innertube.InnerTubeException
+import com.prism.music.data.innertube.YouTubeRefusedException
 import com.prism.music.data.stream.StreamException
 import java.net.ConnectException
 import java.net.NoRouteToHostException
@@ -50,6 +51,7 @@ fun Throwable.friendlyMessage(fallback: String = tr(R.string.something_went_wron
             tr(R.string.you_re_offline_check_your_connection)
         chain.any { it is SocketTimeoutException } -> tr(R.string.prism_music_took_too_long_to)
         chain.any { it is SSLException } -> tr(R.string.couldn_t_connect_securely_on_public)
+        chain.any { it is YouTubeRefusedException } -> tr(R.string.youtube_is_refusing_connection)
         code == 429 -> tr(R.string.youtube_is_limiting_requests_right_now)
         code != null && code >= 500 -> tr(R.string.prism_music_is_having_trouble_right)
         else -> unplayableVideo(chain) ?: chain.firstOrNull { it is StreamException || it is InnerTubeException }?.message?.takeIf { it.isNotBlank() }

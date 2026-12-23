@@ -72,10 +72,14 @@ data class SearchSections(
 
 fun interface SearchSource {
     suspend fun search(query: String): SearchSections
+    /** Why nothing is asked by itself just now (YouTube is refusing the connection), or null. */
+    fun refusal(): Throwable? = null
 }
 
 /** Live search backed by Prism's own [YouTubeMusic.search]. */
 class YouTubeMusicSearchSource(private val ytm: YouTubeMusic) : SearchSource {
+    override fun refusal(): Throwable? = ytm.refusal("search")
+
     override suspend fun search(query: String): SearchSections = coroutineScope {
         val songsJob = async {
             runCatching { ytm.search(query, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } }
@@ -98,6 +102,12 @@ class YouTubeMusicSearchSource(private val ytm: YouTubeMusic) : SearchSource {
         val allFailed = listOf(songsRes, albumsRes, artistsRes, playlistsRes).all { it.isFailure }
         if (allFailed) {
             throw songsRes.exceptionOrNull() ?: IllegalStateException("Search failed")
+        }
+
+        // Refused and nothing else found: not "no results".
+        val results = listOf(songsRes, albumsRes, artistsRes, playlistsRes)
+        if (results.all { it.getOrNull().isNullOrEmpty() }) {
+            results.firstNotNullOfOrNull { it.exceptionOrNull() as? com.prism.music.data.innertube.YouTubeRefusedException }?.let { throw it }
         }
 
         SearchSections(

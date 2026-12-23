@@ -2371,7 +2371,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val ownPicks = if (!useYours) emptyList() else ownRadio()
             // "Your music": YouTube only fills in when your own music has too little to follow with.
             val wantYouTube = useYouTube && (radio || mode != com.prism.music.data.prefs.AutoplaySource.YOURS || ownPicks.size < 5)
-            suspend fun askRadio(from: String, token: String?) = runCatching {
+            // Refused (Google's page): the queue's own top-ups wait. A song's radio just tapped is still tried.
+            val tapped = radio && c.queue.autoplayStart.value < 0
+            fun waits() = !tapped && c.ytm.refusal("next") != null
+            suspend fun askRadio(from: String, token: String?) = if (waits()) null else runCatching {
                 withContext(Dispatchers.IO) { c.radio(from, "RDAMVM$from", continuation = token) }
             }.getOrNull()
             val r = if (!wantYouTube) null else askRadio(seed, c.queue.autoplayContinuation)
@@ -2432,7 +2435,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             )
             // Replaced or switched off while it looked further. (Its asks swallow a cancellation, so that's checked too.)
             if (!isActive || c.queue.source.value !== src || (!c.settings.current.autoplay && !radio)) return@launch
-            c.queue.autoplayContinuation = answer.continuation
+            // (Nothing was asked while refused: the radio's place in YouTube's list is kept.)
+            if (c.ytm.refusal("next") == null) c.queue.autoplayContinuation = answer.continuation
             if (answer.seed != seed) c.queue.reseed(src, answer.seed)
             android.util.Log.i("PrismRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${answer.add.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
             if (answer.add.isNotEmpty()) {
@@ -3333,7 +3337,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (own.isEmpty()) return
         val recent = c.library.recent.value.take(50).map { it.id }.toSet()
         for (seed in own) {
-            val r = runCatching { withContext(Dispatchers.IO) { c.radio(seed.id, "RDAMVM${seed.id}") } }.getOrNull() ?: continue
+            val r = runCatching { withContext(Dispatchers.IO) { c.radio(seed.id, "RDAMVM${seed.id}") } }.getOrNull()
+                ?: if (c.ytm.refusal("next") != null) break else continue
             r.songs.filter { s ->
                 s.id !in inQueue && s.id !in recent && !s.isVideo && !s.isLive && !c.library.isDisliked(s.id) && !c.exclusions.blocks(s) &&
                     smartPool.none { it.id == s.id } && !c.recFeedback.turnedDown(s.id, known = false) &&

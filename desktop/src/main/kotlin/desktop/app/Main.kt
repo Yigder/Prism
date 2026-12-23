@@ -435,7 +435,7 @@ fun main(args: Array<String>) {
             // Bring your history (Settings → Accounts & sharing): Spotify's data download and Google Takeout on this
             // computer's database, matched in the background; songs still waiting are matched from the start.
             val searchSongs: suspend (String) -> List<com.prism.music.data.model.Song> = { q ->
-                ytm.search(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
+                ytm.searchByItself(q, com.prism.music.data.innertube.SearchFilter.SONGS).items
                     .filterIsInstance<com.prism.music.data.model.SongItem>().map { it.song }
             }
             val imports = remember {

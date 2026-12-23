@@ -3152,6 +3152,7 @@
     <string name="prism_music_took_too_long_to">A Prism Music túl sokáig nem válaszolt. Próbáld újra.</string>
     <string name="couldn_t_connect_securely_on_public">Nem sikerült biztonságosan csatlakozni. Nyilvános Wi-Fi-n vagy VPN-en vagy? Próbálj másik hálózatot.</string>
     <string name="youtube_is_limiting_requests_right_now">A YouTube most korlátozza a kéréseket. Próbáld újra néhány perc múlva.</string>
+    <string name="youtube_is_refusing_connection">A YouTube most elutasítja az internetkapcsolatodról érkező kéréseket. Próbáld újra később, vagy egy másik kapcsolaton.</string>
     <string name="prism_music_is_having_trouble_right">A Prism Musicnak most gondjai vannak. Próbáld újra kicsit később.</string>
     <string name="pairing_codes_when_another_device_wants">Párosítókódok, amikor egy másik eszköz itt szeretne lejátszani</string>
     <string name="new_releases">Új megjelenések</string>

@@ -3154,6 +3154,7 @@
     <string name="prism_music_took_too_long_to">Prism Music odpovídal moc dlouho. Zkus to znovu.</string>
     <string name="couldn_t_connect_securely_on_public">Nepodařilo se bezpečně připojit. Jsi na veřejné Wi-Fi nebo ve VPN? Zkus jinou síť.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube teď omezuje požadavky. Zkus to znovu za pár minut.</string>
+    <string name="youtube_is_refusing_connection">YouTube teď odmítá požadavky z tvého internetového připojení. Zkus to znovu později nebo přes jiné připojení.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music má teď potíže. Zkus to znovu za chvíli.</string>
     <string name="pairing_codes_when_another_device_wants">Párovací kódy, když tu chce hrát jiné zařízení</string>
     <string name="new_releases">Novinky</string>

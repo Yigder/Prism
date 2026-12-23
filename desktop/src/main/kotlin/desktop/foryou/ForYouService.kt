@@ -175,6 +175,7 @@ class ForYouService(
             val feeder = RadioFeeder(
                 radio, own, database, feedback, exclusions, disliked,
                 prefs = { RadioPrefs.of(settings()) },
+                refused = { ytm.refusal("next") != null },
                 heard = heard,
                 signals = { songs, tune ->
                     discover.radioSignals(songs, tune) { s ->

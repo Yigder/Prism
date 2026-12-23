@@ -111,7 +111,10 @@ fun SearchScreen(
     val playKept: (List<Song>, Int) -> Unit = { list, i -> keep(); onPlaySongs(list, i) }
     val openKept: (Route) -> Unit = { r -> keep(); onNavigate(r) }
 
+    var sentTick by remember { mutableIntStateOf(retryTick) }
     LaunchedEffect(query, retryTick) {
+        val tapped = retryTick != sentTick
+        sentTick = retryTick
         val trimmed = query.trim()
         if (trimmed.isEmpty()) {
             uiState = SearchUiState.Idle
@@ -120,6 +123,12 @@ fun SearchScreen(
         uiState = SearchUiState.Loading
         // The box searches as you type: only a pause asks YouTube.
         delay(250)
+        // Typed, not asked for: nothing goes while YouTube refuses searches.
+        val refused = if (tapped) null else searchSource.refusal()
+        if (refused != null) {
+            uiState = SearchUiState.Error(refused.message.orEmpty())
+            return@LaunchedEffect
+        }
         uiState = loadResult { searchSource.search(trimmed) }
             .fold(
                 onSuccess = { SearchUiState.Ready(it) },
@@ -172,7 +181,7 @@ fun SearchScreen(
         Spacer(Modifier.height(16.dp))
 
         when (val state = uiState) {
-            SearchUiState.Idle -> SearchLanding(musicSource, listening, signedIn, onNavigate, recentSearches, paused, onSearchFor)
+            SearchUiState.Idle -> SearchLanding(musicSource, listening, signedIn, onNavigate, recentSearches, paused) { retryTick++; onSearchFor(it) }
 
             SearchUiState.Loading -> {
                 Box(Modifier.fillMaxSize().testTag("search_loading"), contentAlignment = Alignment.Center) {

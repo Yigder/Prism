@@ -179,6 +179,8 @@ class RadioFeeder(
     private val heard: SessionHeard? = null,
     /** What's known of songs for a tuned radio (heard before, on their artist's top list, energy). */
     private val signals: suspend (List<Song>, RadioTune) -> RadioSignals = { _, _ -> RadioSignals() },
+    /** YouTube is refusing radio requests (Google's page): the queue's own top-ups wait. */
+    private val refused: () -> Boolean = { false },
 ) {
     /** The songs to add after [queue], from [seed]'s radio (at [continuation]); null when YouTube and your music had nothing. */
     suspend fun more(queue: List<Song>, seed: String, continuation: String?, songRadio: Boolean): RadioTopUp.Answer? {
@@ -202,7 +204,9 @@ class RadioFeeder(
         val ownPicks = if (!useYours) emptyList() else ownPicks()
         // "Your music": YouTube only fills in when your own music has too little to follow with.
         val wantYouTube = useYouTube && (songRadio || mode != AutoplaySource.YOURS || ownPicks.size < 5)
-        suspend fun ask(from: String, token: String?) = runCatching { radio.radio(from, "RDAMVM$from", token, false) }
+        // (A song's radio just started is the listener's tap: tried.)
+        val tapped = songRadio && continuation == null
+        suspend fun ask(from: String, token: String?) = if (!tapped && refused()) null else runCatching { radio.radio(from, "RDAMVM$from", token, false) }
             .onFailure { rethrowCancel(it); System.err.println("radio: YouTube's radio failed: $it") }.getOrNull()
         val r = if (!wantYouTube) null else ask(seed, continuation)
         val mine = LocalRadio.besideYouTube(

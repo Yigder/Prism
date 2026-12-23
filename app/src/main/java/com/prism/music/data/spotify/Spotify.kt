@@ -62,7 +62,7 @@ class Spotify(private val c: AppContainer) {
     @androidx.annotation.VisibleForTesting
     @Volatile var matchForTest: (suspend (TrackToMatch) -> Song?)? = null
 
-    private val matcher = TrackMatcher { q -> c.ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } }
+    private val matcher = TrackMatcher { q -> c.ytm.searchByItself(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } }
     private val match: suspend (TrackToMatch) -> MatchResult = { t ->
         matchForTest?.let { f -> f(t)?.let { MatchResult(MatchStatus.SURE, it, listOf(it)) } ?: MatchResult(MatchStatus.NONE, null, emptyList()) }
             ?: matcher.match(t)

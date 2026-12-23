@@ -3152,6 +3152,7 @@
     <string name="prism_music_took_too_long_to">Το Prism Music άργησε πολύ να απαντήσει. Δοκίμασε ξανά.</string>
     <string name="couldn_t_connect_securely_on_public">Δεν ήταν δυνατή η ασφαλής σύνδεση. Είσαι σε δημόσιο Wi-Fi ή VPN; Δοκίμασε άλλο δίκτυο.</string>
     <string name="youtube_is_limiting_requests_right_now">Το YouTube περιορίζει τα αιτήματα αυτή τη στιγμή. Δοκίμασε ξανά σε λίγα λεπτά.</string>
+    <string name="youtube_is_refusing_connection">Το YouTube απορρίπτει αυτή τη στιγμή τα αιτήματα από τη σύνδεσή σου στο διαδίκτυο. Δοκίμασε ξανά αργότερα ή με άλλη σύνδεση.</string>
     <string name="prism_music_is_having_trouble_right">Το Prism Music έχει πρόβλημα αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο.</string>
     <string name="pairing_codes_when_another_device_wants">Κωδικοί σύζευξης όταν άλλη συσκευή θέλει να παίξει εδώ</string>
     <string name="new_releases">Νέες κυκλοφορίες</string>

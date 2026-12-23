@@ -709,6 +709,8 @@ class YouTubeMusic(
      * them (with their pictures), in one request. Asked without the account, as searches are (#27).
      */
     suspend fun searchSuggestionsWithItems(query: String): Pair<List<String>, List<BrowseItem>> {
+        // Typing asks by itself: nothing while searches are refused.
+        if (refusal("search") != null) return emptyList<String>() to emptyList()
         val res = api.postAnonymous("music/get_search_suggestions", buildJsonObject { put("input", query) })
         val texts = res.findAll("searchSuggestionRenderer").mapNotNull { it.obj("suggestion").text() }.distinct()
         val items = res.findAll("musicResponsiveListItemRenderer").mapNotNull { Parser.responsive(it) }.distinctBy { it.id }
@@ -726,7 +728,11 @@ class YouTubeMusic(
         val attempts = kinds.map { f -> async { f to runCatching { search(query, f).items } } }.awaitAll()
         val results = attempts.map { (f, r) -> f to r.getOrDefault(emptyList()) }
         // Every search failed: keep why (offline, a timeout…), so the message can say so.
-        if (results.all { it.second.isEmpty() }) throw java.io.IOException("Search failed", attempts.firstNotNullOfOrNull { it.second.exceptionOrNull() })
+        if (results.all { it.second.isEmpty() }) {
+            // Refused isn't "no results", and keeps its own words.
+            attempts.firstNotNullOfOrNull { it.second.exceptionOrNull() as? YouTubeRefusedException }?.let { throw it }
+            throw java.io.IOException("Search failed", attempts.firstNotNullOfOrNull { it.second.exceptionOrNull() })
+        }
         val (card, pageSongs) = top.await() ?: (null to emptyList())
         val ranked = SearchRank.rank(query, results, taste, card, pageSongs)
         // A title track on top whose album YouTube's album search left out (it varies from one request to the next:
@@ -767,10 +773,19 @@ class YouTubeMusic(
         if (SearchAccount.withAccount(api.signedIn, searchWithAccount)) return read(api.post("search", body, urlQuery))
         val found = read(api.postAnonymous("search", body, urlQuery))
         if (others || !SearchAccount.askAgain(api.signedIn, query, filter, empty(found), nextPage)) return found
-        val again = try { read(api.post("search", body, urlQuery)) } catch (e: java.io.IOException) { return found }
+        val again = try { read(api.post("search", body, urlQuery)) } catch (e: YouTubeRefusedException) { throw e } catch (e: java.io.IOException) { return found }
         if (empty(again)) return found
         searchWithAccount = true
         return again
+    }
+
+    /** The refusal Google still has standing for [kind] ([InnerTube.refusal]), for what Prism does by itself. */
+    fun refusal(kind: String = ""): YouTubeRefusedException? = api.refusal(kind)
+
+    /** A search nobody tapped for (matching an import): not sent while searches are refused. */
+    suspend fun searchByItself(query: String, filter: SearchFilter): SearchResult {
+        refusal("search")?.let { throw it }
+        return search(query, filter)
     }
 
     suspend fun search(query: String, filter: SearchFilter, continuation: String? = null, others: Boolean = false): SearchResult {
@@ -1826,7 +1841,7 @@ class YouTubeMusic(
                 if (e.code == 400 && chunk.size > 1) { chunk.forEach { send(listOf(it)) }; return }
                 lastError = e
                 // Busy or failing (429, 5xx): YouTube never said no to these songs.
-                if (e.code == 429 || e.code >= 500 || e.code == 0) unsure += chunk
+                if (e is YouTubeRefusedException || e.code == 429 || e.code >= 500 || e.code == 0) unsure += chunk
                 PlaylistEdits.Outcome.Refused(e.message ?: "")
             } catch (e: java.io.IOException) {
                 // The connection dropped on a later batch: the ones before it went in, so they still count.

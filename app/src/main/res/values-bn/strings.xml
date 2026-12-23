@@ -3152,6 +3152,7 @@
     <string name="prism_music_took_too_long_to">Prism Music উত্তর দিতে অনেক সময় নিয়েছে। আবার চেষ্টা করুন।</string>
     <string name="couldn_t_connect_securely_on_public">নিরাপদে কানেক্ট করা যায়নি। পাবলিক Wi-Fi বা VPN-এ আছেন? অন্য নেটওয়ার্ক চেষ্টা করুন।</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube এখন অনুরোধ সীমিত করছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="youtube_is_refusing_connection">YouTube এখন আপনার ইন্টারনেট সংযোগ থেকে আসা অনুরোধ প্রত্যাখ্যান করছে। পরে আবার চেষ্টা করুন, বা অন্য সংযোগ ব্যবহার করুন।</string>
     <string name="prism_music_is_having_trouble_right">Prism Music-এ এখন সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="pairing_codes_when_another_device_wants">অন্য ডিভাইস এখানে চালাতে চাইলে পেয়ারিং কোড</string>
     <string name="new_releases">নতুন রিলিজ</string>

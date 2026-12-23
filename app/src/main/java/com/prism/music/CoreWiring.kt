@@ -88,6 +88,7 @@ object AndroidCoreText : CoreStrings.Source {
         CoreText.UNISON -> R.string.unison
         CoreText.VIDEOS -> R.string.videos
         CoreText.YOUR_MUSIC_FILES -> R.string.your_music_files
+        CoreText.YOUTUBE_IS_REFUSING_CONNECTION -> R.string.youtube_is_refusing_connection
         CoreText.YOUTUBE_IS_LIMITING_PLAYBACK -> R.string.youtube_is_limiting_playback
     }
 

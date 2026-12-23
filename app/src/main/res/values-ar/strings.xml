@@ -3156,6 +3156,7 @@
     <string name="prism_music_took_too_long_to">استغرق Prism Music وقتًا طويلًا للرد. أعد المحاولة.</string>
     <string name="couldn_t_connect_securely_on_public">تعذّر الاتصال بأمان. هل أنت على شبكة Wi-Fi عامة أو VPN؟ جرّب شبكة أخرى.</string>
     <string name="youtube_is_limiting_requests_right_now">يحدّ YouTube من الطلبات الآن. حاول مرة أخرى بعد بضع دقائق.</string>
+    <string name="youtube_is_refusing_connection">يرفض YouTube الطلبات من اتصالك بالإنترنت الآن. حاول مرة أخرى لاحقًا، أو عبر اتصال آخر.</string>
     <string name="prism_music_is_having_trouble_right">يواجه Prism Music مشكلة الآن. حاول مرة أخرى بعد قليل.</string>
     <string name="pairing_codes_when_another_device_wants">رموز الإقران عندما يريد جهاز آخر التشغيل هنا</string>
     <string name="new_releases">الإصدارات الجديدة</string>

@@ -3151,6 +3151,7 @@
     <string name="prism_music_took_too_long_to">Prism Music の応答に時間がかかりすぎました。もう一度お試しください。</string>
     <string name="couldn_t_connect_securely_on_public">安全に接続できませんでした。公共の Wi-Fi や VPN を使っていませんか？ 別のネットワークをお試しください。</string>
     <string name="youtube_is_limiting_requests_right_now">現在 YouTube がリクエストを制限しています。数分後にもう一度お試しください。</string>
+    <string name="youtube_is_refusing_connection">現在 YouTube はお使いのインターネット接続からのリクエストを拒否しています。しばらくしてから、または別の接続で再試行してください。</string>
     <string name="prism_music_is_having_trouble_right">現在 Prism Music で問題が発生しています。しばらくしてからもう一度お試しください。</string>
     <string name="pairing_codes_when_another_device_wants">別のデバイスがここで再生しようとしたときのペア設定コード</string>
     <string name="new_releases">新作</string>

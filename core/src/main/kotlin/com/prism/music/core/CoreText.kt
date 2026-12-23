@@ -65,6 +65,7 @@ enum class CoreText(val key: String, val english: String) {
     UNISON("unison", "Unison"),
     VIDEOS("videos", "Videos"),
     YOUR_MUSIC_FILES("your_music_files", "Your music files"),
+    YOUTUBE_IS_REFUSING_CONNECTION("youtube_is_refusing_connection", "YouTube is refusing requests from your internet connection right now. Try again later, or on another connection."),
     YOUTUBE_IS_LIMITING_PLAYBACK("youtube_is_limiting_playback", "YouTube is limiting playback on this network right now. Try again in a while, switch networks (or turn off a VPN), or sign in."),
 }
 

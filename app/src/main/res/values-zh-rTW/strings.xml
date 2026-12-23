@@ -3151,6 +3151,7 @@
     <string name="prism_music_took_too_long_to">Prism Music 回應時間過長，請再試一次。</string>
     <string name="couldn_t_connect_securely_on_public">無法建立安全連線。你正在使用公共 Wi-Fi 或 VPN 嗎？請改用其他網路。</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube 目前正在限制要求次數。請過幾分鐘後再試。</string>
+    <string name="youtube_is_refusing_connection">YouTube 目前拒絕來自你網際網路連線的要求。請稍後再試，或改用其他連線。</string>
     <string name="prism_music_is_having_trouble_right">Prism Music 目前發生問題。請稍後再試。</string>
     <string name="pairing_codes_when_another_device_wants">其他裝置想在這裡播放時顯示的配對代碼</string>
     <string name="new_releases">最新發行</string>

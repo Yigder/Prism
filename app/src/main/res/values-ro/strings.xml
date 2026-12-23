@@ -3153,6 +3153,7 @@
     <string name="prism_music_took_too_long_to">Prism Music a răspuns prea greu. Încearcă din nou.</string>
     <string name="couldn_t_connect_securely_on_public">Nu s-a putut stabili o conexiune sigură. Ești pe un Wi-Fi public sau pe VPN? Încearcă altă rețea.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube limitează cererile acum. Încearcă din nou peste câteva minute.</string>
+    <string name="youtube_is_refusing_connection">YouTube refuză acum cererile de la conexiunea ta la internet. Încearcă din nou mai târziu sau cu altă conexiune.</string>
     <string name="prism_music_is_having_trouble_right">Prism Music are probleme acum. Încearcă din nou puțin mai târziu.</string>
     <string name="pairing_codes_when_another_device_wants">Coduri de asociere când alt dispozitiv vrea să redea aici</string>
     <string name="new_releases">Lansări noi</string>

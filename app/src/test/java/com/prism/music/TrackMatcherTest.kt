@@ -98,6 +98,15 @@ class TrackMatcherTest {
         assertEquals(MatchStatus.REVIEW, judge(blinding, song("v", "Blinding Lights", "The Weeknd", 200, video = true)).status)
     }
 
+    /** Refused on the ISRC search: the song stops there, unasked again and not "not found". */
+    @Test fun aRefusedSearchIsNotNotFound() = runBlocking {
+        var asked = 0
+        val m = TrackMatcher { asked++; throw com.prism.music.data.innertube.YouTubeRefusedException(403) }
+        val r = runCatching { m.match(blinding.copy(isrc = "USUG11904206")) }
+        assertEquals(true, r.exceptionOrNull() is com.prism.music.data.innertube.YouTubeRefusedException)
+        assertEquals(1, asked)
+    }
+
     @Test fun takeoutNamesItsVideo() = runBlocking {
         val m = TrackMatcher { listOf(song("other", "Blinding Lights", "The Weeknd", 200), song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours")) }
         val r = m.match(TrackToMatch("Blinding Lights", "The Weeknd", youtubeId = "fHI8X4OXluQ"))

@@ -3154,6 +3154,7 @@
     <string name="prism_music_took_too_long_to">Prism Music надто довго не відповідав. Спробуй ще раз.</string>
     <string name="couldn_t_connect_securely_on_public">Не вдалося встановити захищене з\'єднання. Публічна мережа Wi-Fi чи VPN? Спробуй іншу мережу.</string>
     <string name="youtube_is_limiting_requests_right_now">YouTube зараз обмежує запити. Спробуй ще раз за кілька хвилин.</string>
+    <string name="youtube_is_refusing_connection">YouTube зараз відхиляє запити з твого інтернет-з’єднання. Спробуй пізніше або через інше з’єднання.</string>
     <string name="prism_music_is_having_trouble_right">У Prism Music зараз проблеми. Спробуй трохи згодом.</string>
     <string name="pairing_codes_when_another_device_wants">Коди підключення, коли інший пристрій хоче відтворювати тут</string>
     <string name="new_releases">Новинки</string>

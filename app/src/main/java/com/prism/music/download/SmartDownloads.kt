@@ -114,11 +114,13 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         known.values.forEach { consider(it, model.score(it)) }
         val seeds = scored.values.sortedByDescending { it.second }.take(12)
         for ((seed, seedScore) in seeds) {
-            if (isStopped) break
+            if (isStopped || c.ytm.refusal("next") != null) break
             runCatching { c.ytm.next(seed.id, "RDAMVM${seed.id}") }.getOrNull()?.songs?.forEachIndexed { i, r ->
                 consider(r, model.score(r, recommendedFrom = seedScore, rank = i))
             }
         }
+        // Refused: without its recommendations the set would be another one. What's downloaded stays; another day.
+        if (c.ytm.refusal("next") != null) return Result.success()
         val ranked = scored.values.sortedByDescending { it.second }
 
         // The full target set for the space allowed (never more than what's free, less 1 GB).
