@@ -317,6 +317,8 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
 
     private class Loaded(
         val song: Song, val key: String, val url: String, val meta: String, val media: CastMedia, val format: CastFormat, val durationMs: Long,
+        /** Sent from the song's stream (or its download), not from a file of the listener's own. */
+        val streamed: Boolean,
     ) {
         var loadedAt = SystemClock.elapsedRealtime()
         var started = false
@@ -718,39 +720,66 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     private fun prepare(s: Session, song: Song): Loaded {
         val durationMs = song.durationSec * 1000L
         val refusedPcm = s.refused.contains(CastFormat.WAV) && !s.refused.contains(CastFormat.L16)
-        val body: CastBody
-        val format: CastFormat
-        if (song.isLocal) {
+        // I458 (#902): a song that plays here from a file on the phone is sent from that file, as an own song is. One that
+        // can't be read (it's gone, or this phone has no decoder for it) goes from its stream, as it plays here then.
+        val own = if (song.isLocal) {
             val uri = c.localMusic.uriFor(song.id) ?: throw IOException(tr(R.string.isn_t_on_the_phone_any, song.title))
-            val mime = app.contentResolver.getType(uri)
-            val (fmt, announce) = ProtocolInfo.choose(s.sink, mime, decodedFallback = CastFormat.ORIGINAL in s.refused)
-            val length = if (fmt == CastFormat.ORIGINAL) runCatching { app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L else -1L
-            if (fmt == CastFormat.ORIGINAL && length > 0) {
-                format = fmt
-                body = FileBody(announce, length) { pos ->
-                    val pfd = app.contentResolver.openFileDescriptor(uri, "r") ?: throw IOException(tr(R.string.can_t_open, song.title))
-                    android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).also { it.channel.position(pos) }
-                }
-            } else {
-                format = pcmFormat(s, refusedPcm)
-                body = pcmBody(s, CastDecoder.forUri(app, uri), durationMs, format)
-            }
-        } else {
-            format = pcmFormat(s, refusedPcm)
-            body = pcmBody(s, CastDecoder.forSong(c.playbackDataSourceFactory(), song.id), durationMs, format)
+            fileBody(s, song, uri, durationMs, refusedPcm)
+        } else phoneFileOf(song)?.let { f ->
+            runCatching { fileBody(s, song, f.uri, f.durationMs.takeIf { it > 0 } ?: durationMs, refusedPcm) }
+                .onFailure { com.prism.music.playback.AudioDiagnostics.log("cast", "${song.id}'s file on the phone can't be read (${it.javaClass.simpleName}): sent from its stream") }
+                .getOrNull()
         }
-        val key = keyFor(song, format)
+        val out = own ?: decoded(s, CastDecoder.forSong(c.playbackDataSourceFactory(), song.id), durationMs, refusedPcm)
+        val body = out.body
+        val key = keyFor(song, out.format)
         val url = server.publish(key, body, s.host)
         val art = runCatching { artFor(song) }.getOrNull()?.let { server.publish("art_" + key.substringBeforeLast('.') + ".jpg", it, s.host) }
-        val length = ((body as? PcmBody)?.let { it.frames * 1000 / it.rate }) ?: durationMs
         val artist = song.artistText.takeUnless { song.artists.isEmpty() }.orEmpty()
         val meta = Didl.song(
             id = song.id, title = song.title, artist = artist,
             album = song.album?.title, artUrl = art, url = url, protocolInfo = ProtocolInfo.of(body.mime, body.converted),
-            durationMs = length, sizeBytes = body.length,
+            durationMs = out.durationMs, sizeBytes = body.length,
         )
-        val media = CastMedia(song.title, artist, song.album?.title, art, body.mime, length)
-        return Loaded(song, key, url, meta, media, format, length)
+        val media = CastMedia(song.title, artist, song.album?.title, art, body.mime, out.durationMs)
+        return Loaded(song, key, url, meta, media, out.format, out.durationMs, streamed = own == null)
+    }
+
+    /** What a song is sent as, and how long it plays. */
+    private class Outgoing(val format: CastFormat, val body: CastBody, val durationMs: Long)
+
+    private class PhoneFile(val uri: android.net.Uri, val durationMs: Long)
+
+    /** The file on the phone [song] plays from here, or null: picked as the player picks it (PlaybackService.losslessFileFor). */
+    private fun phoneFileOf(song: Song): PhoneFile? {
+        c.versions.fileOf(song.id)?.let { file ->
+            val track = c.localMusic.track(file)
+            (track?.uri ?: c.localMusic.uriFor(file).takeIf { !c.localMusic.scanned.value })?.let { return PhoneFile(it, (track?.song?.durationSec ?: 0) * 1000L) }
+        }
+        val kinds = com.prism.music.data.local.OwnFiles.kinds(c.settings.current)
+        if (!kinds.any) return null
+        return c.localLossless.match(song, lossless = kinds.lossless, lossy = kinds.lossy, note = false)?.let { PhoneFile(it.uri, it.durationMs) }
+    }
+
+    /** The file at [uri] as it is, when the renderer plays its type; else decoded. */
+    private fun fileBody(s: Session, song: Song, uri: android.net.Uri, durationMs: Long, refusedPcm: Boolean): Outgoing {
+        val mime = app.contentResolver.getType(uri)
+        val (fmt, announce) = ProtocolInfo.choose(s.sink, mime, decodedFallback = CastFormat.ORIGINAL in s.refused)
+        val length = if (fmt == CastFormat.ORIGINAL) runCatching { app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L else -1L
+        if (fmt == CastFormat.ORIGINAL && length > 0) {
+            val body = FileBody(announce, length) { pos ->
+                val pfd = app.contentResolver.openFileDescriptor(uri, "r") ?: throw IOException(tr(R.string.can_t_open, song.title))
+                android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).also { it.channel.position(pos) }
+            }
+            return Outgoing(fmt, body, durationMs)
+        }
+        return decoded(s, CastDecoder.forUri(app, uri), durationMs, refusedPcm)
+    }
+
+    private fun decoded(s: Session, decoder: CastDecoder, durationMs: Long, refusedPcm: Boolean): Outgoing {
+        val format = pcmFormat(s, refusedPcm)
+        val body = pcmBody(s, decoder, durationMs, format)
+        return Outgoing(format, body, body.frames * 1000 / body.rate)
     }
 
     private fun pcmFormat(s: Session, wavRefused: Boolean): CastFormat {
@@ -860,6 +889,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             s.lastCommandAt = loaded.loadedAt
             Log.i(TAG, "sent ${song.id} as ${loaded.format} (${loaded.durationMs} ms), play=${s.wantPlaying}")
             com.prism.music.playback.AudioDiagnostics.log("cast", "sent ${song.id} as ${loaded.format}, play=${s.wantPlaying}" +
+                (if (!song.isLocal && !loaded.streamed) " (from its file on the phone)" else "") +
                 if (s.renderer.isCastGroup) " (cast to a group: ${loaded.media.mime})" else "")
             // Paused when it was sent: it starts (and goes to the phone's place) when play is pressed.
             if (!s.wantPlaying) publish(s, loading = false)
