@@ -114,7 +114,8 @@ class SpotifyConnectTest {
             compose.onRoot().performTouchInput { swipeRight(startX = width * 0.15f, endX = width * 0.95f) }
             compose.waitForIdle()
         }
-        compose.waitForText("Spotify ·", 15_000)
+        // Below Library's tiles on a shorter screen.
+        compose.waitUntil(15_000) { compose.scrollDownTo(hasText("Spotify ·", substring = true)) }
 
         // The followed one (Spotify's own "Emo Forever"): listed after, with its note, never a Prism playlist.
         compose.waitUntil(15_000) { c.spotify.followedShown.value.any { it.id == "pl2" } }
