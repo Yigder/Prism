@@ -81,7 +81,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Lists stay where you are** when you scroll with TalkBack, a remote or a mouse, and the Undo bar waits as long as Android's "Time to take action" says.
 - **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery.
 - **The queue stays where you scrolled** when the song changes.
-- **Right to left:** in Arabic, Hebrew and Persian, the progress times and playback buttons match the bar.
+- **Right to left:** in Arabic, Hebrew and Persian, the playback buttons match the progress bar.
 - **A lighter player:** it does less work when you open lyrics or the queue, and checks volume and output less often.
 - **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner.
 - **Links and Blends:** a link shows the song's name more often than "Loading…", and an open Blend stops asking for your code.
@@ -98,7 +98,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism Music says so and offers Try again instead of asking you to sign in.
 - **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
 - **Google speaker groups:** streamed songs go to a group as they come, about a tenth of the data, which should end the constant buffering (#793).
-- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried.
+- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried. The season's mixes stop at the first refusal too.
 
 ## 1.9.1
 
