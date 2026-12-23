@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Xóa %1$s video nhạc đã lưu? Các bài hát vẫn được giữ tải xuống.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s tệp lossless của bạn vẫn ở trên điện thoại; chúng chỉ rời khỏi Nội dung tải xuống."</string>
     <string name="light">Dải sáng</string>
+    <string name="theme_light">Sáng</string>
+    <string name="weight_light">Nhẹ</string>
     <string name="progress_and_play_the_playing_song">Tiến trình và nút Phát, bài đang phát, công tắc</string>
     <string name="accent">Màu nhấn</string>
     <string name="artist_names_and_links_stars_and">Tên nghệ sĩ và liên kết, ngôi sao và dấu tích</string>
@@ -1081,7 +1083,7 @@
     <string name="in_the_middle">Ở giữa</string>
     <string name="title_size">Cỡ tên bài</string>
     <string name="title_weight">Độ đậm tên bài</string>
-    <string name="light_is_prism_s_own_and">Mảnh là kiểu riêng của Prism Music, theo Chữ &amp; biểu tượng → Độ đậm. Đậm cũng làm tên nghệ sĩ đậm hơn.</string>
+    <string name="light_is_prism_s_own_and">Nhẹ là kiểu riêng của Prism Music, theo Chữ &amp; biểu tượng → Độ đậm. Đậm cũng làm tên nghệ sĩ đậm hơn.</string>
     <string name="scrolling_titles">Tên bài cuộn</string>
     <string name="a_long_title_scrolls_across_off">Tên bài dài sẽ cuộn ngang (tắt: kết thúc bằng …)</string>
     <string name="times_under_the_progress_bar">Thời gian dưới thanh tiến trình</string>

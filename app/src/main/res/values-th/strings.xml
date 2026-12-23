@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">ลบมิวสิกวิดีโอที่บันทึกไว้ %1$s รายการไหม เพลงจะยังดาวน์โหลดอยู่</string>
     <string name="your_lossless_files_stay_on_the">" ไฟล์ไม่สูญเสียคุณภาพ %1$s ไฟล์ของคุณจะยังอยู่ในโทรศัพท์ แค่นำออกจากรายการดาวน์โหลด"</string>
     <string name="light">แสง</string>
+    <string name="theme_light">สว่าง</string>
+    <string name="weight_light">ค่อนข้างบาง</string>
     <string name="progress_and_play_the_playing_song">ความคืบหน้าและปุ่มเล่น เพลงที่กำลังเล่น สวิตช์</string>
     <string name="accent">สีเน้น</string>
     <string name="artist_names_and_links_stars_and">ชื่อและลิงก์ศิลปิน ดาว และเครื่องหมายถูก</string>
@@ -1081,7 +1083,7 @@
     <string name="in_the_middle">ตรงกลาง</string>
     <string name="title_size">ขนาดชื่อเพลง</string>
     <string name="title_weight">น้ำหนักชื่อเพลง</string>
-    <string name="light_is_prism_s_own_and">บางคือแบบของ Prism Music และเป็นไปตาม ข้อความและไอคอน → น้ำหนัก ตัวหนาจะทำให้ชื่อศิลปินหนาขึ้นด้วย</string>
+    <string name="light_is_prism_s_own_and">ค่อนข้างบางคือแบบของ Prism Music และเป็นไปตาม ข้อความและไอคอน → น้ำหนัก ตัวหนาจะทำให้ชื่อศิลปินหนาขึ้นด้วย</string>
     <string name="scrolling_titles">ชื่อเพลงแบบเลื่อน</string>
     <string name="a_long_title_scrolls_across_off">ชื่อเพลงยาวจะเลื่อนผ่าน (ปิด: จะลงท้ายด้วย …)</string>
     <string name="times_under_the_progress_bar">เวลาใต้แถบความคืบหน้า</string>

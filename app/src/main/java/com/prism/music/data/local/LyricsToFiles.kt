@@ -76,16 +76,19 @@ class LyricsToFiles(private val context: Context, private val c: AppContainer) {
 
     /**
      * Goes through [targets] in order until [max] files are ready to write, and no further. Files that hold their text
-     * already are only counted, so in a big library the next save goes on where the last one stopped.
+     * already are only counted, so in a big library the next save goes on where the last one stopped. A file an earlier
+     * save left cut short holds its lyrics at the start and nothing after: it's written again, its original back first.
      */
     internal suspend fun firstReady(targets: List<Target>, max: Int, textOf: suspend (Target) -> String?): Ready = coroutineScope {
         val gate = Semaphore(4)
         val items = ArrayList<Item>()
         var held = 0
+        // Once for the whole run: it reads the notes and the files they're about.
+        val cut = withContext(Dispatchers.IO) { unfinished() }.toHashSet()
         for (some in targets.chunked(32)) {
             if (items.size >= max) break
             some.map { t ->
-                async(Dispatchers.IO) { gate.withPermit { textOf(t)?.let { Item(t, it) to holds(t.uri, it) } } }
+                async(Dispatchers.IO) { gate.withPermit { textOf(t)?.let { Item(t, it) to (t.uri !in cut && holds(t.uri, it)) } } }
             }.awaitAll().filterNotNull().forEach { (item, has) -> if (has) held++ else if (items.size < max) items += item }
         }
         Ready(items, held)

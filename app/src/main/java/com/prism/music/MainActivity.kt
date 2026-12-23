@@ -542,10 +542,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val rootView = androidx.compose.ui.platform.LocalView.current
         LaunchedEffect(dark) {
             (rootView.context as? android.app.Activity)?.window?.let { w ->
-                androidx.core.view.WindowCompat.getInsetsController(w, rootView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
+                com.prism.music.ui.player.setBarIcons(w, rootView, statusLight = !dark, navLight = !dark)
             }
         }
         // Settings → Layout & navigation → "Hide the status bar" (#115), and again each time Prism comes back to the front.

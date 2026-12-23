@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -62,6 +63,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
 import com.prism.music.R
 import com.prism.music.data.lyrics.LrclibPayload
 import com.prism.music.data.lyrics.LrclibPublisher
@@ -81,6 +84,7 @@ import com.prism.music.ui.theme.LocalUi
 import com.prism.music.ui.theme.MonoStyle
 import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.theme.rememberHaptics
+import com.prism.music.ui.theme.solidIsDark
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -91,6 +95,19 @@ import java.text.NumberFormat
 import kotlin.math.abs
 
 private enum class SyncStep { TAP, REVIEW }
+
+/** A full-screen dialog has a window of its own: its bars' icons follow its [ground], dark ones on a light page. */
+@Composable
+private fun DialogBarIcons(ground: Color) {
+    val view = LocalView.current
+    val light = !solidIsDark(ground)
+    SideEffect {
+        val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+        val ctl = WindowCompat.getInsetsController(window, view)
+        ctl.isAppearanceLightStatusBars = light
+        ctl.isAppearanceLightNavigationBars = light
+    }
+}
 
 private const val SEEK_STEP_MS = 5_000L
 /**
@@ -183,6 +200,7 @@ fun LyricsSyncDialog(
         onDismissRequest = ::requestClose,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
+        DialogBarIcons(MaterialTheme.colorScheme.background)
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             val payloadToShare = savedPayload
             if (payloadToShare != null) {
@@ -861,6 +879,7 @@ fun ShareToLrclibDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
+        DialogBarIcons(MaterialTheme.colorScheme.background)
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             ShareToLrclibContent(
                 payload = payload,

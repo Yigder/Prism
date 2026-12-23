@@ -163,6 +163,15 @@ class SkipBlendTest {
         assertNormalOn("next while paused", songs[3], exo, skip, playing = false)
         instrumentation.runOnMainSync { c.player.setPlaying(true) }
         assertNormalOn("playing again", songs[3], exo, skip)
+        // 1.9.1 check: Play next pressed during a blend plays after the song picked (it used to land before it, and was lost).
+        instrumentation.runOnMainSync { c.player.playQueue(songs.take(3), 0, QueueSource(QueueKind.PLAYLIST, "Skip blend test")) }
+        assertTrue("the first tone plays again", waitFor(20_000) { (c.player.currentSong.value?.id == songs[0].id && position() > 2_000).takeIf { it } } == true)
+        instrumentation.runOnMainSync { c.player.next() }
+        Thread.sleep(400)
+        assertTrue("the skip is under way", onMain { skip.active })
+        instrumentation.runOnMainSync { c.player.playNext(listOf(songs[3]), null) }
+        assertNormalOn("next, then Play next", songs[1], exo, skip)
+        assertEquals("the added song is next", songs[3].id, onMain { exo.getMediaItemAt(exo.nextMediaItemIndex).mediaId })
     }
 
     companion object {

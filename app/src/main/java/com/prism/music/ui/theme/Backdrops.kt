@@ -288,7 +288,7 @@ fun StatusBarIcons(lightBar: Boolean) {
         val ask = Any()
         fun apply() {
             val window = (view.context as? android.app.Activity)?.window ?: return
-            androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = statusBarAsks.lastOrNull()?.second ?: !themeDark
+            com.prism.music.ui.player.setBarIcons(window, view, statusLight = statusBarAsks.lastOrNull()?.second ?: !themeDark)
         }
         statusBarAsks += ask to lightBar
         apply()

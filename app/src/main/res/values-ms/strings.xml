@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Padam %1$s video muzik yang disimpan? Lagu-lagunya kekal dimuat turun.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s fail tanpa kehilangan anda kekal pada telefon; ia cuma keluar daripada Muat turun."</string>
     <string name="light">Cahaya</string>
+    <string name="theme_light">Cerah</string>
+    <string name="weight_light">Ringan</string>
     <string name="progress_and_play_the_playing_song">Kemajuan dan Main, lagu yang dimainkan, suis</string>
     <string name="accent">Aksen</string>
     <string name="artist_names_and_links_stars_and">Nama dan pautan artis, bintang dan tanda</string>
@@ -1081,7 +1083,7 @@
     <string name="in_the_middle">Di tengah</string>
     <string name="title_size">Saiz tajuk</string>
     <string name="title_weight">Ketebalan tajuk</string>
-    <string name="light_is_prism_s_own_and">Nipis ialah gaya Prism Music sendiri, dan mengikut Teks &amp; ikon → Ketebalan. Tebal turut menebalkan nama artis.</string>
+    <string name="light_is_prism_s_own_and">Ringan ialah gaya Prism Music sendiri, dan mengikut Teks &amp; ikon → Ketebalan. Tebal turut menebalkan nama artis.</string>
     <string name="scrolling_titles">Tajuk menatal</string>
     <string name="a_long_title_scrolls_across_off">Tajuk panjang menatal melintang (mati: ia berakhir dengan …)</string>
     <string name="times_under_the_progress_bar">Masa di bawah bar kemajuan</string>

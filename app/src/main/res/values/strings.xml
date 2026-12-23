@@ -633,6 +633,8 @@
     <string name="delete_the_saved_music_videos_the">Delete the %1$s saved music videos? The songs stay downloaded.</string>
     <string name="your_lossless_files_stay_on_the">" Your %1$s lossless files stay on the phone; they just leave Downloads."</string>
     <string name="light">Light</string>
+    <string name="theme_light">Light</string>
+    <string name="weight_light">Light</string>
     <string name="progress_and_play_the_playing_song">Progress and Play, the playing song, switches</string>
     <string name="accent">Accent</string>
     <string name="artist_names_and_links_stars_and">Artist names and links, stars and ticks</string>

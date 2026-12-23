@@ -344,7 +344,8 @@ private fun TypewriterLine(line: LyricLine, clock: State<Long>, style: TextStyle
             pop()
         }
     }
-    Box(modifier) { Text(text, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis) }
+    // The text gets the line's width where the line has one, so Center and Right have room to work in.
+    Box(modifier, propagateMinConstraints = true) { Text(text, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis) }
 }
 
 private const val TYPE_IN_MS = 140f

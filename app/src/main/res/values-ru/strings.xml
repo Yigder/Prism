@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Удалить сохранённые клипы (%1$s)? Песни останутся скачанными.</string>
     <string name="your_lossless_files_stay_on_the">" Твои файлы без потерь (%1$s) останутся на телефоне, просто исчезнут из «Скачанного»."</string>
     <string name="light">Свет</string>
+    <string name="theme_light">Светлая</string>
+    <string name="weight_light">Светлый</string>
     <string name="progress_and_play_the_playing_song">Прогресс и «Играть», текущая песня, переключатели</string>
     <string name="accent">Акцент</string>
     <string name="artist_names_and_links_stars_and">Имена исполнителей и ссылки, звёздочки и галочки</string>
@@ -1084,7 +1086,7 @@
     <string name="in_the_middle">По центру</string>
     <string name="title_size">Размер названия</string>
     <string name="title_weight">Насыщенность названия</string>
-    <string name="light_is_prism_s_own_and">«Тонкий» — собственный вариант Prism Music, он следует настройке Текст и значки → Насыщенность. «Жирный» делает и имя исполнителя жирнее.</string>
+    <string name="light_is_prism_s_own_and">«Светлый» — собственный вариант Prism Music, он следует настройке Текст и значки → Насыщенность. «Жирный» делает и имя исполнителя жирнее.</string>
     <string name="scrolling_titles">Прокрутка названий</string>
     <string name="a_long_title_scrolls_across_off">Длинное название прокручивается (если выключено — обрезается с …)</string>
     <string name="times_under_the_progress_bar">Время под полосой прогресса</string>

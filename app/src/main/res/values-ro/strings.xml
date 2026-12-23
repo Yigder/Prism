@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Ștergi cele %1$s videoclipuri muzicale salvate? Melodiile rămân descărcate.</string>
     <string name="your_lossless_files_stay_on_the">" Cele %1$s fișiere fără pierderi rămân pe telefon; doar ies din Descărcări."</string>
     <string name="light">Lumina</string>
+    <string name="theme_light">Luminos</string>
+    <string name="weight_light">Ușor</string>
     <string name="progress_and_play_the_playing_song">Progresul și Redă, melodia în redare, comutatoarele</string>
     <string name="accent">Accent</string>
     <string name="artist_names_and_links_stars_and">Numele și linkurile artiștilor, stelele și bifele</string>
@@ -1083,7 +1085,7 @@
     <string name="in_the_middle">La mijloc</string>
     <string name="title_size">Dimensiunea titlului</string>
     <string name="title_weight">Grosimea titlului</string>
-    <string name="light_is_prism_s_own_and">Subțire e varianta Prism Music și urmează Text și pictograme → Grosime. Îngroșat face și numele artistului mai gros.</string>
+    <string name="light_is_prism_s_own_and">Ușor e varianta Prism Music și urmează Text și pictograme → Grosime. Îngroșat face și numele artistului mai gros.</string>
     <string name="scrolling_titles">Titluri care derulează</string>
     <string name="a_long_title_scrolls_across_off">Un titlu lung derulează (oprit: se termină cu …)</string>
     <string name="times_under_the_progress_bar">Durate sub bara de progres</string>

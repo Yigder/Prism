@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Törlöd a %1$s mentett zenei videót? A dalok letöltve maradnak.</string>
     <string name="your_lossless_files_stay_on_the">" A %1$s veszteségmentes fájlod a telefonon marad; csak a Letöltésekből tűnnek el."</string>
     <string name="light">Fény</string>
+    <string name="theme_light">Világos</string>
+    <string name="weight_light">Könnyű</string>
     <string name="progress_and_play_the_playing_song">Folyamatjelző és Lejátszás, a szóló dal, kapcsolók</string>
     <string name="accent">Kiemelőszín</string>
     <string name="artist_names_and_links_stars_and">Előadónevek és linkek, csillagok és pipák</string>
@@ -1082,7 +1084,7 @@
     <string name="in_the_middle">Középen</string>
     <string name="title_size">Cím mérete</string>
     <string name="title_weight">Cím vastagsága</string>
-    <string name="light_is_prism_s_own_and">A Vékony a Prism Music sajátja, és a Szöveg és ikonok → Vastagság beállítást követi. A Félkövér az előadó nevét is vastagabbá teszi.</string>
+    <string name="light_is_prism_s_own_and">A Könnyű a Prism Music sajátja, és a Szöveg és ikonok → Vastagság beállítást követi. A Félkövér az előadó nevét is vastagabbá teszi.</string>
     <string name="scrolling_titles">Gördülő címek</string>
     <string name="a_long_title_scrolls_across_off">A hosszú cím végiggördül (kikapcsolva …-tal végződik)</string>
     <string name="times_under_the_progress_bar">Időtartamok a folyamatjelző alatt</string>

@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">محفوظ کی گئی %1$s میوزک ویڈیوز حذف کریں؟ گانے ڈاؤن لوڈ شدہ رہیں گے۔</string>
     <string name="your_lossless_files_stay_on_the">" آپ کی %1$s لاس لیس فائلیں فون پر رہیں گی؛ بس ڈاؤن لوڈز سے ہٹ جائیں گی۔"</string>
     <string name="light">روشنی</string>
+    <string name="theme_light">لائٹ</string>
+    <string name="weight_light">ہلکا</string>
     <string name="progress_and_play_the_playing_song">پروگریس اور پلے، چلتا ہوا گانا، سوئچز</string>
     <string name="accent">ایکسنٹ</string>
     <string name="artist_names_and_links_stars_and">فنکاروں کے نام اور لنکس، ستارے اور نشانات</string>
@@ -1082,7 +1084,7 @@
     <string name="in_the_middle">درمیان میں</string>
     <string name="title_size">عنوان کا سائز</string>
     <string name="title_weight">عنوان کی موٹائی</string>
-    <string name="light_is_prism_s_own_and">باریک Prism Music کا اپنا ہے، اور متن اور آئیکنز ← موٹائی کی پیروی کرتا ہے۔ موٹا فنکار کا نام بھی موٹا کر دیتا ہے۔</string>
+    <string name="light_is_prism_s_own_and">ہلکا Prism Music کا اپنا ہے، اور متن اور آئیکنز ← موٹائی کی پیروی کرتا ہے۔ موٹا فنکار کا نام بھی موٹا کر دیتا ہے۔</string>
     <string name="scrolling_titles">چلتے عنوانات</string>
     <string name="a_long_title_scrolls_across_off">لمبا عنوان چلتا ہے (آف: یہ … پر ختم ہوتا ہے)</string>
     <string name="times_under_the_progress_bar">پروگریس بار کے نیچے اوقات</string>

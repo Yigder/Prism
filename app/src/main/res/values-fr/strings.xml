@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Supprimer les %1$s clips enregistrés ? Les titres restent téléchargés.</string>
     <string name="your_lossless_files_stay_on_the">" Vos %1$s fichiers sans perte restent sur le téléphone ; ils quittent seulement les Téléchargements."</string>
     <string name="light">Lumière</string>
+    <string name="theme_light">Clair</string>
+    <string name="weight_light">Léger</string>
     <string name="progress_and_play_the_playing_song">La progression et Lecture, le titre en cours, les interrupteurs</string>
     <string name="accent">Accent</string>
     <string name="artist_names_and_links_stars_and">Noms et liens d’artistes, étoiles et coches</string>
@@ -1083,7 +1085,7 @@
     <string name="in_the_middle">Au centre</string>
     <string name="title_size">Taille du titre</string>
     <string name="title_weight">Graisse du titre</string>
-    <string name="light_is_prism_s_own_and">Fin est celui de Prism Music, et suit Texte et icônes → Graisse. Gras épaissit aussi le nom de l’artiste.</string>
+    <string name="light_is_prism_s_own_and">Léger est celui de Prism Music, et suit Texte et icônes → Graisse. Gras épaissit aussi le nom de l’artiste.</string>
     <string name="scrolling_titles">Titres défilants</string>
     <string name="a_long_title_scrolls_across_off">Un titre long défile (désactivé : il se termine par …)</string>
     <string name="times_under_the_progress_bar">Durées sous la barre de progression</string>

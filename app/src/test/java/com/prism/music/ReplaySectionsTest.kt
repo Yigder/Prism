@@ -329,6 +329,21 @@ class ReplaySectionsTest {
         assertTrue(label, label.contains("OCTOBER 2026"))
     }
 
+    /** 1.9.1's check: German's "82 Std. 37 Min." lost its "Min." (one line, no smaller size). Large text does the same here. */
+    @Test fun theHeadlineTimeIsWholeHoweverWide() {
+        seedOctober()
+        show(fontScale = 2.4f)
+        loaded()
+        fun time() = compose.onAllNodes(hasTestTag(ReplayTags.HERO_TIME), useUnmergedTree = true).fetchSemanticsNodes().single().let { n -> if (n.children.isEmpty()) n else n.children.single() }
+        until("the whole time") { time().config[SemanticsProperties.Text].single().text == "1h 18m" }
+        val drawn = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        compose.runOnIdle { time().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(drawn) }
+        val line = drawn.single()
+        assertEquals("on one line", 1, line.lineCount)
+        assertEquals("every letter of it", "1h 18m".length, line.getLineEnd(0, visibleEnd = true))
+        assertTrue("nothing cut", !line.hasVisualOverflow)
+    }
+
     @Test fun aLightHistoryHasNoClockCalendarOrMilestones() {
         runBlocking {
             container.db.songs().upsertAll(listOf(song("a", "Alpha")))

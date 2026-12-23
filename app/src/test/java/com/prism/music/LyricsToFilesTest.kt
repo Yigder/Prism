@@ -399,6 +399,27 @@ class LyricsToFilesTest {
         assertTrue(copies().isEmpty())
     }
 
+    /** A file still cut short holds the lyrics at its start: it isn't done, it's written again (and put back first). */
+    @Test fun lyricsIntoAFileAnEarlierSaveLeftCutShort() {
+        val old = res("song.flac")
+        val song = put(1, old)
+        onOpen = { if (song.length() < old.size) throw FileNotFoundException("no permission") }
+        onWrite = { if (song.length() >= old.size / 2) throw IOException("no space left") }
+        assertEquals(0, write(item(1, LyricsTags.Kind.FLAC)))
+        assertTrue("cut short", song.length() < old.size)
+        assertEquals("with the lyrics at its start", text, lyricsIn(song))
+        onOpen = {}
+        onWrite = {}
+
+        val ready = runBlocking { files().firstReady(listOf(item(1, LyricsTags.Kind.FLAC).target), 10) { text } }
+        assertEquals(0, ready.held)
+        assertEquals(listOf(uri(1)), ready.items.map { it.target.uri })
+        assertEquals(1, write(*ready.items.toTypedArray()))
+        assertEquals(text, lyricsIn(song))
+        assertEquals(rest(old, LyricsTags.Kind.FLAC).sorted(), rest(song.readBytes(), LyricsTags.Kind.FLAC).sorted())
+        assertTrue(copies().isEmpty())
+    }
+
     /** B10: in a big library the next save goes on where the last one stopped, and looks no further than it needs to. */
     @Test fun theNextSaveGoesOnWhereTheLastOneStopped() {
         // Each kind of file is recognized as holding what was written into it.

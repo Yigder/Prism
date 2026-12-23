@@ -586,6 +586,8 @@
     <string name="delete_the_saved_music_videos_the">Hapus %1$s video musik yang disimpan? Lagunya tetap didownload.</string>
     <string name="your_lossless_files_stay_on_the">" %1$s file lossless kamu tetap ada di ponsel; hanya keluar dari Download."</string>
     <string name="light">Cahaya</string>
+    <string name="theme_light">Terang</string>
+    <string name="weight_light">Ringan</string>
     <string name="progress_and_play_the_playing_song">Progres dan Putar, lagu yang diputar, tombol alih</string>
     <string name="accent">Aksen</string>
     <string name="artist_names_and_links_stars_and">Nama dan link artis, bintang, dan centang</string>
@@ -1081,7 +1083,7 @@
     <string name="in_the_middle">Di tengah</string>
     <string name="title_size">Ukuran judul</string>
     <string name="title_weight">Ketebalan judul</string>
-    <string name="light_is_prism_s_own_and">Tipis adalah bawaan Prism Music, dan mengikuti Teks &amp; ikon → Ketebalan. Tebal juga membuat nama artis lebih tebal.</string>
+    <string name="light_is_prism_s_own_and">Ringan adalah bawaan Prism Music, dan mengikuti Teks &amp; ikon → Ketebalan. Tebal juga membuat nama artis lebih tebal.</string>
     <string name="scrolling_titles">Judul bergulir</string>
     <string name="a_long_title_scrolls_across_off">Judul panjang bergulir (nonaktif: diakhiri dengan …)</string>
     <string name="times_under_the_progress_bar">Waktu di bawah bilah progres</string>

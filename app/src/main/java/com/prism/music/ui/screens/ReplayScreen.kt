@@ -606,7 +606,11 @@ private fun HeroCard(d: ReplayData, period: Period, notYet: Boolean, loading: Bo
             )
             Spacer(Modifier.height(4.dp))
             Column(Modifier.toggleListenUnit()) {
-                Text(total.text(anim.value.toLong()), color = Color.White, style = MaterialTheme.typography.displayLarge, maxLines = 1)
+                // Sized to fit: "82 Std. 37 Min." lost its "Min." on a phone's width (German, 1.9.1's check).
+                FitText(
+                    total.text(anim.value.toLong()), MaterialTheme.typography.displayLarge.copy(color = Color.White),
+                    Modifier.testTag(ReplayTags.HERO_TIME), widest = total.text(total.value),
+                )
                 Text(tr(R.string.listened_2, total.unit).trim(),color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.titleMedium)
             }
             Spacer(Modifier.height(18.dp))
@@ -831,6 +835,7 @@ internal fun ReplaySongRow(i: Int, s: SongPlays, modifier: Modifier = Modifier, 
 /** Test tags of Replay's 1.8.5 sections. */
 internal object ReplayTags {
     const val HERO_LABEL = "replay.hero.label"
+    const val HERO_TIME = "replay.hero.time"
     const val SHOW_ALL_SONGS = "replay.songs.showAll"
     const val ARTISTS = "replay.artists"
     const val CLOCK = "replay.clock"

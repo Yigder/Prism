@@ -552,7 +552,7 @@ private fun RailSearch(
             ) {
                 SidebarSearchBox(
                     currentRoute, searchQuery, searchFocusRequester, onSearchQueryChange,
-                    onSearchSubmit = { onSearchSubmit(it); open = false },
+                    onSearchSubmit = { onSearchSubmit(it); open = false; onSearchFocusChanged(false) },
                     onSearchFocusChanged = onSearchFocusChanged, onNavigate = onNavigate, compact = false,
                     modifier = Modifier.width(280.dp).shadow(8.dp, PrismDesktopTheme.shapes.searchBox),
                 )
