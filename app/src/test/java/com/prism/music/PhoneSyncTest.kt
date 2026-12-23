@@ -328,6 +328,20 @@ class PhoneSyncTest {
         }
     }
 
+    /** F9: a file on the phone never syncs, so a restore on the other device leaves the copy here, which still has it. */
+    @Test
+    fun aRestoreElsewhereWithoutEverySongKeepsTheCopy() = runBlocking {
+        val (phone, other) = devices()
+        val list = phone.library.create("Made-up mix", listOf(song("vid_aaaaaa1"), song("local:1")))
+        phone.runner.runFirstSync(otherPeer)
+        phone.library.delete(list)
+        assertEquals(1, phone.runner.syncAll())
+        val back = other.library.restore(list)!!
+        assertEquals(1, other.runner.syncAll())
+        assertEquals(listOf("vid_aaaaaa1"), phone.library.list(back)!!.songs.map { it.id })
+        assertEquals(listOf("vid_aaaaaa1", "local:1"), phone.library.deletedCopy(list)!!.list!!.songs.map { it.id })
+    }
+
     /** F9: deleted and restored here without a sync in between, after the other device's delete: the restore wins. */
     @Test
     fun aRestoreWinsOverAnOlderDelete() = runBlocking {
