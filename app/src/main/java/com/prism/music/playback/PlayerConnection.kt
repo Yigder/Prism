@@ -143,12 +143,25 @@ sealed interface VideoSyncState {
  * drive its ExoPlayer directly and mirror its state into flows for Compose.
  */
 class PlayerConnection(private val context: Context, private val c: AppContainer) : Player.Listener {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var service: PlaybackService? = null
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private val pending = mutableListOf<(ExoPlayer) -> Unit>()
 
     val player: ExoPlayer? get() = service?.player ?: testPlayer
+
+    /** "Loop a part" (1.9.2). */
+    val loop by lazy { PartLooper(c, this) }
+
+    /** The player pauses where the song ends: the sleep timer's "End of song", a session's guest, or a loop. */
+    internal fun applyPauseAtEnd() = withPlayer {
+        it.pauseAtEndOfMediaItems = _sleepEndOfSong.value || partyStops || loop.on
+        // #864: a crossfade coming up is dropped now, or planned again.
+        service?.songEndChanged()
+    }
+
+    /** Whether the service is replacing [songId]'s item with another form of it right now (not a new queue). */
+    internal fun swapping(songId: String) = service?.swappingInPlace == songId
 
     /** Tests only: a player to drive when the playback service isn't running (it has no notification, autoplay or effects). */
     @androidx.annotation.VisibleForTesting
@@ -380,7 +393,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** Listen together, as a guest: the song's end is waited at for the host to say what comes next (no going on by itself). */
     var partyStops = false
-        set(v) { if (!v) partyStopped = false; if (field != v) { field = v; withPlayer { it.pauseAtEndOfMediaItems = v || _sleepEndOfSong.value } } }
+        set(v) { if (!v) partyStopped = false; if (field != v) { field = v; withPlayer { it.pauseAtEndOfMediaItems = v || _sleepEndOfSong.value || loop.on } } }
 
     /** It waits there now; anything that moves it from there (another song, a seek, the session's end) says it doesn't. */
     var partyStopped = false
@@ -451,7 +464,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         s.musicPitch = _musicPitch.value
         s.partySpeed = partySpeed
         // #864: a service started afresh has a new player, which hasn't been told to stop at the song's end.
-        s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value || partyStops
+        s.player.pauseAtEndOfMediaItems = _sleepEndOfSong.value || partyStops || loop.on
         partyStopped = false
         // The new player goes by the output picked in the device sheet too, or it plays elsewhere than the sheet says.
         _output.value?.let { s.player.setPreferredAudioDevice(it) }
@@ -476,6 +489,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     private var carryJob: kotlinx.coroutines.Job? = null
 
     internal fun detach() {
+        loop.end()
         carryJob?.cancel()
         carryJob = null
         service?.player?.removeListener(this)
@@ -853,6 +867,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     private fun startQueue(songs: List<Song>, startIndex: Int, source: QueueSource, shuffle: Boolean, startVideo: String?, startMs: Long = 0, rest: (suspend () -> List<Song>?)? = null) {
         keepEarlier()
+        loop.end()
         stopFill()
         // Before the player starts: autoplay would otherwise see a short first page as a queue nearly over.
         c.queue.filling = rest != null
@@ -1900,6 +1915,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     val sleepSongs: StateFlow<Int> = _sleepSongs
 
     fun setSleepSongs(songs: Int) {
+        // A loop's song never ends: the timer, chosen now, takes the loop's place.
+        loop.end()
         setSleepTimer(0)
         if (songs > 1) _sleepSongs.value = songs else setSleepEndOfSong(true)
     }
@@ -1919,14 +1936,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     }
 
     fun setSleepEndOfSong(on: Boolean) {
+        if (on) loop.end()
         _sleepEndOfSong.value = on
         _sleepSongs.value = 0
         if (on) _sleepAt.value = 0
-        withPlayer {
-            it.pauseAtEndOfMediaItems = on || partyStops
-            // #864: a crossfade coming up is dropped now, or planned again.
-            service?.songEndChanged()
-        }
+        applyPauseAtEnd()
     }
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {

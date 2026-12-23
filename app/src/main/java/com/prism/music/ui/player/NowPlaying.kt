@@ -936,6 +936,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (showSing) SingSheet(song) { showSing = false }
         // Held Best part button, or ⋯ → Your best part.
         if (BestPartEditor.open) BestPartSheet { BestPartEditor.open = false }
+        if (LoopEditor.open) LoopSheet { LoopEditor.open = false }
         if (showOutputs) {
             val profile by c.account.profile.collectAsState()
             val name = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
@@ -1694,6 +1695,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 .filter { !compactPanel || it != com.prism.music.data.prefs.DeckPart.BUTTONS }
                             // #329: what's hidden leaves no hole; the hidden volume bar's room is shared between the gaps.
                             val spacing = deckSpacing(parts, settings.shows(PlayerPart.VOLUME), small, tight = tightDeck || compact)
+                            // With the progress bar hidden, a loop still shows and can still be ended.
+                            if (!settings.shows(PlayerPart.PROGRESS)) LoopChip()
                             spacing.parts.forEachIndexed { i, part ->
                                 when (part) {
                                     com.prism.music.data.prefs.DeckPart.STRIP -> CurrentLyricStrip(lyricsState, isPlaying && !covered && !controlsGone, singleLine = compact, onClick = openLyrics)

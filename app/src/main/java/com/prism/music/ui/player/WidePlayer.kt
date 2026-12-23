@@ -166,7 +166,7 @@ internal fun WidePlayerContent(
                     }
                 }
                 Spacer(Modifier.height(2.dp))
-            }
+            } else LoopChip()
             TransportRow(
                 isPlaying, buffering, previousEnabled = hasPrevious || pastStart, nextEnabled = hasNext, compact = short, episode = song.isEpisode,
                 skips = settings.shows(PlayerPart.PREV_NEXT),
