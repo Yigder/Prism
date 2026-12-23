@@ -453,7 +453,7 @@ private fun ActionItem.tile(a: MenuAction): ActionItem {
         MenuAction.SLEEP -> tr(R.string.sleep)
         else -> return this
     }
-    return ActionItem(icon, short, value, active, keepOpen, danger, toggle, onClick)
+    return ActionItem(icon, short, value, active, keepOpen, danger, toggle, onLongClick, onLongClickLabel, onClick)
 }
 
 /**
