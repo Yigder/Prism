@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">คลังเพลง ประวัติ และการตั้งค่าของ Prism ในโทรศัพท์เครื่องนี้จะถูกแทนที่ด้วยข้อมูลสำรอง จากนั้น Prism จะรีสตาร์ท</string>
     <string name="couldn_t_restore">กู้คืนไม่ได้: %1$s</string>
     <string name="restore">กู้คืน</string>
+    <string name="deleted_playlist_named">ลบ “%1$s” แล้ว</string>
+    <string name="recently_deleted">ที่ลบล่าสุด</string>
+    <string name="delete_now">ลบเลย</string>
+    <string name="restored_as_a_new_playlist">กู้คืนเป็นเพลย์ลิสต์ใหม่แล้ว</string>
     <string name="restoring">กำลังกู้คืน…</string>
     <string name="backup">ข้อมูลสำรอง</string>
     <string name="back_up">สำรองข้อมูล</string>

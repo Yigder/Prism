@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">Бібліотеку, історію й налаштування Prism на цьому телефоні буде замінено даними з копії, а тоді Prism перезапуститься.</string>
     <string name="couldn_t_restore">Не вдалося відновити: %1$s</string>
     <string name="restore">Відновити</string>
+    <string name="deleted_playlist_named">Плейлист «%1$s» видалено</string>
+    <string name="recently_deleted">Нещодавно видалені</string>
+    <string name="delete_now">Видалити зараз</string>
+    <string name="restored_as_a_new_playlist">Відновлено як новий плейлист</string>
     <string name="restoring">Відновлення…</string>
     <string name="backup">Резервна копія</string>
     <string name="back_up">Створити копію</string>

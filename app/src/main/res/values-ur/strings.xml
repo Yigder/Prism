@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">اس فون پر Prism کی لائبریری، ہسٹری اور ترتیبات بیک اپ والی سے بدل دی جائیں گی، پھر Prism دوبارہ شروع ہوگا۔</string>
     <string name="couldn_t_restore">بحال نہیں ہو سکا: %1$s</string>
     <string name="restore">بحال کریں</string>
+    <string name="deleted_playlist_named">”%1$s“ حذف ہو گئی</string>
+    <string name="recently_deleted">حال ہی میں حذف شدہ</string>
+    <string name="delete_now">ابھی حذف کریں</string>
+    <string name="restored_as_a_new_playlist">نئی پلے لسٹ کے طور پر بحال ہو گئی</string>
     <string name="restoring">بحال ہو رہا ہے…</string>
     <string name="backup">بیک اپ</string>
     <string name="back_up">بیک اپ لیں</string>

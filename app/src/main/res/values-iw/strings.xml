@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">הספרייה, ההיסטוריה וההגדרות של Prism בטלפון הזה יוחלפו באלה שבגיבוי, ואז Prism יופעל מחדש.</string>
     <string name="couldn_t_restore">לא ניתן לשחזר: %1$s</string>
     <string name="restore">שחזור</string>
+    <string name="deleted_playlist_named">„%1$s” נמחק</string>
+    <string name="recently_deleted">נמחקו לאחרונה</string>
+    <string name="delete_now">למחוק עכשיו</string>
+    <string name="restored_as_a_new_playlist">שוחזר כפלייליסט חדש</string>
     <string name="restoring">משחזר…</string>
     <string name="backup">גיבוי</string>
     <string name="back_up">גיבוי</string>

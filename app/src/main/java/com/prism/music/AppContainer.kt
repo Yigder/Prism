@@ -810,6 +810,8 @@ class AppContainer(val app: Application) {
             scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { s.prune() } }
         }
     }
+    // Kept copies of deleted playlists past their 30 days go (after [transitions], which a copy's going forgets).
+    init { scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { prismLibrary.purgeDeleted() } } }
     /** The listener's own tags on songs (1.8.3). */
     val tags by lazy { com.prism.music.data.TagStore(db, scope, java.io.File(app.filesDir, "library")) }
     /** Smart playlists' songs (1.8.3): asked for when one opens, never at start. */

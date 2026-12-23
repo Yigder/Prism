@@ -34,8 +34,8 @@ object LibraryKinds {
      * wins, as in Bring); a song added later doesn't make the details a new change.
      */
     @Serializable
-    data class ListDetails(val title: String, val description: String = "", val createdAt: Long = 0, val smart: SmartRules? = null, val updatedAt: Long = 0) {
-        fun same(o: ListDetails) = title == o.title && description == o.description && createdAt == o.createdAt && smart == o.smart
+    data class ListDetails(val title: String, val description: String = "", val createdAt: Long = 0, val smart: SmartRules? = null, val updatedAt: Long = 0, val restoredAt: Long? = null) {
+        fun same(o: ListDetails) = title == o.title && description == o.description && createdAt == o.createdAt && smart == o.smart && restoredAt == o.restoredAt
     }
 
     @Serializable
@@ -88,7 +88,7 @@ object LibraryKinds {
             if (!library.readable) return null
             val held = Held(store(), name)
             return library.lists.value.filter { PrismLibrary.isPrismList(it.id) && '/' !in it.id }.associate { l ->
-                val now = ListDetails(l.title, l.description, l.createdAt, l.smart, l.updatedAt)
+                val now = ListDetails(l.title, l.description, l.createdAt, l.smart, l.updatedAt, l.restoredAt)
                 val kept = held.value(l.id)
                 // The same details as sent before: that value again (its updatedAt is then of the details' last change).
                 l.id to (kept?.takeIf { k -> details(k)?.same(now) == true } ?: json.encodeToString(ListDetails.serializer(), now))
@@ -102,7 +102,7 @@ object LibraryKinds {
                 if (!PrismLibrary.isPrismList(id)) continue
                 if (v == null) { out[id] = null; continue }
                 val d = details(v) ?: unreadable(name, id)
-                out[id] = PrismList(id, d.title, d.description, emptyList(), d.createdAt, d.updatedAt, d.smart)
+                out[id] = PrismList(id, d.title, d.description, emptyList(), d.createdAt, d.updatedAt, d.smart, d.restoredAt)
             }
             library.syncLists(out)
         }

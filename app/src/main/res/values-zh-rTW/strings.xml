@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">這支手機上 Prism 的音樂庫、記錄和設定會被備份內容取代，接著 Prism 會重新啟動。</string>
     <string name="couldn_t_restore">無法還原：%1$s</string>
     <string name="restore">還原</string>
+    <string name="deleted_playlist_named">已刪除「%1$s」</string>
+    <string name="recently_deleted">最近刪除</string>
+    <string name="delete_now">立即刪除</string>
+    <string name="restored_as_a_new_playlist">已還原為新的播放清單</string>
     <string name="restoring">正在還原…</string>
     <string name="backup">備份</string>
     <string name="back_up">備份</string>

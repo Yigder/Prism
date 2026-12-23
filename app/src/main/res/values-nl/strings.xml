@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">De bibliotheek, geschiedenis en instellingen van Prism op deze telefoon worden vervangen door die van de back-up, daarna start Prism opnieuw.</string>
     <string name="couldn_t_restore">Kan niet terugzetten: %1$s</string>
     <string name="restore">Terugzetten</string>
+    <string name="deleted_playlist_named">‘%1$s’ verwijderd</string>
+    <string name="recently_deleted">Onlangs verwijderd</string>
+    <string name="delete_now">Nu verwijderen</string>
+    <string name="restored_as_a_new_playlist">Hersteld als nieuwe playlist</string>
     <string name="restoring">Terugzetten…</string>
     <string name="backup">Back-up</string>
     <string name="back_up">Back-up maken</string>

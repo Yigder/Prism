@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">La bibliothèque, l’historique et les paramètres de Prism sur ce téléphone sont remplacés par ceux de la sauvegarde, puis Prism redémarre.</string>
     <string name="couldn_t_restore">Impossible de restaurer : %1$s</string>
     <string name="restore">Restaurer</string>
+    <string name="deleted_playlist_named">« %1$s » supprimée</string>
+    <string name="recently_deleted">Supprimées récemment</string>
+    <string name="delete_now">Supprimer maintenant</string>
+    <string name="restored_as_a_new_playlist">Restaurée comme nouvelle playlist</string>
     <string name="restoring">Restauration…</string>
     <string name="backup">Sauvegarde</string>
     <string name="back_up">Sauvegarder</string>

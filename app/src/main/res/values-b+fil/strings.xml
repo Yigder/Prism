@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">Papalitan ng laman ng backup ang library, history at mga setting ng Prism sa phone na ito, tapos magre-restart ang Prism.</string>
     <string name="couldn_t_restore">Hindi ma-restore: %1$s</string>
     <string name="restore">I-restore</string>
+    <string name="deleted_playlist_named">Na-delete ang “%1$s”</string>
+    <string name="recently_deleted">Kamakailang na-delete</string>
+    <string name="delete_now">I-delete na</string>
+    <string name="restored_as_a_new_playlist">Naibalik bilang bagong playlist</string>
     <string name="restoring">Nire-restore…</string>
     <string name="backup">Backup</string>
     <string name="back_up">I-back up</string>

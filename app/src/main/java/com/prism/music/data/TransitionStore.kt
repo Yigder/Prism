@@ -86,6 +86,15 @@ class TransitionStore(
         if (all.isNotEmpty()) writes.withLock { dao.deletePlaylist(all) }
     }
 
+    /** A playlist restored under a new id ([to]): [from]'s saved transitions go with it. */
+    suspend fun move(from: String, to: String) {
+        val old = listOf(from, from.removePrefix("VL")).distinct()
+        writes.withLock {
+            old.forEach { id -> dao.all().filter { it.playlistId == id }.forEach { dao.put(it.copy(playlistId = to.removePrefix("VL"))) } }
+            dao.deletePlaylist(old)
+        }
+    }
+
     /** Every saved transition, for a backup's Library (they belong to the playlists, though they live in the database). */
     suspend fun export(): TransitionsFile = TransitionsFile(dao.all())
 

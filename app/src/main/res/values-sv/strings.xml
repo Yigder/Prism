@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">Prisms bibliotek, historik och inställningar på den här telefonen ersätts med säkerhetskopians, sedan startar Prism om.</string>
     <string name="couldn_t_restore">Det gick inte att återställa: %1$s</string>
     <string name="restore">Återställ</string>
+    <string name="deleted_playlist_named">”%1$s” har tagits bort</string>
+    <string name="recently_deleted">Nyligen borttagna</string>
+    <string name="delete_now">Ta bort nu</string>
+    <string name="restored_as_a_new_playlist">Återställd som en ny spellista</string>
     <string name="restoring">Återställer…</string>
     <string name="backup">Säkerhetskopia</string>
     <string name="back_up">Säkerhetskopiera</string>

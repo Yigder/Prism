@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">इस फ़ोन पर Prism की लाइब्रेरी, इतिहास और सेटिंग बैकअप वाली से बदल दी जाती हैं, फिर Prism रीस्टार्ट होता है।</string>
     <string name="couldn_t_restore">रीस्टोर नहीं हो सका: %1$s</string>
     <string name="restore">रीस्टोर करें</string>
+    <string name="deleted_playlist_named">“%1$s” मिटाई गई</string>
+    <string name="recently_deleted">हाल ही में मिटाई गई</string>
+    <string name="delete_now">अभी मिटाएँ</string>
+    <string name="restored_as_a_new_playlist">नई प्लेलिस्ट के रूप में वापस लाई गई</string>
     <string name="restoring">रीस्टोर हो रहा है…</string>
     <string name="backup">बैकअप</string>
     <string name="back_up">बैकअप लें</string>

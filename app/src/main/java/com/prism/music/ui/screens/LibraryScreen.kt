@@ -337,6 +337,9 @@ fun LibraryScreen(bottomPadding: Dp) {
     var itemMenu by remember { mutableStateOf<com.prism.music.data.model.BrowseItem?>(null) }
     var foldering by remember { mutableStateOf<com.prism.music.data.model.BrowseItem?>(null) }
     var newFolder by remember { mutableStateOf(false) }
+    val deletedCopies by c.prismLibrary.deleted.collectAsState()
+    var showDeleted by remember { mutableStateOf(false) }
+    if (showDeleted) RecentlyDeletedSheet { showDeleted = false }
     foldering?.let { p -> MoveToFolderSheet(p) { foldering = null } }
     if (newFolder) FolderNameDialog(tr(R.string.new_folder), "", { newFolder = false }) { c.prismLibrary.createFolder(it); newFolder = false }
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
@@ -995,6 +998,14 @@ fun LibraryScreen(bottomPadding: Dp) {
                           tilesPart()
                           playlistsPart()
                       }
+                      // Last, and only while something is kept there.
+                      if (deletedCopies.isNotEmpty() && !searchingPlaylists && !rearranging && !onlyHidden && !onlyFolders && !onlyDownloadedLists && activePlaylistKind == PlaylistKind.ALL) {
+                          item(key = "tile-recently-deleted", span = { GridItemSpan(maxLineSpan) }) {
+                              Box(Modifier.testTag("recentlyDeleted")) {
+                                  ShortcutTile(tr(R.string.recently_deleted), trp(R.plurals.n_playlists, deletedCopies.size), PrismIcons.Delete, true) { showDeleted = true }
+                              }
+                          }
+                      }
                     }
                     LibTab.SONGS -> {
                         // As the Liked songs page has them (#184: the tab had no search, Shuffle or Play): a search through
@@ -1297,9 +1308,9 @@ fun LibraryScreen(bottomPadding: Dp) {
             confirmButton = {
                 PrismTextButton(onClick = {
                     deleting = null
-                    if (com.prism.music.data.PrismLibrary.isPrismList(p.id)) { c.prismLibrary.delete(p.id); return@PrismTextButton }
+                    if (com.prism.music.data.PrismLibrary.isPrismList(p.id)) { c.prismLibrary.delete(p.id); offerDeleteUndo(c, context, p.id); return@PrismTextButton }
                     scope.launch {
-                        c.library.deletePlaylist(p).onFailure {
+                        c.library.deletePlaylist(p).onSuccess { offerDeleteUndo(c, context, p.id) }.onFailure {
                             android.widget.Toast.makeText(context, tr(R.string.couldn_t_delete, p.title, it.friendlyMessage()), android.widget.Toast.LENGTH_LONG).show()
                         }
                     }

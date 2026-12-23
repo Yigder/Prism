@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">Thư viện, lịch sử và cài đặt của Prism trên điện thoại này sẽ được thay bằng dữ liệu trong bản sao lưu, rồi Prism khởi động lại.</string>
     <string name="couldn_t_restore">Không khôi phục được: %1$s</string>
     <string name="restore">Khôi phục</string>
+    <string name="deleted_playlist_named">Đã xóa “%1$s”</string>
+    <string name="recently_deleted">Đã xóa gần đây</string>
+    <string name="delete_now">Xóa ngay</string>
+    <string name="restored_as_a_new_playlist">Đã khôi phục thành danh sách phát mới</string>
     <string name="restoring">Đang khôi phục…</string>
     <string name="backup">Sao lưu</string>
     <string name="back_up">Sao lưu</string>

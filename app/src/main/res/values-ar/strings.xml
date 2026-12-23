@@ -362,6 +362,10 @@
     <string name="prism_s_library_history_and_settings">تُستبدل مكتبة Prism وسجلّه وإعداداته على هذا الهاتف بما في النسخة الاحتياطية، ثم يُعاد تشغيل Prism.</string>
     <string name="couldn_t_restore">تعذّرت الاستعادة: %1$s</string>
     <string name="restore">استعادة</string>
+    <string name="deleted_playlist_named">تم حذف «%1$s»</string>
+    <string name="recently_deleted">المحذوفة مؤخرًا</string>
+    <string name="delete_now">حذف الآن</string>
+    <string name="restored_as_a_new_playlist">تمت الاستعادة كقائمة تشغيل جديدة</string>
     <string name="restoring">جارٍ الاستعادة…</string>
     <string name="backup">النسخ الاحتياطي</string>
     <string name="back_up">نسخ احتياطي</string>
