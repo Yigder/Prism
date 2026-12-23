@@ -357,6 +357,8 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         var polls = 0
         /** Formats this renderer turned down this session (it then gets the other kind of PCM). */
         val refused = HashSet<CastFormat>()
+        /** I269: this group couldn't play a streamed song as it comes; they go decoded from then on. */
+        var streamRefused = false
     }
 
     private var session: Session? = null
@@ -730,7 +732,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
                 .onFailure { com.prism.music.playback.AudioDiagnostics.log("cast", "${song.id}'s file on the phone can't be read (${it.javaClass.simpleName}): sent from its stream") }
                 .getOrNull()
         }
-        val out = own ?: decoded(s, CastDecoder.forSong(c.playbackDataSourceFactory(), song.id), durationMs, refusedPcm)
+        val out = own ?: groupStream(s, song, durationMs) ?: decoded(s, CastDecoder.forSong(c.playbackDataSourceFactory(), song.id), durationMs, refusedPcm)
         val body = out.body
         val key = keyFor(song, out.format)
         val url = server.publish(key, body, s.host)
@@ -774,6 +776,20 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             return Outgoing(fmt, body, durationMs)
         }
         return decoded(s, CastDecoder.forUri(app, uri), durationMs, refusedPcm)
+    }
+
+    /**
+     * I269 (#793): a streamed song for a Google speaker group, as it comes (Opus or AAC). The group's leader sends all it
+     * gets on to the other speakers, and the WAV is about ten times as much. Null for anything that isn't a group, one that
+     * couldn't play it, and a stream that isn't one of the two: those get it decoded.
+     */
+    private fun groupStream(s: Session, song: Song, durationMs: Long): Outgoing? {
+        if (!s.renderer.isCastGroup || s.streamRefused) return null
+        return runCatching {
+            val body = streamedBody(c.playbackDataSourceFactory(), song.id)?.takeIf { it.mime in s.sink } ?: return null
+            val probe = CastDecoder.forSong(c.playbackDataSourceFactory(), song.id).probe(durationMs)
+            Outgoing(CastFormat.ORIGINAL, body, probe.frames * 1000 / probe.rate)
+        }.onFailure { Log.w(TAG, "${song.id} can't go to the group as it comes", it) }.getOrNull()
     }
 
     private fun decoded(s: Session, decoder: CastDecoder, durationMs: Long, refusedPcm: Boolean): Outgoing {
@@ -899,7 +915,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     /** The renderer wouldn't take (or play) what was sent: the other kind of PCM, then giving up. */
     private fun refuse(s: Session, l: Loaded) {
         if (session !== s) return
-        s.refused += l.format
+        if (l.streamed && l.format == CastFormat.ORIGINAL) s.streamRefused = true else s.refused += l.format
         val left = listOf(CastFormat.WAV, CastFormat.L16).filterNot { it in s.refused }
         if (left.isEmpty()) {
             val gen = loadGen
@@ -1264,12 +1280,13 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
 
         /**
          * 1.8.9.6 I269 (#793): the playback log's line when [r] is a Google speaker group, with the format streamed songs
-         * go to it as ([streamed]: what [ProtocolInfo.choose] picks with no file, so decoded WAV or L16). Some groups
-         * play that on one speaker only, so a report's log shows it. Null for anything that isn't a group.
+         * go to it as when it can't play them as they come ([decoded]: what [ProtocolInfo.choose] picks with no file, so
+         * WAV or L16). Some groups play that on one speaker only, so a report's log shows it. Null for anything that
+         * isn't a group.
          */
-        internal fun groupLine(r: Renderer, streamed: Pair<CastFormat, String>): String? =
+        internal fun groupLine(r: Renderer, decoded: Pair<CastFormat, String>): String? =
             if (!r.isCastGroup) null
-            else "cast to a group (${r.model}): streamed songs go as ${streamed.first} (${streamed.second}), own files as the original where it takes them"
+            else "cast to a group (${r.model}): streamed songs go as they come, else as ${decoded.first} (${decoded.second}), own files as the original where it takes them"
 
         /** #641: prefer IPv4 for a discovered speaker, then non-link-local IPv6, and link-local only as a last resort. */
         internal fun pickSpeakerAddress(addresses: List<InetAddress>): String? =

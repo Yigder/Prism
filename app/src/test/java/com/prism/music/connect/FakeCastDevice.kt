@@ -38,6 +38,8 @@ class FakeCastDevice(
     /** Fetches from here instead of the host in the URL (the phone's media server through `adb forward`). */
     private val rewriteHost: String? = null,
     private val failLoads: Boolean = false,
+    /** Content types it can't load: LOAD_FAILED, as for [failLoads]. */
+    private val refuse: Set<String> = emptySet(),
     /** Over TLS with a self-signed certificate, as a real device (what the app connects with). */
     tls: Boolean = false,
     private val log: (String) -> Unit = {},
@@ -137,7 +139,7 @@ class FakeCastDevice(
             CastNs.MEDIA -> when (type) {
                 "LOAD" -> {
                     val media = json["media"]!!.jsonObject
-                    if (failLoads) { send(CastNs.MEDIA, m.source, buildJsonObject { put("type", "LOAD_FAILED"); put("requestId", id) }); return }
+                    if (failLoads || media["contentType"]?.jsonPrimitive?.content in refuse) { send(CastNs.MEDIA, m.source, buildJsonObject { put("type", "LOAD_FAILED"); put("requestId", id) }); return }
                     contentId = media["contentId"]?.jsonPrimitive?.content
                     contentType = media["contentType"]?.jsonPrimitive?.content
                     durationS = media["duration"]?.jsonPrimitive?.doubleOrNull ?: 0.0

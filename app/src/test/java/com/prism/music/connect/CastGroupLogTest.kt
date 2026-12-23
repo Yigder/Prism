@@ -91,7 +91,7 @@ class CastGroupLogTest {
         val group = GoogleCastDevices.renderer("Group-1", "192.168.1.21", 32187, mapOf("fn" to "Downstairs", "md" to "Google Cast Group"))!!
         assertTrue(group.isCastGroup)
         assertEquals(
-            "cast to a group (Google Cast Group): streamed songs go as L16 (audio/L16), own files as the original where it takes them",
+            "cast to a group (Google Cast Group): streamed songs go as they come, else as L16 (audio/L16), own files as the original where it takes them",
             Cast.groupLine(group, CastFormat.L16 to "audio/L16"),
         )
         val speaker = GoogleCastDevices.renderer("Nest-1", "192.168.1.22", 8009, mapOf("fn" to "Kitchen", "md" to "Google Nest Mini"))!!

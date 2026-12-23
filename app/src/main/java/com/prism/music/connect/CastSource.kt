@@ -14,6 +14,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import java.io.IOException
+import java.io.InputStream
 import java.nio.ByteOrder
 import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
@@ -61,6 +62,38 @@ internal class SongBytes(private val factory: DataSource.Factory, private val id
 
     @Synchronized
     override fun close() = closeSource()
+}
+
+/**
+ * I269 (#793): song [id] as it comes from [factory], when its first bytes say it's one of the two YouTube streams songs
+ * in: Opus in WebM, or AAC in an MP4 made for streaming. Null for anything else, or when its length isn't known.
+ */
+internal fun streamedBody(factory: DataSource.Factory, id: String): FileBody? = SongBytes(factory, id).use { song ->
+    val head = ByteArray(12)
+    var n = 0
+    while (n < head.size) n += song.readAt(n.toLong(), head, n, head.size - n).also { if (it <= 0) return null }
+    val mime = when {
+        head.copyOf(4).contentEquals(byteArrayOf(0x1A, 0x45, 0xDF.toByte(), 0xA3.toByte())) -> "audio/webm"
+        String(head, 4, 8, Charsets.ISO_8859_1) == "ftypdash" -> "audio/mp4"
+        else -> return null
+    }
+    val size = song.getSize().takeIf { it > 0 } ?: return null
+    FileBody(mime, size) { from -> SongStream(SongBytes(factory, id), size, from) }
+}
+
+/** [song] read on from [at]. Another file than the one whose length was given ([size]) is never read into its place. */
+private class SongStream(private val song: SongBytes, private val size: Long, private var at: Long) : InputStream() {
+    override fun read(): Int = ByteArray(1).let { if (read(it, 0, 1) < 0) -1 else it[0].toInt() and 0xFF }
+
+    override fun read(b: ByteArray, off: Int, len: Int): Int {
+        val n = song.readAt(at, b, off, len)
+        val now = song.getSize()
+        if (now >= 0 && now != size) throw IOException("the stream changed: $now bytes, not $size")
+        if (n > 0) at += n
+        return n
+    }
+
+    override fun close() = song.close()
 }
 
 /** What [CastDecoder.probe] found out: the decoder's real output rate and the song's length in frames at that rate. */
