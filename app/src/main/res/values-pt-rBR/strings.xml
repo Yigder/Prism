@@ -1204,6 +1204,10 @@
     <string name="taste_start_fresh_ask">Começar do zero?</string>
     <string name="taste_start_fresh_text">O Prism esquece quais sugestões você pulou ou ouviu até o fim e o que já sugeriu. Suas curtidas, o histórico, as playlists, os números do Replay e o que você desativou continuam.</string>
     <string name="taste_keywords">gosto artistas gêneros deixado de lado puladas redefinir começar do zero</string>
+    <string name="why_title">Por que esta música?</string>
+    <string name="why_found">Encontrada a partir de “%1$s”, uma música que você conhece.</string>
+    <string name="why_around">Das suas músicas: este mix foi criado em torno de %1$s.</string>
+    <string name="why_time">Você já tocou esta música neste horário.</string>
     <string name="top_songs_3">Mais tocadas</string>
     <string name="your_1_song">Sua música nº 1</string>
     <string name="your_rewind_opens_on_december_1">Seu Rewind %1$s abre em 1º de dezembro</string>

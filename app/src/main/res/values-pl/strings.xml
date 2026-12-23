@@ -1205,6 +1205,10 @@
     <string name="taste_start_fresh_ask">Zacząć od nowa?</string>
     <string name="taste_start_fresh_text">Prism zapomni, które propozycje pominięto lub odsłuchano do końca i co już zaproponował. Polubienia, historia, playlisty, liczby z Replay i to, co wyłączono, zostają.</string>
     <string name="taste_keywords">gust wykonawcy gatunki odsunięte pominięte reset od nowa</string>
+    <string name="why_title">Dlaczego ten utwór?</string>
+    <string name="why_found">Znaleziony na podstawie „%1$s”, utworu, który znasz.</string>
+    <string name="why_around">Z twojej muzyki: ten miks zbudowano wokół: %1$s.</string>
+    <string name="why_time">Ten utwór był już przez ciebie grany o tej porze dnia.</string>
     <string name="top_songs_3">Najczęstsze utwory</string>
     <string name="your_1_song">Twój utwór nr 1</string>
     <string name="your_rewind_opens_on_december_1">Twój Rewind %1$s otworzy się 1 grudnia</string>

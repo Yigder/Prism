@@ -1202,6 +1202,10 @@
     <string name="taste_start_fresh_ask">새로 시작할까요?</string>
     <string name="taste_start_fresh_text">어떤 추천을 건너뛰었거나 끝까지 들었는지, 이미 무엇을 추천했는지를 Prism이 잊어요. 좋아요, 기록, 재생목록, Replay 수치, 직접 끈 항목은 그대로예요.</string>
     <string name="taste_keywords">취향 아티스트 장르 제외 건너뜀 초기화 새로 시작</string>
+    <string name="why_title">왜 이 곡인가요?</string>
+    <string name="why_found">알고 있는 곡 “%1$s”에서 출발해 찾았어요.</string>
+    <string name="why_around">내 음악에서: 이 믹스는 %1$s 중심으로 만들어졌어요.</string>
+    <string name="why_time">이 시간대에 들은 적이 있는 곡이에요.</string>
     <string name="top_songs_3">최애곡</string>
     <string name="your_1_song">나의 1위 곡</string>
     <string name="your_rewind_opens_on_december_1">%1$s Rewind는 12월 1일에 공개돼요</string>

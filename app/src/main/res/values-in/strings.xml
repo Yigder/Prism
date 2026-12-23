@@ -1202,6 +1202,10 @@
     <string name="taste_start_fresh_ask">Mulai dari awal?</string>
     <string name="taste_start_fresh_text">Prism melupakan saran mana yang kamu lewati atau dengarkan sampai habis, dan apa yang sudah disarankan. Lagu yang disukai, riwayat, playlist, angka Replay, dan yang kamu matikan tetap ada.</string>
     <string name="taste_keywords">selera artis genre dikesampingkan dilewati reset mulai dari awal</string>
+    <string name="why_title">Kenapa lagu ini?</string>
+    <string name="why_found">Ditemukan dengan berawal dari “%1$s”, lagu yang kamu kenal.</string>
+    <string name="why_around">Dari musikmu: mix ini dibuat seputar %1$s.</string>
+    <string name="why_time">Kamu pernah memutarnya pada jam segini.</string>
     <string name="top_songs_3">Lagu teratas</string>
     <string name="your_1_song">Lagu #1 kamu</string>
     <string name="your_rewind_opens_on_december_1">Rewind %1$s kamu dibuka pada 1 Desember</string>

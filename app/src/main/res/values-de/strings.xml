@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Neu anfangen?</string>
     <string name="taste_start_fresh_text">Prism vergisst, welche Vorschläge du übersprungen oder ganz gehört hast und was es schon vorgeschlagen hat. Likes, Verlauf, Playlists, Replay-Zahlen und das, was du ausgeschaltet hast, bleiben.</string>
     <string name="taste_keywords">geschmack künstler genres zurückgestellt übersprungen zurücksetzen neu anfangen</string>
+    <string name="why_title">Warum dieser Song?</string>
+    <string name="why_found">Gefunden ausgehend von „%1$s“, einem Song, den du kennst.</string>
+    <string name="why_around">Aus deiner Musik: Dieser Mix dreht sich um %1$s.</string>
+    <string name="why_time">Du hast ihn schon zu dieser Tageszeit gehört.</string>
     <string name="top_songs_3">Top-Songs</string>
     <string name="your_1_song">Dein Song Nr. 1</string>
     <string name="your_rewind_opens_on_december_1">Dein Rewind %1$s öffnet am 1. Dezember</string>

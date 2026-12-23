@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">شروع از نو؟</string>
     <string name="taste_start_fresh_text">Prism فراموش می‌کند کدام پیشنهادها را رد کرده‌اید یا تا آخر شنیده‌اید و قبلاً چه چیزهایی پیشنهاد داده است. پسندها، تاریخچه، فهرست‌های پخش، آمار Replay و چیزهایی که خاموش کرده‌اید می‌مانند.</string>
     <string name="taste_keywords">سلیقه هنرمندان ژانر کنار گذاشته رد شده بازنشانی شروع از نو</string>
+    <string name="why_title">چرا این آهنگ؟</string>
+    <string name="why_found">با شروع از «%1$s»، آهنگی که می‌شناسید، پیدا شده است.</string>
+    <string name="why_around">از موسیقی شما: این میکس حول %1$s ساخته شده است.</string>
+    <string name="why_time">پیش‌تر در همین ساعت از روز آن را پخش کرده‌اید.</string>
     <string name="top_songs_3">آهنگ‌های برتر</string>
     <string name="your_1_song">آهنگ اول شما</string>
     <string name="your_rewind_opens_on_december_1">Rewind %1$s شما ۱ دسامبر باز می‌شود</string>

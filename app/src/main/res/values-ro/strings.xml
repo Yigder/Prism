@@ -1204,6 +1204,10 @@
     <string name="taste_start_fresh_ask">O iei de la capăt?</string>
     <string name="taste_start_fresh_text">Prism uită ce sugestii ai sărit sau ai ascultat până la capăt și ce ți-a propus deja. Aprecierile, istoricul, playlisturile, cifrele din Replay și ce ai dezactivat rămân.</string>
     <string name="taste_keywords">gusturi artiști genuri deoparte sărite resetare de la capăt</string>
+    <string name="why_title">De ce această melodie?</string>
+    <string name="why_found">Găsită pornind de la „%1$s”, o melodie pe care o știi.</string>
+    <string name="why_around">Din muzica ta: acest mix e construit în jurul %1$s.</string>
+    <string name="why_time">Ai mai ascultat-o la această oră a zilei.</string>
     <string name="top_songs_3">Melodii de top</string>
     <string name="your_1_song">Melodia ta nr. 1</string>
     <string name="your_rewind_opens_on_december_1">Rewind %1$s se deschide pe 1 decembrie</string>

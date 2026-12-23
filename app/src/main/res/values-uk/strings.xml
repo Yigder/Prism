@@ -1205,6 +1205,10 @@
     <string name="taste_start_fresh_ask">Почати заново?</string>
     <string name="taste_start_fresh_text">Prism забуде, які пропозиції ви пропустили чи дослухали і що вже пропонував. Вподобання, історія, плейлисти, цифри Replay і все, що ви вимкнули, залишаться.</string>
     <string name="taste_keywords">смак виконавці жанри пропущене скинути почати заново</string>
+    <string name="why_title">Чому ця пісня?</string>
+    <string name="why_found">Знайдено, починаючи з «%1$s» — пісні, яку ви знаєте.</string>
+    <string name="why_around">З вашої музики: цей мікс побудовано навколо %1$s.</string>
+    <string name="why_time">Ви вже слухали цю пісню в цю пору дня.</string>
     <string name="top_songs_3">Топ-пісні</string>
     <string name="your_1_song">Твоя пісня №1</string>
     <string name="your_rewind_opens_on_december_1">Твій Rewind %1$s відкриється 1 грудня</string>

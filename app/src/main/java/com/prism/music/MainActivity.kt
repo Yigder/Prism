@@ -824,7 +824,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.BlendScreen(it.arguments?.getString("who")!!, bottomPadding) }
                         }
                         composable("mix/{id}", listOf(navArgument("id") { type = NavType.StringType })) {
-                            Beside { CollectionScreen(CollectionType.MIX, it.arguments?.getString("id")!!, null, bottomPadding) }
+                            val id = it.arguments?.getString("id")!!
+                            Beside {
+                                androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.components.LocalMixId provides id) {
+                                    CollectionScreen(CollectionType.MIX, id, null, bottomPadding)
+                                }
+                            }
                         }
                         composable(Routes.HOME) { ScreenBackdrop(BackdropScreen.HOME) { HomeScreen(bottomPadding) } }
                         composable(Routes.SEARCH) { ScreenBackdrop(BackdropScreen.SEARCH) { SearchScreen(bottomPadding) } }

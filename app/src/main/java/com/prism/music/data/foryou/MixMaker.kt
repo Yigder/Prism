@@ -65,7 +65,13 @@ class MixMaker(private val sources: Sources) {
         val longTo: Int = 0,
     )
 
-    data class Made(val songs: List<Song>, val familiar: List<Song>, val fresh: List<Song>, val seeds: List<Song>)
+    data class Made(
+        val songs: List<Song>, val familiar: List<Song>, val fresh: List<Song>, val seeds: List<Song>,
+        /** Songs of the mix that are the listener's own (played or liked). */
+        val known: Set<String> = emptySet(),
+        /** For each other song: the seed whose radio, related songs or similar artists put it forward most strongly (F19). */
+        val foundBy: Map<String, Song> = emptyMap(),
+    )
 
     /** A mix of [recipe] from the known songs [fits] picks, made the same all of [day]. */
     suspend fun make(recipe: Recipe, taste: Taste, day: String, fits: (Known) -> Boolean): Made {
@@ -111,7 +117,12 @@ class MixMaker(private val sources: Sources) {
                 { it.primaryArtist.lowercase() }, LocalRadio::sameSong,
             )
         }
-        return Made(songs, familiar, fresh, seeds)
+        val knownIds = candidates.map { it.song.id }.toSet()
+        val knownKeys = candidates.map { LocalRadio.sameSong(it.song) }.toSet()
+        // The same song under another id is neither: not the listener's copy, and nothing to call found.
+        val foundBy = songs.filter { it.id !in knownIds && LocalRadio.sameSong(it) !in knownKeys }
+            .mapNotNull { s -> found.from[s.id]?.let { s.id to it.second } }.toMap()
+        return Made(songs, familiar, fresh, seeds, songs.map { it.id }.filter { it in knownIds }.toSet(), foundBy)
     }
 
     /** How many new songs a mix of [recipe] draws. */
@@ -121,10 +132,17 @@ class MixMaker(private val sources: Sources) {
     class Found internal constructor() {
         internal val weight = HashMap<String, Double>()
         internal val byId = HashMap<String, Song>()
+        /** Per song, the strongest single push it got, and the seed that gave it. */
+        internal val from = HashMap<String, Pair<Double, Song>>()
+
+        internal fun pushed(id: String, weight: Double, seed: Song) {
+            if (weight > (from[id]?.first ?: 0.0)) from[id] = weight to seed
+        }
 
         internal fun add(other: Found) {
             other.weight.forEach { (id, w) -> weight.merge(id, w, Double::plus) }
             other.byId.forEach { (id, s) -> byId.putIfAbsent(id, s) }
+            other.from.forEach { (id, p) -> pushed(id, p.first, p.second) }
         }
     }
 
@@ -141,8 +159,9 @@ class MixMaker(private val sources: Sources) {
     /** Asks the three ways for each of [seeds]. */
     suspend fun gather(seeds: List<Song>, recipe: Recipe, mixArtists: Set<String>): Found {
         val out = Found()
-        fun add(list: List<Song>, base: Double) = list.forEachIndexed { rank, s ->
+        fun add(seed: Song, list: List<Song>, base: Double) = list.forEachIndexed { rank, s ->
             out.weight.merge(s.id, base / (1.0 + rank / 8.0), Double::plus)
+            out.pushed(s.id, base / (1.0 + rank / 8.0), seed)
             out.byId.putIfAbsent(s.id, s)
         }
         val gate = Semaphore(3)
@@ -159,10 +178,11 @@ class MixMaker(private val sources: Sources) {
                 }
             }.awaitAll()
         }
-        for ((radio, related, similar) in found) {
-            add(radio, 1.0)
-            add(related, 1.2)
-            similar.forEach { add(it.take(6), 0.9) }
+        for ((i, answers) in found.withIndex()) {
+            val (radio, related, similar) = answers
+            add(seeds[i], radio, 1.0)
+            add(seeds[i], related, 1.2)
+            similar.forEach { add(seeds[i], it.take(6), 0.9) }
         }
         return out
     }

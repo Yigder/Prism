@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Tiszta lappal kezded?</string>
     <string name="taste_start_fresh_text">A Prism elfelejti, melyik javaslatot ugrottad át vagy hallgattad végig, és mit ajánlott már. A kedveléseid, az előzmények, a lejátszási listák, a Replay számai és a kikapcsolt dolgok megmaradnak.</string>
     <string name="taste_keywords">ízlés előadók műfajok háttérbe átugorva visszaállítás tiszta lappal</string>
+    <string name="why_title">Miért ez a dal?</string>
+    <string name="why_found">Egy általad ismert dalból kiindulva találtuk: „%1$s”.</string>
+    <string name="why_around">A zenéid közül: ez a mix %1$s köré épül.</string>
+    <string name="why_time">Ezt már hallgattad a napnak ebben a szakában.</string>
     <string name="top_songs_3">Legjobb dalok</string>
     <string name="your_1_song">Az első számú dalod</string>
     <string name="your_rewind_opens_on_december_1">A %1$s Rewindod december 1-jén nyílik meg</string>

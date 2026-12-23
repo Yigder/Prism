@@ -1202,6 +1202,10 @@
     <string name="taste_start_fresh_ask">Mula semula?</string>
     <string name="taste_start_fresh_text">Prism melupakan cadangan yang anda langkau atau dengar sampai habis, dan apa yang sudah dicadangkan. Suka, sejarah, senarai main, angka Replay dan perkara yang anda matikan kekal.</string>
     <string name="taste_keywords">citarasa artis genre diketepikan dilangkau tetapkan semula mula semula</string>
+    <string name="why_title">Kenapa lagu ini?</string>
+    <string name="why_found">Ditemui bermula daripada “%1$s”, lagu yang anda kenal.</string>
+    <string name="why_around">Daripada muzik anda: mix ini dibina berkisar %1$s.</string>
+    <string name="why_time">Anda pernah memainkannya pada waktu begini.</string>
     <string name="top_songs_3">Lagu teratas</string>
     <string name="your_1_song">Lagu #1 anda</string>
     <string name="your_rewind_opens_on_december_1">Rewind %1$s anda dibuka pada 1 Disember</string>

@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Magsimula ulit?</string>
     <string name="taste_start_fresh_text">Kakalimutan ng Prism kung aling mga mungkahi ang ni-skip o tinapos mo, at kung ano na ang naimungkahi nito. Mananatili ang mga like, history, playlist, bilang sa Replay, at ang mga pinatay mo.</string>
     <string name="taste_keywords">taste artist genre ipinapaliban skip i-reset magsimula ulit</string>
+    <string name="why_title">Bakit ang kantang ito?</string>
+    <string name="why_found">Nahanap mula sa “%1$s”, isang kantang kilala mo.</string>
+    <string name="why_around">Mula sa musika mo: nakasentro kay %1$s ang mix na ito.</string>
+    <string name="why_time">Napatugtog mo na ito sa ganitong oras ng araw.</string>
     <string name="top_songs_3">Mga top song</string>
     <string name="your_1_song">Ang #1 song mo</string>
     <string name="your_rewind_opens_on_december_1">Magbubukas ang Rewind %1$s mo sa Disyembre 1</string>

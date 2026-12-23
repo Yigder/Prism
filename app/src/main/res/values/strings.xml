@@ -1338,6 +1338,10 @@
     <string name="taste_start_fresh_ask">Start fresh?</string>
     <string name="taste_start_fresh_text">Prism forgets which suggestions you skipped or played through, and what it already suggested. Your likes, history, playlists, Replay numbers and the things you turned off stay.</string>
     <string name="taste_keywords">taste artists genres turned down skipped reset start fresh</string>
+    <string name="why_title">Why this song?</string>
+    <string name="why_found">Found by starting from “%1$s”, a song you know.</string>
+    <string name="why_around">From your music: this mix is built around %1$s.</string>
+    <string name="why_time">You’ve played this one at this time of day.</string>
     <string name="top_songs_3">Top songs</string>
     <string name="your_1_song">Your #1 song</string>
     <string name="your_rewind_opens_on_december_1">Your %1$s Rewind opens on December 1</string>

@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Sıfırdan başlansın mı?</string>
     <string name="taste_start_fresh_text">Prism hangi önerileri atladığını ya da sonuna kadar dinlediğini ve daha önce ne önerdiğini unutur. Beğenilerin, geçmişin, çalma listelerin, Replay sayıları ve kapattıkların kalır.</string>
     <string name="taste_keywords">zevk sanatçılar türler geri planda atlanan sıfırla sıfırdan başla</string>
+    <string name="why_title">Neden bu şarkı?</string>
+    <string name="why_found">Bildiğin bir şarkı olan “%1$s” temel alınarak bulundu.</string>
+    <string name="why_around">Müziklerinden: bu karışım %1$s etrafında oluşturuldu.</string>
+    <string name="why_time">Bunu günün bu saatinde daha önce çaldın.</string>
     <string name="top_songs_3">En çok dinlenen şarkılar</string>
     <string name="your_1_song">1 numaralı şarkın</string>
     <string name="your_rewind_opens_on_december_1">Rewind %1$s, 1 Aralık\'ta açılıyor</string>

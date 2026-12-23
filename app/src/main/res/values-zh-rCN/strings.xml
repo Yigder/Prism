@@ -1202,6 +1202,10 @@
     <string name="taste_start_fresh_ask">重新开始？</string>
     <string name="taste_start_fresh_text">Prism 会忘记你跳过或听完过哪些推荐，以及已经推荐过什么。你的喜欢、历史记录、播放列表、Replay 数据和你关闭的内容都会保留。</string>
     <string name="taste_keywords">口味 艺人 流派 压下 跳过 重置 重新开始</string>
+    <string name="why_title">为什么是这首歌？</string>
+    <string name="why_found">从你熟悉的歌曲《%1$s》出发找到的。</string>
+    <string name="why_around">来自你的音乐：这个合辑以 %1$s 为中心。</string>
+    <string name="why_time">你曾在每天的这个时段播放过它。</string>
     <string name="top_songs_3">热门歌曲</string>
     <string name="your_1_song">你的第 1 名歌曲</string>
     <string name="your_rewind_opens_on_december_1">你的 %1$s Rewind 将于 12 月 1 日开启</string>

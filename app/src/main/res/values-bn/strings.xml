@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">নতুন করে শুরু করবেন?</string>
     <string name="taste_start_fresh_text">কোন সাজেশন আপনি বাদ দিয়েছেন বা পুরো শুনেছেন এবং আগে কী সাজেস্ট করা হয়েছে, তা Prism ভুলে যাবে। আপনার লাইক, ইতিহাস, প্লেলিস্ট, Replay-র হিসাব আর যা বন্ধ করেছেন তা থাকবে।</string>
     <string name="taste_keywords">রুচি শিল্পী ঘরানা সরানো বাদ রিসেট নতুন করে শুরু</string>
+    <string name="why_title">এই গানটি কেন?</string>
+    <string name="why_found">আপনার চেনা গান “%1$s” থেকে শুরু করে এটি খুঁজে পাওয়া গেছে।</string>
+    <string name="why_around">আপনার সংগীত থেকে: এই মিক্সটি %1$s-কে ঘিরে তৈরি।</string>
+    <string name="why_time">দিনের এই সময়ে আপনি এটি আগে বাজিয়েছেন।</string>
     <string name="top_songs_3">সেরা গান</string>
     <string name="your_1_song">আপনার #১ গান</string>
     <string name="your_rewind_opens_on_december_1">আপনার %1$s Rewind খুলবে ১ ডিসেম্বর</string>

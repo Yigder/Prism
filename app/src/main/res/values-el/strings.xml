@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Να ξεκινήσουμε από την αρχή;</string>
     <string name="taste_start_fresh_text">Το Prism ξεχνά ποιες προτάσεις παρέλειψες ή άκουσες ολόκληρες και τι έχει ήδη προτείνει. Τα «μου αρέσει», το ιστορικό, οι λίστες, οι αριθμοί του Replay και όσα απενεργοποίησες μένουν.</string>
     <string name="taste_keywords">γούστο καλλιτέχνες είδη αναμονή παράλειψη επαναφορά από την αρχή</string>
+    <string name="why_title">Γιατί αυτό το τραγούδι;</string>
+    <string name="why_found">Βρέθηκε ξεκινώντας από το «%1$s», ένα τραγούδι που ξέρεις.</string>
+    <string name="why_around">Από τη μουσική σου: αυτό το μιξ έχει στο κέντρο: %1$s.</string>
+    <string name="why_time">Το έχεις ακούσει ξανά αυτή την ώρα της ημέρας.</string>
     <string name="top_songs_3">Κορυφαία τραγούδια</string>
     <string name="your_1_song">Το #1 τραγούδι σου</string>
     <string name="your_rewind_opens_on_december_1">Το Rewind %1$s σου ανοίγει την 1η Δεκεμβρίου</string>

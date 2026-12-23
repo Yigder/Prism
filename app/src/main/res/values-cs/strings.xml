@@ -1205,6 +1205,10 @@
     <string name="taste_start_fresh_ask">Začít znovu?</string>
     <string name="taste_start_fresh_text">Prism zapomene, které návrhy jsi přeskočil nebo doposlouchal a co už navrhl. Lajky, historie, playlisty, čísla v Replay a to, co jsi vypnul, zůstanou.</string>
     <string name="taste_keywords">vkus interpreti žánry potlačené přeskočené reset začít znovu</string>
+    <string name="why_title">Proč tahle skladba?</string>
+    <string name="why_found">Nalezeno od skladby „%1$s“, kterou znáš.</string>
+    <string name="why_around">Z tvé hudby: tento mix je postavený kolem interpreta %1$s.</string>
+    <string name="why_time">Tuhle skladbu už jsi v tuhle denní dobu pouštěl(a).</string>
     <string name="top_songs_3">Top skladby</string>
     <string name="your_1_song">Tvoje skladba č. 1</string>
     <string name="your_rewind_opens_on_december_1">Tvůj Rewind %1$s se otevře 1. prosince</string>

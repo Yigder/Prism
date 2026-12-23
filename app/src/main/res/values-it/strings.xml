@@ -1204,6 +1204,10 @@
     <string name="taste_start_fresh_ask">Ricominciare da zero?</string>
     <string name="taste_start_fresh_text">Prism dimentica quali suggerimenti hai saltato o ascoltato fino in fondo e cosa ti ha già proposto. Mi piace, cronologia, playlist, numeri di Replay e ciò che hai disattivato restano.</string>
     <string name="taste_keywords">gusti artisti generi messi da parte saltati reimposta ricomincia</string>
+    <string name="why_title">Perché questo brano?</string>
+    <string name="why_found">Trovato partendo da “%1$s”, un brano che conosci.</string>
+    <string name="why_around">Dalla tua musica: questo mix è costruito intorno a %1$s.</string>
+    <string name="why_time">L’hai già ascoltato a quest’ora del giorno.</string>
     <string name="top_songs_3">Brani top</string>
     <string name="your_1_song">Il tuo brano n. 1</string>
     <string name="your_rewind_opens_on_december_1">Il tuo Rewind %1$s si apre il 1° dicembre</string>

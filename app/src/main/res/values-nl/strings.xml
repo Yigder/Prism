@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Opnieuw beginnen?</string>
     <string name="taste_start_fresh_text">Prism vergeet welke suggesties je oversloeg of helemaal hoorde, en wat al is voorgesteld. Je likes, geschiedenis, playlists, Replay-cijfers en wat je hebt uitgezet blijven.</string>
     <string name="taste_keywords">smaak artiesten genres minder overgeslagen resetten opnieuw beginnen</string>
+    <string name="why_title">Waarom dit nummer?</string>
+    <string name="why_found">Gevonden vanuit ‘%1$s’, een nummer dat je kent.</string>
+    <string name="why_around">Uit je muziek: deze mix is rond %1$s opgebouwd.</string>
+    <string name="why_time">Je hebt dit eerder rond deze tijd van de dag gespeeld.</string>
     <string name="top_songs_3">Topnummers</string>
     <string name="your_1_song">Je #1-nummer</string>
     <string name="your_rewind_opens_on_december_1">Je Rewind %1$s gaat open op 1 december</string>

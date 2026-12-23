@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">Börja om?</string>
     <string name="taste_start_fresh_text">Prism glömmer vilka förslag du hoppade över eller lyssnade klart på, och vad som redan föreslagits. Dina gilla-markeringar, historik, spellistor, Replay-siffror och det du stängt av finns kvar.</string>
     <string name="taste_keywords">smak artister genrer nedtonat överhoppade återställ börja om</string>
+    <string name="why_title">Varför den här låten?</string>
+    <string name="why_found">Hittad med utgångspunkt i ”%1$s”, en låt du känner till.</string>
+    <string name="why_around">Ur din musik: den här mixen kretsar kring %1$s.</string>
+    <string name="why_time">Du har spelat den vid den här tiden på dagen.</string>
     <string name="top_songs_3">Topplåtar</string>
     <string name="your_1_song">Din #1-låt</string>
     <string name="your_rewind_opens_on_december_1">Din Rewind %1$s öppnar den 1 december</string>

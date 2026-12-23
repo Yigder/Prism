@@ -1203,6 +1203,10 @@
     <string name="taste_start_fresh_ask">نئے سرے سے شروع کریں؟</string>
     <string name="taste_start_fresh_text">Prism بھول جائے گا کہ آپ نے کون سی تجاویز چھوڑیں یا پوری سنیں، اور پہلے کیا تجویز کیا تھا۔ آپ کی پسند، ہسٹری، پلے لسٹس، Replay کے اعداد اور جو آپ نے بند کیا ہے وہ رہے گا۔</string>
     <string name="taste_keywords">ذوق فنکار اصناف ہٹایا چھوڑا ری سیٹ نئے سرے سے</string>
+    <string name="why_title">یہ گانا کیوں؟</string>
+    <string name="why_found">“%1$s” سے شروع کر کے ملا، جو آپ کا جانا پہچانا گانا ہے۔</string>
+    <string name="why_around">آپ کی موسیقی سے: یہ مکس %1$s کے گرد بنایا گیا ہے۔</string>
+    <string name="why_time">آپ دن کے اسی وقت اسے پہلے بھی چلا چکے ہیں۔</string>
     <string name="top_songs_3">ٹاپ گانے</string>
     <string name="your_1_song">آپ کا #1 گانا</string>
     <string name="your_rewind_opens_on_december_1">آپ کا %1$s Rewind یکم دسمبر کو کھلے گا</string>

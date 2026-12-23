@@ -1202,6 +1202,10 @@
     <string name="taste_start_fresh_ask">最初からやり直しますか？</string>
     <string name="taste_start_fresh_text">スキップした、または最後まで聴いたおすすめと、これまでにおすすめした曲をPrismは忘れます。高評価、履歴、プレイリスト、Replayの記録、オフにしたものは残ります。</string>
     <string name="taste_keywords">好み アーティスト ジャンル 控える スキップ リセット やり直し</string>
+    <string name="why_title">なぜこの曲？</string>
+    <string name="why_found">知っている曲「%1$s」を起点に見つけました。</string>
+    <string name="why_around">あなたの音楽から：このミックスは %1$s を中心に作られています。</string>
+    <string name="why_time">この時間帯に再生したことがある曲です。</string>
     <string name="top_songs_3">トップソング</string>
     <string name="your_1_song">あなたの 1 位の曲</string>
     <string name="your_rewind_opens_on_december_1">%1$s の Rewind は 12 月 1 日に公開されます</string>
