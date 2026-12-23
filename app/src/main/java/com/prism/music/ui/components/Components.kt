@@ -1027,7 +1027,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // A picked version's album and artists (#328): it plays as that recording.
         slot(MenuAction.ALBUM, shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album), value = shown.album?.title?.takeIf { it.length <= 22 }) { nav.go(Routes.album(id)) } }),
     ) + goToArtists(shown) { route -> nav.go(route) }.map { ListMenuSlot(MenuAction.ARTIST, it) } + listOfNotNull(
-        slot(null, why?.let { ActionItem(PrismIcons.Info, tr(R.string.why_title), keepOpen = true) { askedWhy = true } }),
+        slot(null, why?.let { ActionItem(PrismIcons.Mood, tr(R.string.why_title), keepOpen = true) { askedWhy = true } }),
         // Who performed, wrote and produced it (Reddit 1.7).
         slot(MenuAction.CREDITS, if (song.isEpisode || local || song.isLive) null else ActionItem(PrismIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true }),
         // Its plays and dates (#211). The listener's own uploads aren't public: YouTube has nothing to say about them.

@@ -14,8 +14,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -148,7 +151,6 @@ class YourTasteTest {
 
     private fun there(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
     private fun waitFor(text: String) = compose.waitUntil(10_000) { there(text) }
-    private fun chip(artist: String, label: Int) = compose.onNodeWithContentDescription("$artist: ${tr(label)}")
     private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
     private fun back(name: String) = compose.onNodeWithContentDescription("${tr(R.string.bring_back)}: $name")
     private fun gone(name: String) = compose.onAllNodes(hasContentDescription("${tr(R.string.bring_back)}: $name")).fetchSemanticsNodes().isEmpty()
@@ -168,29 +170,88 @@ class YourTasteTest {
         assertEquals(rows.sorted(), rows)
     }
 
+    private fun star(artist: String) = compose.onNodeWithContentDescription("$artist: ${tr(R.string.favorite).replace("★", "").trim()}")
+    private fun more(artist: String) = compose.onNodeWithContentDescription(tr(R.string.more_for, artist))
+    private fun item(artist: String, label: Int) = compose.onNodeWithContentDescription("$artist: ${tr(label)}")
+
+    /** Opens the artist's ⋮, checks what the line shows, and taps it. */
+    private fun choose(artist: String, label: Int, wasOn: Boolean) {
+        more(artist).performClick()
+        compose.waitForIdle()
+        if (wasOn) item(artist, label).assertIsOn() else item(artist, label).assertIsOff()
+        item(artist, label).performClick()
+        compose.waitForIdle()
+    }
+
     @Test fun eachSwitchIsTheSameAsElsewhere() {
         rich()
         show()
         waitFor("Mira Vale")
         val id = "UCMiraVale"
-        chip("Mira Vale", R.string.favorite).assertIsNotSelected().performClick()
+        star("Mira Vale").assertIsOff().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
         compose.waitForIdle()
         assertTrue(c.artistPrefs.favorites.value.any { it.id == id })
-        chip("Mira Vale", R.string.favorite).assertIsSelected()
-        chip("Mira Vale", R.string.not_now).performClick()
-        compose.waitForIdle()
+        star("Mira Vale").assertIsOn()
+        more("Mira Vale").assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+        val days = trp(R.plurals.n_days_left, 30, 30)
+        choose("Mira Vale", R.string.not_now, wasOn = false)
         assertTrue(c.exclusions.isArtistNotNow(id, "Mira Vale"))
+        assertTrue(there("${tr(R.string.not_now)} · $days"))
         // Changed elsewhere (the artist's menu): the page follows, and "Don't play" replaces "Not now" as everywhere.
         compose.runOnUiThread { c.exclusions.setArtist(Excluded(id, "Mira Vale"), true) }
         compose.waitForIdle()
-        chip("Mira Vale", R.string.don_t_play_this_artist).assertIsSelected()
-        chip("Mira Vale", R.string.not_now).assertIsNotSelected()
-        chip("Mira Vale", R.string.don_t_play_this_artist).performClick()
+        more("Mira Vale").performClick()
+        compose.waitForIdle()
+        item("Mira Vale", R.string.not_now).assertIsOff()
+        item("Mira Vale", R.string.don_t_play_this_artist).assertIsOn().performClick()
         compose.waitForIdle()
         assertFalse(c.exclusions.isArtistExcluded(id, "Mira Vale"))
+        choose("Mira Vale", R.string.not_now, wasOn = false)
+        choose("Mira Vale", R.string.not_now, wasOn = true)
+        assertFalse(c.exclusions.isArtistNotNow(id, "Mira Vale"))
         compose.runOnUiThread { c.library.setFavoriteArtist(com.prism.music.data.FavoriteArtist(id, "Mira Vale"), null, false) }
         compose.waitForIdle()
-        chip("Mira Vale", R.string.favorite).assertIsNotSelected()
+        star("Mira Vale").assertIsOff()
+    }
+
+    private fun rows(name: String) = compose.onAllNodes(hasContentDescription("${tr(R.string.bring_back)}: $name")).fetchSemanticsNodes().size
+
+    @Test fun eachIsListedOnceWithItsStrongestReason() {
+        rich()
+        // Turned off and often skipped; "Not for me", "Not now" and skipped.
+        c.exclusions.setArtist(Excluded("UCNorthernGlass", "Northern Glass"), true)
+        c.exclusions.setSongNotNow(Excluded(paper.id, paper.title), true)
+        c.recFeedback.skipped(paper.id, "Cold Atlas")
+        show()
+        waitFor("Low Tide")
+        assertEquals(1, rows("Northern Glass"))
+        assertEquals(1, rows(paper.title))
+        assertFalse(there(tr(R.string.taste_skipped_artist)))
+        assertTrue(there(tr(R.string.not_for_me)))
+        back("Northern Glass").performClick()
+        back(paper.title).performClick()
+        compose.waitForIdle()
+        assertTrue(gone("Northern Glass"))
+        assertTrue(gone(paper.title))
+        assertFalse(c.exclusions.isArtistExcluded("UCNorthernGlass", "Northern Glass"))
+        assertEquals(0.0, c.recFeedback.artistDoubt("Northern Glass"), 0.0)
+        assertFalse(c.library.isDisliked(paper.id))
+        assertFalse(c.exclusions.isSongNotNow(paper.id))
+        assertFalse(c.recFeedback.turnedDown(paper.id, known = false))
+    }
+
+    @Test fun aLongListShowsEightThenAll() {
+        repeat(20) { c.exclusions.setArtist(Excluded("UC$it", "Muted %02d".format(it)), true) }
+        show()
+        waitFor(tr(R.string.show_all))
+        fun shown() = compose.onAllNodes(hasText(tr(R.string.don_t_play_this_artist))).fetchSemanticsNodes().size
+        assertEquals(8, shown())
+        assertTrue(there(tr(R.string.exclusions)))
+        assertTrue(there(tr(R.string.taste_start_fresh)))
+        compose.onNodeWithText(tr(R.string.show_all)).performClick()
+        compose.waitForIdle()
+        assertEquals(20, shown())
+        assertFalse(there(tr(R.string.show_all)))
     }
 
     @Test fun whatIsTurnedDownCanBeBroughtBack() {
@@ -258,12 +319,20 @@ class YourTasteTest {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** The screen down to just below [last]: no long empty area under the content. */
+    private fun cropped(last: String): Bitmap {
+        val all = compose.onRoot().captureToImage().asAndroidBitmap()
+        val bottom = compose.onNodeWithText(last).fetchSemanticsNode().boundsInRoot.bottom
+        val room = 32 * app.resources.displayMetrics.density
+        return Bitmap.createBitmap(all, 0, 0, all.width, (bottom + room).toInt().coerceAtMost(all.height))
+    }
+
     private fun page(name: String, theme: ThemeMode, fontScale: Float = 1f) {
         rich()
         show(theme, fontScale)
         waitFor("Low Tide")
         compose.waitForIdle()
-        save(name, compose.onRoot().captureToImage().asAndroidBitmap())
+        save(name, cropped(tr(R.string.taste_start_fresh)))
     }
 
     @Test fun pictureRichLight() = page("page-light", ThemeMode.LIGHT)
@@ -275,7 +344,7 @@ class YourTasteTest {
     private fun newListener(name: String, theme: ThemeMode) {
         show(theme)
         waitFor(tr(R.string.taste_empty))
-        save(name, compose.onRoot().captureToImage().asAndroidBitmap())
+        save(name, cropped(tr(R.string.taste_empty)))
     }
 
     @Test @Config(qualifiers = "w360dp-h800dp-xhdpi") fun pictureNewLight() = newListener("new-light", ThemeMode.LIGHT)
@@ -289,6 +358,19 @@ class YourTasteTest {
         waitFor(tr(R.string.taste_start_fresh_ask))
         save(name, compose.onNode(isDialog()).captureToImage().asAndroidBitmap())
     }
+
+    private fun artistMenu(name: String, theme: ThemeMode) {
+        rich()
+        c.exclusions.setArtistNotNow(Excluded("UCMiraVale", "Mira Vale"), true)
+        show(theme)
+        waitFor("Low Tide")
+        more("Mira Vale").performClick()
+        compose.waitForIdle()
+        save(name, compose.onNode(isPopup()).captureToImage().asAndroidBitmap())
+    }
+
+    @Test fun pictureArtistMenuLight() = artistMenu("artist-menu-light", ThemeMode.LIGHT)
+    @Test fun pictureArtistMenuDark() = artistMenu("artist-menu-dark", ThemeMode.DARK)
 
     @Test fun pictureStartFreshLight() = question("start-fresh-light", ThemeMode.LIGHT)
     @Test fun pictureStartFreshDark() = question("start-fresh-dark", ThemeMode.DARK)

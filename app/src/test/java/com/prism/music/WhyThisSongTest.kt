@@ -141,7 +141,11 @@ class WhyThisSongTest {
         compose.waitUntil(10_000) { there(tr(R.string.why_title)) }
         compose.onNodeWithText(tr(R.string.why_title)).performScrollTo()
         compose.waitForIdle()
-        save("menu-$name", compose.onNode(isDialog()).captureToImage().asAndroidBitmap())
+        // The sheet only, not the empty window above it.
+        val sheet = compose.onNode(isDialog()).captureToImage().asAndroidBitmap()
+        val density = app.resources.displayMetrics.density
+        val top = (compose.onNodeWithText("Low Tide").fetchSemanticsNode().boundsInRoot.top - 40 * density).toInt().coerceAtLeast(0)
+        save("menu-$name", Bitmap.createBitmap(sheet, 0, top, sheet.width, sheet.height - top))
         compose.onNodeWithText(tr(R.string.why_title)).performClick()
         compose.waitUntil(10_000) { there(tr(R.string.why_found, "Paper Lanterns at Dawn")) }
         assertTrue(there(tr(R.string.taste_title)))
