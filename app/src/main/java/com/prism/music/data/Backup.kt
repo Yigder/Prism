@@ -167,7 +167,9 @@ class Backup(private val c: AppContainer) {
         if (!s.exists()) return
         runCatching {
             val r = InnerTube.json.decodeFromString(RestoredSettings.serializer(), s.readText())
-            c.settings.fromBackup(r.values, settings = BackupPart.SETTINGS.name in r.parts, accounts = BackupPart.ACCOUNTS.name in r.parts)
+            // 1.9.2 (I430): a backup made signed out has no sign-in to bring, and mustn't sign this phone out.
+            val signIn = BackupPart.ACCOUNTS.name in r.parts && r.values["cookie"]?.contains("SAPISID") == true
+            c.settings.fromBackup(r.values, settings = BackupPart.SETTINGS.name in r.parts, accounts = signIn)
         }
         s.delete()
     }

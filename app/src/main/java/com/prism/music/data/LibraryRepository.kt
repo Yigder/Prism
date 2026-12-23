@@ -376,6 +376,11 @@ class LibraryRepository(private val c: AppContainer) {
     ) {
         try {
             val fresh = read()
+            // 1.9.2 (I430): nothing, from a YouTube that no longer takes the sign-in, isn't an empty library.
+            if (fresh.isEmpty() && c.innerTube.seen.value?.of(c.settings.current)?.signedIn == false) {
+                com.prism.music.playback.AudioDiagnostics.log("library", "the account's $what came back empty, answered as signed out: kept the last list")
+                return
+            }
             ifStill(run) { list.value = fresh }
         } catch (e: Exception) {
             run.ensureActive()
