@@ -1202,6 +1202,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             scheduleSave()
             return
         }
+        if (player.playWhenReady) mediaItem?.mediaId?.let(c.queue::heardSong)
         val tapped = c.queue.listenerPick.also { c.queue.listenerPick = null }
         val prismLeft = c.queue.leftByPrism.also { c.queue.leftByPrism = null }
         // Previous: the song left is the one that comes next again.
@@ -1610,6 +1611,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // #216: the explicit song left current when none that may play came after it stays paused, whatever presses Play.
         if (!playWhenReady || c.queue.followingHost) return
         val song = player.currentMediaItem?.toSong() ?: return
+        c.queue.heardSong(song.id)
         if (!com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, song)) {
             player.pause()
             c.player.reportError(tr(R.string.explicit_none_left))
@@ -4176,8 +4178,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
         // ---- Playing what a controller picked
 
+        /** The queue there is, for "Earlier queues": asked before a car's or a spoken request changes anything about it. */
+        private fun queueBefore(): (() -> EarlierQueue?)? = if (c.isTv) null
+            else runCatching { EarlierQueues.snapshot(player, c.queue, tr(R.string.autoplay)) }.getOrNull()
+
         /** A car or voice request starts a new queue: the old one's added songs and Autoplay start go, as on the phone. */
-        private fun forgetOldQueue() {
+        private fun forgetOldQueue(before: (() -> EarlierQueue?)?) {
+            before?.let(c.player.earlier::keep)
+            c.queue.newQueue()
             c.queue.autoplayStart.value = -1
             c.queue.userQueued.value = emptySet()
             c.queue.partySource = null
@@ -4202,6 +4210,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             startIndex: Int,
             startPositionMs: Long,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = scope.future {
+            val before = queueBefore()
             val single = mediaItems.singleOrNull()
             // "Hey Google, play … on Prism" (the phone's VoicePlayActivity, or the car's voice button through the
             // session's play-from-search): words and voice extras instead of an id.
@@ -4213,7 +4222,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (single != null && single.mediaId.startsWith(MediaTree.SHUFFLE)) {
                 tree.shuffleSongs(single.mediaId)?.takeIf { it.second.isNotEmpty() }?.let { (title, list) ->
                     c.queue.source.value = QueueSource(QueueKind.PLAYLIST, title)
-                    forgetOldQueue()
+                    forgetOldQueue(before)
                     // A new queue, shuffled: DJ mode ends with the old one (Shuffle in DJ mode would deal a DJ set, #374).
                     c.dj.setOn(false)
                     player.shuffleModeEnabled = true
@@ -4228,7 +4237,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (single != null && single.mediaId.startsWith(MediaTree.DJ)) {
                 tree.shuffleSongs(single.mediaId)?.takeIf { it.second.size > 1 }?.let { (title, list) ->
                     c.queue.source.value = QueueSource(QueueKind.PLAYLIST, title)
-                    forgetOldQueue()
+                    forgetOldQueue(before)
                     c.dj.setOn(false)
                     player.shuffleModeEnabled = false
                     val first = list.first().id
@@ -4246,7 +4255,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (single != null && single.toSong() == null) {
                 tree.episodePick(single.mediaId)?.let { (episode, at) ->
                     c.queue.source.value = QueueSource(QueueKind.OTHER, episode.artistText)
-                    forgetOldQueue()
+                    forgetOldQueue(before)
                     c.queue.autoplayContinuation = null
                     return@future MediaSession.MediaItemsWithStartPosition(listOf(episode.toMediaItem()), 0, at)
                 }
@@ -4256,20 +4265,20 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 tree.folderOf(single.mediaId)?.let { (title, list) ->
                     val index = list.indexOfFirst { it.id == single.mediaId }.coerceAtLeast(0)
                     c.queue.source.value = QueueSource(QueueKind.PLAYLIST, title)
-                    forgetOldQueue()
+                    forgetOldQueue(before)
                     c.listenerPicked(list.getOrNull(index))
                     return@future MediaSession.MediaItemsWithStartPosition(list.map { it.toMediaItem() }, index, startPositionMs)
                 }
                 tree.song(single.mediaId, single)?.let { song ->
                     c.queue.source.value = QueueSource(QueueKind.SINGLE, tr(R.string.autoplay), seedId = song.id)
-                    forgetOldQueue()
+                    forgetOldQueue(before)
                     c.queue.autoplayContinuation = null
                     c.listenerPicked(song)
                     return@future MediaSession.MediaItemsWithStartPosition(listOf(song.toMediaItem()), 0, startPositionMs)
                 }
             }
             val resolved = mediaItems.mapNotNull { item -> (item.toSong() ?: tree.song(item.mediaId, item))?.toMediaItem() }
-            if (resolved.isNotEmpty()) forgetOldQueue()
+            if (resolved.isNotEmpty()) forgetOldQueue(before)
             val first = startIndex.coerceIn(0, (resolved.size - 1).coerceAtLeast(0))
             c.listenerPicked(resolved.getOrNull(first)?.toSong())
             MediaSession.MediaItemsWithStartPosition(resolved, first, startPositionMs)
@@ -4287,6 +4296,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             query: String?,
             extras: Bundle?,
         ): MediaSession.MediaItemsWithStartPosition {
+            val before = queueBefore()
             val request = VoiceSearch.parse(query, extras)
             AudioDiagnostics.log("voice", "\"${query.orEmpty()}\" (${extras?.getString(android.provider.MediaStore.EXTRA_MEDIA_FOCUS) ?: "no focus"}) from ${controller.packageName}: $request")
             if (request == VoiceRequest.Resume) return onPlaybackResumption(session, controller, true).await()
@@ -4306,7 +4316,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 throw VoiceNotFound(request)
             }
             AudioDiagnostics.log("voice", "playing \"${pick.title}\": ${pick.songs.size} songs")
-            forgetOldQueue()
+            forgetOldQueue(before)
             c.queue.autoplayContinuation = null
             if (pick.radio) {
                 val song = pick.songs.first()

@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">Chẩn đoán phát nhạc Prism</string>
     <string name="now_playing">Đang phát</string>
     <string name="next_in_queue">Tiếp theo trong danh sách chờ</string>
+    <string name="earlier_queues">Hàng đợi trước đó</string>
+    <string name="earlier_queue_cut">Hàng đợi dài: chỉ giữ lại 2.000 bài hát</string>
     <string name="next_from">Tiếp theo từ: %1$s</string>
     <string name="show_me">Cho tôi xem</string>
     <string name="that_look_code_couldn_t_be">Không đọc được mã Phong cách đó</string>

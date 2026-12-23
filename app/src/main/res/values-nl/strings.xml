@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Prism-afspeeldiagnose</string>
     <string name="now_playing">Wordt nu afgespeeld</string>
     <string name="next_in_queue">Volgende in wachtrij</string>
+    <string name="earlier_queues">Eerdere wachtrijen</string>
+    <string name="earlier_queue_cut">Lange wachtrij: alleen 2.000 nummers bewaard</string>
     <string name="next_from">Hierna uit: %1$s</string>
     <string name="show_me">Laat zien</string>
     <string name="that_look_code_couldn_t_be">Die Look-code kan niet worden gelezen</string>

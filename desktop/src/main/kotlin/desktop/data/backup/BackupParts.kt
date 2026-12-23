@@ -44,7 +44,7 @@ object PhoneParts {
     /** The folders (and files) right under the phone's `files/` by part. */
     val FILES: Map<String, BackupPart?> = buildMap {
         listOf("library", "blends", "covers", "offline", "artwork").forEach { put(it, BackupPart.LIBRARY) }
-        listOf("rewind", "waves", "queue.json", "queue-place.json", "imports", "user_lyrics").forEach { put(it, BackupPart.HISTORY) }
+        listOf("rewind", "waves", "queue.json", "queue-place.json", "earlier-queues", "imports", "user_lyrics").forEach { put(it, BackupPart.HISTORY) }
         put("account", BackupPart.ACCOUNTS)
         put("spotify", BackupPart.ACCOUNTS)
         listOf("downloads", "canvas_saved").forEach { put(it, BackupPart.DOWNLOADS) }

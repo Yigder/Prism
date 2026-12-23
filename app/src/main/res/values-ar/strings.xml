@@ -2770,6 +2770,8 @@
     <string name="prism_playback_diagnostics">تشخيص التشغيل في Prism</string>
     <string name="now_playing">قيد التشغيل الآن</string>
     <string name="next_in_queue">التالي في قائمة الانتظار</string>
+    <string name="earlier_queues">قوائم الانتظار السابقة</string>
+    <string name="earlier_queue_cut">قائمة طويلة: تم الاحتفاظ بـ 2,000 أغنية فقط</string>
     <string name="next_from">التالي من: %1$s</string>
     <string name="show_me">أرني</string>
     <string name="that_look_code_couldn_t_be">تعذّرت قراءة رمز المظهر هذا</string>

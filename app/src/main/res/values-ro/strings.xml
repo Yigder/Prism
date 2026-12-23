@@ -2761,6 +2761,8 @@
     <string name="prism_playback_diagnostics">Diagnosticarea redării Prism</string>
     <string name="now_playing">Se redă acum</string>
     <string name="next_in_queue">Următoarea în coadă</string>
+    <string name="earlier_queues">Cozi anterioare</string>
+    <string name="earlier_queue_cut">Coadă lungă: s-au păstrat doar 2.000 de melodii</string>
     <string name="next_from">Urmează din: %1$s</string>
     <string name="show_me">Arată-mi</string>
     <string name="that_look_code_couldn_t_be">Codul de Look nu a putut fi citit</string>

@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">Prism の再生の診断</string>
     <string name="now_playing">再生中</string>
     <string name="next_in_queue">キューの次の曲</string>
+    <string name="earlier_queues">以前のキュー</string>
+    <string name="earlier_queue_cut">長いキューのため、2,000曲のみ保存</string>
     <string name="next_from">次の再生元：%1$s</string>
     <string name="show_me">見てみる</string>
     <string name="that_look_code_couldn_t_be">そのルックのコードを読み取れませんでした</string>

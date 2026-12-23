@@ -2764,6 +2764,8 @@
     <string name="prism_playback_diagnostics">Diagnostyka odtwarzania Prism</string>
     <string name="now_playing">Teraz odtwarzane</string>
     <string name="next_in_queue">Następne w kolejce</string>
+    <string name="earlier_queues">Wcześniejsze kolejki</string>
+    <string name="earlier_queue_cut">Długa kolejka: zachowano tylko 2000 utworów</string>
     <string name="next_from">Następne z: %1$s</string>
     <string name="show_me">Pokaż</string>
     <string name="that_look_code_couldn_t_be">Nie udało się odczytać tego kodu Looka</string>

@@ -2761,6 +2761,8 @@
     <string name="prism_playback_diagnostics">Diagnostics de lecture Prism</string>
     <string name="now_playing">En cours de lecture</string>
     <string name="next_in_queue">Suivant dans la file d’attente</string>
+    <string name="earlier_queues">Files d’attente précédentes</string>
+    <string name="earlier_queue_cut">File longue : seuls 2 000 titres conservés</string>
     <string name="next_from">À suivre depuis : %1$s</string>
     <string name="show_me">Me montrer</string>
     <string name="that_look_code_couldn_t_be">Impossible de lire ce code de Look</string>

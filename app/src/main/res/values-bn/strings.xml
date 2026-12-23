@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Prism প্লেব্যাক ডায়াগনস্টিক</string>
     <string name="now_playing">এখন চলছে</string>
     <string name="next_in_queue">সারিতে এরপর</string>
+    <string name="earlier_queues">আগের কিউ</string>
+    <string name="earlier_queue_cut">দীর্ঘ কিউ: শুধু ২,০০০টি গান রাখা হয়েছে</string>
     <string name="next_from">এরপর যেখান থেকে: %1$s</string>
     <string name="show_me">দেখান</string>
     <string name="that_look_code_couldn_t_be">লুক কোডটি পড়া যায়নি</string>

@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Prism uppspelningsdiagnostik</string>
     <string name="now_playing">Spelas nu</string>
     <string name="next_in_queue">Nästa i kön</string>
+    <string name="earlier_queues">Tidigare köer</string>
+    <string name="earlier_queue_cut">Lång kö: bara 2 000 låtar sparades</string>
     <string name="next_from">Nästa från: %1$s</string>
     <string name="show_me">Visa mig</string>
     <string name="that_look_code_couldn_t_be">Den Look-koden gick inte att läsa</string>

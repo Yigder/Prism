@@ -2758,6 +2758,8 @@
     <string name="prism_playback_diagnostics">Prism oynatma tanılaması</string>
     <string name="now_playing">Şu an çalıyor</string>
     <string name="next_in_queue">Sırada sonraki</string>
+    <string name="earlier_queues">Önceki sıralar</string>
+    <string name="earlier_queue_cut">Uzun sıra: yalnızca 2.000 şarkı saklandı</string>
     <string name="next_from">Sıradaki kaynak: %1$s</string>
     <string name="show_me">Göster</string>
     <string name="that_look_code_couldn_t_be">Bu Görünüm kodu okunamadı</string>

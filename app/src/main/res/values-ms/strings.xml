@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">Diagnostik main balik Prism</string>
     <string name="now_playing">Sedang Dimainkan</string>
     <string name="next_in_queue">Seterusnya dalam baris gilir</string>
+    <string name="earlier_queues">Baris gilir terdahulu</string>
+    <string name="earlier_queue_cut">Baris gilir panjang: hanya 2,000 lagu disimpan</string>
     <string name="next_from">Seterusnya daripada: %1$s</string>
     <string name="show_me">Tunjukkan</string>
     <string name="that_look_code_couldn_t_be">Kod Gaya itu tidak dapat dibaca</string>

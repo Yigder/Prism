@@ -2755,6 +2755,8 @@
     <string name="prism_playback_diagnostics">การวินิจฉัยการเล่นของ Prism</string>
     <string name="now_playing">กำลังเล่น</string>
     <string name="next_in_queue">ถัดไปในคิว</string>
+    <string name="earlier_queues">คิวก่อนหน้า</string>
+    <string name="earlier_queue_cut">คิวยาว: เก็บไว้เพียง 2,000 เพลง</string>
     <string name="next_from">ถัดไปจาก: %1$s</string>
     <string name="show_me">แสดงให้ดู</string>
     <string name="that_look_code_couldn_t_be">อ่านรหัสลุคนั้นไม่ได้</string>
