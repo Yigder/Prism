@@ -60,6 +60,7 @@ object Routes {
     /** The Prism Account: make one (after the welcome screen, or from Settings) or change it. */
     const val ACCOUNT = "prism_account"
     const val EXCLUSIONS = "exclusions"
+    const val TASTE = "your_taste"
     /** Bring your history (1.8.1): Spotify's data download, Google Takeout, Last.fm. */
     const val BRING_HISTORY = "bring_history"
     /** The imported songs that need a look: pick which song each is. */

@@ -934,6 +934,9 @@ fun videoDownloadAction(song: Song, video: com.prism.music.download.VideoDownloa
     ) { if (video != null) c.downloads.removeVideo(song.id) else c.downloads.downloadVideo(song) }
 }
 
+/** The mix whose page is being looked at, so its songs' menus can say why they're in it (F19). */
+val LocalMixId = androidx.compose.runtime.compositionLocalOf<String?> { null }
+
 /**
  * A song's menu, wherever it's held or its ⋯ is tapped: like and share at hand, the queue
  * actions as tiles, then where to go. [extra] adds rows (e.g. "Remove from this playlist"). [onNotNow] and [onNotForMe] replace what
@@ -967,6 +970,16 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
     val guest = (together as? com.prism.music.playback.together.TogetherState.Guest)?.takeIf { !local && !rss }
     fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
 
+    // F19: only on a mix's page, and only what the picker said when it picked.
+    val mixId = LocalMixId.current
+    val why by androidx.compose.runtime.produceState<com.prism.music.data.foryou.Why?>(null, song.id, mixId) {
+        value = mixId?.let { c.forYou.why(it, song.id) }
+    }
+    var askedWhy by remember { mutableStateOf(false) }
+    if (askedWhy) why?.let { reason ->
+        WhyDialog(reason, { askedWhy = false; onDismiss(); nav.go(Routes.TASTE) }) { askedWhy = false; onDismiss() }
+        return
+    }
     // The playlist picker and the share sheet take over from the sheet.
     if (pickPlaylist) { PlaylistPicker(song) { pickPlaylist = false; onDismiss() }; return }
     // 1.8.3: the listener's own tags on it.
@@ -1014,6 +1027,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // A picked version's album and artists (#328): it plays as that recording.
         slot(MenuAction.ALBUM, shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album), value = shown.album?.title?.takeIf { it.length <= 22 }) { nav.go(Routes.album(id)) } }),
     ) + goToArtists(shown) { route -> nav.go(route) }.map { ListMenuSlot(MenuAction.ARTIST, it) } + listOfNotNull(
+        slot(null, why?.let { ActionItem(PrismIcons.Mood, tr(R.string.why_title), keepOpen = true) { askedWhy = true } }),
         // Who performed, wrote and produced it (Reddit 1.7).
         slot(MenuAction.CREDITS, if (song.isEpisode || local || song.isLive) null else ActionItem(PrismIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true }),
         // Its plays and dates (#211). The listener's own uploads aren't public: YouTube has nothing to say about them.
@@ -1613,4 +1627,24 @@ internal fun leftOutSongs(): Set<String> {
     val disliked by c.library.dislikedIds.collectAsState()
     val away by c.exclusions.notNowSongs.collectAsState()
     return remember(disliked, away) { c.library.leftOut(disliked) }
+}
+
+/** "Why this song?" answered, with the way to Your taste (F19). */
+@Composable
+internal fun WhyDialog(why: com.prism.music.data.foryou.Why, onTaste: () -> Unit, onDismiss: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr(R.string.why_title)) },
+        text = {
+            Text(
+                when (why) {
+                    is com.prism.music.data.foryou.Why.FoundFrom -> tr(R.string.why_found, why.title)
+                    is com.prism.music.data.foryou.Why.BuiltAround -> tr(R.string.why_around, why.artist)
+                    com.prism.music.data.foryou.Why.TimeOfDay -> tr(R.string.why_time)
+                },
+            )
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr(R.string.close)) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onTaste) { Text(tr(R.string.taste_title)) } },
+    )
 }

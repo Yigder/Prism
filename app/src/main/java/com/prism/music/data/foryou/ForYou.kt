@@ -23,6 +23,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -57,6 +59,7 @@ class ForYou(private val c: AppContainer) {
     private val prefs = c.app.getSharedPreferences("for_you", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
     private val songList = ListSerializer(Song.serializer())
+    private val whyMap = MapSerializer(String.serializer(), String.serializer())
     private val lock = Mutex()
     private var retitledAt = 0L
     /** Each mix's songs as last decoded, with the text they came from: a change to one mix doesn't decode the others again. */
@@ -92,8 +95,20 @@ class ForYou(private val c: AppContainer) {
         else -> 20
     }
 
-    suspend fun saveMix(id: String, title: String, subtitle: String, artists: List<String>, color: Int, songs: List<Song>) {
-        c.db.mixes().put(MixEntity(id, title, subtitle, artists.joinToString("|"), color, System.currentTimeMillis(), json.encodeToString(songList, songs)))
+    suspend fun saveMix(id: String, title: String, subtitle: String, artists: List<String>, color: Int, songs: List<Song>, why: Map<String, Why> = emptyMap()) {
+        val at = System.currentTimeMillis()
+        c.db.mixes().put(MixEntity(id, title, subtitle, artists.joinToString("|"), color, at, json.encodeToString(songList, songs)))
+        // Under "" the making they belong to: a mix put back by a restore doesn't borrow another day's reasons.
+        val kept = if (why.isEmpty()) null else json.encodeToString(whyMap, why.mapValues { it.value.stored } + ("" to at.toString()))
+        prefs.edit().putString("why:$id", kept).apply()
+    }
+
+    /** Why [songId] is in mix [mixId], if the picker said (F19). */
+    suspend fun why(mixId: String, songId: String): Why? = withContext(Dispatchers.IO) {
+        val kept = prefs.getString("why:$mixId", null)?.let { runCatching { json.decodeFromString(whyMap, it) }.getOrNull() }
+            ?: return@withContext null
+        if (kept[""] != c.db.mixes().get(mixId)?.createdAt?.toString()) return@withContext null
+        kept[songId]?.let(Why::of)
     }
 
     /** Makes whatever is due: the Daily Mixes once a day, the time-of-day mix when the part of the day changes. */
@@ -206,10 +221,30 @@ class ForYou(private val c: AppContainer) {
         }.also { tops[artist.id] = it }
     }
 
+    /** The plays the artists are weighed by: every counted play, and each like as half a play a week old. */
+    private fun plays(data: Listening) =
+        data.events.mapNotNull { e -> data.songs[e.songId]?.let { MadeForYou.Play(e.songId, it.primaryArtist, e.timestamp) } } +
+            data.liked.map { MadeForYou.Play(it.id, it.primaryArtist, data.now - 7 * DAY, 0.5) }
+
+    /** "Your taste": the artists as the Daily Mixes weigh them, and every song Prism knows the listener by. */
+    class Weighed(val artists: List<TasteArtist>, val songs: Map<String, Song>)
+
+    class TasteArtist(val id: String?, val name: String)
+
+    /** The [count] heaviest artists, but those turned off for good; null with nothing heard or liked yet. */
+    suspend fun weighedArtists(count: Int = 10): Weighed? = withContext(Dispatchers.IO) {
+        val data = Listening.load(c) ?: return@withContext null
+        val ids = HashMap<String, String>()
+        data.songs.values.forEach { s -> s.artists.firstOrNull()?.let { a -> a.id?.let { ids.putIfAbsent(a.name, it) } } }
+        val artists = MadeForYou.topArtists(plays(data).filter { it.artist.isNotBlank() }, data.now, Int.MAX_VALUE)
+            .asSequence().map { TasteArtist(ids[it], it) }
+            .filterNot { c.exclusions.isArtistExcluded(it.id, it.name) }.take(count).toList()
+        Weighed(artists, data.songs)
+    }
+
     private suspend fun makeDaily(data: Listening) {
         val day = LocalDate.now().toString()
-        val plays = data.events.mapNotNull { e -> data.songs[e.songId]?.let { MadeForYou.Play(e.songId, it.primaryArtist, e.timestamp) } } +
-            data.liked.map { MadeForYou.Play(it.id, it.primaryArtist, data.now - 7 * DAY, 0.5) }
+        val plays = plays(data)
         val genres = artistGenres(MadeForYou.topArtists(plays.filter { it.artist.isNotBlank() }, data.now), data)
         val clusters = MadeForYou.clusters(plays.filter { it.artist.isNotBlank() }, genres, data.now)
         val taste = taste(data)
@@ -223,7 +258,8 @@ class ForYou(private val c: AppContainer) {
             val recipe = MadeForYou.dailyRecipe(MadeForYou.daily(n), members.size, c.settings.current.behavior.longMixes)
             val mix = maker.make(recipe, taste, day) { it.song.primaryArtist.lowercase() in members }
             if (mix.songs.size < 10) continue
-            saveMix(MadeForYou.daily(n), tr(R.string.daily_mix, n), MadeForYou.namesLine(cl.artists), cl.artists.take(4), COLORS[(n - 1) % COLORS.size], mix.songs)
+            saveMix(MadeForYou.daily(n), tr(R.string.daily_mix, n), MadeForYou.namesLine(cl.artists), cl.artists.take(4), COLORS[(n - 1) % COLORS.size], mix.songs,
+                Why.forMix(mix) { Why.BuiltAround(it.primaryArtist) })
             made += MadeForYou.daily(n)
             served += mix.songs.map { it.id }
             Log.i(TAG, "daily mix $n: ${mix.familiar.size} known, ${mix.fresh.size} new, seeds ${mix.seeds.map { it.title }}")
@@ -265,7 +301,7 @@ class ForYou(private val c: AppContainer) {
         val weekday = LocalDate.now().dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
         val artists = mix.familiar.map { it.primaryArtist }.distinct()
         saveMix(MadeForYou.TIME, MadeForYou.timeTitle(weekday, bucket, timeGenre(songs)), MadeForYou.namesLine(artists),
-            artists.take(4), TIME_COLORS.getValue(bucket), songs)
+            artists.take(4), TIME_COLORS.getValue(bucket), songs, Why.forMix(mix) { Why.TimeOfDay })
     }
     /** The genre word in the time-of-day mix's name ("indie", "hip-hop"), or null for "mix". */
     private suspend fun timeGenre(songs: List<Song>): String? {

@@ -792,6 +792,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         firstRunPages(navController, bottomPadding, goRoot)
                         composable(Routes.NEW_RELEASES) { ScreenBackdrop(BackdropScreen.HOME) { com.prism.music.ui.screens.NewReleasesScreen(bottomPadding) } }
                         composable(Routes.EXCLUSIONS) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.screens.ExclusionsScreen(bottomPadding) } }
+                        composable(Routes.TASTE) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.screens.YourTasteScreen(bottomPadding) } }
                         // 1.8.1: Bring your history, and its "Needs a look".
                         composable(Routes.BRING_HISTORY) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.screens.BringHistoryScreen(bottomPadding) } }
                         composable(Routes.IMPORT_REVIEW) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.screens.ImportReviewScreen(bottomPadding) } }
@@ -823,7 +824,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.BlendScreen(it.arguments?.getString("who")!!, bottomPadding) }
                         }
                         composable("mix/{id}", listOf(navArgument("id") { type = NavType.StringType })) {
-                            Beside { CollectionScreen(CollectionType.MIX, it.arguments?.getString("id")!!, null, bottomPadding) }
+                            val id = it.arguments?.getString("id")!!
+                            Beside {
+                                androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.components.LocalMixId provides id) {
+                                    CollectionScreen(CollectionType.MIX, id, null, bottomPadding)
+                                }
+                            }
                         }
                         composable(Routes.HOME) { ScreenBackdrop(BackdropScreen.HOME) { HomeScreen(bottomPadding) } }
                         composable(Routes.SEARCH) { ScreenBackdrop(BackdropScreen.SEARCH) { SearchScreen(bottomPadding) } }

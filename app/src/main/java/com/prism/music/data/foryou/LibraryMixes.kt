@@ -27,12 +27,25 @@ internal object LibraryMixes {
         val offline: (String) -> Boolean,
     )
 
+    /** How much each song is wanted today: its liking with the day's own small shuffle. */
+    private fun scores(l: Listener): Map<String, Double> {
+        fun j(id: String) = 0.85 + 0.3 * (((id + l.day).hashCode().toLong() and 0xffff) / 65535.0)
+        return l.songs.associate { it.id to l.liking(it) * j(it.id) }
+    }
+
+    /** One copy of each song (the best liked), however many uploads of it you've played. */
+    private fun known(l: Listener, score: Map<String, Double>) =
+        l.songs.sortedByDescending { score[it.id] ?: 0.0 }.distinctBy { LocalRadio.sameSong(it) }
+
+    /** The genres the listener's music adds up to most, heaviest first: the order of the genre mixes and of "Your taste". */
+    fun genres(l: Listener, score: Map<String, Double> = scores(l), known: List<Song> = known(l, score)): List<Pair<String, List<Song>>> =
+        known.groupBy { l.genreOf(it.id) }.entries.mapNotNull { (genre, songs) -> genre?.let { it to songs } }
+            .sortedByDescending { (_, songs) -> songs.sumOf { score[it.id] ?: 0.0 } }
+
     /** [genreMixes]: how many top genres get a mix (#865). [long]: up to [MadeForYou.LONG_MIX] songs a mix, not 40 (#577). */
     fun make(l: Listener, genreMixes: Int = MadeForYou.GENRE_MIXES.first(), long: Boolean = false): List<Drawn> {
-        fun j(id: String) = 0.85 + 0.3 * (((id + l.day).hashCode().toLong() and 0xffff) / 65535.0)
-        val score = l.songs.associate { it.id to l.liking(it) * j(it.id) }
-        // One copy of each song (the best liked), however many uploads of it you've played.
-        val known = l.songs.sortedByDescending { score[it.id] ?: 0.0 }.distinctBy { LocalRadio.sameSong(it) }
+        val score = scores(l)
+        val known = known(l, score)
         val out = ArrayList<Drawn>()
         fun weight(s: Song) = (score[s.id] ?: 0.0) * l.rest(s.id)
 
@@ -45,10 +58,9 @@ internal object LibraryMixes {
         fun longer(base: List<Song>, pool: List<Song>, salt: String) = if (!long) base
             else Variety.extend(base, rested(pool, salt), emptyList(), MadeForYou.LONG_MIX, { false }, ::artistOf, LocalRadio::sameSong)
 
-        val byGenre = known.groupBy { l.genreOf(it.id) }.filterKeys { it != null }
-        byGenre.entries.sortedByDescending { (_, songs) -> songs.sumOf { score[it.id] ?: 0.0 } }.take(genreMixes).forEach { (genre, songs) ->
+        genres(l, score, known).take(genreMixes).forEach { (genre, songs) ->
             if (songs.size < MIN_MIX) return@forEach
-            out += Drawn("lib:genre:$genre", genre!!, longer(spread(draw(songs, genre)), songs, genre))
+            out += Drawn("lib:genre:$genre", genre, longer(spread(draw(songs, genre)), songs, genre))
         }
 
         l.artistPlays.entries.sortedByDescending { it.value }.take(3).forEach { (artist, _) ->
