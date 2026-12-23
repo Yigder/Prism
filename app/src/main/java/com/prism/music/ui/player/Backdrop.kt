@@ -622,7 +622,7 @@ internal fun capLuminance(bmp: Bitmap, ceiling: Double): Bitmap {
     return out
 }
 
-private fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
+internal fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
     val w = src.width
     val h = src.height
     if (w < 1 || h < 1) return null
