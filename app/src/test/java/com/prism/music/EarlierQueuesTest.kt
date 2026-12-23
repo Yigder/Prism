@@ -126,9 +126,9 @@ class EarlierQueuesTest {
 
     private fun kept(): List<EarlierQueue> {
         settle()
-        return dir.listFiles().orEmpty().filter { it.name.endsWith(".json") }
+        // (By name: the time and then a counter, as two may be kept within the same millisecond.)
+        return dir.listFiles().orEmpty().filter { it.name.endsWith(".json") }.sortedByDescending { it.name }
             .mapNotNull { runCatching { InnerTube.json.decodeFromString(EarlierQueue.serializer(), it.readText()) }.getOrNull() }
-            .sortedByDescending { it.at }
     }
 
     private fun names() = kept().map { it.name }
