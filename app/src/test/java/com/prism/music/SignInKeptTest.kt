@@ -61,6 +61,19 @@ class SignInKeptTest {
         assertEquals(emptyList<String>(), c.library.albums.value.map { it.id })
     }
 
+    /** Google refusing the connection (403 and its "Sorry..." page, no JSON) isn't a sign-out: all stays, and Home says nothing. */
+    @Test fun googlesSorryPageLeavesSignInAndLibraryAlone() = runBlocking {
+        net.answer = { _, _, _ -> 403 to "<!DOCTYPE html><html><head><title>Sorry...</title></head><body>We're sorry...</body></html>" }
+        signIn()
+        c.library.albums.value = listOf(AlbumItem("MPREb_1", "Made-up", "Someone", null))
+        repeat(3) { c.library.sync() }
+        assertEquals(listOf("MPREb_1"), c.library.albums.value.map { it.id })
+        assertEquals("still signed in", cookie, c.settings.current.cookie)
+        assertEquals("YouTube said nothing of the sign-in", null, c.innerTube.seen.value)
+        assertEquals(null, c.innerTube.signInWatch.ended.value)
+        assertEquals(null, c.signInEnd.card.value)
+    }
+
     private companion object {
         const val SIGNED_OUT = """{"responseContext":{"mainAppWebResponseContext":{"loggedOut":true}},"contents":{"sectionListRenderer":{"contents":[]}}}"""
     }

@@ -411,7 +411,8 @@ class InnerTube(
         var clockRight = true
         val answer = send(req, "YouTube Music", itsMessage = true) { r ->
             r.headers.getDate("Date")?.let { clockRight = kotlin.math.abs(it.time - System.currentTimeMillis()) < CLOCK_OFF_MS }
-            if (r.code == 401 && clockRight) noteTaken(account, false, endpoint)
+            // (Only its own refusal, which is JSON: Google's "Sorry..." page is about the connection, not the sign-in.)
+            if (r.code == 401 && clockRight && r.body.contentType()?.subtype == "json") noteTaken(account, false, endpoint)
         }
         val said = YouTubeSeen.of(answer)
         noteSeen(account, said)
