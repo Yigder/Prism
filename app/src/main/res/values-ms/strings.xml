@@ -1741,6 +1741,9 @@
     <string name="offline_likes">luar talian suka</string>
     <string name="offline_cache_storage_space">luar talian cache storan ruang</string>
     <string name="space_to_use">Ruang untuk digunakan</string>
+    <string name="dd_space_plus_yours">%1$s, tidak termasuk muat turun anda</string>
+    <string name="dd_space_counts">Hanya mengira yang ditambah oleh Muat Turun Pintar dan lagu yang disimpan daripada penstriman. Muat turun anda sendiri dikira berasingan.</string>
+    <string name="dd_split">Muat turun anda: %1$d (%2$s). Ditambah oleh Muat Turun Pintar: %3$d (%4$s). Hanya lagu Muat Turun Pintar dikira dalam ruangnya.</string>
     <string name="storage_cache_size_gb">storan cache saiz gb</string>
     <string name="smart_downloads_on_mobile_data">Muat Turun Pintar pada data mudah alih</string>
     <string name="clear_smart_downloads">Kosongkan Muat Turun Pintar</string>

@@ -1741,6 +1741,9 @@
     <string name="offline_likes">offline suka</string>
     <string name="offline_cache_storage_space">offline cache penyimpanan ruang</string>
     <string name="space_to_use">Ruang yang dipakai</string>
+    <string name="dd_space_plus_yours">%1$s, di luar download milikmu</string>
+    <string name="dd_space_counts">Hanya menghitung yang ditambahkan Download Pintar dan lagu yang disimpan dari streaming. Download milikmu di luar itu.</string>
+    <string name="dd_split">Download milikmu: %1$d (%2$s). Ditambahkan Download Pintar: %3$d (%4$s). Hanya lagu dari Download Pintar yang dihitung ke ruangnya.</string>
     <string name="storage_cache_size_gb">penyimpanan cache ukuran gb</string>
     <string name="smart_downloads_on_mobile_data">Download Pintar dengan data seluler</string>
     <string name="clear_smart_downloads">Hapus Download Pintar</string>

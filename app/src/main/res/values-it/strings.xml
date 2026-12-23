@@ -1743,6 +1743,9 @@
     <string name="offline_likes">offline mi piace</string>
     <string name="offline_cache_storage_space">offline cache archiviazione spazio</string>
     <string name="space_to_use">Spazio da usare</string>
+    <string name="dd_space_plus_yours">%1$s, più i tuoi download</string>
+    <string name="dd_space_counts">Conta solo ciò che hanno aggiunto i Download intelligenti e i brani conservati dallo streaming. I tuoi download sono in più.</string>
+    <string name="dd_split">I tuoi download: %1$d (%2$s). Aggiunti dai Download intelligenti: %3$d (%4$s). Solo questi ultimi contano nel loro spazio.</string>
     <string name="storage_cache_size_gb">archiviazione cache dimensione gb</string>
     <string name="smart_downloads_on_mobile_data">Download intelligenti con dati mobili</string>
     <string name="clear_smart_downloads">Cancella Download intelligenti</string>

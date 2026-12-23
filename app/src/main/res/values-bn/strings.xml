@@ -1742,6 +1742,9 @@
     <string name="offline_likes">অফলাইন পছন্দ</string>
     <string name="offline_cache_storage_space">অফলাইন ক্যাশ স্টোরেজ জায়গা</string>
     <string name="space_to_use">ব্যবহারের জায়গা</string>
+    <string name="dd_space_plus_yours">%1$s, সঙ্গে আপনার ডাউনলোড</string>
+    <string name="dd_space_counts">শুধু স্মার্ট ডাউনলোড যা যোগ করেছে আর স্ট্রিম থেকে রাখা গান গোনা হয়। আপনার নিজের ডাউনলোড এর বাইরে।</string>
+    <string name="dd_split">আপনার ডাউনলোড: %1$d (%2$s)। স্মার্ট ডাউনলোড যোগ করেছে: %3$d (%4$s)। শুধু স্মার্ট ডাউনলোডের গানই তার জায়গার হিসেবে ধরা হয়।</string>
     <string name="storage_cache_size_gb">স্টোরেজ ক্যাশ আকার gb</string>
     <string name="smart_downloads_on_mobile_data">মোবাইল ডেটায় স্মার্ট ডাউনলোড</string>
     <string name="clear_smart_downloads">স্মার্ট ডাউনলোড মুছুন</string>

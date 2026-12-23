@@ -1744,6 +1744,9 @@
     <string name="offline_likes">offline oblíbené</string>
     <string name="offline_cache_storage_space">offline mezipaměť úložiště místo</string>
     <string name="space_to_use">Místo k použití</string>
+    <string name="dd_space_plus_yours">%1$s plus tvoje stažené</string>
+    <string name="dd_space_counts">Počítá se jen to, co přidalo Chytré stahování, a skladby ponechané ze streamování. Tvoje vlastní stažené jsou navíc.</string>
+    <string name="dd_split">Tvoje stažené: %1$d (%2$s). Přidalo Chytré stahování: %3$d (%4$s). Do jeho místa se počítají jen jeho skladby.</string>
     <string name="storage_cache_size_gb">úložiště mezipaměť velikost gb</string>
     <string name="smart_downloads_on_mobile_data">Chytré stahování na mobilních datech</string>
     <string name="clear_smart_downloads">Vymazat Chytré stahování</string>

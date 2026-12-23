@@ -1742,6 +1742,9 @@
     <string name="offline_likes">offline kedvelések</string>
     <string name="offline_cache_storage_space">offline gyorsítótár tárhely hely</string>
     <string name="space_to_use">Felhasználható hely</string>
+    <string name="dd_space_plus_yours">%1$s, plusz a letöltéseid</string>
+    <string name="dd_space_counts">Csak az számít bele, amit az Okos letöltések adtak hozzá, és a streamelésből megtartott dalok. A saját letöltéseid ezen felül vannak.</string>
+    <string name="dd_split">A letöltéseid: %1$d (%2$s). Az Okos letöltések adta: %3$d (%4$s). A helyébe csak az Okos letöltések dalai számítanak.</string>
     <string name="storage_cache_size_gb">tárhely gyorsítótár méret gb</string>
     <string name="smart_downloads_on_mobile_data">Okos letöltések mobiladaton</string>
     <string name="clear_smart_downloads">Okos letöltések törlése</string>

@@ -1741,6 +1741,9 @@
     <string name="offline_likes">离线 喜欢</string>
     <string name="offline_cache_storage_space">离线 缓存 存储 空间</string>
     <string name="space_to_use">可用空间</string>
+    <string name="dd_space_plus_yours">%1$s，不含你自己的下载</string>
+    <string name="dd_space_counts">只计算智能下载添加的歌曲和在线播放时保留的歌曲。你自己下载的内容另算。</string>
+    <string name="dd_split">你下载的：%1$d 首（%2$s）。智能下载添加的：%3$d 首（%4$s）。只有智能下载的歌曲计入它的空间。</string>
     <string name="storage_cache_size_gb">存储 缓存 大小 gb</string>
     <string name="smart_downloads_on_mobile_data">使用移动数据时智能下载</string>
     <string name="clear_smart_downloads">清除智能下载</string>

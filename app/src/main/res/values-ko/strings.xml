@@ -1741,6 +1741,9 @@
     <string name="offline_likes">오프라인 좋아요</string>
     <string name="offline_cache_storage_space">오프라인 캐시 저장공간 용량</string>
     <string name="space_to_use">사용할 공간</string>
+    <string name="dd_space_plus_yours">%1$s, 내 다운로드는 별도</string>
+    <string name="dd_space_counts">스마트 다운로드가 추가한 곡과 스트리밍에서 남겨 둔 곡만 셉니다. 직접 다운로드한 곡은 별도예요.</string>
+    <string name="dd_split">내 다운로드: %1$d곡(%2$s). 스마트 다운로드가 추가: %3$d곡(%4$s). 스마트 다운로드의 곡만 그 공간에 포함돼요.</string>
     <string name="storage_cache_size_gb">저장공간 캐시 크기 gb 용량</string>
     <string name="smart_downloads_on_mobile_data">모바일 데이터에서 스마트 다운로드</string>
     <string name="clear_smart_downloads">스마트 다운로드 지우기</string>

@@ -1744,6 +1744,9 @@
     <string name="offline_likes">офлайн вподобання</string>
     <string name="offline_cache_storage_space">офлайн кеш сховище місце</string>
     <string name="space_to_use">Доступне місце</string>
+    <string name="dd_space_plus_yours">%1$s, не рахуючи твоїх завантажень</string>
+    <string name="dd_space_counts">Враховується лише те, що додали «Розумні завантаження», і пісні, збережені зі стримінгу. Твої власні завантаження — понад це.</string>
+    <string name="dd_split">Твої завантаження: %1$d (%2$s). Додано «Розумними завантаженнями»: %3$d (%4$s). У їхнє місце входять лише їхні пісні.</string>
     <string name="storage_cache_size_gb">сховище кеш розмір gb</string>
     <string name="smart_downloads_on_mobile_data">Розумні завантаження в мобільній мережі</string>
     <string name="clear_smart_downloads">Очистити Розумні завантаження</string>

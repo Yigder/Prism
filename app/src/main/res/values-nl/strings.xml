@@ -1742,6 +1742,9 @@
     <string name="offline_likes">offline likes</string>
     <string name="offline_cache_storage_space">offline cache opslag ruimte</string>
     <string name="space_to_use">Te gebruiken ruimte</string>
+    <string name="dd_space_plus_yours">%1$s, plus je downloads</string>
+    <string name="dd_space_counts">Telt alleen wat Slimme downloads heeft toegevoegd en nummers die bij het streamen zijn bewaard. Je eigen downloads komen daarbovenop.</string>
+    <string name="dd_split">Jouw downloads: %1$d (%2$s). Toegevoegd door Slimme downloads: %3$d (%4$s). Alleen die laatste tellen mee voor de ruimte.</string>
     <string name="storage_cache_size_gb">opslag cache grootte gb</string>
     <string name="smart_downloads_on_mobile_data">Slimme downloads via mobiele data</string>
     <string name="clear_smart_downloads">Slimme downloads wissen</string>

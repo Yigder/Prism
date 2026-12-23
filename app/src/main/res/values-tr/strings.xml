@@ -1742,6 +1742,9 @@
     <string name="offline_likes">çevrimdışı beğeniler</string>
     <string name="offline_cache_storage_space">çevrimdışı önbellek depolama alan</string>
     <string name="space_to_use">Kullanılacak alan</string>
+    <string name="dd_space_plus_yours">%1$s, indirdiklerin hariç</string>
+    <string name="dd_space_counts">Yalnızca Akıllı İndirmeler\'in eklediklerini ve akıştan saklanan şarkıları sayar. Kendi indirdiklerin buna dahil değildir.</string>
+    <string name="dd_split">Senin indirdiklerin: %1$d (%2$s). Akıllı İndirmeler\'in ekledikleri: %3$d (%4$s). Bu alana yalnızca Akıllı İndirmeler\'in şarkıları sayılır.</string>
     <string name="storage_cache_size_gb">depolama önbellek boyut gb</string>
     <string name="smart_downloads_on_mobile_data">Mobil veride Akıllı İndirmeler</string>
     <string name="clear_smart_downloads">Akıllı İndirmeleri temizle</string>

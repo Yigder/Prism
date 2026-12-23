@@ -1743,6 +1743,9 @@
     <string name="offline_likes">hors ligne j’aime</string>
     <string name="offline_cache_storage_space">hors ligne cache stockage espace</string>
     <string name="space_to_use">Espace à utiliser</string>
+    <string name="dd_space_plus_yours">%1$s, plus vos téléchargements</string>
+    <string name="dd_space_counts">Ne compte que ce qu’ont ajouté les Téléchargements intelligents et les titres gardés depuis le streaming. Vos propres téléchargements sont en plus.</string>
+    <string name="dd_split">Vos téléchargements : %1$d (%2$s). Ajoutés par les Téléchargements intelligents : %3$d (%4$s). Seuls ces derniers comptent dans leur espace.</string>
     <string name="storage_cache_size_gb">stockage cache taille go gb</string>
     <string name="smart_downloads_on_mobile_data">Téléchargements intelligents avec les données mobiles</string>
     <string name="clear_smart_downloads">Effacer les Téléchargements intelligents</string>

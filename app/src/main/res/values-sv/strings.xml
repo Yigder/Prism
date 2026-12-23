@@ -1742,6 +1742,9 @@
     <string name="offline_likes">offline gillade</string>
     <string name="offline_cache_storage_space">offline cache lagring utrymme</string>
     <string name="space_to_use">Utrymme att använda</string>
+    <string name="dd_space_plus_yours">%1$s, plus dina nedladdningar</string>
+    <string name="dd_space_counts">Räknar bara det som Smarta nedladdningar har lagt till och låtar som sparats från strömning. Dina egna nedladdningar kommer utöver det.</string>
+    <string name="dd_split">Dina nedladdningar: %1$d (%2$s). Tillagda av Smarta nedladdningar: %3$d (%4$s). Bara de sistnämnda räknas in i utrymmet.</string>
     <string name="storage_cache_size_gb">lagring cache storlek gb</string>
     <string name="smart_downloads_on_mobile_data">Smarta nedladdningar på mobildata</string>
     <string name="clear_smart_downloads">Rensa Smarta nedladdningar</string>

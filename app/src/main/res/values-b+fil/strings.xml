@@ -1742,6 +1742,9 @@
     <string name="offline_likes">offline mga like</string>
     <string name="offline_cache_storage_space">offline cache storage puwang</string>
     <string name="space_to_use">Puwang na gagamitin</string>
+    <string name="dd_space_plus_yours">%1$s, bukod pa ang mga download mo</string>
+    <string name="dd_space_counts">Binibilang lang ang idinagdag ng Smart Downloads at ang mga kantang itinabi mula sa streaming. Hiwalay ang sarili mong mga download.</string>
+    <string name="dd_split">Mga download mo: %1$d (%2$s). Idinagdag ng Smart Downloads: %3$d (%4$s). Mga kanta lang ng Smart Downloads ang binibilang sa puwang nito.</string>
     <string name="storage_cache_size_gb">storage cache laki gb</string>
     <string name="smart_downloads_on_mobile_data">Smart Downloads sa mobile data</string>
     <string name="clear_smart_downloads">I-clear ang Smart Downloads</string>

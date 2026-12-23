@@ -1741,6 +1741,9 @@
     <string name="offline_likes">ออฟไลน์ ชอบ</string>
     <string name="offline_cache_storage_space">ออฟไลน์ แคช พื้นที่เก็บข้อมูล พื้นที่</string>
     <string name="space_to_use">พื้นที่ที่ใช้ได้</string>
+    <string name="dd_space_plus_yours">%1$s ไม่รวมที่คุณดาวน์โหลดเอง</string>
+    <string name="dd_space_counts">นับเฉพาะเพลงที่ดาวน์โหลดอัจฉริยะเพิ่มและเพลงที่เก็บไว้จากการสตรีม เพลงที่คุณดาวน์โหลดเองแยกต่างหาก</string>
+    <string name="dd_split">ที่คุณดาวน์โหลด: %1$d (%2$s) ดาวน์โหลดอัจฉริยะเพิ่ม: %3$d (%4$s) พื้นที่ของดาวน์โหลดอัจฉริยะนับเฉพาะเพลงที่มันเพิ่ม</string>
     <string name="storage_cache_size_gb">พื้นที่เก็บข้อมูล แคช ขนาด gb</string>
     <string name="smart_downloads_on_mobile_data">ดาวน์โหลดอัจฉริยะเมื่อใช้อินเทอร์เน็ตมือถือ</string>
     <string name="clear_smart_downloads">ล้างดาวน์โหลดอัจฉริยะ</string>

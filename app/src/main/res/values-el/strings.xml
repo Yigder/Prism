@@ -1742,6 +1742,9 @@
     <string name="offline_likes">εκτός σύνδεσης αγαπημένα</string>
     <string name="offline_cache_storage_space">εκτός σύνδεσης cache αποθηκευτικός χώρος</string>
     <string name="space_to_use">Χώρος προς χρήση</string>
+    <string name="dd_space_plus_yours">%1$s, συν τις λήψεις σου</string>
+    <string name="dd_space_counts">Μετράει μόνο ό,τι πρόσθεσαν οι Έξυπνες λήψεις και τα τραγούδια που κρατήθηκαν από τη ροή. Οι δικές σου λήψεις είναι επιπλέον.</string>
+    <string name="dd_split">Οι λήψεις σου: %1$d (%2$s). Από τις Έξυπνες λήψεις: %3$d (%4$s). Στον χώρο τους μετράνε μόνο τα δικά τους τραγούδια.</string>
     <string name="storage_cache_size_gb">αποθηκευτικός χώρος cache μέγεθος gb</string>
     <string name="smart_downloads_on_mobile_data">Έξυπνες λήψεις με δεδομένα κινητής</string>
     <string name="clear_smart_downloads">Διαγραφή Έξυπνων λήψεων</string>

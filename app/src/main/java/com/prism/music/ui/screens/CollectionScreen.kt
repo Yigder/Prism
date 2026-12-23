@@ -2438,6 +2438,13 @@ private fun sortLabel(m: SortMode, type: CollectionType, owned: Boolean = false)
 private fun sizeText(bytes: Long): String =
     if (bytes >= 1_073_741_824L) tr(R.string.t_1f_gb).format(bytes / 1_073_741_824.0) else tr(R.string.t_0f_mb).format(bytes / 1_048_576.0)
 
+/** F5 (#870): which downloads are the listener's and which Smart Downloads added; null while it added none. */
+internal fun downloadsSplit(all: Map<String, com.prism.music.download.DownloadInfo>, smart: Set<String>): String? {
+    val (added, mine) = all.entries.filter { it.value.state == Download.STATE_COMPLETED }.partition { it.key in smart }
+    if (added.isEmpty()) return null
+    return tr(R.string.dd_split, mine.size, sizeText(mine.sumOf { it.value.bytes }), added.size, sizeText(added.sumOf { it.value.bytes }))
+}
+
 /** Under the Downloads header: space used, saved lyrics, and anything still downloading. */
 @Composable
 internal fun DownloadsInfo(songs: List<Song>) {
@@ -2456,6 +2463,10 @@ internal fun DownloadsInfo(songs: List<Song>) {
                 if (videos.isNotEmpty()) tr(R.string.with_videos, sizeText(bytes + videos.values.sumOf { it.bytes })) else "",
             style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
         )
+        val smart by c.downloads.smartIds.collectAsState()
+        remember(all, smart) { downloadsSplit(all, smart) }?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+        }
         // Saved music videos take far more room than songs, so they get their own line.
         val savedVideos = remember(videos) { videos.values.filter { it.state == Download.STATE_COMPLETED } }
         val videosLoading = remember(videos) { videos.values.count { it.state == Download.STATE_QUEUED || it.state == Download.STATE_DOWNLOADING } }

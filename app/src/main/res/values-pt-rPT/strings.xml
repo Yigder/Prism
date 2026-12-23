@@ -1743,6 +1743,9 @@
     <string name="offline_likes">offline gostos</string>
     <string name="offline_cache_storage_space">offline cache armazenamento espaço</string>
     <string name="space_to_use">Espaço a usar</string>
+    <string name="dd_space_plus_yours">%1$s, mais as tuas transferências</string>
+    <string name="dd_space_counts">Conta só o que as Transferências inteligentes acrescentaram e as músicas guardadas do streaming. As tuas transferências ficam de fora.</string>
+    <string name="dd_split">As tuas transferências: %1$d (%2$s). Acrescentadas pelas Transferências inteligentes: %3$d (%4$s). Só estas últimas contam para o espaço delas.</string>
     <string name="storage_cache_size_gb">armazenamento cache tamanho gb</string>
     <string name="smart_downloads_on_mobile_data">Transferências inteligentes com dados móveis</string>
     <string name="clear_smart_downloads">Limpar Transferências inteligentes</string>

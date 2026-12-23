@@ -1743,6 +1743,9 @@
     <string name="offline_likes">אופליין לייקים</string>
     <string name="offline_cache_storage_space">אופליין מטמון אחסון מקום</string>
     <string name="space_to_use">מקום לשימוש</string>
+    <string name="dd_space_plus_yours">%1$s, בנוסף להורדות שלך</string>
+    <string name="dd_space_counts">נספר רק מה שהוסיפו ההורדות החכמות ושירים שנשמרו מהזרמה. ההורדות שלך הן בנוסף.</string>
+    <string name="dd_split">ההורדות שלך: %1$d (%2$s). נוספו על ידי הורדות חכמות: %3$d (%4$s). רק השירים של ההורדות החכמות נספרים במקום שלהן.</string>
     <string name="storage_cache_size_gb">אחסון מטמון גודל gb</string>
     <string name="smart_downloads_on_mobile_data">הורדות חכמות בחבילת גלישה</string>
     <string name="clear_smart_downloads">ניקוי ההורדות החכמות</string>

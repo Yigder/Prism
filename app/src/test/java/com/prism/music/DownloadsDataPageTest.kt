@@ -157,7 +157,8 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         assertEquals(LocalSection.entries.joinToString(" · ") { it.label }, valueOf(sections))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(smart))
         assertEquals(SettingsTags.ROW_SLIDER, typeOf(space))
-        assertEquals(formatGb(5f), valueOf(space))
+        // F5 (#870): the number says the listener's own downloads aren't part of it.
+        assertEquals("${formatGb(5f)}, plus your downloads", valueOf(space))
         assertEquals(SettingsTags.ROW_LINK, typeOf(clearSmart))
         assertEquals(t(R.string.dd_space_used, "0 MB"), valueOf(clearSmart))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(saveCovers))
@@ -224,7 +225,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         until("smart_downloads") { it.smartDownloads }
         slide(space, 3f)
         until("offline_gb") { it.offlineGb == 2f }
-        assertEquals(formatGb(2f), valueOf(space))
+        assertEquals(t(R.string.dd_space_plus_yours, formatGb(2f)), valueOf(space))
         // canvas_with_downloads
         tap(saveCovers)
         until("canvas_with_downloads") { !it.behavior.canvas.withDownloads }

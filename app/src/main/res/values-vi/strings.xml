@@ -1741,6 +1741,9 @@
     <string name="offline_likes">ngoại tuyến đã thích</string>
     <string name="offline_cache_storage_space">ngoại tuyến bộ nhớ đệm bộ nhớ dung lượng</string>
     <string name="space_to_use">Dung lượng sử dụng</string>
+    <string name="dd_space_plus_yours">%1$s, chưa tính phần bạn tự tải</string>
+    <string name="dd_space_counts">Chỉ tính những gì Tải xuống thông minh đã thêm và bài hát giữ lại khi phát trực tuyến. Nội dung bạn tự tải xuống nằm ngoài mức này.</string>
+    <string name="dd_split">Bạn tự tải: %1$d (%2$s). Tải xuống thông minh thêm: %3$d (%4$s). Chỉ bài hát của Tải xuống thông minh được tính vào dung lượng của nó.</string>
     <string name="storage_cache_size_gb">bộ nhớ bộ nhớ đệm kích thước gb</string>
     <string name="smart_downloads_on_mobile_data">Tải xuống thông minh khi dùng dữ liệu di động</string>
     <string name="clear_smart_downloads">Xóa Tải xuống thông minh</string>

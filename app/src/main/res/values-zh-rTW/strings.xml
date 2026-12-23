@@ -1741,6 +1741,9 @@
     <string name="offline_likes">離線 喜歡</string>
     <string name="offline_cache_storage_space">離線 快取 儲存空間</string>
     <string name="space_to_use">可使用的空間</string>
+    <string name="dd_space_plus_yours">%1$s，不含你自己下載的項目</string>
+    <string name="dd_space_counts">只計算智慧下載加入的歌曲，以及串流時保留的歌曲。你自己下載的項目另外計算。</string>
+    <string name="dd_split">你下載的：%1$d 首（%2$s）。智慧下載加入的：%3$d 首（%4$s）。只有智慧下載的歌曲會計入它的空間。</string>
     <string name="storage_cache_size_gb">儲存空間 快取 大小 gb</string>
     <string name="smart_downloads_on_mobile_data">使用行動數據時進行智慧下載</string>
     <string name="clear_smart_downloads">清除智慧下載</string>

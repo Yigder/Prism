@@ -1742,6 +1742,9 @@
     <string name="offline_likes">offline likes lieblingssongs</string>
     <string name="offline_cache_storage_space">offline cache speicher platz</string>
     <string name="space_to_use">Nutzbarer Speicher</string>
+    <string name="dd_space_plus_yours">%1$s, plus deine Downloads</string>
+    <string name="dd_space_counts">Gezählt wird nur, was Smart Downloads hinzugefügt hat, und was beim Streamen gespeichert wurde. Deine eigenen Downloads kommen dazu.</string>
+    <string name="dd_split">Deine Downloads: %1$d (%2$s). Von Smart Downloads: %3$d (%4$s). Nur die Songs von Smart Downloads zählen zu dessen Speicher.</string>
     <string name="storage_cache_size_gb">speicher cache größe gb</string>
     <string name="smart_downloads_on_mobile_data">Smart Downloads über mobile Daten</string>
     <string name="clear_smart_downloads">Smart Downloads löschen</string>

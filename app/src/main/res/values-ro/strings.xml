@@ -1743,6 +1743,9 @@
     <string name="offline_likes">offline aprecieri</string>
     <string name="offline_cache_storage_space">offline cache stocare spațiu</string>
     <string name="space_to_use">Spațiu de folosit</string>
+    <string name="dd_space_plus_yours">%1$s, plus descărcările tale</string>
+    <string name="dd_space_counts">Numără doar ce au adăugat Descărcările inteligente și melodiile păstrate din streaming. Descărcările tale sunt în plus.</string>
+    <string name="dd_split">Descărcările tale: %1$d (%2$s). Adăugate de Descărcările inteligente: %3$d (%4$s). Doar acestea din urmă intră în spațiul lor.</string>
     <string name="storage_cache_size_gb">stocare cache mărime gb</string>
     <string name="smart_downloads_on_mobile_data">Descărcări inteligente pe date mobile</string>
     <string name="clear_smart_downloads">Șterge Descărcările inteligente</string>

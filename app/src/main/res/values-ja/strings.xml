@@ -1741,6 +1741,9 @@
     <string name="offline_likes">オフライン いいね</string>
     <string name="offline_cache_storage_space">オフライン キャッシュ ストレージ 容量</string>
     <string name="space_to_use">使用する容量</string>
+    <string name="dd_space_plus_yours">%1$s＋自分のダウンロード</string>
+    <string name="dd_space_counts">数えるのは、スマートダウンロードが追加した曲と、再生して残した曲だけです。自分でダウンロードした曲は別です。</string>
+    <string name="dd_split">自分のダウンロード: %1$d曲（%2$s）。スマートダウンロードが追加: %3$d曲（%4$s）。容量に数えるのはスマートダウンロードの曲だけです。</string>
     <string name="storage_cache_size_gb">ストレージ キャッシュ サイズ gb 容量</string>
     <string name="smart_downloads_on_mobile_data">モバイルデータでのスマートダウンロード</string>
     <string name="clear_smart_downloads">スマートダウンロードを消去</string>

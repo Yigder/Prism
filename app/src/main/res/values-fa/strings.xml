@@ -1742,6 +1742,9 @@
     <string name="offline_likes">آفلاین پسندیده‌ها</string>
     <string name="offline_cache_storage_space">آفلاین حافظه موقت فضای ذخیره‌سازی</string>
     <string name="space_to_use">فضای قابل استفاده</string>
+    <string name="dd_space_plus_yours">%1$s، به‌علاوهٔ دانلودهای شما</string>
+    <string name="dd_space_counts">فقط آنچه دانلود هوشمند اضافه کرده و آهنگ‌های نگه‌داشته‌شده از پخش آنلاین حساب می‌شود. دانلودهای خودتان جداست.</string>
+    <string name="dd_split">دانلودهای شما: %1$d (%2$s). افزودهٔ دانلود هوشمند: %3$d (%4$s). فقط آهنگ‌های دانلود هوشمند در فضای آن حساب می‌شوند.</string>
     <string name="storage_cache_size_gb">فضای ذخیره‌سازی حافظه موقت اندازه gb</string>
     <string name="smart_downloads_on_mobile_data">دانلود هوشمند با داده تلفن همراه</string>
     <string name="clear_smart_downloads">پاک کردن دانلودهای هوشمند</string>
