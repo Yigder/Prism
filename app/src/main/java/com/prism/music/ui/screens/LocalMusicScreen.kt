@@ -519,8 +519,8 @@ private fun source(title: String) = QueueSource(QueueKind.LIBRARY, title)
  */
 @Composable
 private fun TrackList(
-    songs: List<Song>, title: String, bottomPadding: Dp, locate: LocateState, numbered: Boolean = false, header: (@Composable () -> Unit)? = null,
-    folders: List<LocalMusic.Folder> = emptyList(), onFolder: (LocalMusic.Folder) -> Unit = {},
+    songs: List<Song>, title: String, bottomPadding: Dp, locate: LocateState, numbered: Boolean = false,
+    folders: List<LocalMusic.Folder> = emptyList(), onFolder: (LocalMusic.Folder) -> Unit = {}, header: (@Composable () -> Unit)? = null,
 ) {
     val c = LocalContainer.current
     val current by c.player.currentSong.collectAsState()
