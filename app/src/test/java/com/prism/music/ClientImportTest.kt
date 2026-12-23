@@ -165,6 +165,20 @@ class ClientImportTest {
         assertEquals(1, data.leftOut)
     }
 
+    @Test fun `Metrolist 14's plays without an offset are true times, the ones before it and other apps' are not`() {
+        val plays: SQLiteDatabase.() -> Unit = {
+            song(a, "Alpha", "Ann")
+            event(a, utc("2026-11-10T12:00:00"))
+            event(a, utc("2026-11-20T12:00:00"))
+        }
+        val metrolist = database("metrolist14.db") {
+            execSQL("ALTER TABLE event ADD COLUMN source TEXT NOT NULL DEFAULT 'LOCAL'")
+            plays()
+        }
+        assertEquals(listOf(utc("2026-11-10T17:00:00"), utc("2026-11-20T12:00:00")), read(metrolist).plays.map { it.at })
+        assertEquals(listOf(utc("2026-11-10T17:00:00"), utc("2026-11-20T17:00:00")), read(database("other.db", fill = plays)).plays.map { it.at })
+    }
+
     @Test fun `a database still in write-ahead mode is read with its log`() {
         val file = database("wal.db") {}
         val live = SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE)

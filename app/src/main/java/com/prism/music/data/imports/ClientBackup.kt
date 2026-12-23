@@ -57,6 +57,8 @@ object ClientBackup {
     private const val MAX_PLAY_MS = 24 * 3_600_000L
     private const val EARLIEST = 1_104_537_600_000L // 2005, before any of these apps
     private const val DAY_MS = 86_400_000L
+    /** Metrolist 14.0.0's release (14 Nov 2026, 12:21 UTC): from it on Metrolist stores true UTC. */
+    private const val METROLIST_14 = 1_794_658_873_000L
     private val ID = Regex("[A-Za-z0-9_-]{11}")
     private val SQLITE = "SQLite format 3\u0000".toByteArray()
 
@@ -226,8 +228,9 @@ object ClientBackup {
         var leftOut = 0
         val plays = ArrayList<Play>()
         val event = columns(db, "event")
-        // Metrolist: with an offset the time is the true one; without it, and in the others, it's the phone's wall clock
-        // written as if it were UTC. playTimeKnown = 0: a row copied from YouTube's history, with no listen of its own.
+        // The phone's wall clock written as if it were UTC, in every app but Metrolist since 14.0. That one stores the true
+        // time, though it notes an offset only since 14.2: plays from 14.0 and 14.1 are told by their date in a database
+        // with 14.0's own "source" column (older rows were left as they were). playTimeKnown = 0: a row copied from YouTube's history, with no listen of its own.
         db.rawQuery(
             "SELECT songId, timestamp, playTime, ${if ("utcOffsetMinutes" in event) "utcOffsetMinutes" else "NULL"}, " +
                 "${if ("playTimeKnown" in event) "playTimeKnown" else "1"} FROM event ORDER BY timestamp",
@@ -239,7 +242,7 @@ object ClientBackup {
                 val id = c.getString(0)
                 val raw = c.getLong(1)
                 val ms = c.getLong(2)
-                val at = if (!c.isNull(3)) raw
+                val at = if (!c.isNull(3) || ("source" in event && raw >= METROLIST_14)) raw
                 else LocalDateTime.ofInstant(Instant.ofEpochMilli(raw), ZoneOffset.UTC).atZone(zone).toInstant().toEpochMilli()
                 if (id == null || id !in songs || c.isNull(1) || ms <= 0 || ms > MAX_PLAY_MS || at < EARLIEST || at > now + DAY_MS || c.getInt(4) == 0) leftOut++
                 else plays += Play(id, raw, at, ms)
