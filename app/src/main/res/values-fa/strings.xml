@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">زبان گوشی شما</string>
     <string name="forget_skipped_suggestions">فراموش کردن پیشنهادهای ردشده</string>
     <string name="let_every_song_be_suggested_again">بگذارید همه آهنگ‌ها دوباره پیشنهاد شوند</string>
-    <string name="forget_skipped_suggestions_info">آهنگی از میکس، رادیو یا پخش خودکار که در همان لحظه‌های اول ردش کنید، تا دو ماه دوباره پیشنهاد نمی‌شود (آهنگی که می‌شناسید، بعد از دو بار رد کردن). Prism همچنین آنچه را در چند روز گذشته پیشنهاد داده کنار می‌گذارد تا میکس‌های فردا مثل امروز نباشند. این گزینه هر دو را فراموش می‌کند.</string>
+    <string name="forget_skipped_suggestions_info">آهنگی از میکس، رادیو یا پخش خودکار که در همان لحظه‌های اول ردش کنید، تا دو ماه دوباره پیشنهاد نمی‌شود (آهنگی که می‌شناسید، بعد از دو بار رد کردن). Prism همچنین آنچه را در چند روز گذشته پیشنهاد داده کنار می‌گذارد تا میکس‌های فردا مثل امروز نباشند و فید کشیدنی تا ۳۰ روز آنچه را نشانتان داده دوباره نمی‌آورد. این گزینه هر دو را فراموش می‌کند.</string>
     <string name="suggestions_start_fresh">پیشنهادها از نو شروع می‌شوند</string>
     <string name="skipped_suggestions_keywords">پیشنهادها تکرار آهنگ‌های تکراری بازنشانی رد کردن تنوع رادیو میکس روزانه recommendations repeat skips</string>
     <string name="genre_reggae">رگی و موسیقی کارائیب</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: دانلودها می‌توانند کیفیت جداگانه‌ای داشته باشند</string>
     <string name="tour_191_also_dial">%1$s: آهنگ‌ها، آلبوم‌ها، هنرمندان و پلی‌لیست‌ها را در خانه بگذارید</string>
     <string name="tour_191_also_data">کیفیت پایین با صفحه‌ی خاموش کمتر از نصف داده‌ی قبل مصرف می‌کند</string>
+    <string name="tour_192_radios_title">رادیوهایی که به شما گوش می‌دهند</string>
+    <string name="tour_192_radios_about">رادیوها و پخش خودکار هنگام گوش دادن با رد کردن‌ها و پسندهای شما همراه می‌شوند و بعد آن‌ها را فراموش می‌کنند.</string>
+    <string name="tour_192_radios_point_1">دو آهنگ از یک هنرمند را همان اول رد کنید تا آن هنرمند عقب برود</string>
+    <string name="tour_192_radios_point_2">یکی را کامل گوش کنید تا برگردد؛ آهنگی را بپسندید تا بعضی از آهنگ‌های بعدی به آن نزدیک باشند</string>
+    <string name="tour_192_radios_point_3">وقتی بیشتر آهنگ‌های اخیر به یک زبان باشند، آهنگ‌هایی که آشکارا به زبان دیگری هستند هم عقب می‌روند</string>
+    <string name="tour_192_radios_point_4">%1$s در تنظیمات همه این‌ها را خاموش می‌کند</string>
+    <string name="tour_192_radios_coach">%1$s این را روشن و خاموش می‌کند.</string>
+    <string name="tour_192_lyrics_title">کارت‌های متن ترانه، به سلیقه شما</string>
+    <string name="tour_192_lyrics_point_1">روی یک سطر متن ترانه نگه دارید تا حداکثر پنج سطر را انتخاب کنید، سپس روی %1$s بزنید تا کارت را ببینید</string>
+    <string name="tour_192_lyrics_point_2">بین پنج سبک بکشید و %1$s یا %2$s را انتخاب کنید</string>
+    <string name="tour_192_lyrics_point_3">با متن کلمه‌به‌کلمه، %1$s ویدیویی بی‌صدا و حداکثر ۱۵ ثانیه‌ای می‌سازد</string>
+    <string name="tour_192_lyrics_point_4">Prism سبک و شکلی را که انتخاب کرده‌اید به یاد می‌سپارد</string>
+    <string name="tour_192_lyrics_coach">متن ترانه را باز کنید، روی یک سطر نگه دارید، سپس روی %1$s بزنید.</string>
 </resources>

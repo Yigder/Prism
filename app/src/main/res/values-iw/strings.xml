@@ -3756,7 +3756,7 @@
     <string name="your_phone_s_language">שפת הטלפון שלך</string>
     <string name="forget_skipped_suggestions">שכחת הצעות שדולגו</string>
     <string name="let_every_song_be_suggested_again">לאפשר לכל שיר להיות מוצע שוב</string>
-    <string name="forget_skipped_suggestions_info">שיר ממיקס, מרדיו או מהשמעה אוטומטית שדילגת עליו ברגעים הראשונים שלו לא יוצע שוב במשך חודשיים (שיר שאתה מכיר, אחרי שני דילוגים). Prism גם נותן מנוחה למה שהוא הציע בימים האחרונים, כדי שהמיקסים של מחר לא יהיו של היום. זה שוכח את שניהם.</string>
+    <string name="forget_skipped_suggestions_info">שיר ממיקס, מרדיו או מהשמעה אוטומטית שדילגת עליו ברגעים הראשונים שלו לא יוצע שוב במשך חודשיים (שיר שאתה מכיר, אחרי שני דילוגים). Prism גם נותן מנוחה למה שהוא הציע בימים האחרונים, כדי שהמיקסים של מחר לא יהיו של היום, ופיד ההחלקה לא מציג שוב במשך 30 יום את מה שכבר הראה לך. זה שוכח את שניהם.</string>
     <string name="suggestions_start_fresh">ההצעות מתחילות מחדש</string>
     <string name="skipped_suggestions_keywords">המלצות חוזרות אותם שירים איפוס דילוגים גיוון רדיו מיקס יומי</string>
     <string name="genre_reggae">רגאיי וקריבי</string>
@@ -6428,4 +6428,17 @@
     <string name="tour_191_also_quality">%1$s: להורדות יכולה להיות איכות משלהן</string>
     <string name="tour_191_also_dial">%1$s: שים שירים, אלבומים, אמנים ורשימות השמעה בדף הבית</string>
     <string name="tour_191_also_data">איכות נמוכה כשהמסך כבוי משתמשת בפחות ממחצית הנתונים מאשר קודם</string>
+    <string name="tour_192_radios_title">תחנות רדיו שמקשיבות לך</string>
+    <string name="tour_192_radios_about">הרדיו וההשמעה האוטומטית מתאימים את עצמם לדילוגים וללייקים שלך בזמן ההאזנה, ואז שוכחים אותם.</string>
+    <string name="tour_192_radios_point_1">דילוג מיד בהתחלה על שני שירים של אותו אמן מעביר את האמן אחורה</string>
+    <string name="tour_192_radios_point_2">האזנה לאחד מהם עד הסוף מחזירה אותו; לייק לשיר יביא כמה שירים קרובים אליו בהמשך</string>
+    <string name="tour_192_radios_point_3">כשרוב השירים האחרונים באותה שפה, גם שירים שברור שהם בשפה אחרת עוברים אחורה</string>
+    <string name="tour_192_radios_point_4">%1$s בהגדרות מכבה את כל זה</string>
+    <string name="tour_192_radios_coach">%1$s מפעיל ומכבה את זה.</string>
+    <string name="tour_192_lyrics_title">כרטיסי מילים, בדרך שלך</string>
+    <string name="tour_192_lyrics_point_1">לחיצה ארוכה על שורה במילים בוחרת עד חמש שורות, ואז הקשה על %1$s מציגה את הכרטיס</string>
+    <string name="tour_192_lyrics_point_2">החלקה בין חמישה סגנונות, ובחירה בין %1$s לבין %2$s</string>
+    <string name="tour_192_lyrics_point_3">עם מילים מסונכרנות מילה אחר מילה, %1$s יוצר סרטון ללא קול של עד 15 שניות</string>
+    <string name="tour_192_lyrics_point_4">Prism זוכר את הסגנון ואת הצורה שבחרת</string>
+    <string name="tour_192_lyrics_coach">פותחים את המילים, לוחצים לחיצה ארוכה על שורה ומקישים על %1$s.</string>
 </resources>

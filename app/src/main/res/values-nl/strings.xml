@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">De taal van je telefoon</string>
     <string name="forget_skipped_suggestions">Overgeslagen suggesties vergeten</string>
     <string name="let_every_song_be_suggested_again">Laat elk nummer weer voorgesteld worden</string>
-    <string name="forget_skipped_suggestions_info">Een nummer uit een mix, radio of automatisch afspelen dat je in de eerste momenten overslaat, wordt twee maanden niet meer voorgesteld (een nummer dat je kent pas na twee keer overslaan). Prism laat ook rusten wat het de afgelopen dagen heeft voorgesteld, zodat de mixen van morgen niet die van vandaag zijn. Dit vergeet allebei.</string>
+    <string name="forget_skipped_suggestions_info">Een nummer uit een mix, radio of automatisch afspelen dat je in de eerste momenten overslaat, wordt twee maanden niet meer voorgesteld (een nummer dat je kent pas na twee keer overslaan). Prism laat ook rusten wat het de afgelopen dagen heeft voorgesteld, zodat de mixen van morgen niet die van vandaag zijn, en de swipe-feed laat 30 dagen niet opnieuw zien wat je al kreeg. Dit vergeet allebei.</string>
     <string name="suggestions_start_fresh">Suggesties beginnen opnieuw</string>
     <string name="skipped_suggestions_keywords">aanbevelingen herhalen steeds dezelfde nummers resetten overslaan afwisseling variatie radio daily mix</string>
     <string name="genre_reggae">Reggae &amp; Caribisch</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: downloads kunnen een eigen kwaliteit hebben</string>
     <string name="tour_191_also_dial">%1$s: zet nummers, albums, artiesten en afspeellijsten op Home</string>
     <string name="tour_191_also_data">Lage kwaliteit met het scherm uit gebruikt minder dan de helft van de data van eerst</string>
+    <string name="tour_192_radios_title">Radio die naar je luistert</string>
+    <string name="tour_192_radios_about">Radio en automatisch afspelen volgen tijdens het luisteren wat je overslaat en leuk vindt, en vergeten dat daarna.</string>
+    <string name="tour_192_radios_point_1">Sla meteen twee nummers van één artiest over en die artiest gaat naar achteren</string>
+    <string name="tour_192_radios_point_2">Luister er een helemaal uit en de artiest is terug; vind je een nummer leuk, dan liggen sommige van de volgende er dichtbij</string>
+    <string name="tour_192_radios_point_3">Hebben de meeste van je laatste nummers dezelfde taal, dan gaan duidelijk anderstalige ook naar achteren</string>
+    <string name="tour_192_radios_point_4">%1$s in Instellingen zet dit allemaal uit</string>
+    <string name="tour_192_radios_coach">%1$s zet dit aan en uit.</string>
+    <string name="tour_192_lyrics_title">Songtekstkaarten op jouw manier</string>
+    <string name="tour_192_lyrics_point_1">Houd een regel van de songtekst vast om er tot vijf te kiezen en tik op %1$s om de kaart te zien</string>
+    <string name="tour_192_lyrics_point_2">Veeg door vijf stijlen en kies %1$s of %2$s</string>
+    <string name="tour_192_lyrics_point_3">Bij songteksten per woord maakt %1$s een video zonder geluid van hoogstens 15 seconden</string>
+    <string name="tour_192_lyrics_point_4">Prism onthoudt de stijl en vorm die je koos</string>
+    <string name="tour_192_lyrics_coach">Open de songtekst, houd een regel vast en tik op %1$s.</string>
 </resources>

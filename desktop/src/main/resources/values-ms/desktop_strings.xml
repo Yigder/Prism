@@ -475,4 +475,5 @@
     <string name="d_party_paste">Tampal pautan parti</string>
     <string name="d_party_copied">Pautan disalin. Tampalkannya dalam mesej kepada kawan-kawan anda.</string>
     <string name="d_party_waits">Ia bermula sendiri jika Prism sedang berjalan ketika itu.</string>
+    <string name="d_whats_new_cards">Tekan lama satu baris lirik untuk memilih sehingga lima, kemudian klik %1$s. Pilih satu daripada lima gaya, %2$s atau %3$s, lalu simpan atau salin kad.</string>
 </resources>

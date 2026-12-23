@@ -478,4 +478,5 @@
     <string name="d_party_paste">Vložit odkaz na párty</string>
     <string name="d_party_copied">Odkaz zkopírován. Vlož ho do zprávy přátelům.</string>
     <string name="d_party_waits">Spustí se sama, pokud Prism v tu chvíli poběží.</string>
+    <string name="d_whats_new_cards">Podrž řádek textu a vyber až pět řádků, pak klikni na %1$s. Zvol jeden z pěti stylů, %2$s nebo %3$s a kartu ulož nebo zkopíruj.</string>
 </resources>

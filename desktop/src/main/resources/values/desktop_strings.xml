@@ -490,4 +490,6 @@
     <string name="d_party_paste">Paste a party link</string>
     <string name="d_party_copied">Link copied. Paste it in a message to your friends.</string>
     <string name="d_party_waits">It starts by itself if Prism is running then.</string>
+    <!-- What's new, 1.9.2: lyric cards as this computer has them -->
+    <string name="d_whats_new_cards">Hold a line in the lyrics to pick up to five, then click %1$s. Choose one of five styles, %2$s or %3$s, and save or copy the card.</string>
 </resources>

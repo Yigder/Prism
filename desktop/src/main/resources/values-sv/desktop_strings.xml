@@ -476,4 +476,5 @@
     <string name="d_party_paste">Klistra in en festlänk</string>
     <string name="d_party_copied">Länken är kopierad. Klistra in den i ett meddelande till dina vänner.</string>
     <string name="d_party_waits">Den börjar av sig själv om Prism körs då.</string>
+    <string name="d_whats_new_cards">Håll på en rad i låttexten för att välja upp till fem och klicka på %1$s. Välj en av fem stilar, %2$s eller %3$s, och spara eller kopiera kortet.</string>
 </resources>

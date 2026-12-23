@@ -478,4 +478,5 @@
     <string name="d_party_paste">Wklej link do imprezy</string>
     <string name="d_party_copied">Skopiowano link. Wklej go w wiadomości do znajomych.</string>
     <string name="d_party_waits">Zacznie się sama, jeśli Prism będzie wtedy uruchomiony.</string>
+    <string name="d_whats_new_cards">Przytrzymaj wers tekstu, wybierz do pięciu i kliknij %1$s. Wybierz jeden z pięciu stylów oraz %2$s lub %3$s, a potem zapisz lub skopiuj kartę.</string>
 </resources>

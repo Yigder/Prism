@@ -49,6 +49,9 @@ enum class TourAnchor {
     PLAYLIST_MIRROR,
     /** Listen together: the "Party by link" row (1.9.1's Show me). */
     PARTY_LINK,
+
+    /** Settings → Playback: the "Adapt as I listen" switch (1.9.2's Show me). */
+    ADAPT_RADIO,
     ;
 
     /** `Modifier.tourAnchor(this)`, for a file that would rather not import it (one line to merge). */

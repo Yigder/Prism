@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">A telefonod nyelve</string>
     <string name="forget_skipped_suggestions">Átugrott javaslatok elfelejtése</string>
     <string name="let_every_song_be_suggested_again">Minden dal újra javasolható legyen</string>
-    <string name="forget_skipped_suggestions_info">Egy mixből, rádióból vagy automatikus lejátszásból származó dalt, amelyet az első pillanatokban átugrasz, két hónapig nem javaslunk újra (egy ismert dalt két átugrás után). A Prism az elmúlt néhány nap javaslatait is pihenteti, hogy a holnapi mixek ne a maiak legyenek. Ez mindkettőt elfelejti.</string>
+    <string name="forget_skipped_suggestions_info">Egy mixből, rádióból vagy automatikus lejátszásból származó dalt, amelyet az első pillanatokban átugrasz, két hónapig nem javaslunk újra (egy ismert dalt két átugrás után). A Prism az elmúlt néhány nap javaslatait is pihenteti, hogy a holnapi mixek ne a maiak legyenek, a húzós feed pedig 30 napig nem mutatja újra, amit már megmutatott. Ez mindkettőt elfelejti.</string>
     <string name="suggestions_start_fresh">A javaslatok tiszta lappal indulnak</string>
     <string name="skipped_suggestions_keywords">ajánlások ismétlődő ugyanazok a dalok visszaállítás átugrások változatosság rádió napi mix daily mix</string>
     <string name="genre_reggae">Reggae és karibi</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: a letöltéseknek saját minőségük lehet</string>
     <string name="tour_191_also_dial">%1$s: tedd a dalokat, albumokat, előadókat és lejátszási listákat a Kezdőlapra</string>
     <string name="tour_191_also_data">Az alacsony minőség kikapcsolt képernyőnél a korábbi adatmennyiség felénél is kevesebbet használ</string>
+    <string name="tour_192_radios_title">Rádiók, amelyek figyelnek rád</string>
+    <string name="tour_192_radios_about">A rádiók és az automatikus lejátszás hallgatás közben követik, mit ugrasz át és mi tetszik, majd elfelejtik.</string>
+    <string name="tour_192_radios_point_1">Ugorj át rögtön az elején két dalt ugyanattól az előadótól, és az előadó hátrébb kerül</string>
+    <string name="tour_192_radios_point_2">Hallgass végig egyet, és visszatér; ha egy dal tetszik, a következők közül néhány közel áll majd hozzá</string>
+    <string name="tour_192_radios_point_3">Ha az utóbbi dalaid többsége egy nyelvű, az egyértelműen más nyelvűek is hátrébb kerülnek</string>
+    <string name="tour_192_radios_point_4">A Beállításokban a(z) %1$s mindezt kikapcsolja</string>
+    <string name="tour_192_radios_coach">A(z) %1$s kapcsolja be és ki.</string>
+    <string name="tour_192_lyrics_title">Dalszövegkártyák, ahogy tetszik</string>
+    <string name="tour_192_lyrics_point_1">Tartsd nyomva a dalszöveg egy sorát, válassz legfeljebb ötöt, majd koppints: %1$s, és meglátod a kártyát</string>
+    <string name="tour_192_lyrics_point_2">Lapozz az öt stílus között, és válassz: %1$s vagy %2$s</string>
+    <string name="tour_192_lyrics_point_3">Szavankénti dalszövegnél a(z) %1$s legfeljebb 15 másodperces, hang nélküli videót készít</string>
+    <string name="tour_192_lyrics_point_4">A Prism megjegyzi a választott stílust és formát</string>
+    <string name="tour_192_lyrics_coach">Nyisd meg a dalszöveget, tartsd nyomva egy sorát, majd koppints: %1$s.</string>
 </resources>

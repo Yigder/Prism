@@ -478,4 +478,5 @@
     <string name="d_party_paste">Вставити посилання на вечірку</string>
     <string name="d_party_copied">Посилання скопійовано. Вставте його в повідомлення друзям.</string>
     <string name="d_party_waits">Почнеться сама, якщо Prism буде запущено.</string>
+    <string name="d_whats_new_cards">Утримуй рядок тексту, вибери до п’яти й натисни «%1$s». Вибери один із п’яти стилів, «%2$s» або «%3$s», і збережи чи скопіюй картку.</string>
 </resources>

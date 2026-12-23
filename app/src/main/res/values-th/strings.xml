@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">ภาษาของโทรศัพท์คุณ</string>
     <string name="forget_skipped_suggestions">ลืมคำแนะนำที่ข้ามไป</string>
     <string name="let_every_song_be_suggested_again">ให้ทุกเพลงถูกแนะนำได้อีกครั้ง</string>
-    <string name="forget_skipped_suggestions_info">เพลงจากมิกซ์ วิทยุ หรือเล่นอัตโนมัติที่คุณข้ามไปในช่วงแรกๆ จะไม่ถูกแนะนำอีกเป็นเวลาสองเดือน (ถ้าเป็นเพลงที่คุณรู้จัก ต้องข้ามสองครั้ง) Prism ยังพักเพลงที่แนะนำไปในไม่กี่วันที่ผ่านมาด้วย เพื่อให้มิกซ์ของพรุ่งนี้ไม่ซ้ำกับวันนี้ ปุ่มนี้จะลืมทั้งสองอย่าง</string>
+    <string name="forget_skipped_suggestions_info">เพลงจากมิกซ์ วิทยุ หรือเล่นอัตโนมัติที่คุณข้ามไปในช่วงแรกๆ จะไม่ถูกแนะนำอีกเป็นเวลาสองเดือน (ถ้าเป็นเพลงที่คุณรู้จัก ต้องข้ามสองครั้ง) Prism ยังพักเพลงที่แนะนำไปในไม่กี่วันที่ผ่านมาด้วย เพื่อให้มิกซ์ของพรุ่งนี้ไม่ซ้ำกับวันนี้ และฟีดปัดดูเพลงจะไม่แสดงเพลงที่เคยแสดงซ้ำเป็นเวลา 30 วัน ปุ่มนี้จะลืมทั้งสองอย่าง</string>
     <string name="suggestions_start_fresh">คำแนะนำเริ่มต้นใหม่แล้ว</string>
     <string name="skipped_suggestions_keywords">คำแนะนำ ซ้ำ เพลงเดิม รีเซ็ต ข้าม หลากหลาย วิทยุ daily mix recommendations repeat reset</string>
     <string name="genre_reggae">เร็กเก้และแคริบเบียน</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: การดาวน์โหลดมีคุณภาพของตัวเองได้</string>
     <string name="tour_191_also_dial">%1$s: วางเพลง อัลบั้ม ศิลปิน และเพลย์ลิสต์ไว้ที่หน้าแรก</string>
     <string name="tour_191_also_data">คุณภาพต่ำตอนปิดหน้าจอใช้ข้อมูลน้อยกว่าครึ่งหนึ่งของเดิม</string>
+    <string name="tour_192_radios_title">วิทยุที่ฟังคุณ</string>
+    <string name="tour_192_radios_about">วิทยุและเล่นอัตโนมัติจะปรับตามการข้ามและการถูกใจระหว่างที่คุณฟัง แล้วก็ลืมไป</string>
+    <string name="tour_192_radios_point_1">ข้ามเพลงของศิลปินคนเดียวกันสองเพลงตั้งแต่ต้น แล้วศิลปินนั้นจะถูกย้ายไปข้างหลัง</string>
+    <string name="tour_192_radios_point_2">ฟังจบสักเพลงแล้วศิลปินจะกลับมา ถูกใจเพลงหนึ่งแล้วเพลงถัดไปบางเพลงจะใกล้เคียงกัน</string>
+    <string name="tour_192_radios_point_3">เมื่อเพลงล่าสุดส่วนใหญ่เป็นภาษาเดียวกัน เพลงที่ชัดว่าเป็นภาษาอื่นก็จะถูกย้ายไปข้างหลังด้วย</string>
+    <string name="tour_192_radios_point_4">%1$s ในการตั้งค่าจะปิดทั้งหมดนี้</string>
+    <string name="tour_192_radios_coach">%1$s ใช้เปิดและปิดความสามารถนี้</string>
+    <string name="tour_192_lyrics_title">การ์ดเนื้อเพลงในแบบของคุณ</string>
+    <string name="tour_192_lyrics_point_1">แตะค้างที่บรรทัดเนื้อเพลงเพื่อเลือกได้สูงสุดห้าบรรทัด แล้วแตะ %1$s เพื่อดูการ์ด</string>
+    <string name="tour_192_lyrics_point_2">ปัดดูห้าสไตล์ แล้วเลือก %1$s หรือ %2$s</string>
+    <string name="tour_192_lyrics_point_3">ถ้ามีเนื้อเพลงแบบคำต่อคำ %1$s จะสร้างวิดีโอไม่มีเสียงยาวไม่เกิน 15 วินาที</string>
+    <string name="tour_192_lyrics_point_4">Prism จำสไตล์และรูปทรงที่คุณเลือกไว้</string>
+    <string name="tour_192_lyrics_coach">เปิดเนื้อเพลง แตะค้างที่บรรทัดหนึ่ง แล้วแตะ %1$s</string>
 </resources>

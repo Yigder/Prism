@@ -3809,7 +3809,7 @@
     <string name="your_phone_s_language">Мова твого телефона</string>
     <string name="forget_skipped_suggestions">Забути пропущені пропозиції</string>
     <string name="let_every_song_be_suggested_again">Дозволити знову пропонувати кожну пісню</string>
-    <string name="forget_skipped_suggestions_info">Пісню з міксу, радіо чи автовідтворення, яку ти пропускаєш у перші ж миті, не пропонують знову два місяці (знайому — після двох пропусків). Prism також дає відпочити тому, що пропонував за останні кілька днів, щоб завтрашні мікси не повторювали сьогоднішніх. Ця дія забуває і те, і те.</string>
+    <string name="forget_skipped_suggestions_info">Пісню з міксу, радіо чи автовідтворення, яку ти пропускаєш у перші ж миті, не пропонують знову два місяці (знайому — після двох пропусків). Prism також дає відпочити тому, що пропонував за останні кілька днів, щоб завтрашні мікси не повторювали сьогоднішніх, а стрічка свайпів 30 днів не повторює вже показане. Ця дія забуває і те, і те.</string>
     <string name="suggestions_start_fresh">Пропозиції починаються з чистого аркуша</string>
     <string name="skipped_suggestions_keywords">рекомендації повтор ті самі пісні скинути пропуски різноманіття радіо щоденний мікс recommendations</string>
     <string name="genre_reggae">Реггі та карибська музика</string>
@@ -6521,4 +6521,17 @@
     <string name="tour_191_also_quality">%1$s: у завантажень може бути власна якість</string>
     <string name="tour_191_also_dial">%1$s: розміщуй пісні, альбоми, виконавців і плейлисти на головній</string>
     <string name="tour_191_also_data">Низька якість з вимкненим екраном витрачає менше половини колишнього трафіку</string>
+    <string name="tour_192_radios_title">Радіо, яке чує тебе</string>
+    <string name="tour_192_radios_about">Радіо й автовідтворення зважають на твої пропуски та вподобання, поки ти слухаєш, а потім забувають їх.</string>
+    <string name="tour_192_radios_point_1">Пропусти на самому початку дві пісні одного виконавця, і він піде назад</string>
+    <string name="tour_192_radios_point_2">Дослухай одну, і він повернеться; вподобай пісню, і частина наступних буде близькою до неї</string>
+    <string name="tour_192_radios_point_3">Якщо більшість останніх пісень однією мовою, пісні явно іншою теж ідуть назад</string>
+    <string name="tour_192_radios_point_4">Усе це вимикає «%1$s» у налаштуваннях</string>
+    <string name="tour_192_radios_coach">«%1$s» вмикає та вимикає це.</string>
+    <string name="tour_192_lyrics_title">Картки з текстом на твій лад</string>
+    <string name="tour_192_lyrics_point_1">Утримуй рядок тексту, вибери до п’яти й натисни «%1$s», щоб побачити картку</string>
+    <string name="tour_192_lyrics_point_2">Гортай п’ять стилів і вибирай «%1$s» або «%2$s»</string>
+    <string name="tour_192_lyrics_point_3">Якщо текст розмічено за словами, «%1$s» зробить відео без звуку тривалістю до 15 секунд</string>
+    <string name="tour_192_lyrics_point_4">Prism запам’ятовує вибрані стиль і форму</string>
+    <string name="tour_192_lyrics_coach">Відкрий текст, утримуй рядок і натисни «%1$s».</string>
 </resources>

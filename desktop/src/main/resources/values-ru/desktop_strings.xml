@@ -478,4 +478,5 @@
     <string name="d_party_paste">Вставить ссылку на вечеринку</string>
     <string name="d_party_copied">Ссылка скопирована. Вставьте её в сообщение друзьям.</string>
     <string name="d_party_waits">Начнётся сама, если Prism будет запущен.</string>
+    <string name="d_whats_new_cards">Удерживай строку текста, выбери до пяти и нажми «%1$s». Выбери один из пяти стилей, «%2$s» или «%3$s», и сохрани или скопируй карточку.</string>
 </resources>

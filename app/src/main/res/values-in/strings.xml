@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">Bahasa ponselmu</string>
     <string name="forget_skipped_suggestions">Lupakan saran yang dilewati</string>
     <string name="let_every_song_be_suggested_again">Biarkan semua lagu disarankan lagi</string>
-    <string name="forget_skipped_suggestions_info">Lagu dari mix, radio, atau putar otomatis yang kamu lewati di awal tidak disarankan lagi selama dua bulan (lagu yang kamu kenal, setelah dua kali dilewati). Prism juga mengistirahatkan saran dari beberapa hari terakhir, agar mix besok tidak sama dengan hari ini. Ini melupakan keduanya.</string>
+    <string name="forget_skipped_suggestions_info">Lagu dari mix, radio, atau putar otomatis yang kamu lewati di awal tidak disarankan lagi selama dua bulan (lagu yang kamu kenal, setelah dua kali dilewati). Prism juga mengistirahatkan saran dari beberapa hari terakhir, agar mix besok tidak sama dengan hari ini, dan feed geser tidak mengulang yang sudah ditampilkan selama 30 hari. Ini melupakan keduanya.</string>
     <string name="suggestions_start_fresh">Saran dimulai dari awal</string>
     <string name="skipped_suggestions_keywords">rekomendasi berulang lagu sama reset lewati variasi radio daily mix saran</string>
     <string name="genre_reggae">Reggae &amp; Karibia</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s: unduhan bisa punya kualitas sendiri</string>
     <string name="tour_191_also_dial">%1$s: taruh lagu, album, artis, dan playlist di Beranda</string>
     <string name="tour_191_also_data">Kualitas rendah saat layar mati memakai kurang dari separuh data dibanding sebelumnya</string>
+    <string name="tour_192_radios_title">Radio yang ikut mendengarkan</string>
+    <string name="tour_192_radios_about">Radio dan Putar otomatis mengikuti yang kamu lewati dan sukai selama mendengarkan, lalu melupakannya.</string>
+    <string name="tour_192_radios_point_1">Lewati dua lagu dari satu artis di awal, dan artis itu pindah ke belakang</string>
+    <string name="tour_192_radios_point_2">Dengarkan satu sampai habis dan artisnya kembali; sukai sebuah lagu dan beberapa lagu berikutnya akan mirip</string>
+    <string name="tour_192_radios_point_3">Kalau sebagian besar lagu terakhirmu satu bahasa, lagu yang jelas berbahasa lain juga pindah ke belakang</string>
+    <string name="tour_192_radios_point_4">%1$s di Setelan mematikan semuanya</string>
+    <string name="tour_192_radios_coach">%1$s menyalakan dan mematikannya.</string>
+    <string name="tour_192_lyrics_title">Kartu lirik sesukamu</string>
+    <string name="tour_192_lyrics_point_1">Tahan satu baris lirik untuk memilih sampai lima, lalu ketuk %1$s untuk melihat kartunya</string>
+    <string name="tour_192_lyrics_point_2">Geser lima gaya dan pilih %1$s atau %2$s</string>
+    <string name="tour_192_lyrics_point_3">Dengan lirik kata per kata, %1$s membuat video tanpa suara maksimal 15 detik</string>
+    <string name="tour_192_lyrics_point_4">Prism mengingat gaya dan bentuk pilihanmu</string>
+    <string name="tour_192_lyrics_coach">Buka lirik, tahan satu baris, lalu ketuk %1$s.</string>
 </resources>

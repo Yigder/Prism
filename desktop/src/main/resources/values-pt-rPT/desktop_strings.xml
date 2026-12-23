@@ -477,4 +477,5 @@
     <string name="d_party_paste">Colar uma ligação de festa</string>
     <string name="d_party_copied">Ligação copiada. Cola-a numa mensagem aos teus amigos.</string>
     <string name="d_party_waits">Começa sozinha se o Prism estiver em execução nessa altura.</string>
+    <string name="d_whats_new_cards">Mantém premida uma linha da letra para escolher até cinco e clica em %1$s. Escolhe um de cinco estilos, %2$s ou %3$s, e guarda ou copia o cartão.</string>
 </resources>

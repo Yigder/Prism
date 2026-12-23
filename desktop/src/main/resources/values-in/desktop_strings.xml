@@ -475,4 +475,5 @@
     <string name="d_party_paste">Tempel tautan pesta</string>
     <string name="d_party_copied">Tautan disalin. Tempelkan di pesan untuk teman-teman Anda.</string>
     <string name="d_party_waits">Pesta mulai sendiri jika saat itu Prism berjalan.</string>
+    <string name="d_whats_new_cards">Tahan satu baris lirik untuk memilih sampai lima, lalu klik %1$s. Pilih satu dari lima gaya, %2$s atau %3$s, lalu simpan atau salin kartunya.</string>
 </resources>

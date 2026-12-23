@@ -476,4 +476,5 @@
     <string name="d_party_paste">I-paste ang link ng party</string>
     <string name="d_party_copied">Nakopya ang link. I-paste ito sa mensahe sa mga kaibigan mo.</string>
     <string name="d_party_waits">Kusa itong magsisimula kung tumatakbo ang Prism noon.</string>
+    <string name="d_whats_new_cards">Pindutin nang matagal ang isang linya ng lyrics para pumili ng hanggang lima, saka i-click ang %1$s. Pumili sa limang estilo at sa %2$s o %3$s, saka i-save o kopyahin ang card.</string>
 </resources>

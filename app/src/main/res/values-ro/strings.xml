@@ -3756,7 +3756,7 @@
     <string name="your_phone_s_language">Limba telefonului tău</string>
     <string name="forget_skipped_suggestions">Uită sugestiile sărite</string>
     <string name="let_every_song_be_suggested_again">Lasă orice melodie să fie sugerată din nou</string>
-    <string name="forget_skipped_suggestions_info">O melodie dintr-un mix, radio sau din redarea automată pe care o sari în primele momente nu mai e sugerată timp de două luni (una pe care o știi, după două salturi). Prism lasă la odihnă și ce a sugerat în ultimele câteva zile, ca mixurile de mâine să nu fie cele de azi. Aceasta le uită pe amândouă.</string>
+    <string name="forget_skipped_suggestions_info">O melodie dintr-un mix, radio sau din redarea automată pe care o sari în primele momente nu mai e sugerată timp de două luni (una pe care o știi, după două salturi). Prism lasă la odihnă și ce a sugerat în ultimele câteva zile, ca mixurile de mâine să nu fie cele de azi, iar feedul cu glisare nu mai arată 30 de zile ce ți-a arătat deja. Aceasta le uită pe amândouă.</string>
     <string name="suggestions_start_fresh">Sugestiile o iau de la capăt</string>
     <string name="skipped_suggestions_keywords">recomandări repetă aceleași melodii resetează salturi varietate radio daily mix sugestii</string>
     <string name="genre_reggae">Reggae și muzică caraibiană</string>
@@ -6428,4 +6428,17 @@
     <string name="tour_191_also_quality">%1$s: descărcările pot avea o calitate proprie</string>
     <string name="tour_191_also_dial">%1$s: pune melodii, albume, artiști și playlisturi pe Acasă</string>
     <string name="tour_191_also_data">Calitatea redusă cu ecranul oprit folosește mai puțin de jumătate din datele de dinainte</string>
+    <string name="tour_192_radios_title">Radiouri care te ascultă</string>
+    <string name="tour_192_radios_about">Radiourile și redarea automată țin cont de ce sari și ce apreciezi cât asculți, apoi uită.</string>
+    <string name="tour_192_radios_point_1">Sari chiar de la început peste două melodii ale unui artist și acel artist trece mai în urmă</string>
+    <string name="tour_192_radios_point_2">Ascultă una până la capăt și revine; apreciază o melodie și unele dintre următoarele îi vor fi apropiate</string>
+    <string name="tour_192_radios_point_3">Când majoritatea ultimelor melodii sunt într-o limbă, cele clar în alta trec și ele în urmă</string>
+    <string name="tour_192_radios_point_4">%1$s din Setări oprește toate acestea</string>
+    <string name="tour_192_radios_coach">%1$s pornește și oprește asta.</string>
+    <string name="tour_192_lyrics_title">Carduri cu versuri, cum vrei tu</string>
+    <string name="tour_192_lyrics_point_1">Ține apăsat un vers ca să alegi până la cinci, apoi atinge %1$s ca să vezi cardul</string>
+    <string name="tour_192_lyrics_point_2">Glisează prin cinci stiluri și alege %1$s sau %2$s</string>
+    <string name="tour_192_lyrics_point_3">Cu versuri cuvânt cu cuvânt, %1$s face un videoclip fără sunet de cel mult 15 secunde</string>
+    <string name="tour_192_lyrics_point_4">Prism ține minte stilul și forma alese</string>
+    <string name="tour_192_lyrics_coach">Deschide versurile, ține apăsat un vers, apoi atinge %1$s.</string>
 </resources>

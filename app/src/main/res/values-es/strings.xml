@@ -3756,7 +3756,7 @@
     <string name="your_phone_s_language">El idioma de tu teléfono</string>
     <string name="forget_skipped_suggestions">Olvidar sugerencias saltadas</string>
     <string name="let_every_song_be_suggested_again">Permite que todas las canciones se vuelvan a sugerir</string>
-    <string name="forget_skipped_suggestions_info">Una canción de un mix, una radio o la reproducción automática que saltas en sus primeros momentos no se vuelve a sugerir durante dos meses (si ya la conoces, tras dos saltos). Prism también deja descansar lo que sugirió en los últimos días, para que los mixes de mañana no sean los de hoy. Esto olvida ambas cosas.</string>
+    <string name="forget_skipped_suggestions_info">Una canción de un mix, una radio o la reproducción automática que saltas en sus primeros momentos no se vuelve a sugerir durante dos meses (si ya la conoces, tras dos saltos). Prism también deja descansar lo que sugirió en los últimos días, para que los mixes de mañana no sean los de hoy, y el feed deslizable no repite durante 30 días lo que ya te mostró. Esto olvida ambas cosas.</string>
     <string name="suggestions_start_fresh">Las sugerencias empiezan de cero</string>
     <string name="skipped_suggestions_keywords">recomendaciones repetidas mismas canciones restablecer saltos variedad radio daily mix sugerencias</string>
     <string name="genre_reggae">Reggae y Caribe</string>
@@ -6428,4 +6428,17 @@
     <string name="tour_191_also_quality">%1$s: las descargas pueden tener su propia calidad</string>
     <string name="tour_191_also_dial">%1$s: pon canciones, álbumes, artistas y listas en Inicio</string>
     <string name="tour_191_also_data">La calidad baja con la pantalla apagada usa menos de la mitad de datos que antes</string>
+    <string name="tour_192_radios_title">Radios que te escuchan</string>
+    <string name="tour_192_radios_about">Las radios y la reproducción automática siguen lo que saltas y lo que te gusta mientras escuchas, y después lo olvidan.</string>
+    <string name="tour_192_radios_point_1">Omite dos canciones de un artista nada más empezar y ese artista pasa al final</string>
+    <string name="tour_192_radios_point_2">Escucha una entera y vuelve; marca una canción con Me gusta y algunas de las siguientes serán cercanas a ella</string>
+    <string name="tour_192_radios_point_3">Cuando la mayoría de tus últimas canciones comparten idioma, las que están claramente en otro también pasan al final</string>
+    <string name="tour_192_radios_point_4">%1$s, en Ajustes, lo desactiva todo</string>
+    <string name="tour_192_radios_coach">%1$s activa y desactiva esto.</string>
+    <string name="tour_192_lyrics_title">Tarjetas de letras, a tu manera</string>
+    <string name="tour_192_lyrics_point_1">Mantén pulsada una línea de la letra para elegir hasta cinco y toca %1$s para ver la tarjeta</string>
+    <string name="tour_192_lyrics_point_2">Desliza entre cinco estilos y elige %1$s o %2$s</string>
+    <string name="tour_192_lyrics_point_3">Con letras palabra por palabra, %1$s crea un video sin sonido de hasta 15 segundos</string>
+    <string name="tour_192_lyrics_point_4">Prism recuerda el estilo y la forma que elegiste</string>
+    <string name="tour_192_lyrics_coach">Abre la letra, mantén pulsada una línea y toca %1$s.</string>
 </resources>

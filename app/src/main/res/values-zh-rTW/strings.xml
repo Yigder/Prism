@@ -3650,7 +3650,7 @@
     <string name="your_phone_s_language">手機的語言</string>
     <string name="forget_skipped_suggestions">清除略過的推薦</string>
     <string name="let_every_song_be_suggested_again">讓每首歌都能再次被推薦</string>
-    <string name="forget_skipped_suggestions_info">在合輯、電台或自動播放中，一開始就被你略過的歌曲，兩個月內不會再被推薦（你熟悉的歌曲則要略過兩次）。Prism 也會暫時不推薦最近幾天推薦過的歌曲，讓明天的合輯和今天不同。這項操作會清除這兩種記錄。</string>
+    <string name="forget_skipped_suggestions_info">在合輯、電台或自動播放中，一開始就被你略過的歌曲，兩個月內不會再被推薦（你熟悉的歌曲則要略過兩次）。Prism 也會暫時不推薦最近幾天推薦過的歌曲，讓明天的合輯和今天不同（滑動資訊流顯示過的歌曲 30 天內也不再出現）。這項操作會清除這兩種記錄。</string>
     <string name="suggestions_start_fresh">推薦已重新開始</string>
     <string name="skipped_suggestions_keywords">推薦 重複 相同 歌曲 重設 略過 多樣性 電台 daily mix 每日合輯</string>
     <string name="genre_reggae">雷鬼和加勒比海音樂</string>
@@ -6242,4 +6242,17 @@
     <string name="tour_191_also_quality">%1$s：下載可以有自己的音質</string>
     <string name="tour_191_also_dial">%1$s：把歌曲、專輯、藝人和播放清單放到首頁</string>
     <string name="tour_191_also_data">螢幕關閉時的低音質，用的流量不到以前的一半</string>
+    <string name="tour_192_radios_title">會傾聽的電台</string>
+    <string name="tour_192_radios_about">電台和自動播放會在你聆聽時順著你的略過和喜歡調整，結束後就忘記。</string>
+    <string name="tour_192_radios_point_1">一開始就略過同一位藝人的兩首歌，這位藝人就會往後排</string>
+    <string name="tour_192_radios_point_2">完整聽完一首，藝人就會回來；喜歡一首歌，接下來的部分歌曲會與它相近</string>
+    <string name="tour_192_radios_point_3">當最近的歌大多是同一種語言時，明顯是其他語言的歌也會往後排</string>
+    <string name="tour_192_radios_point_4">在設定中用「%1$s」即可全部關閉</string>
+    <string name="tour_192_radios_coach">用「%1$s」開啟或關閉。</string>
+    <string name="tour_192_lyrics_title">歌詞卡片，隨你決定</string>
+    <string name="tour_192_lyrics_point_1">長按一行歌詞，最多選五行，然後輕觸「%1$s」查看卡片</string>
+    <string name="tour_192_lyrics_point_2">滑動瀏覽五種樣式，並選擇「%1$s」或「%2$s」</string>
+    <string name="tour_192_lyrics_point_3">有逐字歌詞時，「%1$s」會製作一段最長 15 秒的無聲影片</string>
+    <string name="tour_192_lyrics_point_4">Prism 會記住你選的樣式和形狀</string>
+    <string name="tour_192_lyrics_coach">開啟歌詞，長按一行，然後輕觸「%1$s」。</string>
 </resources>

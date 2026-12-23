@@ -3703,7 +3703,7 @@
     <string name="your_phone_s_language">Telefonunun dili</string>
     <string name="forget_skipped_suggestions">Atlanan önerileri unut</string>
     <string name="let_every_song_be_suggested_again">Her şarkı yeniden önerilebilsin</string>
-    <string name="forget_skipped_suggestions_info">Bir mix\'ten, radyodan ya da otomatik oynatmadan gelip ilk anlarında atladığın bir şarkı iki ay boyunca yeniden önerilmez (bildiğin bir şarkı ise iki atlamadan sonra). Prism ayrıca son birkaç günde önerdiklerini dinlendirir, böylece yarının mix\'leri bugününkiyle aynı olmaz. Bu, ikisini de unutur.</string>
+    <string name="forget_skipped_suggestions_info">Bir mix\'ten, radyodan ya da otomatik oynatmadan gelip ilk anlarında atladığın bir şarkı iki ay boyunca yeniden önerilmez (bildiğin bir şarkı ise iki atlamadan sonra). Prism ayrıca son birkaç günde önerdiklerini dinlendirir, böylece yarının mix\'leri bugününkiyle aynı olmaz ve kaydırmalı akış gösterdiklerini 30 gün boyunca yeniden göstermez. Bu, ikisini de unutur.</string>
     <string name="suggestions_start_fresh">Öneriler sıfırdan başlıyor</string>
     <string name="skipped_suggestions_keywords">öneriler tekrar aynı şarkılar sıfırla atlamalar çeşitlilik radyo daily mix</string>
     <string name="genre_reggae">Reggae ve Karayip</string>
@@ -6335,4 +6335,17 @@
     <string name="tour_191_also_quality">%1$s: indirmelerin kendi kalitesi olabilir</string>
     <string name="tour_191_also_dial">%1$s: şarkıları, albümleri, sanatçıları ve çalma listelerini Ana sayfaya koy</string>
     <string name="tour_191_also_data">Ekran kapalıyken düşük kalite, eskisinin yarısından azını veri kullanır</string>
+    <string name="tour_192_radios_title">Seni dinleyen radyolar</string>
+    <string name="tour_192_radios_about">Radyolar ve otomatik oynatma, dinlerken atladıklarına ve beğendiklerine uyar, sonra bunları unutur.</string>
+    <string name="tour_192_radios_point_1">Bir sanatçının iki şarkısını hemen başında atla, o sanatçı arkaya geçsin</string>
+    <string name="tour_192_radios_point_2">Birini sonuna kadar dinle, geri gelsin; bir şarkıyı beğen, sonrakilerin bir kısmı ona yakın olsun</string>
+    <string name="tour_192_radios_point_3">Son şarkıların çoğu aynı dildeyse, açıkça başka dilde olanlar da arkaya geçer</string>
+    <string name="tour_192_radios_point_4">Ayarlar\'daki %1$s bunların hepsini kapatır</string>
+    <string name="tour_192_radios_coach">Bunu %1$s açıp kapatır.</string>
+    <string name="tour_192_lyrics_title">Şarkı sözü kartları, senin tarzında</string>
+    <string name="tour_192_lyrics_point_1">Sözlerde bir satıra basılı tutup en fazla beş satır seç, sonra kartı görmek için %1$s\'a dokun</string>
+    <string name="tour_192_lyrics_point_2">Beş stil arasında kaydır ve %1$s ya da %2$s seç</string>
+    <string name="tour_192_lyrics_point_3">Kelime kelime sözlerde %1$s en fazla 15 saniyelik sessiz bir video yapar</string>
+    <string name="tour_192_lyrics_point_4">Prism seçtiğin stili ve şekli hatırlar</string>
+    <string name="tour_192_lyrics_coach">Sözleri aç, bir satıra basılı tut, sonra %1$s düğmesine dokun.</string>
 </resources>
