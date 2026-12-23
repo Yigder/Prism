@@ -67,6 +67,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -550,15 +553,18 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         Box(Modifier.fillMaxWidth().offset(y = (-9).dp).heightIn(min = 16.dp)) {
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
-                if (left) Text(
-                    if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
-                    style = times, color = Color.White.copy(alpha = 0.55f),
-                    modifier = Modifier
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
-                        .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
-                )
+            // Left to right in every language, as the bar above fills: elapsed at its empty end read backwards.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
+                    if (left) Text(
+                        if (showLength) formatTime(duration) else "−" + formatTime(duration - (shown * duration).toLong()),
+                        style = times, color = Color.White.copy(alpha = 0.55f),
+                        modifier = Modifier
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+                            .clickable(onClickLabel = if (showLength) tr(R.string.show_time_left) else tr(R.string.show_song_length)) { c.settings.setShowTrackLength(!showLength) },
+                    )
+                }
             }
             // What's between the times keeps clear of both, at the largest font too (round 4, A16: "Downloaded · Opus 160
             // kbps" lay over them). The room is the song's own length, the widest a time gets, so nothing moves as it plays.
