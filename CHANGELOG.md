@@ -49,6 +49,8 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Song menu on TV**: hold OK on a song to play it next, add it to the queue, like it, or go to its album or artist. In the queue you can also remove it.
 - **Playback buttons on the Windows taskbar**: Previous, Play/Pause and Next under the taskbar preview, and Previous in the tray menu.
 - **Smart playlists on TV** find new songs by their rules, where the TV has what they need. Rules about sound, downloads or the last days keep the list your phone sent.
+- **More control on TV**: sleep timer, When the queue ends, Mono sound and Show only the translation, in the TV's settings; the sleep timer is in the player's menu too.
+- **Black screen on TV**: in the player's menu, turns the picture black while the music plays on. Any key brings it back; the volume keys don't. When the sleep timer ends, it stays black (#636).
 - **Loop a part** of a song: in the player's menu, pick where it starts and ends, and it repeats until you turn it off. Not while casting or in Listen Together.
 - **Earlier queues**: at the end of the queue, the last five queues something else replaced. Tap one to go on where it stopped.
 - Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.
