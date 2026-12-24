@@ -182,7 +182,7 @@ class SuggestedSongsPageTest {
         assertTrue("its row is gone", !there("suggestedAdd:${picked.id}"))
         assertEquals(6, rows(id).size)
         val after = compose.onNodeWithTag("suggestedRefresh").getUnclippedBoundsInRoot().top
-        assertTrue("the page didn't jump: $before then $after\n$drawnBefore\n${drawn(id)}", kotlin.math.abs(after.value - before.value) < 1f)
+        assertTrue("the page didn't jump: $before then $after\n$drawnBefore\n${drawn(id)}\nsettings: ${c.settings.prefsNow.value.asMap()}", kotlin.math.abs(after.value - before.value) < 1f)
     }
 
     @Test fun aSongPutAwayForNowLeavesTheSuggestions() {
