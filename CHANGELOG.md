@@ -44,6 +44,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Your taste**, from Replay and from Settings: the artists and genres your mixes lean on, what is turned down now and how to bring it back, and a way to start fresh.
 - **Why this song?** in a song's menu on your Daily Mixes and the time-of-day mix says why it was picked.
 - **Build a radio**: pick up to five songs, artists or genres and a mood, and Prism Music makes one radio from all of them. Save it to find it on Home and in Library, or hold Radio in a song's menu to start from that song.
+- **A fuller right-click menu on Windows**: start a song's radio, go to its album or artist, and set "Not for me" or "Not now", with Undo. What you put away on your phone or computer counts on both.
 - **Loop a part** of a song: in the player's menu, pick where it starts and ends, and it repeats until you turn it off. Not while casting or in Listen Together.
 - **Earlier queues**: at the end of the queue, the last five queues something else replaced. Tap one to go on where it stopped.
 - Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.
