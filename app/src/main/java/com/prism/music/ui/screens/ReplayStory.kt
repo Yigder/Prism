@@ -624,12 +624,7 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
         Backdrop(base, c1, c2, c3)
         Box(
             Modifier.fillMaxSize()
-                .pointerInput(slides, rtl) {
-                    detectTapGestures(
-                        onPress = { paused = true; tryAwaitRelease(); paused = false },
-                        onTap = { o -> if (storyTapGoesBack(o.x, size.width, rtl)) go(index - 1) else go(index + 1) },
-                    )
-                }
+                .storyTaps(slides, rtl, hold = { paused = it }) { back -> go(if (back) index - 1 else index + 1) }
                 .pointerInput(Unit) {
                     detectVerticalDragGestures(
                         onDragEnd = { if (drag > 260f) onDismiss() else drag = 0f },
@@ -1645,6 +1640,21 @@ private fun PrismYearSlide(s: ReplayStory, modifier: Modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             rows.forEachIndexed { i, (label, value) -> Fact(label, value, 700 + i * 220) }
         }
+    }
+}
+
+/** The story's touches: a tap goes on, or back near the start edge; holding pauses it, and letting go only goes on playing. */
+@Composable
+internal fun Modifier.storyTaps(key: Any?, rtl: Boolean, hold: (Boolean) -> Unit, tap: (back: Boolean) -> Unit): Modifier {
+    val holdNow by androidx.compose.runtime.rememberUpdatedState(hold)
+    val tapNow by androidx.compose.runtime.rememberUpdatedState(tap)
+    return pointerInput(key, rtl) {
+        detectTapGestures(
+            onPress = { holdNow(true); tryAwaitRelease(); holdNow(false) },
+            // Without it the end of a long hold counts as a tap, and "hold to pause" jumped to the next slide.
+            onLongPress = { },
+            onTap = { o -> tapNow(storyTapGoesBack(o.x, size.width, rtl)) },
+        )
     }
 }
 

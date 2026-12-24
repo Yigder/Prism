@@ -355,7 +355,7 @@ private fun HostControls(now: Msg.State) {
 }
 
 @Composable
-private fun NowPlayingCard(song: Song?, caption: String, addedBy: String? = null) {
+internal fun NowPlayingCard(song: Song?, caption: String, addedBy: String? = null) {
     val ui = LocalUi.current
     Row(
         Modifier.fillMaxWidth().pane(ui.card).padding(14.dp),
@@ -364,7 +364,8 @@ private fun NowPlayingCard(song: Song?, caption: String, addedBy: String? = null
         Artwork(song?.thumbnail, Modifier.size(72.dp), ui.art, size = 300)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Eyebrow(caption)
+            // A sentence, beside a cover: one line cut it off ("Everyone in the session hears t…").
+            Eyebrow(caption, maxLines = 3)
             Text(song?.title ?: tr(R.string.nothing_playing_yet), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             song?.let { Text(it.artistText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             AddedBy(addedBy)
