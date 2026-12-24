@@ -443,6 +443,11 @@ private fun slidesFor(s: ReplayStory): List<Slide> {
 
 // ---------------------------------------------------------------- Background music
 
+/** The listener's own file [songId] plays from: a song of the phone, or a file picked as its version. Null: streamed. */
+internal fun storyFile(c: AppContainer, songId: String): android.net.Uri? =
+    if (songId.startsWith(Song.LOCAL_PREFIX)) c.localMusic.uriFor(songId)
+    else c.versions.fileOf(songId)?.let { file -> c.localMusic.track(file)?.uri ?: c.localMusic.uriFor(file).takeIf { !c.localMusic.scanned.value } }
+
 /**
  * Plays a stretch of each slide's song from around its chorus, crossfading
  * between them, on its own player so the main queue is left alone.
@@ -451,7 +456,13 @@ private fun slidesFor(s: ReplayStory): List<Slide> {
 internal class StoryAudio(context: Context, c: AppContainer) {
     private val bestParts = c.bestParts
     internal val player = ExoPlayer.Builder(context, com.prism.music.playback.monoRenderers(context))
-        .setMediaSourceFactory(PrismMediaSourceFactory(c.playbackDataSourceFactory(), c.videoDataSourceFactory()))
+        .setMediaSourceFactory(
+            PrismMediaSourceFactory(
+                c.playbackDataSourceFactory(), c.videoDataSourceFactory(),
+                localDsf = androidx.media3.datasource.DefaultDataSource.Factory(context),
+                localAudio = { item -> storyFile(c, item.mediaId) },
+            ),
+        )
         // Music like the player's: calls and other apps stop it, and so does pulling the headphones out.
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
         .setHandleAudioBecomingNoisy(true)
