@@ -43,6 +43,9 @@ fun nextRepeatMode(mode: Int): Int = when (mode) {
     else -> Player.REPEAT_MODE_OFF
 }
 
+/** The minutes the sleep timer that ends [at] still says: rounded up, 1 at the least (30 the moment 30 are set, never 31). */
+fun sleepMinutesLeft(at: Long, now: Long): Long = ((at - now + 59_999) / 60_000).coerceAtLeast(1)
+
 /** Shuffle as the listener has it: off, on, or Smart Shuffle (on, with recommendations mixed in). */
 enum class ShuffleMode { OFF, SHUFFLE, SMART }
 

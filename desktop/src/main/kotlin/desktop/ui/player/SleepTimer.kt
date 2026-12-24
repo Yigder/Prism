@@ -75,7 +75,7 @@ object SleepTimer {
     fun isSet(s: PlayerState): Boolean = s.sleepAtMs > 0 || s.sleepEndOfSong
 
     /** Whole minutes left, rounded up as the phone shows them ("Stops in 1 min" for the last seconds). */
-    fun minutesLeft(sleepAtMs: Long, now: Long): Long = ((sleepAtMs - now) / 60_000).coerceAtLeast(0) + 1
+    fun minutesLeft(sleepAtMs: Long, now: Long): Long = ((sleepAtMs - now + 59_999) / 60_000).coerceAtLeast(1)
 
     /** The badge's words: "Song end" or "12 min"; null with no timer. */
     fun shortLabel(s: PlayerState, now: Long): String? = when {

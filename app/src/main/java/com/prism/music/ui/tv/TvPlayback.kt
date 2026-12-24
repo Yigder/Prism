@@ -16,6 +16,7 @@ import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.SettingsRepository
 import com.prism.music.playback.PlayerConnection
+import com.prism.music.playback.sleepMinutesLeft
 import com.prism.music.tr
 import com.prism.music.trp
 import com.prism.music.ui.screens.QueueEnd
@@ -36,7 +37,7 @@ internal val TV_SLEEP_MINUTES = listOf(15, 30, 45, 60)
 internal fun tvSleepStatus(at: Long, endOfSong: Boolean, songs: Int, now: Long): String? = when {
     endOfSong -> tr(R.string.stops_when_this_song_ends)
     songs > 0 -> trp(R.plurals.n_songs_left, songs, songs)
-    at > 0 -> tr(R.string.stops_in_min, (at - now).coerceAtLeast(0) / 60_000 + 1)
+    at > 0 -> tr(R.string.stops_in_min, sleepMinutesLeft(at, now))
     else -> null
 }
 
