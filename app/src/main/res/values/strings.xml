@@ -4723,6 +4723,7 @@
     <string name="tv_ambient_cover">Cover and lyrics</string>
     <string name="tv_ambient_black">Black</string>
     <string name="tv_ambient_black_info">Turns the screen pure black while music keeps playing, for OLED TVs or a dark room.</string>
+    <string name="tv_black_screen">Black screen</string>
     <string name="tv_version">Prism Music %1$s</string>
     <string name="tv_sing_check">Check if this TV is fast enough</string>
     <string name="tv_sing_ready">Fast enough: Sing is in the player\'s ⋯</string>

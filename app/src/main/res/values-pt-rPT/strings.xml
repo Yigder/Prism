@@ -6039,6 +6039,7 @@
     <string name="tv_ambient_cover">Capa e letra</string>
     <string name="tv_ambient_black">Preto</string>
     <string name="tv_ambient_black_info">Deixa o ecrã totalmente preto enquanto a música continua a tocar, para televisores OLED ou uma sala escura.</string>
+    <string name="tv_black_screen">Ecrã preto</string>
     <string name="spot_mobile_data">Também com dados móveis</string>
     <string name="spot_mobile_data_info">Voltar a ler as tuas playlists do Spotify e as Músicas de que gostaste uma vez por dia também com dados móveis, sem esperar pelo Wi-Fi.</string>
     <string name="played_tap_title">Tocar numa música já ouvida em modo aleatório</string>

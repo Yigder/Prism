@@ -37,9 +37,18 @@ object Idle {
     /** The ambient screen is showing: the next key only wakes it (it doesn't also press what's under it). */
     @Volatile var ambient: Boolean = false
         internal set
+    /**
+     * 1.9.2 (#636): "Black screen" was picked in the player's menu. The next key only wakes it (the remote's media and
+     * volume keys work as they are).
+     */
+    var blackScreen by mutableStateOf(false)
+        private set
     private val listeners = java.util.concurrent.CopyOnWriteArrayList<() -> Unit>()
 
+    fun blackOut() { blackScreen = true }
+
     fun touched() {
+        blackScreen = false
         lastInput = System.currentTimeMillis()
         listeners.forEach { it() }
     }
@@ -75,6 +84,9 @@ fun HoldsAmbient() {
 
 /** How often the ambient screen checks the time since the last input. */
 private const val CHECK_MS = 5_000L
+
+/** The quiet between two songs that the black screen waits out; music stopped for longer brings the screen back. */
+private const val BLACK_GAP_MS = 2_000L
 
 /**
  * Special value for [com.prism.music.data.prefs.TvPrefs.ambientMinutes]: never show the ambient screen, and keep the
@@ -140,9 +152,13 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
     }
     val allowed = ambientAllowed(onTv, settings.tv.ambientMinutes, settings.tv.deskMode, charging, video, singing)
     val keepPlayer = settings.tv.ambientMinutes == AMBIENT_KEEP_PLAYER
+    // Black screen, asked for in the player's menu: the ambient screen's black one, at once and whatever its settings.
+    val black = onTv && Idle.blackScreen
     // The window's own flag (the player sets the view's for videos, #169): neither turns the other off. Held by name
     // (#616): the car's "Keep the screen on" holds the same flag, and neither lets go of the other's.
-    com.prism.music.ui.KeepScreenOnWhile(keepScreenOn(playing, allowed, onTv, video, singing, keepPlayer), "ambient")
+    // The sleep timer stopped the music under Black screen: it stays black, and the TV may go to sleep.
+    val slept by c.player.sleepStopped.collectAsState()
+    com.prism.music.ui.KeepScreenOnWhile(black && !slept || keepScreenOn(playing, allowed, onTv, video, singing, keepPlayer), "ambient")
     var shown by remember { mutableStateOf(false) }
     var input by remember { mutableLongStateOf(Idle.lastInput) }
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -154,7 +170,11 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
     // (the release check: the ambient screen came up the moment Prism was back).
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     androidx.compose.runtime.DisposableEffect(lifecycle) {
-        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_START) Idle.reset() }
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START) Idle.reset()
+            // Left (the TV's home, another app): not black on coming back.
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP && Idle.blackScreen) Idle.touched()
+        }
         lifecycle.addObserver(o)
         onDispose { lifecycle.removeObserver(o) }
     }
@@ -167,16 +187,33 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
             delay(CHECK_MS)
         }
     }
-    androidx.compose.runtime.SideEffect { Idle.ambient = shown }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { Idle.ambient = false } }
-    if (!shown || !onTv) content?.invoke()
+    // Black screen goes when the music stops (paused, ended) or the player has something to say. Not at the sleep timer's
+    // end: that would light up a dark room.
+    if (black) {
+        val loading by c.player.buffering.collectAsState()
+        // (Loading counts only while play is asked for: paused while a song loads, the music has stopped all the same.)
+        val asked by c.player.playAsked.collectAsState()
+        val on = playing || loading && asked
+        LaunchedEffect(on) { if (!on) { delay(BLACK_GAP_MS); if (!c.player.sleepStopped.value) Idle.touched() } }
+        LaunchedEffect(Unit) { c.player.errors.collect { Idle.touched() } }
+    }
+    val showing = shown || black
+    androidx.compose.runtime.SideEffect { Idle.ambient = showing }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            Idle.ambient = false
+            if (Idle.blackScreen) Idle.touched()
+        }
+    }
+    // Under Black screen the pages stay as they are: a video or Sing may be what's playing, and leaving the page ends it.
+    if (!shown || !onTv || black) content?.invoke()
     // Back never reaches the activity's keys (Android's own back handling, 13 and later): while the ambient screen
     // shows it only wakes it, ahead of the pages' Back (registered after theirs, so it's asked first).
-    if (shown && onTv) androidx.activity.compose.BackHandler { Idle.touched() }
-    if (shown) {
+    if (showing && onTv) androidx.activity.compose.BackHandler { Idle.touched() }
+    if (showing) {
         val ambient: @Composable () -> Unit = {
             TvTheme(settings) {
-                AmbientNow(c, Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Idle.touched() } }, black = onTv && settings.tv.ambientBlack)
+                AmbientNow(c, Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Idle.touched() } }, black = black || onTv && settings.tv.ambientBlack)
             }
         }
         // A phone: a window of its own over all of Prism (Back or a tap brings Prism back). A TV: drawn over the

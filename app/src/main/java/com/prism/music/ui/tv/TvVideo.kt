@@ -394,7 +394,7 @@ fun TvVideoPage(nav: TvNav) {
                 TvVideoPanel.LYRICS -> TvVideoLyrics(close)
                 // A song picked plays (as its video) and the panel closes, so it's watched.
                 TvVideoPanel.QUEUE -> TvPanel("queue", close) { TvQueuePlace(nav, onPicked = close) }
-                TvVideoPanel.MORE -> TvPanel("more", close) { TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close)) }
+                TvVideoPanel.MORE -> TvPanel("more", close) { TvMorePanel(nav, song, singReady, close) }
             }
         },
     ) {

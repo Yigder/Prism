@@ -5938,6 +5938,7 @@
     <string name="tv_ambient_cover">Cover und Songtext</string>
     <string name="tv_ambient_black">Schwarz</string>
     <string name="tv_ambient_black_info">Macht den Bildschirm komplett schwarz, während die Musik weiterläuft, für OLED-Fernseher oder dunkle Räume.</string>
+    <string name="tv_black_screen">Schwarzer Bildschirm</string>
     <string name="spot_mobile_data">Auch über mobile Daten</string>
     <string name="spot_mobile_data_info">Liest deine Spotify-Playlists und Lieblingssongs einmal am Tag auch über mobile Daten neu ein, statt auf Wi-Fi zu warten.</string>
     <string name="played_tap_title">Gespielten Song bei Shuffle antippen</string>

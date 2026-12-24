@@ -32,7 +32,8 @@ import kotlinx.coroutines.launch
 /** One setting's action on the TV: a switch flips, a choice opens its list. */
 internal sealed interface TvSettingAction {
     data class Flip(val set: (Boolean) -> Unit, val now: Boolean) : TvSettingAction
-    data class Choose(val options: List<Pair<String, () -> Unit>>) : TvSettingAction
+    /** [picked]: the option to check, when the row's value isn't one of them. */
+    data class Choose(val options: List<Pair<String, () -> Unit>>, val picked: String? = null) : TvSettingAction
     data class Run(val run: () -> Unit) : TvSettingAction
 }
 
@@ -102,14 +103,14 @@ internal fun tvCrossfadeRows(s: com.prism.music.data.prefs.AppSettings, prefs: c
     }
 }
 
-/** The TV's Sound group (its nearest to the phone's Playback): quality, same loudness, then Crossfade and its length. */
+/** The TV's Sound group (its nearest to the phone's Playback): quality, same loudness, Crossfade, Autoplay, Mono. */
 internal fun tvSoundRows(s: com.prism.music.data.prefs.AppSettings, prefs: com.prism.music.data.prefs.SettingsRepository): List<TvSettingRow> = listOf(
     TvSettingRow(
         TvSetting(tr(R.string.tv_sound_quality), s.audioQuality.label),
         TvSettingAction.Choose(AudioQuality.entries.map { q -> q.label to { prefs.setAudioQuality(q) } }),
     ),
     TvSettingRow(TvSetting(tr(R.string.tv_same_loudness), on = s.normalize, info = tr(R.string.tv_same_loudness_info)), TvSettingAction.Flip({ prefs.setNormalize(it) }, s.normalize)),
-) + tvCrossfadeRows(s, prefs) +
+) + tvCrossfadeRows(s, prefs) + tvQueueEndRow(s, prefs) + tvMonoRow(s, prefs) +
     TvSettingRow(TvSetting(tr(R.string.tv_stop_on_back), on = s.tv.stopOnBack), TvSettingAction.Flip({ prefs.setTvStopOnBack(it) }, s.tv.stopOnBack))
 
 /** Choices offered for the lyrics' size and Prism's text size (as on the phone's Text size). */
@@ -180,6 +181,7 @@ fun TvSettingsPlace(nav: TvNav) {
     }
 
     val downloadsNow by c.downloads.downloads.collectAsState()
+    val sleep = rememberTvSleep()
     // Each group's rows are built only while it's the open one (31 language names among them).
     val groups: List<Pair<TvSettingGroup, () -> List<TvSettingRow>>> = listOf(
         TvSettingGroup(tr(R.string.account), PrismIcons.Person, emptyList()) to { buildList {
@@ -196,7 +198,7 @@ fun TvSettingsPlace(nav: TvNav) {
                 TvSettingAction.Choose(listOf(tr(R.string.tv_language_tv) to { AppLanguage.pick(context, AppLanguage.PHONE) }) + AppLanguage.available.map { tag -> AppLanguage.nativeName(tag) to { AppLanguage.pick(context, tag) } }),
             ),
         ) },
-        TvSettingGroup(tr(R.string.sound), PrismIcons.Equalizer, emptyList()) to { tvSoundRows(settings, c.settings) },
+        TvSettingGroup(tr(R.string.sound), PrismIcons.Equalizer, emptyList()) to { listOf(tvSleepRow(c.player, sleep)) + tvSoundRows(settings, c.settings) },
         TvSettingGroup(tr(R.string.lyrics), PrismIcons.Lyrics, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_lyrics_size), percent(settings.tv.lyricsScale)),
@@ -219,7 +221,7 @@ fun TvSettingsPlace(nav: TvNav) {
                 TvSettingAction.Choose(settings.lyricsSources.map { s -> s.label to { c.settings.setLyricsOrder(listOf(s) + settings.lyrics.order.filter { it != s }) } }),
             ),
             tvTranslateRow(settings, c.settings),
-        ) },
+        ) + tvTranslateOnlyRows(settings, c.settings) },
         TvSettingGroup(tr(R.string.sing), PrismIcons.Mic, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_sing_on_tv), sing.label(), info = tr(R.string.tv_sing_info)),
@@ -292,7 +294,7 @@ fun TvSettingsPlace(nav: TvNav) {
             onSetting = { i ->
                 when (val a = rows.getOrNull(i)?.action) {
                     is TvSettingAction.Flip -> a.set(!a.now)
-                    is TvSettingAction.Choose -> choosing = rows[i].setting.title to tvChoices(rows[i].setting.value, a.options)
+                    is TvSettingAction.Choose -> choosing = rows[i].setting.title to tvChoices(a.picked ?: rows[i].setting.value, a.options)
                     is TvSettingAction.Run -> a.run()
                     null -> Unit
                 }

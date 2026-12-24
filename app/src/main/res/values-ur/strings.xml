@@ -5938,6 +5938,7 @@
     <string name="tv_ambient_cover">کور اور بول</string>
     <string name="tv_ambient_black">سیاہ</string>
     <string name="tv_ambient_black_info">موسیقی چلتی رہتی ہے اور اسکرین بالکل سیاہ ہو جاتی ہے، OLED ٹی وی یا اندھیرے کمرے کے لیے۔</string>
+    <string name="tv_black_screen">سیاہ اسکرین</string>
     <string name="spot_mobile_data">موبائل ڈیٹا پر بھی</string>
     <string name="spot_mobile_data_info">Wi-Fi کا انتظار کرنے کے بجائے آپ کی Spotify پلے لسٹس اور پسندیدہ گانے دن میں ایک بار موبائل ڈیٹا پر بھی دوبارہ پڑھے جائیں۔</string>
     <string name="played_tap_title">شفل کے دوران چل چکے گانے پر ٹیپ کرنا</string>

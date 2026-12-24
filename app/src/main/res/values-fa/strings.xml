@@ -5938,6 +5938,7 @@
     <string name="tv_ambient_cover">کاور و متن آهنگ</string>
     <string name="tv_ambient_black">سیاه</string>
     <string name="tv_ambient_black_info">در حالی که موسیقی پخش می‌شود صفحه را کاملاً سیاه می‌کند، برای تلویزیون‌های OLED یا اتاق تاریک.</string>
+    <string name="tv_black_screen">صفحهٔ سیاه</string>
     <string name="spot_mobile_data">با داده تلفن همراه هم</string>
     <string name="spot_mobile_data_info">فهرست‌های پخش Spotify و آهنگ‌های پسندیده‌تان روزی یک بار با داده تلفن همراه هم دوباره خوانده شوند، به‌جای اینکه منتظر Wi-Fi بمانند.</string>
     <string name="played_tap_title">ضربه روی آهنگ پخش‌شده در حالت پخش تصادفی</string>

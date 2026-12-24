@@ -5938,6 +5938,7 @@
     <string name="tv_ambient_cover">Omslag och låttext</string>
     <string name="tv_ambient_black">Svart</string>
     <string name="tv_ambient_black_info">Gör skärmen helt svart medan musiken fortsätter spelas, för OLED-tv eller ett mörkt rum.</string>
+    <string name="tv_black_screen">Svart skärm</string>
     <string name="spot_mobile_data">Även via mobildata</string>
     <string name="spot_mobile_data_info">Läs in dina Spotify-spellistor och Gillade låtar på nytt en gång om dagen även via mobildata, i stället för att vänta på Wi-Fi.</string>
     <string name="played_tap_title">Trycka på en spelad låt vid blandning</string>

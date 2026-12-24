@@ -6039,6 +6039,7 @@
     <string name="tv_ambient_cover">עטיפה ומילים</string>
     <string name="tv_ambient_black">שחור</string>
     <string name="tv_ambient_black_info">הופך את המסך לשחור לגמרי בזמן שהמוזיקה ממשיכה להתנגן, לטלוויזיות OLED או לחדר חשוך.</string>
+    <string name="tv_black_screen">מסך שחור</string>
     <string name="spot_mobile_data">גם בחבילת גלישה</string>
     <string name="spot_mobile_data_info">קריאה מחדש של הפלייליסטים והשירים שאהבתם ב-Spotify פעם ביום גם בחבילת גלישה, במקום לחכות ל-Wi-Fi.</string>
     <string name="played_tap_title">הקשה על שיר שכבר נוגן בזמן ערבוב</string>

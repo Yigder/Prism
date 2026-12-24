@@ -1975,6 +1975,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** The sleep timer is set to pause when the current song ends. */
     val sleepEndOfSong: StateFlow<Boolean> = _sleepEndOfSong
 
+    private val _sleepStopped = MutableStateFlow(false)
+    /** The sleep timer is what stopped the music, and nothing has played since. */
+    val sleepStopped: StateFlow<Boolean> = _sleepStopped
+
     private val _sleepSongs = MutableStateFlow(0)
     /** "After N songs": how many are still to play to their end, this one included; 2 or more (the last is [sleepEndOfSong]). */
     val sleepSongs: StateFlow<Int> = _sleepSongs
@@ -2011,11 +2015,13 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
         // The timer's wait stands still while the phone sleeps: one whose end went by in the meantime is over, not still to come.
         if (playWhenReady && _sleepAt.value in 1..System.currentTimeMillis()) _sleepAt.value = 0
+        if (playWhenReady) _sleepStopped.value = false
         // (The sleep timer's end of the song is the listener's own pause, in a session too.)
         partyStopped = !playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && partyStops && !_sleepEndOfSong.value
         // Paused at the end of the song for the sleep timer: done; playing on from here goes on as usual.
         if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && _sleepEndOfSong.value) {
             c.resumeOnConnect.sleepEnded()
+            _sleepStopped.value = true
             setSleepEndOfSong(false)
         }
     }
@@ -2042,7 +2048,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             }
             if (_sleepAt.value == target) {
                 // (Only music the timer stopped: paused before it ran out, it was the listener's pause.)
-                if (player?.playWhenReady == true) c.resumeOnConnect.sleepEnded()
+                if (player?.playWhenReady == true) { c.resumeOnConnect.sleepEnded(); _sleepStopped.value = true }
                 player?.pause()
                 service?.listenerPaused()
                 _sleepAt.value = 0

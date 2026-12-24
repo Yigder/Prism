@@ -321,7 +321,7 @@ fun TvPlayerPage(nav: TvNav) {
         when (panel) {
             Panel.NONE -> Unit
             Panel.QUEUE -> TvPanel("queue", close) { TvQueuePlace(nav) }
-            Panel.MORE -> TvPanel("more", close) { TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close)) }
+            Panel.MORE -> TvPanel("more", close) { TvMorePanel(nav, song, singReady, close) }
         }
     }
 }
@@ -389,7 +389,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.TvQueuePlace(nav: TvNav
 fun TvLyricsPage(nav: TvNav) = TvSongLyrics({ nav.back() })
 
 /**
- * The ⋯ of a song (the player's and the video's): its album, its artists, and Sing once this TV passed Sing's speed
+ * The song's part of the ⋯ ([TvMorePanel]): its album, its artists, and Sing once this TV passed Sing's speed
  * check. [close] puts the panel away first.
  */
 internal fun songActions(c: AppContainer, nav: TvNav, s: com.prism.music.data.model.Song?, singReady: Boolean, close: () -> Unit): List<TvAction> = buildList {

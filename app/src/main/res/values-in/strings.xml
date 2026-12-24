@@ -5837,6 +5837,7 @@
     <string name="tv_ambient_cover">Sampul dan lirik</string>
     <string name="tv_ambient_black">Hitam</string>
     <string name="tv_ambient_black_info">Membuat layar hitam pekat sementara musik terus diputar, untuk TV OLED atau ruangan gelap.</string>
+    <string name="tv_black_screen">Layar hitam</string>
     <string name="spot_mobile_data">Juga di data seluler</string>
     <string name="spot_mobile_data_info">Baca ulang playlist Spotify dan Lagu yang Disukai sekali sehari lewat data seluler juga, tanpa menunggu Wi-Fi.</string>
     <string name="played_tap_title">Mengetuk lagu yang sudah diputar saat diacak</string>
