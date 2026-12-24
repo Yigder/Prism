@@ -1210,7 +1210,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             scheduleSave()
             return
         }
-        if (player.playWhenReady) mediaItem?.mediaId?.let(c.queue::heardSong)
+        if (player.playWhenReady) mediaItem?.mediaId?.let(c.player::noteHeard)
         val tapped = c.queue.listenerPick.also { c.queue.listenerPick = null }
         val prismLeft = c.queue.leftByPrism.also { c.queue.leftByPrism = null }
         // Previous: the song left is the one that comes next again.
@@ -1619,8 +1619,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // #216: the explicit song left current when none that may play came after it stays paused, whatever presses Play.
         if (!playWhenReady || c.queue.followingHost) return
         val song = player.currentMediaItem?.toSong() ?: return
-        // (Not while history is paused: what's played then doesn't make it a queue to keep later.)
-        if (!com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) c.queue.heardSong(song.id)
+        c.player.noteHeard(song.id)
         if (!com.prism.music.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, song)) {
             player.pause()
             c.player.reportError(tr(R.string.explicit_none_left))

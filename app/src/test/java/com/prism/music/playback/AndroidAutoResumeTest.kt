@@ -305,7 +305,9 @@ class AndroidAutoResumeTest {
             val port = (together.state.value as com.prism.music.playback.together.TogetherState.Hosting).port
             s.onTaskRemoved(null)
             assertEquals(com.prism.music.playback.together.TogetherState.Idle, together.state.value)
-            assertTrue("its port is closed", runCatching { java.net.Socket(local, port).close() }.isFailure)
+            // (The thread waiting on it lets it go, a moment after it's told: at once on a quiet computer, not on a busy one.)
+            val closed = System.currentTimeMillis() + 5_000
+            while (runCatching { java.net.Socket(local, port).close() }.isSuccess) { assertTrue("its port is closed", System.currentTimeMillis() < closed); Thread.sleep(20) }
         } finally { together.leave(); together.openServer = was }
     }
 

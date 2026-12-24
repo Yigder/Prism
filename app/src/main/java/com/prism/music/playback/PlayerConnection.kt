@@ -827,6 +827,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** "While it's paused, nothing you play or search is kept": no earlier queue is written then either. */
     private fun historyPaused() = com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)
 
+    /** A song of the queue started: enough of them make it one to keep. Not while history is paused, so it isn't kept for those later. */
+    internal fun noteHeard(id: String) { if (!historyPaused()) c.queue.heardSong(id) }
+
     /** What [keepEarlier] keeps, put together off the main thread; null when there's nothing to keep. */
     internal fun queueBefore(): (() -> EarlierQueue?)? {
         // (A new queue still waiting on the fade-out: the one on the player was looked at when that was asked for, and
@@ -1104,7 +1107,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             if (at > 0) p.removeMediaItems(0, at)
             if (heard.isNotEmpty()) p.addMediaItems(0, heard)
         }
-        if (p.playWhenReady) p.currentMediaItem?.mediaId?.let(c.queue::heardSong)
+        if (p.playWhenReady) p.currentMediaItem?.mediaId?.let(::noteHeard)
         // As a new queue would be: this song and the radio to follow, in order. I197 (#731): what was played before it
         // stays where it is, under "Just played".
         djNext = false
