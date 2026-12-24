@@ -464,7 +464,7 @@ fun main(args: Array<String>) {
             // Song extras (milestone 4, B12): own covers and artist photos, versions, credits, details, own best parts.
             val songExtras = remember(player) {
                 val plays = database?.let { desktop.replay.DatabaseReplay(it) }
-                desktop.data.extras.SongExtrasSetup.create(dataDir, ytm, player, net.resolver) { id -> plays?.playsOf(id, System.currentTimeMillis()) ?: 0 }
+                desktop.data.extras.SongExtrasSetup.create(dataDir, ytm, player, net.resolver, fileCredits = { offline.local?.credits(it).orEmpty() }) { id -> plays?.playsOf(id, System.currentTimeMillis()) ?: 0 }
             }
             // The page Prism opens on (Sidebar & player bar → Open Prism on), as the phone picks it.
             val navigator = remember { DesktopNavigator(desktop.ui.chrome.startRoute(settingsRepo.current)) }
