@@ -33,6 +33,8 @@ class OfflineTrackOpener(
     override fun open(song: Song, startMs: Long, key: Long): Track {
         val f = runCatching { fileFor(song) }.getOrNull()
         if (f == null) {
+            // Moved, deleted, or on a phone or another computer: YouTube has nothing under a file's id.
+            if (song.isLocal) throw java.io.IOException(com.prism.music.tr(com.prism.music.R.string.d_file_not_here))
             if (!song.isLocal && offlineMode()) {
                 throw com.prism.music.data.OfflineModeException(com.prism.music.data.OfflineMode.message(true))
             }

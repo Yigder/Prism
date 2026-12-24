@@ -489,4 +489,5 @@
     <string name="d_party_copied">連結已複製。貼到傳給朋友的訊息裡吧。</string>
     <string name="d_party_waits">如果到時 Prism Music 正在執行，派對會自動開始。</string>
     <string name="d_whats_new_cards">長按一行歌詞，最多選五行，然後按一下「%1$s」。從五種樣式中選一種，再選「%2$s」或「%3$s」，即可儲存或複製卡片。</string>
+    <string name="d_file_not_here">這首歌的檔案不在這台電腦上</string>
 </resources>

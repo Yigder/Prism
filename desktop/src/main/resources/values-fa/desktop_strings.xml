@@ -490,4 +490,5 @@
     <string name="d_party_copied">پیوند کپی شد. آن را در پیامی به دوستانتان بچسبانید.</string>
     <string name="d_party_waits">اگر آن زمان Prism Music در حال اجرا باشد، خودش شروع می‌شود.</string>
     <string name="d_whats_new_cards">روی یک سطر متن ترانه نگه دارید تا حداکثر پنج سطر را انتخاب کنید، سپس روی %1$s کلیک کنید. یکی از پنج سبک و %2$s یا %3$s را انتخاب کنید و کارت را ذخیره یا کپی کنید.</string>
+    <string name="d_file_not_here">فایل آن روی این رایانه نیست</string>
 </resources>

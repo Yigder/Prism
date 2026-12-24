@@ -231,6 +231,39 @@ class LocalFilesTest {
         assertEquals(File(drop, "1.mp3"), offline.playFile(queue[0])!!.file)
     }
 
+    /** The queue comes back after a restart with their ids alone: they still play, covers and all. */
+    @Test fun filesOpenedFromOutsideStillPlayAfterARestart() {
+        val drop = tmp.newFolder("drop4")
+        val one = mp3().copyTo(File(drop, "1.mp3"))
+        val two = flac().copyTo(File(drop, "2.flac"))
+        val data = tmp.newFolder("data4")
+        val before = LocalLibrary(data, scope).also { opened += it }
+        val art = File(File(data, "local_art").apply { mkdirs() }, "cover.img").apply { writeText("a cover") }
+        val songs = before.open(listOf(one, two)).map { it.song }
+        assertEquals(2, songs.size)
+        before.open(listOf(one))
+        before.close()
+        // (The made-up files carry no cover: the first is given one.)
+        val kept = File(data, "opened_files.json")
+        kept.writeText(kept.readText().replaceFirst("\"path\"", "\"art\":" + kotlinx.serialization.json.JsonPrimitive(art.path) + ",\"path\""))
+
+        val lib = LocalLibrary(data, scope).also { opened += it }
+        val downloads = DesktopDownloads(data, FileFetcher(OkHttpClient(), { _, _ -> error("no network in this test") }), scope).also { opened += it }
+        val offline = Offline(downloads, DesktopNetwork(scope), OfflineCovers(File(data, "covers"), OkHttpClient()), scope = scope, dataDir = data, local = lib)
+        assertEquals(listOf(one, two), songs.map { offline.playFile(it)?.file })
+        assertTrue("they are no part of the folders", lib.tracks.value.isEmpty())
+        lib.scan()
+        assertTrue("a look at the folders leaves their covers", art.isFile)
+
+        // One that is gone says so, and YouTube is never asked for it.
+        assertTrue(two.delete())
+        val opener = offline.opener(object : desktop.player.TrackOpener {
+            override fun open(song: com.prism.music.data.model.Song, startMs: Long, key: Long): desktop.player.Track = error("asked YouTube for ${song.id}")
+        })
+        val e = runCatching { opener.open(songs[1], 0, 1) }.exceptionOrNull()
+        assertEquals("Its file isn't on this computer", e?.message)
+    }
+
     @Test fun theAppsOpenFilesPlaysThemOrSaysItCant() {
         val data = tmp.newFolder("data3")
         val downloads = DesktopDownloads(data, FileFetcher(OkHttpClient(), { _, _ -> error("no network in this test") }), scope).also { opened += it }

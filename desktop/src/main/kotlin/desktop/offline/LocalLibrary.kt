@@ -95,6 +95,7 @@ class LocalLibrary(
     private val awayLookMs: Long = AWAY_LOOK_MS,
 ) : AutoCloseable {
     private val indexFile = File(dataDir, "local_files.json")
+    private val openedFile = File(dataDir, "opened_files.json")
     private val artDir = File(dataDir, "local_art")
     private val prefs = FilePrefs(File(File(dataDir, "prefs"), "$PREFS.json"))
     private val json = Json { ignoreUnknownKeys = true }
@@ -125,8 +126,13 @@ class LocalLibrary(
     private val _scanning = MutableStateFlow(false)
     val scanning: StateFlow<Boolean> = _scanning
 
-    /** Files opened from outside (Open with, a drop): playable by id, not part of the folders. */
+    /**
+     * Files opened from outside (Open with, a drop): playable by id, not part of the folders. Kept on disk too, newest
+     * last, as the queue (and Replay's or a playlist's song) comes back after a restart with nothing but the id.
+     */
     private val opened = ConcurrentHashMap<String, LocalTrack>()
+    /** What `opened_files.json` holds. Changed under [loadLock]. */
+    @Volatile private var openedKept: List<LocalTrack> = emptyList()
 
     private val watchLock = Any()
     private var watcher: WatchService? = null
@@ -150,6 +156,8 @@ class LocalLibrary(
             if (loaded) return
             indexReadOn = Thread.currentThread().name
             setTracks(readIndex())
+            openedKept = readIndex(openedFile)
+            openedKept.forEach { opened.putIfAbsent(it.id, it) }
             loaded = true
         }
     }
@@ -212,7 +220,7 @@ class LocalLibrary(
             else before.values.filter { t -> t.path !in here && missing.any { File(t.path).startsWith(it) } }
             writeIndex(list + away)
             // Covers of files no longer here go.
-            val arts = (list + away).mapNotNull { it.art }.toSet()
+            val arts = (list + away + opened.values).mapNotNull { it.art }.toSet()
             artDir.listFiles()?.filter { it.path !in arts }?.forEach { it.delete() }
             lookForAway(missing)
         } finally {
@@ -233,10 +241,25 @@ class LocalLibrary(
     }
 
     /** A file given from outside (Open with), read now and playable by its id. */
-    fun open(file: File): LocalTrack? {
-        val f = file.absoluteFile
-        trackOf(idOf(f.path))?.let { return it }
-        return read(f)?.also { opened[it.id] = it }
+    fun open(file: File): LocalTrack? = open(listOf(file)).firstOrNull()
+
+    /** As [open], for many: the ones that can be read, in their order. */
+    fun open(files: List<File>): List<LocalTrack> {
+        ensureLoaded()
+        val got = files.mapNotNull { file ->
+            val f = file.absoluteFile
+            val id = idOf(f.path)
+            byId[id] ?: opened[id]?.takeIf { it.size == f.length() && it.modified == f.lastModified() }
+                ?: runCatching { read(f) }.getOrNull()?.also { opened[id] = it }
+        }
+        val fresh = got.filter { it.id !in byId }.distinctBy { it.id }
+        if (fresh.isNotEmpty()) synchronized(loadLock) {
+            val ids = fresh.mapTo(HashSet()) { it.id }
+            // (All of the latest, however many: they are the queue now.)
+            openedKept = openedKept.filter { it.id !in ids }.takeLast((KEPT_OPENED - fresh.size).coerceAtLeast(0)) + fresh
+            writeIndex(openedKept, openedFile)
+        }
+        return got
     }
 
     /** Reads one file: its tags (Jaudiotagger), else its sound alone (Prism's decoders) with its name for a title. */
@@ -356,11 +379,11 @@ class LocalLibrary(
 
     // ------------------------------------------------------------------ The kept list
 
-    private fun readIndex(): List<LocalTrack> =
-        runCatching { json.decodeFromString(ListSerializer(LocalTrack.serializer()), indexFile.readText()) }.getOrDefault(emptyList())
+    private fun readIndex(file: File = indexFile): List<LocalTrack> =
+        runCatching { json.decodeFromString(ListSerializer(LocalTrack.serializer()), file.readText()) }.getOrDefault(emptyList())
 
-    private fun writeIndex(list: List<LocalTrack>) {
-        runCatching { desktop.data.writeWhole(indexFile, json.encodeToString(ListSerializer(LocalTrack.serializer()), list)) }
+    private fun writeIndex(list: List<LocalTrack>, file: File = indexFile) {
+        runCatching { desktop.data.writeWhole(file, json.encodeToString(ListSerializer(LocalTrack.serializer()), list)) }
     }
 
     companion object {
@@ -368,6 +391,8 @@ class LocalLibrary(
         private const val KEY_FOLDERS = "folders"
         const val WATCH_SETTLE_MS = 1_500L
         const val AWAY_LOOK_MS = 60_000L
+        /** Files opened from outside that are remembered across restarts. */
+        const val KEPT_OPENED = 2_000
 
         /** Windows watches a whole folder tree with one handle (ExtendedWatchEventModifier.FILE_TREE). */
         private val TREE_WATCH = System.getProperty("os.name").orEmpty().startsWith("Windows")

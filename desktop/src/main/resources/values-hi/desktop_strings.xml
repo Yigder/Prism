@@ -490,4 +490,5 @@
     <string name="d_party_copied">लिंक कॉपी हो गया। इसे दोस्तों को संदेश में पेस्ट करें।</string>
     <string name="d_party_waits">अगर उस समय Prism Music चल रहा हो, तो यह अपने आप शुरू होती है।</string>
     <string name="d_whats_new_cards">पाँच तक लाइनें चुनने के लिए बोल की किसी लाइन को दबाकर रखें, फिर %1$s पर क्लिक करें। पाँच में से एक स्टाइल और %2$s या %3$s चुनें, फिर कार्ड सेव या कॉपी करें।</string>
+    <string name="d_file_not_here">इसकी फ़ाइल इस कंप्यूटर पर नहीं है</string>
 </resources>

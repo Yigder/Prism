@@ -490,4 +490,5 @@
     <string name="d_party_copied">لنک کاپی ہو گیا۔ اسے دوستوں کے پیغام میں پیسٹ کریں۔</string>
     <string name="d_party_waits">اگر اس وقت Prism Music چل رہا ہو تو یہ خود شروع ہو جاتی ہے۔</string>
     <string name="d_whats_new_cards">پانچ تک سطریں چننے کے لیے بول کی کسی سطر کو دبائے رکھیں، پھر %1$s پر کلک کریں۔ پانچ میں سے ایک اسٹائل اور %2$s یا %3$s چنیں، پھر کارڈ محفوظ یا کاپی کریں۔</string>
+    <string name="d_file_not_here">اس کی فائل اس کمپیوٹر پر نہیں ہے</string>
 </resources>

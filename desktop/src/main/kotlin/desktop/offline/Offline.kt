@@ -137,7 +137,7 @@ class Offline(
                 }.sortedBy { it.path.lowercase() }
                 else listOf(f).filter { it.isFile }
             }
-            val songs = files.mapNotNull { runCatching { lib.open(it) }.getOrNull()?.song }
+            val songs = lib.open(files).map { it.song }
             if (songs.isNotEmpty()) p.playQueue(songs, 0) else onNothing()
         }
     }

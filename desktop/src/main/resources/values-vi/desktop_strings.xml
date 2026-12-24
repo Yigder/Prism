@@ -489,4 +489,5 @@
     <string name="d_party_copied">Đã sao chép liên kết. Hãy dán vào tin nhắn gửi bạn bè.</string>
     <string name="d_party_waits">Bữa tiệc tự bắt đầu nếu lúc đó Prism Music đang chạy.</string>
     <string name="d_whats_new_cards">Nhấn giữ một dòng lời để chọn tối đa năm dòng, rồi bấm %1$s. Chọn một trong năm kiểu, %2$s hoặc %3$s, rồi lưu hoặc sao chép thẻ.</string>
+    <string name="d_file_not_here">Tệp của bài này không có trên máy tính này</string>
 </resources>

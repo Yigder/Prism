@@ -490,4 +490,5 @@
     <string name="d_party_copied">Link másolva. Illeszd be egy üzenetbe a barátaidnak.</string>
     <string name="d_party_waits">Magától elindul, ha a Prism Music akkor fut.</string>
     <string name="d_whats_new_cards">Tartsd nyomva a dalszöveg egy sorát, válassz legfeljebb ötöt, majd kattints: %1$s. Válassz az öt stílus közül, valamint: %2$s vagy %3$s, aztán mentsd vagy másold a kártyát.</string>
+    <string name="d_file_not_here">A fájlja nincs ezen a számítógépen</string>
 </resources>

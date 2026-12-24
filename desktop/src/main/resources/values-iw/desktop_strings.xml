@@ -492,4 +492,5 @@
     <string name="d_party_copied">הקישור הועתק. אפשר להדביק אותו בהודעה לחברים.</string>
     <string name="d_party_waits">היא מתחילה מעצמה אם Prism Music פועל אז.</string>
     <string name="d_whats_new_cards">לחיצה ארוכה על שורה במילים בוחרת עד חמש שורות, ואז לוחצים על %1$s. בוחרים אחד מחמישה סגנונות, %2$s או %3$s, ושומרים או מעתיקים את הכרטיס.</string>
+    <string name="d_file_not_here">הקובץ שלו לא נמצא במחשב הזה</string>
 </resources>

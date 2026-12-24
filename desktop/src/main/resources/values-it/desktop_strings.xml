@@ -491,4 +491,5 @@
     <string name="d_party_copied">Link copiato. Incollalo in un messaggio ai tuoi amici.</string>
     <string name="d_party_waits">Inizia da sola se in quel momento Prism Music è in esecuzione.</string>
     <string name="d_whats_new_cards">Tieni premuta una riga del testo per sceglierne fino a cinque, poi fai clic su %1$s. Scegli uno dei cinque stili, %2$s o %3$s, e salva o copia la scheda.</string>
+    <string name="d_file_not_here">Il suo file non è su questo computer</string>
 </resources>

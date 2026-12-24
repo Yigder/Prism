@@ -489,4 +489,5 @@
     <string name="d_party_copied">링크를 복사했어요. 친구에게 보낼 메시지에 붙여넣으세요.</string>
     <string name="d_party_waits">그때 Prism Music이 실행 중이면 저절로 시작돼요.</string>
     <string name="d_whats_new_cards">가사 한 줄을 길게 눌러 최대 다섯 줄을 고른 다음 %1$s 버튼을 클릭하세요. 다섯 가지 스타일 중 하나와 %2$s 또는 %3$s 형태를 고르고 카드를 저장하거나 복사하세요.</string>
+    <string name="d_file_not_here">이 곡의 파일이 이 컴퓨터에 없어요</string>
 </resources>

@@ -490,4 +490,5 @@
     <string name="d_party_copied">Link kopiert. Füge ihn in eine Nachricht an deine Freunde ein.</string>
     <string name="d_party_waits">Sie beginnt von selbst, wenn Prism Music dann läuft.</string>
     <string name="d_whats_new_cards">Halte eine Zeile im Songtext gedrückt, wähle bis zu fünf und klicke auf %1$s. Wähle einen von fünf Stilen sowie %2$s oder %3$s und speichere oder kopiere die Karte.</string>
+    <string name="d_file_not_here">Die Datei ist nicht auf diesem Computer</string>
 </resources>

@@ -489,4 +489,5 @@
     <string name="d_party_copied">คัดลอกลิงก์แล้ว วางในข้อความถึงเพื่อนของคุณ</string>
     <string name="d_party_waits">จะเริ่มเองถ้าตอนนั้น Prism Music ทำงานอยู่</string>
     <string name="d_whats_new_cards">กดค้างที่บรรทัดเนื้อเพลงเพื่อเลือกได้สูงสุดห้าบรรทัด แล้วคลิก %1$s เลือกหนึ่งในห้าสไตล์และ %2$s หรือ %3$s จากนั้นบันทึกหรือคัดลอกการ์ด</string>
+    <string name="d_file_not_here">ไฟล์ของเพลงนี้ไม่ได้อยู่ในคอมพิวเตอร์เครื่องนี้</string>
 </resources>
