@@ -770,6 +770,7 @@ fun main(args: Array<String>) {
                 state = playerState,
                 notifier = services.notifier,
                 liked = currentLiked,
+                onPrevious = { player.previous() },
                 onTogglePlay = { player.togglePlay() },
                 onNext = { player.next() },
                 onToggleLike = ::toggleCurrentLikeFromChrome,
@@ -812,6 +813,15 @@ fun main(args: Array<String>) {
                                     window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
                                     window.toFront()
                                     window.requestFocus()
+                                }
+                            }
+
+                            // Previous, Play/Pause and Next on the taskbar button's preview: the player bar's player.
+                            TaskbarThumbButtons(window, playing = away?.state?.playing ?: playerState.playing) { button ->
+                                when (button) {
+                                    desktop.os.ThumbButton.PREVIOUS -> away?.previous() ?: player.previous()
+                                    desktop.os.ThumbButton.PLAY_PAUSE -> away?.togglePlay() ?: player.togglePlay()
+                                    desktop.os.ThumbButton.NEXT -> away?.next() ?: player.next()
                                 }
                             }
 

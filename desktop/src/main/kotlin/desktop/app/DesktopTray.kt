@@ -13,6 +13,7 @@ fun ApplicationScope.DesktopTray(
     /** Prism's notifications are shown from the tray icon (Windows shows them under Prism's name); null: none. */
     notifier: desktop.services.DesktopNotifier? = null,
     liked: Boolean = false,
+    onPrevious: () -> Unit,
     onTogglePlay: () -> Unit,
     onNext: () -> Unit,
     onToggleLike: () -> Unit = {},
@@ -43,8 +44,7 @@ fun ApplicationScope.DesktopTray(
         menu = {
             Item(header, enabled = false, onClick = {})
             Separator()
-            Item(if (state.playing) com.prism.music.tr(com.prism.music.R.string.widget_pause) else com.prism.music.tr(com.prism.music.R.string.widget_play), onClick = onTogglePlay)
-            Item(com.prism.music.tr(com.prism.music.R.string.widget_next), onClick = onNext)
+            trayTransport(state.playing, onPrevious, onTogglePlay, onNext).forEach { Item(it.label, onClick = it.onClick) }
             Item(likeLabel, enabled = hasTrack, onClick = onToggleLike)
             Separator()
             Item(com.prism.music.tr(com.prism.music.R.string.d_open_prism), onClick = onOpenMain)
@@ -55,3 +55,12 @@ fun ApplicationScope.DesktopTray(
         },
     )
 }
+
+internal class TrayRow(val label: String, val onClick: () -> Unit)
+
+/** The tray menu's transport rows: Previous, Play or Pause, Next. */
+internal fun trayTransport(playing: Boolean, onPrevious: () -> Unit, onTogglePlay: () -> Unit, onNext: () -> Unit): List<TrayRow> = listOf(
+    TrayRow(com.prism.music.tr(com.prism.music.R.string.widget_previous), onPrevious),
+    TrayRow(com.prism.music.tr(if (playing) com.prism.music.R.string.widget_pause else com.prism.music.R.string.widget_play), onTogglePlay),
+    TrayRow(com.prism.music.tr(com.prism.music.R.string.widget_next), onNext),
+)
