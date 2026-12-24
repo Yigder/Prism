@@ -268,6 +268,11 @@ class HomeSectionsRulesTest {
             repeat(3) { kotlinx.coroutines.withTimeout(5_000) { s.makeAhead(HolidayMixes.on(day)).join() } }
             kotlinx.coroutines.withTimeout(5_000) { store().makeAhead(HolidayMixes.on(day)).join() }
             assertEquals("the first one only, once (I346)", 1, builds)
+            // Nor by a pin on Home; a mix the listener opens is still asked for.
+            assertNull(kotlinx.coroutines.withTimeout(5_000) { store().mixForPin(HolidayMixes.on(day)[1].id) })
+            assertEquals(1, builds)
+            assertNull(kotlinx.coroutines.withTimeout(5_000) { store().mix(HolidayMixes.on(day)[1].id) })
+            assertEquals(2, builds)
         } finally { scope.cancel() }
     }
 

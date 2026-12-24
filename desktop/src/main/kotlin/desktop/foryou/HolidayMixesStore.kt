@@ -99,11 +99,27 @@ class HolidayMixesStore(
         return making(def).await()?.let { toMix(def, it) }
     }
 
+    /**
+     * Mix [id] for a pin on Home, which nobody has opened: as [mix], but one at a time, and what is kept is all there is for
+     * [HOLD_MS] after one couldn't be made (see [makeAhead]).
+     */
+    suspend fun mixForPin(id: String): Mix? {
+        val def = HolidayMixes.byId(id) ?: return null
+        if (!def.shownOn(today())) return null
+        if (kept(def) == null) {
+            if (withContext(Dispatchers.IO) { holding() }) return null
+            background.withLock { if (kept(def) == null && !holding() && making(def).await() == null) withContext(Dispatchers.IO) { hold() } }
+            if (kept(def) == null) return null
+        }
+        return mix(id)
+    }
+
     private suspend fun remake(mix: HolidayMix) {
         if (com.prism.music.data.OfflineMode.active) return
         background.withLock {
             if (fresh(kept(mix))) return
-            making(mix).await()
+            if (withContext(Dispatchers.IO) { holding() }) return
+            if (!fresh(making(mix).await())) withContext(Dispatchers.IO) { hold() }
         }
     }
 
@@ -121,11 +137,12 @@ class HolidayMixesStore(
             var first = true
             for (mix in todo) {
                 if (com.prism.music.data.OfflineMode.active) return@launch
-                if (kept(mix) != null) continue
+                if (kept(mix) != null || !mix.shownOn(today())) continue
                 if (withContext(Dispatchers.IO) { holding() }) return@launch
                 if (!first) delay(betweenMs)
                 first = false
                 background.withLock {
+                    if (com.prism.music.data.OfflineMode.active) return@launch
                     if (kept(mix) == null) runCatching { making(mix).await() }.onFailure { if (it is CancellationException) throw it }
                 }
                 if (kept(mix) == null) { withContext(Dispatchers.IO) { hold() }; return@launch }

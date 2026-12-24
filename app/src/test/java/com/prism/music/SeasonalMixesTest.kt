@@ -172,6 +172,31 @@ class SeasonalMixesTest {
         assertEquals(shown.size, made.size - 2)
     }
 
+    // Pins on Home and the weekly remake ask by themselves too, so they keep to the same pause.
+    @Test fun pinsAndOldMixesLeaveYouTubeAloneOnceItRefuses() = runBlocking {
+        val made = Collections.synchronizedList(ArrayList<String>())
+        val s = seasonal({ m, _ -> made += m.key; emptyList() })
+        // Four pins drawn at once, twice.
+        repeat(2) { withTimeout(5_000) { shown.take(4).map { m -> async(Dispatchers.Default) { s.mixForPin(m.id) } }.forEach { assertNull(it.await()) } } }
+        assertEquals("one of the four, once", 1, made.size)
+        // A mix from two weeks ago opens as it is, and isn't made again now.
+        val old = shown[5]
+        s.keep(old.id, songs(old.key))
+        val f = File(tmp.root, old.key + ".json")
+        f.writeText(f.readText().replace(Regex("\"made\":\\d+"), "\"made\":" + (System.currentTimeMillis() - 14 * 86_400_000L)))
+        val again = seasonal({ m, _ -> made += m.key; emptyList() })
+        repeat(3) { assertEquals(songs(old.key).size, withTimeout(5_000) { again.mix(old.id) }!!.songs.size); delay(100) }
+        assertEquals(1, made.size)
+        // Without a pause the old one is asked for once, and a refusal starts the pause.
+        File(tmp.root, "ahead-failed").delete()
+        val fresh = seasonal({ m, _ -> made += m.key; emptyList() })
+        repeat(3) { withTimeout(5_000) { fresh.mix(old.id) }; delay(200) }
+        assertEquals(2, made.size)
+        // A pin whose mix can be made shows it.
+        File(tmp.root, "ahead-failed").delete()
+        assertNotNull(withTimeout(5_000) { seasonal({ m, _ -> songs(m.key) }).mixForPin(shown[2].id) })
+    }
+
     @Test fun theMixesMadeAheadAreMinutesApart() = runBlocking {
         val made = Collections.synchronizedList(ArrayList<String>())
         val s = seasonal({ m, _ -> made += m.key; songs(m.key) }, between = 60_000)

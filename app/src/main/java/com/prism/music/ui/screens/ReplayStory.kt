@@ -53,6 +53,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -597,6 +598,10 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
         go(index + 1)
     }
 
+    // The slide shared last, drawn finished (LocalSlideDone), and when the one on screen came in.
+    var done by remember { mutableIntStateOf(-1) }
+    val cameIn = remember(index) { System.currentTimeMillis() }
+
     val slide = slides[index]
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val base by animateColorAsState(slide.colors[0], tween(700), label = "base")
@@ -637,15 +642,17 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
                 targetState = index,
                 transitionSpec = {
                     if (stillSlides) fadeIn(tween(250)) togetherWith fadeOut(tween(200))
-                    else (fadeIn(tween(450)) + scaleIn(tween(450), initialScale = 1.06f)) togetherWith fadeOut(tween(250))
+                    else (fadeIn(tween(SLIDE_IN_MS)) + scaleIn(tween(SLIDE_IN_MS), initialScale = 1.06f)) togetherWith fadeOut(tween(250))
                 },
                 label = "slide",
             ) { i ->
-                SlideView(slides[i], story, onReplay = { go(0) }, onPlayAll = {
-                    handedOff[0] = true
-                    c.player.playQueue(story.songs.map { it.toSong() }, 0, QueueSource(QueueKind.REPLAY, (if (story.rewind) tr(R.string.rewind_2) else tr(R.string.replay_4)) + story.title))
-                    onDismiss()
-                })
+                CompositionLocalProvider(LocalSlideDone provides (i == done)) {
+                    SlideView(slides[i], story, onReplay = { go(0) }, onPlayAll = {
+                        handedOff[0] = true
+                        c.player.playQueue(story.songs.map { it.toSong() }, 0, QueueSource(QueueKind.REPLAY, (if (story.rewind) tr(R.string.rewind_2) else tr(R.string.replay_4)) + story.title))
+                        onDismiss()
+                    })
+                }
             }
         }
         StoryBrand(story)
@@ -667,7 +674,11 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
                 // Any slide as a picture (the summary has its own card too).
                 IconButton(onClick = {
                     paused = true
+                    done = index
                     scope.launch {
+                        // Once it has faded in, and is drawn finished.
+                        delay((SLIDE_IN_MS + 50 - (System.currentTimeMillis() - cameIn)).coerceIn(0L, SLIDE_IN_MS + 50L))
+                        repeat(3) { withFrameMillis { } }
                         val name = if (story.rewind) tr(R.string.rewind_3) else tr(R.string.replay_2)
                         if (!shareLayer(context, slideLayer, "prism-${name.lowercase()}-${index + 1}.png", tr(R.string.my_prism, name, story.title), tr(R.string.share_this_slide))) {
                             Toast.makeText(context, tr(R.string.couldn_t_share_this_slide), Toast.LENGTH_SHORT).show()
@@ -843,10 +854,16 @@ internal fun fittedSize(start: Float, room: Int, width: (Float) -> Int): Float {
 /** Below this, a title stops being one. */
 private const val FIT_MIN_SP = 12f
 
+/** How long a slide takes to come in. */
+private const val SLIDE_IN_MS = 450
+
 /** Whether the story draws still: Reduce motion, or Performance mode (which turns it on, [AppSettings.effective]). */
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 private fun still(): Boolean = com.prism.music.ui.theme.LocalUi.current.reduceMotion
+
+/** Whether this slide's figures and rows are all in place at once: it's being shared, and its picture shows the end, not "18h" on the way to 82. */
+private val LocalSlideDone = androidx.compose.runtime.compositionLocalOf { false }
 
 /**
  * A slow back-and-forth (or, [reverse] false, round-and-round) between [from] and [to] for a slide's ornament; held at
@@ -866,18 +883,18 @@ private fun drift(from: Float, to: Float, ms: Int, rest: Float = from, reverse: 
 /** A figure or bar growing to [target] after [delayMs]; there at once when the story draws still. */
 @Composable
 private fun grow(target: Float, delayMs: Long, ms: Int, easing: androidx.compose.animation.core.Easing = androidx.compose.animation.core.FastOutSlowInEasing): Float {
-    val still = still()
+    val still = still() || LocalSlideDone.current
     val a = remember { Animatable(if (still) target else 0f) }
     LaunchedEffect(target, still) {
         if (still) a.snapTo(target) else { delay(delayMs); a.animateTo(target, tween(ms, easing = easing)) }
     }
-    return a.value
+    return if (still) target else a.value
 }
 
 /** Rises and fades in after [delayMs] (at once, without moving, when the story draws still). */
 @Composable
 private fun Modifier.reveal(delayMs: Int): Modifier {
-    if (still()) return this
+    if (still() || LocalSlideDone.current) return this
     val a = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         delay(delayMs.toLong())
@@ -943,11 +960,11 @@ private fun StoryBrand(story: ReplayStory) {
 
 /** One slide on its own, as a shared slide's picture has it: backdrop, slide and the story's name (for render tests). */
 @Composable
-internal fun StorySlide(kind: com.prism.music.data.StoryPart, s: ReplayStory) {
+internal fun StorySlide(kind: com.prism.music.data.StoryPart, s: ReplayStory, done: Boolean = false) {
     val slide = slidesFor(s).firstOrNull { it.kind == kind } ?: Slide(kind, null, palette(0xFF0C0C14, 0xFF7C5CFF, 0xFFFF3B5C, 0xFF00C2FF))
     Box(Modifier.fillMaxSize().background(slide.colors[0])) {
         Backdrop(slide.colors[0], slide.colors[1], slide.colors[2], slide.colors[3])
-        SlideView(slide, s, onReplay = {}, onPlayAll = {})
+        CompositionLocalProvider(LocalSlideDone provides done) { SlideView(slide, s, onReplay = {}, onPlayAll = {}) }
         StoryBrand(s)
     }
 }
