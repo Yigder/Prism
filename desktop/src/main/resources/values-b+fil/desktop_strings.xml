@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">Hinihintay ang telepono. Kung hindi pa ito mag-sync agad, i-scan ulit ang QR code.</string>
     <string name="d_sync_mark_failed">Naka-sign in na sa %1$s, pero hindi na-save ang pagpapares para sa sync. I-scan ulit ang QR code nito.</string>
     <string name="d_sync_firewall">Maaaring itanong ng Windows kung puwedeng gamitin ng Prism ang network mo. Piliin ang Payagan. Dapat nakatakda sa Pribado ang Wi-Fi mo sa bahay sa mga setting ng Windows.</string>
+    <string name="d_credits_performed_by">Inawit ni/ng</string>
+    <string name="d_credits_written_by">Isinulat ni/ng</string>
+    <string name="d_credits_lyrics_by">Liriko ni/ng</string>
+    <string name="d_credits_arranged_by">Inareglo ni/ng</string>
+    <string name="d_credits_produced_by">Ginawa ni</string>
 </resources>

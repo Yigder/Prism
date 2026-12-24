@@ -52,11 +52,12 @@ object ExtrasKit {
         return File(dir, name).apply { writeBytes(bytes) }
     }
 
-    fun extras(dir: File, source: ExtrasSource = FakeExtrasSource(), plays: Int = 0, replayed: MutableList<String> = mutableListOf()) = SongExtras(
+    fun extras(dir: File, source: ExtrasSource = FakeExtrasSource(), plays: Int = 0, replayed: MutableList<String> = mutableListOf(),
+               fileCredits: (String) -> List<Pair<String, List<String>>> = { emptyList() }) = SongExtras(
         OwnCovers(File(dir, "covers")),
         SongVersions(FilePrefs(File(dir, "prefs/song_versions.json"))),
         OwnBestParts(FilePrefs(File(dir, "prefs/best_part_mine.json"))),
-        source, plays = { plays }, replay = { replayed += it },
+        source, plays = { plays }, replay = { replayed += it }, fileCredits = fileCredits,
     )
 }
 
@@ -167,6 +168,17 @@ class SongExtrasDataTest {
         val own = FakeExtrasSource(creditsById = mapOf("song1" to listOf("Produced by" to listOf("B. Made-up"))))
         assertEquals("Produced by", ExtrasKit.extras(File(tmp.root, "b"), own).credits(twin).single().first)
         assertTrue(own.asked.none { it.startsWith("search:") })
+    }
+
+    @Test fun aLocalFilesCreditsComeFromItsTags() = runBlocking {
+        val tags = listOf("Written by" to listOf("A. Made-up"))
+        val source = FakeExtrasSource()
+        val ex = ExtrasKit.extras(tmp.root, source, fileCredits = { if (it == "local:1") tags else emptyList() })
+        assertEquals(tags, ex.credits(ExtrasKit.song("local:1")))
+        assertTrue("YouTube isn't asked", source.asked.isEmpty())
+        // No credits in the file: asked for as before.
+        ex.credits(ExtrasKit.song("local:2"))
+        assertTrue("credits:local:2" in source.asked)
     }
 
     @Test fun versionsAreTheSameTitleAndAPickPlaysAndPersists() = runBlocking {

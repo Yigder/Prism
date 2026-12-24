@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">ফোনের অপেক্ষায়। শিগগিরই সিঙ্ক না হলে আবার QR কোড স্ক্যান করুন।</string>
     <string name="d_sync_mark_failed">%1$s-এ সাইন ইন হয়েছে, কিন্তু সিঙ্কের পেয়ারিং সেভ করা যায়নি। আবার এর QR কোড স্ক্যান করুন।</string>
     <string name="d_sync_firewall">Windows জিজ্ঞেস করতে পারে Prism আপনার নেটওয়ার্ক ব্যবহার করতে পারবে কি না। “অনুমতি দিন” বেছে নিন। Windows সেটিংসে আপনার বাড়ির Wi-Fi “ব্যক্তিগত” করে রাখুন।</string>
+    <string name="d_credits_performed_by">পারফর্ম করেছেন:</string>
+    <string name="d_credits_written_by">লিখেছেন:</string>
+    <string name="d_credits_lyrics_by">গীতিকার:</string>
+    <string name="d_credits_arranged_by">সংগীতায়োজন:</string>
+    <string name="d_credits_produced_by">প্রযোজক:</string>
 </resources>

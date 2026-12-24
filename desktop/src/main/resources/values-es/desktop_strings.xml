@@ -472,4 +472,9 @@
     <string name="d_sync_waiting">Esperando al teléfono. Si no se sincroniza pronto, vuelve a escanear el código QR.</string>
     <string name="d_sync_mark_failed">Sesión iniciada en %1$s, pero no se pudo guardar la vinculación para sincronizar. Vuelve a escanear su código QR.</string>
     <string name="d_sync_firewall">Windows puede preguntar si Prism puede usar tu red. Elige Permitir. Tu Wi-Fi de casa debe estar como Red privada en la configuración de Windows.</string>
+    <string name="d_credits_performed_by">Interpretada por</string>
+    <string name="d_credits_written_by">Escrita por</string>
+    <string name="d_credits_lyrics_by">Letra de</string>
+    <string name="d_credits_arranged_by">Arreglos de</string>
+    <string name="d_credits_produced_by">Producida por</string>
 </resources>

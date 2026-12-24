@@ -32,7 +32,8 @@ object SongExtrasSetup {
      * files (`<data>\prefs\song_versions.json`, `best_part_mine.json`). A version picked plays through [resolver]'s
      * hook (the phone's own), and the song playing now starts again as it, where it was.
      */
-    fun create(dataDir: File, ytm: YouTubeMusic, player: PlayerController, resolver: StreamResolver?, plays: suspend (String) -> Int): SongExtras {
+    fun create(dataDir: File, ytm: YouTubeMusic, player: PlayerController, resolver: StreamResolver?,
+               fileCredits: (String) -> List<Pair<String, List<String>>>, plays: suspend (String) -> Int): SongExtras {
         val prefs = FilePrefsContext.shared(File(dataDir, "prefs"))
         val versions = SongVersions(prefs.getSharedPreferences(VERSIONS, 0))
         resolver?.versionOf = { versions.streamedOf(it) }
@@ -43,6 +44,7 @@ object SongExtrasSetup {
             source = YouTubeExtrasSource(ytm),
             plays = plays,
             replay = { id -> replayIfCurrent(player, id) },
+            fileCredits = fileCredits,
         )
     }
 

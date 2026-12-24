@@ -76,14 +76,18 @@ class SongExtras(
     val source: ExtrasSource,
     val plays: suspend (String) -> Int = { 0 },
     private val replay: (String) -> Unit = {},
+    /** The credits in a local file's own tags, by song id. */
+    private val fileCredits: (String) -> List<Pair<String, List<String>>> = { emptyList() },
 ) {
-    /** The phone's credits, with the same song by title and artist standing in when this upload has none. */
-    suspend fun credits(song: Song): List<Pair<String, List<String>>> = source.credits(song.id).ifEmpty {
+    /** A local file's own credits, else the phone's, with the same song by title and artist standing in when this upload has none. */
+    suspend fun credits(song: Song): List<Pair<String, List<String>>> = ownCredits(song).ifEmpty { source.credits(song.id) }.ifEmpty {
         val want = SearchRank.norm(song.title)
         val twin = runCatching { source.search("${song.title} ${song.primaryArtist}".trim()) }.getOrDefault(emptyList())
             .firstOrNull { it.id != song.id && !it.isVideo && SearchRank.norm(it.title) == want }
         twin?.let { source.credits(it.id) }.orEmpty()
     }
+
+    private fun ownCredits(song: Song) = if (song.isLocal) fileCredits(song.id) else emptyList()
 
     /** Plays and dates of the recording that plays for [song] (its picked version's, if any). */
     suspend fun facts(song: Song): SongFacts = source.facts(versions.streamedOf(song.id) ?: song.id)

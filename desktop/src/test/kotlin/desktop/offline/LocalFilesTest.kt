@@ -89,6 +89,45 @@ class LocalFilesTest {
         assertEquals(listOf(music.path), again.folders.value)
     }
 
+    @Test fun creditsAreReadFromTheFilesTags() {
+        val music = tmp.newFolder("credited")
+        tone(
+            "credited.flac", "-metadata", "composer=A. Made-up", "-metadata", "lyricist=B. Made-up", "-metadata", "arranger=C. Made-up", "-c:a", "flac",
+        ).copyTo(File(music, "a.flac"))
+        opus().copyTo(File(music, "b.opus"))
+        val lib = library()
+        lib.addFolder(music)
+        assertTrue(waitFor { lib.tracks.value.size == 2 && !lib.scanning.value })
+        fun idOf(name: String) = lib.tracks.value.first { it.path.endsWith(name) }.id
+        assertEquals(
+            listOf("Performed by" to listOf("Nobody Real"), "Written by" to listOf("A. Made-up"), "Lyrics by" to listOf("B. Made-up"), "Arranged by" to listOf("C. Made-up")),
+            lib.credits(idOf("a.flac")),
+        )
+        // A file the tag library can't read, and one that isn't here: none.
+        assertTrue(lib.credits(idOf("b.opus")).isEmpty())
+        assertTrue(lib.credits("local:gone").isEmpty())
+    }
+
+    @Test fun arrangersAndProducersAreReadFromId3sListOfPeople() {
+        val people = "arranger\u0000A. Made-up\u0000producer\u0000B. Made-up\u0000arranger\u0000C. Made-up"
+        val v24 = org.jaudiotagger.tag.id3.ID3v24Frame("TIPL").apply { body = org.jaudiotagger.tag.id3.framebody.FrameBodyTIPL(0, people) }
+        val v22 = org.jaudiotagger.tag.id3.ID3v22Frame("IPL").apply { body = org.jaudiotagger.tag.id3.framebody.FrameBodyIPLS(0, people) }
+        val tags = listOf(org.jaudiotagger.tag.id3.ID3v24Tag().apply { setFrame(v24) }, org.jaudiotagger.tag.id3.ID3v22Tag().apply { setFrame(v22) })
+        val music = tmp.newFolder("people")
+        val lib = library()
+        for ((i, tag) in tags.withIndex()) {
+            val f = File(music, "$i.mp3").also { mp3().copyTo(it) }
+            val audio = org.jaudiotagger.audio.AudioFileIO.read(f)
+            audio.tag = tag
+            audio.commit()
+            assertEquals(
+                "$tag",
+                listOf("Arranged by" to listOf("A. Made-up", "C. Made-up"), "Produced by" to listOf("B. Made-up")),
+                lib.credits(lib.open(f)!!.id),
+            )
+        }
+    }
+
     private val windows = System.getProperty("os.name").orEmpty().startsWith("Windows")
 
     @Test fun aFolderThatLoopsBackIsReadOnce() {

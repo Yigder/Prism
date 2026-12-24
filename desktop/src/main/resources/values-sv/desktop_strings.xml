@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">Väntar på telefonen. Om den inte synkar snart, skanna QR-koden igen.</string>
     <string name="d_sync_mark_failed">Inloggad på %1$s, men synkparkopplingen kunde inte sparas. Skanna dess QR-kod igen.</string>
     <string name="d_sync_firewall">Windows kan fråga om Prism får använda ditt nätverk. Välj Tillåt. Ditt wifi hemma bör vara inställt på Privat i Windows-inställningarna.</string>
+    <string name="d_credits_performed_by">Framförd av</string>
+    <string name="d_credits_written_by">Skriven av</string>
+    <string name="d_credits_lyrics_by">Text av</string>
+    <string name="d_credits_arranged_by">Arrangerad av</string>
+    <string name="d_credits_produced_by">Producerad av</string>
 </resources>

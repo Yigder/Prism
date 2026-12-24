@@ -1,10 +1,12 @@
 package desktop.offline
 
 import android.content.FilePrefs
+import com.prism.music.R
 import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
+import com.prism.music.tr
 import desktop.player.Decoders
 import desktop.player.FileSource
 import kotlinx.coroutines.CoroutineScope
@@ -253,6 +255,26 @@ class LocalLibrary(
             art = art,
         )
     }
+
+    /** The credits in the tags of the file [id], named as YouTube Music names them; empty when it has none. */
+    fun credits(id: String): List<Pair<String, List<String>>> = runCatching {
+        val tag = fileOf(id)?.let { org.jaudiotagger.audio.AudioFileIO.read(it).tag } ?: return emptyList()
+        // ID3 keeps arrangers and producers in one list of people (TIPL, before v2.4 IPLS or IPL), which Jaudiotagger's keys don't read.
+        val people = listOf("TIPL", "IPLS", "IPL").flatMap { tag.getFields(it) }.flatMap {
+            ((it as? org.jaudiotagger.tag.id3.AbstractID3v2Frame)?.body as? org.jaudiotagger.tag.id3.framebody.AbstractFrameBodyPairs)?.pairing?.mapping.orEmpty()
+        }
+        fun names(k: org.jaudiotagger.tag.FieldKey): List<String> {
+            val listed = people.filter { it.key.equals(k.name, true) }.map { it.value }
+            return (tag.getAll(k) + listed).map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        }
+        listOf(
+            tr(R.string.d_credits_performed_by) to names(org.jaudiotagger.tag.FieldKey.ARTIST),
+            tr(R.string.d_credits_written_by) to names(org.jaudiotagger.tag.FieldKey.COMPOSER),
+            tr(R.string.d_credits_lyrics_by) to names(org.jaudiotagger.tag.FieldKey.LYRICIST),
+            tr(R.string.d_credits_arranged_by) to names(org.jaudiotagger.tag.FieldKey.ARRANGER),
+            tr(R.string.d_credits_produced_by) to names(org.jaudiotagger.tag.FieldKey.PRODUCER),
+        ).filter { it.second.isNotEmpty() }
+    }.getOrDefault(emptyList())
 
     private fun saveArt(path: String, bytes: ByteArray): String? = runCatching {
         artDir.mkdirs()

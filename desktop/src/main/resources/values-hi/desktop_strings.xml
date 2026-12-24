@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">फ़ोन का इंतज़ार है। अगर जल्दी सिंक न हो, तो QR कोड फिर से स्कैन करें।</string>
     <string name="d_sync_mark_failed">%1$s पर साइन इन हो गया, लेकिन सिंक की जोड़ी सेव नहीं हो सकी। उसका QR कोड फिर से स्कैन करें।</string>
     <string name="d_sync_firewall">Windows पूछ सकता है कि क्या Prism आपके नेटवर्क का उपयोग कर सकता है। “अनुमति दें” चुनें। Windows सेटिंग्स में आपका घर का Wi-Fi “निजी नेटवर्क” पर सेट होना चाहिए।</string>
+    <string name="d_credits_performed_by">परफ़ॉर्म करने वाले कलाकार</string>
+    <string name="d_credits_written_by">लेखक</string>
+    <string name="d_credits_lyrics_by">गीतकार</string>
+    <string name="d_credits_arranged_by">संगीत संयोजक</string>
+    <string name="d_credits_produced_by">प्रोड्यूसर</string>
 </resources>

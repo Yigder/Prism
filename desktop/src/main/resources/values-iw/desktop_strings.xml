@@ -473,4 +473,9 @@
     <string name="d_sync_waiting">ממתינים לטלפון. אם הוא לא יסתנכרן בקרוב, יש לסרוק שוב את קוד ה-QR.</string>
     <string name="d_sync_mark_failed">בוצעה כניסה ב-%1$s, אבל לא ניתן היה לשמור את ההתאמה לסנכרון. יש לסרוק שוב את קוד ה-QR שלו.</string>
     <string name="d_sync_firewall">ייתכן ש-Windows ישאל אם Prism יכול להשתמש ברשת שלכם. בחרו באפשר. רשת ה-Wi-Fi בבית צריכה להיות מוגדרת כרשת פרטית בהגדרות Windows.</string>
+    <string name="d_credits_performed_by">בביצוע של</string>
+    <string name="d_credits_written_by">נכתב על ידי</string>
+    <string name="d_credits_lyrics_by">מילים מאת</string>
+    <string name="d_credits_arranged_by">עיבוד מאת</string>
+    <string name="d_credits_produced_by">הופק על ידי</string>
 </resources>

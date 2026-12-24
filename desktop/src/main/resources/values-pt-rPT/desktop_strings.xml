@@ -472,4 +472,9 @@
     <string name="d_sync_waiting">À espera do telemóvel. Se não sincronizar em breve, leia o código QR novamente.</string>
     <string name="d_sync_mark_failed">Sessão iniciada em %1$s, mas não foi possível guardar o emparelhamento para sincronizar. Leia o código QR dele novamente.</string>
     <string name="d_sync_firewall">O Windows pode perguntar se o Prism pode usar a tua rede. Escolhe Permitir. A tua rede Wi-Fi de casa deve estar definida como Rede privada nas definições do Windows.</string>
+    <string name="d_credits_performed_by">Interpretada por</string>
+    <string name="d_credits_written_by">Composta por</string>
+    <string name="d_credits_lyrics_by">Letra de</string>
+    <string name="d_credits_arranged_by">Arranjo de</string>
+    <string name="d_credits_produced_by">Produzida por</string>
 </resources>

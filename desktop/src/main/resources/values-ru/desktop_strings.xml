@@ -473,4 +473,9 @@
     <string name="d_sync_waiting">Ждём телефон. Если синхронизация не начнётся в ближайшее время, отсканируйте QR-код снова.</string>
     <string name="d_sync_mark_failed">Вход на %1$s выполнен, но сопряжение для синхронизации не удалось сохранить. Отсканируйте его QR-код снова.</string>
     <string name="d_sync_firewall">Windows может спросить, можно ли Prism использовать вашу сеть. Выберите «Разрешить». Ваша домашняя сеть Wi-Fi должна иметь тип «Частная сеть» в настройках Windows.</string>
+    <string name="d_credits_performed_by">Исполнитель</string>
+    <string name="d_credits_written_by">Композитор</string>
+    <string name="d_credits_lyrics_by">Автор текста</string>
+    <string name="d_credits_arranged_by">Аранжировщик</string>
+    <string name="d_credits_produced_by">Продюсер</string>
 </resources>
