@@ -80,6 +80,7 @@ class TvNav(private val stack: SnapshotStateList<TvRoute>, private val memory: T
     fun go(route: TvRoute) {
         if (stack.lastOrNull() == route) return
         memory.opening(route.key)
+        memory.kept.remove(route.key)
         stack += route
     }
 

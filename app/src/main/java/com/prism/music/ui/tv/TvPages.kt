@@ -418,12 +418,20 @@ internal suspend fun tvCollection(c: AppContainer, item: BrowseItem, ytm: YouTub
 
 /** A TV page's load: waiting, loaded, or failed (with why); asked again by Try again, and as the TV gets back online. */
 @Composable
-internal fun <T> rememberTvLoad(key: String, online: Boolean, block: suspend () -> T): Loaded<T> {
+internal fun <T> rememberTvLoad(
+    key: String, online: Boolean,
+    /** Keeps what loaded under [screen], so Back to the page shows it at once, at the place the listener left. */
+    memory: TvFocusMemory? = null, screen: String = "",
+    block: suspend () -> T,
+): Loaded<T> {
     var tries by remember(key) { mutableIntStateOf(0) }
-    val state by produceState<Load<T>>(Load.Loading, key, tries) {
+    @Suppress("UNCHECKED_CAST")
+    val had = remember(key) { memory?.kept?.get(screen) as T? }
+    val state by produceState<Load<T>>(if (had != null) Load.Ok(had) else Load.Loading, key, tries) {
+        if (tries == 0 && had != null) { value = Load.Ok(had); return@produceState }
         value = Load.Loading
         value = try {
-            Load.Ok(withContext(Dispatchers.IO) { block() })
+            Load.Ok(withContext(Dispatchers.IO) { block() }.also { if (memory != null && it != null) memory.kept[screen] = it })
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -494,7 +502,7 @@ fun TvArtistPage(id: String, nav: TvNav) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val online by c.network.online.collectAsState()
-    val load = rememberTvLoad(id, online) { c.openArtist(id) }
+    val load = rememberTvLoad(id, online, LocalTvFocusMemory.current, LocalTvScreen.current) { c.openArtist(id) }
     val opened = (load.state as? Load.Ok)?.value
     LaunchedEffect(opened) { if (opened != null && !opened.kept) c.keepArtist(opened.page) }
     val p = opened?.page
