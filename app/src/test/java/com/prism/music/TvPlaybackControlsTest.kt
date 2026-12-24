@@ -152,6 +152,12 @@ class TvPlaybackControlsTest {
         picture("sound-settings")
     }
 
+    /** Set this very moment, 30 minutes are 30, not 31. */
+    @Test fun theSleepTimersMinutesAreRoundedUp() {
+        for ((left, says) in listOf(1_800_000L to 30L, 1_799_999L to 30L, 1_740_000L to 29L, 1L to 1L, 0L to 1L, -5L to 1L))
+            assertEquals("$left ms", says, com.prism.music.playback.sleepMinutesLeft(1_000_000L + left, 1_000_000L))
+    }
+
     @Test fun sleepTimerInSettingsStartsAndTurnsOff() {
         openSettings(2)
         ok(tr(R.string.sleep_timer))

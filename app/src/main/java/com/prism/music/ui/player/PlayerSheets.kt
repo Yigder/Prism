@@ -349,7 +349,7 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
                 Column {
                     if (endOfSong) Text(tr(R.string.stops_when_this_song_ends), color = MaterialTheme.colorScheme.primary)
                     else if (songs > 0) Text(trp(R.plurals.n_songs_left, songs, songs), color = MaterialTheme.colorScheme.primary)
-                    else if (sleepAt > 0) Text(tr(R.string.stops_in_min, ((sleepAt - System.currentTimeMillis()) / 60_000).coerceAtLeast(0) + 1), color = MaterialTheme.colorScheme.primary)
+                    else if (sleepAt > 0) Text(tr(R.string.stops_in_min, com.prism.music.playback.sleepMinutesLeft(sleepAt, System.currentTimeMillis())), color = MaterialTheme.colorScheme.primary)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(endOfSong, { pc.setSleepEndOfSong(true); onDismiss() }, { Text(tr(R.string.end_of_song)) })
                         listOf(2, 3, 5, 10).forEach { n ->

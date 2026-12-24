@@ -1574,7 +1574,7 @@ fun SleepBadge(modifier: Modifier = Modifier) {
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(sleepAt, lifecycle) { if (sleepAt > 0) lifecycle.tickWhileShown(15_000) { now = System.currentTimeMillis() } }
-    val left = if (endOfSong) tr(R.string.song_end) else if (songs > 0) com.prism.music.trp(R.plurals.n_songs_left, songs, songs) else tr(R.string.min, ((sleepAt - now) / 60_000).coerceAtLeast(0) + 1)
+    val left = if (endOfSong) tr(R.string.song_end) else if (songs > 0) com.prism.music.trp(R.plurals.n_songs_left, songs, songs) else tr(R.string.min, com.prism.music.playback.sleepMinutesLeft(sleepAt, now))
     var open by remember { mutableStateOf(false) }
     Row(
         modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).clickable { open = true }

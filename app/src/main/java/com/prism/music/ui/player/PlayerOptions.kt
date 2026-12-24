@@ -162,7 +162,7 @@ fun PlayerOptionsSheet(
     val dl = downloads[song.id]?.takeIf { it.state != androidx.media3.exoplayer.offline.Download.STATE_FAILED }
     val downloaded = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
     fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
-    val sleepMin = if (sleepAt > 0) ((sleepAt - System.currentTimeMillis()) / 60_000).coerceAtLeast(0) + 1 else 0
+    val sleepMin = if (sleepAt > 0) com.prism.music.playback.sleepMinutesLeft(sleepAt, System.currentTimeMillis()) else 0
     val sleepSongs by c.player.sleepSongs.collectAsState()
     val sleeping = sleepAt > 0 || sleepEnd || sleepSongs > 0
     val inSession = together !is com.prism.music.playback.together.TogetherState.Idle
