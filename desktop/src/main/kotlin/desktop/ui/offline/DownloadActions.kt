@@ -31,6 +31,7 @@ fun DownloadMenuItem(song: Song, close: () -> Unit) {
             text = { Text(tr(R.string.save_lyrics_into_the_file)) },
             onClick = { close(); offline.saveLyricsIntoFile(song, file) },
             modifier = Modifier.testTag("song_menu_lyrics_into_file"),
+            leadingIcon = { desktop.ui.components.MenuIcon("Lyrics") },
         )
         return
     }
@@ -45,6 +46,7 @@ fun DownloadMenuItem(song: Song, close: () -> Unit) {
             if (remove) offline.downloads.remove(song.id) else offline.downloads.download(song)
         },
         modifier = Modifier.testTag("song_menu_download"),
+        leadingIcon = { desktop.ui.components.MenuIcon(if (remove) "DownloadDone" else "Download") },
     )
 }
 

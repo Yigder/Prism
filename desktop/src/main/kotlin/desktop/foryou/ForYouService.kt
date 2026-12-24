@@ -50,6 +50,8 @@ interface ForYouHome {
     /** Home came into view: what's saved shows at once, and what's due is made (off the UI thread). */
     fun onHomeShown()
     suspend fun mix(id: String): Mix?
+    /** "Not for me" and "Not now"; null without a database (the song menu then leaves those rows out). */
+    val putAway: PutAway? get() = null
 
     /** Nothing at all (tests of other pages, no database). */
     object None : ForYouHome {
@@ -75,6 +77,7 @@ class ForYouService(
     override val discoverOnHome: Boolean = false,
     /** Prism's own radio, whose reading is forgotten when a phone's library comes in. */
     private val ownRadio: OwnRadio? = null,
+    override val putAway: PutAway? = null,
 ) : ForYouHome {
     /** The song's radio being started ([startRadio]); a newer one stops it. */
     private var starting: Job? = null
@@ -112,7 +115,8 @@ class ForYouService(
             System.err.println("radio for ${song.id}: $e")
             null
         } ?: return false
-        val songs = listOf(song) + r.songs.filter { it.id != song.id }
+        // The radio's picks leave out what's put away (an artist "not now" too); the song asked for still starts it.
+        val songs = listOf(song) + r.songs.filter { it.id != song.id && putAway?.exclusions?.blocks(it) != true }
         if (songs.size < 2) return false
         val watcher = queueEnd ?: return false
         synchronized(startLock) {
@@ -160,9 +164,14 @@ class ForYouService(
         ): ForYouService {
             val ctx = FilePrefsContext.shared(File(dataDir, "prefs"))
             val feedback = RecFeedback(ctx)
-            val exclusions = Exclusions(ctx)
-            // Not yet on the desktop: dislikes (a song's "Not interested"). The rules take them once they come.
-            val disliked: () -> Set<String> = { emptySet() }
+            val putAway = PutAway(ctx)
+            val exclusions = putAway.exclusions
+            // "Not for me", set here or synced from the phone.
+            val disliked: () -> Set<String> = putAway::dislikedIds
+            putAway.libraryNames = { ids ->
+                withContext(Dispatchers.IO) { database.read { db -> ids.chunked(500).flatMap { db.songs().getAll(it) } } }
+                    .associate { it.id to "${it.title} · ${it.toSong().artistText}" }
+            }
             val meta = MetaRepository(http, CurrentMetaDao(database))
             val genres = MetaGenres(meta)
             val radio = YouTubeRadio(ytm, { settings().radioSongsOnly }, { disliked() + exclusions.songsNotNow() })
@@ -185,7 +194,7 @@ class ForYouService(
             )
             val watcher = QueueEndRadio(player, feeder::more) { settings().autoplay }
             watcher.watch(scope)
-            return ForYouService(forYou, discover, radio, watcher, scope, ownRadio = own).also { it.followLibrary(database) }
+            return ForYouService(forYou, discover, radio, watcher, scope, ownRadio = own, putAway = putAway).also { it.followLibrary(database) }
         }
     }
 }

@@ -45,11 +45,14 @@ interface LibraryRemote {
     suspend fun editPlaylist(playlistId: String, title: String)
     suspend fun removeFromPlaylist(playlistId: String, videoId: String, setVideoId: String?)
     suspend fun deletePlaylist(playlistId: String)
+    /** "Not for me" told to YouTube Music, or taken back. */
+    suspend fun dislike(videoId: String, disliked: Boolean) {}
 }
 
 /** Live [LibraryRemote] backed by Prism's shared [YouTubeMusic] InnerTube client. */
 class YouTubeLibraryRemote(private val ytm: YouTubeMusic) : LibraryRemote {
     override suspend fun like(videoId: String, liked: Boolean) = ytm.like(videoId, liked)
+    override suspend fun dislike(videoId: String, disliked: Boolean) = ytm.dislike(videoId, disliked)
     override suspend fun likedSongs(): YouTubeMusic.LikedRead = ytm.likedSongs()
     override suspend fun addToPlaylist(playlistId: String, videoId: String): Boolean = ytm.addToPlaylist(playlistId, videoId)
     override suspend fun createPlaylist(title: String, videoIds: List<String>): String? = ytm.createPlaylist(title, videoIds)
@@ -72,6 +75,8 @@ interface LibraryActions {
 
     suspend fun setLiked(song: Song, liked: Boolean): LibraryActionResult
     suspend fun toggleLike(song: Song): LibraryActionResult = setLiked(song, song.id !in likedIds.value)
+    /** Tells YouTube Music too, so its recommendations learn from it (signed in). */
+    suspend fun tellDislike(song: Song, disliked: Boolean) {}
     suspend fun addToPlaylist(playlistId: String, song: Song): LibraryActionResult
     suspend fun createPlaylist(title: String, firstSong: Song? = null): LibraryActionResult
     suspend fun removeFromPlaylist(playlistId: String, song: Song, setVideoId: String?): LibraryActionResult
@@ -190,6 +195,11 @@ class YouTubeLibraryActions(
         } catch (e: Exception) {
             LibraryActionResult.Failed(LibraryStrings.COULDNT_SYNC_LIKE.format(e.message ?: e.javaClass.simpleName))
         }
+    }
+
+    override suspend fun tellDislike(song: Song, disliked: Boolean) {
+        if (song.isLocal || song.isRss || !isSignedIn()) return
+        withContext(Dispatchers.IO) { runCatching { remote.dislike(song.id, disliked) } }
     }
 
     override suspend fun syncLiked(): String? = withContext(Dispatchers.IO) {

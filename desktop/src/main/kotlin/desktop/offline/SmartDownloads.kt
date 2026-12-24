@@ -151,6 +151,8 @@ class DesktopSmartDownloads(
     private val prefs: FilePrefs,
     private val mayFetch: () -> Boolean,
     private val now: () -> Long = System::currentTimeMillis,
+    /** Songs marked "Not for me": their smart downloads go. */
+    private val disliked: () -> Set<String> = { emptySet() },
 ) {
     private val lock = Mutex()
     private var loop: Job? = null
@@ -196,7 +198,7 @@ class DesktopSmartDownloads(
         val free = downloads.folder.let { (it.takeIf(File::exists) ?: it.parentFile ?: it).usableSpace } - 1_073_741_824L
         val budget = SmartPlan.budget(s.offlineGb, free, downloads.smartBytes())
         val canAdd = force || t - prefs.getLong(LAST_ADDED, 0) > 10 * 3_600_000L
-        val plan = SmartPlan.plan(ranked, sizeOf, budget, downloads::stateOf, downloads.smartIds(), emptySet(), canAdd)
+        val plan = SmartPlan.plan(ranked, sizeOf, budget, downloads::stateOf, downloads.smartIds(), disliked(), canAdd)
         downloads.removeQuietly(plan.toRemove)
         downloads.downloadMany(plan.toAdd, smart = true)
         val edit = prefs.edit().putLong(LAST_RUN, t)
