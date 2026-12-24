@@ -1109,7 +1109,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                         if (pickList.isNotEmpty() || historyQuery.isNotEmpty()) item(key = "find", span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.fillMaxWidth().padding(horizontal = if (asList) 16.dp else 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 if (historyQuery.isNotEmpty() || historyCount >= LIBRARY_SEARCH_FROM) {
-                                    com.prism.music.ui.components.SearchField(historyQuery, tr(R.string.search_history), { historyQuery = it }, Modifier.weight(1f))
+                                    com.prism.music.ui.components.SearchField(historyQuery, tr(R.string.search_history), { historyQuery = it }, Modifier.weight(1f), fieldName = tr(R.string.search_history))
                                     Spacer(Modifier.width(8.dp))
                                 } else Spacer(Modifier.weight(1f))
                                 com.prism.music.ui.components.RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle), Modifier.testTag("historyShuffle")) {
@@ -1153,7 +1153,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                                 else -> sections.forEachIndexed { si, (title, songs) ->
                                     if (title.isNotBlank()) item(key = "ah$si", span = { GridItemSpan(maxLineSpan) }) { HistoryHeading(title) }
                                     items(songs.size, key = { "a$si-$it" }, span = { GridItemSpan(maxLineSpan) }) { i ->
-                                        SongRow(songs[i], position = i) { c.player.playTappedSingle(songs[i]) }
+                                        SongRow(songs[i], position = i, moreLabel = tr(R.string.more_for, songs[i].title)) { c.player.playTappedSingle(songs[i]) }
                                     }
                                 }
                             }
@@ -1179,7 +1179,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                                             com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_from_history)) { removePlays(e.ids) },
                                             com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_all_plays_of_song)) { removeAllPlaysOf(e.song.id) },
                                         ),
-                                        position = i,
+                                        position = i, moreLabel = tr(R.string.more_for, e.song.title),
                                     ) { c.player.playTappedSingle(e.song) }
                                 }
                             }

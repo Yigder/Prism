@@ -185,6 +185,8 @@ fun SongRow(
     albumInfo: String? = null,
     /** #488, #559: the row's place in its list, for "Rows in lists" (null: drawn plain whatever it says). */
     position: Int? = null,
+    /** What TalkBack calls the ⋯ (null: "More"): a list whose ⋯ should say which song. */
+    moreLabel: String? = null,
     onClick: () -> Unit,
 ) {
     // The likes, downloads and saved videos, collected once for the whole app (PrismRoot) rather than by each row: a
@@ -217,7 +219,7 @@ fun SongRow(
             else -> onLongClick ?: { menu = true }
         },
         onMore = { menu = true }, onClick = if (pick != null) ({ selection!!.toggle(song) }) else onClick,
-        pick = pick, position = position,
+        pick = pick, position = position, moreLabel = moreLabel,
     )
     if (menu) SongActionsSheet(song, extraActions) { menu = false }
 }
@@ -277,6 +279,7 @@ fun SongRowLayout(
     pick: Boolean? = null,
     /** #488, #559: the row's place in its list, for "Rows in lists" (null: plain). */
     position: Int? = null,
+    moreLabel: String? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     val lightPage = scheme.background.luminance() > 0.5f
@@ -358,7 +361,7 @@ fun SongRowLayout(
             // I142 (#695): on a light page white bars all but vanish: dark ones, and the spectrum in deeper tones.
             color = pageMark ?: songRowBarColor(lightPage, scheme.onSurface), spectrum = pageMark == null, deep = lightPage,
         )
-        if (pick == null) IconButton(onClick = onMore) { Icon(PrismIcons.More, tr(R.string.more), Modifier.size(20.dp), tint = scheme.ink3) }
+        if (pick == null) IconButton(onClick = onMore) { Icon(PrismIcons.More, moreLabel ?: tr(R.string.more), Modifier.size(20.dp), tint = scheme.ink3) }
         else Box(Modifier.size(48.dp).testTag("pick"), contentAlignment = Alignment.Center) {
             if (pick) Icon(PrismIcons.CheckCircle, tr(R.string.picked), Modifier.size(22.dp), tint = scheme.onSurface)
             else Box(Modifier.size(20.dp).border(1.5.dp, scheme.ink3, androidx.compose.foundation.shape.CircleShape))

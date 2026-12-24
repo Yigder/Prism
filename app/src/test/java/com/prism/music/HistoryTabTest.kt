@@ -2,6 +2,7 @@ package com.prism.music
 
 import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -111,10 +112,19 @@ class HistoryTabTest {
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Halo").fetchSemanticsNodes().isNotEmpty() }
     }
 
+    /** TalkBack hears which song each ⋯ belongs to, and what the search field is for. */
+    @Test fun theMoreButtonsSayWhichSongAndTheSearchFieldHasAName() {
+        seed()
+        show()
+        compose.waitForIdle()
+        assert(compose.onAllNodesWithContentDescription("More for Filler tune").fetchSemanticsNodes().isNotEmpty())
+        assert(compose.onAllNodes(hasSetTextAction() and hasContentDescription("Search history")).fetchSemanticsNodes().isNotEmpty())
+    }
+
     @Test fun theRowsMenuOffersRemoveFromHistory() {
         seedTurns()
         showTurns()
-        compose.onAllNodesWithContentDescription("More")[0].performClick()
+        compose.onAllNodesWithContentDescription("More for Halo")[0].performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove from history").fetchSemanticsNodes().isNotEmpty() }
     }
 
@@ -123,7 +133,7 @@ class HistoryTabTest {
         showTurns()
         val before = events()
         val latest = before.maxBy { it.timestamp }
-        compose.onAllNodesWithContentDescription("More")[0].performClick()
+        compose.onAllNodesWithContentDescription("More for Halo")[0].performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove from history").fetchSemanticsNodes().isNotEmpty() }
         // Low in the sheet, which is a window of its own (a touch there doesn't reach it under Robolectric): its click action.
         compose.onAllNodesWithText("Remove from history")[0].performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
@@ -207,7 +217,7 @@ class HistoryTabTest {
         val before = events()
         val haloCount = before.count { it.songId == halo.id }
         assert(haloCount > 1)
-        compose.onAllNodesWithContentDescription("More")[0].performClick()
+        compose.onAllNodesWithContentDescription("More for Halo")[0].performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove all plays of this song").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("Remove all plays of this song")[0].performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         compose.waitUntil(5_000) { events().none { it.songId == halo.id } }
