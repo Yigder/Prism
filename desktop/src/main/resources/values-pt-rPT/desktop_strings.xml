@@ -491,5 +491,7 @@
     <string name="d_party_copied">Ligação copiada. Cola-a numa mensagem aos teus amigos.</string>
     <string name="d_party_waits">Começa sozinha se o Prism Music estiver em execução nessa altura.</string>
     <string name="d_whats_new_cards">Mantém premida uma linha da letra para escolher até cinco e clica em %1$s. Escolhe um de cinco estilos, %2$s ou %3$s, e guarda ou copia o cartão.</string>
+    <string name="d_whats_new_home_title">Em casa no teu computador</string>
+    <string name="d_whats_new_home">Anterior, Reproduzir/Pausar e Seguinte ficam por baixo da pré-visualização na barra de tarefas, e F11 ocupa o ecrã inteiro. Em %1$s, define teclas que funcionam com outro programa em primeiro plano. Em %2$s, escolhe a coluna ou os auscultadores para ouvir.</string>
     <string name="d_file_not_here">O ficheiro dela não está neste computador</string>
 </resources>

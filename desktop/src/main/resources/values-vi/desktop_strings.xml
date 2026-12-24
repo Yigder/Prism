@@ -489,5 +489,7 @@
     <string name="d_party_copied">Đã sao chép liên kết. Hãy dán vào tin nhắn gửi bạn bè.</string>
     <string name="d_party_waits">Bữa tiệc tự bắt đầu nếu lúc đó Prism Music đang chạy.</string>
     <string name="d_whats_new_cards">Nhấn giữ một dòng lời để chọn tối đa năm dòng, rồi bấm %1$s. Chọn một trong năm kiểu, %2$s hoặc %3$s, rồi lưu hoặc sao chép thẻ.</string>
+    <string name="d_whats_new_home_title">Hợp với máy tính của bạn</string>
+    <string name="d_whats_new_home">Các nút Trước, Phát/Tạm dừng và Tiếp theo nằm dưới bản xem trước trên thanh tác vụ, còn F11 phóng ra toàn màn hình. Trong %1$s, đặt phím dùng được khi chương trình khác đang ở phía trước. Trong %2$s, chọn loa hoặc tai nghe để phát nhạc.</string>
     <string name="d_file_not_here">Tệp của bài này không có trên máy tính này</string>
 </resources>

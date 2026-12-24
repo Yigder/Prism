@@ -119,6 +119,31 @@ class DesktopTourTest {
     }
 
     @Test
+    fun whatsNewComputerPageFitsInGerman() = computerPageFits("de")
+
+    @Test
+    fun whatsNewComputerPageFitsInVietnamese() = computerPageFits("vi")
+
+    /** The longest translations still show their whole page and its button. */
+    private fun computerPageFits(language: String) {
+        val before = com.prism.music.Strings.currentLanguageOverride()
+        com.prism.music.Strings.setLanguageForTest(language)
+        try {
+            rule.setContent { PrismDesktopTheme { DesktopWhatsNewDialog(version = "1.9.2", onDismiss = {}) } }
+            repeat(2) {
+                rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_NEXT).performClick()
+                rule.waitForIdle()
+            }
+            rule.onNodeWithText(com.prism.music.tr(com.prism.music.R.string.d_whats_new_home_title)).assertIsDisplayed()
+            rule.onNodeWithText("F11", substring = true).assertIsDisplayed()
+            rule.onNodeWithText("%", substring = true).assertDoesNotExist()
+            rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_DONE).assertIsDisplayed()
+        } finally {
+            com.prism.music.Strings.setLanguageForTest(before)
+        }
+    }
+
+    @Test
     fun whatsNewDialogStepsThroughPagesAndCloses() {
         var dismissed = false
         rule.setContent {
@@ -129,10 +154,16 @@ class DesktopTourTest {
         rule.waitForIdle()
 
         rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_DIALOG).assertIsDisplayed()
-        // Two pages: the intro, and lyric cards (last).
+        // Three pages: the intro, lyric cards, and the computer's own (last).
         rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_NEXT).performClick()
         rule.waitForIdle()
         rule.onNodeWithText(com.prism.music.tr(com.prism.music.R.string.tour_192_lyrics_title)).assertIsDisplayed()
+        rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_NEXT).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("At home on your computer").assertIsDisplayed()
+        rule.onNodeWithText("In Settings → Keys & mouse → Shortcuts anywhere, set keys", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("In Settings → Player → Output device, pick", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("%", substring = true).assertDoesNotExist()
         rule.onNodeWithTag(DesktopTourTags.WHATS_NEW_DONE).performClick()
         rule.waitForIdle()
         assertTrue(dismissed)
