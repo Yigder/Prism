@@ -384,7 +384,7 @@
     <string name="d_tour_step_player">Nhấp vào thanh trình phát để mở toàn bộ lời bài hát và danh sách chờ.</string>
     <string name="d_tour_step_library">Mở Thư viện để xem bài hát đã thích, danh sách phát, podcast và Blend.</string>
     <string name="d_tour_step_settings">Mở Cài đặt để chọn một Phong cách, chỉnh âm thanh hoặc đọc Hướng dẫn.</string>
-    <string name="d_guide_playing_body">Nhấn Space để phát hoặc tạm dừng, Ctrl+Trái/Phải để chuyển bài, Ctrl+Lên/Xuống để chỉnh âm lượng và Ctrl+M để mở trình phát thu nhỏ. Shift+Trái/Phải để tua 10 giây, còn M để tắt tiếng.</string>
+    <string name="d_guide_playing_body">Nhấn Space để phát hoặc tạm dừng, Ctrl+Trái/Phải để chuyển bài, Ctrl+Lên/Xuống để chỉnh âm lượng và Ctrl+M để mở trình phát thu nhỏ. Shift+Trái/Phải để tua 10 giây, còn M để tắt tiếng. F11 phóng ra toàn màn hình, còn Esc để quay lại.</string>
     <string name="d_guide_lyrics_body">Nhấn Ctrl+L để xem lời bài hát toàn cửa sổ và danh sách chờ, hoặc Ctrl+Shift+A để mở màn hình thư giãn yên tĩnh (nhấn Esc để đóng).</string>
     <string name="d_guide_library_body">Bài hát đã thích và danh sách phát của bạn luôn đồng bộ với YouTube Music. Dùng Blend trong Thư viện để trộn gu nhạc với bạn bè qua mã QR hoặc mã đã dán.</string>
     <string name="d_guide_looks_body">Tùy chỉnh màu sắc, hiệu ứng kính, hình nền và phông chữ trong Cài đặt → Phong cách, hoặc dán mã Phong cách từ điện thoại của bạn.</string>

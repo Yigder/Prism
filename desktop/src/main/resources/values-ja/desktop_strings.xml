@@ -384,7 +384,7 @@
     <string name="d_tour_step_player">プレーヤーバーをクリックすると、歌詞全体とキューが開きます。</string>
     <string name="d_tour_step_library">ライブラリで、いいねした曲、プレイリスト、ポッドキャスト、Blend を開けます。</string>
     <string name="d_tour_step_settings">設定でルックを選んだり、音を調整したり、ガイドを読んだりできます。</string>
-    <string name="d_guide_playing_body">スペースキーで再生／一時停止、Ctrl+左／右でスキップ、Ctrl+上／下で音量、Ctrl+M でミニプレーヤーです。Shift+左／右で10秒移動、M でミュートします。</string>
+    <string name="d_guide_playing_body">スペースキーで再生／一時停止、Ctrl+左／右でスキップ、Ctrl+上／下で音量、Ctrl+M でミニプレーヤーです。Shift+左／右で10秒移動、M でミュートします。F11 で全画面表示、Esc で元に戻ります。</string>
     <string name="d_guide_lyrics_body">Ctrl+L でウィンドウ全体の歌詞とキュー、Ctrl+Shift+A で落ち着いたアンビエントのデスク画面になります（Esc で閉じます）。</string>
     <string name="d_guide_library_body">いいねした曲とプレイリストは YouTube Music と同期されます。ライブラリの Blend で、QR コードや貼り付けたコードを使って友だちと好みを合わせられます。</string>
     <string name="d_guide_looks_body">設定 → ルックで、色、ガラス、背景、フォントをカスタマイズできます。スマホのルックのコードを貼り付けることもできます。</string>

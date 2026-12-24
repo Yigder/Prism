@@ -386,7 +386,7 @@
     <string name="d_tour_step_player">Clique na barra do player para abrir a letra completa e sua fila.</string>
     <string name="d_tour_step_library">Abra a Biblioteca para ver suas músicas curtidas, playlists, podcasts e Blends.</string>
     <string name="d_tour_step_settings">Abra as Configurações para escolher um Look, ajustar o som ou ler o Guia.</string>
-    <string name="d_guide_playing_body">Aperte Espaço para tocar ou pausar, Ctrl+Esquerda/Direita para pular, Ctrl+Cima/Baixo para o volume e Ctrl+M para o miniplayer. Shift+Esquerda/Direita avança ou volta 10 segundos, e M silencia.</string>
+    <string name="d_guide_playing_body">Aperte Espaço para tocar ou pausar, Ctrl+Esquerda/Direita para pular, Ctrl+Cima/Baixo para o volume e Ctrl+M para o miniplayer. Shift+Esquerda/Direita avança ou volta 10 segundos, e M silencia. F11 ocupa a tela inteira, e Esc volta.</string>
     <string name="d_guide_lyrics_body">Aperte Ctrl+L para a letra em tela cheia e sua fila, ou Ctrl+Shift+A para a calma tela de mesa Ambiente (Esc fecha).</string>
     <string name="d_guide_library_body">Suas músicas curtidas e playlists ficam sincronizadas com o YouTube Music. Use o Blend na Biblioteca para misturar gostos com um amigo por QR code ou código colado.</string>
     <string name="d_guide_looks_body">Personalize cores, vidro, fundos e fontes em Configurações → Looks, ou cole um código de Look do seu celular.</string>

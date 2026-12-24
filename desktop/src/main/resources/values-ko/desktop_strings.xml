@@ -384,7 +384,7 @@
     <string name="d_tour_step_player">플레이어 바를 클릭하면 전체 가사와 대기열이 열려요.</string>
     <string name="d_tour_step_library">보관함에서 좋아요 표시한 곡, 재생목록, 팟캐스트, Blend를 볼 수 있어요.</string>
     <string name="d_tour_step_settings">설정에서 룩을 고르고, 소리를 조정하고, 가이드를 읽어 보세요.</string>
-    <string name="d_guide_playing_body">스페이스바로 재생/일시정지, Ctrl+왼쪽/오른쪽으로 건너뛰기, Ctrl+위/아래로 볼륨, Ctrl+M으로 미니 플레이어를 열어요. Shift+왼쪽/오른쪽으로 10초 이동하고, M으로 음소거해요.</string>
+    <string name="d_guide_playing_body">스페이스바로 재생/일시정지, Ctrl+왼쪽/오른쪽으로 건너뛰기, Ctrl+위/아래로 볼륨, Ctrl+M으로 미니 플레이어를 열어요. Shift+왼쪽/오른쪽으로 10초 이동하고, M으로 음소거해요. F11을 누르면 전체 화면이 되고, Esc로 돌아와요.</string>
     <string name="d_guide_lyrics_body">Ctrl+L은 전체 창 가사와 대기열, Ctrl+Shift+A는 차분한 앰비언트 데스크 화면이에요(Esc로 닫아요).</string>
     <string name="d_guide_library_body">좋아요 표시한 곡과 재생목록은 YouTube Music과 동기화돼요. 보관함의 Blend로 QR 코드나 붙여넣은 코드를 써서 친구와 취향을 섞어 보세요.</string>
     <string name="d_guide_looks_body">설정 → 룩에서 색상, 유리, 배경, 글꼴을 바꾸거나 휴대전화의 룩 코드를 붙여넣으세요.</string>

@@ -518,7 +518,19 @@ fun PrismDesktopShell(
         searchAsked = true
     }
 
-    val shortcutActions = remember(player, navigator, onToggleMiniPlayer) {
+    // Full screen (desktop.app.FullScreen): F11 and Esc here, and the music video filling the player takes the screen too.
+    val fullScreen = desktop.app.LocalFullScreen.current
+    val videos = musicVideos
+    val videoFills = videos != null && fullPlayerOpen && videos.mode.collectAsState().value &&
+        videos.where.collectAsState().value == desktop.video.MusicVideos.Where.FULL_WINDOW
+    LaunchedEffect(fullScreen, videoFills) {
+        if (videoFills) fullScreen?.enterForVideo() else fullScreen?.videoLeft()
+    }
+    // Filled, and there is a picture to leave (the phone's player and a song without one draw none): what Esc takes first.
+    val videoShown = videoFills && !fullPlayerTheirs && videos?.video?.collectAsState()?.value.let { it != null && it.songId == playerState.current?.id }
+    val videoEscape by rememberUpdatedState(videoShown)
+
+    val shortcutActions = remember(player, navigator, onToggleMiniPlayer, fullScreen, videos) {
         // This computer's player, unless it has nothing at all to play and the bar shows the phone's (LiveScreens.takesKeys).
         fun theirs() = liveNow?.takeIf { it.takesKeys }?.away
         ShortcutActions(
@@ -542,15 +554,21 @@ fun PrismDesktopShell(
                 if (navigator.current !is Route.Settings) navigator.navigate(Route.Settings())
             },
             onEscape = {
-                when {
-                    desktop.ui.tour.DesktopCoach.run != null -> { desktop.ui.tour.DesktopCoach.skip(); true }
-                    ambientOpen -> { ambientOpen = false; true }
-                    // Only while the video is really there to leave (the phone's player and a song without one draw none).
-                    fullPlayerOpen && !fullPlayerTheirs && musicVideos?.video?.value != null && leaveFullVideo() -> true
-                    fullPlayerOpen -> { fullPlayerOpen = false; true }
-                    else -> false
+                val step = desktop.app.escapeStep(
+                    tour = desktop.ui.tour.DesktopCoach.run != null, ambient = ambientOpen, video = videoEscape,
+                    fullScreen = fullScreen?.on == true, player = fullPlayerOpen,
+                )
+                when (step) {
+                    desktop.app.EscapeStep.TOUR -> desktop.ui.tour.DesktopCoach.skip()
+                    desktop.app.EscapeStep.AMBIENT -> ambientOpen = false
+                    desktop.app.EscapeStep.VIDEO -> leaveFullVideo()
+                    desktop.app.EscapeStep.FULL_SCREEN -> fullScreen?.leave()
+                    desktop.app.EscapeStep.PLAYER -> fullPlayerOpen = false
+                    desktop.app.EscapeStep.NOTHING -> {}
                 }
+                step != desktop.app.EscapeStep.NOTHING
             },
+            onToggleFullScreen = { fullScreen?.toggle(); fullScreen != null },
             onToggleAmbient = { ambientOpen = !ambientOpen },
             onSeekBy = { delta ->
                 theirs()?.let { if (it.lengthKnown) it.seekBy(delta) } ?: run {
@@ -608,7 +626,8 @@ fun PrismDesktopShell(
             ) }
             return@Column
         }
-        titleBarWrapper {
+        // Full screen covers the title bar too: F11, Esc or the player's menu bring it back.
+        if (fullScreen?.on != true) titleBarWrapper {
             DesktopTitleBar(
                 canGoBack = fullPlayerOpen || navigator.canGoBack,
                 canGoForward = !fullPlayerOpen && navigator.canGoForward,

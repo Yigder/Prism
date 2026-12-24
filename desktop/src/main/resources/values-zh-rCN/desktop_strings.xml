@@ -384,7 +384,7 @@
     <string name="d_tour_step_player">点击播放栏，打开完整歌词和你的队列。</string>
     <string name="d_tour_step_library">打开音乐库，查看喜欢的歌曲、播放列表、播客和 Blend。</string>
     <string name="d_tour_step_settings">打开设置，选择风格、调整音效或阅读指南。</string>
-    <string name="d_guide_playing_body">按空格键播放或暂停，Ctrl+左/右键切歌，Ctrl+上/下键调节音量，Ctrl+M 打开迷你播放器。Shift+左/右键快退或快进 10 秒，M 静音。</string>
+    <string name="d_guide_playing_body">按空格键播放或暂停，Ctrl+左/右键切歌，Ctrl+上/下键调节音量，Ctrl+M 打开迷你播放器。Shift+左/右键快退或快进 10 秒，M 静音。按 F11 全屏显示，按 Esc 返回。</string>
     <string name="d_guide_lyrics_body">按 Ctrl+L 查看全窗口歌词和队列，按 Ctrl+Shift+A 打开安静的氛围屏幕（按 Esc 关闭）。</string>
     <string name="d_guide_library_body">你喜欢的歌曲和播放列表会与 YouTube Music 保持同步。在音乐库里使用 Blend，通过二维码或粘贴的代码与朋友混合口味。</string>
     <string name="d_guide_looks_body">在设置 → 风格中自定义颜色、玻璃效果、背景和字体，或粘贴手机上的风格代码。</string>

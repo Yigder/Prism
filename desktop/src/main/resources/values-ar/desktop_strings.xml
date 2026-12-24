@@ -389,7 +389,7 @@
     <string name="d_tour_step_player">انقر على شريط المشغّل لفتح الكلمات كاملة وقائمة الانتظار.</string>
     <string name="d_tour_step_library">افتح المكتبة لتجد أغانيك المفضلة وقوائم التشغيل والبودكاست وقوائم Blend.</string>
     <string name="d_tour_step_settings">افتح الإعدادات لاختيار مظهر أو ضبط الصوت أو قراءة الدليل.</string>
-    <string name="d_guide_playing_body">اضغط Space للتشغيل أو الإيقاف المؤقت، وCtrl+يسار/يمين للتخطي، وCtrl+أعلى/أسفل لمستوى الصوت، وCtrl+M للمشغّل المصغّر. Shift+يسار/يمين للانتقال 10 ثوانٍ، وM لكتم الصوت.</string>
+    <string name="d_guide_playing_body">اضغط Space للتشغيل أو الإيقاف المؤقت، وCtrl+يسار/يمين للتخطي، وCtrl+أعلى/أسفل لمستوى الصوت، وCtrl+M للمشغّل المصغّر. Shift+يسار/يمين للانتقال 10 ثوانٍ، وM لكتم الصوت. يملأ F11 الشاشة كاملة، ويعيدك Esc.</string>
     <string name="d_guide_lyrics_body">اضغط Ctrl+L لعرض الكلمات بملء النافذة مع قائمة الانتظار، أو Ctrl+Shift+A لشاشة المكتب الهادئة «المحيطة» (يغلقها Esc).</string>
     <string name="d_guide_library_body">تبقى أغانيك المفضلة وقوائم التشغيل متزامنة مع YouTube Music. استخدم Blend في المكتبة لدمج الأذواق مع صديق عبر رمز QR أو رمز ملصوق.</string>
     <string name="d_guide_looks_body">خصّص الألوان والزجاج والخلفيات والخطوط من الإعدادات ← المظاهر، أو الصق رمز مظهر من هاتفك.</string>

@@ -385,7 +385,7 @@
     <string name="d_tour_step_player">Klik op de spelerbalk voor de volledige songtekst en je wachtrij.</string>
     <string name="d_tour_step_library">Open Bibliotheek voor je gelikete nummers, playlists, podcasts en Blends.</string>
     <string name="d_tour_step_settings">Open Instellingen om een Look te kiezen, het geluid af te stemmen of de Gids te lezen.</string>
-    <string name="d_guide_playing_body">Druk op Spatie om af te spelen of te pauzeren, Ctrl+Links/Rechts om te springen, Ctrl+Omhoog/Omlaag voor het volume en Ctrl+M voor de minispeler. Shift+Links/Rechts springt 10 seconden en M dempt het geluid.</string>
+    <string name="d_guide_playing_body">Druk op Spatie om af te spelen of te pauzeren, Ctrl+Links/Rechts om te springen, Ctrl+Omhoog/Omlaag voor het volume en Ctrl+M voor de minispeler. Shift+Links/Rechts springt 10 seconden en M dempt het geluid. F11 vult het hele scherm en met Esc ga je terug.</string>
     <string name="d_guide_lyrics_body">Druk op Ctrl+L voor de songtekst op het hele scherm en je wachtrij, of op Ctrl+Shift+A voor het rustige Sfeer-bureauscherm (Esc sluit het).</string>
     <string name="d_guide_library_body">Je gelikete nummers en playlists blijven gesynchroniseerd met YouTube Music. Gebruik Blend in Bibliotheek om smaken te mixen met een vriend via een QR-code of geplakte code.</string>
     <string name="d_guide_looks_body">Pas kleuren, glas, achtergronden en lettertypen aan in Instellingen → Looks, of plak een Look-code van je telefoon.</string>

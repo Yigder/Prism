@@ -39,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -228,6 +229,10 @@ fun main(args: Array<String>) {
     } ?: (restored as? desktop.data.backup.PendingRestore.Result.Failed)?.let { desktop.ui.settings.pages.BackupWords.RESTORE_UNDONE }
     // Quitting in order (desktop.app.AppShutdown): player, history, database, then the lock.
     val shutdown = AppShutdown(database, primaryHandle).apply { runAtJvmExit() }
+    // The window's size and place from last time (#901).
+    val placement = WindowPlacementStore(File(dataDir, WindowPlacementStore.FILE))
+    val savedWindow = placement.load()
+    shutdown.window.set(AutoCloseable { placement.flush() })
 
     // Asked for first thing in main; done before there can be a window.
     hooksOut.get()
@@ -678,14 +683,31 @@ fun main(args: Array<String>) {
             var fullPlayerRequests by remember { mutableStateOf(0) }
             var miniPlayerOpen by remember { mutableStateOf(false) }
 
-            // 1200 × 760 dp, or the work area of the screen it opens on if that is smaller.
-            val opening = remember { openingSize(mainScreen(screens())) }
-            val windowState = rememberWindowState(
-                size = DpSize(opening.width.dp, opening.height.dp),
-                position = WindowPosition(Alignment.Center),
-            )
             // Maximize keeps to the work area (#875); it outlives the window, which the tray closes and reopens.
             val maximizer = remember { WindowMaximizer() }
+            // Where the window was last time (#901), if that is still on a screen; else 1200 × 760 dp, or the work area of
+            // the screen it opens on if that is smaller, in the middle.
+            val opening = remember {
+                val all = screens()
+                openingPlacement(savedWindow, all)?.let { s ->
+                    if (s.maximized) maximizer.maximize(s.bounds, all, hiddenTaskbar()) else s.bounds
+                }
+            }
+            val windowState = rememberWindowState(
+                size = opening?.let { DpSize(it.width.dp, it.height.dp) }
+                    ?: remember { openingSize(mainScreen(screens())) }.let { DpSize(it.width.dp, it.height.dp) },
+                position = opening?.let { WindowPosition(it.x.dp, it.y.dp) } ?: WindowPosition(Alignment.Center),
+            )
+            // Full screen (#901), kept beside the maximizer for the same reason.
+            var mainWindow by remember { mutableStateOf<java.awt.Window?>(null) }
+            val fullScreen = remember { FullScreen(now = { mainWindow?.bounds }, move = { mainWindow?.bounds = it }) }
+            // Written once the window rests (and at exit, by the shutdown).
+            LaunchedEffect(placement) {
+                placement.latest.collectLatest {
+                    kotlinx.coroutines.delay(1_000)
+                    withContext(Dispatchers.IO) { placement.flush() }
+                }
+            }
             desktop.ui.components.TrimCoversWhenHidden(imageLoader) { !mainVisible || windowState.isMinimized }
             LaunchedEffect(player, canvas) {
                 val hides = settingsRepo.prefsNow.map { it[desktop.data.DesktopSettings.pauseCanvasHidden] == true }
@@ -813,13 +835,28 @@ fun main(args: Array<String>) {
                                     // (Not while it's minimized; coming back, Windows says so again.)
                                     if (event.newState and Frame.ICONIFIED == 0 && event.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH) SwingUtilities.invokeLater {
                                         window.extendedState = window.extendedState and Frame.MAXIMIZED_BOTH.inv()
-                                        SwingUtilities.invokeLater { window.bounds = maximizer.maximize(window.bounds, screens(), hiddenTaskbar()) }
+                                        SwingUtilities.invokeLater {
+                                            // Asked for in full screen: it stays full screen.
+                                            window.bounds = fullScreen.wholeScreen().takeIf { fullScreen.on }
+                                                ?: maximizer.maximize(window.bounds, screens(), hiddenTaskbar())
+                                        }
                                     }
                                 }
                                 window.addWindowStateListener(listener)
                                 // Compose's own 8 dp strips give way to ResizeGrips.
                                 window.undecoratedResizerThickness = 0.dp
                                 onDispose { window.removeWindowStateListener(listener) }
+                            }
+
+                            DisposableEffect(window) {
+                                mainWindow = window
+                                fun note() = placement.note(placementToSave(window.bounds, window.extendedState, fullScreen.back, maximizer))
+                                val listener = object : java.awt.event.ComponentAdapter() {
+                                    override fun componentMoved(e: java.awt.event.ComponentEvent) = note()
+                                    override fun componentResized(e: java.awt.event.ComponentEvent) = note()
+                                }
+                                window.addComponentListener(listener)
+                                onDispose { window.removeComponentListener(listener); mainWindow = null }
                             }
 
                             // No smaller than 640 × 500 dp (never more than the screen's work area), on whichever screen it is: the
@@ -904,6 +941,7 @@ fun main(args: Array<String>) {
                                 desktop.data.extras.LocalSongExtras provides songExtras, desktop.sing.LocalSing provides singParts, desktop.recognize.LocalRecognize provides recognize,
                                 desktop.canvas.LocalDesktopCanvas provides canvas, desktop.video.LocalMusicVideos provides musicVideos,
                                 desktop.ui.mix.LocalMixItYourself provides mixItYourself,
+                                LocalFullScreen provides fullScreen,
                             ) {
                             PrismDesktopShell(
                                 fullPlayerRequests = fullPlayerRequests,
@@ -1005,7 +1043,7 @@ fun main(args: Array<String>) {
                             }
                             // Read the window's place and size so the strips come and go as it's maximized and restored.
                             windowState.position; windowState.size
-                            ResizeGrips(window, maximizer.isMaximized(window.bounds), screenWatch)
+                            ResizeGrips(window, fullScreen.on || maximizer.isMaximized(window.bounds), screenWatch)
                         } } }
                     }
 
