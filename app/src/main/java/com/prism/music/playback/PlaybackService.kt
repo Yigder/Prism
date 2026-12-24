@@ -151,7 +151,23 @@ internal fun queueTextOf(player: ExoPlayer, q: QueueState): () -> String {
     // I257: Smart Shuffle only while it's really on for this queue.
     val smart = q.source.value.takeIf { shuffle && q.smartShuffle.value && q.smartAllowed() }
     val smartPicks = q.smartPicks.value
-    return { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks, placed) }
+    val length = player.duration
+    return {
+        val songs = songJson.mapIndexed { i, json -> if (i == index) withLength(json, length) else json }
+        savedQueueText(songs, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued, smart, smartPicks, placed)
+    }
+}
+
+/**
+ * A stored song that came without its length gets the one the player read ([ms]; not known yet: left as it is), so a
+ * restored queue shows it before it's played.
+ */
+internal fun withLength(songJson: String?, ms: Long): String? = songJson?.let { json ->
+    runCatching {
+        val s = InnerTube.json.decodeFromString(Song.serializer(), json)
+        if (s.durationSec > 0 || s.isLive || ms < 1000) json
+        else InnerTube.json.encodeToString(Song.serializer(), s.copy(durationSec = (ms / 1000).toInt()))
+    }.getOrDefault(json)
 }
 
 /** What a resumed Prism plays ([resumptionOf]): the saved queue's songs, from [index] at [positionMs]. */
