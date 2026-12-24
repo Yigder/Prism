@@ -163,7 +163,7 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
 
     override fun phoneName(): String {
         val who = c.displayName(first = true)
-        return if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "Prism"
+        return if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "Prism Music"
     }
 
     private fun rsong(s: Song) = RSong(

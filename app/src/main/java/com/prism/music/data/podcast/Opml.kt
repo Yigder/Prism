@@ -79,7 +79,7 @@ object Opml {
 
     /** [shows] as an OPML 2.0 list, to be saved as UTF-8. */
     fun write(shows: List<RssShow>): String = buildString {
-        append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\">\n  <head>\n    <title>Prism podcasts</title>\n  </head>\n  <body>\n")
+        append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\">\n  <head>\n    <title>Prism Music podcasts</title>\n  </head>\n  <body>\n")
         shows.forEach { s ->
             val title = escape(s.title)
             append("    <outline type=\"rss\" text=\"").append(title).append("\" title=\"").append(title)

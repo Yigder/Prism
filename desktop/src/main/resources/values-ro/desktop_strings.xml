@@ -33,7 +33,7 @@
     <string name="d_whole_player">Acțiunile de mouse ale copertei pe tot playerul</string>
     <string name="d_cover_beside_lyrics">Clic pe coperta mică de lângă versuri pentru redare sau pauză</string>
     <string name="d_keep_playing_in_tray">Redă în continuare din zona de notificare</string>
-    <string name="d_keep_playing_in_tray_info">Activat: la închiderea ferestrei, Prism continuă să redea din zona de notificare în loc să se închidă.</string>
+    <string name="d_keep_playing_in_tray_info">Activat: la închiderea ferestrei, Prism Music continuă să redea din zona de notificare în loc să se închidă.</string>
     <string name="d_pause_on_mute">Pauză când sunetul din Windows e oprit</string>
     <string name="d_windows_notification">Notificări Windows pentru lansări noi</string>
     <string name="d_full_window_view">Vizualizare pe toată fereastra</string>
@@ -64,14 +64,14 @@
     <string name="d_override_lyrics_cover_plays_info">Cu versurile deschise, un clic pe coperta mică redă sau întrerupe, iar clicul dreapta închide versurile. Dezactivat: un clic închide versurile.</string>
     <string name="d_override_hover_add_info">Afișează un buton rapid „Adaugă în coadă” când treci cu mouse-ul peste rândul unei melodii.</string>
     <string name="d_override_mouse_and_scroll">Mouse și derulare</string>
-    <string name="d_override_about_data_info">Datele tale rămân aici: Prism nu are server. Istoricul și setările tale există doar pe acest computer.</string>
+    <string name="d_override_about_data_info">Datele tale rămân aici: Prism Music nu are server. Istoricul și setările tale există doar pe acest computer.</string>
     <string name="d_override_keeps_audio_log">Ține pe acest computer un jurnal despre ce face sunetul. Nimic nu se trimite nicăieri dacă nu îl distribui tu.</string>
-    <string name="d_override_support_prism_info">Sprijinul plătește dispozitivele de test și uneltele cu care se face Prism. Toate funcțiile rămân gratuite, indiferent dacă îl susții sau nu. Deschide Ko-fi în browser.</string>
+    <string name="d_override_support_prism_info">Sprijinul plătește dispozitivele de test și uneltele cu care se face Prism Music. Toate funcțiile rămân gratuite, indiferent dacă îl susții sau nu. Deschide Ko-fi în browser.</string>
     <string name="d_override_lossless_info">Redă mereu cel mai bun sunet disponibil și păstrează hi-res la rezoluție completă.</string>
     <string name="d_override_volume_leveling_info">Fiecare melodie e măsurată pe acest computer și adusă la același nivel: cele tari mai încet, cele încete mai tare, cu un limitator ca nimic să nu distorsioneze.</string>
     <string name="d_override_artist_link_info">Cu mai mulți artiști sub titlu, un clic pe fiecare nume îi poate deschide pagina. Un clic între nume, sau pe un nume care nu a putut fi deosebit, întreabă în continuare ce artist.</string>
     <string name="d_override_one_click_asks">Un clic întreabă care</string>
-    <string name="d_override_visualizer_info">Ascultă sunetul propriu al Prism (fără microfon) și rulează doar cât playerul e deschis și redă. Pe un computer mai vechi, Oprit păstrează playerul cel mai ușor.</string>
+    <string name="d_override_visualizer_info">Ascultă sunetul propriu al Prism Music (fără microfon) și rulează doar cât playerul e deschis și redă. Pe un computer mai vechi, Oprit păstrează playerul cel mai ușor.</string>
     <string name="d_override_player_bg_white_info">Ce e în spatele playerului. Alb e un player alb cu text și butoane închise, potrivit cu tema luminoasă; cu versurile sau coada deschise trece la coperta estompată întunecată, cum face Plasa de culori.</string>
     <string name="d_override_right_hand_time_info">Timpul din dreapta barei de progres. Un clic pe el în player schimbă și această setare.</string>
     <string name="d_override_explicit_songs_info">Melodiile pe care YouTube Music le marchează explicite (E). Arată-le: ca acum. Sari peste ele: rămân în liste cu E-ul lor, dar nu se redau niciodată: radiourile, redarea automată și mixurile le lasă deoparte, iar coada trece peste cele care au intrat. Ascunde-le: lăsate deoparte și din căutare, Acasă și listele de melodii. O melodie contează doar după ce YouTube Music a marcat-o; melodiile păstrate local fără marcaj se redau în continuare.</string>
@@ -83,17 +83,17 @@
     <string name="d_override_queue_click_skips_title">Clicul mai jos sare peste melodiile de deasupra</string>
     <string name="d_override_queue_click_skips_info">Cu amestecare, un clic pe o melodie mai jos în „Urmează din” o redă și continuă în jos pe listă de acolo. Melodiile de deasupra ei sunt considerate sărite și se întorc la „Ascultat”, în loc să fie redate după ea.</string>
     <string name="d_override_click_song_title">Clic pe o melodie dintr-o listă</string>
-    <string name="d_override_glass_blur_info">Cât de departe se întind culorile din spatele sticlei. Lucrurile mici, cum e textul, păstrează un contur subțire în spatele Sticlei lichide oricât de mare ar fi valoarea; Sticla mată le topește și pe ele. 100% e valoarea Prism. Peste ea, un computer mai lent muncește mai mult.</string>
+    <string name="d_override_glass_blur_info">Cât de departe se întind culorile din spatele sticlei. Lucrurile mici, cum e textul, păstrează un contur subțire în spatele Sticlei lichide oricât de mare ar fi valoarea; Sticla mată le topește și pe ele. 100% e valoarea Prism Music. Peste ea, un computer mai lent muncește mai mult.</string>
     <string name="d_override_glass_kinds_info">Sticlă mată: o estompare fină în spatele barelor și butoanelor. Sticlă lichidă: ele îndoaie ce e în spatele lor, ca sticla adevărată. Normal întinde culorile din spatele lui și le întunecă; Transparent lasă culorile cum sunt. Cu oricare dintre ele, textul din spatele unei bare nu se poate citi.</string>
     <string name="d_override_glass_more_detail">Carduri, chip-uri și butoane rotunde</string>
     <string name="d_override_theme_info">Sistem urmează modul întunecat din Windows. Negru este Întunecat pe negru pur: orice fundal ai ales, culorile și modelele lui rămân, mai discrete, peste negru. Sistem și Luminos păstrează negrul ales ultima dată: alege Negru, apoi Sistem, pentru pagini negre noaptea.</string>
-    <string name="d_override_hist_info">Ce păstrează Prism din ce asculți și cauți, pe acest computer, și ce trimite în istoricul tău YouTube Music după conectare.</string>
+    <string name="d_override_hist_info">Ce păstrează Prism Music din ce asculți și cauți, pe acest computer, și ce trimite în istoricul tău YouTube Music după conectare.</string>
     <string name="d_override_tune_familiar_new_info">Merge după istoricul tău de pe acest computer, deci e exact: melodii ascultate față de melodii neascultate. Spre Cunoscut, se alătură radioului și muzica ta.</string>
-    <string name="d_override_tune_radios_info">Pentru fiecare radio și pentru redarea automată. La mijloc, radioul se redă așa cum vine. Fiecare cursor merge doar după ce știe Prism despre o melodie, iar o melodie despre care nu știe nimic nu e mutată.</string>
-    <string name="d_override_artist_show_info">Tu și acest artist: prima ta redare, redări, timp și melodia de top, numărate pe acest computer. Esențiale pentru tine: melodiile lui de top, ajustate după ce asculți. Melodiile tale apreciate: melodiile lui pe care le-ai apreciat, când există. Biografie de pe Wikipedia: o scurtă biografie în limba ta, când Prism e sigur că e chiar el.</string>
+    <string name="d_override_tune_radios_info">Pentru fiecare radio și pentru redarea automată. La mijloc, radioul se redă așa cum vine. Fiecare cursor merge doar după ce știe Prism Music despre o melodie, iar o melodie despre care nu știe nimic nu e mutată.</string>
+    <string name="d_override_artist_show_info">Tu și acest artist: prima ta redare, redări, timp și melodia de top, numărate pe acest computer. Esențiale pentru tine: melodiile lui de top, ajustate după ce asculți. Melodiile tale apreciate: melodiile lui pe care le-ai apreciat, când există. Biografie de pe Wikipedia: o scurtă biografie în limba ta, când Prism Music e sigur că e chiar el.</string>
     <string name="d_override_drag_section_info">Trage de mânerul unei secțiuni ca s-o muți; dă clic pe ea ca s-o afișezi sau s-o ascunzi.</string>
     <string name="d_override_speed_dial_ytm_info">Apelare rapidă începe cu propriile plăci ale YouTube Music și se completează cu ce asculți cel mai mult pe acest computer. Pornit, rămâne doar la cele ale YouTube Music. Când YouTube Music nu are niciuna (deconectat sau offline), ale tale tot apar.</string>
-    <string name="d_override_speed_dial_plays_first_info">YouTube îi trimite lui Prism plăcile de pe site-ul său, care nu sunt cele din aplicație și nu urmăresc mereu ce asculți. Când este activat, mai întâi apare ce ai ascultat cel mai mult pe acest computer în ultimele trei luni, iar plăcile YouTube completează restul.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube îi trimite lui Prism Music plăcile de pe site-ul său, care nu sunt cele din aplicație și nu urmăresc mereu ce asculți. Când este activat, mai întâi apare ce ai ascultat cel mai mult pe acest computer în ultimele trei luni, iar plăcile YouTube completează restul.</string>
     <string name="d_override_pick_plays_similar">Un clic pe o selecție o redă, apoi melodii asemănătoare</string>
     <string name="d_override_pick_plays_quick_picks">Un clic pe o selecție redă Selecțiile rapide în ordine, de la ea</string>
     <string name="d_override_last_album_info">Albumul pe care l-ai ascultat ultima dată (sau Rewind-ul tău, în decembrie), sub salutul de pe Acasă. Dă clic ca să-l deschizi.</string>
@@ -103,12 +103,12 @@
     <string name="d_override_lyrics_source_button_info">Un buton care arată de unde provin versurile; dă clic pe el pentru a alege altă sursă.</string>
     <string name="d_override_system_language">Limba din Windows</string>
     <string name="d_override_text_size_info">Pe lângă mărimea textului setată în Windows.</string>
-    <string name="d_override_controls_style_info">Ale Prism, luminate de lumina ta, sau cele din Prism 1.6: controale clasice în culoarea ta de accent.</string>
-    <string name="d_override_video_crop_info">Imaginile videoclipurilor YouTube sunt late, cu benzi negre deasupra și dedesubt. Pornit, Prism taie benzile și folosește mijlocul imaginii ca o copertă pătrată: în player și în liste.</string>
+    <string name="d_override_controls_style_info">Ale Prism Music, luminate de lumina ta, sau cele din Prism Music 1.6: controale clasice în culoarea ta de accent.</string>
+    <string name="d_override_video_crop_info">Imaginile videoclipurilor YouTube sunt late, cu benzi negre deasupra și dedesubt. Pornit, Prism Music taie benzile și folosește mijlocul imaginii ca o copertă pătrată: în player și în liste.</string>
     <string name="d_override_sound_output_not_responding">Căștile sau boxa nu răspund. Încearcă să le reconectezi sau alege alt dispozitiv de ieșire</string>
 
     <!-- Tray, window chrome, theme menu & mini player -->
-    <string name="d_open_prism">Deschide Prism</string>
+    <string name="d_open_prism">Deschide Prism Music</string>
     <string name="d_mini_player">Mini player</string>
     <string name="d_quit">Ieși</string>
     <string name="d_forward">Înainte</string>
@@ -124,57 +124,57 @@
     <string name="d_cover">Copertă</string>
     <string name="d_pick_a_song_to_play">Alege o melodie de redat</string>
     <string name="d_repeat_state">Repetare: %1$s</string>
-    <string name="d_prism_mini_player">Mini player Prism</string>
+    <string name="d_prism_mini_player">Mini player Prism Music</string>
     <string name="d_close_mini_player">Închide mini playerul</string>
     <string name="d_close_player">Închide playerul</string>
     <string name="d_hide_side_panel">Ascunde panoul lateral</string>
     <string name="d_show_side_panel">Afișează panoul lateral</string>
 
     <!-- Update banner (UpdateStrings) -->
-    <string name="d_update_is_out">A apărut Prism %1$s</string>
-    <string name="d_update_downloading">Se descarcă Prism %1$s…</string>
-    <string name="d_update_downloading_percent">Se descarcă Prism %1$s… %2$d%%</string>
-    <string name="d_update_installing">Se deschide programul de instalare. Prism se închide ca să se poată actualiza.</string>
+    <string name="d_update_is_out">A apărut Prism Music %1$s</string>
+    <string name="d_update_downloading">Se descarcă Prism Music %1$s…</string>
+    <string name="d_update_downloading_percent">Se descarcă Prism Music %1$s… %2$d%%</string>
+    <string name="d_update_installing">Se deschide programul de instalare. Prism Music se închide ca să se poată actualiza.</string>
 
     <!-- About page (AboutStrings) -->
-    <string name="d_about_prism">Despre Prism</string>
+    <string name="d_about_prism">Despre Prism Music</string>
     <string name="d_about_version">Versiunea %1$s</string>
     <string name="d_about_version_preview">Versiunea %1$s (previzualizare)</string>
-    <string name="d_about_free_software">Prism este software liber sub licența GNU General Public License, versiunea 3 sau ulterioară. Îl poți folosi, studia, distribui și modifica; copiile și versiunile modificate trebuie să rămână sub aceeași licență, împreună cu sursa lor.</string>
+    <string name="d_about_free_software">Prism Music este software liber sub licența GNU General Public License, versiunea 3 sau ulterioară. Îl poți folosi, studia, distribui și modifica; copiile și versiunile modificate trebuie să rămână sub aceeași licență, împreună cu sursa lor.</string>
     <string name="d_about_source_code">Cod sursă</string>
     <string name="d_about_gpl_3">GNU GPL 3.0</string>
-    <string name="d_about_prisms_license">Licența Prism</string>
+    <string name="d_about_prisms_license">Licența Prism Music</string>
     <string name="d_about_built_with">Construit cu</string>
     <string name="d_about_click_one">Dă clic pe unul ca să-i citești licența.</string>
     <string name="d_about_project_page">Pagina proiectului</string>
 
     <!-- Sign-in & Prism Connect (SignInStrings) -->
     <string name="d_signin_title">Adu-ți YouTube Music</string>
-    <string name="d_signin_intro">Aprecierile, playlisturile și istoricul tău. Conectarea rămâne pe acest computer, sigilată pentru contul tău Windows; Prism nu are server.</string>
+    <string name="d_signin_intro">Aprecierile, playlisturile și istoricul tău. Conectarea rămâne pe acest computer, sigilată pentru contul tău Windows; Prism Music nu are server.</string>
     <string name="d_signin_from_phone">De pe telefon</string>
-    <string name="d_signin_from_phone_how_2">Scanează asta cu camera telefonului și deschide în Prism. Asociază acest computer pentru sincronizare și îl conectează dacă telefonul tău e conectat.</string>
+    <string name="d_signin_from_phone_how_2">Scanează asta cu camera telefonului și deschide în Prism Music. Asociază acest computer pentru sincronizare și îl conectează dacă telefonul tău e conectat.</string>
     <string name="d_signin_or_enter">Cod %1$s</string>
     <string name="d_signin_link">Sau deschide acest link pe telefon:</string>
-    <string name="d_signin_phone_version">Telefonul are nevoie de o versiune de Prism care își poate trimite conectarea către un computer.</string>
+    <string name="d_signin_phone_version">Telefonul are nevoie de o versiune de Prism Music care își poate trimite conectarea către un computer.</string>
     <string name="d_signin_no_network">Acest computer nu e într-o rețea la care telefonul poate ajunge. Folosește un fișier de backup.</string>
-    <string name="d_signin_port_busy">Prism nu a putut asculta telefonul aici. Folosește un fișier de backup.</string>
+    <string name="d_signin_port_busy">Prism Music nu a putut asculta telefonul aici. Folosește un fișier de backup.</string>
     <string name="d_signin_waiting">Se așteaptă telefonul tău…</string>
     <string name="d_signin_paired_with">Asociat cu %1$s. Se așteaptă conectarea…</string>
     <string name="d_signin_paired_sync">Asociat cu %1$s pentru sincronizare. Ca să te conectezi și aici, scanează codul QR cu un telefon conectat.</string>
     <string name="d_signin_from_backup">Dintr-un fișier de backup</string>
     <string name="d_signin_from_backup_how">Alege un backup făcut pe telefon (Setări › Backup și despre, cu Conturi bifat). Se folosește doar conectarea din el.</string>
     <string name="d_signin_choose_file">Alege fișierul</string>
-    <string name="d_signin_pick_title">Alege un backup Prism</string>
+    <string name="d_signin_pick_title">Alege un backup Prism Music</string>
     <string name="d_signin_no_sign_in">Acest backup nu conține nicio conectare</string>
-    <string name="d_signin_not_a_backup">Acesta nu e un backup Prism</string>
-    <string name="d_signin_could_not_save">Prism nu a putut păstra conectarea pe acest computer</string>
-    <string name="d_signin_keyring_locked">Prism nu poate citi acum inelul de chei al acestui computer, așa că nu poate deschide autentificarea salvată. Nu s-a șters nimic: deblocați inelul de chei, apoi porniți din nou Prism.</string>
+    <string name="d_signin_not_a_backup">Acesta nu e un backup Prism Music</string>
+    <string name="d_signin_could_not_save">Prism Music nu a putut păstra conectarea pe acest computer</string>
+    <string name="d_signin_keyring_locked">Prism Music nu poate citi acum inelul de chei al acestui computer, așa că nu poate deschide autentificarea salvată. Nu s-a șters nimic: deblocați inelul de chei, apoi porniți din nou Prism Music.</string>
     <string name="d_signin_signed_in">Conectat</string>
     <string name="d_signin_signed_in_as">Conectat ca %1$s</string>
     <string name="d_signin_sign_out_note">Deconectarea șterge datele de conectare de pe acest computer.</string>
     <string name="d_signin_sign_out_and_forget">Deconectează-te și uită telefoanele</string>
-    <string name="d_signin_sign_out_failed">Prism nu a putut șterge fișierul de conectare, așa că data viitoare va fi iar conectat. Repornește Prism și deconectează-te din nou.</string>
-    <string name="d_signin_link_stopped">Prism nu mai așteaptă telefonul. Deschide din nou Conectarea sau folosește un fișier de backup.</string>
+    <string name="d_signin_sign_out_failed">Prism Music nu a putut șterge fișierul de conectare, așa că data viitoare va fi iar conectat. Repornește Prism Music și deconectează-te din nou.</string>
+    <string name="d_signin_link_stopped">Prism Music nu mai așteaptă telefonul. Deschide din nou Conectarea sau folosește un fișier de backup.</string>
     <string name="d_signin_paired_phones">Telefoane asociate</string>
     <string name="d_signin_paired_phones_note">Aceste telefoane își pot trimite conectarea aici cât timp pagina e deschisă. Uită-l pe cel pe care nu-l mai folosești.</string>
     <string name="d_signin_forget">Uită</string>
@@ -182,7 +182,7 @@
     <string name="d_signin_switch_ask">%1$s vrea să conecteze acest computer ca %2$s în loc de %3$s.</string>
     <string name="d_signin_switch_no">Păstrează-l pe cel actual</string>
     <string name="d_signin_another_account">alt cont</string>
-    <string name="d_signin_phone_too_old">Ca să conectezi acest computer, actualizează mai întâi Prism pe telefon</string>
+    <string name="d_signin_phone_too_old">Ca să conectezi acest computer, actualizează mai întâi Prism Music pe telefon</string>
     <string name="d_signin_only_sign_in">Acest computer primește doar o conectare</string>
     <string name="d_signin_not_pairing">%1$s nu face asociere acum: deschide Conectarea pe computer</string>
     <string name="d_signin_too_many_tries">Prea multe încercări de asociere. Așteaptă un minut</string>
@@ -195,7 +195,7 @@
 
     <!-- Bring library & startup notices (BringLibraryStrings) -->
     <string name="d_bring_title">Adu-ți biblioteca de pe telefon</string>
-    <string name="d_bring_how">Redările, aprecierile și playlisturile proprii din Prism, dintr-un backup al telefonului. Pe telefon: Setări › Backup și despre, cu „Istoricul ascultărilor și Replay” bifat. Contul tău YouTube Music nu se modifică.</string>
+    <string name="d_bring_how">Redările, aprecierile și playlisturile proprii din Prism Music, dintr-un backup al telefonului. Pe telefon: Setări › Backup și despre, cu „Istoricul ascultărilor și Replay” bifat. Contul tău YouTube Music nu se modifică.</string>
     <string name="d_bring_choose">Alege un fișier de backup</string>
     <string name="d_bring_working">Se aduce biblioteca ta…</string>
     <string name="d_bring_done">Gata: %1$s și %2$s sunt aici acum.</string>
@@ -205,16 +205,16 @@
     <string name="d_bring_replace">Înlocuiește</string>
     <string name="d_bring_no_library">Acest backup nu conține nicio bibliotecă. Fă-l din nou cu „Istoricul ascultărilor și Replay” bifat.</string>
     <string name="d_bring_failed">Biblioteca nu a putut fi adusă. Nu s-a schimbat nimic.</string>
-    <string name="d_bring_no_database">Prism nu poate păstra o bibliotecă acum, deci n-are unde s-o aducă.</string>
-    <string name="d_bring_too_new">Biblioteca de pe acest computer e dintr-un Prism mai nou. Actualizează Prism ca s-o deschizi. Până atunci, Prism redă ca de obicei, dar nu păstrează nimic nou; biblioteca rămâne exact cum e.</string>
-    <string name="d_bring_unreadable">Prism nu ți-a putut deschide biblioteca de pe acest computer, așa că deocamdată nu păstrează nimic nou. Fișierul rămâne cum e.</string>
+    <string name="d_bring_no_database">Prism Music nu poate păstra o bibliotecă acum, deci n-are unde s-o aducă.</string>
+    <string name="d_bring_too_new">Biblioteca de pe acest computer e dintr-un Prism Music mai nou. Actualizează Prism Music ca s-o deschizi. Până atunci, Prism Music redă ca de obicei, dar nu păstrează nimic nou; biblioteca rămâne exact cum e.</string>
+    <string name="d_bring_unreadable">Prism Music nu ți-a putut deschide biblioteca de pe acest computer, așa că deocamdată nu păstrează nimic nou. Fișierul rămâne cum e.</string>
 
     <!-- Library actions & song/playlist menus -->
     <string name="d_lib_couldnt_sync_like">Aprecierea nu s-a putut sincroniza: %1$s</string>
     <plurals name="d_lib_not_on_youtube">
-        <item quantity="one">%1$d apreciere nu este încă pe YouTube Music. Rămâne apreciată în Prism.</item>
-        <item quantity="few">%1$d aprecieri nu sunt încă pe YouTube Music. Rămân apreciate în Prism.</item>
-        <item quantity="other">%1$d de aprecieri nu sunt încă pe YouTube Music. Rămân apreciate în Prism.</item>
+        <item quantity="one">%1$d apreciere nu este încă pe YouTube Music. Rămâne apreciată în Prism Music.</item>
+        <item quantity="few">%1$d aprecieri nu sunt încă pe YouTube Music. Rămân apreciate în Prism Music.</item>
+        <item quantity="other">%1$d de aprecieri nu sunt încă pe YouTube Music. Rămân apreciate în Prism Music.</item>
     </plurals>
     <string name="d_lib_added_to_playlist">Adăugat în playlist</string>
     <string name="d_lib_already_in_playlist">Deja în playlist</string>
@@ -300,13 +300,13 @@
     <string name="d_lyrics_plain">Simple</string>
     <string name="d_lyrics_embedded">Încorporate</string>
     <string name="d_lyrics_synced_by_you">Sincronizate de tine</string>
-    <string name="d_eq_correction_info">Fiecare dispozitiv audio își păstrează propria corecție, folosită de fiecare dată când Windows redă Prism prin el. Corecțiile vin din proiectul AutoEq (Jaakko Pasanen, licență MIT), din măsurătorile făcute de oratory1990, crinacle și alții. Doar numele căștilor e căutat, pe GitHub.</string>
+    <string name="d_eq_correction_info">Fiecare dispozitiv audio își păstrează propria corecție, folosită de fiecare dată când Windows redă Prism Music prin el. Corecțiile vin din proiectul AutoEq (Jaakko Pasanen, licență MIT), din măsurătorile făcute de oratory1990, crinacle și alții. Doar numele căștilor e căutat, pe GitHub.</string>
     <!-- desktop/extras1 -->
     <string name="d_lastfm">Last.fm</string>
-    <string name="d_lastfm_waiting">Permite Prism pe pagina Last.fm din browser… Dă clic ca să nu mai aștepți.</string>
+    <string name="d_lastfm_waiting">Permite Prism Music pe pagina Last.fm din browser… Dă clic ca să nu mai aștepți.</string>
     <string name="d_lastfm_failed">Last.fm nu s-a conectat. Dă clic ca să încerci din nou.</string>
     <string name="d_discord_no_app">Se așteaptă aplicația Discord</string>
-    <string name="d_discord_info">Profilul tău Discord arată melodia și cât a ajuns, prin aplicația Discord deschisă pe acest computer. În Prism nu există autentificare Discord. Cât timp e pornit, numele melodiilor și ale artiștilor merg la Discord cât timp asculți.</string>
+    <string name="d_discord_info">Profilul tău Discord arată melodia și cât a ajuns, prin aplicația Discord deschisă pe acest computer. În Prism Music nu există autentificare Discord. Cât timp e pornit, numele melodiilor și ale artiștilor merg la Discord cât timp asculți.</string>
     <!-- desktop/replay -->
     <string name="d_rewind_ready_text">Anul tău în muzică: cele mai ascultate melodii, artiști și altele, făcut pe acest computer.</string>
     <string name="d_share_save">Salvează ca imagine…</string>
@@ -316,16 +316,16 @@
     <string name="d_share_failed">Nu s-a putut face imaginea</string>
     <string name="d_story_keys">Dă clic sau apasă → pentru următorul, ← ca să te întorci, Spațiu pentru pauză, Esc pentru închidere</string>
     <!-- desktop/backup -->
-    <string name="d_backup_library_detail">Etichetele tale, playlisturile Prism, dosarele și elementele fixate, artiștii cu stea, copertele tale și Blend-urile</string>
-    <string name="d_restore_it_holds">Conține: %1$s. Acestea sunt înlocuite cu cele din backup pe acest computer; restul rămâne cum este. Apoi Prism repornește.</string>
-    <string name="d_restore_open_again">Prism se închide acum. Deschide-l din nou ca să termini restaurarea.</string>
+    <string name="d_backup_library_detail">Etichetele tale, playlisturile Prism Music, dosarele și elementele fixate, artiștii cu stea, copertele tale și Blend-urile</string>
+    <string name="d_restore_it_holds">Conține: %1$s. Acestea sunt înlocuite cu cele din backup pe acest computer; restul rămâne cum este. Apoi Prism Music repornește.</string>
+    <string name="d_restore_open_again">Prism Music se închide acum. Deschide-l din nou ca să termini restaurarea.</string>
     <string name="d_restore_undone">Backupul tău nu a putut fi pus la loc, așa că nu s-a schimbat nimic.</string>
     <string name="d_imp_subtitle">Din Spotify și YouTube Music, citite pe acest computer</string>
     <string name="d_imp_row_detail">Din Spotify sau YouTube Music</string>
-    <string name="d_imp_group_info">Adu redările tale din descărcarea de date de la Spotify sau istoricul YouTube Music din Google Takeout. Sunt citite pe acest computer și ținute separat de redările proprii ale Prism.</string>
-    <string name="d_imp_bring_from_info">Spotify: pe spotify.com, Cont → Confidențialitate → Descarcă-ți datele. Datele contului vin în câteva zile (un an de redări); istoricul extins de streaming vine în maximum 30 de zile (fiecare redare de când te-ai alăturat). Alege zip-ul primit sau fișierele din el.\n\nYouTube Music: pe takeout.google.com, alege YouTube și YouTube Music, doar istoricul, ca JSON. Alege zip-ul sau watch-history.json.\n\nNimic nu se trimite nicăieri. Ca să găsească fiecare melodie, Prism o caută ca la căutarea lui.</string>
+    <string name="d_imp_group_info">Adu redările tale din descărcarea de date de la Spotify sau istoricul YouTube Music din Google Takeout. Sunt citite pe acest computer și ținute separat de redările proprii ale Prism Music.</string>
+    <string name="d_imp_bring_from_info">Spotify: pe spotify.com, Cont → Confidențialitate → Descarcă-ți datele. Datele contului vin în câteva zile (un an de redări); istoricul extins de streaming vine în maximum 30 de zile (fiecare redare de când te-ai alăturat). Alege zip-ul primit sau fișierele din el.\n\nYouTube Music: pe takeout.google.com, alege YouTube și YouTube Music, doar istoricul, ca JSON. Alege zip-ul sau watch-history.json.\n\nNimic nu se trimite nicăieri. Ca să găsească fiecare melodie, Prism Music o caută ca la căutarea lui.</string>
     <string name="d_imp_spotify_detail">Descărcarea lui de date: redările tale</string>
-    <string name="d_imp_brought">Au fost aduse %1$s redări din %2$s melodii. Prism le potrivește acum.</string>
+    <string name="d_imp_brought">Au fost aduse %1$s redări din %2$s melodii. Prism Music le potrivește acum.</string>
     <string name="d_imp_remove_text">Redările lui dispar din Replay, Rewind și mixurile tale.</string>
     <string name="d_imp_matching_now">Se potrivește acum: %1$s din %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -341,11 +341,11 @@
     <!-- Self-test, diagnostics and crash log (B47). -->
     <string name="d_override_selftest_info">Câteva verificări rapide, una după alta, și ce să faci când una eșuează. Ele întreabă doar YouTube și un serviciu de versuri, ca atunci când redai o melodie. Rezultatul rămâne pe acest computer, dacă nu îl copiezi.</string>
     <string name="d_override_selftest_fix_online">Conectează acest computer la internet, apoi verifică din nou.</string>
-    <string name="d_override_selftest_fix_solver">Prism nu a putut rula scriptul playerului YouTube pe acest computer. Verifică dacă există o actualizare Prism, apoi verifică din nou.</string>
+    <string name="d_override_selftest_fix_solver">Prism Music nu a putut rula scriptul playerului YouTube pe acest computer. Verifică dacă există o actualizare Prism Music, apoi verifică din nou.</string>
     <string name="d_selftest_copy">Copiază rezultatul</string>
     <!-- The last crash's row: %1$s is its date and time. -->
     <string name="d_last_crash_copy">%1$s · dă clic pentru a copia detaliile</string>
-    <string name="d_crash_info">Prism s-a închis neașteptat. Ce n-a mers e păstrat pe acest computer (doar ultimele câteva blocări). Dacă îl distribui, de exemplu prin GitHub, ajuți la reparare. Nimic nu se trimite nicăieri dacă nu-l distribui tu.</string>
+    <string name="d_crash_info">Prism Music s-a închis neașteptat. Ce n-a mers e păstrat pe acest computer (doar ultimele câteva blocări). Dacă îl distribui, de exemplu prin GitHub, ajuți la reparare. Nimic nu se trimite nicăieri dacă nu-l distribui tu.</string>
     <string name="d_copy_diagnostics">Copiază diagnosticarea</string>
     <string name="d_copy_diagnostics_info">Jurnalul, ultimele blocări și setările audio, ca text. Lipește-le acolo unde raportezi o problemă.</string>
     <string name="d_open_diagnostics_folder">Deschide folderul</string>
@@ -354,15 +354,15 @@
     <string name="d_override_to_pin_section">Ca să fixezi un album sau un playlist ca secțiune: deschide-i pagina și dă clic pe „Fixează pe Acasă”.</string>
     <!-- desktop/spotify-uploads -->
     <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
-    <string name="d_spot_about">Web API-ul oficial Spotify, printr-o aplicație de dezvoltator pe care ți-o faci singur în panoul Spotify. Spotify permite unei aplicații de dezvoltator în Development Mode până la 5 utilizatori și cere ca proprietarul ei să aibă Spotify Premium; a ta e doar pentru tine. Te conectezi pe pagina Spotify în browser, așa că Prism nu îți vede niciodată parola, și păstrează accesul doar pe acest computer, sigilat pentru contul tău Windows, niciodată în backupuri. Nimic nu ajunge nicăieri în afară de Spotify și, ca să găsească fiecare melodie, de căutarea YouTube Music.</string>
-    <string name="d_spot_step_2">2. Dă clic pe Create app. Dă-i orice nume și descriere (de exemplu \"Prism-ul meu\"). Website poate rămâne gol.</string>
-    <string name="d_spot_step_3">3. La Redirect URIs, adaugă exact această adresă (dă clic pe Copiază), apoi dă clic pe Add. Dacă aplicația ta funcționează deja cu Prism pe telefon, adresa e deja acolo: aceeași aplicație și aceeași adresă merg pe ambele.</string>
+    <string name="d_spot_about">Web API-ul oficial Spotify, printr-o aplicație de dezvoltator pe care ți-o faci singur în panoul Spotify. Spotify permite unei aplicații de dezvoltator în Development Mode până la 5 utilizatori și cere ca proprietarul ei să aibă Spotify Premium; a ta e doar pentru tine. Te conectezi pe pagina Spotify în browser, așa că Prism Music nu îți vede niciodată parola, și păstrează accesul doar pe acest computer, sigilat pentru contul tău Windows, niciodată în backupuri. Nimic nu ajunge nicăieri în afară de Spotify și, ca să găsească fiecare melodie, de căutarea YouTube Music.</string>
+    <string name="d_spot_step_2">2. Dă clic pe Create app. Dă-i orice nume și descriere (de exemplu \"Prism Music-ul meu\"). Website poate rămâne gol.</string>
+    <string name="d_spot_step_3">3. La Redirect URIs, adaugă exact această adresă (dă clic pe Copiază), apoi dă clic pe Add. Dacă aplicația ta funcționează deja cu Prism Music pe telefon, adresa e deja acolo: aceeași aplicație și aceeași adresă merg pe ambele.</string>
     <string name="d_spot_step_4">4. La \"Which API/SDKs are you planning to use?\", bifează Web API. Acceptă termenii Spotify și dă clic pe Save.</string>
     <string name="d_spot_step_6">6. Lipește aici Client ID și dă clic pe Conectează. Spotify îți cere acordul în browser; apoi poți închide acea filă.</string>
-    <string name="d_spot_browser_done">Spotify a răspuns. Poți închide această filă și să te întorci în Prism.</string>
-    <string name="d_spot_no_browser">Prism nu a putut deschide browserul. Încearcă din nou.</string>
+    <string name="d_spot_browser_done">Spotify a răspuns. Poți închide această filă și să te întorci în Prism Music.</string>
+    <string name="d_spot_no_browser">Prism Music nu a putut deschide browserul. Încearcă din nou.</string>
     <string name="d_spot_keep_in_step_sub">Recitite la deschidere și o dată pe zi</string>
-    <string name="d_spot_keep_in_step_info">Când deschizi unul dintre ele, Prism întreabă Spotify dacă s-a schimbat și îl recitește dacă da. Toate sunt recitite oricum o dată pe zi cât timp Prism este deschis.</string>
+    <string name="d_spot_keep_in_step_info">Când deschizi unul dintre ele, Prism Music întreabă Spotify dacă s-a schimbat și îl recitește dacă da. Toate sunt recitite oricum o dată pe zi cât timp Prism Music este deschis.</string>
     <!-- Under the switches: what the phone has that this computer doesn't yet. -->
     <string name="d_spot_later">Melodii apreciate în ambele sensuri, Redări recente și Melodii și artiști de top funcționează pe telefon. Vor ajunge pe computer mai târziu.</string>
     <!-- Uploads (B9): the page's drop line. -->
@@ -391,8 +391,8 @@
     <string name="d_guide_library_body">Melodiile apreciate și playlisturile rămân sincronizate cu YouTube Music. Folosește Blend în Bibliotecă ca să amesteci gusturile cu un prieten printr-un cod QR sau un cod lipit.</string>
     <string name="d_guide_looks_body">Personalizează culorile, sticla, fundalurile și fonturile în Setări → Look-uri sau lipește un cod de Look de pe telefon.</string>
     <string name="d_guide_links_title">Linkuri și fișiere</string>
-    <string name="d_guide_links_body">Lipește sau trage peste Prism orice link YouTube Music, YouTube sau prism:// ca să se deschidă imediat.</string>
-    <string name="d_whats_new_intro">Iată ce e nou în Prism Desktop %1$s.</string>
+    <string name="d_guide_links_body">Lipește sau trage peste Prism Music orice link YouTube Music, YouTube sau prism:// ca să se deschidă imediat.</string>
+    <string name="d_whats_new_intro">Iată ce e nou în Prism Music Desktop %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB de descărcat, %2$s MB pe acest computer</string>
     <string name="d_sing_separates_each_song_s_voice">Cântă separă vocea fiecărei melodii de muzică direct pe acest computer, fără server. Are nevoie de o descărcare unică: %1$s.</string>
@@ -402,27 +402,27 @@
     <string name="d_the_playing_song_and_the_next">Melodia care rulează și următoarea sunt separate în fundal chiar și cu Cântă oprit. Folosește mai mult procesorul cât timp cântă muzica.</string>
     <string name="d_mic_blocked">Windows nu lasă aplicațiile să folosească microfonul. Activează „Permite aplicațiilor desktop să îți acceseze microfonul” în setările de confidențialitate Windows, apoi încearcă din nou.</string>
     <string name="d_mic_busy">Altă aplicație folosește microfonul. Închide-o și încearcă din nou.</string>
-    <string name="d_mic_silent">Prism aude doar liniște. Poate Windows nu lasă aplicațiile să folosească microfonul: verifică „Permite aplicațiilor desktop să îți acceseze microfonul” în setările de confidențialitate Windows.</string>
+    <string name="d_mic_silent">Prism Music aude doar liniște. Poate Windows nu lasă aplicațiile să folosească microfonul: verifică „Permite aplicațiilor desktop să îți acceseze microfonul” în setările de confidențialitate Windows.</string>
     <string name="d_open_mic_settings">Deschide setările microfonului</string>
-    <string name="d_recognize_kept">Va fi căutată data viitoare când Prism e online. O vei găsi la Recunoscute.</string>
+    <string name="d_recognize_kept">Va fi căutată data viitoare când Prism Music e online. O vei găsi la Recunoscute.</string>
     <string name="d_recognize_hint">Recunoaște o melodie care se aude în apropiere</string>
     <!-- desktop/devices -->
     <string name="d_this_computer">Acest computer</string>
     <string name="d_remote_search_no_answer">Căutarea nu a răspuns. Încearcă din nou.</string>
     <string name="d_connect_sign_in_there">Ca să conectezi acest computer, deschide Conectează-te pe el și asociază de acolo.</string>
-    <string name="d_find_devices">Caută boxe, televizoare și Prism-uri</string>
-    <string name="d_find_devices_info">Caută în rețeaua ta de acasă boxe, televizoare, Chromecast-uri și alte dispozitive cu Prism. Windows poate întreba o dată dacă Prism are voie să folosească rețeaua.</string>
+    <string name="d_find_devices">Caută boxe, televizoare și dispozitive cu Prism Music</string>
+    <string name="d_find_devices_info">Caută în rețeaua ta de acasă boxe, televizoare, Chromecast-uri și alte dispozitive cu Prism Music. Windows poate întreba o dată dacă Prism Music are voie să folosească rețeaua.</string>
     <string name="d_move_to">Mută pe %1$s</string>
     <string name="d_type_the_code_shown">Introdu codul din șase cifre afișat.</string>
-    <string name="d_prism_tv">Prism TV</string>
+    <string name="d_prism_tv">Prism Music TV</string>
     <!-- desktop/spotify-web -->
     <string name="d_spot_signin_no_browser">Conectarea necesită Microsoft Edge sau Google Chrome pe acest computer.</string>
     <string name="d_spot_signin_window">Pagina de conectare Spotify se deschide într-o fereastră mică, separată. Se închide singură după ce te-ai conectat.</string>
     <string name="d_spot_signin_waiting">Conectează-te la Spotify în fereastra care s-a deschis…</string>
     <string name="d_spot_signin_on_computer">Conectarea rămâne pe acest computer, protejată pentru contul tău Windows, niciodată în copii de rezervă.</string>
-    <string name="d_spot_session_about">Te-ai conectat pe pagina Spotify. Conectarea rămâne doar pe acest computer, protejată pentru contul tău Windows, niciodată în copii de rezervă. Prism citește doar melodiile apreciate și playlisturile. Nimic nu se schimbă vreodată pe Spotify.</string>
+    <string name="d_spot_session_about">Te-ai conectat pe pagina Spotify. Conectarea rămâne doar pe acest computer, protejată pentru contul tău Windows, niciodată în copii de rezervă. Prism Music citește doar melodiile apreciate și playlisturile. Nimic nu se schimbă vreodată pe Spotify.</string>
     <string name="d_spot_session_playlists_info">Playlisturile tale Spotify apar în Bibliotecă marcate Spotify și se redau prin potrivirile lor din YouTube Music, în ordinea din Spotify. Melodiile sunt potrivite o singură dată și reținute. Dacă oprești opțiunea, ele dispar din Bibliotecă.</string>
-    <string name="d_spot_session_likes_info">Melodiile tale apreciate pe Spotify apar în Bibliotecă ca un playlist marcat Spotify, redat prin potrivirile din YouTube Music. Nu se scrie nimic în Spotify, iar aprecierile tale din Prism rămân cum sunt.</string>
+    <string name="d_spot_session_likes_info">Melodiile tale apreciate pe Spotify apar în Bibliotecă ca un playlist marcat Spotify, redat prin potrivirile din YouTube Music. Nu se scrie nimic în Spotify, iar aprecierile tale din Prism Music rămân cum sunt.</string>
     <string name="d_spot_session_followed_info">Pornit: playlisturile urmărite pe Spotify intră singure în Bibliotecă, primele 50, și rămân la zi. Oprit: intră doar playlisturile tale.</string>
     <string name="d_spot_session_later">Redările recente și Top melodii și artiști au nevoie de propria ta aplicație de dezvoltator: Spotify nu le oferă acestei conectări.</string>
     <string name="d_spot_session_subtitle">Conectat pe pagina Spotify · doar citire</string>
@@ -438,7 +438,7 @@
     <string name="d_offline_smart_info">Un singur spațiu pentru muzică pe acest computer: melodiile încărcate în avans rămân, iar cele pe care le vei reda probabil în continuare se descarcă din timp, puțin câte puțin. Când se umple, melodiile la care te vei întoarce cel mai puțin fac loc. Învățat pe acest computer din ce asculți, termini, sari și apreciezi.</string>
     <string name="d_offline_space_info">Loc pentru aproximativ %1$s melodii · %2$s folosit · %3$s liber pe acest computer</string>
     <string name="d_offline_not_here">Ești offline, iar asta nu e pe acest computer</string>
-    <string name="d_offline_own_files_info">Melodiile pe care le ai ca fișiere MP3, AAC (.m4a) sau Ogg/Opus în dosarele tale de muzică (Bibliotecă → Fișiere locale) se redau din fișierul tău, nu din stream. Prism folosește un fișier doar dacă e sigur că e aceeași melodie (același titlu, artist și durată) și doar dacă nu e mai slab decât streamul: sub 128 kbps (96 pentru Opus) sau 44,1 kHz, se redă streamul. Un fișier fără pierderi al aceleiași melodii are prioritate. Fișierele tale nu sunt niciodată modificate, mutate sau șterse.</string>
+    <string name="d_offline_own_files_info">Melodiile pe care le ai ca fișiere MP3, AAC (.m4a) sau Ogg/Opus în dosarele tale de muzică (Bibliotecă → Fișiere locale) se redau din fișierul tău, nu din stream. Prism Music folosește un fișier doar dacă e sigur că e aceeași melodie (același titlu, artist și durată) și doar dacă nu e mai slab decât streamul: sub 128 kbps (96 pentru Opus) sau 44,1 kHz, se redă streamul. Un fișier fără pierderi al aceleiași melodii are prioritate. Fișierele tale nu sunt niciodată modificate, mutate sau șterse.</string>
     <string name="d_offline_lossless_files">Redă fișierele tale fără pierderi</string>
     <string name="d_offline_lossless_files_info">Fișierele FLAC, ALAC și WAV potrivite din dosarele tale de muzică (Bibliotecă → Fișiere locale) se redau în locul streamului, la rezoluția lor completă.</string>
     <string name="d_offline_tile_local">Melodii din dosarele tale</string>
@@ -446,7 +446,7 @@
     <string name="d_offline_add_folder">Adaugă un dosar</string>
     <string name="d_offline_remove_folder">Scoate acest dosar (fișierele rămân)</string>
     <string name="d_offline_local_empty">Adaugă un dosar cu muzica ta: melodiile apar aici și se redau de pe acest computer.</string>
-    <string name="d_offline_nothing_to_play">Prism nu poate reda acele fișiere</string>
+    <string name="d_offline_nothing_to_play">Prism Music nu poate reda acele fișiere</string>
     <string name="d_offline_lyrics_not_saved">Nu am putut salva versurile în acest fișier. Poate rulează sau e deschis în alt program.</string>
     <string name="d_offline_size_gb">%1$s GB</string>
     <string name="d_offline_size_mb">%1$s MB</string>
@@ -455,27 +455,27 @@
     <string name="d_sound_seconds">%1$s s</string>
     <!-- /desktop/sound -->
     <!-- Phone/desktop sync (plan-sync.md, section Q) -->
-    <string name="d_sync_bringing">Îți aducem Prism-ul…</string>
+    <string name="d_sync_bringing">Îți aducem Prism Music-ul…</string>
     <string name="d_sync_here">Playlisturile, Look-urile și Replay de pe telefon sunt aici</string>
-    <string name="d_sync_failed">Nu s-a putut aduce Prism-ul tău: %1$s</string>
+    <string name="d_sync_failed">Nu s-a putut aduce Prism Music-ul tău: %1$s</string>
     <string name="d_sync_scan">Scanează acest cod QR cu camera telefonului</string>
     <string name="d_sync_typed">Nu poți scana? Pe telefon, atinge %1$s și scrie %2$s și %3$s.</string>
-    <string name="d_whats_new_sync_2">Scanează aici codul QR cu camera telefonului: Prism îți aduce playlisturile, Look-urile și Replay, iar pe același Wi-Fi rămân sincronizate. Îl găsești în %1$s.</string>
-    <string name="d_sync_too_long">A durat prea mult. Verifică dacă telefonul e pe același Wi-Fi și Prism e deschis.</string>
+    <string name="d_whats_new_sync_2">Scanează aici codul QR cu camera telefonului: Prism Music îți aduce playlisturile, Look-urile și Replay, iar pe același Wi-Fi rămân sincronizate. Îl găsești în %1$s.</string>
+    <string name="d_sync_too_long">A durat prea mult. Verifică dacă telefonul e pe același Wi-Fi și Prism Music e deschis.</string>
     <string name="d_sync_not_pairing">%1$s nu asociază acum pentru sincronizare. Deschide %2$s pe el, apoi încearcă din nou.</string>
     <string name="d_sync_scan_signed_out_2">Deconectat aici: scanează codul QR cu camera telefonului. Asociază acest computer pentru sincronizare și îl conectează dacă telefonul tău e conectat.</string>
     <string name="d_sync_waiting">Se așteaptă telefonul. Dacă nu se sincronizează curând, scanează din nou codul QR.</string>
     <string name="d_sync_mark_failed">Conectat pe %1$s, dar asocierea pentru sincronizare nu a putut fi salvată. Scanează din nou codul lui QR.</string>
-    <string name="d_sync_firewall">Windows te poate întreba dacă Prism poate folosi rețeaua ta. Alege Se permite. Wi-Fi-ul de acasă ar trebui setat ca Privată în setările Windows.</string>
+    <string name="d_sync_firewall">Windows te poate întreba dacă Prism Music poate folosi rețeaua ta. Alege Se permite. Wi-Fi-ul de acasă ar trebui setat ca Privată în setările Windows.</string>
     <string name="d_once_lastfm">Last.fm este conectat aici ca %1$s, de pe %2$s</string>
     <string name="d_once_settings">Setări copiate de pe %1$s: %2$d</string>
     <string name="d_once_spotify">%1$s folosește Spotify. Te conectezi la Spotify și aici?</string>
-    <string name="d_override_offline_mode_info">Oprește toate cererile pe internet, astfel încât Prism folosește doar muzica, versurile și coperțile deja aflate pe acest computer. Redarea pe alte dispozitive, sincronizarea și Ascultarea împreună în rețeaua locală funcționează în continuare.</string>
-    <string name="d_live_view_info">Cât timp se redă muzică pe un dispozitiv asociat pentru sincronizare, bara playerului de aici arată acea melodie. O poți controla de aici sau fă clic pe „Redă aici” ca să asculți mai departe pe acest computer. Funcționează cât timp ambele dispozitive sunt pe același Wi-Fi cu Prism deschis și trebuie activat pe amândouă. Cât e dezactivat, nu se trimite nimic.</string>
+    <string name="d_override_offline_mode_info">Oprește toate cererile pe internet, astfel încât Prism Music folosește doar muzica, versurile și coperțile deja aflate pe acest computer. Redarea pe alte dispozitive, sincronizarea și Ascultarea împreună în rețeaua locală funcționează în continuare.</string>
+    <string name="d_live_view_info">Cât timp se redă muzică pe un dispozitiv asociat pentru sincronizare, bara playerului de aici arată acea melodie. O poți controla de aici sau fă clic pe „Redă aici” ca să asculți mai departe pe acest computer. Funcționează cât timp ambele dispozitive sunt pe același Wi-Fi cu Prism Music deschis și trebuie activat pe amândouă. Cât e dezactivat, nu se trimite nimic.</string>
     <string name="d_pause_canvas_hidden">Întrerupe Canvas cât timp e ascuns</string>
-    <string name="d_pause_canvas_hidden_info">Cât timp Prism este minimizat sau în zona de notificare, niciun Canvas nu este căutat sau descărcat. Poate dura câteva secunde până apare când deschizi din nou Prism.</string>
+    <string name="d_pause_canvas_hidden_info">Cât timp Prism Music este minimizat sau în zona de notificare, niciun Canvas nu este căutat sau descărcat. Poate dura câteva secunde până apare când deschizi din nou Prism Music.</string>
     <string name="d_party_paste">Lipește un link de petrecere</string>
     <string name="d_party_copied">Link copiat. Lipește-l într-un mesaj către prieteni.</string>
-    <string name="d_party_waits">Începe singură dacă Prism rulează atunci.</string>
+    <string name="d_party_waits">Începe singură dacă Prism Music rulează atunci.</string>
     <string name="d_whats_new_cards">Ține apăsat un vers ca să alegi până la cinci, apoi dă clic pe %1$s. Alege unul dintre cele cinci stiluri, %2$s sau %3$s, și salvează sau copiază cardul.</string>
 </resources>

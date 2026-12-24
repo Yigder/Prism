@@ -1104,27 +1104,27 @@ class SyncRunner(
 
         /** The plain words for [reason] (logs, and the screen's fallback; screens word it in the listener's language). */
         fun words(reason: SyncFailure, kinds: List<String> = emptyList()): String = when (reason) {
-            SyncFailure.UNREACHABLE -> "The other device didn't answer. Check that both are on the same Wi-Fi with Prism open."
+            SyncFailure.UNREACHABLE -> "The other device didn't answer. Check that both are on the same Wi-Fi with Prism Music open."
             SyncFailure.NOT_PAIRED -> "The other device doesn't know this one. Pair them again with the QR code."
-            SyncFailure.NEWER_PRISM -> "The other device has a newer Prism. Update Prism here to keep them in sync."
-            SyncFailure.OLDER_PRISM -> "Update Prism on the other device to keep syncing."
-            SyncFailure.DATA -> "Prism couldn't read its sync data on this device."
-            SyncFailure.OTHER -> "Something went wrong while syncing. Prism will try again."
+            SyncFailure.NEWER_PRISM -> "The other device has a newer Prism Music. Update the app here to keep them in sync."
+            SyncFailure.OLDER_PRISM -> "Update Prism Music on the other device to keep syncing."
+            SyncFailure.DATA -> "Prism Music couldn't read its sync data on this device."
+            SyncFailure.OTHER -> "Something went wrong while syncing. Prism Music will try again."
             SyncFailure.MASS -> "A lot of your " + (kinds.map(::kindWords).distinct().joinToString(", ").ifEmpty { "library" }) +
-                " went at once on this device, so Prism held that back to keep your other devices safe. If you meant it, tap Sync now."
-            SyncFailure.TIMEOUT -> "Still syncing. Prism will carry on where it stopped."
+                " went at once on this device, so Prism Music held that back to keep your other devices safe. If you meant it, tap Sync now."
+            SyncFailure.TIMEOUT -> "Still syncing. Prism Music will carry on where it stopped."
             SyncFailure.FULL -> "There's more to sync than fits on this device. What fits is in sync; the rest waits."
-            SyncFailure.NEWER_ITEMS -> "Some changes came from a newer Prism. They're kept for your other devices; update Prism here to see them."
+            SyncFailure.NEWER_ITEMS -> "Some changes came from a newer Prism Music. They're kept for your other devices; update the app here to see them."
             SyncFailure.TOO_BIG -> "A few items are too big to sync and stay on this device."
             SyncFailure.ACCOUNT_PENDING -> "Checking your account. Sync will start in a moment."
             SyncFailure.STUCK -> "Some changes couldn't be saved on this device yet" +
-                (kinds.map(::kindWords).distinct().takeIf { it.isNotEmpty() }?.joinToString(", ", " (", ")") ?: "") + ". Prism will try again."
+                (kinds.map(::kindWords).distinct().takeIf { it.isNotEmpty() }?.joinToString(", ", " (", ")") ?: "") + ". Prism Music will try again."
         }
 
         /** A kind's name in plain words (logs and the English fallback). */
         fun kindWords(kind: String): String = when (kind.substringBefore('#')) {
             SyncKinds.PLAYLIST, SyncKinds.PLAYLIST_SONG, SyncKinds.SAVED_PLAYLIST, SyncKinds.KEPT_PLAYLIST -> "playlists"
-            SyncKinds.FOLDER, SyncKinds.FOLDER_OF -> "folders"
+            SyncKinds.FOLDER, SyncKinds.FOLDER_OF, SyncKinds.FOLDER_IN -> "folders"
             SyncKinds.ALBUM -> "albums"
             SyncKinds.PLAY -> "Replay"
             SyncKinds.LOOK -> "Looks"

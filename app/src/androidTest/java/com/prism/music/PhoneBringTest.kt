@@ -30,7 +30,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.concurrent.thread
 
 /**
- * "Bring your Prism" (1.8.0), the phone's half: in the phone's TV sheet, "Bring my Prism" asks first, and only after
+ * "Bring your Prism Music" (1.8.0), the phone's half: in the phone's TV sheet, "Bring my Prism Music" asks first, and only after
  * "Bring them" does the phone's listening reach a test TV (over a real local link, sealed): all its likes and plays,
  * none of its files, and never the sign-in. The TV's half (the merge) is BringOverTest's on the PC.
  */

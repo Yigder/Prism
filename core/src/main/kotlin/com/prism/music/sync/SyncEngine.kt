@@ -288,7 +288,10 @@ class SyncEngine(val store: SyncStore, kinds: List<DataKind>) {
                     if (sameList(k, app, incoming)) { done += listKeys; failures.remove(listKey); store.setRebased(listKey, null); continue }
                     // The app's edits since: against the list before the incoming changes, or, once rebased, against
                     // the app's list then (so a list that keeps failing isn't written again on every try).
-                    val base = store.rebasedFrom(listKey)?.let(::decodeList) ?: baseMembers(k.name, listId)
+                    // One whose owner comes new or back started empty here: that isn't every song removed.
+                    val owner = parent?.let { ItemKey(it, listId) }
+                    val fresh = owner != null && owner in keys && store.pendingBase(owner)?.value == null
+                    val base = store.rebasedFrom(listKey)?.let(::decodeList) ?: if (fresh) emptyList() else baseMembers(k.name, listId)
                     if (!sameList(k, app, base)) {
                         // Changed in the app since this came in: its own edits go in on top, then the merged list goes back.
                         val rebased = attempt(listKey, writing = true) { OrderedLists.rebase(store, k.name, listId, base, app, k::same) }

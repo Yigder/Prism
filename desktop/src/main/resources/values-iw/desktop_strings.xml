@@ -33,7 +33,7 @@
     <string name="d_whole_player">פעולות העכבר של העטיפה על כל הנגן</string>
     <string name="d_cover_beside_lyrics">לחיצה על העטיפה הקטנה שליד המילים מפעילה או משהה</string>
     <string name="d_keep_playing_in_tray">להמשיך לנגן ממגש המערכת</string>
-    <string name="d_keep_playing_in_tray_info">מופעל: סגירת החלון משאירה את Prism מנגן במגש המערכת במקום לצאת.</string>
+    <string name="d_keep_playing_in_tray_info">מופעל: סגירת החלון משאירה את Prism Music מנגן במגש המערכת במקום לצאת.</string>
     <string name="d_pause_on_mute">השהיה כש-Windows מושתק</string>
     <string name="d_windows_notification">התראות Windows על יציאות חדשות</string>
     <string name="d_full_window_view">תצוגת חלון מלא</string>
@@ -64,14 +64,14 @@
     <string name="d_override_lyrics_cover_plays_info">כשהמילים פתוחות, לחיצה על העטיפה הקטנה מפעילה או משהה, ולחיצה ימנית סוגרת את המילים. כבוי: לחיצה סוגרת את המילים.</string>
     <string name="d_override_hover_add_info">הצגת כפתור ״הוספה לתור״ מהיר כשמרחפים מעל שורת שיר.</string>
     <string name="d_override_mouse_and_scroll">עכבר וגלילה</string>
-    <string name="d_override_about_data_info">הנתונים שלך נשארים כאן: ל-Prism אין שרת. ההיסטוריה וההגדרות שלך נמצאות רק במחשב הזה.</string>
+    <string name="d_override_about_data_info">הנתונים שלך נשארים כאן: ל-Prism Music אין שרת. ההיסטוריה וההגדרות שלך נמצאות רק במחשב הזה.</string>
     <string name="d_override_keeps_audio_log">שומר במחשב הזה יומן של מה שהשמע עושה. שום דבר לא נשלח לשום מקום אלא אם תשתף אותו.</string>
-    <string name="d_override_support_prism_info">התמיכה משלמת על מכשירי הבדיקה והכלים שבהם Prism נעשה. כל התכונות נשארות חינמיות, בין אם תתמוך ובין אם לא. פותח את Ko-fi בדפדפן.</string>
+    <string name="d_override_support_prism_info">התמיכה משלמת על מכשירי הבדיקה והכלים שבהם Prism Music נעשה. כל התכונות נשארות חינמיות, בין אם תתמוך ובין אם לא. פותח את Ko-fi בדפדפן.</string>
     <string name="d_override_lossless_info">תמיד מנגן את השמע הטוב ביותר שיש ושומר על hi-res ברזולוציה מלאה.</string>
     <string name="d_override_volume_leveling_info">כל שיר נמדד במחשב הזה ומובא לאותה רמה: החזקים מונמכים, השקטים מוגברים, עם לימיטר כדי ששום דבר לא יתעוות.</string>
     <string name="d_override_artist_link_info">כשמתחת לשם השיר יש יותר מאומן אחד, כל שם יכול לפתוח את הדף שלו בלחיצה. לחיצה בין השמות, או על שם שלא ניתן היה להבחין בו, עדיין שואלת איזה אומן.</string>
     <string name="d_override_one_click_asks">לחיצה אחת שואלת איזה</string>
-    <string name="d_override_visualizer_info">הוא מאזין לצליל של Prism עצמו (בלי מיקרופון) ופועל רק כשהנגן פתוח ומנגן. במחשב ישן, ״כבוי״ שומר על הנגן הכי קל.</string>
+    <string name="d_override_visualizer_info">הוא מאזין לצליל של Prism Music עצמו (בלי מיקרופון) ופועל רק כשהנגן פתוח ומנגן. במחשב ישן, ״כבוי״ שומר על הנגן הכי קל.</string>
     <string name="d_override_player_bg_white_info">מה שמאחורי הנגן. לבן הוא נגן לבן עם טקסט ופקדים כהים, שמתאים לעיצוב הבהיר; כשהמילים או התור פתוחים הוא עובר לעטיפה הכהה המטושטשת, כמו ברשת צבעים.</string>
     <string name="d_override_right_hand_time_info">הזמן שבקצה הימני של פס ההתקדמות. לחיצה עליו בנגן משנה גם את זה.</string>
     <string name="d_override_explicit_songs_info">שירים ש-YouTube Music מסמן כבוטים (E). להציג אותם: כמו עכשיו. לדלג עליהם: הם נשארים ברשימות עם ה-E שלהם, אבל אף פעם לא מתנגנים: רדיו, השמעה אוטומטית ומיקסים משאירים אותם בחוץ, והתור מדלג על כל אחד שנכנס. להסתיר אותם: הם גם לא מופיעים בחיפוש, בדף הבית וברשימות השירים. שיר נחשב בוטה רק כש-YouTube Music סימן אותו; שירים ששמורים מקומית בלי הסימון ממשיכים להתנגן.</string>
@@ -83,17 +83,17 @@
     <string name="d_override_queue_click_skips_title">לחיצה קדימה מדלגת על השירים שמעל</string>
     <string name="d_override_queue_click_skips_info">בזמן ערבוב, לחיצה על שיר בהמשך ״הבא מתוך״ מנגנת אותו וממשיכה משם במורד הרשימה. השירים שמעליו נחשבים כמדולגים וחוזרים ל״הושמע״, במקום להתנגן אחריו.</string>
     <string name="d_override_click_song_title">לחיצה על שיר ברשימה</string>
-    <string name="d_override_glass_blur_info">עד כמה הצבעים שמאחורי הזכוכית מתפזרים. דברים קטנים כמו טקסט שומרים על קו מתאר עדין מאחורי Liquid Glass, לא משנה כמה מגדילים; זכוכית חלבית ממיסה גם אותם. 100% הוא ערך ברירת המחדל של Prism. מעליו זו עבודה קשה יותר למחשב איטי.</string>
+    <string name="d_override_glass_blur_info">עד כמה הצבעים שמאחורי הזכוכית מתפזרים. דברים קטנים כמו טקסט שומרים על קו מתאר עדין מאחורי Liquid Glass, לא משנה כמה מגדילים; זכוכית חלבית ממיסה גם אותם. 100% הוא ערך ברירת המחדל של Prism Music. מעליו זו עבודה קשה יותר למחשב איטי.</string>
     <string name="d_override_glass_kinds_info">זכוכית חלבית: טשטוש רך מאחורי הסרגלים והבקרים. Liquid Glass: הם מעקמים את מה שמאחוריהם כמו זכוכית אמיתית. רגיל מפזר את הצבעים שמאחוריו ומעמעם אותם; שקוף משאיר את הצבעים כפי שהם. בשניהם אי אפשר לקרוא טקסט שמאחורי סרגל.</string>
     <string name="d_override_glass_more_detail">כרטיסים, צ\'יפים וכפתורים עגולים</string>
     <string name="d_override_theme_info">״מערכת״ עוקבת אחרי המצב הכהה של Windows. ״שחור״ הוא כהה על שחור אמיתי: לא משנה איזה רקע בחרת, הצבעים והדוגמאות שלו נשארים, שקטים יותר, מעל השחור. ״מערכת״ ו״בהיר״ שומרים את השחור שבחרת לאחרונה: בחר ״שחור״ ואז ״מערכת״ לדפים שחורים בלילה.</string>
-    <string name="d_override_hist_info">מה ש-Prism שומר ממה שאתה משמיע ומחפש, במחשב הזה, ומה הוא מעביר להיסטוריה שלך ב-YouTube Music כשאתה מחובר.</string>
+    <string name="d_override_hist_info">מה ש-Prism Music שומר ממה שאתה משמיע ומחפש, במחשב הזה, ומה הוא מעביר להיסטוריה שלך ב-YouTube Music כשאתה מחובר.</string>
     <string name="d_override_tune_familiar_new_info">פועל לפי ההיסטוריה שלך במחשב הזה, ולכן הוא מדויק: שירים שהשמעת מול שירים שלא. לכיוון מוכר, גם המוזיקה שלך מצטרפת לרדיו.</string>
-    <string name="d_override_tune_radios_info">לכל רדיו ולהשמעה האוטומטית. באמצע, הרדיו מתנגן כמו שהוא מגיע. כל מחוון פועל רק לפי מה ש-Prism יודע על שיר, ושיר שהוא לא יודע עליו כלום לא זז.</string>
-    <string name="d_override_artist_show_info">אתה והאמן הזה: ההשמעה הראשונה שלך, מספר ההשמעות, הזמן והשיר המוביל, נספרים במחשב הזה. הבסיס בשבילך: השירים המובילים שלו, מסודרים לפי מה שאתה שומע. השירים שאהבת: השירים שלו שאהבת, כשיש כאלה. ביוגרפיה מוויקיפדיה: ביוגרפיה קצרה בשפה שלך, כש-Prism בטוח שזה הוא.</string>
+    <string name="d_override_tune_radios_info">לכל רדיו ולהשמעה האוטומטית. באמצע, הרדיו מתנגן כמו שהוא מגיע. כל מחוון פועל רק לפי מה ש-Prism Music יודע על שיר, ושיר שהוא לא יודע עליו כלום לא זז.</string>
+    <string name="d_override_artist_show_info">אתה והאמן הזה: ההשמעה הראשונה שלך, מספר ההשמעות, הזמן והשיר המוביל, נספרים במחשב הזה. הבסיס בשבילך: השירים המובילים שלו, מסודרים לפי מה שאתה שומע. השירים שאהבת: השירים שלו שאהבת, כשיש כאלה. ביוגרפיה מוויקיפדיה: ביוגרפיה קצרה בשפה שלך, כש-Prism Music בטוח שזה הוא.</string>
     <string name="d_override_drag_section_info">גרור את הידית של קטע כדי להזיז אותו; לחץ עליו כדי להציג או להסתיר.</string>
     <string name="d_override_speed_dial_ytm_info">החיוג המהיר מתחיל באריחים של YouTube Music עצמו ומתמלא במה שאתה משמיע הכי הרבה במחשב הזה. כשזה מופעל, הוא נשאר רק עם אלה של YouTube Music. כשאין ל-YouTube Music כאלה (בלי חשבון, או בלי אינטרנט), שלך עדיין מופיעים.</string>
-    <string name="d_override_speed_dial_plays_first_info">YouTube שולח ל-Prism את המשבצות של האתר שלו, שאינן אלה שבאפליקציה שלו ולא תמיד עוקבות אחרי מה שאתה מנגן. כשזה פועל, קודם מופיע מה שניגנת הכי הרבה במחשב הזה בשלושת החודשים האחרונים, ומשבצות YouTube משלימות את השאר.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube שולח ל-Prism Music את המשבצות של האתר שלו, שאינן אלה שבאפליקציה שלו ולא תמיד עוקבות אחרי מה שאתה מנגן. כשזה פועל, קודם מופיע מה שניגנת הכי הרבה במחשב הזה בשלושת החודשים האחרונים, ומשבצות YouTube משלימות את השאר.</string>
     <string name="d_override_pick_plays_similar">לחיצה על בחירה משמיעה אותה, ואחריה שירים דומים</string>
     <string name="d_override_pick_plays_quick_picks">לחיצה על בחירה משמיעה את הבחירות המהירות לפי הסדר ממנה והלאה</string>
     <string name="d_override_last_album_info">האלבום שהשמעת לאחרונה (או ה-Rewind שלך, בדצמבר), מתחת לברכה בדף הבית. לחץ עליו כדי לפתוח.</string>
@@ -103,12 +103,12 @@
     <string name="d_override_lyrics_source_button_info">כפתור שמראה מאיפה המילים מגיעות; לחיצה עליו בוחרת מקור אחר.</string>
     <string name="d_override_system_language">שפת Windows</string>
     <string name="d_override_text_size_info">בנוסף לגודל הטקסט של Windows עצמו.</string>
-    <string name="d_override_controls_style_info">של Prism, מוארים באור שלך, או של Prism 1.6: פקדים קלאסיים בצבע ההדגשה שלך.</string>
-    <string name="d_override_video_crop_info">התמונות של סרטוני YouTube רחבות, עם פסים שחורים מעל ומתחת. כשזה מופעל, Prism חותך את הפסים ומשתמש באמצע התמונה כעטיפה ריבועית: בנגן וברשימות.</string>
+    <string name="d_override_controls_style_info">של Prism Music, מוארים באור שלך, או של Prism Music 1.6: פקדים קלאסיים בצבע ההדגשה שלך.</string>
+    <string name="d_override_video_crop_info">התמונות של סרטוני YouTube רחבות, עם פסים שחורים מעל ומתחת. כשזה מופעל, Prism Music חותך את הפסים ומשתמש באמצע התמונה כעטיפה ריבועית: בנגן וברשימות.</string>
     <string name="d_override_sound_output_not_responding">האוזניות או הרמקול לא מגיבים. נסה לחבר אותם מחדש או לבחור התקן פלט אחר</string>
 
     <!-- Tray, window chrome, theme menu & mini player -->
-    <string name="d_open_prism">פתיחת Prism</string>
+    <string name="d_open_prism">פתיחת Prism Music</string>
     <string name="d_mini_player">מיני-נגן</string>
     <string name="d_quit">יציאה</string>
     <string name="d_forward">קדימה</string>
@@ -124,57 +124,57 @@
     <string name="d_cover">עטיפה</string>
     <string name="d_pick_a_song_to_play">בחר שיר לנגן</string>
     <string name="d_repeat_state">חזרה: %1$s</string>
-    <string name="d_prism_mini_player">המיני-נגן של Prism</string>
+    <string name="d_prism_mini_player">המיני-נגן של Prism Music</string>
     <string name="d_close_mini_player">סגירת המיני-נגן</string>
     <string name="d_close_player">סגירת הנגן</string>
     <string name="d_hide_side_panel">הסתרת החלונית הצדדית</string>
     <string name="d_show_side_panel">הצגת החלונית הצדדית</string>
 
     <!-- Update banner (UpdateStrings) -->
-    <string name="d_update_is_out">Prism %1$s יצא</string>
-    <string name="d_update_downloading">מוריד את Prism %1$s…</string>
-    <string name="d_update_downloading_percent">מוריד את Prism %1$s… %2$d%%</string>
-    <string name="d_update_installing">פותח את תוכנית ההתקנה. Prism נסגר כדי שאפשר יהיה לעדכן.</string>
+    <string name="d_update_is_out">Prism Music %1$s יצא</string>
+    <string name="d_update_downloading">מוריד את Prism Music %1$s…</string>
+    <string name="d_update_downloading_percent">מוריד את Prism Music %1$s… %2$d%%</string>
+    <string name="d_update_installing">פותח את תוכנית ההתקנה. Prism Music נסגר כדי שאפשר יהיה לעדכן.</string>
 
     <!-- About page (AboutStrings) -->
-    <string name="d_about_prism">אודות Prism</string>
+    <string name="d_about_prism">אודות Prism Music</string>
     <string name="d_about_version">גרסה %1$s</string>
     <string name="d_about_version_preview">גרסה %1$s (תצוגה מקדימה)</string>
-    <string name="d_about_free_software">Prism הוא תוכנה חופשית לפי רישיון GNU General Public License, גרסה 3 ואילך. מותר להשתמש בה, ללמוד אותה, לשתף ולשנות אותה; עותקים וגרסאות ששונו חייבים להישאר תחת אותו רישיון, עם קוד המקור שלהם.</string>
+    <string name="d_about_free_software">Prism Music הוא תוכנה חופשית לפי רישיון GNU General Public License, גרסה 3 ואילך. מותר להשתמש בה, ללמוד אותה, לשתף ולשנות אותה; עותקים וגרסאות ששונו חייבים להישאר תחת אותו רישיון, עם קוד המקור שלהם.</string>
     <string name="d_about_source_code">קוד מקור</string>
     <string name="d_about_gpl_3">GNU GPL 3.0</string>
-    <string name="d_about_prisms_license">הרישיון של Prism</string>
+    <string name="d_about_prisms_license">הרישיון של Prism Music</string>
     <string name="d_about_built_with">נבנה בעזרת</string>
     <string name="d_about_click_one">לחץ על אחד כדי לקרוא את הרישיון שלו.</string>
     <string name="d_about_project_page">דף הפרויקט</string>
 
     <!-- Sign-in & Prism Connect (SignInStrings) -->
     <string name="d_signin_title">הבא את YouTube Music שלך</string>
-    <string name="d_signin_intro">הלייקים, הפלייליסטים וההיסטוריה שלך. פרטי הכניסה נשארים במחשב הזה, חתומים לחשבון Windows שלך; ל-Prism אין שרת.</string>
+    <string name="d_signin_intro">הלייקים, הפלייליסטים וההיסטוריה שלך. פרטי הכניסה נשארים במחשב הזה, חתומים לחשבון Windows שלך; ל-Prism Music אין שרת.</string>
     <string name="d_signin_from_phone">מהטלפון שלך</string>
-    <string name="d_signin_from_phone_how_2">סרוק את זה במצלמת הטלפון ופתח ב-Prism. זה מתאים את המחשב הזה לסנכרון, ומחבר אותו אם הטלפון שלך מחובר.</string>
+    <string name="d_signin_from_phone_how_2">סרוק את זה במצלמת הטלפון ופתח ב-Prism Music. זה מתאים את המחשב הזה לסנכרון, ומחבר אותו אם הטלפון שלך מחובר.</string>
     <string name="d_signin_or_enter">קוד %1$s</string>
     <string name="d_signin_link">או פתח את הקישור הזה בטלפון:</string>
-    <string name="d_signin_phone_version">בטלפון שלך צריכה להיות גרסת Prism שיכולה לשלוח את פרטי הכניסה למחשב.</string>
+    <string name="d_signin_phone_version">בטלפון שלך צריכה להיות גרסת Prism Music שיכולה לשלוח את פרטי הכניסה למחשב.</string>
     <string name="d_signin_no_network">המחשב הזה לא מחובר לרשת שהטלפון יכול להגיע אליה. השתמש בקובץ גיבוי במקום.</string>
-    <string name="d_signin_port_busy">Prism לא הצליח להאזין לטלפון כאן. השתמש בקובץ גיבוי במקום.</string>
+    <string name="d_signin_port_busy">Prism Music לא הצליח להאזין לטלפון כאן. השתמש בקובץ גיבוי במקום.</string>
     <string name="d_signin_waiting">ממתין לטלפון שלך…</string>
     <string name="d_signin_paired_with">מותאם עם %1$s. ממתין לכניסה…</string>
     <string name="d_signin_paired_sync">הותאם עם %1$s לסנכרון. כדי להתחבר גם, סרוק את קוד ה-QR בטלפון שמחובר.</string>
     <string name="d_signin_from_backup">מקובץ גיבוי</string>
     <string name="d_signin_from_backup_how">בחר גיבוי שנוצר בטלפון שלך (הגדרות › גיבוי ומידע, כש״חשבונות״ מסומן). נלקחים ממנו רק פרטי הכניסה.</string>
     <string name="d_signin_choose_file">בחירת קובץ</string>
-    <string name="d_signin_pick_title">בחר גיבוי של Prism</string>
+    <string name="d_signin_pick_title">בחר גיבוי של Prism Music</string>
     <string name="d_signin_no_sign_in">אין בגיבוי הזה פרטי כניסה</string>
-    <string name="d_signin_not_a_backup">זה לא גיבוי של Prism</string>
-    <string name="d_signin_could_not_save">Prism לא הצליח לשמור את פרטי הכניסה במחשב הזה</string>
-    <string name="d_signin_keyring_locked">Prism לא מצליח לקרוא כרגע את מחזיק המפתחות של המחשב הזה, ולכן לא יכול לפתוח את ההתחברות השמורה. שום דבר לא נמחק: בטלו את נעילת מחזיק המפתחות ואז הפעילו את Prism מחדש.</string>
+    <string name="d_signin_not_a_backup">זה לא גיבוי של Prism Music</string>
+    <string name="d_signin_could_not_save">Prism Music לא הצליח לשמור את פרטי הכניסה במחשב הזה</string>
+    <string name="d_signin_keyring_locked">Prism Music לא מצליח לקרוא כרגע את מחזיק המפתחות של המחשב הזה, ולכן לא יכול לפתוח את ההתחברות השמורה. שום דבר לא נמחק: בטלו את נעילת מחזיק המפתחות ואז הפעילו את Prism Music מחדש.</string>
     <string name="d_signin_signed_in">מחובר</string>
     <string name="d_signin_signed_in_as">מחובר בתור %1$s</string>
     <string name="d_signin_sign_out_note">יציאה מהחשבון מסירה את פרטי הכניסה מהמחשב הזה.</string>
     <string name="d_signin_sign_out_and_forget">יציאה מהחשבון ושכחת הטלפונים</string>
-    <string name="d_signin_sign_out_failed">Prism לא הצליח למחוק את קובץ הכניסה, כך שבפעם הבאה הוא יהיה מחובר שוב. הפעל מחדש את Prism וצא שוב מהחשבון.</string>
-    <string name="d_signin_link_stopped">Prism הפסיק להאזין לטלפון. פתח שוב את ״כניסה״, או השתמש בקובץ גיבוי.</string>
+    <string name="d_signin_sign_out_failed">Prism Music לא הצליח למחוק את קובץ הכניסה, כך שבפעם הבאה הוא יהיה מחובר שוב. הפעל מחדש את Prism Music וצא שוב מהחשבון.</string>
+    <string name="d_signin_link_stopped">Prism Music הפסיק להאזין לטלפון. פתח שוב את ״כניסה״, או השתמש בקובץ גיבוי.</string>
     <string name="d_signin_paired_phones">טלפונים מותאמים</string>
     <string name="d_signin_paired_phones_note">הטלפונים האלה יכולים לשלוח לכאן את פרטי הכניסה שלהם כשהדף הזה פתוח. אפשר לשכוח טלפון שכבר לא בשימוש.</string>
     <string name="d_signin_forget">שכח</string>
@@ -182,7 +182,7 @@
     <string name="d_signin_switch_ask">%1$s רוצה לחבר את המחשב הזה בתור %2$s במקום %3$s.</string>
     <string name="d_signin_switch_no">להשאיר את הנוכחי</string>
     <string name="d_signin_another_account">חשבון אחר</string>
-    <string name="d_signin_phone_too_old">כדי לחבר את המחשב הזה, עדכן קודם את Prism בטלפון</string>
+    <string name="d_signin_phone_too_old">כדי לחבר את המחשב הזה, עדכן קודם את Prism Music בטלפון</string>
     <string name="d_signin_only_sign_in">המחשב הזה מקבל רק פרטי כניסה</string>
     <string name="d_signin_not_pairing">%1$s לא בהתאמה כרגע: פתח את ״כניסה״ במחשב</string>
     <string name="d_signin_too_many_tries">יותר מדי ניסיונות התאמה. חכה דקה</string>
@@ -195,7 +195,7 @@
 
     <!-- Bring library & startup notices (BringLibraryStrings) -->
     <string name="d_bring_title">הבא את הספרייה שלך מהטלפון</string>
-    <string name="d_bring_how">ההשמעות, הלייקים והפלייליסטים של Prism מגיבוי של הטלפון. בטלפון: הגדרות › גיבוי ומידע, כש\"היסטוריית האזנה ו-Replay\" מסומן. חשבון YouTube Music שלך לא משתנה.</string>
+    <string name="d_bring_how">ההשמעות, הלייקים והפלייליסטים של Prism Music מגיבוי של הטלפון. בטלפון: הגדרות › גיבוי ומידע, כש\"היסטוריית האזנה ו-Replay\" מסומן. חשבון YouTube Music שלך לא משתנה.</string>
     <string name="d_bring_choose">בחירת קובץ גיבוי</string>
     <string name="d_bring_working">מעביר את הספרייה שלך…</string>
     <string name="d_bring_done">בוצע: %1$s ו-%2$s נמצאים כאן עכשיו.</string>
@@ -205,17 +205,17 @@
     <string name="d_bring_replace">החלפה</string>
     <string name="d_bring_no_library">אין ספרייה בגיבוי הזה. צור אותו מחדש כש\"היסטוריית האזנה ו-Replay\" מסומן.</string>
     <string name="d_bring_failed">לא ניתן להעביר את הספרייה. שום דבר לא השתנה.</string>
-    <string name="d_bring_no_database">Prism לא יכול לשמור ספרייה כרגע, אז אין לאן להעביר אותה.</string>
-    <string name="d_bring_too_new">הספרייה שלך במחשב הזה נוצרה בגרסה חדשה יותר של Prism. עדכן את Prism כדי לפתוח אותה. עד אז Prism מנגן כרגיל אבל לא שומר שום דבר חדש; הספרייה נשארת בדיוק כמו שהיא.</string>
-    <string name="d_bring_unreadable">Prism לא הצליח לפתוח את הספרייה במחשב הזה, ולכן בינתיים לא שומר שום דבר חדש. הקובץ נשאר כמו שהוא.</string>
+    <string name="d_bring_no_database">Prism Music לא יכול לשמור ספרייה כרגע, אז אין לאן להעביר אותה.</string>
+    <string name="d_bring_too_new">הספרייה שלך במחשב הזה נוצרה בגרסה חדשה יותר של Prism Music. עדכן את Prism Music כדי לפתוח אותה. עד אז Prism Music מנגן כרגיל אבל לא שומר שום דבר חדש; הספרייה נשארת בדיוק כמו שהיא.</string>
+    <string name="d_bring_unreadable">Prism Music לא הצליח לפתוח את הספרייה במחשב הזה, ולכן בינתיים לא שומר שום דבר חדש. הקובץ נשאר כמו שהוא.</string>
 
     <!-- Library actions & song/playlist menus -->
     <string name="d_lib_couldnt_sync_like">לא ניתן לסנכרן לייק: %1$s</string>
     <plurals name="d_lib_not_on_youtube">
-        <item quantity="one">לייק אחד (%1$d) עדיין לא ב-YouTube Music. ב-Prism הוא נשאר מסומן.</item>
-        <item quantity="two">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism הם נשארים מסומנים.</item>
-        <item quantity="many">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism הם נשארים מסומנים.</item>
-        <item quantity="other">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism הם נשארים מסומנים.</item>
+        <item quantity="one">לייק אחד (%1$d) עדיין לא ב-YouTube Music. ב-Prism Music הוא נשאר מסומן.</item>
+        <item quantity="two">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism Music הם נשארים מסומנים.</item>
+        <item quantity="many">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism Music הם נשארים מסומנים.</item>
+        <item quantity="other">%1$d לייקים עדיין לא ב-YouTube Music. ב-Prism Music הם נשארים מסומנים.</item>
     </plurals>
     <string name="d_lib_added_to_playlist">נוסף לפלייליסט</string>
     <string name="d_lib_already_in_playlist">כבר בפלייליסט</string>
@@ -301,13 +301,13 @@
     <string name="d_lyrics_plain">פשוט</string>
     <string name="d_lyrics_embedded">מוטמע</string>
     <string name="d_lyrics_synced_by_you">סונכרן על ידך</string>
-    <string name="d_eq_correction_info">כל התקן שמע שומר על התיקון שלו, והוא משמש בכל פעם ש-Windows מנגן את Prism דרכו. התיקונים מגיעים מפרויקט AutoEq (Jaakko Pasanen, רישיון MIT), ממדידות של oratory1990,‏ crinacle ואחרים. רק שם האוזניות נבדק, ב-GitHub.</string>
+    <string name="d_eq_correction_info">כל התקן שמע שומר על התיקון שלו, והוא משמש בכל פעם ש-Windows מנגן את Prism Music דרכו. התיקונים מגיעים מפרויקט AutoEq (Jaakko Pasanen, רישיון MIT), ממדידות של oratory1990,‏ crinacle ואחרים. רק שם האוזניות נבדק, ב-GitHub.</string>
     <!-- desktop/extras1 -->
     <string name="d_lastfm">Last.fm</string>
-    <string name="d_lastfm_waiting">אשר את Prism בעמוד של Last.fm בדפדפן שלך… לחץ כדי להפסיק לחכות.</string>
+    <string name="d_lastfm_waiting">אשר את Prism Music בעמוד של Last.fm בדפדפן שלך… לחץ כדי להפסיק לחכות.</string>
     <string name="d_lastfm_failed">Last.fm לא התחבר. לחץ כדי לנסות שוב.</string>
     <string name="d_discord_no_app">ממתין לאפליקציית Discord</string>
-    <string name="d_discord_info">הפרופיל שלך ב-Discord מראה את השיר ועד איפה הוא הגיע, דרך אפליקציית Discord הפתוחה במחשב הזה. ב-Prism אין התחברות ל-Discord. כשזה פועל, שמות השירים והאמנים נשלחים ל-Discord בזמן שאתה מאזין.</string>
+    <string name="d_discord_info">הפרופיל שלך ב-Discord מראה את השיר ועד איפה הוא הגיע, דרך אפליקציית Discord הפתוחה במחשב הזה. ב-Prism Music אין התחברות ל-Discord. כשזה פועל, שמות השירים והאמנים נשלחים ל-Discord בזמן שאתה מאזין.</string>
     <!-- desktop/replay -->
     <string name="d_rewind_ready_text">השנה שלך במוזיקה: השירים והאמנים המובילים שלך ועוד, נוצר במחשב הזה.</string>
     <string name="d_share_save">שמירה כתמונה…</string>
@@ -317,16 +317,16 @@
     <string name="d_share_failed">לא הצלחנו ליצור את התמונה</string>
     <string name="d_story_keys">לחץ או הקש → להבא, ← לחזרה, רווח להשהיה, Esc לסגירה</string>
     <!-- desktop/backup -->
-    <string name="d_backup_library_detail">התגיות שלך, הפלייליסטים של Prism, התיקיות והנעוצים, אמנים עם כוכב, העטיפות שלך וה-Blends</string>
-    <string name="d_restore_it_holds">כולל: %1$s. אלה יוחלפו במה שבגיבוי במחשב הזה; השאר יישאר כמו שהוא. אחר כך Prism יופעל מחדש.</string>
-    <string name="d_restore_open_again">Prism נסגר עכשיו. פתח אותו שוב כדי לסיים את השחזור.</string>
+    <string name="d_backup_library_detail">התגיות שלך, הפלייליסטים של Prism Music, התיקיות והנעוצים, אמנים עם כוכב, העטיפות שלך וה-Blends</string>
+    <string name="d_restore_it_holds">כולל: %1$s. אלה יוחלפו במה שבגיבוי במחשב הזה; השאר יישאר כמו שהוא. אחר כך Prism Music יופעל מחדש.</string>
+    <string name="d_restore_open_again">Prism Music נסגר עכשיו. פתח אותו שוב כדי לסיים את השחזור.</string>
     <string name="d_restore_undone">לא הצלחנו להחיל את הגיבוי שלך, ולכן שום דבר לא השתנה.</string>
     <string name="d_imp_subtitle">מ-Spotify ומ-YouTube Music, נקרא במחשב הזה</string>
     <string name="d_imp_row_detail">מ-Spotify או מ-YouTube Music</string>
-    <string name="d_imp_group_info">הבא את ההשמעות שלך מהורדת הנתונים של Spotify, או את ההיסטוריה שלך ב-YouTube Music מ-Google Takeout. הם נקראים במחשב הזה ונשמרים בנפרד מההשמעות של Prism עצמו.</string>
-    <string name="d_imp_bring_from_info">Spotify: ב-spotify.com, חשבון → פרטיות → הורד את הנתונים שלך. נתוני החשבון מגיעים תוך כמה ימים (שנה של השמעות); היסטוריית הסטרימינג המורחבת מגיעה תוך עד 30 יום (כל השמעה מאז שהצטרפת). בחר את קובץ ה-zip שהגיע, או את הקבצים שבתוכו.\n\nYouTube Music: ב-takeout.google.com, בחר YouTube ו-YouTube Music, היסטוריה בלבד, כ-JSON. בחר את ה-zip או את watch-history.json.\n\nשום דבר לא נשלח לשום מקום. כדי למצוא כל שיר, Prism מחפש אותו כמו שהחיפוש שלו עושה.</string>
+    <string name="d_imp_group_info">הבא את ההשמעות שלך מהורדת הנתונים של Spotify, או את ההיסטוריה שלך ב-YouTube Music מ-Google Takeout. הם נקראים במחשב הזה ונשמרים בנפרד מההשמעות של Prism Music עצמו.</string>
+    <string name="d_imp_bring_from_info">Spotify: ב-spotify.com, חשבון → פרטיות → הורד את הנתונים שלך. נתוני החשבון מגיעים תוך כמה ימים (שנה של השמעות); היסטוריית הסטרימינג המורחבת מגיעה תוך עד 30 יום (כל השמעה מאז שהצטרפת). בחר את קובץ ה-zip שהגיע, או את הקבצים שבתוכו.\n\nYouTube Music: ב-takeout.google.com, בחר YouTube ו-YouTube Music, היסטוריה בלבד, כ-JSON. בחר את ה-zip או את watch-history.json.\n\nשום דבר לא נשלח לשום מקום. כדי למצוא כל שיר, Prism Music מחפש אותו כמו שהחיפוש שלו עושה.</string>
     <string name="d_imp_spotify_detail">הורדת הנתונים שלו: ההשמעות שלך</string>
-    <string name="d_imp_brought">הובאו %1$s השמעות של %2$s שירים. Prism מתאים אותם עכשיו.</string>
+    <string name="d_imp_brought">הובאו %1$s השמעות של %2$s שירים. Prism Music מתאים אותם עכשיו.</string>
     <string name="d_imp_remove_text">ההשמעות שלו יוסרו מ-Replay, מ-Rewind וממיקסים שלך.</string>
     <string name="d_imp_matching_now">מתאים עכשיו: %1$s מתוך %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -342,11 +342,11 @@
     <!-- Self-test, diagnostics and crash log (B47). -->
     <string name="d_override_selftest_info">כמה בדיקות מהירות, בזו אחר זו, ומה לעשות כשאחת נכשלת. הן פונות רק ל-YouTube ולשירות מילים אחד, כמו בהשמעת שיר. התוצאה נשארת במחשב הזה אלא אם תעתיק אותה.</string>
     <string name="d_override_selftest_fix_online">חבר את המחשב הזה לאינטרנט, ואז בדוק שוב.</string>
-    <string name="d_override_selftest_fix_solver">Prism לא הצליח להריץ את סקריפט הנגן של YouTube במחשב הזה. בדוק אם יש עדכון ל-Prism, ואז בדוק שוב.</string>
+    <string name="d_override_selftest_fix_solver">Prism Music לא הצליח להריץ את סקריפט הנגן של YouTube במחשב הזה. בדוק אם יש עדכון ל-Prism Music, ואז בדוק שוב.</string>
     <string name="d_selftest_copy">העתקת התוצאה</string>
     <!-- The last crash's row: %1$s is its date and time. -->
     <string name="d_last_crash_copy">%1$s · לחץ כדי להעתיק את הפרטים</string>
-    <string name="d_crash_info">Prism נסגר באופן לא צפוי. מה שהשתבש נשמר במחשב הזה (רק הקריסות האחרונות). שיתוף שלו, למשל דרך GitHub, עוזר לתקן. שום דבר לא נשלח לשום מקום אלא אם תשתף אותו.</string>
+    <string name="d_crash_info">Prism Music נסגר באופן לא צפוי. מה שהשתבש נשמר במחשב הזה (רק הקריסות האחרונות). שיתוף שלו, למשל דרך GitHub, עוזר לתקן. שום דבר לא נשלח לשום מקום אלא אם תשתף אותו.</string>
     <string name="d_copy_diagnostics">העתקת אבחון</string>
     <string name="d_copy_diagnostics_info">היומן, הקריסות האחרונות והגדרות השמע, כטקסט. הדבק אותם במקום שבו אתה מדווח על בעיה.</string>
     <string name="d_open_diagnostics_folder">פתיחת התיקייה</string>
@@ -355,15 +355,15 @@
     <string name="d_override_to_pin_section">כדי להצמיד אלבום או פלייליסט כקטע: פתח את הדף שלו ולחץ על ״הצמדה לדף הבית״.</string>
     <!-- desktop/spotify-uploads -->
     <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
-    <string name="d_spot_about">ה-Web API הרשמי של Spotify, דרך אפליקציית מפתחים שאתה יוצר לעצמך בלוח הבקרה של Spotify. ‏Spotify מאפשר עד 5 משתמשים לאפליקציית מפתחים ב-Development Mode ודורש שלבעלים שלה יהיה Spotify Premium; האפליקציה שלך היא רק בשבילך. אתה מתחבר בדף של Spotify עצמו בדפדפן שלך, כך ש-Prism אף פעם לא רואה את הסיסמה שלך, והוא שומר את הגישה רק במחשב הזה, חתומה לחשבון Windows שלך, ואף פעם לא בגיבויים. שום דבר לא הולך לשום מקום מלבד Spotify, ולחיפוש של YouTube Music כדי למצוא כל שיר.</string>
-    <string name="d_spot_step_2">2. לחץ על Create app. תן לה כל שם ותיאור (לדוגמה \"My Prism\"). שדה האתר יכול להישאר ריק.</string>
-    <string name="d_spot_step_3">3. תחת Redirect URIs, הוסף בדיוק את הכתובת הזו (לחץ על העתקה), ואז לחץ על Add. אם האפליקציה שלך כבר עובדת עם Prism בטלפון, היא כבר שם: אותה אפליקציה ואותה כתובת עובדות בשניהם.</string>
+    <string name="d_spot_about">ה-Web API הרשמי של Spotify, דרך אפליקציית מפתחים שאתה יוצר לעצמך בלוח הבקרה של Spotify. ‏Spotify מאפשר עד 5 משתמשים לאפליקציית מפתחים ב-Development Mode ודורש שלבעלים שלה יהיה Spotify Premium; האפליקציה שלך היא רק בשבילך. אתה מתחבר בדף של Spotify עצמו בדפדפן שלך, כך ש-Prism Music אף פעם לא רואה את הסיסמה שלך, והוא שומר את הגישה רק במחשב הזה, חתומה לחשבון Windows שלך, ואף פעם לא בגיבויים. שום דבר לא הולך לשום מקום מלבד Spotify, ולחיפוש של YouTube Music כדי למצוא כל שיר.</string>
+    <string name="d_spot_step_2">2. לחץ על Create app. תן לה כל שם ותיאור (לדוגמה \"My Prism Music\"). שדה האתר יכול להישאר ריק.</string>
+    <string name="d_spot_step_3">3. תחת Redirect URIs, הוסף בדיוק את הכתובת הזו (לחץ על העתקה), ואז לחץ על Add. אם האפליקציה שלך כבר עובדת עם Prism Music בטלפון, היא כבר שם: אותה אפליקציה ואותה כתובת עובדות בשניהם.</string>
     <string name="d_spot_step_4">4. תחת \"Which API/SDKs are you planning to use?\", סמן את Web API. אשר את התנאים של Spotify ולחץ על Save.</string>
     <string name="d_spot_step_6">6. הדבק כאן את ה-Client ID ולחץ על \"חיבור\". ‏Spotify יבקש ממך לאשר בדפדפן; אחר כך אפשר לסגור את הלשונית הזו.</string>
-    <string name="d_spot_browser_done">‏Spotify ענה. אפשר לסגור את הלשונית הזו ולחזור ל-Prism.</string>
-    <string name="d_spot_no_browser">Prism לא הצליח לפתוח את הדפדפן שלך. נסה שוב.</string>
+    <string name="d_spot_browser_done">‏Spotify ענה. אפשר לסגור את הלשונית הזו ולחזור ל-Prism Music.</string>
+    <string name="d_spot_no_browser">Prism Music לא הצליח לפתוח את הדפדפן שלך. נסה שוב.</string>
     <string name="d_spot_keep_in_step_sub">נקראים מחדש כשפותחים אותם, ופעם ביום</string>
-    <string name="d_spot_keep_in_step_info">כשאתה פותח אחד מהם, Prism שואל את Spotify אם הוא השתנה וקורא אותו מחדש אם כן. בכל מקרה, כולם נקראים מחדש פעם ביום כל עוד Prism פתוח.</string>
+    <string name="d_spot_keep_in_step_info">כשאתה פותח אחד מהם, Prism Music שואל את Spotify אם הוא השתנה וקורא אותו מחדש אם כן. בכל מקרה, כולם נקראים מחדש פעם ביום כל עוד Prism Music פתוח.</string>
     <!-- Under the switches: what the phone has that this computer doesn't yet. -->
     <string name="d_spot_later">שירים שאהבתי בשני הכיוונים, השמעות אחרונות והשירים והאומנים המובילים עובדים בטלפון שלך. הם יגיעו למחשב בהמשך.</string>
     <!-- Uploads (B9): the page's drop line. -->
@@ -392,8 +392,8 @@
     <string name="d_guide_library_body">השירים שאהבתם והפלייליסטים שלכם נשארים מסונכרנים עם YouTube Music. השתמשו ב-Blend בספרייה כדי לשלב טעמים עם חבר באמצעות קוד QR או קוד מודבק.</string>
     <string name="d_guide_looks_body">התאימו צבעים, זכוכית, רקעים וגופנים ב-הגדרות ← מראות, או הדביקו קוד מראה מהטלפון.</string>
     <string name="d_guide_links_title">קישורים וקבצים</string>
-    <string name="d_guide_links_body">הדביקו או גררו אל Prism כל קישור של YouTube Music,‏ YouTube או prism:// כדי לפתוח אותו מיד.</string>
-    <string name="d_whats_new_intro">הנה החידושים ב-Prism Desktop %1$s.</string>
+    <string name="d_guide_links_body">הדביקו או גררו אל Prism Music כל קישור של YouTube Music,‏ YouTube או prism:// כדי לפתוח אותו מיד.</string>
+    <string name="d_whats_new_intro">הנה החידושים ב-Prism Music Desktop %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">הורדה של %1$s MB, %2$s MB במחשב הזה</string>
     <string name="d_sing_separates_each_song_s_voice">שירה מפרידה את הקול של כל שיר מהמוזיקה שלו במחשב הזה, בלי שרת. היא דורשת הורדה חד-פעמית: %1$s.</string>
@@ -403,27 +403,27 @@
     <string name="d_the_playing_song_and_the_next">השיר המושמע והשיר הבא מופרדים ברקע גם כששירה כבויה. זה משתמש ביותר מהמעבד בזמן שמוזיקה מתנגנת.</string>
     <string name="d_mic_blocked">Windows חוסם אפליקציות מהמיקרופון. הפעילו את \"אפשר לאפליקציות שולחן עבודה לגשת למיקרופון שלך\" בהגדרות הפרטיות של Windows, ואז נסו שוב.</string>
     <string name="d_mic_busy">אפליקציה אחרת משתמשת במיקרופון. סגרו אותה ונסו שוב.</string>
-    <string name="d_mic_silent">Prism שומע רק שקט. ייתכן ש-Windows חוסם אפליקציות מהמיקרופון: בדקו את \"אפשר לאפליקציות שולחן עבודה לגשת למיקרופון שלך\" בהגדרות הפרטיות של Windows.</string>
+    <string name="d_mic_silent">Prism Music שומע רק שקט. ייתכן ש-Windows חוסם אפליקציות מהמיקרופון: בדקו את \"אפשר לאפליקציות שולחן עבודה לגשת למיקרופון שלך\" בהגדרות הפרטיות של Windows.</string>
     <string name="d_open_mic_settings">פתיחת הגדרות המיקרופון</string>
-    <string name="d_recognize_kept">הוא יחופש בפעם הבאה ש-Prism יהיה מחובר לאינטרנט. תמצאו אותו בשירים שזוהו.</string>
+    <string name="d_recognize_kept">הוא יחופש בפעם הבאה ש-Prism Music יהיה מחובר לאינטרנט. תמצאו אותו בשירים שזוהו.</string>
     <string name="d_recognize_hint">זיהוי שיר שמתנגן לידכם</string>
     <!-- desktop/devices -->
     <string name="d_this_computer">המחשב הזה</string>
     <string name="d_remote_search_no_answer">החיפוש לא ענה. נסו שוב.</string>
     <string name="d_connect_sign_in_there">כדי לחבר את המחשב הזה לחשבון, פתחו בו את כניסה וצמדו משם.</string>
-    <string name="d_find_devices">חיפוש רמקולים, טלוויזיות ו-Prism</string>
-    <string name="d_find_devices_info">מחפש ברשת הביתית שלכם רמקולים, טלוויזיות, Chromecast ומכשירים אחרים עם Prism. ייתכן ש-Windows ישאל פעם אחת אם Prism יכול להשתמש ברשת.</string>
+    <string name="d_find_devices">חיפוש רמקולים, טלוויזיות ומכשירים עם Prism Music</string>
+    <string name="d_find_devices_info">מחפש ברשת הביתית שלכם רמקולים, טלוויזיות, Chromecast ומכשירים אחרים עם Prism Music. ייתכן ש-Windows ישאל פעם אחת אם Prism Music יכול להשתמש ברשת.</string>
     <string name="d_move_to">העברה אל %1$s</string>
     <string name="d_type_the_code_shown">הקלידו את הקוד בן ששת הספרות שהוא מציג.</string>
-    <string name="d_prism_tv">Prism TV</string>
+    <string name="d_prism_tv">Prism Music TV</string>
     <!-- desktop/spotify-web -->
     <string name="d_spot_signin_no_browser">הכניסה דורשת Microsoft Edge או Google Chrome במחשב הזה.</string>
     <string name="d_spot_signin_window">דף הכניסה של Spotify נפתח בחלון קטן משלו. הוא נסגר מעצמו כשתיכנסו.</string>
     <string name="d_spot_signin_waiting">היכנסו ל-Spotify בחלון שנפתח…</string>
     <string name="d_spot_signin_on_computer">הכניסה שלכם נשארת במחשב הזה, חתומה עבור חשבון ה-Windows שלכם, אף פעם לא בגיבויים.</string>
-    <string name="d_spot_session_about">נכנסתם בדף של Spotify עצמו. הכניסה נשארת רק במחשב הזה, חתומה עבור חשבון ה-Windows שלכם, אף פעם לא בגיבויים. Prism קורא רק את השירים שאהבתם ואת הפלייליסטים. שום דבר לא משתנה ב-Spotify.</string>
+    <string name="d_spot_session_about">נכנסתם בדף של Spotify עצמו. הכניסה נשארת רק במחשב הזה, חתומה עבור חשבון ה-Windows שלכם, אף פעם לא בגיבויים. Prism Music קורא רק את השירים שאהבתם ואת הפלייליסטים. שום דבר לא משתנה ב-Spotify.</string>
     <string name="d_spot_session_playlists_info">הפלייליסטים שלכם מ-Spotify מופיעים בספרייה עם סימון Spotify, ומתנגנים דרך ההתאמות שלהם ב-YouTube Music, בסדר של Spotify. השירים מותאמים פעם אחת ונשמרים. כיבוי האפשרות מוציא אותם מהספרייה.</string>
-    <string name="d_spot_session_likes_info">השירים שאהבתם ב-Spotify מופיעים בספרייה כפלייליסט עם סימון Spotify, ומתנגנים דרך ההתאמות שלהם ב-YouTube Music. שום דבר לא נכתב ל-Spotify, והלייקים שלכם ב-Prism נשארים כמו שהם.</string>
+    <string name="d_spot_session_likes_info">השירים שאהבתם ב-Spotify מופיעים בספרייה כפלייליסט עם סימון Spotify, ומתנגנים דרך ההתאמות שלהם ב-YouTube Music. שום דבר לא נכתב ל-Spotify, והלייקים שלכם ב-Prism Music נשארים כמו שהם.</string>
     <string name="d_spot_session_followed_info">פעיל: הפלייליסטים שאתם עוקבים אחריהם ב-Spotify נכנסים לספרייה מעצמם, 50 הראשונים, ונשארים מעודכנים. כבוי: נכנסים רק הפלייליסטים שלכם.</string>
     <string name="d_spot_session_later">השמעות אחרונות ושירים ואמנים מובילים דורשים אפליקציית מפתחים משלכם: Spotify לא נותן אותם לכניסה הזו.</string>
     <string name="d_spot_session_subtitle">נכנסתם בדף של Spotify עצמו · קריאה בלבד</string>
@@ -439,7 +439,7 @@
     <string name="d_offline_smart_info">מקום אחד למוזיקה במחשב הזה: שירים שנטענו מראש נשארים, והשירים שסביר שתשמיעו הלאה מורדים מראש, קצת בכל פעם. כשהמקום מלא, השירים שהכי פחות סביר שתחזרו אליהם פונים מקום. הלמידה נעשית במחשב הזה, ממה שאתם משמיעים, מסיימים, מדלגים עליו ואוהבים.</string>
     <string name="d_offline_space_info">מקום לכ-%1$s שירים · %2$s בשימוש · %3$s פנויים במחשב הזה</string>
     <string name="d_offline_not_here">אתם לא מקוונים, וזה לא נמצא במחשב הזה</string>
-    <string name="d_offline_own_files_info">שירים שיש לכם כקובצי MP3,‏ AAC‏ (.m4a) או Ogg/Opus בתיקיות המוזיקה שלכם (ספרייה ← קבצים מקומיים) מתנגנים מהקובץ שלכם במקום מהזרם. Prism משתמש בקובץ רק אם הוא בטוח שזה אותו שיר (אותו שם, אמן ואורך), ורק כשהוא לא גרוע מהזרם: מתחת ל-128 kbps (‏96 ל-Opus) או 44.1 kHz, הזרם מתנגן. קובץ Lossless של אותו שיר קודם. הקבצים שלכם אף פעם לא משתנים, זזים או נמחקים.</string>
+    <string name="d_offline_own_files_info">שירים שיש לכם כקובצי MP3,‏ AAC‏ (.m4a) או Ogg/Opus בתיקיות המוזיקה שלכם (ספרייה ← קבצים מקומיים) מתנגנים מהקובץ שלכם במקום מהזרם. Prism Music משתמש בקובץ רק אם הוא בטוח שזה אותו שיר (אותו שם, אמן ואורך), ורק כשהוא לא גרוע מהזרם: מתחת ל-128 kbps (‏96 ל-Opus) או 44.1 kHz, הזרם מתנגן. קובץ Lossless של אותו שיר קודם. הקבצים שלכם אף פעם לא משתנים, זזים או נמחקים.</string>
     <string name="d_offline_lossless_files">השמעת קובצי ה-Lossless שלכם</string>
     <string name="d_offline_lossless_files_info">קובצי FLAC,‏ ALAC ו-WAV תואמים בתיקיות המוזיקה שלכם (ספרייה ← קבצים מקומיים) מתנגנים במקום הזרם, ברזולוציה מלאה.</string>
     <string name="d_offline_tile_local">שירים בתיקיות שלכם</string>
@@ -447,7 +447,7 @@
     <string name="d_offline_add_folder">הוספת תיקייה</string>
     <string name="d_offline_remove_folder">הסרת התיקייה הזו (הקבצים נשארים)</string>
     <string name="d_offline_local_empty">הוסיפו תיקייה עם המוזיקה שלכם: השירים שלה יופיעו כאן ויתנגנו מהמחשב הזה.</string>
-    <string name="d_offline_nothing_to_play">Prism לא יכול להשמיע את הקבצים האלה</string>
+    <string name="d_offline_nothing_to_play">Prism Music לא יכול להשמיע את הקבצים האלה</string>
     <string name="d_offline_lyrics_not_saved">לא ניתן היה לשמור את המילים בקובץ הזה. ייתכן שהוא מתנגן או פתוח בתוכנה אחרת.</string>
     <string name="d_offline_size_gb">%1$s GB</string>
     <string name="d_offline_size_mb">%1$s MB</string>
@@ -456,27 +456,27 @@
     <string name="d_sound_seconds">%1$s s</string>
     <!-- /desktop/sound -->
     <!-- Phone/desktop sync (plan-sync.md, section Q) -->
-    <string name="d_sync_bringing">מביאים את ה-Prism שלך…</string>
+    <string name="d_sync_bringing">מביאים את ה-Prism Music שלך…</string>
     <string name="d_sync_here">הפלייליסטים, ה-Looks וה-Replay מהטלפון כבר כאן</string>
-    <string name="d_sync_failed">לא ניתן היה להביא את ה-Prism שלך: %1$s</string>
+    <string name="d_sync_failed">לא ניתן היה להביא את ה-Prism Music שלך: %1$s</string>
     <string name="d_sync_scan">סרקו את קוד ה-QR הזה במצלמת הטלפון</string>
     <string name="d_sync_typed">לא מצליחים לסרוק? בטלפון, הקישו „%1$s” והזינו %2$s ו-%3$s.</string>
-    <string name="d_whats_new_sync_2">סרקו כאן את קוד ה-QR במצלמת הטלפון: Prism מביא את הפלייליסטים, ה-Looks וה-Replay, ובאותה רשת Wi-Fi הם נשארים מסונכרנים. נמצא ב-%1$s.</string>
-    <string name="d_sync_too_long">זה לקח יותר מדי זמן. ודאו שהטלפון באותה רשת Wi-Fi ו-Prism פתוח.</string>
+    <string name="d_whats_new_sync_2">סרקו כאן את קוד ה-QR במצלמת הטלפון: Prism Music מביא את הפלייליסטים, ה-Looks וה-Replay, ובאותה רשת Wi-Fi הם נשארים מסונכרנים. נמצא ב-%1$s.</string>
+    <string name="d_sync_too_long">זה לקח יותר מדי זמן. ודאו שהטלפון באותה רשת Wi-Fi ו-Prism Music פתוח.</string>
     <string name="d_sync_not_pairing">%1$s לא מתאים לסנכרון כרגע. יש לפתוח בו את \'%2$s\' ולנסות שוב.</string>
     <string name="d_sync_scan_signed_out_2">מנותק כאן: יש לסרוק את קוד ה-QR במצלמת הטלפון. זה מתאים את המחשב הזה לסנכרון, ומחבר אותו אם הטלפון שלך מחובר.</string>
     <string name="d_sync_waiting">ממתינים לטלפון. אם הוא לא יסתנכרן בקרוב, יש לסרוק שוב את קוד ה-QR.</string>
     <string name="d_sync_mark_failed">בוצעה כניסה ב-%1$s, אבל לא ניתן היה לשמור את ההתאמה לסנכרון. יש לסרוק שוב את קוד ה-QR שלו.</string>
-    <string name="d_sync_firewall">ייתכן ש-Windows ישאל אם Prism יכול להשתמש ברשת שלכם. בחרו באפשר. רשת ה-Wi-Fi בבית צריכה להיות מוגדרת כרשת פרטית בהגדרות Windows.</string>
+    <string name="d_sync_firewall">ייתכן ש-Windows ישאל אם Prism Music יכול להשתמש ברשת שלכם. בחרו באפשר. רשת ה-Wi-Fi בבית צריכה להיות מוגדרת כרשת פרטית בהגדרות Windows.</string>
     <string name="d_once_lastfm">Last.fm מחובר כאן בתור %1$s, מ-%2$s</string>
     <string name="d_once_settings">הגדרות שהועתקו מ-%1$s: %2$d</string>
     <string name="d_once_spotify">%1$s משתמש ב-Spotify. להתחבר ל-Spotify גם כאן?</string>
-    <string name="d_override_offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות במחשב הזה. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
-    <string name="d_live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, סרגל הנגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או ללחוץ על «השמעה כאן» כדי להמשיך להאזין במחשב הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
+    <string name="d_override_offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism Music ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות במחשב הזה. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
+    <string name="d_live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, סרגל הנגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או ללחוץ על «השמעה כאן» כדי להמשיך להאזין במחשב הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism Music פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
     <string name="d_pause_canvas_hidden">השהיית Canvas כשהחלון מוסתר</string>
-    <string name="d_pause_canvas_hidden_info">כל עוד Prism ממוזער או במגש המערכת, לא מחפשים ולא מורידים Canvas. כשפותחים שוב את Prism, ייתכן שיעברו כמה שניות עד שהוא יופיע.</string>
+    <string name="d_pause_canvas_hidden_info">כל עוד Prism Music ממוזער או במגש המערכת, לא מחפשים ולא מורידים Canvas. כשפותחים שוב את Prism Music, ייתכן שיעברו כמה שניות עד שהוא יופיע.</string>
     <string name="d_party_paste">הדבקת קישור למסיבה</string>
     <string name="d_party_copied">הקישור הועתק. אפשר להדביק אותו בהודעה לחברים.</string>
-    <string name="d_party_waits">היא מתחילה מעצמה אם Prism פועל אז.</string>
+    <string name="d_party_waits">היא מתחילה מעצמה אם Prism Music פועל אז.</string>
     <string name="d_whats_new_cards">לחיצה ארוכה על שורה במילים בוחרת עד חמש שורות, ואז לוחצים על %1$s. בוחרים אחד מחמישה סגנונות, %2$s או %3$s, ושומרים או מעתיקים את הכרטיס.</string>
 </resources>

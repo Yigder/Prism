@@ -17,8 +17,8 @@ import java.util.WeakHashMap
  * into this phone's), so what the bars were before is kept by the first and put back by the last.
  */
 private class HeldBars(
-    private val statusLight: Boolean,
-    private val navLight: Boolean,
+    var statusLight: Boolean,
+    var navLight: Boolean,
     private val navColor: Int,
     private val navEnforced: Boolean?,
 ) {
@@ -51,6 +51,22 @@ private class HeldBars(
         fun now(window: Window): HeldBars? = held[window]
         fun gone(window: Window) { held.remove(window) }
     }
+}
+
+/**
+ * The theme's or a page's icons ([statusLight] true: dark ones, for a light page; [navLight] null: the navigation bar's
+ * stay). While a player holds the window they're what it puts back when it closes, not the window's now.
+ */
+internal fun setBarIcons(window: Window, view: View, statusLight: Boolean, navLight: Boolean? = null) {
+    val held = HeldBars.now(window)?.takeIf { it.players > 0 }
+    if (held != null) {
+        held.statusLight = statusLight
+        navLight?.let { held.navLight = it }
+        return
+    }
+    val ctl = WindowCompat.getInsetsController(window, view)
+    ctl.isAppearanceLightStatusBars = statusLight
+    navLight?.let { ctl.isAppearanceLightNavigationBars = it }
 }
 
 /**

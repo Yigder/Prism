@@ -963,6 +963,9 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
     val standIns by c.downloadStandIns.collectAsState()
     val dl = downloads.forRow(song.id, standIns)
     val downloaded = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
+    // A failed one says so, and a tap tries it again.
+    val failed = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_FAILED
+    val going = dl != null && !failed
     val together by c.together.state.collectAsState()
     // A file on the phone isn't on YouTube: no radio, download, sharing, YouTube playlists, or sending it to a session.
     val local = song.isLocal
@@ -1015,10 +1018,14 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // #471: named for what a tap does once it's downloaded (it read "Downloaded", and nobody found how to remove one).
         slot(MenuAction.DOWNLOAD, if (local) null else ActionItem(
             if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
-            value = if (!downloaded && dl != null) "${dl.percent.toInt().coerceAtLeast(0)}%" else null,
+            value = when {
+                failed -> tr(R.string.failed)
+                !downloaded && dl != null -> "${dl.percent.toInt().coerceAtLeast(0)}%"
+                else -> null
+            },
             // Closes with the tap when the "Waiting for Wi-Fi" bar is about to show: the sheet is a window over it (I296).
-            active = downloaded, keepOpen = dl != null || !c.downloads.wouldHint(song),
-        ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.downloadFromTap(song) }),
+            active = downloaded, keepOpen = going || !c.downloads.wouldHint(song),
+        ) { if (going) c.downloads.remove(song.id) else c.downloads.downloadFromTap(song) }),
     )
     val go = listOfNotNull(
         // Straight to its most replayed stretch (or its chorus).
@@ -1031,7 +1038,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         // A picked version's album and artists (#328): it plays as that recording.
         slot(MenuAction.ALBUM, shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album), value = shown.album?.title?.takeIf { it.length <= 22 }) { nav.go(Routes.album(id)) } }),
     ) + goToArtists(shown) { route -> nav.go(route) }.map { ListMenuSlot(MenuAction.ARTIST, it) } + listOfNotNull(
-        slot(null, why?.let { ActionItem(PrismIcons.Info, tr(R.string.why_title), keepOpen = true) { askedWhy = true } }),
+        slot(null, why?.let { ActionItem(PrismIcons.Mood, tr(R.string.why_title), keepOpen = true) { askedWhy = true } }),
         // Who performed, wrote and produced it (Reddit 1.7).
         slot(MenuAction.CREDITS, if (song.isEpisode || local || song.isLive) null else ActionItem(PrismIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true }),
         // Its plays and dates (#211). The listener's own uploads aren't public: YouTube has nothing to say about them.

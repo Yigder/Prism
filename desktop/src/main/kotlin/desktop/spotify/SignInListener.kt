@@ -66,7 +66,7 @@ class SignInListener(
 
     companion object {
         /** The page the browser shows once Spotify answered: [message] alone (no link: the tab is simply closed). */
-        fun page(message: String): String = """<!doctype html><meta name="viewport" content="width=device-width"><title>Prism</title>
+        fun page(message: String): String = """<!doctype html><meta name="viewport" content="width=device-width"><title>Prism Music</title>
             |<body style="font-family:sans-serif;background:#111;color:#eee;text-align:center;padding:48px 16px">
             |<p>${html(message)}</p></body>""".trimMargin()
 

@@ -83,7 +83,7 @@ class HistoryNoPlaysTest {
         val preview = ImportPreview(ImportSource.TAKEOUT, entries = 4_210)
         assertEquals("Your history was read (4,210 entries), but none of them were YouTube Music plays.", pickedMessage(preview))
         assertEquals(
-            "Nothing Prism can bring was in it. Pick the zip as it came, or the JSON files in it.",
+            "Nothing Prism Music can bring was in it. Pick the zip as it came, or the JSON files in it.",
             pickedMessage(ImportPreview(ImportSource.TAKEOUT)),
         )
         assertNull("something to show: the preview", pickedMessage(ImportPreview(ImportSource.TAKEOUT, plays = 3, songs = 2, firstAt = 1, lastAt = 2)))
@@ -99,9 +99,9 @@ class HistoryNoPlaysTest {
         assertEquals(0, stats.stored)
         assertEquals(1, stats.prismsOwn)
         assertEquals(0, stats.alreadyThere)
-        assertEquals("Nothing new: that play was one of Prism's own, already counted.", broughtMessage(stats))
+        assertEquals("Nothing new: that play was one of Prism Music's own, already counted.", broughtMessage(stats))
         assertEquals(
-            "Nothing new: those 12 plays were Prism's own, already counted.",
+            "Nothing new: those 12 plays were Prism Music's own, already counted.",
             broughtMessage(HistoryImporter.Stats(read = 12, stored = 0, alreadyThere = 0, prismsOwn = 12, songs = 3, newSongs = 0)),
         )
     }
@@ -117,7 +117,7 @@ class HistoryNoPlaysTest {
         assertTrue(plays, plays.startsWith("1,204 plays · last checked "))
         assertEquals("On. It starts from your history as it is now", youTubeLiveRowValue(0, true, ok, null, now))
         assertEquals("Paused for a day: YouTube Music didn't answer", youTubeLiveRowValue(3, true, LiveGuard.State.PAUSED, now, now))
-        assertEquals("YouTube Music didn't answer. Prism tries again later", youTubeLiveRowValue(0, true, LiveGuard.State.NOT_ANSWERING, now, now))
+        assertEquals("YouTube Music didn't answer. Prism Music tries again later", youTubeLiveRowValue(0, true, LiveGuard.State.NOT_ANSWERING, now, now))
         assertEquals("off, with plays kept", "7 plays", youTubeLiveRowValue(7, false, ok, null, now))
     }
 

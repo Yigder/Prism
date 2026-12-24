@@ -522,7 +522,7 @@ fun main(args: Array<String>) {
                 desktop.foryou.HomeExtras(
                     holidays = desktop.foryou.HolidayMixesStore(File(dataDir, "seasonal"), appScope, { mix, week ->
                         com.prism.music.data.seasonal.HolidayMixMaker(com.prism.music.data.seasonal.YouTubeHolidaySources(ytm)).build(mix, week)
-                    }),
+                    }, refused = { ytm.refusal("search") != null }),
                     newReleases = desktop.foryou.NewReleases(File(dataDir, "release_radar.json"), musicSource::artist),
                     scope = appScope,
                 )

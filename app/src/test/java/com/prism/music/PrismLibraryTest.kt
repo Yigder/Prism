@@ -14,6 +14,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.nio.file.Files
 
 /** Playlists and saved albums kept on the phone (no account): edits, and that they're still there next time. */
@@ -308,5 +309,151 @@ class PrismLibraryTest {
         PrismLibrary(many).apply { saveAlbum(first); saveAlbums(albums); saveAlbums(emptyList()) }
         assertEquals(PrismLibrary(one).albums.value, PrismLibrary(many).albums.value)
         one.deleteRecursively(); many.deleteRecursively()
+    }
+
+    /** F9: a deleted playlist is kept for 30 days, comes back as it was, and only then is gone for good. */
+    @Test
+    fun aDeletedPlaylistIsKeptThirtyDays() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val gone = ArrayList<String>()
+        lib.onDeleted = { gone += it }
+        val id = lib.create("Road", listOf(song("a"), song("local:1")))
+        val folder = lib.createFolder("Trips", id)
+        lib.delete(id)
+        assertNull(lib.list(id))
+        assertEquals("nothing of it is forgotten yet", emptyList<String>(), gone)
+        assertFalse("never brought to another device", "Road" in lib.forBringing())
+
+        // It is still there next time, and comes back with its songs and folder.
+        val again = PrismLibrary(dir)
+        again.onDeleted = { gone += it }
+        assertEquals(listOf("Road"), again.deleted.value.map { it.title })
+        assertEquals(30, again.deleted.value.single().daysLeft(again.deleted.value.single().deletedAt))
+        val back = again.restore(id)!!
+        assertEquals(listOf("a", "local:1"), again.list(back)!!.songs.map { it.id })
+        assertEquals(folder, again.folderOf(back)?.id)
+        assertTrue(again.deleted.value.isEmpty())
+
+        again.delete(back)
+        val at = again.deleted.value.single().deletedAt
+        val day = 24L * 60 * 60 * 1000
+        again.purgeDeleted(at + 30 * day - 1)
+        assertEquals(1, again.deleted.value.size)
+        again.purgeDeleted(at + 30 * day)
+        assertTrue(again.deleted.value.isEmpty())
+        assertEquals(listOf(back), gone)
+        assertNull(again.restore(back))
+
+        val other = again.create("Second")
+        again.delete(other)
+        again.deleteForever(other)
+        assertTrue(PrismLibrary(dir).deleted.value.isEmpty())
+        assertEquals(listOf(back, other), gone)
+        dir.deleteRecursively()
+    }
+
+    /** F9: a kept copy goes only once a playlist here has all its songs, and a restore never makes a second one. */
+    @Test
+    fun aKeptCopyStaysUntilItsSongsAreBack() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val id = lib.create("Road", listOf(song("a"), song("b")))
+        val was = lib.list(id)!!
+        lib.delete(id)
+        // Restored on another device: its details come first, its songs after.
+        val there = was.copy(id = "prism:there", songs = emptyList(), restoredFrom = id)
+        lib.syncLists(mapOf(there.id to there))
+        assertEquals("a stop here would lose the songs", listOf("a", "b"), lib.deletedCopy(id)!!.list!!.songs.map { it.id })
+        lib.syncSongs(mapOf(there.id to listOf(song("b"), song("a"), song("c"))))
+        assertNull(lib.deletedCopy(id))
+
+        // An older, shorter one brought from another device doesn't take the copy, nor stand in for it.
+        val second = lib.create("Second", listOf(song("vid_aaaaaa1")))
+        val older = lib.forBringing()
+        lib.add(second, listOf(song("vid_bbbbbb2")))
+        lib.delete(second)
+        lib.mergeFrom(older)
+        assertEquals(listOf("vid_aaaaaa1"), lib.list(second)!!.songs.map { it.id })
+        val back = lib.restore(second)!!
+        assertEquals(listOf("vid_aaaaaa1", "vid_bbbbbb2"), lib.list(back)!!.songs.map { it.id })
+
+        // Stopped after the playlist was back and before its copy went: the next Restore only takes the copy away.
+        lib.delete(back)
+        val copies = java.io.File(dir, PrismLibrary.DELETED).readText()
+        val again = lib.restore(back)!!
+        java.io.File(dir, PrismLibrary.DELETED).writeText(copies)
+        val next = PrismLibrary(dir)
+        assertEquals(again, next.restore(back))
+        assertEquals(1, next.lists.value.count { it.title == "Second" && it.songs.size == 2 })
+        assertTrue(next.deleted.value.isEmpty())
+        dir.deleteRecursively()
+    }
+
+    /** F9: another device's delete: the copy is kept before the playlist goes, so a stop between the two loses nothing. */
+    @Test
+    fun anotherDevicesDeleteKeepsTheCopyFirst() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val id = lib.create("Road", listOf(song("a")))
+        var kept: Boolean? = null
+        val before = com.prism.music.sync.SyncSignal.listener
+        com.prism.music.sync.SyncSignal.listener = { if (kept == null) kept = PrismLibrary(dir).deletedCopy(id) != null }
+        try { lib.syncLists(mapOf(id to null)) } finally { com.prism.music.sync.SyncSignal.listener = before }
+        assertEquals(true, kept)
+        dir.deleteRecursively()
+    }
+
+    /** F12: a folder can sit in one other folder, never deeper or in a loop, and deleting the outer one keeps what's in it. */
+    @Test
+    fun foldersGoOneLevelDeep() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        val lib = PrismLibrary(dir)
+        val outer = lib.createFolder("Outer", "p1")
+        val inner = lib.createFolder("Inner", "p2")
+        val third = lib.createFolder("Third")
+        fun parent(id: String) = lib.folders.value.let { all -> PrismLibrary.parentOf(all.first { it.id == id }, all)?.id }
+        lib.moveFolder(inner, outer)
+        assertEquals(outer, parent(inner))
+        assertEquals(listOf("p1", "p2"), PrismLibrary.playlistsIn(lib.folders.value.first { it.id == outer }, lib.folders.value))
+        lib.moveFolder(third, inner) // no third level
+        lib.moveFolder(outer, third) // a folder with folders stays at the top
+        lib.moveFolder(outer, inner) // no loop
+        lib.moveFolder(outer, outer)
+        assertNull(parent(third))
+        assertNull(parent(outer))
+        assertEquals(outer, parent(inner))
+        assertEquals("still there next time", outer, PrismLibrary(dir).folders.value.first { it.id == inner }.parent)
+
+        // Two devices moving at once: both show at the top, nothing loops.
+        lib.syncFolderParents(mapOf(outer to inner))
+        assertNull(parent(outer))
+        assertNull(parent(inner))
+        lib.syncFolderParents(mapOf(outer to null))
+
+        lib.deleteFolder(outer)
+        assertNull(parent(inner))
+        assertEquals(listOf("p2"), lib.folders.value.first { it.id == inner }.playlists)
+        lib.moveFolder(third, inner)
+        lib.moveToFolder("p3", third)
+        lib.deleteFolder(third)
+        assertEquals("an inner folder's playlists move up", listOf("p2", "p3"), lib.folders.value.first { it.id == inner }.playlists)
+        dir.deleteRecursively()
+    }
+
+    /** F12: a library file from before folders could nest reads as it did, and a brought one keeps its nesting. */
+    @Test
+    fun nestedFoldersInFilesAndBackups() {
+        val dir = Files.createTempDirectory("prismlib").toFile()
+        File(dir, "prism.json").writeText("""{"folders":[{"id":"folder:a","name":"Old","playlists":["p1"],"createdAt":1}]}""")
+        val lib = PrismLibrary(dir)
+        assertNull(lib.folders.value.single().parent)
+        val inner = lib.createFolder("Inner")
+        lib.moveFolder(inner, "folder:a")
+        val fresh = Files.createTempDirectory("prismlib").toFile()
+        val other = PrismLibrary(fresh)
+        other.mergeFrom(lib.forBringing())
+        assertEquals("folder:a", other.folders.value.first { it.id == inner }.parent)
+        dir.deleteRecursively(); fresh.deleteRecursively()
     }
 }

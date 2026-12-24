@@ -179,6 +179,13 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
         }
     }
 
+    // 1.9.2: queues something else replaced, at the end; not during a party, whose queue isn't the listener's.
+    val earlier by pc.earlier.rows.collectAsState()
+    // (Read from the phone once: up to five long queues. From then on the list is told of each change.)
+    LaunchedEffect(Unit) { if (pc.earlier.rows.value.isEmpty()) pc.earlier.reload() }
+    val earlierShown = earlier.isNotEmpty() && !c.isTv && !c.queue.partyHolds && !c.queue.followingHost &&
+        com.prism.music.ui.player.live.LocalAwayPlayer.current == null
+
     var saving by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     if (saving) com.prism.music.ui.components.NewPlaylistDialog(onDismiss = { saving = false }, local = !settings.isLoggedIn) { name, privacy ->
@@ -357,6 +364,39 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
             if (settings.autoplay || autoplay.isNotEmpty()) {
                 item(key = "h-auto") { AutoplayHeading(autoplay.isNotEmpty()) }
                 queueSection(autoplay, shuffled, badge = badge, onRemove = remove, rows = rows)
+            }
+            if (earlierShown && !selecting) earlierSection(earlier, onPlay = pc::playEarlier, onRemove = pc.earlier::remove, onClear = pc.earlier::clear)
+        }
+    }
+}
+
+/** "Earlier queues": each with its name, the song it stopped at and when; a tap brings it back. */
+private fun LazyListScope.earlierSection(
+    rows: List<com.prism.music.playback.EarlierRow>,
+    onPlay: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    onClear: () -> Unit,
+) {
+    item(key = "h-earlier") {
+        Row(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Heading(tr(R.string.earlier_queues), Modifier.weight(1f))
+            QueueChip(tr(R.string.clear_all), onClick = onClear)
+        }
+    }
+    items(rows, key = { "earlier-" + it.id }) { row ->
+        val ago = android.text.format.DateUtils.getRelativeTimeSpanString(row.at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString()
+        val cut = if (row.cut) tr(R.string.earlier_queue_cut) else null
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onPlay(row.id) }.padding(vertical = 8.dp).testTag("earlierQueue"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(row.name, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.92f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("${row.song} · $ago", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (cut != null) Text(cut, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.55f))
+            }
+            Box(Modifier.size(32.dp).clip(CircleShape).clickable { onRemove(row.id) }, contentAlignment = Alignment.Center) {
+                Icon(PrismIcons.Close, tr(R.string.remove), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
             }
         }
     }

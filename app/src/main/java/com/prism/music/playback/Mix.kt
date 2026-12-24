@@ -345,7 +345,7 @@ class MixEngine(
     private var savedInto: String? = null
 
     /**
-     * #864: the sleep timer's "End of song" is on (the main player pauses where the song playing ends). No blend, cut or
+     * #864: the sleep timer's "End of song" or a looped part is on (the main player pauses where the song playing ends). No blend, cut or
      * move out of this song meanwhile: the hand-over left it before its end, so the pause never came and the music went on.
      */
     private val endsHere: Boolean get() = main.pauseAtEndOfMediaItems

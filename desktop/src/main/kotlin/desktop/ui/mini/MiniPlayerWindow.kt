@@ -194,7 +194,7 @@ fun MiniPlayerContent(
                 if (away != null) LiveLine(
                     message ?: tr(R.string.playing_on, away.device), MaterialTheme.typography.bodySmall, colors.miniPlayerOnBg.copy(alpha = 0.72f), dark = true,
                 ) else Text(
-                    text = song?.artistText ?: "Prism",
+                    text = song?.artistText ?: "Prism Music",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.miniPlayerOnBg.copy(alpha = 0.72f),
                     maxLines = 1,

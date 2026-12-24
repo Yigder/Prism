@@ -265,14 +265,14 @@ class PlayerEditorTest {
         assertFalse("off by default", AppSettings().fullBleedArtwork || AppSettings().videoFullBleed)
     }
 
-    /** Background movement: still keeps the mesh as it shipped; lively drifts and grows richer together. */
-    @Test fun backgroundMovementIsMotionAndColorsTogether() {
+    /** Background movement: still keeps the mesh as it shipped; lively drifts, its colors no stronger (#906). */
+    @Test fun backgroundMovementIsMotionOnly() {
         val d = AppSettings()
         assertEquals(d.meshSpeed to d.meshIntensity, com.prism.music.ui.screens.meshMovement(0f))
         assertEquals(0f to 1f, com.prism.music.ui.screens.meshMovement(0.03f))
-        assertEquals(1f to 1.5f, com.prism.music.ui.screens.meshMovement(1f))
+        assertEquals(1f to 1f, com.prism.music.ui.screens.meshMovement(1f))
         val (speed, colors) = com.prism.music.ui.screens.meshMovement(0.5f)
-        assertEquals(0.5f, speed); assertEquals(1.25f, colors)
+        assertEquals(0.5f, speed); assertEquals(1f, colors)
     }
 
     @Test fun keysAreLookOrNot() {

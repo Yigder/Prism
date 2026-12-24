@@ -199,7 +199,7 @@ class SyncRunnerTest {
         assertFalse(runner.exchangeWith(pcPeer))
         val failed = runner.status.value as SyncStatus.Failed
         assertEquals(SyncFailure.OLDER_PRISM, failed.reason)
-        assertEquals("Update Prism on the other device to keep syncing.", failed.words)
+        assertEquals("Update Prism Music on the other device to keep syncing.", failed.words)
         // What a newer request gets from serve: "newer", so the asker says the right thing.
         val pc = SyncRunner(MemorySyncStorage(), listOf(MapKind(SyncKinds.ALBUM)), pairs(phonePeer), scope)
         val ask = SyncRequest("made-up-phone", hello = SyncHello("made-up-phone", emptyMap(), protocol = SyncHello.PROTOCOL + 1))
@@ -1179,6 +1179,6 @@ class SyncRunnerTest {
             assertFalse(asker.exchangeWith(pcPeer))
             assertEquals("pushed protocol $protocol", said, (asker.status.value as SyncStatus.Failed).reason)
         }
-        assertEquals("Update Prism on the other device to keep syncing.", SyncRunner.words(SyncFailure.OLDER_PRISM))
+        assertEquals("Update Prism Music on the other device to keep syncing.", SyncRunner.words(SyncFailure.OLDER_PRISM))
     }
 }

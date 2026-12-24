@@ -33,7 +33,7 @@
     <string name="d_whole_player">Akce myši z obalu v celém přehrávači</string>
     <string name="d_cover_beside_lyrics">Kliknutím na malý obal vedle textu přehrát nebo pozastavit</string>
     <string name="d_keep_playing_in_tray">Hrát dál v oznamovací oblasti</string>
-    <string name="d_keep_playing_in_tray_info">Zapnuto: po zavření okna Prism hraje dál v oznamovací oblasti a neukončí se.</string>
+    <string name="d_keep_playing_in_tray_info">Zapnuto: po zavření okna Prism Music hraje dál v oznamovací oblasti a neukončí se.</string>
     <string name="d_pause_on_mute">Pozastavit při ztlumení Windows</string>
     <string name="d_windows_notification">Oznámení Windows o novinkách</string>
     <string name="d_full_window_view">Zobrazení přes celé okno</string>
@@ -64,14 +64,14 @@
     <string name="d_override_lyrics_cover_plays_info">Při otevřených textech kliknutí na malý obal přehraje nebo pozastaví skladbu a pravé tlačítko texty zavře. Vypnuto: kliknutí texty zavře.</string>
     <string name="d_override_hover_add_info">Po najetí na řádek skladby zobrazí rychlé tlačítko „Přidat do fronty“.</string>
     <string name="d_override_mouse_and_scroll">Myš a posouvání</string>
-    <string name="d_override_about_data_info">Tvoje data zůstávají tady: Prism nemá žádný server. Historie a nastavení jsou jen v tomto počítači.</string>
+    <string name="d_override_about_data_info">Tvoje data zůstávají tady: Prism Music nemá žádný server. Historie a nastavení jsou jen v tomto počítači.</string>
     <string name="d_override_keeps_audio_log">Ukládá v tomto počítači záznam o tom, co se děje se zvukem. Nic se nikam neposílá, dokud ho nenasdílíš.</string>
-    <string name="d_override_support_prism_info">Podpora platí testovací zařízení a nástroje, se kterými Prism vzniká. Všechny funkce zůstávají zdarma, ať Prism podpoříš, nebo ne. Otevře Ko-fi v prohlížeči.</string>
+    <string name="d_override_support_prism_info">Podpora platí testovací zařízení a nástroje, se kterými Prism Music vzniká. Všechny funkce zůstávají zdarma, ať Prism Music podpoříš, nebo ne. Otevře Ko-fi v prohlížeči.</string>
     <string name="d_override_lossless_info">Vždy přehrává nejlepší dostupný zvuk a hi-res zachovává v plném rozlišení.</string>
     <string name="d_override_volume_leveling_info">Každá skladba se změří v tomto počítači a dorovná na stejnou úroveň: hlasité dolů, tiché nahoru, s limiterem, aby nic nepřebuzelo.</string>
     <string name="d_override_artist_link_info">Když je pod názvem víc interpretů, každé jméno může po kliknutí otevřít vlastní stránku. Kliknutí mezi jména nebo na jméno, které nešlo spolehlivě oddělit, se dál zeptá, o kterého interpreta jde.</string>
     <string name="d_override_one_click_asks">Kliknutí se zeptá, kterého</string>
-    <string name="d_override_visualizer_info">Poslouchá vlastní zvuk Prismu (bez mikrofonu) a běží jen tehdy, když je přehrávač otevřený a hraje. Na starším počítači nechá Vypnuto přehrávač nejlehčí.</string>
+    <string name="d_override_visualizer_info">Poslouchá vlastní zvuk Prism Music (bez mikrofonu) a běží jen tehdy, když je přehrávač otevřený a hraje. Na starším počítači nechá Vypnuto přehrávač nejlehčí.</string>
     <string name="d_override_player_bg_white_info">Co je za přehrávačem. Bílá je bílý přehrávač s tmavým písmem a ovládáním, k světlému motivu; když jsou otevřené texty nebo fronta, změní se na tmavý rozmazaný obal, jako u Barevné sítě.</string>
     <string name="d_override_right_hand_time_info">Čas na pravém konci lišty průběhu. Kliknutím na něj v přehrávači se to také změní.</string>
     <string name="d_override_explicit_songs_info">Skladby, které YouTube Music označuje jako explicitní (E). Zobrazit: jako dosud. Přeskočit: zůstanou v seznamech se svým E, ale nikdy nehrají: rádia, automatické přehrávání a mixy je vynechají a fronta přeskočí všechny, které se do ní dostaly. Skrýt: vynechají se i ve vyhledávání, na stránce Domů a v seznamech skladeb. Skladba se počítá, až když ji YouTube Music označí; místně uložené skladby bez označení hrají dál.</string>
@@ -83,17 +83,17 @@
     <string name="d_override_queue_click_skips_title">Kliknutí dopředu přeskočí skladby nad ní</string>
     <string name="d_override_queue_click_skips_info">Při náhodném přehrávání kliknutí na skladbu níž v části Další z ji přehraje a pokračuje odtud dolů po seznamu. Skladby nad ní se počítají jako přeskočené a vrátí se do části Přehráno, místo aby hrály po ní.</string>
     <string name="d_override_click_song_title">Kliknutí na skladbu v seznamu</string>
-    <string name="d_override_glass_blur_info">Jak daleko se rozlévají barvy za sklem. Drobné věci jako text si za Tekutým sklem drží slabý obrys, ať je tahle hodnota jakákoli; Matné sklo rozpustí i ty. 100% je výchozí hodnota Prism. Nad ní má pomalejší počítač víc práce.</string>
+    <string name="d_override_glass_blur_info">Jak daleko se rozlévají barvy za sklem. Drobné věci jako text si za Tekutým sklem drží slabý obrys, ať je tahle hodnota jakákoli; Matné sklo rozpustí i ty. 100% je výchozí hodnota Prism Music. Nad ní má pomalejší počítač víc práce.</string>
     <string name="d_override_glass_kinds_info">Matné sklo: jemné rozmazání za lištami a ovládacími prvky. Tekuté sklo: ohýbají to, co je za nimi, jako skutečné sklo. Normální rozlévá barvy za sebou a tlumí je; Průhledné nechává barvy, jaké jsou. U obou nejde text za lištou přečíst.</string>
     <string name="d_override_glass_more_detail">Karty, čipy a kulatá tlačítka</string>
     <string name="d_override_theme_info">Systém se řídí tmavým režimem Windows. Černá je Tmavý na pravé černé: ať vybereš jakékoli pozadí, jeho barvy a vzory zůstanou, tlumenější, nad černou. Systém a Světlý si pamatují naposledy vybranou černou: vyber Černá, pak Systém, a v noci budeš mít černé stránky.</string>
-    <string name="d_override_hist_info">Co si Prism z toho, co přehráváš a hledáš, nechává v tomto počítači a co sděluje tvé historii YouTube Music po přihlášení.</string>
+    <string name="d_override_hist_info">Co si Prism Music z toho, co přehráváš a hledáš, nechává v tomto počítači a co sděluje tvé historii YouTube Music po přihlášení.</string>
     <string name="d_override_tune_familiar_new_info">Řídí se tvou historií v tomto počítači, takže je přesné: skladby, které už hrály, proti těm, které ne. Směrem ke Známému se do rádia přidává i tvoje vlastní hudba.</string>
-    <string name="d_override_tune_radios_info">Pro každé rádio i pro automatické přehrávání. Uprostřed rádio hraje, jak přichází. Každý posuvník se řídí jen tím, co Prism o skladbě ví, a skladba, o které neví nic, se neposouvá.</string>
-    <string name="d_override_artist_show_info">Ty a tento interpret: tvé první přehrání, počet přehrání, čas a nejhranější skladba, počítané v tomto počítači. Základ pro tebe: jeho nejlepší skladby, seřazené podle toho, co posloucháš. Tvé oblíbené skladby: jeho skladby, které se ti líbí, když nějaké jsou. Životopis z Wikipedie: krátký životopis v tvém jazyce, když si je Prism jistý, že jde o něj.</string>
+    <string name="d_override_tune_radios_info">Pro každé rádio i pro automatické přehrávání. Uprostřed rádio hraje, jak přichází. Každý posuvník se řídí jen tím, co Prism Music o skladbě ví, a skladba, o které neví nic, se neposouvá.</string>
+    <string name="d_override_artist_show_info">Ty a tento interpret: tvé první přehrání, počet přehrání, čas a nejhranější skladba, počítané v tomto počítači. Základ pro tebe: jeho nejlepší skladby, seřazené podle toho, co posloucháš. Tvé oblíbené skladby: jeho skladby, které se ti líbí, když nějaké jsou. Životopis z Wikipedie: krátký životopis v tvém jazyce, když si je Prism Music jistý, že jde o něj.</string>
     <string name="d_override_drag_section_info">Přetažením úchytu sekci přesuneš; kliknutím ji zobrazíš nebo skryješ.</string>
     <string name="d_override_speed_dial_ytm_info">Rychlá volba začíná vlastními dlaždicemi YouTube Music a doplní se tím, co v tomto počítači hraješ nejčastěji. Když je zapnuto, drží se jen těch od YouTube Music. Pokud YouTube Music žádné nemá (odhlášení nebo offline), tvoje se zobrazí i tak.</string>
-    <string name="d_override_speed_dial_plays_first_info">YouTube posílá Prismu dlaždice ze svého webu, které nejsou stejné jako v jeho aplikaci a ne vždy odpovídají tomu, co hraješ. Když je to zapnuté, nejdřív se zobrazí to, co v tomto počítači za poslední tři měsíce hrálo nejvíc, a zbytek doplní dlaždice YouTube.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube posílá Prism Music dlaždice ze svého webu, které nejsou stejné jako v jeho aplikaci a ne vždy odpovídají tomu, co hraješ. Když je to zapnuté, nejdřív se zobrazí to, co v tomto počítači za poslední tři měsíce hrálo nejvíc, a zbytek doplní dlaždice YouTube.</string>
     <string name="d_override_pick_plays_similar">Kliknutí na skladbu ji přehraje a pak podobné</string>
     <string name="d_override_pick_plays_quick_picks">Kliknutí na skladbu přehraje Rychlý výběr popořadě od ní</string>
     <string name="d_override_last_album_info">Naposledy přehrávané album (nebo v prosinci tvůj Rewind), pod pozdravem na stránce Domů. Kliknutím ho otevřeš.</string>
@@ -103,12 +103,12 @@
     <string name="d_override_lyrics_source_button_info">Tlačítko, které ukazuje, odkud texty pocházejí; kliknutím vybereš jiný zdroj.</string>
     <string name="d_override_system_language">Jazyk Windows</string>
     <string name="d_override_text_size_info">Navíc k velikosti textu nastavené ve Windows.</string>
-    <string name="d_override_controls_style_info">Vlastní od Prismu, rozsvícené tvým světlem, nebo z Prismu 1.6: klasické ovládací prvky ve tvém zvýraznění.</string>
-    <string name="d_override_video_crop_info">Obrázky videí z YouTube jsou široké, s černými pruhy nahoře a dole. Když je zapnuto, Prism pruhy ořízne a použije střed obrázku jako čtvercový obal: v přehrávači a v seznamech.</string>
+    <string name="d_override_controls_style_info">Vlastní od Prism Music, rozsvícené tvým světlem, nebo z Prism Music 1.6: klasické ovládací prvky ve tvém zvýraznění.</string>
+    <string name="d_override_video_crop_info">Obrázky videí z YouTube jsou široké, s černými pruhy nahoře a dole. Když je zapnuto, Prism Music pruhy ořízne a použije střed obrázku jako čtvercový obal: v přehrávači a v seznamech.</string>
     <string name="d_override_sound_output_not_responding">Tvá sluchátka nebo reproduktor neodpovídají. Zkus je připojit znovu, nebo vyber jiné výstupní zařízení</string>
 
     <!-- Tray, window chrome, theme menu & mini player -->
-    <string name="d_open_prism">Otevřít Prism</string>
+    <string name="d_open_prism">Otevřít Prism Music</string>
     <string name="d_mini_player">Minipřehrávač</string>
     <string name="d_quit">Ukončit</string>
     <string name="d_forward">Vpřed</string>
@@ -124,57 +124,57 @@
     <string name="d_cover">Obal</string>
     <string name="d_pick_a_song_to_play">Vyber skladbu k přehrání</string>
     <string name="d_repeat_state">Opakování: %1$s</string>
-    <string name="d_prism_mini_player">Minipřehrávač Prism</string>
+    <string name="d_prism_mini_player">Minipřehrávač Prism Music</string>
     <string name="d_close_mini_player">Zavřít minipřehrávač</string>
     <string name="d_close_player">Zavřít přehrávač</string>
     <string name="d_hide_side_panel">Skrýt boční panel</string>
     <string name="d_show_side_panel">Zobrazit boční panel</string>
 
     <!-- Update banner (UpdateStrings) -->
-    <string name="d_update_is_out">Vyšel Prism %1$s</string>
-    <string name="d_update_downloading">Stahování Prismu %1$s…</string>
-    <string name="d_update_downloading_percent">Stahování Prismu %1$s… %2$d%%</string>
-    <string name="d_update_installing">Otevírá se instalátor. Prism se zavře, aby se mohl aktualizovat.</string>
+    <string name="d_update_is_out">Vyšel Prism Music %1$s</string>
+    <string name="d_update_downloading">Stahování Prism Music %1$s…</string>
+    <string name="d_update_downloading_percent">Stahování Prism Music %1$s… %2$d%%</string>
+    <string name="d_update_installing">Otevírá se instalátor. Prism Music se zavře, aby se mohl aktualizovat.</string>
 
     <!-- About page (AboutStrings) -->
-    <string name="d_about_prism">O aplikaci Prism</string>
+    <string name="d_about_prism">O aplikaci Prism Music</string>
     <string name="d_about_version">Verze %1$s</string>
     <string name="d_about_version_preview">Verze %1$s (náhled)</string>
-    <string name="d_about_free_software">Prism je svobodný software pod licencí GNU General Public License, verze 3 nebo novější. Můžeš ho používat, studovat, sdílet a měnit; kopie a upravené verze musí zůstat pod stejnou licencí, spolu se zdrojovým kódem.</string>
+    <string name="d_about_free_software">Prism Music je svobodný software pod licencí GNU General Public License, verze 3 nebo novější. Můžeš ho používat, studovat, sdílet a měnit; kopie a upravené verze musí zůstat pod stejnou licencí, spolu se zdrojovým kódem.</string>
     <string name="d_about_source_code">Zdrojový kód</string>
     <string name="d_about_gpl_3">GNU GPL 3.0</string>
-    <string name="d_about_prisms_license">Licence Prismu</string>
+    <string name="d_about_prisms_license">Licence Prism Music</string>
     <string name="d_about_built_with">Postaveno na</string>
     <string name="d_about_click_one">Kliknutím si přečteš licenci.</string>
     <string name="d_about_project_page">Stránka projektu</string>
 
     <!-- Sign-in & Prism Connect (SignInStrings) -->
     <string name="d_signin_title">Přenes si svůj YouTube Music</string>
-    <string name="d_signin_intro">Tvoje oblíbené, playlisty a historie. Přihlášení zůstává v tomto počítači, zapečetěné pro tvůj účet Windows; Prism nemá žádný server.</string>
+    <string name="d_signin_intro">Tvoje oblíbené, playlisty a historie. Přihlášení zůstává v tomto počítači, zapečetěné pro tvůj účet Windows; Prism Music nemá žádný server.</string>
     <string name="d_signin_from_phone">Z telefonu</string>
-    <string name="d_signin_from_phone_how_2">Naskenuj tohle fotoaparátem telefonu a otevři v Prismu. Spáruje to tento počítač pro synchronizaci a přihlásí ho, pokud je tvůj telefon přihlášený.</string>
+    <string name="d_signin_from_phone_how_2">Naskenuj tohle fotoaparátem telefonu a otevři v Prism Music. Spáruje to tento počítač pro synchronizaci a přihlásí ho, pokud je tvůj telefon přihlášený.</string>
     <string name="d_signin_or_enter">Kód %1$s</string>
     <string name="d_signin_link">Nebo otevři v telefonu tento odkaz:</string>
-    <string name="d_signin_phone_version">V telefonu potřebuješ verzi Prismu, která umí poslat přihlášení do počítače.</string>
+    <string name="d_signin_phone_version">V telefonu potřebuješ verzi Prism Music, která umí poslat přihlášení do počítače.</string>
     <string name="d_signin_no_network">Tento počítač není v síti, na kterou telefon dosáhne. Použij soubor se zálohou.</string>
-    <string name="d_signin_port_busy">Prism tu nemohl čekat na telefon. Použij soubor se zálohou.</string>
+    <string name="d_signin_port_busy">Prism Music tu nemohl čekat na telefon. Použij soubor se zálohou.</string>
     <string name="d_signin_waiting">Čeká se na tvůj telefon…</string>
     <string name="d_signin_paired_with">Spárováno s %1$s. Čeká se na přihlášení…</string>
     <string name="d_signin_paired_sync">Spárováno s %1$s pro synchronizaci. Chcete-li se přihlásit také, naskenujte QR kód telefonem, který je přihlášený.</string>
     <string name="d_signin_from_backup">Ze souboru se zálohou</string>
     <string name="d_signin_from_backup_how">Vyber zálohu vytvořenou v telefonu (Nastavení › Záloha a o aplikaci, se zaškrtnutými Účty). Použije se jen přihlášení.</string>
     <string name="d_signin_choose_file">Vybrat soubor</string>
-    <string name="d_signin_pick_title">Vyber zálohu Prismu</string>
+    <string name="d_signin_pick_title">Vyber zálohu Prism Music</string>
     <string name="d_signin_no_sign_in">V této záloze není žádné přihlášení</string>
-    <string name="d_signin_not_a_backup">Tohle není záloha Prismu</string>
-    <string name="d_signin_could_not_save">Prismu se nepodařilo uložit přihlášení v tomto počítači</string>
-    <string name="d_signin_keyring_locked">Prism teď nemůže přečíst klíčenku tohoto počítače, a tak nemůže otevřít uložené přihlášení. Nic se nesmazalo: odemkněte klíčenku a spusťte Prism znovu.</string>
+    <string name="d_signin_not_a_backup">Tohle není záloha Prism Music</string>
+    <string name="d_signin_could_not_save">Prism Music se nepodařilo uložit přihlášení v tomto počítači</string>
+    <string name="d_signin_keyring_locked">Prism Music teď nemůže přečíst klíčenku tohoto počítače, a tak nemůže otevřít uložené přihlášení. Nic se nesmazalo: odemkněte klíčenku a spusťte Prism Music znovu.</string>
     <string name="d_signin_signed_in">Přihlášeno</string>
     <string name="d_signin_signed_in_as">Přihlášeno jako %1$s</string>
     <string name="d_signin_sign_out_note">Odhlášením se přihlášení z tohoto počítače odstraní.</string>
     <string name="d_signin_sign_out_and_forget">Odhlásit se a zapomenout telefony</string>
-    <string name="d_signin_sign_out_failed">Prismu se nepodařilo smazat soubor s přihlášením, takže bude příště zase přihlášený. Restartuj Prism a odhlas se znovu.</string>
-    <string name="d_signin_link_stopped">Prism přestal čekat na telefon. Otevři znovu Přihlášení, nebo použij soubor se zálohou.</string>
+    <string name="d_signin_sign_out_failed">Prism Music se nepodařilo smazat soubor s přihlášením, takže bude příště zase přihlášený. Restartuj Prism Music a odhlas se znovu.</string>
+    <string name="d_signin_link_stopped">Prism Music přestal čekat na telefon. Otevři znovu Přihlášení, nebo použij soubor se zálohou.</string>
     <string name="d_signin_paired_phones">Spárované telefony</string>
     <string name="d_signin_paired_phones_note">Tyto telefony sem můžou poslat své přihlášení, dokud je tato stránka otevřená. Telefon, který už nepoužíváš, zapomeň.</string>
     <string name="d_signin_forget">Zapomenout</string>
@@ -182,7 +182,7 @@
     <string name="d_signin_switch_ask">%1$s chce přihlásit tento počítač jako %2$s místo %3$s.</string>
     <string name="d_signin_switch_no">Ponechat současný</string>
     <string name="d_signin_another_account">jiný účet</string>
-    <string name="d_signin_phone_too_old">Pro přihlášení tohoto počítače nejdřív aktualizuj Prism v telefonu</string>
+    <string name="d_signin_phone_too_old">Pro přihlášení tohoto počítače nejdřív aktualizuj Prism Music v telefonu</string>
     <string name="d_signin_only_sign_in">Tento počítač přijímá jen přihlášení</string>
     <string name="d_signin_not_pairing">%1$s teď nepáruje: otevři v počítači Přihlášení</string>
     <string name="d_signin_too_many_tries">Příliš mnoho pokusů o spárování. Počkej minutu</string>
@@ -195,7 +195,7 @@
 
     <!-- Bring library & startup notices (BringLibraryStrings) -->
     <string name="d_bring_title">Přenes si knihovnu z telefonu</string>
-    <string name="d_bring_how">Tvoje přehrání, oblíbené a vlastní playlisty Prismu ze zálohy telefonu. V telefonu: Nastavení › Záloha a o aplikaci, se zaškrtnutou položkou „Historie poslechu a Replay“. Tvůj účet YouTube Music se nemění.</string>
+    <string name="d_bring_how">Tvoje přehrání, oblíbené a vlastní playlisty Prism Music ze zálohy telefonu. V telefonu: Nastavení › Záloha a o aplikaci, se zaškrtnutou položkou „Historie poslechu a Replay“. Tvůj účet YouTube Music se nemění.</string>
     <string name="d_bring_choose">Vybrat soubor se zálohou</string>
     <string name="d_bring_working">Přenáší se tvoje knihovna…</string>
     <string name="d_bring_done">Hotovo: %1$s a %2$s už jsou tady.</string>
@@ -205,17 +205,17 @@
     <string name="d_bring_replace">Nahradit</string>
     <string name="d_bring_no_library">V této záloze není žádná knihovna. Vytvoř ji znovu se zaškrtnutou položkou „Historie poslechu a Replay“.</string>
     <string name="d_bring_failed">Knihovnu se nepodařilo přenést. Nic se nezměnilo.</string>
-    <string name="d_bring_no_database">Prism teď nemůže uchovávat knihovnu, takže ji není kam přenést.</string>
-    <string name="d_bring_too_new">Tvoje knihovna v tomto počítači je z novějšího Prismu. Pro její otevření Prism aktualizuj. Do té doby Prism hraje jako obvykle, ale nic nového neukládá; knihovna zůstává přesně tak, jak je.</string>
-    <string name="d_bring_unreadable">Prismu se nepodařilo otevřít knihovnu v tomto počítači, takže zatím nic nového neukládá. Tvůj soubor zůstává, jak je.</string>
+    <string name="d_bring_no_database">Prism Music teď nemůže uchovávat knihovnu, takže ji není kam přenést.</string>
+    <string name="d_bring_too_new">Tvoje knihovna v tomto počítači je z novějšího Prism Music. Pro její otevření Prism Music aktualizuj. Do té doby Prism Music hraje jako obvykle, ale nic nového neukládá; knihovna zůstává přesně tak, jak je.</string>
+    <string name="d_bring_unreadable">Prism Music se nepodařilo otevřít knihovnu v tomto počítači, takže zatím nic nového neukládá. Tvůj soubor zůstává, jak je.</string>
 
     <!-- Library actions & song/playlist menus -->
     <string name="d_lib_couldnt_sync_like">Oblíbení se nepodařilo synchronizovat: %1$s</string>
     <plurals name="d_lib_not_on_youtube">
-        <item quantity="one">%1$d oblíbená skladba pořád není na YouTube Music. V Prismu zůstává oblíbená.</item>
-        <item quantity="few">%1$d oblíbené skladby pořád nejsou na YouTube Music. V Prismu zůstávají oblíbené.</item>
-        <item quantity="many">%1$d oblíbené skladby pořád není na YouTube Music. V Prismu zůstávají oblíbené.</item>
-        <item quantity="other">%1$d oblíbených skladeb pořád není na YouTube Music. V Prismu zůstávají oblíbené.</item>
+        <item quantity="one">%1$d oblíbená skladba pořád není na YouTube Music. V Prism Music zůstává oblíbená.</item>
+        <item quantity="few">%1$d oblíbené skladby pořád nejsou na YouTube Music. V Prism Music zůstávají oblíbené.</item>
+        <item quantity="many">%1$d oblíbené skladby pořád není na YouTube Music. V Prism Music zůstávají oblíbené.</item>
+        <item quantity="other">%1$d oblíbených skladeb pořád není na YouTube Music. V Prism Music zůstávají oblíbené.</item>
     </plurals>
     <string name="d_lib_added_to_playlist">Přidáno do playlistu</string>
     <string name="d_lib_already_in_playlist">Už je v playlistu</string>
@@ -301,13 +301,13 @@
     <string name="d_lyrics_plain">Prostý</string>
     <string name="d_lyrics_embedded">Vložený</string>
     <string name="d_lyrics_synced_by_you">Synchronizováno tebou</string>
-    <string name="d_eq_correction_info">Každé zvukové zařízení má svou vlastní korekci, která se použije, kdykoli přes něj Windows přehrává Prism. Korekce pocházejí z projektu AutoEq (Jaakko Pasanen, licence MIT), z měření oratory1990, crinacle a dalších. Na GitHubu se vyhledává jen název sluchátek.</string>
+    <string name="d_eq_correction_info">Každé zvukové zařízení má svou vlastní korekci, která se použije, kdykoli přes něj Windows přehrává Prism Music. Korekce pocházejí z projektu AutoEq (Jaakko Pasanen, licence MIT), z měření oratory1990, crinacle a dalších. Na GitHubu se vyhledává jen název sluchátek.</string>
     <!-- desktop/extras1 -->
     <string name="d_lastfm">Last.fm</string>
-    <string name="d_lastfm_waiting">Povol Prism na stránce Last.fm v prohlížeči… Kliknutím přestaneš čekat.</string>
+    <string name="d_lastfm_waiting">Povol Prism Music na stránce Last.fm v prohlížeči… Kliknutím přestaneš čekat.</string>
     <string name="d_lastfm_failed">Last.fm se nepřipojil. Kliknutím to zkusíš znovu.</string>
     <string name="d_discord_no_app">Čekám na aplikaci Discord</string>
-    <string name="d_discord_info">Tvůj profil na Discordu ukazuje skladbu a jak daleko je, přes aplikaci Discord otevřenou v tomto počítači. V Prismu není žádné přihlášení k Discordu. Když je zapnuto, názvy skladeb a interpreti se při poslechu posílají Discordu.</string>
+    <string name="d_discord_info">Tvůj profil na Discordu ukazuje skladbu a jak daleko je, přes aplikaci Discord otevřenou v tomto počítači. V Prism Music není žádné přihlášení k Discordu. Když je zapnuto, názvy skladeb a interpreti se při poslechu posílají Discordu.</string>
     <!-- desktop/replay -->
     <string name="d_rewind_ready_text">Tvůj rok v hudbě: tvoje nejlepší songy, interpreti a další, vytvořeno na tomto počítači.</string>
     <string name="d_share_save">Uložit jako obrázek…</string>
@@ -317,16 +317,16 @@
     <string name="d_share_failed">Obrázek se nepodařilo vytvořit</string>
     <string name="d_story_keys">Klikni nebo stiskni → pro další, ← pro zpět, mezerník pro pauzu, Esc pro zavření</string>
     <!-- desktop/backup -->
-    <string name="d_backup_library_detail">Tvoje štítky, playlisty Prismu, složky a připnuté položky, hvězdičkoví interpreti, tvoje obaly a Blendy</string>
-    <string name="d_restore_it_holds">Obsahuje: %1$s. Na tomto počítači se nahradí tím ze zálohy, zbytek zůstane, jak je. Potom se Prism restartuje.</string>
-    <string name="d_restore_open_again">Prism se teď zavře. Otevři ho znovu a obnova se dokončí.</string>
+    <string name="d_backup_library_detail">Tvoje štítky, playlisty Prism Music, složky a připnuté položky, hvězdičkoví interpreti, tvoje obaly a Blendy</string>
+    <string name="d_restore_it_holds">Obsahuje: %1$s. Na tomto počítači se nahradí tím ze zálohy, zbytek zůstane, jak je. Potom se Prism Music restartuje.</string>
+    <string name="d_restore_open_again">Prism Music se teď zavře. Otevři ho znovu a obnova se dokončí.</string>
     <string name="d_restore_undone">Tvou zálohu se nepodařilo obnovit, takže se nic nezměnilo.</string>
     <string name="d_imp_subtitle">Ze Spotify a YouTube Music, čteno na tomto počítači</string>
     <string name="d_imp_row_detail">Ze Spotify nebo YouTube Music</string>
-    <string name="d_imp_group_info">Přines svá přehrání z dat stažených ze Spotify nebo historii YouTube Music z Google Takeout. Čtou se na tomto počítači a jsou oddělená od vlastních přehrání Prismu.</string>
-    <string name="d_imp_bring_from_info">Spotify: na spotify.com v Účet → Soukromí → Stáhnout data. Data účtu přijdou za pár dní (rok přehrání), rozšířená historie streamování až za 30 dní (každé přehrání od tvého registrování). Vyber přijatý zip nebo soubory v něm.\n\nYouTube Music: na takeout.google.com vyber YouTube a YouTube Music, jen historii, ve formátu JSON. Vyber zip nebo watch-history.json.\n\nNic se nikam neposílá. Aby Prism našel každý song, hledá ho stejně jako jeho vyhledávání.</string>
+    <string name="d_imp_group_info">Přines svá přehrání z dat stažených ze Spotify nebo historii YouTube Music z Google Takeout. Čtou se na tomto počítači a jsou oddělená od vlastních přehrání Prism Music.</string>
+    <string name="d_imp_bring_from_info">Spotify: na spotify.com v Účet → Soukromí → Stáhnout data. Data účtu přijdou za pár dní (rok přehrání), rozšířená historie streamování až za 30 dní (každé přehrání od tvého registrování). Vyber přijatý zip nebo soubory v něm.\n\nYouTube Music: na takeout.google.com vyber YouTube a YouTube Music, jen historii, ve formátu JSON. Vyber zip nebo watch-history.json.\n\nNic se nikam neposílá. Aby Prism Music našel každý song, hledá ho stejně jako jeho vyhledávání.</string>
     <string name="d_imp_spotify_detail">Jeho stažená data: tvoje přehrání</string>
-    <string name="d_imp_brought">Přineseno %1$s přehrání z %2$s songů. Prism je teď páruje.</string>
+    <string name="d_imp_brought">Přineseno %1$s přehrání z %2$s songů. Prism Music je teď páruje.</string>
     <string name="d_imp_remove_text">Jeho přehrání zmizí z Replay, Rewindu i tvých mixů.</string>
     <string name="d_imp_matching_now">Páruje se: %1$s z %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -342,11 +342,11 @@
     <!-- Self-test, diagnostics and crash log (B47). -->
     <string name="d_override_selftest_info">Několik rychlých kontrol jedna po druhé a co dělat, když některá selže. Ptají se jen YouTube a jedné služby s texty, stejně jako při přehrávání skladby. Výsledek zůstane v tomto počítači, dokud ho nezkopíruješ.</string>
     <string name="d_override_selftest_fix_online">Připoj tento počítač k internetu a zkontroluj znovu.</string>
-    <string name="d_override_selftest_fix_solver">Prism nemohl v tomto počítači spustit skript přehrávače YouTube. Zkontroluj aktualizaci Prismu a pak zkus kontrolu znovu.</string>
+    <string name="d_override_selftest_fix_solver">Prism Music nemohl v tomto počítači spustit skript přehrávače YouTube. Zkontroluj aktualizaci Prism Music a pak zkus kontrolu znovu.</string>
     <string name="d_selftest_copy">Zkopírovat výsledek</string>
     <!-- The last crash's row: %1$s is its date and time. -->
     <string name="d_last_crash_copy">%1$s · kliknutím zkopíruješ podrobnosti</string>
-    <string name="d_crash_info">Prism se neočekávaně zavřel. Co se pokazilo, je uložené v tomto počítači (jen posledních pár pádů). Když to sdílíš, třeba přes GitHub, pomůžeš s opravou. Nic se nikam neposílá, pokud to nesdílíš.</string>
+    <string name="d_crash_info">Prism Music se neočekávaně zavřel. Co se pokazilo, je uložené v tomto počítači (jen posledních pár pádů). Když to sdílíš, třeba přes GitHub, pomůžeš s opravou. Nic se nikam neposílá, pokud to nesdílíš.</string>
     <string name="d_copy_diagnostics">Zkopírovat diagnostiku</string>
     <string name="d_copy_diagnostics_info">Protokol, poslední pády a nastavení zvuku jako text. Vlož je tam, kde hlásíš problém.</string>
     <string name="d_open_diagnostics_folder">Otevřít složku</string>
@@ -355,15 +355,15 @@
     <string name="d_override_to_pin_section">Připnutí alba nebo playlistu jako sekce: otevři jeho stránku a klikni na „Připnout na Domů“.</string>
     <!-- desktop/spotify-uploads -->
     <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
-    <string name="d_spot_about">Oficiální Web API Spotify, přes vývojářskou aplikaci, kterou si sám vytvoříš v dashboardu Spotify. Spotify povoluje vývojářské aplikaci v režimu Development Mode až 5 uživatelů a vyžaduje, aby její vlastník měl Spotify Premium; tvoje je jen pro tebe. Přihlašuješ se přímo na stránce Spotify v prohlížeči, takže Prism tvoje heslo nikdy neuvidí, a přístup si nechá jen v tomto počítači, zapečetěný pro tvůj účet Windows, nikdy v zálohách. Nic nikam nejde, jen do Spotify a, aby se našla každá skladba, do vyhledávání YouTube Music.</string>
-    <string name="d_spot_step_2">2. Klikni na Create app. Dej jí libovolný název a popis (třeba \"My Prism\"). Web může zůstat prázdný.</string>
-    <string name="d_spot_step_3">3. V části Redirect URIs přidej přesně tuto adresu (klikni na Zkopírovat) a pak klikni na Add. Pokud tvoje aplikace už funguje s Prismem v telefonu, už tam je: stejná aplikace i adresa fungují na obou.</string>
+    <string name="d_spot_about">Oficiální Web API Spotify, přes vývojářskou aplikaci, kterou si sám vytvoříš v dashboardu Spotify. Spotify povoluje vývojářské aplikaci v režimu Development Mode až 5 uživatelů a vyžaduje, aby její vlastník měl Spotify Premium; tvoje je jen pro tebe. Přihlašuješ se přímo na stránce Spotify v prohlížeči, takže Prism Music tvoje heslo nikdy neuvidí, a přístup si nechá jen v tomto počítači, zapečetěný pro tvůj účet Windows, nikdy v zálohách. Nic nikam nejde, jen do Spotify a, aby se našla každá skladba, do vyhledávání YouTube Music.</string>
+    <string name="d_spot_step_2">2. Klikni na Create app. Dej jí libovolný název a popis (třeba \"My Prism Music\"). Web může zůstat prázdný.</string>
+    <string name="d_spot_step_3">3. V části Redirect URIs přidej přesně tuto adresu (klikni na Zkopírovat) a pak klikni na Add. Pokud tvoje aplikace už funguje s Prism Music v telefonu, už tam je: stejná aplikace i adresa fungují na obou.</string>
     <string name="d_spot_step_4">4. U \"Which API/SDKs are you planning to use?\" zaškrtni Web API. Souhlas s podmínkami Spotify a klikni na Save.</string>
     <string name="d_spot_step_6">6. Vlož sem Client ID a klikni na Připojit. Spotify tě požádá o souhlas v prohlížeči; pak můžeš tu kartu zavřít.</string>
-    <string name="d_spot_browser_done">Spotify odpovědělo. Můžeš tuto kartu zavřít a vrátit se do Prismu.</string>
-    <string name="d_spot_no_browser">Prism nemohl otevřít tvůj prohlížeč. Zkus to znovu.</string>
+    <string name="d_spot_browser_done">Spotify odpovědělo. Můžeš tuto kartu zavřít a vrátit se do Prism Music.</string>
+    <string name="d_spot_no_browser">Prism Music nemohl otevřít tvůj prohlížeč. Zkus to znovu.</string>
     <string name="d_spot_keep_in_step_sub">Znovu načíst při otevření a jednou denně</string>
-    <string name="d_spot_keep_in_step_info">Když některý z nich otevřeš, Prism se Spotify zeptá, jestli se změnil, a pokud ano, načte ho znovu. Všechny se navíc jednou denně znovu načtou, dokud je Prism otevřený.</string>
+    <string name="d_spot_keep_in_step_info">Když některý z nich otevřeš, Prism Music se Spotify zeptá, jestli se změnil, a pokud ano, načte ho znovu. Všechny se navíc jednou denně znovu načtou, dokud je Prism Music otevřený.</string>
     <!-- Under the switches: what the phone has that this computer doesn't yet. -->
     <string name="d_spot_later">Oblíbené skladby oběma směry, Nedávno přehrané a Top skladby a interpreti fungují na telefonu. Na počítač přijdou později.</string>
     <!-- Uploads (B9): the page's drop line. -->
@@ -392,8 +392,8 @@
     <string name="d_guide_library_body">Oblíbené skladby a playlisty zůstávají synchronizované s YouTube Music. V Knihovně použij Blend a smíchej vkus s kamarádem přes QR kód nebo vložený kód.</string>
     <string name="d_guide_looks_body">Barvy, sklo, pozadí a písma upravíš v Nastavení → Vzhledy, nebo vlož kód Vzhledu z telefonu.</string>
     <string name="d_guide_links_title">Odkazy a soubory</string>
-    <string name="d_guide_links_body">Vlož nebo přetáhni do Prism jakýkoli odkaz z YouTube Music, YouTube nebo prism:// a hned se otevře.</string>
-    <string name="d_whats_new_intro">Co je nového v Prism Desktop %1$s.</string>
+    <string name="d_guide_links_body">Vlož nebo přetáhni do Prism Music jakýkoli odkaz z YouTube Music, YouTube nebo prism:// a hned se otevře.</string>
+    <string name="d_whats_new_intro">Co je nového v Prism Music Desktop %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Stažení %1$s MB, %2$s MB v tomto počítači</string>
     <string name="d_sing_separates_each_song_s_voice">Zpívání odděluje hlas každé skladby od hudby přímo v tomto počítači, bez serveru. Potřebuje jednorázové stažení: %1$s.</string>
@@ -403,27 +403,27 @@
     <string name="d_the_playing_song_and_the_next">Přehrávaná i další skladba se oddělují na pozadí, i když je Zpívání vypnuté. Při přehrávání to více zatěžuje procesor.</string>
     <string name="d_mic_blocked">Windows nepovoluje aplikacím přístup k mikrofonu. V nastavení soukromí Windows zapni „Povolit aplikacím pro stolní počítače přístup k mikrofonu“ a zkus to znovu.</string>
     <string name="d_mic_busy">Mikrofon používá jiná aplikace. Zavři ji a zkus to znovu.</string>
-    <string name="d_mic_silent">Prism slyší jen ticho. Windows možná nepovoluje aplikacím přístup k mikrofonu: zkontroluj „Povolit aplikacím pro stolní počítače přístup k mikrofonu“ v nastavení soukromí Windows.</string>
+    <string name="d_mic_silent">Prism Music slyší jen ticho. Windows možná nepovoluje aplikacím přístup k mikrofonu: zkontroluj „Povolit aplikacím pro stolní počítače přístup k mikrofonu“ v nastavení soukromí Windows.</string>
     <string name="d_open_mic_settings">Otevřít nastavení mikrofonu</string>
-    <string name="d_recognize_kept">Vyhledá se, až bude Prism příště online. Najdeš ji v Rozpoznané.</string>
+    <string name="d_recognize_kept">Vyhledá se, až bude Prism Music příště online. Najdeš ji v Rozpoznané.</string>
     <string name="d_recognize_hint">Rozpoznej skladbu, která hraje poblíž</string>
     <!-- desktop/devices -->
     <string name="d_this_computer">Tento počítač</string>
     <string name="d_remote_search_no_answer">Hledání neodpovědělo. Zkus to znovu.</string>
     <string name="d_connect_sign_in_there">Pro přihlášení tohoto počítače na něm otevři Přihlásit se a spáruj ho odtud.</string>
-    <string name="d_find_devices">Najít reproduktory, televizory a Prismy</string>
-    <string name="d_find_devices_info">Hledá v domácí síti reproduktory, televizory, Chromecasty a další zařízení s Prism. Windows se může jednou zeptat, zda smí Prism používat tvou síť.</string>
+    <string name="d_find_devices">Najít reproduktory, televizory a zařízení s Prism Music</string>
+    <string name="d_find_devices_info">Hledá v domácí síti reproduktory, televizory, Chromecasty a další zařízení s Prism Music. Windows se může jednou zeptat, zda smí Prism Music používat tvou síť.</string>
     <string name="d_move_to">Přesunout na %1$s</string>
     <string name="d_type_the_code_shown">Zadej šestimístný kód, který se zobrazí.</string>
-    <string name="d_prism_tv">Prism TV</string>
+    <string name="d_prism_tv">Prism Music TV</string>
     <!-- desktop/spotify-web -->
     <string name="d_spot_signin_no_browser">Přihlášení vyžaduje v tomto počítači Microsoft Edge nebo Google Chrome.</string>
     <string name="d_spot_signin_window">Přihlašovací stránka Spotify se otevře ve vlastním malém okně. Po přihlášení se samo zavře.</string>
     <string name="d_spot_signin_waiting">Přihlas se ke Spotify v okně, které se otevřelo…</string>
     <string name="d_spot_signin_on_computer">Tvé přihlášení zůstává v tomto počítači, zabezpečené pro tvůj účet Windows a nikdy v zálohách.</string>
-    <string name="d_spot_session_about">Přihlásil ses na stránce Spotify. Přihlášení zůstává jen v tomto počítači, zabezpečené pro tvůj účet Windows a nikdy v zálohách. Prism čte jen tvé oblíbené skladby a playlisty. Na Spotify se nikdy nic nemění.</string>
+    <string name="d_spot_session_about">Přihlásil ses na stránce Spotify. Přihlášení zůstává jen v tomto počítači, zabezpečené pro tvůj účet Windows a nikdy v zálohách. Prism Music čte jen tvé oblíbené skladby a playlisty. Na Spotify se nikdy nic nemění.</string>
     <string name="d_spot_session_playlists_info">Tvé playlisty ze Spotify se v Knihovně zobrazí s označením Spotify a přehrávají se přes odpovídající skladby z YouTube Music, v pořadí ze Spotify. Skladby se spárují jednou a zapamatují se. Po vypnutí z Knihovny zmizí.</string>
-    <string name="d_spot_session_likes_info">Tvé oblíbené skladby ze Spotify se v Knihovně zobrazí jako playlist s označením Spotify a přehrávají se přes odpovídající skladby z YouTube Music. Do Spotify se nic nezapisuje a tvé lajky v Prism zůstanou, jaké jsou.</string>
+    <string name="d_spot_session_likes_info">Tvé oblíbené skladby ze Spotify se v Knihovně zobrazí jako playlist s označením Spotify a přehrávají se přes odpovídající skladby z YouTube Music. Do Spotify se nic nezapisuje a tvé lajky v Prism Music zůstanou, jaké jsou.</string>
     <string name="d_spot_session_followed_info">Zapnuto: playlisty, které na Spotify sleduješ, se samy objeví v Knihovně (prvních 50) a zůstanou aktuální. Vypnuto: přijdou jen tvé vlastní playlisty.</string>
     <string name="d_spot_session_later">Poslední přehrání a Nejposlouchanější skladby a interpreti vyžadují tvou vlastní vývojářskou aplikaci: Spotify je tomuto přihlášení nedává.</string>
     <string name="d_spot_session_subtitle">Přihlášeno na stránce Spotify · jen pro čtení</string>
@@ -439,7 +439,7 @@
     <string name="d_offline_smart_info">Jedno místo pro hudbu v tomto počítači: skladby načtené předem zůstávají a skladby, které si nejspíš pustíš příště, se stahují předem, po troškách. Když je plno, uvolní místo skladby, ke kterým se nejspíš nevrátíš. Učí se to v tomto počítači podle toho, co přehráváš, dohraješ, přeskočíš a označíš jako oblíbené.</string>
     <string name="d_offline_space_info">Místo na asi %1$s skladeb · %2$s využito · %3$s volných v tomto počítači</string>
     <string name="d_offline_not_here">Jsi offline a tohle není v tomto počítači</string>
-    <string name="d_offline_own_files_info">Skladby, které máš jako soubory MP3, AAC (.m4a) nebo Ogg/Opus ve svých hudebních složkách (Knihovna → Místní soubory), se přehrají z tvého souboru místo streamu. Prism použije soubor jen tehdy, když si je jistý, že jde o stejnou skladbu (stejný název, interpret a délka), a jen pokud není horší než stream: při méně než 128 kb/s (u Opus 96) nebo 44,1 kHz hraje stream. Bezeztrátový soubor stejné skladby má přednost. Tvé soubory se nikdy nemění, nepřesouvají ani nemažou.</string>
+    <string name="d_offline_own_files_info">Skladby, které máš jako soubory MP3, AAC (.m4a) nebo Ogg/Opus ve svých hudebních složkách (Knihovna → Místní soubory), se přehrají z tvého souboru místo streamu. Prism Music použije soubor jen tehdy, když si je jistý, že jde o stejnou skladbu (stejný název, interpret a délka), a jen pokud není horší než stream: při méně než 128 kb/s (u Opus 96) nebo 44,1 kHz hraje stream. Bezeztrátový soubor stejné skladby má přednost. Tvé soubory se nikdy nemění, nepřesouvají ani nemažou.</string>
     <string name="d_offline_lossless_files">Přehrávat bezeztrátové soubory</string>
     <string name="d_offline_lossless_files_info">Odpovídající soubory FLAC, ALAC a WAV ve tvých hudebních složkách (Knihovna → Místní soubory) se přehrají místo streamu, v plném rozlišení.</string>
     <string name="d_offline_tile_local">Skladby ve tvých složkách</string>
@@ -447,7 +447,7 @@
     <string name="d_offline_add_folder">Přidat složku</string>
     <string name="d_offline_remove_folder">Odebrat tuto složku (soubory zůstanou)</string>
     <string name="d_offline_local_empty">Přidej složku se svou hudbou: její skladby se zobrazí tady a přehrají se z tohoto počítače.</string>
-    <string name="d_offline_nothing_to_play">Prism tyto soubory nepřehraje</string>
+    <string name="d_offline_nothing_to_play">Prism Music tyto soubory nepřehraje</string>
     <string name="d_offline_lyrics_not_saved">Texty se do tohoto souboru nepodařilo uložit. Možná se přehrává nebo je otevřený v jiném programu.</string>
     <string name="d_offline_size_gb">%1$s GB</string>
     <string name="d_offline_size_mb">%1$s MB</string>
@@ -456,27 +456,27 @@
     <string name="d_sound_seconds">%1$s s</string>
     <!-- /desktop/sound -->
     <!-- Phone/desktop sync (plan-sync.md, section Q) -->
-    <string name="d_sync_bringing">Přenáším váš Prism…</string>
+    <string name="d_sync_bringing">Přenáším váš Prism Music…</string>
     <string name="d_sync_here">Playlisty, Looky a Replay z telefonu jsou tady</string>
-    <string name="d_sync_failed">Váš Prism se nepodařilo přenést: %1$s</string>
+    <string name="d_sync_failed">Váš Prism Music se nepodařilo přenést: %1$s</string>
     <string name="d_sync_scan">Naskenujte tento QR kód fotoaparátem telefonu</string>
     <string name="d_sync_typed">Nejde to naskenovat? V telefonu klepněte na %1$s a zadejte %2$s a %3$s.</string>
-    <string name="d_whats_new_sync_2">Naskenujte zde QR kód fotoaparátem telefonu: Prism přenese vaše playlisty, Looky a Replay a na stejné Wi-Fi zůstanou synchronizované. Najdete to v %1$s.</string>
-    <string name="d_sync_too_long">Trvalo to příliš dlouho. Zkontrolujte, že je telefon na stejné Wi-Fi a Prism je otevřený.</string>
+    <string name="d_whats_new_sync_2">Naskenujte zde QR kód fotoaparátem telefonu: Prism Music přenese vaše playlisty, Looky a Replay a na stejné Wi-Fi zůstanou synchronizované. Najdete to v %1$s.</string>
+    <string name="d_sync_too_long">Trvalo to příliš dlouho. Zkontrolujte, že je telefon na stejné Wi-Fi a Prism Music je otevřený.</string>
     <string name="d_sync_not_pairing">%1$s teď nepáruje pro synchronizaci. Otevřete na něm %2$s a zkuste to znovu.</string>
     <string name="d_sync_scan_signed_out_2">Zde odhlášeno: naskenujte QR kód fotoaparátem telefonu. Spáruje to tento počítač pro synchronizaci a přihlásí ho, pokud je váš telefon přihlášený.</string>
     <string name="d_sync_waiting">Čeká se na telefon. Pokud se brzy nesynchronizuje, naskenujte QR kód znovu.</string>
     <string name="d_sync_mark_failed">Přihlášeno na %1$s, ale párování pro synchronizaci se nepodařilo uložit. Naskenujte jeho QR kód znovu.</string>
-    <string name="d_sync_firewall">Windows se může zeptat, zda Prism smí používat vaši síť. Zvolte Povolit. Vaše domácí Wi-Fi by měla být v nastavení Windows nastavena jako Soukromá síť.</string>
+    <string name="d_sync_firewall">Windows se může zeptat, zda Prism Music smí používat vaši síť. Zvolte Povolit. Vaše domácí Wi-Fi by měla být v nastavení Windows nastavena jako Soukromá síť.</string>
     <string name="d_once_lastfm">Last.fm je tu připojeno jako %1$s, z %2$s</string>
     <string name="d_once_settings">Nastavení zkopírovaná z %1$s: %2$d</string>
     <string name="d_once_spotify">%1$s používá Spotify. Přihlásit se ke Spotify i tady?</string>
-    <string name="d_override_offline_mode_info">Zastaví všechny požadavky na internet, takže Prism používá jen hudbu, texty a obaly uložené v tomto počítači. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
-    <string name="d_live_view_info">Když hraje hudba na zařízení spárovaném pro synchronizaci, lišta přehrávače tady ukazuje tu skladbu. Můžeš ji odsud ovládat, nebo klikni na Hrát tady a poslouchej dál na tomto počítači. Funguje to, když jsou obě zařízení na stejné Wi-Fi a mají otevřený Prism, a zapnuté to musí být na obou. Dokud je to vypnuté, nic se neposílá.</string>
-    <string name="d_pause_canvas_hidden">Pozastavit Canvas, když je Prism skrytý</string>
-    <string name="d_pause_canvas_hidden_info">Když je Prism minimalizovaný nebo v oznamovací oblasti, žádný Canvas se nevyhledává ani nestahuje. Po otevření Prismu se může objevit až za pár sekund.</string>
+    <string name="d_override_offline_mode_info">Zastaví všechny požadavky na internet, takže Prism Music používá jen hudbu, texty a obaly uložené v tomto počítači. Odesílání, synchronizace a Společný poslech v domácí síti fungují dál.</string>
+    <string name="d_live_view_info">Když hraje hudba na zařízení spárovaném pro synchronizaci, lišta přehrávače tady ukazuje tu skladbu. Můžeš ji odsud ovládat, nebo klikni na Hrát tady a poslouchej dál na tomto počítači. Funguje to, když jsou obě zařízení na stejné Wi-Fi a mají otevřený Prism Music, a zapnuté to musí být na obou. Dokud je to vypnuté, nic se neposílá.</string>
+    <string name="d_pause_canvas_hidden">Pozastavit Canvas, když je Prism Music skrytý</string>
+    <string name="d_pause_canvas_hidden_info">Když je Prism Music minimalizovaný nebo v oznamovací oblasti, žádný Canvas se nevyhledává ani nestahuje. Po otevření Prism Music se může objevit až za pár sekund.</string>
     <string name="d_party_paste">Vložit odkaz na párty</string>
     <string name="d_party_copied">Odkaz zkopírován. Vlož ho do zprávy přátelům.</string>
-    <string name="d_party_waits">Spustí se sama, pokud Prism v tu chvíli poběží.</string>
+    <string name="d_party_waits">Spustí se sama, pokud Prism Music v tu chvíli poběží.</string>
     <string name="d_whats_new_cards">Podrž řádek textu a vyber až pět řádků, pak klikni na %1$s. Zvol jeden z pěti stylů, %2$s nebo %3$s a kartu ulož nebo zkopíruj.</string>
 </resources>

@@ -562,7 +562,7 @@ class ConnectReceiver(
         fun defaultName(): String {
             val pc = System.getenv("COMPUTERNAME")?.trim()?.takeIf { it.isNotEmpty() }
                 ?: runCatching { InetAddress.getLocalHost().hostName }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
-            return if (pc != null) "Prism on $pc" else "Prism on this computer"
+            return if (pc != null) "Prism Music on $pc" else "Prism Music on this computer"
         }
 
         /**

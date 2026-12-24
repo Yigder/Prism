@@ -106,6 +106,31 @@ class SeasonalMixesTest {
         assertEquals(listOf(shown.first().key), made.toList())
     }
 
+    @Test fun makingAheadStopsWhenGoogleRefuses() = runBlocking {
+        val made = Collections.synchronizedList(ArrayList<String>())
+        var refused = false
+        val s = SeasonalMixes(tmp.root, scope, { m, _ -> made += m.key; refused = true; emptyList() }, {}, { true }, 0, { refused })
+            .also { it.clock = december }
+        withTimeout(5_000) { s.makeAhead(shown).join() }
+        assertEquals("only the mix that met the refusal", listOf(shown.first().key), made.toList())
+        // Refused no longer: the next time the row shows, it goes on.
+        refused = false
+        withTimeout(5_000) { s.makeAhead(shown).join() }
+        assertEquals(2, made.size)
+    }
+
+    @Test fun aMixAsksNothingMoreOnceRefused() = runBlocking {
+        val asked = AtomicInteger()
+        val sources = object : HolidayMixMaker.Sources {
+            private fun no(): Nothing { asked.incrementAndGet(); throw com.prism.music.data.innertube.YouTubeRefusedException(403) }
+            override suspend fun songs(query: String, pages: Int): List<Song> = no()
+            override suspend fun playlists(query: String): List<com.prism.music.data.model.PlaylistItem> = no()
+            override suspend fun playlistSongs(id: String): List<Song> = no()
+        }
+        assertTrue(HolidayMixMaker(sources, atOnce = 1).build(christmas, "2026-W50").isEmpty())
+        assertEquals(1, asked.get())
+    }
+
     @Test fun makingAheadGoesInTheRowsOrderOneAtATimeAfterTheQuiet() = runBlocking {
         val events = Collections.synchronizedList(ArrayList<String>())
         val running = AtomicInteger()

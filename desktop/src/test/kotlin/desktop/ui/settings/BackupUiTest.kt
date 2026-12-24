@@ -113,7 +113,7 @@ class BackupUiTest {
         rule.waitForIdle()
         rule.onNodeWithTag(BackupTags.OK).performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Prism closes now. Open it again to finish restoring.").assertIsDisplayed()
+        rule.onNodeWithText("Prism Music closes now. Open it again to finish restoring.").assertIsDisplayed()
         assertEquals(0, restarted)
         rule.onNodeWithTag(BackupTags.OK).performClick()
         rule.waitForIdle()
@@ -121,21 +121,21 @@ class BackupUiTest {
     }
 
     @Test fun aFileThatIsntABackupIsSaidPlainly() {
-        show(actions(parts = { throw PhoneBackupException("That file isn't a Prism backup") }))
+        show(actions(parts = { throw PhoneBackupException("That file isn't a Prism Music backup") }))
         rule.onNodeWithTag(BackupTags.RESTORE).performScrollTo().performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Couldn't restore: That file isn't a Prism backup").assertIsDisplayed()
+        rule.onNodeWithText("Couldn't restore: That file isn't a Prism Music backup").assertIsDisplayed()
         assertNull(staged)
         assertEquals(0, restarted)
     }
 
     @Test fun aRestoreThatFailsToStageDoesntRestart() {
-        show(actions(stage = { throw PhoneBackupException("That backup is from a newer Prism; update first") }))
+        show(actions(stage = { throw PhoneBackupException("That backup is from a newer Prism Music; update first") }))
         rule.onNodeWithTag(BackupTags.RESTORE).performScrollTo().performClick()
         rule.waitForIdle()
         rule.onNodeWithTag(BackupTags.OK).performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Couldn't restore: That backup is from a newer Prism; update first").assertIsDisplayed()
+        rule.onNodeWithText("Couldn't restore: That backup is from a newer Prism Music; update first").assertIsDisplayed()
         assertEquals(0, restarted)
     }
 

@@ -210,7 +210,7 @@ class DesktopBackupTest {
                 fail("${zip.name} was staged")
             } catch (e: PhoneBackupException) {
                 // In the listener's words.
-                assertEquals("That file isn't a Prism backup", e.message)
+                assertEquals("That file isn't a Prism Music backup", e.message)
             }
             assertFalse(BackupRestore.isPending(b.dir))
             assertFalse(File(b.dir, BackupRestore.PENDING).exists())

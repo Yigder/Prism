@@ -21,7 +21,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.InputStream
 
-/** "Prism 1.9.1 is out" across the top; What's new opens the page, Not now hides it. */
+/** "Prism Music 1.9.1 is out" across the top; What's new opens the page, Not now hides it. */
 class UpdateBannerUiTest {
     @get:Rule val rule = createComposeRule()
     @get:Rule val tmp = TemporaryFolder()
@@ -44,7 +44,7 @@ class UpdateBannerUiTest {
                 PrismDesktopShell(player = FakePlayer.withDemoQueue(), searchSource = SearchSource { SearchSections() }, updates = updates)
             }
         }
-        rule.onNode(hasText("Prism 1.9.1 is out")).assertIsDisplayed()
+        rule.onNode(hasText("Prism Music 1.9.1 is out")).assertIsDisplayed()
         rule.onNodeWithTag("update_whats_new").performClick()
         assertEquals(listOf("https://github.com/Yigder/Prism/releases/tag/v1.9.1"), opened)
         rule.onNodeWithTag("update_not_now").performClick()

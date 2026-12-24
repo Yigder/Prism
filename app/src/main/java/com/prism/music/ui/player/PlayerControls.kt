@@ -68,6 +68,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -487,6 +490,10 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
     val blendMark = blend?.takeIf { settings.view.crossfadeMark && it.songId == current?.id && blendShape?.fadesOut != true }
         ?.let { (it.startMs.toFloat() / duration).takeIf { f -> f in 0.01f..0.99f } }
     val times = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
+    // 1.9.2: a looped part's two ends are marked on the bar.
+    val looped by pc.loop.part.collectAsState()
+    val loopMarks = looped?.takeIf { away == null && it.songId == current?.id }
+        ?.let { listOf(it.startMs, it.endMs).map { ms -> (ms.toFloat() / duration).coerceIn(0f, 1f) } }.orEmpty()
     // #168: an episode's or a long video's chapters; the one at the playhead (or under the finger) takes the middle.
     val chapters = rememberChapters(current, durationMs)
     val chapter = if (chapters.isEmpty()) -1 else com.prism.music.data.Chapters.indexAt(chapters, (shown * duration).toLong())
@@ -549,7 +556,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
             thumb = knob != com.prism.music.data.prefs.ScrubberThumb.NONE,
             thumbShape = knob,
             spectrum = true,
-            marks = listOfNotNull(bestMark, blendMark),
+            marks = listOfNotNull(bestMark, blendMark) + loopMarks,
             fill = fill,
             wave = wave,
             pulse = pulse?.let { level -> { level.floatValue } },
@@ -564,8 +571,8 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
         Box(Modifier.fillMaxWidth().offset(y = (-9).dp).heightIn(min = 16.dp)) {
             val elapsed = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.ELAPSED
             val left = settings.player.times == com.prism.music.data.prefs.PlayerTimes.BOTH || settings.player.times == com.prism.music.data.prefs.PlayerTimes.LEFT
-            // The bar fills and seeks left to right in every language (ThinSlider), so its times stand with it.
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+            // Left to right in every language, as the bar above fills: elapsed at its empty end read backwards.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     if (elapsed) Text(formatTime(if (length > 0) (shown * duration).toLong() else positionMs), style = times, color = Color.White.copy(alpha = 0.55f)) else Spacer(Modifier.width(1.dp))
                     if (left) Text(
@@ -588,6 +595,7 @@ fun PlayerScrubber(positionMs: Long, durationMs: Long, centerLabel: @Composable 
                 if (chapter >= 0) ChapterLine(chapters[chapter].title, openChapters, Modifier.align(Alignment.Center)) else centerLabel()
             }
         }
+        if (away == null) LoopChip()
     }
 }
 

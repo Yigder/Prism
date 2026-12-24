@@ -14,8 +14,8 @@ import java.net.SocketTimeoutException
  */
 class LoopbackReceiver(
     private val backTo: String,
-    private val message: String = "Spotify answered. You can go back to Prism.",
-    private val link: String = "Back to Prism",
+    private val message: String = "Spotify answered. You can go back to Prism Music.",
+    private val link: String = "Back to Prism Music",
     port: Int = 0,
 ) : Closeable {
     private val server = ServerSocket().apply {
@@ -52,7 +52,7 @@ class LoopbackReceiver(
             out.flush()
             return null
         }
-        val page = """<!doctype html><meta name="viewport" content="width=device-width"><title>Prism</title>
+        val page = """<!doctype html><meta name="viewport" content="width=device-width"><title>Prism Music</title>
             |<body style="font-family:sans-serif;background:#111;color:#eee;text-align:center;padding:48px 16px">
             |<p>${html(message)}</p><p><a style="color:#9cf" href="$backTo">${html(link)}</a></p></body>""".trimMargin()
         val bytes = page.toByteArray(Charsets.UTF_8)

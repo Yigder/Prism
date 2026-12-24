@@ -37,6 +37,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -625,6 +626,15 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         )
         return
     }
+    // The next song has no video while the small window is up: its cover alone, not the whole player squeezed into it.
+    if (inPip && !videoMode) {
+        Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+            com.prism.music.ui.components.Artwork(
+                c.covers.art(song), Modifier.aspectRatio(1f).testTag("pipCover"), androidx.compose.ui.graphics.RectangleShape,
+            )
+        }
+        return
+    }
 
     // ---------------------------------------------------------------- Motion
     val collapse = animateFloatAsState(if (lyricsOpen || queueOpen || statsOpen) 1f else 0f, tween(UpNextPillMotion.SIZE_MS, easing = FastOutSlowInEasing), label = "collapse")
@@ -936,6 +946,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (showSing) SingSheet(song) { showSing = false }
         // Held Best part button, or ⋯ → Your best part.
         if (BestPartEditor.open) BestPartSheet { BestPartEditor.open = false }
+        if (LoopEditor.open) LoopSheet { LoopEditor.open = false }
         if (showOutputs) {
             val profile by c.account.profile.collectAsState()
             val name = (profile?.name ?: settings.accountName).trim().split(" ").firstOrNull()?.takeIf { it.isNotBlank() }?.let { tr(R.string.s_phone, it) } ?: tr(R.string.this_phone)
@@ -1694,6 +1705,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 .filter { !compactPanel || it != com.prism.music.data.prefs.DeckPart.BUTTONS }
                             // #329: what's hidden leaves no hole; the hidden volume bar's room is shared between the gaps.
                             val spacing = deckSpacing(parts, settings.shows(PlayerPart.VOLUME), small, tight = tightDeck || compact)
+                            // With the progress bar hidden, a loop still shows and can still be ended.
+                            if (!settings.shows(PlayerPart.PROGRESS)) LoopChip()
                             spacing.parts.forEachIndexed { i, part ->
                                 when (part) {
                                     com.prism.music.data.prefs.DeckPart.STRIP -> CurrentLyricStrip(lyricsState, isPlaying && !covered && !controlsGone, singleLine = compact, onClick = openLyrics)

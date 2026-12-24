@@ -139,6 +139,7 @@ class I18nConvert {
     private fun looksLikeText(s: String): Boolean {
         val t = s.replace("{}", "").trim()
         if (!Regex("\\p{L}{2,}").containsMatchIn(t)) return false
+        if (t == "PRISM MUSIC") return false // the app's wordmark on shared pictures: the name isn't translated
         if (t.contains("://") || t.startsWith("www.") || t.startsWith("prism:") || t.startsWith("http")) return false
         if (Regex("^[a-z0-9_.:/#=?&{}%-]+$").matches(s.trim())) return false // keys, routes ("blend/{who}"), ids, SQL patterns
         if (Regex("^(PRAGMA|SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER) ").containsMatchIn(t)) return false // SQL

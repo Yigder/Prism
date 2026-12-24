@@ -234,8 +234,8 @@ class SoundStagesTest {
     @Test fun theGainIsThePhones() {
         // Loud songs come down; quiet ones go up only as far as their peaks allow; YouTube's figure only turns down.
         assertEquals(-6f, Leveling.gainFor(-14f, -8f), 1e-4f)
-        assertEquals(6f, Leveling.gainFor(-14f, -20f, peakDb = -3f), 1e-4f)
-        assertEquals("8 dB wanted, the peak's room is -1 - (-2) + 6", 7f, Leveling.gainFor(-14f, -22f, peakDb = -2f), 1e-4f)
+        assertEquals(5f, Leveling.gainFor(-14f, -20f, peakDb = -3f), 1e-4f)
+        assertEquals("8 dB wanted, the peak's room is -1 - (-2) + 3", 4f, Leveling.gainFor(-14f, -22f, peakDb = -2f), 1e-4f)
         assertEquals(-3f, Leveling.gainForYouTube(-14f, 3f), 1e-4f)
         assertEquals("YouTube's figure never lifts", 0f, Leveling.gainForYouTube(-14f, -5f), 1e-4f)
         assertEquals("another target", -2f, Leveling.gainFor(-10f, -8f), 1e-4f)

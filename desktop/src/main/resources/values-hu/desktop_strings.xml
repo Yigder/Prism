@@ -33,7 +33,7 @@
     <string name="d_whole_player">A borító egérműveletei az egész lejátszón</string>
     <string name="d_cover_beside_lyrics">A dalszöveg melletti kis borítóra kattintva lejátszás vagy szünet</string>
     <string name="d_keep_playing_in_tray">Lejátszás tovább az értesítési területen</string>
-    <string name="d_keep_playing_in_tray_info">Bekapcsolva: az ablak bezárásakor a Prism nem lép ki, hanem az értesítési területen játszik tovább.</string>
+    <string name="d_keep_playing_in_tray_info">Bekapcsolva: az ablak bezárásakor a Prism Music nem lép ki, hanem az értesítési területen játszik tovább.</string>
     <string name="d_pause_on_mute">Szünet a Windows némításakor</string>
     <string name="d_windows_notification">Windows-értesítések az új megjelenésekről</string>
     <string name="d_full_window_view">Teljes ablakos nézet</string>
@@ -64,14 +64,14 @@
     <string name="d_override_lyrics_cover_plays_info">Megnyitott dalszövegnél a kis borítóra kattintva elindul vagy szünetel a lejátszás, jobb kattintásra pedig bezárul a dalszöveg. Kikapcsolva: kattintásra bezárul a dalszöveg.</string>
     <string name="d_override_hover_add_info">Gyors „Hozzáadás a sorhoz” gomb jelenik meg, ha egy dal sora fölé viszed az egeret.</string>
     <string name="d_override_mouse_and_scroll">Egér és görgetés</string>
-    <string name="d_override_about_data_info">Az adataid itt maradnak: a Prismnek nincs szervere. Az előzményeid és a beállításaid csak ezen a számítógépen vannak.</string>
+    <string name="d_override_about_data_info">Az adataid itt maradnak: a Prism Musicnak nincs szervere. Az előzményeid és a beállításaid csak ezen a számítógépen vannak.</string>
     <string name="d_override_keeps_audio_log">Naplót vezet ezen a számítógépen arról, mi történik a hanggal. Semmi nem megy sehova, amíg meg nem osztod.</string>
-    <string name="d_override_support_prism_info">A támogatásból a Prism fejlesztéséhez használt teszteszközök és programok telnek. Minden funkció ingyenes marad, akár támogatod, akár nem. Megnyitja a Ko-fit a böngészőben.</string>
+    <string name="d_override_support_prism_info">A támogatásból a Prism Music fejlesztéséhez használt teszteszközök és programok telnek. Minden funkció ingyenes marad, akár támogatod, akár nem. Megnyitja a Ko-fit a böngészőben.</string>
     <string name="d_override_lossless_info">Mindig az elérhető legjobb hangot játssza, és a hi-res anyagot teljes felbontásban tartja meg.</string>
     <string name="d_override_volume_leveling_info">Minden dalt ezen a számítógépen mér be, és ugyanarra a szintre hoz: a hangosakat le, a halkakat fel, egy limiterrel, hogy semmi ne torzítson.</string>
     <string name="d_override_artist_link_info">Ha a cím alatt több előadó szerepel, minden név kattintásra megnyithatja a saját oldalát. Ha a nevek közé kattintasz, vagy egy olyan névre, amelyet nem sikerült elkülöníteni, továbbra is megkérdezi, melyik előadó.</string>
     <string name="d_override_one_click_asks">Egy kattintás megkérdezi, melyik</string>
-    <string name="d_override_visualizer_info">A Prism saját hangját figyeli (mikrofon nélkül), és csak akkor fut, amikor a lejátszó nyitva van és szól. Régebbi számítógépen a Ki tartja a legkönnyebben a lejátszót.</string>
+    <string name="d_override_visualizer_info">A Prism Music saját hangját figyeli (mikrofon nélkül), és csak akkor fut, amikor a lejátszó nyitva van és szól. Régebbi számítógépen a Ki tartja a legkönnyebben a lejátszót.</string>
     <string name="d_override_player_bg_white_info">Mi van a lejátszó mögött. A Fehér egy fehér lejátszó sötét betűkkel és vezérlőkkel, a világos témához illően; ha a dalszöveg vagy a lejátszási sor nyitva van, sötét, elmosott borítóra vált, ahogy a Színháló is.</string>
     <string name="d_override_right_hand_time_info">Az idő a folyamatjelző jobb végén. Ha a lejátszón rákattintasz, az is ezt váltja.</string>
     <string name="d_override_explicit_songs_info">A dalok, amelyeket a YouTube Music szókimondónak (E) jelöl. Megjelenítés: mint eddig. Kihagyás: a listákban maradnak az E jelükkel, de soha nem szólnak: a rádiók, az automatikus lejátszás és a mixek kihagyják őket, a lejátszási sor pedig átugorja azokat, amelyek mégis bekerültek. Elrejtés: a keresésből, a Kezdőlapról és a dallistákból is kimaradnak. Egy dal csak akkor számít, ha a YouTube Music már megjelölte; a helyben tárolt, jelölés nélküli dalok továbbra is szólnak.</string>
@@ -83,17 +83,17 @@
     <string name="d_override_queue_click_skips_title">Az előrébb kattintás átugorja a fölötte lévő dalokat</string>
     <string name="d_override_queue_click_skips_info">Keverés közben, ha a „Következik innen” listán lejjebb kattintasz egy dalra, az elindul, és onnan halad tovább lefelé. A fölötte lévő dalok átugrottnak számítanak, és visszakerülnek a „Meghallgatva” közé, ahelyett hogy utána szólnának.</string>
     <string name="d_override_click_song_title">Kattintás egy dalra a listában</string>
-    <string name="d_override_glass_blur_info">Milyen messzire kenődnek szét az üveg mögötti színek. Az apró dolgok, például a szöveg, a Folyékony üveg mögött halvány körvonalat őriznek, akármekkora is ez; a Matt üveg ezeket is elolvasztja. A 100% a Prism saját értéke. Felette egy lassabb számítógépnek nehezebb dolga van.</string>
+    <string name="d_override_glass_blur_info">Milyen messzire kenődnek szét az üveg mögötti színek. Az apró dolgok, például a szöveg, a Folyékony üveg mögött halvány körvonalat őriznek, akármekkora is ez; a Matt üveg ezeket is elolvasztja. A 100% a Prism Music saját értéke. Felette egy lassabb számítógépnek nehezebb dolga van.</string>
     <string name="d_override_glass_kinds_info">Matt üveg: lágy elmosás a sávok és vezérlők mögött. Folyékony üveg: elhajlítják, ami mögöttük van, mint egy igazi üveg. A Normál szétkeni a mögötte lévő színeket és elsötétíti őket; az Átlátszó érintetlenül hagyja a színeket. Mindkettőnél olvashatatlan a sáv mögötti szöveg.</string>
     <string name="d_override_glass_more_detail">Kártyák, chipek és kerek gombok</string>
     <string name="d_override_theme_info">A Rendszer a Windows sötét módját követi. A Fekete a Sötét valódi feketén: bármilyen hátteret választottál, a színei és mintái megmaradnak, halkabban, a feketén. A Rendszer és a Világos megtartja a legutóbb választott feketét: válaszd a Feketét, aztán a Rendszert, és éjjel fekete oldalaid lesznek.</string>
-    <string name="d_override_hist_info">Mit tárol a Prism ezen a számítógépen abból, amit lejátszol és keresel, és mit közöl a YouTube Music-előzményeiddel, ha be vagy jelentkezve.</string>
+    <string name="d_override_hist_info">Mit tárol a Prism Music ezen a számítógépen abból, amit lejátszol és keresel, és mit közöl a YouTube Music-előzményeiddel, ha be vagy jelentkezve.</string>
     <string name="d_override_tune_familiar_new_info">Az ezen a számítógépen lévő saját előzményeid alapján megy, ezért pontos: a lejátszott dalok a le nem játszottak ellen. Az Ismerős felé a saját zenéd is bekerül a rádióba.</string>
-    <string name="d_override_tune_radios_info">Minden rádióra és az automatikus lejátszásra vonatkozik. Középen a rádió úgy szól, ahogy jön. Minden csúszka csak arra megy, amit a Prism tud egy dalról, és az a dal, amiről semmit nem tud, nem mozdul.</string>
-    <string name="d_override_artist_show_info">Te és ez az előadó: az első lejátszásod, a lejátszások, az idő és a top dal, ezen a számítógépen számolva. Neked válogatva: a top dalaik, aszerint rendezve, amit hallgatsz. Kedvelt dalaid: az ő dalaik, amelyeket kedveltél, ha vannak ilyenek. Életrajz a Wikipédiáról: rövid életrajz a nyelveden, ha a Prism biztos benne, hogy róluk szól.</string>
+    <string name="d_override_tune_radios_info">Minden rádióra és az automatikus lejátszásra vonatkozik. Középen a rádió úgy szól, ahogy jön. Minden csúszka csak arra megy, amit a Prism Music tud egy dalról, és az a dal, amiről semmit nem tud, nem mozdul.</string>
+    <string name="d_override_artist_show_info">Te és ez az előadó: az első lejátszásod, a lejátszások, az idő és a top dal, ezen a számítógépen számolva. Neked válogatva: a top dalaik, aszerint rendezve, amit hallgatsz. Kedvelt dalaid: az ő dalaik, amelyeket kedveltél, ha vannak ilyenek. Életrajz a Wikipédiáról: rövid életrajz a nyelveden, ha a Prism Music biztos benne, hogy róluk szól.</string>
     <string name="d_override_drag_section_info">Húzd egy szakasz fogantyúját az áthelyezéshez; kattints rá a megjelenítéshez vagy elrejtéshez.</string>
     <string name="d_override_speed_dial_ytm_info">A Gyorstárcsázó a YouTube Music saját csempéivel indul, és azzal töltődik fel, amit ezen a számítógépen a legtöbbet hallgatsz. Bekapcsolva csak a YouTube Music csempéi maradnak. Ha a YouTube Musicnak nincs egy sem (kijelentkezve vagy offline), a tieid akkor is megjelennek.</string>
-    <string name="d_override_speed_dial_plays_first_info">A YouTube a webhelye csempéit küldi a Prismnek, amelyek nem azonosak az alkalmazáséval, és nem mindig követik azt, amit hallgatsz. Ha be van kapcsolva, előbb az jön, amit az elmúlt három hónapban a legtöbbet hallgattál ezen a számítógépen, a többit a YouTube csempéi töltik ki.</string>
+    <string name="d_override_speed_dial_plays_first_info">A YouTube a webhelye csempéit küldi a Prism Musicnak, amelyek nem azonosak az alkalmazáséval, és nem mindig követik azt, amit hallgatsz. Ha be van kapcsolva, előbb az jön, amit az elmúlt három hónapban a legtöbbet hallgattál ezen a számítógépen, a többit a YouTube csempéi töltik ki.</string>
     <string name="d_override_pick_plays_similar">Egy választásra kattintva lejátssza, aztán hozzá hasonló dalokat</string>
     <string name="d_override_pick_plays_quick_picks">Egy választásra kattintva onnan sorban játssza a Gyors választásokat</string>
     <string name="d_override_last_album_info">Az utoljára hallgatott album (decemberben a Rewindod) a Kezdőlap köszöntése alatt. Kattints rá a megnyitáshoz.</string>
@@ -103,12 +103,12 @@
     <string name="d_override_lyrics_source_button_info">Egy gomb, amely megmutatja, honnan származik a dalszöveg; kattints rá másik forrás választásához.</string>
     <string name="d_override_system_language">Windows nyelve</string>
     <string name="d_override_text_size_info">A Windows saját szövegméretén felül.</string>
-    <string name="d_override_controls_style_info">A Prism sajátjai, a fényeddel megvilágítva, vagy a Prism 1.6-é: klasszikus vezérlők a kiemelőszínedben.</string>
-    <string name="d_override_video_crop_info">A YouTube videóképei szélesek, fekete sávokkal felül és alul. Bekapcsolva a Prism levágja a sávokat, és a kép közepét használja négyzetes borítóként: a lejátszón és a listákban.</string>
+    <string name="d_override_controls_style_info">A Prism Music sajátjai, a fényeddel megvilágítva, vagy a Prism Music 1.6-é: klasszikus vezérlők a kiemelőszínedben.</string>
+    <string name="d_override_video_crop_info">A YouTube videóképei szélesek, fekete sávokkal felül és alul. Bekapcsolva a Prism Music levágja a sávokat, és a kép közepét használja négyzetes borítóként: a lejátszón és a listákban.</string>
     <string name="d_override_sound_output_not_responding">A fejhallgatód vagy a hangszóród nem válaszol. Próbáld újracsatlakoztatni, vagy válassz másik kimeneti eszközt</string>
 
     <!-- Tray, window chrome, theme menu & mini player -->
-    <string name="d_open_prism">Prism megnyitása</string>
+    <string name="d_open_prism">Prism Music megnyitása</string>
     <string name="d_mini_player">Minilejátszó</string>
     <string name="d_quit">Kilépés</string>
     <string name="d_forward">Előre</string>
@@ -124,57 +124,57 @@
     <string name="d_cover">Borító</string>
     <string name="d_pick_a_song_to_play">Válassz egy dalt a lejátszáshoz</string>
     <string name="d_repeat_state">Ismétlés: %1$s</string>
-    <string name="d_prism_mini_player">Prism minilejátszó</string>
+    <string name="d_prism_mini_player">Prism Music minilejátszó</string>
     <string name="d_close_mini_player">Minilejátszó bezárása</string>
     <string name="d_close_player">A lejátszó bezárása</string>
     <string name="d_hide_side_panel">Oldalsó panel elrejtése</string>
     <string name="d_show_side_panel">Oldalsó panel megjelenítése</string>
 
     <!-- Update banner (UpdateStrings) -->
-    <string name="d_update_is_out">Megjelent a Prism %1$s</string>
-    <string name="d_update_downloading">Prism %1$s letöltése…</string>
-    <string name="d_update_downloading_percent">Prism %1$s letöltése… %2$d%%</string>
-    <string name="d_update_installing">A telepítő megnyitása. A Prism bezárul, hogy frissülhessen.</string>
+    <string name="d_update_is_out">Megjelent a Prism Music %1$s</string>
+    <string name="d_update_downloading">Prism Music %1$s letöltése…</string>
+    <string name="d_update_downloading_percent">Prism Music %1$s letöltése… %2$d%%</string>
+    <string name="d_update_installing">A telepítő megnyitása. A Prism Music bezárul, hogy frissülhessen.</string>
 
     <!-- About page (AboutStrings) -->
-    <string name="d_about_prism">A Prism névjegye</string>
+    <string name="d_about_prism">A Prism Music névjegye</string>
     <string name="d_about_version">%1$s verzió</string>
     <string name="d_about_version_preview">%1$s verzió (előzetes)</string>
-    <string name="d_about_free_software">A Prism szabad szoftver a GNU General Public License 3-as vagy későbbi verziója alatt. Használhatod, tanulmányozhatod, megoszthatod és módosíthatod; a másolatoknak és a módosított változatoknak ugyanazon licenc alatt, a forráskódjukkal együtt kell maradniuk.</string>
+    <string name="d_about_free_software">A Prism Music szabad szoftver a GNU General Public License 3-as vagy későbbi verziója alatt. Használhatod, tanulmányozhatod, megoszthatod és módosíthatod; a másolatoknak és a módosított változatoknak ugyanazon licenc alatt, a forráskódjukkal együtt kell maradniuk.</string>
     <string name="d_about_source_code">Forráskód</string>
     <string name="d_about_gpl_3">GNU GPL 3.0</string>
-    <string name="d_about_prisms_license">A Prism licence</string>
+    <string name="d_about_prisms_license">A Prism Music licence</string>
     <string name="d_about_built_with">Felhasznált összetevők</string>
     <string name="d_about_click_one">Kattints egyre a licence elolvasásához.</string>
     <string name="d_about_project_page">Projektoldal</string>
 
     <!-- Sign-in & Prism Connect (SignInStrings) -->
     <string name="d_signin_title">Hozd el a YouTube Musicodat</string>
-    <string name="d_signin_intro">A kedveléseid, lejátszási listáid és előzményeid. A bejelentkezés ezen a számítógépen marad, a Windows-fiókodhoz zárva; a Prismnek nincs szervere.</string>
+    <string name="d_signin_intro">A kedveléseid, lejátszási listáid és előzményeid. A bejelentkezés ezen a számítógépen marad, a Windows-fiókodhoz zárva; a Prism Musicnak nincs szervere.</string>
     <string name="d_signin_from_phone">A telefonodról</string>
-    <string name="d_signin_from_phone_how_2">Olvasd be a telefonod kamerájával, és nyisd meg a Prismben. Ez párosítja ezt a számítógépet a szinkronizáláshoz, és bejelentkezteti, ha a telefonod be van jelentkezve.</string>
+    <string name="d_signin_from_phone_how_2">Olvasd be a telefonod kamerájával, és nyisd meg a Prism Musicban. Ez párosítja ezt a számítógépet a szinkronizáláshoz, és bejelentkezteti, ha a telefonod be van jelentkezve.</string>
     <string name="d_signin_or_enter">Kód: %1$s</string>
     <string name="d_signin_link">Vagy nyisd meg ezt a linket a telefonon:</string>
-    <string name="d_signin_phone_version">A telefonodon olyan Prism-verzió kell, amely el tudja küldeni a bejelentkezését egy számítógépre.</string>
+    <string name="d_signin_phone_version">A telefonodon olyan Prism Music-verzió kell, amely el tudja küldeni a bejelentkezését egy számítógépre.</string>
     <string name="d_signin_no_network">Ez a számítógép nincs a telefon által elérhető hálózaton. Használj inkább biztonsági mentést.</string>
-    <string name="d_signin_port_busy">A Prism itt nem tudott a telefonra várni. Használj inkább biztonsági mentést.</string>
+    <string name="d_signin_port_busy">A Prism Music itt nem tudott a telefonra várni. Használj inkább biztonsági mentést.</string>
     <string name="d_signin_waiting">Várakozás a telefonodra…</string>
     <string name="d_signin_paired_with">Párosítva ezzel: %1$s. Várakozás a bejelentkezésre…</string>
     <string name="d_signin_paired_sync">Párosítva ezzel a szinkronizáláshoz: %1$s. A bejelentkezéshez olvasd be a QR-kódot egy bejelentkezett telefonnal.</string>
     <string name="d_signin_from_backup">Biztonsági mentésből</string>
     <string name="d_signin_from_backup_how">Válassz a telefonodon készült biztonsági mentést (Beállítások › Biztonsági mentés és névjegy, bejelölt Fiókokkal). Csak a bejelentkezést használja.</string>
     <string name="d_signin_choose_file">Fájl kiválasztása</string>
-    <string name="d_signin_pick_title">Válassz egy Prism biztonsági mentést</string>
+    <string name="d_signin_pick_title">Válassz egy Prism Music biztonsági mentést</string>
     <string name="d_signin_no_sign_in">Ebben a mentésben nincs bejelentkezés</string>
-    <string name="d_signin_not_a_backup">Ez nem Prism biztonsági mentés</string>
-    <string name="d_signin_could_not_save">A Prism nem tudta eltárolni a bejelentkezést ezen a számítógépen</string>
-    <string name="d_signin_keyring_locked">A Prism most nem tudja olvasni a számítógép kulcstartóját, ezért nem tudja megnyitni a mentett bejelentkezést. Semmi sem törlődött: oldja fel a kulcstartót, majd indítsa újra a Prismet.</string>
+    <string name="d_signin_not_a_backup">Ez nem Prism Music biztonsági mentés</string>
+    <string name="d_signin_could_not_save">A Prism Music nem tudta eltárolni a bejelentkezést ezen a számítógépen</string>
+    <string name="d_signin_keyring_locked">A Prism Music most nem tudja olvasni a számítógép kulcstartóját, ezért nem tudja megnyitni a mentett bejelentkezést. Semmi sem törlődött: oldja fel a kulcstartót, majd indítsa újra a Prism Musicot.</string>
     <string name="d_signin_signed_in">Bejelentkezve</string>
     <string name="d_signin_signed_in_as">Bejelentkezve mint %1$s</string>
     <string name="d_signin_sign_out_note">Kijelentkezéskor a bejelentkezés törlődik erről a számítógépről.</string>
     <string name="d_signin_sign_out_and_forget">Kijelentkezés és telefonok elfelejtése</string>
-    <string name="d_signin_sign_out_failed">A Prism nem tudta törölni a bejelentkezési fájlt, ezért legközelebb megint be lesz jelentkezve. Indítsd újra a Prismet, és jelentkezz ki újra.</string>
-    <string name="d_signin_link_stopped">A Prism már nem várja a telefont. Nyisd meg újra a Bejelentkezést, vagy használj biztonsági mentést.</string>
+    <string name="d_signin_sign_out_failed">A Prism Music nem tudta törölni a bejelentkezési fájlt, ezért legközelebb megint be lesz jelentkezve. Indítsd újra a Prism Musicot, és jelentkezz ki újra.</string>
+    <string name="d_signin_link_stopped">A Prism Music már nem várja a telefont. Nyisd meg újra a Bejelentkezést, vagy használj biztonsági mentést.</string>
     <string name="d_signin_paired_phones">Párosított telefonok</string>
     <string name="d_signin_paired_phones_note">Ezek a telefonok elküldhetik ide a bejelentkezésüket, amíg ez az oldal nyitva van. Amit már nem használsz, felejtsd el.</string>
     <string name="d_signin_forget">Elfelejtés</string>
@@ -182,7 +182,7 @@
     <string name="d_signin_switch_ask">Kérés innen: %1$s. A számítógép bejelentkeztetése ezzel: %2$s, a mostani helyett: %3$s.</string>
     <string name="d_signin_switch_no">Marad a mostani</string>
     <string name="d_signin_another_account">másik fiók</string>
-    <string name="d_signin_phone_too_old">A számítógép bejelentkeztetéséhez előbb frissítsd a Prismet a telefonodon</string>
+    <string name="d_signin_phone_too_old">A számítógép bejelentkeztetéséhez előbb frissítsd a Prism Musicot a telefonodon</string>
     <string name="d_signin_only_sign_in">Ez a számítógép csak bejelentkezést fogad</string>
     <string name="d_signin_not_pairing">%1$s most nem párosít: nyisd meg a Bejelentkezést a számítógépen</string>
     <string name="d_signin_too_many_tries">Túl sok párosítási kísérlet. Várj egy percet</string>
@@ -195,7 +195,7 @@
 
     <!-- Bring library & startup notices (BringLibraryStrings) -->
     <string name="d_bring_title">Hozd el a könyvtáradat a telefonodról</string>
-    <string name="d_bring_how">A lejátszásaid, kedveléseid és a Prism saját lejátszási listái a telefon biztonsági mentéséből. A telefonon: Beállítások › Biztonsági mentés és névjegy, bejelölt „Hallgatási előzmények és Replay” elemmel. A YouTube Music-fiókod nem változik.</string>
+    <string name="d_bring_how">A lejátszásaid, kedveléseid és a Prism Music saját lejátszási listái a telefon biztonsági mentéséből. A telefonon: Beállítások › Biztonsági mentés és névjegy, bejelölt „Hallgatási előzmények és Replay” elemmel. A YouTube Music-fiókod nem változik.</string>
     <string name="d_bring_choose">Biztonsági mentés kiválasztása</string>
     <string name="d_bring_working">A könyvtárad áthozása…</string>
     <string name="d_bring_done">Kész: %1$s és %2$s már itt van.</string>
@@ -205,15 +205,15 @@
     <string name="d_bring_replace">Csere</string>
     <string name="d_bring_no_library">Ebben a mentésben nincs könyvtár. Készítsd el újra bejelölt „Hallgatási előzmények és Replay” elemmel.</string>
     <string name="d_bring_failed">Nem sikerült áthozni a könyvtárat. Semmi sem változott.</string>
-    <string name="d_bring_no_database">A Prism most nem tud könyvtárat tárolni, így nincs hová áthozni.</string>
-    <string name="d_bring_too_new">A számítógépen lévő könyvtárad egy újabb Prismből való. A megnyitásához frissítsd a Prismet. Addig a Prism a szokásos módon játszik, de semmi újat nem ment el; a könyvtárad pontosan úgy marad, ahogy van.</string>
-    <string name="d_bring_unreadable">A Prism nem tudta megnyitni a könyvtáradat ezen a számítógépen, ezért egyelőre semmi újat nem ment el. A fájlod úgy marad, ahogy van.</string>
+    <string name="d_bring_no_database">A Prism Music most nem tud könyvtárat tárolni, így nincs hová áthozni.</string>
+    <string name="d_bring_too_new">A számítógépen lévő könyvtárad egy újabb Prism Musicból való. A megnyitásához frissítsd a Prism Musicot. Addig a Prism Music a szokásos módon játszik, de semmi újat nem ment el; a könyvtárad pontosan úgy marad, ahogy van.</string>
+    <string name="d_bring_unreadable">A Prism Music nem tudta megnyitni a könyvtáradat ezen a számítógépen, ezért egyelőre semmi újat nem ment el. A fájlod úgy marad, ahogy van.</string>
 
     <!-- Library actions & song/playlist menus -->
     <string name="d_lib_couldnt_sync_like">Nem sikerült szinkronizálni a kedvelést: %1$s</string>
     <plurals name="d_lib_not_on_youtube">
-        <item quantity="one">%1$d kedvelés még mindig nincs fent a YouTube Musicon. A Prismben kedvelt marad.</item>
-        <item quantity="other">%1$d kedvelés még mindig nincs fent a YouTube Musicon. A Prismben kedveltek maradnak.</item>
+        <item quantity="one">%1$d kedvelés még mindig nincs fent a YouTube Musicon. A Prism Musicban kedvelt marad.</item>
+        <item quantity="other">%1$d kedvelés még mindig nincs fent a YouTube Musicon. A Prism Musicban kedveltek maradnak.</item>
     </plurals>
     <string name="d_lib_added_to_playlist">Hozzáadva a lejátszási listához</string>
     <string name="d_lib_already_in_playlist">Már szerepel a lejátszási listán</string>
@@ -299,13 +299,13 @@
     <string name="d_lyrics_plain">Egyszerű</string>
     <string name="d_lyrics_embedded">Beágyazott</string>
     <string name="d_lyrics_synced_by_you">Te szinkronizáltad</string>
-    <string name="d_eq_correction_info">Minden hangeszköz megtartja a saját korrekcióját, amelyet akkor használunk, amikor a Windows rajta keresztül játssza a Prismet. A korrekciók az AutoEq projektből származnak (Jaakko Pasanen, MIT-licenc), oratory1990, crinacle és mások méréseiből. Csak a fejhallgató nevére keresünk rá a GitHubon.</string>
+    <string name="d_eq_correction_info">Minden hangeszköz megtartja a saját korrekcióját, amelyet akkor használunk, amikor a Windows rajta keresztül játssza a Prism Musicot. A korrekciók az AutoEq projektből származnak (Jaakko Pasanen, MIT-licenc), oratory1990, crinacle és mások méréseiből. Csak a fejhallgató nevére keresünk rá a GitHubon.</string>
     <!-- desktop/extras1 -->
     <string name="d_lastfm">Last.fm</string>
-    <string name="d_lastfm_waiting">Engedélyezd a Prismet a Last.fm oldalán a böngészőben… Kattints, ha nem akarsz tovább várni.</string>
+    <string name="d_lastfm_waiting">Engedélyezd a Prism Musicot a Last.fm oldalán a böngészőben… Kattints, ha nem akarsz tovább várni.</string>
     <string name="d_lastfm_failed">A Last.fm nem csatlakozott. Kattints, hogy újra próbáld.</string>
     <string name="d_discord_no_app">Várakozás a Discord alkalmazásra</string>
-    <string name="d_discord_info">A Discord-profilod megmutatja a számot és hogy meddig jutott, ezen a számítógépen megnyitott Discord alkalmazáson keresztül. A Prismben nincs Discord-bejelentkezés. Bekapcsolva a számok és az előadók nevei hallgatás közben a Discordhoz kerülnek.</string>
+    <string name="d_discord_info">A Discord-profilod megmutatja a számot és hogy meddig jutott, ezen a számítógépen megnyitott Discord alkalmazáson keresztül. A Prism Musicban nincs Discord-bejelentkezés. Bekapcsolva a számok és az előadók nevei hallgatás közben a Discordhoz kerülnek.</string>
     <!-- desktop/replay -->
     <string name="d_rewind_ready_text">A zenei éved: a legjobb dalaid, előadóid és még több, ezen a számítógépen elkészítve.</string>
     <string name="d_share_save">Mentés képként…</string>
@@ -315,16 +315,16 @@
     <string name="d_share_failed">Nem sikerült elkészíteni a képet</string>
     <string name="d_story_keys">Kattints vagy nyomd meg a → gombot a következőhöz, ← a visszalépéshez, szóköz a szüneteltetéshez, Esc a bezáráshoz</string>
     <!-- desktop/backup -->
-    <string name="d_backup_library_detail">A címkéid, a Prism lejátszási listái, mappái és kitűzései, a csillagozott előadók, a borítóid és a Blendek</string>
-    <string name="d_restore_it_holds">Ezeket tartalmazza: %1$s. Ezeket a mentés adataira cseréli ezen a számítógépen; a többi marad, ahogy van. Utána a Prism újraindul.</string>
-    <string name="d_restore_open_again">A Prism most bezárul. Nyisd meg újra a visszaállítás befejezéséhez.</string>
+    <string name="d_backup_library_detail">A címkéid, a Prism Music lejátszási listái, mappái és kitűzései, a csillagozott előadók, a borítóid és a Blendek</string>
+    <string name="d_restore_it_holds">Ezeket tartalmazza: %1$s. Ezeket a mentés adataira cseréli ezen a számítógépen; a többi marad, ahogy van. Utána a Prism Music újraindul.</string>
+    <string name="d_restore_open_again">A Prism Music most bezárul. Nyisd meg újra a visszaállítás befejezéséhez.</string>
     <string name="d_restore_undone">A mentésedet nem sikerült a helyére tenni, ezért semmi sem változott.</string>
     <string name="d_imp_subtitle">Spotifyról és YouTube Musicból, ezen a számítógépen beolvasva</string>
     <string name="d_imp_row_detail">Spotifyról vagy YouTube Musicból</string>
-    <string name="d_imp_group_info">Hozd át a lejátszásaidat a Spotify adatletöltéséből, vagy a YouTube Music előzményeidet a Google Takeoutból. Ezeket ezen a számítógépen olvassa be, és külön tartja a Prism saját lejátszásaitól.</string>
-    <string name="d_imp_bring_from_info">Spotify: a spotify.com oldalon Fiók → Adatvédelem → Töltsd le az adataidat. A fiókadatok pár nap alatt jönnek (egy évnyi lejátszás); a kiterjesztett streamelési előzmények legfeljebb 30 nap alatt (minden lejátszás a csatlakozásod óta). Válaszd ki a kapott zipet, vagy a benne lévő fájlokat.\n\nYouTube Music: a takeout.google.com oldalon válaszd a YouTube-ot és a YouTube Musicot, csak az előzményeket, JSON formátumban. Válaszd ki a zipet vagy a watch-history.json fájlt.\n\nSemmi sem megy sehova. Minden dal megtalálásához a Prism rákeres, ahogy a saját keresése is teszi.</string>
+    <string name="d_imp_group_info">Hozd át a lejátszásaidat a Spotify adatletöltéséből, vagy a YouTube Music előzményeidet a Google Takeoutból. Ezeket ezen a számítógépen olvassa be, és külön tartja a Prism Music saját lejátszásaitól.</string>
+    <string name="d_imp_bring_from_info">Spotify: a spotify.com oldalon Fiók → Adatvédelem → Töltsd le az adataidat. A fiókadatok pár nap alatt jönnek (egy évnyi lejátszás); a kiterjesztett streamelési előzmények legfeljebb 30 nap alatt (minden lejátszás a csatlakozásod óta). Válaszd ki a kapott zipet, vagy a benne lévő fájlokat.\n\nYouTube Music: a takeout.google.com oldalon válaszd a YouTube-ot és a YouTube Musicot, csak az előzményeket, JSON formátumban. Válaszd ki a zipet vagy a watch-history.json fájlt.\n\nSemmi sem megy sehova. Minden dal megtalálásához a Prism Music rákeres, ahogy a saját keresése is teszi.</string>
     <string name="d_imp_spotify_detail">Az adatletöltése: a lejátszásaid</string>
-    <string name="d_imp_brought">%1$s lejátszás áthozva %2$s dalból. A Prism most párosítja őket.</string>
+    <string name="d_imp_brought">%1$s lejátszás áthozva %2$s dalból. A Prism Music most párosítja őket.</string>
     <string name="d_imp_remove_text">A lejátszásai kikerülnek a Replayből, a Rewindból és a mixeidből.</string>
     <string name="d_imp_matching_now">Párosítás folyamatban: %1$s / %2$s</string>
     <!-- desktop/lyric-tools -->
@@ -340,11 +340,11 @@
     <!-- Self-test, diagnostics and crash log (B47). -->
     <string name="d_override_selftest_info">Néhány gyors ellenőrzés egymás után, és hogy mit tegyél, ha valamelyik megbukik. Csak a YouTube-tól és egy dalszövegszolgáltatástól kérdeznek, ahogy egy dal lejátszása is. Az eredmény ezen a számítógépen marad, hacsak nem másolod ki.</string>
     <string name="d_override_selftest_fix_online">Csatlakoztasd ezt a számítógépet az internethez, majd ellenőrizd újra.</string>
-    <string name="d_override_selftest_fix_solver">A Prism nem tudta futtatni a YouTube lejátszószkriptjét ezen a számítógépen. Ellenőrizd, van-e frissítés a Prismhez, majd ellenőrizd újra.</string>
+    <string name="d_override_selftest_fix_solver">A Prism Music nem tudta futtatni a YouTube lejátszószkriptjét ezen a számítógépen. Ellenőrizd, van-e frissítés a Prism Musichoz, majd ellenőrizd újra.</string>
     <string name="d_selftest_copy">Eredmény másolása</string>
     <!-- The last crash's row: %1$s is its date and time. -->
     <string name="d_last_crash_copy">%1$s · kattints a részletek másolásához</string>
-    <string name="d_crash_info">A Prism váratlanul bezárult. Hogy mi romlott el, azt ezen a számítógépen őrizzük (csak az utolsó néhány összeomlást). Ha megosztod, például a GitHubon, az segít kijavítani. Semmit nem küldünk el, hacsak meg nem osztod.</string>
+    <string name="d_crash_info">A Prism Music váratlanul bezárult. Hogy mi romlott el, azt ezen a számítógépen őrizzük (csak az utolsó néhány összeomlást). Ha megosztod, például a GitHubon, az segít kijavítani. Semmit nem küldünk el, hacsak meg nem osztod.</string>
     <string name="d_copy_diagnostics">Diagnosztika másolása</string>
     <string name="d_copy_diagnostics_info">A napló, az utolsó összeomlások és a hangbeállítások szövegként. Illeszd be oda, ahol a hibát jelented.</string>
     <string name="d_open_diagnostics_folder">Mappa megnyitása</string>
@@ -353,15 +353,15 @@
     <string name="d_override_to_pin_section">Album vagy lejátszási lista szakaszként való kitűzéséhez nyisd meg az oldalát, és kattints a „Kitűzés a kezdőlapra” lehetőségre.</string>
     <!-- desktop/spotify-uploads -->
     <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
-    <string name="d_spot_about">A Spotify hivatalos Web API-ja, egy fejlesztői alkalmazáson keresztül, amelyet magadnak készítesz a Spotify irányítópultján. A Spotify egy Development Mode-ban lévő fejlesztői alkalmazásnak legfeljebb 5 felhasználót enged, és a tulajdonosának Spotify Premium kell; a tiéd csak a tiéd. A Spotify saját oldalán jelentkezel be a böngésződben, így a Prism soha nem látja a jelszavadat, a hozzáférést pedig csak ezen a számítógépen tárolja, a Windows-fiókodhoz zárva, soha nem a biztonsági mentésekben. Semmi nem megy sehová, csak a Spotifyhoz, és az egyes dalok megtalálásához a YouTube Music keresőjéhez.</string>
-    <string name="d_spot_step_2">2. Kattints a Create app gombra. Adj neki bármilyen nevet és leírást (például „My Prism”). A webhely üresen maradhat.</string>
-    <string name="d_spot_step_3">3. A Redirect URIs alatt add hozzá pontosan ezt a címet (kattints a Másolás gombra), majd kattints az Add gombra. Ha az alkalmazásod már működik a Prismmel a telefonodon, már ott van: ugyanaz az alkalmazás és cím működik mindkettőn.</string>
+    <string name="d_spot_about">A Spotify hivatalos Web API-ja, egy fejlesztői alkalmazáson keresztül, amelyet magadnak készítesz a Spotify irányítópultján. A Spotify egy Development Mode-ban lévő fejlesztői alkalmazásnak legfeljebb 5 felhasználót enged, és a tulajdonosának Spotify Premium kell; a tiéd csak a tiéd. A Spotify saját oldalán jelentkezel be a böngésződben, így a Prism Music soha nem látja a jelszavadat, a hozzáférést pedig csak ezen a számítógépen tárolja, a Windows-fiókodhoz zárva, soha nem a biztonsági mentésekben. Semmi nem megy sehová, csak a Spotifyhoz, és az egyes dalok megtalálásához a YouTube Music keresőjéhez.</string>
+    <string name="d_spot_step_2">2. Kattints a Create app gombra. Adj neki bármilyen nevet és leírást (például „My Prism Music”). A webhely üresen maradhat.</string>
+    <string name="d_spot_step_3">3. A Redirect URIs alatt add hozzá pontosan ezt a címet (kattints a Másolás gombra), majd kattints az Add gombra. Ha az alkalmazásod már működik a Prism Musickal a telefonodon, már ott van: ugyanaz az alkalmazás és cím működik mindkettőn.</string>
     <string name="d_spot_step_4">4. A „Which API/SDKs are you planning to use?” alatt jelöld be a Web API-t. Fogadd el a Spotify feltételeit, és kattints a Save gombra.</string>
     <string name="d_spot_step_6">6. Illeszd be ide a Client ID-t, és kattints a Csatlakozás gombra. A Spotify a böngésződben kéri a beleegyezésedet; utána bezárhatod azt a lapot.</string>
-    <string name="d_spot_browser_done">A Spotify válaszolt. Bezárhatod ezt a lapot, és visszamehetsz a Prismbe.</string>
-    <string name="d_spot_no_browser">A Prism nem tudta megnyitni a böngésződet. Próbáld újra.</string>
+    <string name="d_spot_browser_done">A Spotify válaszolt. Bezárhatod ezt a lapot, és visszamehetsz a Prism Musicba.</string>
+    <string name="d_spot_no_browser">A Prism Music nem tudta megnyitni a böngésződet. Próbáld újra.</string>
     <string name="d_spot_keep_in_step_sub">Újraolvasás megnyitáskor és naponta egyszer</string>
-    <string name="d_spot_keep_in_step_info">Ha megnyitod valamelyiket, a Prism megkérdezi a Spotifyt, hogy változott-e, és ha igen, újra beolvassa. Mindenképp mindegyiket újraolvassa naponta egyszer, amíg a Prism nyitva van.</string>
+    <string name="d_spot_keep_in_step_info">Ha megnyitod valamelyiket, a Prism Music megkérdezi a Spotifyt, hogy változott-e, és ha igen, újra beolvassa. Mindenképp mindegyiket újraolvassa naponta egyszer, amíg a Prism Music nyitva van.</string>
     <!-- Under the switches: what the phone has that this computer doesn't yet. -->
     <string name="d_spot_later">A Kedvelt dalok mindkét irányban, a Legutóbbi lejátszások és a Top dalok és előadók a telefonodon működnek. A számítógépre később érkeznek meg.</string>
     <!-- Uploads (B9): the page's drop line. -->
@@ -390,8 +390,8 @@
     <string name="d_guide_library_body">A kedvelt dalaid és a lejátszási listáid szinkronban maradnak a YouTube Musickal. A Könyvtár Blend funkciójával QR-kóddal vagy beillesztett kóddal keverheted az ízlésedet egy baráttal.</string>
     <string name="d_guide_looks_body">A színeket, az üveghatást, a hátteret és a betűtípusokat a Beállítások → Arculatok alatt szabhatod testre, vagy illessz be egy arculatkódot a telefonodról.</string>
     <string name="d_guide_links_title">Linkek és fájlok</string>
-    <string name="d_guide_links_body">Illessz be vagy húzz a Prismre bármilyen YouTube Music, YouTube vagy prism:// linket, és azonnal megnyílik.</string>
-    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Desktop %1$s verziójában.</string>
+    <string name="d_guide_links_body">Illessz be vagy húzz a Prism Musicra bármilyen YouTube Music, YouTube vagy prism:// linket, és azonnal megnyílik.</string>
+    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Music Desktop %1$s verziójában.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB letöltés, %2$s MB ezen a számítógépen</string>
     <string name="d_sing_separates_each_song_s_voice">Az Éneklés ezen a számítógépen választja szét minden dal énekhangját a zenétől, szerver nélkül. Egyszeri letöltés kell hozzá: %1$s.</string>
@@ -401,27 +401,27 @@
     <string name="d_the_playing_song_and_the_next">A játszott és a következő dalt a háttérben akkor is szétválasztja, ha az Éneklés ki van kapcsolva. Zenelejátszás közben ez jobban terheli a processzort.</string>
     <string name="d_mic_blocked">A Windows nem engedi az alkalmazásoknak a mikrofon használatát. Kapcsold be a Windows adatvédelmi beállításaiban az \"Asztali alkalmazások hozzáférhetnek a mikrofonhoz\" opciót, majd próbáld újra.</string>
     <string name="d_mic_busy">Egy másik alkalmazás használja a mikrofont. Zárd be, és próbáld újra.</string>
-    <string name="d_mic_silent">A Prism csak csendet hall. Lehet, hogy a Windows nem engedi az alkalmazásoknak a mikrofon használatát: ellenőrizd az \"Asztali alkalmazások hozzáférhetnek a mikrofonhoz\" opciót a Windows adatvédelmi beállításaiban.</string>
+    <string name="d_mic_silent">A Prism Music csak csendet hall. Lehet, hogy a Windows nem engedi az alkalmazásoknak a mikrofon használatát: ellenőrizd az \"Asztali alkalmazások hozzáférhetnek a mikrofonhoz\" opciót a Windows adatvédelmi beállításaiban.</string>
     <string name="d_open_mic_settings">Mikrofonbeállítások megnyitása</string>
-    <string name="d_recognize_kept">Legközelebb, amikor a Prism online lesz, megkeresi. A Felismert alatt találod.</string>
+    <string name="d_recognize_kept">Legközelebb, amikor a Prism Music online lesz, megkeresi. A Felismert alatt találod.</string>
     <string name="d_recognize_hint">Felismerheted a közeledben szóló dalt</string>
     <!-- desktop/devices -->
     <string name="d_this_computer">Ez a számítógép</string>
     <string name="d_remote_search_no_answer">A keresés nem válaszolt. Próbáld újra.</string>
     <string name="d_connect_sign_in_there">Ha ezt a számítógépet be akarod jelentkeztetni, nyisd meg rajta a Bejelentkezést, és onnan párosítsd.</string>
-    <string name="d_find_devices">Hangszórók, tévék és Prismek keresése</string>
-    <string name="d_find_devices_info">Hangszórókat, tévéket, Chromecastokat és más Prismes eszközöket keres az otthoni hálózatodon. A Windows egyszer megkérdezheti, hogy a Prism használhatja-e a hálózatodat.</string>
+    <string name="d_find_devices">Hangszórók, tévék és Prism Musicos eszközök keresése</string>
+    <string name="d_find_devices_info">Hangszórókat, tévéket, Chromecastokat és más Prism Musicos eszközöket keres az otthoni hálózatodon. A Windows egyszer megkérdezheti, hogy a Prism Music használhatja-e a hálózatodat.</string>
     <string name="d_move_to">Áthelyezés ide: %1$s</string>
     <string name="d_type_the_code_shown">Írd be a megjelenő hatjegyű kódot.</string>
-    <string name="d_prism_tv">Prism TV</string>
+    <string name="d_prism_tv">Prism Music TV</string>
     <!-- desktop/spotify-web -->
     <string name="d_spot_signin_no_browser">A bejelentkezéshez Microsoft Edge vagy Google Chrome kell ezen a számítógépen.</string>
     <string name="d_spot_signin_window">A Spotify bejelentkezési oldala egy saját kis ablakban nyílik meg. Bejelentkezés után magától bezárul.</string>
     <string name="d_spot_signin_waiting">Jelentkezz be a Spotifyba a megnyílt ablakban…</string>
     <string name="d_spot_signin_on_computer">A bejelentkezésed ezen a számítógépen marad, a Windows-fiókodhoz védetten, és sosem kerül biztonsági mentésbe.</string>
-    <string name="d_spot_session_about">A Spotify saját oldalán jelentkeztél be. A bejelentkezés csak ezen a számítógépen marad, a Windows-fiókodhoz védetten, és sosem kerül biztonsági mentésbe. A Prism csak a kedvelt dalaidat és a lejátszási listáidat olvassa. A Spotifyon soha semmi nem változik.</string>
+    <string name="d_spot_session_about">A Spotify saját oldalán jelentkeztél be. A bejelentkezés csak ezen a számítógépen marad, a Windows-fiókodhoz védetten, és sosem kerül biztonsági mentésbe. A Prism Music csak a kedvelt dalaidat és a lejátszási listáidat olvassa. A Spotifyon soha semmi nem változik.</string>
     <string name="d_spot_session_playlists_info">A Spotify-lejátszási listáid Spotify jelöléssel jelennek meg a Könyvtárban, és a YouTube Music megfelelőiken keresztül szólnak, a Spotify sorrendjében. A dalokat egyszer párosítja és megjegyzi. Ha kikapcsolod, eltűnnek a Könyvtárból.</string>
-    <string name="d_spot_session_likes_info">A Spotifyon kedvelt dalaid Spotify jelölésű lejátszási listaként jelennek meg a Könyvtárban, és a YouTube Music megfelelőiken keresztül szólnak. A Spotifyba semmi nem íródik vissza, és a Prismben kedvelt dalaid változatlanok maradnak.</string>
+    <string name="d_spot_session_likes_info">A Spotifyon kedvelt dalaid Spotify jelölésű lejátszási listaként jelennek meg a Könyvtárban, és a YouTube Music megfelelőiken keresztül szólnak. A Spotifyba semmi nem íródik vissza, és a Prism Musicban kedvelt dalaid változatlanok maradnak.</string>
     <string name="d_spot_session_followed_info">Be: a Spotifyon követett lejátszási listák maguktól bekerülnek a Könyvtárba, az első 50, és naprakészek maradnak. Ki: csak a saját lejátszási listáid kerülnek be.</string>
     <string name="d_spot_session_later">Az utoljára játszott és a Legjobb dalok és előadók saját fejlesztői alkalmazásodat igénylik: a Spotify nem adja ki őket ennek a bejelentkezésnek.</string>
     <string name="d_spot_session_subtitle">A Spotify saját oldalán bejelentkezve · csak olvasható</string>
@@ -437,7 +437,7 @@
     <string name="d_offline_smart_info">Egy közös hely a zenének ezen a számítógépen: az előre betöltött dalok megmaradnak, a legvalószínűbben következő dalokat pedig apránként előre letölti. Ha betelik, azok a dalok adnak helyet, amelyekhez a legkevésbé valószínű, hogy visszatérsz. Ezen a számítógépen tanulja meg abból, mit játszol le, hallgatsz végig, hagysz ki és kedvelsz.</string>
     <string name="d_offline_space_info">Hely körülbelül %1$s dalnak · %2$s használt · %3$s szabad ezen a számítógépen</string>
     <string name="d_offline_not_here">Offline vagy, és ez nincs ezen a számítógépen</string>
-    <string name="d_offline_own_files_info">A zenemappáidban MP3, AAC (.m4a) vagy Ogg/Opus fájlként meglévő dalok (Könyvtár → Helyi fájlok) a stream helyett a fájlodból szólnak. A Prism csak olyan fájlt használ, amelyről biztos, hogy ugyanaz a dal (azonos cím, előadó és hossz), és csak ha nem rosszabb a streamnél: 128 kbps (Opusnál 96) vagy 44,1 kHz alatt a stream szól. Az ugyanazon dal veszteségmentes fájlja az első. A fájljaidat soha nem módosítja, nem mozgatja és nem törli.</string>
+    <string name="d_offline_own_files_info">A zenemappáidban MP3, AAC (.m4a) vagy Ogg/Opus fájlként meglévő dalok (Könyvtár → Helyi fájlok) a stream helyett a fájlodból szólnak. A Prism Music csak olyan fájlt használ, amelyről biztos, hogy ugyanaz a dal (azonos cím, előadó és hossz), és csak ha nem rosszabb a streamnél: 128 kbps (Opusnál 96) vagy 44,1 kHz alatt a stream szól. Az ugyanazon dal veszteségmentes fájlja az első. A fájljaidat soha nem módosítja, nem mozgatja és nem törli.</string>
     <string name="d_offline_lossless_files">Veszteségmentes fájlok lejátszása</string>
     <string name="d_offline_lossless_files_info">A zenemappáidban lévő (Könyvtár → Helyi fájlok) egyező FLAC, ALAC és WAV fájlok a stream helyett szólnak, teljes felbontásban.</string>
     <string name="d_offline_tile_local">Dalok a mappáidban</string>
@@ -445,7 +445,7 @@
     <string name="d_offline_add_folder">Mappa hozzáadása</string>
     <string name="d_offline_remove_folder">Mappa eltávolítása (a fájlok megmaradnak)</string>
     <string name="d_offline_local_empty">Adj hozzá egy mappát a zenéddel: a dalai itt jelennek meg, és erről a számítógépről szólnak.</string>
-    <string name="d_offline_nothing_to_play">A Prism nem tudja lejátszani ezeket a fájlokat</string>
+    <string name="d_offline_nothing_to_play">A Prism Music nem tudja lejátszani ezeket a fájlokat</string>
     <string name="d_offline_lyrics_not_saved">Nem sikerült a dalszöveget ebbe a fájlba menteni. Lehet, hogy éppen szól, vagy egy másik programban meg van nyitva.</string>
     <string name="d_offline_size_gb">%1$s GB</string>
     <string name="d_offline_size_mb">%1$s MB</string>
@@ -454,27 +454,27 @@
     <string name="d_sound_seconds">%1$s s</string>
     <!-- /desktop/sound -->
     <!-- Phone/desktop sync (plan-sync.md, section Q) -->
-    <string name="d_sync_bringing">Jön a Prismed…</string>
+    <string name="d_sync_bringing">Jön a Prism Musicod…</string>
     <string name="d_sync_here">Itt vannak a telefonod lejátszási listái, Lookjai és a Replay</string>
-    <string name="d_sync_failed">Nem sikerült áthozni a Prismedet: %1$s</string>
+    <string name="d_sync_failed">Nem sikerült áthozni a Prism Musicodat: %1$s</string>
     <string name="d_sync_scan">Olvasd be ezt a QR-kódot a telefonod kamerájával</string>
     <string name="d_sync_typed">Nem sikerül beolvasni? A telefonon koppints erre: %1$s, és írd be: %2$s és %3$s.</string>
-    <string name="d_whats_new_sync_2">Olvasd be itt a QR-kódot a telefonod kamerájával: a Prism áthozza a lejátszási listáidat, Lookjaidat és a Replay-t, és ugyanazon a Wi-Fin szinkronban maradnak. Itt találod: %1$s.</string>
-    <string name="d_sync_too_long">Túl sokáig tartott. Ellenőrizd, hogy a telefon ugyanazon a Wi-Fin van, és a Prism nyitva van.</string>
+    <string name="d_whats_new_sync_2">Olvasd be itt a QR-kódot a telefonod kamerájával: a Prism Music áthozza a lejátszási listáidat, Lookjaidat és a Replay-t, és ugyanazon a Wi-Fin szinkronban maradnak. Itt találod: %1$s.</string>
+    <string name="d_sync_too_long">Túl sokáig tartott. Ellenőrizd, hogy a telefon ugyanazon a Wi-Fin van, és a Prism Music nyitva van.</string>
     <string name="d_sync_not_pairing">%1$s most nem párosít szinkronizáláshoz. Nyisd meg rajta az %2$s lehetőséget, majd próbáld újra.</string>
     <string name="d_sync_scan_signed_out_2">Itt nincs bejelentkezés: olvasd be a QR-kódot a telefon kamerájával. Ez párosítja ezt a számítógépet a szinkronizáláshoz, és bejelentkezteti, ha a telefonod be van jelentkezve.</string>
     <string name="d_sync_waiting">Várakozás a telefonra. Ha hamarosan nem szinkronizál, olvasd be újra a QR-kódot.</string>
     <string name="d_sync_mark_failed">Bejelentkezve itt: %1$s, de a szinkronizálási párosítást nem sikerült menteni. Olvasd be újra a QR-kódját.</string>
-    <string name="d_sync_firewall">A Windows megkérdezheti, használhatja-e a Prism a hálózatodat. Válaszd az Engedélyezés lehetőséget. Az otthoni Wi-Fi-t a Windows beállításaiban Magánhálózatra kell állítani.</string>
+    <string name="d_sync_firewall">A Windows megkérdezheti, használhatja-e a Prism Music a hálózatodat. Válaszd az Engedélyezés lehetőséget. Az otthoni Wi-Fi-t a Windows beállításaiban Magánhálózatra kell állítani.</string>
     <string name="d_once_lastfm">A Last.fm itt %1$s néven csatlakozik, innen: %2$s</string>
     <string name="d_once_settings">Innen másolt beállítások (%1$s): %2$d</string>
     <string name="d_once_spotify">%1$s használja a Spotifyt. Itt is bejelentkezel a Spotifyba?</string>
-    <string name="d_override_offline_mode_info">Minden internetes kérést leállít, így a Prism csak ezen a számítógépen már meglévő zenéket, dalszövegeket és borítókat használja. Az otthoni hálózaton az átküldés, a szinkronizálás és a Közös hallgatás továbbra is működik.</string>
-    <string name="d_live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni lejátszósáv azt a számot mutatja. Innen vezérelheted, vagy kattints a „Lejátszás itt” gombra, hogy ezen a számítógépen hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>
+    <string name="d_override_offline_mode_info">Minden internetes kérést leállít, így a Prism Music csak ezen a számítógépen már meglévő zenéket, dalszövegeket és borítókat használja. Az otthoni hálózaton az átküldés, a szinkronizálás és a Közös hallgatás továbbra is működik.</string>
+    <string name="d_live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni lejátszósáv azt a számot mutatja. Innen vezérelheted, vagy kattints a „Lejátszás itt” gombra, hogy ezen a számítógépen hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism Music meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>
     <string name="d_pause_canvas_hidden">Canvas szüneteltetése, amíg rejtve van</string>
-    <string name="d_pause_canvas_hidden_info">Amíg a Prism kis méretben vagy az értesítési területen van, nem keres és nem tölt le Canvast. Amikor újra megnyitod a Prismet, néhány másodpercbe telhet, mire megjelenik.</string>
+    <string name="d_pause_canvas_hidden_info">Amíg a Prism Music kis méretben vagy az értesítési területen van, nem keres és nem tölt le Canvast. Amikor újra megnyitod a Prism Musicot, néhány másodpercbe telhet, mire megjelenik.</string>
     <string name="d_party_paste">Bulilink beillesztése</string>
     <string name="d_party_copied">Link másolva. Illeszd be egy üzenetbe a barátaidnak.</string>
-    <string name="d_party_waits">Magától elindul, ha a Prism akkor fut.</string>
+    <string name="d_party_waits">Magától elindul, ha a Prism Music akkor fut.</string>
     <string name="d_whats_new_cards">Tartsd nyomva a dalszöveg egy sorát, válassz legfeljebb ötöt, majd kattints: %1$s. Válassz az öt stílus közül, valamint: %2$s vagy %3$s, aztán mentsd vagy másold a kártyát.</string>
 </resources>

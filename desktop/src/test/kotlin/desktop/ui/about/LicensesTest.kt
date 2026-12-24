@@ -46,7 +46,7 @@ class LicensesTest {
     @Test
     fun theJavaRuntimeAndBundledPartsAreListed() {
         val names = Licenses.libraries.map { it.name }
-        listOf("Java runtime (OpenJDK)", "Skia (inside Skiko)", "V8 (inside Javet)", "EJS", "Outfit (Prism's typeface)")
+        listOf("Java runtime (OpenJDK)", "Skia (inside Skiko)", "V8 (inside Javet)", "EJS", "Outfit (Prism Music's typeface)")
             .forEach { assertTrue("$it is not listed", it in names) }
     }
 

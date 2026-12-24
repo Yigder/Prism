@@ -103,7 +103,7 @@ class RemoteServerTest {
             // The page itself, with its locks on.
             val page = request(port, "GET", "/")
             assertEquals(200, page.status)
-            assertTrue(page.body.contains("Prism Remote"))
+            assertTrue(page.body.contains("Prism Music Remote"))
             assertTrue(page.headers["content-security-policy"]!!.contains("script-src 'self'"))
             assertEquals("DENY", page.headers["x-frame-options"])
             assertEquals(200, request(port, "GET", "/remote.js").status)

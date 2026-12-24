@@ -109,7 +109,7 @@ object Licenses {
             listOf("dev.chrisbanes.haze")),
         Library("JSR 305 and JSpecify annotations", "FindBugs, the JSpecify authors", "Apache-2.0", listOf("apache-2.0"),
             "https://jspecify.dev", listOf("com.google.code.findbugs:jsr305", "org.jspecify")),
-        Library("Outfit (Prism's typeface)", "The Outfit Project Authors", "SIL Open Font License 1.1", listOf("outfit"),
+        Library("Outfit (Prism Music's typeface)", "The Outfit Project Authors", "SIL Open Font License 1.1", listOf("outfit"),
             "https://github.com/Outfitio/Outfit-Fonts"),
         // The phone's other typefaces (Text → Font), the same files (app/src/main/res/font).
         Library("Manrope (the clean font)", "The Manrope Project Authors", "SIL Open Font License 1.1", listOf("manrope"),
