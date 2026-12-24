@@ -53,6 +53,7 @@ object MainThreadWatch {
         var sampledMessage = -1L
         var taken = 0
         var nextAt = 0L
+        val late = LateGuard()
         while (true) {
             // Turned off: asleep until it's turned on again (it used to wake twice a second for nothing).
             if (!on) { java.util.concurrent.locks.LockSupport.park(this); continue }
@@ -61,7 +62,7 @@ object MainThreadWatch {
             if (start == 0L) { Thread.sleep(16); continue }
             if (id != sampledMessage) { sampledMessage = id; taken = 0; nextAt = start + FIRST_SAMPLE_MS }
             val now = SystemClock.uptimeMillis()
-            if (taken < 4 && now >= nextAt) {
+            if (taken < 4 && now >= nextAt && !late.runsLate(now)) {
                 val stack = runCatching { main.stackTrace }.getOrNull()
                 // Still the same message? Then the sample belongs to it.
                 if (stack != null && message == id && startedAt == start) {
@@ -71,8 +72,22 @@ object MainThreadWatch {
                 nextAt = now + SAMPLE_EVERY_MS
             }
             // Until the next sample is due (or a fresh look at the next message).
-            Thread.sleep((nextAt - SystemClock.uptimeMillis()).coerceIn(4L, 16L))
+            val asked = (nextAt - SystemClock.uptimeMillis()).coerceIn(4L, 16L)
+            val before = SystemClock.uptimeMillis()
+            Thread.sleep(asked)
+            late.slept(asked, SystemClock.uptimeMillis() - before, SystemClock.uptimeMillis())
         }
+    }
+
+    /**
+     * Whether the phone itself runs late: this thread woke long after it asked to. Taking the main thread's stack then
+     * can take Android seconds, and at 10 s it closes the app ("Thread suspension timed out", 1.9.1 check), so samples
+     * are left out until the phone has kept time for a while.
+     */
+    internal class LateGuard {
+        private var until = 0L
+        fun slept(askedMs: Long, tookMs: Long, now: Long) { if (tookMs - askedMs >= OVERSLEPT_MS) until = now + CALM_MS }
+        fun runsLate(now: Long): Boolean = now < until
     }
 
     // A slow phone drops frames one after another while it scrolls: a few are logged in full, the rest counted, so the
@@ -119,6 +134,8 @@ object MainThreadWatch {
     private const val STALL_MS = 32L
     private const val FIRST_SAMPLE_MS = 24L
     private const val SAMPLE_EVERY_MS = 40L
+    private const val OVERSLEPT_MS = 100L
+    private const val CALM_MS = 3_000L
     private const val INNER_FRAMES = 5
     private const val MAX_FRAMES = 14
     private const val WINDOW_MS = 2_000L
