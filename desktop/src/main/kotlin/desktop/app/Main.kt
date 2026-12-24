@@ -772,6 +772,11 @@ fun main(args: Array<String>) {
 
             // The lock is let go by the shutdown, after the database is closed.
             fun quitApp() = exitApplication()
+            // An installer that finds Prism open, a sign-out, the PC shutting down: the same way out.
+            DisposableEffect(Unit) {
+                val requests = desktop.os.CloseRequests.listen { javax.swing.SwingUtilities.invokeLater(::quitApp) }
+                onDispose { requests?.close() }
+            }
 
             fun closeMainWindow() {
                 // Never hidden where there's no tray to bring it back from.

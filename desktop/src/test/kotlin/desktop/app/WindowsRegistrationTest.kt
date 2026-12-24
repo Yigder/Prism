@@ -101,4 +101,19 @@ class WindowsRegistrationTest {
         assertFalse(WindowsRegistration.needsWrite(printed, openWithQuery = "x", nameQuery = named, exe = exe))
         assertTrue(WindowsRegistration.needsWrite(printed.replace("Prism.exe", "Old.exe"), "x", named, exe))
     }
+
+    // The installer writes the same entries (so that uninstalling takes them away): both lists have to say the same.
+    @Test fun theInstallerKeepsTheSameEntries() {
+        val script = listOf(java.io.File("installer/name-msi.ps1"), java.io.File("desktop/installer/name-msi.ps1")).first { it.isFile }.readText()
+        val types = Regex("""\$audio = '([^']+)'""").find(script)!!.groupValues[1].split(' ')
+        assertEquals(SUPPORTED_AUDIO_EXTENSIONS.sorted(), types)
+        // Each key and value's name, as the script has them.
+        val root = "HKCU\\Software\\Classes\\"
+        val kinds = Regex("""@\('(prism|Prism\.AudioFile)', """).findAll(script).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("prism", WindowsRegistration.PROG_ID), kinds)
+        val perKind = Regex("""Add-Reg "?\$\(?\$?kind\[0\]\)?(\S*?)"? \$null""").findAll(script).map { it.groupValues[1] }.toList()
+        val installer = kinds.flatMap { k -> perKind.map { root + k + it to null } } + (root + "prism" to "URL Protocol") +
+            types.map { root + ".$it\\OpenWithProgids" to WindowsRegistration.PROG_ID }
+        assertEquals(WindowsRegistration.values("C:\\Prism.exe").map { it.key to it.name }.toSet(), installer.toSet())
+    }
 }
