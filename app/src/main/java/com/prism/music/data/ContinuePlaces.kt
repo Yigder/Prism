@@ -29,10 +29,14 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
     @Serializable
     data class Place(val id: String, val songId: String, val index: Int, val total: Int, val at: Long)
 
-    /** The list being played: its songs in order, and those of them the queue left out (explicit, greyed, offline). */
+    /**
+     * The list being played: its songs in order, and those of them the queue left out (explicit, greyed, offline). [last]
+     * and [running] are where it was when another list took over (see [older]); while it plays, prefs have them.
+     */
     @Serializable
     private data class Session(
         val id: String, val originId: String, val title: String, val ids: List<String>, val out: Set<String> = emptySet(),
+        val last: Int = -1, val running: Boolean = false,
     )
 
     private val prefs = context.getSharedPreferences("continue_places", Context.MODE_PRIVATE)
@@ -46,6 +50,8 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
     /** Episodes taken off the row, with how far they had got by then ([EpisodeProgress.Entry.updatedAt]). */
     val hiddenEpisodes: StateFlow<Map<String, Long>> = hidden_
     private var session = read(SESSION, Session.serializer())
+    /** The lists played before it, newest first: one of them can come back from Earlier queues and go on where it was. */
+    private var older = read(OLDER, ListSerializer(Session.serializer())).orEmpty()
 
     private fun <T> read(key: String, serializer: kotlinx.serialization.KSerializer<T>): T? =
         prefs.getString(key, null)?.let { runCatching { json.decodeFromString(serializer, it) }.getOrNull() }
@@ -59,8 +65,16 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
             else -> null
         }
         if (id == null || shuffle || source.kind != QueueKind.ALBUM && source.kind != QueueKind.PLAYLIST) return
-        keep(Session(id, source.originId.orEmpty(), source.title, songs))
-        prefs.edit().putInt(LAST, -1).putBoolean(RUNNING, false).apply()
+        takeOver(Session(id, source.originId.orEmpty(), source.title, songs))
+    }
+
+    /** [s] is the list being played from now on; the one before it stays among the [older] ones. */
+    private fun takeOver(s: Session) {
+        val before = session?.copy(last = prefs.getInt(LAST, -1), running = prefs.getBoolean(RUNNING, false))
+        older = (listOfNotNull(before) + older).filter { it.id != s.id }.take(OLDER_KEPT)
+        prefs.edit().putString(OLDER, json.encodeToString(ListSerializer(Session.serializer()), older))
+            .putInt(LAST, s.last).putBoolean(RUNNING, s.running).apply()
+        keep(s)
     }
 
     /** Of the list's songs, only [queued] went into the queue: the others are stepped over, not skipped by the listener. */
@@ -94,7 +108,9 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
      * so far isn't its end.
      */
     fun heard(source: QueueSource, songId: String, shuffled: Boolean, filling: Boolean) {
-        val s = session?.takeIf { playing(it, source) } ?: return
+        val s = session?.takeIf { playing(it, source) }
+            // An earlier queue brought back: its list goes on from where it was.
+            ?: older.firstOrNull { playing(it, source) && songId in it.ids }?.also(::takeOver) ?: return
         if (shuffled || paused()) {
             prefs.edit().putInt(LAST, -1).apply()
             return
@@ -118,6 +134,10 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
             session = null
             prefs.edit().remove(SESSION).apply()
         }
+        if (older.any { it.id == id }) {
+            older = older.filter { it.id != id }
+            prefs.edit().putString(OLDER, json.encodeToString(ListSerializer(Session.serializer()), older)).apply()
+        }
         save(places_.value - id)
     }
 
@@ -137,6 +157,9 @@ class ContinuePlaces(context: Context, private val paused: () -> Boolean = { fal
         const val PLACES = "places"
         const val HIDDEN = "hidden_episodes"
         const val SESSION = "session"
+        const val OLDER = "sessions_older"
+        /** As many as Earlier queues keeps. */
+        const val OLDER_KEPT = 5
         const val LAST = "session_last"
         const val RUNNING = "session_running"
         const val KEEP = 30

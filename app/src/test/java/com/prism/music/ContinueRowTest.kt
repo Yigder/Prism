@@ -163,6 +163,38 @@ class ContinueRowTest : HomePagesHarness() {
         assertEquals(3, again.places.value.getValue("PLroad").index)
     }
 
+    @Test fun aListBroughtBackFromEarlierQueuesGoesOnFromItsPlace() {
+        val other = PlaylistItem("PLother", "Other", "Playlist", null)
+        fun between(p: ContinuePlaces) {
+            p.begin(source(other), listOf("x", "y", "z"), false)
+            p.hear(source(other), "x", "y")
+        }
+        val p = ContinuePlaces(app)
+        p.begin(source(), ids, false)
+        p.hear(source(), "a", "b")
+        between(p)
+        assertEquals(1, p.places.value.getValue("PLroad").index)
+        // Back at the song it stopped at, and on.
+        p.hear(source(), "b")
+        assertEquals(1, p.places.value.getValue("PLroad").index)
+        p.hear(source(), "c", "d")
+        assertEquals("d", p.places.value.getValue("PLroad").songId)
+        assertEquals("the other one's place stays", 1, p.places.value.getValue("PLother").index)
+        // And back again after Prism was closed: the queue may have only its title.
+        val again = ContinuePlaces(app)
+        again.hear(QueueSource(QueueKind.OTHER, "Other"), "y", "z")
+        assertNull("finished", again.places.value["PLother"])
+        again.hear(source(), "d", "e")
+        assertNull("finished", again.places.value["PLroad"])
+        // Played from the start again, it isn't kept twice; taken off the row, it stays off.
+        again.begin(source(), ids, false)
+        again.hear(source(), "a", "b")
+        between(again)
+        again.remove("PLroad")
+        again.hear(source(), "b", "c")
+        assertNull(again.places.value["PLroad"])
+    }
+
     @Test fun aChangedListCarriesOnAtItsSongOrAtTheNearestPlace() {
         val place = ContinuePlaces.Place("PLroad", "c", 2, 5, 1L)
         assertEquals("moved", 4, ContinueRow.resumeAt(listOf("x", "a", "b", "d", "c"), place))
