@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withTimeoutOrNull
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -3198,10 +3199,41 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** I297 (1.8.9.6, #812): which presses of the car's next / previous are a hold ([CarHoldSeek]). */
     private val carHold = CarHoldSeek()
 
+    // Android Auto often sends a hold as a run of Next commands, with no release. Keep the first one
+    // out of Media3 until we know it's a tap. Go through the session player so shuffle and skip fades still work.
+    private var carTap: CarTap? = null
+
+    private inner class CarTap(val from: String, val command: Int, val at: Long, var keyDown: Boolean) {
+        val forward = sessionSkipKind(command) == SkipKind.NEXT
+        private val song = songShown()?.mediaId
+        private val timeout = scope.launch(Dispatchers.Main.immediate) {
+            delay(CarHoldSeek.WINDOW_MS + 1) // A repeat right at the boundary still counts.
+            // A real key's first Android repeat can arrive later. Bound the wait in case the release is lost.
+            if (keyDown) delay(CarHoldSeek.STILL_DOWN_MS - CarHoldSeek.WINDOW_MS)
+            skip()
+        }
+
+        fun cancel() {
+            timeout.cancel()
+            carTap = null
+        }
+
+        fun skip() {
+            cancel()
+            if (song != songShown()?.mediaId || !sessionPlayer.isCommandAvailable(command)) return
+            when (command) {
+                Player.COMMAND_SEEK_TO_NEXT -> sessionPlayer.seekToNext()
+                Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM -> sessionPlayer.seekToNextMediaItem()
+                Player.COMMAND_SEEK_TO_PREVIOUS -> sessionPlayer.seekToPrevious()
+                Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM -> sessionPlayer.seekToPreviousMediaItem()
+            }
+        }
+    }
+
     /**
      * I297: a hold seeks [deltaMs] in the song shown (the chosen one during a skip-blend), kept inside it ([CarHoldSeek.target]).
-     * A song still loading (the hold's first press has just skipped to it) has no length in the player yet: the song's own
-     * is used, and with neither a forward hold stays put. Playing or paused stays as it was. Returns where it landed.
+     * For a song still loading, use the song's own length. With neither length a forward hold stays put.
+     * Playing or paused stays as it was. Returns where it landed.
      */
     private fun holdSeek(deltaMs: Long): Long {
         val songMs = (songShown()?.toSong()?.durationSec ?: 0) * 1000L
@@ -3211,11 +3243,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     /** I297: the diagnostics log's line for one press of next / previous, held or not, so a log shows what a car sends. */
-    private fun logHold(what: String, from: String, press: CarHoldSeek.Press, on: Boolean, landedMs: Long?) {
+    private fun logHold(what: String, from: String, press: CarHoldSeek.Press, on: Boolean, landedMs: Long?, waiting: Boolean = false) {
         if (!AudioDiagnostics.enabled) return
         val gap = press.gapMs?.let { "$it ms after the last" } ?: "the first"
         val seek = press.seekMs ?: 0L
         val outcome = when {
+            waiting -> "waiting for a repeat before skipping"
             landedMs != null -> "a hold: seek ${if (seek > 0) "+" else ""}${seek / 1000} s to ${landedMs / 1000} s, kept ${player.currentMediaItem?.mediaId}"
             !on && press.hold ->"would be a hold, but \"Hold next or previous in the car to seek\" is off: a skip"
             else -> "a skip"
@@ -3224,44 +3257,79 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     /**
-     * I297: a next / previous from a car controller (Android Auto's wheel and screen buttons arrive this way, as repeated
-     * commands with no repeat count). The same one again within [CarHoldSeek.WINDOW_MS] is a hold: with the switch on it
-     * seeks instead, and Media3 is told the command was skipped. Null: the command goes ahead as always.
+     * Take over both the initial press and its repeats. A different button ends the wait for the first tap.
+     * A car may also send an explicit fast-forward / rewind when the driver keeps holding the button.
      */
-    private fun carHoldCommand(controller: MediaSession.ControllerInfo, playerCommand: Int): Int? {
+    private fun carHoldCommand(controller: MediaSession.ControllerInfo, playerCommand: Int, key: KeyEvent? = null): Int? {
         val forward = when (playerCommand) {
-            Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM -> true
-            Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM -> false
+            Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM, Player.COMMAND_SEEK_FORWARD -> true
+            Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM, Player.COMMAND_SEEK_BACK -> false
             else -> return null
         }
         val s = c.settings.current
         val on = s.behavior.carHoldSeeks
-        val press = carHold.command("${controller.packageName}/${controller.uid}", forward, SystemClock.uptimeMillis(), on, s.holdSeekSeconds)
+        val from = "${controller.packageName}/${controller.uid}"
+        val tap = carTap
+        val same = tap?.from == from && tap.forward == forward
+        val seek = playerCommand == Player.COMMAND_SEEK_FORWARD || playerCommand == Player.COMMAND_SEEK_BACK
+        if (seek && !on) return null
+        val now = SystemClock.uptimeMillis()
+        val explicitHold = when {
+            key?.action == KeyEvent.ACTION_UP -> {
+                if (!same || !tap.keyDown || tap.command != playerCommand) return null
+                tap.keyDown = false
+                if (key.isCanceled) {
+                    tap.cancel()
+                    carHold.resetCommand(from)
+                    return SessionResult.RESULT_INFO_SKIPPED
+                }
+                // Some wheels send only down and up, others send a quick pair for every repeat.
+                val heldMs = maxOf(now - tap.at, key.eventTime - key.downTime)
+                if (heldMs < CarHoldSeek.WINDOW_MS) return SessionResult.RESULT_INFO_SKIPPED
+                true
+            }
+            seek -> true
+            key != null -> key.repeatCount > 0 || key.isLongPress || (same && tap.keyDown)
+            else -> false
+        }
+        val press = carHold.command(from, forward, now, on, s.holdSeekSeconds, explicitHold)
+        if (same && press.hold) tap.cancel() else tap?.skip()
         val landed = press.seekMs?.let { holdSeek(it) }
-        logHold(if (forward) "next" else "previous", controller.packageName, press, on, landed)
-        return if (landed != null) SessionResult.RESULT_INFO_SKIPPED else null
+        if (on && !press.hold) carTap = CarTap(from, playerCommand, now, key != null)
+        logHold(if (forward) "next" else "previous", controller.packageName, press, on, landed, waiting = carTap != null)
+        return if (on) SessionResult.RESULT_INFO_SKIPPED else null
     }
 
     /**
-     * I297: a media key (Bluetooth, wired, a car without Android Auto). A held next / previous (repeat count, pressed
-     * again while still down, or again within [CarHoldSeek.WINDOW_MS]) seeks with the switch on; true when it did.
+     * A car controller's media keys follow the same path as its commands. Bluetooth and wired controllers still
+     * pass their first key through, then seek on repeats when the switch is on.
      *
      * Never for the notification's own buttons (or Prism's own screens): Media3 1.11 sends each tap there as a lone
      * ACTION_DOWN key event, no release (PlaybackPendingIntentBuilder), through the service's start, from the media
      * notification controller, or with that not connected yet, a stand-in caller named after Prism's own package or
      * [MEDIA3_SERVICE_CALLER]. Those taps always skip.
      */
-    private fun carHoldKey(session: MediaSession, controller: MediaSession.ControllerInfo, key: android.view.KeyEvent): Boolean {
+    private fun carHoldKey(session: MediaSession, controller: MediaSession.ControllerInfo, key: KeyEvent): Boolean {
         val notification = runCatching { session.isMediaNotificationController(controller) }.getOrDefault(false)
         if (notification || controller.packageName == packageName || controller.packageName == MEDIA3_SERVICE_CALLER) return false
-        val down = key.action == android.view.KeyEvent.ACTION_DOWN
-        if (!down && key.action != android.view.KeyEvent.ACTION_UP) return false
+        val down = key.action == KeyEvent.ACTION_DOWN
+        if (!down && key.action != KeyEvent.ACTION_UP) return false
         val s = c.settings.current
         val on = s.behavior.carHoldSeeks
+        if (on && isCar(session, controller)) {
+            val command = when (key.keyCode) {
+                KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_SKIP_FORWARD -> Player.COMMAND_SEEK_TO_NEXT
+                KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD -> Player.COMMAND_SEEK_TO_PREVIOUS
+                KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> Player.COMMAND_SEEK_FORWARD
+                KeyEvent.KEYCODE_MEDIA_REWIND -> Player.COMMAND_SEEK_BACK
+                else -> return false
+            }
+            return carHoldCommand(controller, command, key) != null
+        }
         val press = carHold.key("${controller.packageName}/${controller.uid}", key.keyCode, down, key.repeatCount, SystemClock.uptimeMillis(), on, s.holdSeekSeconds)
             ?: return false
         val landed = press.seekMs?.let { holdSeek(it) }
-        logHold(android.view.KeyEvent.keyCodeToString(key.keyCode), controller.packageName, press, on, landed)
+        logHold(KeyEvent.keyCodeToString(key.keyCode), controller.packageName, press, on, landed)
         return landed != null
     }
 
@@ -3506,6 +3574,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
 
         override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
+            val from = "${controller.packageName}/${controller.uid}"
+            carTap?.takeIf { it.from == from }?.cancel()
+            carHold.resetCommand(from)
             if (carControllers.remove(controller)) carLyrics.carConnected = carControllers.isNotEmpty()
         }
 
@@ -3538,10 +3609,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         override fun onMediaButtonEvent(session: MediaSession, controllerInfo: MediaSession.ControllerInfo, intent: Intent): Boolean {
             val key = runCatching {
                 @Suppress("DEPRECATION")
-                intent.getParcelableExtra<android.view.KeyEvent>(Intent.EXTRA_KEY_EVENT)
+                intent.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT)
             }.getOrNull()
-            if (key?.action == android.view.KeyEvent.ACTION_DOWN) {
-                AudioDiagnostics.log("control", "media button ${android.view.KeyEvent.keyCodeToString(key.keyCode)} from ${controllerInfo.packageName}")
+            if (key?.action == KeyEvent.ACTION_DOWN) {
+                AudioDiagnostics.log("control", "media button ${KeyEvent.keyCodeToString(key.keyCode)} from ${controllerInfo.packageName}")
             }
             // The notification swiped away (Media3 sends it as a media button with this extra): the listener is closing
             // Prism (Reddit, 1.7.7: it came back once, then sat in "background activity" until stopped by hand).

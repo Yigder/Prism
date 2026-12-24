@@ -6245,7 +6245,7 @@
     <string name="download_now">Descargar ahora</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Mantener siguiente o anterior en el coche para buscar</string>
-    <string name="gb_car_hold_seeks_info">Mantener siguiente o anterior en el volante avanza o retrocede dentro de la canción en lugar de saltar una canción tras otra, con el mismo paso que al mantenerlos en Prism (10 s si eso está desactivado). Una sola pulsación sigue saltando. Muchos coches envían una pulsación larga como pulsaciones rápidas: la primera sigue saltando y una doble pulsación muy rápida también cuenta como mantener.</string>
+    <string name="gb_car_hold_seeks_info">Mantener siguiente o anterior en el volante avanza o retrocede dentro de la canción en lugar de saltar una canción tras otra, con el mismo paso que al mantenerlos en Prism (10 s si eso está desactivado). En Android Auto, una sola pulsación cambia de canción tras una breve espera. Dos pulsaciones muy rápidas cuentan como una pulsación larga. Por Bluetooth, la primera pulsación puede cambiar de canción.</string>
     <string name="floating_lyrics_size">Tamaño de las letras flotantes</string>
     <string name="floating_lyrics_size_info">Qué tan grande es el texto en la burbuja de letras flotantes.</string>
     <string name="playlist_length_format">Duración de la playlist</string>

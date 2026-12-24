@@ -12,16 +12,16 @@ import android.view.KeyEvent
  *   (Media3 1.11 drops those repeats without doing anything); Bluetooth AVRCP gives every press a fresh key event with
  *   repeat count 0 and no times, either as "pressed" again and again before one "released", or as quick press-release
  *   pairs. So a hold is a repeat count, or the same key pressed again while still down, or again within [WINDOW_MS].
- * - Android Auto's wheel and screen buttons come as the car controller's next / previous ([command]), with no repeat
- *   count at all: the same command from the same car again within [WINDOW_MS] counts as a hold.
+ * - Android Auto usually sends next / previous commands without a repeat count. The service waits out [WINDOW_MS]
+ *   before skipping. A repeat from the same car cancels that skip and seeks within the original song. Car media
+ *   keys go through the same [command] check, with an explicit repeat when available.
  *
- * In both cases the first press has already skipped by the time a hold can be seen, and a fast double tap can't be told
- * apart from a hold (the switch's ⓘ says so). Nothing here starts playback: it only says how far to seek.
+ * A fast double tap can look like a hold. Over Bluetooth the first press may already have skipped.
  */
 class CarHoldSeek {
     /**
-     * What one press comes to: whether it is part of a [hold], [seekMs] to move in the song (null: the press does what it
-     * always did, as with the switch off), the [gapMs] since the last press of the same, and [why], for the log.
+     * Whether a press is part of a [hold], [seekMs] to move in the song (null until a hold is recognized and enabled),
+     * the [gapMs] since the last press of the same button, and [why], for the log.
      */
     data class Press(val hold: Boolean, val seekMs: Long?, val gapMs: Long?, val why: String)
 
@@ -38,6 +38,10 @@ class CarHoldSeek {
     private var commandFrom: String? = null
     private var commandDirection = 0
     private var commandAt = NEVER
+
+    fun resetCommand(from: String) {
+        if (commandFrom == from) commandFrom = null
+    }
 
     /**
      * A media key from [from] (its controller's package and uid), [down] or up, seen at [nowMs] (uptime). Up only ends a
@@ -82,15 +86,19 @@ class CarHoldSeek {
 
     /**
      * A next ([forward]) or previous from a car controller ([from]: its package and uid) at [nowMs] (uptime): a hold when
-     * the same one came from the same car within [WINDOW_MS] of the last, and so on while they keep coming that fast.
+     * the same one came from the same car within [WINDOW_MS] of the last, or the car signalled a hold directly.
      */
-    fun command(from: String, forward: Boolean, nowMs: Long, on: Boolean, stepSeconds: Int): Press {
+    fun command(from: String, forward: Boolean, nowMs: Long, on: Boolean, stepSeconds: Int, explicitHold: Boolean = false): Press {
         val direction = if (forward) 1 else -1
         val same = from == commandFrom && direction == commandDirection && commandAt != NEVER
         val gap = if (same) nowMs - commandAt else null
-        val hold = same && isCarHold(commandAt, nowMs)
+        val hold = explicitHold || (same && isCarHold(commandAt, nowMs))
         commandFrom = from; commandDirection = direction; commandAt = nowMs
-        val why = if (hold) "again within $WINDOW_MS ms" else "a single press"
+        val why = when {
+            explicitHold -> "held key"
+            hold -> "again within $WINDOW_MS ms"
+            else -> "a single press"
+        }
         return Press(hold, if (on && hold) direction * stepMs(stepSeconds) else null, gap, why)
     }
 

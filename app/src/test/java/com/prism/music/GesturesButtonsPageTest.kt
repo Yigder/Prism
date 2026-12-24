@@ -264,7 +264,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         until("car_lyrics_on_phone") { it.carLyricsOnPhone }
         // car_hold_seeks (I297)
         tap(carHold)
-        until("car_hold_seeks") { it.behavior.carHoldSeeks }
+        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
 
         // lock_portrait, pip_mode
         tap(portrait)
@@ -412,15 +412,11 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         until("lyrics_cover_plays off") { !it.behavior.lyricsCoverPlays }
     }
 
-    /**
-     * I297 (1.8.9.6, #812): "Hold next or previous in the car to seek", a switch in Notification and car, off until switched
-     * on, its words behind the ⓘ (which says a fast double tap can't be told from a hold), found by search.
-     */
-    @Test fun carHoldSeekIsASwitchOffByDefault() {
+    @Test fun carHoldSeekIsOnByDefaultAndResetRestoresIt() {
         show()
         assertEquals("Hold next or previous in the car to seek", carHold)
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(carHold))
-        assertFalse(stored.behavior.carHoldSeeks)
+        assertTrue(stored.behavior.carHoldSeeks)
         assertTrue(rowIn(outside, carHold).fetchSemanticsNode().config[SemanticsProperties.TestTag] == SettingsTags.ROW_SWITCH)
         val e = SettingsIndex.entries.single { it.title == carHold }
         assertEquals(SettingsPageId.GESTURES_BUTTONS, e.page)
@@ -431,12 +427,11 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertTrue(info, "double press counts as a hold" in info && "single press still skips" in info)
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasText(info)).fetchSemanticsNodes().size)
         tap(carHold)
-        until("car_hold_seeks") { it.behavior.carHoldSeeks }
+        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
         assertEquals(1, changedRows())
-        // Reset this page lists it and turns it off.
         val lines = resetLines(confirm = true)
         assertTrue(lines.toString(), lines.any { it.startsWith(carHold) })
-        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
+        until("car_hold_seeks reset") { it.behavior.carHoldSeeks }
         assertEquals(0, changedRows())
     }
 

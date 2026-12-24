@@ -6336,7 +6336,7 @@
     <string name="download_now">Pobierz teraz</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Przytrzymaj następny lub poprzedni w aucie, by przewijać</string>
-    <string name="gb_car_hold_seeks_info">Przytrzymanie następnego lub poprzedniego na kierownicy przewija utwór zamiast przeskakiwać utwór za utworem, o taki sam krok jak przytrzymanie w Prism (10 s, gdy to jest wyłączone). Pojedyncze naciśnięcie nadal przeskakuje. Wiele aut wysyła przytrzymanie jako szybkie naciśnięcia: pierwsze i tak przeskakuje, a bardzo szybkie podwójne naciśnięcie też liczy się jako przytrzymanie.</string>
+    <string name="gb_car_hold_seeks_info">Przytrzymanie następnego lub poprzedniego na kierownicy przewija utwór zamiast przeskakiwać utwór za utworem, o taki sam krok jak przytrzymanie w Prism (10 s, gdy to jest wyłączone). W Android Auto jedno naciśnięcie zmienia utwór po krótkiej chwili. Dwa bardzo szybkie naciśnięcia liczą się jako przytrzymanie. Przez Bluetooth już pierwsze naciśnięcie może zmienić utwór.</string>
     <string name="floating_lyrics_size">Rozmiar pływającego tekstu</string>
     <string name="floating_lyrics_size_info">Jak duży jest tekst w dymku pływającego tekstu.</string>
     <string name="playlist_length_format">Długość playlisty</string>

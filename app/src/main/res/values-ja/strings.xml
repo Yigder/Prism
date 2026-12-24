@@ -6063,7 +6063,7 @@
     <string name="download_now">今すぐダウンロード</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">車で次へ / 前へを長押ししてシーク</string>
-    <string name="gb_car_hold_seeks_info">ハンドルの次へ・前へを長押しすると、曲を次々に飛ばす代わりに曲の中をシークします。シーク幅は Prism 内で長押ししたときと同じです（そちらがオフのときは 10 秒）。1 回押すと今まで通り曲が変わります。多くの車は長押しを素早い連続押しとして送るため、最初の 1 回は曲が変わり、とても素早いダブル押しも長押しとして扱われます。</string>
+    <string name="gb_car_hold_seeks_info">ハンドルの次へ・前へを長押しすると、曲を次々に飛ばす代わりに曲の中をシークします。シーク幅は Prism 内で長押ししたときと同じです（そちらがオフのときは 10 秒）。Android Auto では、1 回押すと少し遅れて曲が変わります。すばやく 2 回押すと長押しとして扱われます。Bluetooth 接続では最初の 1 回で曲が変わることがあります。</string>
     <string name="floating_lyrics_size">フローティング歌詞のサイズ</string>
     <string name="floating_lyrics_size_info">フローティング歌詞バブル内の文字の大きさです。</string>
     <string name="playlist_length_format">プレイリストの長さ</string>

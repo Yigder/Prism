@@ -96,12 +96,12 @@ class CarHoldSeekTest {
     @Test fun aCarsNextsCloseTogetherAreAHoldFromTheSecondOn() {
         val h = CarHoldSeek()
         val first = h.command("gearhead/1", forward = true, nowMs = 10_000, on = true, stepSeconds = 10)
-        assertFalse(first.hold); assertNull("the first skips", first.seekMs)
+        assertFalse(first.hold); assertNull("the first waits for a repeat", first.seekMs)
         assertEquals(10_000L, h.command("gearhead/1", true, 10_300, true, 10).seekMs)
         // And on while they keep coming that fast (each counts from the one before).
         assertEquals(10_000L, h.command("gearhead/1", true, 10_650, true, 10).seekMs)
         assertEquals(10_000L, h.command("gearhead/1", true, 11_000, true, 10).seekMs)
-        // Let go: the next press, later, skips again.
+        // Let go: the next press, later, starts a new gesture.
         assertNull(h.command("gearhead/1", true, 11_600, true, 10).seekMs)
         // Previous goes back by the step.
         h.command("gearhead/1", false, 20_000, true, 10)

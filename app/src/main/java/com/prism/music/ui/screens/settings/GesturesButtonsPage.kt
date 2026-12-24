@@ -207,7 +207,7 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 tr(R.string.gb_lyrics_in_notification), s.carLyricsOnPhone, value = tr(R.string.lock_screen_and_notification),
                 info = tr(R.string.gb_lyrics_in_notification_info), changed = notificationLyricsChanged,
             ) { prefs.setCarLyricsOnPhone(it) }
-            // I297 (1.8.9.6, #812): off is how Prism was (each press of a held button skips).
+            // I297 (#812): turn this off to skip on every press from the car.
             SwitchRow(
                 tr(R.string.gb_car_hold_seeks), s.behavior.carHoldSeeks, info = tr(R.string.gb_car_hold_seeks_info), changed = carHoldChanged,
             ) { prefs.setCarHoldSeeks(it) }

@@ -6063,7 +6063,7 @@
     <string name="download_now">立即下載</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">在車上按住下一首或上一首來快轉倒轉</string>
-    <string name="gb_car_hold_seeks_info">在方向盤上按住下一首或上一首會在歌曲內快轉或倒轉，而不是一首接一首跳過，間隔與在 Prism 中按住時相同（該選項關閉時為 10 秒）。按一下仍會切換歌曲。許多汽車會把按住傳送成一連串快速按鍵：第一下仍會切歌，非常快速地連按兩下也會被當成按住。</string>
+    <string name="gb_car_hold_seeks_info">在方向盤上按住下一首或上一首會在歌曲內快轉或倒轉，而不是一首接一首跳過，間隔與在 Prism 中按住時相同（該選項關閉時為 10 秒）。在 Android Auto 上，按一下會稍後切換歌曲。快速連按兩下會視為長按。透過藍牙連線時，第一次按下就可能切換歌曲。</string>
     <string name="floating_lyrics_size">懸浮歌詞大小</string>
     <string name="floating_lyrics_size_info">懸浮歌詞氣泡中文字的大小。</string>
     <string name="playlist_length_format">播放清單長度</string>
