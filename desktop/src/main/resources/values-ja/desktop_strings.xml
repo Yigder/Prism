@@ -477,7 +477,9 @@
     <string name="d_sync_mark_failed">%1$s にログインしましたが、同期のペアリングを保存できませんでした。その QR コードをもう一度スキャンしてください。</string>
     <string name="d_sync_firewall">Prism Music がネットワークを使ってよいか Windows から確認されることがあります。「許可する」を選んでください。自宅の Wi-Fi は Windows の設定で「プライベート ネットワーク」にしておいてください。</string>
     <string name="d_once_lastfm">ここではLast.fmに%1$sとして接続中（%2$sから）</string>
-    <string name="d_once_settings">%1$sからコピーした設定: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="other">%2$d件の設定を%1$sからコピーしました。</item>
+    </plurals>
     <string name="d_once_spotify">%1$sはSpotifyを使っています。ここでもSpotifyにログインしますか？</string>
     <string name="d_override_offline_mode_info">インターネット通信をすべて止め、このコンピューターにある曲・歌詞・カバーだけを使います。自宅ネットワーク上のキャスト、同期、一緒に聴くはそのまま使えます。</string>
     <string name="d_live_view_info">同期用にペアリングしたデバイスで音楽を再生している間、このパソコンのプレーヤーバーにその曲が表示されます。ここから操作したり、「ここで再生」をクリックしてこのパソコンで続きを聴いたりできます。両方のデバイスが同じ Wi-Fi にあり、Prism Music を開いているときに使えます。両方でオンにしてください。オフの間は何も送信されません。</string>

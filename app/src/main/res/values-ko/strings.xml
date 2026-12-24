@@ -533,6 +533,7 @@
     <string name="couldn_t_save">저장할 수 없어요: %1$s</string>
     <string name="delete_playlist">재생목록을 삭제할까요?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\"이(가) 이 휴대전화에서 삭제돼요. 안에 있는 곡은 그대로 남아요.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\"이(가) 이 휴대전화와 동기화된 컴퓨터에서 삭제돼요. 안에 있는 곡은 그대로 남아요.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\"이(가) YouTube Music 계정에서 삭제돼요.</string>
     <string name="couldn_t_delete">\"%1$s\"을(를) 삭제할 수 없어요: %2$s</string>
     <string name="hr_min">%1$s시간 %2$s분</string>
@@ -6278,7 +6279,9 @@
     <string name="once_send">보내기</string>
     <string name="once_done_lastfm">%1$s에 Last.fm이 연결됐어요.</string>
     <string name="once_done_spotify">이제 %1$s에서 Spotify에 로그인하라고 안내해요.</string>
-    <string name="once_done_settings">%1$s에 복사한 설정: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="other">설정 %2$d개를 %1$s에 복사했어요.</item>
+    </plurals>
     <string name="once_not_done">%2$s에서 %1$s을(를) 설정하지 못했어요. 다시 시도해 주세요.</string>
     <string name="once_old">사용하려면 %1$s의 Prism Music을 업데이트하세요.</string>
     <string name="output_as">출력 기기 표시 방식</string>

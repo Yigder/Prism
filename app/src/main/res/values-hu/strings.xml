@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Nem sikerült menteni: %1$s</string>
     <string name="delete_playlist">Törlöd a lejátszási listát?</string>
     <string name="will_be_deleted_from_this_phone">„%1$s” törlődik erről a telefonról. A benne lévő dalok maradnak, ahol vannak.</string>
+    <string name="will_be_deleted_from_synced">„%1$s” törlődik erről a telefonról és a vele szinkronizált számítógépről. A benne lévő dalok maradnak, ahol vannak.</string>
     <string name="will_be_deleted_from_your_youtube">„%1$s” törlődik a YouTube Music-fiókodból.</string>
     <string name="couldn_t_delete">Nem sikerült törölni: „%1$s”: %2$s</string>
     <string name="hr_min">%1$s óra %2$s perc</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">Küldés</string>
     <string name="once_done_lastfm">A Last.fm csatlakoztatva itt: %1$s.</string>
     <string name="once_done_spotify">%1$s most arra kér, hogy jelentkezz be a Spotifyba.</string>
-    <string name="once_done_settings">Ide másolt beállítások (%1$s): %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d beállítás átmásolva ide: %1$s.</item>
+        <item quantity="other">%2$d beállítás átmásolva ide: %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s beállítása nem sikerült itt: %2$s. Próbáld újra.</string>
     <string name="once_old">Frissítsd a Prism Musicot itt: %1$s, hogy ezt használhasd.</string>
     <string name="output_as">A kimenet megjelenítése</string>

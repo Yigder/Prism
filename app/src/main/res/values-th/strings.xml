@@ -533,6 +533,7 @@
     <string name="couldn_t_save">บันทึกไม่ได้: %1$s</string>
     <string name="delete_playlist">ลบเพลย์ลิสต์ไหม</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" จะถูกลบออกจากโทรศัพท์เครื่องนี้ เพลงในเพลย์ลิสต์จะยังอยู่ที่เดิม</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" จะถูกลบออกจากโทรศัพท์เครื่องนี้และจากคอมพิวเตอร์ที่ซิงค์กัน เพลงในเพลย์ลิสต์จะยังอยู่ที่เดิม</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" จะถูกลบออกจากบัญชี YouTube Music ของคุณ</string>
     <string name="couldn_t_delete">ลบ \"%1$s\" ไม่ได้: %2$s</string>
     <string name="hr_min">%1$s ชม. %2$s นาที</string>
@@ -6278,7 +6279,9 @@
     <string name="once_send">ส่ง</string>
     <string name="once_done_lastfm">เชื่อมต่อ Last.fm บน %1$s แล้ว</string>
     <string name="once_done_spotify">ตอนนี้ %1$s ขอให้คุณลงชื่อเข้าใช้ Spotify</string>
-    <string name="once_done_settings">การตั้งค่าที่คัดลอกไปยัง %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="other">คัดลอกการตั้งค่า %2$d รายการไปยัง %1$s แล้ว</item>
+    </plurals>
     <string name="once_not_done">ตั้งค่า %1$s บน %2$s ไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="once_old">อัปเดต Prism Music บน %1$s เพื่อใช้สิ่งนี้</string>
     <string name="output_as">แสดงอุปกรณ์เอาต์พุตเป็น</string>

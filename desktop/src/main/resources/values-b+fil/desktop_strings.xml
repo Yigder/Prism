@@ -478,7 +478,10 @@
     <string name="d_sync_mark_failed">Naka-sign in na sa %1$s, pero hindi na-save ang pagpapares para sa sync. I-scan ulit ang QR code nito.</string>
     <string name="d_sync_firewall">Maaaring itanong ng Windows kung puwedeng gamitin ng Prism Music ang network mo. Piliin ang Payagan. Dapat nakatakda sa Pribado ang Wi-Fi mo sa bahay sa mga setting ng Windows.</string>
     <string name="d_once_lastfm">Nakakonekta rito ang Last.fm bilang %1$s, mula sa %2$s</string>
-    <string name="d_once_settings">Settings na nakopya mula sa %1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">%2$d setting ang nakopya mula sa %1$s.</item>
+        <item quantity="other">%2$d na setting ang nakopya mula sa %1$s.</item>
+    </plurals>
     <string name="d_once_spotify">Gumagamit ng Spotify ang %1$s. Mag-sign in din sa Spotify dito?</string>
     <string name="d_override_offline_mode_info">Pinipigilan ang lahat ng internet request para musika, lyrics, at cover lang na nasa computer na ito ang gamitin ng Prism Music. Gumagana pa rin ang casting, sync, at Listen Together sa home network mo.</string>
     <string name="d_live_view_info">Habang may tumutugtog sa device na ipinares mo para mag-sync, ipinapakita ng player bar dito ang kantang iyon. Makokontrol mo ito mula rito, o i-click ang I-play dito para ituloy ang pakikinig sa computer na ito. Gumagana ito habang nasa iisang Wi-Fi ang dalawang device at bukas ang Prism Music, at dapat naka-on ito sa pareho. Walang ipinapadala habang naka-off ito.</string>

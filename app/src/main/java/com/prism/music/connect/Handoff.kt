@@ -102,7 +102,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         get() {
             val label = runCatching { app.applicationInfo.loadLabel(app.packageManager).toString() }.getOrDefault("Prism Music")
             val who = c.displayName(first = true)
-            val base = if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "Prism Music"
+            val base = phoneLabel(who, deviceName(app), Build.MODEL)
             // Two copies of Prism on one phone (a test copy beside the real one) need telling apart.
             return if (label != tr(R.string.app_name)) "$base ($label)" else base
         }
@@ -1035,4 +1035,19 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         private const val MAX_LINKS = 6
         private const val MAX_LINKS_PER_ADDRESS = 3
     }
+}
+
+/** The name Android shows for this phone (Settings, About phone), or null. */
+internal fun deviceName(context: android.content.Context): String? =
+    runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }.getOrNull()
+
+/**
+ * What other devices call this phone: its Android name, else its model, with [who]'s name in front unless the Android
+ * name is somebody's already ("Sam's phone").
+ */
+internal fun phoneLabel(who: String, device: String?, model: String?): String {
+    val own = device?.trim()?.takeIf { it.isNotEmpty() }
+    val base = own ?: model ?: "Prism Music"
+    val named = own != null && (own.contains("'s ") || own.contains("\u2019s ") || (who.isNotBlank() && own.contains(who, ignoreCase = true)))
+    return if (who.isBlank() || named) base else "$who's $base"
 }

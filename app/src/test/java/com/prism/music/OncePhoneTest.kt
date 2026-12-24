@@ -269,7 +269,8 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
         compose.waitForIdle()
         for (t in listOf(LAST_FM, tr(R.string.spotify))) { assertEquals(tr(R.string.once_already), valueOf(t)); row(t).assertIsNotEnabled() }
         compose.onNode(hasText(tr(R.string.once_nothing))).assertExists()
-        assertEquals(tr(R.string.once_title_settings, pc.name), onceTitle(shown))
+        // Nothing to send: the sheet says so under the computer's name instead of asking to copy.
+        assertEquals(pc.name, onceTitle(shown))
     }
 
     /** The question counts as asked when the sheet is drawn, not when it was found. */
@@ -304,14 +305,15 @@ class OncePhoneTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BROWSER) 
     @Test fun howItWentIsSaidWithTheCount() {
         fun lines(sent: OnceSender.Sent) = onceLines(OnceOffers.State.Told(pc, sent))
         assertEquals(
-            listOf("Last.fm is connected on Prism Music on DESK.", "Prism Music on DESK now asks you to sign in to Spotify.", "Settings copied to Prism Music on DESK: 12"),
+            listOf("Last.fm is connected on Prism Music on DESK.", "Prism Music on DESK now asks you to sign in to Spotify.", "Copied 12 settings to Prism Music on DESK."),
             lines(OnceSender.Sent(OnceResult.DONE, OnceResult.DONE, 12)),
         )
         assertEquals(listOf("Last.fm wasn't set up on Prism Music on DESK. Try again."), lines(OnceSender.Sent(lastFm = OnceResult.TAKEN)))
         assertEquals(listOf(tr(R.string.once_old, pc.name)), lines(OnceSender.Sent(problem = OnceSender.Can.Old)))
         assertEquals(listOf(tr(R.string.couldn_t_reach_is_prism_open, pc.name)), lines(OnceSender.Sent(problem = OnceSender.Can.Unreached)))
+        assertEquals(listOf("Copied 1 setting to Prism Music on DESK."), lines(OnceSender.Sent(settings = 1)))
         sheet(OnceOffers.State.Told(pc, OnceSender.Sent(settings = 4)))
-        compose.onNode(hasText("Settings copied to Prism Music on DESK: 4")).assertExists()
+        compose.onNode(hasText("Copied 4 settings to Prism Music on DESK.")).assertExists()
         compose.onNodeWithTag(OnceTags.DONE).assertExists()
     }
 

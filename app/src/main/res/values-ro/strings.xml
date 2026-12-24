@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Nu s-a putut salva: %1$s</string>
     <string name="delete_playlist">Ștergi playlistul?</string>
     <string name="will_be_deleted_from_this_phone">„%1$s” va fi șters de pe acest telefon. Melodiile din el rămân unde sunt.</string>
+    <string name="will_be_deleted_from_synced">„%1$s” va fi șters de pe acest telefon și de pe computerul sincronizat cu el. Melodiile din el rămân unde sunt.</string>
     <string name="will_be_deleted_from_your_youtube">„%1$s” va fi șters din contul tău YouTube Music.</string>
     <string name="couldn_t_delete">„%1$s” nu s-a putut șterge: %2$s</string>
     <string name="hr_min">%1$s h %2$s min</string>
@@ -6484,7 +6485,11 @@
     <string name="once_send">Trimite</string>
     <string name="once_done_lastfm">Last.fm este conectat pe %1$s.</string>
     <string name="once_done_spotify">%1$s îți cere acum să te conectezi la Spotify.</string>
-    <string name="once_done_settings">Setări copiate pe %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d setare copiată pe %1$s.</item>
+        <item quantity="few">%2$d setări copiate pe %1$s.</item>
+        <item quantity="other">%2$d de setări copiate pe %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s nu a fost configurat pe %2$s. Încearcă din nou.</string>
     <string name="once_old">Actualizează Prism Music pe %1$s ca să folosești asta.</string>
     <string name="output_as">Afișează ieșirea ca</string>

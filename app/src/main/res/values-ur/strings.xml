@@ -533,6 +533,7 @@
     <string name="couldn_t_save">محفوظ نہیں ہو سکا: %1$s</string>
     <string name="delete_playlist">پلے لسٹ حذف کریں؟</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" اس فون سے حذف ہو جائے گی۔ اس کے گانے اپنی جگہ رہیں گے۔</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" اس فون اور اس سے مطابقت پذیر کمپیوٹر سے حذف ہو جائے گی۔ اس کے گانے اپنی جگہ رہیں گے۔</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" آپ کے YouTube Music اکاؤنٹ سے حذف ہو جائے گی۔</string>
     <string name="couldn_t_delete">\"%1$s\" حذف نہیں ہو سکی: %2$s</string>
     <string name="hr_min">%1$s گھنٹے %2$s منٹ</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">بھیجیں</string>
     <string name="once_done_lastfm">%1$s پر Last.fm جڑ گیا۔</string>
     <string name="once_done_spotify">%1$s اب آپ سے Spotify میں سائن اِن کرنے کو کہہ رہا ہے۔</string>
-    <string name="once_done_settings">%1$s پر کاپی کی گئی ترتیبات: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%1$s پر %2$d ترتیب کاپی ہو گئی۔</item>
+        <item quantity="other">%1$s پر %2$d ترتیبات کاپی ہو گئیں۔</item>
+    </plurals>
     <string name="once_not_done">%2$s پر %1$s سیٹ اپ نہیں ہوا۔ دوبارہ کوشش کریں۔</string>
     <string name="once_old">اسے استعمال کرنے کے لیے %1$s پر Prism Music اپ ڈیٹ کریں۔</string>
     <string name="output_as">آؤٹ پٹ ایسے دکھائیں</string>

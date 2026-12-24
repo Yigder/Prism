@@ -18,6 +18,7 @@ import com.prism.music.sync.once.OnceOffers
 import com.prism.music.sync.once.OnceResult
 import com.prism.music.sync.once.OnceSender
 import com.prism.music.tr
+import com.prism.music.trp
 import com.prism.music.ui.components.PrismButton
 import com.prism.music.ui.components.PrismTextButton
 
@@ -52,7 +53,9 @@ internal fun onceTitle(state: OnceOffers.State): String = when (state) {
         val services = listOfNotNull(
             LAST_FM.takeIf { state.lastFm?.already == false }, tr(R.string.spotify).takeIf { state.spotify?.already == false },
         )
-        if (services.isEmpty()) tr(R.string.once_title_settings, state.peer.name)
+        // Nothing to send: the sheet says so under the computer's name, instead of asking.
+        if (!state.useful) state.peer.name
+        else if (services.isEmpty()) tr(R.string.once_title_settings, state.peer.name)
         else tr(R.string.once_title, state.peer.name, android.icu.text.ListFormatter.getInstance().format(services))
     }
 }
@@ -120,6 +123,6 @@ internal fun onceLines(told: OnceOffers.State.Told): List<String> {
     return listOfNotNull(
         part(LAST_FM, told.sent.lastFm, tr(R.string.once_done_lastfm, name)),
         part(tr(R.string.spotify), told.sent.spotify, tr(R.string.once_done_spotify, name)),
-        told.sent.settings?.let { tr(R.string.once_done_settings, name, it) },
+        told.sent.settings?.let { trp(R.plurals.once_done_settings, it, name, it) },
     )
 }

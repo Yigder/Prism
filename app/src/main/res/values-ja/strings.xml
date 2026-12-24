@@ -533,6 +533,7 @@
     <string name="couldn_t_save">保存できませんでした：%1$s</string>
     <string name="delete_playlist">プレイリストを削除しますか？</string>
     <string name="will_be_deleted_from_this_phone">「%1$s」をこのスマホから削除します。中の曲はそのまま残ります。</string>
+    <string name="will_be_deleted_from_synced">「%1$s」をこのスマホと、同期しているパソコンから削除します。中の曲はそのまま残ります。</string>
     <string name="will_be_deleted_from_your_youtube">「%1$s」を YouTube Music アカウントから削除します。</string>
     <string name="couldn_t_delete">「%1$s」を削除できませんでした：%2$s</string>
     <string name="hr_min">%1$s 時間 %2$s 分</string>
@@ -6278,7 +6279,9 @@
     <string name="once_send">送信</string>
     <string name="once_done_lastfm">%1$sでLast.fmに接続しました。</string>
     <string name="once_done_spotify">%1$sでSpotifyへのログインを求めています。</string>
-    <string name="once_done_settings">%1$sにコピーした設定: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="other">%2$d件の設定を%1$sにコピーしました。</item>
+    </plurals>
     <string name="once_not_done">%1$sを%2$sで設定できませんでした。もう一度お試しください。</string>
     <string name="once_old">使うには%1$sのPrism Musicを更新してください。</string>
     <string name="output_as">出力先の表示</string>

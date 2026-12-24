@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Не удалось сохранить: %1$s</string>
     <string name="delete_playlist">Удалить плейлист?</string>
     <string name="will_be_deleted_from_this_phone">«%1$s» будет удалён с этого телефона. Песни из него останутся на своих местах.</string>
+    <string name="will_be_deleted_from_synced">«%1$s» будет удалён с этого телефона и с компьютера, который с ним синхронизируется. Песни из него останутся на своих местах.</string>
     <string name="will_be_deleted_from_your_youtube">«%1$s» будет удалён из твоего аккаунта YouTube Music.</string>
     <string name="couldn_t_delete">Не удалось удалить «%1$s»: %2$s</string>
     <string name="hr_min">%1$s ч %2$s мин</string>
@@ -6587,7 +6588,12 @@
     <string name="once_send">Отправить</string>
     <string name="once_done_lastfm">Last.fm подключён на %1$s.</string>
     <string name="once_done_spotify">%1$s теперь просит вас войти в Spotify.</string>
-    <string name="once_done_settings">Настроек скопировано на %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">Скопирована %2$d настройка на %1$s.</item>
+        <item quantity="few">Скопировано %2$d настройки на %1$s.</item>
+        <item quantity="many">Скопировано %2$d настроек на %1$s.</item>
+        <item quantity="other">Скопировано %2$d настройки на %1$s.</item>
+    </plurals>
     <string name="once_not_done">Не удалось настроить %1$s на %2$s. Попробуйте ещё раз.</string>
     <string name="once_old">Чтобы это работало, обновите Prism Music на %1$s.</string>
     <string name="output_as">Показывать вывод как</string>

@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Không lưu được: %1$s</string>
     <string name="delete_playlist">Xóa danh sách phát?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" sẽ bị xóa khỏi điện thoại này. Các bài hát trong đó vẫn giữ nguyên.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" sẽ bị xóa khỏi điện thoại này và khỏi máy tính đang đồng bộ với nó. Các bài hát trong đó vẫn giữ nguyên.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" sẽ bị xóa khỏi tài khoản YouTube Music của bạn.</string>
     <string name="couldn_t_delete">Không xóa được \"%1$s\": %2$s</string>
     <string name="hr_min">%1$s giờ %2$s phút</string>
@@ -6278,7 +6279,9 @@
     <string name="once_send">Gửi</string>
     <string name="once_done_lastfm">Đã kết nối Last.fm trên %1$s.</string>
     <string name="once_done_spotify">%1$s hiện yêu cầu bạn đăng nhập Spotify.</string>
-    <string name="once_done_settings">Số cài đặt đã sao chép sang %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="other">Đã sao chép %2$d cài đặt sang %1$s.</item>
+    </plurals>
     <string name="once_not_done">Chưa thiết lập được %1$s trên %2$s. Hãy thử lại.</string>
     <string name="once_old">Cập nhật Prism Music trên %1$s để dùng tính năng này.</string>
     <string name="output_as">Hiển thị thiết bị phát dạng</string>

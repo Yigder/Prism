@@ -212,6 +212,16 @@ internal fun HistoryUndoBar(
 
 internal const val HISTORY_UNDO_TAG = "library.history.undo"
 
+/** What deleting one of Prism's own playlists takes with it: a computer it syncs with loses it too. */
+@Composable
+internal fun prismDeleteWords(title: String): String {
+    val sync = LocalContainer.current.handoff.syncPairings
+    val peers by sync.peers.collectAsState()
+    val off by sync.suspended.collectAsState()
+    val synced = peers.any { it.id !in off }
+    return tr(if (synced) R.string.will_be_deleted_from_synced else R.string.will_be_deleted_from_this_phone, title)
+}
+
 @Composable
 private fun HistoryHeading(title: String) {
     Text(
@@ -1311,7 +1321,7 @@ fun LibraryScreen(bottomPadding: Dp) {
             title = { Text(tr(R.string.delete_playlist)) },
             text = {
                 Text(
-                    if (com.prism.music.data.PrismLibrary.isPrismList(p.id)) tr(R.string.will_be_deleted_from_this_phone, p.title)
+                    if (com.prism.music.data.PrismLibrary.isPrismList(p.id)) prismDeleteWords(p.title)
                     else tr(R.string.will_be_deleted_from_your_youtube_2, p.title),
                 )
             },

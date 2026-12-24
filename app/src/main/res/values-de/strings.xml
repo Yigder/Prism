@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Speichern fehlgeschlagen: %1$s</string>
     <string name="delete_playlist">Playlist löschen?</string>
     <string name="will_be_deleted_from_this_phone">„%1$s“ wird von diesem Handy gelöscht. Die Songs darin bleiben, wo sie sind.</string>
+    <string name="will_be_deleted_from_synced">„%1$s“ wird von diesem Handy und vom synchronisierten Computer gelöscht. Die Songs darin bleiben, wo sie sind.</string>
     <string name="will_be_deleted_from_your_youtube">„%1$s“ wird aus deinem YouTube-Music-Konto gelöscht.</string>
     <string name="couldn_t_delete">„%1$s“ konnte nicht gelöscht werden: %2$s</string>
     <string name="hr_min">%1$s Std. %2$s Min.</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">Senden</string>
     <string name="once_done_lastfm">Last.fm ist auf %1$s verbunden.</string>
     <string name="once_done_spotify">%1$s bittet dich jetzt, dich bei Spotify anzumelden.</string>
-    <string name="once_done_settings">Auf %1$s kopierte Einstellungen: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d Einstellung auf %1$s kopiert.</item>
+        <item quantity="other">%2$d Einstellungen auf %1$s kopiert.</item>
+    </plurals>
     <string name="once_not_done">%1$s wurde auf %2$s nicht eingerichtet. Versuch es noch mal.</string>
     <string name="once_old">Aktualisiere Prism Music auf %1$s, um das zu nutzen.</string>
     <string name="output_as">Ausgabe anzeigen als</string>

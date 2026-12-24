@@ -478,7 +478,10 @@
     <string name="d_sync_mark_failed">Bejelentkezve itt: %1$s, de a szinkronizálási párosítást nem sikerült menteni. Olvasd be újra a QR-kódját.</string>
     <string name="d_sync_firewall">A Windows megkérdezheti, használhatja-e a Prism Music a hálózatodat. Válaszd az Engedélyezés lehetőséget. Az otthoni Wi-Fi-t a Windows beállításaiban Magánhálózatra kell állítani.</string>
     <string name="d_once_lastfm">A Last.fm itt %1$s néven csatlakozik, innen: %2$s</string>
-    <string name="d_once_settings">Innen másolt beállítások (%1$s): %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">%2$d beállítás átmásolva innen: %1$s.</item>
+        <item quantity="other">%2$d beállítás átmásolva innen: %1$s.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s használja a Spotifyt. Itt is bejelentkezel a Spotifyba?</string>
     <string name="d_override_offline_mode_info">Minden internetes kérést leállít, így a Prism Music csak ezen a számítógépen már meglévő zenéket, dalszövegeket és borítókat használja. Az otthoni hálózaton az átküldés, a szinkronizálás és a Közös hallgatás továbbra is működik.</string>
     <string name="d_live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni lejátszósáv azt a számot mutatja. Innen vezérelheted, vagy kattints a „Lejátszás itt” gombra, hogy ezen a számítógépen hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism Music meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>

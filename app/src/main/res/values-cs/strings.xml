@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Nepodařilo se uložit: %1$s</string>
     <string name="delete_playlist">Smazat playlist?</string>
     <string name="will_be_deleted_from_this_phone">„%1$s“ se smaže z tohoto telefonu. Skladby v něm zůstanou, kde jsou.</string>
+    <string name="will_be_deleted_from_synced">„%1$s“ se smaže z tohoto telefonu i z počítače, který se s ním synchronizuje. Skladby v něm zůstanou, kde jsou.</string>
     <string name="will_be_deleted_from_your_youtube">„%1$s“ se smaže z tvého účtu YouTube Music.</string>
     <string name="couldn_t_delete">„%1$s“ se nepodařilo smazat: %2$s</string>
     <string name="hr_min">%1$s h %2$s min</string>
@@ -6587,7 +6588,12 @@
     <string name="once_send">Odeslat</string>
     <string name="once_done_lastfm">Last.fm je na %1$s připojeno.</string>
     <string name="once_done_spotify">%1$s vás teď žádá o přihlášení ke Spotify.</string>
-    <string name="once_done_settings">Nastavení zkopírovaná do %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">Do %1$s bylo zkopírováno %2$d nastavení.</item>
+        <item quantity="few">Do %1$s byla zkopírována %2$d nastavení.</item>
+        <item quantity="many">Do %1$s bylo zkopírováno %2$d nastavení.</item>
+        <item quantity="other">Do %1$s bylo zkopírováno %2$d nastavení.</item>
+    </plurals>
     <string name="once_not_done">%1$s se na %2$s nepodařilo nastavit. Zkuste to znovu.</string>
     <string name="once_old">Abyste to mohli použít, aktualizujte Prism Music na %1$s.</string>
     <string name="output_as">Výstup zobrazovat jako</string>

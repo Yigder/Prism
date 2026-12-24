@@ -1563,7 +1563,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     ) else if (deleting) AlertDialog(
         onDismissRequest = { deleting = false },
         title = { Text(tr(R.string.delete_playlist)) },
-        text = { Text(if (type == CollectionType.PRISM) tr(R.string.will_be_deleted_from_this_phone, title) else tr(R.string.will_be_deleted_from_your_youtube, title)) },
+        text = { Text(if (type == CollectionType.PRISM) prismDeleteWords(title) else tr(R.string.will_be_deleted_from_your_youtube, title)) },
         confirmButton = {
             PrismTextButton(onClick = {
                 deleting = false

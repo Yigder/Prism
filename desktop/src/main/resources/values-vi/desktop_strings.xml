@@ -477,7 +477,9 @@
     <string name="d_sync_mark_failed">Đã đăng nhập trên %1$s nhưng không lưu được ghép nối để đồng bộ. Hãy quét lại mã QR của nó.</string>
     <string name="d_sync_firewall">Windows có thể hỏi liệu Prism Music có được dùng mạng của bạn không. Hãy chọn Cho phép. Wi-Fi ở nhà của bạn nên được đặt là Riêng tư trong cài đặt Windows.</string>
     <string name="d_once_lastfm">Last.fm đã kết nối ở đây với tên %1$s, từ %2$s</string>
-    <string name="d_once_settings">Số cài đặt đã sao chép từ %1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="other">Đã sao chép %2$d cài đặt từ %1$s.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s dùng Spotify. Đăng nhập Spotify ở đây luôn?</string>
     <string name="d_override_offline_mode_info">Chặn mọi yêu cầu internet để Prism Music chỉ dùng nhạc, lời bài hát và ảnh bìa đã có trên máy tính này. Truyền phát, đồng bộ và Nghe cùng nhau trong mạng gia đình vẫn hoạt động.</string>
     <string name="d_live_view_info">Khi nhạc đang phát trên thiết bị bạn đã ghép nối để đồng bộ, thanh phát ở đây sẽ hiện bài hát đó. Bạn có thể điều khiển từ đây, hoặc nhấp “Phát ở đây” để nghe tiếp trên máy tính này. Tính năng hoạt động khi cả hai thiết bị cùng Wi-Fi và đang mở Prism Music, và phải được bật trên cả hai. Khi tắt, không có gì được gửi đi.</string>

@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Kan niet opslaan: %1$s</string>
     <string name="delete_playlist">Playlist verwijderen?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" wordt van deze telefoon verwijderd. De nummers erin blijven waar ze zijn.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" wordt van deze telefoon en van de gesynchroniseerde computer verwijderd. De nummers erin blijven waar ze zijn.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" wordt verwijderd uit je YouTube Music-account.</string>
     <string name="couldn_t_delete">Kan \"%1$s\" niet verwijderen: %2$s</string>
     <string name="hr_min">%1$s u %2$s min</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">Versturen</string>
     <string name="once_done_lastfm">Last.fm is verbonden op %1$s.</string>
     <string name="once_done_spotify">%1$s vraagt je nu om in te loggen bij Spotify.</string>
-    <string name="once_done_settings">Instellingen gekopieerd naar %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d instelling gekopieerd naar %1$s.</item>
+        <item quantity="other">%2$d instellingen gekopieerd naar %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s is niet ingesteld op %2$s. Probeer het opnieuw.</string>
     <string name="once_old">Werk Prism Music bij op %1$s om dit te gebruiken.</string>
     <string name="output_as">Uitvoer tonen als</string>

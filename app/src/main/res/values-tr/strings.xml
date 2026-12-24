@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Kaydedilemedi: %1$s</string>
     <string name="delete_playlist">Çalma listesi silinsin mi?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" bu telefondan silinecek. İçindeki şarkılar oldukları yerde kalır.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" bu telefondan ve onunla eşitlenen bilgisayardan silinecek. İçindeki şarkılar oldukları yerde kalır.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" YouTube Music hesabından silinecek.</string>
     <string name="couldn_t_delete">\"%1$s\" silinemedi: %2$s</string>
     <string name="hr_min">%1$s sa %2$s dk</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">Gönder</string>
     <string name="once_done_lastfm">Last.fm, %1$s cihazında bağlandı.</string>
     <string name="once_done_spotify">%1$s şimdi Spotify\'da oturum açmanı istiyor.</string>
-    <string name="once_done_settings">%1$s cihazına kopyalanan ayarlar: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%1$s cihazına %2$d ayar kopyalandı.</item>
+        <item quantity="other">%1$s cihazına %2$d ayar kopyalandı.</item>
+    </plurals>
     <string name="once_not_done">%1$s, %2$s cihazında ayarlanamadı. Yeniden dene.</string>
     <string name="once_old">Bunu kullanmak için %1$s cihazında Prism Music\'i güncelle.</string>
     <string name="output_as">Çıkışı şöyle göster</string>

@@ -478,7 +478,10 @@
     <string name="d_sync_mark_failed">در %1$s وارد شدید، اما جفت‌سازی برای همگام‌سازی ذخیره نشد. دوباره کد QR آن را اسکن کنید.</string>
     <string name="d_sync_firewall">ممکن است Windows بپرسد که آیا Prism Music می‌تواند از شبکهٔ شما استفاده کند. «اجازه دادن» را انتخاب کنید. Wi-Fi خانهٔ شما باید در تنظیمات Windows روی «خصوصی» باشد.</string>
     <string name="d_once_lastfm">Last.fm اینجا با نام %1$s وصل است، از %2$s</string>
-    <string name="d_once_settings">تنظیمات کپی‌شده از %1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">%2$d تنظیم از %1$s کپی شد.</item>
+        <item quantity="other">%2$d تنظیم از %1$s کپی شد.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s از Spotify استفاده می‌کند. اینجا هم وارد Spotify می‌شوید؟</string>
     <string name="d_override_offline_mode_info">همه درخواست‌های اینترنتی را متوقف می‌کند تا Prism Music فقط از موسیقی، متن و کاورهای موجود روی این رایانه استفاده کند. پخش در دستگاه دیگر، همگام‌سازی و گوش دادن با هم در شبکه خانگی همچنان کار می‌کنند.</string>
     <string name="d_live_view_info">وقتی موسیقی روی دستگاهی پخش می‌شود که برای همگام‌سازی جفت کرده‌اید، نوار پخش اینجا همان آهنگ را نشان می‌دهد. می‌توانید از اینجا کنترلش کنید، یا برای ادامهٔ گوش دادن روی این رایانه روی «اینجا پخش شود» کلیک کنید. تا وقتی هر دو دستگاه روی یک Wi-Fi باشند و Prism Music باز باشد کار می‌کند، و باید در هر دو روشن باشد. تا وقتی خاموش است چیزی فرستاده نمی‌شود.</string>

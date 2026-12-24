@@ -533,6 +533,7 @@
     <string name="couldn_t_save">無法儲存：%1$s</string>
     <string name="delete_playlist">要刪除播放清單嗎？</string>
     <string name="will_be_deleted_from_this_phone">「%1$s」將從這支手機刪除，其中的歌曲不受影響。</string>
+    <string name="will_be_deleted_from_synced">「%1$s」將從這支手機和與它同步的電腦刪除，其中的歌曲不受影響。</string>
     <string name="will_be_deleted_from_your_youtube">「%1$s」將從你的 YouTube Music 帳戶中刪除。</string>
     <string name="couldn_t_delete">無法刪除「%1$s」：%2$s</string>
     <string name="hr_min">%1$s 小時 %2$s 分鐘</string>
@@ -6278,7 +6279,9 @@
     <string name="once_send">傳送</string>
     <string name="once_done_lastfm">%1$s 已連結 Last.fm。</string>
     <string name="once_done_spotify">%1$s 現在請你登入 Spotify。</string>
-    <string name="once_done_settings">已複製到 %1$s 的設定：%2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="other">已將 %2$d 項設定複製到 %1$s。</item>
+    </plurals>
     <string name="once_not_done">未能設定 %1$s（%2$s）。請再試一次。</string>
     <string name="once_old">請更新 %1$s 上的 Prism Music 以使用此功能。</string>
     <string name="output_as">輸出裝置顯示為</string>

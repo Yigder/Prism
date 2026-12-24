@@ -580,6 +580,7 @@
     <string name="couldn_t_save">Couldn\'t save: %1$s</string>
     <string name="delete_playlist">Delete playlist?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" will be deleted from this phone. The songs in it stay where they are.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" will be deleted from this phone and from the computer it syncs with. The songs in it stay where they are.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" will be deleted from your YouTube Music account.</string>
     <string name="couldn_t_delete">Couldn\'t delete \"%1$s\": %2$s</string>
     <string name="hr_min">%1$s hr %2$s min</string>
@@ -6448,7 +6449,10 @@
     <string name="once_send">Send</string>
     <string name="once_done_lastfm">Last.fm is connected on %1$s.</string>
     <string name="once_done_spotify">%1$s now asks you to sign in to Spotify.</string>
-    <string name="once_done_settings">Settings copied to %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">Copied %2$d setting to %1$s.</item>
+        <item quantity="other">Copied %2$d settings to %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s wasn\'t set up on %2$s. Try again.</string>
     <string name="once_old">Update Prism Music on %1$s to use this.</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>

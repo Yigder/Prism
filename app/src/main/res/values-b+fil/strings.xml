@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Hindi ma-save: %1$s</string>
     <string name="delete_playlist">Burahin ang playlist?</string>
     <string name="will_be_deleted_from_this_phone">Buburahin ang \"%1$s\" sa phone na ito. Mananatili kung nasaan sila ang mga kanta rito.</string>
+    <string name="will_be_deleted_from_synced">Buburahin ang \"%1$s\" sa phone na ito at sa computer na naka-sync dito. Mananatili kung nasaan sila ang mga kanta rito.</string>
     <string name="will_be_deleted_from_your_youtube">Buburahin ang \"%1$s\" sa YouTube Music account mo.</string>
     <string name="couldn_t_delete">Hindi mabura ang \"%1$s\": %2$s</string>
     <string name="hr_min">%1$s oras %2$s min</string>
@@ -6381,7 +6382,10 @@
     <string name="once_send">Ipadala</string>
     <string name="once_done_lastfm">Nakakonekta na ang Last.fm sa %1$s.</string>
     <string name="once_done_spotify">Hinihiling na ng %1$s na mag-sign in ka sa Spotify.</string>
-    <string name="once_done_settings">Settings na nakopya sa %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d setting ang nakopya sa %1$s.</item>
+        <item quantity="other">%2$d na setting ang nakopya sa %1$s.</item>
+    </plurals>
     <string name="once_not_done">Hindi na-set up ang %1$s sa %2$s. Subukan ulit.</string>
     <string name="once_old">I-update ang Prism Music sa %1$s para magamit ito.</string>
     <string name="output_as">Ipakita ang output bilang</string>

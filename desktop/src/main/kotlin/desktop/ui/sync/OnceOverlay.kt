@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import com.prism.music.R
 import com.prism.music.tr
+import com.prism.music.trp
 import desktop.sync.OnceHere
 
 object OnceTags {
@@ -31,7 +32,7 @@ object OnceTags {
 /** The card's lines for [n]: who is connected to Last.fm now, how many settings came, and the Spotify question last. */
 fun onceLines(n: OnceHere.Note): List<String> = listOfNotNull(
     n.lastFm?.let { tr(R.string.d_once_lastfm, it, n.from) },
-    n.settings?.let { tr(R.string.d_once_settings, n.from, it) },
+    n.settings?.let { trp(R.plurals.d_once_settings, it, n.from, it) },
     n.spotify?.let { tr(R.string.d_once_spotify, n.from) },
 )
 

@@ -533,6 +533,7 @@
     <string name="couldn_t_save">Não foi possível guardar: %1$s</string>
     <string name="delete_playlist">Eliminar playlist?</string>
     <string name="will_be_deleted_from_this_phone">\"%1$s\" vai ser eliminada deste telemóvel. As músicas que contém ficam onde estão.</string>
+    <string name="will_be_deleted_from_synced">\"%1$s\" vai ser eliminada deste telemóvel e do computador sincronizado com ele. As músicas que contém ficam onde estão.</string>
     <string name="will_be_deleted_from_your_youtube">\"%1$s\" vai ser eliminada da tua conta do YouTube Music.</string>
     <string name="couldn_t_delete">Não foi possível eliminar \"%1$s\": %2$s</string>
     <string name="hr_min">%1$s h %2$s min</string>
@@ -6484,7 +6485,11 @@
     <string name="once_send">Enviar</string>
     <string name="once_done_lastfm">O Last.fm está ligado em %1$s.</string>
     <string name="once_done_spotify">%1$s pede-te agora que inicies sessão no Spotify.</string>
-    <string name="once_done_settings">Definições copiadas para %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">%2$d definição copiada para %1$s.</item>
+        <item quantity="many">%2$d de definições copiadas para %1$s.</item>
+        <item quantity="other">%2$d definições copiadas para %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s não ficou configurado em %2$s. Tenta de novo.</string>
     <string name="once_old">Atualiza o Prism Music em %1$s para usares isto.</string>
     <string name="output_as">Mostrar a saída como</string>

@@ -491,7 +491,10 @@
     <string name="d_sync_mark_failed">Signed in on %1$s, but it couldn\'t save the sync pairing. Scan its QR code again.</string>
     <string name="d_sync_firewall">Windows may ask whether Prism Music can use your network. Choose Allow. Your home Wi-Fi should be set to Private network in Windows settings.</string>
     <string name="d_once_lastfm">Last.fm is connected here as %1$s, from %2$s</string>
-    <string name="d_once_settings">Settings copied from %1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">Copied %2$d setting from %1$s.</item>
+        <item quantity="other">Copied %2$d settings from %1$s.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s uses Spotify. Sign in to Spotify here too?</string>
     <string name="d_override_offline_mode_info">Stops all internet requests so Prism Music only uses music, lyrics, and covers already on this computer. Casting, sync, and Listen Together on your home network still work.</string>
     <string name="d_live_view_info">While music plays on a device you paired for sync, the player bar here shows that song. You can control it from here, or click Play here to go on listening on this computer. It works while both devices are on the same Wi-Fi with Prism Music open, and this has to be on in both. Nothing is sent while it\'s off.</string>

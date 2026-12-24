@@ -533,6 +533,7 @@
     <string name="couldn_t_save">לא ניתן לשמור: %1$s</string>
     <string name="delete_playlist">למחוק את הפלייליסט?</string>
     <string name="will_be_deleted_from_this_phone">״%1$s״ יימחק מהטלפון הזה. השירים שבו נשארים במקומם.</string>
+    <string name="will_be_deleted_from_synced">״%1$s״ יימחק מהטלפון הזה ומהמחשב שמסתנכרן איתו. השירים שבו נשארים במקומם.</string>
     <string name="will_be_deleted_from_your_youtube">״%1$s״ יימחק מחשבון YouTube Music שלך.</string>
     <string name="couldn_t_delete">לא ניתן למחוק את ״%1$s״: %2$s</string>
     <string name="hr_min">%1$s שע׳ %2$s דק׳</string>
@@ -6484,7 +6485,11 @@
     <string name="once_send">שליחה</string>
     <string name="once_done_lastfm">Last.fm מחובר ב-%1$s.</string>
     <string name="once_done_spotify">%1$s מבקש עכשיו להתחבר ל-Spotify.</string>
-    <string name="once_done_settings">הגדרות שהועתקו אל %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="one">הגדרה אחת (%2$d) הועתקה אל %1$s.</item>
+        <item quantity="two">%2$d הגדרות הועתקו אל %1$s.</item>
+        <item quantity="other">%2$d הגדרות הועתקו אל %1$s.</item>
+    </plurals>
     <string name="once_not_done">%1$s לא הוגדר ב-%2$s. אפשר לנסות שוב.</string>
     <string name="once_old">צריך לעדכן את Prism Music ב-%1$s כדי להשתמש בזה.</string>
     <string name="output_as">הצגת הפלט בתור</string>

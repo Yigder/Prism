@@ -533,6 +533,7 @@
     <string name="couldn_t_save">تعذّر الحفظ: %1$s</string>
     <string name="delete_playlist">هل تريد حذف قائمة التشغيل؟</string>
     <string name="will_be_deleted_from_this_phone">سيتم حذف «%1$s» من هذا الهاتف. تبقى الأغاني التي فيها حيث هي.</string>
+    <string name="will_be_deleted_from_synced">سيتم حذف «%1$s» من هذا الهاتف ومن الكمبيوتر الذي يتزامن معه. تبقى الأغاني التي فيها حيث هي.</string>
     <string name="will_be_deleted_from_your_youtube">سيتم حذف «%1$s» من حسابك على YouTube Music.</string>
     <string name="couldn_t_delete">تعذّر حذف «%1$s»: %2$s</string>
     <string name="hr_min">%1$s س %2$s د</string>
@@ -6793,7 +6794,14 @@
     <string name="once_send">إرسال</string>
     <string name="once_done_lastfm">تم ربط Last.fm على %1$s.</string>
     <string name="once_done_spotify">يطلب منك %1$s الآن تسجيل الدخول إلى Spotify.</string>
-    <string name="once_done_settings">الإعدادات المنسوخة إلى %1$s: %2$d</string>
+    <plurals name="once_done_settings">
+        <item quantity="zero">تم نسخ %2$d إعداد إلى %1$s.</item>
+        <item quantity="one">تم نسخ إعداد واحد (%2$d) إلى %1$s.</item>
+        <item quantity="two">تم نسخ إعدادين (%2$d) إلى %1$s.</item>
+        <item quantity="few">تم نسخ %2$d إعدادات إلى %1$s.</item>
+        <item quantity="many">تم نسخ %2$d إعدادًا إلى %1$s.</item>
+        <item quantity="other">تم نسخ %2$d إعداد إلى %1$s.</item>
+    </plurals>
     <string name="once_not_done">لم يتم إعداد %1$s على %2$s. حاول مرة أخرى.</string>
     <string name="once_old">حدّث Prism Music على %1$s لاستخدام هذا.</string>
     <string name="output_as">إظهار جهاز الإخراج كـ</string>

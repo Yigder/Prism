@@ -479,7 +479,11 @@
     <string name="d_sync_mark_failed">Sesión iniciada en %1$s, pero no se pudo guardar la vinculación para sincronizar. Vuelve a escanear su código QR.</string>
     <string name="d_sync_firewall">Windows puede preguntar si Prism Music puede usar tu red. Elige Permitir. Tu Wi-Fi de casa debe estar como Red privada en la configuración de Windows.</string>
     <string name="d_once_lastfm">Last.fm está conectado aquí como %1$s, desde %2$s</string>
-    <string name="d_once_settings">Ajustes copiados desde %1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">Se copió %2$d ajuste desde %1$s.</item>
+        <item quantity="many">Se copiaron %2$d de ajustes desde %1$s.</item>
+        <item quantity="other">Se copiaron %2$d ajustes desde %1$s.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s usa Spotify. ¿Iniciar sesión en Spotify aquí también?</string>
     <string name="d_override_offline_mode_info">Detiene todas las solicitudes a internet para que Prism Music solo use música, letras y portadas que ya están en esta computadora. El envío, la sincronización y Escuchar juntos en tu red local siguen funcionando.</string>
     <string name="d_live_view_info">Mientras suena música en un dispositivo que vinculaste para sincronizar, la barra del reproductor de aquí muestra esa canción. Puedes controlarla desde aquí o hacer clic en «Reproducir aquí» para seguir escuchando en este equipo. Funciona mientras ambos dispositivos estén en la misma red Wi-Fi con Prism Music abierto, y tiene que estar activado en los dos. Mientras está desactivado no se envía nada.</string>

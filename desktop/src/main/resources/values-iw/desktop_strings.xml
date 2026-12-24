@@ -480,7 +480,11 @@
     <string name="d_sync_mark_failed">בוצעה כניסה ב-%1$s, אבל לא ניתן היה לשמור את ההתאמה לסנכרון. יש לסרוק שוב את קוד ה-QR שלו.</string>
     <string name="d_sync_firewall">ייתכן ש-Windows ישאל אם Prism Music יכול להשתמש ברשת שלכם. בחרו באפשר. רשת ה-Wi-Fi בבית צריכה להיות מוגדרת כרשת פרטית בהגדרות Windows.</string>
     <string name="d_once_lastfm">Last.fm מחובר כאן בתור %1$s, מ-%2$s</string>
-    <string name="d_once_settings">הגדרות שהועתקו מ-%1$s: %2$d</string>
+    <plurals name="d_once_settings">
+        <item quantity="one">הגדרה אחת (%2$d) הועתקה מ־%1$s.</item>
+        <item quantity="two">%2$d הגדרות הועתקו מ־%1$s.</item>
+        <item quantity="other">%2$d הגדרות הועתקו מ־%1$s.</item>
+    </plurals>
     <string name="d_once_spotify">%1$s משתמש ב-Spotify. להתחבר ל-Spotify גם כאן?</string>
     <string name="d_override_offline_mode_info">עוצר את כל הבקשות לאינטרנט כדי ש-Prism Music ישתמש רק במוזיקה, במילים ובעטיפות שכבר נמצאות במחשב הזה. שידור, סנכרון והאזנה משותפת ברשת הביתית ממשיכים לעבוד.</string>
     <string name="d_live_view_info">כשמוזיקה מתנגנת במכשיר שצימדת לסנכרון, סרגל הנגן כאן מציג את השיר הזה. אפשר לשלוט בו מכאן, או ללחוץ על «השמעה כאן» כדי להמשיך להאזין במחשב הזה. זה פועל כששני המכשירים באותה רשת Wi-Fi ו-Prism Music פתוח בהם, וזה צריך להיות מופעל בשניהם. כשזה כבוי, שום דבר לא נשלח.</string>
