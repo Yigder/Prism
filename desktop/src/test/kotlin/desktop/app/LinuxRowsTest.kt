@@ -24,7 +24,7 @@ class LinuxRowsTest {
 
     @Test fun linuxHidesWhatOnlyWindowsCanDo() {
         val withTray = SettingsSearch.hiddenHere(linux = true, tray = true)
-        assertEquals(setOf(tr(R.string.cn_discord_show), DesktopWords.KEEP_SCREEN_ON, tr(R.string.output_device)), withTray)
+        assertEquals(setOf(tr(R.string.cn_discord_show), DesktopWords.KEEP_SCREEN_ON, tr(R.string.output_device), tr(R.string.d_hotkeys), tr(R.string.d_hotkeys_switch)), withTray)
         val without = SettingsSearch.hiddenHere(linux = true, tray = false)
         assertTrue(without.containsAll(withTray + DesktopWords.CLOSE_BUTTON + DesktopWords.WINDOWS_NOTIFICATION + tr(R.string.milestone_notification)))
     }
