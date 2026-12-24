@@ -492,5 +492,7 @@
     <string name="d_party_copied">Odkaz zkopírován. Vlož ho do zprávy přátelům.</string>
     <string name="d_party_waits">Spustí se sama, pokud Prism Music v tu chvíli poběží.</string>
     <string name="d_whats_new_cards">Podrž řádek textu a vyber až pět řádků, pak klikni na %1$s. Zvol jeden z pěti stylů, %2$s nebo %3$s a kartu ulož nebo zkopíruj.</string>
+    <string name="d_whats_new_home_title">Na počítači jako doma</string>
+    <string name="d_whats_new_home">Pod náhledem na hlavním panelu jsou tlačítka Předchozí, Přehrát/Pozastavit a Další a F11 zobrazí aplikaci na celé obrazovce. V %1$s si nastav klávesy, které fungují, i když je vpředu jiný program. V %2$s vyber reproduktor nebo sluchátka, na kterých se má hrát.</string>
     <string name="d_file_not_here">Její soubor na tomto počítači není</string>
 </resources>

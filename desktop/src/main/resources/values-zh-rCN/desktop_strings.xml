@@ -489,5 +489,7 @@
     <string name="d_party_copied">链接已复制。粘贴到发给朋友的消息里吧。</string>
     <string name="d_party_waits">如果到时 Prism Music 正在运行，派对会自动开始。</string>
     <string name="d_whats_new_cards">长按一行歌词，最多选五行，然后点击“%1$s”。从五种样式中选一种，再选“%2$s”或“%3$s”，即可保存或复制卡片。</string>
+    <string name="d_whats_new_home_title">在电脑上更顺手</string>
+    <string name="d_whats_new_home">任务栏预览下方有上一首、播放/暂停和下一首按钮，按 F11 可全屏显示。在“%1$s”中设置其他程序在前台时也能用的快捷键。在“%2$s”中选择用来播放的扬声器或耳机。</string>
     <string name="d_file_not_here">这首歌的文件不在这台电脑上</string>
 </resources>

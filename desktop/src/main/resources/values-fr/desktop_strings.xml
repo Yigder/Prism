@@ -491,5 +491,7 @@
     <string name="d_party_copied">Lien copié. Collez-le dans un message à vos amis.</string>
     <string name="d_party_waits">Elle commence toute seule si Prism Music est lancé à ce moment-là.</string>
     <string name="d_whats_new_cards">Maintenez une ligne des paroles pour en choisir jusqu’à cinq, puis cliquez sur %1$s. Choisissez l’un des cinq styles, %2$s ou %3$s, puis enregistrez ou copiez la carte.</string>
+    <string name="d_whats_new_home_title">Chez lui sur votre ordinateur</string>
+    <string name="d_whats_new_home">Précédent, Lecture/Pause et Suivant se trouvent sous l’aperçu de la barre des tâches, et F11 passe en plein écran. Dans %1$s, définissez des touches qui marchent quand un autre programme est au premier plan. Dans %2$s, choisissez l’enceinte ou le casque à utiliser.</string>
     <string name="d_file_not_here">Son fichier n’est pas sur cet ordinateur</string>
 </resources>

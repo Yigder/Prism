@@ -489,5 +489,7 @@
     <string name="d_party_copied">Pautan disalin. Tampalkannya dalam mesej kepada kawan-kawan anda.</string>
     <string name="d_party_waits">Ia bermula sendiri jika Prism Music sedang berjalan ketika itu.</string>
     <string name="d_whats_new_cards">Tekan lama satu baris lirik untuk memilih sehingga lima, kemudian klik %1$s. Pilih satu daripada lima gaya, %2$s atau %3$s, lalu simpan atau salin kad.</string>
+    <string name="d_whats_new_home_title">Selesa di komputer anda</string>
+    <string name="d_whats_new_home">Sebelumnya, Main/Jeda dan Seterusnya berada di bawah pratonton bar tugas, dan F11 memenuhi skrin. Dalam %1$s, tetapkan kekunci yang berfungsi semasa program lain berada di hadapan. Dalam %2$s, pilih pembesar suara atau fon kepala untuk main.</string>
     <string name="d_file_not_here">Failnya tiada pada komputer ini</string>
 </resources>

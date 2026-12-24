@@ -491,5 +491,7 @@
     <string name="d_party_copied">Link copiat. Lipește-l într-un mesaj către prieteni.</string>
     <string name="d_party_waits">Începe singură dacă Prism Music rulează atunci.</string>
     <string name="d_whats_new_cards">Ține apăsat un vers ca să alegi până la cinci, apoi dă clic pe %1$s. Alege unul dintre cele cinci stiluri, %2$s sau %3$s, și salvează sau copiază cardul.</string>
+    <string name="d_whats_new_home_title">La el acasă pe computerul tău</string>
+    <string name="d_whats_new_home">Anterior, Redare/Pauză și Următorul se află sub previzualizarea din bara de activități, iar F11 umple ecranul. În %1$s, setează taste care merg când alt program este în față. În %2$s, alege boxa sau căștile pe care să redea.</string>
     <string name="d_file_not_here">Fișierul ei nu este pe acest computer</string>
 </resources>

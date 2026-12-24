@@ -490,5 +490,7 @@
     <string name="d_party_copied">Bağlantı kopyalandı. Arkadaşlarına göndereceğin bir mesaja yapıştır.</string>
     <string name="d_party_waits">O sırada Prism Music çalışıyorsa kendiliğinden başlar.</string>
     <string name="d_whats_new_cards">Sözlerde bir satıra basılı tutup en fazla beş satır seç, sonra %1$s düğmesine tıkla. Beş stilden birini ve %2$s ya da %3$s seçeneğini belirleyip kartı kaydet veya kopyala.</string>
+    <string name="d_whats_new_home_title">Bilgisayarında evinde gibi</string>
+    <string name="d_whats_new_home">Önceki, Oynat/Duraklat ve Sonraki düğmeleri görev çubuğu önizlemesinin altındadır, F11 ise ekranı kaplar. %1$s bölümünde, başka bir program öndeyken de çalışan tuşlar ayarla. %2$s bölümünde müziğin çalacağı hoparlörü veya kulaklığı seç.</string>
     <string name="d_file_not_here">Dosyası bu bilgisayarda değil</string>
 </resources>
