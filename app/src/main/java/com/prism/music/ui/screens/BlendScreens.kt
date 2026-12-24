@@ -561,13 +561,22 @@ fun BlendScanScreen(
     val context = LocalContext.current
     val nav = LocalNavigator.current
     var granted by remember { mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
+    // After two refusals Android no longer asks: the button then opens Prism's page in Android's settings.
+    val activity = androidx.activity.compose.LocalActivity.current
+    val refusal = remember { PermissionAsk(Manifest.permission.CAMERA) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it; refusal.answered(it) }
     LaunchedEffect(Unit) { if (!granted) ask.launch(Manifest.permission.CAMERA) }
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    // Allowed in Android's settings meanwhile: the camera starts on the way back.
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        granted = granted || ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        onPauseOrDispose {}
+    }
+    // Always a dark page: light status bar icons on it, whatever the theme.
+    com.prism.music.ui.theme.SolidInk(Color(0xFF07060C), bars = true) { Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (granted) CameraScanner(find, onCode) else Column(Modifier.align(Alignment.Center).padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(tr(R.string.prism_needs_the_camera_to_scan), color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(12.dp))
-            PrismButton({ ask.launch(Manifest.permission.CAMERA) }) { Text(tr(R.string.allow_the_camera)) }
+            PrismButton({ refusal.asking(activity); ask.launch(Manifest.permission.CAMERA) }) { Text(tr(R.string.allow_the_camera)) }
         }
         Row(Modifier.statusBarsPadding().padding(12.dp)) { RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() } }
         Text(
@@ -575,7 +584,7 @@ fun BlendScanScreen(
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 18.dp, vertical = 10.dp),
         )
         Box(Modifier.align(Alignment.Center).size(260.dp).border(3.dp, Color.White.copy(alpha = 0.8f), RoundedCornerShape(24.dp)))
-    }
+    } }
 }
 
 /** Binds the back camera, else the front one: some tablets and Chromebooks have no back camera and CameraX throws. */
