@@ -408,7 +408,9 @@ internal suspend fun tvCollection(c: AppContainer, item: BrowseItem, ytm: YouTub
         item is AlbumItem -> LiveCollection(ytm.album(item.id), c.scope, null)
         PrismLibrary.isPrismList(item.id) -> {
             val l = c.prismLibrary.list(item.id) ?: throw IllegalStateException(tr(R.string.this_playlist_isn_t_on_this))
-            LiveCollection(CollectionPage(l.id, CollectionKind.PLAYLIST, l.title, "", thumbnail = l.songs.firstOrNull()?.thumbnail, songs = l.songs), c.scope, null)
+            // A smart playlist this TV has already run opens with what it found (TV2); else the kept list, at once.
+            val songs = TvSmartFound.of(l)?.takeIf { c.network.online.value } ?: l.songs
+            LiveCollection(CollectionPage(l.id, CollectionKind.PLAYLIST, l.title, "", thumbnail = songs.firstOrNull()?.thumbnail, songs = songs), c.scope, null)
         }
         else -> LiveCollection(ytm.playlist(item.id), c.scope, ytm::playlistPage)
     }
@@ -447,6 +449,14 @@ fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
     live?.takeIf { !it.offline && !PrismLibrary.isPrismList(item.id) }?.let { l ->
         val more by l.loadingMore.collectAsState()
         LaunchedEffect(l, more) { if (!more) withContext(Dispatchers.IO) { keepForOffline(c.offline, item.id, l) } }
+    }
+    // A smart playlist: what its rules find now takes the kept list's place, once it's ready (TV2).
+    if (PrismLibrary.isPrismList(item.id)) LaunchedEffect(live, online) {
+        val shown = live ?: return@LaunchedEffect
+        val list = c.prismLibrary.list(item.id)?.takeIf { it.smart != null } ?: return@LaunchedEffect
+        val songs = tvSmartSongs(c, list, online) ?: list.songs.distinctBy { it.id }
+        tvAwaitStarted(c.player.buffering, c.player.playAsked)
+        shown.songs.value = songs
     }
     val current by c.player.currentSong.collectAsState()
     val disliked = com.prism.music.ui.components.leftOutSongs()

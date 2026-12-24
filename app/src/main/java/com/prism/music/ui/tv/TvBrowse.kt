@@ -320,6 +320,29 @@ fun TvCollectionScreen(
     val into = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
     val list = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = (playing - 1).coerceIn(0, (songs.size - 1).coerceAtLeast(0)))
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // The list can change under the listener (a smart playlist's rules have run): focus stays on their song, or, with
+    // that one gone, on their place. Read as the new list comes in, before its rows are drawn.
+    var on by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    val inList = androidx.compose.runtime.remember { booleanArrayOf(false) }
+    // The place too: with their row gone, another one may take the focus before this runs.
+    val was = androidx.compose.runtime.remember(songs) { Triple(on, inList[0], last) }
+    // The row [into] is on, as last drawn: asked sooner, the old row takes the focus back.
+    val intoOn = androidx.compose.runtime.remember { intArrayOf(-1) }
+    androidx.compose.runtime.LaunchedEffect(songs) {
+        val (id, focused, place) = was
+        if (id == null) return@LaunchedEffect
+        val found = songs.indexOfFirst { it.id == id }
+        if (found >= 0) last = found
+        if (!focused || songs.isEmpty()) return@LaunchedEffect
+        val at = if (found >= 0) found else place.coerceIn(0, songs.lastIndex)
+        last = at
+        on = songs[at].id
+        repeat(20) {
+            kotlinx.coroutines.delay(16)
+            if (intoOn[0] == at && runCatching { into.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
+            if (list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.scrollToItem(at)
+        }
+    }
     // The row to go to may not be drawn yet (a long list, made before its songs came, opens at the top): it's scrolled
     // to first, then focused (Down from Play did nothing, the release check).
     val goIn: () -> Unit = goIn@{
@@ -353,14 +376,15 @@ fun TvCollectionScreen(
         else LazyColumn(
             Modifier.weight(1f).focusProperties {
                 onEnter = { if (byDpad() && songs.isNotEmpty() && !runCatching { into.requestFocus() }.getOrDefault(false)) { cancelFocusChange(); goIn() } }
-            }.focusGroup().testTag("$TAG_COLLECTION/songs"),
+            }.onFocusChanged { inList[0] = it.hasFocus }.focusGroup().testTag("$TAG_COLLECTION/songs"),
             state = list, verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             itemsIndexed(songs) { i, s ->
+                if (i == target) androidx.compose.runtime.SideEffect { intoOn[0] = i }
                 TvSongRow(
                     s.title, s.artist, s.length, { onSong(i) },
                     (if (i == target) Modifier.focusRequester(into) else Modifier)
-                        .onFocusChanged { if (it.isFocused) last = i }.tvItem("$TAG_COLLECTION/song/$i").tvHold(hold(i)),
+                        .onFocusChanged { if (it.isFocused) { last = i; on = s.id } }.tvItem("$TAG_COLLECTION/song/$i").tvHold(hold(i)),
                     number = i + 1, playing = i == playing,
                 )
             }
