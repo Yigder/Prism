@@ -5807,6 +5807,7 @@
     <string name="tv_ambient_cover">ジャケットと歌詞</string>
     <string name="tv_ambient_black">ブラック</string>
     <string name="tv_ambient_black_info">音楽を再生したまま画面を真っ黒にします。OLED テレビや暗い部屋向けです。</string>
+    <string name="tv_black_screen">黒い画面</string>
     <string name="spot_mobile_data">モバイルデータでも</string>
     <string name="spot_mobile_data_info">Wi-Fi を待たず、モバイルデータでも 1 日 1 回、Spotify のプレイリストといいねした曲を読み込み直します。</string>
     <string name="played_tap_title">シャッフル中に再生済みの曲をタップ</string>

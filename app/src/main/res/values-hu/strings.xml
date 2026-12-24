@@ -5908,6 +5908,7 @@
     <string name="tv_ambient_cover">Borító és dalszöveg</string>
     <string name="tv_ambient_black">Fekete</string>
     <string name="tv_ambient_black_info">A képernyő teljesen feketére vált, miközben a zene tovább szól. OLED tévékhez vagy sötét szobába.</string>
+    <string name="tv_black_screen">Fekete képernyő</string>
     <string name="spot_mobile_data">Mobiladaton is</string>
     <string name="spot_mobile_data_info">A Spotify lejátszási listáid és kedvelt dalaid naponta egyszeri újraolvasása mobiladaton is, Wi-Fi-re várakozás nélkül.</string>
     <string name="played_tap_title">Koppintás lejátszott dalra keverés közben</string>

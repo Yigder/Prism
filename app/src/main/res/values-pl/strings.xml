@@ -6110,6 +6110,7 @@
     <string name="tv_ambient_cover">Okładka i tekst</string>
     <string name="tv_ambient_black">Czarny</string>
     <string name="tv_ambient_black_info">Sprawia, że ekran staje się całkiem czarny, a muzyka gra dalej. Dla telewizorów OLED lub ciemnego pokoju.</string>
+    <string name="tv_black_screen">Czarny ekran</string>
     <string name="spot_mobile_data">Także przez dane mobilne</string>
     <string name="spot_mobile_data_info">Odczytuj playlisty ze Spotify i Polubione utwory raz dziennie również przez dane mobilne, zamiast czekać na Wi-Fi.</string>
     <string name="played_tap_title">Stuknięcie odtworzonego utworu przy losowaniu</string>

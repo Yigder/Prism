@@ -6009,6 +6009,7 @@
     <string name="tv_ambient_cover">Copertina e testi</string>
     <string name="tv_ambient_black">Nero</string>
     <string name="tv_ambient_black_info">Rende lo schermo completamente nero mentre la musica continua, per TV OLED o una stanza buia.</string>
+    <string name="tv_black_screen">Schermo nero</string>
     <string name="spot_mobile_data">Anche con dati mobili</string>
     <string name="spot_mobile_data_info">Rileggi le tue playlist di Spotify e i Brani che ti piacciono una volta al giorno anche con i dati mobili, senza aspettare il Wi-Fi.</string>
     <string name="played_tap_title">Tocco su un brano già ascoltato in casuale</string>

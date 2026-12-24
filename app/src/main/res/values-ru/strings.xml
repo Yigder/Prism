@@ -6110,6 +6110,7 @@
     <string name="tv_ambient_cover">Обложка и текст</string>
     <string name="tv_ambient_black">Чёрный</string>
     <string name="tv_ambient_black_info">Экран становится полностью чёрным, а музыка продолжает играть. Для OLED-телевизоров или тёмной комнаты.</string>
+    <string name="tv_black_screen">Чёрный экран</string>
     <string name="spot_mobile_data">И через мобильный интернет</string>
     <string name="spot_mobile_data_info">Перечитывать плейлисты Spotify и понравившиеся раз в день и через мобильный интернет, не дожидаясь Wi-Fi.</string>
     <string name="played_tap_title">Нажатие на сыгранную песню при перемешивании</string>

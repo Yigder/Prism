@@ -5807,6 +5807,7 @@
     <string name="tv_ambient_cover">Ảnh bìa và lời</string>
     <string name="tv_ambient_black">Đen</string>
     <string name="tv_ambient_black_info">Chuyển màn hình sang đen tuyền trong khi nhạc vẫn phát, dành cho TV OLED hoặc phòng tối.</string>
+    <string name="tv_black_screen">Màn hình đen</string>
     <string name="spot_mobile_data">Cả khi dùng dữ liệu di động</string>
     <string name="spot_mobile_data_info">Đọc lại danh sách phát Spotify và Bài hát đã thích mỗi ngày một lần cả khi dùng dữ liệu di động, thay vì đợi Wi-Fi.</string>
     <string name="played_tap_title">Chạm vào bài đã phát khi đang phát ngẫu nhiên</string>

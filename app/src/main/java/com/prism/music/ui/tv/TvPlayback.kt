@@ -103,13 +103,15 @@ internal fun tvTranslateOnlyRows(s: AppSettings, prefs: SettingsRepository): Lis
     )
 
 /**
- * The player's and the video's ⋯: the song's actions ([songActions]) and the sleep timer, whose choices take the
- * panel's place (Back returns to the actions, on Sleep timer).
+ * The player's and the video's ⋯: the song's actions ([songActions]), the sleep timer, whose choices take the panel's
+ * place (Back returns to the actions, on Sleep timer), and Black screen.
  */
 @Composable
 internal fun BoxScope.TvMorePanel(nav: TvNav, song: Song?, singReady: Boolean, close: () -> Unit) {
     val c = LocalContainer.current
     val status = rememberTvSleep()
+    val playAsked by c.player.playAsked.collectAsState()
+    val isPlaying by c.player.isPlaying.collectAsState()
     var sleeping by remember { mutableStateOf(false) }
     val panel = LocalTvScreen.current
     if (sleeping) {
@@ -127,6 +129,10 @@ internal fun BoxScope.TvMorePanel(nav: TvNav, song: Song?, singReady: Boolean, c
             if (status == null) tr(R.string.sleep_timer) else "${tr(R.string.sleep_timer)} \u00B7 $status",
             PrismIcons.Moon,
         ) { sleeping = true }
-        TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close) + sleep)
+        // #636: the screen black at once, the music on. Not while paused (it would come straight back).
+        val black = if (!playAsked && !isPlaying) emptyList() else listOf(
+            TvAction(tr(R.string.tv_black_screen), PrismIcons.Hidden) { close(); Idle.blackOut() },
+        )
+        TvActionPanel(song?.title ?: "", songActions(c, nav, song, singReady, close) + sleep + black)
     }
 }

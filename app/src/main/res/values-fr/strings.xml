@@ -6009,6 +6009,7 @@
     <string name="tv_ambient_cover">Pochette et paroles</string>
     <string name="tv_ambient_black">Noir</string>
     <string name="tv_ambient_black_info">Rend l’écran entièrement noir pendant que la musique continue, pour les TV OLED ou une pièce sombre.</string>
+    <string name="tv_black_screen">Écran noir</string>
     <string name="spot_mobile_data">Aussi avec les données mobiles</string>
     <string name="spot_mobile_data_info">Relire vos playlists Spotify et vos Titres likés une fois par jour avec les données mobiles aussi, sans attendre le Wi-Fi.</string>
     <string name="played_tap_title">Toucher un titre déjà écouté en lecture aléatoire</string>

@@ -5807,6 +5807,7 @@
     <string name="tv_ambient_cover">封面和歌词</string>
     <string name="tv_ambient_black">黑色</string>
     <string name="tv_ambient_black_info">音乐继续播放，屏幕变为纯黑，适合 OLED 电视或昏暗的房间。</string>
+    <string name="tv_black_screen">黑屏</string>
     <string name="spot_mobile_data">移动数据下也进行</string>
     <string name="spot_mobile_data_info">使用移动数据时，也每天重新读取一次你的 Spotify 播放列表和喜欢的歌曲，无需等到连接 Wi-Fi。</string>
     <string name="played_tap_title">随机播放时点按播放过的歌曲</string>

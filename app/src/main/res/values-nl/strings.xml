@@ -5908,6 +5908,7 @@
     <string name="tv_ambient_cover">Cover en songtekst</string>
     <string name="tv_ambient_black">Zwart</string>
     <string name="tv_ambient_black_info">Maakt het scherm helemaal zwart terwijl de muziek doorspeelt, voor OLED-tv\'s of een donkere kamer.</string>
+    <string name="tv_black_screen">Zwart scherm</string>
     <string name="spot_mobile_data">Ook via mobiele data</string>
     <string name="spot_mobile_data_info">Lees je Spotify-playlists en Gelikete nummers eens per dag ook via mobiele data opnieuw in, in plaats van op Wi-Fi te wachten.</string>
     <string name="played_tap_title">Op een gespeeld nummer tikken bij shuffle</string>
