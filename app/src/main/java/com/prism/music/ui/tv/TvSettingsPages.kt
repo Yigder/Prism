@@ -323,6 +323,7 @@ fun TvSettingsPlace(nav: TvNav) {
                 }
             },
             onInfo = { i -> info = rows.getOrNull(i)?.setting },
+            panelOpen = choosing != null || info != null || pickingLight || pickingLyricsStyle,
         )
         choosing?.let { (title, options) ->
             BackHandler { choosing = null }
