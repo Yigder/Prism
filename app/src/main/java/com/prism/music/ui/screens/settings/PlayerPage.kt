@@ -738,6 +738,7 @@ val playerIndex: List<SettingEntry> by lazy {
         fun bg(name: Int, vararg which: PlayerBackground) = Needs(tr(R.string.turn_on_first, tr(name))) { it.player.background in which }
         val volumeShown = turnOn(tr(R.string.volume)) { it.shows(PlayerPart.VOLUME) }
         val edge = turnOn(tr(R.string.settings_player_edge_to_edge)) { it.fullBleedArtwork || it.videoFullBleed }
+        val canvasSheet = tr(R.string.canvas)
         val canvasVideos = turnOn(tr(R.string.canvas)) { CanvasKinds.shown(it).videos }
         // "When a song has both" asks for both kinds: the animated covers and Canvas's loops.
         val canvasBoth = Needs(tr(R.string.turn_on_first, tr(R.string.animated_covers) + " · " + tr(R.string.canvas))) {
@@ -805,46 +806,46 @@ val playerIndex: List<SettingEntry> by lazy {
                 tr(R.string.canvas_keywords) + " " + tr(R.string.canvas_loops_from_videos) + " " + tr(R.string.canvas_use_videos) + " " + tr(R.string.canvas_use_videos_keywords) + " " + tr(R.string.music_videos_label),
             ),
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_loops_from_videos),
-                tr(R.string.canvas) + " " + tr(R.string.canvas_use_videos) + " " + tr(R.string.canvas_use_videos_keywords) + " " + tr(R.string.music_videos_label),
+                page, g.cover, title = tr(R.string.canvas_loops_from_videos), sheet = canvasSheet,
+                keywords = tr(R.string.canvas) + " " + tr(R.string.canvas_use_videos) + " " + tr(R.string.canvas_use_videos_keywords) + " " + tr(R.string.music_videos_label),
             ),
             // 1.8.7.6: only while signed in to Spotify with the session sign-in.
             SettingEntry(
-                page, g.cover, tr(R.string.spot_canvas_first), tr(R.string.spot_canvas_first_keywords),
+                page, g.cover, title = tr(R.string.spot_canvas_first), sheet = canvasSheet, keywords = tr(R.string.spot_canvas_first_keywords),
                 needs = Needs(tr(R.string.spot_signin_title)) { com.prism.music.data.spotify.SpotifySessionNow.on.value },
             ),
-            SettingEntry(page, g.cover, tr(R.string.use_mobile_data), tr(R.string.canvas_from_videos) + " " + tr(R.string.cellular_mobile_data) + " " + tr(R.string.canvas), needs = canvasVideos),
-            SettingEntry(page, g.cover, tr(R.string.canvas_both), tr(R.string.canvas_both_keywords), needs = canvasBoth),
-            SettingEntry(page, g.cover, tr(R.string.canvas_lighter), tr(R.string.canvas_lighter_keywords), needs = canvasVideos),
+            SettingEntry(page, g.cover, title = tr(R.string.use_mobile_data), sheet = canvasSheet, keywords = tr(R.string.canvas_from_videos) + " " + tr(R.string.cellular_mobile_data) + " " + tr(R.string.canvas), needs = canvasVideos),
+            SettingEntry(page, g.cover, title = tr(R.string.canvas_both), sheet = canvasSheet, keywords = tr(R.string.canvas_both_keywords), needs = canvasBoth),
+            SettingEntry(page, g.cover, title = tr(R.string.canvas_lighter), sheet = canvasSheet, keywords = tr(R.string.canvas_lighter_keywords), needs = canvasVideos),
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_where),
-                tr(R.string.fill_the_player) + " " + tr(R.string.full_screen) + " " + tr(R.string.settings_player_on_the_cover) + " " + tr(R.string.canvas_background_full_screen_behind),
+                page, g.cover, title = tr(R.string.canvas_where), sheet = canvasSheet,
+                keywords = tr(R.string.fill_the_player) + " " + tr(R.string.full_screen) + " " + tr(R.string.settings_player_on_the_cover) + " " + tr(R.string.canvas_background_full_screen_behind),
                 needs = canvasVideos,
             ),
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_edge_cover), tr(R.string.canvas_edge_cover_keywords),
+                page, g.cover, title = tr(R.string.canvas_edge_cover), sheet = canvasSheet, keywords = tr(R.string.canvas_edge_cover_keywords),
                 needs = canvasVideos,
             ),
             SettingEntry(
-                page, g.cover, tr(R.string.look_canvas_brightness), tr(R.string.canvas_brightness_keywords),
+                page, g.cover, title = tr(R.string.look_canvas_brightness), sheet = canvasSheet, keywords = tr(R.string.canvas_brightness_keywords),
                 needs = turnOn(tr(R.string.full_screen)) { CanvasKinds.shown(it).videos && it.behavior.canvas.fillsBackground },
             ),
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_keep_controls), tr(R.string.canvas_keep_controls_keywords),
+                page, g.cover, title = tr(R.string.canvas_keep_controls), sheet = canvasSheet, keywords = tr(R.string.canvas_keep_controls_keywords),
                 needs = turnOn(tr(R.string.full_screen)) { CanvasKinds.shown(it).videos && it.behavior.canvas.fillsBackground },
             ),
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_lyrics), tr(R.string.canvas_lyrics_keywords),
+                page, g.cover, title = tr(R.string.canvas_lyrics), sheet = canvasSheet, keywords = tr(R.string.canvas_lyrics_keywords),
                 needs = turnOn(tr(R.string.full_screen)) { CanvasKinds.shown(it).videos && it.behavior.canvas.fillsBackground },
             ),
             // 1.8.8.5 (#550).
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_moves_in_saver), tr(R.string.canvas_moves_in_saver_keywords),
+                page, g.cover, title = tr(R.string.canvas_moves_in_saver), sheet = canvasSheet, keywords = tr(R.string.canvas_moves_in_saver_keywords),
                 needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it, com.prism.music.data.spotify.SpotifySessionNow.on.value) },
             ),
             // #779.
             SettingEntry(
-                page, g.cover, tr(R.string.canvas_moves_warm), tr(R.string.canvas_moves_warm_keywords),
+                page, g.cover, title = tr(R.string.canvas_moves_warm), sheet = canvasSheet, keywords = tr(R.string.canvas_moves_warm_keywords),
                 needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it, com.prism.music.data.spotify.SpotifySessionNow.on.value) },
             ),
             // On it: one editor for what's on the player (found by each part's name too).

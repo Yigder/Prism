@@ -53,6 +53,9 @@ import androidx.compose.ui.semantics.role
 /** The group a Settings search result opened its page at (#73): it scrolls into view and glows for a moment. */
 val LocalSettingsFind = androidx.compose.runtime.compositionLocalOf<String?> { null }
 
+/** In [LocalSettingsFind], between the group and the sheet in it that holds the setting found ("Cover", then "Canvas"). */
+const val SETTINGS_SHEET_MARK = "\u001f"
+
 /**
  * A titled card of settings rows: a small label, then the rows on a pane of glass. [info]: what the whole group is
  * about, behind an ⓘ beside its title (opened inside the card, above the rows).
@@ -62,7 +65,7 @@ val LocalSettingsFind = androidx.compose.runtime.compositionLocalOf<String?> { n
 fun Group(title: String, info: String? = null, content: @Composable ColumnScope.() -> Unit) {
     var open by androidx.compose.runtime.saveable.rememberSaveable(title, "group") { androidx.compose.runtime.mutableStateOf(false) }
     val ui = LocalUi.current
-    val found = title.isNotBlank() && LocalSettingsFind.current == title
+    val found = title.isNotBlank() && LocalSettingsFind.current?.substringBefore(SETTINGS_SHEET_MARK) == title
     val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val glow = remember { androidx.compose.animation.core.Animatable(0f) }
     // Asked for with three quarters of the screen below its top, so the group lands in the upper part of the page

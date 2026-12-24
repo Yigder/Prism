@@ -279,7 +279,8 @@ class SettingsMapTest {
             if (e.route != null) continue
             // Its result opens that very page, at its group.
             val (key, find) = parse(e.opens!!)
-            assertEquals(e.title, SettingsTarget(page, e.group.ifBlank { null }), SettingsMap.resolve(key, find))
+            val at = e.group.ifBlank { null }?.let { g -> e.sheet?.let { g + com.prism.music.ui.screens.SETTINGS_SHEET_MARK + it } ?: g }
+            assertEquals(e.title, SettingsTarget(page, at), SettingsMap.resolve(key, find))
         }
         // The root's own are found in place; every page is found by its name.
         // (1.8.9.6: but the Guide's line opens the Guide, a screen of its own.)

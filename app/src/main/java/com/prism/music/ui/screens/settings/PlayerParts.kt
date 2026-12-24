@@ -504,6 +504,10 @@ internal fun SheetRow(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by rememberSaveable(title, "player-sheet") { mutableStateOf(false) }
+    // A search result for a setting inside this sheet opens it, once.
+    val searched = sheetTitle != null && com.prism.music.ui.screens.LocalSettingsFind.current?.substringAfter(com.prism.music.ui.screens.SETTINGS_SHEET_MARK, "") == sheetTitle
+    var opened by rememberSaveable(title, "player-sheet-searched") { mutableStateOf(false) }
+    if (searched && !opened) androidx.compose.runtime.LaunchedEffect(Unit) { opened = true; open = true }
     LinkRow(title, modifier = modifier, value = value, icon = icon, info = info, changed = changed) { open = true }
     if (open) {
         RowsSheet(sheetTitle, { open = false }, info, content)

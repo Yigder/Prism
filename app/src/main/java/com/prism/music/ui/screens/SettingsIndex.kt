@@ -26,6 +26,8 @@ data class SettingEntry(
     val shown: String = title,
     /** The switch it only shows under (Crossfade's Length needs Crossfade on); the result says to turn that on first. */
     val needs: Needs? = null,
+    /** The sheet in the group that holds it (Canvas's, by its title): the result opens it. */
+    val sheet: String? = null,
     /** Found only while a computer or phone is paired for sync: the row it names shows only then (the live view's). */
     val needsPairedDevice: Boolean = false,
     /** Found only while another Prism app is installed: the row it names shows only then (Same look in all Prism apps). */
@@ -43,7 +45,7 @@ data class SettingEntry(
     val pageTitle: String get() = routeTitle ?: page?.title ?: tr(R.string.settings)
 
     /** Where a tap on the result goes; null for the root's own (the account), which is found in place. */
-    val opens: String? get() = route ?: page?.let { com.prism.music.ui.Routes.settings(it.key, group.ifBlank { null }) }
+    val opens: String? get() = route ?: page?.let { com.prism.music.ui.Routes.settings(it.key, group.ifBlank { null }?.let { g -> if (sheet == null) g else g + SETTINGS_SHEET_MARK + sheet }) }
 
     /** The line for a page itself (found by its name, and by the names of the old pages it took over). */
     val isPage: Boolean get() = page != null && route == null && group.isBlank() && title == page.title
