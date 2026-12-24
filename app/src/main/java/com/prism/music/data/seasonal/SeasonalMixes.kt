@@ -42,6 +42,8 @@ class SeasonalMixes internal constructor(
     private val unmetered: () -> Boolean,
     /** How long Home's row is shown before making ahead starts: Home's own loading goes first. */
     private val aheadAfterMs: Long = AHEAD_AFTER_MS,
+    /** How long after one mix the next is made ahead. */
+    private val betweenMs: Long = BETWEEN_MS,
 ) {
     constructor(c: AppContainer) : this(
         File(c.app.filesDir, "seasonal"),
@@ -78,6 +80,21 @@ class SeasonalMixes internal constructor(
      */
     private val background = Mutex()
     @Volatile private var ahead: Job? = null
+
+    /** When a mix last couldn't be made ahead, kept across starts: see [makeAhead]. */
+    private val failedFile = File(dir, "ahead-failed")
+    @Volatile private var failedAt: Long? = null
+
+    private fun holding(): Boolean {
+        val at = failedAt ?: (runCatching { failedFile.readText().trim().toLong() }.getOrNull() ?: 0L).also { failedAt = it }
+        return System.currentTimeMillis() - at in 0 until HOLD_MS
+    }
+
+    private fun hold() {
+        val now = System.currentTimeMillis()
+        failedAt = now
+        runCatching { dir.mkdirs(); failedFile.writeText(now.toString()) }
+    }
 
     private fun file(mix: HolidayMix) = File(dir, mix.key + ".json")
 
@@ -134,7 +151,8 @@ class SeasonalMixes internal constructor(
      * is; the phone's Home does, and the TV's can), [aheadAfterMs] in, one at a time in their order on Home, each after any
      * song that's starting, on Wi-Fi only (stopping when the phone moves to mobile data). Only the mixes not kept yet this
      * season: a kept one opens at once already. Calling it again while it runs changes nothing. The searches are
-     * anonymous, as for a mix that's opened.
+     * anonymous, as for a mix that's opened. [betweenMs] apart, and none for [HOLD_MS] once one can't be made: refused
+     * searches sent again at every look at Home kept the whole connection refused (I346).
      */
     @Synchronized fun makeAhead(mixes: List<HolidayMix>): Job {
         ahead?.takeIf { it.isActive }?.let { return it }
@@ -142,13 +160,18 @@ class SeasonalMixes internal constructor(
         return scope.launch {
             if (todo.isEmpty() || !unmetered()) return@launch
             delay(aheadAfterMs)
+            var first = true
             for (mix in todo) {
                 if (kept(mix) != null) continue
+                if (withContext(Dispatchers.IO) { holding() }) return@launch
+                if (!first) delay(betweenMs)
+                first = false
                 background.withLock {
                     quietNetwork()
                     if (!unmetered()) return@launch
                     if (kept(mix) == null) runCatching { making(mix).await() }.onFailure { if (it is CancellationException) throw it }
                 }
+                if (kept(mix) == null) { withContext(Dispatchers.IO) { hold() }; return@launch }
             }
         }.also { ahead = it }
     }
@@ -199,5 +222,12 @@ class SeasonalMixes internal constructor(
         /** Fewer than this and the mix isn't kept (YouTube answered badly): the last one stays. */
         private const val MIN_SONGS = 20
         private const val AHEAD_AFTER_MS = 8_000L
+        /**
+         * Between two mixes made ahead. Each is about twenty requests, and thirteen in a row (some 260 in half a minute)
+         * made YouTube refuse every search from that connection for a while (I346).
+         */
+        private const val BETWEEN_MS = 3 * 60_000L
+        /** After a mix couldn't be made ahead, how long none is tried again. */
+        private const val HOLD_MS = 6 * 3_600_000L
     }
 }
