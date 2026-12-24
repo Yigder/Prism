@@ -403,7 +403,7 @@
     <string name="d_guide_looks_body">Personalizează culorile, sticla, fundalurile și fonturile în Setări → Look-uri sau lipește un cod de Look de pe telefon.</string>
     <string name="d_guide_links_title">Linkuri și fișiere</string>
     <string name="d_guide_links_body">Lipește sau trage peste Prism Music orice link YouTube Music, YouTube sau prism:// ca să se deschidă imediat.</string>
-    <string name="d_whats_new_intro">Iată ce e nou în Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Iată ce e nou în Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB de descărcat, %2$s MB pe acest computer</string>
     <string name="d_sing_separates_each_song_s_voice">Cântă separă vocea fiecărei melodii de muzică direct pe acest computer, fără server. Are nevoie de o descărcare unică: %1$s.</string>

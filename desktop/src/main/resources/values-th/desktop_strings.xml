@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">ปรับแต่งสี กระจก พื้นหลัง และแบบอักษรได้ที่การตั้งค่า → ลุค หรือวางรหัสลุคจากโทรศัพท์ของคุณ</string>
     <string name="d_guide_links_title">ลิงก์และไฟล์</string>
     <string name="d_guide_links_body">วางหรือลากลิงก์ YouTube Music, YouTube หรือ prism:// มาที่ Prism Music เพื่อเปิดทันที</string>
-    <string name="d_whats_new_intro">สิ่งใหม่ใน Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">สิ่งใหม่ใน Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">ดาวน์โหลด %1$s MB ใช้พื้นที่ %2$s MB ในคอมพิวเตอร์เครื่องนี้</string>
     <string name="d_sing_separates_each_song_s_voice">ร้องตามแยกเสียงร้องของแต่ละเพลงออกจากดนตรีในคอมพิวเตอร์เครื่องนี้ โดยไม่ใช้เซิร์ฟเวอร์ ต้องดาวน์โหลดครั้งเดียว: %1$s</string>

@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">設定 → ルックで、色、ガラス、背景、フォントをカスタマイズできます。スマホのルックのコードを貼り付けることもできます。</string>
     <string name="d_guide_links_title">リンクとファイル</string>
     <string name="d_guide_links_body">YouTube Music、YouTube、prism:// のリンクを Prism Music に貼り付けるかドロップすると、すぐに開けます。</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s の新機能です。</string>
+    <string name="d_whats_new_intro">Prism Music %1$s の新機能です。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">ダウンロード %1$s MB、このパソコンで %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">シングは、このパソコンで各曲のボーカルを音楽から分離します。サーバーは使いません。一度だけダウンロードが必要です：%1$s。</string>

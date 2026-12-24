@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">Renkleri, camı, arka planları ve yazı tiplerini Ayarlar → Görünümler\'den özelleştir ya da telefonundaki bir Görünüm kodunu yapıştır.</string>
     <string name="d_guide_links_title">Bağlantılar ve dosyalar</string>
     <string name="d_guide_links_body">Herhangi bir YouTube Music, YouTube ya da prism:// bağlantısını Prism Music\'e yapıştır veya sürükle, hemen açılsın.</string>
-    <string name="d_whats_new_intro">Prism Music Desktop yenilikleri, sürüm %1$s.</string>
+    <string name="d_whats_new_intro">Prism Music yenilikleri, sürüm %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB indirme, bu bilgisayarda %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">Sing, her şarkının sesini müzikten bu bilgisayarda, sunucu olmadan ayırır. Bir kerelik indirme gerekir: %1$s.</string>

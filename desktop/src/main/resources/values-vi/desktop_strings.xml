@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">Tùy chỉnh màu sắc, hiệu ứng kính, hình nền và phông chữ trong Cài đặt → Phong cách, hoặc dán mã Phong cách từ điện thoại của bạn.</string>
     <string name="d_guide_links_title">Liên kết và tệp</string>
     <string name="d_guide_links_body">Dán hoặc kéo thả bất kỳ liên kết YouTube Music, YouTube hay prism:// nào vào Prism Music để mở ngay.</string>
-    <string name="d_whats_new_intro">Có gì mới trong Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Có gì mới trong Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Tải xuống %1$s MB, chiếm %2$s MB trên máy tính này</string>
     <string name="d_sing_separates_each_song_s_voice">Hát cùng tách giọng hát của từng bài khỏi phần nhạc ngay trên máy tính này, không cần máy chủ. Cần tải xuống một lần: %1$s.</string>

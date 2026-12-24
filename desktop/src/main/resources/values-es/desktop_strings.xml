@@ -403,7 +403,7 @@
     <string name="d_guide_looks_body">Personaliza colores, cristal, fondos y fuentes en Configuración → Looks, o pega un código de Look desde tu teléfono.</string>
     <string name="d_guide_links_title">Enlaces y archivos</string>
     <string name="d_guide_links_body">Pega o suelta en Prism Music cualquier enlace de YouTube Music, YouTube o prism:// para abrirlo al instante.</string>
-    <string name="d_whats_new_intro">Esto es lo nuevo de Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Esto es lo nuevo de Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Descarga de %1$s MB, %2$s MB en este equipo</string>
     <string name="d_sing_separates_each_song_s_voice">Cantar separa la voz de cada canción de su música en este equipo, sin servidor. Necesita una descarga única: %1$s.</string>

@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">在设置 → 风格中自定义颜色、玻璃效果、背景和字体，或粘贴手机上的风格代码。</string>
     <string name="d_guide_links_title">链接和文件</string>
     <string name="d_guide_links_body">把任何 YouTube Music、YouTube 或 prism:// 链接粘贴或拖到 Prism Music 上，立即打开。</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s. 的新功能。</string>
+    <string name="d_whats_new_intro">Prism Music %1$s 的新功能。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">下载 %1$s MB，占用这台电脑 %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">跟唱会在这台电脑上把每首歌的人声和伴奏分开，无需服务器。需要一次性下载：%1$s。</string>

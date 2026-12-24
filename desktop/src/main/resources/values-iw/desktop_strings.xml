@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">התאימו צבעים, זכוכית, רקעים וגופנים ב-הגדרות ← מראות, או הדביקו קוד מראה מהטלפון.</string>
     <string name="d_guide_links_title">קישורים וקבצים</string>
     <string name="d_guide_links_body">הדביקו או גררו אל Prism Music כל קישור של YouTube Music,‏ YouTube או prism:// כדי לפתוח אותו מיד.</string>
-    <string name="d_whats_new_intro">הנה החידושים ב-Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">הנה החידושים ב-Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">הורדה של %1$s MB, %2$s MB במחשב הזה</string>
     <string name="d_sing_separates_each_song_s_voice">שירה מפרידה את הקול של כל שיר מהמוזיקה שלו במחשב הזה, בלי שרת. היא דורשת הורדה חד-פעמית: %1$s.</string>

@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">Dostosuj kolory, szkło, tła i czcionki w Ustawienia → Looki albo wklej kod Looka z telefonu.</string>
     <string name="d_guide_links_title">Linki i pliki</string>
     <string name="d_guide_links_body">Wklej lub upuść link do YouTube Music, YouTube albo prism:// na Prism Music, aby od razu go otworzyć.</string>
-    <string name="d_whats_new_intro">Oto nowości w Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Oto nowości w Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Pobieranie %1$s MB, %2$s MB na tym komputerze</string>
     <string name="d_sing_separates_each_song_s_voice">Śpiewaj oddziela głos każdego utworu od muzyki na tym komputerze, bez serwera. Potrzebuje jednorazowego pobrania: %1$s.</string>

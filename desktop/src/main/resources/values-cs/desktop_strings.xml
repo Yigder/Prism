@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">Barvy, sklo, pozadí a písma upravíš v Nastavení → Vzhledy, nebo vlož kód Vzhledu z telefonu.</string>
     <string name="d_guide_links_title">Odkazy a soubory</string>
     <string name="d_guide_links_body">Vlož nebo přetáhni do Prism Music jakýkoli odkaz z YouTube Music, YouTube nebo prism:// a hned se otevře.</string>
-    <string name="d_whats_new_intro">Co je nového v Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Co je nového v Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Stažení %1$s MB, %2$s MB v tomto počítači</string>
     <string name="d_sing_separates_each_song_s_voice">Zpívání odděluje hlas každé skladby od hudby přímo v tomto počítači, bez serveru. Potřebuje jednorázové stažení: %1$s.</string>

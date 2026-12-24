@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">Sesuaikan warna, kaca, latar, dan font di Setelan → Look, atau tempel kode Look dari ponselmu.</string>
     <string name="d_guide_links_title">Tautan dan file</string>
     <string name="d_guide_links_body">Tempel atau seret tautan YouTube Music, YouTube, atau prism:// ke Prism Music untuk langsung membukanya.</string>
-    <string name="d_whats_new_intro">Ini yang baru di Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Ini yang baru di Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Unduhan %1$s MB, %2$s MB di komputer ini</string>
     <string name="d_sing_separates_each_song_s_voice">Nyanyi memisahkan suara tiap lagu dari musiknya di komputer ini, tanpa server. Perlu unduhan sekali: %1$s.</string>

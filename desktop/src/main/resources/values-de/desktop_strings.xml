@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">Passe Farben, Glas, Hintergründe und Schriften unter Einstellungen → Looks an oder füge einen Look-Code von deinem Handy ein.</string>
     <string name="d_guide_links_title">Links und Dateien</string>
     <string name="d_guide_links_body">Füge einen YouTube-Music-, YouTube- oder prism://-Link in Prism Music ein oder ziehe ihn darauf, um ihn sofort zu öffnen.</string>
-    <string name="d_whats_new_intro">Das ist neu in Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Das ist neu in Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB Download, %2$s MB auf diesem Computer</string>
     <string name="d_sing_separates_each_song_s_voice">Mitsingen trennt bei jedem Song die Stimme von der Musik, direkt auf diesem Computer und ohne Server. Dafür ist ein einmaliger Download nötig: %1$s.</string>

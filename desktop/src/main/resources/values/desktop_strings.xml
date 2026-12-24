@@ -415,7 +415,7 @@
     <string name="d_guide_looks_body">Customize colors, glass, backgrounds, and fonts in Settings → Looks, or paste a Look code from your phone.</string>
     <string name="d_guide_links_title">Links and files</string>
     <string name="d_guide_links_body">Paste or drop any YouTube Music, YouTube, or prism:// link onto Prism Music to open it right away.</string>
-    <string name="d_whats_new_intro">Here is what is new in Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Here is what is new in Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB download, %2$s MB on this computer</string>
     <string name="d_sing_separates_each_song_s_voice">Sing separates each song\'s voice from its music on this computer, with no server. It needs a one-time download: %1$s.</string>

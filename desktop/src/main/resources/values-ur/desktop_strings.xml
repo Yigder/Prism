@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">ترتیبات ← لُکس میں رنگ، شیشہ، پس منظر اور فونٹس اپنی مرضی کے مطابق بنائیں، یا اپنے فون سے لُک کوڈ پیسٹ کریں۔</string>
     <string name="d_guide_links_title">لنکس اور فائلیں</string>
     <string name="d_guide_links_body">کوئی بھی YouTube Music، YouTube یا prism:// لنک Prism Music پر پیسٹ کریں یا ڈراپ کریں، وہ فوراً کھل جائے گا۔</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s. میں نیا کیا ہے۔</string>
+    <string name="d_whats_new_intro">Prism Music %1$s میں نیا کیا ہے۔</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB ڈاؤن لوڈ، اس کمپیوٹر پر %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">گائیں ہر گانے کی آواز کو موسیقی سے اسی کمپیوٹر پر الگ کرتا ہے، بغیر سرور کے۔ اسے ایک بار ڈاؤن لوڈ کی ضرورت ہے: %1$s۔</string>

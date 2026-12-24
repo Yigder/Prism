@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">Налаштовуй кольори, скло, фони й шрифти в «Налаштування» → «Стилі» або встав код стилю з телефона.</string>
     <string name="d_guide_links_title">Посилання та файли</string>
     <string name="d_guide_links_body">Встав або перетягни в Prism Music будь-яке посилання YouTube Music, YouTube чи prism://, і воно одразу відкриється.</string>
-    <string name="d_whats_new_intro">Що нового в Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Що нового в Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Завантаження %1$s МБ, на цьому комп\'ютері %2$s МБ</string>
     <string name="d_sing_separates_each_song_s_voice">«Спів» відокремлює голос кожної пісні від музики просто на цьому комп\'ютері, без сервера. Потрібне одноразове завантаження: %1$s.</string>

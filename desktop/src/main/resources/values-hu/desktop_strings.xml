@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">A színeket, az üveghatást, a hátteret és a betűtípusokat a Beállítások → Arculatok alatt szabhatod testre, vagy illessz be egy arculatkódot a telefonodról.</string>
     <string name="d_guide_links_title">Linkek és fájlok</string>
     <string name="d_guide_links_body">Illessz be vagy húzz a Prism Musicra bármilyen YouTube Music, YouTube vagy prism:// linket, és azonnal megnyílik.</string>
-    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Music Desktop %1$s verziójában.</string>
+    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Music %1$s verziójában.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB letöltés, %2$s MB ezen a számítógépen</string>
     <string name="d_sing_separates_each_song_s_voice">Az Éneklés ezen a számítógépen választja szét minden dal énekhangját a zenétől, szerver nélkül. Egyszeri letöltés kell hozzá: %1$s.</string>

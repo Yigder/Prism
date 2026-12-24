@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">সেটিংস → লুক-এ রং, গ্লাস, ব্যাকগ্রাউন্ড ও ফন্ট নিজের মতো করুন, অথবা ফোন থেকে একটি লুক কোড পেস্ট করুন।</string>
     <string name="d_guide_links_title">লিঙ্ক ও ফাইল</string>
     <string name="d_guide_links_body">যেকোনো YouTube Music, YouTube বা prism:// লিঙ্ক Prism Music-এ পেস্ট বা ড্রপ করুন, সঙ্গে সঙ্গে খুলবে।</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s-এ নতুন যা আছে।</string>
+    <string name="d_whats_new_intro">Prism Music %1$s-এ নতুন যা আছে।</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB ডাউনলোড, এই কম্পিউটারে %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">গলা মেলান এই কম্পিউটারেই প্রতিটি গানের কণ্ঠ তার সুর থেকে আলাদা করে, কোনো সার্ভার ছাড়া। এর জন্য একবারের ডাউনলোড লাগে: %1$s।</string>

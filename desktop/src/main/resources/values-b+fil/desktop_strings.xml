@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">I-customize ang mga kulay, glass, background, at font sa Mga Setting → Mga Look, o mag-paste ng Look code mula sa phone mo.</string>
     <string name="d_guide_links_title">Mga link at file</string>
     <string name="d_guide_links_body">Mag-paste o mag-drop ng anumang link ng YouTube Music, YouTube, o prism:// sa Prism Music para agad itong mabuksan.</string>
-    <string name="d_whats_new_intro">Narito ang bago sa Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Narito ang bago sa Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB na download, %2$s MB sa computer na ito</string>
     <string name="d_sing_separates_each_song_s_voice">Hinihiwalay ng Kumanta ang boses ng bawat kanta sa musika nito sa computer na ito, nang walang server. Kailangan nito ng isang beses na download: %1$s.</string>
