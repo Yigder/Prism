@@ -2065,7 +2065,7 @@ internal data class SeekFlash(val ahead: Boolean, val steps: Int, val at: Long, 
 
 /** "−10 s" / "+10 s" over the cover's side while double-taps seek. */
 @Composable
-internal fun SeekLabel(f: SeekFlash, modifier: Modifier) {
+internal fun SeekLabel(f: SeekFlash, modifier: Modifier) = MediaOrder {
     Row(
         modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

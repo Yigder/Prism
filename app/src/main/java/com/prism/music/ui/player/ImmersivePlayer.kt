@@ -368,26 +368,28 @@ fun ImmersivePlayer(
             button || menu || settings.immersiveControls, Modifier.align(Alignment.BottomCenter).padding(bottom = insets.calculateBottomPadding() + 26.dp),
             enter = fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 2 }, exit = fadeOut(tween(300)),
         ) {
-            Row(
-                Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.22f)).background(Color.White.copy(alpha = 0.10f))
-                    .border(0.7.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.2f), Color.White.copy(alpha = 0.02f))), CircleShape)
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                ImmersiveGlyph(PrismIcons.Previous, tr(R.string.widget_previous)) { haptics.tick(); poke++; c.player.previous() }
-                Box(
-                    Modifier.size(56.dp).clip(CircleShape).background(Color.White)
-                        .border(2.dp, com.prism.music.ui.theme.PrismTokens.spectrumRing(), CircleShape)
-                        .clickable(onClickLabel = if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play)) { haptics.click(); poke++; c.player.togglePlay() },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(26.dp), tint = Color.Black) }
-                ImmersiveGlyph(PrismIcons.Next, tr(R.string.widget_next)) { haptics.tick(); poke++; c.player.next() }
-                HoldToLeaveButton(
-                    onTap = { menu = true },
-                    onPressing = { pressing = it },
-                    onHeld = { haptics.gestureEnd(); onExit() },
-                )
+            MediaOrder {
+                Row(
+                    Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.22f)).background(Color.White.copy(alpha = 0.10f))
+                        .border(0.7.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.2f), Color.White.copy(alpha = 0.02f))), CircleShape)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    ImmersiveGlyph(PrismIcons.Previous, tr(R.string.widget_previous)) { haptics.tick(); poke++; c.player.previous() }
+                    Box(
+                        Modifier.size(56.dp).clip(CircleShape).background(Color.White)
+                            .border(2.dp, com.prism.music.ui.theme.PrismTokens.spectrumRing(), CircleShape)
+                            .clickable(onClickLabel = if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play)) { haptics.click(); poke++; c.player.togglePlay() },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(26.dp), tint = Color.Black) }
+                    ImmersiveGlyph(PrismIcons.Next, tr(R.string.widget_next)) { haptics.tick(); poke++; c.player.next() }
+                    HoldToLeaveButton(
+                        onTap = { menu = true },
+                        onPressing = { pressing = it },
+                        onHeld = { haptics.gestureEnd(); onExit() },
+                    )
+                }
             }
         }
     }

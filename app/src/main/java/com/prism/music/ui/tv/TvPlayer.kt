@@ -51,6 +51,7 @@ import androidx.tv.material3.Text
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.ui.components.Artwork
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.player.SungLine
 import com.prism.music.ui.player.rememberLyricsLook
 import com.prism.music.ui.theme.LocalAppSettings
@@ -105,18 +106,20 @@ fun TvNowPlayingScreen(
                     },
                 ) else TvProgress(now.fraction, now.played, now.total, Modifier.testTag("$TAG_PLAYER/progress"))
                 TvFitGap(20.dp)
-                Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    TvIconButton(PrismIcons.Shuffle, tr(R.string.shuffle), onShuffle, Modifier.tvItem("$TAG_PLAYER/shuffle"), on = now.shuffle)
-                    TvIconButton(PrismIcons.Previous, tr(R.string.previous_song), onPrevious, Modifier.tvItem("$TAG_PLAYER/previous"))
-                    TvIconButton(
-                        if (now.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (now.playing) R.string.widget_pause else R.string.widget_play),
-                        onPlayPause, Modifier.tvItem("$TAG_PLAYER/playpause", entry = true), big = true,
-                    )
-                    TvIconButton(PrismIcons.Next, tr(R.string.next_song), onNext, Modifier.tvItem("$TAG_PLAYER/next"))
-                    TvIconButton(
-                        PrismIcons.Repeat, tr(when (now.repeat) { 1 -> R.string.repeat_one; 2 -> R.string.repeat_all; else -> R.string.repeat_off }),
-                        onRepeat, Modifier.tvItem("$TAG_PLAYER/repeat"), on = now.repeat != 0,
-                    )
+                MediaOrder {
+                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        TvIconButton(PrismIcons.Shuffle, tr(R.string.shuffle), onShuffle, Modifier.tvItem("$TAG_PLAYER/shuffle"), on = now.shuffle)
+                        TvIconButton(PrismIcons.Previous, tr(R.string.previous_song), onPrevious, Modifier.tvItem("$TAG_PLAYER/previous"))
+                        TvIconButton(
+                            if (now.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (now.playing) R.string.widget_pause else R.string.widget_play),
+                            onPlayPause, Modifier.tvItem("$TAG_PLAYER/playpause", entry = true), big = true,
+                        )
+                        TvIconButton(PrismIcons.Next, tr(R.string.next_song), onNext, Modifier.tvItem("$TAG_PLAYER/next"))
+                        TvIconButton(
+                            PrismIcons.Repeat, tr(when (now.repeat) { 1 -> R.string.repeat_one; 2 -> R.string.repeat_all; else -> R.string.repeat_off }),
+                            onRepeat, Modifier.tvItem("$TAG_PLAYER/repeat"), on = now.repeat != 0,
+                        )
+                    }
                 }
                 TvFitGap(20.dp)
                 // Down from the controls lands on this row's first button, every time (as the design's path).

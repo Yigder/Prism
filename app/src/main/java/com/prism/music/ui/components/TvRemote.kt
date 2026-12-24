@@ -41,6 +41,7 @@ import com.prism.music.connect.PrismDevice
 import com.prism.music.connect.RemoteKey
 import com.prism.music.connect.RemoteNow
 import com.prism.music.tr
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
 import androidx.lifecycle.repeatOnLifecycle
@@ -111,14 +112,16 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
                 PrismTextButton(onClick = { failed = null; tries++ }, Modifier.testTag("tvRemote/retry")) { Text(tr(R.string.try_again)) }
             } ?: Text(tr(R.string.one_moment), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { press(RemoteKey.VOLUME_DOWN) }) { Icon(PrismIcons.VolumeDown, tr(R.string.tv_volume_down)) }
-                IconButton(onClick = { press(RemoteKey.PREVIOUS) }) { Icon(PrismIcons.Previous, tr(R.string.previous_song)) }
-                FilledIconButton(onClick = { press(RemoteKey.TOGGLE) }, Modifier.size(64.dp).testTag("tvRemote/toggle")) {
-                    Icon(if (n?.playing == true) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(32.dp))
+            MediaOrder {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { press(RemoteKey.VOLUME_DOWN) }) { Icon(PrismIcons.VolumeDown, tr(R.string.tv_volume_down)) }
+                    IconButton(onClick = { press(RemoteKey.PREVIOUS) }) { Icon(PrismIcons.Previous, tr(R.string.previous_song)) }
+                    FilledIconButton(onClick = { press(RemoteKey.TOGGLE) }, Modifier.size(64.dp).testTag("tvRemote/toggle")) {
+                        Icon(if (n?.playing == true) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(32.dp))
+                    }
+                    IconButton(onClick = { press(RemoteKey.NEXT) }) { Icon(PrismIcons.Next, tr(R.string.next_song)) }
+                    IconButton(onClick = { press(RemoteKey.VOLUME_UP) }) { Icon(PrismIcons.VolumeUp, tr(R.string.tv_volume_up)) }
                 }
-                IconButton(onClick = { press(RemoteKey.NEXT) }) { Icon(PrismIcons.Next, tr(R.string.next_song)) }
-                IconButton(onClick = { press(RemoteKey.VOLUME_UP) }) { Icon(PrismIcons.VolumeUp, tr(R.string.tv_volume_up)) }
             }
             Spacer(Modifier.height(16.dp))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {

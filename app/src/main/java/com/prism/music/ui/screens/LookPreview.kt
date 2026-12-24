@@ -2,6 +2,7 @@ package com.prism.music.ui.screens
 
 import com.prism.music.R
 import com.prism.music.tr
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.player.lyricsPageBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -251,10 +252,12 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
                             com.prism.music.data.prefs.DeckPart.SCRUBBER -> { Spacer(Modifier.height(20.dp)); PreviewBar(s, light) }
                             com.prism.music.data.prefs.DeckPart.TRANSPORT -> {
                                 Spacer(Modifier.height(20.dp))
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(PrismIcons.Previous, null, Modifier.size(34.dp), tint = Color.White)
-                                    PreviewPlay(s, c, 76.dp)
-                                    Icon(PrismIcons.Next, null, Modifier.size(34.dp), tint = Color.White)
+                                MediaOrder {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(PrismIcons.Previous, null, Modifier.size(34.dp), tint = Color.White)
+                                        PreviewPlay(s, c, 76.dp)
+                                        Icon(PrismIcons.Next, null, Modifier.size(34.dp), tint = Color.White)
+                                    }
                                 }
                             }
                             com.prism.music.data.prefs.DeckPart.VOLUME -> if (s.shows(com.prism.music.data.prefs.PlayerPart.VOLUME)) {

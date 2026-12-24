@@ -8,6 +8,7 @@ import com.prism.music.ui.components.PrismButton
 import com.prism.music.ui.components.PrismFilledTonalButton
 import com.prism.music.ui.components.PrismOutlinedButton
 import com.prism.music.ui.components.PrismTextButton
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.theme.PrismIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -339,18 +340,20 @@ private fun GuestView(s: TogetherState.Guest) {
 @Composable
 private fun HostControls(now: Msg.State) {
     val c = LocalContainer.current
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { c.together.control("previous") }) { Icon(PrismIcons.Previous, tr(R.string.widget_previous), Modifier.size(30.dp)) }
-        Spacer(Modifier.width(18.dp))
-        Box(
-            Modifier.size(58.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.prism.music.ui.theme.PrismTokens.spectrumRing(), CircleShape)
-                .clickable { c.together.control(if (now.playing) "pause" else "play") },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(if (now.playing) PrismIcons.Pause else PrismIcons.Play, if (now.playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(32.dp), tint = MaterialTheme.colorScheme.surface)
+    MediaOrder {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { c.together.control("previous") }) { Icon(PrismIcons.Previous, tr(R.string.widget_previous), Modifier.size(30.dp)) }
+            Spacer(Modifier.width(18.dp))
+            Box(
+                Modifier.size(58.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.prism.music.ui.theme.PrismTokens.spectrumRing(), CircleShape)
+                    .clickable { c.together.control(if (now.playing) "pause" else "play") },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(if (now.playing) PrismIcons.Pause else PrismIcons.Play, if (now.playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(32.dp), tint = MaterialTheme.colorScheme.surface)
+            }
+            Spacer(Modifier.width(18.dp))
+            IconButton(onClick = { c.together.control("next") }) { Icon(PrismIcons.Next, tr(R.string.widget_next), Modifier.size(30.dp)) }
         }
-        Spacer(Modifier.width(18.dp))
-        IconButton(onClick = { c.together.control("next") }) { Icon(PrismIcons.Next, tr(R.string.widget_next), Modifier.size(30.dp)) }
     }
 }
 

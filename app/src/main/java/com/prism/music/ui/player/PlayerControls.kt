@@ -699,6 +699,14 @@ object BestPartButton {
     private const val AHEAD_MS = 3_000L
 }
 
+/**
+ * Previous, Play and Next keep their places right to left too, wherever they're drawn: the glyphs don't mirror (media
+ * controls never do), so in a mirrored row both skips pointed inward.
+ */
+@Composable
+internal fun MediaOrder(content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
+
 /** Previous, play/pause, next — oversized glyphs, no circles. */
 @Composable
 fun TransportRow(

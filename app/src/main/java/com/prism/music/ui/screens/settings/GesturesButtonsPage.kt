@@ -37,6 +37,7 @@ import com.prism.music.data.prefs.PlayerGesture
 import com.prism.music.data.prefs.SessionButton
 import com.prism.music.tr
 import com.prism.music.ui.components.ReorderList
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.screens.InfoMark
 import com.prism.music.ui.screens.InfoText
 import com.prism.music.ui.screens.Needs
@@ -254,12 +255,14 @@ private fun GbSessionButtons(changed: Boolean) {
             contentAlignment = Alignment.Center,
         ) {
             val ink = Color.White.copy(alpha = 0.85f)
-            Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                chosen.getOrNull(0)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
-                Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = Color.White)
-                Box(Modifier.size(30.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(PrismIcons.Pause, null, Modifier.size(16.dp), tint = Color.Black) }
-                Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = Color.White)
-                chosen.getOrNull(1)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
+            MediaOrder {
+                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    chosen.getOrNull(0)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
+                    Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = Color.White)
+                    Box(Modifier.size(30.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(PrismIcons.Pause, null, Modifier.size(16.dp), tint = Color.Black) }
+                    Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = Color.White)
+                    chosen.getOrNull(1)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
+                }
             }
         }
         ReorderList(chosen, { it }, { prefs.setSessionButtons(it) }) { b, _, _, mod ->

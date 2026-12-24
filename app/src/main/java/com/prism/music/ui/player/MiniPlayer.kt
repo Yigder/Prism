@@ -323,24 +323,28 @@ internal fun MiniPlayerCard(
                     )
                 }
             }
-            if (settings.miniPrevButton) {
-                IconButton(onClick = { haptics.click(); onPrevious() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Previous, tr(R.string.widget_previous)) }
-            }
-            // Play / pause can be left off (Reddit, 1.8.1): a tap still opens the player.
-            if (!settings.view.miniPlayButton) {
-                if (!settings.miniSkipButtons) Spacer(Modifier.width(8.dp))
-            } else if (style == MiniPlayerStyle.PILL) {
-                Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(scheme.onSurface).clickable { haptics.click(); onPlayPause() },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(24.dp), tint = scheme.surface) }
-            } else {
-                IconButton(onClick = { haptics.click(); onPlayPause() }, modifier = Modifier.size(44.dp)) {
-                    Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
+            MediaOrder {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (settings.miniPrevButton) {
+                        IconButton(onClick = { haptics.click(); onPrevious() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Previous, tr(R.string.widget_previous)) }
+                    }
+                    // Play / pause can be left off (Reddit, 1.8.1): a tap still opens the player.
+                    if (!settings.view.miniPlayButton) {
+                        if (!settings.miniSkipButtons) Spacer(Modifier.width(8.dp))
+                    } else if (style == MiniPlayerStyle.PILL) {
+                        Box(
+                            Modifier.size(40.dp).clip(CircleShape).background(scheme.onSurface).clickable { haptics.click(); onPlayPause() },
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(24.dp), tint = scheme.surface) }
+                    } else {
+                        IconButton(onClick = { haptics.click(); onPlayPause() }, modifier = Modifier.size(44.dp)) {
+                            Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
+                        }
+                    }
+                    if (settings.miniSkipButtons) {
+                        IconButton(onClick = { haptics.click(); onNext() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Next, tr(R.string.widget_next)) }
+                    }
                 }
-            }
-            if (settings.miniSkipButtons) {
-                IconButton(onClick = { haptics.click(); onNext() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Next, tr(R.string.widget_next)) }
             }
         }
         if (settings.miniProgress == MiniProgress.LINE) {

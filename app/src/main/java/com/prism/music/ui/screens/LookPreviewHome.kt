@@ -39,6 +39,7 @@ import com.prism.music.data.prefs.NavLabels
 import com.prism.music.data.prefs.NavTab
 import com.prism.music.ui.components.frostFill
 import com.prism.music.ui.components.pageTitleStyle
+import com.prism.music.ui.player.MediaOrder
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalUi
 import com.prism.music.ui.theme.PrismIcons
@@ -115,11 +116,15 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
                 Text(song?.title ?: tr(R.string.northern_lights), style = MaterialTheme.typography.bodyMedium, color = scheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(song?.artistText ?: tr(R.string.prism_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (s.miniPrevButton) Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = scheme.onBackground)
-            if (s.view.miniPlayButton) Box(Modifier.padding(horizontal = 6.dp).size(36.dp).clip(CircleShape).border(1.5.dp, Brush.sweepGradient(c.ring), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(PrismIcons.Play, null, Modifier.size(16.dp), tint = scheme.onBackground)
+            MediaOrder {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (s.miniPrevButton) Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = scheme.onBackground)
+                    if (s.view.miniPlayButton) Box(Modifier.padding(horizontal = 6.dp).size(36.dp).clip(CircleShape).border(1.5.dp, Brush.sweepGradient(c.ring), CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(PrismIcons.Play, null, Modifier.size(16.dp), tint = scheme.onBackground)
+                    }
+                    if (s.miniSkipButtons) Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = scheme.onBackground)
+                }
             }
-            if (s.miniSkipButtons) Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = scheme.onBackground)
         }
         if (s.miniProgress == MiniProgress.LINE) Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 14.dp).fillMaxWidth(0.42f).height(2.dp).clip(CircleShape).background(light))
     }
