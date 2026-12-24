@@ -290,7 +290,7 @@ class ConnectSignInTest {
             val y = (i / side) / scale - quiet
             if (x in 0 until qr.size && y in 0 until qr.size && qr.dark(x, y)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
         }
-        val read = QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(side, side, pixels))))
+        val read = QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(side, side, pixels))), mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true))
         assertEquals(link, read.text)
     }
 
