@@ -74,6 +74,18 @@ internal fun tvTranslateRow(s: com.prism.music.data.prefs.AppSettings, prefs: co
     )
 }
 
+/**
+ * The translation's rows on the TV's Lyrics page: [tvTranslateRow] and, while lyrics are translated, "Show only the
+ * translation" (#842), as on the phone. The TV's lyrics followed the setting, but only a phone could turn it on.
+ */
+internal fun tvTranslateRows(s: com.prism.music.data.prefs.AppSettings, prefs: com.prism.music.data.prefs.SettingsRepository): List<TvSettingRow> = listOfNotNull(
+    tvTranslateRow(s, prefs),
+    TvSettingRow(
+        TvSetting(tr(R.string.show_only_the_translation), on = s.lyrics.translateOnly, info = tr(R.string.show_only_the_translation_info)),
+        TvSettingAction.Flip({ prefs.setLyricsTranslateOnly(it) }, s.lyrics.translateOnly),
+    ).takeIf { s.lyrics.translate },
+)
+
 /** The crossfade lengths offered on the TV (the phone's slider goes 1 to [com.prism.music.data.prefs.MAX_CROSSFADE_SECONDS] s). */
 internal val TV_CROSSFADE_SECONDS = listOf(2, 4, 6, 8, 10, 12, 15, 20, 25, com.prism.music.data.prefs.MAX_CROSSFADE_SECONDS)
 
@@ -232,8 +244,7 @@ fun TvSettingsPlace(nav: TvNav) {
                 TvSetting(tr(R.string.lyrics_source), settings.lyricsSources.firstOrNull()?.label),
                 TvSettingAction.Choose(settings.lyricsSources.map { s -> s.label to { c.settings.setLyricsOrder(listOf(s) + settings.lyrics.order.filter { it != s }) } }),
             ),
-            tvTranslateRow(settings, c.settings),
-        ) + tvTranslateOnlyRows(settings, c.settings) },
+        ) + tvTranslateRows(settings, c.settings) },
         TvSettingGroup(tr(R.string.sing), PrismIcons.Mic, emptyList()) to { listOf(
             TvSettingRow(
                 TvSetting(tr(R.string.tv_sing_on_tv), sing.label(), info = tr(R.string.tv_sing_info)),

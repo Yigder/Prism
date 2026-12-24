@@ -587,6 +587,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         }
         // Playback that should be watched (a music video picked from a list) brings the player up.
         LaunchedEffect(Unit) { c.player.showPlayer.collect { playerOpen = true } }
+        // A link that couldn't play had already asked for the player: with nothing in it, it isn't open.
+        LaunchedEffect(Unit) { linkMissed.watch { if (c.player.currentSong.value == null) playerOpen = false } }
         // "Playing on your other device" (1.9.1, I379): nothing is followed or drawn with its switch off.
         val live = com.prism.music.ui.player.live.rememberLiveScreens(
             if (settings.behavior.liveView) c.live else null, c.player.isPlaying,
@@ -1696,7 +1698,7 @@ internal suspend fun loadWatchQueue(
     if (prepended) {
         // The linked song isn't in the list's answer: play it first, then the list.
         val single = runCatching { fetchNext(videoId, null, null) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
-        val linked = linkedSong(videoId, single, defaultLoadingTitle, fetchById)
+        val linked = songByLink(videoId, single, fetchById) ?: Song(videoId, defaultLoadingTitle)
         songs = listOf(linked) + r.songs
         start = 0
         counterparts = single?.counterparts.orEmpty() + r.counterparts
@@ -1729,25 +1731,56 @@ internal suspend fun loadWatchQueue(
     return WatchQueueStart(songs, start, source, counterparts, rest)
 }
 
-/**
- * A link's song: from [answer] ("next"), else asked for by its id alone. The placeholder, which nothing renames later, only
- * when neither knows it (connectb-B8).
- */
-internal suspend fun linkedSong(
+/** A link's song: from [answer] ("next"), else asked for by its id alone (connectb-B8). Null: neither knows it. */
+internal suspend fun songByLink(
     videoId: String,
     answer: com.prism.music.data.model.NextResult?,
-    loading: String,
     fetchById: suspend (videoIds: List<String>) -> List<Song>,
-): Song {
+): Song? {
     answer?.songs?.firstOrNull { it.id == videoId }?.let { return it }
     val asked = runCatching { fetchById(listOf(videoId)) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrDefault(emptyList())
-    return asked.firstOrNull { it.id == videoId } ?: asked.singleOrNull()?.copy(id = videoId) ?: Song(videoId, loading)
+    return asked.firstOrNull { it.id == videoId } ?: asked.singleOrNull()?.copy(id = videoId)
 }
 
-private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch {
-    val r = runCatching { c.ytm.next(videoId) }.getOrNull()
-    val song = linkedSong(videoId, r, tr(R.string.loading_2)) { c.ytm.queue(it) }
-    withContext(Dispatchers.Main) { c.player.playSingle(song) }
+private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch { playLinked(c, videoId) }
+
+/** Plays a link's one song (the phone and the TV); offline, a song Prism doesn't know says so instead. */
+internal suspend fun playLinked(c: AppContainer, videoId: String) {
+    val song = linkedSong(
+        videoId, tr(R.string.loading_2), c.network.isOnline(),
+        fetch = {
+            withContext(Dispatchers.IO) {
+                listOfNotNull(songByLink(videoId, runCatching { c.ytm.next(videoId) }.getOrNull()) { c.ytm.queue(it) })
+            }
+        },
+        saved = { c.db.songs().get(videoId)?.toSong() },
+    )
+    withContext(Dispatchers.Main) {
+        if (song != null) c.player.playSingle(song)
+        else {
+            android.widget.Toast.makeText(c.app, tr(R.string.offline_not_on_phone), android.widget.Toast.LENGTH_SHORT).show()
+            linkMissed.tell()
+        }
+    }
+}
+
+/** A link's song that couldn't play ([playLinked]), told once to the screen that opened the player for it, even one that only starts now. */
+internal class LinkMissed {
+    private val told = kotlinx.coroutines.flow.MutableStateFlow(false)
+    fun tell() { told.value = true }
+    suspend fun watch(onMissed: () -> Unit) { told.collect { if (it) { told.value = false; onMissed() } } }
+}
+internal val linkMissed = LinkMissed()
+
+/**
+ * A link's song: its details from YouTube ([fetch]), else as the phone has it ([saved]), else a [loading] stand-in while
+ * [online]. Offline an unknown song is null: the stand-in could never play, and it stayed in Speed dial and Replay as
+ * "Loading…" (1.9.1 check, Offline mode).
+ */
+internal suspend fun linkedSong(id: String, loading: String, online: Boolean, fetch: suspend () -> List<Song>, saved: suspend () -> Song?): Song? {
+    runCatching { fetch() }.getOrNull()?.firstOrNull { it.id == id }?.let { return it }
+    val known = runCatching { saved() }.getOrNull()
+    return known?.takeIf { it.title != loading } ?: Song(id, loading).takeIf { online || known != null }
 }
 
 private fun launchWatchQueue(c: AppContainer, videoId: String, playlistId: String) = c.scope.launch {

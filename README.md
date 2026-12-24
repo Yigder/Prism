@@ -79,6 +79,12 @@ Together: hear the same music as your friends, next to you or far away.
 - **Less mobile data:** at Low quality with the screen off, songs use less than half the data they did.
 - **Lighter on Windows:** what you can't see stops while Prism is minimized, and covers are sharp and kept for next time.
 
+<p align="center">
+<img src="docs/screenshots/191-listen-together.jpg" width="24%" alt="Listen Together: who is in step, and who added which song">
+<img src="docs/screenshots/191-party-guest.jpg" width="24%" alt="A guest without Prism, in a browser: what's playing, and a search to suggest a song">
+<img src="docs/screenshots/191-offline-mode.jpg" width="24%" alt="Offline mode, on">
+</p>
+
 There's still no Prism server: it all runs on your phone and computer. See every change in the [changelog](CHANGELOG.md).
 
 ## On every screen

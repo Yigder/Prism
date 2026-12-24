@@ -49,7 +49,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Song menu on TV**: hold OK on a song to play it next, add it to the queue, like it, or go to its album or artist. In the queue you can also remove it.
 - **Playback buttons on the Windows taskbar**: Previous, Play/Pause and Next under the taskbar preview, and Previous in the tray menu.
 - **Smart playlists on TV** find new songs by their rules, where the TV has what they need. Rules about sound, downloads or the last days keep the list your phone sent.
-- **More control on TV**: sleep timer, When the queue ends, Mono sound and Show only the translation, in the TV's settings; the sleep timer is in the player's menu too.
+- **More control on TV**: sleep timer, When the queue ends and Mono sound, in the TV's settings; the sleep timer is in the player's menu too.
 - **Black screen on TV**: in the player's menu, turns the picture black while the music plays on. Any key brings it back; the volume keys don't. When the sleep timer ends, it stays black (#636).
 - **Choose the sound device on Windows**: Settings → Player → Output device plays Prism Music on the speaker or headphones you pick. If they're unplugged, the music goes on with Windows' own until they're back.
 - **Shortcuts anywhere on Windows**: set your own keys for Play/Pause, Next, Previous, Like and the mini player that work while another program is in front. Off by default, in Settings → Keys & mouse.
@@ -191,7 +191,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
 - **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
-- **On TV:** lyrics follow "Show only the translation" (#842).
+- **On TV:** "Show only the translation" is in the Lyrics settings, under Translate into, once a language is picked (#842).
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself (if a song is playing, the icons change the next time Prism starts). Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows starts faster:** the first page shows in about 2 and a half seconds instead of 5 on our test PC. Prism gets this ready by itself about a minute after its first start, so it counts from the second start on.
@@ -220,9 +220,10 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Casting:** muting no longer pauses, and skipping while a song loads behaves.
 - **Android Auto:** kept playlists and albums open offline, with up to 1,000 songs instead of 200. Lyrics try again after a failure and follow the source you picked.
 - **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics. Typewriter lyrics keep Center and Right.
-- **Links:** `/live/` and `/embed/` links open the song.
+- **Links:** `/live/` and `/embed/` links open the song. A link opened offline plays the song if it is on your phone, and says so if it isn't.
 - **Smart playlists:** Random order stays the same while you play, and artist and album rules match other alphabets in upper or lower case.
 - **Looks:** Undo also takes back a Look's icons and font.
+- **Canvas:** "Not now" closes the question "Use music videos?" in the player.
 - **Picture-in-picture:** when the next song has no video, the small window shows its cover instead of the whole player squeezed in.
 - **Status bar:** the clock and battery stay readable when night turns to day with the player open, and on Sync lyrics and Share to LRCLIB in light mode.
 - **Settings:** a damaged settings file no longer stops Prism from starting. A copy of it is kept.
@@ -231,6 +232,7 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Pages** that failed to load offline load again when the connection is back.
 - **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
 - **Foldables:** half open, the lyrics, queue and stats stay above the fold.
+- **Arabic, Persian and Urdu:** big titles are drawn whole again. On Android 17 a title's last letter fell onto a second line.
 - **Right-to-left languages:** sliders, song swipes, the color picker and the equalizer follow the direction you drag. The player's times stand at the right ends of the bar.
 - **Prism for Windows:** the seek bar moves the song when you let go, uploads and imports go on when you leave the page, links with a list play the list, several files open as one queue, long episodes take less memory, sound comes back after the output was unplugged, songs on an unplugged drive stay listed, and About has Check for updates.
 

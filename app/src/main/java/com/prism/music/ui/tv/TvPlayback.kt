@@ -94,15 +94,6 @@ internal fun tvMonoRow(s: AppSettings, prefs: SettingsRepository): TvSettingRow 
     )
 }
 
-/** The phone's "Show only the translation", listed while translation is on (as on the phone). */
-internal fun tvTranslateOnlyRows(s: AppSettings, prefs: SettingsRepository): List<TvSettingRow> =
-    if (!s.lyrics.translate) emptyList() else listOf(
-        TvSettingRow(
-            TvSetting(tr(R.string.show_only_the_translation), on = s.lyrics.translateOnly, info = tr(R.string.show_only_the_translation_info)),
-            TvSettingAction.Flip({ prefs.setLyricsTranslateOnly(it) }, s.lyrics.translateOnly),
-        ),
-    )
-
 /**
  * The player's and the video's ⋯: the song's actions ([songActions]), the sleep timer, whose choices take the panel's
  * place (Back returns to the actions, on Sleep timer), and Black screen.

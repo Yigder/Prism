@@ -72,12 +72,7 @@ object TvPlay {
     }
 
     /** One song by its id (a link), as the phone plays a link's song: its details from YouTube, then it alone. */
-    suspend fun single(c: AppContainer, id: String) {
-        val song = withContext(Dispatchers.IO) {
-            com.prism.music.linkedSong(id, runCatching { c.ytm.next(id) }.getOrNull(), tr(R.string.loading_2)) { c.ytm.queue(it) }
-        }
-        withContext(Dispatchers.Main) { c.player.playSingle(song) }
-    }
+    suspend fun single(c: AppContainer, id: String) = com.prism.music.playLinked(c, id)
 
     /** A watch link carrying a temporary queue, radio, or playlist (`watch?v=…&list=…`, I326). */
     suspend fun watchQueue(c: AppContainer, videoId: String, playlistId: String) {

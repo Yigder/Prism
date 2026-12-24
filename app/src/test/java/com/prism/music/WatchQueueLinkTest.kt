@@ -259,10 +259,10 @@ class WatchQueueLinkTest {
     /** "next" failed, or answered without the song: it is asked for by its id before anything is called "Loading…". */
     @Test
     fun aLinkedSongNextDoesNotKnowIsAskedForByItsId() = runBlocking {
-        assertEquals("Song v1", linkedSong("v1", null, "Loading…") { listOf(song("v1")) }.title)
+        assertEquals("Song v1", songByLink("v1", null) { listOf(song("v1")) }?.title)
         val other = NextResult(listOf(song("v2")), null, null, emptyMap())
-        assertEquals("v1", linkedSong("v1", other, "Loading…") { listOf(song("redirected")) }.id)
-        assertEquals("Loading…", linkedSong("v1", null, "Loading…") { error("offline") }.title)
+        assertEquals("v1", songByLink("v1", other) { listOf(song("redirected")) }?.id)
+        assertEquals(null, songByLink("v1", null) { error("offline") })
         val loaded = loadWatchQueue(
             videoId = "v_linked", playlistId = "PL123", defaultMixTitle = "Mix", defaultPlaylistTitle = "Playlist",
             fetchRadio = { _, _ -> error("playlist should not use radio") },
