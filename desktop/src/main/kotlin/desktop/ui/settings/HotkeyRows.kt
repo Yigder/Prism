@@ -104,7 +104,6 @@ private fun HotkeyDialog(action: HotkeyAction, keys: Map<HotkeyAction, KeyCombo>
         Hotkeys.recording.value = true
         onDispose { Hotkeys.recording.value = false }
     }
-    LaunchedEffect(Unit) { focus.requestFocus() }
     // The Windows key let go over the Start menu it opened: that is never told here.
     val focused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(focused) { if (!focused) win = false }
@@ -120,6 +119,8 @@ private fun HotkeyDialog(action: HotkeyAction, keys: Map<HotkeyAction, KeyCombo>
         onDismissRequest = onDismiss,
         title = { Text(action.label) },
         text = {
+            // In here: the dialog's words are placed after the code around them has run.
+            LaunchedEffect(Unit) { focus.requestFocus() }
             Column(
                 Modifier.fillMaxWidth().heightIn(min = 112.dp).testTag(HotkeyTags.KEYS).focusRequester(focus)
                     .onPreviewKeyEvent { event ->
