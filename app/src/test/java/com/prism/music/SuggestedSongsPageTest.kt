@@ -133,6 +133,12 @@ class SuggestedSongsPageTest {
         compose.waitForIdle()
     }
 
+    /** Each suggested song with where its row's button is drawn ("-": it isn't), for a failure's message. */
+    private fun drawn(id: String) = rows(id).joinToString { s ->
+        val tag = "suggestedAdd:${s.id}"
+        "${s.title}: " + if (there(tag)) compose.onNodeWithTag(tag).getUnclippedBoundsInRoot().let { "${it.top} to ${it.bottom}" } else "-"
+    }
+
     @Test fun nothingIsAskedUntilTheEndOfTheListIsNearlyInView() {
         setUp()
         val id = prism(60)
@@ -168,6 +174,7 @@ class SuggestedSongsPageTest {
         val first = rows(id)
         val picked = first[1]
         val before = compose.onNodeWithTag("suggestedRefresh").getUnclippedBoundsInRoot().top
+        val drawnBefore = drawn(id)
         compose.onNodeWithTag("suggestedAdd:${picked.id}").performClick()
         compose.waitUntil(5_000) { c.prismLibrary.list(id)!!.songs.any { it.id == picked.id } }
         compose.waitForIdle()
@@ -175,7 +182,7 @@ class SuggestedSongsPageTest {
         assertTrue("its row is gone", !there("suggestedAdd:${picked.id}"))
         assertEquals(6, rows(id).size)
         val after = compose.onNodeWithTag("suggestedRefresh").getUnclippedBoundsInRoot().top
-        assertTrue("the page didn't jump: $before then $after", kotlin.math.abs(after.value - before.value) < 1f)
+        assertTrue("the page didn't jump: $before then $after\n$drawnBefore\n${drawn(id)}", kotlin.math.abs(after.value - before.value) < 1f)
     }
 
     @Test fun aSongPutAwayForNowLeavesTheSuggestions() {
