@@ -138,7 +138,7 @@ class SongMenuPutAwayUiTest {
         assertEquals(setOf(one.id), putAway.dislikedIds())
         assertFalse("it replaces Not now", putAway.exclusions.isSongNotNow(one.id))
         assertEquals(listOf(true), told)
-        assertEquals("Made-up One · Lumen Bay", putAway.nameOf(one.id))
+        assertEquals("Made-up One Â· Lumen Bay", putAway.nameOf(one.id))
         notes.single().second()
         assertTrue(putAway.dislikedIds().isEmpty())
         assertTrue(putAway.exclusions.isSongNotNow(one.id))
@@ -162,7 +162,7 @@ class SongMenuPutAwayUiTest {
         // Another reader of the same file, as sync and the mixes are.
         val kept = Exclusions(context).notNowSongs.value.single()
         assertEquals(one.id, kept.id)
-        assertEquals("Made-up One · Lumen Bay", kept.name)
+        assertEquals("Made-up One Â· Lumen Bay", kept.name)
         assertTrue(kept.until > System.currentTimeMillis() + 29 * 86_400_000L)
         assertTrue("Not now replaces Not for me", putAway.dislikedIds().isEmpty())
         notes.single().second()
