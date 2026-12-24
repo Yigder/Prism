@@ -662,6 +662,10 @@ private fun HeroCard(d: ReplayData, period: Period, notYet: Boolean, loading: Bo
 @ReadOnlyComposable
 fun listenTime(ms: Long): String = listenTime(ms, LocalAppSettings.current.replayHours)
 
+/** A sentence that ends on an abbreviation ("37 Min.") keeps one full stop, not two. */
+internal fun oneFullStop(sentence: String): String =
+    if (sentence.endsWith("..") && !sentence.endsWith("...")) sentence.dropLast(1) else sentence
+
 fun listenTime(ms: Long, hours: Boolean): String {
     val m = ms / 60_000
     return when {
@@ -1437,11 +1441,13 @@ internal fun monthBars(months: List<MonthTotal>): List<MonthTotal> =
  * minutes the minutes alone ("940", "7.0k" from a thousand, "120k" from a hundred thousand). Nothing for an empty month.
  * Short on purpose: twelve bars leave each about as wide as four letters.
  */
-internal fun monthBarLabel(ms: Long, hours: Boolean): String {
+internal fun monthBarLabel(ms: Long, hours: Boolean, unit: Boolean = true): String {
     if (ms <= 0) return ""
     val m = ms / 60_000
     // Whole hours, never rounded up: a bar must not say more than the "Busiest month" line under it (19h 36m is "19h").
-    if (hours) return if (m < 60) "<" + tr(R.string.d_h).format(1) else tr(R.string.d_h).format(m / 60)
+    // Without its unit where a longer one ("8 Std.") is wider than its bar: the heading says hours.
+    val h = { n: Long -> if (unit) tr(R.string.d_h).format(n) else "%,d".format(n) }
+    if (hours) return if (m < 60) "<" + h(1) else h(m / 60)
     return when {
         m < 1 -> "<1"
         m < 1_000 -> m.toString()
@@ -1449,6 +1455,9 @@ internal fun monthBarLabel(ms: Long, hours: Boolean): String {
         else -> "%,dk".format((m + 500) / 1000)
     }
 }
+
+/** Whether numbers [widest] px wide keep apart over bars [bar] px wide with [gap] px between them (half of it left clear). */
+internal fun monthBarsFit(widest: Int, bar: Float, gap: Float): Boolean = widest <= bar + gap / 2
 
 @Composable
 private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
@@ -1463,6 +1472,7 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val valueStyle = MaterialTheme.typography.labelSmall.copy(color = label)
     val values = remember(months, hours, valueStyle) { months.map { measurer.measure(monthBarLabel(it.ms, hours), valueStyle, maxLines = 1, softWrap = false) } }
+    val bare = remember(months, hours, valueStyle) { months.map { measurer.measure(monthBarLabel(it.ms, hours, unit = false), valueStyle, maxLines = 1, softWrap = false) } }
     Column(modifier) {
         Canvas(Modifier.fillMaxWidth().weight(1f)) {
             val max = months.maxOf { it.ms }.coerceAtLeast(1)
@@ -1475,7 +1485,9 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
             fun barX(i: Int) = (i * (w + gap)).let { if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - it - w else it }
             // Many years leave no room for a number over each.
             val years = months.any { "-" !in it.month }
-            val numbers = !years || (values.maxOfOrNull { it.size.width } ?: 0) <= w + gap
+            // Numbers over neighbouring bars never touch: where the unit doesn't fit, the number stands alone.
+            val shown = if (monthBarsFit(values.maxOfOrNull { it.size.width } ?: 0, w, gap)) values else bare
+            val numbers = !years || (shown.maxOfOrNull { it.size.width } ?: 0) <= w + gap
             months.forEachIndexed { i, m ->
                 val h = full * (m.ms / max.toFloat()) * anim.value
                 drawRoundRect(
@@ -1485,7 +1497,7 @@ private fun MonthChart(months: List<MonthTotal>, modifier: Modifier) {
                     cornerRadius = CornerRadius(6.dp.toPx()),
                 )
                 if (!numbers) return@forEachIndexed
-                val text = values[i]
+                val text = shown[i]
                 // Centred over its bar; a number wider than the bar runs over the gaps, kept inside the graph's edges.
                 val x = (barX(i) + (w - text.size.width) / 2).coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
                 drawText(text, topLeft = Offset(x, size.height - h - text.size.height - 3.dp.toPx()), alpha = anim.value)

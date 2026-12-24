@@ -1403,7 +1403,7 @@ private fun TopSong(s: ReplayStory, modifier: Modifier) {
             Text(song.artistName, style = body.copy(fontSize = 20.sp), textAlign = TextAlign.Center, modifier = Modifier.reveal(900).padding(top = 6.dp))
             Spacer(Modifier.height(20.dp))
             Text(
-                trp(R.plurals.played_it_n_times, song.plays, song.plays, listenTime(song.ms)),
+                oneFullStop(trp(R.plurals.played_it_n_times, song.plays, song.plays, listenTime(song.ms))),
                 style = body, textAlign = TextAlign.Center, modifier = Modifier.reveal(1_500),
             )
             // The line it's playing from (its best part).
@@ -1506,7 +1506,7 @@ private fun Discovery(s: ReplayStory, modifier: Modifier) {
         }
         found.firstOrNull()?.let { a ->
             Text(
-                tr(R.string.your_favorite_find_with, a.artistName, listenTime(a.ms)),
+                oneFullStop(tr(R.string.your_favorite_find_with, a.artistName, listenTime(a.ms))),
                 style = body, modifier = Modifier.reveal(1_500).padding(top = 22.dp),
             )
         }
@@ -1575,7 +1575,7 @@ private fun TopAlbum(s: ReplayStory, modifier: Modifier) {
         Text(a.albumTitle.uppercase(), style = display(44.sp), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.reveal(700))
         Text(a.artistName, style = body.copy(fontSize = 20.sp), modifier = Modifier.reveal(900).padding(top = 6.dp))
         Text(
-            tr(R.string.of_its_songs_plays, trp(R.plurals.n_of_its_songs, a.songs), trp(R.plurals.n_plays, a.plays), listenTime(a.ms)),
+            oneFullStop(tr(R.string.of_its_songs_plays, trp(R.plurals.n_of_its_songs, a.songs), trp(R.plurals.n_plays, a.plays), listenTime(a.ms))),
             style = body, textAlign = TextAlign.Center, modifier = Modifier.reveal(1_400).padding(top = 16.dp),
         )
     }
@@ -1593,7 +1593,7 @@ private fun Months(s: ReplayStory, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.Center) {
         Text(tr(R.string.your_biggest_month), style = kicker(), modifier = Modifier.reveal(100))
         FitText(monthName(peak + 1).uppercase(), display(72.sp), Modifier.reveal(300))
-        Text(tr(R.string.that_month, listenTime(byMonth[peak])), style = body, modifier = Modifier.reveal(600).padding(top = 6.dp))
+        Text(oneFullStop(tr(R.string.that_month, listenTime(byMonth[peak]))), style = body, modifier = Modifier.reveal(600).padding(top = 6.dp))
         Spacer(Modifier.height(30.dp))
         Canvas(Modifier.fillMaxWidth().height(200.dp).reveal(400)) {
             val max = byMonth.max().coerceAtLeast(1)
