@@ -47,6 +47,8 @@ The new things below are in the Android app; a line says so when it is on Window
 - **A fuller right-click menu on Windows**: start a song's radio, go to its album or artist, and set "Not for me" or "Not now", with Undo. What you put away on your phone or computer counts on both.
 - **Full screen on Windows**: F11 or the player's menu fills the whole screen, and a music video's Full screen button does too. Prism Music also opens where you left it, at the same size (#901).
 - **Song menu on TV**: hold OK on a song to play it next, add it to the queue, like it, or go to its album or artist. In the queue you can also remove it.
+- **Playback buttons on the Windows taskbar**: Previous, Play/Pause and Next under the taskbar preview, and Previous in the tray menu.
+- **Smart playlists on TV** find new songs by their rules, where the TV has what they need. Rules about sound, downloads or the last days keep the list your phone sent.
 - **Loop a part** of a song: in the player's menu, pick where it starts and ends, and it repeats until you turn it off. Not while casting or in Listen Together.
 - **Earlier queues**: at the end of the queue, the last five queues something else replaced. Tap one to go on where it stopped.
 - Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.
