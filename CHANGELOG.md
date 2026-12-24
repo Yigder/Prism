@@ -119,7 +119,7 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Pages** that failed to load offline load again when the connection is back.
 - **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
 - **Foldables:** half open, the lyrics, queue and stats stay above the fold.
-- **Arabic, Persian and Urdu:** big titles are drawn whole again. On Android 17 their letters came apart.
+- **Arabic, Persian and Urdu:** big titles are drawn whole again. On Android 17 a title's last letter fell onto a second line.
 - **Right-to-left languages:** sliders, song swipes, the color picker and the equalizer follow the direction you drag. The player's times stand at the right ends of the bar.
 - **Prism for Windows:** the seek bar moves the song when you let go, uploads and imports go on when you leave the page, links with a list play the list, several files open as one queue, long episodes take less memory, sound comes back after the output was unplugged, songs on an unplugged drive stay listed, and About has Check for updates.
 
