@@ -257,6 +257,25 @@ class HomeSectionsRulesTest {
         } finally { scope.cancel() }
     }
 
+    @Test fun aHolidayMixThatCantBeMadeAheadStopsTheRestForHours() = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            var builds = 0
+            val day = LocalDate.of(2026, 12, 12)
+            fun store() = HolidayMixesStore(File(tmp.root, "seasonal3"), scope, { _, _ -> builds++; emptyList() }, aheadAfterMs = 0, betweenMs = 0)
+                .also { it.clock = Clock.fixed(day.atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC) }
+            val s = store()
+            repeat(3) { kotlinx.coroutines.withTimeout(5_000) { s.makeAhead(HolidayMixes.on(day)).join() } }
+            kotlinx.coroutines.withTimeout(5_000) { store().makeAhead(HolidayMixes.on(day)).join() }
+            assertEquals("the first one only, once (I346)", 1, builds)
+            // Nor by a pin on Home; a mix the listener opens is still asked for.
+            assertNull(kotlinx.coroutines.withTimeout(5_000) { store().mixForPin(HolidayMixes.on(day)[1].id) })
+            assertEquals(1, builds)
+            assertNull(kotlinx.coroutines.withTimeout(5_000) { store().mix(HolidayMixes.on(day)[1].id) })
+            assertEquals(2, builds)
+        } finally { scope.cancel() }
+    }
+
     @Test fun tooFewSongsAreNotKept() = runBlocking {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {

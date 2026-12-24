@@ -21,7 +21,10 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.util.Locale
 
-open class InnerTubeException(message: String, val code: Int = 0) : IOException(message)
+open class InnerTubeException(message: String, val code: Int = 0) : IOException(message) {
+    /** YouTube or Google won't answer for now (403, 429), whatever was asked: work Prism does by itself stops there. */
+    val refused: Boolean get() = code == 403 || code == 429
+}
 
 /**
  * Google takes this internet connection for automated (a VPN, shared or mobile internet, many searches) and answers with

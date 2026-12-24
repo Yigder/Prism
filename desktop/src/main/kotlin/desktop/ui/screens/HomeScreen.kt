@@ -153,7 +153,7 @@ fun HomeScreen(
     val ownSources = remember(musicSource, listening, extras, ownSongs) {
         OwnSections.Sources(
             music = musicSource, plays = { listening.plays() }, likedSince = { listening.likedSince(it) },
-            holidayMix = { id -> extras.holidays?.mix(id)?.songs.orEmpty() },
+            holidayMix = { id -> extras.holidays?.mixForPin(id)?.songs.orEmpty() },
             own = { id -> ownSongs(id) },
         )
     }

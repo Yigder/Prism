@@ -179,7 +179,7 @@ object OwnSections {
                         // One of Prism's holiday mixes (1.8.0): nothing outside its season.
                         HomeSections.HOLIDAY_PIN -> {
                             val hid = com.prism.music.data.seasonal.HolidayMixes.PREFIX + id
-                            com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, c.seasonal.mix(hid)?.songs.orEmpty(), c.library.leftOut())
+                            com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, (if (whole) c.seasonal.mix(hid) else c.seasonal.mixForPin(hid))?.songs.orEmpty(), c.library.leftOut())
                         }
                         else -> emptyList()
                     }.take(
@@ -267,7 +267,7 @@ object OwnSections {
                 when (kind) {
                     "playlist" -> id.removePrefix("VL").let { bare -> c.offline.page(id) ?: c.offline.page(bare) ?: c.offline.page("VL$bare") }?.thumbnail
                     "album" -> c.offline.page(id)?.thumbnail
-                    HomeSections.HOLIDAY_PIN -> c.seasonal.mix(com.prism.music.data.seasonal.HolidayMixes.PREFIX + id)?.covers?.firstOrNull()
+                    HomeSections.HOLIDAY_PIN -> c.seasonal.mixForPin(com.prism.music.data.seasonal.HolidayMixes.PREFIX + id)?.covers?.firstOrNull()
                     else -> null
                 }
             }

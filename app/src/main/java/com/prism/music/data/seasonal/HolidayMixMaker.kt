@@ -2,10 +2,10 @@ package com.prism.music.data.seasonal
 
 import com.prism.music.data.foryou.LocalRadio
 import com.prism.music.data.foryou.Variety
+import com.prism.music.data.innertube.InnerTubeException
 import com.prism.music.data.innertube.SearchFilter
 import com.prism.music.data.innertube.SearchRank
 import com.prism.music.data.innertube.YouTubeMusic
-import com.prism.music.data.innertube.YouTubeRefusedException
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
@@ -43,16 +43,16 @@ class HolidayMixMaker(private val sources: Sources, private val atOnce: Int = AT
      * playlist taken by one seed isn't taken again by the next (two seeds finding "Latin Jazz Christmas" first would
      * otherwise make a third of a jazz mix Latin). The playlist searches go first, so their playlists are read while the
      * song searches are still answering, and a seed's playlists are read side by side; what's found is the same, in
-     * the same order, however the answers come in. Once Google refuses one of them, the rest aren't sent: each would only
-     * keep the refusal going.
+     * the same order, however the answers come in. Once YouTube refuses one of them (403, 429), the rest aren't sent: each
+     * would only keep the refusal going.
      */
     suspend fun find(mix: HolidayMix): List<Found> = coroutineScope {
         // The gate lets waiting requests in in turn, so the playlist searches, asked first, mostly go first.
         val gate = Semaphore(atOnce)
-        val refused = AtomicReference<YouTubeRefusedException?>()
+        val refused = AtomicReference<InnerTubeException?>()
         suspend fun <T> ask(send: suspend () -> T): T = gate.withPermit {
             refused.get()?.let { throw it }
-            try { send() } catch (e: YouTubeRefusedException) { refused.set(e); throw e }
+            try { send() } catch (e: InnerTubeException) { if (e.refused) refused.set(e); throw e }
         }
         val lists = mix.seeds.map { seed ->
             async {
