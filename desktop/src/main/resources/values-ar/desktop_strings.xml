@@ -32,6 +32,17 @@
     <string name="d_hover_add">زر «إضافة إلى قائمة الانتظار» عند المرور بالمؤشر</string>
     <string name="d_whole_player">إجراءات الماوس على الغلاف في المشغّل كله</string>
     <string name="d_cover_beside_lyrics">انقر على الغلاف الصغير بجانب الكلمات للتشغيل أو الإيقاف المؤقت</string>
+    <string name="d_hotkeys">اختصارات في أي مكان</string>
+    <string name="d_hotkeys_switch">استخدامها عندما يكون برنامج آخر في المقدمة</string>
+    <string name="d_hotkeys_info">حدّد مفاتيحك للتحكم في Prism Music من أي برنامج. لا يُسلَّم إلى Windows إلا التركيبات التي تحددها هنا. لا يستخدم Prism Music أي خطّاف للوحة المفاتيح ولا يقرأ مفاتيحك الأخرى أبدًا.</string>
+    <string name="d_hotkeys_not_set">غير محدد</string>
+    <string name="d_hotkeys_press">اضغط المفاتيح التي تريد استخدامها.</string>
+    <string name="d_hotkeys_need_modifier">اضغط معه Ctrl أو Alt أو مفتاح Windows. المفتاح وحده، أو مع Shift فقط، سيتوقف عن العمل للكتابة في البرامج الأخرى.</string>
+    <string name="d_hotkeys_need_modifier_f">يحتاج مفتاح F إلى Ctrl أو Alt أو Shift أو مفتاح Windows معه.</string>
+    <string name="d_hotkeys_other_key">لا يمكن استخدام هذا المفتاح. جرّب حرفًا أو رقمًا أو مفتاح F أو سهمًا.</string>
+    <string name="d_hotkeys_used_by">هذه المفاتيح مستخدمة بالفعل في %1$s.</string>
+    <string name="d_hotkeys_taken">برنامج آخر يستخدم هذه المفاتيح بالفعل. اختر غيرها.</string>
+    <string name="d_hotkeys_failed">لم يقبل Windows هذه المفاتيح. اختر غيرها.</string>
     <string name="d_keep_playing_in_tray">متابعة التشغيل في علبة النظام</string>
     <string name="d_keep_playing_in_tray_info">عند التفعيل: إغلاق النافذة يُبقي Prism Music يشغّل في علبة النظام بدلًا من إنهائه.</string>
     <string name="d_pause_on_mute">إيقاف مؤقت عند كتم صوت Windows</string>

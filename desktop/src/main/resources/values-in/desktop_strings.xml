@@ -32,6 +32,17 @@
     <string name="d_hover_add">Tombol Tambahkan ke antrean saat kursor diarahkan</string>
     <string name="d_whole_player">Aksi mouse sampul di seluruh pemutar</string>
     <string name="d_cover_beside_lyrics">Klik sampul kecil di samping lirik untuk putar atau jeda</string>
+    <string name="d_hotkeys">Pintasan di mana saja</string>
+    <string name="d_hotkeys_switch">Pakai saat program lain ada di depan</string>
+    <string name="d_hotkeys_info">Atur tombol sendiri untuk mengontrol Prism Music dari program apa pun. Hanya kombinasi yang Anda atur di sini yang diberikan ke Windows. Prism Music tidak memakai hook keyboard dan tidak pernah membaca tombol lain.</string>
+    <string name="d_hotkeys_not_set">Belum diatur</string>
+    <string name="d_hotkeys_press">Tekan tombol yang ingin dipakai.</string>
+    <string name="d_hotkeys_need_modifier">Tahan juga Ctrl, Alt, atau tombol Windows. Satu tombol saja, atau hanya dengan Shift, tidak bisa lagi dipakai mengetik di program lain.</string>
+    <string name="d_hotkeys_need_modifier_f">Tombol F perlu disertai Ctrl, Alt, Shift, atau tombol Windows.</string>
+    <string name="d_hotkeys_other_key">Tombol itu tidak bisa dipakai. Coba huruf, angka, tombol F, atau panah.</string>
+    <string name="d_hotkeys_used_by">%1$s sudah memakai tombol ini.</string>
+    <string name="d_hotkeys_taken">Program lain sudah memakai tombol ini. Pilih yang lain.</string>
+    <string name="d_hotkeys_failed">Windows tidak menerima tombol ini. Pilih yang lain.</string>
     <string name="d_keep_playing_in_tray">Terus memutar di tray</string>
     <string name="d_keep_playing_in_tray_info">Aktif: menutup jendela membuat Prism Music tetap memutar di tray, bukan keluar.</string>
     <string name="d_pause_on_mute">Jeda saat Windows dibisukan</string>

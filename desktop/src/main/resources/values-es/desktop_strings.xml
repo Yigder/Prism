@@ -32,6 +32,17 @@
     <string name="d_hover_add">Botón Agregar a la cola al pasar el cursor</string>
     <string name="d_whole_player">Acciones del mouse de la portada en todo el reproductor</string>
     <string name="d_cover_beside_lyrics">Clic en la portada pequeña junto a la letra para reproducir o pausar</string>
+    <string name="d_hotkeys">Atajos en cualquier lugar</string>
+    <string name="d_hotkeys_switch">Usarlos con otro programa en primer plano</string>
+    <string name="d_hotkeys_info">Elige tus teclas para controlar Prism Music desde cualquier programa. A Windows solo se le entregan las combinaciones que definas aquí. Prism Music no usa ningún gancho de teclado y nunca lee tus otras teclas.</string>
+    <string name="d_hotkeys_not_set">Sin definir</string>
+    <string name="d_hotkeys_press">Pulsa las teclas que quieras usar.</string>
+    <string name="d_hotkeys_need_modifier">Mantén pulsada también Ctrl, Alt o la tecla Windows. Una tecla sola, o solo con Mayús, dejaría de servir para escribir en otros programas.</string>
+    <string name="d_hotkeys_need_modifier_f">Una tecla F necesita además Ctrl, Alt, Mayús o la tecla Windows.</string>
+    <string name="d_hotkeys_other_key">Esa tecla no se puede usar. Prueba con una letra, un número, una tecla F o una flecha.</string>
+    <string name="d_hotkeys_used_by">%1$s ya usa estas teclas.</string>
+    <string name="d_hotkeys_taken">Otro programa ya usa estas teclas. Elige otras.</string>
+    <string name="d_hotkeys_failed">Windows no aceptó estas teclas. Elige otras.</string>
     <string name="d_keep_playing_in_tray">Seguir reproduciendo en la bandeja</string>
     <string name="d_keep_playing_in_tray_info">Activado: al cerrar la ventana, Prism Music sigue sonando en la bandeja en lugar de cerrarse.</string>
     <string name="d_pause_on_mute">Pausar cuando Windows está silenciado</string>

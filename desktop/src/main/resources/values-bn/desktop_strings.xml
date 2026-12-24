@@ -32,6 +32,17 @@
     <string name="d_hover_add">মাউস রাখলে ‘সারিতে যোগ করুন’ বোতাম</string>
     <string name="d_whole_player">পুরো প্লেয়ারে কভারের মাউস অ্যাকশন</string>
     <string name="d_cover_beside_lyrics">চালাতে বা বিরতি দিতে লিরিক্সের পাশের ছোট কভারে ক্লিক করুন</string>
+    <string name="d_hotkeys">যেকোনো জায়গায় শর্টকাট</string>
+    <string name="d_hotkeys_switch">অন্য প্রোগ্রাম সামনে থাকলেও ব্যবহার করুন</string>
+    <string name="d_hotkeys_info">যেকোনো প্রোগ্রাম থেকে Prism Music চালাতে নিজের কী ঠিক করুন। এখানে যে কম্বিনেশনগুলো ঠিক করবেন শুধু সেগুলোই Windows-কে দেওয়া হয়। Prism Music কোনো কিবোর্ড হুক ব্যবহার করে না এবং আপনার অন্য কী কখনো পড়ে না।</string>
+    <string name="d_hotkeys_not_set">ঠিক করা হয়নি</string>
+    <string name="d_hotkeys_press">যে কীগুলো ব্যবহার করতে চান সেগুলো চাপুন।</string>
+    <string name="d_hotkeys_need_modifier">সঙ্গে Ctrl, Alt বা Windows কী চেপে ধরুন। শুধু একটি কী, বা শুধু Shift সহ কী, অন্য প্রোগ্রামে টাইপ করার কাজ আর করবে না।</string>
+    <string name="d_hotkeys_need_modifier_f">F কী-র সঙ্গে Ctrl, Alt, Shift বা Windows কী লাগবে।</string>
+    <string name="d_hotkeys_other_key">ওই কী ব্যবহার করা যাবে না। কোনো অক্ষর, সংখ্যা, F কী বা তীর কী চেষ্টা করুন।</string>
+    <string name="d_hotkeys_used_by">%1$s ইতিমধ্যে এই কীগুলো ব্যবহার করছে।</string>
+    <string name="d_hotkeys_taken">অন্য একটি প্রোগ্রাম ইতিমধ্যে এই কীগুলো ব্যবহার করছে। অন্য কী বেছে নিন।</string>
+    <string name="d_hotkeys_failed">Windows এই কীগুলো গ্রহণ করেনি। অন্য কী বেছে নিন।</string>
     <string name="d_keep_playing_in_tray">ট্রেতে বাজতে থাকুক</string>
     <string name="d_keep_playing_in_tray_info">চালু: উইন্ডো বন্ধ করলে Prism Music বন্ধ না হয়ে ট্রেতে বাজতে থাকে।</string>
     <string name="d_pause_on_mute">Windows মিউট করলে বিরতি</string>

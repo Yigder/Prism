@@ -32,6 +32,17 @@
     <string name="d_hover_add">Tlačítko „Přidat do fronty“ po najetí myší</string>
     <string name="d_whole_player">Akce myši z obalu v celém přehrávači</string>
     <string name="d_cover_beside_lyrics">Kliknutím na malý obal vedle textu přehrát nebo pozastavit</string>
+    <string name="d_hotkeys">Zkratky odkudkoli</string>
+    <string name="d_hotkeys_switch">Používat, i když je vpředu jiný program</string>
+    <string name="d_hotkeys_info">Nastavte si vlastní klávesy a ovládejte Prism Music z libovolného programu. Windows dostane jen kombinace, které tu nastavíte. Prism Music nepoužívá žádný hook klávesnice a ostatní klávesy nikdy nečte.</string>
+    <string name="d_hotkeys_not_set">Nenastaveno</string>
+    <string name="d_hotkeys_press">Stiskněte klávesy, které chcete používat.</string>
+    <string name="d_hotkeys_need_modifier">Držte k tomu Ctrl, Alt nebo klávesu Windows. Samotná klávesa, nebo jen se Shiftem, by přestala sloužit k psaní v jiných programech.</string>
+    <string name="d_hotkeys_need_modifier_f">Klávesa F potřebuje k sobě Ctrl, Alt, Shift nebo klávesu Windows.</string>
+    <string name="d_hotkeys_other_key">Tuto klávesu použít nelze. Zkuste písmeno, číslici, klávesu F nebo šipku.</string>
+    <string name="d_hotkeys_used_by">Tyto klávesy už používá akce %1$s.</string>
+    <string name="d_hotkeys_taken">Tyto klávesy už používá jiný program. Vyberte jiné.</string>
+    <string name="d_hotkeys_failed">Windows tyto klávesy nepřijal. Vyberte jiné.</string>
     <string name="d_keep_playing_in_tray">Hrát dál v oznamovací oblasti</string>
     <string name="d_keep_playing_in_tray_info">Zapnuto: po zavření okna Prism Music hraje dál v oznamovací oblasti a neukončí se.</string>
     <string name="d_pause_on_mute">Pozastavit při ztlumení Windows</string>

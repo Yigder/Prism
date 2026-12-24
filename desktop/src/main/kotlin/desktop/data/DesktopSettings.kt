@@ -7,7 +7,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import desktop.os.HotkeyAction
+import desktop.os.KeyCombo
 import java.io.File
 
 /**
@@ -65,6 +69,18 @@ object DesktopSettings {
     val pauseCanvasHidden = booleanPreferencesKey("desktop_pause_canvas_hidden")
     /** #895: the full player's side panel (Up next, Related, About) was put away with its button. */
     val queuePanelHidden = booleanPreferencesKey("desktop_queue_panel_hidden")
+    /** 1.9.2: "Shortcuts anywhere". Off by default. */
+    val hotkeysOn = booleanPreferencesKey("desktop_hotkeys")
+    /** The keys set for [action] ([KeyCombo.stored]). */
+    fun hotkey(action: HotkeyAction) = stringPreferencesKey("desktop_hotkey_" + action.name.lowercase())
+
+    /** The keys set, by action, whether the switch is on or not. */
+    fun hotkeys(stored: Preferences): Map<HotkeyAction, KeyCombo> =
+        HotkeyAction.entries.mapNotNull { a -> KeyCombo.parse(stored[hotkey(a)])?.let { a to it } }.toMap()
+
+    /** What Windows is asked for: nothing with the switch off. */
+    fun hotkeysToHold(stored: Preferences): Map<HotkeyAction, KeyCombo> =
+        if (stored[hotkeysOn] == true) hotkeys(stored) else emptyMap()
 }
 
 /** Closing the main window keeps Prism playing in the tray (off by default: closing quits). */
@@ -81,3 +97,15 @@ fun SettingsRepository.setQueuePanelHidden(hidden: Boolean) = runBlocking { edit
 
 /** Writes "Pause Canvas while hidden" (waits for it to land). */
 fun SettingsRepository.setPauseCanvasHidden(on: Boolean) = runBlocking { editNow { it[DesktopSettings.pauseCanvasHidden] = on } }
+
+/** Writes the "Shortcuts anywhere" switch (waits for it to land). */
+fun SettingsRepository.setHotkeysOn(on: Boolean) = runBlocking { editNow { it[DesktopSettings.hotkeysOn] = on } }
+
+/** Sets [action]'s keys, or clears them (null). Keys another action has, or that aren't allowed, are not written. */
+fun SettingsRepository.setHotkey(action: HotkeyAction, combo: KeyCombo?) = runBlocking {
+    editNow { p ->
+        if (combo == null) p.remove(DesktopSettings.hotkey(action))
+        else if (combo.refusal() == null && HotkeyAction.entries.none { it != action && KeyCombo.parse(p[DesktopSettings.hotkey(it)]) == combo })
+            p[DesktopSettings.hotkey(action)] = combo.stored()
+    }
+}

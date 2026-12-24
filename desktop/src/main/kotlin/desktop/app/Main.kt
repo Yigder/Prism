@@ -747,6 +747,22 @@ fun main(args: Array<String>) {
                 val media = WindowsMedia.start(player) { liveKeys?.mediaButton(it) == true }
                 onDispose { media?.close() }
             }
+            // "Shortcuts anywhere" (off by default): the player bar's player, the phone's while the bar shows its song.
+            // Out here, not in the window: they work with it closed to the tray.
+            GlobalShortcuts(settingsRepo) { action ->
+                val theirs = liveKeys?.takeIf { it.bar }?.away
+                when (action) {
+                    desktop.os.HotkeyAction.PLAY_PAUSE -> theirs?.togglePlay() ?: player.togglePlay()
+                    desktop.os.HotkeyAction.NEXT -> theirs?.next() ?: player.next()
+                    desktop.os.HotkeyAction.PREVIOUS -> theirs?.previous() ?: player.previous()
+                    desktop.os.HotkeyAction.LIKE -> {
+                        (theirs?.song ?: player.state.value.current)?.let { song -> appScope.launch { likeActions.toggleLike(song) } }
+                    }
+                    desktop.os.HotkeyAction.MINI_PLAYER -> {
+                        miniPlayerOpen = !miniPlayerOpen
+                    }
+                }
+            }
             // Checks: `-Dprism.autoplay="query"` plays the first song search finds, as a click on it would.
             LaunchedEffect(Unit) {
                 val query = System.getProperty("prism.autoplay")?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect

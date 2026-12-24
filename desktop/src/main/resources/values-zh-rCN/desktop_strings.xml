@@ -32,6 +32,17 @@
     <string name="d_hover_add">悬停时显示“添加到队列”按钮</string>
     <string name="d_whole_player">在整个播放器上使用封面的鼠标操作</string>
     <string name="d_cover_beside_lyrics">单击歌词旁的小封面播放或暂停</string>
+    <string name="d_hotkeys">随处可用的快捷键</string>
+    <string name="d_hotkeys_switch">其他程序在前台时也可使用</string>
+    <string name="d_hotkeys_info">设置你自己的按键，在任何程序中控制 Prism Music。只有你在这里设置的组合键会交给 Windows。Prism Music 不使用键盘钩子，也绝不读取你的其他按键。</string>
+    <string name="d_hotkeys_not_set">未设置</string>
+    <string name="d_hotkeys_press">按下你想使用的按键。</string>
+    <string name="d_hotkeys_need_modifier">请同时按住 Ctrl、Alt 或 Windows 键。单独一个键，或只加 Shift，会导致它在其他程序中无法打字。</string>
+    <string name="d_hotkeys_need_modifier_f">F 键需要同时按 Ctrl、Alt、Shift 或 Windows 键。</string>
+    <string name="d_hotkeys_other_key">无法使用该按键。请试试字母、数字、F 键或方向键。</string>
+    <string name="d_hotkeys_used_by">“%1$s”已在使用这组按键。</string>
+    <string name="d_hotkeys_taken">其他程序已在使用这组按键。请换一组。</string>
+    <string name="d_hotkeys_failed">Windows 未接受这组按键。请换一组。</string>
     <string name="d_keep_playing_in_tray">在托盘中继续播放</string>
     <string name="d_keep_playing_in_tray_info">开启：关闭窗口后，Prism Music 会在托盘中继续播放，而不是退出。</string>
     <string name="d_pause_on_mute">Windows 静音时暂停</string>

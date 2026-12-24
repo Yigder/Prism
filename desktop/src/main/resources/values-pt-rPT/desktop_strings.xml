@@ -32,6 +32,17 @@
     <string name="d_hover_add">Botão Adicionar à fila ao passar o rato</string>
     <string name="d_whole_player">Ações do rato da capa em todo o leitor</string>
     <string name="d_cover_beside_lyrics">Clicar na capa pequena ao lado da letra para reproduzir ou pausar</string>
+    <string name="d_hotkeys">Atalhos em qualquer lado</string>
+    <string name="d_hotkeys_switch">Usar com outro programa em primeiro plano</string>
+    <string name="d_hotkeys_info">Defina as suas teclas para controlar o Prism Music a partir de qualquer programa. Só as combinações definidas aqui são entregues ao Windows. O Prism Music não usa nenhum hook de teclado e nunca lê as suas outras teclas.</string>
+    <string name="d_hotkeys_not_set">Não definido</string>
+    <string name="d_hotkeys_press">Prima as teclas que quer usar.</string>
+    <string name="d_hotkeys_need_modifier">Mantenha também premida Ctrl, Alt ou a tecla Windows. Uma tecla sozinha, ou só com Shift, deixaria de servir para escrever noutros programas.</string>
+    <string name="d_hotkeys_need_modifier_f">Uma tecla F precisa de Ctrl, Alt, Shift ou da tecla Windows.</string>
+    <string name="d_hotkeys_other_key">Essa tecla não pode ser usada. Experimente uma letra, um número, uma tecla F ou uma seta.</string>
+    <string name="d_hotkeys_used_by">%1$s já usa estas teclas.</string>
+    <string name="d_hotkeys_taken">Outro programa já usa estas teclas. Escolha outras.</string>
+    <string name="d_hotkeys_failed">O Windows não aceitou estas teclas. Escolha outras.</string>
     <string name="d_keep_playing_in_tray">Continuar a tocar na área de notificação</string>
     <string name="d_keep_playing_in_tray_info">Ativado: ao fechar a janela, o Prism Music continua a tocar na área de notificação em vez de sair.</string>
     <string name="d_pause_on_mute">Pausar quando o Windows está sem som</string>

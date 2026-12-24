@@ -32,6 +32,17 @@
     <string name="d_hover_add">ポインターを合わせたときの「キューに追加」ボタン</string>
     <string name="d_whole_player">ジャケットのマウス操作をプレーヤー全体で使う</string>
     <string name="d_cover_beside_lyrics">歌詞横の小さなジャケットをクリックして再生・一時停止</string>
+    <string name="d_hotkeys">どこでも使えるショートカット</string>
+    <string name="d_hotkeys_switch">ほかのアプリが手前でも使う</string>
+    <string name="d_hotkeys_info">好きなキーを設定すると、どのアプリからでも Prism Music を操作できます。Windows に登録するのはここで設定した組み合わせだけです。Prism Music はキーボードフックを使わず、ほかのキーを読み取ることはありません。</string>
+    <string name="d_hotkeys_not_set">未設定</string>
+    <string name="d_hotkeys_press">使いたいキーを押してください。</string>
+    <string name="d_hotkeys_need_modifier">Ctrl、Alt、Windows キーのいずれかと一緒に押してください。キー単独や Shift だけの組み合わせは、ほかのアプリで文字入力に使えなくなります。</string>
+    <string name="d_hotkeys_need_modifier_f">F キーは Ctrl、Alt、Shift、Windows キーのいずれかと一緒に押してください。</string>
+    <string name="d_hotkeys_other_key">そのキーは使えません。文字、数字、F キー、矢印キーをお試しください。</string>
+    <string name="d_hotkeys_used_by">このキーは「%1$s」で使用中です。</string>
+    <string name="d_hotkeys_taken">このキーはほかのアプリが使用中です。別のキーを選んでください。</string>
+    <string name="d_hotkeys_failed">Windows がこのキーを受け付けませんでした。別のキーを選んでください。</string>
     <string name="d_keep_playing_in_tray">トレイで再生を続ける</string>
     <string name="d_keep_playing_in_tray_info">オン：ウィンドウを閉じても終了せず、Prism Music はトレイで再生を続けます。</string>
     <string name="d_pause_on_mute">Windows がミュートされたら一時停止</string>

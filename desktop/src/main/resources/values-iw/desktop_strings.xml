@@ -32,6 +32,17 @@
     <string name="d_hover_add">כפתור ״הוספה לתור״ בריחוף</string>
     <string name="d_whole_player">פעולות העכבר של העטיפה על כל הנגן</string>
     <string name="d_cover_beside_lyrics">לחיצה על העטיפה הקטנה שליד המילים מפעילה או משהה</string>
+    <string name="d_hotkeys">קיצורי דרך מכל מקום</string>
+    <string name="d_hotkeys_switch">להשתמש בהם כשתוכנה אחרת בחזית</string>
+    <string name="d_hotkeys_info">הגדירו מקשים משלכם כדי לשלוט ב‑Prism Music מכל תוכנה. רק הצירופים שתגדירו כאן נמסרים ל‑Windows. Prism Music לא משתמשת ב‑hook למקלדת ולעולם לא קוראת את המקשים האחרים.</string>
+    <string name="d_hotkeys_not_set">לא הוגדר</string>
+    <string name="d_hotkeys_press">לחצו על המקשים שתרצו להשתמש בהם.</string>
+    <string name="d_hotkeys_need_modifier">החזיקו יחד איתו Ctrl,‏ Alt או מקש Windows. מקש לבד, או רק עם Shift, יפסיק לשמש להקלדה בתוכנות אחרות.</string>
+    <string name="d_hotkeys_need_modifier_f">מקש F צריך לבוא עם Ctrl,‏ Alt,‏ Shift או מקש Windows.</string>
+    <string name="d_hotkeys_other_key">אי אפשר להשתמש במקש הזה. נסו אות, ספרה, מקש F או חץ.</string>
+    <string name="d_hotkeys_used_by">המקשים האלה כבר בשימוש של %1$s.</string>
+    <string name="d_hotkeys_taken">תוכנה אחרת כבר משתמשת במקשים האלה. בחרו אחרים.</string>
+    <string name="d_hotkeys_failed">Windows לא קיבלה את המקשים האלה. בחרו אחרים.</string>
     <string name="d_keep_playing_in_tray">להמשיך לנגן ממגש המערכת</string>
     <string name="d_keep_playing_in_tray_info">מופעל: סגירת החלון משאירה את Prism Music מנגן במגש המערכת במקום לצאת.</string>
     <string name="d_pause_on_mute">השהיה כש-Windows מושתק</string>

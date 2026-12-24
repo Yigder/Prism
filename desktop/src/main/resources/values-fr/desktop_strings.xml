@@ -32,6 +32,17 @@
     <string name="d_hover_add">Bouton « Ajouter à la file d’attente » au survol</string>
     <string name="d_whole_player">Actions souris de la pochette sur tout le lecteur</string>
     <string name="d_cover_beside_lyrics">Cliquer sur la petite pochette à côté des paroles pour lire ou mettre en pause</string>
+    <string name="d_hotkeys">Raccourcis partout</string>
+    <string name="d_hotkeys_switch">Les utiliser quand un autre programme est au premier plan</string>
+    <string name="d_hotkeys_info">Choisissez vos touches pour contrôler Prism Music depuis n’importe quel programme. Seules les combinaisons définies ici sont confiées à Windows. Prism Music n’utilise aucun hook clavier et ne lit jamais vos autres touches.</string>
+    <string name="d_hotkeys_not_set">Non défini</string>
+    <string name="d_hotkeys_press">Appuyez sur les touches à utiliser.</string>
+    <string name="d_hotkeys_need_modifier">Maintenez aussi Ctrl, Alt ou la touche Windows. Une touche seule, ou avec Maj uniquement, ne servirait plus à écrire dans les autres programmes.</string>
+    <string name="d_hotkeys_need_modifier_f">Une touche F doit être accompagnée de Ctrl, Alt, Maj ou la touche Windows.</string>
+    <string name="d_hotkeys_other_key">Cette touche ne peut pas être utilisée. Essayez une lettre, un chiffre, une touche F ou une flèche.</string>
+    <string name="d_hotkeys_used_by">%1$s utilise déjà ces touches.</string>
+    <string name="d_hotkeys_taken">Un autre programme utilise déjà ces touches. Choisissez-en d’autres.</string>
+    <string name="d_hotkeys_failed">Windows n’a pas accepté ces touches. Choisissez-en d’autres.</string>
     <string name="d_keep_playing_in_tray">Continuer la lecture dans la zone de notification</string>
     <string name="d_keep_playing_in_tray_info">Activé : fermer la fenêtre laisse Prism Music jouer dans la zone de notification au lieu de le quitter.</string>
     <string name="d_pause_on_mute">Mettre en pause quand Windows est en sourdine</string>

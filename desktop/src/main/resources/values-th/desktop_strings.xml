@@ -32,6 +32,17 @@
     <string name="d_hover_add">ปุ่มเพิ่มลงในคิวเมื่อชี้เมาส์</string>
     <string name="d_whole_player">ใช้การสั่งด้วยเมาส์ของปกได้ทั่วเพลเยอร์</string>
     <string name="d_cover_beside_lyrics">คลิกปกเล็กข้างเนื้อเพลงเพื่อเล่นหรือหยุดชั่วคราว</string>
+    <string name="d_hotkeys">ปุ่มลัดจากทุกที่</string>
+    <string name="d_hotkeys_switch">ใช้ได้แม้โปรแกรมอื่นอยู่ด้านหน้า</string>
+    <string name="d_hotkeys_info">ตั้งปุ่มของคุณเองเพื่อควบคุม Prism Music จากโปรแกรมใดก็ได้ จะส่งให้ Windows เฉพาะชุดปุ่มที่คุณตั้งไว้ที่นี่เท่านั้น Prism Music ไม่ใช้ตัวดักคีย์บอร์ดและไม่อ่านปุ่มอื่นของคุณเลย</string>
+    <string name="d_hotkeys_not_set">ยังไม่ได้ตั้ง</string>
+    <string name="d_hotkeys_press">กดปุ่มที่ต้องการใช้</string>
+    <string name="d_hotkeys_need_modifier">กด Ctrl, Alt หรือปุ่ม Windows ค้างไว้ด้วย ปุ่มเดี่ยว หรือกดกับ Shift อย่างเดียว จะใช้พิมพ์ในโปรแกรมอื่นไม่ได้อีก</string>
+    <string name="d_hotkeys_need_modifier_f">ปุ่ม F ต้องกดร่วมกับ Ctrl, Alt, Shift หรือปุ่ม Windows</string>
+    <string name="d_hotkeys_other_key">ใช้ปุ่มนี้ไม่ได้ ลองตัวอักษร ตัวเลข ปุ่ม F หรือปุ่มลูกศร</string>
+    <string name="d_hotkeys_used_by">%1$s ใช้ปุ่มชุดนี้อยู่แล้ว</string>
+    <string name="d_hotkeys_taken">โปรแกรมอื่นใช้ปุ่มชุดนี้อยู่แล้ว เลือกชุดอื่น</string>
+    <string name="d_hotkeys_failed">Windows ไม่รับปุ่มชุดนี้ เลือกชุดอื่น</string>
     <string name="d_keep_playing_in_tray">เล่นต่อในถาดระบบ</string>
     <string name="d_keep_playing_in_tray_info">เปิด: เมื่อปิดหน้าต่าง Prism Music จะเล่นต่อในถาดระบบแทนการออก</string>
     <string name="d_pause_on_mute">หยุดชั่วคราวเมื่อ Windows ปิดเสียง</string>

@@ -32,6 +32,17 @@
     <string name="d_hover_add">Knappen Lägg till i kön vid hovring</string>
     <string name="d_whole_player">Omslagets musåtgärder på hela spelaren</string>
     <string name="d_cover_beside_lyrics">Klicka på det lilla omslaget vid låttexten för att spela eller pausa</string>
+    <string name="d_hotkeys">Kortkommandon överallt</string>
+    <string name="d_hotkeys_switch">Använd dem när ett annat program är längst fram</string>
+    <string name="d_hotkeys_info">Välj egna tangenter för att styra Prism Music från vilket program som helst. Bara kombinationerna du anger här lämnas till Windows. Prism Music använder ingen tangentbordskrok och läser aldrig dina andra tangenter.</string>
+    <string name="d_hotkeys_not_set">Inte angivet</string>
+    <string name="d_hotkeys_press">Tryck på tangenterna du vill använda.</string>
+    <string name="d_hotkeys_need_modifier">Håll även ned Ctrl, Alt eller Windows-tangenten. En ensam tangent, eller med bara Skift, skulle sluta fungera för att skriva i andra program.</string>
+    <string name="d_hotkeys_need_modifier_f">En F-tangent behöver Ctrl, Alt, Skift eller Windows-tangenten.</string>
+    <string name="d_hotkeys_other_key">Den tangenten kan inte användas. Prova en bokstav, siffra, F-tangent eller pil.</string>
+    <string name="d_hotkeys_used_by">%1$s använder redan de här tangenterna.</string>
+    <string name="d_hotkeys_taken">Ett annat program använder redan de här tangenterna. Välj andra.</string>
+    <string name="d_hotkeys_failed">Windows godtog inte de här tangenterna. Välj andra.</string>
     <string name="d_keep_playing_in_tray">Fortsätt spela i meddelandefältet</string>
     <string name="d_keep_playing_in_tray_info">På: när du stänger fönstret fortsätter Prism Music spela i meddelandefältet i stället för att avslutas.</string>
     <string name="d_pause_on_mute">Pausa när Windows ljud är av</string>

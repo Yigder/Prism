@@ -32,6 +32,17 @@
     <string name="d_hover_add">Κουμπί «Προσθήκη στην ουρά» στο πέρασμα του ποντικιού</string>
     <string name="d_whole_player">Ενέργειες ποντικιού του εξωφύλλου σε όλη την οθόνη αναπαραγωγής</string>
     <string name="d_cover_beside_lyrics">Κλικ στο μικρό εξώφυλλο δίπλα στους στίχους για αναπαραγωγή ή παύση</string>
+    <string name="d_hotkeys">Συντομεύσεις από παντού</string>
+    <string name="d_hotkeys_switch">Να λειτουργούν όταν μπροστά είναι άλλο πρόγραμμα</string>
+    <string name="d_hotkeys_info">Ορίστε δικά σας πλήκτρα για να ελέγχετε το Prism Music από οποιοδήποτε πρόγραμμα. Στα Windows δίνονται μόνο οι συνδυασμοί που ορίζετε εδώ. Το Prism Music δεν χρησιμοποιεί hook πληκτρολογίου και δεν διαβάζει ποτέ τα άλλα πλήκτρα σας.</string>
+    <string name="d_hotkeys_not_set">Δεν έχει οριστεί</string>
+    <string name="d_hotkeys_press">Πατήστε τα πλήκτρα που θέλετε να χρησιμοποιείτε.</string>
+    <string name="d_hotkeys_need_modifier">Κρατήστε μαζί Ctrl, Alt ή το πλήκτρο Windows. Ένα πλήκτρο μόνο του, ή μόνο με Shift, θα έπαυε να λειτουργεί για πληκτρολόγηση σε άλλα προγράμματα.</string>
+    <string name="d_hotkeys_need_modifier_f">Ένα πλήκτρο F χρειάζεται μαζί Ctrl, Alt, Shift ή το πλήκτρο Windows.</string>
+    <string name="d_hotkeys_other_key">Αυτό το πλήκτρο δεν μπορεί να χρησιμοποιηθεί. Δοκιμάστε γράμμα, αριθμό, πλήκτρο F ή βέλος.</string>
+    <string name="d_hotkeys_used_by">Αυτά τα πλήκτρα χρησιμοποιούνται ήδη από: %1$s.</string>
+    <string name="d_hotkeys_taken">Άλλο πρόγραμμα χρησιμοποιεί ήδη αυτά τα πλήκτρα. Διαλέξτε άλλα.</string>
+    <string name="d_hotkeys_failed">Τα Windows δεν δέχτηκαν αυτά τα πλήκτρα. Διαλέξτε άλλα.</string>
     <string name="d_keep_playing_in_tray">Συνέχιση αναπαραγωγής στην περιοχή ειδοποιήσεων</string>
     <string name="d_keep_playing_in_tray_info">Ενεργό: όταν κλείνεις το παράθυρο, το Prism Music συνεχίζει να παίζει στην περιοχή ειδοποιήσεων αντί να τερματίζεται.</string>
     <string name="d_pause_on_mute">Παύση όταν γίνεται σίγαση στα Windows</string>

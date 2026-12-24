@@ -32,6 +32,17 @@
     <string name="d_hover_add">마우스를 올리면 \'대기열에 추가\' 버튼 표시</string>
     <string name="d_whole_player">커버의 마우스 동작을 플레이어 전체에 적용</string>
     <string name="d_cover_beside_lyrics">가사 옆 작은 커버를 클릭해 재생 또는 일시중지</string>
+    <string name="d_hotkeys">어디서나 단축키</string>
+    <string name="d_hotkeys_switch">다른 프로그램이 앞에 있어도 사용</string>
+    <string name="d_hotkeys_info">직접 키를 정하면 어떤 프로그램에서도 Prism Music을 조작할 수 있습니다. 여기서 정한 조합만 Windows에 등록합니다. Prism Music은 키보드 후크를 쓰지 않으며 다른 키는 절대 읽지 않습니다.</string>
+    <string name="d_hotkeys_not_set">설정 안 됨</string>
+    <string name="d_hotkeys_press">사용할 키를 누르세요.</string>
+    <string name="d_hotkeys_need_modifier">Ctrl, Alt 또는 Windows 키를 함께 누르세요. 키 하나만 쓰거나 Shift만 함께 쓰면 다른 프로그램에서 입력할 수 없게 됩니다.</string>
+    <string name="d_hotkeys_need_modifier_f">F 키는 Ctrl, Alt, Shift 또는 Windows 키와 함께 눌러야 합니다.</string>
+    <string name="d_hotkeys_other_key">그 키는 쓸 수 없습니다. 글자, 숫자, F 키 또는 화살표를 사용해 보세요.</string>
+    <string name="d_hotkeys_used_by">%1$s에서 이미 사용하는 키입니다.</string>
+    <string name="d_hotkeys_taken">다른 프로그램이 이미 사용하는 키입니다. 다른 키를 고르세요.</string>
+    <string name="d_hotkeys_failed">Windows에서 이 키를 받아들이지 않았습니다. 다른 키를 고르세요.</string>
     <string name="d_keep_playing_in_tray">트레이에서 계속 재생</string>
     <string name="d_keep_playing_in_tray_info">켜짐: 창을 닫아도 종료하지 않고 Prism Music이 트레이에서 계속 재생해요.</string>
     <string name="d_pause_on_mute">Windows를 음소거하면 일시중지</string>

@@ -51,6 +51,9 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Smart playlists on TV** find new songs by their rules, where the TV has what they need. Rules about sound, downloads or the last days keep the list your phone sent.
 - **More control on TV**: sleep timer, When the queue ends, Mono sound and Show only the translation, in the TV's settings; the sleep timer is in the player's menu too.
 - **Black screen on TV**: in the player's menu, turns the picture black while the music plays on. Any key brings it back; the volume keys don't. When the sleep timer ends, it stays black (#636).
+- **Choose the sound device on Windows**: Settings → Player → Output device plays Prism Music on the speaker or headphones you pick. If they're unplugged, the music goes on with Windows' own until they're back.
+- **Shortcuts anywhere on Windows**: set your own keys for Play/Pause, Next, Previous, Like and the mini player that work while another program is in front. Off by default, in Settings → Keys & mouse.
+- **Playback log on TV**: turn it on under About, then send it to your phone by scanning a QR code (#869).
 - **Loop a part** of a song: in the player's menu, pick where it starts and ends, and it repeats until you turn it off. Not while casting or in Listen Together.
 - **Earlier queues**: at the end of the queue, the last five queues something else replaced. Tap one to go on where it stopped.
 - Deleted playlists can be undone, and stay in **Recently deleted** in Library for 30 days.

@@ -32,6 +32,17 @@
     <string name="d_hover_add">Pulsante Aggiungi alla coda al passaggio del mouse</string>
     <string name="d_whole_player">Azioni del mouse della copertina su tutto il player</string>
     <string name="d_cover_beside_lyrics">Clic sulla copertina piccola accanto ai testi per riprodurre o mettere in pausa</string>
+    <string name="d_hotkeys">Scorciatoie ovunque</string>
+    <string name="d_hotkeys_switch">Usale anche con un altro programma in primo piano</string>
+    <string name="d_hotkeys_info">Imposta i tuoi tasti per controllare Prism Music da qualsiasi programma. A Windows vengono affidate solo le combinazioni che imposti qui. Prism Music non usa alcun hook della tastiera e non legge mai gli altri tasti.</string>
+    <string name="d_hotkeys_not_set">Non impostata</string>
+    <string name="d_hotkeys_press">Premi i tasti che vuoi usare.</string>
+    <string name="d_hotkeys_need_modifier">Tieni premuto anche Ctrl, Alt o il tasto Windows. Un tasto da solo, o solo con Maiusc, non servirebbe più per scrivere negli altri programmi.</string>
+    <string name="d_hotkeys_need_modifier_f">Un tasto F richiede anche Ctrl, Alt, Maiusc o il tasto Windows.</string>
+    <string name="d_hotkeys_other_key">Questo tasto non si può usare. Prova una lettera, un numero, un tasto F o una freccia.</string>
+    <string name="d_hotkeys_used_by">%1$s usa già questi tasti.</string>
+    <string name="d_hotkeys_taken">Un altro programma usa già questi tasti. Scegline altri.</string>
+    <string name="d_hotkeys_failed">Windows non ha accettato questi tasti. Scegline altri.</string>
     <string name="d_keep_playing_in_tray">Continua a riprodurre nell'area di notifica</string>
     <string name="d_keep_playing_in_tray_info">Attivo: chiudendo la finestra, Prism Music continua a suonare nell'area di notifica invece di chiudersi.</string>
     <string name="d_pause_on_mute">Metti in pausa quando Windows è in muto</string>
