@@ -473,6 +473,8 @@
     <string name="d_live_view_info">सिंक के लिए पेयर किए गए डिवाइस पर संगीत चलते समय, यहां का प्लेयर बार वही गाना दिखाता है। आप उसे यहीं से कंट्रोल कर सकते हैं, या इस कंप्यूटर पर सुनना जारी रखने के लिए «यहां चलाएं» पर क्लिक करें। यह तब काम करता है जब दोनों डिवाइस एक ही Wi-Fi पर हों और Prism Music खुला हो, और यह दोनों में चालू होना चाहिए। बंद रहने पर कुछ भी नहीं भेजा जाता।</string>
     <string name="d_pause_canvas_hidden">छिपा होने पर Canvas रोकें</string>
     <string name="d_pause_canvas_hidden_info">जब Prism Music मिनिमाइज़ हो या ट्रे में हो, तब कोई Canvas खोजा या डाउनलोड नहीं किया जाता। Prism Music दोबारा खोलने पर इसे दिखने में कुछ सेकंड लग सकते हैं।</string>
+    <string name="d_same_as_windows">Windows जैसा ही</string>
+    <string name="d_output_device_info">वह स्पीकर या हेडफ़ोन जिस पर Prism Music बजता है। अगर आपका चुना हुआ डिवाइस निकल जाए, तो उसके वापस आने तक संगीत उसी डिवाइस पर चलता रहता है जिसे Windows इस्तेमाल करता है। यह सिर्फ़ इस कंप्यूटर के लिए है।</string>
     <string name="d_party_paste">पार्टी लिंक पेस्ट करें</string>
     <string name="d_party_copied">लिंक कॉपी हो गया। इसे दोस्तों को संदेश में पेस्ट करें।</string>
     <string name="d_party_waits">अगर उस समय Prism Music चल रहा हो, तो यह अपने आप शुरू होती है।</string>

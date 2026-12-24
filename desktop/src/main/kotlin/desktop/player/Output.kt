@@ -48,17 +48,20 @@ interface AudioOutput : Closeable {
     fun resume()
     /** For the device check: a short name of the device. */
     val deviceName: String
+    /** The picked device the sound goes to now ([OutputChoice]), as Windows names it; null: the system's default. */
+    val onDevice: String? get() = null
 }
 
 /**
- * The default sound device through Java's own sound (javax.sound SourceDataLine), 16-bit, [bufferMs] of buffer. The
- * player's volume is already in the samples; no line, mixer or system control is touched.
+ * The sound device through Java's own sound (javax.sound SourceDataLine), 16-bit, [bufferMs] of buffer: the system's
+ * default, or the device picked in Settings ([choice]) while it's there and takes sound. The player's volume is already in
+ * the samples; no line, mixer or system control is touched.
  */
 class JavaSoundOutput(
     override val rate: Int = 48000,
     private val bufferMs: Int = 120,
-    /** A device by its mixer name; null: the system's default. */
-    private val deviceNameWanted: String? = null,
+    /** The device picked in Settings, asked at each [open]; null: always the system's default. */
+    val choice: OutputChoice? = null,
     /** Makes the line (tests give a stand-in; null: Java's own for the device). */
     private val lineFactory: ((AudioFormat) -> SourceDataLine)? = null,
 ) : AudioOutput {
@@ -72,21 +75,53 @@ class JavaSoundOutput(
     /** Guards a paused write against a flush; woken by Play, a flush and a close. */
     private val gate = Object()
     @Volatile private var flushes = 0L
-    override var deviceName: String = "default"; private set
+    @Volatile override var deviceName: String = "default"; private set
+    @Volatile override var onDevice: String? = null; private set
+    /** What the line before this one played, in frames, and the choice's [OutputChoice.asks] when it was opened. */
+    private var lastLineFrames = 0L
+    private var openedAtAsk = 0
 
     override val isOpen get() = line?.isOpen == true
 
     @Synchronized
     override fun open() {
-        line?.let { playedBefore = framesPlayedLocked(); runCatching { it.stop(); it.close() } }
-        val mixer = deviceNameWanted?.let { n -> AudioSystem.getMixerInfo().firstOrNull { it.name == n } }
-        val l = lineFactory?.invoke(format)
-            ?: if (mixer != null) AudioSystem.getSourceDataLine(format, mixer) else AudioSystem.getSourceDataLine(format)
-        l.open(format, rate * 4 * bufferMs / 1000)
+        endLine()
+        val picked = choice?.let(::openPicked)
+        val l = picked?.second ?: (lineFactory?.invoke(format) ?: AudioSystem.getSourceDataLine(format)).also { it.open(format, rate * 4 * bufferMs / 1000) }
         if (!paused) l.start()
         dropped = 0
-        deviceName = mixer?.name ?: "default"
+        deviceName = picked?.first ?: "default"
+        onDevice = picked?.first
         line = l
+    }
+
+    /** The line open now, if any, is over: what it played is counted. */
+    private fun endLine() {
+        val l = line ?: return
+        val before = playedBefore
+        playedBefore = framesPlayedLocked()
+        lastLineFrames = playedBefore - before
+        runCatching { l.stop(); l.close() }
+    }
+
+    /** The picked device's line, opened, with its name; null: the system's default is to be used. Never throws. */
+    private fun openPicked(c: OutputChoice): Pair<String, SourceDataLine>? {
+        // Opened again on the picked device with hardly a second heard from it (it's listed, and opens, but plays nothing):
+        // once more would only stall again. A new pick starts over.
+        val was = onDevice
+        if (was != null && c.asks == openedAtAsk && lastLineFrames < rate) c.setAside(was)
+        openedAtAsk = c.asks
+        val d = runCatching { c.toOpen() }.getOrNull() ?: return null
+        var l: SourceDataLine? = null
+        return try {
+            l = c.line(d, format)
+            l.open(format, rate * 4 * bufferMs / 1000)
+            d.name to l
+        } catch (_: Exception) {
+            runCatching { l?.close() }
+            c.setAside(d.name)
+            null
+        }
     }
 
     override fun write(data: FloatArray, frames: Int) {
@@ -124,7 +159,7 @@ class JavaSoundOutput(
 
     @Synchronized
     override fun close() {
-        line?.let { playedBefore = framesPlayedLocked(); runCatching { it.stop(); it.close() } }
+        endLine()
         line = null
         synchronized(gate) { gate.notifyAll() }
     }

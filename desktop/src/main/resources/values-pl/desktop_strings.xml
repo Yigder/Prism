@@ -475,6 +475,8 @@
     <string name="d_live_view_info">Gdy muzyka gra na urządzeniu sparowanym do synchronizacji, pasek odtwarzacza tutaj pokazuje ten utwór. Możesz nim stąd sterować albo kliknąć „Odtwarzaj tutaj”, aby słuchać dalej na tym komputerze. Działa to, gdy oba urządzenia są w tej samej sieci Wi-Fi i mają otwarty Prism Music, a opcja musi być włączona na obu. Gdy jest wyłączona, nic nie jest wysyłane.</string>
     <string name="d_pause_canvas_hidden">Wstrzymuj Canvas, gdy Prism Music jest ukryty</string>
     <string name="d_pause_canvas_hidden_info">Gdy Prism Music jest zminimalizowany lub w zasobniku, Canvas nie jest wyszukiwany ani pobierany. Po ponownym otwarciu Prism Music może się pojawić dopiero po kilku sekundach.</string>
+    <string name="d_same_as_windows">Tak jak w Windows</string>
+    <string name="d_output_device_info">Głośnik lub słuchawki, na których gra Prism Music. Jeśli wybrane urządzenie zostanie odłączone, muzyka gra dalej na tym, którego używa Windows, dopóki twoje nie wróci. Dotyczy tylko tego komputera.</string>
     <string name="d_party_paste">Wklej link do imprezy</string>
     <string name="d_party_copied">Skopiowano link. Wklej go w wiadomości do znajomych.</string>
     <string name="d_party_waits">Zacznie się sama, jeśli Prism Music będzie wtedy uruchomiony.</string>

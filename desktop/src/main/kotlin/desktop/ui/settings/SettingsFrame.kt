@@ -91,6 +91,8 @@ class SettingsActions(
     val paste: () -> String? = { null },
     /** Headphone correction's store (Sound & quality → Equalizer); null hides it. */
     val corrections: desktop.data.HeadphoneCorrections? = null,
+    /** The sound device picked for this computer (Player → Output device); null hides its row. */
+    val soundOutput: desktop.player.OutputChoice? = null,
     /** Your equalizer presets and a preset per sound device (Sound & quality → Equalizer); null hides them. */
     val eqPresets: com.prism.music.data.prefs.EqPresetStore? = null,
     /** Where the icon style is saved (the phone's `icon_style` prefs, in the looks folder); null hides Text & icons → Pack. */

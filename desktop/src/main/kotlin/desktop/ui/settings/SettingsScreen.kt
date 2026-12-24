@@ -183,6 +183,7 @@ object SettingsSearch {
         if (linux) {
             add(tr(R.string.cn_discord_show))
             add(DesktopWords.KEEP_SCREEN_ON)
+            add(tr(R.string.output_device))
         }
         if (!tray) {
             add(DesktopWords.CLOSE_BUTTON)

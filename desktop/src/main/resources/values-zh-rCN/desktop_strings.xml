@@ -472,6 +472,8 @@
     <string name="d_live_view_info">当音乐在你为同步而配对的设备上播放时，这里的播放栏会显示那首歌。你可以在这里控制它，或点击“在这里播放”，在这台电脑上接着听。两台设备连接同一 Wi-Fi 且都打开 Prism Music 时才有效，两边都需开启此项。关闭时不会发送任何内容。</string>
     <string name="d_pause_canvas_hidden">隐藏时暂停 Canvas</string>
     <string name="d_pause_canvas_hidden_info">Prism Music 最小化或在托盘中时，不会查找或下载 Canvas。重新打开 Prism Music 后，可能需要几秒才会显示。</string>
+    <string name="d_same_as_windows">与 Windows 相同</string>
+    <string name="d_output_device_info">Prism Music 播放声音的扬声器或耳机。如果你选的设备被拔下，音乐会在 Windows 使用的设备上继续播放，直到你的设备重新连接。仅适用于这台电脑。</string>
     <string name="d_party_paste">粘贴派对链接</string>
     <string name="d_party_copied">链接已复制。粘贴到发给朋友的消息里吧。</string>
     <string name="d_party_waits">如果到时 Prism Music 正在运行，派对会自动开始。</string>

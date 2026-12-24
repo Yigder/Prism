@@ -473,6 +473,8 @@
     <string name="d_live_view_info">Als er muziek speelt op een apparaat dat je hebt gekoppeld om te synchroniseren, toont de spelerbalk hier dat nummer. Je kunt het van hieruit bedienen, of klik op Hier afspelen om op deze computer verder te luisteren. Dit werkt als beide apparaten op dezelfde wifi zitten met Prism Music open, en het moet op allebei aanstaan. Zolang het uitstaat, wordt er niets verstuurd.</string>
     <string name="d_pause_canvas_hidden">Canvas pauzeren als Prism Music verborgen is</string>
     <string name="d_pause_canvas_hidden_info">Zolang Prism Music geminimaliseerd is of in het systeemvak zit, wordt er geen Canvas opgezocht of gedownload. Als je Prism Music weer opent, kan het een paar seconden duren voordat het verschijnt.</string>
+    <string name="d_same_as_windows">Zelfde als Windows</string>
+    <string name="d_output_device_info">De luidspreker of koptelefoon waarop Prism Music speelt. Wordt het gekozen apparaat losgekoppeld, dan gaat de muziek verder op het apparaat dat Windows gebruikt tot het jouwe terug is. Dit geldt alleen voor deze computer.</string>
     <string name="d_party_paste">Feestlink plakken</string>
     <string name="d_party_copied">Link gekopieerd. Plak hem in een bericht aan je vrienden.</string>
     <string name="d_party_waits">Het begint vanzelf als Prism Music dan draait.</string>

@@ -474,6 +474,8 @@
     <string name="d_live_view_info">Enquanto há música a tocar num dispositivo que emparelhaste para sincronizar, a barra do leitor aqui mostra essa música. Podes controlá-la daqui ou clicar em «Reproduzir aqui» para continuares a ouvir neste computador. Funciona enquanto os dois dispositivos estiverem na mesma rede Wi-Fi com o Prism Music aberto, e tem de estar ativado nos dois. Nada é enviado enquanto estiver desativado.</string>
     <string name="d_pause_canvas_hidden">Pausar o Canvas com o Prism Music oculto</string>
     <string name="d_pause_canvas_hidden_info">Enquanto o Prism Music está minimizado ou na área de notificação, nenhum Canvas é procurado nem transferido. Pode demorar alguns segundos a aparecer quando voltar a abrir o Prism Music.</string>
+    <string name="d_same_as_windows">O mesmo do Windows</string>
+    <string name="d_output_device_info">A coluna ou os auscultadores em que o Prism Music toca. Se o dispositivo escolhido for desligado, a música continua no que o Windows usa até o seu voltar. É só para este computador.</string>
     <string name="d_party_paste">Colar uma ligação de festa</string>
     <string name="d_party_copied">Ligação copiada. Cola-a numa mensagem aos teus amigos.</string>
     <string name="d_party_waits">Começa sozinha se o Prism Music estiver em execução nessa altura.</string>

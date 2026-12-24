@@ -473,6 +473,8 @@
     <string name="d_live_view_info">Während auf einem zum Synchronisieren gekoppelten Gerät Musik läuft, zeigt die Player-Leiste hier diesen Song. Du kannst ihn von hier aus steuern oder auf „Hier abspielen“ klicken, um auf diesem Computer weiterzuhören. Das geht, solange beide Geräte im selben WLAN sind und Prism Music offen ist, und es muss auf beiden eingeschaltet sein. Solange es aus ist, wird nichts gesendet.</string>
     <string name="d_pause_canvas_hidden">Canvas pausieren, wenn verborgen</string>
     <string name="d_pause_canvas_hidden_info">Solange Prism Music minimiert oder im Infobereich ist, wird kein Canvas gesucht oder heruntergeladen. Beim erneuten Öffnen von Prism Music kann es ein paar Sekunden dauern, bis es erscheint.</string>
+    <string name="d_same_as_windows">Wie Windows</string>
+    <string name="d_output_device_info">Der Lautsprecher oder Kopfhörer, über den Prism Music spielt. Wird das gewählte Gerät getrennt, läuft die Musik über das Gerät weiter, das Windows verwendet, bis deines wieder da ist. Gilt nur für diesen Computer.</string>
     <string name="d_party_paste">Party-Link einfügen</string>
     <string name="d_party_copied">Link kopiert. Füge ihn in eine Nachricht an deine Freunde ein.</string>
     <string name="d_party_waits">Sie beginnt von selbst, wenn Prism Music dann läuft.</string>

@@ -474,6 +474,8 @@
     <string name="d_live_view_info">Quand de la musique joue sur un appareil associé pour la synchronisation, la barre de lecture affiche ici ce titre. Vous pouvez le contrôler d’ici, ou cliquer sur « Lire ici » pour continuer l’écoute sur cet ordinateur. Cela fonctionne tant que les deux appareils sont sur le même Wi-Fi avec Prism Music ouvert, et l’option doit être activée sur les deux. Rien n’est envoyé tant qu’elle est désactivée.</string>
     <string name="d_pause_canvas_hidden">Suspendre Canvas quand Prism Music est masqué</string>
     <string name="d_pause_canvas_hidden_info">Tant que Prism Music est réduit ou dans la zone de notification, aucun Canvas n\'est recherché ni téléchargé. Il peut mettre quelques secondes à apparaître quand vous rouvrez Prism Music.</string>
+    <string name="d_same_as_windows">Comme Windows</string>
+    <string name="d_output_device_info">L\'enceinte ou le casque sur lequel Prism Music joue. Si l\'appareil choisi est débranché, la musique continue sur celui que Windows utilise jusqu\'à son retour. Uniquement pour cet ordinateur.</string>
     <string name="d_party_paste">Coller un lien de soirée</string>
     <string name="d_party_copied">Lien copié. Collez-le dans un message à vos amis.</string>
     <string name="d_party_waits">Elle commence toute seule si Prism Music est lancé à ce moment-là.</string>

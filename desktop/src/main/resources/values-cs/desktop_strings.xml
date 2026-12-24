@@ -475,6 +475,8 @@
     <string name="d_live_view_info">Když hraje hudba na zařízení spárovaném pro synchronizaci, lišta přehrávače tady ukazuje tu skladbu. Můžeš ji odsud ovládat, nebo klikni na Hrát tady a poslouchej dál na tomto počítači. Funguje to, když jsou obě zařízení na stejné Wi-Fi a mají otevřený Prism Music, a zapnuté to musí být na obou. Dokud je to vypnuté, nic se neposílá.</string>
     <string name="d_pause_canvas_hidden">Pozastavit Canvas, když je Prism Music skrytý</string>
     <string name="d_pause_canvas_hidden_info">Když je Prism Music minimalizovaný nebo v oznamovací oblasti, žádný Canvas se nevyhledává ani nestahuje. Po otevření Prism Music se může objevit až za pár sekund.</string>
+    <string name="d_same_as_windows">Stejné jako Windows</string>
+    <string name="d_output_device_info">Reproduktor nebo sluchátka, na kterých Prism Music hraje. Když vybrané zařízení odpojíte, hudba pokračuje na tom, které používá Windows, dokud se vaše nevrátí. Platí jen pro tento počítač.</string>
     <string name="d_party_paste">Vložit odkaz na párty</string>
     <string name="d_party_copied">Odkaz zkopírován. Vlož ho do zprávy přátelům.</string>
     <string name="d_party_waits">Spustí se sama, pokud Prism Music v tu chvíli poběží.</string>

@@ -474,6 +474,8 @@
     <string name="d_live_view_info">Mentre la musica suona su un dispositivo associato per la sincronizzazione, la barra del player qui mostra quel brano. Puoi controllarlo da qui, oppure fai clic su «Riproduci qui» per continuare l’ascolto su questo computer. Funziona finché entrambi i dispositivi sono sullo stesso Wi-Fi con Prism Music aperto, e deve essere attivo su tutti e due. Quando è disattivato non viene inviato nulla.</string>
     <string name="d_pause_canvas_hidden">Sospendi Canvas quando è nascosto</string>
     <string name="d_pause_canvas_hidden_info">Finché Prism Music è ridotto a icona o nell\'area di notifica, nessun Canvas viene cercato o scaricato. Quando riapri Prism Music può metterci qualche secondo ad apparire.</string>
+    <string name="d_same_as_windows">Come Windows</string>
+    <string name="d_output_device_info">L\'altoparlante o le cuffie su cui suona Prism Music. Se il dispositivo scelto viene scollegato, la musica continua su quello usato da Windows finché il tuo non torna. Vale solo per questo computer.</string>
     <string name="d_party_paste">Incolla un link della festa</string>
     <string name="d_party_copied">Link copiato. Incollalo in un messaggio ai tuoi amici.</string>
     <string name="d_party_waits">Inizia da sola se in quel momento Prism Music è in esecuzione.</string>

@@ -472,6 +472,8 @@
     <string name="d_live_view_info">ขณะที่เพลงเล่นบนอุปกรณ์ที่คุณจับคู่ไว้เพื่อซิงค์ แถบเพลเยอร์ที่นี่จะแสดงเพลงนั้น คุณควบคุมได้จากที่นี่ หรือคลิก “เล่นที่นี่” เพื่อฟังต่อบนคอมพิวเตอร์เครื่องนี้ ใช้ได้เมื่ออุปกรณ์ทั้งสองใช้ Wi-Fi เดียวกันและเปิด Prism Music อยู่ และต้องเปิดตัวเลือกนี้ทั้งสองเครื่อง เมื่อปิดอยู่จะไม่มีการส่งข้อมูลใด ๆ</string>
     <string name="d_pause_canvas_hidden">หยุด Canvas ไว้ขณะซ่อนอยู่</string>
     <string name="d_pause_canvas_hidden_info">ขณะที่ Prism Music ถูกย่อหรืออยู่ในถาดระบบ จะไม่มีการค้นหาหรือดาวน์โหลด Canvas เมื่อเปิด Prism Music อีกครั้งอาจใช้เวลาสองสามวินาทีกว่าจะแสดง</string>
+    <string name="d_same_as_windows">เหมือนกับ Windows</string>
+    <string name="d_output_device_info">ลำโพงหรือหูฟังที่ Prism Music ใช้เล่น หากอุปกรณ์ที่คุณเลือกถูกถอดออก เพลงจะเล่นต่อบนอุปกรณ์ที่ Windows ใช้จนกว่าอุปกรณ์ของคุณจะกลับมา ใช้กับคอมพิวเตอร์เครื่องนี้เท่านั้น</string>
     <string name="d_party_paste">วางลิงก์ปาร์ตี้</string>
     <string name="d_party_copied">คัดลอกลิงก์แล้ว วางในข้อความถึงเพื่อนของคุณ</string>
     <string name="d_party_waits">จะเริ่มเองถ้าตอนนั้น Prism Music ทำงานอยู่</string>
