@@ -114,6 +114,26 @@ class TvBlackScreenTest {
         compose.waitUntil(5_000) { focusedOn("$TAG_PLAYER/more") }
     }
 
+    @Test fun theSleepTimersEndLeavesItBlack() {
+        compose.runOnUiThread { player.pause() }
+        compose.waitForIdle()
+        c.player.playingForTest(true)
+        blackOut()
+        compose.runOnUiThread {
+            c.player.setSleepEndOfSong(true)
+            c.player.onPlayWhenReadyChanged(false, androidx.media3.common.Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM)
+        }
+        playing(false)
+        compose.mainClock.advanceTimeBy(5_000)
+        compose.waitForIdle()
+        assertEquals("no light in a dark room", true, dark())
+        compose.runOnUiThread { Idle.touched() }
+        compose.waitForIdle()
+        assertEquals(false, dark())
+        compose.runOnUiThread { c.player.onPlayWhenReadyChanged(true, androidx.media3.common.Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) }
+        assertEquals("playing again", false, c.player.sleepStopped.value)
+    }
+
     @Test fun backWakesItWithoutClosingAnything() {
         blackOut()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }

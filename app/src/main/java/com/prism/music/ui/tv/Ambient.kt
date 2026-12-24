@@ -156,7 +156,9 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
     val black = onTv && Idle.blackScreen
     // The window's own flag (the player sets the view's for videos, #169): neither turns the other off. Held by name
     // (#616): the car's "Keep the screen on" holds the same flag, and neither lets go of the other's.
-    com.prism.music.ui.KeepScreenOnWhile(black || keepScreenOn(playing, allowed, onTv, video, singing, keepPlayer), "ambient")
+    // The sleep timer stopped the music under Black screen: it stays black, and the TV may go to sleep.
+    val slept by c.player.sleepStopped.collectAsState()
+    com.prism.music.ui.KeepScreenOnWhile(black && !slept || keepScreenOn(playing, allowed, onTv, video, singing, keepPlayer), "ambient")
     var shown by remember { mutableStateOf(false) }
     var input by remember { mutableLongStateOf(Idle.lastInput) }
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -185,13 +187,14 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
             delay(CHECK_MS)
         }
     }
-    // Black screen goes when the music stops (paused, ended, the sleep timer) or the player has something to say.
+    // Black screen goes when the music stops (paused, ended) or the player has something to say. Not at the sleep timer's
+    // end: that would light up a dark room.
     if (black) {
         val loading by c.player.buffering.collectAsState()
         // (Loading counts only while play is asked for: paused while a song loads, the music has stopped all the same.)
         val asked by c.player.playAsked.collectAsState()
         val on = playing || loading && asked
-        LaunchedEffect(on) { if (!on) { delay(BLACK_GAP_MS); Idle.touched() } }
+        LaunchedEffect(on) { if (!on) { delay(BLACK_GAP_MS); if (!c.player.sleepStopped.value) Idle.touched() } }
         LaunchedEffect(Unit) { c.player.errors.collect { Idle.touched() } }
     }
     val showing = shown || black
