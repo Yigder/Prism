@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">Telefon bekleniyor. Yakında senkronize olmazsa QR kodunu yeniden tarayın.</string>
     <string name="d_sync_mark_failed">%1$s üzerinde oturum açıldı ama senkronizasyon eşlemesi kaydedilemedi. QR kodunu yeniden tarayın.</string>
     <string name="d_sync_firewall">Windows, Prism\'in ağını kullanıp kullanamayacağını sorabilir. İzin ver\'i seç. Evdeki Wi-Fi\'ın Windows ayarlarında Özel ağ olarak ayarlanmış olmalı.</string>
+    <string name="d_credits_performed_by">Seslendiren</string>
+    <string name="d_credits_written_by">Yazar</string>
+    <string name="d_credits_lyrics_by">Söz yazarı</string>
+    <string name="d_credits_arranged_by">Düzenleyen</string>
+    <string name="d_credits_produced_by">Yapımcı</string>
 </resources>

@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">در انتظار تلفن. اگر به‌زودی همگام نشد، دوباره کد QR را اسکن کنید.</string>
     <string name="d_sync_mark_failed">در %1$s وارد شدید، اما جفت‌سازی برای همگام‌سازی ذخیره نشد. دوباره کد QR آن را اسکن کنید.</string>
     <string name="d_sync_firewall">ممکن است Windows بپرسد که آیا Prism می‌تواند از شبکهٔ شما استفاده کند. «اجازه دادن» را انتخاب کنید. Wi-Fi خانهٔ شما باید در تنظیمات Windows روی «خصوصی» باشد.</string>
+    <string name="d_credits_performed_by">اجرا:</string>
+    <string name="d_credits_written_by">نویسنده:</string>
+    <string name="d_credits_lyrics_by">ترانه‌سرا:</string>
+    <string name="d_credits_arranged_by">تنظیم‌کننده:</string>
+    <string name="d_credits_produced_by">تهیه‌کننده:</string>
 </resources>

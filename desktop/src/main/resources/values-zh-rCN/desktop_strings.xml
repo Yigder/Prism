@@ -470,4 +470,9 @@
     <string name="d_sync_waiting">正在等待手机。如果没有很快同步，请再次扫描二维码。</string>
     <string name="d_sync_mark_failed">已在 %1$s 上登录，但无法保存同步配对。请再次扫描它的二维码。</string>
     <string name="d_sync_firewall">Windows 可能会询问 Prism 能否使用你的网络。请选择“允许”。你家里的 Wi-Fi 应在 Windows 设置中设为“专用网络”。</string>
+    <string name="d_credits_performed_by">表演者</string>
+    <string name="d_credits_written_by">词曲作者</string>
+    <string name="d_credits_lyrics_by">作词者</string>
+    <string name="d_credits_arranged_by">编曲者</string>
+    <string name="d_credits_produced_by">制作人</string>
 </resources>

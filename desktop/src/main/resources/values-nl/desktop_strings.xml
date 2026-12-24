@@ -471,4 +471,9 @@
     <string name="d_sync_waiting">Wachten op de telefoon. Synchroniseert hij niet snel, scan de QR-code dan opnieuw.</string>
     <string name="d_sync_mark_failed">Ingelogd op %1$s, maar de koppeling voor synchronisatie kon niet worden opgeslagen. Scan de QR-code opnieuw.</string>
     <string name="d_sync_firewall">Windows kan vragen of Prism je netwerk mag gebruiken. Kies Toestaan. Je wifi thuis moet in de Windows-instellingen op Privénetwerk staan.</string>
+    <string name="d_credits_performed_by">Uitgevoerd door</string>
+    <string name="d_credits_written_by">Geschreven door</string>
+    <string name="d_credits_lyrics_by">Liedtekst van</string>
+    <string name="d_credits_arranged_by">Gearrangeerd door</string>
+    <string name="d_credits_produced_by">Geproduceerd door</string>
 </resources>

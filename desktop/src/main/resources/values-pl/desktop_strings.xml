@@ -473,4 +473,9 @@
     <string name="d_sync_waiting">Czekam na telefon. Jeśli wkrótce się nie zsynchronizuje, zeskanuj kod QR ponownie.</string>
     <string name="d_sync_mark_failed">Zalogowano na %1$s, ale nie udało się zapisać parowania do synchronizacji. Zeskanuj jego kod QR ponownie.</string>
     <string name="d_sync_firewall">Windows może zapytać, czy Prism może używać Twojej sieci. Wybierz Zezwalaj. Twoja domowa sieć Wi-Fi powinna być ustawiona jako Sieć prywatna w ustawieniach Windows.</string>
+    <string name="d_credits_performed_by">Wykonawca</string>
+    <string name="d_credits_written_by">Kompozytor</string>
+    <string name="d_credits_lyrics_by">Autor tekstu</string>
+    <string name="d_credits_arranged_by">Aranżacja</string>
+    <string name="d_credits_produced_by">Produkcja</string>
 </resources>

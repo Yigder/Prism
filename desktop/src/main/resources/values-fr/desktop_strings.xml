@@ -472,4 +472,9 @@
     <string name="d_sync_waiting">En attente du téléphone. S\'il ne se synchronise pas bientôt, scannez de nouveau le code QR.</string>
     <string name="d_sync_mark_failed">Connecté sur %1$s, mais l\'association pour la synchronisation n\'a pas pu être enregistrée. Scannez de nouveau son code QR.</string>
     <string name="d_sync_firewall">Windows peut vous demander si Prism peut utiliser votre réseau. Choisissez Autoriser. Votre Wi-Fi à la maison doit être réglé sur Réseau privé dans les paramètres de Windows.</string>
+    <string name="d_credits_performed_by">Interprète(s)</string>
+    <string name="d_credits_written_by">Auteur(s)/Compositeur(s)</string>
+    <string name="d_credits_lyrics_by">Parolier(s)</string>
+    <string name="d_credits_arranged_by">Arrangeur(s)</string>
+    <string name="d_credits_produced_by">Producteur(s)</string>
 </resources>
