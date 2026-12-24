@@ -225,4 +225,14 @@ class TvPlaybackControlsTest {
         compose.waitUntil(5_000) { focusedOn("$TAG_PLAYER/more") }
         assertEquals(false, compose.onAllNodes(hasTestTag(TAG_ACTIONS)).fetchSemanticsNodes().isNotEmpty())
     }
+
+    /** 1.9.2: the Sing check's answer was a toast cut off after two lines; it's a card over Settings now. */
+    @Test fun theSingCheckAnswersOnACard() {
+        show { TvSettingsPlace(nav) }
+        compose.onNode(hasTestTag("$TAG_SETTINGS/group/4"), useUnmergedTree = true).requestFocus()
+        compose.waitForIdle()
+        compose.onNode(hasTestTag("$TAG_SETTINGS/setting/0"), useUnmergedTree = true).requestFocus()
+        compose.onNode(hasTestTag("$TAG_SETTINGS/setting/0"), useUnmergedTree = true).performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("$TAG_SETTINGS/infocard"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    }
 }

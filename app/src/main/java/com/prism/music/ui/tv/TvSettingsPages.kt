@@ -202,6 +202,8 @@ fun TvSettingsPlace(nav: TvNav) {
     val app = context.applicationContext
     val sayLater: (String) -> Unit = { Toast.makeText(app, it, Toast.LENGTH_LONG).show() }
     fun percent(v: Float) = tr(R.string.tv_percent, (v * 100).toInt())
+    val here = remember { booleanArrayOf(false) }
+    androidx.compose.runtime.DisposableEffect(Unit) { here[0] = true; onDispose { here[0] = false } }
     // #535: what the caches hold, read off the main thread (again after a clear).
     var cacheVersion by remember { mutableIntStateOf(0) }
     val cacheBytes by androidx.compose.runtime.produceState<Long?>(null, cacheVersion) {
@@ -253,7 +255,12 @@ fun TvSettingsPlace(nav: TvNav) {
             TvSettingRow(
                 TvSetting(tr(R.string.tv_sing_on_tv), sing.label(), info = tr(R.string.tv_sing_info)),
                 // On the app's scope: leaving Settings doesn't cut the check short (it switches Sing back off itself).
-                TvSettingAction.Run { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { sayLater(TvSing.check(c)) } },
+                // A card while Settings is open: a toast cut the answer off after two lines.
+                TvSettingAction.Run { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                    val answer = TvSing.check(c)
+                    if (here[0] && choosing == null && !pickingLight && !pickingLyricsStyle) info = TvSetting(tr(R.string.tv_sing_on_tv), info = answer)
+                    else sayLater(answer)
+                } },
             ),
         ) },
         TvSettingGroup(tr(R.string.tv_ambient_screen), PrismIcons.Moon, emptyList()) to { listOf(
