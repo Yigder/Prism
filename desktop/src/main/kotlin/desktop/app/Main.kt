@@ -770,6 +770,7 @@ fun main(args: Array<String>) {
                 state = playerState,
                 notifier = services.notifier,
                 liked = currentLiked,
+                onPrevious = { player.previous() },
                 onTogglePlay = { player.togglePlay() },
                 onNext = { player.next() },
                 onToggleLike = ::toggleCurrentLikeFromChrome,
