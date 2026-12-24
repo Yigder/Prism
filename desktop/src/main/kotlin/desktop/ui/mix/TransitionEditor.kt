@@ -86,7 +86,7 @@ class MixItYourself(
             val scanner = p.songScans as? desktop.player.SongScanner
             return MixItYourself(
                 book = book, scans = p.songScans, outline = { id -> scanner?.waves?.get(id) },
-                preview = TransitionPreview(p.trackOpener, { desktop.player.JavaSoundOutput() }, { p.state.value.volume }),
+                preview = TransitionPreview(p.trackOpener, { desktop.player.JavaSoundOutput(choice = (p.engine.output as? desktop.player.JavaSoundOutput)?.choice) }, { p.state.value.volume }),
                 curve = { settings.current.sound.crossfadeCurve },
                 pauseQueue = { val was = p.state.value.playing; if (was) p.pause(); was },
                 resumeQueue = { p.play() },

@@ -47,6 +47,8 @@ object DesktopWords {
     val CLOSE_BUTTON_INFO: String get() = tr(R.string.d_keep_playing_in_tray_info)
     val PAUSE_CANVAS_HIDDEN: String get() = tr(R.string.d_pause_canvas_hidden)
     val PAUSE_CANVAS_HIDDEN_INFO: String get() = tr(R.string.d_pause_canvas_hidden_info)
+    val SAME_AS_WINDOWS: String get() = tr(R.string.d_same_as_windows)
+    val OUTPUT_DEVICE_INFO: String get() = tr(R.string.d_output_device_info)
     val PAUSE_ON_MUTE: String get() = tr(R.string.d_pause_on_mute)
     val WINDOWS_NOTIFICATION: String get() = tr(R.string.d_windows_notification)
     val FULL_WINDOW_VIEW: String get() = tr(R.string.d_full_window_view)

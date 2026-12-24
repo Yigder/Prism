@@ -472,6 +472,8 @@
     <string name="d_live_view_info">Khi nhạc đang phát trên thiết bị bạn đã ghép nối để đồng bộ, thanh phát ở đây sẽ hiện bài hát đó. Bạn có thể điều khiển từ đây, hoặc nhấp “Phát ở đây” để nghe tiếp trên máy tính này. Tính năng hoạt động khi cả hai thiết bị cùng Wi-Fi và đang mở Prism Music, và phải được bật trên cả hai. Khi tắt, không có gì được gửi đi.</string>
     <string name="d_pause_canvas_hidden">Tạm dừng Canvas khi đang ẩn</string>
     <string name="d_pause_canvas_hidden_info">Khi Prism Music được thu nhỏ hoặc nằm trong khay hệ thống, sẽ không tìm hay tải Canvas nào. Khi bạn mở lại Prism Music, có thể mất vài giây để Canvas hiện ra.</string>
+    <string name="d_same_as_windows">Giống Windows</string>
+    <string name="d_output_device_info">Loa hoặc tai nghe mà Prism Music phát nhạc. Nếu thiết bị bạn chọn bị rút ra, nhạc tiếp tục trên thiết bị Windows đang dùng cho đến khi thiết bị của bạn trở lại. Chỉ dành cho máy tính này.</string>
     <string name="d_party_paste">Dán liên kết bữa tiệc</string>
     <string name="d_party_copied">Đã sao chép liên kết. Hãy dán vào tin nhắn gửi bạn bè.</string>
     <string name="d_party_waits">Bữa tiệc tự bắt đầu nếu lúc đó Prism Music đang chạy.</string>

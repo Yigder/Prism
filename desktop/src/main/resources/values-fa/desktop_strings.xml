@@ -473,6 +473,8 @@
     <string name="d_live_view_info">وقتی موسیقی روی دستگاهی پخش می‌شود که برای همگام‌سازی جفت کرده‌اید، نوار پخش اینجا همان آهنگ را نشان می‌دهد. می‌توانید از اینجا کنترلش کنید، یا برای ادامهٔ گوش دادن روی این رایانه روی «اینجا پخش شود» کلیک کنید. تا وقتی هر دو دستگاه روی یک Wi-Fi باشند و Prism Music باز باشد کار می‌کند، و باید در هر دو روشن باشد. تا وقتی خاموش است چیزی فرستاده نمی‌شود.</string>
     <string name="d_pause_canvas_hidden">توقف Canvas هنگام پنهان بودن</string>
     <string name="d_pause_canvas_hidden_info">وقتی Prism Music کوچک شده یا در سینی سیستم است، هیچ Canvas جست‌وجو یا دانلود نمی‌شود. وقتی دوباره Prism Music را باز کنید، ممکن است نمایش آن چند ثانیه طول بکشد.</string>
+    <string name="d_same_as_windows">همان دستگاه Windows</string>
+    <string name="d_output_device_info">بلندگو یا هدفونی که Prism Music روی آن پخش می‌کند. اگر دستگاهی که انتخاب کرده‌اید جدا شود، موسیقی تا برگشتن آن روی دستگاهی که Windows استفاده می‌کند ادامه می‌یابد. این فقط برای همین رایانه است.</string>
     <string name="d_party_paste">چسباندن پیوند مهمانی</string>
     <string name="d_party_copied">پیوند کپی شد. آن را در پیامی به دوستانتان بچسبانید.</string>
     <string name="d_party_waits">اگر آن زمان Prism Music در حال اجرا باشد، خودش شروع می‌شود.</string>

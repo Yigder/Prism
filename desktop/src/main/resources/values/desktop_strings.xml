@@ -486,6 +486,8 @@
     <string name="d_live_view_info">While music plays on a device you paired for sync, the player bar here shows that song. You can control it from here, or click Play here to go on listening on this computer. It works while both devices are on the same Wi-Fi with Prism Music open, and this has to be on in both. Nothing is sent while it\'s off.</string>
     <string name="d_pause_canvas_hidden">Pause Canvas while hidden</string>
     <string name="d_pause_canvas_hidden_info">While Prism Music is minimized or in the tray, no Canvas is looked up or downloaded. It can take a few seconds to show when you open Prism Music again.</string>
+    <string name="d_same_as_windows">Same as Windows</string>
+    <string name="d_output_device_info">The speaker or headphones Prism Music plays on. If the device you pick is unplugged, the music goes on with the one Windows uses until yours is back. This is for this computer only.</string>
     <!-- A party by link (#423) -->
     <string name="d_party_paste">Paste a party link</string>
     <string name="d_party_copied">Link copied. Paste it in a message to your friends.</string>

@@ -92,6 +92,8 @@ internal fun createPlayerController(
     sing: desktop.sing.DesktopSing? = null,
     // desktop/offline: downloaded songs (and later your own files) play from this computer before the stream.
     offline: desktop.offline.Offline? = null,
+    /** The sound device picked in Settings → Player; null: always the system's own. */
+    soundOutput: desktop.player.OutputChoice? = null,
 ): PlayerController {
     if (System.getProperty("prism.fakePlayer") != null) return FakePlayer.withDemoQueue()
     val resolver = StreamResolver(android.content.Context(), net.http, settings, inner).also { net.resolver = it }
@@ -112,7 +114,8 @@ internal fun createPlayerController(
     var scanFor: desktop.player.DesktopPlayer? = null
     val scanner = dataDir?.let { dir -> desktop.player.SongScanner.create(dir, database, { s -> songOpener.open(s, 0, -1) }) { scanFor?.busy == true } }
     return desktop.player.DesktopPlayer(
-        podcasts?.opener(baseOpener) ?: baseOpener, initialVolume = volume,
+        podcasts?.opener(baseOpener) ?: baseOpener,
+        output = desktop.player.JavaSoundOutput(choice = soundOutput).also { soundOutput?.playing = it }, initialVolume = volume,
         // The equalizer as set, or the preset picked for the sound device playing now (read off the player's thread).
         prefs = {
             desktop.player.PlayerPrefs.of(settings.current).let {
@@ -297,9 +300,12 @@ fun main(args: Array<String>) {
             // Songs' loudness (volume leveling) and the songs heard this session (No repeats), shared by the player and the radio.
             val loudness = remember { desktop.player.LoudnessStore(File(dataDir, "loudness.properties")) }
             val heard = remember { com.prism.music.playback.SessionHeard() }
-            // Headphone correction (AutoEq), kept for each sound device Windows plays to.
+            // The sound device picked for this computer (Settings → Player → Output device), and the name of the one playing.
+            val soundOutput = remember { desktop.player.OutputChoice.here(dataDir) }
+            val outputName: () -> String? = remember { { if (soundOutput != null) soundOutput.inUse() else desktop.os.OutputDeviceName.read() } }
+            // Headphone correction (AutoEq), kept for each sound device Prism plays to.
             val corrections = remember {
-                desktop.data.HeadphoneCorrections(File(dataDir, "headphone_eq.json"), net.http, File(dataDir, "cache"), desktop.os.OutputDeviceName::read)
+                desktop.data.HeadphoneCorrections(File(dataDir, "headphone_eq.json"), net.http, File(dataDir, "cache"), outputName)
             }
             // Your own equalizer presets, and one per sound device (the phone's "eq_presets").
             val eqPresets = remember { com.prism.music.data.prefs.EqPresetStore(android.content.FilePrefsContext(File(dataDir, "prefs"))) }
@@ -359,7 +365,7 @@ fun main(args: Array<String>) {
             val browseSource = remember(musicSource, offline) {
                 offline.musicSource(musicSource, signedIn = { signIn.account.value != null }) { database?.read { db -> db.songs().liked() }?.map { it.toSong() }.orEmpty() }
             }
-            val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing).also { shutdown.player.set(it as? AutoCloseable) } }
+            val player = remember { createPlayerController(net, settingsRepo, inner, ytm, loudness, heard, corrections, eqPresets, podcasts, dataDir, database, offline = offline, sing = singParts.sing, soundOutput = soundOutput).also { shutdown.player.set(it as? AutoCloseable) } }
             val connectRef = remember { java.util.concurrent.atomic.AtomicReference<desktop.connect.DesktopConnect?>(null) }
             // I433: keep the queue across restarts (paused at start; not a Listen Together host's or a party by link's songs, or a live station).
             val queueStore = remember(player) {
@@ -462,7 +468,7 @@ fun main(args: Array<String>) {
             }
             // Backup & about → Diagnostics: the log follows its switch; the self-test asks the player's own pieces.
             val diagnosticsHeader = remember {
-                { desktop.diagnostics.DiagnosticsActions.about(settingsRepo.current, BuildInfo.VERSION, desktop.os.OutputDeviceName.read()) }
+                { desktop.diagnostics.DiagnosticsActions.about(settingsRepo.current, BuildInfo.VERSION, outputName()) }
             }
             LaunchedEffect(settingsRepo) {
                 settingsRepo.flow.map { it.audioDiagnostics }.distinctUntilChanged().collect { on ->
@@ -477,7 +483,7 @@ fun main(args: Array<String>) {
                             settings = { settingsRepo.current }, inner = inner, resolver = { net.resolver }, http = net.http,
                             streamHttp = net.streamHttp, lyricsRepo = { lyricsRepo },
                             output = {
-                                com.prism.music.data.SelfTestChecks.Output(desktop.os.OutputDeviceName.read() ?: "?", player.state.value.volume <= 0f)
+                                com.prism.music.data.SelfTestChecks.Output(outputName() ?: "?", player.state.value.volume <= 0f)
                             },
                         )
                     },
@@ -957,7 +963,7 @@ fun main(args: Array<String>) {
                                 fullPlayerRequests = fullPlayerRequests,
                                 player = player,
                                 playerPrefs = settingsRepo,
-                                outputDevice = desktop.os.OutputDeviceName::read,
+                                outputDevice = outputName,
                                 // Kept as the phone keeps them: prefs file "search", key "q" (in the data folder's prefs).
                                 recentSearches = remember(dataDir) {
                                     desktop.data.RecentSearches(android.content.FilePrefs(File(File(dataDir, "prefs"), desktop.data.RecentSearches.PREFS + ".json")))
@@ -1033,6 +1039,7 @@ fun main(args: Array<String>) {
                                             copy = desktop.ui.settings.DesktopClipboard::copy,
                                             paste = desktop.ui.settings.DesktopClipboard::paste,
                                             corrections = corrections,
+                                            soundOutput = soundOutput,
                                             eqPresets = eqPresets,
                                             iconPrefs = looksContext,
                                             services = services,

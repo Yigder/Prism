@@ -473,6 +473,8 @@
     <string name="d_live_view_info">Amíg zene szól egy szinkronizálásra párosított eszközön, az itteni lejátszósáv azt a számot mutatja. Innen vezérelheted, vagy kattints a „Lejátszás itt” gombra, hogy ezen a számítógépen hallgasd tovább. Akkor működik, ha mindkét eszköz ugyanazon a Wi-Fi-n van, a Prism Music meg van nyitva, és mindkettőn be van kapcsolva. Kikapcsolva semmit sem küld.</string>
     <string name="d_pause_canvas_hidden">Canvas szüneteltetése, amíg rejtve van</string>
     <string name="d_pause_canvas_hidden_info">Amíg a Prism Music kis méretben vagy az értesítési területen van, nem keres és nem tölt le Canvast. Amikor újra megnyitod a Prism Musicot, néhány másodpercbe telhet, mire megjelenik.</string>
+    <string name="d_same_as_windows">Mint a Windowsban</string>
+    <string name="d_output_device_info">A hangszóró vagy fejhallgató, amelyen a Prism Music szól. Ha a kiválasztott eszközt leválasztják, a zene a Windows által használton szól tovább, amíg a tiéd vissza nem tér. Csak erre a számítógépre vonatkozik.</string>
     <string name="d_party_paste">Bulilink beillesztése</string>
     <string name="d_party_copied">Link másolva. Illeszd be egy üzenetbe a barátaidnak.</string>
     <string name="d_party_waits">Magától elindul, ha a Prism Music akkor fut.</string>

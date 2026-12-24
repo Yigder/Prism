@@ -474,6 +474,8 @@
     <string name="d_live_view_info">Cât timp se redă muzică pe un dispozitiv asociat pentru sincronizare, bara playerului de aici arată acea melodie. O poți controla de aici sau fă clic pe „Redă aici” ca să asculți mai departe pe acest computer. Funcționează cât timp ambele dispozitive sunt pe același Wi-Fi cu Prism Music deschis și trebuie activat pe amândouă. Cât e dezactivat, nu se trimite nimic.</string>
     <string name="d_pause_canvas_hidden">Întrerupe Canvas cât timp e ascuns</string>
     <string name="d_pause_canvas_hidden_info">Cât timp Prism Music este minimizat sau în zona de notificare, niciun Canvas nu este căutat sau descărcat. Poate dura câteva secunde până apare când deschizi din nou Prism Music.</string>
+    <string name="d_same_as_windows">La fel ca Windows</string>
+    <string name="d_output_device_info">Boxa sau căștile pe care redă Prism Music. Dacă dispozitivul ales este deconectat, muzica merge mai departe pe cel folosit de Windows până revine al tău. Doar pentru acest computer.</string>
     <string name="d_party_paste">Lipește un link de petrecere</string>
     <string name="d_party_copied">Link copiat. Lipește-l într-un mesaj către prieteni.</string>
     <string name="d_party_waits">Începe singură dacă Prism Music rulează atunci.</string>

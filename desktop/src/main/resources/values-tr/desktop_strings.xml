@@ -473,6 +473,8 @@
     <string name="d_live_view_info">Eşitleme için eşlediğin bir cihazda müzik çalarken buradaki oynatıcı çubuğu o şarkıyı gösterir. Onu buradan kontrol edebilir ya da bu bilgisayarda dinlemeye devam etmek için “Burada çal”a tıklayabilirsin. İki cihaz da aynı Wi-Fi\'da ve Prism Music açıkken çalışır; ikisinde de açık olmalıdır. Kapalıyken hiçbir şey gönderilmez.</string>
     <string name="d_pause_canvas_hidden">Gizliyken Canvas\'ı duraklat</string>
     <string name="d_pause_canvas_hidden_info">Prism Music simge durumundayken veya sistem tepsisindeyken Canvas aranmaz ve indirilmez. Prism Music\'i yeniden açtığında görünmesi birkaç saniye sürebilir.</string>
+    <string name="d_same_as_windows">Windows ile aynı</string>
+    <string name="d_output_device_info">Prism Music\'in çaldığı hoparlör veya kulaklık. Seçtiğin aygıt çıkarılırsa müzik, seninki geri gelene kadar Windows\'un kullandığı aygıtta devam eder. Yalnızca bu bilgisayar içindir.</string>
     <string name="d_party_paste">Parti bağlantısı yapıştır</string>
     <string name="d_party_copied">Bağlantı kopyalandı. Arkadaşlarına göndereceğin bir mesaja yapıştır.</string>
     <string name="d_party_waits">O sırada Prism Music çalışıyorsa kendiliğinden başlar.</string>

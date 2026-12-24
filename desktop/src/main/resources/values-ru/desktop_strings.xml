@@ -475,6 +475,8 @@
     <string name="d_live_view_info">Пока музыка играет на устройстве, связанном для синхронизации, панель плеера здесь показывает эту песню. Ей можно управлять отсюда или нажать «Играть здесь», чтобы слушать дальше на этом компьютере. Это работает, пока оба устройства в одной сети Wi-Fi и на них открыт Prism Music, а включить нужно на обоих. Пока выключено, ничего не отправляется.</string>
     <string name="d_pause_canvas_hidden">Приостанавливать Canvas, когда Prism Music скрыт</string>
     <string name="d_pause_canvas_hidden_info">Пока Prism Music свёрнут или находится в трее, Canvas не ищется и не скачивается. Когда вы снова откроете Prism Music, он может появиться через несколько секунд.</string>
+    <string name="d_same_as_windows">Как в Windows</string>
+    <string name="d_output_device_info">Колонка или наушники, на которых играет Prism Music. Если выбранное устройство отключить, музыка продолжится на том, которое использует Windows, пока ваше не вернётся. Только для этого компьютера.</string>
     <string name="d_party_paste">Вставить ссылку на вечеринку</string>
     <string name="d_party_copied">Ссылка скопирована. Вставьте её в сообщение друзьям.</string>
     <string name="d_party_waits">Начнётся сама, если Prism Music будет запущен.</string>

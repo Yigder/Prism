@@ -477,6 +477,8 @@
     <string name="d_live_view_info">أثناء تشغيل الموسيقى على جهاز قرنته للمزامنة، يعرض شريط المشغّل هنا تلك الأغنية. يمكنك التحكم بها من هنا، أو انقر «التشغيل هنا» لمتابعة الاستماع على هذا الكمبيوتر. يعمل هذا عندما يكون الجهازان على شبكة Wi-Fi نفسها وPrism Music مفتوح، ويجب تفعيله في كليهما. لا يُرسَل أي شيء وهو متوقف.</string>
     <string name="d_pause_canvas_hidden">إيقاف Canvas أثناء الإخفاء</string>
     <string name="d_pause_canvas_hidden_info">عندما يكون Prism Music مصغّرًا أو في علبة النظام، لا يُبحث عن أي Canvas ولا يُنزَّل. وقد يستغرق ظهوره بضع ثوانٍ عند فتح Prism Music من جديد.</string>
+    <string name="d_same_as_windows">نفس جهاز Windows</string>
+    <string name="d_output_device_info">مكبر الصوت أو سماعات الرأس التي يشغّل عليها Prism Music. إذا فُصل الجهاز الذي اخترته، تستمر الموسيقى على الجهاز الذي يستخدمه Windows حتى يعود جهازك. هذا لهذا الكمبيوتر فقط.</string>
     <string name="d_party_paste">لصق رابط حفلة</string>
     <string name="d_party_copied">تم نسخ الرابط. الصقه في رسالة إلى أصدقائك.</string>
     <string name="d_party_waits">تبدأ تلقائيًا إذا كان Prism Music قيد التشغيل حينها.</string>
