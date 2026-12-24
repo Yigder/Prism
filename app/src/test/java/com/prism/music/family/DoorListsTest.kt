@@ -28,6 +28,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
@@ -293,6 +294,19 @@ class DoorListsTest {
         assertNull(DoorLists.item(c, "song:nowhere0001"))
         assertNull(DoorLists.item(c, "nonsense"))
         assertNull(DoorLists.item(c, "what:ever"))
+    }
+
+    /** Pinned in another Prism app, deleted by mistake and brought back: the pin works again, though the list has a new id. */
+    @Test fun aPlaylistBroughtBackIsFoundUnderItsOldId() {
+        val list = c.prismLibrary.create("Brought back", listOf(song("a0000000001")))
+        c.prismLibrary.delete(list)
+        val back = c.prismLibrary.restore(list)!!
+        assertNotEquals(list, back)
+        val there = DoorLists.item(c, "playlist:$list")!!
+        assertTrue(there.getBoolean(FamilyDoor.ITEM_FOUND))
+        assertEquals("Brought back", there.getString(FamilyDoor.TITLE))
+        assertEquals("the id it was asked by", "playlist:$list", there.getString(FamilyDoor.ID))
+        assertEquals("playlist:$back", DoorLists.item(c, "playlist:$back")!!.getString(FamilyDoor.ID))
     }
 
     @Test fun aRemovedPhoneFileIsGone() {

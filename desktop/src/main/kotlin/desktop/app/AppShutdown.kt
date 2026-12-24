@@ -52,7 +52,7 @@ internal class AppShutdown(
         step("let go of the single-instance lock") { lock.close() }
     }
 
-    /** Also runs [run] when the JVM is shut down from outside (Windows logging off). */
+    /** Also runs [run] when the JVM is shut down from outside (Windows logging off, an installer closing Prism). */
     fun runAtJvmExit() {
         Runtime.getRuntime().addShutdownHook(Thread(::run, "prism-shutdown"))
     }

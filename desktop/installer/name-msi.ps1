@@ -27,6 +27,11 @@ function Invoke-Sql([string]$sql) {
 $link = "PRISMM~1|$Title"
 Invoke-Sql "UPDATE ``Property`` SET ``Value``='$Title' WHERE ``Property``='ProductName'" | Out-Null
 Invoke-Sql "UPDATE ``Shortcut`` SET ``Name``='$link' WHERE ``Name``='Prism'" | Out-Null
+# An installer run by hand while Prism is open closes it (OK in "The following applications should be closed"). Prism is
+# two processes: jpackage's Prism.exe waits for the one with the app in it, and Windows can only end a program without a
+# window by force, so without this it closes neither and says it couldn't. 1: Prism is asked first and saves its things
+# (Java runs AppShutdown when Windows asks); force is for what doesn't answer.
+Invoke-Sql "INSERT INTO ``Property`` (``Property``, ``Value``) VALUES ('MSIRMSHUTDOWN', '1')" | Out-Null
 
 $products = Invoke-Sql "SELECT ``Value`` FROM ``Property`` WHERE ``Property``='ProductName' AND ``Value``='$Title'"
 $shortcuts = Invoke-Sql "SELECT ``Shortcut`` FROM ``Shortcut`` WHERE ``Name``='$link'"

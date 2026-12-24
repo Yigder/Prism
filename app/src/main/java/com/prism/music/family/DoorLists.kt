@@ -95,7 +95,7 @@ object DoorLists {
     private const val DOWNLOADS = "action:downloads"
 
     /** One thing as the door shows it, before it has its tap. */
-    private class Thing(
+    private data class Thing(
         val id: String, val kind: String, val title: String, val subtitle: String? = null, val picture: Uri? = null,
         val icon: String? = null,
     )
@@ -338,7 +338,8 @@ object DoorLists {
             ?: c.offline.page(key)?.let { AlbumItem(key, it.title, it.subtitle, it.thumbnail, it.playlistId) }
 
     private fun playlist(c: AppContainer, key: String): PlaylistItem? {
-        if (PrismLibrary.isPrismList(key)) return c.prismLibrary.list(key)?.item()
+        // One brought back from "Recently deleted" has a new id; what was pinned under the old one still finds it.
+        if (PrismLibrary.isPrismList(key)) return (c.prismLibrary.list(key) ?: c.prismLibrary.lists.value.firstOrNull { it.restoredFrom == key })?.item()
         val id = key.removePrefix("VL")
         // Hidden ones too: hiding takes a playlist out of the lists, not off the phone.
         val all = c.prismLibrary.playlists.value.map { it.item() } + account(c, c.library.playlists.value) { it.playlists }.filterIsInstance<PlaylistItem>()
@@ -349,7 +350,8 @@ object DoorLists {
     /** Only Prism's own lists can be known to be deleted: they live on this phone. */
     private fun playlistItem(c: AppContainer, key: String): Pair<Thing?, Boolean> {
         val item = playlist(c, key)
-        return item?.let { thingOf(c, it) } to (item != null || PrismLibrary.isPrismList(key))
+        // Under the id that was asked for (a list brought back has another).
+        return item?.let { thingOf(c, it).copy(id = "$PLAYLIST:${key.removePrefix("VL")}") } to (item != null || PrismLibrary.isPrismList(key))
     }
 
     private fun artist(c: AppContainer, key: String): ArtistItem? = artists(c).firstOrNull { it.id == key }

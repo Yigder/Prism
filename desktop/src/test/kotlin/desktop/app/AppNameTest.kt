@@ -45,4 +45,9 @@ class AppNameTest {
             assertTrue(line, line in build)
         }
     }
+
+    /** Run by hand while Prism is open: without this Windows can't close the launcher, and gives up on both processes. */
+    @Test fun theInstallerMayCloseAnOpenPrism() {
+        assertTrue("VALUES ('MSIRMSHUTDOWN', '1')" in source("installer/name-msi.ps1"))
+    }
 }
