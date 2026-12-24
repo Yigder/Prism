@@ -107,9 +107,11 @@ class TvSendLogTest {
             file = bytes
             if (!network) null else LogDoor.open("127.0.0.1", bytes, name, allowed = { true }, onEnd = onEnd).also { door = it }
         }
-        val nav = TvNav(mutableStateListOf<TvRoute>(), TvFocusMemory()) { "section" }
+        // Its own: the default one is shared by every test of the run, and would hold another page's focus.
+        val memory = TvFocusMemory()
+        val nav = TvNav(mutableStateListOf<TvRoute>(), memory) { "section" }
         compose.setContent {
-            CompositionLocalProvider(LocalContainer provides app.container) {
+            CompositionLocalProvider(LocalContainer provides app.container, com.prism.music.ui.tv.LocalTvFocusMemory provides memory) {
                 TvTheme(AppSettings()) {
                     Box(Modifier.fillMaxSize().background(Color(0xFF060609))) { if (shown) TvSendLogPage(nav, doors) }
                 }

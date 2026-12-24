@@ -8,7 +8,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import com.prism.music.data.prefs.SettingsRepository
 import desktop.data.DesktopSettings
-import desktop.data.hotkeysToHold
 import desktop.os.HotkeyAction
 import desktop.os.HotkeyService
 import desktop.os.Hotkeys
