@@ -56,6 +56,10 @@ internal fun tvDeleteDownloadsRow(count: Int, bytes: Long, removeAll: () -> Unit
 internal fun tvChoices(value: String?, options: List<Pair<String, () -> Unit>>): List<TvAction> =
     options.map { (label, pick) -> TvAction(label, PrismIcons.Check.takeIf { label == value }, pick) }
 
+/** A "Translate into" choice on the TV: the phone's words, but "The TV's language" for the device's own. */
+private fun tvTranslateLabel(code: String): String =
+    if (code.isEmpty()) tr(R.string.tv_language_tv) else com.prism.music.ui.screens.settings.translateLabel(code)
+
 /**
  * I10 (1.8.8.5, #611): "Translate into" on the TV, as the phone's Lyrics settings have it (Off, or a language). The TV
  * already drew a translation under each line, but only a phone could turn it on.
@@ -65,9 +69,9 @@ internal fun tvTranslateRow(s: com.prism.music.data.prefs.AppSettings, prefs: co
     val now = com.prism.music.ui.screens.settings.translateToMerged(s.lyrics.translate, s.lyrics.translateTo)
     val codes = listOf(off) + com.prism.music.ui.screens.settings.LS_TRANSLATE_LANGUAGES.map { it.first }
     return TvSettingRow(
-        TvSetting(tr(R.string.translate_into), com.prism.music.ui.screens.settings.translateLabel(now), info = tr(R.string.for_songs_in_another_language_machine)),
+        TvSetting(tr(R.string.translate_into), tvTranslateLabel(now), info = tr(R.string.for_songs_in_another_language_machine)),
         TvSettingAction.Choose(codes.map { code ->
-            com.prism.music.ui.screens.settings.translateLabel(code) to {
+            tvTranslateLabel(code) to {
                 if (code == off) prefs.setLyricsTranslate(false) else { prefs.setLyricsTranslateTo(code); prefs.setLyricsTranslate(true) }
             }
         }),
