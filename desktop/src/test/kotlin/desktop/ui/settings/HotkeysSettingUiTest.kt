@@ -48,7 +48,7 @@ class HotkeysSettingUiTest {
         Hotkeys.recording.value = false
     }
 
-    private fun press(vararg modifiers: Key, key: Key) {
+    private fun press(key: Key, modifiers: List<Key> = emptyList()) {
         rule.onNodeWithTag(HotkeyTags.KEYS).performKeyInput {
             modifiers.forEach { keyDown(it) }
             pressKey(key)
@@ -79,10 +79,10 @@ class HotkeysSettingUiTest {
         row(HotkeyAction.PLAY_PAUSE).performScrollTo().performClick()
         rule.waitForIdle()
         assertTrue("nothing is held while the dialog listens", Hotkeys.recording.value)
-        press(key = Key.P)
+        press(Key.P)
         rule.onNodeWithText("Hold Ctrl, Alt or the Windows key", substring = true).assertExists()
         rule.onNodeWithTag(HotkeyTags.SAVE).assertIsNotEnabled()
-        press(Key.CtrlLeft, Key.AltLeft, key = Key.P)
+        press(Key.P, listOf(Key.CtrlLeft, Key.AltLeft))
         rule.onNodeWithText("Ctrl + Alt + P").assertExists()
         rule.onNodeWithTag(HotkeyTags.SAVE).assertIsEnabled().performClick()
         val set = KeyCombo(KeyCombo.CTRL or KeyCombo.ALT, 0x50)
@@ -93,7 +93,7 @@ class HotkeysSettingUiTest {
         // The same keys for a second action are refused, naming the first.
         row(HotkeyAction.NEXT).performScrollTo().performClick()
         rule.waitForIdle()
-        press(Key.CtrlLeft, Key.AltLeft, key = Key.P)
+        press(Key.P, listOf(Key.CtrlLeft, Key.AltLeft))
         rule.onNodeWithText("Play/pause already uses these keys.").assertExists()
         rule.onNodeWithTag(HotkeyTags.SAVE).assertIsNotEnabled()
         rule.onNodeWithText("Cancel").performClick()
