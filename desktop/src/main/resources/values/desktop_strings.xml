@@ -484,4 +484,10 @@
     <string name="d_sync_waiting">Waiting for the phone. If it doesn\'t sync soon, scan the QR code again.</string>
     <string name="d_sync_mark_failed">Signed in on %1$s, but it couldn\'t save the sync pairing. Scan its QR code again.</string>
     <string name="d_sync_firewall">Windows may ask whether Prism can use your network. Choose Allow. Your home Wi-Fi should be set to Private network in Windows settings.</string>
+    <!-- Song credits read from a local file's tags, worded as YouTube Music's own -->
+    <string name="d_credits_performed_by">Performed by</string>
+    <string name="d_credits_written_by">Written by</string>
+    <string name="d_credits_lyrics_by">Lyrics by</string>
+    <string name="d_credits_arranged_by">Arranged by</string>
+    <string name="d_credits_produced_by">Produced by</string>
 </resources>

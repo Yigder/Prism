@@ -1,10 +1,12 @@
 package desktop.offline
 
 import android.content.FilePrefs
+import com.prism.music.R
 import com.prism.music.data.local.LocalLossless
 import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
+import com.prism.music.tr
 import desktop.player.Decoders
 import desktop.player.FileSource
 import kotlinx.coroutines.CoroutineScope
@@ -266,11 +268,11 @@ class LocalLibrary(
             return (tag.getAll(k) + listed).map { it.trim() }.filter { it.isNotEmpty() }.distinct()
         }
         listOf(
-            "Performed by" to names(org.jaudiotagger.tag.FieldKey.ARTIST),
-            "Written by" to names(org.jaudiotagger.tag.FieldKey.COMPOSER),
-            "Lyrics by" to names(org.jaudiotagger.tag.FieldKey.LYRICIST),
-            "Arranged by" to names(org.jaudiotagger.tag.FieldKey.ARRANGER),
-            "Produced by" to names(org.jaudiotagger.tag.FieldKey.PRODUCER),
+            tr(R.string.d_credits_performed_by) to names(org.jaudiotagger.tag.FieldKey.ARTIST),
+            tr(R.string.d_credits_written_by) to names(org.jaudiotagger.tag.FieldKey.COMPOSER),
+            tr(R.string.d_credits_lyrics_by) to names(org.jaudiotagger.tag.FieldKey.LYRICIST),
+            tr(R.string.d_credits_arranged_by) to names(org.jaudiotagger.tag.FieldKey.ARRANGER),
+            tr(R.string.d_credits_produced_by) to names(org.jaudiotagger.tag.FieldKey.PRODUCER),
         ).filter { it.second.isNotEmpty() }
     }.getOrDefault(emptyList())
 
