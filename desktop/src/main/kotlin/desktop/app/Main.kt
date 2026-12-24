@@ -816,6 +816,15 @@ fun main(args: Array<String>) {
                                 }
                             }
 
+                            // Previous, Play/Pause and Next on the taskbar button's preview: the player bar's player.
+                            TaskbarThumbButtons(window, playing = away?.state?.playing ?: playerState.playing) { button ->
+                                when (button) {
+                                    desktop.os.ThumbButton.PREVIOUS -> away?.previous() ?: player.previous()
+                                    desktop.os.ThumbButton.PLAY_PAUSE -> away?.togglePlay() ?: player.togglePlay()
+                                    desktop.os.ThumbButton.NEXT -> away?.next() ?: player.next()
+                                }
+                            }
+
                             // The first page is drawn: a good start. Once things are quiet, the next one is made quicker (StartArchive).
                             LaunchedEffect(Unit) {
                                 repeat(2) { androidx.compose.runtime.withFrameNanos { } }
