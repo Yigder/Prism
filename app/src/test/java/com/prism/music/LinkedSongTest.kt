@@ -1,7 +1,9 @@
 package com.prism.music
 
 import com.prism.music.data.model.Song
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -22,4 +24,21 @@ class LinkedSongTest {
 
     /** Kept as "Loading…" by an earlier version: it may still be on the phone, so it plays as before. */
     @Test fun anOldStandInStillPlays() = assertEquals("Loading…", of(false, null, Song("a", "Loading…"))?.title)
+
+    /** The player asked for by a link that couldn't play is let go of, also when the screen starts after the miss, and only once. */
+    @Test fun aMissIsToldOnceEvenToAScreenThatStartsLater() = runBlocking {
+        val missed = LinkMissed(); var closed = 0
+        missed.tell()
+        val first = launch { missed.watch { closed++ } }
+        yield(); yield()
+        assertEquals(1, closed)
+        first.cancel()
+        val second = launch { missed.watch { closed++ } }
+        yield(); yield()
+        assertEquals("a new screen isn't told of the old miss", 1, closed)
+        missed.tell()
+        yield(); yield()
+        assertEquals(2, closed)
+        second.cancel()
+    }
 }

@@ -574,6 +574,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         }
         // Playback that should be watched (a music video picked from a list) brings the player up.
         LaunchedEffect(Unit) { c.player.showPlayer.collect { playerOpen = true } }
+        // A link that couldn't play had already asked for the player: with nothing in it, it isn't open.
+        LaunchedEffect(Unit) { linkMissed.watch { if (c.player.currentSong.value == null) playerOpen = false } }
         // "Playing on your other device" (1.9.1, I379): nothing is followed or drawn with its switch off.
         val live = com.prism.music.ui.player.live.rememberLiveScreens(
             if (settings.behavior.liveView) c.live else null, c.player.isPlaying,
@@ -1678,9 +1680,20 @@ internal suspend fun playLinked(c: AppContainer, videoId: String) {
     )
     withContext(Dispatchers.Main) {
         if (song != null) c.player.playSingle(song)
-        else android.widget.Toast.makeText(c.app, tr(R.string.offline_not_on_phone), android.widget.Toast.LENGTH_SHORT).show()
+        else {
+            android.widget.Toast.makeText(c.app, tr(R.string.offline_not_on_phone), android.widget.Toast.LENGTH_SHORT).show()
+            linkMissed.tell()
+        }
     }
 }
+
+/** A link's song that couldn't play ([playLinked]), told once to the screen that opened the player for it, even one that only starts now. */
+internal class LinkMissed {
+    private val told = kotlinx.coroutines.flow.MutableStateFlow(false)
+    fun tell() { told.value = true }
+    suspend fun watch(onMissed: () -> Unit) { told.collect { if (it) { told.value = false; onMissed() } } }
+}
+internal val linkMissed = LinkMissed()
 
 /**
  * A link's song: its details from YouTube ([fetch]), else as the phone has it ([saved]), else a [loading] stand-in while
