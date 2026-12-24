@@ -114,8 +114,9 @@ class SuggestedSongsPageTest {
         compose.waitForIdle()
     }
 
-    private fun prism(n: Int): String {
+    private fun prism(n: Int, grouped: Boolean = false): String {
         val id = c.prismLibrary.create("Road trip", songs(n))
+        if (grouped) c.library.setSort("playlist:$id:genre", "on")
         content { CollectionScreen(CollectionType.PRISM, id, null, 0.dp) }
         return id
     }
@@ -167,14 +168,22 @@ class SuggestedSongsPageTest {
         assertTrue(!there("suggestedSongs"))
     }
 
-    @Test fun addingPutsTheSongInThePlaylistAndTheSuggestionsStayWhereTheyWere() {
+    @Test fun addingPutsTheSongInThePlaylistAndTheSuggestionsStayWhereTheyWere() = addsOne()
+
+    /** Grouped by genre, a song of a genre the list hasn't had brings its title in above, too. */
+    @Test fun theSuggestionsStayWhenAGenresTitleComesInWithTheSong() = addsOne(grouped = true) { id, song ->
+        c.meta.pageGenres(id).genres[song.id] = "Made-up genre"
+    }
+
+    private fun addsOne(grouped: Boolean = false, justBefore: (String, Song) -> Unit = { _, _ -> }) {
         setUp()
-        val id = prism(30)
+        val id = prism(30, grouped)
         shownSuggestions(id, 30)
         val first = rows(id)
         val picked = first[1]
         val before = compose.onNodeWithTag("suggestedRefresh").getUnclippedBoundsInRoot().top
         val drawnBefore = drawn(id)
+        justBefore(id, picked)
         compose.onNodeWithTag("suggestedAdd:${picked.id}").performClick()
         compose.waitUntil(5_000) { c.prismLibrary.list(id)!!.songs.any { it.id == picked.id } }
         compose.waitForIdle()

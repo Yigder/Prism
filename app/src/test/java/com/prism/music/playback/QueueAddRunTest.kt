@@ -326,6 +326,11 @@ class QueueAddRunTest {
         runBlocking { withTimeout(10_000) { c.settings.flow.first { it.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE } } }
         setOnline(true)
         val p = startService().player
+        // Nothing loads here: on a slow run the tapped song is given up and skipped before it's looked at.
+        val reached = ArrayList<String?>()
+        p.addListener(object : Player.Listener {
+            override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) { reached += mediaItem?.mediaId }
+        })
         repeat(12) { round ->
             c.queue.userQueued.value = emptySet()
             c.queue.source.value = playlist
@@ -339,9 +344,10 @@ class QueueAddRunTest {
             c.player.addToQueue(added[0])
             p.step(forward = true)
             assertEquals(added[0].id, p.currentMediaItem?.mediaId)
+            reached.clear()
             c.player.skipTo((0 until p.mediaItemCount).first { p.getMediaItemAt(it).mediaId == list[0].id })
             idle()
-            assertEquals(list[0].id, p.currentMediaItem?.mediaId)
+            assertEquals(list[0].id, reached.firstOrNull())
             assertEquals("round $round", emptySet<String>(), c.queue.userQueued.value)
         }
     }

@@ -22,6 +22,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -99,8 +100,16 @@ internal fun rememberSuggestedSongs(
     SideEffect {
         val (index, offset, size) = anchor[0] ?: return@SideEffect
         if (songs.size > size) {
-            listState.requestScrollToItem(index + (songs.size - size), -offset)
+            val to = index + (songs.size - size)
+            listState.requestScrollToItem(to, -offset)
             anchor[0] = null
+            // More than the song may have come in above with it (the genre chips, a group's title): its real place is known
+            // once the list is laid out.
+            scope.launch {
+                withFrameNanos {}
+                val part = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == SUGGESTED_KEY }
+                if (part != null && part.index != to) listState.requestScrollToItem(part.index, -offset)
+            }
         }
     }
 
