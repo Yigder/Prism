@@ -70,4 +70,17 @@ class TvKeptPageTest {
         compose.waitUntil(5_000) { focusedOn(low) }
         assertEquals("the kept page shows, nothing asked again", 1, loads)
     }
+
+    @Test fun aClosedPagesContentIsLetGo() {
+        val memory = TvFocusMemory()
+        val nav = com.prism.music.ui.tv.TvNav(androidx.compose.runtime.mutableStateListOf(), memory) { "section:HOME" }
+        val artist = com.prism.music.ui.tv.TvRoute.Artist("a")
+        nav.go(artist)
+        memory.kept[artist.key] = "page"
+        nav.go(com.prism.music.ui.tv.TvRoute.SendLog)
+        nav.back()
+        assertEquals("under the page that closed", "page", memory.kept[artist.key])
+        nav.back()
+        assertEquals(0, memory.kept.size)
+    }
 }
