@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">Het logboek en de audio-instellingen, als tekst</string>
     <string name="starts_the_log_again">Begint het logboek opnieuw</string>
     <string name="diagnostics_cleared">Diagnose gewist</string>
+    <string name="tv_log_send">Naar je telefoon sturen</string>
+    <string name="tv_log_keep_info">Houdt op deze tv een logboek bij van wat de audio doet. Er wordt niets verstuurd, tenzij je het zelf verstuurt.</string>
+    <string name="tv_log_holds">Het bestand bevat het model en de instellingen van deze tv, wat Prism Music heeft afgespeeld en gedaan, crashgegevens en de namen van speakers of koptelefoons. Je wachtwoord en aanmeldgegevens staan er nooit in.</string>
+    <string name="tv_log_scan">Scan de code met de camera van je telefoon. Je telefoon downloadt het bestand in de browser, zonder Prism Music.</string>
+    <string name="tv_log_same_wifi">Je telefoon en deze tv moeten op hetzelfde wifi-netwerk zitten.</string>
+    <string name="tv_log_making">Bestand wordt klaargezet…</string>
+    <string name="tv_log_used">Je telefoon heeft het bestand. Die link werkt niet meer.</string>
+    <string name="tv_log_ran_out">Die link is verlopen.</string>
+    <string name="tv_log_no_network">Deze tv zit niet op een thuisnetwerk. Verbind hem met wifi en maak dan een nieuwe link.</string>
+    <string name="tv_log_failed">Het bestand kon niet worden gemaakt. Maak ruimte vrij op deze tv en probeer het opnieuw.</string>
+    <string name="tv_log_new">Nieuwe link maken</string>
     <string name="asking_github">GitHub vragen…</string>
     <string name="prism_also_checks_on_its_own">Prism Music controleert ook zelf</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s is uit · tik hieronder om te installeren</string>

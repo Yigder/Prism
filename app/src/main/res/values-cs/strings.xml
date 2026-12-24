@@ -1917,6 +1917,17 @@
     <string name="the_log_and_audio_settings_as">Log a nastavení zvuku jako text</string>
     <string name="starts_the_log_again">Začne log znovu</string>
     <string name="diagnostics_cleared">Diagnostika vymazána</string>
+    <string name="tv_log_send">Poslat do telefonu</string>
+    <string name="tv_log_keep_info">Ukládá v této televizi záznam o tom, co dělá zvuk. Nikam se nic neposílá, dokud to sami neodešlete.</string>
+    <string name="tv_log_holds">Soubor obsahuje model a nastavení této televize, co Prism Music přehrával a dělal, podrobnosti o pádech a názvy reproduktorů nebo sluchátek. Nikdy neobsahuje vaše heslo ani přihlašovací údaje.</string>
+    <string name="tv_log_scan">Naskenujte kód fotoaparátem telefonu. Telefon soubor stáhne ve svém prohlížeči, i bez Prism Music.</string>
+    <string name="tv_log_same_wifi">Telefon a televize musí být na stejné síti Wi-Fi.</string>
+    <string name="tv_log_making">Připravuje se soubor…</string>
+    <string name="tv_log_used">Soubor je v telefonu. Tento odkaz už nefunguje.</string>
+    <string name="tv_log_ran_out">Platnost odkazu vypršela.</string>
+    <string name="tv_log_no_network">Tato televize není v domácí síti. Připojte ji k Wi-Fi a vytvořte nový odkaz.</string>
+    <string name="tv_log_failed">Soubor se nepodařilo vytvořit. Uvolněte v televizi místo a zkuste to znovu.</string>
+    <string name="tv_log_new">Vytvořit nový odkaz</string>
     <string name="asking_github">Dotaz na GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music to kontroluje i sám</string>
     <string name="prism_is_out_tap_below_to">Vyšel Prism Music %1$s · klepni níže a nainstaluj ho</string>

@@ -1916,6 +1916,17 @@
     <string name="the_log_and_audio_settings_as">O registo e as definições de áudio, em texto</string>
     <string name="starts_the_log_again">Recomeça o registo</string>
     <string name="diagnostics_cleared">Diagnóstico limpo</string>
+    <string name="tv_log_send">Enviar para o telemóvel</string>
+    <string name="tv_log_keep_info">Guarda nesta TV um registo do que o áudio faz. Nada é enviado para lado nenhum, a menos que o envie.</string>
+    <string name="tv_log_holds">O ficheiro contém o modelo e as definições desta TV, o que o Prism Music reproduziu e fez, detalhes de falhas e os nomes de colunas ou auscultadores. Nunca contém a sua palavra-passe nem o seu início de sessão.</string>
+    <string name="tv_log_scan">Leia o código com a câmara do telemóvel. O telemóvel transfere o ficheiro no navegador, sem precisar do Prism Music.</string>
+    <string name="tv_log_same_wifi">O telemóvel e esta TV têm de estar na mesma rede Wi-Fi.</string>
+    <string name="tv_log_making">A preparar o ficheiro…</string>
+    <string name="tv_log_used">O telemóvel já tem o ficheiro. Essa ligação já não funciona.</string>
+    <string name="tv_log_ran_out">Essa ligação expirou.</string>
+    <string name="tv_log_no_network">Esta TV não está numa rede doméstica. Ligue-a ao Wi-Fi e crie uma nova ligação.</string>
+    <string name="tv_log_failed">Não foi possível criar o ficheiro. Liberte espaço nesta TV e tente novamente.</string>
+    <string name="tv_log_new">Criar uma nova ligação</string>
     <string name="asking_github">A perguntar ao GitHub…</string>
     <string name="prism_also_checks_on_its_own">O Prism Music também verifica sozinho</string>
     <string name="prism_is_out_tap_below_to">O Prism Music %1$s já saiu · toca abaixo para o instalar</string>

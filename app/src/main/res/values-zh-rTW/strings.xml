@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">以文字形式提供記錄和音訊設定</string>
     <string name="starts_the_log_again">重新開始記錄</string>
     <string name="diagnostics_cleared">已清除診斷資料</string>
+    <string name="tv_log_send">傳送到手機</string>
+    <string name="tv_log_keep_info">在這台電視上記錄音訊運作紀錄。除非您自己傳送，否則不會傳送任何內容。</string>
+    <string name="tv_log_holds">檔案包含這台電視的型號與設定、Prism Music 播放和執行過的內容、當機詳情，以及喇叭或耳機的名稱。絕不包含您的密碼或登入資料。</string>
+    <string name="tv_log_scan">用手機相機掃描 QR 碼。手機會在瀏覽器中下載檔案，不需要 Prism Music。</string>
+    <string name="tv_log_same_wifi">手機和這台電視必須連上同一個 Wi-Fi。</string>
+    <string name="tv_log_making">正在準備檔案…</string>
+    <string name="tv_log_used">手機已收到檔案。該連結已失效。</string>
+    <string name="tv_log_ran_out">該連結已過期。</string>
+    <string name="tv_log_no_network">這台電視沒有連上家用網路。請連上 Wi-Fi，再建立新連結。</string>
+    <string name="tv_log_failed">無法建立檔案。請在電視上騰出一些空間後再試一次。</string>
+    <string name="tv_log_new">建立新連結</string>
     <string name="asking_github">正在詢問 GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music 也會自動檢查</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s 已推出 · 輕觸下方即可安裝</string>

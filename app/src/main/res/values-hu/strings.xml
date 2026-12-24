@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">A napló és a hangbeállítások, szövegként</string>
     <string name="starts_the_log_again">Újrakezdi a naplót</string>
     <string name="diagnostics_cleared">Diagnosztika törölve</string>
+    <string name="tv_log_send">Küldés a telefonodra</string>
+    <string name="tv_log_keep_info">Naplót vezet ezen a tévén arról, mit csinál a hang. Semmi nem megy sehová, hacsak te el nem küldöd.</string>
+    <string name="tv_log_holds">A fájlban ennek a tévének a típusa és beállításai, a Prism Music által lejátszottak és elvégzettek, az összeomlások részletei és a hangszórók vagy fejhallgatók neve van. A jelszavad és a bejelentkezésed sosincs benne.</string>
+    <string name="tv_log_scan">Olvasd be a kódot a telefonod kamerájával. A telefon a böngészőjében tölti le a fájlt, Prism Music nélkül is.</string>
+    <string name="tv_log_same_wifi">A telefonnak és a tévének ugyanazon a Wi-Fi-n kell lennie.</string>
+    <string name="tv_log_making">A fájl előkészítése…</string>
+    <string name="tv_log_used">A fájl megérkezett a telefonodra. Ez a link már nem működik.</string>
+    <string name="tv_log_ran_out">Ez a link lejárt.</string>
+    <string name="tv_log_no_network">Ez a tévé nincs otthoni hálózaton. Csatlakoztasd a Wi-Fi-hez, majd készíts új linket.</string>
+    <string name="tv_log_failed">A fájlt nem sikerült elkészíteni. Szabadíts fel helyet a tévén, majd próbáld újra.</string>
+    <string name="tv_log_new">Új link készítése</string>
     <string name="asking_github">GitHub lekérdezése…</string>
     <string name="prism_also_checks_on_its_own">A Prism Music magától is ellenőrzi</string>
     <string name="prism_is_out_tap_below_to">Megjelent a Prism Music %1$s · koppints lent a telepítéshez</string>

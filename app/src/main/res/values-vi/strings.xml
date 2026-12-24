@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">Nhật ký và cài đặt âm thanh, dạng văn bản</string>
     <string name="starts_the_log_again">Bắt đầu lại nhật ký</string>
     <string name="diagnostics_cleared">Đã xóa chẩn đoán</string>
+    <string name="tv_log_send">Gửi sang điện thoại</string>
+    <string name="tv_log_keep_info">Lưu trên TV này nhật ký về hoạt động của âm thanh. Không có gì được gửi đi đâu trừ khi bạn gửi.</string>
+    <string name="tv_log_holds">Tệp gồm kiểu máy và cài đặt của TV này, những gì Prism Music đã phát và làm, chi tiết sự cố và tên loa hoặc tai nghe. Tệp không bao giờ chứa mật khẩu hay thông tin đăng nhập của bạn.</string>
+    <string name="tv_log_scan">Quét mã bằng camera điện thoại. Điện thoại tải tệp trong trình duyệt, không cần Prism Music.</string>
+    <string name="tv_log_same_wifi">Điện thoại và TV này phải dùng chung một mạng Wi-Fi.</string>
+    <string name="tv_log_making">Đang chuẩn bị tệp…</string>
+    <string name="tv_log_used">Điện thoại đã nhận được tệp. Liên kết đó không còn dùng được.</string>
+    <string name="tv_log_ran_out">Liên kết đó đã hết hạn.</string>
+    <string name="tv_log_no_network">TV này không ở trong mạng gia đình. Hãy kết nối Wi-Fi rồi tạo liên kết mới.</string>
+    <string name="tv_log_failed">Không tạo được tệp. Hãy giải phóng bớt dung lượng trên TV rồi thử lại.</string>
+    <string name="tv_log_new">Tạo liên kết mới</string>
     <string name="asking_github">Đang hỏi GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music cũng tự kiểm tra</string>
     <string name="prism_is_out_tap_below_to">Đã có Prism Music %1$s · nhấn bên dưới để cài đặt</string>

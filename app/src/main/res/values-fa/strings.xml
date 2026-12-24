@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">گزارش و تنظیمات صدا، به‌صورت متن</string>
     <string name="starts_the_log_again">گزارش را از نو شروع می‌کند</string>
     <string name="diagnostics_cleared">عیب‌یابی پاک شد</string>
+    <string name="tv_log_send">ارسال به تلفن شما</string>
+    <string name="tv_log_keep_info">گزارشی از کارهای صدا را روی این تلویزیون نگه می‌دارد. تا خودتان نفرستید چیزی به جایی فرستاده نمی‌شود.</string>
+    <string name="tv_log_holds">فایل شامل مدل و تنظیمات این تلویزیون، آنچه Prism Music پخش کرده و انجام داده، جزئیات خرابی‌ها و نام بلندگوها یا هدفون‌ها است. گذرواژه یا اطلاعات ورود شما هرگز در آن نیست.</string>
+    <string name="tv_log_scan">کد را با دوربین تلفن اسکن کنید. تلفن فایل را در مرورگرش بارگیری می‌کند، بدون نیاز به Prism Music.</string>
+    <string name="tv_log_same_wifi">تلفن و این تلویزیون باید روی یک شبکه Wi-Fi باشند.</string>
+    <string name="tv_log_making">در حال آماده‌سازی فایل…</string>
+    <string name="tv_log_used">فایل به تلفن شما رسید. آن پیوند دیگر کار نمی‌کند.</string>
+    <string name="tv_log_ran_out">مهلت آن پیوند تمام شده است.</string>
+    <string name="tv_log_no_network">این تلویزیون در شبکه خانگی نیست. آن را به Wi-Fi وصل کنید و پیوند تازه‌ای بسازید.</string>
+    <string name="tv_log_failed">ساختن فایل ممکن نشد. کمی فضا در تلویزیون خالی کنید و دوباره امتحان کنید.</string>
+    <string name="tv_log_new">ساختن پیوند تازه</string>
     <string name="asking_github">در حال پرسیدن از GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music خودش هم بررسی می‌کند</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s منتشر شده · برای نصب پایین ضربه بزنید</string>

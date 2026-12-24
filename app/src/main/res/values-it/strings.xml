@@ -1916,6 +1916,17 @@
     <string name="the_log_and_audio_settings_as">Il log e le impostazioni audio, come testo</string>
     <string name="starts_the_log_again">Ricomincia il log da capo</string>
     <string name="diagnostics_cleared">Diagnostica cancellata</string>
+    <string name="tv_log_send">Invia al telefono</string>
+    <string name="tv_log_keep_info">Tiene su questa TV un registro di ciò che fa l\'audio. Non viene inviato nulla da nessuna parte se non lo invii tu.</string>
+    <string name="tv_log_holds">Il file contiene il modello e le impostazioni di questa TV, ciò che Prism Music ha riprodotto e fatto, i dettagli degli arresti anomali e i nomi di altoparlanti o cuffie. Non contiene mai la tua password né il tuo accesso.</string>
+    <string name="tv_log_scan">Inquadra il codice con la fotocamera del telefono. Il telefono scarica il file nel browser, senza Prism Music.</string>
+    <string name="tv_log_same_wifi">Il telefono e questa TV devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="tv_log_making">Preparazione del file…</string>
+    <string name="tv_log_used">Il file è sul telefono. Quel link non funziona più.</string>
+    <string name="tv_log_ran_out">Quel link è scaduto.</string>
+    <string name="tv_log_no_network">Questa TV non è in una rete domestica. Collegala al Wi-Fi e crea un nuovo link.</string>
+    <string name="tv_log_failed">Impossibile creare il file. Libera spazio su questa TV e riprova.</string>
+    <string name="tv_log_new">Crea un nuovo link</string>
     <string name="asking_github">Chiedo a GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music controlla anche da solo</string>
     <string name="prism_is_out_tap_below_to">È uscito Prism Music %1$s · tocca qui sotto per installarlo</string>

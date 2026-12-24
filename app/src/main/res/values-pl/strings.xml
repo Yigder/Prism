@@ -1917,6 +1917,17 @@
     <string name="the_log_and_audio_settings_as">Dziennik i ustawienia dźwięku jako tekst</string>
     <string name="starts_the_log_again">Zaczyna dziennik od nowa</string>
     <string name="diagnostics_cleared">Wyczyszczono diagnostykę</string>
+    <string name="tv_log_send">Wyślij na telefon</string>
+    <string name="tv_log_keep_info">Zapisuje na tym telewizorze dziennik tego, co robi dźwięk. Nic nie jest nigdzie wysyłane, dopóki nie wyślesz tego samodzielnie.</string>
+    <string name="tv_log_holds">Plik zawiera model i ustawienia tego telewizora, to, co Prism Music odtwarzał i robił, szczegóły awarii oraz nazwy głośników lub słuchawek. Nigdy nie zawiera Twojego hasła ani danych logowania.</string>
+    <string name="tv_log_scan">Zeskanuj kod aparatem telefonu. Telefon pobierze plik w przeglądarce, bez Prism Music.</string>
+    <string name="tv_log_same_wifi">Telefon i telewizor muszą być w tej samej sieci Wi-Fi.</string>
+    <string name="tv_log_making">Przygotowywanie pliku…</string>
+    <string name="tv_log_used">Telefon ma już plik. Ten link już nie działa.</string>
+    <string name="tv_log_ran_out">Ten link wygasł.</string>
+    <string name="tv_log_no_network">Telewizor nie jest w sieci domowej. Połącz go z Wi-Fi i utwórz nowy link.</string>
+    <string name="tv_log_failed">Nie udało się utworzyć pliku. Zwolnij miejsce na telewizorze i spróbuj ponownie.</string>
+    <string name="tv_log_new">Utwórz nowy link</string>
     <string name="asking_github">Pytam GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music sprawdza też sam</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s już jest · kliknij poniżej, by zainstalować</string>

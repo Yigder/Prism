@@ -1917,6 +1917,17 @@
     <string name="the_log_and_audio_settings_as">Журнал и настройки звука в виде текста</string>
     <string name="starts_the_log_again">Начинает журнал заново</string>
     <string name="diagnostics_cleared">Диагностика очищена</string>
+    <string name="tv_log_send">Отправить на телефон</string>
+    <string name="tv_log_keep_info">Ведёт на этом телевизоре журнал того, что происходит со звуком. Ничего никуда не отправляется, пока вы не отправите сами.</string>
+    <string name="tv_log_holds">В файле есть модель и настройки этого телевизора, что Prism Music воспроизводил и делал, сведения о сбоях и названия колонок или наушников. Пароля и данных для входа в нём никогда нет.</string>
+    <string name="tv_log_scan">Отсканируйте код камерой телефона. Телефон скачает файл в браузере, Prism Music не нужен.</string>
+    <string name="tv_log_same_wifi">Телефон и телевизор должны быть в одной сети Wi-Fi.</string>
+    <string name="tv_log_making">Готовим файл…</string>
+    <string name="tv_log_used">Файл уже на телефоне. Эта ссылка больше не работает.</string>
+    <string name="tv_log_ran_out">Срок действия ссылки истёк.</string>
+    <string name="tv_log_no_network">Телевизор не подключён к домашней сети. Подключите его к Wi-Fi и создайте новую ссылку.</string>
+    <string name="tv_log_failed">Не удалось создать файл. Освободите место на телевизоре и попробуйте снова.</string>
+    <string name="tv_log_new">Создать новую ссылку</string>
     <string name="asking_github">Спрашиваем GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music проверяет и сам</string>
     <string name="prism_is_out_tap_below_to">Вышел Prism Music %1$s · нажми ниже, чтобы установить</string>

@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">Το αρχείο καταγραφής και οι ρυθμίσεις ήχου, ως κείμενο</string>
     <string name="starts_the_log_again">Ξεκινά το αρχείο καταγραφής από την αρχή</string>
     <string name="diagnostics_cleared">Τα διαγνωστικά διαγράφηκαν</string>
+    <string name="tv_log_send">Αποστολή στο τηλέφωνό σας</string>
+    <string name="tv_log_keep_info">Κρατά σε αυτήν την τηλεόραση ένα αρχείο καταγραφής του τι κάνει ο ήχος. Τίποτα δεν στέλνεται πουθενά αν δεν το στείλετε εσείς.</string>
+    <string name="tv_log_holds">Το αρχείο περιέχει το μοντέλο και τις ρυθμίσεις της τηλεόρασης, τι αναπαρήγαγε και τι έκανε το Prism Music, λεπτομέρειες σφαλμάτων και τα ονόματα ηχείων ή ακουστικών. Δεν περιέχει ποτέ τον κωδικό πρόσβασης ή τα στοιχεία σύνδεσής σας.</string>
+    <string name="tv_log_scan">Σαρώστε τον κωδικό με την κάμερα του τηλεφώνου σας. Το τηλέφωνο κατεβάζει το αρχείο στον περιηγητή του, χωρίς το Prism Music.</string>
+    <string name="tv_log_same_wifi">Το τηλέφωνο και η τηλεόραση πρέπει να είναι στο ίδιο Wi-Fi.</string>
+    <string name="tv_log_making">Προετοιμασία του αρχείου…</string>
+    <string name="tv_log_used">Το τηλέφωνό σας έχει το αρχείο. Ο σύνδεσμος δεν λειτουργεί πια.</string>
+    <string name="tv_log_ran_out">Ο σύνδεσμος έληξε.</string>
+    <string name="tv_log_no_network">Η τηλεόραση δεν είναι σε οικιακό δίκτυο. Συνδέστε τη σε Wi-Fi και δημιουργήστε νέο σύνδεσμο.</string>
+    <string name="tv_log_failed">Δεν ήταν δυνατή η δημιουργία του αρχείου. Ελευθερώστε χώρο στην τηλεόραση και δοκιμάστε ξανά.</string>
+    <string name="tv_log_new">Δημιουργία νέου συνδέσμου</string>
     <string name="asking_github">Ερώτηση στο GitHub…</string>
     <string name="prism_also_checks_on_its_own">Το Prism Music ελέγχει και μόνο του</string>
     <string name="prism_is_out_tap_below_to">Το Prism Music %1$s κυκλοφόρησε · πάτα παρακάτω για εγκατάσταση</string>

@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">Kayıt ve ses ayarları, metin olarak</string>
     <string name="starts_the_log_again">Kaydı yeniden başlatır</string>
     <string name="diagnostics_cleared">Tanılama temizlendi</string>
+    <string name="tv_log_send">Telefonuna gönder</string>
+    <string name="tv_log_keep_info">Sesin ne yaptığının günlüğünü bu TV\'de tutar. Sen göndermedikçe hiçbir yere bir şey gönderilmez.</string>
+    <string name="tv_log_holds">Dosyada bu TV\'nin modeli ve ayarları, Prism Music\'in neyi çalıp ne yaptığı, çökme ayrıntıları ve hoparlör veya kulaklık adları bulunur. Parolan ya da oturum bilgilerin asla bulunmaz.</string>
+    <string name="tv_log_scan">Kodu telefonunun kamerasıyla tara. Telefon dosyayı Prism Music olmadan tarayıcısında indirir.</string>
+    <string name="tv_log_same_wifi">Telefonun ve bu TV aynı Wi-Fi ağında olmalı.</string>
+    <string name="tv_log_making">Dosya hazırlanıyor…</string>
+    <string name="tv_log_used">Dosya telefonunda. O bağlantı artık çalışmıyor.</string>
+    <string name="tv_log_ran_out">O bağlantının süresi doldu.</string>
+    <string name="tv_log_no_network">Bu TV bir ev ağında değil. Wi-Fi\'ye bağla, sonra yeni bir bağlantı oluştur.</string>
+    <string name="tv_log_failed">Dosya oluşturulamadı. Bu TV\'de biraz yer aç, sonra tekrar dene.</string>
+    <string name="tv_log_new">Yeni bağlantı oluştur</string>
     <string name="asking_github">GitHub\'a soruluyor…</string>
     <string name="prism_also_checks_on_its_own">Prism Music kendisi de denetler</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s çıktı · yüklemek için aşağıya dokun</string>

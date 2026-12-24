@@ -1916,6 +1916,17 @@
     <string name="the_log_and_audio_settings_as">Jurnalul și setările audio, ca text</string>
     <string name="starts_the_log_again">Pornește jurnalul de la zero</string>
     <string name="diagnostics_cleared">Diagnosticarea a fost ștearsă</string>
+    <string name="tv_log_send">Trimite pe telefon</string>
+    <string name="tv_log_keep_info">Ține pe acest televizor un jurnal cu ce face sunetul. Nimic nu se trimite nicăieri decât dacă trimiți tu.</string>
+    <string name="tv_log_holds">Fișierul conține modelul și setările acestui televizor, ce a redat și a făcut Prism Music, detalii despre blocări și numele boxelor sau căștilor. Nu conține niciodată parola sau datele tale de conectare.</string>
+    <string name="tv_log_scan">Scanează codul cu camera telefonului. Telefonul descarcă fișierul în browser, fără Prism Music.</string>
+    <string name="tv_log_same_wifi">Telefonul și televizorul trebuie să fie pe aceeași rețea Wi-Fi.</string>
+    <string name="tv_log_making">Se pregătește fișierul…</string>
+    <string name="tv_log_used">Telefonul are fișierul. Acel link nu mai funcționează.</string>
+    <string name="tv_log_ran_out">Acel link a expirat.</string>
+    <string name="tv_log_no_network">Televizorul nu este într-o rețea de acasă. Conectează-l la Wi-Fi, apoi creează un link nou.</string>
+    <string name="tv_log_failed">Fișierul nu a putut fi creat. Eliberează spațiu pe televizor, apoi încearcă din nou.</string>
+    <string name="tv_log_new">Creează un link nou</string>
     <string name="asking_github">Se întreabă GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music verifică și singur</string>
     <string name="prism_is_out_tap_below_to">A apărut Prism Music %1$s · atinge mai jos ca să-l instalezi</string>

@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">日志和音频设置，以文本形式</string>
     <string name="starts_the_log_again">重新开始记录日志</string>
     <string name="diagnostics_cleared">诊断信息已清除</string>
+    <string name="tv_log_send">发送到手机</string>
+    <string name="tv_log_keep_info">在这台电视上记录音频运行日志。除非您自己发送，否则任何内容都不会发出。</string>
+    <string name="tv_log_holds">文件包含这台电视的型号和设置、Prism Music 播放和执行过的内容、崩溃详情，以及音箱或耳机的名称。绝不包含您的密码或登录信息。</string>
+    <string name="tv_log_scan">用手机相机扫描二维码。手机会在浏览器中下载文件，无需安装 Prism Music。</string>
+    <string name="tv_log_same_wifi">手机和这台电视必须连接同一个 Wi-Fi。</string>
+    <string name="tv_log_making">正在准备文件…</string>
+    <string name="tv_log_used">手机已收到文件。该链接已失效。</string>
+    <string name="tv_log_ran_out">该链接已过期。</string>
+    <string name="tv_log_no_network">这台电视未连接家庭网络。请连接 Wi-Fi，然后生成新链接。</string>
+    <string name="tv_log_failed">无法生成文件。请在电视上腾出一些空间，然后重试。</string>
+    <string name="tv_log_new">生成新链接</string>
     <string name="asking_github">正在询问 GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music 也会自动检查</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s 已推出 · 点按下方即可安装</string>

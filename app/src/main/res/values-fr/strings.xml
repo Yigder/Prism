@@ -1916,6 +1916,17 @@
     <string name="the_log_and_audio_settings_as">Le journal et les réglages audio, en texte</string>
     <string name="starts_the_log_again">Recommence le journal</string>
     <string name="diagnostics_cleared">Diagnostics effacés</string>
+    <string name="tv_log_send">Envoyer sur votre téléphone</string>
+    <string name="tv_log_keep_info">Tient sur ce téléviseur un journal de ce que fait l\'audio. Rien n\'est envoyé nulle part si vous ne l\'envoyez pas vous-même.</string>
+    <string name="tv_log_holds">Le fichier contient le modèle et les réglages de ce téléviseur, ce que Prism Music a lu et fait, les détails des plantages et les noms des enceintes ou des écouteurs. Il ne contient jamais votre mot de passe ni votre connexion.</string>
+    <string name="tv_log_scan">Scannez le code avec l\'appareil photo de votre téléphone. Le téléphone télécharge le fichier dans son navigateur, sans Prism Music.</string>
+    <string name="tv_log_same_wifi">Le téléphone et ce téléviseur doivent être sur le même réseau Wi-Fi.</string>
+    <string name="tv_log_making">Préparation du fichier…</string>
+    <string name="tv_log_used">Votre téléphone a le fichier. Ce lien ne fonctionne plus.</string>
+    <string name="tv_log_ran_out">Ce lien a expiré.</string>
+    <string name="tv_log_no_network">Ce téléviseur n\'est pas sur un réseau domestique. Connectez-le au Wi-Fi, puis créez un nouveau lien.</string>
+    <string name="tv_log_failed">Impossible de créer le fichier. Libérez de la place sur ce téléviseur, puis réessayez.</string>
+    <string name="tv_log_new">Créer un nouveau lien</string>
     <string name="asking_github">Interrogation de GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music vérifie aussi tout seul</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s est sorti · appuyez ci-dessous pour l’installer</string>

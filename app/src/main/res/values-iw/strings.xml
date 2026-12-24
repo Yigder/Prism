@@ -1916,6 +1916,17 @@
     <string name="the_log_and_audio_settings_as">היומן והגדרות האודיו, כטקסט</string>
     <string name="starts_the_log_again">מתחיל את היומן מחדש</string>
     <string name="diagnostics_cleared">האבחון נוקה</string>
+    <string name="tv_log_send">שליחה לטלפון</string>
+    <string name="tv_log_keep_info">שומר בטלוויזיה הזו יומן של מה שהשמע עושה. שום דבר לא נשלח לשום מקום אלא אם תשלחו אותו.</string>
+    <string name="tv_log_holds">הקובץ מכיל את הדגם וההגדרות של הטלוויזיה, מה Prism Music ניגן ועשה, פרטי קריסות ושמות של רמקולים או אוזניות. הוא אף פעם לא מכיל את הסיסמה או את פרטי הכניסה שלכם.</string>
+    <string name="tv_log_scan">סרקו את הקוד במצלמת הטלפון. הטלפון מוריד את הקובץ בדפדפן שלו, בלי Prism Music.</string>
+    <string name="tv_log_same_wifi">הטלפון והטלוויזיה צריכים להיות באותה רשת Wi-Fi.</string>
+    <string name="tv_log_making">מכין את הקובץ…</string>
+    <string name="tv_log_used">הקובץ נמצא בטלפון. הקישור הזה כבר לא עובד.</string>
+    <string name="tv_log_ran_out">תוקף הקישור פג.</string>
+    <string name="tv_log_no_network">הטלוויזיה הזו לא מחוברת לרשת ביתית. חברו אותה ל-Wi-Fi ואז צרו קישור חדש.</string>
+    <string name="tv_log_failed">לא ניתן היה ליצור את הקובץ. פנו מקום בטלוויזיה ונסו שוב.</string>
+    <string name="tv_log_new">יצירת קישור חדש</string>
     <string name="asking_github">שואל את GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music גם בודק בעצמו</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s יצא · הקש למטה כדי להתקין</string>

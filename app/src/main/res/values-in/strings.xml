@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">Log dan setelan audio, sebagai teks</string>
     <string name="starts_the_log_again">Memulai log dari awal</string>
     <string name="diagnostics_cleared">Diagnostik dihapus</string>
+    <string name="tv_log_send">Kirim ke ponsel Anda</string>
+    <string name="tv_log_keep_info">Menyimpan log di TV ini tentang apa yang dilakukan audio. Tidak ada yang dikirim ke mana pun kecuali Anda mengirimnya.</string>
+    <string name="tv_log_holds">File berisi model dan setelan TV ini, apa yang diputar dan dilakukan Prism Music, detail error, serta nama speaker atau headphone. Kata sandi dan data login Anda tidak pernah ada di dalamnya.</string>
+    <string name="tv_log_scan">Pindai kode dengan kamera ponsel Anda. Ponsel mengunduh file di browsernya, tanpa Prism Music.</string>
+    <string name="tv_log_same_wifi">Ponsel dan TV ini harus berada di Wi-Fi yang sama.</string>
+    <string name="tv_log_making">Menyiapkan file…</string>
+    <string name="tv_log_used">Ponsel Anda sudah menerima file. Link tadi tidak berfungsi lagi.</string>
+    <string name="tv_log_ran_out">Link tadi sudah kedaluwarsa.</string>
+    <string name="tv_log_no_network">TV ini tidak berada di jaringan rumah. Hubungkan ke Wi-Fi, lalu buat link baru.</string>
+    <string name="tv_log_failed">File tidak bisa dibuat. Kosongkan sebagian ruang di TV ini, lalu coba lagi.</string>
+    <string name="tv_log_new">Buat link baru</string>
     <string name="asking_github">Menanyakan ke GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music juga memeriksa sendiri</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s sudah rilis · ketuk di bawah untuk menginstalnya</string>

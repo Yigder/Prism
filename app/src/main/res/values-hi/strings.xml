@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">लॉग और ऑडियो सेटिंग, टेक्स्ट के रूप में</string>
     <string name="starts_the_log_again">लॉग फिर से शुरू करता है</string>
     <string name="diagnostics_cleared">डायग्नोस्टिक्स साफ़ किए गए</string>
+    <string name="tv_log_send">अपने फ़ोन पर भेजें</string>
+    <string name="tv_log_keep_info">इस टीवी पर ऑडियो क्या करता है इसका लॉग रखता है। जब तक आप न भेजें, कुछ भी कहीं नहीं भेजा जाता।</string>
+    <string name="tv_log_holds">फ़ाइल में इस टीवी का मॉडल और सेटिंग, Prism Music ने क्या चलाया और किया, क्रैश का ब्योरा और स्पीकर या हेडफ़ोन के नाम होते हैं। आपका पासवर्ड या साइन-इन इसमें कभी नहीं होता।</string>
+    <string name="tv_log_scan">कोड को अपने फ़ोन के कैमरे से स्कैन करें। फ़ोन अपने ब्राउज़र में फ़ाइल डाउनलोड करता है, Prism Music के बिना भी।</string>
+    <string name="tv_log_same_wifi">आपका फ़ोन और यह टीवी एक ही Wi-Fi पर होने चाहिए।</string>
+    <string name="tv_log_making">फ़ाइल तैयार हो रही है…</string>
+    <string name="tv_log_used">आपके फ़ोन को फ़ाइल मिल गई। वह लिंक अब काम नहीं करता।</string>
+    <string name="tv_log_ran_out">उस लिंक की समय-सीमा खत्म हो गई।</string>
+    <string name="tv_log_no_network">यह टीवी किसी होम नेटवर्क पर नहीं है। इसे Wi-Fi से जोड़ें, फिर नया लिंक बनाएँ।</string>
+    <string name="tv_log_failed">फ़ाइल नहीं बन सकी। इस टीवी पर कुछ जगह खाली करें, फिर दोबारा कोशिश करें।</string>
+    <string name="tv_log_new">नया लिंक बनाएँ</string>
     <string name="asking_github">GitHub से पूछा जा रहा है…</string>
     <string name="prism_also_checks_on_its_own">Prism Music खुद भी जांचता है</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s आ गया है · इंस्टॉल करने के लिए नीचे टैप करें</string>

@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">Log dan tetapan audio, sebagai teks</string>
     <string name="starts_the_log_again">Memulakan log semula</string>
     <string name="diagnostics_cleared">Diagnostik dikosongkan</string>
+    <string name="tv_log_send">Hantar ke telefon anda</string>
+    <string name="tv_log_keep_info">Menyimpan log pada TV ini tentang apa yang dilakukan audio. Tiada apa dihantar ke mana-mana kecuali anda menghantarnya.</string>
+    <string name="tv_log_holds">Fail mengandungi model dan tetapan TV ini, apa yang dimainkan dan dilakukan Prism Music, butiran ranap serta nama pembesar suara atau fon kepala. Kata laluan atau log masuk anda tidak pernah ada di dalamnya.</string>
+    <string name="tv_log_scan">Imbas kod dengan kamera telefon anda. Telefon memuat turun fail dalam pelayarnya, tanpa Prism Music.</string>
+    <string name="tv_log_same_wifi">Telefon dan TV ini mesti berada pada Wi-Fi yang sama.</string>
+    <string name="tv_log_making">Menyediakan fail…</string>
+    <string name="tv_log_used">Telefon anda sudah menerima fail. Pautan itu tidak berfungsi lagi.</string>
+    <string name="tv_log_ran_out">Pautan itu sudah tamat tempoh.</string>
+    <string name="tv_log_no_network">TV ini tiada dalam rangkaian rumah. Sambungkannya ke Wi-Fi, kemudian buat pautan baharu.</string>
+    <string name="tv_log_failed">Fail tidak dapat dibuat. Kosongkan sedikit ruang pada TV ini, kemudian cuba lagi.</string>
+    <string name="tv_log_new">Buat pautan baharu</string>
     <string name="asking_github">Bertanya kepada GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music juga menyemak dengan sendiri</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s sudah keluar · ketik di bawah untuk memasangnya</string>

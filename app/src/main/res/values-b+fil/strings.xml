@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">Ang log at mga setting ng audio, bilang text</string>
     <string name="starts_the_log_again">Sinisimulan ulit ang log</string>
     <string name="diagnostics_cleared">Na-clear ang diagnostics</string>
+    <string name="tv_log_send">Ipadala sa telepono mo</string>
+    <string name="tv_log_keep_info">Nagtatago sa TV na ito ng log ng ginagawa ng audio. Walang ipinapadala saanman maliban kung ipadala mo.</string>
+    <string name="tv_log_holds">Laman ng file ang modelo at mga setting ng TV na ito, ang pinatugtog at ginawa ng Prism Music, mga detalye ng pag-crash, at mga pangalan ng speaker o headphone. Hindi nito kailanman laman ang password mo o ang pag-sign in mo.</string>
+    <string name="tv_log_scan">I-scan ang code gamit ang camera ng telepono mo. Ida-download ng telepono ang file sa browser nito, kahit walang Prism Music.</string>
+    <string name="tv_log_same_wifi">Dapat nasa iisang Wi-Fi ang telepono mo at ang TV na ito.</string>
+    <string name="tv_log_making">Inihahanda ang file…</string>
+    <string name="tv_log_used">Nasa telepono mo na ang file. Hindi na gumagana ang link na iyon.</string>
+    <string name="tv_log_ran_out">Paso na ang link na iyon.</string>
+    <string name="tv_log_no_network">Wala sa home network ang TV na ito. Ikonekta ito sa Wi-Fi, saka gumawa ng bagong link.</string>
+    <string name="tv_log_failed">Hindi nagawa ang file. Magbakante ng space sa TV na ito, saka subukan ulit.</string>
+    <string name="tv_log_new">Gumawa ng bagong link</string>
     <string name="asking_github">Nagtatanong sa GitHub…</string>
     <string name="prism_also_checks_on_its_own">Kusa ring tumitingin ang Prism Music</string>
     <string name="prism_is_out_tap_below_to">Labas na ang Prism Music %1$s · i-tap sa ibaba para i-install ito</string>

@@ -1915,6 +1915,17 @@
     <string name="the_log_and_audio_settings_as">Loggen och ljudinställningarna, som text</string>
     <string name="starts_the_log_again">Startar loggen från början</string>
     <string name="diagnostics_cleared">Diagnostiken har rensats</string>
+    <string name="tv_log_send">Skicka till telefonen</string>
+    <string name="tv_log_keep_info">Sparar en logg på den här tv:n över vad ljudet gör. Inget skickas någonstans om du inte skickar det själv.</string>
+    <string name="tv_log_holds">Filen innehåller tv:ns modell och inställningar, vad Prism Music har spelat och gjort, kraschuppgifter och namnen på högtalare eller hörlurar. Den innehåller aldrig ditt lösenord eller din inloggning.</string>
+    <string name="tv_log_scan">Skanna koden med telefonens kamera. Telefonen hämtar filen i webbläsaren, utan Prism Music.</string>
+    <string name="tv_log_same_wifi">Telefonen och tv:n måste vara på samma wifi.</string>
+    <string name="tv_log_making">Förbereder filen…</string>
+    <string name="tv_log_used">Telefonen har fått filen. Den länken fungerar inte längre.</string>
+    <string name="tv_log_ran_out">Den länken har gått ut.</string>
+    <string name="tv_log_no_network">Tv:n är inte ansluten till ett hemnätverk. Anslut den till wifi och skapa sedan en ny länk.</string>
+    <string name="tv_log_failed">Filen kunde inte skapas. Frigör utrymme på tv:n och försök igen.</string>
+    <string name="tv_log_new">Skapa en ny länk</string>
     <string name="asking_github">Frågar GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music kollar också av sig själv</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s har släppts · tryck nedan för att installera</string>
