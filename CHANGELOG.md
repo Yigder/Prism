@@ -78,7 +78,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Songs from files on the phone** no longer start over, or jump to the queue's first song with Repeat one on, when Prism fills in their album or cover (#831).
 - **Crossfade:** a blend that was ready before Prism knew where the song's music ends is now moved to the right place, instead of starting after the music has stopped.
 - **Artist pages:** the arrow beside Videos opens all the videos, and in other languages top songs and Android Auto's artist list show every song (#872).
-- **On TV:** lyrics follow "Show only the translation" (#842).
+- **On TV:** "Show only the translation" is in the Lyrics settings, under Translate into, once a language is picked (#842).
 - **On TV:** the ring around a Settings row is no longer cut off, the lyrics glow works on Android 9 to 11, the progress line shows under the line being sung, and a Look sent from the phone that changes the icons restarts Prism by itself (if a song is playing, the icons change the next time Prism starts). Thanks to hossain-murad (#847, #849, #852).
 - **Security:** the libraries Prism is built and tested with stay on patched releases. Thanks to cyberlog69 (#876).
 - **Windows starts faster:** the first page shows in about 2 and a half seconds instead of 5 on our test PC. Prism gets this ready by itself about a minute after its first start, so it counts from the second start on.
