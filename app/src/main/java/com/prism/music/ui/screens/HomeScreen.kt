@@ -398,7 +398,7 @@ private fun HomeContent(bottomPadding: androidx.compose.ui.unit.Dp) {
     val dialPinnedItems = remember(dialPinned) { dialPinned.map { it.toBrowseItem() } }
     val dialPinnedIds = remember(dialPinned) { dialPinned.mapTo(HashSet()) { it.id } }
     val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst, dialRemoved, dialPinnedItems, settings.home.speedDialRows) {
-        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst, dialRemoved, settings.home.speedDialRows, pinned = dialPinnedItems)
+        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst, dialRemoved, settings.home.speedDialRows, pinned = dialPinnedItems, standIn = tr(R.string.loading_2))
     }
     // Quick picks made around the artists the listener plays (their favourites, new songs from radios of their top
     // artists, YouTube's own that fit): worked out once a session, again on pull to refresh.
@@ -1292,18 +1292,21 @@ internal fun speedDialTiles(
     removed: Set<String> = emptySet(),
     rows: Int = 3,
     pinned: List<BrowseItem> = emptyList(),
+    /** The words a link's song without details went by: an older version left such tiles, and they're left out. */
+    standIn: String? = null,
 ): List<BrowseItem> {
+    fun unnamed(i: BrowseItem) = standIn != null && i is SongItem && i.song.title == standIn && i.song.artists.isEmpty()
     val r = normalizedDialRows(rows)
     val perPage = 3 * r
     val maxTiles = perPage * 3
-    val pins = pinned.distinctBy { it.id }.take(maxTiles)
+    val pins = pinned.filterNot(::unnamed).distinctBy { it.id }.take(maxTiles)
     val pinIds = pins.mapTo(HashSet()) { it.id }
     // #521: tiles the listener removed stay away, unless pinned again (I399).
     val hide = removed - pinIds
-    val theirs = youtube.filter { it !is MoodItem && it.id !in hide && it.id !in pinIds }
+    val theirs = youtube.filter { it !is MoodItem && it.id !in hide && it.id !in pinIds && !unnamed(it) }
     if (youtubeOnly) return (pins + theirs).distinctBy { it.id }.take(maxTiles)
-    val mineClean = mine.filter { it.id !in hide && it.id !in pinIds }
-    val moreClean = more.filter { it.id !in hide && it.id !in pinIds }
+    val mineClean = mine.filter { it.id !in hide && it.id !in pinIds && !unnamed(it) }
+    val moreClean = more.filter { it.id !in hide && it.id !in pinIds && !unnamed(it) }
     val first = (pins + if (yoursFirst) mineClean + theirs else theirs + mineClean).distinctBy { it.id }.take(maxTiles)
     // Whole pages: as many as there are tiles for, and a page begun is filled up from the rest.
     val pages = minOf(maxTiles / perPage, (first.size + perPage - 1) / perPage)
