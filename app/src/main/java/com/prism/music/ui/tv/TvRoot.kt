@@ -87,7 +87,8 @@ class TvNav(private val stack: SnapshotStateList<TvRoute>, private val memory: T
     /** Closes the top page; false when none is open (Back then belongs to the places). */
     fun back(): Boolean {
         if (stack.isEmpty()) return false
-        stack.removeAt(stack.lastIndex)
+        val closed = stack.removeAt(stack.lastIndex)
+        if (stack.none { it.key == closed.key }) memory.kept.remove(closed.key)
         memory.opening(stack.lastOrNull()?.key ?: sectionKey())
         return true
     }
@@ -95,6 +96,7 @@ class TvNav(private val stack: SnapshotStateList<TvRoute>, private val memory: T
     /** Closes every page: back to the places. */
     fun clear() {
         while (stack.isNotEmpty()) stack.removeAt(stack.lastIndex)
+        memory.kept.clear()
         memory.opening(sectionKey())
     }
 
