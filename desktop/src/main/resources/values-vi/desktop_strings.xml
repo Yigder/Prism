@@ -32,6 +32,17 @@
     <string name="d_hover_add">Nút Thêm vào danh sách chờ khi rê chuột</string>
     <string name="d_whole_player">Thao tác chuột của ảnh bìa trên toàn trình phát</string>
     <string name="d_cover_beside_lyrics">Nhấp ảnh bìa nhỏ cạnh lời bài hát để phát hoặc tạm dừng</string>
+    <string name="d_hotkeys">Phím tắt ở mọi nơi</string>
+    <string name="d_hotkeys_switch">Dùng khi chương trình khác đang ở phía trước</string>
+    <string name="d_hotkeys_info">Đặt phím của riêng bạn để điều khiển Prism Music từ bất kỳ chương trình nào. Chỉ những tổ hợp bạn đặt ở đây được giao cho Windows. Prism Music không dùng hook bàn phím và không bao giờ đọc các phím khác của bạn.</string>
+    <string name="d_hotkeys_not_set">Chưa đặt</string>
+    <string name="d_hotkeys_press">Nhấn các phím bạn muốn dùng.</string>
+    <string name="d_hotkeys_need_modifier">Giữ kèm Ctrl, Alt hoặc phím Windows. Một phím đơn, hoặc chỉ kèm Shift, sẽ không còn dùng để gõ trong chương trình khác được.</string>
+    <string name="d_hotkeys_need_modifier_f">Phím F cần đi kèm Ctrl, Alt, Shift hoặc phím Windows.</string>
+    <string name="d_hotkeys_other_key">Không dùng được phím đó. Hãy thử chữ cái, chữ số, phím F hoặc phím mũi tên.</string>
+    <string name="d_hotkeys_used_by">%1$s đã dùng tổ hợp phím này.</string>
+    <string name="d_hotkeys_taken">Một chương trình khác đã dùng tổ hợp phím này. Hãy chọn tổ hợp khác.</string>
+    <string name="d_hotkeys_failed">Windows không chấp nhận tổ hợp phím này. Hãy chọn tổ hợp khác.</string>
     <string name="d_keep_playing_in_tray">Tiếp tục phát trong khay hệ thống</string>
     <string name="d_keep_playing_in_tray_info">Bật: đóng cửa sổ thì Prism Music vẫn phát trong khay hệ thống thay vì thoát.</string>
     <string name="d_pause_on_mute">Tạm dừng khi Windows tắt tiếng</string>

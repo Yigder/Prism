@@ -32,6 +32,17 @@
     <string name="d_hover_add">Кнопка «Додати в чергу» при наведенні</string>
     <string name="d_whole_player">Дії миші з обкладинки на весь плеєр</string>
     <string name="d_cover_beside_lyrics">Клацання по маленькій обкладинці біля тексту — відтворення або пауза</string>
+    <string name="d_hotkeys">Скорочення звідусіль</string>
+    <string name="d_hotkeys_switch">Працюють, коли попереду інша програма</string>
+    <string name="d_hotkeys_info">Задайте власні клавіші, щоб керувати Prism Music з будь-якої програми. Windows отримує лише ті сполучення, які задано тут. Prism Music не використовує перехоплювач клавіатури й ніколи не читає інші клавіші.</string>
+    <string name="d_hotkeys_not_set">Не задано</string>
+    <string name="d_hotkeys_press">Натисніть клавіші, які хочете використовувати.</string>
+    <string name="d_hotkeys_need_modifier">Утримуйте разом із нею Ctrl, Alt або клавішу Windows. Сама клавіша чи лише з Shift перестала б друкувати в інших програмах.</string>
+    <string name="d_hotkeys_need_modifier_f">Клавіші F потрібна Ctrl, Alt, Shift або клавіша Windows.</string>
+    <string name="d_hotkeys_other_key">Цю клавішу не можна використати. Спробуйте літеру, цифру, клавішу F або стрілку.</string>
+    <string name="d_hotkeys_used_by">Ці клавіші вже зайняті: %1$s.</string>
+    <string name="d_hotkeys_taken">Ці клавіші вже використовує інша програма. Виберіть інші.</string>
+    <string name="d_hotkeys_failed">Windows не прийняла ці клавіші. Виберіть інші.</string>
     <string name="d_keep_playing_in_tray">Грати далі в треї</string>
     <string name="d_keep_playing_in_tray_info">Увімкнено: після закриття вікна Prism Music не виходить, а грає далі в треї.</string>
     <string name="d_pause_on_mute">Пауза, коли звук Windows вимкнено</string>

@@ -32,6 +32,17 @@
     <string name="d_hover_add">Buton „Adaugă în coadă” la trecerea cu mouse-ul</string>
     <string name="d_whole_player">Acțiunile de mouse ale copertei pe tot playerul</string>
     <string name="d_cover_beside_lyrics">Clic pe coperta mică de lângă versuri pentru redare sau pauză</string>
+    <string name="d_hotkeys">Comenzi rapide de oriunde</string>
+    <string name="d_hotkeys_switch">Folosește-le când alt program este în față</string>
+    <string name="d_hotkeys_info">Alege propriile taste pentru a controla Prism Music din orice program. Windows primește doar combinațiile stabilite aici. Prism Music nu folosește niciun hook de tastatură și nu citește niciodată celelalte taste.</string>
+    <string name="d_hotkeys_not_set">Nesetat</string>
+    <string name="d_hotkeys_press">Apasă tastele pe care vrei să le folosești.</string>
+    <string name="d_hotkeys_need_modifier">Ține apăsat și Ctrl, Alt sau tasta Windows. O tastă singură, sau doar cu Shift, nu ar mai putea fi folosită la scris în alte programe.</string>
+    <string name="d_hotkeys_need_modifier_f">O tastă F are nevoie de Ctrl, Alt, Shift sau tasta Windows.</string>
+    <string name="d_hotkeys_other_key">Tasta aceasta nu poate fi folosită. Încearcă o literă, o cifră, o tastă F sau o săgeată.</string>
+    <string name="d_hotkeys_used_by">%1$s folosește deja aceste taste.</string>
+    <string name="d_hotkeys_taken">Alt program folosește deja aceste taste. Alege altele.</string>
+    <string name="d_hotkeys_failed">Windows nu a acceptat aceste taste. Alege altele.</string>
     <string name="d_keep_playing_in_tray">Redă în continuare din zona de notificare</string>
     <string name="d_keep_playing_in_tray_info">Activat: la închiderea ferestrei, Prism Music continuă să redea din zona de notificare în loc să se închidă.</string>
     <string name="d_pause_on_mute">Pauză când sunetul din Windows e oprit</string>

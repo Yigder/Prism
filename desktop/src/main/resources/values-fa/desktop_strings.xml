@@ -32,6 +32,17 @@
     <string name="d_hover_add">دکمه «افزودن به صف» با نگه داشتن نشانگر</string>
     <string name="d_whole_player">عملکردهای ماوسِ کاور روی کل پخش‌کننده</string>
     <string name="d_cover_beside_lyrics">کلیک روی کاور کوچک کنار متن آهنگ برای پخش یا توقف</string>
+    <string name="d_hotkeys">میانبرها در همه جا</string>
+    <string name="d_hotkeys_switch">استفاده وقتی برنامهٔ دیگری جلو است</string>
+    <string name="d_hotkeys_info">کلیدهای دلخواه خود را تعیین کنید تا Prism Music را از هر برنامه‌ای کنترل کنید. فقط ترکیب‌هایی که اینجا تعیین می‌کنید به Windows داده می‌شوند. Prism Music از هیچ قلاب صفحه‌کلیدی استفاده نمی‌کند و کلیدهای دیگر شما را هرگز نمی‌خواند.</string>
+    <string name="d_hotkeys_not_set">تعیین نشده</string>
+    <string name="d_hotkeys_press">کلیدهایی را که می‌خواهید به کار ببرید فشار دهید.</string>
+    <string name="d_hotkeys_need_modifier">همراه آن Ctrl یا Alt یا کلید Windows را نگه دارید. کلید تنها، یا فقط با Shift، دیگر برای تایپ در برنامه‌های دیگر کار نمی‌کند.</string>
+    <string name="d_hotkeys_need_modifier_f">کلید F باید همراه Ctrl یا Alt یا Shift یا کلید Windows باشد.</string>
+    <string name="d_hotkeys_other_key">این کلید قابل استفاده نیست. یک حرف، عدد، کلید F یا کلید جهت را امتحان کنید.</string>
+    <string name="d_hotkeys_used_by">این کلیدها را %1$s استفاده می‌کند.</string>
+    <string name="d_hotkeys_taken">برنامهٔ دیگری این کلیدها را استفاده می‌کند. کلیدهای دیگری انتخاب کنید.</string>
+    <string name="d_hotkeys_failed">Windows این کلیدها را نپذیرفت. کلیدهای دیگری انتخاب کنید.</string>
     <string name="d_keep_playing_in_tray">ادامه پخش در سینی سیستم</string>
     <string name="d_keep_playing_in_tray_info">روشن: با بستن پنجره، Prism Music به‌جای خروج در سینی سیستم به پخش ادامه می‌دهد.</string>
     <string name="d_pause_on_mute">توقف وقتی صدای Windows قطع است</string>

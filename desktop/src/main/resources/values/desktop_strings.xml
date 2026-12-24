@@ -32,6 +32,17 @@
     <string name="d_hover_add">Add to queue button on hover</string>
     <string name="d_whole_player">Cover\'s mouse actions over the whole player</string>
     <string name="d_cover_beside_lyrics">Click the small cover beside the lyrics to play or pause</string>
+    <string name="d_hotkeys">Shortcuts anywhere</string>
+    <string name="d_hotkeys_switch">Use them while another program is in front</string>
+    <string name="d_hotkeys_info">Set your own keys to control Prism Music from any program. Only the combinations you set here are given to Windows. Prism Music uses no keyboard hook and never reads your other keys.</string>
+    <string name="d_hotkeys_not_set">Not set</string>
+    <string name="d_hotkeys_press">Press the keys you want to use.</string>
+    <string name="d_hotkeys_need_modifier">Hold Ctrl, Alt or the Windows key with it. A key on its own, or with only Shift, would stop working for typing in other programs.</string>
+    <string name="d_hotkeys_need_modifier_f">An F key needs Ctrl, Alt, Shift or the Windows key with it.</string>
+    <string name="d_hotkeys_other_key">That key can\'t be used. Try a letter, a number, an F key or an arrow.</string>
+    <string name="d_hotkeys_used_by">%1$s already uses these keys.</string>
+    <string name="d_hotkeys_taken">Another program already uses these keys. Pick others.</string>
+    <string name="d_hotkeys_failed">Windows didn\'t accept these keys. Pick others.</string>
     <string name="d_keep_playing_in_tray">Keep playing in the tray</string>
     <string name="d_keep_playing_in_tray_info">On: closing the window keeps Prism Music playing in the tray instead of quitting.</string>
     <string name="d_pause_on_mute">Pause when Windows is muted</string>

@@ -32,6 +32,17 @@
     <string name="d_hover_add">Knop Toevoegen aan wachtrij bij aanwijzen</string>
     <string name="d_whole_player">Muisacties van de cover op de hele speler</string>
     <string name="d_cover_beside_lyrics">Klik op de kleine cover naast de songtekst om af te spelen of te pauzeren</string>
+    <string name="d_hotkeys">Sneltoetsen overal</string>
+    <string name="d_hotkeys_switch">Ook gebruiken als een ander programma vooraan staat</string>
+    <string name="d_hotkeys_info">Stel eigen toetsen in om Prism Music vanuit elk programma te bedienen. Alleen de combinaties die je hier instelt, gaan naar Windows. Prism Music gebruikt geen toetsenbordhook en leest je andere toetsen nooit.</string>
+    <string name="d_hotkeys_not_set">Niet ingesteld</string>
+    <string name="d_hotkeys_press">Druk op de toetsen die je wilt gebruiken.</string>
+    <string name="d_hotkeys_need_modifier">Houd er Ctrl, Alt of de Windows-toets bij ingedrukt. Een toets alleen, of alleen met Shift, zou niet meer werken om in andere programma’s te typen.</string>
+    <string name="d_hotkeys_need_modifier_f">Bij een F-toets hoort Ctrl, Alt, Shift of de Windows-toets.</string>
+    <string name="d_hotkeys_other_key">Die toets kan niet worden gebruikt. Probeer een letter, cijfer, F-toets of pijltje.</string>
+    <string name="d_hotkeys_used_by">%1$s gebruikt deze toetsen al.</string>
+    <string name="d_hotkeys_taken">Een ander programma gebruikt deze toetsen al. Kies andere.</string>
+    <string name="d_hotkeys_failed">Windows heeft deze toetsen niet geaccepteerd. Kies andere.</string>
     <string name="d_keep_playing_in_tray">Blijven afspelen in het systeemvak</string>
     <string name="d_keep_playing_in_tray_info">Aan: als je het venster sluit, blijft Prism Music in het systeemvak spelen in plaats van af te sluiten.</string>
     <string name="d_pause_on_mute">Pauzeren als Windows gedempt is</string>

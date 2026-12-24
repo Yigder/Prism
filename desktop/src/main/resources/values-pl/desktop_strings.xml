@@ -32,6 +32,17 @@
     <string name="d_hover_add">Przycisk „Dodaj do kolejki” po najechaniu</string>
     <string name="d_whole_player">Akcje myszy z okładki w całym odtwarzaczu</string>
     <string name="d_cover_beside_lyrics">Kliknięcie małej okładki obok tekstu odtwarza lub wstrzymuje</string>
+    <string name="d_hotkeys">Skróty z każdego miejsca</string>
+    <string name="d_hotkeys_switch">Działają, gdy na wierzchu jest inny program</string>
+    <string name="d_hotkeys_info">Ustaw własne klawisze, aby sterować Prism Music z dowolnego programu. System Windows dostaje tylko kombinacje ustawione tutaj. Prism Music nie używa hooka klawiatury i nigdy nie odczytuje innych klawiszy.</string>
+    <string name="d_hotkeys_not_set">Nie ustawiono</string>
+    <string name="d_hotkeys_press">Naciśnij klawisze, których chcesz używać.</string>
+    <string name="d_hotkeys_need_modifier">Przytrzymaj do tego Ctrl, Alt lub klawisz Windows. Sam klawisz, albo tylko z Shift, przestałby działać przy pisaniu w innych programach.</string>
+    <string name="d_hotkeys_need_modifier_f">Klawisz F wymaga Ctrl, Alt, Shift lub klawisza Windows.</string>
+    <string name="d_hotkeys_other_key">Tego klawisza nie można użyć. Spróbuj litery, cyfry, klawisza F lub strzałki.</string>
+    <string name="d_hotkeys_used_by">Tych klawiszy używa już: %1$s.</string>
+    <string name="d_hotkeys_taken">Tych klawiszy używa już inny program. Wybierz inne.</string>
+    <string name="d_hotkeys_failed">Windows nie przyjął tych klawiszy. Wybierz inne.</string>
     <string name="d_keep_playing_in_tray">Graj dalej w zasobniku</string>
     <string name="d_keep_playing_in_tray_info">Włączone: po zamknięciu okna Prism Music gra dalej w zasobniku, zamiast się wyłączyć.</string>
     <string name="d_pause_on_mute">Wstrzymuj po wyciszeniu Windows</string>

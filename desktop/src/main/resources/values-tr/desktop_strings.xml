@@ -32,6 +32,17 @@
     <string name="d_hover_add">Üzerine gelince “Sıraya ekle” düğmesi</string>
     <string name="d_whole_player">Kapağın fare eylemleri tüm oynatıcıda</string>
     <string name="d_cover_beside_lyrics">Sözlerin yanındaki küçük kapağa tıklayınca oynat ya da duraklat</string>
+    <string name="d_hotkeys">Her yerden kısayollar</string>
+    <string name="d_hotkeys_switch">Başka bir program öndeyken de kullan</string>
+    <string name="d_hotkeys_info">Prism Music uygulamasını herhangi bir programdan yönetmek için kendi tuşlarınızı belirleyin. Windows\'a yalnızca burada belirlediğiniz birleşimler verilir. Prism Music klavye kancası kullanmaz ve diğer tuşlarınızı hiçbir zaman okumaz.</string>
+    <string name="d_hotkeys_not_set">Ayarlanmadı</string>
+    <string name="d_hotkeys_press">Kullanmak istediğiniz tuşlara basın.</string>
+    <string name="d_hotkeys_need_modifier">Yanında Ctrl, Alt veya Windows tuşunu basılı tutun. Tek başına ya da yalnızca Shift ile bir tuş, diğer programlarda yazmak için çalışmaz olur.</string>
+    <string name="d_hotkeys_need_modifier_f">F tuşunun yanında Ctrl, Alt, Shift veya Windows tuşu gerekir.</string>
+    <string name="d_hotkeys_other_key">Bu tuş kullanılamaz. Bir harf, rakam, F tuşu veya ok deneyin.</string>
+    <string name="d_hotkeys_used_by">Bu tuşları zaten %1$s kullanıyor.</string>
+    <string name="d_hotkeys_taken">Bu tuşları başka bir program kullanıyor. Başkalarını seçin.</string>
+    <string name="d_hotkeys_failed">Windows bu tuşları kabul etmedi. Başkalarını seçin.</string>
     <string name="d_keep_playing_in_tray">Sistem tepsisinde çalmaya devam et</string>
     <string name="d_keep_playing_in_tray_info">Açık: pencereyi kapatınca Prism Music çıkmak yerine sistem tepsisinde çalmaya devam eder.</string>
     <string name="d_pause_on_mute">Windows sessize alınınca duraklat</string>

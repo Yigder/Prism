@@ -32,6 +32,17 @@
     <string name="d_hover_add">माउस रखने पर \'कतार में जोड़ें\' बटन</string>
     <string name="d_whole_player">कवर वाले माउस ऐक्शन पूरे प्लेयर पर</string>
     <string name="d_cover_beside_lyrics">चलाने या रोकने के लिए बोल के बगल वाले छोटे कवर पर क्लिक करें</string>
+    <string name="d_hotkeys">कहीं से भी शॉर्टकट</string>
+    <string name="d_hotkeys_switch">दूसरा प्रोग्राम सामने होने पर भी इस्तेमाल करें</string>
+    <string name="d_hotkeys_info">किसी भी प्रोग्राम से Prism Music चलाने के लिए अपनी कुंजियाँ तय करें। Windows को सिर्फ़ वही कॉम्बिनेशन दिए जाते हैं जो आप यहाँ तय करते हैं। Prism Music कोई कीबोर्ड हुक इस्तेमाल नहीं करता और आपकी दूसरी कुंजियाँ कभी नहीं पढ़ता।</string>
+    <string name="d_hotkeys_not_set">तय नहीं</string>
+    <string name="d_hotkeys_press">वे कुंजियाँ दबाएँ जिन्हें आप इस्तेमाल करना चाहते हैं।</string>
+    <string name="d_hotkeys_need_modifier">साथ में Ctrl, Alt या Windows कुंजी दबाए रखें। अकेली कुंजी, या सिर्फ़ Shift के साथ, दूसरे प्रोग्रामों में टाइप करने के काम नहीं आएगी।</string>
+    <string name="d_hotkeys_need_modifier_f">F कुंजी के साथ Ctrl, Alt, Shift या Windows कुंजी चाहिए।</string>
+    <string name="d_hotkeys_other_key">वह कुंजी इस्तेमाल नहीं हो सकती। कोई अक्षर, अंक, F कुंजी या ऐरो आज़माएँ।</string>
+    <string name="d_hotkeys_used_by">%1$s पहले से ये कुंजियाँ इस्तेमाल करता है।</string>
+    <string name="d_hotkeys_taken">कोई दूसरा प्रोग्राम पहले से ये कुंजियाँ इस्तेमाल करता है। दूसरी चुनें।</string>
+    <string name="d_hotkeys_failed">Windows ने ये कुंजियाँ स्वीकार नहीं कीं। दूसरी चुनें।</string>
     <string name="d_keep_playing_in_tray">ट्रे में चलाते रहें</string>
     <string name="d_keep_playing_in_tray_info">चालू: विंडो बंद करने पर Prism Music बंद होने के बजाय ट्रे में चलता रहता है।</string>
     <string name="d_pause_on_mute">Windows म्यूट होने पर रोकें</string>

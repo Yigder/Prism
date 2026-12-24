@@ -1,6 +1,8 @@
 package desktop.ui.settings.pages
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.prism.music.R
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.PlayerGesture
@@ -10,7 +12,11 @@ import com.prism.music.ui.screens.settings.ChoiceRow
 import com.prism.music.ui.screens.settings.PickListRow
 import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
+import desktop.app.Os
+import desktop.data.DesktopSettings
+import desktop.data.setHotkeysOn
 import desktop.ui.settings.DesktopWords
+import desktop.ui.settings.HotkeyRows
 import desktop.ui.settings.Group
 import desktop.ui.settings.OrderRow
 import desktop.ui.settings.PageContext
@@ -98,6 +104,13 @@ object KeysMousePage : PageSpec {
                     DesktopWords.COVER_BESIDE_LYRICS, s.behavior.lyricsCoverPlays, info = tr(R.string.d_override_lyrics_cover_plays_info),
                     changed = s.behavior.lyricsCoverPlays != d.behavior.lyricsCoverPlays,
                 ) { prefs.setLyricsCoverPlays(it) }
+            }
+            // This computer's own keys (desktop.data.DesktopSettings); Windows only.
+            if (!Os.isLinux) Group(tr(R.string.d_hotkeys)) {
+                val raw by prefs.prefsNow.collectAsState()
+                val on = raw[DesktopSettings.hotkeysOn] == true
+                SwitchRow(tr(R.string.d_hotkeys_switch), on, info = tr(R.string.d_hotkeys_info), changed = on) { prefs.setHotkeysOn(it) }
+                if (on) HotkeyRows(prefs, DesktopSettings.hotkeys(raw))
             }
             Group(tr(R.string.buttons)) {
                 OrderRow(

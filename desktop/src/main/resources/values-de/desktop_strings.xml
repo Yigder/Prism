@@ -32,6 +32,17 @@
     <string name="d_hover_add">Taste „Zur Warteschlange“ beim Darüberfahren</string>
     <string name="d_whole_player">Mausaktionen des Covers im ganzen Player</string>
     <string name="d_cover_beside_lyrics">Kleines Cover neben dem Songtext anklicken: Abspielen oder Pause</string>
+    <string name="d_hotkeys">Tastenkürzel überall</string>
+    <string name="d_hotkeys_switch">Auch nutzen, wenn ein anderes Programm vorne ist</string>
+    <string name="d_hotkeys_info">Lege eigene Tasten fest, um Prism Music aus jedem Programm zu steuern. Windows erhält nur die Kombinationen, die du hier festlegst. Prism Music nutzt keinen Tastatur-Hook und liest deine anderen Tasten nie.</string>
+    <string name="d_hotkeys_not_set">Nicht festgelegt</string>
+    <string name="d_hotkeys_press">Drücke die Tasten, die du verwenden möchtest.</string>
+    <string name="d_hotkeys_need_modifier">Halte dazu Strg, Alt oder die Windows-Taste. Eine Taste allein oder nur mit Umschalt würde beim Tippen in anderen Programmen nicht mehr funktionieren.</string>
+    <string name="d_hotkeys_need_modifier_f">Eine F-Taste braucht dazu Strg, Alt, Umschalt oder die Windows-Taste.</string>
+    <string name="d_hotkeys_other_key">Diese Taste geht nicht. Nimm einen Buchstaben, eine Zahl, eine F-Taste oder eine Pfeiltaste.</string>
+    <string name="d_hotkeys_used_by">%1$s verwendet diese Tasten bereits.</string>
+    <string name="d_hotkeys_taken">Ein anderes Programm verwendet diese Tasten bereits. Wähle andere.</string>
+    <string name="d_hotkeys_failed">Windows hat diese Tasten nicht angenommen. Wähle andere.</string>
     <string name="d_keep_playing_in_tray">Im Infobereich weiterspielen</string>
     <string name="d_keep_playing_in_tray_info">An: Beim Schließen des Fensters spielt Prism Music im Infobereich weiter, statt sich zu beenden.</string>
     <string name="d_pause_on_mute">Pausieren, wenn Windows stummgeschaltet ist</string>

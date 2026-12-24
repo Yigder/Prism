@@ -32,6 +32,17 @@
     <string name="d_hover_add">Butang Tambah ke baris gilir apabila dituding</string>
     <string name="d_whole_player">Tindakan tetikus kulit di seluruh pemain</string>
     <string name="d_cover_beside_lyrics">Klik kulit kecil di sebelah lirik untuk main atau jeda</string>
+    <string name="d_hotkeys">Pintasan di mana-mana</string>
+    <string name="d_hotkeys_switch">Guna semasa program lain berada di hadapan</string>
+    <string name="d_hotkeys_info">Tetapkan kekunci anda sendiri untuk mengawal Prism Music daripada mana-mana program. Hanya gabungan yang anda tetapkan di sini diberikan kepada Windows. Prism Music tidak menggunakan cangkuk papan kekunci dan tidak pernah membaca kekunci lain anda.</string>
+    <string name="d_hotkeys_not_set">Belum ditetapkan</string>
+    <string name="d_hotkeys_press">Tekan kekunci yang anda mahu gunakan.</string>
+    <string name="d_hotkeys_need_modifier">Tahan juga Ctrl, Alt atau kekunci Windows. Satu kekunci sahaja, atau dengan Shift sahaja, tidak lagi boleh digunakan untuk menaip dalam program lain.</string>
+    <string name="d_hotkeys_need_modifier_f">Kekunci F perlu disertai Ctrl, Alt, Shift atau kekunci Windows.</string>
+    <string name="d_hotkeys_other_key">Kekunci itu tidak boleh digunakan. Cuba huruf, nombor, kekunci F atau anak panah.</string>
+    <string name="d_hotkeys_used_by">%1$s sudah menggunakan kekunci ini.</string>
+    <string name="d_hotkeys_taken">Program lain sudah menggunakan kekunci ini. Pilih yang lain.</string>
+    <string name="d_hotkeys_failed">Windows tidak menerima kekunci ini. Pilih yang lain.</string>
     <string name="d_keep_playing_in_tray">Terus bermain dalam dulang</string>
     <string name="d_keep_playing_in_tray_info">Hidup: menutup tetingkap membiarkan Prism Music terus bermain dalam dulang dan bukannya keluar.</string>
     <string name="d_pause_on_mute">Jeda apabila Windows diredamkan</string>

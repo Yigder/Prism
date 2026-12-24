@@ -32,6 +32,17 @@
     <string name="d_hover_add">Кнопка «В очередь» при наведении</string>
     <string name="d_whole_player">Действия мыши с обложки на весь плеер</string>
     <string name="d_cover_beside_lyrics">Щелчок по маленькой обложке у текста — воспроизведение или пауза</string>
+    <string name="d_hotkeys">Сочетания клавиш отовсюду</string>
+    <string name="d_hotkeys_switch">Работают, когда впереди другая программа</string>
+    <string name="d_hotkeys_info">Задайте свои клавиши, чтобы управлять Prism Music из любой программы. Windows получает только те сочетания, что заданы здесь. Prism Music не использует перехватчик клавиатуры и никогда не читает остальные клавиши.</string>
+    <string name="d_hotkeys_not_set">Не задано</string>
+    <string name="d_hotkeys_press">Нажмите клавиши, которые хотите использовать.</string>
+    <string name="d_hotkeys_need_modifier">Удерживайте вместе с ней Ctrl, Alt или клавишу Windows. Одна клавиша или только с Shift перестала бы набирать текст в других программах.</string>
+    <string name="d_hotkeys_need_modifier_f">Клавише F нужна Ctrl, Alt, Shift или клавиша Windows.</string>
+    <string name="d_hotkeys_other_key">Эту клавишу использовать нельзя. Попробуйте букву, цифру, клавишу F или стрелку.</string>
+    <string name="d_hotkeys_used_by">Эти клавиши уже заняты: %1$s.</string>
+    <string name="d_hotkeys_taken">Эти клавиши уже использует другая программа. Выберите другие.</string>
+    <string name="d_hotkeys_failed">Windows не приняла эти клавиши. Выберите другие.</string>
     <string name="d_keep_playing_in_tray">Продолжать играть в трее</string>
     <string name="d_keep_playing_in_tray_info">Вкл.: при закрытии окна Prism Music не выходит, а продолжает играть в трее.</string>
     <string name="d_pause_on_mute">Пауза, когда звук Windows выключен</string>

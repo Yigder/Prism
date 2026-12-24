@@ -32,6 +32,17 @@
     <string name="d_hover_add">Button na Idagdag sa queue kapag nakatapat ang mouse</string>
     <string name="d_whole_player">Mga mouse action ng cover sa buong player</string>
     <string name="d_cover_beside_lyrics">I-click ang maliit na cover sa tabi ng lyrics para mag-play o mag-pause</string>
+    <string name="d_hotkeys">Mga shortcut kahit saan</string>
+    <string name="d_hotkeys_switch">Gamitin habang ibang program ang nasa harap</string>
+    <string name="d_hotkeys_info">Magtakda ng sariling mga key para kontrolin ang Prism Music mula sa kahit anong program. Ang mga kombinasyong itinakda mo rito lang ang ibinibigay sa Windows. Walang keyboard hook ang Prism Music at hindi nito binabasa ang iba mong key.</string>
+    <string name="d_hotkeys_not_set">Hindi nakatakda</string>
+    <string name="d_hotkeys_press">Pindutin ang mga key na gusto mong gamitin.</string>
+    <string name="d_hotkeys_need_modifier">Isabay ang Ctrl, Alt o Windows key. Ang key na mag-isa, o Shift lang ang kasama, ay hindi na magagamit sa pag-type sa ibang program.</string>
+    <string name="d_hotkeys_need_modifier_f">Kailangan ng F key na may kasamang Ctrl, Alt, Shift o Windows key.</string>
+    <string name="d_hotkeys_other_key">Hindi magagamit ang key na iyan. Sumubok ng letra, numero, F key o arrow.</string>
+    <string name="d_hotkeys_used_by">Ginagamit na ng %1$s ang mga key na ito.</string>
+    <string name="d_hotkeys_taken">May ibang program na gumagamit na ng mga key na ito. Pumili ng iba.</string>
+    <string name="d_hotkeys_failed">Hindi tinanggap ng Windows ang mga key na ito. Pumili ng iba.</string>
     <string name="d_keep_playing_in_tray">Ituloy ang tugtog sa tray</string>
     <string name="d_keep_playing_in_tray_info">Naka-on: kapag isinara ang window, patuloy na tumutugtog ang Prism Music sa tray sa halip na mag-quit.</string>
     <string name="d_pause_on_mute">Mag-pause kapag naka-mute ang Windows</string>

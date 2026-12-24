@@ -32,6 +32,17 @@
     <string name="d_hover_add">„Hozzáadás a sorhoz” gomb rámutatáskor</string>
     <string name="d_whole_player">A borító egérműveletei az egész lejátszón</string>
     <string name="d_cover_beside_lyrics">A dalszöveg melletti kis borítóra kattintva lejátszás vagy szünet</string>
+    <string name="d_hotkeys">Gyorsbillentyűk bárhonnan</string>
+    <string name="d_hotkeys_switch">Akkor is, ha másik program van elöl</string>
+    <string name="d_hotkeys_info">Állíts be saját billentyűket, hogy bármelyik programból vezérelhesd a Prism Musicot. A Windows csak az itt beállított kombinációkat kapja meg. A Prism Music nem használ billentyűzet-hookot, és soha nem olvassa a többi billentyűt.</string>
+    <string name="d_hotkeys_not_set">Nincs beállítva</string>
+    <string name="d_hotkeys_press">Nyomd le a használni kívánt billentyűket.</string>
+    <string name="d_hotkeys_need_modifier">Tartsd mellette lenyomva a Ctrl, az Alt vagy a Windows billentyűt. Egy billentyű magában vagy csak Shifttel nem lenne használható gépelésre más programokban.</string>
+    <string name="d_hotkeys_need_modifier_f">Az F billentyűhöz Ctrl, Alt, Shift vagy Windows billentyű kell.</string>
+    <string name="d_hotkeys_other_key">Ez a billentyű nem használható. Próbálj betűt, számot, F billentyűt vagy nyilat.</string>
+    <string name="d_hotkeys_used_by">Ezeket a billentyűket már ez használja: %1$s.</string>
+    <string name="d_hotkeys_taken">Ezeket a billentyűket már másik program használja. Válassz másikat.</string>
+    <string name="d_hotkeys_failed">A Windows nem fogadta el ezeket a billentyűket. Válassz másikat.</string>
     <string name="d_keep_playing_in_tray">Lejátszás tovább az értesítési területen</string>
     <string name="d_keep_playing_in_tray_info">Bekapcsolva: az ablak bezárásakor a Prism Music nem lép ki, hanem az értesítési területen játszik tovább.</string>
     <string name="d_pause_on_mute">Szünet a Windows némításakor</string>
