@@ -1,5 +1,15 @@
 package com.prism.music
 
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertTrue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,5 +54,27 @@ class TvHomeFocusTest {
         compose.waitUntil(5_000) { focusedOn("$TAG_HOME/search") }
         shelves = listOf(TvShelf("Quick picks", listOf(TvItem("a", "Song A", "Artist", null), TvItem("b", "Song B", "Artist", null))))
         compose.waitUntil(5_000) { focusedOn("$TAG_HOME/row0/0") }
+    }
+
+    /** 1.9.2: with the focus moved on (to the side navigation) before the rows come, the first card leaves it there. */
+    @Test fun rowsThatComeAfterTheListenerHasMovedOnLeaveTheFocusAlone() {
+        var shelves by mutableStateOf(emptyList<TvShelf>())
+        compose.setContent {
+            TvTheme(AppSettings()) {
+                Row {
+                    Box(Modifier.size(48.dp).testTag("side").focusable())
+                    CompositionLocalProvider(LocalTvScreen provides "section:HOME") {
+                        TvHomeScreen("Good evening", false, { null }, shelves, {}, {}, {}, { _, _ -> }, onSearch = {})
+                    }
+                }
+            }
+        }
+        compose.waitUntil(5_000) { focusedOn("$TAG_HOME/search") }
+        compose.onNodeWithTag("side").requestFocus()
+        compose.waitForIdle()
+        shelves = listOf(TvShelf("Quick picks", listOf(TvItem("a", "Song A", "Artist", null))))
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        assertTrue("the focus stays where the listener put it", focusedOn("side"))
     }
 }

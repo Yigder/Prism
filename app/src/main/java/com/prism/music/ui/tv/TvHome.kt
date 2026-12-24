@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -87,7 +88,9 @@ fun TvHomeScreen(
     // first item as on opening Home, not to the side navigation.
     val memory = LocalTvFocusMemory.current
     val screen = LocalTvScreen.current
-    if ((heroShown || shelves.isNotEmpty()) && memory.lastFocused[screen] == "$TAG_HOME/search") {
+    // Only while it has the focus (or Home is opening again): a listener who has moved on to the side navigation stays there.
+    val onSearchNow = remember { booleanArrayOf(false) }
+    if ((heroShown || shelves.isNotEmpty()) && memory.lastFocused[screen] == "$TAG_HOME/search" && (onSearchNow[0] || screen !in memory.landed)) {
         memory.lastFocused.remove(screen)
         memory.opening(screen)
     }
@@ -118,7 +121,7 @@ fun TvHomeScreen(
                     // Nothing to show yet (offline, or Home still loading): Search, so focus is never nowhere.
                     if (shelves.isEmpty() && onSearch != null) {
                         Spacer(Modifier.height(24.dp))
-                        TvButton(tr(R.string.search), onSearch, Modifier.tvItem("$TAG_HOME/search", entry = true), icon = PrismIcons.Search)
+                        TvButton(tr(R.string.search), onSearch, Modifier.onFocusChanged { onSearchNow[0] = it.isFocused }.tvItem("$TAG_HOME/search", entry = true), icon = PrismIcons.Search)
                     }
                 }
             }
