@@ -107,9 +107,10 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Casting:** muting no longer pauses, and skipping while a song loads behaves.
 - **Android Auto:** kept playlists and albums open offline, with up to 1,000 songs instead of 200. Lyrics try again after a failure and follow the source you picked.
 - **Lyrics:** they load when the connection comes back, and an instrumental no longer shows a Chinese note as its lyrics. Typewriter lyrics keep Center and Right.
-- **Links:** `/live/` and `/embed/` links open the song.
+- **Links:** `/live/` and `/embed/` links open the song. A link opened offline plays the song if it is on your phone, and says so if it isn't.
 - **Smart playlists:** Random order stays the same while you play, and artist and album rules match other alphabets in upper or lower case.
 - **Looks:** Undo also takes back a Look's icons and font.
+- **Canvas:** "Not now" closes the question "Use music videos?" in the player.
 - **Picture-in-picture:** when the next song has no video, the small window shows its cover instead of the whole player squeezed in.
 - **Status bar:** the clock and battery stay readable when night turns to day with the player open, and on Sync lyrics and Share to LRCLIB in light mode.
 - **Settings:** a damaged settings file no longer stops Prism from starting. A copy of it is kept.
@@ -118,6 +119,7 @@ Prism's whole code was read for faults before this release. What you may notice:
 - **Pages** that failed to load offline load again when the connection is back.
 - **On TV:** long playlists load to the end, a page that fails has Try again, Sing works after a seek, and signing out of YouTube keeps Spotify.
 - **Foldables:** half open, the lyrics, queue and stats stay above the fold.
+- **Arabic, Persian and Urdu:** big titles are drawn whole again. On Android 17 their letters came apart.
 - **Right-to-left languages:** sliders, song swipes, the color picker and the equalizer follow the direction you drag. The player's times stand at the right ends of the bar.
 - **Prism for Windows:** the seek bar moves the song when you let go, uploads and imports go on when you leave the page, links with a list play the list, several files open as one queue, long episodes take less memory, sound comes back after the output was unplugged, songs on an unplugged drive stay listed, and About has Check for updates.
 

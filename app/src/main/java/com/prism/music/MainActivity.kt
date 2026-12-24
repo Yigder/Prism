@@ -1667,10 +1667,30 @@ internal suspend fun loadWatchQueue(
     return WatchQueueStart(songs, start, source, counterparts, rest)
 }
 
-private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch {
-    val r = runCatching { c.ytm.next(videoId) }.getOrNull()
-    val song = r?.songs?.firstOrNull { it.id == videoId } ?: Song(videoId, tr(R.string.loading_2))
-    withContext(Dispatchers.Main) { c.player.playSingle(song) }
+private fun launchSingle(c: AppContainer, videoId: String) = c.scope.launch { playLinked(c, videoId) }
+
+/** Plays a link's one song (the phone and the TV); offline, a song Prism doesn't know says so instead. */
+internal suspend fun playLinked(c: AppContainer, videoId: String) {
+    val song = linkedSong(
+        videoId, tr(R.string.loading_2), c.network.isOnline(),
+        fetch = { withContext(Dispatchers.IO) { c.ytm.next(videoId) }.songs },
+        saved = { c.db.songs().get(videoId)?.toSong() },
+    )
+    withContext(Dispatchers.Main) {
+        if (song != null) c.player.playSingle(song)
+        else android.widget.Toast.makeText(c.app, tr(R.string.offline_not_on_phone), android.widget.Toast.LENGTH_SHORT).show()
+    }
+}
+
+/**
+ * A link's song: its details from YouTube ([fetch]), else as the phone has it ([saved]), else a [loading] stand-in while
+ * [online]. Offline an unknown song is null: the stand-in could never play, and it stayed in Speed dial and Replay as
+ * "Loading…" (1.9.1 check, Offline mode).
+ */
+internal suspend fun linkedSong(id: String, loading: String, online: Boolean, fetch: suspend () -> List<Song>, saved: suspend () -> Song?): Song? {
+    runCatching { fetch() }.getOrNull()?.firstOrNull { it.id == id }?.let { return it }
+    val known = runCatching { saved() }.getOrNull()
+    return known?.takeIf { it.title != loading } ?: Song(id, loading).takeIf { online || known != null }
 }
 
 private fun launchWatchQueue(c: AppContainer, videoId: String, playlistId: String) = c.scope.launch {
