@@ -527,7 +527,7 @@ fun PrismDesktopShell(
         if (videoFills) fullScreen?.enterForVideo() else fullScreen?.videoLeft()
     }
     // Filled, and there is a picture to leave (the phone's player and a song without one draw none): what Esc takes first.
-    val videoShown = videoFills && !fullPlayerTheirs && videos?.video?.collectAsState()?.value.let { it != null && it.songId == playerState.current?.id }
+    val videoShown = videoFills && !fullPlayerTheirs && videos?.video?.collectAsState()?.value != null
     val videoEscape by rememberUpdatedState(videoShown)
 
     val shortcutActions = remember(player, navigator, onToggleMiniPlayer, fullScreen, videos) {
