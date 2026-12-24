@@ -824,11 +824,14 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      */
     private fun keepEarlier() { queueBefore()?.let(earlier::keep) }
 
+    /** "While it's paused, nothing you play or search is kept": no earlier queue is written then either. */
+    private fun historyPaused() = com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)
+
     /** What [keepEarlier] keeps, put together off the main thread; null when there's nothing to keep. */
     internal fun queueBefore(): (() -> EarlierQueue?)? {
         // (A new queue still waiting on the fade-out: the one on the player was looked at when that was asked for, and
         // what's known about the queue is the new one's by now.)
-        if (c.isTv || heldForQueue != null) return null
+        if (c.isTv || heldForQueue != null || historyPaused()) return null
         return runCatching {
             val p = player
             val autoplay = tr(R.string.autoplay)
@@ -846,7 +849,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /**
      * A tap on an earlier queue: it comes back at its song and place, with shuffle and repeat as they were, and plays.
-     * The queue it takes over from is kept in its place, so nothing is lost. Not during a party.
+     * The queue it takes over from is kept in its place, so nothing is lost. Not during a party. While history is paused
+     * the list stays as it is: the queue taken over from isn't kept, and the one tapped keeps its entry and its place.
      */
     fun playEarlier(id: String) {
         // (Whatever is asked for while it's being read is the later wish.)
@@ -864,7 +868,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             // comes up, is the one that goes.
             var replaced: (() -> EarlierQueue?)? = null
             withPlayer { p ->
-                replaced = runCatching { EarlierQueues.snapshot(p, c.queue, tr(R.string.autoplay), force = true) }.getOrNull()
+                replaced = if (historyPaused()) null
+                else runCatching { EarlierQueues.snapshot(p, c.queue, tr(R.string.autoplay), force = true) }.getOrNull()
                 service?.dropAutoplay()
             }
             bringBack(q, entry.source) { items }
@@ -881,7 +886,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
                 // Saved as the queue there is before its entry goes; off the main thread, as it may be a long one.
                 val before = replaced
                 val saved = { ok: Boolean ->
-                    if (ok) earlier.remove(id)
+                    if (ok && !historyPaused()) earlier.remove(id)
                     before?.let(earlier::keep)
                     Unit
                 }

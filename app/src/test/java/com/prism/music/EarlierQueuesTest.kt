@@ -19,6 +19,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.data.Backup
 import com.prism.music.data.BackupPart
+import com.prism.music.data.HistoryPause
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.local.LocalMusic
 import com.prism.music.data.model.Song
@@ -255,6 +256,62 @@ class EarlierQueuesTest {
         val saved = InnerTube.json.decodeFromString(SavedQueue.serializer(), File(app.filesDir, "queue.json").readText())
         assertEquals("alpha2", saved.songs[saved.index].id)
         c.player.earlier.clear()
+        assertEquals(emptyList<String>(), names())
+    }
+
+    // ------------------------------------------------------------ While history is paused
+
+    private fun pauseHistory(until: Long) {
+        c.settings.setHistoryPausedUntil(until)
+        waitFor("history paused until $until") { c.settings.current.behavior.historyPausedUntil == until }
+    }
+
+    @Test fun nothingIsKeptWhileHistoryIsPaused() {
+        play("alpha")
+        listen()
+        play("beta")
+        listen()
+        pauseHistory(HistoryPause.FOREVER)
+        play("gamma")
+        listen()
+        play("delta")
+        assertEquals("only what was kept before", listOf("alpha"), names())
+        pauseHistory(0)
+        listen()
+        play("epsilon")
+        assertEquals(listOf("delta", "alpha"), names())
+    }
+
+    /** Neither is the one it takes over from written down, nor does the one tapped get lost. */
+    @Test fun aTapWhileHistoryIsPausedLeavesTheListAsItIs() {
+        play("alpha", at = 1)
+        listen(2, 42_000)
+        play("beta")
+        settle()
+        pauseHistory(HistoryPause.FOREVER)
+        c.player.playEarlier(c.player.earlier.rows.value.single().id)
+        waitFor("alpha back") { player.currentMediaItem?.mediaId == "alpha2" && player.playWhenReady }
+        waitABit()
+        assertEquals(listOf("alpha"), names())
+        assertEquals(42_000L, kept().single().queue.positionMs)
+        pauseHistory(0)
+        play("gamma")
+        assertEquals("one entry for it, not two", listOf("alpha"), names())
+    }
+
+    @Test fun songsHeardWhileHistoryIsPausedDoNotCount() {
+        c.player.testPlayer = null
+        val p = serviceUp()
+        c.player.testPlayer = p
+        pauseHistory(HistoryPause.FOREVER)
+        play("alpha")
+        p.play()
+        idle()
+        p.seekTo(1, 0)
+        idle()
+        assertEquals(emptySet<String>(), c.queue.heard!!.toSet())
+        pauseHistory(0)
+        play("beta")
         assertEquals(emptyList<String>(), names())
     }
 
