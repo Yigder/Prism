@@ -195,28 +195,38 @@ internal fun tvFit(solid: Int, gaps: Int, room: Int): TvFit {
     return TvFit(share, room / (solid + gaps * share))
 }
 
+internal val TV_QUEUE_WIDTH = 460.dp
+
 /**
  * The queue (TV): a panel over the player's right side, the playing song first, the rest under "Up next". Focus
- * opens on the next song; OK plays it, holding OK opens its menu (play next, remove); Back or Left closes the panel.
+ * opens on the next song; OK plays it, holding OK (or Menu) opens its menu (play next, remove: [onHold], whose
+ * focusRow puts focus on another row); Back or Left closes the panel.
  */
 @Composable
-fun BoxScope.TvQueuePanel(source: String?, songs: List<TvSong>, current: Int, onSong: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun BoxScope.TvQueuePanel(
+    source: String?, songs: List<TvSong>, current: Int, onSong: (Int) -> Unit, modifier: Modifier = Modifier,
+    onHold: ((row: Int, back: () -> Boolean, focusRow: (Int) -> Boolean) -> Unit)? = null,
+) {
     val scheme = MaterialTheme.colorScheme
     Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(Color.Transparent, scheme.background.copy(alpha = 0.85f)))))
     Column(
-        modifier.align(Alignment.CenterEnd).fillMaxHeight().width(460.dp).tvGlass(TvShapes.panelStart, TvPanelOverPage).padding(vertical = 27.dp, horizontal = 24.dp).testTag(TAG_QUEUE),
+        modifier.align(Alignment.CenterEnd).fillMaxHeight().width(TV_QUEUE_WIDTH).tvGlass(TvShapes.panelStart, TvPanelOverPage).padding(vertical = 27.dp, horizontal = 24.dp).testTag(TAG_QUEUE),
     ) {
         Text(tr(R.string.up_next), style = MaterialTheme.typography.headlineSmall, color = scheme.onSurface)
         if (source != null) Text(tr(R.string.tv_playing_from, source), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(12.dp))
         // Opens at the playing song, so the next one (focus's place) is drawn however far down the queue it is.
         val list = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = current.coerceIn(0, (songs.size - 1).coerceAtLeast(0)))
+        val rows = androidx.compose.runtime.remember { HashMap<Int, androidx.compose.ui.focus.FocusRequester>() }
+        val focusRow: (Int) -> Boolean = { rows[it]?.requestFocus() ?: false }
         LazyColumn(Modifier.rememberedFocus(), state = list, contentPadding = PaddingValues(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             itemsIndexed(songs) { i, s ->
+                val row = rows.getOrPut(i) { androidx.compose.ui.focus.FocusRequester() }
                 TvSongRow(
                     s.title, s.artist, s.length, { onSong(i) },
                     // The next song; on the last song, that one (focus is never left behind the panel).
-                    modifier = Modifier.tvItem("$TAG_QUEUE/$i", entry = i == (current + 1).coerceAtMost(songs.lastIndex)),
+                    modifier = Modifier.focusRequester(row).tvItem("$TAG_QUEUE/$i", entry = i == (current + 1).coerceAtMost(songs.lastIndex))
+                        .tvHold(onHold?.let { hold -> { back -> hold(i, back, focusRow) } }),
                     art = s.art, playing = i == current,
                 )
             }

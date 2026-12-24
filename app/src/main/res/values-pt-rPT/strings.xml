@@ -4126,6 +4126,7 @@
     <string name="tv_library_signed_out">Inicie sessão para ver aqui as suas playlists, álbuns, artistas e músicas de que gosta no YouTube Music.</string>
     <string name="tv_search_how">Prima OK na linha de pesquisa para escrever com o comando.</string>
     <string name="tv_search_voice_how">Ou escolha o microfone ao lado e diga uma música, um artista ou um álbum.</string>
+    <string name="tv_hold_hint">Mantenha OK premido numa música para ver mais</string>
     <string name="sing_quick_slow">Este telemóvel é demasiado lento para a separação completa, por isso o Cantar usa o modo rápido: retira o que está no centro da mistura, onde a voz costuma estar. É menos limpo, e uma música mono fica como está.</string>
     <string name="sing_mono_song">Esta música é mono: o modo rápido não consegue retirar-lhe a voz, por isso toca como está.</string>
     <string name="tv_sing_measured">Esta TV separa as músicas %1$s× mais depressa do que elas tocam.</string>

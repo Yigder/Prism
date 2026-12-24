@@ -40,6 +40,7 @@ fun TvMoodPage(mood: MoodItem, nav: TvNav) {
     val loaded = shelves ?: run { TvStarting {}; return }
     val rows = remember(loaded) { loaded.mapNotNull { s -> s.items.take(20).takeIf { it.isNotEmpty() }?.let { s.title to it } } }
     val tvShelves = remember(rows) { rows.map { (title, items) -> TvShelf(title, items.map { it.toTvItem() }) } }
+    val menu = LocalTvSongMenu.current
     TvHomeScreen(
         mood.title, playing = false, now = { null }, shelves = tvShelves,
         onPlayPause = {}, onOpenPlayer = {}, onOpenLyrics = {},
@@ -50,5 +51,6 @@ fun TvMoodPage(mood: MoodItem, nav: TvNav) {
                 Toast.makeText(context, tr(R.string.couldn_t_start, item.title), Toast.LENGTH_SHORT).show()
         },
         heroAt = -1,
+        hold = { r, i -> menu.holdFor(c, nav, (rows.getOrNull(r)?.second?.getOrNull(i) as? com.prism.music.data.model.SongItem)?.song) },
     )
 }

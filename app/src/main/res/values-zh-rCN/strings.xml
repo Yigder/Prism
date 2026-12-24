@@ -4014,6 +4014,7 @@
     <string name="tv_library_signed_out">登录后可在这里看到你在 YouTube Music 的播放列表、专辑、艺人和赞过的歌曲。</string>
     <string name="tv_search_how">在搜索栏上按 OK，即可用遥控器输入。</string>
     <string name="tv_search_voice_how">或者选择旁边的麦克风，说出歌曲、艺人或专辑名称。</string>
+    <string name="tv_hold_hint">长按歌曲上的 OK 键查看更多</string>
     <string name="sing_quick_slow">这台手机太慢，跑不动完整分离，所以跟唱改用快速方式：去掉混音中间的声音，人声通常就在那里。效果没那么干净，单声道歌曲会保持原样。</string>
     <string name="sing_mono_song">这首歌是单声道：快速方式无法去掉其中的人声，所以按原样播放。</string>
     <string name="tv_sing_measured">这台电视分离歌曲的速度是播放速度的 %1$s 倍。</string>

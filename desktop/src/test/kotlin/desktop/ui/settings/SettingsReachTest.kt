@@ -165,7 +165,8 @@ class SettingsReachTest {
         // 474: headphones and cars whose connecting plays on (resume_devices, 1.9.2), C; the shuffle's order (shuffle_order, 1.9.2),
         // D; Spotify links and Prism's name on shared cards (share_spotify_links, name_on_cards, 1.9.2), A.
         // 475: "Mono sound" (mono_sound, 1.9.2), D: Windows has its own mono audio.
-        assertEquals("rows in the map", 475, map.size)
+        // 476: whether the TV's "Hold OK on a song" note was shown (tv_hold_hint_seen, 1.9.2 TV1), C.
+        assertEquals("rows in the map", 476, map.size)
         // 281: "stop when swiped away" is C on a computer (the close button has the desktop's own key, 7 Dec).
         // 284: the equalizer and Prism Spatial (eq, soft_spatial, soft_spatial_amount) are A since the desktop's own sound
         // chain runs them (milestone 4, B16 and B17).

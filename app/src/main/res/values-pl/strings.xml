@@ -4182,6 +4182,7 @@
     <string name="tv_library_signed_out">Zaloguj się, aby zobaczyć tu swoje playlisty, albumy, wykonawców i polubione utwory z YouTube Music.</string>
     <string name="tv_search_how">Naciśnij OK na wierszu wyszukiwania, aby pisać pilotem.</string>
     <string name="tv_search_voice_how">Albo wybierz mikrofon obok i powiedz tytuł utworu, wykonawcę lub album.</string>
+    <string name="tv_hold_hint">Przytrzymaj OK na utworze, aby zobaczyć więcej</string>
     <string name="sing_quick_slow">Ten telefon jest zbyt wolny na pełne oddzielanie, więc Śpiewaj używa szybkiego sposobu: usuwa to, co jest w środku miksu, gdzie zwykle jest głos. Efekt jest mniej czysty, a utwór mono pozostaje bez zmian.</string>
     <string name="sing_mono_song">Ten utwór jest mono: szybki sposób nie usunie z niego głosu, więc gra bez zmian.</string>
     <string name="tv_sing_measured">Ten telewizor oddziela utwory %1$s× szybciej, niż są odtwarzane.</string>

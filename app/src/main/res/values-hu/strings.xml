@@ -4070,6 +4070,7 @@
     <string name="tv_library_signed_out">Jelentkezz be, és itt látod a YouTube Music lejátszási listáidat, albumaidat, előadóidat és kedvelt dalaidat.</string>
     <string name="tv_search_how">Nyomd meg az OK-t a keresősoron, és gépelj a távirányítóval.</string>
     <string name="tv_search_voice_how">Vagy válaszd a mellette lévő mikrofont, és mondj egy dalt, előadót vagy albumot.</string>
+    <string name="tv_hold_hint">További lehetőségekhez tartsd lenyomva az OK-t egy dalon</string>
     <string name="sing_quick_slow">Ez a telefon túl lassú a teljes szétválasztáshoz, ezért az Éneklés a gyors módot használja: kiveszi, ami a keverés közepén szól, ahol általában az ének van. Kevésbé tiszta, és egy monó dal úgy marad, ahogy van.</string>
     <string name="sing_mono_song">Ez a dal monó: a gyors mód nem tudja kivenni belőle az éneket, ezért úgy szól, ahogy van.</string>
     <string name="tv_sing_measured">Ez a tévé a lejátszásuknál %1$s×-ször gyorsabban választja szét a dalokat.</string>

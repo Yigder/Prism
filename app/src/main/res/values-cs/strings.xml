@@ -4182,6 +4182,7 @@
     <string name="tv_library_signed_out">Přihlaste se a uvidíte tu své playlisty, alba, interprety a oblíbené skladby z YouTube Music.</string>
     <string name="tv_search_how">Stiskněte OK na řádku hledání a pište ovladačem.</string>
     <string name="tv_search_voice_how">Nebo vyberte mikrofon vedle něj a řekněte skladbu, interpreta nebo album.</string>
+    <string name="tv_hold_hint">Podržením OK na skladbě zobrazíte další možnosti</string>
     <string name="sing_quick_slow">Tento telefon je na úplné oddělení hlasu příliš pomalý, takže Zpívání použije rychlý způsob: odstraní to, co je uprostřed mixu, kde obvykle bývá hlas. Je méně čistý a mono skladba zůstane, jak je.</string>
     <string name="sing_mono_song">Tato skladba je mono: rychlý způsob z ní hlas odstranit nedokáže, takže hraje, jak je.</string>
     <string name="tv_sing_measured">Tato televize odděluje skladby %1$s× rychleji, než hrají.</string>

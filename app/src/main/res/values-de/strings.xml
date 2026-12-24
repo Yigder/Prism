@@ -4070,6 +4070,7 @@
     <string name="tv_library_signed_out">Melde dich an, um hier deine Playlists, Alben, Künstler und Lieblingssongs aus YouTube Music zu sehen.</string>
     <string name="tv_search_how">Drück OK auf der Suchzeile, um mit der Fernbedienung zu tippen.</string>
     <string name="tv_search_voice_how">Oder wähl das Mikrofon daneben und sag einen Song, Künstler oder ein Album.</string>
+    <string name="tv_hold_hint">Halte OK auf einem Song gedrückt, um mehr zu sehen</string>
     <string name="sing_quick_slow">Dieses Handy ist für die volle Trennung zu langsam, deshalb nutzt Mitsingen den schnellen Weg: Es nimmt heraus, was in der Mitte des Mixes liegt, wo meist die Stimme ist. Das klingt weniger sauber, und ein Mono-Song bleibt, wie er ist.</string>
     <string name="sing_mono_song">Dieser Song ist mono: Der schnelle Weg kann seine Stimme nicht herausnehmen, deshalb läuft er, wie er ist.</string>
     <string name="tv_sing_measured">Dieser Fernseher trennt Songs %1$s× so schnell, wie sie spielen.</string>

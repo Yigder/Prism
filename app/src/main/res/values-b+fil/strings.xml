@@ -4070,6 +4070,7 @@
     <string name="tv_library_signed_out">Mag-sign in para makita rito ang mga playlist, album, artist at gusto mong kanta mula sa YouTube Music.</string>
     <string name="tv_search_how">Pindutin ang OK sa linya ng paghahanap para mag-type gamit ang remote.</string>
     <string name="tv_search_voice_how">O piliin ang mikropono sa tabi nito at sabihin ang kanta, artist o album.</string>
+    <string name="tv_hold_hint">Pindutin nang matagal ang OK sa kanta para sa iba pa</string>
     <string name="sing_quick_slow">Masyadong mabagal ang phone na ito para sa buong paghihiwalay, kaya ginagamit ng Kumanta ang mabilis na paraan: inaalis nito ang nasa gitna ng mix, kung saan karaniwang naroon ang boses. Hindi ito kasinglinis, at mananatili ang mono na kanta kung ano ito.</string>
     <string name="sing_mono_song">Mono ang kantang ito: hindi maalis ng mabilis na paraan ang boses nito, kaya tutugtog ito nang ganoon pa rin.</string>
     <string name="tv_sing_measured">Naghihiwalay ang TV na ito ng mga kanta nang %1$s× kasing-bilis ng pagtugtog nila.</string>

@@ -4126,6 +4126,7 @@
     <string name="tv_library_signed_out">Connectez-vous pour voir ici vos playlists, albums, artistes et titres aimés de YouTube Music.</string>
     <string name="tv_search_how">Appuyez sur OK sur la ligne de recherche pour taper avec la télécommande.</string>
     <string name="tv_search_voice_how">Ou choisissez le micro à côté et dites un titre, un artiste ou un album.</string>
+    <string name="tv_hold_hint">Maintenez OK sur un titre pour plus d’options</string>
     <string name="sing_quick_slow">Ce téléphone est trop lent pour la séparation complète, donc Chanter utilise la méthode rapide : il retire ce qui est au centre du mixage, là où se trouve d\'habitude la voix. C\'est moins net, et une chanson mono reste telle quelle.</string>
     <string name="sing_mono_song">Cette chanson est en mono : la méthode rapide ne peut pas en retirer la voix, elle est donc jouée telle quelle.</string>
     <string name="tv_sing_measured">Ce téléviseur sépare les chansons %1$s× plus vite qu\'elles ne se jouent.</string>

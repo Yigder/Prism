@@ -156,6 +156,7 @@ class SettingsReachTest {
         Allowed("new_install_look", Why.FLAG, "the first start wrote a new install's own defaults: Prism's Look keeps them on (1.8.7.6)"),
         Allowed("setup_step", Why.FLAG, "where a new install's set-up is (1.9.1): gone once it is over"),
         Allowed("tv_welcomed", Why.FLAG, "the TV's welcome was shown"),
+        Allowed("tv_hold_hint_seen", Why.FLAG, "the TV's note about holding OK on a song was shown (1.9.2)"),
         // Written by another setting's control, never alone.
         Allowed("performance_offered", Why.WRITTEN_WITH, "Home's Performance mode card was answered", with = "performance_mode"),
         Allowed("font_stamp", Why.WRITTEN_WITH, "when a font was last imported, so the app reloads it", with = "font_choice"),

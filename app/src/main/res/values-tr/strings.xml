@@ -4070,6 +4070,7 @@
     <string name="tv_library_signed_out">YouTube Music\'teki çalma listelerini, albümlerini, sanatçılarını ve beğendiğin şarkıları burada görmek için oturum aç.</string>
     <string name="tv_search_how">Kumandayla yazmak için arama satırında OK\'e bas.</string>
     <string name="tv_search_voice_how">Ya da yanındaki mikrofonu seç ve bir şarkı, sanatçı veya albüm söyle.</string>
+    <string name="tv_hold_hint">Daha fazlası için bir şarkıda OK\'e basılı tut</string>
     <string name="sing_quick_slow">Bu telefon tam ayırma için fazla yavaş, bu yüzden Sing hızlı yolu kullanıyor: miksin ortasında, sesin genellikle bulunduğu yerdekini çıkarır. Daha az temizdir ve mono bir şarkı olduğu gibi kalır.</string>
     <string name="sing_mono_song">Bu şarkı mono: hızlı yol vokalini çıkaramaz, bu yüzden olduğu gibi çalar.</string>
     <string name="tv_sing_measured">Bu TV şarkıları çaldıkları hızın %1$s katı hızla ayırır.</string>

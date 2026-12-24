@@ -4014,6 +4014,7 @@
     <string name="tv_library_signed_out">Đăng nhập để xem danh sách phát, album, nghệ sĩ và bài hát đã thích từ YouTube Music tại đây.</string>
     <string name="tv_search_how">Nhấn OK trên dòng tìm kiếm để nhập bằng điều khiển.</string>
     <string name="tv_search_voice_how">Hoặc chọn micrô bên cạnh và nói tên bài hát, nghệ sĩ hoặc album.</string>
+    <string name="tv_hold_hint">Nhấn giữ OK trên một bài hát để xem thêm</string>
     <string name="sing_quick_slow">Điện thoại này quá chậm cho chế độ tách đầy đủ, nên Hát cùng dùng cách nhanh: bỏ phần nằm giữa bản phối, nơi thường có giọng hát. Kết quả kém sạch hơn, và bài mono vẫn giữ nguyên.</string>
     <string name="sing_mono_song">Bài này là mono: cách nhanh không bỏ được giọng hát, nên bài phát nguyên như cũ.</string>
     <string name="tv_sing_measured">TV này tách bài nhanh gấp %1$s lần tốc độ phát.</string>
