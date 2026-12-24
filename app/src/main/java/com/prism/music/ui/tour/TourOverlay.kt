@@ -244,8 +244,8 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
 
     Box(
         Modifier.fillMaxSize().graphicsLayer { alpha = shown }
-            .background(Color(0xF20B0A10))
-            // Taps on the dimmed app behind do nothing while the tour is up.
+            .background(TOUR_BACK)
+            // Taps on the app behind do nothing while the tour is up.
             .clickable(remember { MutableInteractionSource() }, indication = null) {},
     ) {
         // The split light, faint, behind the cards.
@@ -415,3 +415,6 @@ private fun Dots(count: Int, current: Int) {
         )
     }
 }
+
+/** What's new's pages cover the app whole: over a light Look, a see-through black left Home's dark text to read through them. */
+internal val TOUR_BACK = Color(0xFF0B0A10)

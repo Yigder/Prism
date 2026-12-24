@@ -76,6 +76,7 @@ The new things below are in the Android app; a line says so when it is on Window
 
 - **Updating by hand while Prism Music is open (Windows):** press OK when the installer asks and it closes Prism Music for you, where it waited half a minute and then said it couldn't. Your place in the queue is kept, also when you sign out or shut the PC down.
 - **Music files opened with Prism Music (Windows)** still play after a restart, where the queue came back but its songs wouldn't start. A file that was moved or deleted says so.
+- **What's new** no longer lets Home's text show through its pages with a light Look.
 - **Uninstalling on Windows** also takes away the `prism://` links and Prism Music's entry in "Open with". Your music data stays, as before.
 - **Swipe feed remembers:** songs you swiped past don't come back for 30 days; when nothing new is left, the ones you saw longest ago come back first (#899).
 - **Signed out of YouTube Music without your doing:** Home says so once, with a button to sign in again, and Library keeps your lists instead of looking empty.

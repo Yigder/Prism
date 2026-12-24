@@ -29,6 +29,11 @@ class TourTest {
     private val newest get() = Tour.steps.maxOf { it.since }
     private fun cardsOf(release: Int) = Tour.steps.filter { it.since == release }
 
+    /** Home's words showed through the pages over a light Look (seen on 1.9.1). */
+    @Test fun theAppBehindTheWhatsNewPagesDoesNotShow() {
+        org.junit.Assert.assertEquals(1f, com.prism.music.ui.tour.TOUR_BACK.alpha, 0f)
+    }
+
     /** A new install is not shown the history (it gets First steps); every step is still there for the Guide. */
     @Test
     fun aNewInstallIsNotShownTheHistory() {
