@@ -41,6 +41,32 @@ class YouTubeRefusedException(code: Int) : InnerTubeException(CoreStrings.text(C
 }
 
 /**
+ * For work Prism does by itself that asks for many pages one after the other (a look round the listener's artists): when
+ * to stop asking. Google's page and "too many requests" stop it at once; a plain 403 can be about that one page, so it
+ * takes [IN_A_ROW] running. One for each run.
+ */
+class RefusalStop {
+    private var row = 0
+    /** The last answer was a refusal: a run that got no answer at all had that for its reason. */
+    val refused: Boolean get() = row > 0
+
+    /** What the last request brought ([failure]: null when it was answered). True: ask nothing more this time. */
+    fun after(failure: Throwable?): Boolean {
+        val refusal = (failure as? InnerTubeException)?.takeIf { it.refused }
+        // Offline, or a page that's gone, says nothing either way.
+        if (refusal == null) { if (failure == null) row = 0; return false }
+        row++
+        return refusal is YouTubeRefusedException || refusal.code == 429 || row >= IN_A_ROW
+    }
+
+    companion object {
+        const val IN_A_ROW = 3
+        /** How long such work then rests: asked again at every look at Home, YouTube goes on refusing (I346). */
+        const val REST_MS = 6 * 3_600_000L
+    }
+}
+
+/**
  * Minimal client for YouTube Music's private "InnerTube" API (the same API the
  * music.youtube.com web app uses). Authenticated requests use the signed-in
  * browser cookies plus a SAPISIDHASH authorization header.
@@ -62,6 +88,8 @@ class InnerTube(
         const val BASE = "https://music.youtube.com/youtubei/v1/"
         const val ORIGIN = "https://music.youtube.com"
         private const val REFRESH_GAP_MS = 10_000L
+        /** After a 403 that reading the page again didn't help, how long that kind of request is sent only once. */
+        internal const val ONCE_MS = 60_000L
         /** How long what Prism does by itself leaves alone what Google has just refused. */
         const val REFUSED_WAIT_MS = 2 * 60_000L
         private const val CLOCK_OFF_MS = 5 * 60_000L
@@ -296,15 +324,28 @@ class InnerTube(
         if (news) runCatching { CoreLog.diag("network", "Google is refusing this internet connection (HTTP $code, its own page) on $kind") }
     }
 
-    /** [send] once more, after [refreshAfterRefusal], when YouTube said 403. The second answer stands, whatever it is. */
-    private inline fun <T> retryOnce403(send: () -> T): T = try {
+    /** Each endpoint whose 403 stood after [refreshAfterRefusal] too, with the account asking and when. */
+    private val stood = java.util.concurrent.ConcurrentHashMap<String, Pair<ReadFor, Long>>()
+
+    /**
+     * [send] once more, after [refreshAfterRefusal], when YouTube said 403. The second answer stands, whatever it is; if
+     * it's a 403 too, the version and visitor id weren't the reason, and [endpoint] isn't sent twice again for [ONCE_MS]
+     * (a run of refused requests was twice as long as it had to be).
+     */
+    private inline fun <T> retryOnce403(endpoint: String, send: () -> T): T = try {
         send()
     } catch (e: InnerTubeException) {
         // Google's page: not a stale version or visitor id, and another request only adds to what it counts.
         if (e.code != 403 || e is YouTubeRefusedException) throw e
+        if (stood[endpoint]?.let { (account, at) -> account.still(current) && clock() - at in 0 until ONCE_MS } == true) throw e
         CoreLog.w("InnerTube", "YouTube Music answered 403; reading its client version and visitor id again, then once more")
         refreshAfterRefusal()
-        send()
+        try {
+            send().also { stood.remove(endpoint) }
+        } catch (again: InnerTubeException) {
+            if (again.code == 403) stood[endpoint] = ReadFor(current) to clock()
+            throw again
+        }
     }
 
     /** Reads VISITOR_DATA and DATASYNC_ID for a freshly signed-in cookie. */
@@ -318,7 +359,7 @@ class InnerTube(
     suspend fun post(endpoint: String, body: JsonObject = JsonObject(emptyMap()), query: String = ""): JsonObject =
         withContext(Dispatchers.IO) {
             ensureClientVersion()
-            retryOnce403 { postWithPlainFallback(endpoint, body, query) }
+            retryOnce403(endpoint) { postWithPlainFallback(endpoint, body, query) }
         }
 
     /**
@@ -356,7 +397,7 @@ class InnerTube(
     suspend fun postAnonymous(endpoint: String, body: JsonObject = JsonObject(emptyMap()), query: String = ""): JsonObject =
         withContext(Dispatchers.IO) {
             ensureClientVersion()
-            retryOnce403 { postOnce(endpoint, body, query, anonymous = true) }
+            retryOnce403(endpoint) { postOnce(endpoint, body, query, anonymous = true) }
         }
 
     /**

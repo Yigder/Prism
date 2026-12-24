@@ -109,7 +109,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism Music says so and offers Try again instead of asking you to sign in.
 - **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
 - **Google speaker groups:** streamed songs go to a group as they come, about a tenth of the data, which should end the constant buffering (#793).
-- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried. The season's mixes stop at the first refusal too.
+- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried. The season's mixes and the look for your artists' new releases stop at the first refusal too, and rest for hours.
 
 ## 1.9.1
 

@@ -220,6 +220,32 @@ class HomeSectionsRulesTest {
         assertTrue(r.due())
     }
 
+    @Test fun aRefusedLookStopsAndRestsForHours() = runBlocking {
+        var clock = now
+        val asked = mutableListOf<String>()
+        var refuse = true
+        val file = File(tmp.root, "release_radar.json")
+        fun radar() = NewReleases(file, { id ->
+            asked += id
+            if (refuse && id != "UC1") throw com.prism.music.data.innertube.YouTubeRefusedException(403) else page("a$id" to "Single • 2026")
+        }, pageGapMs = 0, now = { clock })
+        val artists = (1..60).map { NewReleases.Artist("UC$it", "Made-up Artist $it") }
+        val r = radar()
+        r.refresh(artists)
+        assertEquals("nothing after the refusal", listOf("UC1", "UC2"), asked)
+        assertFalse("nor at the next look at Home", r.due())
+        assertFalse("nor by a Prism opened again", radar().due())
+        r.refresh(artists)
+        assertEquals(2, asked.size)
+        // Hours later the whole look.
+        clock += 6 * 3_600_000L
+        refuse = false
+        assertTrue(r.due())
+        r.refresh(artists)
+        assertEquals(62, asked.size)
+        assertFalse(r.due())
+    }
+
     @Test fun kindsYearsAndTheWatchList() {
         assertEquals("Single" to 2026, NewReleases.kindAndYear("Single • 2026"))
         assertEquals("Album" to 2024, NewReleases.kindAndYear("2024"))

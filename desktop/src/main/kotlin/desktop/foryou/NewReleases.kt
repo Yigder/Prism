@@ -1,5 +1,6 @@
 package desktop.foryou
 
+import com.prism.music.data.innertube.RefusalStop
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistPage
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +46,11 @@ class NewReleases(
     }
 
     @Serializable
-    data class Kept(val releases: List<Release> = emptyList(), val checked: Set<String> = emptySet(), val lastRun: Long = 0)
+    data class Kept(
+        val releases: List<Release> = emptyList(), val checked: Set<String> = emptySet(), val lastRun: Long = 0,
+        /** When YouTube refused the last look round (0: it didn't). */
+        val refusedAt: Long = 0,
+    )
 
     data class Artist(val id: String, val name: String)
 
@@ -73,9 +78,12 @@ class NewReleases(
         k.releases.filter { !it.baseline && it.year >= today.year - 1 && isRecent(it, today, DAYS_SHOWN) }.sortedByDescending { it.firstSeenAt }
 
     /** It's been three days or more since the last look round (or there's never been one). */
-    fun due(): Boolean = now() - kept.lastRun > 3 * 86_400_000L
+    fun due(): Boolean = now() - kept.lastRun > 3 * 86_400_000L && now() - kept.refusedAt !in 0 until RefusalStop.REST_MS
 
-    /** Looks round [artists] when [due] (or [force]d); the number of new releases found. */
+    /**
+     * Looks round [artists] when [due] (or [force]d); the number of new releases found. Once YouTube refuses, it stops
+     * there and keeps what it found, and the whole look is due again after a rest (I346).
+     */
     suspend fun refresh(artists: List<Artist>, force: Boolean = false): Int = lock.withLock {
         if (com.prism.music.data.OfflineMode.active) return@withLock 0
         if (!force && !due()) return@withLock 0
@@ -85,9 +93,13 @@ class NewReleases(
         var answered = 0
         val checked = k.checked.toMutableSet()
         val releases = k.releases.toMutableList()
+        val stop = RefusalStop()
+        var stopped = false
         for ((i, a) in artists.distinctBy { it.id }.take(MAX_ARTISTS).withIndex()) {
             if (i > 0 && pageGapMs > 0) delay(pageGapMs)
-            val page = runCatching { withContext(Dispatchers.IO) { artistPage(a.id) } }.getOrNull() ?: continue
+            val asked = runCatching { withContext(Dispatchers.IO) { artistPage(a.id) } }
+            if (stop.after(asked.exceptionOrNull())) { stopped = true; break }
+            val page = asked.getOrNull() ?: continue
             answered++
             val known = releases.filter { it.artistId == a.id }.map { it.id }.toSet()
             val first = a.id !in checked
@@ -96,6 +108,10 @@ class NewReleases(
                 if (!first) found++
             }
             checked += a.id
+        }
+        if (stopped || answered == 0 && stop.refused) {
+            save(Kept(releases, checked, k.lastRun, refusedAt = now()))
+            return@withLock found
         }
         // Not one page answered (offline, YouTube down): that was no look, so it stays due.
         if (answered == 0 && artists.isNotEmpty()) return@withLock 0

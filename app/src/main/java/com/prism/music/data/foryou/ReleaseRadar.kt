@@ -18,6 +18,7 @@ import com.prism.music.AppContainer
 import com.prism.music.container
 import com.prism.music.data.Notifications
 import com.prism.music.data.db.ReleaseEntity
+import com.prism.music.data.innertube.RefusalStop
 import com.prism.music.data.innertube.arr
 import com.prism.music.data.innertube.str
 import com.prism.music.data.model.AlbumItem
@@ -53,7 +54,14 @@ import java.util.concurrent.TimeUnit
  * It makes the "New releases" page, Home's section, a Release Radar playlist (rebuilt each Friday: every song of new
  * singles and EPs, the three most played of new albums, up to 40) and, for starred artists, a notification.
  */
-class ReleaseRadar(private val c: AppContainer) {
+class ReleaseRadar internal constructor(
+    private val c: AppContainer,
+    private val pageGapMs: Long,
+    /** An artist's page (YouTube Music's); a test has its own. */
+    private val artistPage: suspend (String) -> ArtistPage,
+) {
+    constructor(c: AppContainer) : this(c, PAGE_GAP_MS, { c.ytm.artist(it) })
+
     private val prefs = c.app.getSharedPreferences("release_radar", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
     private val lock = Mutex()
@@ -62,7 +70,10 @@ class ReleaseRadar(private val c: AppContainer) {
     val running: StateFlow<Boolean> = _running
 
     /** It's been three days or more since the last look round (or there's never been one). */
-    fun due() = System.currentTimeMillis() - prefs.getLong(LAST_RUN, 0) > 3 * 86_400_000L
+    fun due() = System.currentTimeMillis() - prefs.getLong(LAST_RUN, 0) > 3 * 86_400_000L && !resting()
+
+    /** YouTube refused the last look round, less than [RefusalStop.REST_MS] ago: Prism doesn't look by itself for now. */
+    private fun resting() = System.currentTimeMillis() - prefs.getLong(REFUSED_AT, 0) in 0 until RefusalStop.REST_MS
 
     /** When the New releases page was last open: what was found since is news to the family door. */
     val pageSeenAt: Long get() = prefs.getLong(PAGE_SEEN, 0)
@@ -78,10 +89,14 @@ class ReleaseRadar(private val c: AppContainer) {
         return c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, days) }
     }
 
-    /** Looks round the listener's artists (if it hasn't for [minHours]), finds new releases, and updates the playlist. */
+    /**
+     * Looks round the listener's artists (if it hasn't for [minHours]), finds new releases, and updates the playlist. Once
+     * YouTube refuses, it stops there and keeps what it found; the whole look is due again after a rest (I346: up to 200
+     * refused pages, sent again and again). A look the listener asks for (no [minHours]) never waits for that.
+     */
     suspend fun refresh(minHours: Int = 0): Int = lock.withLock {
         val now = System.currentTimeMillis()
-        if (minHours > 0 && now - prefs.getLong(LAST_RUN, 0) < minHours * 3_600_000L) return@withLock 0
+        if (minHours > 0 && (now - prefs.getLong(LAST_RUN, 0) < minHours * 3_600_000L || resting() || c.ytm.refusal("browse") != null)) return@withLock 0
         _running.value = true
         try {
             val artists = artists()
@@ -90,9 +105,13 @@ class ReleaseRadar(private val c: AppContainer) {
             val today = LocalDate.now()
             var found = 0
             var answered = 0
+            val stop = RefusalStop()
+            var stopped = false
             for ((i, a) in artists.withIndex()) {
-                if (i > 0) delay(PAGE_GAP_MS)
-                val page = runCatching { withContext(Dispatchers.IO) { c.ytm.artist(a.id) } }.getOrNull() ?: continue
+                if (i > 0) delay(pageGapMs)
+                val asked = runCatching { withContext(Dispatchers.IO) { artistPage(a.id) } }
+                if (stop.after(asked.exceptionOrNull())) { stopped = true; break }
+                val page = asked.getOrNull() ?: continue
                 answered++
                 val known = c.db.releases().idsFor(a.id).toSet()
                 val first = a.id !in checked
@@ -117,6 +136,11 @@ class ReleaseRadar(private val c: AppContainer) {
                 checked += a.id
                 // Kept as it goes: a look cut short (Prism closed, the phone busy) doesn't take a first look again.
                 if (i % 10 == 9) prefs.edit().putStringSet(CHECKED, HashSet(checked)).apply()
+            }
+            if (stopped || answered == 0 && stop.refused) {
+                prefs.edit().putStringSet(CHECKED, checked).putLong(REFUSED_AT, System.currentTimeMillis()).apply()
+                Log.i(TAG, "YouTube refuses: stopped after $answered of ${artists.size} artists")
+                return@withLock 0
             }
             // Not one page answered (offline, YouTube down): that was no look, so it stays due.
             if (answered == 0) return@withLock -1
@@ -255,6 +279,7 @@ class ReleaseRadar(private val c: AppContainer) {
         private val DASH_TAG = Regex("""\s+-\s+(single|ep)$""")
         private val END_TAG = Regex("""\s+(ep|single)$""")
         private const val LAST_RUN = "last_run"
+        private const val REFUSED_AT = "refused_at"
         private const val CHECKED = "checked"
         private const val PLAYLIST_WEEK = "playlist_week"
         private const val TURN = "turn"
