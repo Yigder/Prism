@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">ログとオーディオ設定をテキストで</string>
     <string name="starts_the_log_again">ログを最初から記録し直します</string>
     <string name="diagnostics_cleared">診断情報を消去しました</string>
+    <string name="tv_log_send">スマートフォンに送る</string>
+    <string name="tv_log_keep_info">このテレビに音声の動作ログを記録します。自分で送らない限り、どこにも送信されません。</string>
+    <string name="tv_log_holds">ファイルには、このテレビの機種と設定、Prism Musicで再生・実行した内容、クラッシュの詳細、スピーカーやヘッドホンの名前が含まれます。パスワードやログイン情報は一切含まれません。</string>
+    <string name="tv_log_scan">スマートフォンのカメラでコードを読み取ってください。Prism Musicがなくても、ブラウザでファイルをダウンロードできます。</string>
+    <string name="tv_log_same_wifi">スマートフォンとこのテレビを同じWi-Fiに接続してください。</string>
+    <string name="tv_log_making">ファイルを準備しています…</string>
+    <string name="tv_log_used">スマートフォンがファイルを受け取りました。このリンクはもう使えません。</string>
+    <string name="tv_log_ran_out">リンクの有効期限が切れました。</string>
+    <string name="tv_log_no_network">このテレビは家庭内ネットワークに接続されていません。Wi-Fiに接続して、新しいリンクを作成してください。</string>
+    <string name="tv_log_failed">ファイルを作成できませんでした。このテレビの空き容量を増やして、もう一度お試しください。</string>
+    <string name="tv_log_new">新しいリンクを作成</string>
     <string name="asking_github">GitHub に確認中…</string>
     <string name="prism_also_checks_on_its_own">Prism Music は自動でも確認します</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s が公開されました · 下をタップしてインストール</string>

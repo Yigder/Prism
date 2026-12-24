@@ -67,6 +67,8 @@ sealed interface TvRoute {
     data object Welcome : TvRoute { override val key = "welcome" }
     /** Customize Home: which rows show, in what order. */
     data object HomeEditor : TvRoute { override val key = "home_editor" }
+    /** #869: "Send to your phone", the playback log by a QR code. */
+    data object SendLog : TvRoute { override val key = "send_log" }
     /** A mood or genre's page (Home's Moods & genres tiles). */
     data class Mood(val item: com.prism.music.data.model.MoodItem) : TvRoute { override val key = "mood:${item.id}:${item.params}" }
 }
@@ -191,6 +193,7 @@ fun TvRoot(link: kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?> = re
                         TvRoute.Sing -> TvSingPage(nav)
                         TvRoute.Welcome -> TvWelcomePage(nav)
                         TvRoute.HomeEditor -> TvHomeEditorPage(nav)
+                        TvRoute.SendLog -> TvSendLogPage(nav)
                         is TvRoute.Mood -> TvMoodPage(top.item, nav)
                     }
                 }

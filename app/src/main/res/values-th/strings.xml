@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">บันทึกและการตั้งค่าเสียงในรูปแบบข้อความ</string>
     <string name="starts_the_log_again">เริ่มบันทึกใหม่</string>
     <string name="diagnostics_cleared">ล้างข้อมูลวินิจฉัยแล้ว</string>
+    <string name="tv_log_send">ส่งไปยังโทรศัพท์</string>
+    <string name="tv_log_keep_info">เก็บบันทึกการทำงานของเสียงไว้ในทีวีเครื่องนี้ จะไม่มีการส่งไปที่ใดเว้นแต่คุณส่งเอง</string>
+    <string name="tv_log_holds">ไฟล์มีรุ่นและการตั้งค่าของทีวีนี้ สิ่งที่ Prism Music เล่นและทำ รายละเอียดการขัดข้อง และชื่อลำโพงหรือหูฟัง ไม่มีรหัสผ่านหรือข้อมูลการลงชื่อเข้าใช้ของคุณอยู่ในไฟล์</string>
+    <string name="tv_log_scan">สแกนโค้ดด้วยกล้องโทรศัพท์ โทรศัพท์จะดาวน์โหลดไฟล์ในเบราว์เซอร์โดยไม่ต้องมี Prism Music</string>
+    <string name="tv_log_same_wifi">โทรศัพท์และทีวีนี้ต้องอยู่ใน Wi-Fi เดียวกัน</string>
+    <string name="tv_log_making">กำลังเตรียมไฟล์…</string>
+    <string name="tv_log_used">โทรศัพท์ได้รับไฟล์แล้ว ลิงก์นั้นใช้ไม่ได้อีก</string>
+    <string name="tv_log_ran_out">ลิงก์นั้นหมดอายุแล้ว</string>
+    <string name="tv_log_no_network">ทีวีนี้ไม่ได้อยู่ในเครือข่ายภายในบ้าน เชื่อมต่อ Wi-Fi แล้วสร้างลิงก์ใหม่</string>
+    <string name="tv_log_failed">สร้างไฟล์ไม่ได้ เพิ่มพื้นที่ว่างในทีวีนี้แล้วลองอีกครั้ง</string>
+    <string name="tv_log_new">สร้างลิงก์ใหม่</string>
     <string name="asking_github">กำลังถาม GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music จะตรวจสอบเองด้วย</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s ออกแล้ว · แตะด้านล่างเพื่อติดตั้ง</string>

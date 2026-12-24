@@ -1919,6 +1919,17 @@
     <string name="the_log_and_audio_settings_as">السجلّ وإعدادات الصوت، كنص</string>
     <string name="starts_the_log_again">يبدأ السجلّ من جديد</string>
     <string name="diagnostics_cleared">تم محو التشخيص</string>
+    <string name="tv_log_send">إرسال إلى هاتفك</string>
+    <string name="tv_log_keep_info">يحتفظ بسجل على هذا التلفزيون لما يفعله الصوت. لا يُرسَل أي شيء إلى أي مكان ما لم ترسله أنت.</string>
+    <string name="tv_log_holds">يحتوي الملف على طراز هذا التلفزيون وإعداداته، وما شغّله Prism Music وما فعله، وتفاصيل الأعطال، وأسماء مكبرات الصوت أو سماعات الرأس. ولا يحتوي أبدًا على كلمة مرورك أو بيانات تسجيل دخولك.</string>
+    <string name="tv_log_scan">امسح الرمز بكاميرا هاتفك. يُنزّل هاتفك الملف في المتصفح، من دون Prism Music.</string>
+    <string name="tv_log_same_wifi">يجب أن يكون هاتفك وهذا التلفزيون على شبكة Wi-Fi نفسها.</string>
+    <string name="tv_log_making">جارٍ تجهيز الملف…</string>
+    <string name="tv_log_used">أصبح الملف على هاتفك. لم يعد هذا الرابط يعمل.</string>
+    <string name="tv_log_ran_out">انتهت صلاحية هذا الرابط.</string>
+    <string name="tv_log_no_network">هذا التلفزيون غير متصل بشبكة منزلية. صِله بشبكة Wi-Fi ثم أنشئ رابطًا جديدًا.</string>
+    <string name="tv_log_failed">تعذّر إنشاء الملف. وفّر بعض المساحة على هذا التلفزيون ثم حاول مجددًا.</string>
+    <string name="tv_log_new">إنشاء رابط جديد</string>
     <string name="asking_github">جارٍ السؤال من GitHub…</string>
     <string name="prism_also_checks_on_its_own">يتحقق Prism Music من تلقاء نفسه أيضًا</string>
     <string name="prism_is_out_tap_below_to">صدر Prism Music %1$s · انقر بالأسفل لتثبيته</string>

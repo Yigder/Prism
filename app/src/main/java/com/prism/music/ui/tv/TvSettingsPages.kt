@@ -113,6 +113,18 @@ internal fun tvSoundRows(s: com.prism.music.data.prefs.AppSettings, prefs: com.p
 ) + tvCrossfadeRows(s, prefs) + tvQueueEndRow(s, prefs) + tvMonoRow(s, prefs) +
     TvSettingRow(TvSetting(tr(R.string.tv_stop_on_back), on = s.tv.stopOnBack), TvSettingAction.Flip({ prefs.setTvStopOnBack(it) }, s.tv.stopOnBack))
 
+/**
+ * #869: the playback log on the TV, under About: the phone's own stored switch, and "Send to your phone" ([send]) while
+ * the log is kept or a crash is ([crash]), as the phone offers its Share diagnostics and Last crash.
+ */
+internal fun tvLogRows(s: com.prism.music.data.prefs.AppSettings, prefs: com.prism.music.data.prefs.SettingsRepository, crash: Boolean, send: () -> Unit): List<TvSettingRow> = listOfNotNull(
+    TvSettingRow(
+        TvSetting(tr(R.string.playback_diagnostics), on = s.audioDiagnostics, info = tr(R.string.tv_log_keep_info)),
+        TvSettingAction.Flip({ prefs.setAudioDiagnostics(it) }, s.audioDiagnostics),
+    ),
+    TvSettingRow(TvSetting(tr(R.string.tv_log_send)), TvSettingAction.Run(send)).takeIf { s.audioDiagnostics || crash },
+)
+
 /** Choices offered for the lyrics' size and Prism's text size (as on the phone's Text size). */
 private val SIZES = listOf(0.85f, 1f, 1.15f, 1.3f)
 private val LYRICS_SIZES = listOf(0.75f, 1f, 1.25f, 1.5f)
@@ -284,7 +296,7 @@ fun TvSettingsPlace(nav: TvNav) {
         TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to { listOf(
             TvSettingRow(TvSetting(tr(R.string.tv_version, BuildConfig.VERSION_NAME)), TvSettingAction.Run {}),
             TvSettingRow(TvSetting(tr(R.string.check_for_updates)), TvSettingAction.Run { scope.launch { say(runCatching { c.updates.checkNow()?.let { tr(R.string.tv_update_ready, it) } ?: tr(R.string.you_re_up_to_date) }.getOrElse { it.message ?: tr(R.string.you_re_up_to_date) }) } }),
-        ) },
+        ) + tvLogRows(settings, c.settings, com.prism.music.CrashLog.lastAt(context) != null) { nav.go(TvRoute.SendLog) } },
     )
     val rows = groups.getOrNull(group)?.second?.invoke().orEmpty()
     Box(Modifier.fillMaxSize()) {

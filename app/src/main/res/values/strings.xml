@@ -2199,6 +2199,17 @@
     <string name="the_log_and_audio_settings_as">The log and audio settings, as text</string>
     <string name="starts_the_log_again">Starts the log again</string>
     <string name="diagnostics_cleared">Diagnostics cleared</string>
+    <string name="tv_log_send">Send to your phone</string>
+    <string name="tv_log_keep_info">Keeps a log on this TV of what the audio does. Nothing is sent anywhere unless you send it.</string>
+    <string name="tv_log_holds">The file holds this TV\'s model and settings, what Prism Music played and did, crash details and the names of speakers or headphones. It never holds your password or your sign-in.</string>
+    <string name="tv_log_scan">Scan the code with your phone\'s camera. Your phone downloads the file in its browser, without Prism Music.</string>
+    <string name="tv_log_same_wifi">Your phone and this TV must be on the same Wi-Fi.</string>
+    <string name="tv_log_making">Getting the file ready…</string>
+    <string name="tv_log_used">Your phone has the file. That link no longer works.</string>
+    <string name="tv_log_ran_out">That link has run out.</string>
+    <string name="tv_log_no_network">This TV isn\'t on a home network. Connect it to Wi-Fi, then make a new link.</string>
+    <string name="tv_log_failed">The file couldn\'t be made. Free some room on this TV, then try again.</string>
+    <string name="tv_log_new">Make a new link</string>
     <string name="asking_github">Asking GitHub…</string>
     <string name="prism_also_checks_on_its_own">Prism Music also checks on its own</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s is out · tap below to install it</string>

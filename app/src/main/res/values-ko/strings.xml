@@ -1914,6 +1914,17 @@
     <string name="the_log_and_audio_settings_as">로그와 오디오 설정을 텍스트로</string>
     <string name="starts_the_log_again">로그를 처음부터 다시 시작해요</string>
     <string name="diagnostics_cleared">진단을 지웠어요</string>
+    <string name="tv_log_send">휴대전화로 보내기</string>
+    <string name="tv_log_keep_info">이 TV에 오디오 동작 로그를 남깁니다. 직접 보내지 않으면 어디로도 전송되지 않습니다.</string>
+    <string name="tv_log_holds">파일에는 이 TV의 모델과 설정, Prism Music이 재생하고 실행한 내용, 비정상 종료 정보, 스피커나 헤드폰 이름이 담깁니다. 비밀번호나 로그인 정보는 절대 담기지 않습니다.</string>
+    <string name="tv_log_scan">휴대전화 카메라로 코드를 스캔하세요. Prism Music이 없어도 휴대전화 브라우저에서 파일을 내려받습니다.</string>
+    <string name="tv_log_same_wifi">휴대전화와 이 TV가 같은 Wi-Fi에 있어야 합니다.</string>
+    <string name="tv_log_making">파일을 준비하는 중…</string>
+    <string name="tv_log_used">휴대전화가 파일을 받았습니다. 이 링크는 더 이상 작동하지 않습니다.</string>
+    <string name="tv_log_ran_out">링크가 만료되었습니다.</string>
+    <string name="tv_log_no_network">이 TV가 홈 네트워크에 연결되어 있지 않습니다. Wi-Fi에 연결한 다음 새 링크를 만드세요.</string>
+    <string name="tv_log_failed">파일을 만들 수 없습니다. 이 TV의 저장공간을 확보한 다음 다시 시도하세요.</string>
+    <string name="tv_log_new">새 링크 만들기</string>
     <string name="asking_github">GitHub에 확인하는 중…</string>
     <string name="prism_also_checks_on_its_own">Prism Music이 알아서도 확인해요</string>
     <string name="prism_is_out_tap_below_to">Prism Music %1$s 출시 · 아래를 탭해서 설치하세요</string>

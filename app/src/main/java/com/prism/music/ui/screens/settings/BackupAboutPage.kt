@@ -92,13 +92,15 @@ fun BackupAboutPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
         checkNow = { c.updates.checkNow() },
         shareDiagnostics = {
             scope.launch {
-                sendDiagnostics(context) {
-                    AudioDiagnostics.export(context, diagnosticsAbout(AudioDiagnostics.about(c), AudioDiagnostics.canvas(c), SelfTestText.last))
-                }
+                sendDiagnostics(context) { diagnosticsFile(context, c) }
             }
         },
     )
 }
+
+/** The diagnostics file as it is shared: by the phone's share sheet, and by the TV's "Send to your phone" (#869). */
+internal suspend fun diagnosticsFile(context: Context, c: com.prism.music.AppContainer): File =
+    AudioDiagnostics.export(context, diagnosticsAbout(AudioDiagnostics.about(c), AudioDiagnostics.canvas(c), SelfTestText.last))
 
 /** Writes the diagnostics file ([export]) and opens the share sheet with it. A full phone can't write it: nothing opens. */
 internal suspend fun sendDiagnostics(context: Context, export: suspend () -> File) {
