@@ -1853,7 +1853,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // A music video that won't load gets one more go with its streams asked for afresh (YouTube now and then turns
         // a direct link away, and the next answer comes the other way, through NewPipe); after that it falls back to
         // the song itself — never skip ahead.
-        player.currentMediaItem?.videoModeId?.let { videoId ->
+        // Signed out and age-restricted, the song itself is what's refused: no second go, and no "the song is playing".
+        val ageGated = error.causeOf<org.schabi.newpipe.extractor.exceptions.AgeRestrictedContentException>() != null
+        player.currentMediaItem?.videoModeId?.takeUnless { ageGated && it == id }?.let { videoId ->
             val parse = error.causeOf<androidx.media3.common.ParserException>() != null
             // A dropped connection or a timeout (a long seek on a slow TV, a fast skip) is worth one more go too. One
             // go a minute per video: it used to be one per session, so a second refused link hours later (a seek far
@@ -2119,6 +2121,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val why = (com.prism.music.data.podcast.episodeFailureText(song, error) ?: cause.friendlyMessage(tr(R.string.playback_failed))).trimEnd('.', ' ')
         AudioDiagnostics.log("error", "$id won't play (${error.errorCodeName}: ${cause.message?.take(120)})")
         AudioDiagnostics.session.skippedByError()
+        // The sign-in line stands alone: with a title and "moving on" around it, a toast's two lines cut it off.
+        val signIn = error.causeOf<org.schabi.newpipe.extractor.exceptions.AgeRestrictedContentException>() != null &&
+            why == tr(R.string.sign_in_to_play_age_restricted).trimEnd('.', ' ')
+        if (signIn) videoWatchdog?.cancel() // It would call it a video that didn't load, and try the song again.
+        val bare = signIn || title == tr(R.string.loading_2)
         id?.let { failedHere.failed(it) }
         fun stillThere() = stoppedOn(id)
         skipJob?.cancel()
@@ -2131,7 +2138,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             return
         }
         // A link's song YouTube told nothing about is still named "Loading…": the reason is said by itself.
-        if (player.hasNextMediaItem()) c.player.reportError(if (title == tr(R.string.loading_2)) why else tr(R.string.moving_on_after_refusal, title, why))
+        if (player.hasNextMediaItem()) c.player.reportError(if (bare) why else tr(R.string.moving_on_after_refusal, title, why))
         else {
             maybeAutoplay()
             if (c.queue.autoplayLoading) c.player.reportError(why)
@@ -2144,7 +2151,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             if (!stillThere()) return@launch
             if (!player.hasNextMediaItem()) {
-                c.player.reportError(if (title == tr(R.string.loading_2)) why else tr(R.string.stopped_after_refusal, title, why))
+                c.player.reportError(if (bare) why else tr(R.string.stopped_after_refusal, title, why))
                 return@launch
             }
             // (Not play(): paused meanwhile, the next song waits paused.)

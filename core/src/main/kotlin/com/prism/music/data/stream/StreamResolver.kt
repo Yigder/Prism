@@ -1248,6 +1248,8 @@ class StreamResolver(
                 CoreLog.w("StreamResolver", "YouTube is blocking anonymous web playback here; using other clients for a while: $e")
             }
             val why = if (blocked) BLOCKED else e.message ?: CoreStrings.text(CoreText.COULDN_T_LOAD_THIS_TRACK)
+            // Signed out, no way plays an age-restricted video: said now, not after the ways below have each been tried.
+            if (!signedIn && e is AgeRestrictedContentException) throw ageRestricted(e)
             // #531: signed out, neither the visionOS app nor NewPipe (which asks as visionOS too) plays "made for kids"
             // videos; the older TV app as a Samsung TV does, without an account (yt-dlp's first client signed out).
             if (!signedIn) signedOutFormats(videoId)?.let { return it }
@@ -1406,6 +1408,11 @@ class StreamResolver(
             val reason = res.str("playabilityStatus", "reason")
             CoreLog.i("StreamResolver", "Direct lookup of $videoId: $status ($reason)")
             runCatching { CoreLog.diag("stream", "$videoId, asked directly: $status ($reason)") }
+            // YouTube's own mark of an age gate, whatever language it words the reason in.
+            if (!signedIn && (res.obj("playabilityStatus")?.get("desktopLegacyAgeGateReason") != null ||
+                    status == "AGE_VERIFICATION_REQUIRED" || status == "AGE_CHECK_REQUIRED" ||
+                    reason?.contains("confirm your age", ignoreCase = true) == true)
+            ) throw ageRestricted(AgeRestrictedContentException(reason ?: status.orEmpty()))
             if (reason?.contains("bot", ignoreCase = true) == true) {
                 directOffUntil = System.currentTimeMillis() + BLOCK_BACKOFF_MS
             } else if (signedIn && status == "LOGIN_REQUIRED" && accountClients.isNotEmpty()) {
@@ -1420,6 +1427,10 @@ class StreamResolver(
         if (f.live) return f.takeIf { it.hlsUrl != null }
         return f.takeIf { it.audio.isNotEmpty() }?.also { CoreLog.i("PrismStream", "$videoId resolved directly (visionOS)") }
     }
+
+    /** Signed out and age-restricted: the end of the lookup, and the player doesn't ask again. */
+    private fun ageRestricted(cause: Throwable) =
+        StreamException(CoreStrings.text(CoreText.SIGN_IN_TO_PLAY_AGE_RESTRICTED), cause, refused = true)
 
     private fun anonymousFormats(videoId: String, ipv4: Boolean = false): Formats {
         val (info, serverAhead) = NewPipeDownloader.withServerAhead {
