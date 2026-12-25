@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s קובצי ה-Lossless שלך נשארים בטלפון; הם רק יוצאים מההורדות."</string>
     <string name="light">אור</string>
     <string name="theme_light">בהיר</string>
+    <string name="theme_black">שחור</string>
     <string name="weight_light">קל</string>
     <string name="progress_and_play_the_playing_song">התקדמות והפעלה, השיר שמתנגן, מתגים</string>
     <string name="accent">הדגשה</string>

@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" 你的 %1$s 无损文件会留在手机上，只是不再显示在“下载”中。"</string>
     <string name="light">光线</string>
     <string name="theme_light">浅色</string>
+    <string name="theme_black">黑色</string>
     <string name="weight_light">较细</string>
     <string name="progress_and_play_the_playing_song">进度与播放按钮、正在播放的歌曲、开关</string>
     <string name="accent">强调色</string>

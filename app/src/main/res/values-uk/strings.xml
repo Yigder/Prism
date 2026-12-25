@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Твої файли без втрат (%1$s) залишаться на телефоні; вони лише зникнуть із Завантажень."</string>
     <string name="light">Світло</string>
     <string name="theme_light">Світла</string>
+    <string name="theme_black">Чорна</string>
     <string name="weight_light">Легка</string>
     <string name="progress_and_play_the_playing_song">Прогрес і «Відтворити», пісня, що грає, перемикачі</string>
     <string name="accent">Акцент</string>
@@ -2964,7 +2965,7 @@
     <string name="pill">Пігулка</string>
     <string name="three_dots">Три крапки</string>
     <string name="music_note">Нота</string>
-    <string name="bold">Жирний</string>
+    <string name="bold">Жирна</string>
     <string name="wide">Широкий</string>
     <string name="ink">Простий</string>
     <string name="the_light">Твоє світло</string>

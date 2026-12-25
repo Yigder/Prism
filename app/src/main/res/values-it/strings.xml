@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" I tuoi %1$s file lossless restano sul telefono; escono solo da Download."</string>
     <string name="light">Luce</string>
     <string name="theme_light">Chiaro</string>
+    <string name="theme_black">Nero</string>
     <string name="weight_light">Leggero</string>
     <string name="progress_and_play_the_playing_song">Avanzamento e Play, il brano in riproduzione, interruttori</string>
     <string name="accent">Accento</string>

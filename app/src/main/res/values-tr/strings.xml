@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s kayıpsız dosyan telefonda kalır; yalnızca İndirilenler\'den çıkar."</string>
     <string name="light">Işık</string>
     <string name="theme_light">Açık</string>
+    <string name="theme_black">Siyah</string>
     <string name="weight_light">Hafif</string>
     <string name="progress_and_play_the_playing_song">İlerleme ve Oynat, çalan şarkı, anahtarlar</string>
     <string name="accent">Vurgu</string>

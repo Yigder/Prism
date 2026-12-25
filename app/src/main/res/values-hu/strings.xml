@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" A %1$s veszteségmentes fájlod a telefonon marad; csak a Letöltésekből tűnnek el."</string>
     <string name="light">Fény</string>
     <string name="theme_light">Világos</string>
+    <string name="theme_black">Fekete</string>
     <string name="weight_light">Könnyű</string>
     <string name="progress_and_play_the_playing_song">Folyamatjelző és Lejátszás, a szóló dal, kapcsolók</string>
     <string name="accent">Kiemelőszín</string>

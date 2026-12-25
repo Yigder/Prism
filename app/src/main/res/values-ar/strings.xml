@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" تبقى ملفاتك الـ %1$s بلا فقدان على الهاتف، وتخرج فقط من التنزيلات."</string>
     <string name="light">الضوء</string>
     <string name="theme_light">فاتح</string>
+    <string name="theme_black">أسود</string>
     <string name="weight_light">خفيف</string>
     <string name="progress_and_play_the_playing_song">التقدّم وزر التشغيل، والأغنية قيد التشغيل، ومفاتيح التبديل</string>
     <string name="accent">لون التمييز</string>

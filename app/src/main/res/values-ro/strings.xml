@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Cele %1$s fișiere fără pierderi rămân pe telefon; doar ies din Descărcări."</string>
     <string name="light">Lumina</string>
     <string name="theme_light">Luminos</string>
+    <string name="theme_black">Negru</string>
     <string name="weight_light">Ușor</string>
     <string name="progress_and_play_the_playing_song">Progresul și Redă, melodia în redare, comutatoarele</string>
     <string name="accent">Accent</string>

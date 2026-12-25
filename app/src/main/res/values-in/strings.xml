@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s file lossless kamu tetap ada di ponsel; hanya keluar dari Download."</string>
     <string name="light">Cahaya</string>
     <string name="theme_light">Terang</string>
+    <string name="theme_black">Hitam</string>
     <string name="weight_light">Ringan</string>
     <string name="progress_and_play_the_playing_song">Progres dan Putar, lagu yang diputar, tombol alih</string>
     <string name="accent">Aksen</string>

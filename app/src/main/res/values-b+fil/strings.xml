@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Mananatili sa phone ang %1$s lossless file mo; aalis lang sila sa Mga Download."</string>
     <string name="light">Liwanag</string>
     <string name="theme_light">Maliwanag</string>
+    <string name="theme_black">Itim</string>
     <string name="weight_light">Light</string>
     <string name="progress_and_play_the_playing_song">Progress at Play, ang nagpe-play na kanta, mga switch</string>
     <string name="accent">Accent</string>

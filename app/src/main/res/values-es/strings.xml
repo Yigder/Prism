@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Tus %1$s archivos sin pérdida se quedan en el teléfono; solo salen de Descargas."</string>
     <string name="light">Luz</string>
     <string name="theme_light">Claro</string>
+    <string name="theme_black">Negro</string>
     <string name="weight_light">Ligera</string>
     <string name="progress_and_play_the_playing_song">Progreso y Reproducir, la canción que suena, interruptores</string>
     <string name="accent">Acento</string>

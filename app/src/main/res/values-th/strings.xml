@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" ไฟล์ไม่สูญเสียคุณภาพ %1$s ไฟล์ของคุณจะยังอยู่ในโทรศัพท์ แค่นำออกจากรายการดาวน์โหลด"</string>
     <string name="light">แสง</string>
     <string name="theme_light">สว่าง</string>
+    <string name="theme_black">ดำ</string>
     <string name="weight_light">ค่อนข้างบาง</string>
     <string name="progress_and_play_the_playing_song">ความคืบหน้าและปุ่มเล่น เพลงที่กำลังเล่น สวิตช์</string>
     <string name="accent">สีเน้น</string>

@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s tệp lossless của bạn vẫn ở trên điện thoại; chúng chỉ rời khỏi Nội dung tải xuống."</string>
     <string name="light">Dải sáng</string>
     <string name="theme_light">Sáng</string>
+    <string name="theme_black">Đen</string>
     <string name="weight_light">Nhẹ</string>
     <string name="progress_and_play_the_playing_song">Tiến trình và nút Phát, bài đang phát, công tắc</string>
     <string name="accent">Màu nhấn</string>

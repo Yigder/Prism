@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s فایل بی‌اتلاف شما روی گوشی می‌مانند؛ فقط از دانلودها بیرون می‌روند."</string>
     <string name="light">نور</string>
     <string name="theme_light">روشن</string>
+    <string name="theme_black">سیاه</string>
     <string name="weight_light">سبک</string>
     <string name="progress_and_play_the_playing_song">پیشرفت و پخش، آهنگ در حال پخش، کلیدها</string>
     <string name="accent">رنگ شاخص</string>

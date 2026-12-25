@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Twoje bezstratne pliki (%1$s) zostaną na telefonie; znikną tylko z Pobranych."</string>
     <string name="light">Światło</string>
     <string name="theme_light">Jasny</string>
+    <string name="theme_black">Czarny</string>
     <string name="weight_light">Lekka</string>
     <string name="progress_and_play_the_playing_song">Postęp i Odtwórz, odtwarzany utwór, przełączniki</string>
     <string name="accent">Akcent</string>

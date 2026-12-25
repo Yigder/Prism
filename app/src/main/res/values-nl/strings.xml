@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Je %1$s lossless bestanden blijven op de telefoon; ze verdwijnen alleen uit Downloads."</string>
     <string name="light">Licht</string>
     <string name="theme_light">Licht</string>
+    <string name="theme_black">Zwart</string>
     <string name="weight_light">Licht</string>
     <string name="progress_and_play_the_playing_song">Voortgang en Afspelen, het nummer dat speelt, schakelaars</string>
     <string name="accent">Accent</string>

@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Τα %1$s αρχεία lossless σου μένουν στο τηλέφωνο· απλώς φεύγουν από τις Λήψεις."</string>
     <string name="light">Φως</string>
     <string name="theme_light">Ανοιχτό</string>
+    <string name="theme_black">Μαύρο</string>
     <string name="weight_light">Ελαφρύ</string>
     <string name="progress_and_play_the_playing_song">Πρόοδος και Αναπαραγωγή, το τραγούδι που παίζει, διακόπτες</string>
     <string name="accent">Έμφαση</string>

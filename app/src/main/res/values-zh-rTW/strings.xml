@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" 你的 %1$s 個無損音質檔案會留在手機上，只是不再顯示於「下載」中。"</string>
     <string name="light">光線</string>
     <string name="theme_light">淺色</string>
+    <string name="theme_black">黑色</string>
     <string name="weight_light">較細</string>
     <string name="progress_and_play_the_playing_song">進度和播放按鈕、正在播放的歌曲、開關</string>
     <string name="accent">強調色</string>

@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Os teus %1$s ficheiros sem perdas ficam no telemóvel; só saem das Transferências."</string>
     <string name="light">Luz</string>
     <string name="theme_light">Claro</string>
+    <string name="theme_black">Preto</string>
     <string name="weight_light">Leve</string>
     <string name="progress_and_play_the_playing_song">Progresso e Reproduzir, a música a tocar, interruptores</string>
     <string name="accent">Destaque</string>

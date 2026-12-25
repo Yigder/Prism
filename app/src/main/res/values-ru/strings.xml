@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Твои файлы без потерь (%1$s) останутся на телефоне, просто исчезнут из «Скачанного»."</string>
     <string name="light">Свет</string>
     <string name="theme_light">Светлая</string>
+    <string name="theme_black">Чёрная</string>
     <string name="weight_light">Светлый</string>
     <string name="progress_and_play_the_playing_song">Прогресс и «Играть», текущая песня, переключатели</string>
     <string name="accent">Акцент</string>

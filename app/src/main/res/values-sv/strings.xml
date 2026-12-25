@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Dina %1$s förlustfria filer blir kvar på telefonen; de försvinner bara från Nedladdningar."</string>
     <string name="light">Ljus</string>
     <string name="theme_light">Ljus</string>
+    <string name="theme_black">Svart</string>
     <string name="weight_light">Lätt</string>
     <string name="progress_and_play_the_playing_song">Förlopp och Spela, låten som spelas, reglage</string>
     <string name="accent">Accent</string>

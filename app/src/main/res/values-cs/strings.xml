@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" Tvých %1$s bezztrátových souborů zůstane v telefonu; jen zmizí ze Stažených."</string>
     <string name="light">Světlo</string>
     <string name="theme_light">Světlý</string>
+    <string name="theme_black">Černá</string>
     <string name="weight_light">Slabé</string>
     <string name="progress_and_play_the_playing_song">Průběh a Přehrát, hrající skladba, přepínače</string>
     <string name="accent">Zvýraznění</string>

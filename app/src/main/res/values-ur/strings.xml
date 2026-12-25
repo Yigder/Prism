@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" آپ کی %1$s لاس لیس فائلیں فون پر رہیں گی؛ بس ڈاؤن لوڈز سے ہٹ جائیں گی۔"</string>
     <string name="light">روشنی</string>
     <string name="theme_light">لائٹ</string>
+    <string name="theme_black">سیاہ</string>
     <string name="weight_light">ہلکا</string>
     <string name="progress_and_play_the_playing_song">پروگریس اور پلے، چلتا ہوا گانا، سوئچز</string>
     <string name="accent">ایکسنٹ</string>

@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" 무손실 파일 %1$s은(는) 휴대전화에 그대로 남고, 다운로드 목록에서만 빠져요."</string>
     <string name="light">빛</string>
     <string name="theme_light">라이트</string>
+    <string name="theme_black">검은색</string>
     <string name="weight_light">조금 가늘게</string>
     <string name="progress_and_play_the_playing_song">진행 표시줄과 재생, 재생 중인 곡, 스위치</string>
     <string name="accent">강조 색상</string>

@@ -36,4 +36,17 @@ class LightWordsTest {
         assertTrue(prefs.contains("SYSTEM(tr(R.string.system)), LIGHT(tr(R.string.theme_light))"))
         assertTrue("no weight or theme says the lamp's word", !prefs.contains("LIGHT(tr(R.string.light)"))
     }
+
+    /** 1.9.1 check: the Ukrainian theme chip and letter weight didn't agree with their neighbors ("Темна", "Звичайна"). */
+    @Test fun theBlackThemeHasAWordOfItsOwn() {
+        fun word(dir: File, name: String) = Regex("<string name=\"$name\">([^<]*)</string>").find(File(dir, "strings.xml").readText())?.groupValues?.get(1)
+        for (dir in languages) assertTrue(dir.name, word(dir, "theme_black") != null)
+        // "Black" alone stays the color's and the light's word (beside "White").
+        assertEquals("Чорна", word(File(res, "values-uk"), "theme_black"))
+        assertEquals("Чорний", word(File(res, "values-uk"), "black"))
+        assertEquals("Чёрная", word(File(res, "values-ru"), "theme_black"))
+        assertEquals("Жирна", word(File(res, "values-uk"), "bold"))
+        val page = File("src/main/java/com/prism/music/ui/screens/settings/ThemeColorsPage.kt").readText()
+        assertTrue(page.contains("BLACK(tr(R.string.theme_black))"))
+    }
 }

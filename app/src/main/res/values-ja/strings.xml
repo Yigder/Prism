@@ -588,6 +588,7 @@
     <string name="your_lossless_files_stay_on_the">" %1$s 件のロスレス ファイルはスマホに残り、ダウンロードから外れるだけです。"</string>
     <string name="light">光</string>
     <string name="theme_light">ライト</string>
+    <string name="theme_black">ブラック</string>
     <string name="weight_light">やや細い</string>
     <string name="progress_and_play_the_playing_song">再生位置と再生ボタン、再生中の曲、スイッチ</string>
     <string name="accent">アクセント</string>
