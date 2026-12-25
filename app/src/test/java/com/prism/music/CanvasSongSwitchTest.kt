@@ -72,4 +72,26 @@ class CanvasSongSwitchTest {
         compose.onNodeWithText(artBRemote.url).assertDoesNotExist()
         assertEquals(null, seenShownOnStart["songC"])
     }
+
+    @Test fun anAlbumFilledInLateLeavesTheLoopUp() {
+        val loop = CanvasArtwork(url = "https://example.test/loop.mp4")
+        var album by mutableStateOf<String?>(null)
+        val again = CompletableDeferred<CanvasArtwork?>()
+        var asks = 0
+
+        compose.setContent {
+            val canvas = rememberSongCanvas("songA", null, album = album) { _, show ->
+                if (++asks == 1) show(loop) else { show(null); show(again.await()) }
+            }
+            Text(canvas?.url ?: "none")
+        }
+        compose.waitForIdle()
+        compose.runOnUiThread { album = "Made-up Album" }
+        compose.waitForIdle()
+        assertEquals("looked up again", 2, asks)
+        compose.onNodeWithText(loop.url).assertIsDisplayed()
+        again.complete(loop)
+        compose.waitForIdle()
+        compose.onNodeWithText(loop.url).assertIsDisplayed()
+    }
 }

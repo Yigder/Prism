@@ -679,12 +679,13 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     val coverWanted = com.prism.music.data.canvas.canvasCoverWanted(settings, coverHidden, spotify = spotifyCanvas, spotifyHidden = spotifyHidden)
     val cachedCanvas = if (coverWanted) c.canvas.cached(song, spotifyOk = spotifyNet && !spotifyHidden, prismOk = !coverHidden) else null
     val songCanvas = rememberSongCanvas(
-        song.id, cachedCanvas, song.album?.title, settings.behavior.canvas.enabled,
+        song.id, cachedCanvas, settings.behavior.canvas.enabled,
         canvasPrefs.covers, canvasPrefs.useVideos, canvasPrefs.videoFirst, canvasPrefs.lighter, settings.behavior.canvas.fillsBackground,
         spotifyCanvas,
         // The song's own choices from the ⋯ menu (another part, "Use:", "Not this video"): looked at again.
         c.canvasClips.changes.collectAsState().value,
         coverHidden, loopHidden, spotifyHidden,
+        album = song.album?.title,
     ) { shown, show ->
         // 1.8.7.6: Spotify's canvas plays with Prism's own Canvas off too (its own switch alone decides it).
         if (!settings.behavior.canvas.enabled && !spotifyCanvas) { show(null); return@rememberSongCanvas }
@@ -2305,30 +2306,38 @@ internal fun playerHeaderHeight(
  * of Prism's battery on mobile data). Off screen a new song gets no canvas, not even a cached one (the player would start
  * a decoder for it); the song already up keeps its own, paused. Back on screen the song is looked up as usual, unless
  * that was already done for it, so a loop that was up stays up.
+ *
+ * [album] filled in late (a downloaded song's, #312) asks again, with the loop that is up staying up meanwhile: it
+ * dropped to the plain player for a moment, seconds into the song.
  */
 @Composable
 internal fun rememberSongCanvas(
     songId: String,
     cached: CanvasArtwork?,
     vararg keys: Any?,
+    album: String? = null,
     load: suspend kotlinx.coroutines.CoroutineScope.(shown: () -> CanvasArtwork?, show: (CanvasArtwork?) -> Unit) -> Unit,
 ): CanvasArtwork? {
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val onScreen by remember(lifecycle) { derivedStateOf { lifecycle.value.isAtLeast(Lifecycle.State.STARTED) } }
     val asked = listOf(songId, *keys)
-    // What the last finished [load] was for.
+    // What the last finished [load] was for, and the last one started (its album aside).
     val loaded = remember { arrayOfNulls<List<Any?>>(1) }
-    val produced by produceState(songId to cached.takeIf { onScreen }, songId, *keys, onScreen) {
+    val started = remember { arrayOfNulls<List<Any?>>(1) }
+    val produced by produceState(songId to cached.takeIf { onScreen }, songId, album, *keys, onScreen) {
         if (!onScreen) {
             if (value.first != songId) { value = songId to null; loaded[0] = null }
             return@produceState
         }
-        if (loaded[0] == asked) return@produceState
-        value = songId to cached
-        load({ value.second }, { value = songId to it })
+        if (loaded[0] == asked + album) return@produceState
+        // The same song asked for the same things: what is up stays until there is something else to show.
+        val keep = value.second.takeIf { value.first == songId && started[0] == asked }
+        started[0] = asked
+        value = songId to (cached ?: keep)
+        load({ value.second }, { if (it != null || keep == null) value = songId to it })
         // Cut off by leaving the screen: not done, so it's asked again on the way back.
         ensureActive()
-        loaded[0] = asked
+        loaded[0] = asked + album
     }
     return if (produced.first == songId) produced.second else cached.takeIf { onScreen }
 }
