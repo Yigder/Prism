@@ -6,10 +6,13 @@ import android.content.Intent
 import android.content.ServiceConnection
 import android.os.SystemClock
 import android.util.Log
+import androidx.javascriptengine.JavaScriptSandbox
 import androidx.test.platform.app.InstrumentationRegistry
 import com.prism.music.data.stream.AndroidJsEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Test
 
 /**
@@ -18,6 +21,9 @@ import org.junit.Test
  */
 class SandboxStartTest {
     private val app get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
+
+    /** Some old phones have a WebView without the sandbox: nothing to test there. */
+    @Before fun aSandboxHere() = assumeTrue(JavaScriptSandbox.isSupported())
 
     /** The app, whose first [lost] sandbox starts never answer. */
     private class Losing(base: Context, var lost: Int) : ContextWrapper(base) {
