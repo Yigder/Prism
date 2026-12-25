@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">굵기 및 간격</string>
     <string name="bold_light_heavy_text_weight">굵게 가늘게 두꺼운 글자 굵기</string>
     <string name="letter_spacing">자간</string>
+    <string name="letter_spacing_info">글꼴 자체 디자인에 더해, Prism Music의 모든 글자 사이를 얼마나 띄울지 정해요.</string>
     <string name="tracking_wide_tight_letters">자간 넓게 좁게 글자</string>
     <string name="titles">제목</string>
     <string name="title_font_headings_different_font">제목 글꼴 헤딩 다른 글꼴</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">오늘 재생함</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7은 큰 제목을 가늘고 얇게, Prism Music 1.6은 굵고 촘촘하게 표시했어요. 아래의 굵기와 간격은 어느 쪽에도 적용돼요.</string>
     <string name="classic">클래식</string>
-    <string name="how_heavy_all_of_prism_s">글꼴 자체 디자인에 더해, Prism Music의 모든 글자를 얼마나 굵게 하고 글자 사이를 얼마나 띄울지 정해요.</string>
+    <string name="how_heavy_all_of_prism_s">글꼴 자체 디자인에 더해, Prism Music의 모든 글자를 얼마나 굵게 할지 정해요.</string>
     <string name="page_section_and_album_titles_can">페이지, 섹션, 앨범 제목에 별도의 글꼴을 쓸 수 있어요. 예를 들어 큰 제목은 에디토리얼로, 나머지는 Prism 글꼴로요.</string>
     <string name="same_as_the_text">본문과 같게</string>
     <string name="heart">하트</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">무채색</string>
     <string name="standard">기본</string>
     <string name="medium">중간</string>
+    <string name="weight_medium">중간</string>
     <string name="high">높음</string>
     <string name="vibrant">선명한 색</string>
     <string name="muted">차분한 색</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">켜면 그만큼 재생된 뒤에만 YouTube Music 기록에 남아서 두 기록이 같아져요. 끄면 예전처럼 각 곡이 시작될 때 YouTube Music에 알려요.</string>
     <string name="hist_needs_account">먼저 YouTube Music에 로그인하세요</string>
     <string name="replay_card_graph">카드의 막대</string>
-    <string name="replay_card_graph_info">물들임과 스펙트럼 막대 모양은 감상 기록을 막대로 그려요: 올해의 각 달마다, 또는 최근 12주나 14일의 하루하루마다 하나씩요.</string>
+    <string name="replay_card_graph_info">은은한 색과 스펙트럼 막대 모양은 감상 기록을 막대로 그려요: 올해의 각 달마다, 또는 최근 12주나 14일의 하루하루마다 하나씩요.</string>
     <string name="replay_card_graph_keywords">그래프 차트 막대 일 주 월 최근</string>
     <string name="replay_graph_months">월</string>
     <string name="replay_graph_weeks">주</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">커버도 날아서 돌아가기</string>
     <string name="cover_flies_back_too_info">플레이어를 닫을 때 플레이어가 아래로 내려가는 대신, 커버가 나타났던 모습 그대로 미니 플레이어로 날아서 돌아가요.</string>
     <string name="buttons_on_videos_wait_for_a_tap">영상 버튼은 탭할 때 표시</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">뮤직 비디오의 작은 버튼(맞춤, PIP 모드, 전체 화면)은 영상을 탭하기 전까지 숨겨져 있어요.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">항상 표시, 동영상 자체 버튼은 탭하면 표시: 뮤직 비디오의 작은 버튼(맞춤, PIP 모드, 전체 화면)은 영상을 탭하기 전까지 숨겨져 있어요.</string>
     <string name="buttons_on_videos_keywords">뮤직 비디오 PIP 모드 화면 속 화면 전체 화면 맞춤 칩 숨기기</string>
     <string name="more_room_for_the_picture">그림에 더 넓은 공간</string>
     <string name="more_room_for_the_picture_info">꽉 찬 커버나 영상 위에서 컨트롤이 서로 더 가까워지고, 그림이 흐려지기 전에 더 아래까지 내려와요.</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · 탭해서 이 단계 이전으로 돌아가기</string>
     <string name="how_the_cover_fits">커버 맞춤 방식</string>
     <string name="how_the_cover_fits_keywords">가장자리까지 꽉 차게 자르기 잘림 커버 전체 화면 채우기 맞추기 edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">사용 안 함이면 곡은 Wi-Fi에서만 미리 불러와요(위의 미리 불러오기). 미리 불러온 전체 곡은 스마트 다운로드 공간에 포함돼요.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">사용 안 함이면 곡은 Wi-Fi에서만 미리 불러와요(위의 미리 불러올 범위). 미리 불러온 전체 곡은 스마트 다운로드 공간에 포함돼요.</string>
     <string name="status_bar">상태 표시줄</string>
     <string name="status_bar_hidden_on_the_player">플레이어에서 숨김</string>
     <string name="status_bar_hidden_everywhere">어디서나 숨김</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">플로팅 가사 크기</string>
     <string name="floating_lyrics_size_info">플로팅 가사 말풍선 안의 글자 크기입니다.</string>
     <string name="playlist_length_format">재생목록 길이</string>
-    <string name="playlist_length_format_info">하루가 넘는 재생목록을 일 대신 시간과 분으로 표시합니다.</string>
+    <string name="playlist_length_format_info">하루보다 긴 재생목록의 경우: ‘일 및 시간’은 하루 단위를 일수로 세고, ‘시간 및 분’은 모두 시간으로 세요.</string>
     <string name="playlist_length_format_keywords">재생목록 길이 시간 일 분 총 길이</string>
     <string name="playlist_length_days_hours">일 및 시간</string>
     <string name="playlist_length_hours_minutes">시간 및 분</string>

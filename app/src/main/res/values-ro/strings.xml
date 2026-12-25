@@ -1421,6 +1421,7 @@
     <string name="weight_and_spacing">Grosime și spațiere</string>
     <string name="bold_light_heavy_text_weight">îngroșat subțire gros text grosime</string>
     <string name="letter_spacing">Spațiere între litere</string>
+    <string name="letter_spacing_info">Cât de depărtate sunt literele în tot textul din Prism Music, pe lângă designul propriu al fontului.</string>
     <string name="tracking_wide_tight_letters">spațiere largă strânsă litere</string>
     <string name="titles">Titluri</string>
     <string name="title_font_headings_different_font">font titluri antete alt font</string>
@@ -1977,7 +1978,7 @@
     <string name="played_today">Redate azi</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 scrie titlurile mari subțiri și ușoare; Prism Music 1.6 le scria îngroșate și strânse. Grosimea și spațierea de mai jos funcționează la ambele.</string>
     <string name="classic">Clasic</string>
-    <string name="how_heavy_all_of_prism_s">Cât de gros e tot textul din Prism Music și cât de depărtate sunt literele, pe lângă designul propriu al fontului.</string>
+    <string name="how_heavy_all_of_prism_s">Cât de gros e tot textul din Prism Music, pe lângă designul propriu al fontului.</string>
     <string name="page_section_and_album_titles_can">Titlurile paginilor, secțiunilor și albumelor pot avea propriul font: de exemplu, titlurile mari în Editorial și restul în Prism.</string>
     <string name="same_as_the_text">La fel ca textul</string>
     <string name="heart">Inimă</string>
@@ -2896,6 +2897,7 @@
     <string name="neutral">Neutru</string>
     <string name="standard">Standard</string>
     <string name="medium">Mediu</string>
+    <string name="weight_medium">Mediu</string>
     <string name="high">Ridicat</string>
     <string name="vibrant">Viu</string>
     <string name="muted">Stins</string>
@@ -4391,7 +4393,7 @@
     <string name="hist_count_account_info">Pornit, o redare ajunge în istoricul tău YouTube Music doar după ce s-a redat atât, așa că ambele istorice se potrivesc. Oprit, ca înainte, YouTube Music e anunțat când începe fiecare melodie.</string>
     <string name="hist_needs_account">Conectează-te mai întâi la YouTube Music</string>
     <string name="replay_card_graph">Bare pe card</string>
-    <string name="replay_card_graph_info">Stilurile Voal și Bare spectru îți desenează ascultarea ca bare: câte una pentru fiecare lună din acest an, sau pentru fiecare din ultimele 12 săptămâni sau 14 zile.</string>
+    <string name="replay_card_graph_info">Stilurile Culoare fină și Bare spectru îți desenează ascultarea ca bare: câte una pentru fiecare lună din acest an, sau pentru fiecare din ultimele 12 săptămâni sau 14 zile.</string>
     <string name="replay_card_graph_keywords">grafic diagramă bare zile săptămâni luni recent</string>
     <string name="replay_graph_months">Luni</string>
     <string name="replay_graph_weeks">Săptămâni</string>
@@ -4765,7 +4767,7 @@
     <string name="cover_flies_back_too">Și coperta zboară înapoi</string>
     <string name="cover_flies_back_too_info">La închiderea playerului, coperta zboară înapoi în mini-player așa cum a venit, în loc ca playerul să alunece în jos.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Butoanele video așteaptă o atingere</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Butoanele mici de pe un videoclip muzical (potrivire, picture-in-picture, ecran complet) rămân ascunse până atingi videoclipul.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Mereu, butoanele videoclipului așteaptă o atingere: butoanele mici de pe un videoclip muzical (potrivire, picture-in-picture, ecran complet) rămân ascunse până atingi videoclipul.</string>
     <string name="buttons_on_videos_keywords">videoclip muzical picture in picture ecran complet potrivire butoane ascunde</string>
     <string name="more_room_for_the_picture">Mai mult loc pentru imagine</string>
     <string name="more_room_for_the_picture_info">Peste o copertă sau un videoclip pe tot ecranul, controalele stau mai aproape și imaginea coboară mai jos înainte să se estompeze.</string>
@@ -5314,7 +5316,7 @@
     <string name="look_step_tap_to_go_back">%1$s · atinge pentru a reveni la dinainte</string>
     <string name="how_the_cover_fits">Cum se încadrează coperta</string>
     <string name="how_the_cover_fits_keywords">de la margine la margine tot ecranul decupare decupată toată coperta umple ecranul încadrare</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Dezactivat, melodiile se încarcă în avans doar pe Wi-Fi (Încarcă în avans, mai sus). Melodiile întregi încărcate în avans intră în spațiul pentru Descărcări inteligente.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Dezactivat, melodiile se încarcă în avans doar pe Wi-Fi (Cât de departe să încarce în avans, mai sus). Melodiile întregi încărcate în avans intră în spațiul pentru Descărcări inteligente.</string>
     <string name="status_bar">Bara de stare</string>
     <string name="status_bar_hidden_on_the_player">Ascunsă pe player</string>
     <string name="status_bar_hidden_everywhere">Ascunsă peste tot</string>
@@ -6290,7 +6292,7 @@
     <string name="floating_lyrics_size">Dimensiunea versurilor plutitoare</string>
     <string name="floating_lyrics_size_info">Cât de mare este textul în bula de versuri plutitoare.</string>
     <string name="playlist_length_format">Durata listei de redare</string>
-    <string name="playlist_length_format_info">Afișează listele mai lungi de o zi în ore și minute în loc de zile.</string>
+    <string name="playlist_length_format_info">Pentru playlisturile mai lungi de o zi: Zile și ore numără zilele întregi, Ore și minute numără totul în ore.</string>
     <string name="playlist_length_format_keywords">durată listă redare ore zile minute timp</string>
     <string name="playlist_length_days_hours">Zile și ore</string>
     <string name="playlist_length_hours_minutes">Ore și minute</string>

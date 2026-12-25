@@ -1420,6 +1420,7 @@
     <string name="weight_and_spacing">ضخامت و فاصله</string>
     <string name="bold_light_heavy_text_weight">پررنگ نازک ضخیم ضخامت متن bold</string>
     <string name="letter_spacing">فاصله حروف</string>
+    <string name="letter_spacing_info">اینکه حروف در همه متن‌های Prism Music چقدر از هم فاصله داشته باشند، علاوه بر طراحی خود فونت.</string>
     <string name="tracking_wide_tight_letters">فاصله حروف باز فشرده</string>
     <string name="titles">عنوان‌ها</string>
     <string name="title_font_headings_different_font">فونت عنوان سرتیترها فونت متفاوت</string>
@@ -1976,7 +1977,7 @@
     <string name="played_today">امروز پخش‌شده</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 عنوان‌های بزرگ را نازک و سبک می‌نویسد؛ Prism Music 1.6 آن‌ها را پررنگ و فشرده می‌نوشت. ضخامت و فاصله در پایین روی هر دو کار می‌کند.</string>
     <string name="classic">کلاسیک</string>
-    <string name="how_heavy_all_of_prism_s">اینکه همه متن‌های Prism Music چقدر پررنگ باشند و حروفش چقدر از هم فاصله داشته باشند، علاوه بر طراحی خود فونت.</string>
+    <string name="how_heavy_all_of_prism_s">اینکه همه متن‌های Prism Music چقدر پررنگ باشند، علاوه بر طراحی خود فونت.</string>
     <string name="page_section_and_album_titles_can">عنوان صفحه‌ها، بخش‌ها و آلبوم‌ها می‌توانند فونت خودشان را داشته باشند: مثلاً عنوان‌های بزرگ با «مجله‌ای» و بقیه با Prism.</string>
     <string name="same_as_the_text">مثل متن</string>
     <string name="heart">قلب</string>
@@ -2893,6 +2894,7 @@
     <string name="neutral">خنثی</string>
     <string name="standard">استاندارد</string>
     <string name="medium">متوسط</string>
+    <string name="weight_medium">متوسط</string>
     <string name="high">بالا</string>
     <string name="vibrant">زنده</string>
     <string name="muted">ملایم</string>
@@ -4334,7 +4336,7 @@
     <string name="hist_count_account_info">وقتی روشن است، یک پخش فقط وقتی به تاریخچهٔ YouTube Music شما می‌رسد که همان مدت پخش شده باشد، تا هر دو تاریخچه یکی باشند. وقتی خاموش است، مثل قبل، YouTube Music با شروع هر آهنگ باخبر می‌شود.</string>
     <string name="hist_needs_account">اول وارد YouTube Music شوید</string>
     <string name="replay_card_graph">نوارهای روی کارت</string>
-    <string name="replay_card_graph_info">ظاهرهای «رنگ‌آمیزی» و «نوارهای طیفی» شنیدن شما را به‌صورت نوار می‌کشند: یکی برای هر ماه امسال، یا برای هرکدام از ۱۲ هفته یا ۱۴ روز گذشته.</string>
+    <string name="replay_card_graph_info">ظاهرهای «رنگ ملایم» و «نوارهای طیفی» شنیدن شما را به‌صورت نوار می‌کشند: یکی برای هر ماه امسال، یا برای هرکدام از ۱۲ هفته یا ۱۴ روز گذشته.</string>
     <string name="replay_card_graph_keywords">نمودار چارت نوار روزها هفته‌ها ماه‌ها اخیر</string>
     <string name="replay_graph_months">ماه‌ها</string>
     <string name="replay_graph_weeks">هفته‌ها</string>
@@ -4693,7 +4695,7 @@
     <string name="cover_flies_back_too">کاور هم برمی‌گردد</string>
     <string name="cover_flies_back_too_info">هنگام بستن پخش‌کننده، کاور همان‌طور که آمده بود به مینی‌پلیر برمی‌گردد، به‌جای اینکه پخش‌کننده به پایین بلغزد.</string>
     <string name="buttons_on_videos_wait_for_a_tap">دکمه‌های ویدیو منتظر لمس می‌مانند</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">دکمه‌های کوچک روی ویدیوی موزیک (تنظیم اندازه، تصویر در تصویر، تمام‌صفحه) تا وقتی ویدیو را لمس نکنید پنهان می‌مانند.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">همیشه، دکمه‌های خود ویدیو منتظر یک ضربه می‌مانند: دکمه‌های کوچک روی ویدیوی موزیک (تنظیم اندازه، تصویر در تصویر، تمام‌صفحه) تا وقتی ویدیو را لمس نکنید پنهان می‌مانند.</string>
     <string name="buttons_on_videos_keywords">ویدیوی موزیک تصویر در تصویر تمام‌صفحه تنظیم اندازه دکمه‌ها پنهان</string>
     <string name="more_room_for_the_picture">جای بیشتر برای تصویر</string>
     <string name="more_room_for_the_picture_info">روی کاور یا ویدیوی تمام‌صفحه، کنترل‌ها به هم نزدیک‌تر می‌شوند و تصویر پیش از محو شدن پایین‌تر می‌رسد.</string>
@@ -5227,7 +5229,7 @@
     <string name="look_step_tap_to_go_back">%1$s · برای بازگشت به قبل از این ضربه بزنید</string>
     <string name="how_the_cover_fits">کاور چطور جا می‌شود</string>
     <string name="how_the_cover_fits_keywords">لبه تا لبه تمام‌صفحه برش بریده کاور کامل پر کردن صفحه جا دادن edge to edge full bleed crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">وقتی خاموش است، آهنگ‌ها فقط با Wi-Fi پیش‌بارگیری می‌شوند (پیش‌بارگیری، بالا). آهنگ‌های کاملِ پیش‌بارگیری‌شده از فضای دانلود هوشمند حساب می‌شوند.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">وقتی خاموش است، آهنگ‌ها فقط با Wi-Fi پیش‌بارگیری می‌شوند (تا چه اندازه پیش‌بارگیری شود، بالا). آهنگ‌های کاملِ پیش‌بارگیری‌شده از فضای دانلود هوشمند حساب می‌شوند.</string>
     <string name="status_bar">نوار وضعیت</string>
     <string name="status_bar_hidden_on_the_player">پنهان در پخش‌کننده</string>
     <string name="status_bar_hidden_everywhere">پنهان در همه‌جا</string>
@@ -6187,7 +6189,7 @@
     <string name="floating_lyrics_size">اندازه متن شناور ترانه</string>
     <string name="floating_lyrics_size_info">اندازه نوشته در حباب متن شناور ترانه چقدر باشد.</string>
     <string name="playlist_length_format">مدت فهرست پخش</string>
-    <string name="playlist_length_format_info">نمایش فهرست‌های پخش طولانی‌تر از یک روز به صورت ساعت و دقیقه به جای روز.</string>
+    <string name="playlist_length_format_info">برای پلی‌لیست‌های بلندتر از یک روز: «روز و ساعت» روزهای کامل را می‌شمارد و «ساعت و دقیقه» همه را به ساعت حساب می‌کند.</string>
     <string name="playlist_length_format_keywords">مدت فهرست پخش ساعت روز دقیقه زمان</string>
     <string name="playlist_length_days_hours">روز و ساعت</string>
     <string name="playlist_length_hours_minutes">ساعت و دقیقه</string>

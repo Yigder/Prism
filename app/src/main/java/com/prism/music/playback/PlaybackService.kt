@@ -1027,6 +1027,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!standby) {
+            // No intent: Android closed Prism and has started the service again by itself.
+            if (intent == null) letGoIfLeftAlone()
             when (intent?.action) {
                 ResumeOnConnect.ACTION_RESUME -> resumeOnConnect(tapped = false)
                 ResumeOnConnect.ACTION_RESUME_TAPPED -> resumeOnConnect(tapped = true)
@@ -1070,6 +1072,22 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             androidx.core.app.NotificationManagerCompat.from(this).cancel(RESUME_NOTIFICATION_ID)
         }
         if (!player.playWhenReady) leave() else scope.launch { delay(RESUME_NOTE_MS); leave() }
+    }
+
+    /**
+     * Android closed Prism mid-play and started this service again by itself: the queue is back, paused, and the service
+     * still counts as in the foreground, with its notification (seen for 31 hours). Media3's ten minutes after a pause only
+     * start from something playing, and nothing does here, so they are counted here: left alone that long, the service
+     * leaves the foreground as after any pause, and the notification stays, to be swiped away.
+     */
+    private fun letGoIfLeftAlone() {
+        scope.launch {
+            delay(MediaSessionService.DEFAULT_FOREGROUND_SERVICE_TIMEOUT_MS)
+            // Played, got ready for a car, closed, casting or in Listen together since: not left alone.
+            if (!restoredIdle || player.playWhenReady || c.castingNow || c.together.state.value != com.prism.music.playback.together.TogetherState.Idle) return@launch
+            AudioDiagnostics.log("control", "the queue Android's restart brought back was left alone: out of the foreground")
+            androidx.core.app.ServiceCompat.stopForeground(this@PlaybackService, androidx.core.app.ServiceCompat.STOP_FOREGROUND_DETACH)
+        }
     }
 
     private fun standbyForeground() {

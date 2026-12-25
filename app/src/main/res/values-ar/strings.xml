@@ -1424,6 +1424,7 @@
     <string name="weight_and_spacing">السُّمك والتباعد</string>
     <string name="bold_light_heavy_text_weight">عريض رفيع ثقيل سُمك النص</string>
     <string name="letter_spacing">تباعد الأحرف</string>
+    <string name="letter_spacing_info">مدى تباعد الأحرف في كل نصوص Prism Music، إضافةً إلى تصميم الخط نفسه.</string>
     <string name="tracking_wide_tight_letters">تباعد واسع متقارب أحرف</string>
     <string name="titles">العناوين</string>
     <string name="title_font_headings_different_font">خط العنوان عناوين خط مختلف</string>
@@ -1980,7 +1981,7 @@
     <string name="played_today">شُغّلت اليوم</string>
     <string name="prism_1_7_writes_big_titles">يكتب Prism Music 1.7 العناوين الكبيرة رفيعة وخفيفة، وكان Prism Music 1.6 يكتبها عريضة ومتقاربة. يعمل السُّمك والتباعد بالأسفل على كليهما.</string>
     <string name="classic">كلاسيكي</string>
-    <string name="how_heavy_all_of_prism_s">مدى سُمك كل نصوص Prism Music، ومدى تباعد أحرفها، إضافةً إلى تصميم الخط نفسه.</string>
+    <string name="how_heavy_all_of_prism_s">مدى سُمك كل نصوص Prism Music، إضافةً إلى تصميم الخط نفسه.</string>
     <string name="page_section_and_album_titles_can">يمكن أن يكون لعناوين الصفحات والأقسام والألبومات خط خاص بها: عناوين كبيرة بخط «تحريري» والباقي بخط Prism، مثلًا.</string>
     <string name="same_as_the_text">مثل النص</string>
     <string name="heart">قلب</string>
@@ -2905,6 +2906,7 @@
     <string name="neutral">محايد</string>
     <string name="standard">قياسي</string>
     <string name="medium">متوسط</string>
+    <string name="weight_medium">متوسط</string>
     <string name="high">مرتفع</string>
     <string name="vibrant">زاهٍ</string>
     <string name="muted">باهت</string>
@@ -4562,7 +4564,7 @@
     <string name="hist_count_account_info">عند التفعيل، لا يصل التشغيل إلى سجلّك في YouTube Music إلا بعد أن يستمر تلك المدة، فيتطابق السجلّان. وعند الإيقاف، كما من قبل، يُبلَّغ YouTube Music فور بدء كل أغنية.</string>
     <string name="hist_needs_account">سجّل الدخول إلى YouTube Music أولًا</string>
     <string name="replay_card_graph">الأشرطة على البطاقة</string>
-    <string name="replay_card_graph_info">يرسم مظهرا «مسحة» و«أشرطة الطيف» استماعك على شكل أشرطة: شريط لكل شهر من هذا العام، أو لكل أسبوع من آخر 12 أسبوعًا أو كل يوم من آخر 14 يومًا.</string>
+    <string name="replay_card_graph_info">يرسم مظهرا «لون ناعم» و«أشرطة الطيف» استماعك على شكل أشرطة: شريط لكل شهر من هذا العام، أو لكل أسبوع من آخر 12 أسبوعًا أو كل يوم من آخر 14 يومًا.</string>
     <string name="replay_card_graph_keywords">رسم بياني مخطط أشرطة أيام أسابيع أشهر الأخيرة</string>
     <string name="replay_graph_months">الأشهر</string>
     <string name="replay_graph_weeks">الأسابيع</string>
@@ -4981,7 +4983,7 @@
     <string name="cover_flies_back_too">يعود الغلاف طائرًا أيضًا</string>
     <string name="cover_flies_back_too_info">عند إغلاق المشغّل، يعود الغلاف طائرًا إلى المشغّل المصغّر كما جاء، بدل أن ينزلق المشغّل للأسفل.</string>
     <string name="buttons_on_videos_wait_for_a_tap">أزرار الفيديو تنتظر نقرة</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">الأزرار الصغيرة على الفيديو الموسيقي (الملاءمة، صورة داخل صورة، ملء الشاشة) تبقى مخفية حتى تنقر على الفيديو.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">دائمًا، أزرار الفيديو نفسه تنتظر نقرة: الأزرار الصغيرة على الفيديو الموسيقي (الملاءمة، صورة داخل صورة، ملء الشاشة) تبقى مخفية حتى تنقر على الفيديو.</string>
     <string name="buttons_on_videos_keywords">فيديو موسيقي صورة داخل صورة ملء الشاشة ملاءمة أزرار إخفاء</string>
     <string name="more_room_for_the_picture">مساحة أكبر للصورة</string>
     <string name="more_room_for_the_picture_info">فوق غلاف أو فيديو بملء الشاشة، تقترب عناصر التحكم من بعضها وتمتد الصورة أكثر للأسفل قبل أن تتلاشى.</string>
@@ -5575,7 +5577,7 @@
     <string name="look_step_tap_to_go_back">%1$s · انقر للعودة إلى ما قبل هذا</string>
     <string name="how_the_cover_fits">كيف يتلاءم الغلاف</string>
     <string name="how_the_cover_fits_keywords">من الحافة إلى الحافة ملء الشاشة قص مقصوص الغلاف كاملًا ملاءمة edge to edge crop fit fill</string>
-    <string name="off_songs_are_only_loaded_ahead_here">عند الإيقاف، تُحمَّل الأغاني مسبقًا على Wi-Fi فقط (التحميل المسبق، أعلاه). الأغاني الكاملة المحمّلة مسبقًا تُحتسب من مساحة التنزيلات الذكية.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">عند الإيقاف، تُحمَّل الأغاني مسبقًا على Wi-Fi فقط (مدى التحميل المسبق، أعلاه). الأغاني الكاملة المحمّلة مسبقًا تُحتسب من مساحة التنزيلات الذكية.</string>
     <string name="status_bar">شريط الحالة</string>
     <string name="status_bar_hidden_on_the_player">مخفي في المشغّل</string>
     <string name="status_bar_hidden_everywhere">مخفي في كل مكان</string>
@@ -6599,7 +6601,7 @@
     <string name="floating_lyrics_size">حجم الكلمات العائمة</string>
     <string name="floating_lyrics_size_info">حجم النص في فقاعة الكلمات العائمة.</string>
     <string name="playlist_length_format">مدة قائمة التشغيل</string>
-    <string name="playlist_length_format_info">عرض قوائم التشغيل الأطول من يوم بالساعات والدقائق بدلاً من الأيام.</string>
+    <string name="playlist_length_format_info">لقوائم التشغيل الأطول من يوم: «الأيام والساعات» يحسب الأيام الكاملة، و«الساعات والدقائق» يحسب المدة كلها بالساعات.</string>
     <string name="playlist_length_format_keywords">مدة قائمة التشغيل ساعات أيام وقت</string>
     <string name="playlist_length_days_hours">الأيام والساعات</string>
     <string name="playlist_length_hours_minutes">الساعات والدقائق</string>

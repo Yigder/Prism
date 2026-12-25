@@ -1420,6 +1420,7 @@
     <string name="weight_and_spacing">Stärke und Abstand</string>
     <string name="bold_light_heavy_text_weight">fett leicht kräftig text schriftstärke</string>
     <string name="letter_spacing">Zeichenabstand</string>
+    <string name="letter_spacing_info">Wie weit die Buchstaben im gesamten Text von Prism Music auseinanderstehen, zusätzlich zum eigenen Design der Schrift.</string>
     <string name="tracking_wide_tight_letters">laufweite weit eng buchstaben</string>
     <string name="titles">Titel</string>
     <string name="title_font_headings_different_font">titelschrift überschriften andere schrift</string>
@@ -1976,7 +1977,7 @@
     <string name="played_today">Heute gespielt</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 schreibt große Titel leicht und dünn; Prism Music 1.6 schrieb sie fett und eng. Stärke und Abstand unten wirken bei beiden.</string>
     <string name="classic">Klassisch</string>
-    <string name="how_heavy_all_of_prism_s">Wie kräftig der gesamte Text von Prism Music ist und wie weit seine Buchstaben auseinanderstehen, zusätzlich zum eigenen Design der Schrift.</string>
+    <string name="how_heavy_all_of_prism_s">Wie kräftig der gesamte Text von Prism Music ist, zusätzlich zum eigenen Design der Schrift.</string>
     <string name="page_section_and_album_titles_can">Seiten-, Bereichs- und Albumtitel können eine eigene Schrift haben: zum Beispiel große Titel in Editorial und der Rest in Prism.</string>
     <string name="same_as_the_text">Wie der Text</string>
     <string name="heart">Herz</string>
@@ -2893,6 +2894,7 @@
     <string name="neutral">Neutral</string>
     <string name="standard">Standard</string>
     <string name="medium">Mittel</string>
+    <string name="weight_medium">Mittel</string>
     <string name="high">Hoch</string>
     <string name="vibrant">Leuchtend</string>
     <string name="muted">Gedeckt</string>
@@ -4334,7 +4336,7 @@
     <string name="hist_count_account_info">An: Eine Wiedergabe erreicht deinen YouTube-Music-Verlauf erst, wenn sie so lange gelaufen ist, damit beide Verläufe übereinstimmen. Aus: wie bisher, YouTube Music erfährt es, sobald ein Song beginnt.</string>
     <string name="hist_needs_account">Melde dich zuerst bei YouTube Music an</string>
     <string name="replay_card_graph">Balken auf der Karte</string>
-    <string name="replay_card_graph_info">Die Looks Hauch und Spektrum-Balken zeigen dein Hören als Balken: einen für jeden Monat dieses Jahres oder für jede der letzten 12 Wochen bzw. 14 Tage.</string>
+    <string name="replay_card_graph_info">Die Looks Sanfte Farbe und Spektrum-Balken zeigen dein Hören als Balken: einen für jeden Monat dieses Jahres oder für jede der letzten 12 Wochen bzw. 14 Tage.</string>
     <string name="replay_card_graph_keywords">grafik diagramm balken tage wochen monate zuletzt</string>
     <string name="replay_graph_months">Monate</string>
     <string name="replay_graph_weeks">Wochen</string>
@@ -4693,7 +4695,7 @@
     <string name="cover_flies_back_too">Cover fliegt auch zurück</string>
     <string name="cover_flies_back_too_info">Beim Schließen des Players fliegt das Cover so in den Mini-Player zurück, wie es gekommen ist, statt dass der Player nach unten wegrutscht.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Video-Tasten warten auf einen Tipp</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Die kleinen Tasten auf einem Musikvideo (Anpassen, Bild-im-Bild, Vollbild) bleiben verborgen, bis du das Video antippst.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Immer, die eigenen Tasten des Videos warten auf ein Tippen: Die kleinen Tasten auf einem Musikvideo (Anpassen, Bild-im-Bild, Vollbild) bleiben verborgen, bis du das Video antippst.</string>
     <string name="buttons_on_videos_keywords">musikvideo bild-im-bild vollbild anpassen tasten ausblenden</string>
     <string name="more_room_for_the_picture">Mehr Platz fürs Bild</string>
     <string name="more_room_for_the_picture_info">Bei einem randlosen Cover oder Video rücken die Steuerelemente näher zusammen, und das Bild reicht weiter nach unten, bevor es ausblendet.</string>
@@ -5227,7 +5229,7 @@
     <string name="look_step_tap_to_go_back">%1$s · tippen, um zum Stand davor zurückzugehen</string>
     <string name="how_the_cover_fits">Wie das Cover passt</string>
     <string name="how_the_cover_fits_keywords">rand zu rand vollflächig zuschneiden beschnitten ganzes cover bildschirm füllen einpassen edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Aus: Songs werden nur im WLAN vorausgeladen (Vorausladen, oben). Ganz vorausgeladene Songs zählen zum Speicherplatz der Smart Downloads.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Aus: Songs werden nur im WLAN vorausgeladen (Wie weit vorausgeladen wird, oben). Ganz vorausgeladene Songs zählen zum Speicherplatz der Smart Downloads.</string>
     <string name="status_bar">Statusleiste</string>
     <string name="status_bar_hidden_on_the_player">Im Player ausgeblendet</string>
     <string name="status_bar_hidden_everywhere">Überall ausgeblendet</string>
@@ -6187,7 +6189,7 @@
     <string name="floating_lyrics_size">Größe der schwebenden Liedtexte</string>
     <string name="floating_lyrics_size_info">Wie groß der Text in der schwebenden Liedtext-Blase ist.</string>
     <string name="playlist_length_format">Playlist-Länge</string>
-    <string name="playlist_length_format_info">Playlists über einem Tag in Stunden und Minuten statt in Tagen anzeigen.</string>
+    <string name="playlist_length_format_info">Für Playlists, die länger als einen Tag sind: Tage und Stunden zählt ganze Tage, Stunden und Minuten zählt alles in Stunden.</string>
     <string name="playlist_length_format_keywords">Playlist Länge Dauer Stunden Tage Zeit</string>
     <string name="playlist_length_days_hours">Tage und Stunden</string>
     <string name="playlist_length_hours_minutes">Stunden und Minuten</string>

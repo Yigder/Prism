@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">Độ đậm và khoảng cách</string>
     <string name="bold_light_heavy_text_weight">đậm mảnh dày độ đậm chữ</string>
     <string name="letter_spacing">Khoảng cách chữ</string>
+    <string name="letter_spacing_info">Khoảng cách giữa các chữ cái trong toàn bộ chữ của Prism Music, áp dụng thêm trên thiết kế gốc của phông chữ.</string>
     <string name="tracking_wide_tight_letters">giãn chữ rộng khít chữ cái</string>
     <string name="titles">Tiêu đề</string>
     <string name="title_font_headings_different_font">phông tiêu đề đề mục phông khác</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">Đã phát hôm nay</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 viết tiêu đề lớn mảnh và nhẹ; Prism Music 1.6 viết đậm và khít. Độ đậm và khoảng cách bên dưới áp dụng cho cả hai.</string>
     <string name="classic">Cổ điển</string>
-    <string name="how_heavy_all_of_prism_s">Độ đậm của toàn bộ chữ trong Prism Music, và khoảng cách giữa các chữ cái, áp dụng thêm trên thiết kế gốc của phông chữ.</string>
+    <string name="how_heavy_all_of_prism_s">Độ đậm của toàn bộ chữ trong Prism Music, áp dụng thêm trên thiết kế gốc của phông chữ.</string>
     <string name="page_section_and_album_titles_can">Tiêu đề trang, mục và album có thể có phông chữ riêng: ví dụ tiêu đề lớn dùng Biên tập và phần còn lại dùng Prism.</string>
     <string name="same_as_the_text">Giống phần chữ</string>
     <string name="heart">Trái tim</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">Trung tính</string>
     <string name="standard">Tiêu chuẩn</string>
     <string name="medium">Vừa</string>
+    <string name="weight_medium">Vừa</string>
     <string name="high">Cao</string>
     <string name="vibrant">Rực rỡ</string>
     <string name="muted">Trầm</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">Khi bật, một lượt nghe chỉ được đưa vào lịch sử YouTube Music của bạn khi đã phát đủ lâu như vậy, để hai lịch sử khớp nhau. Khi tắt, như trước đây, YouTube Music được báo ngay khi mỗi bài bắt đầu.</string>
     <string name="hist_needs_account">Hãy đăng nhập YouTube Music trước</string>
     <string name="replay_card_graph">Cột trên thẻ</string>
-    <string name="replay_card_graph_info">Kiểu Loang màu và Cột quang phổ vẽ thời gian nghe của bạn thành các cột: mỗi cột cho một tháng của năm nay, hoặc cho từng tuần trong 12 tuần qua hay từng ngày trong 14 ngày qua.</string>
+    <string name="replay_card_graph_info">Kiểu Màu dịu và Cột quang phổ vẽ thời gian nghe của bạn thành các cột: mỗi cột cho một tháng của năm nay, hoặc cho từng tuần trong 12 tuần qua hay từng ngày trong 14 ngày qua.</string>
     <string name="replay_card_graph_keywords">biểu đồ đồ thị cột ngày tuần tháng gần đây</string>
     <string name="replay_graph_months">Tháng</string>
     <string name="replay_graph_weeks">Tuần</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">Ảnh bìa cũng bay về</string>
     <string name="cover_flies_back_too_info">Khi đóng trình phát, ảnh bìa bay về trình phát mini theo đúng đường nó đã đến, thay vì trình phát trượt xuống.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Nút trên video chờ chạm</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Các nút nhỏ trên video âm nhạc (vừa khung, hình trong hình, toàn màn hình) được ẩn cho đến khi bạn chạm vào video.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Luôn luôn, các nút riêng của video chờ một lần nhấn: các nút nhỏ trên video âm nhạc (vừa khung, hình trong hình, toàn màn hình) được ẩn cho đến khi bạn chạm vào video.</string>
     <string name="buttons_on_videos_keywords">video âm nhạc hình trong hình toàn màn hình vừa khung chip ẩn</string>
     <string name="more_room_for_the_picture">Thêm chỗ cho hình ảnh</string>
     <string name="more_room_for_the_picture_info">Trên ảnh bìa hoặc video tràn viền, các nút điều khiển nằm sát nhau hơn và hình ảnh kéo xuống thấp hơn trước khi mờ đi.</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · nhấn để quay lại trước bước này</string>
     <string name="how_the_cover_fits">Cách ảnh bìa vừa khung</string>
     <string name="how_the_cover_fits_keywords">tràn viền toàn màn hình cắt đã cắt cả ảnh bìa lấp đầy màn hình vừa khung</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Khi tắt, bài hát chỉ được tải trước khi có Wi-Fi (Tải trước, ở trên). Bài hát tải trước trọn vẹn được tính vào dung lượng của Tải xuống thông minh.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Khi tắt, bài hát chỉ được tải trước khi có Wi-Fi (Tải trước bao xa, ở trên). Bài hát tải trước trọn vẹn được tính vào dung lượng của Tải xuống thông minh.</string>
     <string name="status_bar">Thanh trạng thái</string>
     <string name="status_bar_hidden_on_the_player">Ẩn trên trình phát</string>
     <string name="status_bar_hidden_everywhere">Ẩn ở mọi nơi</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">Cỡ chữ lời bài hát nổi</string>
     <string name="floating_lyrics_size_info">Kích thước chữ trong khung lời bài hát nổi.</string>
     <string name="playlist_length_format">Thời lượng danh sách phát</string>
-    <string name="playlist_length_format_info">Hiển thị danh sách phát dài hơn một ngày bằng giờ và phút thay vì ngày.</string>
+    <string name="playlist_length_format_info">Với danh sách phát dài hơn một ngày: Ngày và giờ đếm theo ngày trọn vẹn, Giờ và phút đếm tất cả theo giờ.</string>
     <string name="playlist_length_format_keywords">thời lượng danh sách phát giờ ngày phút độ dài</string>
     <string name="playlist_length_days_hours">Ngày và giờ</string>
     <string name="playlist_length_hours_minutes">Giờ và phút</string>

@@ -1421,6 +1421,7 @@
     <string name="weight_and_spacing">Spessore e spaziatura</string>
     <string name="bold_light_heavy_text_weight">grassetto leggero pesante testo spessore</string>
     <string name="letter_spacing">Spaziatura tra lettere</string>
+    <string name="letter_spacing_info">Quanto sono distanziate le lettere in tutto il testo di Prism Music, in aggiunta al design del carattere.</string>
     <string name="tracking_wide_tight_letters">tracking spaziatura larga stretta lettere</string>
     <string name="titles">Titoli</string>
     <string name="title_font_headings_different_font">carattere titoli intestazioni carattere diverso</string>
@@ -1977,7 +1978,7 @@
     <string name="played_today">Ascoltato oggi</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 scrive i titoli grandi leggeri e sottili; Prism Music 1.6 li scriveva in grassetto e stretti. Spessore e spaziatura qui sotto funzionano con entrambi.</string>
     <string name="classic">Classico</string>
-    <string name="how_heavy_all_of_prism_s">Quanto è spesso tutto il testo di Prism Music e quanto sono distanziate le lettere, in aggiunta al design del carattere.</string>
+    <string name="how_heavy_all_of_prism_s">Quanto è spesso tutto il testo di Prism Music, in aggiunta al design del carattere.</string>
     <string name="page_section_and_album_titles_can">I titoli di pagine, sezioni e album possono avere un carattere tutto loro: per esempio titoli grandi in Editoriale e il resto in Prism.</string>
     <string name="same_as_the_text">Come il testo</string>
     <string name="heart">Cuore</string>
@@ -2896,6 +2897,7 @@
     <string name="neutral">Neutro</string>
     <string name="standard">Standard</string>
     <string name="medium">Medio</string>
+    <string name="weight_medium">Medio</string>
     <string name="high">Alto</string>
     <string name="vibrant">Vivace</string>
     <string name="muted">Tenue</string>
@@ -4391,7 +4393,7 @@
     <string name="hist_count_account_info">Se attivato, un ascolto arriva nella tua cronologia di YouTube Music solo dopo aver suonato così a lungo, così le due cronologie coincidono. Se disattivato, come prima, YouTube Music viene informato all\'inizio di ogni brano.</string>
     <string name="hist_needs_account">Accedi prima a YouTube Music</string>
     <string name="replay_card_graph">Barre sulla scheda</string>
-    <string name="replay_card_graph_info">Gli stili Velo e Barre spettro disegnano i tuoi ascolti come barre: una per ogni mese di quest\'anno, oppure per ognuna delle ultime 12 settimane o degli ultimi 14 giorni.</string>
+    <string name="replay_card_graph_info">Gli stili Colore tenue e Barre spettro disegnano i tuoi ascolti come barre: una per ogni mese di quest\'anno, oppure per ognuna delle ultime 12 settimane o degli ultimi 14 giorni.</string>
     <string name="replay_card_graph_keywords">grafico diagramma barre giorni settimane mesi recenti graph chart bars</string>
     <string name="replay_graph_months">Mesi</string>
     <string name="replay_graph_weeks">Settimane</string>
@@ -4765,7 +4767,7 @@
     <string name="cover_flies_back_too">Anche la copertina rivola indietro</string>
     <string name="cover_flies_back_too_info">Quando chiudi il player, la copertina rivola nel mini player da dove era arrivata, invece di far scivolare il player verso il basso.</string>
     <string name="buttons_on_videos_wait_for_a_tap">I pulsanti dei video aspettano un tocco</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">I piccoli pulsanti su un video musicale (adatta, picture-in-picture, schermo intero) restano nascosti finché non tocchi il video.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Sempre, i pulsanti del video aspettano un tocco: i piccoli pulsanti su un video musicale (adatta, picture-in-picture, schermo intero) restano nascosti finché non tocchi il video.</string>
     <string name="buttons_on_videos_keywords">video musicale picture in picture schermo intero adatta pulsanti nascondi</string>
     <string name="more_room_for_the_picture">Più spazio per l\'immagine</string>
     <string name="more_room_for_the_picture_info">Su una copertina o un video a tutto schermo, i controlli si avvicinano e l\'immagine scende più in basso prima di sfumare.</string>
@@ -5314,7 +5316,7 @@
     <string name="look_step_tap_to_go_back">%1$s · tocca per tornare a prima di questo</string>
     <string name="how_the_cover_fits">Come si adatta la copertina</string>
     <string name="how_the_cover_fits_keywords">da bordo a bordo al vivo ritaglia ritagliata copertina intera riempi lo schermo adatta edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Se è disattivato, i brani vengono caricati in anticipo solo in Wi-Fi (Carica in anticipo, sopra). I brani interi caricati in anticipo contano nello spazio dei Download intelligenti.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Se è disattivato, i brani vengono caricati in anticipo solo in Wi-Fi (Quanto caricare in anticipo, sopra). I brani interi caricati in anticipo contano nello spazio dei Download intelligenti.</string>
     <string name="status_bar">Barra di stato</string>
     <string name="status_bar_hidden_on_the_player">Nascosta nel player</string>
     <string name="status_bar_hidden_everywhere">Nascosta ovunque</string>
@@ -6290,7 +6292,7 @@
     <string name="floating_lyrics_size">Dimensione dei testi mobili</string>
     <string name="floating_lyrics_size_info">Quanto è grande il testo nel fumetto dei testi mobili.</string>
     <string name="playlist_length_format">Durata della playlist</string>
-    <string name="playlist_length_format_info">Mostra le playlist più lunghe di un giorno in ore e minuti anziché in giorni.</string>
+    <string name="playlist_length_format_info">Per le playlist più lunghe di un giorno: Giorni e ore conta i giorni interi, Ore e minuti conta tutto in ore.</string>
     <string name="playlist_length_format_keywords">durata playlist ore giorni minuti lunghezza tempo</string>
     <string name="playlist_length_days_hours">Giorni e ore</string>
     <string name="playlist_length_hours_minutes">Ore e minuti</string>

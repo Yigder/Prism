@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">粗細和間距</string>
     <string name="bold_light_heavy_text_weight">粗體 細 粗 文字 粗細</string>
     <string name="letter_spacing">字元間距</string>
+    <string name="letter_spacing_info">在字型本身的設計之外，調整 Prism Music 所有文字的字母間距。</string>
     <string name="tracking_wide_tight_letters">字距 寬 窄 字母</string>
     <string name="titles">標題</string>
     <string name="title_font_headings_different_font">標題 字型 大標題 不同 字型</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">今天播放過</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 以細而輕的方式呈現大標題；Prism Music 1.6 則以粗而緊密的方式呈現。下方的粗細和間距兩者都適用。</string>
     <string name="classic">經典</string>
-    <string name="how_heavy_all_of_prism_s">在字型本身的設計之外，調整 Prism Music 所有文字的粗細和字母間距。</string>
+    <string name="how_heavy_all_of_prism_s">在字型本身的設計之外，調整 Prism Music 所有文字的粗細。</string>
     <string name="page_section_and_album_titles_can">頁面、區塊和專輯標題可以使用專屬字型：例如大標題用「編輯」，其餘用 Prism。</string>
     <string name="same_as_the_text">與內文相同</string>
     <string name="heart">愛心</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">中性</string>
     <string name="standard">標準</string>
     <string name="medium">中</string>
+    <string name="weight_medium">中</string>
     <string name="high">高</string>
     <string name="vibrant">鮮豔</string>
     <string name="muted">柔和</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">開啟時，一次播放只有在播放夠那麼久後才會進入你的 YouTube Music 記錄，兩邊的記錄因此一致。關閉時與以前一樣，每首歌開始時就告知 YouTube Music。</string>
     <string name="hist_needs_account">請先登入 YouTube Music</string>
     <string name="replay_card_graph">卡片上的長條</string>
-    <string name="replay_card_graph_info">渲染和光譜長條樣式會用長條繪製你的收聽情況：今年每個月一條，或最近 12 週、14 天中每週或每天一條。</string>
+    <string name="replay_card_graph_info">柔和色彩和光譜長條樣式會用長條繪製你的收聽情況：今年每個月一條，或最近 12 週、14 天中每週或每天一條。</string>
     <string name="replay_card_graph_keywords">圖表 長條圖 長條 天 週 月 最近</string>
     <string name="replay_graph_months">月</string>
     <string name="replay_graph_weeks">週</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">封面也飛回去</string>
     <string name="cover_flies_back_too_info">關閉播放器時，封面會循著來時的路徑飛回迷你播放器，而不是播放器向下滑走。</string>
     <string name="buttons_on_videos_wait_for_a_tap">影片按鈕點一下才顯示</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">音樂影片上的小按鈕（符合畫面、子母畫面、全螢幕）會一直隱藏，直到你點一下影片。</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">一律，影片本身的按鈕等待輕觸：音樂影片上的小按鈕（符合畫面、子母畫面、全螢幕）會一直隱藏，直到你點一下影片。</string>
     <string name="buttons_on_videos_keywords">音樂影片 子母畫面 全螢幕 符合畫面 按鈕 隱藏</string>
     <string name="more_room_for_the_picture">給畫面更多空間</string>
     <string name="more_room_for_the_picture_info">在滿版封面或影片上，控制項靠得更近，畫面延伸得更靠下才淡出。</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · 輕觸以回到這一步之前</string>
     <string name="how_the_cover_fits">封面的符合方式</string>
     <string name="how_the_cover_fits_keywords">邊到邊 滿版 裁切 已裁切 完整封面 填滿畫面 符合</string>
-    <string name="off_songs_are_only_loaded_ahead_here">關閉時，歌曲只會在 Wi-Fi 下預先載入（預先載入，見上方）。預先載入的完整歌曲會計入智慧下載的空間。</string>
+    <string name="off_songs_are_only_loaded_ahead_here">關閉時，歌曲只會在 Wi-Fi 下預先載入（預先載入多遠，見上方）。預先載入的完整歌曲會計入智慧下載的空間。</string>
     <string name="status_bar">狀態列</string>
     <string name="status_bar_hidden_on_the_player">在播放器上隱藏</string>
     <string name="status_bar_hidden_everywhere">全部隱藏</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">懸浮歌詞大小</string>
     <string name="floating_lyrics_size_info">懸浮歌詞氣泡中文字的大小。</string>
     <string name="playlist_length_format">播放清單長度</string>
-    <string name="playlist_length_format_info">將超過一天的播放清單以小時和分鐘顯示，而不是天。</string>
+    <string name="playlist_length_format_info">適用於超過一天的播放清單：「天與小時」按整天計算，「小時與分鐘」全部按小時計算。</string>
     <string name="playlist_length_format_keywords">播放清單 長度 小時 天 分鐘 時長</string>
     <string name="playlist_length_days_hours">天與小時</string>
     <string name="playlist_length_hours_minutes">小時與分鐘</string>

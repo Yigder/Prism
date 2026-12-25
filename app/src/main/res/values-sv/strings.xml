@@ -1420,6 +1420,7 @@
     <string name="weight_and_spacing">Vikt och avstånd</string>
     <string name="bold_light_heavy_text_weight">fet tunn kraftig text vikt</string>
     <string name="letter_spacing">Teckenavstånd</string>
+    <string name="letter_spacing_info">Hur tätt bokstäverna sitter i all text i Prism Music, utöver typsnittets egen design.</string>
     <string name="tracking_wide_tight_letters">spärrning bred tät bokstäver</string>
     <string name="titles">Titlar</string>
     <string name="title_font_headings_different_font">titel typsnitt rubriker annat typsnitt</string>
@@ -1976,7 +1977,7 @@
     <string name="played_today">Spelat i dag</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 skriver stora titlar lätta och tunna; Prism Music 1.6 skrev dem feta och täta. Vikt och avstånd nedan fungerar med båda.</string>
     <string name="classic">Klassisk</string>
-    <string name="how_heavy_all_of_prism_s">Hur kraftig all text i Prism Music är, och hur tätt bokstäverna sitter, utöver typsnittets egen design.</string>
+    <string name="how_heavy_all_of_prism_s">Hur kraftig all text i Prism Music är, utöver typsnittets egen design.</string>
     <string name="page_section_and_album_titles_can">Sid-, sektions- och albumtitlar kan ha ett eget typsnitt: stora titlar i Redaktionell och resten i Prism, till exempel.</string>
     <string name="same_as_the_text">Samma som texten</string>
     <string name="heart">Hjärta</string>
@@ -2893,6 +2894,7 @@
     <string name="neutral">Neutral</string>
     <string name="standard">Standard</string>
     <string name="medium">Medel</string>
+    <string name="weight_medium">Medel</string>
     <string name="high">Hög</string>
     <string name="vibrant">Klar</string>
     <string name="muted">Dov</string>
@@ -4334,7 +4336,7 @@
     <string name="hist_count_account_info">På: en spelning når din YouTube Music-historik först när den har spelats så länge, så båda historikerna stämmer överens. Av: som förut, YouTube Music får veta när varje låt börjar.</string>
     <string name="hist_needs_account">Logga in på YouTube Music först</string>
     <string name="replay_card_graph">Staplar på kortet</string>
-    <string name="replay_card_graph_info">Utseendena Skimmer och Spektrumstaplar ritar ditt lyssnande som staplar: en för varje månad i år, eller för var och en av de senaste 12 veckorna eller 14 dagarna.</string>
+    <string name="replay_card_graph_info">Utseendena Mjuk färg och Spektrumstaplar ritar ditt lyssnande som staplar: en för varje månad i år, eller för var och en av de senaste 12 veckorna eller 14 dagarna.</string>
     <string name="replay_card_graph_keywords">graf diagram staplar dagar veckor månader senaste</string>
     <string name="replay_graph_months">Månader</string>
     <string name="replay_graph_weeks">Veckor</string>
@@ -4693,7 +4695,7 @@
     <string name="cover_flies_back_too">Omslaget flyger tillbaka också</string>
     <string name="cover_flies_back_too_info">När du stänger spelaren flyger omslaget tillbaka in i minispelaren på samma sätt som det kom, i stället för att spelaren glider ned.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Videoknappar väntar på en tryckning</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">De små knapparna på en musikvideo (anpassa, bild-i-bild, helskärm) förblir dolda tills du trycker på videon.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Alltid, videons egna knappar väntar på ett tryck: de små knapparna på en musikvideo (anpassa, bild-i-bild, helskärm) förblir dolda tills du trycker på videon.</string>
     <string name="buttons_on_videos_keywords">musikvideo bild i bild picture in picture helskärm anpassa knappar dölja</string>
     <string name="more_room_for_the_picture">Mer plats för bilden</string>
     <string name="more_room_for_the_picture_info">Över ett omslag eller en video i full bredd sitter kontrollerna tätare och bilden når längre ned innan den tonas ut.</string>
@@ -5227,7 +5229,7 @@
     <string name="look_step_tap_to_go_back">%1$s · tryck för att gå tillbaka till innan detta</string>
     <string name="how_the_cover_fits">Hur omslaget passas in</string>
     <string name="how_the_cover_fits_keywords">kant till kant utfallande beskär beskuret hela omslaget fyll skärmen anpassa</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Av: låtar laddas bara i förväg på Wi-Fi (Ladda i förväg, ovan). Hela låtar som laddats i förväg räknas in i utrymmet för Smarta nedladdningar.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Av: låtar laddas bara i förväg på Wi-Fi (Hur långt i förväg att ladda, ovan). Hela låtar som laddats i förväg räknas in i utrymmet för Smarta nedladdningar.</string>
     <string name="status_bar">Statusfält</string>
     <string name="status_bar_hidden_on_the_player">Dolt i spelaren</string>
     <string name="status_bar_hidden_everywhere">Dolt överallt</string>
@@ -6187,7 +6189,7 @@
     <string name="floating_lyrics_size">Storlek på flytande låttext</string>
     <string name="floating_lyrics_size_info">Hur stor texten är i bubblan med flytande låttext.</string>
     <string name="playlist_length_format">Spellistans längd</string>
-    <string name="playlist_length_format_info">Visa spellistor längre än ett dygn i timmar och minuter i stället för dagar.</string>
+    <string name="playlist_length_format_info">För spellistor längre än ett dygn: Dagar och timmar räknar hela dagar, Timmar och minuter räknar allt i timmar.</string>
     <string name="playlist_length_format_keywords">spellista längd timmar dagar minuter tid</string>
     <string name="playlist_length_days_hours">Dagar och timmar</string>
     <string name="playlist_length_hours_minutes">Timmar och minuter</string>

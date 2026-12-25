@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">Ketebalan dan jarak</string>
     <string name="bold_light_heavy_text_weight">tebal tipis berat ketebalan teks</string>
     <string name="letter_spacing">Jarak huruf</string>
+    <string name="letter_spacing_info">Seberapa jauh jarak antarhuruf di semua teks Prism Music, di atas desain font itu sendiri.</string>
     <string name="tracking_wide_tight_letters">tracking lebar rapat huruf</string>
     <string name="titles">Judul</string>
     <string name="title_font_headings_different_font">font judul heading font berbeda</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">Diputar hari ini</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 menulis judul besar dengan tipis dan ringan; Prism Music 1.6 menulisnya tebal dan rapat. Ketebalan dan jarak di bawah berlaku untuk keduanya.</string>
     <string name="classic">Klasik</string>
-    <string name="how_heavy_all_of_prism_s">Seberapa tebal semua teks Prism Music, dan seberapa jauh jarak antarhurufnya, di atas desain font itu sendiri.</string>
+    <string name="how_heavy_all_of_prism_s">Seberapa tebal semua teks Prism Music, di atas desain font itu sendiri.</string>
     <string name="page_section_and_album_titles_can">Judul halaman, bagian, dan album bisa punya font sendiri: misalnya judul besar dengan Editorial dan sisanya dengan Prism.</string>
     <string name="same_as_the_text">Sama dengan teks</string>
     <string name="heart">Hati</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">Netral</string>
     <string name="standard">Standar</string>
     <string name="medium">Sedang</string>
+    <string name="weight_medium">Sedang</string>
     <string name="high">Tinggi</string>
     <string name="vibrant">Cerah</string>
     <string name="muted">Kalem</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">Jika aktif, putaran baru masuk ke riwayat YouTube Music kamu setelah diputar selama itu, jadi kedua riwayat sama. Jika nonaktif, seperti sebelumnya, YouTube Music diberi tahu saat setiap lagu dimulai.</string>
     <string name="hist_needs_account">Login ke YouTube Music dulu</string>
     <string name="replay_card_graph">Bilah di kartu</string>
-    <string name="replay_card_graph_info">Tampilan Sapuan dan Bilah spektrum menggambar aktivitas dengarmu sebagai bilah: satu untuk setiap bulan tahun ini, atau untuk setiap 12 minggu atau 14 hari terakhir.</string>
+    <string name="replay_card_graph_info">Tampilan Warna lembut dan Bilah spektrum menggambar aktivitas dengarmu sebagai bilah: satu untuk setiap bulan tahun ini, atau untuk setiap 12 minggu atau 14 hari terakhir.</string>
     <string name="replay_card_graph_keywords">grafik bagan bilah hari minggu bulan terbaru graph chart bars</string>
     <string name="replay_graph_months">Bulan</string>
     <string name="replay_graph_weeks">Minggu</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">Sampul ikut terbang kembali</string>
     <string name="cover_flies_back_too_info">Saat pemutar ditutup, sampul terbang kembali ke pemutar mini seperti saat muncul, bukan pemutar yang bergeser turun.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Tombol video menunggu ketukan</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Tombol kecil di video musik (sesuaikan, picture-in-picture, layar penuh) tetap tersembunyi sampai kamu mengetuk video.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Selalu, tombol video sendiri menunggu ketukan: tombol kecil di video musik (sesuaikan, picture-in-picture, layar penuh) tetap tersembunyi sampai kamu mengetuk video.</string>
     <string name="buttons_on_videos_keywords">video musik picture in picture layar penuh sesuaikan chip sembunyikan</string>
     <string name="more_room_for_the_picture">Lebih banyak ruang untuk gambar</string>
     <string name="more_room_for_the_picture_info">Di atas sampul atau video layar penuh, kontrol berdekatan dan gambar turun lebih jauh sebelum memudar.</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · ketuk untuk kembali ke sebelum ini</string>
     <string name="how_the_cover_fits">Cara sampul menyesuaikan</string>
     <string name="how_the_cover_fits_keywords">tepi ke tepi penuh potong terpotong sampul utuh isi layar pas edge to edge full bleed crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Jika nonaktif, lagu hanya dimuat lebih dulu saat Wi-Fi (Muat lebih dulu, di atas). Lagu utuh yang dimuat lebih dulu dihitung dalam ruang Download Pintar.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Jika nonaktif, lagu hanya dimuat lebih dulu saat Wi-Fi (Seberapa jauh memuat lebih dulu, di atas). Lagu utuh yang dimuat lebih dulu dihitung dalam ruang Download Pintar.</string>
     <string name="status_bar">Bilah status</string>
     <string name="status_bar_hidden_on_the_player">Disembunyikan di pemutar</string>
     <string name="status_bar_hidden_everywhere">Disembunyikan di mana saja</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">Ukuran lirik mengambang</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks di gelembung lirik mengambang.</string>
     <string name="playlist_length_format">Durasi playlist</string>
-    <string name="playlist_length_format_info">Tampilkan playlist yang lebih dari sehari dalam jam dan menit, bukan hari.</string>
+    <string name="playlist_length_format_info">Untuk playlist lebih dari sehari: Hari dan jam menghitung hari penuh, Jam dan menit menghitung semuanya dalam jam.</string>
     <string name="playlist_length_format_keywords">durasi playlist jam hari menit panjang waktu</string>
     <string name="playlist_length_days_hours">Hari dan jam</string>
     <string name="playlist_length_hours_minutes">Jam dan menit</string>

@@ -1421,6 +1421,7 @@
     <string name="weight_and_spacing">Graisse et espacement</string>
     <string name="bold_light_heavy_text_weight">gras fin épais texte graisse</string>
     <string name="letter_spacing">Espacement des lettres</string>
+    <string name="letter_spacing_info">L’espacement des lettres dans tout le texte de Prism Music, en plus du dessin propre à la police.</string>
     <string name="tracking_wide_tight_letters">approche large serré lettres</string>
     <string name="titles">Titres</string>
     <string name="title_font_headings_different_font">police des titres en-têtes police différente</string>
@@ -1977,7 +1978,7 @@
     <string name="played_today">Écouté aujourd’hui</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 écrit les grands titres en fin et léger ; Prism Music 1.6 les écrivait en gras et serré. Graisse et espacement, ci-dessous, s’appliquent aux deux.</string>
     <string name="classic">Classique</string>
-    <string name="how_heavy_all_of_prism_s">L’épaisseur de tout le texte de Prism Music et l’espacement de ses lettres, en plus du dessin propre à la police.</string>
+    <string name="how_heavy_all_of_prism_s">L’épaisseur de tout le texte de Prism Music, en plus du dessin propre à la police.</string>
     <string name="page_section_and_album_titles_can">Les titres de page, de section et d’album peuvent avoir leur propre police : par exemple les grands titres en Éditoriale et le reste en Prism.</string>
     <string name="same_as_the_text">Comme le texte</string>
     <string name="heart">Cœur</string>
@@ -2896,6 +2897,7 @@
     <string name="neutral">Neutre</string>
     <string name="standard">Standard</string>
     <string name="medium">Moyenne</string>
+    <string name="weight_medium">Moyenne</string>
     <string name="high">Élevée</string>
     <string name="vibrant">Vive</string>
     <string name="muted">Atténuée</string>
@@ -4391,7 +4393,7 @@
     <string name="hist_count_account_info">Activé, une écoute n’arrive dans votre historique YouTube Music qu’une fois lue aussi longtemps, pour que les deux historiques correspondent. Désactivé, comme avant, YouTube Music est informé dès le début de chaque titre.</string>
     <string name="hist_needs_account">Connectez-vous d’abord à YouTube Music</string>
     <string name="replay_card_graph">Barres sur la carte</string>
-    <string name="replay_card_graph_info">Les styles Lavis et Barres spectre dessinent vos écoutes en barres : une pour chaque mois de cette année, ou pour chacune des 12 dernières semaines ou des 14 derniers jours.</string>
+    <string name="replay_card_graph_info">Les styles Teinte douce et Barres spectre dessinent vos écoutes en barres : une pour chaque mois de cette année, ou pour chacune des 12 dernières semaines ou des 14 derniers jours.</string>
     <string name="replay_card_graph_keywords">graphique diagramme barres jours semaines mois récent</string>
     <string name="replay_graph_months">Mois</string>
     <string name="replay_graph_weeks">Semaines</string>
@@ -4765,7 +4767,7 @@
     <string name="cover_flies_back_too">La pochette revient aussi en volant</string>
     <string name="cover_flies_back_too_info">À la fermeture du lecteur, la pochette retourne dans le mini-lecteur comme elle est venue, au lieu que le lecteur glisse vers le bas.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Les boutons des vidéos attendent un appui</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Les petits boutons d’un clip (ajuster, image dans l’image, plein écran) restent masqués jusqu’à ce que vous touchiez la vidéo.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Toujours, les boutons propres à la vidéo attendent un appui : les petits boutons d’un clip (ajuster, image dans l’image, plein écran) restent masqués jusqu’à ce que vous touchiez la vidéo.</string>
     <string name="buttons_on_videos_keywords">clip vidéo image dans l’image plein écran ajuster boutons masquer</string>
     <string name="more_room_for_the_picture">Plus de place pour l’image</string>
     <string name="more_room_for_the_picture_info">Sur une pochette ou une vidéo plein cadre, les commandes se rapprochent et l’image descend plus bas avant de s’estomper.</string>
@@ -5314,7 +5316,7 @@
     <string name="look_step_tap_to_go_back">%1$s · appuyez pour revenir à avant</string>
     <string name="how_the_cover_fits">Cadrage de la pochette</string>
     <string name="how_the_cover_fits_keywords">bord à bord fond perdu recadrer recadrée pochette entière remplir l’écran ajuster edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Désactivé, les titres ne sont préchargés qu’en Wi-Fi (Préchargement, plus haut). Les titres préchargés en entier comptent dans l’espace des Téléchargements intelligents.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Désactivé, les titres ne sont préchargés qu’en Wi-Fi (Jusqu’où précharger, plus haut). Les titres préchargés en entier comptent dans l’espace des Téléchargements intelligents.</string>
     <string name="status_bar">Barre d’état</string>
     <string name="status_bar_hidden_on_the_player">Masquée dans le lecteur</string>
     <string name="status_bar_hidden_everywhere">Masquée partout</string>
@@ -6290,7 +6292,7 @@
     <string name="floating_lyrics_size">Taille des paroles flottantes</string>
     <string name="floating_lyrics_size_info">La taille du texte dans la bulle de paroles flottantes.</string>
     <string name="playlist_length_format">Durée des playlists</string>
-    <string name="playlist_length_format_info">Afficher les playlists de plus d\'un jour en heures et minutes plutôt qu\'en jours.</string>
+    <string name="playlist_length_format_info">Pour les playlists de plus d’un jour : Jours et heures compte en jours entiers, Heures et minutes compte tout en heures.</string>
     <string name="playlist_length_format_keywords">durée playlist heures jours minutes temps</string>
     <string name="playlist_length_days_hours">Jours et heures</string>
     <string name="playlist_length_hours_minutes">Heures et minutes</string>

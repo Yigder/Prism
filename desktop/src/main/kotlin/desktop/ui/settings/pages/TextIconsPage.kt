@@ -111,7 +111,7 @@ object TextIconsPage : PageSpec {
                     changed = s.type.weight != d.type.weight, columns = 3, onPick = { prefs.setTypeWeight(it) },
                 ) { TypeSample(s, s.type.copy(weight = it)) }
                 PickCardsRow(
-                    tr(R.string.letter_spacing), TypeSpacing.entries, s.type.spacing, { it.label },
+                    tr(R.string.letter_spacing), TypeSpacing.entries, s.type.spacing, { it.label }, info = tr(R.string.letter_spacing_info),
                     changed = s.type.spacing != d.type.spacing, columns = 3, onPick = { prefs.setTypeSpacing(it) },
                 ) { TypeSample(s, s.type.copy(spacing = it)) }
                 val titleFonts: List<FontChoice?> = listOf(null) + FontChoice.entries.filter { it != FontChoice.CUSTOM && it != s.fontChoice }

@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">น้ำหนักและระยะห่าง</string>
     <string name="bold_light_heavy_text_weight">ตัวหนา บาง หนา ข้อความ น้ำหนัก bold</string>
     <string name="letter_spacing">ระยะห่างตัวอักษร</string>
+    <string name="letter_spacing_info">ระยะห่างระหว่างตัวอักษรในข้อความทั้งหมดของ Prism Music เพิ่มจากดีไซน์ของฟอนต์เอง</string>
     <string name="tracking_wide_tight_letters">ระยะห่าง กว้าง ชิด ตัวอักษร</string>
     <string name="titles">ชื่อหัวข้อ</string>
     <string name="title_font_headings_different_font">ฟอนต์ชื่อ หัวข้อ ฟอนต์อื่น</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">เล่นวันนี้</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 แสดงชื่อหัวข้อใหญ่แบบบางและโปร่ง ส่วน Prism Music 1.6 แสดงแบบหนาและชิด น้ำหนักและระยะห่างด้านล่างใช้ได้กับทั้งสองแบบ</string>
     <string name="classic">คลาสสิก</string>
-    <string name="how_heavy_all_of_prism_s">ความหนาของข้อความทั้งหมดใน Prism Music และระยะห่างระหว่างตัวอักษร เพิ่มจากดีไซน์ของฟอนต์เอง</string>
+    <string name="how_heavy_all_of_prism_s">ความหนาของข้อความทั้งหมดใน Prism Music เพิ่มจากดีไซน์ของฟอนต์เอง</string>
     <string name="page_section_and_album_titles_can">ชื่อหน้า ชื่อส่วน และชื่ออัลบั้มใช้ฟอนต์ของตัวเองได้ เช่น หัวข้อใหญ่เป็นฟอนต์บทความ ส่วนที่เหลือเป็น Prism</string>
     <string name="same_as_the_text">เหมือนข้อความ</string>
     <string name="heart">หัวใจ</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">กลาง</string>
     <string name="standard">มาตรฐาน</string>
     <string name="medium">กลาง</string>
+    <string name="weight_medium">กลาง</string>
     <string name="high">สูง</string>
     <string name="vibrant">สดใส</string>
     <string name="muted">หม่น</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">หากเปิด การเล่นจะไปถึงประวัติ YouTube Music ของคุณก็ต่อเมื่อเล่นได้นานตามนั้นแล้ว ประวัติทั้งสองจึงตรงกัน หากปิด จะเหมือนเดิม คือแจ้ง YouTube Music เมื่อแต่ละเพลงเริ่ม</string>
     <string name="hist_needs_account">ลงชื่อเข้าใช้ YouTube Music ก่อน</string>
     <string name="replay_card_graph">แท่งบนการ์ด</string>
-    <string name="replay_card_graph_info">รูปแบบเคลือบสีและแท่งสเปกตรัมจะแสดงการฟังของคุณเป็นแท่ง: หนึ่งแท่งต่อเดือนของปีนี้ หรือต่อแต่ละสัปดาห์ใน 12 สัปดาห์ล่าสุด หรือแต่ละวันใน 14 วันล่าสุด</string>
+    <string name="replay_card_graph_info">รูปแบบสีนุ่มและแท่งสเปกตรัมจะแสดงการฟังของคุณเป็นแท่ง: หนึ่งแท่งต่อเดือนของปีนี้ หรือต่อแต่ละสัปดาห์ใน 12 สัปดาห์ล่าสุด หรือแต่ละวันใน 14 วันล่าสุด</string>
     <string name="replay_card_graph_keywords">กราฟ แผนภูมิ แท่ง วัน สัปดาห์ เดือน ล่าสุด</string>
     <string name="replay_graph_months">เดือน</string>
     <string name="replay_graph_weeks">สัปดาห์</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">ปกบินกลับด้วย</string>
     <string name="cover_flies_back_too_info">เมื่อปิดเครื่องเล่น ปกจะบินกลับเข้าเครื่องเล่นเล็กในแบบเดียวกับที่ขึ้นมา แทนที่เครื่องเล่นจะเลื่อนลง</string>
     <string name="buttons_on_videos_wait_for_a_tap">ปุ่มบนวิดีโอรอให้แตะ</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">ปุ่มเล็กบนมิวสิกวิดีโอ (พอดีหน้าจอ ภาพซ้อนภาพ เต็มหน้าจอ) จะซ่อนอยู่จนกว่าคุณจะแตะวิดีโอ</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">เสมอ ปุ่มของวิดีโอเองจะรอการแตะ: ปุ่มเล็กบนมิวสิกวิดีโอ (พอดีหน้าจอ ภาพซ้อนภาพ เต็มหน้าจอ) จะซ่อนอยู่จนกว่าคุณจะแตะวิดีโอ</string>
     <string name="buttons_on_videos_keywords">มิวสิกวิดีโอ ภาพซ้อนภาพ เต็มหน้าจอ พอดี ชิป ซ่อน</string>
     <string name="more_room_for_the_picture">เพิ่มพื้นที่ให้ภาพ</string>
     <string name="more_room_for_the_picture_info">เมื่อปกหรือวิดีโอเต็มหน้าจอ ปุ่มควบคุมจะอยู่ชิดกันขึ้น และภาพจะขยายลงไปต่ำกว่าเดิมก่อนจางหาย</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · แตะเพื่อกลับไปก่อนหน้านี้</string>
     <string name="how_the_cover_fits">การจัดปกให้พอดี</string>
     <string name="how_the_cover_fits_keywords">ขอบถึงขอบ เต็มจอ ครอป ตัดขอบ ปกทั้งหมด เต็มหน้าจอ พอดี</string>
-    <string name="off_songs_are_only_loaded_ahead_here">เมื่อปิด เพลงจะโหลดล่วงหน้าเฉพาะบน Wi-Fi (โหลดล่วงหน้า ด้านบน) เพลงเต็มเพลงที่โหลดล่วงหน้าจะนับรวมในพื้นที่ของดาวน์โหลดอัจฉริยะ</string>
+    <string name="off_songs_are_only_loaded_ahead_here">เมื่อปิด เพลงจะโหลดล่วงหน้าเฉพาะบน Wi-Fi (โหลดล่วงหน้าไกลแค่ไหน ด้านบน) เพลงเต็มเพลงที่โหลดล่วงหน้าจะนับรวมในพื้นที่ของดาวน์โหลดอัจฉริยะ</string>
     <string name="status_bar">แถบสถานะ</string>
     <string name="status_bar_hidden_on_the_player">ซ่อนบนเพลเยอร์</string>
     <string name="status_bar_hidden_everywhere">ซ่อนทุกที่</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">ขนาดเนื้อเพลงแบบลอย</string>
     <string name="floating_lyrics_size_info">ขนาดข้อความในกรอบเนื้อเพลงแบบลอย</string>
     <string name="playlist_length_format">ความยาวเพลย์ลิสต์</string>
-    <string name="playlist_length_format_info">แสดงเพลย์ลิสต์ที่ยาวเกินหนึ่งวันเป็นชั่วโมงและนาทีแทนวัน</string>
+    <string name="playlist_length_format_info">สำหรับเพลย์ลิสต์ที่ยาวกว่าหนึ่งวัน: วันและชั่วโมง จะนับวันเต็ม ส่วน ชั่วโมงและนาที จะนับทั้งหมดเป็นชั่วโมง</string>
     <string name="playlist_length_format_keywords">ความยาว เพลย์ลิสต์ ชั่วโมง วัน นาที เวลา</string>
     <string name="playlist_length_days_hours">วันและชั่วโมง</string>
     <string name="playlist_length_hours_minutes">ชั่วโมงและนาที</string>
