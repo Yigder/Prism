@@ -336,6 +336,28 @@ class SkipFadeTest {
         assertTrue(main.seeks.isEmpty())
     }
 
+    /** 1.9.2: the queue's X on the song being skipped to: on to the one after it, the skip isn't dropped. */
+    @Test fun theChosenSongCrossedOffTheSkipGoesOnToTheNext() {
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        run(400)
+        skip.removing(1)
+        // Moved on before the song goes; the player then counts one place less.
+        assertEquals("c", main.mediaId)
+        main.items = songs("a", "c", "d")
+        main.index = 1
+        assertAllBack("c")
+    }
+
+    /** Another song crossed off meanwhile changes nothing about the skip. */
+    @Test fun anotherSongCrossedOffTheSkipGoesWhereItWas() {
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        run(400)
+        skip.removing(2)
+        main.items = songs("a", "b", "d")
+        runUntil("over") { !skip.active }
+        assertAllBack("b")
+    }
+
     @Test fun anotherAppTakingTheSoundTheChosenSongWaitsToo() {
         assertTrue(skip.press(SkipKind.NEXT, 1))
         toMidFade()

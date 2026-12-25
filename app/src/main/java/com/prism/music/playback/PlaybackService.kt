@@ -805,6 +805,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * directly, go through the same skip path as the session player's. [index] for a place given (a queue tap, the song
      * before); otherwise worked out as the player's own Next and Previous would. True when it was taken over.
      */
+    /** The song at [index] is about to be taken out of the queue ([SkipFade.removing]). */
+    internal fun skipRemoving(index: Int) {
+        if (::skipFade.isInitialized) skipFade.removing(index)
+    }
+
     internal fun skipBlend(kind: SkipKind, index: Int = C.INDEX_UNSET): Boolean {
         if (!::skipFade.isInitialized) return false
         val target = if (index != C.INDEX_UNSET || kind == SkipKind.JUMP) index else when (kind) {

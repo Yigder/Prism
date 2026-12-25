@@ -228,6 +228,19 @@ class SkipFade(
     }
 
     /**
+     * The queue's X is about to take out the song at [index]. When that's the one a skip is still on its way to, the skip
+     * goes on to the song after it (at once, without a blend) instead of being dropped with it.
+     */
+    fun removing(index: Int) {
+        if (!rules.pending) return
+        findChosen()
+        if (index != rules.target) return
+        val after = aimed(SkipKind.NEXT, index)
+        // Nothing after it (or only the song still playing): the one playing stays, as before.
+        if (after != index && after != main.currentMediaItemIndex) press(SkipKind.NEXT, after)
+    }
+
+    /**
      * A new queue is about to replace what plays ([action]): with the switch on and music playing, the song fades out over
      * 200 ms first ([SkipFadeRules.FADE_OUT_MS]); otherwise (and with the switch off) [action] at once.
      */

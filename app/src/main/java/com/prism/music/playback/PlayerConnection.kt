@@ -1657,6 +1657,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val gone = it.getMediaItemAt(index)
         c.queue.changedByHand = true
         if (gone.queuedMark && !copyComing(it, index)) c.queue.userQueued.value = c.queue.userQueued.value - gone.mediaId
+        // The song a skip is still on its way to: on to the one after it.
+        service?.skipRemoving(index)
         it.removeMediaItem(index)
         val auto = c.queue.autoplayStart.value
         if (auto > index) c.queue.autoplayStart.value = auto - 1
