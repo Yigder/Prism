@@ -207,7 +207,7 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 tr(R.string.gb_lyrics_in_notification), s.carLyricsOnPhone, value = tr(R.string.lock_screen_and_notification),
                 info = tr(R.string.gb_lyrics_in_notification_info), changed = notificationLyricsChanged,
             ) { prefs.setCarLyricsOnPhone(it) }
-            // I297 (#812): turn this off to skip on every press from the car.
+            // I297 (#812): opt in to seeking with the car's next and previous buttons.
             SwitchRow(
                 tr(R.string.gb_car_hold_seeks), s.behavior.carHoldSeeks, info = tr(R.string.gb_car_hold_seeks_info), changed = carHoldChanged,
             ) { prefs.setCarHoldSeeks(it) }

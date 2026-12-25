@@ -12,9 +12,9 @@ import android.view.KeyEvent
  *   (Media3 1.11 drops those repeats without doing anything); Bluetooth AVRCP gives every press a fresh key event with
  *   repeat count 0 and no times, either as "pressed" again and again before one "released", or as quick press-release
  *   pairs. So a hold is a repeat count, or the same key pressed again while still down, or again within [WINDOW_MS].
- * - Android Auto usually sends next / previous commands without a repeat count. The service waits out [WINDOW_MS]
- *   before skipping. A repeat from the same car cancels that skip and seeks within the original song. Car media
- *   keys go through the same [command] check, with an explicit repeat when available.
+ * - Android Auto can send several commands for one tap. [command] ignores duplicate reports at the start of
+ *   the press. A sustained repeat cancels the pending skip and seeks. With actual key events a short release
+ *   confirms a tap immediately.
  *
  * A fast double tap can look like a hold. Over Bluetooth the first press may already have skipped.
  */
@@ -23,7 +23,7 @@ class CarHoldSeek {
      * Whether a press is part of a [hold], [seekMs] to move in the song (null until a hold is recognized and enabled),
      * the [gapMs] since the last press of the same button, and [why], for the log.
      */
-    data class Press(val hold: Boolean, val seekMs: Long?, val gapMs: Long?, val why: String)
+    data class Press(val hold: Boolean, val seekMs: Long?, val gapMs: Long?, val why: String, val duplicate: Boolean = false)
 
     /** One key source's last press: which key, when, whether it is still down, and whether this source sends releases at all. */
     private class KeySource {
@@ -38,6 +38,7 @@ class CarHoldSeek {
     private var commandFrom: String? = null
     private var commandDirection = 0
     private var commandAt = NEVER
+    private var commandEnabled = false
 
     fun resetCommand(from: String) {
         if (commandFrom == from) commandFrom = null
@@ -85,15 +86,18 @@ class CarHoldSeek {
     }
 
     /**
-     * A next ([forward]) or previous from a car controller ([from]: its package and uid) at [nowMs] (uptime): a hold when
-     * the same one came from the same car within [WINDOW_MS] of the last, or the car signalled a hold directly.
+     * Ignore a burst from one button without moving the time of the first command. A wheel sending frequent
+     * repeats can then reach [MIN_REPEAT_MS] and seek, but a brief tap only produces one skip.
      */
     fun command(from: String, forward: Boolean, nowMs: Long, on: Boolean, stepSeconds: Int, explicitHold: Boolean = false): Press {
         val direction = if (forward) 1 else -1
-        val same = from == commandFrom && direction == commandDirection && commandAt != NEVER
+        val same = from == commandFrom && direction == commandDirection && commandEnabled == on && commandAt != NEVER
         val gap = if (same) nowMs - commandAt else null
+        if (on && !explicitHold && gap != null && gap in 0 until MIN_REPEAT_MS) {
+            return Press(false, null, gap, "duplicate report", duplicate = true)
+        }
         val hold = explicitHold || (same && isCarHold(commandAt, nowMs))
-        commandFrom = from; commandDirection = direction; commandAt = nowMs
+        commandFrom = from; commandDirection = direction; commandAt = nowMs; commandEnabled = on
         val why = when {
             explicitHold -> "held key"
             hold -> "again within $WINDOW_MS ms"
@@ -103,7 +107,9 @@ class CarHoldSeek {
     }
 
     companion object {
-        /** Presses closer than this are a hold (a person tapping on purpose is rarely faster). */
+        /** Minimum time between distinct Android Auto repeats when no long-press flag is available. */
+        const val MIN_REPEAT_MS = 200L
+        /** Maximum gap between successive commands during a hold. */
         const val WINDOW_MS = 400L
         /**
          * A key pressed again with no release in between is still held, unless its last press was this long ago (a lost

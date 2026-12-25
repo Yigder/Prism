@@ -93,6 +93,21 @@ class CarHoldSeekTest {
         assertFalse("nothing before", isCarHold(Long.MIN_VALUE, 1_000))
     }
 
+    @Test fun rapidCarReportsDoNotMoveTheRepeatWindow() {
+        val h = CarHoldSeek()
+        fun next(at: Long) = h.command("gearhead/1", true, at, true, 10)
+        assertFalse(next(1_000).duplicate)
+        for (at in listOf(1_000L, 1_050L, 1_100L, 1_199L)) {
+            val echo = next(at)
+            assertTrue(echo.duplicate)
+            assertFalse(echo.hold)
+            assertNull(echo.seekMs)
+        }
+        assertEquals(10_000L, next(1_200).seekMs)
+        assertTrue(next(1_210).duplicate)
+        assertEquals(10_000L, next(1_400).seekMs)
+    }
+
     @Test fun aCarsNextsCloseTogetherAreAHoldFromTheSecondOn() {
         val h = CarHoldSeek()
         val first = h.command("gearhead/1", forward = true, nowMs = 10_000, on = true, stepSeconds = 10)

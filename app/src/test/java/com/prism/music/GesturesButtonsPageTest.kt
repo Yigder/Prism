@@ -264,7 +264,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         until("car_lyrics_on_phone") { it.carLyricsOnPhone }
         // car_hold_seeks (I297)
         tap(carHold)
-        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
+        until("car_hold_seeks on") { it.behavior.carHoldSeeks }
 
         // lock_portrait, pip_mode
         tap(portrait)
@@ -412,11 +412,11 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         until("lyrics_cover_plays off") { !it.behavior.lyricsCoverPlays }
     }
 
-    @Test fun carHoldSeekIsOnByDefaultAndResetRestoresIt() {
+    @Test fun carHoldSeekIsOffByDefaultAndResetRestoresIt() {
         show()
         assertEquals("Hold next or previous in the car to seek", carHold)
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(carHold))
-        assertTrue(stored.behavior.carHoldSeeks)
+        assertFalse(stored.behavior.carHoldSeeks)
         assertTrue(rowIn(outside, carHold).fetchSemanticsNode().config[SemanticsProperties.TestTag] == SettingsTags.ROW_SWITCH)
         val e = SettingsIndex.entries.single { it.title == carHold }
         assertEquals(SettingsPageId.GESTURES_BUTTONS, e.page)
@@ -427,11 +427,11 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertTrue(info, "double press counts as a hold" in info && "single press still skips" in info)
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasText(info)).fetchSemanticsNodes().size)
         tap(carHold)
-        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
+        until("car_hold_seeks on") { it.behavior.carHoldSeeks }
         assertEquals(1, changedRows())
         val lines = resetLines(confirm = true)
         assertTrue(lines.toString(), lines.any { it.startsWith(carHold) })
-        until("car_hold_seeks reset") { it.behavior.carHoldSeeks }
+        until("car_hold_seeks reset") { !it.behavior.carHoldSeeks }
         assertEquals(0, changedRows())
     }
 

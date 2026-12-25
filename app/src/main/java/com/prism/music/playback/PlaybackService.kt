@@ -3203,15 +3203,20 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     // out of Media3 until we know it's a tap. Go through the session player so shuffle and skip fades still work.
     private var carTap: CarTap? = null
 
-    private inner class CarTap(val from: String, val command: Int, val at: Long, var keyDown: Boolean) {
+    private inner class CarTap(val from: String, val command: Int, val at: Long, val keyTime: Long?) {
         val forward = sessionSkipKind(command) == SkipKind.NEXT
         private val song = songShown()?.mediaId
         private val timeout = scope.launch(Dispatchers.Main.immediate) {
-            delay(CarHoldSeek.WINDOW_MS + 1) // A repeat right at the boundary still counts.
-            // A real key's first Android repeat can arrive later. Bound the wait in case the release is lost.
-            if (keyDown) delay(CarHoldSeek.STILL_DOWN_MS - CarHoldSeek.WINDOW_MS)
+            // A real key gets a release or Android repeat. Bound the wait in case the release is lost.
+            val waitMs = if (keyTime == null) CarHoldSeek.WINDOW_MS else CarHoldSeek.STILL_DOWN_MS
+            delay(waitMs + 1)
             skip()
         }
+
+        // Use the two events' timestamps when present. A head unit may omit downTime, and the main
+        // thread can receive the release late even though the button was pressed only briefly.
+        fun heldMs(key: KeyEvent, now: Long): Long =
+            if (keyTime != null && keyTime > 0 && key.eventTime >= keyTime) key.eventTime - keyTime else now - at
 
         fun cancel() {
             timeout.cancel()
@@ -3248,6 +3253,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val gap = press.gapMs?.let { "$it ms after the last" } ?: "the first"
         val seek = press.seekMs ?: 0L
         val outcome = when {
+            press.duplicate -> "ignored"
             waiting -> "waiting for a repeat before skipping"
             landedMs != null -> "a hold: seek ${if (seek > 0) "+" else ""}${seek / 1000} s to ${landedMs / 1000} s, kept ${player.currentMediaItem?.mediaId}"
             !on && press.hold ->"would be a hold, but \"Hold next or previous in the car to seek\" is off: a skip"
@@ -3274,29 +3280,44 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val seek = playerCommand == Player.COMMAND_SEEK_FORWARD || playerCommand == Player.COMMAND_SEEK_BACK
         if (seek && !on) return null
         val now = SystemClock.uptimeMillis()
+        val released = key?.action == KeyEvent.ACTION_UP
+        if (released) {
+            // A release ends the gesture, even if a repeat already consumed the pending tap.
+            if (tap == null) {
+                carHold.resetCommand(from)
+                return null
+            }
+            if (!same || tap.keyTime == null || tap.command != playerCommand) return null
+            if (key.isCanceled || tap.heldMs(key, now) < CarHoldSeek.WINDOW_MS) {
+                carHold.resetCommand(from)
+                if (key.isCanceled) tap.cancel() else tap.skip()
+                return SessionResult.RESULT_INFO_SKIPPED
+            }
+        }
         val explicitHold = when {
-            key?.action == KeyEvent.ACTION_UP -> {
-                if (!same || !tap.keyDown || tap.command != playerCommand) return null
-                tap.keyDown = false
-                if (key.isCanceled) {
-                    tap.cancel()
-                    carHold.resetCommand(from)
-                    return SessionResult.RESULT_INFO_SKIPPED
-                }
-                // Some wheels send only down and up, others send a quick pair for every repeat.
-                val heldMs = maxOf(now - tap.at, key.eventTime - key.downTime)
-                if (heldMs < CarHoldSeek.WINDOW_MS) return SessionResult.RESULT_INFO_SKIPPED
+            released || key?.isLongPress == true -> true
+            // While a real key is down, give a short release the last word, even if the car repeats the down.
+            same && tap.keyTime != null && key != null -> {
+                if (tap.heldMs(key, now) < CarHoldSeek.WINDOW_MS) return SessionResult.RESULT_INFO_SKIPPED
                 true
             }
-            seek -> true
-            key != null -> key.repeatCount > 0 || key.isLongPress || (same && tap.keyDown)
-            else -> false
+            // A fast-forward immediately echoing Next is subject to the same duplicate check as a second Next.
+            seek -> !same || now - tap.at >= CarHoldSeek.MIN_REPEAT_MS
+            else -> key != null && key.repeatCount > 0
         }
         val press = carHold.command(from, forward, now, on, s.holdSeekSeconds, explicitHold)
-        if (same && press.hold) tap.cancel() else tap?.skip()
+        if (released) carHold.resetCommand(from)
+        if (!press.duplicate) {
+            if (same && press.hold) tap.cancel() else tap?.skip()
+            if (on && !press.hold) carTap = CarTap(from, playerCommand, now, key?.eventTime)
+        }
         val landed = press.seekMs?.let { holdSeek(it) }
-        if (on && !press.hold) carTap = CarTap(from, playerCommand, now, key != null)
-        logHold(if (forward) "next" else "previous", controller.packageName, press, on, landed, waiting = carTap != null)
+        val what = when {
+            seek -> if (forward) "fast forward" else "rewind"
+            key != null -> KeyEvent.keyCodeToString(key.keyCode)
+            else -> if (forward) "next" else "previous"
+        }
+        logHold(what, controller.packageName, press, on, landed, waiting = carTap != null)
         return if (on) SessionResult.RESULT_INFO_SKIPPED else null
     }
 
@@ -3317,11 +3338,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val s = c.settings.current
         val on = s.behavior.carHoldSeeks
         if (on && isCar(session, controller)) {
-            val command = when (key.keyCode) {
-                KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_SKIP_FORWARD -> Player.COMMAND_SEEK_TO_NEXT
-                KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD -> Player.COMMAND_SEEK_TO_PREVIOUS
-                KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> Player.COMMAND_SEEK_FORWARD
-                KeyEvent.KEYCODE_MEDIA_REWIND -> Player.COMMAND_SEEK_BACK
+            // A wheel may label the same physical button Next or Fast Forward. A key code alone
+            // doesn't tell us how long it was pressed.
+            val command = when (CarHoldSeek.direction(key.keyCode)) {
+                1 -> Player.COMMAND_SEEK_TO_NEXT
+                -1 -> Player.COMMAND_SEEK_TO_PREVIOUS
                 else -> return false
             }
             return carHoldCommand(controller, command, key) != null

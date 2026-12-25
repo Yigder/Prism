@@ -208,7 +208,8 @@ class CarHoldSeekServiceTest {
         assertEquals("nolength", s.player.currentMediaItem?.mediaId)
     }
 
-    @Test fun aCarHoldSeeksTenSecondsByDefaultWithoutSkipping() {
+    @Test fun aCarHoldSeeksTenSecondsWithoutSkippingWhenEnabled() {
+        switch(on = true)
         val s = started()
         assertEquals("Media3 must not run even the first Next", SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
         assertEquals(30_000L, s.player.currentPosition)
@@ -227,6 +228,7 @@ class CarHoldSeekServiceTest {
     }
 
     @Test fun singleCarTapsSkipOnceAfterTheRepeatWindow() {
+        switch(on = true)
         val s = started()
         assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
         later(CarHoldSeek.WINDOW_MS)
@@ -244,6 +246,86 @@ class CarHoldSeekServiceTest {
         idle()
         assertEquals("hold2", s.player.currentMediaItem?.mediaId)
         assertFalse(s.player.playWhenReady)
+    }
+
+    @Test fun duplicateReportsOfOneCarTapSkipExactlyOnce() {
+        switch(on = true)
+        val s = started()
+        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
+        later(15)
+        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM))
+        later(10)
+        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_FORWARD))
+        later(55)
+        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
+        assertEquals("a short burst must never seek", 30_000L, s.player.currentPosition)
+        later(1_200)
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(0L, s.player.currentPosition)
+        assertFalse(s.player.playWhenReady)
+    }
+
+    @Test fun repeatedCarKeyDownsDuringAShortPressDoNotSeek() {
+        switch(on = true)
+        val s = started()
+        fun next(action: Int) = key(s, KeyEvent.KEYCODE_MEDIA_NEXT, 0, action, gearhead)
+        assertTrue(next(KeyEvent.ACTION_DOWN))
+        later(30)
+        assertTrue(next(KeyEvent.ACTION_DOWN))
+        later(200)
+        assertTrue(next(KeyEvent.ACTION_DOWN))
+        later(60)
+        assertEquals(30_000L, s.player.currentPosition)
+        assertTrue(next(KeyEvent.ACTION_UP))
+        idle()
+        assertEquals("a short release confirms the tap", "hold2", s.player.currentMediaItem?.mediaId)
+        later(180)
+        assertTrue(next(KeyEvent.ACTION_DOWN))
+        later(60)
+        assertTrue(next(KeyEvent.ACTION_UP))
+        later(1_200)
+        idle()
+        assertEquals("a separate tap skips again", "hold3", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun carForwardKeySkipsOnTapAndSeeksOnHold() {
+        switch(on = true)
+        val s = started()
+        fun forward(action: Int) = key(s, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, 0, action, gearhead)
+        assertTrue(forward(KeyEvent.ACTION_DOWN))
+        later(70)
+        assertTrue(forward(KeyEvent.ACTION_UP))
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(0L, s.player.currentPosition)
+        later(100)
+        assertTrue(forward(KeyEvent.ACTION_DOWN))
+        later(600)
+        assertTrue(forward(KeyEvent.ACTION_UP))
+        later(1_200)
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(10_000L, s.player.currentPosition)
+    }
+
+    @Test fun carTapUsesTheTimePressedEvenIfReleaseIsDeliveredLate() {
+        switch(on = true)
+        val s = started()
+        val session = s.onGetSession(gearhead)!!
+        fun send(action: Int, time: Long) {
+            val key = KeyEvent(0, time, action, KeyEvent.KEYCODE_MEDIA_NEXT, 0)
+            val intent = Intent(Intent.ACTION_MEDIA_BUTTON).putExtra(Intent.EXTRA_KEY_EVENT, key)
+            assertTrue(callback(s).onMediaButtonEvent(session, gearhead, intent))
+        }
+        send(KeyEvent.ACTION_DOWN, 10_000)
+        later(550)
+        idle()
+        send(KeyEvent.ACTION_UP, 10_080)
+        later(1_000)
+        idle()
+        assertEquals("80 ms tap with missing downTime", "hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(0L, s.player.currentPosition)
     }
 
     @Test fun carKeysCanRepeatAfterTheCommandWindowOrReportAHoldOnRelease() {
@@ -302,9 +384,9 @@ class CarHoldSeekServiceTest {
         assertEquals("hold2", s.player.currentMediaItem?.mediaId)
     }
 
-    @Test fun switchOffOrOtherControllersSkipImmediately() {
-        switch(on = false)
+    @Test fun carSkipsImmediatelyByDefaultAndOtherControllersAlwaysDo() {
         val s = started()
+        assertFalse(c.settings.current.behavior.carHoldSeeks)
         // Off: two nexts 300 ms apart both go ahead.
         assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
         later(300)
