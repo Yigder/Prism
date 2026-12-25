@@ -227,7 +227,7 @@ class PhoneSync(
         fun of(
             c: AppContainer,
             pairings: SyncPairings,
-            reasonWords: (SyncStatus.Failed) -> String = { f -> c.app.getString(SyncWords.reasonId(f.reason)) },
+            reasonWords: (SyncStatus.Failed) -> String = { f -> SyncWords.said(f, { c.app.getString(it) }, { id, name -> c.app.getString(id, name) }) },
         ): PhoneSync {
             val app = c.app
             val prefs = { name: String -> app.getSharedPreferences(name, Context.MODE_PRIVATE) }

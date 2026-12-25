@@ -6160,6 +6160,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Thiết bị kia của bạn không phản hồi. Hãy kiểm tra cả hai có cùng Wi-Fi và đang mở Prism Music.</string>
     <string name="sync_failed_not_paired">Thiết bị kia của bạn không còn nhận ra thiết bị này. Hãy ghép nối lại bằng mã QR.</string>
+    <string name="sync_failed_forgotten">%1$s không còn nhận ra thiết bị này. Hãy ghép nối lại.</string>
     <string name="sync_failed_newer">Thiết bị kia của bạn có Prism Music mới hơn. Hãy cập nhật Prism Music ở đây để hai máy luôn đồng bộ.</string>
     <string name="sync_failed_older">Hãy cập nhật Prism Music trên thiết bị kia của bạn để tiếp tục đồng bộ.</string>
     <string name="sync_failed_data">Prism Music không đọc được dữ liệu đồng bộ trên thiết bị này.</string>

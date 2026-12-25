@@ -6263,6 +6263,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Hindi sumagot ang kabila mong device. Tiyaking nasa parehong Wi-Fi ang dalawa at bukas ang Prism Music.</string>
     <string name="sync_failed_not_paired">Hindi na kilala ng kabila mong device ang device na ito. I-pair ulit ang dalawa gamit ang QR code.</string>
+    <string name="sync_failed_forgotten">Hindi na kilala ng %1$s ang device na ito. I-pair ulit ang dalawa.</string>
     <string name="sync_failed_newer">Mas bago ang Prism Music sa kabila mong device. I-update ang Prism Music dito para manatiling naka-sync ang dalawa.</string>
     <string name="sync_failed_older">I-update ang Prism Music sa kabila mong device para magpatuloy ang pag-sync.</string>
     <string name="sync_failed_data">Hindi nabasa ng Prism Music ang sync data nito sa device na ito.</string>

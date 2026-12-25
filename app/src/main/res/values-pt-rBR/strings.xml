@@ -6366,6 +6366,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Seu outro dispositivo não respondeu. Confira se os dois estão no mesmo Wi-Fi com o Prism Music aberto.</string>
     <string name="sync_failed_not_paired">Seu outro dispositivo não reconhece mais este. Pareie os dois de novo com o QR code.</string>
+    <string name="sync_failed_forgotten">%1$s não reconhece mais este dispositivo. Pareie os dois de novo.</string>
     <string name="sync_failed_newer">Seu outro dispositivo tem um Prism Music mais novo. Atualize o Prism Music aqui para mantê-los sincronizados.</string>
     <string name="sync_failed_older">Atualize o Prism Music no seu outro dispositivo para continuar sincronizando.</string>
     <string name="sync_failed_data">O Prism Music não conseguiu ler os dados de sincronização neste dispositivo.</string>

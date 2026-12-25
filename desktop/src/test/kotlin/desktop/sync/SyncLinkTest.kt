@@ -335,6 +335,7 @@ class SyncLinkTest {
         val stranger = phoneNode(strangerPairings, me = "stranger-device")
         val e = runCatching { runBlocking { stranger.exchange(SyncPeer(store.device, "PC", listOf(at(desktopPort()))), "x".toByteArray()) } }.exceptionOrNull() as SyncException
         assertEquals(SyncException.Reason.REFUSED, e.reason)
+        assertTrue("it answered and doesn't know this device", e.forgotten)
         assertEquals(0, desktopAsked.get())
     }
 

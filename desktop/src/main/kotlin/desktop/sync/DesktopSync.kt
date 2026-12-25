@@ -71,7 +71,9 @@ class DesktopSync(
     /** The computer is the device being set up: in a first sync the phone's Looks and settings win (plan D3). */
     firstSyncYields: Boolean = true,
     /** A failure in the listener's words (the app's language). */
-    reasonWords: (SyncStatus.Failed) -> String = { f -> com.prism.music.tr(com.prism.music.sync.SyncWords.reasonId(f.reason)) },
+    reasonWords: (SyncStatus.Failed) -> String = { f ->
+        com.prism.music.sync.SyncWords.said(f, { com.prism.music.tr(it) }, { id, name -> com.prism.music.tr(id, name) })
+    },
     log: (String) -> Unit = { System.err.println(it) },
     /** The store's limits: the desktop's (128 MB). Tests give a small store. */
     limits: com.prism.music.sync.SyncLimits = com.prism.music.sync.SyncLimits.DESKTOP,

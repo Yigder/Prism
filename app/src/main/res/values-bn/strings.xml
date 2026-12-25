@@ -6263,6 +6263,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">আপনার অন্য ডিভাইসটি সাড়া দেয়নি। দুটোই একই Wi-Fi-তে আছে এবং Prism Music খোলা আছে কি না দেখুন।</string>
     <string name="sync_failed_not_paired">আপনার অন্য ডিভাইসটি আর এটিকে চেনে না। QR কোড দিয়ে আবার পেয়ার করুন।</string>
+    <string name="sync_failed_forgotten">%1$s আর এই ডিভাইসটিকে চেনে না। আবার পেয়ার করুন।</string>
     <string name="sync_failed_newer">আপনার অন্য ডিভাইসে Prism Music-এর নতুন সংস্করণ আছে। দুটোকে সিঙ্কে রাখতে এখানে Prism Music আপডেট করুন।</string>
     <string name="sync_failed_older">সিঙ্ক চালু রাখতে আপনার অন্য ডিভাইসে Prism Music আপডেট করুন।</string>
     <string name="sync_failed_data">Prism Music এই ডিভাইসে তার সিঙ্ক ডেটা পড়তে পারেনি।</string>

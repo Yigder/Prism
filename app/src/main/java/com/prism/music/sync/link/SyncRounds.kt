@@ -351,7 +351,7 @@ class SyncLoop(
          * The connection or the other side failed ([reason]; null: something else, the engine or its storage); the next
          * try waits [waitMs], or less once the peer or the network changes.
          */
-        data class Failed(val reason: SyncException.Reason?, val waitMs: Long) : Outcome
+        data class Failed(val reason: SyncException.Reason?, val waitMs: Long, val forgotten: Boolean = false) : Outcome
         /** A direct call ([syncWith] `direct`) got no session at that address: nothing waits for it (mDNS is next). */
         data object NotReached : Outcome
     }
@@ -383,7 +383,8 @@ class SyncLoop(
         } catch (e: SyncRefusedThereException) {
             Outcome.Refused(backoff.failed(id), e.reason, byOtherDevice = true)
         } catch (e: SyncException) {
-            if (direct && !opened) Outcome.NotReached else Outcome.Failed(e.reason, backoff.failed(id, place))
+            // (A device that closed on the hello did answer, at its last address too: that isn't "not reached".)
+            if (direct && !opened && !e.forgotten) Outcome.NotReached else Outcome.Failed(e.reason, backoff.failed(id, place), e.forgotten)
         } catch (_: Exception) {
             if (direct && !opened) Outcome.NotReached else Outcome.Failed(null, backoff.failed(id, place))
         } finally {
@@ -514,6 +515,8 @@ class SyncLinkTransport(
                 is SyncLoop.Outcome.Held -> a.answer.complete(reply(com.prism.music.sync.SyncRunner.ERR_ACCOUNT_PENDING))
                 is SyncLoop.Outcome.Waiting -> a.answer.completeExceptionally(com.prism.music.sync.SyncWaitException("waiting after a failure"))
                 null -> a.answer.completeExceptionally(SyncException(SyncException.Reason.UNREACHABLE, "not found on the home network"))
+                is SyncLoop.Outcome.Failed -> if (outcome.forgotten) a.answer.complete(notPaired())
+                    else a.answer.completeExceptionally(SyncException(SyncException.Reason.UNREACHABLE, "not reached: $outcome"))
                 else -> a.answer.completeExceptionally(SyncException(SyncException.Reason.UNREACHABLE, "not reached: $outcome"))
             }
         }

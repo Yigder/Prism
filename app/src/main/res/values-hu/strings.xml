@@ -6263,6 +6263,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">A másik eszközöd nem válaszolt. Ellenőrizd, hogy mindkettő ugyanazon a Wi-Fi-n van, és nyitva van rajtuk a Prism Music.</string>
     <string name="sync_failed_not_paired">A másik eszközöd már nem ismeri ezt az eszközt. Párosítsd újra őket a QR-kóddal.</string>
+    <string name="sync_failed_forgotten">%1$s már nem ismeri ezt az eszközt. Párosítsd újra őket.</string>
     <string name="sync_failed_newer">A másik eszközödön újabb Prism Music van. Frissítsd itt a Prism Musicot, hogy szinkronban maradjanak.</string>
     <string name="sync_failed_older">Frissítsd a Prism Musicot a másik eszközödön, hogy a szinkronizálás folytatódhasson.</string>
     <string name="sync_failed_data">A Prism Music nem tudta beolvasni a szinkronadatait ezen az eszközön.</string>

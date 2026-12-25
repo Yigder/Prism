@@ -6160,6 +6160,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Perangkat Anda yang lain tidak menjawab. Pastikan keduanya terhubung ke Wi-Fi yang sama dan Prism Music terbuka.</string>
     <string name="sync_failed_not_paired">Perangkat Anda yang lain tidak lagi mengenali perangkat ini. Sambungkan lagi dengan kode QR.</string>
+    <string name="sync_failed_forgotten">%1$s tidak lagi mengenali perangkat ini. Sambungkan lagi keduanya.</string>
     <string name="sync_failed_newer">Perangkat Anda yang lain memakai Prism Music yang lebih baru. Perbarui Prism Music di sini agar tetap tersinkron.</string>
     <string name="sync_failed_older">Perbarui Prism Music di perangkat Anda yang lain agar sinkronisasi tetap berjalan.</string>
     <string name="sync_failed_data">Prism Music tidak dapat membaca data sinkronisasinya di perangkat ini.</string>

@@ -6263,6 +6263,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Η άλλη σου συσκευή δεν απάντησε. Έλεγξε ότι και οι δύο είναι στο ίδιο Wi-Fi με ανοιχτό το Prism Music.</string>
     <string name="sync_failed_not_paired">Η άλλη σου συσκευή δεν αναγνωρίζει πια αυτήν εδώ. Συζεύξ\' τες ξανά με τον κωδικό QR.</string>
+    <string name="sync_failed_forgotten">Η συσκευή %1$s δεν αναγνωρίζει πια αυτήν εδώ. Συζεύξ\' τες ξανά.</string>
     <string name="sync_failed_newer">Η άλλη σου συσκευή έχει νεότερο Prism Music. Ενημέρωσε το Prism Music εδώ για να μένουν συγχρονισμένες.</string>
     <string name="sync_failed_older">Ενημέρωσε το Prism Music στην άλλη σου συσκευή για να συνεχιστεί ο συγχρονισμός.</string>
     <string name="sync_failed_data">Το Prism Music δεν μπόρεσε να διαβάσει τα δεδομένα συγχρονισμού του σε αυτή τη συσκευή.</string>

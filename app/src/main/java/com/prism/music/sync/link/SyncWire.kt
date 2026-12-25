@@ -33,7 +33,12 @@ import java.util.concurrent.TimeUnit
  */
 
 /** Why an exchange didn't happen. Messages are for logs: they never carry what was sent. */
-class SyncException(val reason: Reason, message: String) : IOException(message) {
+class SyncException(
+    val reason: Reason,
+    message: String,
+    /** It answered this device's hello by closing without a word: it no longer knows the pairing. */
+    val forgotten: Boolean = false,
+) : IOException(message) {
     enum class Reason {
         /** Nothing answered on any of its addresses. */
         UNREACHABLE,
@@ -295,7 +300,12 @@ internal object SyncHandshake {
             val hello = SyncWire.Hello(me, kind, X25519.publicKey(mine), LinkKeys.nonce())
             SyncWire.writeFrame(output, hello.encode())
             // Nothing back: not paired there (an unpaired device is closed on without a word), or not a Prism.
-            val answer = SyncWire.Hello.decode(SyncWire.readFrame(input, SyncWire.HANDSHAKE_MAX))
+            val first = try {
+                SyncWire.readFrame(input, SyncWire.HANDSHAKE_MAX)
+            } catch (_: EOFException) {
+                throw SyncException(SyncException.Reason.REFUSED, "it closed the connection", forgotten = true)
+            }
+            val answer = SyncWire.Hello.decode(first)
                 ?: throw SyncException(SyncException.Reason.REFUSED, "not a Prism sync answer")
             if (answer.device != expect) throw SyncException(SyncException.Reason.REFUSED, "another device answered")
             if (answer.kind != SyncIds.partnerOf(kind)) throw SyncException(SyncException.Reason.REFUSED, "not a sync partner")

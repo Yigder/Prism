@@ -9,6 +9,7 @@ import com.prism.music.sync.control.SyncIdentity
 import com.prism.music.sync.link.SyncAccountGate
 import com.prism.music.sync.link.SyncBackoff
 import com.prism.music.sync.link.SyncConversation
+import com.prism.music.sync.link.SyncException
 import com.prism.music.sync.link.SyncLinkTransport
 import com.prism.music.sync.link.SyncPeer
 import com.prism.music.sync.link.SyncRounds
@@ -119,6 +120,19 @@ class SyncLinkTransportTest {
         myAccount = SyncAccount.identity(true, "made-up-account")
         assertEquals("again", t.exchange(peer, "again".toByteArray()).decodeToString())
         assertEquals(1, served.get())
+    }
+
+    /** The other device answered and no longer knows this one: the runner's own "not paired", not "didn't answer". */
+    @Test
+    fun aDeviceThatForgotThisOneAnswersNotPaired() = runBlocking {
+        val forgot = object : Link {
+            override fun peers(): StateFlow<List<SyncPeer>> = MutableStateFlow(listOf(other))
+            override suspend fun <T> session(peer: SyncPeer, block: suspend (SyncConversation) -> T): T =
+                throw SyncException(SyncException.Reason.REFUSED, "it closed the connection", forgotten = true)
+        }
+        val t = SyncLinkTransport(forgot, SyncAccountGate({ myAccount }, mine), scope, idleMs = 500, findMs = 300)
+        val back = SyncRunner.decodeReply(withTimeout(5_000) { t.exchange(peer, "hello".toByteArray()) })
+        assertEquals(SyncRunner.ERR_NOT_PAIRED, back.error)
     }
 
     /**

@@ -6675,6 +6675,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">لم يردّ جهازك الآخر. تأكد أن كليهما على شبكة Wi-Fi نفسها وأن Prism Music مفتوح.</string>
     <string name="sync_failed_not_paired">جهازك الآخر لم يعد يعرف هذا الجهاز. اقرنهما مجددًا برمز QR.</string>
+    <string name="sync_failed_forgotten">لم يعد %1$s يعرف هذا الجهاز. اقرنهما مجددًا.</string>
     <string name="sync_failed_newer">جهازك الآخر يحمل إصدارًا أحدث من Prism Music. حدّث Prism Music هنا ليبقيا متزامنين.</string>
     <string name="sync_failed_older">حدّث Prism Music على جهازك الآخر ليستمر التزامن.</string>
     <string name="sync_failed_data">تعذّرت على Prism Music قراءة بيانات المزامنة على هذا الجهاز.</string>

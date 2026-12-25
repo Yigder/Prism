@@ -4,6 +4,12 @@ import com.prism.music.R
 
 /** Sync's failures in the listener's words (strings in all of Prism's languages), shared by the phone and the desktop. */
 object SyncWords {
+    /** [failed] in the listener's words ([string]: the app's way to read one); a device that forgot this one is named. */
+    fun said(failed: SyncStatus.Failed, string: (Int) -> String, named: (Int, String) -> String): String {
+        val peer = failed.peer?.name?.takeIf { failed.reason == SyncFailure.NOT_PAIRED && it.isNotBlank() }
+        return if (peer != null) named(R.string.sync_failed_forgotten, peer) else string(reasonId(failed.reason))
+    }
+
     /** The string for [reason]: it follows "Couldn't sync: " in Settings → Sync and the desktop's first-sync line. */
     fun reasonId(reason: SyncFailure): Int = when (reason) {
         SyncFailure.UNREACHABLE -> R.string.sync_failed_unreachable

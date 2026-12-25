@@ -6263,6 +6263,7 @@
     <!-- Phone/desktop sync: why a sync didn't finish (after "Couldn't sync: ") -->
     <string name="sync_failed_unreachable">Diğer cihazın yanıt vermedi. İkisinin de aynı Wi-Fi\'de olduğundan ve Prism Music\'in açık olduğundan emin ol.</string>
     <string name="sync_failed_not_paired">Diğer cihazın bu cihazı artık tanımıyor. İkisini QR kodla yeniden eşle.</string>
+    <string name="sync_failed_forgotten">%1$s bu cihazı artık tanımıyor. İkisini yeniden eşle.</string>
     <string name="sync_failed_newer">Diğer cihazında daha yeni bir Prism Music var. Eşitli kalmaları için Prism Music\'i burada güncelle.</string>
     <string name="sync_failed_older">Eşitlemeye devam etmek için diğer cihazında Prism Music\'i güncelle.</string>
     <string name="sync_failed_data">Prism Music bu cihazda eşitleme verilerini okuyamadı.</string>
