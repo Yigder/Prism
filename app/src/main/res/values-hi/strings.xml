@@ -4656,6 +4656,7 @@
     <string name="sound_output_not_responding">आपके हेडफ़ोन या स्पीकर जवाब नहीं दे रहे। उन्हें दोबारा कनेक्ट करें, या फ़ोन पर चलाएँ</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s। अगले गाने पर जा रहे हैं।</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s। कतार में इसके बाद कुछ नहीं है।</string>
+    <string name="song_file_wont_open">इसकी फ़ाइल अब नहीं खुल सकती</string>
     <string name="stopped_after_many_refusals">एक के बाद एक गाने नहीं चले, इसलिए Prism Music यहीं रुक गया। फिर से कोशिश करने के लिए प्ले दबाएँ।</string>
     <string name="uploads">अपलोड</string>
     <string name="uploads_tile_subtitle">आपका अपलोड किया संगीत</string>

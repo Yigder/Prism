@@ -4728,6 +4728,7 @@
     <string name="sound_output_not_responding">Căștile sau boxa nu răspund. Încearcă să le reconectezi sau redă pe telefon</string>
     <string name="moving_on_after_refusal">„%1$s”: %2$s. Trecem la melodia următoare.</string>
     <string name="stopped_after_refusal">„%1$s”: %2$s. Nu mai urmează nimic în coadă.</string>
+    <string name="song_file_wont_open">Fișierul ei nu mai poate fi deschis</string>
     <string name="stopped_after_many_refusals">Melodie după melodie nu s-a putut reda, așa că Prism Music s-a oprit aici. Apasă pe redare ca să încerci din nou.</string>
     <string name="uploads">Încărcări</string>
     <string name="uploads_tile_subtitle">Muzica pe care ai încărcat-o</string>

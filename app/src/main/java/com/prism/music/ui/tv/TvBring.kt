@@ -48,7 +48,7 @@ fun TvBringBanner(modifier: Modifier = Modifier) {
             if (!s.failed) {
                 Spacer(Modifier.height(12.dp))
                 val size = { b: Long -> android.text.format.Formatter.formatShortFileSize(context, b) }
-                TvProgress(if (s.done) 1f else s.fraction, size(s.got), size(s.total), Modifier.fillMaxWidth())
+                TvProgressLine(if (s.done) 1f else s.fraction, size(s.got), size(s.total), Modifier.fillMaxWidth())
             }
         }
     }

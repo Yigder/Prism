@@ -4656,6 +4656,7 @@
     <string name="sound_output_not_responding">Dina hörlurar eller din högtalare svarar inte. Försök ansluta dem igen, eller spela på telefonen</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Går vidare till nästa låt.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Det finns inget mer i kön efter den.</string>
+    <string name="song_file_wont_open">Filen går inte längre att öppna</string>
     <string name="stopped_after_many_refusals">Låt efter låt gick inte att spela, så Prism Music stannade här. Tryck på spela för att försöka igen.</string>
     <string name="uploads">Uppladdningar</string>
     <string name="uploads_tile_subtitle">Musik du har laddat upp</string>

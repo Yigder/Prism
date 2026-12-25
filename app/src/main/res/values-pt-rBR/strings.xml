@@ -4728,6 +4728,7 @@
     <string name="sound_output_not_responding">Seu fone ou alto-falante não está respondendo. Tente reconectá-lo, ou toque no celular</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Passando para a próxima música.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Não há mais nada na fila depois dela.</string>
+    <string name="song_file_wont_open">O arquivo dela não pode mais ser aberto</string>
     <string name="stopped_after_many_refusals">Uma música atrás da outra não tocou, então o Prism Music parou aqui. Toque em reproduzir para tentar de novo.</string>
     <string name="uploads">Uploads</string>
     <string name="uploads_tile_subtitle">Músicas que você enviou</string>

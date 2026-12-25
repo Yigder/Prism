@@ -4944,6 +4944,7 @@
     <string name="sound_output_not_responding">سماعتك أو مكبّر الصوت لا يستجيب. جرّب إعادة توصيله، أو شغّل على الهاتف</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. ننتقل إلى الأغنية التالية.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. لا شيء بعدها في قائمة الانتظار.</string>
+    <string name="song_file_wont_open">لم يعد من الممكن فتح ملفها</string>
     <string name="stopped_after_many_refusals">أغنية بعد أخرى لم تعمل، فتوقف Prism Music هنا. اضغط تشغيل للمحاولة مرة أخرى.</string>
     <string name="uploads">المرفوعات</string>
     <string name="uploads_tile_subtitle">الموسيقى التي رفعتها</string>

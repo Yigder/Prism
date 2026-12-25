@@ -4656,6 +4656,7 @@
     <string name="sound_output_not_responding">Kulaklığın veya hoparlörün yanıt vermiyor. Yeniden bağlamayı dene ya da telefonda çal</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Sıradaki şarkıya geçiliyor.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Sırada bundan sonra bir şey yok.</string>
+    <string name="song_file_wont_open">Dosyası artık açılamıyor</string>
     <string name="stopped_after_many_refusals">Şarkılar art arda çalmadı, bu yüzden Prism Music burada durdu. Yeniden denemek için oynat\'a basın.</string>
     <string name="uploads">Yüklemeler</string>
     <string name="uploads_tile_subtitle">Yüklediğin müzikler</string>

@@ -4584,6 +4584,7 @@
     <string name="sound_output_not_responding">你的耳機或喇叭沒有回應。請試著重新連線，或改在手機上播放</string>
     <string name="moving_on_after_refusal">「%1$s」：%2$s。接著播放下一首。</string>
     <string name="stopped_after_refusal">「%1$s」：%2$s。待播清單中它之後沒有歌曲了。</string>
+    <string name="song_file_wont_open">這首歌的檔案已無法開啟</string>
     <string name="stopped_after_many_refusals">接連多首歌曲都無法播放，Prism Music 就停在這裡了。按播放鍵可重試。</string>
     <string name="uploads">上傳內容</string>
     <string name="uploads_tile_subtitle">你上傳的音樂</string>

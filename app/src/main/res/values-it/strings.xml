@@ -4728,6 +4728,7 @@
     <string name="sound_output_not_responding">Le tue cuffie o il tuo altoparlante non rispondono. Prova a ricollegarli, oppure riproduci sul telefono</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Si passa al brano successivo.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Non c\'è altro dopo in coda.</string>
+    <string name="song_file_wont_open">Il suo file non si può più aprire</string>
     <string name="stopped_after_many_refusals">Un brano dopo l\'altro non partiva, quindi Prism Music si è fermato qui. Premi play per riprovare.</string>
     <string name="uploads">Caricamenti</string>
     <string name="uploads_tile_subtitle">La musica che hai caricato</string>

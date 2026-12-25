@@ -54,25 +54,30 @@ internal fun rememberTvSleep(): String? {
     return tvSleepStatus(at, endOfSong, songs, System.currentTimeMillis())
 }
 
-/** Off, 15 to 60 minutes, end of song: on the player's one timer. */
-internal fun tvSleepChoices(pc: PlayerConnection): List<Pair<String, () -> Unit>> = buildList {
+/** Off, 15 to 60 minutes, end of song: on the player's one timer. One counting down ([left], what it says) comes first, and is kept. */
+internal fun tvSleepChoices(pc: PlayerConnection, left: String?): List<Pair<String, () -> Unit>> = buildList {
+    if (left != null) add(left to {})
     add(tr(R.string.off) to { pc.setSleepTimer(0) })
     for (m in TV_SLEEP_MINUTES) add(tr(R.string.min, m) to { pc.setSleepTimer(m) })
     add(tr(R.string.end_of_song) to { pc.setSleepEndOfSong(true) })
 }
 
-/** The choice to check: Off or End of song. A length running isn't one of them any more (only its time left is known). */
-internal fun tvSleepPicked(pc: PlayerConnection): String? = when {
-    pc.sleepEndOfSong.value -> tr(R.string.end_of_song)
-    pc.sleepAt.value > 0 || pc.sleepSongs.value > 0 -> null
-    else -> tr(R.string.off)
-}
+/** What a timer counting down says (its length isn't one of the choices any more, only the time left is known), or null. */
+internal fun tvSleepLeft(pc: PlayerConnection): String? =
+    tvSleepStatus(pc.sleepAt.value, endOfSong = false, pc.sleepSongs.value, System.currentTimeMillis()).takeIf { !pc.sleepEndOfSong.value }
+
+/** The choice to check, with the same [left] as [tvSleepChoices]: never none, or the list would open on Off and one OK stop the timer. */
+internal fun tvSleepPicked(pc: PlayerConnection, left: String?): String =
+    if (pc.sleepEndOfSong.value) tr(R.string.end_of_song) else left ?: tr(R.string.off)
 
 /** Sleep timer under the TV's Sound settings; [status] from [rememberTvSleep]. */
-internal fun tvSleepRow(pc: PlayerConnection, status: String?): TvSettingRow = TvSettingRow(
-    TvSetting(tr(R.string.sleep_timer), status ?: tr(R.string.off)),
-    TvSettingAction.Choose(tvSleepChoices(pc), picked = tvSleepPicked(pc)),
-)
+internal fun tvSleepRow(pc: PlayerConnection, status: String?): TvSettingRow {
+    val left = tvSleepLeft(pc)
+    return TvSettingRow(
+        TvSetting(tr(R.string.sleep_timer), status ?: tr(R.string.off)),
+        TvSettingAction.Choose(tvSleepChoices(pc, left), picked = tvSleepPicked(pc, left)),
+    )
+}
 
 /** Autoplay on the TV: the phone's "When the queue ends", on the same two stored settings. */
 internal fun tvQueueEndRow(s: AppSettings, prefs: SettingsRepository): TvSettingRow = TvSettingRow(
@@ -113,8 +118,9 @@ internal fun BoxScope.TvMorePanel(nav: TvNav, song: Song?, singReady: Boolean, c
         val leave: () -> Unit = { memory.opening(panel); sleeping = false }
         BackHandler { leave() }
         CompositionLocalProvider(LocalTvScreen provides screen) {
-            val choices = tvSleepChoices(c.player).map { (label, pick) -> label to { pick(); leave() } }
-            TvActionPanel(tr(R.string.sleep_timer), tvChoices(tvSleepPicked(c.player), choices))
+            val left = tvSleepLeft(c.player)
+            val choices = tvSleepChoices(c.player, left).map { (label, pick) -> label to { pick(); leave() } }
+            TvActionPanel(tr(R.string.sleep_timer), tvChoices(tvSleepPicked(c.player, left), choices))
         }
     } else {
         val sleep = TvAction(

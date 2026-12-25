@@ -4800,6 +4800,7 @@
     <string name="sound_output_not_responding">Twoje słuchawki lub głośnik nie odpowiadają. Spróbuj połączyć je ponownie albo odtwarzaj na telefonie</string>
     <string name="moving_on_after_refusal">„%1$s”: %2$s. Przechodzę do następnego utworu.</string>
     <string name="stopped_after_refusal">„%1$s”: %2$s. W kolejce nie ma już nic dalej.</string>
+    <string name="song_file_wont_open">Jego pliku nie można już otworzyć</string>
     <string name="stopped_after_many_refusals">Kolejne utwory nie chciały się odtworzyć, więc Prism Music zatrzymał się tutaj. Naciśnij odtwarzanie, aby spróbować ponownie.</string>
     <string name="uploads">Przesłane</string>
     <string name="uploads_tile_subtitle">Muzyka, którą przesłano</string>

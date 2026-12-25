@@ -4656,6 +4656,7 @@
     <string name="sound_output_not_responding">آپ کے ہیڈ فون یا اسپیکر جواب نہیں دے رہے۔ انہیں دوبارہ جوڑ کر دیکھیں، یا فون پر چلائیں</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s۔ اگلے گانے پر جا رہے ہیں۔</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s۔ قطار میں اس کے بعد کچھ نہیں ہے۔</string>
+    <string name="song_file_wont_open">اس کی فائل اب نہیں کھل سکتی</string>
     <string name="stopped_after_many_refusals">ایک کے بعد ایک گانا نہیں چلا، اس لیے Prism Music یہیں رک گیا۔ دوبارہ کوشش کے لیے پلے دبائیں۔</string>
     <string name="uploads">اپ لوڈز</string>
     <string name="uploads_tile_subtitle">آپ کا اپ لوڈ کیا ہوا میوزک</string>

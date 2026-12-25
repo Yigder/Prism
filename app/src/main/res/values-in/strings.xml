@@ -4584,6 +4584,7 @@
     <string name="sound_output_not_responding">Headphone atau speakermu tidak merespons. Coba sambungkan ulang, atau putar di ponsel</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Lanjut ke lagu berikutnya.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Tidak ada lagi setelahnya di antrean.</string>
+    <string name="song_file_wont_open">Filenya tidak bisa dibuka lagi</string>
     <string name="stopped_after_many_refusals">Lagu demi lagu tidak bisa diputar, jadi Prism Music berhenti di sini. Tekan putar untuk mencoba lagi.</string>
     <string name="uploads">Unggahan</string>
     <string name="uploads_tile_subtitle">Musik yang kamu unggah</string>

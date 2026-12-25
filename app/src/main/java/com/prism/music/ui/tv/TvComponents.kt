@@ -204,9 +204,17 @@ fun TvSongRow(
     )
 }
 
-/** How far the song is: a thin line in the split light, with the time played and the song's length under it. */
+/**
+ * How far the song is: a thin line in the split light, with the time played and the song's length under it. Left to right
+ * in every language, as the phone's and the skip buttons under it ([com.prism.music.ui.player.MediaOrder]), and as the remote's ← → move it.
+ */
 @Composable
-fun TvProgress(fraction: Float, played: String, total: String, modifier: Modifier = Modifier) {
+fun TvProgress(fraction: Float, played: String, total: String, modifier: Modifier = Modifier) =
+    com.prism.music.ui.player.MediaOrder { TvProgressLine(fraction, played, total, modifier) }
+
+/** [TvProgress]'s line for what isn't a song (a transfer): it follows the language's direction. */
+@Composable
+internal fun TvProgressLine(fraction: Float, played: String, total: String, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val light = tvLight()
     Column(modifier) {

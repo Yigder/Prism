@@ -4656,6 +4656,7 @@
     <string name="sound_output_not_responding">Je koptelefoon of speaker reageert niet. Probeer opnieuw te verbinden, of speel af op de telefoon</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. Door naar het volgende nummer.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. Er staat verder niets in de wachtrij.</string>
+    <string name="song_file_wont_open">Het bestand kan niet meer worden geopend</string>
     <string name="stopped_after_many_refusals">Nummer na nummer wilde niet afspelen, dus Prism Music is hier gestopt. Druk op afspelen om het opnieuw te proberen.</string>
     <string name="uploads">Uploads</string>
     <string name="uploads_tile_subtitle">Muziek die je hebt geüpload</string>

@@ -2141,7 +2141,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val song = item?.toSong()
         val title = song?.title.orEmpty()
         val cause = error.cause ?: error
-        val why = (com.prism.music.data.podcast.episodeFailureText(song, error) ?: cause.friendlyMessage(tr(R.string.playback_failed))).trimEnd('.', ' ')
+        val why = (com.prism.music.data.podcast.episodeFailureText(song, error) ?: localFileFailure(song, error) ?: cause.friendlyMessage(tr(R.string.playback_failed))).trimEnd('.', ' ')
         AudioDiagnostics.log("error", "$id won't play (${error.errorCodeName}: ${cause.message?.take(120)})")
         AudioDiagnostics.session.skippedByError()
         // The sign-in line stands alone: with a title and "moving on" around it, a toast's two lines cut it off.

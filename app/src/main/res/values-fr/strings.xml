@@ -4728,6 +4728,7 @@
     <string name="sound_output_not_responding">Vos écouteurs ou votre enceinte ne répondent pas. Essayez de les reconnecter, ou lisez sur le téléphone</string>
     <string name="moving_on_after_refusal">« %1$s » : %2$s. On passe au titre suivant.</string>
     <string name="stopped_after_refusal">« %1$s » : %2$s. Il n’y a rien après dans la file d’attente.</string>
+    <string name="song_file_wont_open">Son fichier ne peut plus être ouvert</string>
     <string name="stopped_after_many_refusals">Les titres refusaient de se lancer l’un après l’autre, Prism Music s’est donc arrêté ici. Appuyez sur lecture pour réessayer.</string>
     <string name="uploads">Importations</string>
     <string name="uploads_tile_subtitle">La musique que vous avez importée</string>

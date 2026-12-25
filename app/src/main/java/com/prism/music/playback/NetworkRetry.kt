@@ -9,6 +9,15 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** This error and what caused it, outermost first. */
 internal fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }
 
+/**
+ * Why a music file won't play, in plain words, when it can't be opened: gone, or opened from another app whose leave to
+ * read it has ended (Android's own words are a raw address). Null for any other song or reason.
+ */
+internal fun localFileFailure(song: com.prism.music.data.model.Song?, error: Throwable): String? =
+    if (song?.isLocal == true && (error.causeOf<SecurityException>() != null || error.causeOf<java.io.FileNotFoundException>() != null))
+        com.prism.music.tr(com.prism.music.R.string.song_file_wont_open)
+    else null
+
 /** The outermost [T] among this error and what caused it. */
 internal inline fun <reified T : Throwable> Throwable.causeOf(): T? = causes().filterIsInstance<T>().firstOrNull()
 

@@ -4728,6 +4728,7 @@
     <string name="sound_output_not_responding">האוזניות או הרמקול לא מגיבים. נסה לחבר אותם מחדש, או השמע בטלפון</string>
     <string name="moving_on_after_refusal">“%1$s”: %2$s. ממשיכים לשיר הבא.</string>
     <string name="stopped_after_refusal">“%1$s”: %2$s. אין אחריו שום דבר בתור.</string>
+    <string name="song_file_wont_open">כבר אי אפשר לפתוח את הקובץ שלו</string>
     <string name="stopped_after_many_refusals">שיר אחרי שיר לא התנגן, ולכן Prism Music עצר כאן. לחצו על הפעלה כדי לנסות שוב.</string>
     <string name="uploads">העלאות</string>
     <string name="uploads_tile_subtitle">מוזיקה שהעלית</string>
