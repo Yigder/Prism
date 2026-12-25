@@ -197,7 +197,6 @@ object Widgets {
     /** What's playing changed. [positionMs]/[durationMs] null keep the last known ones. */
     fun update(context: Context, song: Song?, playing: Boolean, liked: Boolean, positionMs: Long?, durationMs: Long?) {
         val app = context.applicationContext
-        if (!anyPlaced(app)) return
         val before = state
         state = State(
             song, playing, liked,
@@ -205,6 +204,8 @@ object Widgets {
             durationMs ?: before?.durationMs?.takeIf { before.song?.id == song?.id } ?: (song?.durationSec ?: 0) * 1000L,
         )
         if (song != null && song.id != before?.song?.id) saveLast(app, song)
+        // Kept with no widget placed too, so one placed later doesn't say "Nothing playing"; only the drawing waits.
+        if (!anyPlaced(app)) return
         // The service says every 15 s where the song is: nothing is sent when nothing changed, and only the progress bar
         // when only that did, not the covers all over again (connectb-C4).
         val drawn = shown

@@ -83,6 +83,15 @@ class WidgetStateTest {
         waitFor("unliked") { runBlocking { c.db.songs().get(song.id)?.liked == false } }
     }
 
+    @Test fun aWidgetPlacedWhileASongPlaysShowsIt() {
+        val song = Song("vid_widgetlater", "Made-up Later")
+        // Said by the service before any widget is on the home screen.
+        Widgets.update(context, song, true, false, 0L, 200_000L)
+        assertEquals(song.id, Widgets.lastSong(context)?.id)
+        val view = runBlocking { Widgets.preview(context, WidgetStyle.PRISM, com.prism.music.widget.WidgetOptions()) }.apply(context, FrameLayout(context))
+        assertEquals("Made-up Later", view.findViewById<android.widget.TextView>(R.id.widget_title).text.toString())
+    }
+
     @Test fun aFeedEpisodesHeartDoesNothing() {
         val episode = Song(Song.RSS_PREFIX + "made-up", "Made-up Episode")
         last(episode)
