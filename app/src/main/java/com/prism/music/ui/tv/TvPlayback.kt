@@ -109,7 +109,7 @@ internal fun BoxScope.TvMorePanel(nav: TvNav, song: Song?, singReady: Boolean, c
     if (sleeping) {
         val screen = "$panel/sleep"
         val memory = LocalTvFocusMemory.current
-        remember(screen) { memory.opening(screen); true }
+        remember(screen) { memory.openingAnew(screen); true }
         val leave: () -> Unit = { memory.opening(panel); sleeping = false }
         BackHandler { leave() }
         CompositionLocalProvider(LocalTvScreen provides screen) {

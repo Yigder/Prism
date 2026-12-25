@@ -54,7 +54,7 @@ internal fun tvDeleteDownloadsRow(count: Int, bytes: Long, removeAll: () -> Unit
 
 /** A setting's choices as its panel lists them: the check is on the one in use ([value], the row's own words), and only there. */
 internal fun tvChoices(value: String?, options: List<Pair<String, () -> Unit>>): List<TvAction> =
-    options.map { (label, pick) -> TvAction(label, PrismIcons.Check.takeIf { label == value }, pick) }
+    options.map { (label, pick) -> TvAction(label, PrismIcons.Check.takeIf { label == value }, inUse = label == value, onClick = pick) }
 
 /** A "Translate into" choice on the TV: the phone's words, but "The TV's language" for the device's own. */
 private fun tvTranslateLabel(code: String): String =
@@ -339,7 +339,7 @@ fun TvSettingsPlace(nav: TvNav) {
         choosing?.let { (title, options) ->
             BackHandler { choosing = null }
             TvPanelBox(LocalTvScreen.current + "/choice") {
-                TvActionPanel(title, options.map { o -> o.copy { o.onClick(); choosing = null } })
+                TvActionPanel(title, options.map { o -> o.copy(onClick = { o.onClick(); choosing = null }) })
             }
         }
         if (pickingLight) {
@@ -357,18 +357,20 @@ fun TvSettingsPlace(nav: TvNav) {
             BackHandler { info = null }
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) {
                 TvPanelBox(LocalTvScreen.current + "/info") {
-                    TvInfoCard(s.title, s.info.orEmpty(), Modifier.align(Alignment.Center).tvItem("$TAG_SETTINGS/infoclose", entry = true).clickable { info = null })
+                    TvInfoCard(s.title, s.info.orEmpty(), Modifier.align(Alignment.Center).tvItem("$TAG_SETTINGS/infoclose", entry = true)
+                        // No veil for having focus: it's the only thing here, and the veil was a square behind its round corners.
+                        .clickable(interactionSource = null, indication = null) { info = null })
                 }
             }
         }
     }
 }
 
-/** A panel's own focus memory (a screen key of its own). */
+/** A panel's own focus memory (a screen key of its own), empty each time: it opens on the choice in use, not on the one left before. */
 @Composable
 private fun TvPanelBox(screen: String, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
     val memory = LocalTvFocusMemory.current
-    remember(screen) { memory.opening(screen); true }
+    remember(screen) { memory.openingAnew(screen); true }
     // Focus stays in the panel (Settings' rows behind it can't be reached and pressed unseen).
     androidx.compose.runtime.CompositionLocalProvider(LocalTvScreen provides screen) { Box(Modifier.fillMaxSize().tvHoldsFocus(), content = content) }
 }

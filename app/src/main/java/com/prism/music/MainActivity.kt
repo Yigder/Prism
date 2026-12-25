@@ -369,21 +369,8 @@ open class MainActivity : ComponentActivity() {
             container.imports.pendingLink.value = spotifyLink
             return Uri.parse("prism://import")
         }
-        // An audio file opened with Prism from a file manager (1.8.5): it plays on its own, from the file, and the
-        // player opens. The opener's read grant comes with the intent; nothing is copied. Prism's own files and providers
-        // are never opened this way (another app could name them).
-        intent?.data?.takeIf {
-            com.prism.music.data.local.OpenedAudio.accepts(intent.action, it, intent.type ?: runCatching { contentResolver.getType(it) }.getOrNull()) &&
-                !com.prism.music.data.local.OpenedAudio.prismsOwn(this, it)
-        }?.let { file ->
-            container.scope.launch(Dispatchers.IO) {
-                val song = com.prism.music.data.local.OpenedAudio.read(applicationContext, file)
-                withContext(Dispatchers.Main) {
-                    container.player.playQueue(listOf(song), 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.SINGLE, song.title))
-                }
-            }
-            return Uri.parse("prism://player")
-        }
+        // An audio file opened with Prism from a file manager (1.8.5): it plays, and the player opens.
+        if (openAudioFile(this, container, intent)) return Uri.parse("prism://player")
         lookFile(intent)?.let { file ->
             container.scope.launch(Dispatchers.Main) {
                 val look = runCatching { contentResolver.openInputStream(file)?.use { container.looks.readFile(it) } }

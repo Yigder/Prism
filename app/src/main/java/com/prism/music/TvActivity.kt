@@ -49,10 +49,10 @@ class TvActivity : ComponentActivity() {
         linkIn(intent)?.let { link.value = it }
     }
 
-    /** A link opened in Prism, or a YouTube / YouTube Music link shared to it. */
+    /** A link opened in Prism, a YouTube / YouTube Music link shared to it, or an audio file opened with it (it plays, and the player opens). */
     private fun linkIn(intent: android.content.Intent?): android.net.Uri? = when (intent?.action) {
         android.content.Intent.ACTION_SEND -> com.prism.music.data.ShareLinks.findIn(intent.getStringExtra(android.content.Intent.EXTRA_TEXT))?.let(android.net.Uri::parse)
-        else -> intent?.data
+        else -> if (openAudioFile(this, container, intent)) android.net.Uri.parse("prism://player") else intent?.data
     }
 
     /** The key pressed to wake the ambient screen, until it's let go ([NO_KEY]: none). */

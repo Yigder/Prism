@@ -249,11 +249,17 @@ fun TvChip(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
 }
 
 /** One action in a side panel (the player's ⋯). [icon]: null for a plain line (a choice that isn't the one in use). */
-data class TvAction(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector?, val onClick: () -> Unit)
+data class TvAction(
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector?,
+    /** The choice in use: its panel opens on it. */
+    val inUse: Boolean = false,
+    val onClick: () -> Unit,
+)
 
 /**
  * A panel of actions over the right side of a screen (the player's ⋯: go to the album, the artist, Sing…). Focus
- * opens on the first; Back or Left closes it (the caller's BackHandler).
+ * opens on the choice in use, or else the first; Back or Left closes it (the caller's BackHandler).
  */
 @Composable
 fun BoxScope.TvActionPanel(title: String, actions: List<TvAction>, modifier: Modifier = Modifier) {
@@ -266,8 +272,10 @@ fun BoxScope.TvActionPanel(title: String, actions: List<TvAction>, modifier: Mod
         Text(title, style = MaterialTheme.typography.headlineSmall, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(8.dp))
         // A list that scrolls: a choice can be long (Settings' 32 languages), and every one must be reachable.
-        LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 6.dp, horizontal = 4.dp)) {
-            itemsIndexed(actions) { i, a -> TvButton(a.label, a.onClick, Modifier.fillMaxWidth().tvItem("$TAG_ACTIONS/$i", entry = i == 0), icon = a.icon) }
+        val start = androidx.compose.runtime.remember { actions.indexOfFirst { it.inUse }.coerceAtLeast(0) }
+        val list = androidx.compose.foundation.lazy.rememberLazyListState((start - 2).coerceAtLeast(0))
+        LazyColumn(state = list, modifier = Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 6.dp, horizontal = 4.dp)) {
+            itemsIndexed(actions) { i, a -> TvButton(a.label, a.onClick, Modifier.fillMaxWidth().tvItem("$TAG_ACTIONS/$i", entry = i == start), icon = a.icon) }
         }
     }
 }

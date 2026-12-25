@@ -138,7 +138,7 @@ fun TvSettingsScreen(
 @Composable
 fun TvInfoCard(title: String, text: String, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    Column(modifier.width(520.dp).tvGlass(TvShapes.panel, TvPanelFill).padding(32.dp).testTag("$TAG_SETTINGS/infocard")) {
+    Column(modifier.width(520.dp).tvGlass(TvShapes.panel, TvPanelOverPage).padding(32.dp).testTag("$TAG_SETTINGS/infocard")) {
         Text(title, style = MaterialTheme.typography.headlineSmall, color = scheme.onSurface)
         Spacer(Modifier.size(12.dp))
         Text(text, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)

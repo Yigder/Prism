@@ -139,6 +139,25 @@ class TvPolishTest {
         awaitFocus("${com.prism.music.ui.tv.TAG_ACTIONS}/32")
     }
 
+    /** A choice opens on the one in use, far down a long list too, and not on the one another choice was left on (the TV check, 1.9.2). */
+    @Test fun aChoiceOpensOnTheOneInUse() {
+        val choices = com.prism.music.ui.tv.tvChoices("Language 20", (0 until 33).map { i -> "Language $i" to {} })
+        val memory = TvFocusMemory()
+        memory.lastFocused["choice"] = "${com.prism.music.ui.tv.TAG_ACTIONS}/1"
+        memory.openingAnew("choice")
+        compose.setContent {
+            focus = LocalFocusManager.current
+            TvTheme(AppSettings()) {
+                CompositionLocalProvider(LocalTvFocusMemory provides memory, LocalTvScreen provides "choice") {
+                    Box(Modifier.fillMaxSize()) { TvActionPanel("Language", choices) }
+                }
+            }
+        }
+        awaitFocus("${com.prism.music.ui.tv.TAG_ACTIONS}/20")
+        press(FocusDirection.Up)
+        awaitFocus("${com.prism.music.ui.tv.TAG_ACTIONS}/19")
+    }
+
     /** Settings → Colors: Spectrum or White light, opening on the one in use; picking writes the phone's own setting. */
     @Test fun colorsOffersSpectrumAndWhiteLight() {
         val picked = ArrayList<com.prism.music.data.prefs.LightStyle>()
