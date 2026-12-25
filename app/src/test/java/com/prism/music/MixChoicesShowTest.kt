@@ -60,7 +60,8 @@ class MixChoicesShowTest {
         // As Settings does: kept, and then told to the screens.
         c.settings.setGenreMixes(6)
         compose.waitUntil(30_000) { c.settings.current.behavior.genreMixes == 6 }
-        settings = c.settings.current
+        // On the UI thread, as the settings flow does: a write from the test's own thread may never reach the screen in a full run.
+        compose.runOnUiThread { settings = c.settings.current }
         compose.waitUntil(30_000) { mixes() == 5 }
     }
 }
