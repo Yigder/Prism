@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Як зараз: повертаються, коли клацаєш чи перестаєш прокручувати</string>
     <string name="d_override_immersive_controls">Текст і черга займають усе вікно; клацни, щоб побачити керування</string>
     <string name="d_override_lyrics_synced_here">Тексти, які ти синхронізував на цьому комп\'ютері</string>
+    <string name="d_override_rule_on_computer">Файл на цьому комп\'ютері</string>
     <string name="d_override_system_volume">Гучність Windows</string>
     <string name="d_override_perf_mode_subtitle">Для повільніших комп\'ютерів: легше, менше ефектів</string>
     <string name="d_override_double_click_seeks">Подвійне клацання перемотує</string>

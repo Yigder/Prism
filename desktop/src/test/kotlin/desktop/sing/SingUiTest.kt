@@ -6,9 +6,12 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import com.prism.music.R
 import com.prism.music.playback.sing.Separation
 import com.prism.music.tr
@@ -52,6 +55,35 @@ class SingUiTest {
         val sing = DesktopSing(dir, SingTestAudio.FakeAudio { SingTestAudio.mixed(48_000) }, networks).also { made += it }
         // An address nothing answers: a click on Download would fail, never reach the internet.
         return SingParts(sing, SingModel(dir, OkHttpClient(), base = "http://127.0.0.1:9"))
+    }
+
+    /** While lyric lines are picked, their bar is at the bottom of the lyrics: the Sing button lay over its Cancel. */
+    @Test fun theSingButtonGivesWayWhileLinesArePicked() {
+        val p = parts(ready = true)
+        val start = com.prism.music.data.prefs.AppSettings()
+        val s = start.copy(lyrics = start.lyrics.copy(singButton = true))
+        val lines = listOf(com.prism.music.data.lyrics.LyricLine(1_000L, "First made-up line"), com.prism.music.data.lyrics.LyricLine(8_000L, "Second made-up line"))
+        val lyrics = com.prism.music.data.lyrics.Lyrics(source = com.prism.music.data.prefs.LyricsSource.LRCLIB, synced = true, lines = lines)
+        val player = desktop.ui.debug.FakePlayer(desktop.player.PlayerState(queue = listOf(SingTestAudio.song()), index = 0, playing = false, positionMs = 1_000L, durationMs = 60_000L))
+        rule.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(LocalSing provides p) {
+                PrismDesktopTheme(settings = s) {
+                    desktop.ui.PrismDesktopShell(
+                        player = player, searchSource = desktop.ui.state.SearchSource { desktop.ui.state.SearchSections() },
+                        lyricsLoader = desktop.ui.lyrics.LyricsLoader { lyrics }, initialFullPlayerOpen = true,
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        assertTrue(exists(SingTags.BUTTON))
+        rule.onNodeWithText("Second made-up line").performTouchInput { longClick() }
+        rule.waitForIdle()
+        assertTrue(exists("lyric_pick_cancel"))
+        assertTrue("nothing over Cancel", !exists(SingTags.BUTTON))
+        node("lyric_pick_cancel").performClick()
+        rule.waitForIdle()
+        assertTrue(exists(SingTags.BUTTON) && !exists("lyric_pick_cancel"))
     }
 
     @Test fun beforeTheDownloadItsSizeIsShownAndNothingIsFetched() {

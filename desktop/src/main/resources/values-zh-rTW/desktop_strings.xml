@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">維持現狀：按一下或停止捲動時會再次顯示</string>
     <string name="d_override_immersive_controls">歌詞和待播清單占滿整個視窗；按一下即可顯示控制項</string>
     <string name="d_override_lyrics_synced_here">你在這台電腦上同步的歌詞</string>
+    <string name="d_override_rule_on_computer">這台電腦上的檔案</string>
     <string name="d_override_system_volume">Windows 音量</string>
     <string name="d_override_perf_mode_subtitle">適合較慢的電腦：更輕快、效果更少</string>
     <string name="d_override_double_click_seeks">按兩下快轉倒轉</string>

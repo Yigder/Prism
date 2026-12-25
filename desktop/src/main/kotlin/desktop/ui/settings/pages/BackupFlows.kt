@@ -240,7 +240,7 @@ fun rememberBackupFlows(actions: BackupActions): BackupFlows {
 
 /** Windows' own Save dialog for a backup. Null when the listener cancels. */
 fun saveBackupFile(suggested: String): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, tr(R.string.back_up_prism), java.awt.FileDialog.SAVE)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.back_up_prism), java.awt.FileDialog.SAVE)
     dialog.file = suggested
     dialog.isVisible = true
     val name = dialog.file ?: return null
@@ -249,7 +249,7 @@ fun saveBackupFile(suggested: String): File? = runCatching {
 
 /** Windows' own Open dialog for a backup (a phone's or this computer's). Null when the listener cancels. */
 fun openBackupFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, tr(R.string.restore_from_a_backup), java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.restore_from_a_backup), java.awt.FileDialog.LOAD)
     dialog.file = "*.zip"
     dialog.isVisible = true
     val name = dialog.file ?: return null

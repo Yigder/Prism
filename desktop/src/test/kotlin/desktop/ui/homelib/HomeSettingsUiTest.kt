@@ -57,6 +57,7 @@ class HomeSettingsUiTest {
         accountName: String? = null,
         nowPlaying: Song? = null,
         start: AppSettings = AppSettings(),
+        putAway: desktop.foryou.PutAway? = null,
     ) {
         s = start
         rule.setContent {
@@ -69,6 +70,7 @@ class HomeSettingsUiTest {
                     accountName = accountName,
                     nowPlaying = nowPlaying,
                     onStartRadio = { radios += it },
+                    putAway = putAway,
                 )
             }
         }
@@ -178,6 +180,21 @@ class HomeSettingsUiTest {
         exists("home_quick_picks"); exists("home_pick_s30")
         set { copy(behavior = behavior.copy(quickPicksSource = QuickPicksSource.YOUTUBE)) }
         exists("home_quick_picks_youtube"); gone("home_pick_s30"); exists("home_pick_s1")
+    }
+
+    @Test
+    fun whatIsPutAwayLeavesPrismsQuickPicks() {
+        val away = desktop.foryou.PutAway(android.content.FilePrefsContext(java.nio.file.Files.createTempDirectory("picks-away").toFile()))
+        val fav = (30..32).map { song(it, artist = "Made-up Singer", artistId = "UCsinger") }
+        home(listening = FakeListening(plays = plays(fav, 18, now = System.currentTimeMillis() - 4 * 86_400_000L)), putAway = away)
+        exists("home_pick_s30"); exists("home_pick_s1")
+        val undo = away.setSongNotNow(fav[0])
+        away.setDisliked(picks[0], true)
+        rule.waitForIdle()
+        gone("home_pick_s30"); gone("home_pick_s1"); exists("home_pick_s31")
+        undo()
+        rule.waitForIdle()
+        exists("home_pick_s30")
     }
 
     // On repeat and Holiday music (drawn since desktop/gaps-ui) would push the dial below the test window: these tests are about the dial.

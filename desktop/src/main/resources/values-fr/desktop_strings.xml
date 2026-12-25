@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Comme maintenant : elles reviennent quand vous cliquez ou arrêtez de faire défiler</string>
     <string name="d_override_immersive_controls">Les paroles et la file d’attente occupent toute la fenêtre ; cliquez pour les commandes</string>
     <string name="d_override_lyrics_synced_here">Paroles que vous avez synchronisées sur cet ordinateur</string>
+    <string name="d_override_rule_on_computer">Un fichier de cet ordinateur</string>
     <string name="d_override_system_volume">Volume de Windows</string>
     <string name="d_override_perf_mode_subtitle">Pour les ordinateurs plus lents : plus léger, moins d’effets</string>
     <string name="d_override_double_click_seeks">Le double-clic avance ou recule</string>

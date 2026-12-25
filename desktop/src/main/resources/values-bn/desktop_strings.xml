@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">এখনকার মতো: ক্লিক করলে বা স্ক্রল থামালে ফিরে আসে</string>
     <string name="d_override_immersive_controls">লিরিক্স আর সারি পুরো উইন্ডো পায়; কন্ট্রোলের জন্য ক্লিক করুন</string>
     <string name="d_override_lyrics_synced_here">এই কম্পিউটারে আপনার সিঙ্ক করা লিরিক্স</string>
+    <string name="d_override_rule_on_computer">এই কম্পিউটারের একটি ফাইল</string>
     <string name="d_override_system_volume">Windows ভলিউম</string>
     <string name="d_override_perf_mode_subtitle">ধীর কম্পিউটারের জন্য: হালকা, কম ইফেক্ট</string>
     <string name="d_override_double_click_seeks">ডাবল-ক্লিকে সামনে-পেছনে যায়</string>

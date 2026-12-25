@@ -282,7 +282,7 @@ class LocalLibrary(
         val af = org.jaudiotagger.audio.AudioFileIO.read(f)
         val h = af.audioHeader
         val tag = af.tag
-        fun field(k: org.jaudiotagger.tag.FieldKey) = runCatching { tag?.getFirst(k).orEmpty().trim() }.getOrDefault("")
+        fun field(k: org.jaudiotagger.tag.FieldKey) = runCatching { cleanTag(tag?.getFirst(k).orEmpty()) }.getOrDefault("")
         val encoding = runCatching { h.encodingType.orEmpty() }.getOrDefault("")
         val alac = encoding.contains("alac", true) || encoding.contains("apple lossless", true)
         val art = runCatching { tag?.firstArtwork?.binaryData }.getOrNull()?.takeIf { it.isNotEmpty() && it.size < 8 * 1024 * 1024 }?.let { saveArt(base.path, it) }
@@ -381,6 +381,7 @@ class LocalLibrary(
 
     private fun readIndex(file: File = indexFile): List<LocalTrack> =
         runCatching { json.decodeFromString(ListSerializer(LocalTrack.serializer()), file.readText()) }.getOrDefault(emptyList())
+            .map { it.copy(title = cleanTag(it.title), artist = cleanTag(it.artist), album = cleanTag(it.album), albumArtist = cleanTag(it.albumArtist), year = cleanTag(it.year)) }
 
     private fun writeIndex(list: List<LocalTrack>, file: File = indexFile) {
         runCatching { desktop.data.writeWhole(file, json.encodeToString(ListSerializer(LocalTrack.serializer()), list)) }
@@ -388,6 +389,10 @@ class LocalLibrary(
 
     companion object {
         const val PREFS = "local_folders"
+
+        /** A tag without the blanks and the closing zero byte some files (WAV above all) keep around it, drawn as a box. */
+        internal fun cleanTag(s: String): String = s.trim { it <= ' ' }
+
         private const val KEY_FOLDERS = "folders"
         const val WATCH_SETTLE_MS = 1_500L
         const val AWAY_LOOK_MS = 60_000L

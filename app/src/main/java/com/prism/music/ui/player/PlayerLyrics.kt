@@ -1,5 +1,6 @@
 package com.prism.music.ui.player
 
+import androidx.compose.runtime.rememberUpdatedState
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.ui.theme.withLyricsFont
@@ -1476,6 +1477,8 @@ fun LyricsPanel(
     lyricsGround: Boolean = true,
     /** The line at the end of the lyrics opens the lyrics source sheet (1.7.8, V). */
     onChangeSource: (() -> Unit)? = null,
+    /** Whether lines are being picked: the bar for them is up at the bottom, where nothing else may lie over it. */
+    onPicking: (Boolean) -> Unit = {},
 ) {
     val c = LocalContainer.current
     // A tapped line plays from there: here, or on the other device in the live view (1.9.1).
@@ -1563,6 +1566,12 @@ fun LyricsPanel(
 
     // L4: hold a line to pick up to five, then share them as a picture (nothing is made until Share is tapped).
     var picked by remember(state.song.id, lines) { mutableStateOf(emptyList<Int>()) }
+    val picking by rememberUpdatedState(onPicking)
+    val hasPicks = picked.isNotEmpty()
+    DisposableEffect(hasPicks) {
+        picking(hasPicks)
+        onDispose { if (hasPicks) picking(false) }
+    }
     val card = remember { LyricCardChoice(context) }
     // The card on screen before it is shared. Not tied to the song: one that changes underneath leaves the card up.
     var preview by remember { mutableStateOf<LyricCardContent?>(null) }

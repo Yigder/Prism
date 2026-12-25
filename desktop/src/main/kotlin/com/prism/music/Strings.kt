@@ -24,6 +24,7 @@ object Strings {
         "as_now_they_come_back_when" to "d_override_bars_come_back",
         "lyrics_and_the_queue_get_the" to "d_override_immersive_controls",
         "lyrics_you_synced_on_this_phone" to "d_override_lyrics_synced_here",
+        "rule_on_phone" to "d_override_rule_on_computer",
         "the_phone_s_volume" to "d_override_system_volume",
         // desktop/finish-m4: the self-test's words for a computer (the checks themselves are shared), Customize Home's pin hint.
         "selftest_info" to "d_override_selftest_info",

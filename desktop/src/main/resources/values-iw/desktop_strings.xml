@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">כמו עכשיו: הם חוזרים כשלוחצים או מפסיקים לגלול</string>
     <string name="d_override_immersive_controls">המילים והתור מקבלים את כל החלון; לחץ כדי לראות את הפקדים</string>
     <string name="d_override_lyrics_synced_here">מילים שסנכרנת במחשב הזה</string>
+    <string name="d_override_rule_on_computer">קובץ במחשב הזה</string>
     <string name="d_override_system_volume">עוצמת הקול של Windows</string>
     <string name="d_override_perf_mode_subtitle">למחשבים איטיים יותר: קל יותר, פחות אפקטים</string>
     <string name="d_override_double_click_seeks">לחיצה כפולה מריצה</string>

@@ -131,6 +131,7 @@ import com.prism.music.ui.theme.glassSource
 import desktop.os.ScreenAwake
 import desktop.player.PlayerState
 import desktop.ui.components.CoverArt
+import desktop.ui.components.SongLinks
 import desktop.ui.components.accessibleButtonSemantics
 import desktop.ui.components.desktopFocusRing
 import desktop.ui.live.AwayPlayer
@@ -536,12 +537,14 @@ fun FullPlayerView(
 
             // Center column: the lyrics, drawn by the phone's renderer (closed: the room goes to the cover and the deck).
             if (lyricsShown) Box(Modifier.weight(1f).fillMaxHeight().testTag("full_player_lyrics")) {
+                var pickingLines by remember { mutableStateOf(false) }
                 FullPlayerLyricsPane(
-                    song = song, playing = runs, lyricsLoader = lyricsLoader, loaded = lyrics,
+                    song = song, playing = runs, lyricsLoader = lyricsLoader, loaded = lyrics, onPicking = { pickingLines = it },
                     modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 52.dp, end = 24.dp, bottom = 24.dp).graphicsLayer { alpha = flight.value },
                 )
-                // desktop/sing: Sing's button under the open lyrics (Lyrics & Sing → Show the Sing button), unless it's in the row.
-                if (onSing != null && settings.lyrics.singButton && com.prism.music.data.prefs.PlayerButton.SING !in PlayerLook.buttons(settings)) {
+                // desktop/sing: Sing's button under the open lyrics (Lyrics & Sing → Show the Sing button), unless it's in the row
+                // or lines are being picked (it would lie over their bar's Cancel).
+                if (onSing != null && !pickingLines && settings.lyrics.singButton && com.prism.music.data.prefs.PlayerButton.SING !in PlayerLook.buttons(settings)) {
                     desktop.sing.SingLyricsButton(singOn, onSing, Modifier.align(Alignment.BottomEnd).padding(end = 28.dp, bottom = 28.dp).graphicsLayer { alpha = flight.value })
                 }
             } else if (!panelTakesLyrics) Spacer(Modifier.weight(1f))
@@ -803,7 +806,7 @@ private fun Deck(
                 buttons, s.view.buttonsPill,
                 ButtonRowState(
                     lyricsOpen, queueOn, liked, onToggleLyrics, onQueue, onToggleLike, onAddToPlaylist,
-                    onShare = song?.let { sg -> onShare ?: { copyLink(sg, s.shareYoutubeLinks, s.behavior.shareSpotifyLinks) } }, onRadio = onStartRadio,
+                    onShare = song?.takeIf(SongLinks::has)?.let { sg -> onShare ?: { copyLink(sg, s.shareYoutubeLinks, s.behavior.shareSpotifyLinks) } }, onRadio = onStartRadio,
                     onSing = onSing, singOn = singOn,
                 ),
             )

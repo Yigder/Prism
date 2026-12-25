@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Seperti sekarang: muncul lagi saat kamu mengeklik atau berhenti menggulir</string>
     <string name="d_override_immersive_controls">Lirik dan antrean memenuhi jendela; klik untuk kontrol</string>
     <string name="d_override_lyrics_synced_here">Lirik yang kamu sinkronkan di komputer ini</string>
+    <string name="d_override_rule_on_computer">File di komputer ini</string>
     <string name="d_override_system_volume">Volume Windows</string>
     <string name="d_override_perf_mode_subtitle">Untuk komputer yang lebih lambat: lebih ringan, lebih sedikit efek</string>
     <string name="d_override_double_click_seeks">Klik dua kali untuk mencari</string>

@@ -107,6 +107,8 @@ fun FullPlayerLyricsPane(
     modifier: Modifier = Modifier,
     /** Lyrics already being loaded for the player ([rememberPlayerLyrics]); null loads them here. */
     loaded: PlayerLyrics? = null,
+    /** Whether lines are being picked, with their bar at the bottom. */
+    onPicking: (Boolean) -> Unit = {},
 ) {
     val colors = PrismDesktopTheme.colors
     val shapes = PrismDesktopTheme.shapes
@@ -167,6 +169,7 @@ fun FullPlayerLyricsPane(
                         // With a background of their own behind them, the lines draw as on the phone's lyrics page (Bold card's card).
                         lyricsGround = grounded,
                         onChangeSource = { sourceSheet = true },
+                        onPicking = onPicking,
                     )
                     val sourceButton = settings.lyrics.sourceButton
                     if (canRomanize || sourceButton) Spacer(Modifier.height(10.dp))

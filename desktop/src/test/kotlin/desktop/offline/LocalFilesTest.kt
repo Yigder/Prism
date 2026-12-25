@@ -89,6 +89,26 @@ class LocalFilesTest {
         assertEquals(listOf(music.path), again.folders.value)
     }
 
+    /** A WAV's tags end in a zero byte, which drew as a box after the title; ones kept from before are cleaned as they're read. */
+    @Test fun aTagsClosingZeroByteIsNotShown() {
+        assertEquals("Made-up Tune", LocalLibrary.cleanTag(" Made-up Tune\u0000\u0000 "))
+        val music = tmp.newFolder("wavs")
+        tone("local_tune.wav", "-c:a", "pcm_s16le").copyTo(File(music, "a.wav"))
+        val data = tmp.newFolder("wavdata")
+        val lib = library(data)
+        lib.addFolder(music)
+        assertTrue(waitFor { lib.tracks.value.size == 1 && !lib.scanning.value })
+        assertEquals("Made-up Tune", lib.tracks.value.single().title)
+        assertEquals("Nobody Real", lib.tracks.value.single().artist)
+        lib.close()
+        val index = data.walk().first { it.isFile && it.extension == "json" && "Made-up Tune" in it.readText() }
+        index.writeText(index.readText().replace("Made-up Tune", "Made-up Tune\\u0000").replace("Nobody Real", "Nobody Real\\u0000"))
+        val again = library(data)
+        again.start()
+        assertTrue(waitFor { again.tracks.value.isNotEmpty() })
+        assertEquals("Made-up Tune" to "Nobody Real", again.tracks.value.single().let { it.title to it.artist })
+    }
+
     private val windows = System.getProperty("os.name").orEmpty().startsWith("Windows")
 
     @Test fun aFolderThatLoopsBackIsReadOnce() {

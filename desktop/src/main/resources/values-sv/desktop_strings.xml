@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Som nu: de kommer tillbaka när du klickar eller slutar skrolla</string>
     <string name="d_override_immersive_controls">Låttexten och kön får hela fönstret; klicka för kontrollerna</string>
     <string name="d_override_lyrics_synced_here">Låttexter du synkat på den här datorn</string>
+    <string name="d_override_rule_on_computer">En fil på den här datorn</string>
     <string name="d_override_system_volume">Windows-volym</string>
     <string name="d_override_perf_mode_subtitle">För långsammare datorer: lättare, färre effekter</string>
     <string name="d_override_double_click_seeks">Dubbelklick spolar</string>

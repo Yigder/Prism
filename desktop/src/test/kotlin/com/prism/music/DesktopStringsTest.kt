@@ -87,6 +87,14 @@ class DesktopStringsTest {
         }
     }
 
+    /** The smart playlist rule for your own files names this computer, not a phone, in every language. */
+    @Test
+    fun aFileRuleNamesThisComputer() {
+        assertEquals("A file on this computer", Strings.withLanguage("en") { tr(R.string.rule_on_phone) })
+        assertEquals("Datei auf diesem Computer", Strings.withLanguage("de") { tr(R.string.rule_on_phone) })
+        assertEquals("Файл на цьому комп'ютері", Strings.withLanguage("uk") { tr(R.string.rule_on_phone) })
+    }
+
     @Test
     fun formattingArgsWorkInTranslatedString() {
         val deMin = Strings.withLanguage("de") { tr(R.string.min, 15) }

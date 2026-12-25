@@ -602,7 +602,7 @@ private fun Busy() {
 
 /** Windows' file dialog for a ParametricEQ .txt; null when nothing was picked. */
 fun pickEqFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, tr(R.string.import_a_parametriceq_file), java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.import_a_parametriceq_file), java.awt.FileDialog.LOAD)
     dialog.setFilenameFilter { _, name -> name.endsWith(".txt", true) || name.endsWith(".cfg", true) }
     dialog.isVisible = true
     val name = dialog.file ?: return@runCatching null

@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Como agora: eles voltam quando você clica ou para de rolar</string>
     <string name="d_override_immersive_controls">A letra e a fila ocupam a janela inteira; clique para ver os controles</string>
     <string name="d_override_lyrics_synced_here">Letra que você sincronizou neste computador</string>
+    <string name="d_override_rule_on_computer">Um arquivo deste computador</string>
     <string name="d_override_system_volume">Volume do Windows</string>
     <string name="d_override_perf_mode_subtitle">Para computadores mais lentos: mais leve, menos efeitos</string>
     <string name="d_override_double_click_seeks">Clique duplo avança/volta</string>

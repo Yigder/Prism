@@ -113,6 +113,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **On Windows, casting:** one failed send to a speaker no longer changes the sound format.
 - **On Windows, keys and lists:** Ctrl and the arrows no longer change the song while you type, a double click on Save makes one smart playlist, and "Add to playlist" lists your own first.
 - **On Windows, a Look you paste or open** is shown before you use it.
+- **On Windows, small things put right:** titles of WAV files no longer end in a box, windows for saving and opening files open over Prism Music, Copy link is gone for your own files (they have no link), and Home's Quick picks leave out what you marked "Not for me" or "Not now".
 - **A phone clock that is wrong** no longer makes Prism Music throw away good song links or keep using old ones.
 - **The swipe feed moves on sooner:** the next song's link is asked for ahead of time (#899).
 - **Settings search** opens the Canvas sheet for a setting that is inside it.

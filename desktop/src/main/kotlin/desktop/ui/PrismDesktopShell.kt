@@ -777,6 +777,7 @@ fun PrismDesktopShell(
                             accountName = account?.name,
                             nowPlaying = playerState.current,
                             onStartRadio = onStartRadio,
+                            putAway = forYou.putAway,
                             extras = homeExtras,
                             replay = replay,
                             ownSongs = remember(ownLibrary) { { id: String -> ownLibrary?.songsOf(id) } },

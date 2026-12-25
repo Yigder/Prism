@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">جیسا ابھی ہے: کلک کرنے یا اسکرول رکنے پر واپس آتے ہیں</string>
     <string name="d_override_immersive_controls">بول اور قطار پوری ونڈو لیتے ہیں؛ کنٹرولز کے لیے کلک کریں</string>
     <string name="d_override_lyrics_synced_here">بول جو آپ نے اس کمپیوٹر پر ہم وقت کیے</string>
+    <string name="d_override_rule_on_computer">اس کمپیوٹر کی فائل</string>
     <string name="d_override_system_volume">Windows والیوم</string>
     <string name="d_override_perf_mode_subtitle">سست کمپیوٹرز کے لیے: ہلکا، کم ایفیکٹس</string>
     <string name="d_override_double_click_seeks">ڈبل کلک سے آگے پیچھے</string>

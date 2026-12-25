@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Как сейчас: появляются снова, когда ты щёлкаешь или перестаёшь прокручивать</string>
     <string name="d_override_immersive_controls">Текст и очередь занимают всё окно; щёлкни, чтобы вызвать управление</string>
     <string name="d_override_lyrics_synced_here">Тексты, синхронизированные тобой на этом компьютере</string>
+    <string name="d_override_rule_on_computer">Файл на этом компьютере</string>
     <string name="d_override_system_volume">Громкость Windows</string>
     <string name="d_override_perf_mode_subtitle">Для медленных компьютеров: легче, меньше эффектов</string>
     <string name="d_override_double_click_seeks">Двойной щелчок перематывает</string>

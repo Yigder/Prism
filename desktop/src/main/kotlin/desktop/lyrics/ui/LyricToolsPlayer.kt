@@ -83,7 +83,7 @@ fun LyricToolsWindows(
     }
     val publish = tools.publish
     st.lrclib?.let { payload -> if (publish != null) LrclibWindow(payload, publish) { st.lrclib = null } }
-    if (st.shareOpen && song != null) {
+    if (st.shareOpen && song != null && SongLinks.has(song)) {
         val spotify = desktop.spotify.spotifyShareFor(song, spotifyLinks)
         SongShareDialog(
             song, SongLinks.of(song.id, youtubeLinks), youtubeLinks, tools.cover, SongLinks::toClipboard, onDismiss = { st.shareOpen = false },

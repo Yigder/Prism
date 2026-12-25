@@ -338,7 +338,7 @@ interface SyncPanel {
 
 /** Windows' own file dialog for a phone backup (a .zip). Null when the listener cancels. */
 fun pickBackupFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, SignInStrings.PICK_TITLE, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), SignInStrings.PICK_TITLE, java.awt.FileDialog.LOAD)
     dialog.file = "*.zip"
     dialog.isVisible = true
     val name = dialog.file ?: return null

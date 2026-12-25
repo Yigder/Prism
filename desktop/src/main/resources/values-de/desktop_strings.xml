@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Wie jetzt: Sie kommen zurück, wenn du klickst oder aufhörst zu scrollen</string>
     <string name="d_override_immersive_controls">Songtext und Warteschlange bekommen das ganze Fenster; klicke für die Steuerung</string>
     <string name="d_override_lyrics_synced_here">Songtexte, die du auf diesem Computer synchronisiert hast</string>
+    <string name="d_override_rule_on_computer">Datei auf diesem Computer</string>
     <string name="d_override_system_volume">Windows-Lautstärke</string>
     <string name="d_override_perf_mode_subtitle">Für langsamere Computer: schlanker, weniger Effekte</string>
     <string name="d_override_double_click_seeks">Doppelklick spult</string>

@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Come ora: tornano quando clicchi o smetti di scorrere</string>
     <string name="d_override_immersive_controls">Testi e coda occupano tutta la finestra; clicca per i controlli</string>
     <string name="d_override_lyrics_synced_here">Testo che hai sincronizzato su questo computer</string>
+    <string name="d_override_rule_on_computer">Un file su questo computer</string>
     <string name="d_override_system_volume">Volume di Windows</string>
     <string name="d_override_perf_mode_subtitle">Per computer più lenti: più leggero, meno effetti</string>
     <string name="d_override_double_click_seeks">Il doppio clic va avanti/indietro</string>

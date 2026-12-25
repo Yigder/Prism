@@ -433,7 +433,7 @@ private fun PageHeader(title: String, subtitle: String, onBack: () -> Unit, back
 
 /** Windows' open dialog for a data download (a zip or its JSON files, several at once); empty when cancelled. */
 fun openImportFiles(title: String): List<File> = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, title, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), title, java.awt.FileDialog.LOAD)
     dialog.isMultipleMode = true
     dialog.setFilenameFilter { _, name -> name.lowercase().let { it.endsWith(".zip") || it.endsWith(".json") } }
     dialog.file = "*.zip;*.json"

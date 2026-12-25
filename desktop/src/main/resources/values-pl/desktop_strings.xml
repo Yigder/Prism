@@ -63,6 +63,7 @@
     <string name="d_override_bars_come_back">Jak teraz: wracają, gdy klikniesz lub przestaniesz przewijać</string>
     <string name="d_override_immersive_controls">Tekst i kolejka zajmują całe okno; kliknij, by zobaczyć sterowanie</string>
     <string name="d_override_lyrics_synced_here">Teksty zsynchronizowane przez ciebie na tym komputerze</string>
+    <string name="d_override_rule_on_computer">Plik na tym komputerze</string>
     <string name="d_override_system_volume">Głośność Windows</string>
     <string name="d_override_perf_mode_subtitle">Dla wolniejszych komputerów: lżej, mniej efektów</string>
     <string name="d_override_double_click_seeks">Dwukrotne kliknięcie przewija</string>

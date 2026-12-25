@@ -264,7 +264,7 @@ private fun LazyListScope.uploadRows(items: List<BrowseItem>, open: (BrowseItem)
 
 /** Windows' open dialog for a song to upload to YouTube Music (MP3, M4A, WMA, FLAC or OGG); null when cancelled. */
 fun openUploadFile(title: String = tr(R.string.upload_a_song)): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, title, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), title, java.awt.FileDialog.LOAD)
     try {
         dialog.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in DesktopUploads.UPLOAD_TYPES }
         dialog.file = DesktopUploads.UPLOAD_TYPES.joinToString(";") { "*.$it" }

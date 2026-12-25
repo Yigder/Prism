@@ -301,7 +301,7 @@ private fun WindowLight() {
 
 /** Windows' own file dialog for a picture. Null when the listener cancels. */
 fun pickImageFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(null as java.awt.Frame?, tr(R.string.choose_a_photo), java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.choose_a_photo), java.awt.FileDialog.LOAD)
     dialog.file = "*.jpg;*.jpeg;*.png;*.webp;*.bmp"
     dialog.isVisible = true
     val name = dialog.file ?: return null

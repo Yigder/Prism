@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -291,6 +292,37 @@ class ShareCardsTest {
         rule.onNodeWithTag(LyricCardTags.NEXT).performKeyInput { pressKey(Key.Escape) }
         assertEquals(3, closed)
         LyricShare.done.value = null
+    }
+
+    /** The Square card is wider than the dialog has room for beside its arrows: it gives way, and the next arrow stays inside. */
+    @Test fun theSquareCardLeavesRoomForBothArrows() {
+        val folder = File("build/tmp/lyric-card-square").apply { deleteRecursively(); mkdirs() }
+        val choice = LyricCardChoice(android.content.FilePrefsContext(folder)).apply { pick(LyricCardShape.SQUARE) }
+        val scene = ImageComposeScene(1500, 1000, Density(1f)) {
+            PrismDesktopTheme(settings = AppSettings()) {
+                LyricCardDialog(LyricCardContent(lines, "Made-up Song", "Made-up Artist", null), choice, onDismiss = {}, onShared = {}, cover = { null })
+            }
+        }
+        try {
+            fun find(tag: String): androidx.compose.ui.geometry.Rect? {
+                fun look(n: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
+                    if (n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) n else n.children.firstNotNullOfOrNull(::look)
+                return scene.semanticsOwners.firstNotNullOfOrNull { look(it.unmergedRootSemanticsNode) }?.boundsInWindow
+            }
+            var t = 0L
+            val end = System.currentTimeMillis() + 30_000
+            while (find(LyricCardTags.CARD) == null && System.currentTimeMillis() < end) { scene.render(t).close(); t += 50_000_000L; Thread.sleep(20) }
+            scene.render(t).close()
+            val card = requireNotNull(find(LyricCardTags.CARD))
+            val next = requireNotNull(find(LyricCardTags.NEXT))
+            val before = requireNotNull(find(LyricCardTags.PREVIOUS))
+            val dialog = requireNotNull(find(LyricCardTags.DIALOG))
+            assertEquals("a square picture has no empty bands", card.width, card.height, 1.5f)
+            assertTrue("still a good size: $card", card.width > 300f)
+            assertTrue("$before, $card, $next in $dialog", before.right <= card.left && card.right <= next.left && next.right <= dialog.right && next.width >= 40f)
+        } finally {
+            scene.close()
+        }
     }
 
     /** The window itself, drawn off screen (no window is opened), light and dark. */

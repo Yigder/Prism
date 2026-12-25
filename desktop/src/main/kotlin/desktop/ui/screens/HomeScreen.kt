@@ -117,6 +117,8 @@ fun HomeScreen(
     nowPlaying: Song? = null,
     /** A Quick pick's radio ("Quick picks start a radio"); null plays the picks in order. */
     onStartRadio: ((Song) -> Unit)? = null,
+    /** What "Not for me" and "Not now" keep out of Prism's Quick picks; null leaves nothing out. */
+    putAway: desktop.foryou.PutAway? = null,
     /** The holiday mixes and New from your artists (none: those sections stay empty). */
     extras: desktop.foryou.HomeExtras = desktop.foryou.HomeExtras.None,
     /** Replay, for its card (the year so far) and last month's recap. */
@@ -208,7 +210,7 @@ fun HomeScreen(
                                 blocks.forEach { block ->
                                     when (block) {
                                         is HomeBlock.Tiles -> ShortcutTiles(recent, onNavigate, onPlaySongs)
-                                        is HomeBlock.QuickPicks -> QuickPicksSection(block.title, state.shelves, accountName, plays, liked, onPlaySongs, onStartRadio)
+                                        is HomeBlock.QuickPicks -> QuickPicksSection(block.title, state.shelves, accountName, plays, liked, onPlaySongs, onStartRadio, putAway)
                                         is HomeBlock.MadeForYou -> {
                                             MixShelf(block.title, ownMixes.orEmpty(), "home_made_for_you", onOpen = { onNavigate(Route.Mix(it.id, it.title)) })
                                             // New to you and Deep cuts beside it while Made for you is set to add them (desktop.foryou).
@@ -434,15 +436,24 @@ private fun ShortcutTiles(recent: List<Song>, onNavigate: (Route) -> Unit, onPla
 @Composable
 private fun QuickPicksSection(
     title: String, shelves: List<Shelf>, accountName: String?, plays: List<Played>, liked: List<Song>,
-    onPlaySongs: (List<Song>, Int) -> Unit, onStartRadio: ((Song) -> Unit)?,
+    onPlaySongs: (List<Song>, Int) -> Unit, onStartRadio: ((Song) -> Unit)?, putAway: desktop.foryou.PutAway?,
 ) {
     val settings = PrismDesktopTheme.settings
     val youtube = remember(shelves, accountName) {
         shelves.quickPicks(accountName?.ifBlank { null })?.items?.filterIsInstance<SongItem>()?.map { it.song }.orEmpty()
     }
     val fromYouTube = settings.behavior.quickPicksSource == QuickPicksSource.YOUTUBE
-    val picks = remember(youtube, plays, liked, fromYouTube) {
-        (if (fromYouTube) youtube else prismQuickPicks(youtube, plays, liked)).filter { !it.unavailable }
+    // "Not for me", "Not now" and what is excluded stay out of Prism's picks, as on the phone, and leave them at once.
+    val changes = putAway?.changes?.collectAsState()?.value
+    val away = putAway?.exclusions?.notNowSongs?.collectAsState()?.value
+    val awayArtists = putAway?.exclusions?.notNowArtists?.collectAsState()?.value
+    val picks = remember(youtube, plays, liked, fromYouTube, changes, away, awayArtists) {
+        if (fromYouTube) youtube.filter { !it.unavailable } else {
+            val disliked = putAway?.dislikedIds().orEmpty()
+            val ex = putAway?.exclusions
+            fun ok(s: Song) = !s.unavailable && s.id !in disliked && ex?.blocks(s) != true && ex?.isSongExcluded(s.id) != true
+            prismQuickPicks(youtube.filter(::ok), plays, liked).filter(::ok)
+        }
     }
     if (picks.isEmpty()) return
     val radio = settings.quickPicksRadio

@@ -89,6 +89,9 @@ data class SongActions(
  * → "Links you share" on YouTube ([youtube], `share_youtube_links`), a youtu.be link (the phone's `asYouTube`).
  */
 object SongLinks {
+    /** Whether [song] has a link at all: a file of your own and an episode from an RSS address have none on YouTube. */
+    fun has(song: Song): Boolean = !song.isLocal && !song.isRss
+
     fun of(videoId: String, youtube: Boolean): String =
         if (youtube) "https://youtu.be/$videoId" else "https://music.youtube.com/watch?v=$videoId"
 
@@ -248,7 +251,7 @@ fun SongMenuButton(
             val youtubeLinks = PrismDesktopTheme.settings.shareYoutubeLinks
             // I449: its Spotify link instead, when that's on and Spotify is connected.
             val spotify = desktop.spotify.spotifyShareFor(song, PrismDesktopTheme.settings.behavior.shareSpotifyLinks)
-            DropdownMenuItem(
+            if (SongLinks.has(song)) DropdownMenuItem(
                 text = { Text(com.prism.music.tr(com.prism.music.R.string.copy_link)) },
                 onClick = {
                     onExpandedChange(false)

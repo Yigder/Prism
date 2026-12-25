@@ -98,6 +98,25 @@ class TextIconsSettingsUiTest {
         assertEquals("https://youtu.be/abc", SongLinks.of("abc", youtube = true))
     }
 
+    /** A file of your own and an RSS episode have no link on YouTube: Copy link would copy one that leads nowhere. */
+    @Test
+    fun aFileOfYourOwnHasNoCopyLink() {
+        var shown by mutableStateOf(song(7).copy(id = com.prism.music.data.model.Song.LOCAL_PREFIX + "made-up"))
+        rule.setContent {
+            PrismDesktopTheme(settings = s, systemDark = false) {
+                SongMenuButton(shown, SongActions(enabled = true, copyText = {}), expanded = true, onExpandedChange = {})
+            }
+        }
+        rule.waitForIdle()
+        rule.onNodeWithTag("song_menu_copy_link").assertDoesNotExist()
+        shown = song(7).copy(id = com.prism.music.data.model.Song.RSS_PREFIX + "made-up")
+        rule.waitForIdle()
+        rule.onNodeWithTag("song_menu_copy_link").assertDoesNotExist()
+        shown = song(7)
+        rule.waitForIdle()
+        rule.onNodeWithTag("song_menu_copy_link").assertExists()
+    }
+
     /** A 4:3 video frame (480 × 360) with black bars above and below a 16:9 picture. */
     private fun letterboxed(): ByteArray {
         val surface = Surface.makeRasterN32Premul(480, 360)

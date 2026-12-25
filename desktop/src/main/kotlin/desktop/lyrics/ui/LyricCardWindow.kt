@@ -9,11 +9,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -167,14 +166,15 @@ internal fun LyricCardDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Arrow("‹", tr(R.string.widget_previous), LyricCardTags.PREVIOUS) { step(-1) }
-                    Box(Modifier.width(width).height(height), contentAlignment = Alignment.Center) {
+                    // The card gives way to the dialog's width, so both arrows are always in view.
+                    Box(Modifier.weight(1f, fill = false).widthIn(max = width).aspectRatio(shape.width.toFloat() / shape.height), contentAlignment = Alignment.Center) {
                         val shown = seen
                         if (shown != null) {
                             val corners = RoundedCornerShape(16.dp)
                             val ratio = shown.shape.width.toFloat() / shown.shape.height
                             Image(
                                 shown.picture, (listOf(tr(styleName(shown.ground))) + content.lines).joinToString("\n"),
-                                Modifier.size(minOf(width, height * ratio), minOf(height, width / ratio)).shadow(14.dp, corners).clip(corners).testTag(LyricCardTags.CARD),
+                                Modifier.aspectRatio(ratio).shadow(14.dp, corners).clip(corners).testTag(LyricCardTags.CARD),
                                 contentScale = ContentScale.Fit, filterQuality = FilterQuality.High,
                             )
                         } else if (!failed) CircularProgressIndicator()
