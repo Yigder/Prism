@@ -226,7 +226,7 @@ Settings has 17 pages in five groups.
 |---|---|
 | **Playback** | What plays when your queue ends, music videos and explicit songs, queue and shuffle, **Transitions** (crossfade, **Blend when I skip**, DJ-style beat matching), start-up speed and pitch, the sleep timer fade, **Stop when swiped away**, **Phone face down** |
 | **Sound & quality** | **Lossless playback**, quality on mobile data, Premium quality, video quality, **Same loudness for every song**, **Prism Spatial**, the **Equalizer**, **Skip silence** |
-| **Gestures & buttons** | What taps and swipes do on the cover and the mini player, holding next or previous to seek, haptics, **Swipe up for the queue**, notification and car buttons, **Lock to portrait**, picture-in-picture |
+| **Gestures & buttons** | What taps and swipes do on the cover and the mini player, **Hold previous / next to seek**, haptics, **Swipe up for the queue**, notification and car buttons, **Hold next or previous in the car to seek** (off by default), **Lock to portrait**, picture-in-picture |
 
 ### Your music
 

@@ -422,6 +422,8 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertEquals(SettingsPageId.GESTURES_BUTTONS, e.page)
         assertEquals(outside, e.group)
         assertEquals(null, e.needs)
+        assertEquals(e, SettingsIndex.search(carHold).first())
+        assertTrue(e in SettingsIndex.search("Android Auto"))
         assertTrue(SettingsIndex.search("fast forward").any { it.title == carHold })
         val info = t(R.string.gb_car_hold_seeks_info)
         assertTrue(info, "double press counts as a hold" in info && "single press still skips" in info)
