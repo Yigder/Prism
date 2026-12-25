@@ -523,7 +523,7 @@ internal fun ComponentActivity.prismEdgeToEdge() {
     // (The navigation bar's two are what enableEdgeToEdge() uses itself.)
     enableEdgeToEdge(
         style(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { bars.isAppearanceLightStatusBars },
-        style(android.graphics.Color.argb(0xe6, 0xff, 0xff, 0xff), android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)) { bars.isAppearanceLightNavigationBars },
+        style(com.prism.music.ui.player.NAV_STRIP_LIGHT, com.prism.music.ui.player.NAV_STRIP_DARK) { bars.isAppearanceLightNavigationBars },
     )
     ours = true
 }

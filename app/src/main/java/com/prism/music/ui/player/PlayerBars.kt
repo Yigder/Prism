@@ -19,7 +19,7 @@ import java.util.WeakHashMap
 private class HeldBars(
     var statusLight: Boolean,
     var navLight: Boolean,
-    private val navColor: Int,
+    var navColor: Int,
     private val navEnforced: Boolean?,
 ) {
     var players = 0
@@ -58,16 +58,26 @@ private class HeldBars(
  * stay). While a player holds the window they're what it puts back when it closes, not the window's now.
  */
 internal fun setBarIcons(window: Window, view: View, statusLight: Boolean, navLight: Boolean? = null) {
+    // Android 8 and 9 draw the strip behind the navigation buttons themselves, in the color set up by the phone's own
+    // light or dark mode: it goes with the icons.
+    val strip = navLight?.takeIf { Build.VERSION.SDK_INT < 29 }?.let { if (it) NAV_STRIP_LIGHT else NAV_STRIP_DARK }
     val held = HeldBars.now(window)?.takeIf { it.players > 0 }
     if (held != null) {
         held.statusLight = statusLight
         navLight?.let { held.navLight = it }
+        strip?.let { held.navColor = it }
         return
     }
     val ctl = WindowCompat.getInsetsController(window, view)
     ctl.isAppearanceLightStatusBars = statusLight
     navLight?.let { ctl.isAppearanceLightNavigationBars = it }
+    @Suppress("DEPRECATION")
+    strip?.let { window.navigationBarColor = it }
 }
+
+/** The navigation buttons' strip, light and dark: what enableEdgeToEdge() uses itself. */
+internal val NAV_STRIP_LIGHT = android.graphics.Color.argb(0xe6, 0xff, 0xff, 0xff)
+internal val NAV_STRIP_DARK = android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)
 
 /**
  * The player is always dark, so it owns light system-bar icons, and the navigation bar's scrim (three-button navigation)
