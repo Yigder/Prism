@@ -1,6 +1,11 @@
 package com.prism.music.data.stream
 
+import android.content.ComponentName
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import androidx.javascriptengine.EvaluationFailedException
@@ -9,10 +14,13 @@ import androidx.javascriptengine.IsolateTerminatedException
 import androidx.javascriptengine.JavaScriptIsolate
 import androidx.javascriptengine.JavaScriptSandbox
 import androidx.javascriptengine.MemoryLimitExceededException
+import com.prism.music.core.CoreLog
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 
 /**
  * The phone's [JsEngine] for [PlayerJsSolver] (in :core): WebView's V8 through androidx.javascriptengine, each context an
@@ -27,17 +35,7 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
 
     override fun open(): JsContext {
         if (!JavaScriptSandbox.isSupported()) throw StreamException("Update Android System WebView to play this song")
-        val connecting = JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext)
-        val sb = try {
-            connecting.get(CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
-        } catch (e: ExecutionException) {
-            throw IOException("Couldn't start the JavaScript sandbox", e.cause)
-        } catch (e: Exception) {
-            // Given up on (the song was skipped, or it took too long): let go once it does connect, or the next one can't.
-            connecting.addListener({ runCatching { connecting.get().close() } }, Runnable::run)
-            if (e is InterruptedException) Thread.currentThread().interrupt()
-            throw IOException("Couldn't start the JavaScript sandbox", e)
-        }
+        val sb = connect()
         // A heap of its own, set outright: left to the sandbox's default, it was killed for running out of memory while
         // EJS parsed YouTube's 2.5 MB player (GitHub #179, a OnePlus on Android 16: "isolate exceeded its heap memory
         // limit", every Premium and account-only song failed). Phones with little memory get less.
@@ -50,6 +48,70 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
             throw e
         }
         return Isolate(sb, iso)
+    }
+
+    /**
+     * The connection to WebView's sandbox. Android sometimes ends the sandbox's process while it starts and never says so
+     * (1.9.1's night check, a Galaxy A16: a new one opened right after the last was closed): the connection then never
+     * comes, and the library refuses every later one ("Binding to already bound service") until the app is restarted, so
+     * Premium's quality and the songs only the account may play were gone. One not there in time is let go, and asked for
+     * once more.
+     */
+    private fun connect(): JavaScriptSandbox {
+        waitUntilLetGo()
+        var last: Exception? = null
+        for (wait in CONNECT_WAITS_S) {
+            val binding = Binding(context.applicationContext)
+            val connecting = JavaScriptSandbox.createConnectedInstanceAsync(binding)
+            try {
+                return connecting.get(wait, TimeUnit.SECONDS)
+            } catch (e: ExecutionException) {
+                // Nothing to let go: the library did. It can have died the moment it connected, so once more here too.
+                CoreLog.w("PlayerJsSolver", "The JavaScript sandbox didn't start (${e.cause?.message}); trying again")
+                last = e.cause as? Exception ?: e
+            } catch (e: Exception) {
+                // Given up on: the song was skipped, or it took too long.
+                val gone = CountDownLatch(1)
+                letGo = gone
+                Handler(Looper.getMainLooper()).post {
+                    runCatching { binding.end() }
+                    // It may have come just before this: the library counts such a one as open until it's closed.
+                    if (connecting.isDone) runCatching { connecting.get().close() }
+                    gone.countDown()
+                }
+                if (e !is TimeoutException) {
+                    if (e is InterruptedException) Thread.currentThread().interrupt()
+                    throw IOException("Couldn't start the JavaScript sandbox", e)
+                }
+                CoreLog.w("PlayerJsSolver", "The JavaScript sandbox didn't start in $wait s; trying again")
+                last = e
+                waitUntilLetGo()
+            }
+        }
+        throw IOException("Couldn't start the JavaScript sandbox", last)
+    }
+
+    /** The library has one connection for the whole app: not asked for another while the last is still being let go. */
+    private fun waitUntilLetGo() {
+        try {
+            letGo?.await(LET_GO_TIMEOUT_S, TimeUnit.SECONDS)
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            throw IOException("Couldn't start the JavaScript sandbox", e)
+        }
+    }
+
+    /** The app, remembering the connection the library asks Android for, so one that never comes can be ended. */
+    private class Binding(app: Context) : ContextWrapper(app) {
+        @Volatile private var asked: Pair<ComponentName, ServiceConnection>? = null
+
+        override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean {
+            service.component?.let { asked = it to conn }
+            return super.bindService(service, conn, flags)
+        }
+
+        /** As if Android had said the connection died: the library unbinds it and is ready for another. On the main thread. */
+        fun end() { asked?.let { (name, conn) -> conn.onBindingDied(name) } }
     }
 
     /** The solver's heap: 512 MB, or 256 MB on a phone with under 4 GB of memory or marked low-RAM. */
@@ -107,7 +169,12 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
     }
 
     private companion object {
-        const val CONNECT_TIMEOUT_S = 20L
+        /** The last connection given up on, until the library has let it go. */
+        @Volatile var letGo: CountDownLatch? = null
+        /** How long each try may take, 20 s together: it takes a fraction of a second, a few on a slow phone. */
+        val CONNECT_WAITS_S = longArrayOf(5L, 15L)
+        /** ...and how long the main thread may take to let one go. */
+        const val LET_GO_TIMEOUT_S = 15L
     }
 }
 

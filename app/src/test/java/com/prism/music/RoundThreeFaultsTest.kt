@@ -180,9 +180,11 @@ class RoundThreeFaultsTest : ListeningPageHarness(SettingsPageId.SPEAKERS_TVS_BR
 
     @Test fun manageDownloadsStillSaysDownloadingWithOfflineModeOff() {
         setUi(online()) { DownloadsInfo(emptyList()) }
-        queueSixtyFour()
-        compose.waitForIdle()
-        compose.onNodeWithText(tr(R.string.downloading_4, 64)).assertExists()
+        // The app's own first read of the (empty) downloads can land after these were put in, and clear them.
+        compose.waitUntil(10_000) {
+            queueSixtyFour()
+            compose.onAllNodesWithText(tr(R.string.downloading_4, 64)).fetchSemanticsNodes().size == 1
+        }
         assertEquals(0, compose.onAllNodesWithText(tr(R.string.downloads_wait_offline)).fetchSemanticsNodes().size)
     }
 
