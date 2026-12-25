@@ -48,6 +48,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Light mode:** the time picker is light too, and the status bar's icons can be read on dark pages, also after you turn the phone.
 - **Likes:** a like or unlike no longer comes undone when a download, a play or an account sync touches the song at the same moment.
 - **Library search** finds a title that writes letters as digits, like SON6FORMYD3ATH (#835).
+- **Add to playlist:** tapping a playlist that already has a whole playlist's or album's songs no longer takes them all out (#935). For one song, a tap still removes it, with Undo.
 - **Rearranging a long playlist:** the song stays with your finger while the page scrolls, all the way to the first and last place (#843).
 - **Playlist genres** are worked out once and kept while Prism runs, until the playlist's songs change (#823).
 - **Music videos:** Controls over videos offers all four choices, and there's no dark line under the words on a full-screen video (#854).

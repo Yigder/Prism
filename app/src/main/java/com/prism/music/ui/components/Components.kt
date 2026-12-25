@@ -1198,10 +1198,13 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                         ticked = if (full) null else p.id in ticked,
                         onTick = { ticked = if (p.id in ticked) ticked - p.id else ticked + p.id },
                     ) {
-                        // While some are ticked, a tap ticks too; with none, it adds (or removes if already in, #430) at once.
+                        // While some are ticked, a tap ticks too; with none, it adds at once (or takes one song out if it's in already, #430).
                         if (ticked.isNotEmpty()) { if (!full) ticked = if (p.id in ticked) ticked - p.id else ticked + p.id; return@PickerRow }
                         close {
                             if (full) {
+                                // #935: only one song toggles. A whole playlist tapped on itself (or an album already
+                                // in there) took every song out, on YouTube Music too.
+                                if (many) { toast(tr(R.string.already_in, p.title)); return@close }
                                 c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { removeFromPlaylistWithUndo(c, p, songs, ::toast) }
                                 return@close
                             }
