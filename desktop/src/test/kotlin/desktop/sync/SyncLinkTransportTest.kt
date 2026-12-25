@@ -135,6 +135,22 @@ class SyncLinkTransportTest {
         assertEquals(SyncRunner.ERR_NOT_PAIRED, back.error)
     }
 
+    /** Closed on once (Prism there was just closing or starting): asked again, and nobody is told to pair again. */
+    @Test
+    fun aDeviceThatClosedOnceIsAskedAgain() = runBlocking {
+        val tries = AtomicInteger()
+        val link = object : Link {
+            override fun peers(): StateFlow<List<SyncPeer>> = MutableStateFlow(listOf(other))
+            override suspend fun <T> session(peer: SyncPeer, block: suspend (SyncConversation) -> T): T =
+                if (tries.incrementAndGet() == 1) throw SyncException(SyncException.Reason.REFUSED, "it closed the connection", forgotten = true)
+                else throw SyncException(SyncException.Reason.UNREACHABLE, "gone")
+        }
+        val t = SyncLinkTransport(link, SyncAccountGate({ myAccount }, mine), scope, idleMs = 500, findMs = 300)
+        val e = runCatching { withTimeout(5_000) { t.exchange(peer, "hello".toByteArray()) } }.exceptionOrNull()
+        assertEquals(SyncException.Reason.UNREACHABLE, (e as SyncException).reason)
+        assertEquals(2, tries.get())
+    }
+
     /**
      * A device not on the network now (a computer asleep) is looked for once; the tries after it wait quietly, without
      * another search, until the wait ends (review of 06ce056b, item 2).

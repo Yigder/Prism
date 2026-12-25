@@ -164,7 +164,7 @@ class OnceHereTest {
             here.settings(phone, mapOf("offline_gb" to "f:8.0", "cookie" to "s:made-up"))
         }
         rule.waitForIdle()
-        val lines = listOf("Last.fm is connected here as mina, from Made-up Pixel", "Settings copied from Made-up Pixel: 1", "Made-up Pixel uses Spotify. Sign in to Spotify here too?")
+        val lines = listOf("Last.fm is connected here as mina, from Made-up Pixel", "Copied 1 setting from Made-up Pixel.", "Made-up Pixel uses Spotify. Sign in to Spotify here too?")
         assertEquals(lines, onceLines(here.note.value!!))
         lines.forEach { rule.onNodeWithText(it).assertIsDisplayed() }
         rule.onNodeWithTag(OnceTags.SIGN_IN).performClick()
