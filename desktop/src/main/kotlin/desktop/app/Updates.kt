@@ -254,6 +254,8 @@ class DesktopUpdates(
 
     companion object {
         const val REPO = "Yigder/Prism"
+        /** Where Prism's releases may be: the repo becomes Prism-Music early in 2027, and GitHub's links change with it. */
+        private val REPOS = listOf(REPO, "Yigder/Prism-Music")
         const val CHECK_EVERY_MS = 24 * 3_600_000L
         /** Far over Prism's (about 90 MB): a file this size isn't Prism's installer. */
         const val MAX_INSTALLER_BYTES = 600L * 1024 * 1024
@@ -296,7 +298,7 @@ class DesktopUpdates(
 
         /**
          * A link on Prism's own releases: https, github.com exactly, no user, port, query or fragment, nothing encoded or
-         * dotted in its path (only its plain written form), and the path under Yigder/Prism/releases: for an installer,
+         * dotted in its path (only its plain written form), and the path under releases of one of [REPOS]: for an installer,
          * releases/download/<tag>/<name>.msi.
          */
         internal fun releaseUrl(url: String, download: Boolean): Boolean {
@@ -307,7 +309,7 @@ class DesktopUpdates(
             if (u.toString() != url || '%' in url || '\\' in url) return false
             val seg = u.pathSegments
             if (seg.any { it.isEmpty() || it == "." || it == ".." }) return false
-            if (seg.size < 3 || seg.subList(0, 3) != REPO.split('/') + "releases") return false
+            if (seg.size < 3 || REPOS.none { seg.subList(0, 3) == it.split('/') + "releases" }) return false
             return if (download) seg.size == 6 && seg[3] == "download" && seg[5].endsWith(".msi", ignoreCase = true) else true
         }
 

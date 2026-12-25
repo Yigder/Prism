@@ -81,6 +81,61 @@ class UpdatesSafetyTest {
         assertEquals(DesktopUpdates.LATEST_PAGE, DesktopUpdates.parse(release(page = "file:///C:/Windows/notepad.exe"))!!.page)
     }
 
+    /** The repo becomes Prism-Music after 1.9.2: links under both names are Prism's, and nothing that only looks like them. */
+    @Test
+    fun bothOfTheReposNamesAreTaken() {
+        fun links(owner: String, repo: String) = release(
+            page = "https://github.com/$owner/$repo/releases/tag/v1.9.1",
+            url = "https://github.com/$owner/$repo/releases/download/v1.9.1/Prism-1.9.1.msi",
+        )
+        for (repo in listOf("Prism", "Prism-Music")) {
+            val u = DesktopUpdates.parse(links("Yigder", repo))!!
+            assertTrue(repo, u.canInstall)
+            assertEquals("https://github.com/Yigder/$repo/releases/tag/v1.9.1", u.page)
+        }
+        for ((owner, repo) in listOf(
+            "Yigder" to "Prism-Musicx", "Yigder" to "Prism-Music.git", "Yigder" to "Prism-music", "Yigder" to "xPrism-Music", "Yigder" to "Prism-Other",
+            "Yigder" to "Music", "Yigderx" to "Prism-Music", "Other" to "Prism-Music",
+        )) {
+            val u = DesktopUpdates.parse(links(owner, repo))!!
+            assertFalse("$owner/$repo", u.canInstall)
+            assertEquals(DesktopUpdates.LATEST_PAGE, u.page)
+        }
+    }
+
+    /** GitHub answers a renamed repo's old address with a 301: the check and the download follow it with Prism's own client. */
+    @Test
+    fun aRenamedReposAnswersAreFollowed() {
+        val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
+        val asked = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val body = release(url = "https://github.com/Yigder/Prism-Music/releases/download/v1.9.1/Prism-1.9.1.msi")
+        server.createContext("/") { ex ->
+            val path = ex.requestURI.path
+            asked += path
+            val moved = when (path) {
+                "/repos/Yigder/Prism/releases/latest" -> "/repositories/1/releases/latest"
+                "/Yigder/Prism/releases/download/v1.9.1/Prism-1.9.1.msi" -> "/Yigder/Prism-Music/releases/download/v1.9.1/Prism-1.9.1.msi"
+                else -> null
+            }
+            if (moved != null) { ex.responseHeaders.add("Location", moved); ex.sendResponseHeaders(301, -1) }
+            else (if (path.startsWith("/repositories/")) body.toByteArray() else installer).let { ex.sendResponseHeaders(200, it.size.toLong()); ex.responseBody.write(it) }
+            ex.close()
+        }
+        server.start()
+        try {
+            // The app's own client, with GitHub's hosts played by this server.
+            val http = desktop.net.StreamHttp().http.newBuilder().addInterceptor { chain ->
+                val r = chain.request()
+                chain.proceed(r.newBuilder().url(r.url.newBuilder().scheme("http").host("127.0.0.1").port(server.address.port).build()).build())
+            }.build()
+            val github = DesktopUpdates.GitHub(http)
+            assertTrue(DesktopUpdates.parse(github.latest(null)!!.first)!!.canInstall)
+            val file = github.download("https://github.com/Yigder/Prism/releases/download/v1.9.1/Prism-1.9.1.msi").first.use { it.readBytes() }
+            assertEquals(installer.toList(), file.toList())
+            assertEquals(4, asked.size)
+        } finally { server.stop(0) }
+    }
+
     @Test
     fun aChecksumIsSixtyFourHexDigitsKeptLowercase() {
         assertFalse(DesktopUpdates.parse(release(digest = "sha256:" + "z".repeat(64)))!!.canInstall)

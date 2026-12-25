@@ -139,15 +139,12 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
 
     /** The latest version from where github.com/…/releases/latest redirects to. False when it can't tell. */
     private fun fetchFromReleasePage(): Boolean = runCatching {
-        val req = Request.Builder().url("https://github.com/$REPO/releases/latest").header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
-        http.newBuilder().followRedirects(false).followSslRedirects(false).build().newCall(req).execute().use { r ->
-            val version = versionFromLatestRedirect(r.header("Location")) ?: return@use false
-            prefs.edit().putString("latest_version", version)
-                .putString("latest_url", "https://github.com/$REPO/releases/download/v$version/Prism.apk")
-                .putLong("checked_at", System.currentTimeMillis()).apply()
-            _available.value = saved()
-            true
-        }
+        val version = latestByRedirect(http) ?: return@runCatching false
+        prefs.edit().putString("latest_version", version)
+            .putString("latest_url", "https://github.com/$REPO/releases/download/v$version/Prism.apk")
+            .putLong("checked_at", System.currentTimeMillis()).apply()
+        _available.value = saved()
+        true
     }.getOrDefault(false)
 
     /** Hides the banner until a version newer than this one comes out. */
@@ -385,6 +382,20 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
 
     companion object {
         const val REPO = "Yigder/Prism"
+        /** Where Prism's releases may be: the repo becomes Prism-Music early in 2027, and GitHub sends the old address on. */
+        private val REPOS = listOf(REPO, "Yigder/Prism-Music")
+
+        private fun latestPage(repo: String) = "https://github.com/$repo/releases/latest"
+
+        /** The latest version from the release page's redirect, over the repo's one step to its other address ([REPOS]). */
+        internal fun latestByRedirect(http: OkHttpClient): String? {
+            val once = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
+            fun sentTo(url: String): String? =
+                once.newCall(Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()).execute().use { it.header("Location") }
+            val first = sentTo(latestPage(REPO))
+            return versionFromLatestRedirect(first)
+                ?: REPOS.map(::latestPage).firstOrNull { it == first }?.let { versionFromLatestRedirect(sentTo(it)) }
+        }
 
         /** How long between background checks (#278: was six hours). */
         const val CHECK_EVERY_MS = 3_600_000L
