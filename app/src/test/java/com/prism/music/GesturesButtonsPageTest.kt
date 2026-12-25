@@ -426,7 +426,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertTrue(e in SettingsIndex.search("Android Auto"))
         assertTrue(SettingsIndex.search("fast forward").any { it.title == carHold })
         val info = t(R.string.gb_car_hold_seeks_info)
-        assertTrue(info, "double press counts as a hold" in info && "single press still skips" in info)
+        assertTrue(info, "Tap to skip" in info && "10 seconds" in info && "only skip commands" in info)
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasText(info)).fetchSemanticsNodes().size)
         tap(carHold)
         until("car_hold_seeks on") { it.behavior.carHoldSeeks }

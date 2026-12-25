@@ -306,6 +306,7 @@ In the player, tap the device button (**Play on**) and pick a speaker or TV on y
 ### The car
 
 - **Android Auto:** Prism shows up like any music app. If it isn't in the list, open Android Auto's settings, tap the version number about 10 times, then in the **⋮** menu open **Developer settings** and turn on **Unknown sources**.
+- **Hold next or previous in the car to seek** is off by default in **Settings → Gestures & buttons**. Turn it on to move 10 seconds for each repeat the steering wheel sends while you hold a button. A tap skips on release. Previous goes back a song in the first five seconds and restarts the current song after that. If the car sends only separate skip commands, each one still skips.
 - **Lyrics in the car** are for passengers and for use while parked only. Turn them off in **Settings → Car**, or with the lyrics button on the car's player.
 - **Folders in the car** picks which folders show and in what order.
 

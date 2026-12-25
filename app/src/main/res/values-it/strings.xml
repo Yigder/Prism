@@ -6245,7 +6245,7 @@
     <string name="download_now">Scarica ora</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Tieni premuto successivo o precedente in auto per spostarti</string>
-    <string name="gb_car_hold_seeks_info">Tenere premuto successivo o precedente sul volante ti sposta nel brano invece di saltare un brano dopo l\'altro, con lo stesso passo di quando li tieni premuti in Prism (10 s se è disattivato). Su Android Auto, una singola pressione cambia brano dopo un breve ritardo. Due pressioni molto rapide contano come una pressione prolungata. Con il Bluetooth, la prima pressione può già cambiare brano.</string>
+    <string name="gb_car_hold_seeks_info">Premi una volta per cambiare brano. Tieni premuto Avanti o Indietro per avanzare o tornare indietro di 10 secondi a ogni ripetizione. Se l’auto invia solo comandi di cambio brano, continuerà a cambiare brano.</string>
     <string name="floating_lyrics_size">Dimensione dei testi mobili</string>
     <string name="floating_lyrics_size_info">Quanto è grande il testo nel fumetto dei testi mobili.</string>
     <string name="playlist_length_format">Durata della playlist</string>

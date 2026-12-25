@@ -6154,7 +6154,7 @@
     <string name="download_now">Şimdi indir</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Sarmak için arabada sonraki veya önceki düğmesini basılı tut</string>
-    <string name="gb_car_hold_seeks_info">Direksiyondaki sonraki veya önceki düğmesini basılı tutmak, şarkıları art arda atlamak yerine şarkının içinde sarar; adım, Prism içinde basılı tutarkenkiyle aynıdır (o kapalıysa 10 sn). Android Auto’da tek basış kısa bir gecikmeyle şarkıyı değiştirir. Çok hızlı iki basış, basılı tutma sayılır. Bluetooth üzerinden ilk basışta şarkı değişebilir.</string>
+    <string name="gb_car_hold_seeks_info">Şarkı değiştirmek için bir kez basın. Sonraki veya Önceki düğmesini basılı tuttuğunuzda her tekrar 10 saniye ileri veya geri sarar. Araç yalnızca şarkı değiştirme komutları gönderiyorsa şarkılar değişmeye devam eder.</string>
     <string name="floating_lyrics_size">Yüzen şarkı sözleri boyutu</string>
     <string name="floating_lyrics_size_info">Yüzen şarkı sözleri balonundaki metnin boyutu.</string>
     <string name="playlist_length_format">Çalma listesi uzunluğu</string>

@@ -6229,7 +6229,7 @@
     <string name="download_now">Download now</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Hold next or previous in the car to seek</string>
-    <string name="gb_car_hold_seeks_info">Hold next or previous on the steering wheel to seek by the same step as in Prism (10 s if that setting is off). On Android Auto, a single press still skips after a short delay. A very fast double press counts as a hold. Over Bluetooth, the first press may still skip.</string>
+    <string name="gb_car_hold_seeks_info">Tap to skip. Each repeat while holding Next or Previous seeks 10 seconds. Cars that send only skip commands still skip.</string>
     <string name="floating_lyrics_size">Floating lyrics size</string>
     <string name="floating_lyrics_size_info">How big the text is in the floating lyrics bubble.</string>
     <string name="playlist_length_format">Playlist length</string>

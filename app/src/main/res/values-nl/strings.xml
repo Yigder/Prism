@@ -6154,7 +6154,7 @@
     <string name="download_now">Nu downloaden</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Volgende of vorige in de auto ingedrukt houden om te spoelen</string>
-    <string name="gb_car_hold_seeks_info">Als je volgende of vorige op het stuur ingedrukt houdt, spoel je door het nummer in plaats van nummer na nummer over te slaan, met dezelfde stap als bij ingedrukt houden in Prism (10 s als dat uit staat). In Android Auto wissel je met één druk na een korte vertraging van nummer. Twee keer heel snel drukken telt als ingedrukt houden. Via Bluetooth kan het nummer al bij de eerste druk wisselen.</string>
+    <string name="gb_car_hold_seeks_info">Druk kort om van nummer te wisselen. Houd Volgende of Vorige ingedrukt om bij elke herhaling 10 seconden vooruit of terug te spoelen. Als de auto alleen opdrachten stuurt om van nummer te wisselen, blijft hij dat doen.</string>
     <string name="floating_lyrics_size">Grootte van zwevende songteksten</string>
     <string name="floating_lyrics_size_info">Hoe groot de tekst in de zwevende songtekstballon is.</string>
     <string name="playlist_length_format">Duur van afspeellijst</string>

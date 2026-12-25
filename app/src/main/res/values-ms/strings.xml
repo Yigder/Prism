@@ -6063,7 +6063,7 @@
     <string name="download_now">Muat turun sekarang</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Tahan seterusnya atau sebelumnya dalam kereta untuk mencari</string>
-    <string name="gb_car_hold_seeks_info">Menahan seterusnya atau sebelumnya pada stereng akan bergerak dalam lagu dan bukannya melangkau lagu demi lagu, dengan langkah yang sama seperti menahannya dalam Prism (10 saat jika itu dimatikan). Dalam Android Auto, satu tekanan menukar lagu selepas jeda singkat. Dua tekanan yang sangat pantas dikira sebagai tekanan lama. Melalui Bluetooth, tekanan pertama mungkin terus menukar lagu.</string>
+    <string name="gb_car_hold_seeks_info">Tekan sekali untuk menukar lagu. Apabila butang Seterusnya atau Sebelumnya ditekan lama, setiap ulangan menggerakkan main balik 10 saat ke depan atau ke belakang. Kereta yang hanya menghantar arahan menukar lagu akan terus menukar lagu.</string>
     <string name="floating_lyrics_size">Saiz lirik terapung</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks dalam gelembung lirik terapung.</string>
     <string name="playlist_length_format">Tempoh senarai main</string>

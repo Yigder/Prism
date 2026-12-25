@@ -6245,7 +6245,7 @@
     <string name="download_now">Descarcă acum</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Ține apăsat înainte sau înapoi în mașină ca să derulezi</string>
-    <string name="gb_car_hold_seeks_info">Ținând apăsat înainte sau înapoi pe volan derulezi prin melodie în loc să sari de la o melodie la alta, cu același pas ca atunci când le ții apăsate în Prism (10 s când acela e oprit). În Android Auto, o apăsare schimbă melodia după o scurtă întârziere. Două apăsări foarte rapide sunt considerate o apăsare lungă. Prin Bluetooth, prima apăsare poate schimba deja melodia.</string>
+    <string name="gb_car_hold_seeks_info">Apasă scurt pentru a schimba piesa. Ține apăsat pe Următoarea sau Anterioara pentru a avansa sau a derula înapoi cu 10 secunde la fiecare repetare. Dacă mașina trimite doar comenzi de schimbare a piesei, piesele se vor schimba în continuare.</string>
     <string name="floating_lyrics_size">Dimensiunea versurilor plutitoare</string>
     <string name="floating_lyrics_size_info">Cât de mare este textul în bula de versuri plutitoare.</string>
     <string name="playlist_length_format">Durata listei de redare</string>

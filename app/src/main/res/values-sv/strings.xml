@@ -6154,7 +6154,7 @@
     <string name="download_now">Ladda ned nu</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Håll ned nästa eller föregående i bilen för att spola</string>
-    <string name="gb_car_hold_seeks_info">Att hålla ned nästa eller föregående på ratten spolar i låten i stället för att hoppa över låt efter låt, med samma steg som när du håller ned dem i Prism (10 s när det är av). I Android Auto byter ett tryck låt efter en kort fördröjning. Två mycket snabba tryck räknas som ett långt tryck. Via Bluetooth kan redan det första trycket byta låt.</string>
+    <string name="gb_car_hold_seeks_info">Tryck kort för att byta låt. Håll in Nästa eller Föregående för att spola 10 sekunder framåt eller bakåt vid varje upprepning. Om bilen bara skickar kommandon för låtbyte fortsätter den att byta låt.</string>
     <string name="floating_lyrics_size">Storlek på flytande låttext</string>
     <string name="floating_lyrics_size_info">Hur stor texten är i bubblan med flytande låttext.</string>
     <string name="playlist_length_format">Spellistans längd</string>

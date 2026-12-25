@@ -452,8 +452,8 @@ data class BehaviorPrefs(
     /** I41 (1.8.9.5, #627): pause the music instead of lowering it while navigation or another app speaks, then resume. */
     val pauseOnDuck: Boolean = false,
     /**
-     * I297 (1.8.9.6, #812): holding next or previous in the car seeks through the song by the hold step
-     * ([AppSettings.holdSeekSeconds]) instead of skipping song after song. Off by default. See [com.prism.music.playback.CarHoldSeek].
+     * I297 (#812): seek 10 seconds for each repeat of a held car key. Off by default.
+     * The on-screen buttons have their own step ([AppSettings.holdSeekSeconds]).
      */
     val carHoldSeeks: Boolean = false,
     /** #464 (1.8.5): with the lyrics open, a tap on the small cover plays or pauses and a long press closes them; off, a tap closes them. */

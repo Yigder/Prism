@@ -6336,7 +6336,7 @@
     <string name="download_now">Stáhnout hned</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Podržením další nebo předchozí v autě přetáčet</string>
-    <string name="gb_car_hold_seeks_info">Podržení další nebo předchozí na volantu přetáčí skladbu, místo aby přeskakovalo jednu skladbu za druhou, o stejný krok jako podržení v Prismu (10 s, když je to vypnuté). V Android Auto jedno stisknutí po krátké prodlevě přepne skladbu. Dvě velmi rychlá stisknutí se počítají jako podržení. Přes Bluetooth může už první stisknutí přepnout skladbu.</string>
+    <string name="gb_car_hold_seeks_info">Krátkým stisknutím přepnete skladbu. Při podržení tlačítka Další nebo Předchozí posune každé opakování přehrávání o 10 sekund. Pokud auto posílá jen příkazy k přepnutí skladby, budou se skladby dál přepínat.</string>
     <string name="floating_lyrics_size">Velikost plovoucích textů</string>
     <string name="floating_lyrics_size_info">Jak velký je text v bublině plovoucích textů.</string>
     <string name="playlist_length_format">Délka playlistu</string>

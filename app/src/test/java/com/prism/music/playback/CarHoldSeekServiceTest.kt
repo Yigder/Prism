@@ -29,12 +29,7 @@ import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
 import java.time.Duration
 
-/**
- * I297 (1.8.9.6, #812): holding the car's next / previous skipped song after song. With "Hold next or previous in the
- * car to seek" on, the service seeks instead: a Bluetooth key's repeat ([MediaSession.Callback.onMediaButtonEvent]), and
- * Android Auto's next / previous coming again within 400 ms ([MediaSession.Callback.onPlayerCommandRequest]). The
- * service harness is [AndroidAutoResumeTest]'s.
- */
+/** Android Auto media keys and transport commands through the playback service and session player. */
 @RunWith(RobolectricTestRunner::class)
 class CarHoldSeekServiceTest {
     private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
@@ -105,34 +100,6 @@ class CarHoldSeekServiceTest {
         return callback(s).onPlayerCommandRequest(session, from, command)
     }
 
-    @Test fun aHeldNextKeySeeksAndKeepsTheSongAFirstPressIsLeftToSkip() {
-        switch(on = true)
-        val s = started()
-        assertFalse("a first press goes on to Media3, which skips", key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 0))
-        assertEquals(30_000L, s.player.currentPosition)
-        assertTrue("its repeat is a hold", key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 1))
-        assertEquals(40_000L, s.player.currentPosition)
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-        assertTrue(key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 2))
-        assertEquals(50_000L, s.player.currentPosition)
-        assertFalse("never started", s.player.playWhenReady)
-        // The release is left to Media3.
-        assertFalse(key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 0, action = KeyEvent.ACTION_UP))
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-    }
-
-    @Test fun aHeldPreviousKeySeeksBackNeverBelowTheStart() {
-        switch(on = true)
-        val s = started(positionMs = 14_000)
-        key(s, KeyEvent.KEYCODE_MEDIA_PREVIOUS, repeat = 0)
-        assertTrue(key(s, KeyEvent.KEYCODE_MEDIA_PREVIOUS, repeat = 1))
-        assertEquals(4_000L, s.player.currentPosition)
-        assertTrue(key(s, KeyEvent.KEYCODE_MEDIA_PREVIOUS, repeat = 2))
-        assertEquals(0L, s.player.currentPosition)
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-        assertFalse(s.player.playWhenReady)
-    }
-
     @Test fun switchOffAHeldKeyIsLeftAsBefore() {
         switch(on = false)
         val s = started()
@@ -186,234 +153,245 @@ class CarHoldSeekServiceTest {
         assertEquals(30_000L, s.player.currentPosition)
     }
 
-    /**
-     * Fix after review: the hold's first press skips to a song still loading, whose length the player doesn't know yet.
-     * The song's own length keeps the seek inside it; with no length at all, a forward hold stays (and doesn't skip).
-     */
-    @Test fun aSongStillLoadingUsesItsOwnLength() {
-        switch(on = true)
-        val s = started(positionMs = 195_000)
-        assertTrue(s.player.duration <= 0)
-        key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 0)
-        assertTrue(key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 1))
-        assertEquals("a second before the end of its 200 s", 199_000L, s.player.currentPosition)
-        // A song with no length anywhere.
-        s.player.setMediaItems(listOf(Song("nolength", "No length").toMediaItem()), 0, 20_000)
-        idle()
-        key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 0)
-        assertTrue("taken (not a skip)", key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat = 1))
-        assertEquals("stays", 20_000L, s.player.currentPosition)
-        assertTrue("back still works", key(s, KeyEvent.KEYCODE_MEDIA_PREVIOUS, repeat = 1))
-        assertEquals(10_000L, s.player.currentPosition)
-        assertEquals("nolength", s.player.currentMediaItem?.mediaId)
-    }
+    private val next = KeyEvent.KEYCODE_MEDIA_NEXT
+    private val previous = KeyEvent.KEYCODE_MEDIA_PREVIOUS
+    private fun down(s: PlaybackService, code: Int, repeat: Int = 0, from: MediaSession.ControllerInfo = gearhead) =
+        assertTrue(key(s, code, repeat, KeyEvent.ACTION_DOWN, from))
 
-    @Test fun aCarHoldSeeksTenSecondsWithoutSkippingWhenEnabled() {
-        switch(on = true)
+    private fun up(s: PlaybackService, code: Int, from: MediaSession.ControllerInfo = gearhead) =
+        assertTrue(key(s, code, 0, KeyEvent.ACTION_UP, from))
+
+    @Test fun tapSkipsOnceOnReleaseAndTwoQuickTapsSkipTwice() {
+        switch(true)
         val s = started()
-        assertEquals("Media3 must not run even the first Next", SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        assertEquals(30_000L, s.player.currentPosition)
-        later(300)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM))
-        assertEquals(40_000L, s.player.currentPosition)
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-        later(300)
-        idle()
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
+        repeat(2) { i ->
+            down(s, next)
+            later(80)
+            idle()
+            assertEquals("hold${i + 1}", s.player.currentMediaItem?.mediaId)
+            up(s, next)
+            idle()
+            assertEquals("hold${i + 2}", s.player.currentMediaItem?.mediaId)
+            assertEquals(0L, s.player.currentPosition)
+            later(220)
+        }
         later(1_500)
         idle()
-        assertEquals("no delayed skip after releasing", "hold1", s.player.currentMediaItem?.mediaId)
-        assertEquals(50_000L, s.player.currentPosition)
-        assertFalse("never started", s.player.playWhenReady)
-    }
-
-    @Test fun singleCarTapsSkipOnceAfterTheRepeatWindow() {
-        switch(on = true)
-        val s = started()
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        later(CarHoldSeek.WINDOW_MS)
-        idle()
-        assertEquals("still waiting", "hold1", s.player.currentMediaItem?.mediaId)
-        later(1)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM))
-        later(600)
-        idle()
         assertEquals("hold3", s.player.currentMediaItem?.mediaId)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM))
-        later(600)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
         assertFalse(s.player.playWhenReady)
     }
 
-    @Test fun duplicateReportsOfOneCarTapSkipExactlyOnce() {
-        switch(on = true)
+    @Test fun aHeldNextSeeksTenSecondsForEveryRepeatAndNeverSkipsOnRelease() {
+        switch(true)
         val s = started()
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        later(15)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM))
-        later(10)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_FORWARD))
-        later(55)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        assertEquals("a short burst must never seek", 30_000L, s.player.currentPosition)
-        later(1_200)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
-        assertEquals(0L, s.player.currentPosition)
-        assertFalse(s.player.playWhenReady)
-    }
-
-    @Test fun repeatedCarKeyDownsDuringAShortPressDoNotSeek() {
-        switch(on = true)
-        val s = started()
-        fun next(action: Int) = key(s, KeyEvent.KEYCODE_MEDIA_NEXT, 0, action, gearhead)
-        assertTrue(next(KeyEvent.ACTION_DOWN))
-        later(30)
-        assertTrue(next(KeyEvent.ACTION_DOWN))
-        later(200)
-        assertTrue(next(KeyEvent.ACTION_DOWN))
-        later(60)
-        assertEquals(30_000L, s.player.currentPosition)
-        assertTrue(next(KeyEvent.ACTION_UP))
-        idle()
-        assertEquals("a short release confirms the tap", "hold2", s.player.currentMediaItem?.mediaId)
-        later(180)
-        assertTrue(next(KeyEvent.ACTION_DOWN))
-        later(60)
-        assertTrue(next(KeyEvent.ACTION_UP))
-        later(1_200)
-        idle()
-        assertEquals("a separate tap skips again", "hold3", s.player.currentMediaItem?.mediaId)
-    }
-
-    @Test fun carForwardKeySkipsOnTapAndSeeksOnHold() {
-        switch(on = true)
-        val s = started()
-        fun forward(action: Int) = key(s, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, 0, action, gearhead)
-        assertTrue(forward(KeyEvent.ACTION_DOWN))
-        later(70)
-        assertTrue(forward(KeyEvent.ACTION_UP))
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
-        assertEquals(0L, s.player.currentPosition)
-        later(100)
-        assertTrue(forward(KeyEvent.ACTION_DOWN))
-        later(600)
-        assertTrue(forward(KeyEvent.ACTION_UP))
-        later(1_200)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
-        assertEquals(10_000L, s.player.currentPosition)
-    }
-
-    @Test fun carTapUsesTheTimePressedEvenIfReleaseIsDeliveredLate() {
-        switch(on = true)
-        val s = started()
-        val session = s.onGetSession(gearhead)!!
-        fun send(action: Int, time: Long) {
-            val key = KeyEvent(0, time, action, KeyEvent.KEYCODE_MEDIA_NEXT, 0)
-            val intent = Intent(Intent.ACTION_MEDIA_BUTTON).putExtra(Intent.EXTRA_KEY_EVENT, key)
-            assertTrue(callback(s).onMediaButtonEvent(session, gearhead, intent))
-        }
-        send(KeyEvent.ACTION_DOWN, 10_000)
-        later(550)
-        idle()
-        send(KeyEvent.ACTION_UP, 10_080)
-        later(1_000)
-        idle()
-        assertEquals("80 ms tap with missing downTime", "hold2", s.player.currentMediaItem?.mediaId)
-        assertEquals(0L, s.player.currentPosition)
-    }
-
-    @Test fun carKeysCanRepeatAfterTheCommandWindowOrReportAHoldOnRelease() {
-        switch(on = true)
-        val s = started()
-        fun next(repeat: Int = 0, action: Int = KeyEvent.ACTION_DOWN) = key(s, KeyEvent.KEYCODE_MEDIA_NEXT, repeat, action, gearhead)
-        assertTrue(next())
+        down(s, next)
         later(500)
         idle()
-        assertTrue(next(repeat = 1))
-        next(action = KeyEvent.ACTION_UP)
+        assertEquals(30_000L, s.player.currentPosition)
+        for (i in 1..5) {
+            down(s, next, i)
+            idle()
+            assertEquals(30_000L + i * 10_000L, s.player.currentPosition)
+            later(50)
+        }
+        up(s, next)
+        later(1_500)
+        idle()
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+        assertEquals(80_000L, s.player.currentPosition)
+        assertFalse(s.player.playWhenReady)
+        down(s, next)
+        up(s, next)
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun aHeldPreviousSeeksBackAndStopsAtZero() {
+        switch(true)
+        val s = started(15_000)
+        down(s, previous)
+        down(s, previous, 1)
+        idle()
+        assertEquals(5_000L, s.player.currentPosition)
+        down(s, previous, 2)
+        up(s, previous)
+        idle()
+        assertEquals(0L, s.player.currentPosition)
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+        down(s, previous)
+        up(s, previous)
+        idle()
+        assertEquals("hold0", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun timeAloneNeverMakesAPressAHoldOrTriggersASkip() {
+        switch(true)
+        val s = started()
+        down(s, next)
+        later(300)
+        down(s, next)
+        later(300)
+        down(s, next)
+        later(1_500)
+        idle()
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+        assertEquals(30_000L, s.player.currentPosition)
+        up(s, next)
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun aLateRepeatIsStillPartOfTheSameHold() {
+        switch(true)
+        val s = started()
+        down(s, next)
         later(1_200)
+        idle()
+        down(s, next, 1)
+        up(s, next)
         idle()
         assertEquals("hold1", s.player.currentMediaItem?.mediaId)
         assertEquals(40_000L, s.player.currentPosition)
-        assertTrue(next())
-        later(600)
+    }
+
+    @Test fun bluetoothAndAndroidMediaKeysDoNotSkipBeforeTheFirstRepeat() {
+        switch(true)
+        val s = started()
+        val android = MediaSession.ControllerInfo.createTestOnlyControllerInfo("android", 3, 1000, 0, 0, false, Bundle.EMPTY, true)
+        for (source in listOf(bluetooth, android)) {
+            down(s, next, from = source)
+            later(500)
+            down(s, next, 1, source)
+            up(s, next, source)
+        }
         idle()
-        assertTrue(next(action = KeyEvent.ACTION_UP))
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+        assertEquals(50_000L, s.player.currentPosition)
+    }
+
+    @Test fun theOnScreenStepDoesNotChangeTheCarStep() {
+        switch(true)
+        c.settings.setHoldSeekSeconds(5)
+        runBlocking { withTimeout(10_000) { c.settings.flow.first { it.holdSeekSeconds == 5 } } }
+        val s = started()
+        down(s, next)
+        down(s, next, 1)
+        up(s, next)
+        idle()
+        assertEquals(40_000L, s.player.currentPosition)
+    }
+
+    @Test fun twoTransportSkipsAreNeverConvertedToASeek() {
+        switch(true)
+        val s = started()
+        for (gap in listOf(60L, 150L, 200L, 300L, 400L, 500L)) {
+            s.player.seekTo(1, 30_000)
+            idle()
+            assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
+            later(gap)
+            idle()
+            assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
+            later(1_200)
+            idle()
+            assertEquals("gap $gap", "hold3", s.player.currentMediaItem?.mediaId)
+            assertEquals(0L, s.player.currentPosition)
+        }
+    }
+
+    @Test fun previousUsesTheFiveSecondBoundaryForCarTapsAndCommands() {
+        switch(true)
+        val s = started(5_001)
+        down(s, previous)
+        up(s, previous)
+        idle()
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+        assertEquals(0L, s.player.currentPosition)
+        s.player.seekTo(5_000)
+        idle()
+        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_PREVIOUS))
+        idle()
+        assertEquals("hold0", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun reachingTheEndAdvancesOnceAndTheReleaseDoesNotSkipAgain() {
+        switch(true)
+        val s = started(190_000)
+        down(s, next)
+        down(s, next, 1)
+        up(s, next)
+        idle()
+        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(0L, s.player.currentPosition)
+    }
+
+    @Test fun rawCarScanKeysDoNotCauseExtraSeeks() {
+        val s = started()
+        assertFalse(key(s, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, 0, from = gearhead))
+        switch(true)
+        for (code in listOf(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, KeyEvent.KEYCODE_MEDIA_REWIND)) {
+            down(s, code)
+            up(s, code)
+            idle()
+            assertEquals(30_000L, s.player.currentPosition)
+            assertFalse(key(s, code, 0, from = bluetooth))
+        }
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun unknownLengthDoesNotSeekBeyondTheSong() {
+        switch(true)
+        val s = started()
+        s.player.setMediaItems(listOf(Song("unknown", "Unknown").toMediaItem()), 0, 20_000)
+        idle()
+        down(s, next)
+        down(s, next, 1)
+        up(s, next)
+        assertEquals(20_000L, s.player.currentPosition)
+        down(s, previous)
+        down(s, previous, 1)
+        up(s, previous)
+        assertEquals(10_000L, s.player.currentPosition)
+        assertEquals("unknown", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun otherTransportControlsAreLeftToMedia3() {
+        switch(true)
+        val s = started()
+        for (command in listOf(Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+            Player.COMMAND_SEEK_BACK, Player.COMMAND_SEEK_FORWARD, Player.COMMAND_PLAY_PAUSE)) {
+            assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, command))
+            later(250)
+        }
+        idle()
+        assertEquals(30_000L, s.player.currentPosition)
+        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
+    }
+
+    @Test fun disconnectDiscardsAnUnfinishedTap() {
+        switch(true)
+        val s = started()
+        down(s, next)
+        callback(s).onDisconnected(s.onGetSession(gearhead)!!, gearhead)
+        up(s, next)
         later(1_200)
         idle()
-        assertEquals(50_000L, s.player.currentPosition)
         assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-        assertTrue(next())
-        later(80)
-        assertTrue(next(action = KeyEvent.ACTION_UP))
-        later(500)
-        idle()
-        assertEquals("a tap skips", "hold2", s.player.currentMediaItem?.mediaId)
-    }
-
-    @Test fun carFastForwardCancelsThePendingNextAndStaysInsideTheSong() {
-        switch(on = true)
-        val s = started(positionMs = 195_000)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        later(200)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_FORWARD))
-        later(600)
-        idle()
-        assertEquals(199_000L, s.player.currentPosition)
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-    }
-
-    @Test fun aPendingTapDoesNotFollowASongChangeOrADisconnect() {
-        switch(on = true)
-        val s = started()
-        carCommand(s, Player.COMMAND_SEEK_TO_NEXT)
-        s.player.seekToNext()
-        later(600)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
-        carCommand(s, Player.COMMAND_SEEK_TO_NEXT)
-        callback(s).onDisconnected(s.onGetSession(gearhead)!!, gearhead)
-        later(600)
-        idle()
-        assertEquals("hold2", s.player.currentMediaItem?.mediaId)
+        assertEquals(30_000L, s.player.currentPosition)
     }
 
     @Test fun carSkipsImmediatelyByDefaultAndOtherControllersAlwaysDo() {
         val s = started()
         assertFalse(c.settings.current.behavior.carHoldSeeks)
-        // Off: two nexts 300 ms apart both go ahead.
+        assertFalse(key(s, next, 0, from = gearhead))
+        assertFalse(key(s, next, 1, from = gearhead))
+        assertFalse(key(s, next, 0, KeyEvent.ACTION_UP, gearhead))
         assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
         later(300)
         assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_SEEK_TO_NEXT))
-        assertEquals(30_000L, s.player.currentPosition)
-        switch(on = true)
-        // Not a car (another app's next): never taken over.
+        switch(true)
         val widget = MediaSession.ControllerInfo.createTestOnlyControllerInfo("com.example.widget", 3, 3, 0, 0, false, Bundle.EMPTY, true)
         assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_SEEK_TO_NEXT, widget))
-        later(100)
-        assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_SEEK_TO_NEXT, widget))
+        assertFalse(key(s, next, 0, from = widget))
         assertEquals(30_000L, s.player.currentPosition)
-    }
-
-    @Test fun aCarsHeldPreviousSeeksBackNeverBelowTheStart() {
-        switch(on = true)
-        val s = started(positionMs = 15_000)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_PREVIOUS))
-        later(250)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_PREVIOUS))
-        assertEquals(5_000L, s.player.currentPosition)
-        later(250)
-        assertEquals(SessionResult.RESULT_INFO_SKIPPED, carCommand(s, Player.COMMAND_SEEK_TO_PREVIOUS))
-        assertEquals(0L, s.player.currentPosition)
-        assertEquals("hold1", s.player.currentMediaItem?.mediaId)
-        // Other commands from the car are left alone.
-        later(100)
-        assertEquals(SessionResult.RESULT_SUCCESS, carCommand(s, Player.COMMAND_PLAY_PAUSE))
     }
 }

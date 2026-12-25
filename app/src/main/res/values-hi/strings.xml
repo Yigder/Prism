@@ -6154,7 +6154,7 @@
     <string name="download_now">अभी डाउनलोड करें</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">कार में आगे-पीछे जाने के लिए अगला या पिछला दबाकर रखें</string>
-    <string name="gb_car_hold_seeks_info">स्टीयरिंग व्हील पर अगला या पिछला दबाकर रखने से एक के बाद एक गाना बदलने के बजाय गाने के भीतर आगे-पीछे जाते हैं, उसी कदम से जितना Prism में दबाकर रखने पर (वह बंद हो तो 10 सेकंड)। Android Auto में एक बार दबाने पर थोड़ी देर बाद गाना बदलता है। बहुत तेज़ी से दो बार दबाने को भी देर तक दबाना माना जाता है। Bluetooth पर पहली बार दबाते ही गाना बदल सकता है।</string>
+    <string name="gb_car_hold_seeks_info">गाना बदलने के लिए एक बार दबाएँ। अगला या पिछला बटन दबाए रखने पर हर बार सिग्नल दोहराए जाने पर गाना 10 सेकंड आगे या पीछे जाता है। अगर कार सिर्फ़ गाना बदलने का निर्देश भेजती है, तो गाना ही बदलेगा।</string>
     <string name="floating_lyrics_size">फ़्लोटिंग लिरिक्स का आकार</string>
     <string name="floating_lyrics_size_info">फ़्लोटिंग लिरिक्स बबल में टेक्स्ट कितना बड़ा दिखे।</string>
     <string name="playlist_length_format">प्लेलिस्ट की लंबाई</string>

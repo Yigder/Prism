@@ -6063,7 +6063,7 @@
     <string name="download_now">Unduh sekarang</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Tahan berikutnya atau sebelumnya di mobil untuk mencari</string>
-    <string name="gb_car_hold_seeks_info">Menahan berikutnya atau sebelumnya di setir akan maju atau mundur di dalam lagu, bukan melompati lagu satu per satu, dengan langkah yang sama seperti menahannya di Prism (10 dtk jika itu nonaktif). Di Android Auto, sekali tekan akan mengganti lagu setelah jeda singkat. Dua kali tekan dengan sangat cepat dianggap sebagai tekan lama. Melalui Bluetooth, tekanan pertama bisa langsung mengganti lagu.</string>
+    <string name="gb_car_hold_seeks_info">Tekan sekali untuk berganti lagu. Saat tombol Berikutnya atau Sebelumnya ditahan, setiap pengulangan memajukan atau memundurkan lagu 10 detik. Mobil yang hanya mengirim perintah ganti lagu akan tetap berganti lagu.</string>
     <string name="floating_lyrics_size">Ukuran lirik mengambang</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks di gelembung lirik mengambang.</string>
     <string name="playlist_length_format">Durasi playlist</string>
