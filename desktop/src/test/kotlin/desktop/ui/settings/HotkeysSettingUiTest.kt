@@ -10,6 +10,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -37,10 +38,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
+import java.awt.event.InputEvent
+import java.awt.event.KeyEvent
 
 /** 1.9.2: Settings > Keys & mouse > Shortcuts anywhere. No real shortcut is registered: the page only writes settings. */
 @OptIn(ExperimentalTestApi::class)
 class HotkeysSettingUiTest {
+    private companion object {
+        const val TAKEN = "Another program already uses these keys. Pick others."
+    }
+
     @get:Rule val rule = createComposeRule()
 
     @After fun clear() {
@@ -56,6 +63,14 @@ class HotkeysSettingUiTest {
         }
         rule.waitForIdle()
     }
+
+    /** What Java tells the window, before Compose. */
+    private fun java(id: Int, code: Int, modifiers: Int) {
+        assertFalse("it only watches", TakenKeys.dispatchKeyEvent(KeyEvent(source, id, 0L, modifiers, code, KeyEvent.CHAR_UNDEFINED)))
+        rule.waitForIdle()
+    }
+
+    private val source = object : java.awt.Component() {}
 
     @Test fun theSwitchShowsTheRowsAndADialogSetsAndClearsTheKeys() {
         assumeFalse(desktop.app.Os.isLinux)
@@ -100,10 +115,37 @@ class HotkeysSettingUiTest {
         rule.waitForIdle()
         assertNull(keys()[HotkeyAction.NEXT])
 
+        // Keys another program holds: only their release arrives here, and the dialog says why nothing was set.
+        val ctrlAlt = InputEvent.CTRL_DOWN_MASK or InputEvent.ALT_DOWN_MASK
+        row(HotkeyAction.NEXT).performScrollTo().performClick()
+        rule.waitForIdle()
+        java(KeyEvent.KEY_RELEASED, KeyEvent.VK_ENTER, 0)
+        rule.onNodeWithText(TAKEN).assertDoesNotExist()
+        java(KeyEvent.KEY_PRESSED, KeyEvent.VK_CONTROL, InputEvent.CTRL_DOWN_MASK)
+        java(KeyEvent.KEY_PRESSED, KeyEvent.VK_ALT, ctrlAlt)
+        java(KeyEvent.KEY_RELEASED, KeyEvent.VK_D, ctrlAlt)
+        rule.onNodeWithText("Ctrl + Alt + D").assertExists()
+        rule.onNodeWithText(TAKEN).assertExists()
+        rule.onNodeWithTag(HotkeyTags.SAVE).assertIsNotEnabled()
+        java(KeyEvent.KEY_RELEASED, KeyEvent.VK_ALT, InputEvent.CTRL_DOWN_MASK)
+        java(KeyEvent.KEY_RELEASED, KeyEvent.VK_CONTROL, 0)
+        rule.onNodeWithText(TAKEN).assertExists()
+        // The next keys that do arrive take its place.
+        java(KeyEvent.KEY_PRESSED, KeyEvent.VK_N, ctrlAlt)
+        press(Key.N, listOf(Key.CtrlLeft, Key.AltLeft))
+        java(KeyEvent.KEY_RELEASED, KeyEvent.VK_N, ctrlAlt)
+        rule.onNodeWithText("Ctrl + Alt + N").assertExists()
+        rule.onNodeWithText(TAKEN).assertDoesNotExist()
+        rule.onNodeWithTag(HotkeyTags.SAVE).assertIsEnabled()
+        rule.onNodeWithText("Cancel").performClick()
+        rule.waitForIdle()
+
         // Windows said another program has them: the row says so.
         Hotkeys.problems.value = mapOf(HotkeyAction.PLAY_PAUSE to HotkeyProblem.TAKEN)
         rule.waitForIdle()
-        rule.onNodeWithText("Another program already uses these keys. Pick others.", useUnmergedTree = true).assertExists()
+        val why = rule.onNodeWithText("Another program already uses these keys. Pick others.", useUnmergedTree = true)
+        val title = rule.onNodeWithText("Play/pause", useUnmergedTree = true)
+        assertEquals("in line with the row's words", title.getUnclippedBoundsInRoot().left.value, why.getUnclippedBoundsInRoot().left.value, 1f)
 
         row(HotkeyAction.PLAY_PAUSE).performScrollTo().performClick()
         rule.waitForIdle()

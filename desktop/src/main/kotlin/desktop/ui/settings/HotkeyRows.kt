@@ -66,6 +66,7 @@ internal fun HotkeyRows(prefs: SettingsRepository, keys: Map<HotkeyAction, KeyCo
             {
                 Text(
                     tr(if (problem == HotkeyProblem.TAKEN) R.string.d_hotkeys_taken else R.string.d_hotkeys_failed),
+                    Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
                 )
             }
@@ -80,8 +81,8 @@ internal fun HotkeyRows(prefs: SettingsRepository, keys: Map<HotkeyAction, KeyCo
 }
 
 /** Java's codes of the keys that only modify: Shift, Ctrl, Alt, AltGr; and the Windows key's two. */
-private val MODIFIER_CODES = setOf(16, 17, 18, 65406)
-private val WINDOWS_CODES = setOf(157, 524)
+internal val MODIFIER_CODES = setOf(16, 17, 18, 65406)
+internal val WINDOWS_CODES = setOf(157, 524)
 
 /** The pressed keys as a combination; [win]: the Windows key is down (Java doesn't count it as a modifier). */
 private fun pressed(event: KeyEvent, win: Boolean): Pair<Int, Int?> {
@@ -98,17 +99,28 @@ private fun HotkeyDialog(action: HotkeyAction, keys: Map<HotkeyAction, KeyCombo>
     var typed by remember { mutableStateOf<KeyCombo?>(null) }
     var refusal by remember { mutableStateOf<HotkeyRefusal?>(null) }
     var win by remember { mutableStateOf(false) }
+    val taken by TakenKeys.seen.collectAsState()
     val focus = remember { FocusRequester() }
     // Nothing is registered while this is open: Windows would keep a registered press from reaching it.
     DisposableEffect(Unit) {
         Hotkeys.recording.value = true
-        onDispose { Hotkeys.recording.value = false }
+        TakenKeys.start()
+        onDispose {
+            TakenKeys.stop()
+            Hotkeys.recording.value = false
+        }
     }
     // The Windows key let go over the Start menu it opened: that is never told here.
     val focused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
-    LaunchedEffect(focused) { if (!focused) win = false }
+    LaunchedEffect(focused) {
+        if (!focused) {
+            win = false
+            TakenKeys.forget()
+        }
+    }
     val other = typed?.let { t -> keys.entries.firstOrNull { it.value == t && it.key != action }?.key }
     val why = when {
+        taken != null -> tr(R.string.d_hotkeys_taken)
         refusal == HotkeyRefusal.NO_MODIFIER -> tr(R.string.d_hotkeys_need_modifier)
         refusal == HotkeyRefusal.F_NO_MODIFIER -> tr(R.string.d_hotkeys_need_modifier_f)
         refusal == HotkeyRefusal.KEY -> tr(R.string.d_hotkeys_other_key)
@@ -142,12 +154,12 @@ private fun HotkeyDialog(action: HotkeyAction, keys: Map<HotkeyAction, KeyCombo>
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(tr(R.string.d_hotkeys_press))
-                Text((typed ?: keys[action])?.shown() ?: tr(R.string.d_hotkeys_not_set), style = MaterialTheme.typography.titleLarge)
+                Text((taken ?: typed ?: keys[action])?.shown() ?: tr(R.string.d_hotkeys_not_set), style = MaterialTheme.typography.titleLarge)
                 if (why != null) Text(why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(typed); onDismiss() }, enabled = typed != null && other == null, modifier = Modifier.testTag(HotkeyTags.SAVE)) {
+            TextButton(onClick = { onSave(typed); onDismiss() }, enabled = typed != null && other == null && taken == null, modifier = Modifier.testTag(HotkeyTags.SAVE)) {
                 Text(tr(R.string.save))
             }
         },
