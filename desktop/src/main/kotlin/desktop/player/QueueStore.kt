@@ -2,6 +2,7 @@ package desktop.player
 
 import com.prism.music.data.model.Song
 import desktop.data.writeWhole
+import desktop.offline.LocalLibrary
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -74,7 +75,10 @@ class QueueStore(
             ?.takeIf { it.stamp == saved.stamp && it.index == index && it.songId == saved.songs[index].id }
             ?.positionMs ?: saved.positionMs
         val info = ResumeInfo(
-            songs = saved.songs,
+            // One's own files kept before 1.9.2 may carry a tag's closing zero byte in their names, drawn as a box.
+            songs = saved.songs.map { s ->
+                if (!s.isLocal) s else s.copy(title = LocalLibrary.cleanTag(s.title), artists = s.artists.map { it.copy(name = LocalLibrary.cleanTag(it.name)) }, album = s.album?.let { it.copy(title = LocalLibrary.cleanTag(it.title)) })
+            },
             index = index,
             positionMs = position.coerceAtLeast(0L),
             shuffle = saved.shuffle,

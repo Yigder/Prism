@@ -3,6 +3,8 @@ package desktop.replay.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.unit.Density
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import org.jetbrains.skia.EncodedImageFormat
 import java.awt.FileDialog
 import java.awt.Frame
@@ -14,15 +16,6 @@ import java.awt.datatransfer.UnsupportedFlavorException
 import java.io.ByteArrayInputStream
 import java.io.File
 import javax.imageio.ImageIO
-
-/**
- * The Prism Music window a Windows file dialog belongs to: the one in use, else one that is open. With none the dialog
- * opens in the screen's top left corner, and isn't tied to the app.
- */
-fun fileWindowOwner(): Frame? {
-    fun frameOf(w: java.awt.Window?): Frame? = generateSequence(w) { it.owner }.filterIsInstance<Frame>().firstOrNull { it.isShowing }
-    return frameOf(java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow) ?: Frame.getFrames().firstOrNull { it.isShowing }
-}
 
 /**
  * Replay's share cards on a computer (the phone hands its picture to Android's share sheet): a card drawn off screen
@@ -50,11 +43,11 @@ object SharePicture {
     fun fileName(title: String): String = title.replace(Regex("""[\\/:*?"<>|]"""), " ").replace(Regex("\\s+"), " ").trim().ifEmpty { "Prism Music" } + ".png"
 
     /** Asks where to save [png] (Windows' save dialog, starting in Pictures) and writes it; null when cancelled. */
-    fun saveAs(png: ByteArray, title: String, owner: Frame? = fileWindowOwner()): File? {
+    fun saveAs(png: ByteArray, title: String, owner: Frame? = FileWindows.owner()): File? {
         val dialog = FileDialog(owner, title, FileDialog.SAVE)
         dialog.file = fileName(title)
         File(System.getProperty("user.home"), "Pictures").takeIf { it.isDirectory }?.let { dialog.directory = it.path }
-        dialog.isVisible = true
+        dialog.showOverApp()
         val name = dialog.file ?: return null
         val file = File(dialog.directory, if (name.endsWith(".png", ignoreCase = true)) name else "$name.png")
         file.writeBytes(png)

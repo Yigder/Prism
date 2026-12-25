@@ -58,6 +58,8 @@ import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.theme.PrismTokens
 import com.prism.music.ui.theme.SolidInk
 import com.prism.music.ui.theme.screensOnly
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import desktop.ui.settings.ColorPickDialog
 import desktop.ui.settings.Group
 import desktop.ui.settings.PageContext
@@ -301,9 +303,9 @@ private fun WindowLight() {
 
 /** Windows' own file dialog for a picture. Null when the listener cancels. */
 fun pickImageFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.choose_a_photo), java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(FileWindows.owner(), tr(R.string.choose_a_photo), java.awt.FileDialog.LOAD)
     dialog.file = "*.jpg;*.jpeg;*.png;*.webp;*.bmp"
-    dialog.isVisible = true
+    dialog.showOverApp()
     val name = dialog.file ?: return null
     File(dialog.directory, name)
 }.getOrNull()

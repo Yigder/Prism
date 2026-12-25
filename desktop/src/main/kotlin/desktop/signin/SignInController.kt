@@ -6,6 +6,8 @@ import com.prism.music.sync.control.SyncControl
 import com.prism.music.sync.control.SyncPairings
 import com.prism.music.sync.control.SyncPeer
 import com.prism.music.sync.link.SyncIds
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import desktop.signin.connect.ConnectNote
 import desktop.signin.connect.ConnectReceiver
 import desktop.signin.connect.DesktopLan
@@ -338,9 +340,9 @@ interface SyncPanel {
 
 /** Windows' own file dialog for a phone backup (a .zip). Null when the listener cancels. */
 fun pickBackupFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), SignInStrings.PICK_TITLE, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(FileWindows.owner(), SignInStrings.PICK_TITLE, java.awt.FileDialog.LOAD)
     dialog.file = "*.zip"
-    dialog.isVisible = true
+    dialog.showOverApp()
     val name = dialog.file ?: return null
     File(dialog.directory, name)
 }.getOrNull()

@@ -56,6 +56,15 @@ class QueueStoreTest {
         dir.deleteRecursively()
     }
 
+    /** 1.9.1 kept a WAV tag's closing zero byte in the names of your own files; the queue it left behind showed boxes. */
+    @Test fun ownFilesNamesComeBackWithoutTheirZeroByte() {
+        val file = File(dir, QueueStore.FILE_NAME)
+        val own = song("x").copy(id = Song.LOCAL_PREFIX + "x", title = "Made-up Tune\u0000", artists = listOf(ArtistRef("Nobody Real\u0000")))
+        assertTrue(QueueStore(file).saveNow(ResumeInfo(listOf(own), 0, 0L, false, listOf(0), RepeatMode.OFF, 1f)))
+        val back = QueueStore(file).load()!!.songs.single()
+        assertEquals("Made-up Tune" to "Nobody Real", back.title to back.artistText)
+    }
+
     @Test fun roundTripPreservesSongsOrderShufflePositionAndRestoresPaused() {
         val file = File(dir, QueueStore.FILE_NAME)
         val store = QueueStore(file)

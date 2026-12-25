@@ -48,6 +48,8 @@ import com.prism.music.ui.theme.PrismIcons
 import com.prism.music.ui.screens.settings.LinkRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import desktop.data.imports.DesktopImports
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import desktop.ui.settings.Group
 import desktop.ui.settings.StateLine
 import kotlinx.coroutines.launch
@@ -433,10 +435,10 @@ private fun PageHeader(title: String, subtitle: String, onBack: () -> Unit, back
 
 /** Windows' open dialog for a data download (a zip or its JSON files, several at once); empty when cancelled. */
 fun openImportFiles(title: String): List<File> = runCatching {
-    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), title, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(FileWindows.owner(), title, java.awt.FileDialog.LOAD)
     dialog.isMultipleMode = true
     dialog.setFilenameFilter { _, name -> name.lowercase().let { it.endsWith(".zip") || it.endsWith(".json") } }
     dialog.file = "*.zip;*.json"
-    dialog.isVisible = true
+    dialog.showOverApp()
     dialog.files.toList().filter { it.isFile }
 }.getOrDefault(emptyList())

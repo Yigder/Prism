@@ -80,6 +80,8 @@ import com.prism.music.ui.screens.settings.SliderRow
 import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.theme.PrismIcons
 import desktop.data.HeadphoneCorrections
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import desktop.ui.settings.Group
 import desktop.ui.settings.PageContext
 import desktop.ui.settings.StateLine
@@ -602,9 +604,9 @@ private fun Busy() {
 
 /** Windows' file dialog for a ParametricEQ .txt; null when nothing was picked. */
 fun pickEqFile(): File? = runCatching {
-    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), tr(R.string.import_a_parametriceq_file), java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(FileWindows.owner(), tr(R.string.import_a_parametriceq_file), java.awt.FileDialog.LOAD)
     dialog.setFilenameFilter { _, name -> name.endsWith(".txt", true) || name.endsWith(".cfg", true) }
-    dialog.isVisible = true
+    dialog.showOverApp()
     val name = dialog.file ?: return@runCatching null
     File(dialog.directory, name)
 }.getOrNull()

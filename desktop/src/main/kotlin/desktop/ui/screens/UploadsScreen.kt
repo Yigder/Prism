@@ -48,6 +48,8 @@ import com.prism.music.data.model.Song
 import com.prism.music.tr
 import com.prism.music.ui.theme.PrismIcons
 import desktop.data.DesktopUploads
+import desktop.os.FileWindows
+import desktop.os.FileWindows.showOverApp
 import desktop.ui.components.CoverArt
 import desktop.ui.components.FilterPill
 import desktop.ui.components.PrimaryActionButton
@@ -264,11 +266,11 @@ private fun LazyListScope.uploadRows(items: List<BrowseItem>, open: (BrowseItem)
 
 /** Windows' open dialog for a song to upload to YouTube Music (MP3, M4A, WMA, FLAC or OGG); null when cancelled. */
 fun openUploadFile(title: String = tr(R.string.upload_a_song)): File? = runCatching {
-    val dialog = java.awt.FileDialog(desktop.replay.ui.fileWindowOwner(), title, java.awt.FileDialog.LOAD)
+    val dialog = java.awt.FileDialog(FileWindows.owner(), title, java.awt.FileDialog.LOAD)
     try {
         dialog.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in DesktopUploads.UPLOAD_TYPES }
         dialog.file = DesktopUploads.UPLOAD_TYPES.joinToString(";") { "*.$it" }
-        dialog.isVisible = true
+        dialog.showOverApp()
         dialog.files.firstOrNull()?.takeIf { it.isFile }
     } finally {
         dialog.dispose()
