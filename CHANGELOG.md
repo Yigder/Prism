@@ -119,7 +119,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism Music says so and offers Try again instead of asking you to sign in.
 - **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
 - **Google speaker groups:** streamed songs go to a group as they come, about a tenth of the data, which should end the constant buffering (#793).
-- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried. The season's mixes and the look for your artists' new releases stop at the first refusal too, and rest for hours.
+- **When YouTube refuses your internet connection,** Prism Music now says so plainly and stops asking again and again. Your own taps are still tried, but typing no longer asks at every letter. The season's mixes and the look for your artists' new releases stop at the first refusal too, and rest for hours.
 
 ## 1.9.1
 
@@ -138,7 +138,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **More and longer mixes:** Home can have mixes for up to 10 of your top genres, and mixes can run up to 100 songs (#865, #577).
 - **Canvas on a warm phone:** a switch keeps Canvas and animated covers moving when the phone gets warm (#779, #786).
 - **Speed dial:** pin songs, albums, artists and playlists to it. The first pin puts Speed dial on Home.
-- **Songs only:** a playlist can leave out its music videos, and remembers that (#860).
+- **Songs only:** playlists can leave out their music videos. One choice for all of them, in the sort menu, and Prism remembers it (#860).
 - **Immersive artwork** can stretch the cover to fill the screen (#862).
 - **History:** "Remove all plays of this song" in a song's menu, with Undo (#882), and Shuffle takes your whole history or search, not only the part on screen (#678).
 - **Android Auto:** long lists have a "Jump to the end" row.

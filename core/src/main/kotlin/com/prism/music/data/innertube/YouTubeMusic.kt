@@ -60,6 +60,7 @@ class YouTubeMusic(
     private val onPairs: (List<Pair<Song, String>>) -> Unit = {},
 ) {
     companion object {
+        private const val SUGGEST = "music/get_search_suggestions"
         /** I305: the most releases (or other grid items) one "See all" page follows its continuations to. */
         const val GRID_LIMIT = 500
         /** I326: cap when following a finite temporary queue's `next` continuations into a playlist page. */
@@ -709,9 +710,10 @@ class YouTubeMusic(
      * them (with their pictures), in one request. Asked without the account, as searches are (#27).
      */
     suspend fun searchSuggestionsWithItems(query: String): Pair<List<String>, List<BrowseItem>> {
-        // Typing asks by itself: nothing while searches are refused.
-        if (refusal("search") != null) return emptyList<String>() to emptyList()
-        val res = api.postAnonymous("music/get_search_suggestions", buildJsonObject { put("input", query) })
+        // Typing asks by itself, at every letter: nothing while searches are refused, by Google's page or a plain 403
+        // (13 refused requests for one typed name kept it going, 1.9.1 check).
+        if (refusal("search") != null || api.stands(SUGGEST) || api.stands("search")) return emptyList<String>() to emptyList()
+        val res = api.postAnonymous(SUGGEST, buildJsonObject { put("input", query) })
         val texts = res.findAll("searchSuggestionRenderer").mapNotNull { it.obj("suggestion").text() }.distinct()
         val items = res.findAll("musicResponsiveListItemRenderer").mapNotNull { Parser.responsive(it) }.distinctBy { it.id }
         return texts to items

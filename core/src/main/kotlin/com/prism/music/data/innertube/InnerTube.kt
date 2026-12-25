@@ -327,17 +327,21 @@ class InnerTube(
     /** Each endpoint whose 403 stood after [refreshAfterRefusal] too, with the account asking and when. */
     private val stood = java.util.concurrent.ConcurrentHashMap<String, Pair<ReadFor, Long>>()
 
+    /** YouTube said 403 to [endpoint] twice over less than [ONCE_MS] ago: what is only asked for by typing waits. */
+    fun stands(endpoint: String): Boolean =
+        stood[endpoint]?.let { (account, at) -> account.still(current) && clock() - at in 0 until ONCE_MS } == true
+
     /**
      * [send] once more, after [refreshAfterRefusal], when YouTube said 403. The second answer stands, whatever it is; if
      * it's a 403 too, the version and visitor id weren't the reason, and [endpoint] isn't sent twice again for [ONCE_MS]
      * (a run of refused requests was twice as long as it had to be).
      */
     private inline fun <T> retryOnce403(endpoint: String, send: () -> T): T = try {
-        send()
+        send().also { stood.remove(endpoint) }
     } catch (e: InnerTubeException) {
         // Google's page: not a stale version or visitor id, and another request only adds to what it counts.
         if (e.code != 403 || e is YouTubeRefusedException) throw e
-        if (stood[endpoint]?.let { (account, at) -> account.still(current) && clock() - at in 0 until ONCE_MS } == true) throw e
+        if (stands(endpoint)) throw e
         CoreLog.w("InnerTube", "YouTube Music answered 403; reading its client version and visitor id again, then once more")
         refreshAfterRefusal()
         try {

@@ -3,6 +3,7 @@ package com.prism.music
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.InnerTubeException
 import com.prism.music.data.innertube.RefusalStop
+import com.prism.music.data.innertube.YouTubeMusic
 import com.prism.music.data.innertube.YouTubeRefusedException
 import com.prism.music.data.prefs.AccountSettings
 import kotlinx.coroutines.runBlocking
@@ -109,6 +110,32 @@ class InnerTube403I346Test {
         fake.postAnswers += listOf(403, 200, 403, 200)
         repeat(2) { assertTrue(ask("browse").isSuccess) }
         assertEquals(14, fake.posts.size)
+    }
+
+    /** Each letter typed asked again, twice (13 refused requests for one name, 1.9.1 check). */
+    @Test fun typingStopsAskingWhileSearchesAreRefused() = runBlocking {
+        val fake = Fake(ArrayDeque(List(40) { 403 }))
+        val api = InnerTube(fake.http, { Account() })
+        var time = 1_000_000L
+        api.clock = { time }
+        val ytm = YouTubeMusic(api)
+        suspend fun type(letters: String) = runCatching { ytm.searchSuggestionsWithItems(letters) }
+        type("d"); type("da"); type("daf"); type("daft")
+        assertEquals("the first letter's two, then none", 2, fake.posts.size)
+        time += InnerTube.ONCE_MS
+        fake.postAnswers.clear()
+        type("daft p")
+        assertEquals("a minute later it asks again", 3, fake.posts.size)
+        type("daft pu")
+        assertEquals("answered: every letter asks", 4, fake.posts.size)
+        // A refused search quiets typing too; one that is answered again lets it go on.
+        fake.postAnswers += listOf(403, 403)
+        runCatching { api.postAnonymous("search", JsonObject(emptyMap())) }
+        type("daft pun")
+        assertEquals(6, fake.posts.size)
+        api.postAnonymous("search", JsonObject(emptyMap()))
+        type("daft punk")
+        assertEquals(8, fake.posts.size)
     }
 
     @Test fun workOfPrismsOwnStopsWhenYouTubeRefuses() {
