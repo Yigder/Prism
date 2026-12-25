@@ -97,6 +97,20 @@ class PlayerJsSolverEngineTest {
         assertEquals("each solve asks the engine whether this thread may block", 2, engine.threadChecks)
     }
 
+    /** The phone allows one sandbox in the whole app: the self-test goes through playback's, not one of its own. */
+    @Test fun theSelfTestUsesTheOpenContextAndLeavesNoneBehind() {
+        val engine = FakeEngine()
+        val solver = PlayerJsSolver(http, engine)
+        assertEquals("cba", solver.tried { it.solve(it.currentPlayer().first, "abc", "xyz").first })
+        assertEquals("none was open: let go", 1 to 1, engine.opened to engine.closed)
+        solver.solve(playerId, "abc", "xyz")
+        assertEquals("fed", solver.tried { it.solve(it.currentPlayer().first, "def", "uvw").first })
+        assertEquals("the open one, left open", 2 to 1, engine.opened to engine.closed)
+        engine.nextSolveThrows = JsScriptException("Player JS failed: ReferenceError")
+        assertTrue(runCatching { solver.tried { it.solve(playerId, "abc", "xyz") } }.exceptionOrNull() is IOException)
+        assertEquals("cba" to "XYZ", solver.solve(playerId, "abc", "xyz"))
+    }
+
     @Test fun aScriptThatThrowsKeepsTheContext() {
         val engine = FakeEngine()
         val solver = PlayerJsSolver(http, engine)

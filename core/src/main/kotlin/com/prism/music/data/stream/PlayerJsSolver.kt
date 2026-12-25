@@ -257,7 +257,21 @@ class PlayerJsSolver(
         throw e as? IOException ?: IOException("Player JS failed: $e", e)
     }
 
-    /** Lets the sandbox go (the self-test's own solver, once it has solved its one signature). */
+    /**
+     * For the self-test: [block] with this solver, as a song would use it, and the sandbox let go after it if it wasn't
+     * open before. The phone's library allows one sandbox in the whole app, so a second solver of the self-test's own said
+     * "failed" whenever this one was open. Songs wait for it as they do for each other.
+     */
+    fun <T> tried(block: (PlayerJsSolver) -> T): T = synchronized(lock) {
+        val open = context != null
+        try {
+            block(this)
+        } finally {
+            if (!open) reset()
+        }
+    }
+
+    /** Lets the sandbox go. */
     fun close() = synchronized(lock) { reset() }
 
     private fun reset() {

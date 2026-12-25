@@ -30,8 +30,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -76,15 +78,30 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/**
+ * How many of [count] cards draw their small phones now: two at once, then one more each frame. Twenty cards are forty
+ * little screens, and all of them in the page's first frame held it for most of a second (1.9.1's check, C28).
+ */
+@Composable
+internal fun drawnInTurn(count: Int): Int {
+    var drawn by remember { mutableIntStateOf(2) }
+    LaunchedEffect(count) { while (drawn < count) androidx.compose.runtime.withFrameNanos { drawn++ } }
+    return drawn
+}
+
 /** [looks] two to a row, each a card with the Look on two small phones; [current] is ringed. */
 @Composable
 internal fun LookGrid(looks: List<Look>, current: String?, onPick: (Look) -> Unit, onMore: ((Look) -> Unit)?) {
     val edited by LocalContainer.current.looks.edited.collectAsState()
+    val drawn = drawnInTurn(looks.size)
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        looks.chunked(2).forEach { row ->
+        looks.chunked(2).forEachIndexed { r, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { look ->
-                    LookCard(look, look.id == current, Modifier.weight(1f), { onPick(look) }, onMore?.let { m -> { m(look) } }, changed = look.id == edited?.id)
+                row.forEachIndexed { i, look ->
+                    LookCard(
+                        look, look.id == current, Modifier.weight(1f), { onPick(look) }, onMore?.let { m -> { m(look) } }, changed = look.id == edited?.id,
+                        drawn = r * 2 + i < drawn,
+                    )
                 }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
@@ -92,15 +109,15 @@ internal fun LookGrid(looks: List<Look>, current: String?, onPick: (Look) -> Uni
     }
 }
 
-/** A Look as a card: its Home and player, its name and what it is, a ⋯ for more. Tapping it switches to it. */
+/** A Look as a card: its Home and player (empty phones until [drawn]), its name and what it is, a ⋯ for more. Tapping it switches to it. */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit, onMore: (() -> Unit)? = null, changed: Boolean = false) {
+fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit, onMore: (() -> Unit)? = null, changed: Boolean = false, drawn: Boolean = true) {
     val c = LocalContainer.current
     val app = LocalAppSettings.current
     val ui = LocalUi.current
     val scheme = MaterialTheme.colorScheme
-    val s = remember(look, app) { c.looks.preview(look) }
+    val s = if (drawn) remember(look, app) { c.looks.preview(look) } else null
     val song by c.player.currentSong.collectAsState()
     Column(
         modifier.clip(ui.tile).background(frostFill(if (selected) 2.6f else 1f))
@@ -112,10 +129,9 @@ fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onCli
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val w = ((maxWidth - 8.dp) / 2).coerceAtMost(80.dp)
-            val dark = com.prism.music.ui.theme.isAppDark(s)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PreviewPhone(w) { LookTheme(s, dark) { colors -> MiniHome(colors, song) } }
-                PreviewPhone(w) { LookTheme(s, true) { colors -> MiniPlayerScreen(colors, song) } }
+                PreviewPhone(w) { if (s != null) LookTheme(s, com.prism.music.ui.theme.isAppDark(s)) { colors -> MiniHome(colors, song) } }
+                PreviewPhone(w) { if (s != null) LookTheme(s, true) { colors -> MiniPlayerScreen(colors, song) } }
             }
         }
         Spacer(Modifier.height(8.dp))

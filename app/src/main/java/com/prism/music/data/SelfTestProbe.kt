@@ -15,7 +15,6 @@ import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.LyricsSource
-import com.prism.music.data.stream.PlayerJsSolver
 import com.prism.music.data.stream.StreamException
 import com.prism.music.data.stream.StreamResolver
 import com.prism.music.playback.AudioDiagnostics
@@ -78,9 +77,7 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
     }
 
     override suspend fun solver() = withContext(Dispatchers.IO) {
-        // A solver of its own, let go at once: the player's is left as it is.
-        val solver = PlayerJsSolver(c.http, com.prism.music.data.stream.AndroidJsEngine(context))
-        try {
+        c.streams.trySolver { solver ->
             val (id, _) = try {
                 solver.currentPlayer()
             } catch (e: Exception) {
@@ -97,8 +94,6 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
                 AudioDiagnostics.log("selftest", "solver failed (NO_SIGNATURE): $msg")
                 throw SelfTestChecks.SolverException(SelfTestChecks.SolverFailure.NO_SIGNATURE, msg)
             }
-        } finally {
-            solver.close()
         }
     }
 
@@ -142,7 +137,7 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
     override fun notificationsAllowed() = Notifications.allowed(context)
 
     companion object {
-        /** Classifies a [PlayerJsSolver] error into one of the three diagnostic causes (no sandbox, download, no signature). */
+        /** Classifies an error of the links' solver into one of the three diagnostic causes (no sandbox, download, no signature). */
         internal fun classifySolverError(e: Throwable, downloading: Boolean): SelfTestChecks.SolverFailure {
             if (downloading) return SelfTestChecks.SolverFailure.DOWNLOAD
             val msg = e.message.orEmpty()

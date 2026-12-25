@@ -51,6 +51,16 @@ class LooksPageTest : ThemeLooksPageHarness() {
 
     private fun listed() = textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode())
 
+    /** 1.9.1's check, C28: forty little screens in the page's first frame held it for most of a second. */
+    @Test fun theCardsDrawTheirPhonesOneAFrame() {
+        val seen = mutableListOf<Int>()
+        compose.mainClock.autoAdvance = false
+        show { seen += com.prism.music.ui.screens.drawnInTurn(6) }
+        assertEquals(2, seen.first())
+        repeat(8) { compose.mainClock.advanceTimeByFrame() }
+        assertEquals("one more each frame", listOf(2, 3, 4, 5, 6), seen.distinct())
+    }
+
     @Test fun withDefaultsItIsSixGroups() {
         page()
         assertEquals("Looks", compose.onNodeWithTag(SettingsTags.PAGE_TITLE).fetchSemanticsNode().config[SemanticsProperties.Text].first().text)

@@ -636,6 +636,9 @@ class StreamResolver(
 
     private val solver = PlayerJsSolver(http.countedAs(DataKind.LINKS), platform.jsEngine, platform.keptPlayers)
 
+    /** The self-test's look at the solver that playing songs goes by ([PlayerJsSolver.tried]). */
+    fun <T> trySolver(block: (PlayerJsSolver) -> T): T = solver.tried(block)
+
     /** The current player JS's signature timestamp, or null if it couldn't be fetched. Blocking. */
     fun signatureTimestamp(): Int? = runCatching { solver.currentPlayer().second }
         .onFailure { CoreLog.w("StreamResolver", "Couldn't get YouTube's player JS: $it") }.getOrNull()
