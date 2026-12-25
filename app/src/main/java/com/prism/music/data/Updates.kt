@@ -382,8 +382,9 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
 
     companion object {
         const val REPO = "Yigder/Prism"
+        private const val NEXT_REPO = "Yigder/Prism-Music"
         /** Where Prism's releases may be: the repo becomes Prism-Music early in 2027, and GitHub sends the old address on. */
-        private val REPOS = listOf(REPO, "Yigder/Prism-Music")
+        private val REPOS = listOf(REPO, NEXT_REPO)
 
         private fun latestPage(repo: String) = "https://github.com/$repo/releases/latest"
 

@@ -17,7 +17,19 @@ class NavStripOldPhoneTest {
     @Suppress("DEPRECATION")
     @Test fun theStripFollowsPrismsThemeNotThePhones() {
         // Said to be Android 9: only the system images Prism's other tests use are on this PC.
-        org.robolectric.util.ReflectionHelpers.setStaticField(android.os.Build.VERSION::class.java, "SDK_INT", 28)
+        val real = android.os.Build.VERSION.SDK_INT
+        saidToBe(28)
+        try { theStripFollows() } finally { saidToBe(real) }
+    }
+
+    /** AndroidX picks its way of drawing behind the bars once and keeps it: picked anew, or an earlier test's stays. */
+    private fun saidToBe(sdk: Int) {
+        org.robolectric.util.ReflectionHelpers.setStaticField(android.os.Build.VERSION::class.java, "SDK_INT", sdk)
+        org.robolectric.util.ReflectionHelpers.setStaticField(Class.forName("androidx.activity.EdgeToEdge"), "Impl", null)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun theStripFollows() {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         activity.prismEdgeToEdge()
         val window = activity.window

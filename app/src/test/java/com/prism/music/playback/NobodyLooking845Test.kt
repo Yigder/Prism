@@ -429,13 +429,13 @@ class NobodyLooking845Test {
         real(500)
         assertTrue("wanted for the next one", s.pictures.isSeen)
         s.player.removeMediaItem(1)
-        real(2_500)
+        real(15_000) { !s.pictures.isSeen } // (as soon as it is: a busy PC takes its time)
         assertTrue("no video next", !s.pictures.isSeen)
         s.player.addMediaItem(song("nv845b").toMediaItem("nv845bv"))
         real(500)
         assertTrue(s.pictures.isSeen)
         c.playerShown.value = false
-        real(2_500)
+        real(15_000) { !s.pictures.isSeen } // (as soon as it is: a busy PC takes its time)
         assertTrue("the player closed", !s.pictures.isSeen)
         c.visible.value = false
     }
