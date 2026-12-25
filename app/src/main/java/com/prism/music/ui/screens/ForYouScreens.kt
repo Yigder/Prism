@@ -140,7 +140,8 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
     // doesn't cut it short; Release Radar looks round when it's been a few days.
     LaunchedEffect(Unit) {
         c.scope.launch { runCatching { c.forYou.refresh() } }
-        if (c.releaseRadar.due()) ReleaseRadar.runSoon(c.app)
+        // (Off the main thread: it reads preferences, at the first Home.)
+        if (kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.releaseRadar.due() }) ReleaseRadar.runSoon(c.app)
     }
     val list = mixes ?: return
     // Offline, each mix keeps to its songs that play without a connection (and one with too few of them waits).

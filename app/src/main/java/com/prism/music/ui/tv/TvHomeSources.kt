@@ -178,7 +178,9 @@ internal fun rememberTvOwnRows(
         if (!wantReleases) flowOf(emptyList())
         else c.db.releases().freshFlow(releaseDay.year - 1).map { l -> l.filter { ReleaseRadar.isRecent(it, releaseDay, 30) } }.flowOn(Dispatchers.Default)
     }.collectAsState(emptyList())
-    LaunchedEffect(wantReleases) { if (wantReleases && c.releaseRadar.due()) ReleaseRadar.runSoon(c.app) }
+    LaunchedEffect(wantReleases) {
+        if (wantReleases && kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.releaseRadar.due() }) ReleaseRadar.runSoon(c.app)
+    }
 
     // The Replay card.
     val wantReplay = want(HomeSections.REPLAY)
