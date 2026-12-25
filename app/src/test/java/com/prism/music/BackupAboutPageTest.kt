@@ -137,8 +137,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val supported = t(R.string.i_ve_supported_prism)
     private val supporters = t(R.string.supporters)
 
-    /** Debug builds (as the tests are) also have the design gallery's row; 1.8.7.6 adds Support Prism's three. */
-    private val aboutRows = if (BuildConfig.DEBUG) 6 else 5
+    /** Debug builds (as the tests are) also have the design gallery's row; 1.8.7.6 adds Support Prism's three, 1.9.2 GitHub Sponsors. */
+    private val aboutRows = if (BuildConfig.DEBUG) 7 else 6
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }

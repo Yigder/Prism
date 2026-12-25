@@ -71,6 +71,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Mono sound:** both ears hear everything, for one earbud or hearing on one side. Settings → Sound quality. Prism Spatial is off while it's on. Hi-res songs follow the next time Prism Music starts.
 - **Sleep timer by songs:** stop after 2, 3, 5 or 10 songs. Skipped songs don't count, and the player shows how many are left.
 - **Back to the line being sung:** scroll through the lyrics and a small button takes you back, also while the music is paused (#764).
+- **GitHub Sponsors:** Settings, Backup & about has a second way to support Prism Music, beside Ko-fi, on the phone and on Windows.
 
 ### Fixed
 

@@ -131,22 +131,22 @@ class SupportGoalTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(0, goals())
     }
 
-    /** GitHub Sponsors: no address yet, so no row, nothing in search, and About's rows as they were. */
+    /** GitHub Sponsors with no address: no row. */
     @Test fun withNoSponsorsAddressNothingIsShown() {
-        assertEquals("", SupportAsks.SPONSORS_URL)
-        showPage("{}")
+        showPage("{}", sponsors = "")
         assertTrue(!hasRow(tr(R.string.support_on_github)))
-        assertTrue(SettingsIndex.entries.none { it.title == tr(R.string.support_on_github) })
     }
 
-    /** With an address (made up): a row beside Ko-fi that opens it, the group still within its budget. */
-    @Test fun withASponsorsAddressItIsOfferedBesideKofi() {
-        showPage("{}", sponsors = "https://example.invalid/sponsors")
+    /** GitHub Sponsors: a row beside Ko-fi that opens the page, found in search, the group still within its budget. */
+    @Test fun gitHubSponsorsIsOfferedBesideKofi() {
+        assertEquals("https://github.com/sponsors/Yigder", SupportAsks.SPONSORS_URL)
+        assertEquals(1, SettingsIndex.entries.count { it.title == tr(R.string.support_on_github) })
+        showPage("{}")
         assertEquals("GitHub Sponsors", valueOf(tr(R.string.support_on_github)))
         assertBudgets("with GitHub Sponsors")
         tap(tr(R.string.support_on_github))
         tap(tr(R.string.support_prism))
-        assertEquals(listOf("https://example.invalid/sponsors", SupportAsks.KOFI_URL), opened)
+        assertEquals(listOf(SupportAsks.SPONSORS_URL, SupportAsks.KOFI_URL), opened)
     }
 
     /** With a test goal: one quiet line in the Support Prism row, within the group's budget, the row still opening Ko-fi. */

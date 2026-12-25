@@ -64,7 +64,7 @@ class SupportGoalUiTest {
         }
     }
 
-    /** GitHub Sponsors: nothing with no address; with a made-up one, another row. */
+    /** GitHub Sponsors: nothing with no address; with the page, another row. */
     @Test fun sponsorsShowsOnlyWithAnAddress() {
         fun rows(sponsors: String): ByteArray {
             val scene = ImageComposeScene(width = 640, height = 220, density = Density(1f)) {
@@ -77,9 +77,8 @@ class SupportGoalUiTest {
                 scene.close()
             }
         }
-        assertEquals("", com.prism.music.ui.support.SupportAsks.SPONSORS_URL)
-        assertTrue(rows("").contentEquals(rows(com.prism.music.ui.support.SupportAsks.SPONSORS_URL)))
-        assertTrue(!rows("").contentEquals(rows("https://example.invalid/sponsors")))
+        assertTrue(rows("").contentEquals(rows("")))
+        assertTrue(!rows("").contentEquals(rows(com.prism.music.ui.support.SupportAsks.SPONSORS_URL)))
     }
 
     @Test fun theLineInEnglish() {

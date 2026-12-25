@@ -25,10 +25,10 @@ object SupportAsks {
     const val KOFI_URL = "https://ko-fi.com/yigder"
     const val QUIET_DAYS = 7L
     /**
-     * The GitHub Sponsors page, once the owner has one. Empty until then, and with it empty Prism shows nothing about
-     * GitHub Sponsors (1.9.2, plan §11 item 2).
+     * The GitHub Sponsors page (public since 25 Dec 2026; 1.9.2, plan §11 item 2). With an empty address Prism Music
+     * shows nothing about GitHub Sponsors.
      */
-    const val SPONSORS_URL = ""
+    const val SPONSORS_URL = "https://github.com/sponsors/Yigder"
 
     const val HOURS = 30L
     val HOURS_MS = HOURS * 3_600_000L

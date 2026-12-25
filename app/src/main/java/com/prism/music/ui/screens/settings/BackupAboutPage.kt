@@ -166,7 +166,7 @@ internal fun BackupAboutContent(
     selfTestChecks: (() -> List<SelfTestCheck>)? = null,
     /** The support goal to show, if any: the one shipped with the app unless a test hands in its own. */
     readGoal: (android.content.Context) -> SupportGoal? = SupportGoal::read,
-    /** The GitHub Sponsors page: none until [SupportAsks.SPONSORS_URL] has an address. */
+    /** The GitHub Sponsors page; empty: no row. */
     sponsors: String = SupportAsks.SPONSORS_URL,
 ) {
     val c = LocalContainer.current
