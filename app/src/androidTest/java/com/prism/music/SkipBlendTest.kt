@@ -62,6 +62,9 @@ class SkipBlendTest {
         file.writeBytes(b.array())
     }
 
+    /** The app's own limit for "all is normal after the press", and a little for a slow device. */
+    private val NORMAL_BY_MS = com.prism.music.playback.SkipFadeRules.LIMIT_MS + 1_500L
+
     private fun <T> waitFor(ms: Long, what: () -> T?): T? {
         val until = SystemClock.elapsedRealtime() + ms
         while (SystemClock.elapsedRealtime() < until) { what()?.let { return it }; Thread.sleep(25) }
@@ -83,8 +86,8 @@ class SkipBlendTest {
 
     /** Back to normal on [song]: the main player there, playing, at full volume and its own speed, no second player. */
     private fun assertNormalOn(what: String, song: Song, exo: ExoPlayer, skip: SkipFade, playing: Boolean = true) {
-        val settled = waitFor(9_000) { now(exo, skip).takeIf { !it.active } }
-        assertNotNull("$what: still under way 9 s after the press", settled)
+        val settled = waitFor(NORMAL_BY_MS) { now(exo, skip).takeIf { !it.active } }
+        assertNotNull("$what: still under way $NORMAL_BY_MS ms after the press", settled)
         val n = now(exo, skip)
         assertEquals("$what: the song", song.id, n.id)
         assertEquals("$what: main volume", 1f, n.volume)
@@ -99,7 +102,7 @@ class SkipBlendTest {
         val at = SystemClock.elapsedRealtime()
         var blended = false
         instrumentation.runOnMainSync { action(); blended = skip.active && exo.currentMediaItem?.mediaId == from }
-        val done = waitFor(9_000) { now(exo, skip).takeIf { !it.active } }
+        val done = waitFor(NORMAL_BY_MS) { now(exo, skip).takeIf { !it.active } }
         android.util.Log.i(TAG, "$what: blended $blended, all normal after ${SystemClock.elapsedRealtime() - at} ms, on ${done?.id}")
         return blended
     }
