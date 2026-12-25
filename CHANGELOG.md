@@ -85,7 +85,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Back on a page that didn't load:** an album or artist page opened offline has its Back button on screen.
 - **Back stops the music, on TV:** Android no longer keeps the stopped player listed.
 - **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.
-- **A link to a video that won't play:** Prism Music says why in plain words: private, removed, not available in your country or age-restricted.
+- **A link to a video that won't play:** Prism Music says why in plain words: private, removed, not available in your country or age-restricted. An age-restricted one says so right away when you're signed out.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
 - **Long lines on lyric cards are no longer cut off:** the words get smaller until all of them fit.
 - **Long playlists arrive whole:** adding or importing one takes every song, and Prism Music says when a list had to be cut.
@@ -95,11 +95,11 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Playlist file sync:** if Prism Music can't read your file, Settings says sync is off and lets you start again from what's here.
 - **More of Prism Music in your language:** Signature styles, equalizer presets, podcast lengths, Rewind's month letters and more, and Arabic and Persian digits work when you type a number.
 - **Lists stay where you are** when you scroll with TalkBack, a remote or a mouse, and the Undo bar waits as long as Android's "Time to take action" says.
-- **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery.
+- **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery. A new widget shows what is playing from the start.
 - **The queue stays where you scrolled** when the song changes.
-- **Right to left:** in Arabic, Hebrew and Persian, Previous and Next point the right way again in the player, the mini player, the lock screen, widgets and TV, and match the progress bar.
+- **Right to left:** in Arabic, Hebrew and Persian, Previous and Next point the right way again in the player, the mini player, the lock screen, widgets and TV, and match the progress bar. Arabic names in big titles stay joined.
 - **A lighter player:** it does less work when you open lyrics or the queue, and checks volume and output less often.
-- **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner.
+- **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner. It also no longer drops out for a moment when a downloaded song's album arrives late.
 - **Links and Blends:** a link shows the song's name more often than "Loading…", and an open Blend stops asking for your code.
 - **On Windows, imported plays count:** they shape mixes, radio and suggestions.
 - **On Windows, a sleeping network drive** no longer freezes Local files, and a folder dropped on Prism Music plays.
@@ -112,9 +112,13 @@ The new things below are in the Android app; a line says so when it is on Window
 - **The swipe feed moves on sooner:** the next song's link is asked for ahead of time (#899).
 - **Settings search** opens the Canvas sheet for a setting that is inside it.
 - **Scan and welcome pages** have readable status bar icons and buttons in a light theme, and Allow the camera opens Android's settings once Android stops asking.
-- **Sync in clearer words:** your computer shows your phone by the name you gave it in Android, and deleting a playlist says when it goes from your computer too.
+- **Sync in clearer words:** your computer shows your phone by the name you gave it in Android, and deleting a playlist says when it goes from your computer too. When your other device has forgotten this one, it says to pair them again instead of blaming the Wi-Fi.
 - **Rewind's story** plays your own music files, not only streamed songs.
 - **Replay:** the numbers over the bars no longer run into each other in some languages.
+- **Autoplay** no longer suggests the song you just opened from a link.
+- **Removing the song you're skipping to** goes on to the one after it.
+- **Android 8 and 9:** the strip behind the navigation buttons follows Prism Music's theme.
+- **Large text:** the date on Home is no longer cut off.
 - **Library search:** swipe a song to add it to the queue, as in the other lists (#903).
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism Music says so and offers Try again instead of asking you to sign in.
 - **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
