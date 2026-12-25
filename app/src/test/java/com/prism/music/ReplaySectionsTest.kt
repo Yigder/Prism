@@ -126,10 +126,12 @@ class ReplaySectionsTest {
      */
     private fun loaded() {
         until("the page") {
-            runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) }
+            nudge()
             count(ReplayTags.HERO_LABEL) == 1 && compose.onAllNodes(androidx.compose.ui.test.hasText("Top songs"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
     }
+
+    private fun nudge() { runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) } }
 
     private fun SemanticsNodeInteraction.text(): String = fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
 
@@ -276,7 +278,8 @@ class ReplaySectionsTest {
         milestonesNew()
         show()
         loaded()
-        until("two milestones") { count(ReplayTags.MILESTONE) == 2 }
+        // They come after the page's numbers: the same nudge as there.
+        until("two milestones") { nudge(); count(ReplayTags.MILESTONE) == 2 }
         val rows = compose.onAllNodes(hasTestTag(ReplayTags.MILESTONE)).fetchSemanticsNodes()
             .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text } }
         // Echo's 25th play (the 25th) is newer than the 7-day run (the 7th).
