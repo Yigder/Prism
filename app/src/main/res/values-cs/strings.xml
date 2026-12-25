@@ -1422,6 +1422,7 @@
     <string name="weight_and_spacing">Tloušťka a rozestupy</string>
     <string name="bold_light_heavy_text_weight">tučné slabé silné tloušťka textu</string>
     <string name="letter_spacing">Rozestup písmen</string>
+    <string name="letter_spacing_info">Jak daleko od sebe jsou písmena ve všem textu Prism Music, navíc k vlastnímu designu písma.</string>
     <string name="tracking_wide_tight_letters">prostrkání široké těsné písmena</string>
     <string name="titles">Nadpisy</string>
     <string name="title_font_headings_different_font">písmo nadpisů nadpisy jiné písmo</string>
@@ -1978,7 +1979,7 @@
     <string name="played_today">Hráno dnes</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 píše velké nadpisy slabě a tence; Prism Music 1.6 je psal tučně a těsně. Tloušťka a rozestupy níže fungují u obou.</string>
     <string name="classic">Klasické</string>
-    <string name="how_heavy_all_of_prism_s">Jak tučný je všechen text Prism Music a jak daleko od sebe jsou jeho písmena, navíc k vlastnímu designu písma.</string>
+    <string name="how_heavy_all_of_prism_s">Jak tučný je všechen text Prism Music, navíc k vlastnímu designu písma.</string>
     <string name="page_section_and_album_titles_can">Nadpisy stránek, sekcí a alb můžou mít vlastní písmo: třeba velké nadpisy v Redakčním a zbytek v Prismu.</string>
     <string name="same_as_the_text">Stejné jako text</string>
     <string name="heart">Srdce</string>
@@ -2899,6 +2900,7 @@
     <string name="neutral">Neutrální</string>
     <string name="standard">Standardní</string>
     <string name="medium">Střední</string>
+    <string name="weight_medium">Střední</string>
     <string name="high">Vysoká</string>
     <string name="vibrant">Živá</string>
     <string name="muted">Tlumená</string>
@@ -4448,7 +4450,7 @@
     <string name="hist_count_account_info">Zapnuto: přehrání se do tvé historie YouTube Music dostane, až když hraje tak dlouho, takže obě historie souhlasí. Vypnuto: jako dřív, YouTube Music se to dozví při spuštění každé skladby.</string>
     <string name="hist_needs_account">Nejdřív se přihlas do YouTube Music</string>
     <string name="replay_card_graph">Sloupce na kartě</string>
-    <string name="replay_card_graph_info">Vzhledy Nádech a Sloupce spektra kreslí tvůj poslech jako sloupce: jeden za každý měsíc letošního roku, nebo za každý z posledních 12 týdnů či 14 dní.</string>
+    <string name="replay_card_graph_info">Vzhledy Jemná barva a Sloupce spektra kreslí tvůj poslech jako sloupce: jeden za každý měsíc letošního roku, nebo za každý z posledních 12 týdnů či 14 dní.</string>
     <string name="replay_card_graph_keywords">graf diagram sloupce dny týdny měsíce nedávné</string>
     <string name="replay_graph_months">Měsíce</string>
     <string name="replay_graph_weeks">Týdny</string>
@@ -4837,7 +4839,7 @@
     <string name="cover_flies_back_too">Obal se také vrací</string>
     <string name="cover_flies_back_too_info">Při zavření přehrávače se obal vrátí do minipřehrávače stejnou cestou, místo aby sjel dolů spolu s přehrávačem.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Tlačítka videa čekají na klepnutí</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Malá tlačítka na klipu (přizpůsobit, obraz v obraze, celá obrazovka) zůstanou skrytá, dokud na video neklepneš.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Vždy, vlastní tlačítka videa čekají na klepnutí: malá tlačítka na klipu (přizpůsobit, obraz v obraze, celá obrazovka) zůstanou skrytá, dokud na video neklepneš.</string>
     <string name="buttons_on_videos_keywords">klip video obraz v obraze celá obrazovka přizpůsobit tlačítka skrýt</string>
     <string name="more_room_for_the_picture">Více místa pro obraz</string>
     <string name="more_room_for_the_picture_info">Nad obalem nebo videem přes celou obrazovku jsou ovládací prvky blíž u sebe a obraz sahá níž, než se začne ztrácet.</string>
@@ -5401,7 +5403,7 @@
     <string name="look_step_tap_to_go_back">%1$s · klepni pro návrat před tento krok</string>
     <string name="how_the_cover_fits">Jak obal sedí</string>
     <string name="how_the_cover_fits_keywords">od okraje k okraji ořez oříznutý celý obal vyplnit obrazovku přizpůsobit edge to edge full bleed crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Když je vypnuto, skladby se načítají dopředu jen na Wi-Fi (Načítat dopředu, výše). Celé skladby načtené dopředu se počítají do místa Chytrého stahování.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Když je vypnuto, skladby se načítají dopředu jen na Wi-Fi (Jak daleko načítat dopředu, výše). Celé skladby načtené dopředu se počítají do místa Chytrého stahování.</string>
     <string name="status_bar">Stavový řádek</string>
     <string name="status_bar_hidden_on_the_player">Skrytý v přehrávači</string>
     <string name="status_bar_hidden_everywhere">Skrytý všude</string>
@@ -6393,7 +6395,7 @@
     <string name="floating_lyrics_size">Velikost plovoucích textů</string>
     <string name="floating_lyrics_size_info">Jak velký je text v bublině plovoucích textů.</string>
     <string name="playlist_length_format">Délka playlistu</string>
-    <string name="playlist_length_format_info">Zobrazit playlisty delší než jeden den v hodinách a minutách místo dní.</string>
+    <string name="playlist_length_format_info">Pro playlisty delší než den: Dny a hodiny počítá celé dny, Hodiny a minuty počítá vše v hodinách.</string>
     <string name="playlist_length_format_keywords">délka playlistu hodiny dny minuty čas</string>
     <string name="playlist_length_days_hours">Dny a hodiny</string>
     <string name="playlist_length_hours_minutes">Hodiny a minuty</string>

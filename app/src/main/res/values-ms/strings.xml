@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">Ketebalan dan jarak</string>
     <string name="bold_light_heavy_text_weight">tebal nipis berat ketebalan teks bold</string>
     <string name="letter_spacing">Jarak huruf</string>
+    <string name="letter_spacing_info">Sejauh mana jarak huruf dalam semua teks Prism Music, di atas reka bentuk fon itu sendiri.</string>
     <string name="tracking_wide_tight_letters">jarak luas rapat huruf</string>
     <string name="titles">Tajuk</string>
     <string name="title_font_headings_different_font">fon tajuk kepala fon berbeza</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">Dimainkan hari ini</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 menulis tajuk besar dengan nipis dan ringan; Prism Music 1.6 menulisnya tebal dan rapat. Ketebalan dan jarak di bawah berfungsi untuk kedua-duanya.</string>
     <string name="classic">Klasik</string>
-    <string name="how_heavy_all_of_prism_s">Sejauh mana tebalnya semua teks Prism Music, dan sejauh mana jarak hurufnya, di atas reka bentuk fon itu sendiri.</string>
+    <string name="how_heavy_all_of_prism_s">Sejauh mana tebalnya semua teks Prism Music, di atas reka bentuk fon itu sendiri.</string>
     <string name="page_section_and_album_titles_can">Tajuk halaman, bahagian dan album boleh mempunyai fon tersendiri: tajuk besar dalam Editorial dan selebihnya dalam Prism, contohnya.</string>
     <string name="same_as_the_text">Sama seperti teks</string>
     <string name="heart">Hati</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">Neutral</string>
     <string name="standard">Standard</string>
     <string name="medium">Sederhana</string>
+    <string name="weight_medium">Sederhana</string>
     <string name="high">Tinggi</string>
     <string name="vibrant">Terang</string>
     <string name="muted">Pudar</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">Jika dihidupkan, main balik hanya sampai ke sejarah YouTube Music anda selepas ia dimainkan selama itu, jadi kedua-dua sejarah sepadan. Jika dimatikan, seperti dahulu, YouTube Music diberitahu sebaik setiap lagu bermula.</string>
     <string name="hist_needs_account">Log masuk ke YouTube Music dahulu</string>
     <string name="replay_card_graph">Bar pada kad</string>
-    <string name="replay_card_graph_info">Rupa Sapuan dan Bar spektrum melukis pendengaran anda sebagai bar: satu bagi setiap bulan tahun ini, atau bagi setiap 12 minggu atau 14 hari yang lalu.</string>
+    <string name="replay_card_graph_info">Rupa Warna lembut dan Bar spektrum melukis pendengaran anda sebagai bar: satu bagi setiap bulan tahun ini, atau bagi setiap 12 minggu atau 14 hari yang lalu.</string>
     <string name="replay_card_graph_keywords">graf carta bar hari minggu bulan terkini</string>
     <string name="replay_graph_months">Bulan</string>
     <string name="replay_graph_weeks">Minggu</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">Muka depan turut terbang kembali</string>
     <string name="cover_flies_back_too_info">Apabila pemain ditutup, muka depan terbang kembali ke pemain mini seperti cara ia datang, bukannya pemain meluncur ke bawah.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Butang video menunggu ketikan</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Butang kecil pada video muzik (muat, gambar dalam gambar, skrin penuh) kekal tersembunyi sehingga anda mengetik video.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Sentiasa, butang video sendiri menunggu ketikan: butang kecil pada video muzik (muat, gambar dalam gambar, skrin penuh) kekal tersembunyi sehingga anda mengetik video.</string>
     <string name="buttons_on_videos_keywords">video muzik gambar dalam gambar skrin penuh muat cip sembunyi</string>
     <string name="more_room_for_the_picture">Lebih ruang untuk gambar</string>
     <string name="more_room_for_the_picture_info">Di atas muka depan atau video skrin penuh, kawalan duduk lebih rapat dan gambar menjangkau lebih ke bawah sebelum pudar.</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · ketik untuk kembali ke sebelum ini</string>
     <string name="how_the_cover_fits">Cara kulit dimuatkan</string>
     <string name="how_the_cover_fits_keywords">tepi ke tepi penuh pangkas dipangkas kulit penuh isi skrin muat edge to edge full bleed crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Jika dimatikan, lagu hanya dimuat lebih awal pada Wi-Fi (Muat lebih awal, di atas). Lagu penuh yang dimuat lebih awal dikira dalam ruang Muat Turun Pintar.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Jika dimatikan, lagu hanya dimuat lebih awal pada Wi-Fi (Sejauh mana muat lebih awal, di atas). Lagu penuh yang dimuat lebih awal dikira dalam ruang Muat Turun Pintar.</string>
     <string name="status_bar">Bar status</string>
     <string name="status_bar_hidden_on_the_player">Disembunyikan pada pemain</string>
     <string name="status_bar_hidden_everywhere">Disembunyikan di mana-mana</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">Saiz lirik terapung</string>
     <string name="floating_lyrics_size_info">Seberapa besar teks dalam gelembung lirik terapung.</string>
     <string name="playlist_length_format">Tempoh senarai main</string>
-    <string name="playlist_length_format_info">Tunjukkan senarai main melebihi sehari dalam jam dan minit berbanding hari.</string>
+    <string name="playlist_length_format_info">Untuk senarai main lebih daripada sehari: Hari dan jam mengira hari penuh, Jam dan minit mengira semuanya dalam jam.</string>
     <string name="playlist_length_format_keywords">tempoh senarai main jam hari minit panjang masa</string>
     <string name="playlist_length_days_hours">Hari dan jam</string>
     <string name="playlist_length_hours_minutes">Jam dan minit</string>

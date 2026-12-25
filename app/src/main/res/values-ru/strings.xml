@@ -1422,6 +1422,7 @@
     <string name="weight_and_spacing">Насыщенность и интервал</string>
     <string name="bold_light_heavy_text_weight">жирный тонкий плотный насыщенность текста</string>
     <string name="letter_spacing">Межбуквенный интервал</string>
+    <string name="letter_spacing_info">Как далеко друг от друга стоят буквы во всём тексте Prism Music — поверх собственного дизайна шрифта.</string>
     <string name="tracking_wide_tight_letters">трекинг широко плотно буквы</string>
     <string name="titles">Заголовки</string>
     <string name="title_font_headings_different_font">шрифт заголовков заголовки другой шрифт</string>
@@ -1978,7 +1979,7 @@
     <string name="played_today">Слушал сегодня</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 пишет крупные заголовки тонко и легко; Prism Music 1.6 писал их жирно и плотно. Насыщенность и интервал ниже работают с любым вариантом.</string>
     <string name="classic">Классический</string>
-    <string name="how_heavy_all_of_prism_s">Насколько жирный весь текст Prism Music и как далеко друг от друга стоят буквы — поверх собственного дизайна шрифта.</string>
+    <string name="how_heavy_all_of_prism_s">Насколько жирный весь текст Prism Music — поверх собственного дизайна шрифта.</string>
     <string name="page_section_and_album_titles_can">Заголовки страниц, разделов и альбомов могут быть своим шрифтом: например, крупные заголовки — «Журнальным», а остальное — Prism.</string>
     <string name="same_as_the_text">Как у текста</string>
     <string name="heart">Сердечко</string>
@@ -2899,6 +2900,7 @@
     <string name="neutral">Нейтральный</string>
     <string name="standard">Стандартный</string>
     <string name="medium">Средний</string>
+    <string name="weight_medium">Средний</string>
     <string name="high">Высокий</string>
     <string name="vibrant">Яркий</string>
     <string name="muted">Приглушённый</string>
@@ -4448,7 +4450,7 @@
     <string name="hist_count_account_info">Если включено, прослушивание попадает в твою историю YouTube Music, только когда отыграло это время, так что обе истории совпадают. Если выключено, как раньше, YouTube Music сообщается о каждой песне при её начале.</string>
     <string name="hist_needs_account">Сначала войди в YouTube Music</string>
     <string name="replay_card_graph">Столбики на карточке</string>
-    <string name="replay_card_graph_info">Стили «Дымка» и «Спектральные столбики» показывают твоё прослушивание столбиками: по одному на каждый месяц этого года или на каждую из последних 12 недель или 14 дней.</string>
+    <string name="replay_card_graph_info">Стили «Мягкий цвет» и «Спектральные столбики» показывают твоё прослушивание столбиками: по одному на каждый месяц этого года или на каждую из последних 12 недель или 14 дней.</string>
     <string name="replay_card_graph_keywords">график диаграмма столбики дни недели месяцы недавно</string>
     <string name="replay_graph_months">Месяцы</string>
     <string name="replay_graph_weeks">Недели</string>
@@ -4837,7 +4839,7 @@
     <string name="cover_flies_back_too">Обложка возвращается тоже</string>
     <string name="cover_flies_back_too_info">При закрытии плеера обложка возвращается в мини-плеер тем же путём, а не уезжает вниз вместе с плеером.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Кнопки видео ждут касания</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Маленькие кнопки на клипе (по размеру, картинка в картинке, во весь экран) скрыты, пока ты не коснёшься видео.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">«Всегда, собственные кнопки видео ждут нажатия»: маленькие кнопки на клипе (по размеру, картинка в картинке, во весь экран) скрыты, пока ты не коснёшься видео.</string>
     <string name="buttons_on_videos_keywords">клип видео картинка в картинке во весь экран по размеру кнопки скрыть</string>
     <string name="more_room_for_the_picture">Больше места для картинки</string>
     <string name="more_room_for_the_picture_info">Над обложкой или видео на весь экран элементы управления стоят ближе друг к другу, а картинка опускается ниже, прежде чем исчезнуть.</string>
@@ -5401,7 +5403,7 @@
     <string name="look_step_tap_to_go_back">%1$s · нажми, чтобы вернуться к тому, что было до этого</string>
     <string name="how_the_cover_fits">Как вписывается обложка</string>
     <string name="how_the_cover_fits_keywords">от края до края на весь экран обрезка обрезанная вся обложка заполнить экран вписать</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Если выключено, песни загружаются заранее только по Wi-Fi («Загрузка заранее», выше). Целиком загруженные заранее песни занимают место «Умных загрузок».</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Если выключено, песни загружаются заранее только по Wi-Fi («Насколько заранее загружать», выше). Целиком загруженные заранее песни занимают место «Умных загрузок».</string>
     <string name="status_bar">Строка состояния</string>
     <string name="status_bar_hidden_on_the_player">Скрыта в плеере</string>
     <string name="status_bar_hidden_everywhere">Скрыта везде</string>
@@ -6393,7 +6395,7 @@
     <string name="floating_lyrics_size">Размер плавающего текста</string>
     <string name="floating_lyrics_size_info">Размер шрифта в окне плавающего текста песен.</string>
     <string name="playlist_length_format">Длительность плейлиста</string>
-    <string name="playlist_length_format_info">Показывать плейлисты длиннее суток в часах и минутах вместо дней.</string>
+    <string name="playlist_length_format_info">Для плейлистов длиннее суток: «Дни и часы» считает целые дни, «Часы и минуты» считает всё в часах.</string>
     <string name="playlist_length_format_keywords">длительность плейлист часы дни минуты время</string>
     <string name="playlist_length_days_hours">Дни и часы</string>
     <string name="playlist_length_hours_minutes">Часы и минуты</string>

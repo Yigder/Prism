@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">太さと間隔</string>
     <string name="bold_light_heavy_text_weight">太字 細字 太い 文字 太さ</string>
     <string name="letter_spacing">文字間隔</string>
+    <string name="letter_spacing_info">フォント本来のデザインに加えて、Prism Music のすべての文字の間隔を調整します。</string>
     <string name="tracking_wide_tight_letters">字間 トラッキング 広い 狭い 文字</string>
     <string name="titles">タイトル</string>
     <string name="title_font_headings_different_font">タイトル フォント 見出し 別のフォント</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">今日再生した曲</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 は大きなタイトルを細く軽く、Prism Music 1.6 は太く詰めて表示していました。下の「太さと間隔」はどちらにも使えます。</string>
     <string name="classic">クラシック</string>
-    <string name="how_heavy_all_of_prism_s">フォント本来のデザインに加えて、Prism Music のすべての文字の太さと文字間隔を調整します。</string>
+    <string name="how_heavy_all_of_prism_s">フォント本来のデザインに加えて、Prism Music のすべての文字の太さを調整します。</string>
     <string name="page_section_and_album_titles_can">ページ、セクション、アルバムのタイトルには専用のフォントを使えます。たとえば大きなタイトルはエディトリアル、それ以外は Prism、のように。</string>
     <string name="same_as_the_text">本文と同じ</string>
     <string name="heart">ハート</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">ニュートラル</string>
     <string name="standard">標準</string>
     <string name="medium">中</string>
+    <string name="weight_medium">中</string>
     <string name="high">高</string>
     <string name="vibrant">鮮やか</string>
     <string name="muted">くすみ</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">オンにすると、その長さだけ再生されてから YouTube Music の履歴に記録されるので、2 つの履歴が一致します。オフなら、これまでどおり各曲の再生が始まった時点で YouTube Music に伝えます。</string>
     <string name="hist_needs_account">先に YouTube Music にログインしてください</string>
     <string name="replay_card_graph">カードのバー</string>
-    <string name="replay_card_graph_info">ウォッシュとスペクトル バーのデザインでは、再生をバーで表します。今年の各月、または直近 12 週や 14 日の 1 つずつにバーが 1 本です。</string>
+    <string name="replay_card_graph_info">やわらかい色とスペクトル バーのデザインでは、再生をバーで表します。今年の各月、または直近 12 週や 14 日の 1 つずつにバーが 1 本です。</string>
     <string name="replay_card_graph_keywords">グラフ チャート バー 日 週 月 最近 graph chart bars</string>
     <string name="replay_graph_months">月</string>
     <string name="replay_graph_weeks">週</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">カバーも戻る</string>
     <string name="cover_flies_back_too_info">プレーヤーを閉じるとき、プレーヤーが下にスライドする代わりに、カバーが開いたときと同じようにミニプレーヤーへ戻ります。</string>
     <string name="buttons_on_videos_wait_for_a_tap">動画のボタンはタップで表示</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">ミュージック ビデオの小さなボタン（フィット、ピクチャ イン ピクチャ、全画面）は、動画をタップするまで表示されません。</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">常に表示、動画のボタンはタップで表示：ミュージック ビデオの小さなボタン（フィット、ピクチャ イン ピクチャ、全画面）は、動画をタップするまで表示されません。</string>
     <string name="buttons_on_videos_keywords">ミュージック ビデオ ピクチャ イン ピクチャ 全画面 フィット ボタン 非表示</string>
     <string name="more_room_for_the_picture">画像の表示領域を広げる</string>
     <string name="more_room_for_the_picture_info">全面表示のカバーや動画では、コントロールの間隔が詰まり、画像がより下までフェードせずに表示されます。</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · タップでこの前の状態に戻る</string>
     <string name="how_the_cover_fits">ジャケットの収め方</string>
     <string name="how_the_cover_fits_keywords">端から端まで 全面 切り抜き トリミング ジャケット全体 画面いっぱい 合わせる edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">オフにすると、曲は Wi-Fi のときだけ先読みします（上の「先読み」）。丸ごと先読みした曲はスマートダウンロードの容量に含まれます。</string>
+    <string name="off_songs_are_only_loaded_ahead_here">オフにすると、曲は Wi-Fi のときだけ先読みします（上の「先読みする範囲」）。丸ごと先読みした曲はスマートダウンロードの容量に含まれます。</string>
     <string name="status_bar">ステータスバー</string>
     <string name="status_bar_hidden_on_the_player">プレーヤーで非表示</string>
     <string name="status_bar_hidden_everywhere">常に非表示</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">フローティング歌詞のサイズ</string>
     <string name="floating_lyrics_size_info">フローティング歌詞バブル内の文字の大きさです。</string>
     <string name="playlist_length_format">プレイリストの長さ</string>
-    <string name="playlist_length_format_info">1日を超えるプレイリストを日数ではなく時間と分で表示します。</string>
+    <string name="playlist_length_format_info">1 日より長いプレイリストの長さの表し方です。「日と時間」は丸一日を日数で数え、「時間と分」はすべて時間で数えます。</string>
     <string name="playlist_length_format_keywords">プレイリスト 長さ 時間 日数 分 再生時間</string>
     <string name="playlist_length_days_hours">日と時間</string>
     <string name="playlist_length_hours_minutes">時間と分</string>

@@ -1557,6 +1557,7 @@
     <string name="weight_and_spacing">Weight and spacing</string>
     <string name="bold_light_heavy_text_weight">bold light heavy text weight</string>
     <string name="letter_spacing">Letter spacing</string>
+    <string name="letter_spacing_info">How far apart the letters sit in all of Prism Music\'s text, on top of the font\'s own design.</string>
     <string name="tracking_wide_tight_letters">tracking wide tight letters</string>
     <string name="titles">Titles</string>
     <string name="title_font_headings_different_font">title font headings different font</string>
@@ -2029,7 +2030,7 @@
     <string name="hist_needs_account">Sign in to YouTube Music first</string>
     <!-- 1.8.1: Replay graphs and type (#286, #287) -->
     <string name="replay_card_graph">Bars on the card</string>
-    <string name="replay_card_graph_info">The Wash and Spectrum bars looks draw your listening as bars: one for each month of this year, or for each of the last 12 weeks or 14 days.</string>
+    <string name="replay_card_graph_info">The Soft color and Spectrum bars looks draw your listening as bars: one for each month of this year, or for each of the last 12 weeks or 14 days.</string>
     <string name="replay_card_graph_keywords">graph chart bars days weeks months recent</string>
     <string name="replay_graph_months">Months</string>
     <string name="replay_graph_weeks">Weeks</string>
@@ -2263,7 +2264,7 @@
     <string name="played_today">Played today</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 writes big titles light and thin; 1.6 wrote them bold and tight. Weight and spacing below work on either.</string>
     <string name="classic">Classic</string>
-    <string name="how_heavy_all_of_prism_s">How heavy all of Prism Music\'s text is, and how far apart its letters sit, on top of the font\'s own design.</string>
+    <string name="how_heavy_all_of_prism_s">How heavy all of Prism Music\'s text is, on top of the font\'s own design.</string>
     <string name="page_section_and_album_titles_can">Page, section and album titles can have a font of their own: big titles in Editorial and the rest in Prism, for example.</string>
     <string name="same_as_the_text">Same as the text</string>
     <string name="heart">Heart</string>
@@ -3213,6 +3214,7 @@
     <string name="neutral">Neutral</string>
     <string name="standard">Standard</string>
     <string name="medium">Medium</string>
+    <string name="weight_medium">Medium</string>
     <string name="high">High</string>
     <string name="vibrant">Vibrant</string>
     <string name="muted">Muted</string>
@@ -4481,7 +4483,7 @@
     <string name="cover_flies_back_too">Cover flies back too</string>
     <string name="cover_flies_back_too_info">Closing the player, the cover flies back into the mini player the way it came, instead of the player sliding down.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Video buttons wait for a tap</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">The small buttons on a music video (fit, picture-in-picture, full screen) stay hidden until you tap the video.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Always, the video\'s own buttons wait for a tap: the small buttons on a music video (fit, picture-in-picture, full screen) stay hidden until you tap the video.</string>
     <string name="buttons_on_videos_keywords">music video picture in picture full screen fit chips hide</string>
     <string name="more_room_for_the_picture">More room for the picture</string>
     <string name="more_room_for_the_picture_info">Over a full-bleed cover or video, the controls sit closer together and the picture reaches further down before it fades.</string>
@@ -5705,7 +5707,7 @@
     <string name="look_step_tap_to_go_back">%1$s · tap to go back to before this</string>
     <string name="how_the_cover_fits">How the cover fits</string>
     <string name="how_the_cover_fits_keywords">edge to edge full bleed crop cropped whole cover fill the screen fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Off, songs are only loaded ahead on Wi-Fi (Load ahead, above). Whole songs loaded ahead count toward Smart Downloads\' space.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Off, songs are only loaded ahead on Wi-Fi (How far to load ahead, above). Whole songs loaded ahead count toward Smart Downloads\' space.</string>
     <!-- tabs_mini_player -->
     <string name="status_bar">Status bar</string>
     <string name="status_bar_hidden_on_the_player">Hidden on the player</string>
@@ -6265,7 +6267,7 @@
     <string name="floating_lyrics_size">Floating lyrics size</string>
     <string name="floating_lyrics_size_info">How big the text is in the floating lyrics bubble.</string>
     <string name="playlist_length_format">Playlist length</string>
-    <string name="playlist_length_format_info">Show playlists longer than a day in hours and minutes instead of days.</string>
+    <string name="playlist_length_format_info">For playlists longer than a day: Days and hours counts whole days, Hours and minutes counts it all in hours.</string>
     <string name="playlist_length_format_keywords">playlist duration hours days length time</string>
     <string name="playlist_length_days_hours">Days and hours</string>
     <string name="playlist_length_hours_minutes">Hours and minutes</string>

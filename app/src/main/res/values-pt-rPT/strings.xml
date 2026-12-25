@@ -1421,6 +1421,7 @@
     <string name="weight_and_spacing">Espessura e espaçamento</string>
     <string name="bold_light_heavy_text_weight">negrito fino pesado texto espessura</string>
     <string name="letter_spacing">Espaçamento entre letras</string>
+    <string name="letter_spacing_info">O espaçamento entre as letras em todo o texto do Prism Music, para além do próprio desenho do tipo de letra.</string>
     <string name="tracking_wide_tight_letters">espaçamento largo apertado letras</string>
     <string name="titles">Títulos</string>
     <string name="title_font_headings_different_font">tipo de letra dos títulos cabeçalhos tipo de letra diferente</string>
@@ -1977,7 +1978,7 @@
     <string name="played_today">Ouvido hoje</string>
     <string name="prism_1_7_writes_big_titles">O Prism Music 1.7 escreve os títulos grandes finos e leves; o Prism Music 1.6 escrevia-os em negrito e apertados. A espessura e o espaçamento abaixo funcionam em ambos.</string>
     <string name="classic">Clássico</string>
-    <string name="how_heavy_all_of_prism_s">A espessura de todo o texto do Prism Music e o espaçamento entre as letras, para além do próprio desenho do tipo de letra.</string>
+    <string name="how_heavy_all_of_prism_s">A espessura de todo o texto do Prism Music, para além do próprio desenho do tipo de letra.</string>
     <string name="page_section_and_album_titles_can">Os títulos de páginas, secções e álbuns podem ter um tipo de letra próprio: títulos grandes em Editorial e o resto em Prism, por exemplo.</string>
     <string name="same_as_the_text">Igual ao texto</string>
     <string name="heart">Coração</string>
@@ -2896,6 +2897,7 @@
     <string name="neutral">Neutro</string>
     <string name="standard">Padrão</string>
     <string name="medium">Média</string>
+    <string name="weight_medium">Média</string>
     <string name="high">Alta</string>
     <string name="vibrant">Viva</string>
     <string name="muted">Esbatida</string>
@@ -4391,7 +4393,7 @@
     <string name="hist_count_account_info">Ligado, uma reprodução só chega ao teu histórico do YouTube Music depois de ter tocado esse tempo, por isso os dois históricos coincidem. Desligado, como antes, o YouTube Music é avisado quando cada música começa.</string>
     <string name="hist_needs_account">Inicia sessão no YouTube Music primeiro</string>
     <string name="replay_card_graph">Barras no cartão</string>
-    <string name="replay_card_graph_info">Os estilos Aguarela e Barras de espectro desenham a tua audição em barras: uma por cada mês deste ano, ou por cada uma das últimas 12 semanas ou 14 dias.</string>
+    <string name="replay_card_graph_info">Os estilos Cor suave e Barras de espectro desenham a tua audição em barras: uma por cada mês deste ano, ou por cada uma das últimas 12 semanas ou 14 dias.</string>
     <string name="replay_card_graph_keywords">gráfico barras dias semanas meses recente</string>
     <string name="replay_graph_months">Meses</string>
     <string name="replay_graph_weeks">Semanas</string>
@@ -4765,7 +4767,7 @@
     <string name="cover_flies_back_too">A capa também voa de volta</string>
     <string name="cover_flies_back_too_info">Ao fechar o leitor, a capa voa de volta para o mini leitor da forma como veio, em vez de o leitor descer.</string>
     <string name="buttons_on_videos_wait_for_a_tap">Botões do vídeo esperam por um toque</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">Os botões pequenos de um videoclipe (ajustar, imagem no ecrã, ecrã inteiro) ficam ocultos até tocares no vídeo.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">Sempre, os botões do próprio vídeo esperam por um toque: os botões pequenos de um videoclipe (ajustar, imagem no ecrã, ecrã inteiro) ficam ocultos até tocares no vídeo.</string>
     <string name="buttons_on_videos_keywords">videoclipe vídeo imagem no ecrã picture in picture ecrã inteiro ajustar botões ocultar</string>
     <string name="more_room_for_the_picture">Mais espaço para a imagem</string>
     <string name="more_room_for_the_picture_info">Sobre uma capa ou vídeo em ecrã inteiro, os controlos ficam mais juntos e a imagem desce mais antes de desvanecer.</string>
@@ -5314,7 +5316,7 @@
     <string name="look_step_tap_to_go_back">%1$s · toca para voltar a antes disto</string>
     <string name="how_the_cover_fits">Como a capa se ajusta</string>
     <string name="how_the_cover_fits_keywords">de ponta a ponta ecrã inteiro cortar cortada capa inteira preencher o ecrã ajustar</string>
-    <string name="off_songs_are_only_loaded_ahead_here">Desligado, as músicas só são pré-carregadas com Wi-Fi (Pré-carregar, acima). As músicas inteiras pré-carregadas contam para o espaço das Transferências inteligentes.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">Desligado, as músicas só são pré-carregadas com Wi-Fi (Até onde pré-carregar, acima). As músicas inteiras pré-carregadas contam para o espaço das Transferências inteligentes.</string>
     <string name="status_bar">Barra de estado</string>
     <string name="status_bar_hidden_on_the_player">Oculta no leitor</string>
     <string name="status_bar_hidden_everywhere">Oculta em todo o lado</string>
@@ -6290,7 +6292,7 @@
     <string name="floating_lyrics_size">Tamanho das letras flutuantes</string>
     <string name="floating_lyrics_size_info">O tamanho do texto na bolha de letras flutuantes.</string>
     <string name="playlist_length_format">Duração da lista</string>
-    <string name="playlist_length_format_info">Mostrar listas com mais de um dia em horas e minutos em vez de dias.</string>
+    <string name="playlist_length_format_info">Para playlists com mais de um dia: Dias e horas conta os dias inteiros, Horas e minutos conta tudo em horas.</string>
     <string name="playlist_length_format_keywords">duração lista horas dias minutos tempo</string>
     <string name="playlist_length_days_hours">Dias e horas</string>
     <string name="playlist_length_hours_minutes">Horas e minutos</string>

@@ -1421,6 +1421,7 @@
     <string name="weight_and_spacing">עובי וריווח</string>
     <string name="bold_light_heavy_text_weight">מודגש דק עבה עובי טקסט</string>
     <string name="letter_spacing">ריווח אותיות</string>
+    <string name="letter_spacing_info">כמה רחוקות האותיות זו מזו בכל הטקסט של Prism Music, בנוסף לעיצוב של הגופן עצמו.</string>
     <string name="tracking_wide_tight_letters">ריווח רחב צפוף אותיות</string>
     <string name="titles">כותרות</string>
     <string name="title_font_headings_different_font">גופן כותרות כותרות גופן אחר</string>
@@ -1977,7 +1978,7 @@
     <string name="played_today">הושמע היום</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 כותב כותרות גדולות דקות ובהירות; Prism Music 1.6 כתב אותן מודגשות וצפופות. העובי והריווח למטה פועלים בשני המצבים.</string>
     <string name="classic">קלאסי</string>
-    <string name="how_heavy_all_of_prism_s">כמה עבה כל הטקסט של Prism Music, וכמה רחוקות האותיות זו מזו, בנוסף לעיצוב של הגופן עצמו.</string>
+    <string name="how_heavy_all_of_prism_s">כמה עבה כל הטקסט של Prism Music, בנוסף לעיצוב של הגופן עצמו.</string>
     <string name="page_section_and_album_titles_can">לכותרות של דפים, קטעים ואלבומים יכול להיות גופן משלהן: למשל כותרות גדולות בגופן ״עיתונאי״ וכל השאר ב-Prism.</string>
     <string name="same_as_the_text">כמו הטקסט</string>
     <string name="heart">לב</string>
@@ -2896,6 +2897,7 @@
     <string name="neutral">ניטרלי</string>
     <string name="standard">רגיל</string>
     <string name="medium">בינוני</string>
+    <string name="weight_medium">בינוני</string>
     <string name="high">גבוה</string>
     <string name="vibrant">בוהק</string>
     <string name="muted">עמום</string>
@@ -4391,7 +4393,7 @@
     <string name="hist_count_account_info">כשהמתג פועל, השמעה מגיעה להיסטוריה שלך ב-YouTube Music רק אחרי שהתנגנה במשך הזמן הזה, כך ששתי ההיסטוריות תואמות. כשהוא כבוי, כמו קודם, YouTube Music מקבל הודעה ברגע שכל שיר מתחיל.</string>
     <string name="hist_needs_account">קודם התחבר ל-YouTube Music</string>
     <string name="replay_card_graph">עמודות בכרטיס</string>
-    <string name="replay_card_graph_info">המראות \"שטיפה\" ו\"עמודות ספקטרום\" מציירים את ההאזנה שלך כעמודות: אחת לכל חודש השנה, או לכל אחד מ-12 השבועות או 14 הימים האחרונים.</string>
+    <string name="replay_card_graph_info">המראות \"צבע רך\" ו\"עמודות ספקטרום\" מציירים את ההאזנה שלך כעמודות: אחת לכל חודש השנה, או לכל אחד מ-12 השבועות או 14 הימים האחרונים.</string>
     <string name="replay_card_graph_keywords">גרף תרשים עמודות ימים שבועות חודשים לאחרונה</string>
     <string name="replay_graph_months">חודשים</string>
     <string name="replay_graph_weeks">שבועות</string>
@@ -4765,7 +4767,7 @@
     <string name="cover_flies_back_too">גם העטיפה עפה חזרה</string>
     <string name="cover_flies_back_too_info">כשסוגרים את הנגן, העטיפה עפה חזרה אל הנגן הקטן כמו שהגיעה, במקום שהנגן יחליק למטה.</string>
     <string name="buttons_on_videos_wait_for_a_tap">כפתורי הווידאו ממתינים להקשה</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">הכפתורים הקטנים על קליפ (התאמה, תמונה בתוך תמונה, מסך מלא) נשארים מוסתרים עד שמקישים על הווידאו.</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">תמיד, הכפתורים של הסרטון עצמו מחכים להקשה: הכפתורים הקטנים על קליפ (התאמה, תמונה בתוך תמונה, מסך מלא) נשארים מוסתרים עד שמקישים על הווידאו.</string>
     <string name="buttons_on_videos_keywords">קליפ תמונה בתוך תמונה מסך מלא התאמה כפתורים הסתרה</string>
     <string name="more_room_for_the_picture">יותר מקום לתמונה</string>
     <string name="more_room_for_the_picture_info">מעל עטיפה או וידאו על כל המסך, הפקדים קרובים יותר זה לזה והתמונה מגיעה נמוך יותר לפני שהיא נמוגה.</string>
@@ -5314,7 +5316,7 @@
     <string name="look_step_tap_to_go_back">%1$s · הקשה לחזרה למה שהיה לפני זה</string>
     <string name="how_the_cover_fits">איך העטיפה מתאימה</string>
     <string name="how_the_cover_fits_keywords">מקצה לקצה מסך מלא חיתוך חתוך עטיפה שלמה מילוי המסך התאמה edge to edge crop fill fit</string>
-    <string name="off_songs_are_only_loaded_ahead_here">כשכבוי, שירים נטענים מראש רק ב-Wi-Fi (טעינה מראש, למעלה). שירים שלמים שנטענו מראש נספרים בשטח של ההורדות החכמות.</string>
+    <string name="off_songs_are_only_loaded_ahead_here">כשכבוי, שירים נטענים מראש רק ב-Wi-Fi (כמה רחוק לטעון מראש, למעלה). שירים שלמים שנטענו מראש נספרים בשטח של ההורדות החכמות.</string>
     <string name="status_bar">שורת הסטטוס</string>
     <string name="status_bar_hidden_on_the_player">מוסתרת בנגן</string>
     <string name="status_bar_hidden_everywhere">מוסתרת בכל מקום</string>
@@ -6290,7 +6292,7 @@
     <string name="floating_lyrics_size">גודל המילים הצפות</string>
     <string name="floating_lyrics_size_info">מה גודל הטקסט בבועת המילים הצפות.</string>
     <string name="playlist_length_format">אורך רשימת ההשמעה</string>
-    <string name="playlist_length_format_info">הצגת רשימות השמעה ארוכות מיום בשעות ובדקות במקום בימים.</string>
+    <string name="playlist_length_format_info">לפלייליסטים ארוכים מיום: \"ימים ושעות\" סופר ימים שלמים, \"שעות ודקות\" סופר הכול בשעות.</string>
     <string name="playlist_length_format_keywords">אורך רשימת ההשמעה שעות ימים דקות משך</string>
     <string name="playlist_length_days_hours">ימים ושעות</string>
     <string name="playlist_length_hours_minutes">שעות ודקות</string>

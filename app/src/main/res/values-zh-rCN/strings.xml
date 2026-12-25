@@ -1419,6 +1419,7 @@
     <string name="weight_and_spacing">字重和间距</string>
     <string name="bold_light_heavy_text_weight">粗体 细体 加粗 文字 字重</string>
     <string name="letter_spacing">字间距</string>
+    <string name="letter_spacing_info">在字体本身设计的基础上，调整 Prism Music 所有文字的字间距。</string>
     <string name="tracking_wide_tight_letters">字距 宽 紧 字母 间距</string>
     <string name="titles">标题</string>
     <string name="title_font_headings_different_font">标题 字体 大标题 不同字体</string>
@@ -1975,7 +1976,7 @@
     <string name="played_today">今天播放</string>
     <string name="prism_1_7_writes_big_titles">Prism Music 1.7 的大标题纤细轻盈；Prism Music 1.6 的大标题粗而紧凑。下方的字重和间距对两者都有效。</string>
     <string name="classic">经典</string>
-    <string name="how_heavy_all_of_prism_s">在字体本身设计的基础上，调整 Prism Music 所有文字的粗细和字间距。</string>
+    <string name="how_heavy_all_of_prism_s">在字体本身设计的基础上，调整 Prism Music 所有文字的粗细。</string>
     <string name="page_section_and_album_titles_can">页面、版块和专辑标题可以使用单独的字体：例如大标题用“杂志”，其余用 Prism。</string>
     <string name="same_as_the_text">与正文相同</string>
     <string name="heart">爱心</string>
@@ -2890,6 +2891,7 @@
     <string name="neutral">中性</string>
     <string name="standard">标准</string>
     <string name="medium">中</string>
+    <string name="weight_medium">中</string>
     <string name="high">高</string>
     <string name="vibrant">鲜艳</string>
     <string name="muted">柔和</string>
@@ -4277,7 +4279,7 @@
     <string name="hist_count_account_info">开启时，一次播放只有在播放够那么久后才会进入你的 YouTube Music 记录，两边的记录因此一致。关闭时与以前一样，每首歌开始时就告知 YouTube Music。</string>
     <string name="hist_needs_account">请先登录 YouTube Music</string>
     <string name="replay_card_graph">卡片上的柱条</string>
-    <string name="replay_card_graph_info">晕染和光谱柱样式会用柱条绘制你的收听情况：今年每个月一条，或最近 12 周、14 天中每周或每天一条。</string>
+    <string name="replay_card_graph_info">柔和色彩和光谱柱样式会用柱条绘制你的收听情况：今年每个月一条，或最近 12 周、14 天中每周或每天一条。</string>
     <string name="replay_card_graph_keywords">图表 柱状图 柱条 天 周 月 最近</string>
     <string name="replay_graph_months">月</string>
     <string name="replay_graph_weeks">周</string>
@@ -4621,7 +4623,7 @@
     <string name="cover_flies_back_too">封面也飞回去</string>
     <string name="cover_flies_back_too_info">关闭播放器时，封面会按它来时的路径飞回迷你播放器，而不是播放器向下滑走。</string>
     <string name="buttons_on_videos_wait_for_a_tap">视频按钮点按后才显示</string>
-    <string name="buttons_on_videos_wait_for_a_tap_info">音乐视频上的小按钮（适应屏幕、画中画、全屏）会一直隐藏，直到你点按视频。</string>
+    <string name="buttons_on_videos_wait_for_a_tap_info">始终，视频自带的按钮等待点按：音乐视频上的小按钮（适应屏幕、画中画、全屏）会一直隐藏，直到你点按视频。</string>
     <string name="buttons_on_videos_keywords">音乐视频 画中画 全屏 适应 按钮 隐藏</string>
     <string name="more_room_for_the_picture">给画面更多空间</string>
     <string name="more_room_for_the_picture_info">在全幅封面或视频上，控件靠得更近，画面延伸得更靠下才渐隐。</string>
@@ -5140,7 +5142,7 @@
     <string name="look_step_tap_to_go_back">%1$s · 点按回到这一步之前</string>
     <string name="how_the_cover_fits">封面适配方式</string>
     <string name="how_the_cover_fits_keywords">边到边 全出血 裁剪 已裁剪 完整封面 填满屏幕 适应</string>
-    <string name="off_songs_are_only_loaded_ahead_here">关闭时，歌曲只在 Wi-Fi 下预加载（预加载，见上方）。预加载的完整歌曲计入智能下载的空间。</string>
+    <string name="off_songs_are_only_loaded_ahead_here">关闭时，歌曲只在 Wi-Fi 下预加载（预加载多远，见上方）。预加载的完整歌曲计入智能下载的空间。</string>
     <string name="status_bar">状态栏</string>
     <string name="status_bar_hidden_on_the_player">在播放器上隐藏</string>
     <string name="status_bar_hidden_everywhere">全部隐藏</string>
@@ -6084,7 +6086,7 @@
     <string name="floating_lyrics_size">悬浮歌词大小</string>
     <string name="floating_lyrics_size_info">悬浮歌词气泡中文字的大小。</string>
     <string name="playlist_length_format">播放列表时长</string>
-    <string name="playlist_length_format_info">将超过一天的播放列表以小时和分钟显示，而不是天。</string>
+    <string name="playlist_length_format_info">适用于超过一天的歌单：“天和小时”按整天计算，“小时和分钟”全部按小时计算。</string>
     <string name="playlist_length_format_keywords">播放列表 时长 小时 天 分钟 长度</string>
     <string name="playlist_length_days_hours">天和小时</string>
     <string name="playlist_length_hours_minutes">小时和分钟</string>

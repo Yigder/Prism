@@ -158,7 +158,7 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
                 changed = s.type.weight != d.type.weight, columns = 3, onPick = { prefs.setTypeWeight(it) },
             ) { TypeSample(s, s.type.copy(weight = it)) }
             PickCardsRow(
-                tr(R.string.letter_spacing), TypeSpacing.entries, s.type.spacing, { it.label },
+                tr(R.string.letter_spacing), TypeSpacing.entries, s.type.spacing, { it.label }, info = tr(R.string.letter_spacing_info),
                 changed = s.type.spacing != d.type.spacing, columns = 3, onPick = { prefs.setTypeSpacing(it) },
             ) { TypeSample(s, s.type.copy(spacing = it)) }
             // Titles in a font of their own: every built-in font but the text's.
