@@ -97,7 +97,7 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Lists stay where you are** when you scroll with TalkBack, a remote or a mouse, and the Undo bar waits as long as Android's "Time to take action" says.
 - **Widgets and lock screen:** the lock screen player comes on time after a quick unlock, a widget tap no longer opens the player later, and widgets use less memory and battery.
 - **The queue stays where you scrolled** when the song changes.
-- **Right to left:** in Arabic, Hebrew and Persian, the playback buttons match the progress bar.
+- **Right to left:** in Arabic, Hebrew and Persian, Previous and Next point the right way again in the player, the mini player, the lock screen, widgets and TV, and match the progress bar.
 - **A lighter player:** it does less work when you open lyrics or the queue, and checks volume and output less often.
 - **Canvas:** raising the quality sharpens the loops you already had, and a song's first loop can come sooner.
 - **Links and Blends:** a link shows the song's name more often than "Loading…", and an open Blend stops asking for your code.
@@ -110,6 +110,11 @@ The new things below are in the Android app; a line says so when it is on Window
 - **On Windows, a Look you paste or open** is shown before you use it.
 - **A phone clock that is wrong** no longer makes Prism Music throw away good song links or keep using old ones.
 - **The swipe feed moves on sooner:** the next song's link is asked for ahead of time (#899).
+- **Settings search** opens the Canvas sheet for a setting that is inside it.
+- **Scan and welcome pages** have readable status bar icons and buttons in a light theme, and Allow the camera opens Android's settings once Android stops asking.
+- **Sync in clearer words:** your computer shows your phone by the name you gave it in Android, and deleting a playlist says when it goes from your computer too.
+- **Rewind's story** plays your own music files, not only streamed songs.
+- **Replay:** the numbers over the bars no longer run into each other in some languages.
 - **Library search:** swipe a song to add it to the queue, as in the other lists (#903).
 - **Long Spotify playlists by link:** when you're signed in to Spotify and only part of a list came through, Prism Music says so and offers Try again instead of asking you to sign in.
 - **Casting your own files:** a song that plays from your own FLAC on the phone now goes to the speaker from that file too (#902).
