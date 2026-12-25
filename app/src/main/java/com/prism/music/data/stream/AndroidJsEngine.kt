@@ -66,12 +66,19 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
             try {
                 return connecting.get(wait, TimeUnit.SECONDS)
             } catch (e: ExecutionException) {
-                throw IOException("Couldn't start the JavaScript sandbox", e.cause)
+                // Nothing to let go: the library did. It can have died the moment it connected, so once more here too.
+                CoreLog.w("PlayerJsSolver", "The JavaScript sandbox didn't start (${e.cause?.message}); trying again")
+                last = e.cause as? Exception ?: e
             } catch (e: Exception) {
                 // Given up on: the song was skipped, or it took too long.
                 val gone = CountDownLatch(1)
                 letGo = gone
-                Handler(Looper.getMainLooper()).post { runCatching { binding.end() }; gone.countDown() }
+                Handler(Looper.getMainLooper()).post {
+                    runCatching { binding.end() }
+                    // It may have come just before this: the library counts such a one as open until it's closed.
+                    if (connecting.isDone) runCatching { connecting.get().close() }
+                    gone.countDown()
+                }
                 if (e !is TimeoutException) {
                     if (e is InterruptedException) Thread.currentThread().interrupt()
                     throw IOException("Couldn't start the JavaScript sandbox", e)
@@ -166,7 +173,8 @@ class AndroidJsEngine(private val context: Context) : JsEngine {
         @Volatile var letGo: CountDownLatch? = null
         /** How long each try may take, 20 s together: it takes a fraction of a second, a few on a slow phone. */
         val CONNECT_WAITS_S = longArrayOf(5L, 15L)
-        const val LET_GO_TIMEOUT_S = 3L
+        /** ...and how long the main thread may take to let one go. */
+        const val LET_GO_TIMEOUT_S = 15L
     }
 }
 

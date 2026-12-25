@@ -52,6 +52,22 @@ class SandboxStartTest {
         assertEquals("42", answer(engine))
     }
 
+    /** Skipped as the sandbox answers, its answer waiting for a busy main thread: that one is let go too. */
+    @Test fun aStartThatAnswersAsItsGivenUpOnDoesntBlockTheNext() {
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        val engine = AndroidJsEngine(app)
+        repeat(3) {
+            val busy = java.util.concurrent.CountDownLatch(1)
+            main.post { busy.await(10, java.util.concurrent.TimeUnit.SECONDS) }
+            val skipped = Thread { runCatching { engine.open() } }.apply { start() }
+            Thread.sleep(1_500)
+            skipped.interrupt()
+            skipped.join(5_000)
+            busy.countDown()
+            assertEquals("42", answer(engine))
+        }
+    }
+
     /** A new sandbox right after the last was let go, as when YouTube's player changes. */
     @Test fun oneAfterAnother() {
         val engine = AndroidJsEngine(app)
