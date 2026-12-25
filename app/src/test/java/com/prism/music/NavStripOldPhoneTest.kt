@@ -12,10 +12,12 @@ import org.robolectric.annotation.Config
 
 /** Android 8 and 9, Prism dark on a light phone: the strip behind the navigation buttons goes dark with Prism. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], application = Application::class)
+@Config(sdk = [34], application = Application::class)
 class NavStripOldPhoneTest {
     @Suppress("DEPRECATION")
     @Test fun theStripFollowsPrismsThemeNotThePhones() {
+        // Said to be Android 9: only the system images Prism's other tests use are on this PC.
+        org.robolectric.util.ReflectionHelpers.setStaticField(android.os.Build.VERSION::class.java, "SDK_INT", 28)
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         activity.prismEdgeToEdge()
         val window = activity.window

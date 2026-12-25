@@ -242,6 +242,11 @@ class PlaybackAudit191Test {
     @Test fun autoplayDoesntSuggestTheLinkedSongAgainAsItsSongVersion() {
         runBlocking { c.settings.setAutoplay(true); withTimeout(10_000) { c.settings.flow.first { it.autoplay } } }
         videoRadio = true
+        // Online, or only the phone's own music could follow (and there is none).
+        val cm = app.getSystemService(android.net.ConnectivityManager::class.java)
+        val caps = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
         val s = started(listOf(song(VIDEO).copy(isVideo = true)))
         c.queue.source.value = QueueSource(QueueKind.SINGLE, "Autoplay", seedId = VIDEO)
         s.maybeAutoplay()
