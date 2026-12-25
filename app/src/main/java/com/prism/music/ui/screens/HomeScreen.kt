@@ -914,6 +914,10 @@ private fun HeaderPicture(header: com.prism.music.data.prefs.HomeHeader, picture
     com.prism.music.ui.theme.BackdropLayer(style, photo, 0f, s.backdropMotion && !s.reduceMotion, modifier)
 }
 
+/** Today's date over the greeting: beside the round buttons at large text it takes a second line rather than be cut off. */
+@Composable
+internal fun HomeDate(today: String) = com.prism.music.ui.components.Eyebrow(today, maxLines = 2)
+
 /** The greeting (unless [showGreeting] is off: just the buttons) and Home's round buttons. */
 @Composable
 private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
@@ -925,7 +929,7 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showGreeting) Column(Modifier.weight(1f)) {
-            com.prism.music.ui.components.Eyebrow(today)
+            HomeDate(today)
             Text(greeting, style = com.prism.music.ui.components.pageTitleStyle(), maxLines = 2)
             val profile by LocalContainer.current.account.profile.collectAsState()
             val name = profile?.name ?: settings.accountName
