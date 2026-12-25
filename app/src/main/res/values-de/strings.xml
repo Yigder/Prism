@@ -2006,7 +2006,7 @@
     <string name="rename_2">%1$s umbenennen</string>
     <string name="from_prism_s_next_start">Ab dem nächsten Start von Prism Music.</string>
     <string name="cast_mark">Cast-Symbol</string>
-    <string name="while_a_music_video_plays_the">Immer sichtbar: Die Steuerung unter einem Musikvideo bleibt. Steuerung ausblenden: Während ein Musikvideo läuft, verschwindet sie nach ein paar Sekunden, damit das Video den Bildschirm hat; bei Pause bleibt sie. Steuerung und Tasten ausblenden: Auch die Tasten des Videos erscheinen erst beim Antippen.</string>
+    <string name="while_a_music_video_plays_the">Immer angezeigt: Die Steuerung unter einem Musikvideo bleibt. Steuerung ausblenden: Während ein Musikvideo läuft, verschwindet sie nach ein paar Sekunden, damit das Video den Bildschirm hat; bei Pause bleibt sie. Steuerung und Tasten ausblenden: Auch die Tasten des Videos erscheinen erst beim Antippen.</string>
     <string name="opening_the_player_the_mini_player">Beim Öffnen des Players wächst das Cover des Miniplayers hinein</string>
     <string name="instead_of_the_whole_player_sliding">Statt dass der ganze Player hochgleitet, blendet er ein, während das Cover vom Miniplayer an seinen Platz wandert. Nicht mit „Bewegung reduzieren“ und nicht bei den Layouts Schallplatte und Kassette, randlosem Cover oder Videos.</string>
     <string name="the_player_s_controls_while_the">Die Steuerung des Players, während Songtext oder Warteschlange geöffnet sind.</string>

@@ -54,7 +54,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
@@ -298,7 +297,7 @@ internal fun <T> PickCards(
                             }
                             Spacer(Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(label(o), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(label(o), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface)
                                 if (on) Icon(PrismIcons.CheckCircle, tr(R.string.picked), Modifier.size(18.dp), tint = scheme.onSurface)
                             }
                         }

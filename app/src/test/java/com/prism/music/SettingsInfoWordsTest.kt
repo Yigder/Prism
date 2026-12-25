@@ -46,4 +46,8 @@ class SettingsInfoWordsTest {
         assertEquals("Середня", languages.getValue("values-uk")["weight_medium"])
         assertTrue("MEDIUM(tr(R.string.weight_medium), 500)" in File("src/main/java/com/prism/music/data/prefs/Settings.kt").readText())
     }
+
+    @Test fun controlsOverVideosNamesItsChoices() = names(
+        "while_a_music_video_plays_the", "video_controls_always_shown", "settings_player_hide_controls", "settings_player_hide_controls_and_buttons",
+    )
 }

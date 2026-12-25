@@ -227,10 +227,7 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrismChip(rules.match == SmartMatch.ALL, { rules = rules.copy(match = SmartMatch.ALL) }, tr(R.string.match_all_rules))
-                PrismChip(rules.match == SmartMatch.ANY, { rules = rules.copy(match = SmartMatch.ANY) }, tr(R.string.match_any_rule))
-            }
+            SmartMatchChips(rules.match) { rules = rules.copy(match = it) }
             Spacer(Modifier.height(10.dp))
             rules.rules.forEachIndexed { i, r ->
                 // Each card keeps its typing while others come and go.
@@ -400,4 +397,13 @@ private fun NumberField(value: Double?, onValue: (Double?) -> Unit, modifier: Mo
         modifier, singleLine = true, label = label?.let { { Text(it) } },
         keyboardOptions = KeyboardOptions(keyboardType = if (signed) KeyboardType.Text else if (whole) KeyboardType.Number else KeyboardType.Decimal),
     )
+}
+
+/** All of the rules or any of them. Below each other where both don't fit next to each other (large text). */
+@Composable
+internal fun SmartMatchChips(match: SmartMatch, onPick: (SmartMatch) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PrismChip(match == SmartMatch.ALL, { onPick(SmartMatch.ALL) }, tr(R.string.match_all_rules))
+        PrismChip(match == SmartMatch.ANY, { onPick(SmartMatch.ANY) }, tr(R.string.match_any_rule))
+    }
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -244,7 +246,20 @@ fun BringHistoryScreen(bottomPadding: Dp) {
         )
     }
 
-    SubPage(tr(R.string.imp_title), bottomPadding, subtitle = tr(R.string.imp_subtitle), horizontalPadding = 16.dp, spacing = 22.dp) {
+    // What came of the pick is right under the rows picked from, and comes into sight by itself: below the screen's
+    // foot, a file that can't be read looked like nothing had happened.
+    val page = rememberLazyListState()
+    LaunchedEffect(message, looking, reading != null, client, preview, lastFmPeek) {
+        if (message == null && !looking && reading == null && client == null && preview == null && lastFmPeek == null) return@LaunchedEffect
+        withFrameNanos {}
+        val seen = page.layoutInfo
+        val rows = seen.visibleItemsInfo.firstOrNull { it.key == "from" } ?: return@LaunchedEffect
+        val answer = seen.visibleItemsInfo.firstOrNull { it.index == rows.index + 1 }
+        if (answer != null && answer.offset + answer.size <= seen.viewportEndOffset - seen.afterContentPadding) return@LaunchedEffect
+        page.animateScrollToItem(rows.index + 1, -seen.viewportSize.height / 3)
+    }
+
+    SubPage(tr(R.string.imp_title), bottomPadding, subtitle = tr(R.string.imp_subtitle), state = page, horizontalPadding = 16.dp, spacing = 22.dp) {
         item(key = "from") {
             Group(tr(R.string.imp_bring_from), info = tr(R.string.imp_bring_from_info) + "\n\n" + tr(R.string.imp_client_info)) {
                 Item(ImportSource.SPOTIFY.label, tr(R.string.imp_spotify_detail), onClick = { source = ImportSource.SPOTIFY; picker.launch(arrayOf("*/*")) }, icon = PrismIcons.Library)
@@ -283,8 +298,6 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                 Item(ImportSource.CLIENT.label, tr(R.string.imp_client_detail), onClick = { onePicker.launch(arrayOf("*/*")) }, icon = PrismIcons.Library)
             }
         }
-        // 1.8.1: YouTube Music (live), the account's History page every few hours (off unless turned on here).
-        item(key = "live") { YouTubeLiveGroup() }
         reading?.let { r ->
             item(key = "reading") {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -426,6 +439,8 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                 }
             }
         }
+        // 1.8.1: YouTube Music (live), the account's History page every few hours (off unless turned on here).
+        item(key = "live") { YouTubeLiveGroup() }
         if (summaries.isNotEmpty()) {
             item(key = "mine") {
                 Group(tr(R.string.imp_your_imports)) {

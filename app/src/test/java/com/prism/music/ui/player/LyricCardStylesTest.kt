@@ -1,5 +1,7 @@
 package com.prism.music.ui.player
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.height
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -73,5 +75,20 @@ class LyricCardStylesTest {
         compose.onNodeWithText(ctx.getString(R.string.lyric_share_button)).performClick()
         compose.runOnIdle { assertEquals(LyricCardGround.PAPER, shared) }
         assertEquals(LyricCardGround.PAPER, LyricCardChoice(ctx).ground)
+    }
+
+    /** On a common phone the Share button was cut in half until the sheet was scrolled. */
+    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun theShareButtonIsWholeWithoutScrolling() {
+        compose.setContent {
+            val card = androidx.compose.runtime.remember { LyricCardChoice(ctx) }
+            // What the sheet leaves its inside: less the bars and its handle.
+            androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.height(790.dp)) {
+                LyricCardPreview(LyricCardContent(listOf("A made-up line"), "Made-up Song", "Made-up Artist", null), card, busy = false, onShare = {})
+            }
+        }
+        val share = compose.onNodeWithText(ctx.getString(R.string.lyric_share_button)).fetchSemanticsNode()
+        assertTrue("whole height", share.size.height >= with(compose.density) { 48.dp.roundToPx() })
+        assertTrue("above the foot", share.positionInRoot.y + share.size.height <= with(compose.density) { 790.dp.toPx() })
+        assertEquals("nothing of it is cut", share.size.height.toFloat(), share.boundsInRoot.height, 1f)
     }
 }

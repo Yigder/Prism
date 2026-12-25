@@ -174,6 +174,12 @@ internal fun LyricCardPreview(
             CardPages(pager, content, card.shape, covers, Modifier.weight(1f).height(previewHeight))
             CardControls(pager, card, busy, onShare, video, Modifier.width(264.dp).padding(end = 12.dp))
         }
+    } else if (screen.screenHeightDp >= 560 && screen.fontScale < 1.5f) {
+        // The controls first, all of them; the card gets the height that is left.
+        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            CardPages(pager, content, card.shape, covers, Modifier.weight(1f, fill = false).fillMaxWidth().height(previewHeight))
+            CardControls(pager, card, busy, onShare, video, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+        }
     } else {
         Column(scroll, horizontalAlignment = Alignment.CenterHorizontally) {
             CardPages(pager, content, card.shape, covers, Modifier.fillMaxWidth().height(previewHeight))

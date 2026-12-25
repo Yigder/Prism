@@ -80,4 +80,19 @@ class RestartedServiceLetsGoTest {
         minutes(11)
         assertFalse(shadowOf(s).isForegroundStopped)
     }
+
+    /** The one still up is from before Android closed Prism: it says playing, and Android keeps it from being swiped away. */
+    @Test fun theOldNotificationIsReplacedByThePausedQueuesOwn() {
+        val notes = shadowOf(app.getSystemService(android.app.NotificationManager::class.java))
+        val id = androidx.media3.session.DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID
+        val s = start(null)
+        val old = android.app.Notification.Builder(app, "old").setSmallIcon(com.prism.music.R.drawable.ic_notification).setContentTitle("Old").setOngoing(true).build()
+        app.getSystemService(android.app.NotificationManager::class.java).notify(id, old)
+        minutes(11)
+        var up = notes.getNotification(id)
+        repeat(50) { if (up?.extras?.getString(android.app.Notification.EXTRA_TITLE) == "Old") { Thread.sleep(20); minutes(0); up = notes.getNotification(id) } }
+        assertEquals("the queue's own song", "Track b", up.extras.getCharSequence(android.app.Notification.EXTRA_TITLE).toString())
+        assertEquals("it can be swiped away", 0, up.flags and (android.app.Notification.FLAG_ONGOING_EVENT or android.app.Notification.FLAG_NO_CLEAR))
+        assertFalse(s.player.playWhenReady)
+    }
 }

@@ -1078,7 +1078,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * Android closed Prism mid-play and started this service again by itself: the queue is back, paused, and the service
      * still counts as in the foreground, with its notification (seen for 31 hours). Media3's ten minutes after a pause only
      * start from something playing, and nothing does here, so they are counted here: left alone that long, the service
-     * leaves the foreground as after any pause, and the notification stays, to be swiped away.
+     * leaves the foreground as after any pause. The notification still up is the one from before Android closed Prism (it
+     * says playing, and can't be swiped away): Media3 then draws the paused queue's own over it.
      */
     private fun letGoIfLeftAlone() {
         scope.launch {
@@ -1087,6 +1088,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (!restoredIdle || player.playWhenReady || c.castingNow || c.together.state.value != com.prism.music.playback.together.TogetherState.Idle) return@launch
             AudioDiagnostics.log("control", "the queue Android's restart brought back was left alone: out of the foreground")
             androidx.core.app.ServiceCompat.stopForeground(this@PlaybackService, androidx.core.app.ServiceCompat.STOP_FOREGROUND_DETACH)
+            if (isSessionAdded(session)) triggerNotificationUpdate() else addSession(session)
         }
     }
 

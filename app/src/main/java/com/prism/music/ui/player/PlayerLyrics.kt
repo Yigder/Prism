@@ -1813,9 +1813,10 @@ fun LyricsPanel(
     val strayed by remember(lines, state.song.id) {
         derivedStateOf { if (!synced || !browsing || lead < 0) 0 else listState.sideOf(lead) }
     }
-    BackToSungLine(if (picked.isEmpty()) strayed else 0, settings.performanceMode, Modifier.align(Alignment.BottomEnd).padding(bottom = 24.dp)) { browsing = false }
     // Full-screen lyrics: the bottom of the screen brings the controls back (tap or swipe up).
     if (!controlsOpen && picked.isEmpty()) ControlsReveal(Modifier.align(Alignment.BottomCenter), onRevealControls)
+    // Over that strip, or with the controls hidden its first tap only brought them back.
+    BackToSungLine(if (picked.isEmpty()) strayed else 0, settings.performanceMode, Modifier.align(Alignment.BottomEnd).padding(bottom = 24.dp)) { browsing = false }
     if (picked.isNotEmpty()) LyricShareBar(
         count = picked.size, card = card,
         onShare = {

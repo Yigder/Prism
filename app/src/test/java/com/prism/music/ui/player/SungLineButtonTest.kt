@@ -46,7 +46,12 @@ class SungLineButtonTest {
 
     private val back = "Back to the line being sung"
 
-    @Test fun scrolledAwayWhilePausedTheButtonBringsTheLineBack() {
+    @Test fun scrolledAwayWhilePausedTheButtonBringsTheLineBack() = back(controlsOpen = true)
+
+    /** The strip at the foot that brings the controls back lay over the button: the first tap only did that. */
+    @Test fun withTheControlsHiddenTheFirstTapBringsTheLineBackToo() = back(controlsOpen = false)
+
+    private fun back(controlsOpen: Boolean) {
         val song = Song("sungline01", "My Song", listOf(ArtistRef("Me")), null, 200)
         // The clock stands at 0, so the first line is the sung one.
         val state = LyricsState(c.lyrics, song, c.scope).apply {
@@ -57,14 +62,15 @@ class SungLineButtonTest {
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
-                    LyricsPanel(state, isPlaying = false, controlsOpen = true, onRevealControls = {}, onHideControls = {}, modifier = Modifier.fillMaxSize())
+                    LyricsPanel(state, isPlaying = false, controlsOpen = controlsOpen, onRevealControls = {}, onHideControls = {}, modifier = Modifier.fillMaxSize())
                 }
             }
         }
         compose.waitForIdle()
         compose.onNodeWithContentDescription(back).assertDoesNotExist()
 
-        repeat(3) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp() } }
+        // From the middle: the foot has a strip of its own while the controls are hidden.
+        repeat(4) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp(startY = height * 0.6f, endY = height * 0.1f) } }
         compose.waitForIdle()
         compose.onNodeWithText("Line number 0").assertDoesNotExist()
 

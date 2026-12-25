@@ -2006,7 +2006,7 @@
     <string name="rename_2">Palitan ang pangalan ng %1$s</string>
     <string name="from_prism_s_next_start">Simula sa susunod na pagbukas ng Prism Music.</string>
     <string name="cast_mark">Marka ng cast</string>
-    <string name="while_a_music_video_plays_the">Laging nakikita: nananatili ang mga control sa ilalim ng music video. Itago ang mga control: habang nagpe-play ang music video, nawawala ang mga ito pagkalipas ng ilang segundo, para sa video ang screen; kapag naka-pause, nananatili sila. Itago ang mga control at button: naghihintay rin ng tap ang mga button ng video.</string>
+    <string name="while_a_music_video_plays_the">Laging ipinapakita: nananatili ang mga control sa ilalim ng music video. Itago ang mga control: habang nagpe-play ang music video, nawawala ang mga ito pagkalipas ng ilang segundo, para sa video ang screen; kapag naka-pause, nananatili sila. Itago ang mga control at button: naghihintay rin ng tap ang mga button ng video.</string>
     <string name="opening_the_player_the_mini_player">Pagbukas ng player, lumalaki ang cover ng mini player papunta rito</string>
     <string name="instead_of_the_whole_player_sliding">Sa halip na dumulas pataas ang buong player, unti-unti itong lumalabas habang lumilipat ang cover mula sa mini player papunta sa puwesto nito. Hindi kapag naka-on ang Bawasan ang galaw, at hindi para sa layout ng plaka o tape, artwork na sakop ang buong gilid o mga video.</string>
     <string name="the_player_s_controls_while_the">Ang mga kontrol ng player habang bukas ang lyrics o queue.</string>

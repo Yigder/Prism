@@ -743,4 +743,13 @@ class SettingsKitTest {
         assertEquals("", country)
         assertEquals(listOf(false, false), tagged(SettingsTags.ROW_PICK).map { it.config[SettingsRowChanged] })
     }
+
+    /** "Controls over videos" in German: its fourth choice ended in "wart...". */
+    @Test fun aLongNameUnderAPickCardIsWhole() {
+        val long = "Immer, die eigenen Tasten des Videos warten auf ein Tippen"
+        show { PickCards("Steuerung über Videos", listOf("Immer angezeigt", long), long, { it }, null, 2, 1f, { Box(Modifier.fillMaxWidth().height(80.dp)) }) {} }
+        val l = layoutOf(long)
+        assertFalse("ends in an ellipsis", l.isLineEllipsized(l.lineCount - 1))
+        assertFalse("is cut off", l.didOverflowHeight || tooWide(l))
+    }
 }
