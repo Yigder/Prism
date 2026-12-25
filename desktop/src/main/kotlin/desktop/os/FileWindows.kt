@@ -11,6 +11,8 @@ import java.awt.Frame
 import java.awt.KeyboardFocusManager
 import java.awt.Rectangle
 import java.awt.Window
+import java.io.File
+import javax.swing.filechooser.FileSystemView
 import kotlin.concurrent.thread
 
 /**
@@ -38,6 +40,7 @@ object FileWindows {
 
     /** Shows the dialog and waits for the answer, as `isVisible = true` does. Where it can't be moved it opens as before. */
     fun FileDialog.showOverApp() {
+        startIn(this)
         val frame = owner as? Frame
         if (frame != null && System.getProperty("os.name").orEmpty().startsWith("Windows")) runCatching {
             val app = HWND(com.sun.jna.Native.getWindowPointer(frame))
@@ -45,6 +48,15 @@ object FileWindows {
             thread(isDaemon = true, name = "file-window-place") { runCatching { place(app, before) } }
         }
         isVisible = true
+    }
+
+    /**
+     * A dialog with no folder of its own starts in Documents (from then on Windows opens it where it was last used).
+     * Without one it starts in the program's working folder: Windows' System32 when Prism Music starts with Windows.
+     */
+    internal fun startIn(dialog: FileDialog, documents: () -> File? = { FileSystemView.getFileSystemView().defaultDirectory }) {
+        if (dialog.directory != null) return
+        runCatching(documents).getOrNull()?.takeIf { it.isDirectory }?.let { dialog.directory = it.path }
     }
 
     private fun place(app: HWND, before: Set<HWND>) {
