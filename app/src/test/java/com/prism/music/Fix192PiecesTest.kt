@@ -73,6 +73,8 @@ class Fix192PiecesTest {
         assertEquals("Sam's Galaxy A16", phoneLabel("Sam", "Galaxy A16", "SM-A165F"))
         assertEquals("Sam's phone", phoneLabel("Sam", "Sam's phone", "SM-A165F"))
         assertEquals("Pocket Sam", phoneLabel("Sam", "Pocket Sam", "SM-A165F"))
+        // A short name inside another word isn't the owner's name.
+        assertEquals("Al's Galaxy A16", phoneLabel("Al", "Galaxy A16", "SM-A165F"))
         assertEquals("Galaxy A16", phoneLabel("", "Galaxy A16", "SM-A165F"))
         assertEquals("Sam's SM-A165F", phoneLabel("Sam", " ", "SM-A165F"))
     }

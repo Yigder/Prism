@@ -1048,6 +1048,6 @@ internal fun deviceName(context: android.content.Context): String? =
 internal fun phoneLabel(who: String, device: String?, model: String?): String {
     val own = device?.trim()?.takeIf { it.isNotEmpty() }
     val base = own ?: model ?: "Prism Music"
-    val named = own != null && (own.contains("'s ") || own.contains("\u2019s ") || (who.isNotBlank() && own.contains(who, ignoreCase = true)))
+    val named = own != null && (own.contains("'s ") || own.contains("\u2019s ") || (who.isNotBlank() && Regex("(?<!\\p{L})" + Regex.escape(who) + "(?!\\p{L})", RegexOption.IGNORE_CASE).containsMatchIn(own)))
     return if (who.isBlank() || named) base else "$who's $base"
 }
