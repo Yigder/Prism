@@ -1079,7 +1079,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            shown.title, style = MaterialTheme.typography.headlineMedium,
+                            shown.title, style = spacedFor(shown.title, MaterialTheme.typography.headlineMedium),
                             textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -1778,7 +1778,7 @@ private fun Header(type: CollectionType, page: CollectionPage, art: String?, cov
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            page.title, style = MaterialTheme.typography.headlineMedium,
+            page.title, style = spacedFor(page.title, MaterialTheme.typography.headlineMedium),
             textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
     }
@@ -1895,10 +1895,10 @@ private fun HeroHeader(type: CollectionType, page: CollectionPage, art: String?,
         Text(
             page.title,
             Modifier.align(Alignment.BottomStart).padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
-            style = MaterialTheme.typography.displaySmall.copy(
+            style = spacedFor(page.title, MaterialTheme.typography.displaySmall.copy(
                 fontWeight = FontWeight.Light,
                 shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = if (scheme.background.luminance() < 0.5f) 0.35f else 0f), blurRadius = 18f),
-            ),
+            )),
             maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
     }

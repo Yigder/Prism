@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
+import com.prism.music.ui.screens.spacedFor
 import com.prism.music.ui.theme.ArtistType
 import com.prism.music.ui.theme.LocalIsDark
 import com.prism.music.ui.theme.LocalUi
@@ -110,7 +111,8 @@ fun ArtistSignature(name: String, type: ArtistType, ready: Boolean, modifier: Mo
             },
         maxLines = 2,
         softWrap = true,
-        style = signatureStyle(type, type.size * scale),
+        // An Arabic (or other joined) name takes no tracking, whatever language Prism is in: tracked, its letters broke.
+        style = spacedFor(text, signatureStyle(type, type.size * scale)),
         onTextLayout = { r ->
             if ((r.hasVisualOverflow || r.lineCount > 2 || (r.lineCount == 2 && name.length < 12)) && scale > 0.45f) scale *= 0.9f
             else {
@@ -126,9 +128,10 @@ fun ArtistSignature(name: String, type: ArtistType, ready: Boolean, modifier: Mo
 @Composable
 fun SignatureSample(name: String, type: ArtistType, modifier: Modifier = Modifier) {
     val size = (type.size * 0.62f).coerceAtMost(34f)
+    val text = if (type.caps) name.uppercase() else name
     Text(
-        if (type.caps) name.uppercase() else name, modifier,
-        style = signatureStyle(type, size, TextAlign.Start).let { if (type.effect == SignatureEffect.GLOW) it else it.copy(shadow = null) },
+        text, modifier,
+        style = spacedFor(text, signatureStyle(type, size, TextAlign.Start).let { if (type.effect == SignatureEffect.GLOW) it else it.copy(shadow = null) }),
         maxLines = 1, overflow = TextOverflow.Ellipsis,
     )
 }
