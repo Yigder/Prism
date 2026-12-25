@@ -92,7 +92,7 @@ class PlaybackAudit191Test {
     private fun field(name: String) = PlaybackService::class.java.getDeclaredField(name).apply { isAccessible = true }
 
     @Before fun fresh() {
-        hold = null; holdAfter = 0; noVideo = false; asked.set(0); nextAsked.set(0)
+        hold = null; holdAfter = 0; noVideo = false; videoRadio = false; asked.set(0); nextAsked.set(0)
         AlacFallback.resetForTest()
         File(app.filesDir, "queue.json").delete(); File(app.filesDir, "queue-place.json").delete()
     }
@@ -238,6 +238,17 @@ class PlaybackAudit191Test {
         assertTrue("the end is here", c.queue.autoplayLoading)
     }
 
+    /** 1.9.2: a link's video has the radio name its song version first ("songs, not videos"): the same song, not again. */
+    @Test fun autoplayDoesntSuggestTheLinkedSongAgainAsItsSongVersion() {
+        runBlocking { c.settings.setAutoplay(true); withTimeout(10_000) { c.settings.flow.first { it.autoplay } } }
+        videoRadio = true
+        val s = started(listOf(song(VIDEO).copy(isVideo = true)))
+        c.queue.source.value = QueueSource(QueueKind.SINGLE, "Autoplay", seedId = VIDEO)
+        s.maybeAutoplay()
+        soon("the suggestions") { s.player.mediaItemCount > 1 }
+        assertFalse("its song version came back: ${ids(s.player)}", SONG_VERSION in ids(s.player))
+    }
+
     // ---------------------------------------------------------------- B5: the notification's Radio button
 
     @Test fun theRadioButtonKeepsWhatWasHeard() {
@@ -356,6 +367,17 @@ class PlaybackAudit191Test {
 
     companion object {
         private const val VIDEO = "vvvvvvvvvvv"
+        private const val SONG_VERSION = "sssssssssss"
+
+        /** The radio's first row is [VIDEO] itself, with its song version beside it. */
+        @Volatile private var videoRadio = false
+
+        private fun panel(id: String, type: String) = """{"playlistPanelVideoRenderer":{"videoId":"$id","title":{"runs":[{"text":"Title"}]},
+            "longBylineText":{"runs":[{"text":"Holder"}]},"lengthText":{"runs":[{"text":"3:20"}]},
+            "navigationEndpoint":{"watchEndpoint":{"videoId":"$id","watchEndpointMusicSupportedConfigs":{"watchEndpointMusicConfig":{"musicVideoType":"$type"}}}}}}"""
+
+        private fun ownRow() = """{"playlistPanelVideoWrapperRenderer":{"primaryRenderer":${panel(VIDEO, "MUSIC_VIDEO_TYPE_OMV")},
+            "counterpart":[{"counterpartRenderer":${panel(SONG_VERSION, "MUSIC_VIDEO_TYPE_ATV")}}]}}"""
 
         /** What YouTube is asked waits here, after the first [holdAfter] requests. */
         @Volatile private var hold: CountDownLatch? = null
@@ -385,7 +407,8 @@ class PlaybackAudit191Test {
                     req.url.encodedPath.endsWith("/next") -> {
                         val n = nextAsked.incrementAndGet()
                         waited(n)
-                        json(200, """{"playlistPanelRenderer":{"contents":[${(0 until 5).joinToString(",") { radioRow(n * 10 + it) }}]}}""")
+                        val rows = listOfNotNull(if (videoRadio) ownRow() else null) + (0 until 5).map { radioRow(n * 10 + it) }
+                        json(200, """{"playlistPanelRenderer":{"contents":[${rows.joinToString(",")}]}}""")
                     }
                     else -> json(404, "{}")
                 }

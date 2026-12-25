@@ -2434,8 +2434,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             }
             val fb = c.recFeedback
             val explicit = behavior.explicitContent
+            // A queued video's song version (or the song's video) is the same song: a link's video came back as its
+            // song, first of all, once "songs, not videos" had swapped it in the radio's answer.
+            val pairs = c.queue.counterparts.entries.map { it.key to it.value }
+            val inQueue = existing + pairs.mapNotNull { (a, b) -> if (a in existing) b else if (b in existing) a else null }
             val rules = com.prism.music.data.foryou.RadioTopUp.Rules(
-                existing, heardLately, turnedDown = { fb.turnedDown(it.id, known = false) },
+                inQueue, heardLately, turnedDown = { fb.turnedDown(it.id, known = false) },
                 allowed = {
                     !c.library.isDisliked(it.id) && !c.exclusions.blocks(it) && com.prism.music.data.ExplicitFilter.plays(explicit, it) &&
                         // #299: Autoplay's own songs only: a radio the listener started is left as it is.
@@ -2444,7 +2448,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             )
             val first = r?.let { com.prism.music.data.foryou.RadioTopUp.Page(it.songs, it.continuation) }?.let { page ->
                 com.prism.music.data.foryou.RadioTopUp.leaning(page, nearby) {
-                    it.id !in existing && it.id !in heardLately && !rules.turnedDown(it) && rules.allowed(it) && !(noRepeats && session.has(it))
+                    it.id !in inQueue && it.id !in heardLately && !rules.turnedDown(it) && rules.allowed(it) && !(noRepeats && session.has(it))
                 }
             }
             // 1.9.2: with the session in one language, what the new songs are in is looked up before they're put in order.
