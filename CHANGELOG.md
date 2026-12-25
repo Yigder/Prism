@@ -74,7 +74,7 @@ The new things below are in the Android app; a line says so when it is on Window
 
 ### Fixed
 
-- **On TV:** Back returns to your place on an artist's page, closing a setting's list or its ⓘ returns to that setting, and Left no longer jumps to another settings page. A restored song shows its length, Home doesn't pull focus back from the side menu, and Sing's check can be read in full. A list of choices opens on the one in use, an audio file opened with Prism Music plays, and the progress bar runs left to right in Arabic, Hebrew and Persian too.
+- **On TV:** Back returns to your place on an artist's page, closing a setting's list or its ⓘ returns to that setting, and Left no longer jumps to another settings page. A restored song shows its length, Home doesn't pull focus back from the side menu, and Sing's check can be read in full. A list of choices opens on the one in use, an audio file opened with Prism Music plays, and in Arabic, Hebrew and Persian the progress bar runs left to right and the remote's arrows close panels the right way.
 - **A music file that can't be opened any more** says so in plain words.
 - **After Android closes Prism Music while music plays** and restarts it by itself, the paused song no longer keeps it running in the background after ten minutes.
 - **Settings:** six explanations behind the ⓘ now name the choices and rows as they are called on screen.

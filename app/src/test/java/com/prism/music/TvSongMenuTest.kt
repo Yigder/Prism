@@ -239,6 +239,23 @@ class TvSongMenuTest {
         compose.waitUntil(5_000) { focusedOn("$TAG_QUEUE/${current + 1}") }
     }
 
+    /** The panel is on the left in Arabic: Right closes it, Left doesn't. */
+    @Test fun rightClosesThePanelInArabic() {
+        c.player.playQueue(listOf(songs[0], songs[1]), 0, QueueSource(QueueKind.PLAYLIST, "A list", originId = "PLtv"))
+        c.player.refreshForTest()
+        var closed = 0
+        show {
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                TvPanel("queue", { closed++ }) { TvQueuePlace(nav) }
+            }
+        }
+        compose.waitUntil(5_000) { focusedOn("$TAG_QUEUE/1") }
+        press("$TAG_QUEUE/1", Key.DirectionLeft)
+        assertEquals(0, closed)
+        press("$TAG_QUEUE/1", Key.DirectionRight)
+        assertEquals(1, closed)
+    }
+
     @Test fun removeTakesOutThatEntryNotItsDoubleAndFocusGoesToTheNeighbor() {
         showQueue()
         hold("$TAG_QUEUE/2")

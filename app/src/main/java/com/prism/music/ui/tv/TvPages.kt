@@ -330,7 +330,7 @@ fun TvPlayerPage(nav: TvNav) {
 private enum class Panel { NONE, QUEUE, MORE }
 
 /**
- * A side panel over a page ([content] draws it): Back or Left closes it, and it keeps its own focus memory (a screen
+ * A side panel over a page ([content] draws it): Back or Left (right to left: Right) closes it, and it keeps its own focus memory (a screen
  * key of its own under the page's).
  */
 @Composable
@@ -339,6 +339,8 @@ internal fun androidx.compose.foundation.layout.BoxScope.TvPanel(name: String, o
     val memory = LocalTvFocusMemory.current
     remember(screen) { memory.opening(screen); true }
     androidx.activity.compose.BackHandler { onClose() }
+    // Back toward the page: Left, or Right where the panel is on the left (Arabic, Hebrew, Persian, Urdu).
+    val away = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
     // A song's menu opened from the panel is drawn inside it, so focus (held in here) can go to it.
     val parent = LocalTvSongMenu.current
     val menu = remember { TvSongMenu(parent?.hint) }
@@ -346,7 +348,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.TvPanel(name: String, o
         Box(
             Modifier.matchParentSize().onPreviewKeyEvent { e ->
                 // With a song's menu over the panel, Left closes that one (its own panel).
-                if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && menu.open == null) { onClose(); true } else false
+                if (e.type == KeyEventType.KeyDown && e.key == away && menu.open == null) { onClose(); true } else false
             }
                 // Up or Down past its ends stays in it: the player's controls behind it are out of reach.
                 .tvHoldsFocus(),

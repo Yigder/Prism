@@ -35,10 +35,14 @@ class TvSettingsFocusTest {
     private var group by mutableIntStateOf(0)
     private var panel by mutableStateOf(false)
 
-    private fun show() {
+    private fun show(direction: androidx.compose.ui.unit.LayoutDirection = androidx.compose.ui.unit.LayoutDirection.Ltr) {
         val groups = (0 until 6).map { g -> TvSettingGroup("Page $g", PrismIcons.Info, (0 until 5).map { TvSetting("Setting $g $it", "Value", info = "About") }) }
         compose.setContent {
-            TvTheme(AppSettings()) { TvSettingsScreen(groups, group, { group = it }, {}, {}, panelOpen = panel) }
+            TvTheme(AppSettings()) {
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides direction) {
+                    TvSettingsScreen(groups, group, { group = it }, {}, {}, panelOpen = panel)
+                }
+            }
         }
         compose.waitForIdle()
     }
@@ -51,6 +55,16 @@ class TvSettingsFocusTest {
         show()
         node("setting/3").requestFocus()
         node("setting/3").performKeyInput { pressKey(Key.DirectionLeft) }
+        compose.waitForIdle()
+        assertEquals(0, group)
+        assertEquals(true, focusedOn("group/0"))
+    }
+
+    /** Right to left, the pages are on the right: Right goes to them. */
+    @Test fun rightDoesTheSameInArabic() {
+        show(androidx.compose.ui.unit.LayoutDirection.Rtl)
+        node("setting/3").requestFocus()
+        node("setting/3").performKeyInput { pressKey(Key.DirectionRight) }
         compose.waitForIdle()
         assertEquals(0, group)
         assertEquals(true, focusedOn("group/0"))

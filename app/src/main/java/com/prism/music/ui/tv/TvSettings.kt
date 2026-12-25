@@ -99,12 +99,15 @@ fun TvSettingsScreen(
         val settings = groups.getOrNull(group)?.settings.orEmpty()
         // Right from the groups enters a group's settings at its first one (the design's path), whatever its height.
         val firstSetting = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+        // Toward the groups: Left, or Right where they are on the right (Arabic, Hebrew, Persian, Urdu).
+        val toGroups = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) androidx.compose.ui.focus.FocusDirection.Right
+            else androidx.compose.ui.focus.FocusDirection.Left
         LazyColumn(
             Modifier.weight(1f).fillMaxHeight().tvGlass(TvShapes.panel).testTag("$TAG_SETTINGS/panel")
                 .focusProperties {
                     onEnter = { if (byDpad()) firstSetting.requestFocus() }
-                    // Left goes to the open page's own name, not to whichever is level with the row (that switched pages).
-                    onExit = { if (requestedFocusDirection == androidx.compose.ui.focus.FocusDirection.Left) runCatching { requester("group/$group").requestFocus() } }
+                    // This way goes to the open page's own name, not to whichever is level with the row (that switched pages).
+                    onExit = { if (requestedFocusDirection == toGroups) runCatching { requester("group/$group").requestFocus() } }
                 }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             // The panel's margin inside the list, so a focused row's growth and ring aren't cut off at its edges.
