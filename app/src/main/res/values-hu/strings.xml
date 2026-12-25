@@ -6154,7 +6154,7 @@
     <string name="download_now">Letöltés most</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Következő vagy előző lenyomva tartása az autóban a tekeréshez</string>
-    <string name="gb_car_hold_seeks_info">A kormányon a következő vagy előző lenyomva tartása a dalon belül teker ahelyett, hogy dalról dalra ugrana, ugyanakkora lépésekben, mint a Prismben a lenyomva tartás (10 mp, ha az ki van kapcsolva). Egy sima nyomás továbbra is dalt vált. Sok autó a lenyomva tartást gyors nyomásokként küldi: az első így is dalt vált, és egy nagyon gyors dupla nyomás is lenyomva tartásnak számít.</string>
+    <string name="gb_car_hold_seeks_info">Rövid megnyomással számot válthatsz. A Következő vagy az Előző gombot nyomva tartva minden ismétlés 10 másodperccel léptet előre vagy hátra. Ha az autó csak számváltási parancsot küld, továbbra is számot vált.</string>
     <string name="floating_lyrics_size">Lebegő dalszöveg mérete</string>
     <string name="floating_lyrics_size_info">Mekkora legyen a szöveg a lebegő dalszöveg buborékban.</string>
     <string name="playlist_length_format">Lejátszási lista hossza</string>

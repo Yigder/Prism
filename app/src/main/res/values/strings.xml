@@ -6229,7 +6229,7 @@
     <string name="download_now">Download now</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Hold next or previous in the car to seek</string>
-    <string name="gb_car_hold_seeks_info">Holding next or previous on the steering wheel moves through the song, by the same step as holding them in Prism (10 s when that is off), instead of skipping song after song. A single press still skips. Many cars send a hold as quick presses: the first one still skips, and a very fast double press counts as a hold too.</string>
+    <string name="gb_car_hold_seeks_info">Tap to skip. Each repeat while holding Next or Previous seeks 10 seconds. Cars that send only skip commands still skip.</string>
     <string name="floating_lyrics_size">Floating lyrics size</string>
     <string name="floating_lyrics_size_info">How big the text is in the floating lyrics bubble.</string>
     <string name="playlist_length_format">Playlist length</string>

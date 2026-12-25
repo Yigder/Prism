@@ -226,7 +226,7 @@ Settings has 17 pages in five groups.
 |---|---|
 | **Playback** | What plays when your queue ends, music videos and explicit songs, queue and shuffle, **Transitions** (crossfade, **Blend when I skip**, DJ-style beat matching), start-up speed and pitch, the sleep timer fade, **Stop when swiped away**, **Phone face down** |
 | **Sound & quality** | **Lossless playback**, quality on mobile data, Premium quality, video quality, **Same loudness for every song**, **Prism Spatial**, the **Equalizer**, **Skip silence** |
-| **Gestures & buttons** | What taps and swipes do on the cover and the mini player, holding next or previous to seek, haptics, **Swipe up for the queue**, notification and car buttons, **Lock to portrait**, picture-in-picture |
+| **Gestures & buttons** | What taps and swipes do on the cover and the mini player, **Hold previous / next to seek**, haptics, **Swipe up for the queue**, notification and car buttons, **Hold next or previous in the car to seek** (off by default), **Lock to portrait**, picture-in-picture |
 
 ### Your music
 
@@ -306,6 +306,7 @@ In the player, tap the device button (**Play on**) and pick a speaker or TV on y
 ### The car
 
 - **Android Auto:** Prism shows up like any music app. If it isn't in the list, open Android Auto's settings, tap the version number about 10 times, then in the **⋮** menu open **Developer settings** and turn on **Unknown sources**.
+- **Hold next or previous in the car to seek** is off by default in **Settings → Gestures & buttons**. Turn it on to move 10 seconds for each repeat the steering wheel sends while you hold a button. A tap skips on release. Previous goes back a song in the first five seconds and restarts the current song after that. If the car sends only separate skip commands, each one still skips.
 - **Lyrics in the car** are for passengers and for use while parked only. Turn them off in **Settings → Car**, or with the lyrics button on the car's player.
 - **Folders in the car** picks which folders show and in what order.
 

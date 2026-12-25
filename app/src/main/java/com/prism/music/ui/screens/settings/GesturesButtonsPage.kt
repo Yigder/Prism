@@ -207,7 +207,7 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 tr(R.string.gb_lyrics_in_notification), s.carLyricsOnPhone, value = tr(R.string.lock_screen_and_notification),
                 info = tr(R.string.gb_lyrics_in_notification_info), changed = notificationLyricsChanged,
             ) { prefs.setCarLyricsOnPhone(it) }
-            // I297 (1.8.9.6, #812): off is how Prism was (each press of a held button skips).
+            // I297 (#812): opt in to seeking with the car's next and previous buttons.
             SwitchRow(
                 tr(R.string.gb_car_hold_seeks), s.behavior.carHoldSeeks, info = tr(R.string.gb_car_hold_seeks_info), changed = carHoldChanged,
             ) { prefs.setCarHoldSeeks(it) }
@@ -341,7 +341,10 @@ val gesturesButtonsIndex: List<SettingEntry> by lazy {
         SettingEntry(page, touch, tr(R.string.gb_lyrics_cover_plays), tr(R.string.gb_lyrics_cover_plays_keywords)),
         SettingEntry(page, outside, tr(R.string.buttons), tr(R.string.notification_lock_screen_android_auto_car)),
         SettingEntry(page, outside, tr(R.string.gb_lyrics_in_notification), tr(R.string.gb_lyrics_in_notification_keywords)),
-        SettingEntry(page, outside, tr(R.string.gb_car_hold_seeks), tr(R.string.fast_forward_rewind) + " " + tr(R.string.hold_previous_next_to_seek)),
+        SettingEntry(
+            page, outside, tr(R.string.gb_car_hold_seeks),
+            tr(R.string.android_auto_car) + " " + tr(R.string.fast_forward_rewind) + " " + tr(R.string.hold_previous_next_to_seek),
+        ),
         SettingEntry(page, screen, tr(R.string.lock_to_portrait), tr(R.string.rotation_orientation_landscape_upright)),
         SettingEntry(page, screen, tr(R.string.picture_in_picture), tr(R.string.pip_video_float_window_leave)),
     )

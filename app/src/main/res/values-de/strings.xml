@@ -6154,7 +6154,7 @@
     <string name="download_now">Jetzt herunterladen</string>
     <!-- 1.8.9.6 (I297, #812): holding the car's next / previous seeks -->
     <string name="gb_car_hold_seeks">Weiter oder Zurück im Auto halten zum Spulen</string>
-    <string name="gb_car_hold_seeks_info">Wenn du Weiter oder Zurück am Lenkrad hältst, spult Prism im Song, statt einen Song nach dem anderen zu überspringen, in denselben Schritten wie beim Halten in Prism (10 s, wenn das aus ist). Ein einzelner Druck überspringt weiterhin. Viele Autos senden ein Halten als schnelle Drücke: Der erste überspringt trotzdem, und ein sehr schneller Doppeldruck zählt ebenfalls als Halten.</string>
+    <string name="gb_car_hold_seeks_info">Kurz drücken, um den Titel zu wechseln. Beim Gedrückthalten von Weiter oder Zurück spult jede Wiederholung 10 Sekunden vor oder zurück. Sendet das Auto nur Befehle zum Titelwechsel, wechselt weiterhin der Titel.</string>
     <string name="floating_lyrics_size">Größe der schwebenden Liedtexte</string>
     <string name="floating_lyrics_size_info">Wie groß der Text in der schwebenden Liedtext-Blase ist.</string>
     <string name="playlist_length_format">Playlist-Länge</string>

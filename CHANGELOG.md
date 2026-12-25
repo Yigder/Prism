@@ -19,7 +19,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **Choose the folders Android Auto shows**, in your order, each with its own icon instead of a white square. Settings, Car, Folders in the car (#791).
 - An artist in Android Auto lists all their top songs, up to 200, instead of 15 to 17 (#791).
 - Your own music files in Android Auto, under Library.
-- **Holding next or previous in the car can seek** instead of skipping song after song. Settings, Gestures & buttons. Off until you turn it on (#812). Taps in the notification and in the app always skip.
+- **Hold next or previous in the car to seek** is off by default. Turn it on in Settings → Gestures & buttons to seek 10 seconds per repeat from a held steering-wheel button. Taps and separate Android Auto skip commands still skip, even in quick succession (#812).
 - After a restart, the car also plays a downloaded song offline.
 - **On TV: Delete all downloads**, in Storage beside Clear cache.
 - **On TV: lyrics and the player over the blurred cover.** TV Settings, Background style (#807).
