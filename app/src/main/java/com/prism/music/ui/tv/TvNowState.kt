@@ -45,7 +45,8 @@ fun tvNow(
         art = song.thumbnail,
         fraction = fraction,
         played = tvTime(positionMs),
-        total = if (song.isLive) "" else tvTime(total),
+        // No length known: nothing, rather than "0:00".
+        total = if (song.isLive || total <= 0) "" else tvTime(total),
         playing = playing,
         liked = liked,
         shuffle = shuffle,

@@ -403,7 +403,7 @@
     <string name="d_guide_looks_body">Personalizează culorile, sticla, fundalurile și fonturile în Setări → Look-uri sau lipește un cod de Look de pe telefon.</string>
     <string name="d_guide_links_title">Linkuri și fișiere</string>
     <string name="d_guide_links_body">Lipește sau trage peste Prism Music orice link YouTube Music, YouTube sau prism:// ca să se deschidă imediat.</string>
-    <string name="d_whats_new_intro">Iată ce e nou în Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Iată ce e nou în Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB de descărcat, %2$s MB pe acest computer</string>
     <string name="d_sing_separates_each_song_s_voice">Cântă separă vocea fiecărei melodii de muzică direct pe acest computer, fără server. Are nevoie de o descărcare unică: %1$s.</string>
@@ -495,5 +495,7 @@
     <string name="d_party_copied">Link copiat. Lipește-l într-un mesaj către prieteni.</string>
     <string name="d_party_waits">Începe singură dacă Prism Music rulează atunci.</string>
     <string name="d_whats_new_cards">Ține apăsat un vers ca să alegi până la cinci, apoi dă clic pe %1$s. Alege unul dintre cele cinci stiluri, %2$s sau %3$s, și salvează sau copiază cardul.</string>
+    <string name="d_whats_new_home_title">La el acasă pe computerul tău</string>
+    <string name="d_whats_new_home">Anterior, Redare/Pauză și Următorul se află sub previzualizarea din bara de activități, iar F11 umple ecranul. În %1$s, setează taste care merg când alt program este în față. În %2$s, alege boxa sau căștile pe care să redea.</string>
     <string name="d_file_not_here">Fișierul ei nu este pe acest computer</string>
 </resources>

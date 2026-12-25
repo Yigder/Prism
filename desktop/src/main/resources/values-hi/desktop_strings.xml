@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">सेटिंग → लुक में रंग, ग्लास, बैकग्राउंड और फ़ॉन्ट अपने हिसाब से बदलें, या अपने फ़ोन से लुक कोड पेस्ट करें।</string>
     <string name="d_guide_links_title">लिंक और फ़ाइलें</string>
     <string name="d_guide_links_body">कोई भी YouTube Music, YouTube या prism:// लिंक Prism Music में पेस्ट या ड्रॉप करें, वह तुरंत खुल जाएगा।</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s में नया क्या है, यह देखें।</string>
+    <string name="d_whats_new_intro">Prism Music %1$s में नया क्या है, यह देखें।</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB डाउनलोड, इस कंप्यूटर पर %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">साथ गाएं इसी कंप्यूटर पर हर गाने की आवाज़ को उसके संगीत से अलग करता है, बिना सर्वर के। इसके लिए एक बार का डाउनलोड चाहिए: %1$s।</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">लिंक कॉपी हो गया। इसे दोस्तों को संदेश में पेस्ट करें।</string>
     <string name="d_party_waits">अगर उस समय Prism Music चल रहा हो, तो यह अपने आप शुरू होती है।</string>
     <string name="d_whats_new_cards">पाँच तक लाइनें चुनने के लिए बोल की किसी लाइन को दबाकर रखें, फिर %1$s पर क्लिक करें। पाँच में से एक स्टाइल और %2$s या %3$s चुनें, फिर कार्ड सेव या कॉपी करें।</string>
+    <string name="d_whats_new_home_title">आपके कंप्यूटर पर पूरी तरह फ़िट</string>
+    <string name="d_whats_new_home">पिछला, चलाएं/रोकें और अगला टास्कबार प्रीव्यू के नीचे हैं, और F11 पूरी स्क्रीन भरता है। %1$s में ऐसी कुंजियां सेट करें जो दूसरा प्रोग्राम सामने होने पर भी काम करें। %2$s में वह स्पीकर या हेडफ़ोन चुनें जिस पर संगीत बजे।</string>
     <string name="d_file_not_here">इसकी फ़ाइल इस कंप्यूटर पर नहीं है</string>
 </resources>

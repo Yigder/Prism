@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">設定 → ルックで、色、ガラス、背景、フォントをカスタマイズできます。スマホのルックのコードを貼り付けることもできます。</string>
     <string name="d_guide_links_title">リンクとファイル</string>
     <string name="d_guide_links_body">YouTube Music、YouTube、prism:// のリンクを Prism Music に貼り付けるかドロップすると、すぐに開けます。</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s の新機能です。</string>
+    <string name="d_whats_new_intro">Prism Music %1$s の新機能です。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">ダウンロード %1$s MB、このパソコンで %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">シングは、このパソコンで各曲のボーカルを音楽から分離します。サーバーは使いません。一度だけダウンロードが必要です：%1$s。</string>
@@ -491,5 +491,7 @@
     <string name="d_party_copied">リンクをコピーしました。友だちへのメッセージに貼り付けてください。</string>
     <string name="d_party_waits">そのとき Prism Music が起動していれば、自動で始まります。</string>
     <string name="d_whats_new_cards">歌詞の行を長押しして最大 5 行を選び、「%1$s」をクリックします。5 つのスタイルと「%2$s」か「%3$s」を選んで、カードを保存またはコピーできます。</string>
+    <string name="d_whats_new_home_title">パソコンにしっくりなじむ</string>
+    <string name="d_whats_new_home">タスクバーのプレビューの下に「前へ」「再生／一時停止」「次へ」があり、F11 で全画面表示になります。「%1$s」では、ほかのアプリが手前でも使えるキーを設定できます。「%2$s」では、音を出すスピーカーやヘッドホンを選べます。</string>
     <string name="d_file_not_here">この曲のファイルはこのパソコンにありません</string>
 </resources>

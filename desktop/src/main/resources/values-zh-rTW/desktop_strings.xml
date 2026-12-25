@@ -401,7 +401,7 @@
     <string name="d_guide_looks_body">在設定 → 風格中自訂顏色、玻璃效果、背景和字型，或貼上手機上的風格代碼。</string>
     <string name="d_guide_links_title">連結和檔案</string>
     <string name="d_guide_links_body">把任何 YouTube Music、YouTube 或 prism:// 連結貼上或拖曳到 Prism Music，立即開啟。</string>
-    <string name="d_whats_new_intro">Prism Music Desktop %1$s. 的新功能。</string>
+    <string name="d_whats_new_intro">Prism Music %1$s 的新功能。</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">下載 %1$s MB，佔用這台電腦 %2$s MB</string>
     <string name="d_sing_separates_each_song_s_voice">歡唱會在這台電腦上把每首歌的人聲和伴奏分開，不需要伺服器。需要一次性下載：%1$s。</string>
@@ -491,5 +491,7 @@
     <string name="d_party_copied">連結已複製。貼到傳給朋友的訊息裡吧。</string>
     <string name="d_party_waits">如果到時 Prism Music 正在執行，派對會自動開始。</string>
     <string name="d_whats_new_cards">長按一行歌詞，最多選五行，然後按一下「%1$s」。從五種樣式中選一種，再選「%2$s」或「%3$s」，即可儲存或複製卡片。</string>
+    <string name="d_whats_new_home_title">在電腦上更順手</string>
+    <string name="d_whats_new_home">工作列預覽下方有上一首、播放/暫停和下一首按鈕，按 F11 可全螢幕顯示。在「%1$s」中設定其他程式在最上層時也能使用的快速鍵。在「%2$s」中選擇用來播放的喇叭或耳機。</string>
     <string name="d_file_not_here">這首歌的檔案不在這台電腦上</string>
 </resources>

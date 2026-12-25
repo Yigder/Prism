@@ -47,6 +47,16 @@ class TvTranslateRowTest {
         assertEquals(0, com.prism.music.ui.tv.tvChoices(delete.setting.value, (delete.action as TvSettingAction.Choose).options).count { it.icon != null })
     }
 
+    /** 1.9.2: the TV called its own language "Phone's language". */
+    @Test fun theTvsOwnLanguageIsCalledTheTvs() {
+        val start = read { true }
+        val labels = (tvTranslateRow(start, repo).action as TvSettingAction.Choose).options.map { it.first }
+        assertEquals("The TV's language", labels[1])
+        pick(start, "The TV's language")
+        val on = read { it.lyrics.translate && it.lyrics.translateTo == "" }
+        assertEquals("The TV's language", tvTranslateRow(on, repo).setting.value)
+    }
+
     @Test fun theTvTurnsTranslationOnAndOff() {
         val start = read { true }
         assertEquals("Off", tvTranslateRow(start, repo).setting.value)

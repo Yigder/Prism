@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">I-customize ang mga kulay, glass, background, at font sa Mga Setting → Mga Look, o mag-paste ng Look code mula sa phone mo.</string>
     <string name="d_guide_links_title">Mga link at file</string>
     <string name="d_guide_links_body">Mag-paste o mag-drop ng anumang link ng YouTube Music, YouTube, o prism:// sa Prism Music para agad itong mabuksan.</string>
-    <string name="d_whats_new_intro">Narito ang bago sa Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Narito ang bago sa Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB na download, %2$s MB sa computer na ito</string>
     <string name="d_sing_separates_each_song_s_voice">Hinihiwalay ng Kumanta ang boses ng bawat kanta sa musika nito sa computer na ito, nang walang server. Kailangan nito ng isang beses na download: %1$s.</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">Nakopya ang link. I-paste ito sa mensahe sa mga kaibigan mo.</string>
     <string name="d_party_waits">Kusa itong magsisimula kung tumatakbo ang Prism Music noon.</string>
     <string name="d_whats_new_cards">Pindutin nang matagal ang isang linya ng lyrics para pumili ng hanggang lima, saka i-click ang %1$s. Pumili sa limang estilo at sa %2$s o %3$s, saka i-save o kopyahin ang card.</string>
+    <string name="d_whats_new_home_title">Bagay sa computer mo</string>
+    <string name="d_whats_new_home">Nasa ilalim ng preview sa taskbar ang Nakaraan, Play/Pause at Susunod, at pinupuno ng F11 ang screen. Sa %1$s, magtakda ng mga key na gumagana habang ibang program ang nasa harap. Sa %2$s, piliin ang speaker o headphones na patutugtugan.</string>
     <string name="d_file_not_here">Wala sa computer na ito ang file nito</string>
 </resources>

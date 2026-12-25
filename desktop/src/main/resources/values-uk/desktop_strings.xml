@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">Налаштовуй кольори, скло, фони й шрифти в «Налаштування» → «Стилі» або встав код стилю з телефона.</string>
     <string name="d_guide_links_title">Посилання та файли</string>
     <string name="d_guide_links_body">Встав або перетягни в Prism Music будь-яке посилання YouTube Music, YouTube чи prism://, і воно одразу відкриється.</string>
-    <string name="d_whats_new_intro">Що нового в Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Що нового в Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Завантаження %1$s МБ, на цьому комп\'ютері %2$s МБ</string>
     <string name="d_sing_separates_each_song_s_voice">«Спів» відокремлює голос кожної пісні від музики просто на цьому комп\'ютері, без сервера. Потрібне одноразове завантаження: %1$s.</string>
@@ -497,5 +497,7 @@
     <string name="d_party_copied">Посилання скопійовано. Вставте його в повідомлення друзям.</string>
     <string name="d_party_waits">Почнеться сама, якщо Prism Music буде запущено.</string>
     <string name="d_whats_new_cards">Утримуй рядок тексту, вибери до п’яти й натисни «%1$s». Вибери один із п’яти стилів, «%2$s» або «%3$s», і збережи чи скопіюй картку.</string>
+    <string name="d_whats_new_home_title">Як удома на комп’ютері</string>
+    <string name="d_whats_new_home">Під мініатюрою на панелі завдань є кнопки «Назад», «Пауза/Відтворення» та «Вперед», а F11 розгортає на весь екран. У розділі %1$s задай клавіші, які працюють, коли попереду інша програма. У розділі %2$s вибери колонку або навушники для звуку.</string>
     <string name="d_file_not_here">Файлу цієї пісні немає на цьому комп\'ютері</string>
 </resources>

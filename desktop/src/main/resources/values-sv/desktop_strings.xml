@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">Anpassa färger, glas, bakgrunder och typsnitt under Inställningar → Looks, eller klistra in en Look-kod från din telefon.</string>
     <string name="d_guide_links_title">Länkar och filer</string>
     <string name="d_guide_links_body">Klistra in eller släpp en YouTube Music-, YouTube- eller prism://-länk på Prism Music så öppnas den direkt.</string>
-    <string name="d_whats_new_intro">Det här är nytt i Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Det här är nytt i Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB nedladdning, %2$s MB på den här datorn</string>
     <string name="d_sing_separates_each_song_s_voice">Sjung skiljer varje låts röst från musiken på den här datorn, helt utan server. Det kräver en engångsnedladdning: %1$s.</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">Länken är kopierad. Klistra in den i ett meddelande till dina vänner.</string>
     <string name="d_party_waits">Den börjar av sig själv om Prism Music körs då.</string>
     <string name="d_whats_new_cards">Håll på en rad i låttexten för att välja upp till fem och klicka på %1$s. Välj en av fem stilar, %2$s eller %3$s, och spara eller kopiera kortet.</string>
+    <string name="d_whats_new_home_title">Hemma på din dator</string>
+    <string name="d_whats_new_home">Föregående, Spela/Pausa och Nästa finns under förhandsvisningen i aktivitetsfältet, och F11 fyller skärmen. Under %1$s ställer du in tangenter som fungerar när ett annat program är längst fram. Under %2$s väljer du högtalaren eller hörlurarna att spela på.</string>
     <string name="d_file_not_here">Filen finns inte på den här datorn</string>
 </resources>

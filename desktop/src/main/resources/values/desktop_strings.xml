@@ -415,7 +415,7 @@
     <string name="d_guide_looks_body">Customize colors, glass, backgrounds, and fonts in Settings → Looks, or paste a Look code from your phone.</string>
     <string name="d_guide_links_title">Links and files</string>
     <string name="d_guide_links_body">Paste or drop any YouTube Music, YouTube, or prism:// link onto Prism Music to open it right away.</string>
-    <string name="d_whats_new_intro">Here is what is new in Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Here is what is new in Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB download, %2$s MB on this computer</string>
     <string name="d_sing_separates_each_song_s_voice">Sing separates each song\'s voice from its music on this computer, with no server. It needs a one-time download: %1$s.</string>
@@ -508,6 +508,8 @@
     <string name="d_party_waits">It starts by itself if Prism Music is running then.</string>
     <!-- What's new, 1.9.2: lyric cards as this computer has them -->
     <string name="d_whats_new_cards">Hold a line in the lyrics to pick up to five, then click %1$s. Choose one of five styles, %2$s or %3$s, and save or copy the card.</string>
+    <string name="d_whats_new_home_title">At home on your computer</string>
+    <string name="d_whats_new_home">Previous, Play/Pause and Next sit under the taskbar preview, and F11 fills the screen. In %1$s, set keys that work while another program is in front. In %2$s, pick the speaker or headphones to play on.</string>
     <!-- Said after a song's name, when a music file in the queue was moved, deleted or is on another device -->
     <string name="d_file_not_here">Its file isn\'t on this computer</string>
 </resources>

@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">Pas kleuren, glas, achtergronden en lettertypen aan in Instellingen → Looks, of plak een Look-code van je telefoon.</string>
     <string name="d_guide_links_title">Links en bestanden</string>
     <string name="d_guide_links_body">Plak of sleep een YouTube Music-, YouTube- of prism://-link op Prism Music om hem meteen te openen.</string>
-    <string name="d_whats_new_intro">Dit is er nieuw in Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Dit is er nieuw in Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Download van %1$s MB, %2$s MB op deze computer</string>
     <string name="d_sing_separates_each_song_s_voice">Meezingen scheidt de stem van elk nummer van de muziek op deze computer, zonder server. Er is eenmalig een download nodig: %1$s.</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">Link gekopieerd. Plak hem in een bericht aan je vrienden.</string>
     <string name="d_party_waits">Het begint vanzelf als Prism Music dan draait.</string>
     <string name="d_whats_new_cards">Houd een regel van de songtekst vast om er tot vijf te kiezen en klik op %1$s. Kies een van vijf stijlen, %2$s of %3$s, en bewaar of kopieer de kaart.</string>
+    <string name="d_whats_new_home_title">Helemaal thuis op je computer</string>
+    <string name="d_whats_new_home">Vorige, Afspelen/Pauzeren en Volgende staan onder het voorbeeld op de taakbalk, en F11 vult het scherm. Stel bij %1$s toetsen in die ook werken als een ander programma vooraan staat. Kies bij %2$s de luidspreker of koptelefoon om op af te spelen.</string>
     <string name="d_file_not_here">Het bestand staat niet op deze computer</string>
 </resources>

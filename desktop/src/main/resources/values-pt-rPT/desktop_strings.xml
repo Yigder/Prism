@@ -403,7 +403,7 @@
     <string name="d_guide_looks_body">Personaliza cores, vidro, fundos e tipos de letra em Definições → Visuais, ou cola um código de Visual do teu telemóvel.</string>
     <string name="d_guide_links_title">Ligações e ficheiros</string>
     <string name="d_guide_links_body">Cola ou larga qualquer ligação do YouTube Music, do YouTube ou prism:// no Prism Music para a abrir logo.</string>
-    <string name="d_whats_new_intro">Eis as novidades do Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Eis as novidades do Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Transferência de %1$s MB, %2$s MB neste computador</string>
     <string name="d_sing_separates_each_song_s_voice">O Cantar separa a voz de cada música do instrumental neste computador, sem servidor. Precisa de uma transferência única: %1$s.</string>
@@ -495,5 +495,7 @@
     <string name="d_party_copied">Ligação copiada. Cola-a numa mensagem aos teus amigos.</string>
     <string name="d_party_waits">Começa sozinha se o Prism Music estiver em execução nessa altura.</string>
     <string name="d_whats_new_cards">Mantém premida uma linha da letra para escolher até cinco e clica em %1$s. Escolhe um de cinco estilos, %2$s ou %3$s, e guarda ou copia o cartão.</string>
+    <string name="d_whats_new_home_title">Em casa no teu computador</string>
+    <string name="d_whats_new_home">Anterior, Reproduzir/Pausar e Seguinte ficam por baixo da pré-visualização na barra de tarefas, e F11 ocupa o ecrã inteiro. Em %1$s, define teclas que funcionam com outro programa em primeiro plano. Em %2$s, escolhe a coluna ou os auscultadores para ouvir.</string>
     <string name="d_file_not_here">O ficheiro dela não está neste computador</string>
 </resources>

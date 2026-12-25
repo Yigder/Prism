@@ -56,6 +56,10 @@ internal fun tvDeleteDownloadsRow(count: Int, bytes: Long, removeAll: () -> Unit
 internal fun tvChoices(value: String?, options: List<Pair<String, () -> Unit>>): List<TvAction> =
     options.map { (label, pick) -> TvAction(label, PrismIcons.Check.takeIf { label == value }, pick) }
 
+/** A "Translate into" choice on the TV: the phone's words, but "The TV's language" for the device's own. */
+private fun tvTranslateLabel(code: String): String =
+    if (code.isEmpty()) tr(R.string.tv_language_tv) else com.prism.music.ui.screens.settings.translateLabel(code)
+
 /**
  * I10 (1.8.8.5, #611): "Translate into" on the TV, as the phone's Lyrics settings have it (Off, or a language). The TV
  * already drew a translation under each line, but only a phone could turn it on.
@@ -65,9 +69,9 @@ internal fun tvTranslateRow(s: com.prism.music.data.prefs.AppSettings, prefs: co
     val now = com.prism.music.ui.screens.settings.translateToMerged(s.lyrics.translate, s.lyrics.translateTo)
     val codes = listOf(off) + com.prism.music.ui.screens.settings.LS_TRANSLATE_LANGUAGES.map { it.first }
     return TvSettingRow(
-        TvSetting(tr(R.string.translate_into), com.prism.music.ui.screens.settings.translateLabel(now), info = tr(R.string.for_songs_in_another_language_machine)),
+        TvSetting(tr(R.string.translate_into), tvTranslateLabel(now), info = tr(R.string.for_songs_in_another_language_machine)),
         TvSettingAction.Choose(codes.map { code ->
-            com.prism.music.ui.screens.settings.translateLabel(code) to {
+            tvTranslateLabel(code) to {
                 if (code == off) prefs.setLyricsTranslate(false) else { prefs.setLyricsTranslateTo(code); prefs.setLyricsTranslate(true) }
             }
         }),
@@ -198,6 +202,8 @@ fun TvSettingsPlace(nav: TvNav) {
     val app = context.applicationContext
     val sayLater: (String) -> Unit = { Toast.makeText(app, it, Toast.LENGTH_LONG).show() }
     fun percent(v: Float) = tr(R.string.tv_percent, (v * 100).toInt())
+    val here = remember { booleanArrayOf(false) }
+    androidx.compose.runtime.DisposableEffect(Unit) { here[0] = true; onDispose { here[0] = false } }
     // #535: what the caches hold, read off the main thread (again after a clear).
     var cacheVersion by remember { mutableIntStateOf(0) }
     val cacheBytes by androidx.compose.runtime.produceState<Long?>(null, cacheVersion) {
@@ -249,7 +255,12 @@ fun TvSettingsPlace(nav: TvNav) {
             TvSettingRow(
                 TvSetting(tr(R.string.tv_sing_on_tv), sing.label(), info = tr(R.string.tv_sing_info)),
                 // On the app's scope: leaving Settings doesn't cut the check short (it switches Sing back off itself).
-                TvSettingAction.Run { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { sayLater(TvSing.check(c)) } },
+                // A card while Settings is open: a toast cut the answer off after two lines.
+                TvSettingAction.Run { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                    val answer = TvSing.check(c)
+                    if (here[0] && choosing == null && !pickingLight && !pickingLyricsStyle) info = TvSetting(tr(R.string.tv_sing_on_tv), info = answer)
+                    else sayLater(answer)
+                } },
             ),
         ) },
         TvSettingGroup(tr(R.string.tv_ambient_screen), PrismIcons.Moon, emptyList()) to { listOf(
@@ -323,6 +334,7 @@ fun TvSettingsPlace(nav: TvNav) {
                 }
             },
             onInfo = { i -> info = rows.getOrNull(i)?.setting },
+            panelOpen = choosing != null || info != null || pickingLight || pickingLyricsStyle,
         )
         choosing?.let { (title, options) ->
             BackHandler { choosing = null }

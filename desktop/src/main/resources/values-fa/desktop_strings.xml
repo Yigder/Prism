@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">رنگ‌ها، شیشه، پس‌زمینه‌ها و قلم‌ها را در تنظیمات ← پوسته‌ها شخصی‌سازی کنید، یا کد یک پوسته را از گوشی خود جای‌گذاری کنید.</string>
     <string name="d_guide_links_title">پیوندها و فایل‌ها</string>
     <string name="d_guide_links_body">هر پیوند YouTube Music، YouTube یا prism:// را در Prism Music جای‌گذاری کنید یا روی آن رها کنید تا بلافاصله باز شود.</string>
-    <string name="d_whats_new_intro">تازه‌های Prism Music Desktop %1$s اینجاست.</string>
+    <string name="d_whats_new_intro">تازه‌های Prism Music %1$s اینجاست.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">دانلود %1$s مگابایت، %2$s مگابایت روی این رایانه</string>
     <string name="d_sing_separates_each_song_s_voice">همخوانی صدای هر آهنگ را روی همین رایانه از موسیقی‌اش جدا می‌کند، بدون سرور. به یک دانلود یک‌باره نیاز دارد: %1$s.</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">پیوند کپی شد. آن را در پیامی به دوستانتان بچسبانید.</string>
     <string name="d_party_waits">اگر آن زمان Prism Music در حال اجرا باشد، خودش شروع می‌شود.</string>
     <string name="d_whats_new_cards">روی یک سطر متن ترانه نگه دارید تا حداکثر پنج سطر را انتخاب کنید، سپس روی %1$s کلیک کنید. یکی از پنج سبک و %2$s یا %3$s را انتخاب کنید و کارت را ذخیره یا کپی کنید.</string>
+    <string name="d_whats_new_home_title">سازگار با رایانهٔ شما</string>
+    <string name="d_whats_new_home">دکمه‌های قبلی، پخش/مکث و بعدی زیر پیش‌نمایش نوار وظیفه هستند و F11 کل صفحه را پر می‌کند. در %1$s کلیدهایی تعیین کنید که وقتی برنامهٔ دیگری جلو است هم کار کنند. در %2$s بلندگو یا هدفون پخش را انتخاب کنید.</string>
     <string name="d_file_not_here">فایل آن روی این رایانه نیست</string>
 </resources>

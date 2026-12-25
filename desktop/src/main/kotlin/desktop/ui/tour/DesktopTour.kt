@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.tr
 import desktop.app.BuildInfo
+import desktop.app.Os
+import desktop.ui.settings.SettingsPage
 import desktop.ui.state.Route
 import desktop.ui.theme.PrismDesktopTheme
 
@@ -330,6 +332,9 @@ fun DesktopGuideScreen(
     }
 }
 
+/** A row's place, named as Settings shows it: "Settings → page → row". */
+private fun settingsPath(page: SettingsPage, row: String): String = listOf(tr(R.string.settings), page.title, row).joinToString(" → ")
+
 /** Short, plain-worded What's new dialog for Prism Desktop (B46). */
 @Composable
 fun DesktopWhatsNewDialog(
@@ -337,12 +342,18 @@ fun DesktopWhatsNewDialog(
     onDismiss: () -> Unit,
 ) {
     val pages = remember(version) {
-        listOf(
+        listOfNotNull(
             tr(R.string.whats_new) to tr(R.string.d_whats_new_intro, version),
             // 1.9.2: what Windows has of it. The radios don't learn from skips here and a card has no video.
             tr(R.string.tour_192_lyrics_title) to tr(
                 R.string.d_whats_new_cards,
                 tr(R.string.lyric_share_button), tr(R.string.lyric_share_story), tr(R.string.lyric_share_square),
+            ),
+            // The taskbar buttons and shortcuts anywhere are Windows only.
+            if (Os.isLinux) null else tr(R.string.d_whats_new_home_title) to tr(
+                R.string.d_whats_new_home,
+                settingsPath(SettingsPage.KEYS_MOUSE, tr(R.string.d_hotkeys)),
+                settingsPath(SettingsPage.PLAYER, tr(R.string.output_device)),
             ),
         )
     }

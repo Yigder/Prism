@@ -402,7 +402,7 @@
     <string name="d_guide_looks_body">A színeket, az üveghatást, a hátteret és a betűtípusokat a Beállítások → Arculatok alatt szabhatod testre, vagy illessz be egy arculatkódot a telefonodról.</string>
     <string name="d_guide_links_title">Linkek és fájlok</string>
     <string name="d_guide_links_body">Illessz be vagy húzz a Prism Musicra bármilyen YouTube Music, YouTube vagy prism:// linket, és azonnal megnyílik.</string>
-    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Music Desktop %1$s verziójában.</string>
+    <string name="d_whats_new_intro">Ezek az újdonságok a Prism Music %1$s verziójában.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">%1$s MB letöltés, %2$s MB ezen a számítógépen</string>
     <string name="d_sing_separates_each_song_s_voice">Az Éneklés ezen a számítógépen választja szét minden dal énekhangját a zenétől, szerver nélkül. Egyszeri letöltés kell hozzá: %1$s.</string>
@@ -493,5 +493,7 @@
     <string name="d_party_copied">Link másolva. Illeszd be egy üzenetbe a barátaidnak.</string>
     <string name="d_party_waits">Magától elindul, ha a Prism Music akkor fut.</string>
     <string name="d_whats_new_cards">Tartsd nyomva a dalszöveg egy sorát, válassz legfeljebb ötöt, majd kattints: %1$s. Válassz az öt stílus közül, valamint: %2$s vagy %3$s, aztán mentsd vagy másold a kártyát.</string>
+    <string name="d_whats_new_home_title">Otthon a számítógépeden</string>
+    <string name="d_whats_new_home">Az Előző, a Lejátszás/Szünet és a Következő gomb a tálca előnézete alatt van, az F11 pedig teljes képernyőre vált. Itt: %1$s, olyan billentyűket állíthatsz be, amelyek akkor is működnek, ha másik program van elöl. Itt: %2$s, kiválaszthatod a lejátszáshoz a hangszórót vagy fejhallgatót.</string>
     <string name="d_file_not_here">A fájlja nincs ezen a számítógépen</string>
 </resources>

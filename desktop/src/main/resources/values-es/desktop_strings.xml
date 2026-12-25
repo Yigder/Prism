@@ -403,7 +403,7 @@
     <string name="d_guide_looks_body">Personaliza colores, cristal, fondos y fuentes en Configuración → Looks, o pega un código de Look desde tu teléfono.</string>
     <string name="d_guide_links_title">Enlaces y archivos</string>
     <string name="d_guide_links_body">Pega o suelta en Prism Music cualquier enlace de YouTube Music, YouTube o prism:// para abrirlo al instante.</string>
-    <string name="d_whats_new_intro">Esto es lo nuevo de Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Esto es lo nuevo de Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Descarga de %1$s MB, %2$s MB en este equipo</string>
     <string name="d_sing_separates_each_song_s_voice">Cantar separa la voz de cada canción de su música en este equipo, sin servidor. Necesita una descarga única: %1$s.</string>
@@ -495,5 +495,7 @@
     <string name="d_party_copied">Enlace copiado. Pégalo en un mensaje a tus amigos.</string>
     <string name="d_party_waits">Empieza sola si Prism Music está en marcha en ese momento.</string>
     <string name="d_whats_new_cards">Mantén pulsada una línea de la letra para elegir hasta cinco y haz clic en %1$s. Elige uno de cinco estilos, %2$s o %3$s, y guarda o copia la tarjeta.</string>
+    <string name="d_whats_new_home_title">Como en casa en tu computadora</string>
+    <string name="d_whats_new_home">Anterior, Reproducir/Pausa y Siguiente están bajo la vista previa de la barra de tareas, y F11 ocupa toda la pantalla. En %1$s, asigna teclas que funcionan con otro programa en primer plano. En %2$s, elige el altavoz o los auriculares en los que sonará.</string>
     <string name="d_file_not_here">Su archivo no está en esta computadora</string>
 </resources>

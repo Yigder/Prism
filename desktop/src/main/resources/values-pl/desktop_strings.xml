@@ -404,7 +404,7 @@
     <string name="d_guide_looks_body">Dostosuj kolory, szkło, tła i czcionki w Ustawienia → Looki albo wklej kod Looka z telefonu.</string>
     <string name="d_guide_links_title">Linki i pliki</string>
     <string name="d_guide_links_body">Wklej lub upuść link do YouTube Music, YouTube albo prism:// na Prism Music, aby od razu go otworzyć.</string>
-    <string name="d_whats_new_intro">Oto nowości w Prism Music Desktop %1$s.</string>
+    <string name="d_whats_new_intro">Oto nowości w Prism Music %1$s.</string>
     <!-- desktop/sing -->
     <string name="d_mb_download_mb_on_this_computer">Pobieranie %1$s MB, %2$s MB na tym komputerze</string>
     <string name="d_sing_separates_each_song_s_voice">Śpiewaj oddziela głos każdego utworu od muzyki na tym komputerze, bez serwera. Potrzebuje jednorazowego pobrania: %1$s.</string>
@@ -497,5 +497,7 @@
     <string name="d_party_copied">Skopiowano link. Wklej go w wiadomości do znajomych.</string>
     <string name="d_party_waits">Zacznie się sama, jeśli Prism Music będzie wtedy uruchomiony.</string>
     <string name="d_whats_new_cards">Przytrzymaj wers tekstu, wybierz do pięciu i kliknij %1$s. Wybierz jeden z pięciu stylów oraz %2$s lub %3$s, a potem zapisz lub skopiuj kartę.</string>
+    <string name="d_whats_new_home_title">Jak u siebie na komputerze</string>
+    <string name="d_whats_new_home">Pod podglądem na pasku zadań są Poprzedni, Odtwórz/Wstrzymaj i Następny, a F11 włącza pełny ekran. W %1$s ustaw klawisze, które działają, gdy na wierzchu jest inny program. W %2$s wybierz głośnik lub słuchawki do odtwarzania.</string>
     <string name="d_file_not_here">Jego pliku nie ma na tym komputerze</string>
 </resources>
