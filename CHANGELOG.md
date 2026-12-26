@@ -93,6 +93,8 @@ The new things below are in the Android app; a line says so when it is on Window
 - **Back after a link:** from an album, artist or playlist that a link in another app opened, Back returns to that app.
 - **A link to a video that won't play:** Prism Music says why in plain words: private, removed, not available in your country or age-restricted. An age-restricted one says so right away when you're signed out.
 - **Music videos in landscape:** the video in the two-column player has its own Full screen and picture in picture buttons, so after leaving full screen you can go back, on a tablet on a stand or a car screen too (#884, #422).
+- **Lyrics from KuGou** are found again for artists whose name is written in another case there: KuGou moved its song search.
+- **Searching for an artist** that comes back empty is asked once more before Prism Music says there is nothing.
 - **Long lines on lyric cards are no longer cut off:** the words get smaller until all of them fit.
 - **Long playlists arrive whole:** adding or importing one takes every song, and Prism Music says when a list had to be cut.
 - **Lyrics in your own files on Android 10:** Prism Music asks Android first, so saving words into another app's music file works.

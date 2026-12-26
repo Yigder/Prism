@@ -36,7 +36,7 @@ class KuGouSongSearchTest {
     private val repo = LyricsRepository(http, dao, ytm, { settings })
     private val song = Song("iKtOlv89DZk", "Nothing Personal", listOf(ArtistRef("KAIRO")), null, 172)
 
-    /** KuGou's real song_search_v2 answer for "KAIRO Nothing Personal" (2026-11-09). */
+    /** KuGou's real api/v3/search/song answer for "KAIRO Nothing Personal" (2026-12-25). */
     private val results = InnerTube.json.parseToJsonElement(
         javaClass.getResourceAsStream("/kugou/song-search-kairo-nothing-personal.json")!!.readBytes().toString(Charsets.UTF_8))
 
@@ -44,18 +44,18 @@ class KuGouSongSearchTest {
         repo.kuGouSongHashes(results, Song("x", title, listOf(ArtistRef(artist)), null, sec))
 
     @Test fun picksKairosNothingPersonal() {
-        assertEquals(listOf("35F6828CB6C5808D55749DAE307F56D1"), hashes("Nothing Personal", "KAIRO", 172))
-        // Unknown length: still only Kairo's, not AX!A's or Dante Ray's "Nothing Personal".
-        assertEquals(listOf("35F6828CB6C5808D55749DAE307F56D1"), hashes("Nothing Personal", "KAIRO", 0))
+        assertEquals(listOf("35f6828cb6c5808d55749dae307f56d1"), hashes("Nothing Personal", "KAIRO", 172))
+        // Unknown length: still only Kairo's, not Neno's or KIKIBITE's "Nothing Personal".
+        assertEquals(listOf("35f6828cb6c5808d55749dae307f56d1"), hashes("Nothing Personal", "KAIRO", 0))
     }
 
     @Test fun otherSingersTitlesAndLengthsAreLeftOut() {
-        // AX!A's "Nothing Personal (Explicit)" is 211 s, but not KAIRO's.
-        assertEquals(emptyList<String>(), hashes("Nothing Personal", "KAIRO", 211))
-        // Dante Ray's own song is found, and Kairo's isn't taken for it.
-        assertEquals(listOf("CD750590D7EDB3B0F48489190D86DE41"), hashes("Nothing Personal", "Dante Ray", 261))
+        // Better Luck Never's "Nothing Personal (Explicit)" is 216 s, but not KAIRO's.
+        assertEquals(emptyList<String>(), hashes("Nothing Personal", "KAIRO", 216))
+        // Neno's own song is found, and Kairo's isn't taken for it.
+        assertEquals(listOf("2fa1261c85701d2dd729556fb920548c"), hashes("Nothing Personal", "Neno", 235))
         // Same singer and length, another title.
-        assertEquals(listOf("4E6E9828128348189B2644064E33C733"), hashes("Movie Star", "KAIRO", 172))
+        assertEquals(listOf("4e6e9828128348189b2644064e33c733"), hashes("Movie Star", "KAIRO", 172))
         // More than 8 s off.
         assertEquals(emptyList<String>(), hashes("Nothing Personal", "KAIRO", 185))
     }

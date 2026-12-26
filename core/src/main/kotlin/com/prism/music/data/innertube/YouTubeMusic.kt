@@ -61,6 +61,8 @@ class YouTubeMusic(
 ) {
     companion object {
         private const val SUGGEST = "music/get_search_suggestions"
+        /** How long an empty search for artists waits before it is asked once more. */
+        private const val ARTISTS_AGAIN_MS = 400L
         /** I305: the most releases (or other grid items) one "See all" page follows its continuations to. */
         const val GRID_LIMIT = 500
         /** I326: cap when following a finite temporary queue's `next` continuations into a playlist page. */
@@ -787,10 +789,18 @@ class YouTubeMusic(
     /** A search nobody tapped for (matching an import): not sent while searches are refused. */
     suspend fun searchByItself(query: String, filter: SearchFilter): SearchResult {
         refusal("search")?.let { throw it }
-        return search(query, filter)
+        return searchOnce(query, filter)
     }
 
+    /** A search. One for artists that comes back empty is asked once more: YouTube sometimes answers it so by mistake. */
     suspend fun search(query: String, filter: SearchFilter, continuation: String? = null, others: Boolean = false): SearchResult {
+        val found = searchOnce(query, filter, continuation, others)
+        if (filter != SearchFilter.ARTISTS || continuation != null || query.isBlank() || found.items.isNotEmpty()) return found
+        kotlinx.coroutines.delay(ARTISTS_AGAIN_MS)
+        return try { searchOnce(query, filter, null, others) } catch (e: YouTubeRefusedException) { throw e } catch (e: java.io.IOException) { found }
+    }
+
+    private suspend fun searchOnce(query: String, filter: SearchFilter, continuation: String? = null, others: Boolean = false): SearchResult {
         if (filter == SearchFilter.LIVE) return searchLive(query, continuation)
         val body = if (continuation != null) buildJsonObject { put("continuation", continuation) } else buildJsonObject {
             put("query", query)

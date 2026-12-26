@@ -550,7 +550,7 @@ class LibraryRepository(private val c: AppContainer) {
     private suspend fun photoByName(name: String): String? {
         val first = name.split(", ", " & ").first().trim()
         for (n in listOf(name, first).distinct()) {
-            val items = runCatching { c.ytm.search(n, com.prism.music.data.innertube.SearchFilter.ARTISTS).items }.getOrNull() ?: continue
+            val items = runCatching { c.ytm.searchByItself(n, com.prism.music.data.innertube.SearchFilter.ARTISTS).items }.getOrNull() ?: continue
             val want = com.prism.music.data.innertube.SearchRank.norm(n)
             items.filterIsInstance<ArtistItem>().firstOrNull { com.prism.music.data.innertube.SearchRank.norm(it.title) == want }
                 ?.thumbnail?.let { return it }
