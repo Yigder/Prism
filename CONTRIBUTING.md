@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 640px)" srcset="docs/readme/look/head-contributing-m.webp"><img src="docs/readme/look/head-contributing.webp" width="100%" alt="Prism Music: help out. Bug reports, ideas, translations and code."></picture>
+
 # Contributing to Prism
 
 Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome.

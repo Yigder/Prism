@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 640px)" srcset="docs/readme/look/head-changes-m.webp"><img src="docs/readme/look/head-changes.webp" width="100%" alt="Prism Music: every change. What came with each version, newest first."></picture>
+
 # Changelog
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).

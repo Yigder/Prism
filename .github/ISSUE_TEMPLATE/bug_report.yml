@@ -4,7 +4,10 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thanks for reporting. The more detail, the faster it gets fixed. Please leave out anything personal (account names, emails, cookies).
+      value: |
+        <picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Yigder/Prism/main/docs/readme/look/head-issues-m.webp"><img src="https://raw.githubusercontent.com/Yigder/Prism/main/docs/readme/look/head-issues.webp" width="100%" alt="Prism Music: report a problem. The more you can say, the sooner it is fixed."></picture>
+
+        Thanks for reporting. The more detail, the faster it gets fixed. Please leave out anything personal (account names, emails, cookies).
   - type: input
     id: version
     attributes:
