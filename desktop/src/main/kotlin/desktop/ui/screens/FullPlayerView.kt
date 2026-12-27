@@ -133,6 +133,7 @@ import desktop.player.PlayerState
 import desktop.ui.components.CoverArt
 import desktop.ui.components.accessibleButtonSemantics
 import desktop.ui.components.desktopFocusRing
+import desktop.ui.input.LocalGamepadConnected
 import desktop.ui.live.AwayPlayer
 import desktop.ui.live.AwayView
 import desktop.ui.live.LiveLine
@@ -415,8 +416,10 @@ fun FullPlayerView(
         var moves by remember { mutableIntStateOf(0) }
         var controlsAway by remember { mutableStateOf(false) }
         // Over a full-window canvas the controls fade the same way, unless Canvas's "Keep the controls" is on.
+        // A gamepad moves focus without producing mouse motion.
+        val gamepad = LocalGamepadConnected.current
         // (Minimized counts as before it: the controls are as they were when it's back.)
-        val autoHide = (if (away == null) state.playing else runs) &&
+        val autoHide = !gamepad && (if (away == null) state.playing else runs) &&
             ((lyricsShown && settings.view.panelPlayer == PanelPlayer.AUTO_HIDE) || (canvasFull && !settings.behavior.canvas.keepControls))
         LaunchedEffect(moves, autoHide) {
             controlsAway = false
@@ -630,7 +633,7 @@ fun FullPlayerView(
         // The phone's song: where it plays, and "Play here", at the top in the middle.
         if (away != null) AwayCapsule(away, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
 
-        // Top-left Esc pill
+        // Show the active input's way back to browsing.
         Row(
             Modifier.align(Alignment.TopStart).padding(start = 20.dp, top = 14.dp).clip(shapes.pill)
                 .border(1.dp, colors.fullPlayerOnBg.copy(alpha = 0.2f), shapes.pill).clickable(onClick = onClose)
@@ -638,7 +641,10 @@ fun FullPlayerView(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Icon(PrismIcons.ChevronDown, tr(R.string.d_close_player), tint = colors.fullPlayerMuted, modifier = Modifier.size(14.dp))
-            Text("Esc", style = MaterialTheme.typography.labelMedium, color = colors.fullPlayerMuted)
+            Text(
+                if (gamepad) "B  " + tr(R.string.back) else "Esc",
+                style = MaterialTheme.typography.labelMedium, color = colors.fullPlayerMuted,
+            )
         }
         // #895: put the side panel away, or bring it back. A narrow window opens it from Queue, as before.
         if (!twoOfThree) PanelToggle(panelHidden, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp)) { hidePanel(!panelHidden) }

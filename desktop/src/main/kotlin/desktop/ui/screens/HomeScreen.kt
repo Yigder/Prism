@@ -323,7 +323,10 @@ private fun HomeTopRow(greeting: String, dateLabel: String, showGreeting: Boolea
         Box(
             modifier = Modifier.padding(top = 4.dp).clip(shapes.hintPill).background(colors.hintPillBg).padding(horizontal = 12.dp, vertical = 7.dp),
         ) {
-            Text(tr(R.string.d_home_shortcuts_hint), style = MaterialTheme.typography.labelMedium, color = colors.hintPillText)
+            val hint = if (desktop.ui.input.LocalGamepadConnected.current) {
+                "LB  ${tr(R.string.widget_previous)}   ·   RB  ${tr(R.string.widget_next)}   ·   LT / RT  ${tr(R.string.volume)}"
+            } else tr(R.string.d_home_shortcuts_hint)
+            Text(hint, style = MaterialTheme.typography.labelMedium, color = colors.hintPillText)
         }
     }
     // The greeting needs about 340 dp; with the shortcut hint beside it that is under 700 dp of page: the hint goes under it then.

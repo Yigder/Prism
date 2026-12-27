@@ -69,6 +69,7 @@ object Licenses {
         // Dual licensed; Prism uses it under Apache-2.0.
         Library("Java Native Access (JNA)", "Timothy Wall, Matthias Bläsing and others", "Apache-2.0 (or LGPL-2.1)",
             listOf("jna", "apache-2.0"), "https://github.com/java-native-access/jna", listOf("net.java.dev.jna")),
+        Library("SDL 3 (Linux gamepads)", "Sam Lantinga and contributors", "zlib", listOf("sdl3"), "https://libsdl.org"),
         // The sign-in page's pairing QR code; the same library and version as on the phone.
         Library("ZXing (QR codes)", "The ZXing authors", "Apache-2.0", listOf("apache-2.0"), "https://github.com/zxing/zxing",
             listOf("com.google.zxing")),
