@@ -57,6 +57,7 @@ import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.PrismTokens
 import desktop.player.PlayerState
 import desktop.ui.components.CoverArt
+import desktop.ui.input.LocalGamepadConnected
 import desktop.ui.lyrics.FullPlayerLyricsPane
 import desktop.ui.lyrics.LyricsLoader
 import desktop.ui.lyrics.PlayerLyrics
@@ -97,9 +98,10 @@ fun FullWindowView(
     val blurred = rememberFullArtworkBlur(art.takeIf { coverShown && !fullScreen || ground == LyricsBackground.BLUR })
     var moves by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(true) }
-    LaunchedEffect(moves, s.immersiveControls) {
+    val keepControls = s.immersiveControls || LocalGamepadConnected.current
+    LaunchedEffect(moves, keepControls) {
         shown = true
-        if (!s.immersiveControls) { delay(FULL_WINDOW_CONTROLS_MS); shown = false }
+        if (!keepControls) { delay(FULL_WINDOW_CONTROLS_MS); shown = false }
     }
     Box(
         modifier.fillMaxSize().background(Color.Black).testTag("full_window_view")

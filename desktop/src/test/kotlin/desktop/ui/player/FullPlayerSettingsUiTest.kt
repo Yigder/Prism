@@ -49,6 +49,7 @@ import com.prism.music.data.prefs.VolumeControl
 import desktop.os.ScreenAwake
 import desktop.player.PlayerState
 import desktop.ui.components.LocalDesktopImageLoader
+import desktop.ui.input.LocalGamepadConnected
 import desktop.ui.lyrics.LyricsLoader
 import desktop.ui.screens.FullPlayerView
 import desktop.ui.screens.PlayerPageMemory
@@ -86,9 +87,10 @@ class FullPlayerSettingsUiTest {
         lyrics: LyricsLoader = LyricsLoader.None,
         outputDevice: (() -> String?)? = null,
         tab: FullPlayerTab = FullPlayerTab.UP_NEXT,
+        gamepad: Boolean = false,
     ): Calls {
         rule.setContent {
-            CompositionLocalProvider(LocalDesktopImageLoader provides PlayerTestKit.imageLoader()) {
+            CompositionLocalProvider(LocalDesktopImageLoader provides PlayerTestKit.imageLoader(), LocalGamepadConnected provides gamepad) {
                 PrismDesktopTheme(settings = s, systemDark = true) {
                     FullPlayerView(
                         state = st, liked = false, activeTab = tab, onSelectTab = { calls.log += "tab $it" }, onClose = {},
@@ -529,6 +531,13 @@ class FullPlayerSettingsUiTest {
 
     @Test fun fullWindowControlsKept() {
         show(base.copy(immersivePlayer = true, immersiveControls = true))
+        rule.mainClock.advanceTimeBy(4_000)
+        rule.waitForIdle()
+        assertTrue(exists("full_window_controls"))
+    }
+
+    @Test fun fullWindowControlsStayVisibleWithGamepadAndIdleMouse() {
+        show(base.copy(immersivePlayer = true), state(playing = true), gamepad = true)
         rule.mainClock.advanceTimeBy(4_000)
         rule.waitForIdle()
         assertTrue(exists("full_window_controls"))

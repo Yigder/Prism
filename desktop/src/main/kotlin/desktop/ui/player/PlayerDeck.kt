@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -42,6 +43,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -52,9 +55,15 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +81,8 @@ import com.prism.music.ui.player.scrubberFill
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.PrismTokens
 import desktop.player.RepeatMode
+import desktop.ui.components.desktopFocusRing
+import desktop.ui.input.LocalGamepadConnected
 import desktop.ui.theme.PrismDesktopTheme
 import com.prism.music.ui.theme.PrismIcons as Glyphs
 
@@ -342,6 +353,12 @@ fun TransportControls(
     val c = ink()
     val playSize = when { minimal -> 76.dp; small -> 48.dp; else -> 60.dp }
     val skip = if (small) 26.dp else 32.dp
+    // Start on a useful control, so A plays immediately and left/right reach the adjacent tracks.
+    val playFocus = if (LocalGamepadConnected.current) {
+        val requester = remember { FocusRequester() }
+        LaunchedEffect(requester) { requester.requestFocus() }
+        Modifier.focusRequester(requester).desktopFocusRing(CircleShape, Color.White).padding(5.dp)
+    } else Modifier
     Row(
         modifier.fillMaxWidth().testTag("full_player_transport_${style.name.lowercase()}"),
         horizontalArrangement = Arrangement.spacedBy(if (small) 12.dp else 20.dp, Alignment.CenterHorizontally),
@@ -354,7 +371,7 @@ fun TransportControls(
         )
         if (style == TransportStyle.GLYPHS) {
             Box(
-                Modifier.size(playSize).clip(CircleShape).clickable(onClick = onTogglePlay).testTag("full_player_play_pause"),
+                playFocus.size(playSize).clip(CircleShape).clickable(onClick = onTogglePlay).testTag("full_player_play_pause"),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -362,7 +379,7 @@ fun TransportControls(
                     if (playing) tr(R.string.widget_pause) else tr(R.string.widget_play), tint = c, modifier = Modifier.size(playSize * 0.62f),
                 )
             }
-        } else PlayDisc(playing, filled = style == TransportStyle.BUTTON, ring = s.view.playRing, size = playSize, onClick = onTogglePlay)
+        } else PlayDisc(playing, filled = style == TransportStyle.BUTTON, ring = s.view.playRing, size = playSize, onClick = onTogglePlay, modifier = playFocus)
         if (skips) SkipGlyph(
             Glyphs.named(if (style == TransportStyle.GLYPHS) "Forward" else "Next"), tr(R.string.widget_next), skip, c,
             onClick = onNext, onHold = if (hold > 0) ({ onSeekBy(hold) }) else null, tag = "full_player_next",
@@ -377,11 +394,11 @@ fun TransportControls(
 
 /** Play / pause in a disc, filled or on glass, edged with the split light when [ring] (the phone's PlayDisc). */
 @Composable
-private fun PlayDisc(playing: Boolean, filled: Boolean, ring: Boolean, size: Dp, onClick: () -> Unit) {
+private fun PlayDisc(playing: Boolean, filled: Boolean, ring: Boolean, size: Dp, onClick: () -> Unit, modifier: Modifier) {
     val c = ink()
     val bg = PrismDesktopTheme.colors
     Box(
-        Modifier.size(size).clip(CircleShape)
+        modifier.size(size).clip(CircleShape)
             .background(if (filled) bg.fullPlayerButtonBg else c.copy(alpha = 0.10f))
             .then(if (ring) Modifier.border(2.dp, PrismTokens.spectrumRing(), CircleShape) else Modifier)
             .clickable(onClick = onClick).testTag("full_player_play_pause"),
@@ -405,7 +422,11 @@ private fun SkipGlyph(icon: ImageVector, description: String, size: Dp, tint: Co
             .semantics { contentDescription = description }
             .then(
                 if (onHold == null) Modifier.clickable(onClick = onClick)
-                else Modifier.pointerInput(Unit) {
+                else Modifier.semantics { onClick { tap(); true } }.onKeyEvent { event ->
+                    if (event.key != Key.Enter) return@onKeyEvent false
+                    if (event.type == KeyEventType.KeyUp) tap()
+                    true
+                }.focusable().pointerInput(Unit) {
                     awaitEachGesture {
                         awaitFirstDown()
                         var up = false

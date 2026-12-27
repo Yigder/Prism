@@ -896,10 +896,16 @@ fun main(args: Array<String>) {
                             desktop.ui.sync.OnceOverlay(once) { navigator.navigate(Route.Settings(desktop.ui.settings.SettingsPage.ACCOUNTS_SHARING.key)) }
                             // desktop/sound (B21): Mix it yourself's editor, where the player keeps transitions.
                             val mixItYourself = remember(player) { desktop.ui.mix.MixItYourself.of(player, settingsRepo) }
+                            var padConnected by remember(window) { mutableStateOf(false) }
+                            DisposableEffect(window) {
+                                val gamepad = desktop.os.LinuxGamepad.listen(window) { padConnected = it }
+                                onDispose { gamepad?.close() }
+                            }
                             CompositionLocalProvider(
                                 desktop.data.extras.LocalSongExtras provides songExtras, desktop.sing.LocalSing provides singParts, desktop.recognize.LocalRecognize provides recognize,
                                 desktop.canvas.LocalDesktopCanvas provides canvas, desktop.video.LocalMusicVideos provides musicVideos,
                                 desktop.ui.mix.LocalMixItYourself provides mixItYourself,
+                                desktop.ui.input.LocalGamepadConnected provides padConnected,
                             ) {
                             PrismDesktopShell(
                                 fullPlayerRequests = fullPlayerRequests,

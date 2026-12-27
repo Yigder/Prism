@@ -46,6 +46,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -96,8 +97,11 @@ import desktop.ui.components.InteractiveBar
 import desktop.ui.components.PrismLogo
 import desktop.ui.components.accessibleButtonSemantics
 import desktop.ui.components.desktopFocusRing
+import desktop.ui.components.navigationViewport
 import desktop.ui.signin.SignInIcons
 import desktop.ui.components.formatTimeMs
+import desktop.ui.input.LocalGamepadConnected
+import desktop.ui.input.SEEK_STEP_MS
 import desktop.ui.state.Route
 import desktop.ui.live.AwayView
 import desktop.ui.live.LiveLine
@@ -163,7 +167,9 @@ fun DesktopTitleBar(
             onClick = onForward,
             tag = "nav_forward",
         )
-        Spacer(Modifier.weight(1f))
+        if (LocalGamepadConnected.current) {
+            GamepadHints(onDarkSurface, fg, Modifier.weight(1f))
+        } else Spacer(Modifier.weight(1f))
         TitleIconButton(
             icon = PrismIcons.MiniWindow,
             description = tr(R.string.d_mini_player),
@@ -185,6 +191,48 @@ fun DesktopTitleBar(
         CaptionButton(PrismIcons.Minimize, tr(R.string.d_minimize), fg, onMinimize)
         CaptionButton(PrismIcons.Maximize, tr(R.string.d_maximize), fg, onToggleMaximize)
         CaptionButton(PrismIcons.Close, tr(R.string.close), fg, onClose)
+    }
+}
+
+/** Use the space between the window buttons, leaving the player and the page at their usual height. */
+@Composable
+private fun GamepadHints(playerOpen: Boolean, ink: Color, modifier: Modifier) {
+    BoxWithConstraints(modifier.testTag("gamepad_hints"), contentAlignment = Alignment.Center) {
+        val space = maxWidth
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                GamepadKey("☰", ink)
+                Text("/", color = ink.copy(alpha = 0.6f), style = MaterialTheme.typography.labelMedium)
+                GamepadKey("R3", ink)
+                Text(
+                    tr(if (playerOpen) R.string.d_close_player else R.string.now_playing),
+                    color = ink, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (space >= 380.dp) GamepadHint("X", tr(R.string.play_pause), ink)
+            if (space >= 520.dp) GamepadHint("Y", tr(R.string.search), ink)
+            if (space >= 650.dp) GamepadHint("RS ← →", "±" + tr(R.string.hist_count_seconds, SEEK_STEP_MS / 1000), ink)
+            if (space >= 760.dp) GamepadHint("B", tr(R.string.back), ink)
+        }
+    }
+}
+
+@Composable
+private fun GamepadHint(button: String, action: String, ink: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        GamepadKey(button, ink)
+        Text(action, color = ink, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun GamepadKey(button: String, ink: Color) {
+    Box(
+        Modifier.height(21.dp).widthIn(min = 21.dp).background(ink.copy(alpha = 0.12f), CircleShape)
+            .border(1.dp, ink.copy(alpha = 0.35f), CircleShape).padding(horizontal = 5.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(button, color = ink, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1)
     }
 }
 
@@ -273,6 +321,7 @@ fun DesktopSidebar(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .navigationViewport()
                     .verticalScroll(rememberScrollState())
                     .padding(start = side, end = side, top = if (joined || s.navStyle == NavBarStyle.DOCKED) 6.dp else 12.dp, bottom = 14.dp)
                     .testTag("sidebar_items"),
@@ -483,7 +532,7 @@ private fun SidebarSearchBox(
                 .padding(horizontal = 5.dp, vertical = 1.dp),
         ) {
             Text(
-                text = "Ctrl K",
+                text = if (LocalGamepadConnected.current) "Y" else "Ctrl K",
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp),
                 color = colors.keycapText,
                 maxLines = 1,

@@ -1,12 +1,16 @@
 package desktop.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -14,8 +18,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
@@ -27,6 +33,9 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.PlaylistItem
 import com.prism.music.data.model.Song
 import desktop.ui.debug.FakePlayer
+import desktop.ui.input.LocalGamepadConnected
+import desktop.ui.input.PadAction
+import desktop.ui.input.PadKeyEvent
 import desktop.ui.state.DesktopNavigator
 import desktop.ui.state.SearchSections
 import desktop.ui.state.SearchSource
@@ -203,6 +212,119 @@ class DesktopShellUiTest {
         rule.waitForIdle()
 
         assertFalse("Space must not toggle playback while search box is focused", player.state.value.playing)
+    }
+
+    /** Send both halves of the mapped controller key to the real focus owner. */
+    @OptIn(androidx.compose.ui.InternalComposeUiApi::class)
+    private fun tap(action: PadAction) {
+        val target = java.awt.Canvas()
+        fun send(type: Int) {
+            val event = PadKeyEvent(target, type, action)
+            rule.onRoot().performKeyPress(KeyEvent(
+                Key(event.keyCode), if (type == java.awt.event.KeyEvent.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp,
+                isCtrlPressed = event.isControlDown, isShiftPressed = event.isShiftDown, nativeEvent = event,
+            ))
+        }
+        send(java.awt.event.KeyEvent.KEY_PRESSED)
+        send(java.awt.event.KeyEvent.KEY_RELEASED)
+        rule.mainClock.advanceTimeBy(500)
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun controllerKeysWorkFromLaunchAndAfterChangingPages() {
+        val player = FakePlayer.withDemoQueue()
+        val nav = DesktopNavigator()
+        rule.setContent {
+            CompositionLocalProvider(LocalGamepadConnected provides true) {
+                PrismDesktopTheme { PrismDesktopShell(player = player, searchSource = emptySearch, navigator = nav) }
+            }
+        }
+        rule.mainClock.advanceTimeBy(500)
+        tap(PadAction.DOWN)
+        rule.onNodeWithTag("nav_home").assertIsFocused()
+        tap(PadAction.DOWN)
+        rule.onNodeWithTag("nav_library").assertIsFocused()
+        tap(PadAction.ACCEPT)
+        rule.onNodeWithTag("screen_library").assertIsDisplayed()
+        rule.onRoot().performKeyInput { pressKey(Key.Escape) }
+        rule.onNodeWithTag("screen_library").assertIsDisplayed()
+        tap(PadAction.BACK)
+        rule.onNodeWithTag("screen_home").assertIsDisplayed()
+        rule.onNodeWithTag("sidebar_search_input").performClick()
+        rule.onRoot().performKeyInput {
+            pressKey(Key.Spacebar)
+            withKeyDown(Key.ShiftLeft) { pressKey(Key.DirectionRight) }
+        }
+        assertFalse(player.state.value.playing)
+        assertTrue(player.seeks.isEmpty())
+        tap(PadAction.SEEK_FORWARD)
+        assertEquals(94_000L, player.positionNow())
+        tap(PadAction.PLAY)
+        assertTrue(player.state.value.playing)
+    }
+
+    @Test
+    fun gamepadTogglesNowPlayingAndStartsOnPlayPause() {
+        val player = FakePlayer.withDemoQueue()
+        var connected by mutableStateOf(false)
+        rule.setContent {
+            CompositionLocalProvider(LocalGamepadConnected provides connected) {
+                PrismDesktopTheme { PrismDesktopShell(player = player, searchSource = emptySearch) }
+            }
+        }
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithTag("gamepad_hints").assertDoesNotExist()
+        rule.runOnIdle { connected = true }
+        rule.onNodeWithText("R3").assertIsDisplayed()
+        tap(PadAction.PLAYER)
+        rule.onNodeWithTag("full_player_play_pause").assertIsFocused()
+        tap(PadAction.ACCEPT)
+        assertTrue(player.state.value.playing)
+        tap(PadAction.RIGHT)
+        rule.onNodeWithTag("full_player_next").assertIsFocused()
+        tap(PadAction.ACCEPT)
+        assertEquals(1, player.state.value.index)
+        tap(PadAction.PLAYER)
+        rule.onNodeWithTag("screen_home").assertIsDisplayed()
+        assertTrue(player.state.value.playing)
+        tap(PadAction.PLAYER)
+        tap(PadAction.SEARCH)
+        rule.onNodeWithTag("sidebar_search_input").assertIsFocused()
+        rule.onNodeWithTag("sidebar_search_input").performTextInput("music")
+        tap(PadAction.PLAYER)
+        rule.onNodeWithTag("full_player_view").assertIsDisplayed()
+        tap(PadAction.BACK)
+        rule.onNodeWithTag("screen_search").assertIsDisplayed()
+        rule.onNodeWithTag("sidebar_search_input").assertIsFocused()
+        rule.runOnIdle { connected = false }
+        rule.onNodeWithTag("gamepad_hints").assertDoesNotExist()
+        rule.onNodeWithTag("sidebar_search_input").assertIsFocused()
+    }
+
+    @Test
+    fun seekShortcutsWorkWhileBrowsingAndStayInsideTheSong() {
+        val player = FakePlayer.withDemoQueue()
+        rule.setContent {
+            CompositionLocalProvider(LocalGamepadConnected provides true) {
+                PrismDesktopTheme { PrismDesktopShell(player = player, searchSource = emptySearch) }
+            }
+        }
+        rule.mainClock.advanceTimeBy(500)
+        tap(PadAction.SEEK_FORWARD)
+        assertEquals(94_000L, player.positionNow())
+        tap(PadAction.SEEK_BACK)
+        assertEquals(84_000L, player.positionNow())
+        player.seekTo(500L)
+        tap(PadAction.SEEK_BACK)
+        assertEquals(0L, player.positionNow())
+        player.seekTo(220_000L)
+        tap(PadAction.SEEK_FORWARD)
+        assertEquals(221_000L, player.positionNow())
+        assertFalse(player.state.value.playing)
+        player.playQueue(listOf(Song("live", "Live", isLive = true)), 0)
+        tap(PadAction.SEEK_FORWARD)
+        assertEquals(0L, player.positionNow())
     }
 
     @Test
