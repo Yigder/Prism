@@ -30,6 +30,8 @@ object Licenses {
         Library("Protocol Buffers (lite)", "Google", "BSD-3-Clause", listOf("protobuf"),
             "https://github.com/protocolbuffers/protobuf", listOf("com.google.protobuf")),
         Library("jsoup", "Jonathan Hedley", "MIT", listOf("jsoup"), "https://jsoup.org", listOf("org.jsoup")),
+        Library("SnakeYAML", "Andrey Somov", "Apache-2.0", listOf("apache-2.0"),
+            "https://bitbucket.org/snakeyaml/snakeyaml", listOf("org.yaml:snakeyaml")),
         Library("Rhino", "Mozilla", "MPL-2.0", listOf("mpl-2.0"), "https://github.com/mozilla/rhino", listOf("org.mozilla")),
         Library("EJS", "yt-dlp", "Unlicense", listOf("ejs"), "https://github.com/yt-dlp/ejs"),
         Library("meriyah (inside EJS)", "KFlash and others", "ISC", listOf("meriyah"), "https://github.com/meriyah/meriyah"),

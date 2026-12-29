@@ -2822,7 +2822,7 @@
     <string name="bini">Bini</string>
     <string name="qq_portato">QQ Music</string>
     <string name="qq_music_word_by_word_the">逐字 · 收錄最多中文歌曲</string>
-    <string name="open_lyrics_database_line_by_line">開放歌詞資料庫 · 逐行</string>
+    <string name="open_lyrics_database_line_by_line">開放歌詞資料庫 · 逐字、逐行</string>
     <string name="netease">NetEase</string>
     <string name="netease_cloud_music_word_by_word">網易雲音樂 · 逐字</string>
     <string name="kugou">KuGou</string>
