@@ -2914,7 +2914,7 @@
     <string name="bini">Bini</string>
     <string name="qq_portato">QQ Music</string>
     <string name="qq_music_word_by_word_the">単語ごと · 中国語の曲が最も多い</string>
-    <string name="open_lyrics_database_line_by_line">オープンな歌詞データベース · 行ごと</string>
+    <string name="open_lyrics_database_line_by_line">オープンな歌詞データベース · 単語ごと、行ごと</string>
     <string name="netease">NetEase</string>
     <string name="netease_cloud_music_word_by_word">NetEase Cloud Music · 単語ごと</string>
     <string name="kugou">KuGou</string>

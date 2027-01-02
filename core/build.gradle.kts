@@ -22,6 +22,8 @@ dependencies {
     api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     api("com.github.TeamNewPipe:NewPipeExtractor:v0.26.5")
     implementation("org.jsoup:jsoup:1.23.2")
+    // Reads LRCLIB's word-timed lyrics, which are YAML (lyrics/LyricsfileFormat.kt).
+    implementation("org.yaml:snakeyaml:2.7")
     // Japanese romanization (lyrics/roman/Japanese.kt); its dictionary is downloaded on first use, never bundled.
     implementation("com.atilika.kuromoji:kuromoji-ipadic:0.9.0")
 

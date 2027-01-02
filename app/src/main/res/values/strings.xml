@@ -960,6 +960,8 @@
     <string name="astring_inside_ejs">astring (inside EJS)</string>
     <string name="david_bonnet">David Bonnet</string>
     <string name="jonathan_hedley">Jonathan Hedley</string>
+    <string name="snakeyaml" translatable="false">SnakeYAML</string>
+    <string name="andrey_somov" translatable="false">Andrey Somov</string>
     <string name="androidx_compose_material_3_media3_room">AndroidX: Compose, Material 3, Media3, Room, Navigation, WorkManager, DataStore, JavaScriptEngine</string>
     <string name="the_android_open_source_project">The Android Open Source Project</string>
     <string name="apache_2_0">Apache 2.0</string>
@@ -3239,7 +3241,7 @@
     <string name="bini">Bini</string>
     <string name="qq_portato">QQ Music</string>
     <string name="qq_music_word_by_word_the">Word by word · the most Chinese songs</string>
-    <string name="open_lyrics_database_line_by_line">Open lyrics database · line by line</string>
+    <string name="open_lyrics_database_line_by_line">Open lyrics database · word by word, line by line</string>
     <string name="netease">NetEase</string>
     <string name="netease_cloud_music_word_by_word">NetEase Cloud Music · word by word</string>
     <string name="kugou">KuGou</string>

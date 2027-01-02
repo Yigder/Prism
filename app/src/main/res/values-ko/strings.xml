@@ -2914,7 +2914,7 @@
     <string name="bini">Bini</string>
     <string name="qq_portato">QQ Music</string>
     <string name="qq_music_word_by_word_the">단어별 · 중국 노래가 가장 많음</string>
-    <string name="open_lyrics_database_line_by_line">오픈 가사 데이터베이스 · 줄별</string>
+    <string name="open_lyrics_database_line_by_line">오픈 가사 데이터베이스 · 단어별, 줄별</string>
     <string name="netease">NetEase</string>
     <string name="netease_cloud_music_word_by_word">NetEase Cloud Music · 단어별</string>
     <string name="kugou">KuGou</string>

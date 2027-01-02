@@ -49,7 +49,7 @@ enum class CoreText(val key: String, val english: String) {
     NO_AUDIO_STREAM("no_audio_stream", "No audio stream"),
     NO_PLAYABLE_AUDIO_STREAM_WAS_FOUND("no_playable_audio_stream_was_found", "No playable audio stream was found"),
     NORMAL("normal", "Normal"),
-    OPEN_LYRICS_DATABASE_LINE_BY_LINE("open_lyrics_database_line_by_line", "Open lyrics database · line by line"),
+    OPEN_LYRICS_DATABASE_LINE_BY_LINE("open_lyrics_database_line_by_line", "Open lyrics database · word by word, line by line"),
     PLAIN_TEXT_ALSO_FILLS_IN_STARRED("plain_text_also_fills_in_starred", "Plain text · also fills in starred-out words"),
     PODCASTS("podcasts", "Podcasts"),
     QQ_MUSIC_WORD_BY_WORD_THE("qq_music_word_by_word_the", "Word by word · the most Chinese songs"),

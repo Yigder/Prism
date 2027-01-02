@@ -675,6 +675,8 @@ class LyricsRepository(
                 ?.let { Lyrics(source, true, it) }
             trimmed.startsWith(LyricsPlusFormat.PREFIX) -> LyricsPlusFormat.parse(trimmed.removePrefix(LyricsPlusFormat.PREFIX))
                 .takeIf { it.isNotEmpty() }?.let { lines -> Lyrics(source, lines.any { it.timeMs >= 0 }, lines) }
+            trimmed.startsWith(LyricsfileFormat.PREFIX) -> LyricsfileFormat.parse(trimmed.removePrefix(LyricsfileFormat.PREFIX))
+                .takeIf { l -> l.any { !it.isGap } }?.let { Lyrics(source, true, it) }
             trimmed.startsWith("<tt") -> Ttml.parse(trimmed).takeIf { l -> l.any { !it.isGap } }
                 ?.let { lines -> Lyrics(source, lines.any { it.timeMs >= 0 }, lines) }
             Lrc.isLrc(text) -> Lrc.parse(text).takeIf { l -> l.any { !it.isGap } }?.let { Lyrics(source, true, it) }
@@ -736,6 +738,9 @@ class LyricsRepository(
                 .addQueryParameter("artist_name", song.primaryArtist).build()
             pickLrcLib(song, null, getJson(search) as? JsonArray ?: return null)
         }
+        // Word by word (a Lyricsfile) when LRCLIB has it, else line-timed LRC.
+        pick.str("lyricsfile")?.takeIf { f -> WordTiming.checked(LyricsfileFormat.parse(f)).any { it.isWordSynced } }
+            ?.let { return LyricsfileFormat.PREFIX + it }
         return pick.str("syncedLyrics")?.takeIf { it.isNotBlank() } ?: pick.str("plainLyrics")
     }
 
@@ -1013,7 +1018,7 @@ class LyricsRepository(
      */
     private suspend fun linedUp(song: Song, l: Lyrics, network: Boolean = true): Lyrics? {
         // A file's own lyrics and the listener's own sync are timed to this song as-is, and no service gets asked about them.
-        if (!l.wordSynced || l.source == LyricsSource.EMBEDDED || l.source == LyricsSource.USER) return l
+        if (!l.wordSynced || l.source in OWN_TIMING) return l
         val prefs = wordShifts ?: return l
         val key = shiftKey(song, l.source)
         val kept = prefs.getString(key)
@@ -1043,7 +1048,7 @@ class LyricsRepository(
     }
 
     /** Whether [l]'s words were compared with the song's line timing already ([linedUp]). */
-    private fun shiftKnown(song: Song, l: Lyrics) = l.source == LyricsSource.EMBEDDED || l.source == LyricsSource.USER || wordShifts?.getString(shiftKey(song, l.source))?.toLongOrNull() != null
+    private fun shiftKnown(song: Song, l: Lyrics) = l.source in OWN_TIMING || wordShifts?.getString(shiftKey(song, l.source))?.toLongOrNull() != null
 
     private fun shiftKey(song: Song, source: LyricsSource) = "${song.id}|${source.name}"
 
@@ -1058,7 +1063,8 @@ class LyricsRepository(
         val rows = withContext(Dispatchers.IO) { dao.allFor(song.id) }.associateBy { it.source }
         // Every source's line-timed copy will do (a word source's too, when it only had lines for this song).
         val order = listOf(LyricsSource.YTMUSIC, LyricsSource.LRCLIB) + LyricsSource.entries.filter { it != LyricsSource.YTMUSIC && it != LyricsSource.LRCLIB }
-        fun lines(l: Lyrics?) = l?.takeIf { it.synced && !it.wordSynced }?.lines
+        // LRCLIB's word-timed lyrics are its line-timed ones with the words filled in, so they serve too.
+        fun lines(l: Lyrics?) = l?.takeIf { it.synced && (!it.wordSynced || it.source == LyricsSource.LRCLIB) }?.lines
         order.firstNotNullOfOrNull { src -> rows[src.name]?.let { lines(build(src, it.content)) } }?.let { return it }
         if (!network) return emptyList()
         val on = settings().lyricsSources
@@ -1106,6 +1112,8 @@ class LyricsRepository(
                 (source in MATCH_CHECKED && cached.content.isNotEmpty() && cached.fetchedAt < MATCH_CHECK_SINCE) ||
                 // KuGou's lyrics for another edition of the song (its own title says so), saved before that was checked.
                 (source == LyricsSource.KUGOU && Editions.otherEdition(Lrc.metaTag(cached.content, "ti"), song.title)) ||
+                // LRCLIB's lines, saved before its word timings were read: asked again once.
+                (source == LyricsSource.LRCLIB && cached.content.isNotEmpty() && cached.fetchedAt < LRCLIB_WORDS_SINCE) ||
                 // YouTube Music's plain text, saved before its synced lyrics were asked for: asked again once.
                 (source == LyricsSource.YTMUSIC && cached.fetchedAt < YT_SYNCED_SINCE && !Lrc.isLrc(cached.content))
             if (cached.content.isNotEmpty() && !upgrade && !recheck) return@withContext build(source, cached.content)
@@ -1153,6 +1161,10 @@ class LyricsRepository(
         val NOT_ALNUM = Regex("[^\\p{L}\\p{N}]")
         /** When NetEase and KuGou started returning word-by-word lyrics (Oct 2026). */
         const val WORDS_SINCE = 1_791_080_000_000L
+        /** LRCLIB's word timings came in ([LyricsfileFormat]); lines from it saved before this are asked for again. */
+        const val LRCLIB_WORDS_SINCE = 1_798_588_800_000L // 2026-12-30
+        /** Timed to the song that plays, not to Apple's copy of it ([linedUp]): LRCLIB's words are timed with its own lines. */
+        val OWN_TIMING = setOf(LyricsSource.EMBEDDED, LyricsSource.USER, LyricsSource.LRCLIB)
         /** [wordShifts]' mark for word lyrics found to be another song's (6.1). */
         const val OTHER_SONG = "other"
         /** How long [auto] waits for the sources all told before the best answer so far shows (6.2). */
@@ -1177,7 +1189,7 @@ class LyricsRepository(
         /** Sources that can have a timing for every word. */
         val WORD_SOURCES = setOf(
             LyricsSource.APPLE, LyricsSource.LYRICSPLUS, LyricsSource.BINI, LyricsSource.QQ,
-            LyricsSource.NETEASE, LyricsSource.KUGOU, LyricsSource.UNISON,
+            LyricsSource.NETEASE, LyricsSource.KUGOU, LyricsSource.UNISON, LyricsSource.LRCLIB,
         )
     }
 
